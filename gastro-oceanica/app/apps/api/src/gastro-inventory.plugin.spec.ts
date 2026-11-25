@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { PluginRegistry } from './execution/registries';
-import { GastroInventoryService, gastroInventoryPlugin } from './gastro-inventory.plugin';
+import { GastroInventoryService, gastroInventoryPlugin, inventoryMinimum } from './gastro-inventory.plugin';
 import { profileSimulationPluginExamples } from './access/profile-simulation-plugins';
 
 function registry() {
@@ -28,6 +28,25 @@ test('Gastro inventory checks the product toggle and delegates read/write permis
   ]);
   plugins.setEnabled('gastro-inventory', false);
   await assert.rejects(() => service.products(space, 'actor'), /desativado/i);
+});
+
+test('Gastro inventory minimum is an optional nonnegative integer and low-stock filtering uses the threshold', async () => {
+  assert.equal(inventoryMinimum(undefined), 0);
+  assert.equal(inventoryMinimum('12'), 12);
+  assert.equal(inventoryMinimum('', 7), 7);
+  for (const value of [-1, 1.5, '1.5', 'invalid', 2147483648]) assert.throws(() => inventoryMinimum(value), /Estoque mínimo inválido/);
+
+  const statements: Array<{ sql: string; values: unknown[] }> = [];
+  const space = '00000000-0000-4000-8000-000000000001';
+  const db = {
+    one: async () => ({ id: space }),
+    query: async (sql: string, values: unknown[]) => { statements.push({ sql, values }); return []; },
+  };
+  const service = new GastroInventoryService(db as never, { require: async () => undefined } as never, registry());
+  await service.products(space, 'actor', 'low');
+  assert.match(statements[0].sql, /p\.minimum>0 AND p\.current_balance<=p\.minimum/);
+  assert.deepEqual(statements[0].values, [space, 'low', 'all']);
+  assert.equal(gastroInventoryPlugin.version, '1.2.0');
 });
 
 test('Gastro inventory contributes only synthetic ROOT examples to profiles with inventory read access', () => {

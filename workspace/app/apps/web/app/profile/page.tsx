@@ -54,6 +54,7 @@ type EnvironmentSettings = { groups: Array<{ id:string; label:string; fields:Arr
 type Tab = "profile" | "activity" | "cards" | "projects" | "integrations" | "settings";
 type LoginHistoryItem={id:number;logged_at:string;device_label:string};
 type SecurityActivityItem={id:string;label:string;created_at:string};
+type PushConfig = { enabled: boolean; public_key: string | null; subscribed: boolean };
 const tabs: { id: Tab; label: string; icon: React.ElementType }[] = [
   { id: "profile", label: "Perfil", icon: UserRound },
   { id: "activity", label: "Atividade", icon: ActivityIcon },
@@ -95,6 +96,9 @@ export default function ProfilePage() {
   const [name, setName] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [pushEnabled, setPushEnabled] = useState(false);
+  const [pushSubscribed, setPushSubscribed] = useState(false);
+  const [pushBusy, setPushBusy] = useState(false);
   const [create, setCreate] = useState(false);
   const load = useCallback(async () => {
     try {
@@ -150,6 +154,24 @@ export default function ProfilePage() {
       setEnvironmentDraft(Object.fromEntries(settings.groups.flatMap((group) => group.fields.map((field) => [field.key, field.vaultReference||field.value]))));
     }).catch((err) => setError((err as Error).message));
   }, [tab]);
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    api<PushConfig>("/notifications/push/config").then(async (config) => {
+      if (!active) return;
+      setPushEnabled(config.enabled && Boolean(config.public_key));
+      if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+        setPushSubscribed(false);
+        return;
+      }
+      const registration = await navigator.serviceWorker.getRegistration("/");
+      const subscription = await registration?.pushManager.getSubscription();
+      if (active) setPushSubscribed(Boolean(subscription));
+    }).catch(() => {
+      if (active) { setPushEnabled(false); setPushSubscribed(false); }
+    });
+    return () => { active = false; };
+  }, [user]);
   function changeTab(value: Tab) {
     setTab(value);
     window.history.replaceState(
@@ -245,6 +267,45 @@ export default function ProfilePage() {
     if (permission === "granted")
       await preference("browserNotifications", true);
     else setError("Permissão de notificações não concedida pelo navegador.");
+  }
+  function vapidKeyBytes(value: string): ArrayBuffer {
+    const padding = "=".repeat((4 - value.length % 4) % 4);
+    const decoded = atob(value.replace(/-/g, "+").replace(/_/g, "/") + padding);
+    const bytes = new Uint8Array(decoded.length);
+    for (let index = 0; index < decoded.length; index += 1) bytes[index] = decoded.charCodeAt(index);
+    return bytes.buffer;
+  }
+  async function togglePushNotifications(enabled: boolean) {
+    setPushBusy(true);
+    setError("");
+    try {
+      if (!("serviceWorker" in navigator) || !("PushManager" in window) || typeof Notification === "undefined")
+        throw new Error("Este navegador não oferece notificações push.");
+      if (!window.isSecureContext) throw new Error("Notificações push exigem HTTPS ou localhost.");
+      if (enabled) {
+        const config = await api<PushConfig>("/notifications/push/config");
+        if (!config.enabled || !config.public_key) throw new Error("O serviço push ainda não está configurado neste ambiente.");
+        const registration = await navigator.serviceWorker.register("/push-worker.js", { scope: "/" });
+        const existing = await registration.pushManager.getSubscription();
+        const permission = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
+        if (permission !== "granted") throw new Error("Permissão de notificações não concedida pelo navegador.");
+        const subscription = existing || await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: vapidKeyBytes(config.public_key) });
+        await send("/notifications/push/subscription", "PUT", subscription.toJSON());
+        setPushSubscribed(true);
+        setNotice("Notificações push ativadas neste navegador.");
+      } else {
+        const registration = await navigator.serviceWorker.getRegistration("/");
+        const existing = await registration?.pushManager.getSubscription();
+        if (existing) {
+          await send("/notifications/push/subscription", "DELETE", { endpoint: existing.endpoint });
+          await existing.unsubscribe();
+        }
+        setPushSubscribed(false);
+        setNotice("Notificações push desativadas neste navegador.");
+      }
+    } catch (err) {
+      setError((err as Error).message);
+    } finally { setPushBusy(false); }
   }
   async function createProject(event: React.FormEvent) {
     event.preventDefault();
@@ -352,6 +413,7 @@ export default function ProfilePage() {
   const preferences = user.preferences || {
     theme: "light",
     notifications: true,
+    emailNotifications: false,
     browserNotifications: false,
     shortcuts: true,
     compactCards: false,
@@ -822,6 +884,20 @@ export default function ProfilePage() {
                       className="h-4 w-4"
                     />
                   </label>
+                  <label className="flex items-center justify-between gap-3 border-t border-[#dfe1e6] pt-4 text-sm">
+                    <span>
+                      <strong>Notificações por e-mail</strong>
+                      <small className="mt-1 block text-[#626f86]">
+                        Receba por e-mail as notificações da central. Requer e-mail confirmado e SMTP configurado.
+                      </small>
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={preferences.emailNotifications === true}
+                      onChange={(event) => preference("emailNotifications", event.target.checked)}
+                      className="h-4 w-4"
+                    />
+                  </label>
                   <div className="border-t border-[#dfe1e6] pt-4">
                     <label className="flex items-center justify-between gap-3 text-sm">
                       <span>
@@ -842,6 +918,23 @@ export default function ProfilePage() {
                       navegador.
                     </p>
                   </div>
+                  <label className="flex items-center justify-between gap-3 border-t border-[#dfe1e6] pt-4 text-sm">
+                    <span>
+                      <strong>Notificações push</strong>
+                      <small className="mt-1 block text-[#626f86]">
+                        Receba avisos neste dispositivo mesmo com o Orbit fechado. O conteúdo pode aparecer na tela bloqueada.
+                      </small>
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={pushSubscribed}
+                      disabled={pushBusy || (!pushEnabled && !pushSubscribed)}
+                      onChange={(event) => void togglePushNotifications(event.target.checked)}
+                      aria-label="Ativar notificações push neste navegador"
+                      className="h-4 w-4"
+                    />
+                  </label>
+                  {!pushEnabled && <p className="mt-2 text-xs text-[#626f86]">O serviço push não está configurado neste ambiente.</p>}
                   <label className="flex items-center justify-between gap-3 border-t border-[#dfe1e6] pt-4 text-sm">
                     <span>
                       <strong>Atalhos de teclado</strong>

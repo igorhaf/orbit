@@ -128,7 +128,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     const rawName=body.name;const name=rawName===undefined?existing.name:typeof rawName==='string'&&rawName.trim()&&rawName.trim().length<=120?rawName.trim():fail('Nome inválido.');
     const localPath=body.local_path===undefined?existing.local_path:await this.localPath(body.local_path);
     if(body.local_path!==undefined&&localPath!==existing.local_path&&await this.db.one('SELECT id FROM ai_projects WHERE owner_id=$1 AND local_path=$2 AND id<>$3',[userId,localPath,projectId]))fail('Esta pasta já está cadastrada como projeto.',409);
-    const isRoot=Boolean((await this.db.one<{is_root:boolean}>('SELECT is_root FROM users WHERE id=$1',[userId]))?.is_root);
+    const isRoot=Boolean(await this.features.access?.isRoot(userId));
     if(has(body,'is_internal_orbit')&&!isRoot)fail('Somente o usuário root pode classificar um projeto como Orbit interno.',403);
     const isInternalOrbit=has(body,'is_internal_orbit')?body.is_internal_orbit===true:existing.is_internal_orbit;
     const model=!has(body,'ai_default_model')?existing.ai_default_model:body.ai_default_model===null||body.ai_default_model===''?null:selectedModel(body.ai_default_model);
@@ -155,7 +155,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     return pathIsWithin(roots.container,supplied)?resolve(roots.host,relative(roots.container,supplied)):supplied;
   }
   async projects(userId:string){
-    const root=Boolean((await this.db.one('SELECT is_root FROM users WHERE id=$1',[userId]))?.is_root);const shared=await this.features.access?.sharedResources(userId,'projects')||[];
+    const root=Boolean(await this.features.access?.isRoot(userId));const shared=await this.features.access?.sharedResources(userId,'projects')||[];
     const projects=await this.db.query<{local_path:string}>('SELECT id,name,local_path,ai_default_model,ai_default_effort,created_at,updated_at,is_internal_orbit FROM ai_projects WHERE (owner_id=$1 OR id=ANY($2::uuid[]) OR $3) ORDER BY is_internal_orbit DESC,name',[userId,shared,root]);
     return projects.map(project=>this.exposeProjectPath(project));
   }
@@ -221,7 +221,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     const localPath=await this.localPath(body.local_path,body.create_directory===true);
     const isInternalOrbit=body.is_internal_orbit===true;
     if(body.is_internal_orbit!==undefined&&typeof body.is_internal_orbit!=='boolean')fail('A classificação de projeto interno é inválida.');
-    if(isInternalOrbit&&(await this.db.one<{is_root:boolean}>('SELECT is_root FROM users WHERE id=$1',[userId]))?.is_root!==true)fail('Somente o usuário root pode classificar um projeto como Orbit interno.',403);
+    if(isInternalOrbit&&!await this.features.access?.isRoot(userId))fail('Somente o usuário root pode classificar um projeto como Orbit interno.',403);
     const project=await this.db.one<{local_path:string}>('INSERT INTO ai_projects(owner_id,name,local_path,is_internal_orbit) VALUES($1,$2,$3,$4) ON CONFLICT(owner_id,local_path) DO NOTHING RETURNING id,name,local_path,ai_default_model,ai_default_effort,created_at,updated_at,is_internal_orbit',[userId,name.trim(),localPath,isInternalOrbit]);
     if(!project)throw new HttpException({message:'Esta pasta já está cadastrada como projeto.'},409);
     return this.exposeProjectPath(project);
@@ -507,7 +507,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       promptImages.push(...commentImages.map(row=>({name:row.name,mimeType:row.mime_type,data:row.data})));
     }
     const imagePrompt=promptImages.length?`\n\nIMAGENS ANEXADAS AO CARTÃO: ${promptImages.length} arquivo(s) de imagem foram anexados ao cartão e estão disponíveis visualmente nesta solicitação. Analise seu conteúdo junto com o texto e identifique os elementos visuais solicitados.`:'';
-    const delegationGuidance=multipleAgents?`\n\nDELEGAÇÃO PARA MÚLTIPLOS AGENTES: a execução iniciou com suporte nativo do Codex a subagentes. Primeiro avalie se há frentes independentes cuja divisão deve reduzir tanto o tempo total quanto o uso total de tokens, incluindo coordenação e integração. Se não houver essa vantagem clara, execute em sequência sem criar subagentes. Se delegar, use a menor quantidade necessária, atribua escopos de arquivos sem sobreposição e critérios claros, mantenha este agente como integrador, revise todo resultado e preserve integralmente o escopo de escrita e as verificações obrigatórias do projeto. A delegação nunca amplia permissões nem escopo.`:'';
+    const delegationGuidance=multipleAgents?'\n\nDELEGAÇÃO PARA MÚLTIPLOS AGENTES: a execução iniciou com suporte nativo do Codex a subagentes. Primeiro avalie se há frentes independentes cuja divisão deve reduzir tanto o tempo total quanto o uso total de tokens, incluindo coordenação e integração. Se não houver essa vantagem clara, execute em sequência sem criar subagentes. Se delegar, use a menor quantidade necessária, atribua escopos de arquivos sem sobreposição e critérios claros, mantenha este agente como integrador, revise todo resultado e preserve integralmente o escopo de escrita e as verificações obrigatórias do projeto. A delegação nunca amplia permissões nem escopo.':'';
     const summaryLineLimit=card.ai_execution_mode==='planning'?null:10;
     const summaryInstruction=`\n\nFORMATO FINAL OBRIGATÓRIO:\nDepois da implementação, responda em português com no máximo 5 tópicos curtos, sem repetir o prompt, o histórico, arquivos inteiros ou logs. Em seguida, encerre com um resumo objetivo e didático${summaryLineLimit===null?'':' em até 10 linhas físicas (use menos quando bastar)'}, exatamente neste bloco:\n${summaryStart}\n${summaryLineLimit===null?'[resumo objetivo e didático, sem limite de linhas]':'[resumo em até 10 linhas]'}\n[[ORBIT_COMMIT_TYPE]]\n[um tipo Conventional Commit em minúsculas, como feat, fix, chore, docs, refactor, test ou outro tipo apropriado]\n[[ORBIT_COMMIT_SUMMARY]]\n[descrição simples e objetiva do que foi feito, em uma única linha, sem prefixo de tipo]\n${summaryEnd}\nNão escreva nada depois do marcador final. Relate o que foi feito e o resultado das verificações; não invente resultados.`;
     const questionMode=Boolean(resume)||card.ai_execution_mode==='question';

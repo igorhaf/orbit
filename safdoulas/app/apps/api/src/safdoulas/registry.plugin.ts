@@ -318,6 +318,10 @@ export const safdoulasRegistryPlugin: PluginDefinition = {
         id: "institution-record", title: "Cadastro institucional de exemplo", type: "institution_record", state: "draft",
         description: "Registro inteiramente fictício para demonstrar cadastros formativos; não identifica uma instituição real.", is_demo: true,
       },
+      {
+        id: "course-cohort", title: "[DEMO] Formação de Doulas — Turma 2026", type: "course", state: "under_review",
+        description: "Oferta formativa sintética vinculada a um curso fictício; não representa turma ou estudante real.", is_demo: true,
+      },
     ] : [],
     navigation: [{ id: "safdoulas-registry", href: "/extensions/safdoulas-registry", label: "Cadastro formativo" , permission: "plugin.safdoulas-registry.read", group: { id: "accreditation", label: "Acreditação" }, section: {"id": "registry", "label": "Cadastros e normas", "order": 1}, order: 0}],
     recordKinds,

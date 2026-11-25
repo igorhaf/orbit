@@ -15,10 +15,8 @@ export const SUINDA_TERMS_VERSION = 'suinda-terms-v1';
 const digest = (value: string) => createHash('sha256').update(value).digest('hex');
 const mfaDigest = (challengeId: string, code: string) => createHmac('sha256', process.env.JWT_SECRET || '').update(`${challengeId}\0${code}`).digest('hex');
 
-export interface AuthMailer {
-  send(to: string, subject: string, url: string): Promise<void>;
-  sendMessage?(to: string[], subject: string, text: string): Promise<{ messageId?: string }>;
-}
+import type { AuthMailer } from './auth-mailer';
+export type { AuthMailer } from './auth-mailer';
 
 export class SmtpAuthMailer implements AuthMailer {
   async send(to: string, subject: string, url: string) {

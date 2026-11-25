@@ -3,6 +3,7 @@ import {VaultController} from './plugins/vault/vault.controller';
 import {vaultPlugin,installVaultAccess,vaultFeatureAccess} from './plugins/vault/vault.plugin';
 import {recordCardsPlugin,RecordCardsService,RecordCardsController} from './plugins/record-cards/record-cards.plugin';
 import { projectBoardsPlugin, projectBoardCreationAccess } from './plugins/project-boards/project-boards.plugin';
+import { BoardMembershipService } from './boards/board-membership';
 import { collectionsPlugin, installCollectionsAccess } from './plugins/collections/collections.plugin';
 import { processBoardPlugin } from './plugins/process-board/process-board.plugin';
 import {genericPlugins} from './plugins/records/catalog';
@@ -26,11 +27,9 @@ import {recordSuccessfulLogin} from './access/login-history';
 import {configuredRequestLimit,RequestRateLimiter} from './access/request-rate-limits';
 import {AccessService,AccessGuard,AccessController} from './access/access';
 import type {AccessRequest} from './access/access';
-import {profileSimulationMiddleware} from './access/profile-simulation-context';
 import {WorkspacesService,WorkspacesController,workspacesPlugin} from './workspaces/workspaces.plugin';
 import {WorkspaceBrandingService,WorkspaceBrandingController,PublicWorkspaceBrandingController,workspaceBrandingPlugin} from './workspaces/workspace-branding';
 import {AiPluginModule,aiPluginDefinition} from './plugins/ai/ai.plugin';
-import {softwareDevelopmentPlugin} from './plugins/software-development/software-development.plugin';
 import {CardLayoutsService,CardLayoutsController} from './plugins/card-layouts';
 import {CardTypesService,CardTypesController} from './plugins/card-types';
 import 'reflect-metadata';
@@ -51,9 +50,10 @@ import {loadVaultEnvironment} from './credential-store';
 import { join, resolve } from 'node:path';
 import { PoolClient } from 'pg';
 import { Db } from './db';
+import {insertCommentBundle, type PreparedCommentAttachment} from './comments/comment-bundle';
 import {ORBIT_AI_CARD,AiCardOperations} from './plugins/ai-port';
 import {aiCardProviders} from './plugins/ai/card-service';
-import { assertOrbitFields, orbitArchitecture } from './orbit-architecture';
+import { assertOrbitFields, orbitArchitecture, orbitContextRuntime } from './orbit-architecture';
 import { ProjectRegistry } from './execution/project-registry';
 import { CardExecutionService } from './execution/execution.service';
 import { CardExecutionController } from './execution/execution.controller';
@@ -352,7 +352,10 @@ class Service {
       (SELECT count(*)::int FROM checklist_items ci WHERE ci.card_id=c.id) AS checklist_total,
       (SELECT count(*)::int FROM checklist_items ci WHERE ci.card_id=c.id AND ci.completed) AS checklist_done,
       EXISTS(SELECT 1 FROM card_assignees ca WHERE ca.card_id=c.id AND ca.user_id=$2) AS assigned_to_me,
-      COALESCE((SELECT json_agg(json_build_object('id',u.id,'name',u.name,'email',u.email,'avatar_url',u.avatar_url)) FROM card_assignees ca JOIN users u ON u.id=ca.user_id WHERE ca.card_id=c.id),'[]'::json) AS assignees
+      COALESCE((SELECT json_agg(json_build_object('id',u.id,'name',u.name,'email',u.email,'avatar_url',u.avatar_url)) FROM card_assignees ca JOIN users u ON u.id=ca.user_id WHERE ca.card_id=c.id),'[]'::json) AS assignees,
+      COALESCE((SELECT json_agg(json_build_object('field_id',v.field_id,'value',v.value,'type',f.type) ORDER BY f.position,f.id)
+        FROM card_custom_values v JOIN custom_fields f ON f.id=v.field_id
+        WHERE v.card_id=c.id AND f.board_id=source_board.id AND f.show_on_card),'[]'::json) AS custom_values
       FROM cards slot JOIN lists li ON li.id=slot.list_id
       JOIN cards c ON c.id=COALESCE(slot.mirror_source_id,slot.id)
       JOIN lists source_list ON source_list.id=c.list_id JOIN boards source_board ON source_board.id=source_list.board_id
@@ -361,11 +364,12 @@ class Service {
         AND NOT EXISTS(SELECT 1 FROM vault_items vaulted WHERE vaulted.card_id=c.id)
       ORDER BY slot.position,slot.created_at`, [boardId,userId]);
     const labels = await this.db.query('SELECT id,board_id,name,color FROM labels WHERE board_id=$1 ORDER BY name', [boardId]);
-    const members = await this.features.access?.boardMembers(boardId,userId)??await this.db.query('SELECT u.id,u.name,u.email,u.avatar_url,bm.role FROM authorized_board_members bm JOIN users u ON u.id=bm.user_id WHERE bm.board_id=$1 ORDER BY bm.role DESC,u.name', [boardId]);
+    const custom_fields = await this.db.query('SELECT * FROM custom_fields WHERE board_id=$1 ORDER BY position,id', [boardId]);
+    const members = await this.features.access?.boardMembers(boardId,userId)??await this.db.query('SELECT u.id,u.name,u.email,u.avatar_url,bm.role,EXISTS(SELECT 1 FROM board_members board_share WHERE board_share.board_id=bm.board_id AND board_share.user_id=bm.user_id) AS direct_board_share FROM authorized_board_members bm JOIN users u ON u.id=bm.user_id WHERE bm.board_id=$1 ORDER BY bm.role DESC,u.name', [boardId]);
     const recordCard=await this.db.one<{card_id:string}>('SELECT card_id FROM record_card_links WHERE board_id=$1',[boardId]);
     const decorated=(await this.cardLayouts.decorateCards(cards)).map((card):Record<string,unknown>=>({...card,managed_record:recordCard?.card_id===card.id}));
     const record_scope=await this.features.access?.boardScope(boardId,userId);
-    return { ...board, record_scope, lists: lists.map(list => ({...list, cards: decorated.filter(card => card.list_id === list.id)})), labels, members };
+    return { ...board, record_scope, lists: lists.map(list => ({...list, cards: decorated.filter(card => card.list_id === list.id)})), labels, members, custom_fields };
   }
   async updateBoard(boardId: string,userId: string,body: Payload) {
     await this.member(boardId,userId);
@@ -494,9 +498,25 @@ class Service {
     } catch(error) { await client.query('ROLLBACK'); throw error; }
     finally { client.release(); }
   }
-  async invite(boardId: string,userId: string) {
-    await this.member(boardId,userId);
-    return fail('Convites ficarão disponíveis quando o sistema aceitar mais usuários.',403);
+  private boardMemberships() {
+    return new BoardMembershipService({
+      db:this.db,
+      canManage:async(board,actor,allowClosed)=>{await this.member(board,actor,allowClosed);return Boolean(this.features.access&&await this.features.access.boardPermission(board,actor,'boards.write'))},
+      canReadBoard:async(target)=>Boolean(this.features.access&&await this.features.access.has(target,'boards.read')),
+      record:async(actor,board,kind)=>{const body=kind==='member_added'?'adicionou uma pessoa ao quadro':'removeu o acesso direto de uma pessoa ao quadro';await this.features.record(actor,board,null,kind,body)},
+    });
+  }
+  async invite(boardId: string,userId: string,body:Payload) {
+    if(!body||Object.keys(body).some(key=>key!=='email'))return fail('Solicitação inválida.');
+    const result=await this.boardMemberships().inviteExistingAccount(boardId,userId,body.email);
+    if(!result.ok)return fail(result.message,result.status);
+    return result;
+  }
+  async removeBoardMember(boardId:string,userId:string,targetId:string) {
+    uuid(boardId);uuid(targetId);
+    const result=await this.boardMemberships().removeDirectMember(boardId,userId,targetId);
+    if(!result.ok)return fail(result.message,result.status);
+    return result;
   }
   async createList(boardId: string,userId: string,body: Payload) {
     assertOrbitFields(body,orbitArchitecture.listCreate);
@@ -1012,14 +1032,11 @@ class Service {
     const execute = body.execute === true;
     if(body.attachments!==undefined&&(!Array.isArray(body.attachments)||body.attachments.length>10))fail('Anexos inválidos.');
     const promptSettings=execute ? await this.prompts.commentSettings(id,userId) : null;
-    const client=await this.db.pool.connect();let comment:Payload|null=null;
-    try{
-      await client.query('BEGIN');
-      comment=(await client.query('INSERT INTO comments(card_id,author_id,body) VALUES($1,$2,$3) RETURNING *',[id,userId,text])).rows[0];
-      await client.query('COMMIT');
-    }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
-    for(const attachment of (body.attachments||[]) as unknown[])await this.addCommentAttachment(comment!.id as string,id,userId,attachment);
-    if(promptSettings){await this.prompts.enqueueComment(comment!.id as string,id,userId,promptSettings);await this.prompts.startCommentQueue(id,userId);}
+    const preparedAttachments:PreparedCommentAttachment[]=[];
+    for(const attachment of (body.attachments||[]) as unknown[])preparedAttachments.push(await this.prepareCommentAttachment(userId,attachment));
+    const {comment,fileAttachmentIds}=await insertCommentBundle(this.db.pool,{cardId:id,userId,body:text,attachments:preparedAttachments});
+    for(const attachmentId of fileAttachmentIds)void this.backups?.syncAttachment(userId,'comment',attachmentId).catch(error=>console.warn(`Attachment backup: ${(error as Error).message}`));
+    if(promptSettings){await this.prompts.enqueueComment(comment.id as string,id,userId,promptSettings);await this.prompts.startCommentQueue(id,userId);}
     await this.features.record(userId,boardId,id,'comment',`comentou: ${text.slice(0,180)}`);
     await this.features.mention(userId,boardId,id,text);
     await this.features.notifyAssignees(userId,boardId,id,'comment','Novo comentário',text);
@@ -1043,17 +1060,17 @@ class Service {
     if(!row)fail('Anexo não encontrado.',404);const attachment=row!;await this.contentCard(attachment.card_id,userId);if(attachment.kind!=='file'||!attachment.data)fail('Arquivo indisponível.',404);
     const inlineImage=/^image\/(?:avif|gif|jpe?g|png|webp)$/.test(attachment.mime_type||'');response.setHeader('Content-Type',attachment.mime_type||'application/octet-stream');response.setHeader('Content-Length',attachment.data.length);response.setHeader('X-Content-Type-Options','nosniff');response.setHeader('Content-Disposition',`${inlineImage?'inline':'attachment'}; filename*=UTF-8''${encodeURIComponent(attachment.name)}`);response.send(attachment.data);
   }
-  private async addCommentAttachment(commentId:string,cardId:string,userId:string,input:unknown){
+  private async prepareCommentAttachment(userId:string,input:unknown):Promise<PreparedCommentAttachment>{
     if(!input||typeof input!=='object')fail('Anexo inválido.');const body=input as Payload;
     const kind=value(body.kind,'Tipo',8);if(!['file','card','board'].includes(kind))fail('Tipo de anexo inválido.');
-    const name=value(body.name,'Nome',255);let url:string|null=null;let target:string|null=null;let mime:string|null=null;let buffer:Buffer|null=null;
-    if(kind==='file'){
-      mime=value(body.mime_type,'Formato',120).toLowerCase();const raw=body.data;
+    const attachmentKind=kind as PreparedCommentAttachment['kind'];
+    const name=value(body.name,'Nome',255);let url:string|null=null;let targetId:string|null=null;let mimeType:string|null=null;let data:Buffer|null=null;
+    if(attachmentKind==='file'){
+      mimeType=value(body.mime_type,'Formato',120).toLowerCase();const raw=body.data;
       if(typeof raw!=='string'||raw.length>14_000_000||!/^[A-Za-z0-9+/]+={0,2}$/.test(raw))fail('Arquivo inválido ou maior que 10 MB.');
-      buffer=Buffer.from(raw as string,'base64');if(!buffer.length||buffer.length>10_000_000||buffer.toString('base64')!==raw)fail('Arquivo inválido ou maior que 10 MB.');
-    }else {target=uuid(value(body.target_id,'Referência',36));if(kind==='board'){await this.member(target,userId);url=`/board/${target}`;}else{const targetBoard=await this.cardBoard(target,userId);url=`/board/${targetBoard}?card=${target}`;}}
-    const attachment=await this.db.one<{id:string}>('INSERT INTO comment_attachments(comment_id,kind,name,url,target_id,mime_type,size_bytes,data) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id',[commentId,kind,name,url,target,mime,buffer?.length??null,buffer]);
-    if(kind==='file'&&attachment)void this.backups?.syncAttachment(userId,'comment',attachment.id).catch(error=>console.warn(`Attachment backup: ${(error as Error).message}`));
+      data=Buffer.from(raw as string,'base64');if(!data.length||data.length>10_000_000||data.toString('base64')!==raw)fail('Arquivo inválido ou maior que 10 MB.');
+    }else {targetId=uuid(value(body.target_id,'Referência',36));if(attachmentKind==='board'){await this.member(targetId,userId);url=`/board/${targetId}`;}else{const targetBoard=await this.cardBoard(targetId,userId);url=`/board/${targetBoard}?card=${targetId}`;}}
+    return {kind:attachmentKind,name,url,targetId,mimeType,data};
   }
   async updateComment(id:string,userId:string,body:Payload){
     uuid(id);const old=await this.db.one('SELECT c.author_id,c.author_label,c.card_id,l.board_id,jobs.status AS ai_status FROM comments c JOIN cards card ON card.id=c.card_id JOIN lists l ON l.id=card.list_id LEFT JOIN card_ai_comment_jobs jobs ON jobs.comment_id=c.id WHERE c.id=$1',[id]);
@@ -1300,7 +1317,8 @@ class ApiController {
   @Get('boards/:id/activity') boardActivity(@Req() req: Request,@Param('id') id: string,@Query('commentsOnly') commentsOnly='false') { return this.service.boardActivity(id,this.service.user(req),commentsOnly); }
   @Post('boards/:id/background') background(@Req() req: Request,@Param('id') id: string,@Body() body: Payload) { return this.service.setBackgroundImage(id,this.service.user(req),body); }
   @Delete('boards/:id/background') removeBackground(@Req() req: Request,@Param('id') id: string) { return this.service.removeBackgroundImage(id,this.service.user(req)); }
-  @Post('boards/:id/members') invite(@Req() req: Request,@Param('id') id: string) { return this.service.invite(id,this.service.user(req)); }
+  @Post('boards/:id/members') invite(@Req() req: Request,@Param('id') id: string,@Body() body:Payload) { return this.service.invite(id,this.service.user(req),body); }
+  @Delete('boards/:id/members/:memberId') removeBoardMember(@Req() req:Request,@Param('id') id:string,@Param('memberId') memberId:string) { return this.service.removeBoardMember(id,this.service.user(req),memberId); }
   @Post('boards/:id/lists') createList(@Req() req: Request,@Param('id') id: string,@Body() body: Payload) { return this.service.createList(id,this.service.user(req),body); }
   @Get('boards/:id/lists/archived') archivedLists(@Req() req: Request,@Param('id') id: string) { return this.service.archivedLists(id,this.service.user(req)); }
   @Post('boards/:id/labels') createLabel(@Req() req: Request,@Param('id') id: string,@Body() body: Payload) { return this.service.createLabel(id,this.service.user(req),body); }
@@ -1356,7 +1374,7 @@ class ApiController {
   {provide:StepHandlerRegistry,useFactory:(handlers:DeliveryHandlers,deployments:DeploymentStrategyRegistry,promotions:PromotionStrategyRegistry)=>{const registry=new StepHandlerRegistry();handlers.register(registry,deployments,promotions);return registry},inject:[DeliveryHandlers,DeploymentStrategyRegistry,PromotionStrategyRegistry]},
   {provide:CalendarSourceRegistry,useFactory:(orbit:OrbitCardCalendarSource,google:GoogleCalendarPlugin,outlook:OutlookCalendarPlugin)=>{const registry=new CalendarSourceRegistry();registry.register(orbit);registry.register(google);registry.register(outlook);return registry;},inject:[OrbitCardCalendarSource,GoogleCalendarPlugin,OutlookCalendarPlugin]},
   {provide:MailProviderRegistry,useFactory:(gmail:GmailProvider,outlook:OutlookMailProvider)=>{const registry=new MailProviderRegistry();registry.register(gmail);registry.register(outlook);return registry;},inject:[GmailProvider,OutlookMailProvider]},
-  {provide:PluginRegistry,useFactory:async(db:Db,ai:CodexAiService,google:GoogleCalendarPlugin,mail:MailService,github:GitHubPlugin,git:GitPlugin,dropbox:DropboxPlugin,outlook:OutlookCalendarPlugin,teams:MicrosoftTeamsPlugin,planner:PlannerPlugin,ssh:SshCommandExecutor,delivery:DeliveryRunner,deliveryGit:DeliveryGitService,backups:BackupService,cloudflare:CloudflareTunnelPlugin)=>{const registry=new PluginRegistry();registry.register(aiPluginDefinition(ai));registry.register(softwareDevelopmentPlugin);registry.register(visualBoardPlugin);registry.register(structuredViewPlugin);registry.register(collectionsPlugin);registry.register(projectBoardsPlugin);registry.register(vaultPlugin);registry.register(processBoardPlugin);registry.register(recordCardsPlugin);registry.register(workspacesPlugin);registry.register(workspaceBrandingPlugin);registry.register(webhooksPlugin);for(const plugin of [...genericPlugins,auditHistoryPlugin])registry.register(plugin);registry.register(alexaOrbitPluginDefinition);registry.setEnabled('alexa-orbit',false);registry.register(cloudflareTunnelPluginDefinition(cloudflare));registry.setEnabled('cloudflare-tunnel',false);registry.register(cardNotificationPlugin);registry.register(trelloPluginDefinition);registry.register(googleCalendarPluginDefinition(google));registry.register(googleDriveBackupPluginDefinition(backups));registry.register(mailPluginDefinition('gmail','Gmail',mail));registry.register(mailPluginDefinition('outlook_mail','Outlook Mail',mail));registry.register(githubPluginDefinition(github));registry.register(gitPluginDefinition(git,deliveryGit));registry.register(sshPluginDefinition(ssh));registry.register(deliveryPluginDefinition(delivery));registry.register(dropboxPluginDefinition(dropbox));registry.register(outlookCalendarPluginDefinition(outlook));registry.register(microsoftTeamsPluginDefinition(teams));registry.register(plannerPluginDefinition(planner));for(const state of await db.query<{plugin_id:string;enabled:boolean}>('SELECT plugin_id,enabled FROM plugin_settings')){try{registry.setEnabled(state.plugin_id,state.enabled)}catch{continue}}for(const row of await db.query<{plugin_id:string;installed:boolean}>('SELECT plugin_id,installed FROM plugin_installations')){try{registry.setInstalled(row.plugin_id,row.installed)}catch{continue}}backups.setVaultAvailability(()=>registry.isEnabled('vault'));ai.setAvailability(()=>registry.isEnabled('ai'));return registry;},inject:[Db,CodexAiService,GoogleCalendarPlugin,MailService,GitHubPlugin,GitPlugin,DropboxPlugin,OutlookCalendarPlugin,MicrosoftTeamsPlugin,PlannerPlugin,SshCommandExecutor,DeliveryRunner,DeliveryGitService,BackupService,CloudflareTunnelPlugin]},
+  {provide:PluginRegistry,useFactory:async(db:Db,ai:CodexAiService,google:GoogleCalendarPlugin,mail:MailService,github:GitHubPlugin,git:GitPlugin,dropbox:DropboxPlugin,outlook:OutlookCalendarPlugin,teams:MicrosoftTeamsPlugin,planner:PlannerPlugin,ssh:SshCommandExecutor,delivery:DeliveryRunner,deliveryGit:DeliveryGitService,backups:BackupService,cloudflare:CloudflareTunnelPlugin)=>{const registry=new PluginRegistry(orbitContextRuntime);registry.register(aiPluginDefinition(ai));registry.register(visualBoardPlugin);registry.register(structuredViewPlugin);registry.register(collectionsPlugin);registry.register(projectBoardsPlugin);registry.register(vaultPlugin);registry.register(processBoardPlugin);registry.register(recordCardsPlugin);registry.register(workspacesPlugin);registry.register(workspaceBrandingPlugin);registry.register(webhooksPlugin);for(const plugin of [...genericPlugins,auditHistoryPlugin])registry.register(plugin);registry.register(alexaOrbitPluginDefinition);registry.setEnabled('alexa-orbit',false);registry.register(cloudflareTunnelPluginDefinition(cloudflare));registry.setEnabled('cloudflare-tunnel',false);registry.register(cardNotificationPlugin);registry.register(trelloPluginDefinition);registry.register(googleCalendarPluginDefinition(google));registry.register(googleDriveBackupPluginDefinition(backups));registry.register(mailPluginDefinition('gmail','Gmail',mail));registry.register(mailPluginDefinition('outlook_mail','Outlook Mail',mail));registry.register(githubPluginDefinition(github));registry.register(gitPluginDefinition(git,deliveryGit));registry.register(sshPluginDefinition(ssh));registry.register(deliveryPluginDefinition(delivery));registry.register(dropboxPluginDefinition(dropbox));registry.register(outlookCalendarPluginDefinition(outlook));registry.register(microsoftTeamsPluginDefinition(teams));registry.register(plannerPluginDefinition(planner));for(const state of await db.query<{plugin_id:string;enabled:boolean}>('SELECT plugin_id,enabled FROM plugin_settings')){try{registry.setEnabled(state.plugin_id,state.enabled)}catch{continue}}for(const row of await db.query<{plugin_id:string;installed:boolean}>('SELECT plugin_id,installed FROM plugin_installations')){try{registry.setInstalled(row.plugin_id,row.installed)}catch{continue}}backups.setVaultAvailability(()=>registry.isEnabled('vault'));ai.setAvailability(()=>registry.isEnabled('ai'));return registry;},inject:[Db,CodexAiService,GoogleCalendarPlugin,MailService,GitHubPlugin,GitPlugin,DropboxPlugin,OutlookCalendarPlugin,MicrosoftTeamsPlugin,PlannerPlugin,SshCommandExecutor,DeliveryRunner,DeliveryGitService,BackupService,CloudflareTunnelPlugin]},
   {provide:PluginSettingsService,useFactory:(db:Db,registry:PluginRegistry,events:OrbitEvents)=>
     composePluginSettingsHost(db,registry,new Map([['alexa-orbit',false],['cloudflare-tunnel',false]]),
       id=>events.pluginsChanged(id),process.env),inject:[Db,PluginRegistry,OrbitEvents]},
@@ -1367,7 +1385,7 @@ async function bootstrap() {
   if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) throw new Error('JWT_SECRET must contain at least 32 characters');
   if(Object.values(process.env).some(value=>value?.startsWith('orbit-vault://'))){const db=new Db();try{await loadVaultEnvironment(db)}finally{await db.pool.end()}}
   const app = await NestFactory.create(AppModule,{rawBody:true});
-  app.use(profileSimulationMiddleware);
+  app.use((req:Request,_res:Response,next:NextFunction)=>app.get(AccessService).runRequest(next));
   app.enableShutdownHooks();
   app.useGlobalGuards(app.get(AccessGuard));
   const trustedProxies=(process.env.ORBIT_TRUSTED_PROXY_CIDRS||'').split(',').map(value=>value.trim()).filter(Boolean);
@@ -1388,7 +1406,7 @@ async function bootstrap() {
   const plugins=app.get(PluginRegistry);
   app.get(CodexAiService).setAvailability(()=>plugins.isEnabled('ai'));
   app.get(AccessService).registerPlugins(plugins.catalog());
-  app.get(AccessService).bindPlugins(plugins.list());
+  app.get(AccessService).bindPlugins(plugins.list(),pluginId=>plugins.isEnabled(pluginId));
   installVaultAccess(plugins,app.get(AccessService));
   app.use(vaultFeatureAccess(plugins));
   installCollectionsAccess(app.get(Db),plugins,app.get(AccessService));

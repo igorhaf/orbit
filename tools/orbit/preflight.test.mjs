@@ -41,6 +41,23 @@ test('synchronized sources pass statically; full readiness remains explicitly un
   assert.ok(result.imports.some(item => item.kind === 'direct-ai-import'));
   assert.ok(result.runtimes[0].plugins.find(item => item.id === 'feature').dependencies.includes('ai'));
 });
+test('unmapped cross-runtime source differences are enumerated without being approved', async t => {
+  const f = await fixture(t);
+  f.config.runtimes.push({ id: 'prod', app: 'workspace/app' });
+  f.write('workspace/app/apps/api/core-version.json', JSON.stringify({ version: '1.0.0', pluginApiVersion: 1 }));
+  f.write('workspace/app/apps/api/src/plugins/ai/ai.plugin.ts', "export const aiPlugin={id:'ai',version:'1.0.0',dependencies:[],capabilities:[],actions:[]};");
+  f.write('workspace/app/apps/api/src/plugins/feature.ts', "export const featurePlugin={id:'feature',version:'1.0.0',dependencies:['ai'],description:'workspace variant'};");
+  await shared('shared', ['sync', '--write'], f);
+  const result = preflight(f);
+  const finding = result.findings.find(item => item.code === 'runtime-owned-product-differences');
+  assert.equal(result.status, 'NOT_VERIFIED');
+  assert.equal(finding.status, 'NOT_VERIFIED');
+  assert.equal(finding.count, 1);
+  assert.equal(finding.paths[0].path, 'apps/api/src/plugins/feature.ts');
+  assert.deepEqual(finding.paths[0].copies.map(copy => copy.runtime), ['dev', 'prod']);
+  assert.equal(formatText(result).includes('apps/api/src/plugins/feature.ts [dev, prod]'), true);
+  assert.equal(preflight(f, 'dev').findings.find(item => item.code === 'runtime-owned-product-differences').count, 1);
+});
 test('divergent projection is blocked and local edits survive without any persistent cache', async t => {
   const f = await fixture(t);
   f.write('forge/app/apps/api/src/test.ts', 'independent product code');
@@ -91,6 +108,21 @@ test('static schemas and capability references are checked without invoking plug
       contributions:{recordKinds:{example:{schema:{type:'invented'}}}}};`);
   const result=preflight(f);
   for (const code of ['invalid-action-schema','missing-action-capability','invalid-record-schema']) assert.ok(result.findings.some(item=>item.code===code && item.status==='BLOCK'),code);
+});
+
+test('record schema preflight accepts the Orbit Core textarea format', async t => {
+  const f = await fixture(t);
+  const localRequire = createRequire(fileURLToPath(new URL('../../forge/app/package.json', import.meta.url)));
+  const ajvRoot = dirname(localRequire.resolve('ajv/package.json'));
+  f.write('forge/app/package.json', '{}');
+  mkdirSync(join(f.root, 'forge/app/node_modules'), { recursive: true });
+  symlinkSync(ajvRoot, join(f.root, 'forge/app/node_modules/ajv'), 'dir');
+  f.write('forge/app/apps/api/src/plugins/feature.ts', `
+    export const featurePlugin={id:'feature',version:'1.0.0',dependencies:['ai'],contributions:{
+      recordKinds:{note:{schema:{type:'object',properties:{body:{type:'string',format:'textarea'}}}}}
+    }};`);
+  const result = preflight(f);
+  assert.equal(result.findings.some(item=>item.code==='invalid-record-schema' && item.kind==='note'), false);
 });
 
 test('partially unresolved nested schema is reported instead of accepted as complete', async t => {

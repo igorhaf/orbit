@@ -6,6 +6,8 @@ import {ChevronDown,ChevronRight,Plus,Search,Save,Trash2,ListTree,Rows3} from 'l
 import {api,send,labelColors,labelTextColor} from '@/lib/api';
 import type {BoardViewProps,ContextLink,SavedBoardFilter} from './contract';
 import {cardHierarchy,structuredRows} from './hierarchy';
+import {matchesCustomFieldFilter} from './custom-field-filter';
+import {matchesBoardSearch} from './search';
 
 const empty={query:'',listId:'',assignee:'',labelId:'',due:''};
 const control='min-h-11 min-w-0 rounded-lg border border-[#dfe1e6] bg-white px-3 text-sm text-[#172b4d]';
@@ -21,11 +23,10 @@ export function StructuredBoardView({canWrite,board,userId,query,fieldFilter,lab
   const lists=board.lists||[],cards=lists.flatMap(list=>list.cards),graph=useMemo(()=>cardHierarchy((board.lists||[]).flatMap(list=>list.cards),links),[board,links]);
   const assignees=Array.from(new Map(cards.flatMap(card=>card.assignees||[]).map(user=>[user.id,user])).values());
   const matching=useMemo(()=>{
-    const text=[query,filters.query].filter(Boolean).map(value=>value.trim().toLocaleLowerCase()),[fieldId,expected]=fieldFilter.split(':');
     return new Set((board.lists||[]).flatMap(list=>list.cards).filter(card=>{
-      const value=card.custom_values?.find(entry=>entry.field_id===fieldId),due=card.due_date?new Date(card.due_date).getTime():null;
+      const due=card.due_date?new Date(card.due_date).getTime():null;
       const dueMatch=(mode:string)=>!mode||mode==='all'||((mode==='overdue')?due!==null&&due<now:(mode==='week'||mode==='upcoming')?due!==null&&due>=now&&due<=now+7*86400000:due===null);
-      return text.every(term=>card.title.toLocaleLowerCase().includes(term))&&(!filters.listId||card.list_id===filters.listId)&&(!filters.assignee||(filters.assignee==='none'?!(card.assignees||[]).length:filters.assignee==='me'?Boolean(card.assigned_to_me)||(card.assignees||[]).some(user=>user.id===userId):(card.assignees||[]).some(user=>user.id===filters.assignee)))&&(!filters.labelId||card.labels.some(label=>label.id===filters.labelId))&&(!labelFilter||card.labels.some(label=>label.id===labelFilter))&&dueMatch(filters.due)&&dueMatch(dueFilter)&&(!fieldFilter||(value&&(!expected||String(value.value)===expected)));
+      return matchesBoardSearch(card.title,card.description,[query,filters.query])&&(!filters.listId||card.list_id===filters.listId)&&(!filters.assignee||(filters.assignee==='none'?!(card.assignees||[]).length:filters.assignee==='me'?Boolean(card.assigned_to_me)||(card.assignees||[]).some(user=>user.id===userId):(card.assignees||[]).some(user=>user.id===filters.assignee)))&&(!filters.labelId||card.labels.some(label=>label.id===filters.labelId))&&(!labelFilter||card.labels.some(label=>label.id===labelFilter))&&dueMatch(filters.due)&&dueMatch(dueFilter)&&matchesCustomFieldFilter(card.custom_values,fieldFilter);
     }).map(card=>card.id));
   },[board,query,filters,fieldFilter,labelFilter,dueFilter,userId,now]);
   const rows=structuredRows(cards,graph,matching,hierarchy,collapsed);

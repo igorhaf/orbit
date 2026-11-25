@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {readFile,readdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {Pool,PoolClient} from 'pg';
+import {findAppliedEquivalentMigration} from './migration-equivalence';
 
 /** Allows a verified data conversion and its schema upgrade to commit atomically. */
 export async function applyVersionedMigrations(client:PoolClient,directory=resolve(__dirname,'../sql/migrations')) {
@@ -15,6 +16,8 @@ export async function applyVersionedMigrations(client:PoolClient,directory=resol
     const checksum=createHash('sha256').update(sql).digest('hex');
     const existing=(await client.query('SELECT checksum FROM schema_migrations WHERE version=$1',[version])).rows[0];
     if(existing){if(existing.checksum!==checksum)throw new Error(`Migration changed after application: ${version}`);continue;}
+    const equivalent=await findAppliedEquivalentMigration(client,version,checksum);
+    if(equivalent){await client.query('INSERT INTO schema_migrations(version,checksum) VALUES($1,$2)',[version,checksum]);continue;}
     await client.query(sql);
     await client.query('INSERT INTO schema_migrations(version,checksum) VALUES($1,$2)',[version,checksum]);
   }

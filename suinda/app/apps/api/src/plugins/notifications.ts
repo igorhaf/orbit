@@ -6,6 +6,7 @@ import { productWebOrigin } from "../product-profile";
 import webpush from "web-push";
 import { renderWorkspaceEmailTemplate, type WorkspaceEmailTemplateField } from "./workspace-email-templates";
 import { pinnedHttpsAgent, resolvePublicHttpsTarget, UnsafeHttpsTargetError } from "../secure-https-target";
+import type { PluginNotificationInput as OrbitPluginNotificationInput } from "./notification-contract";
 
 type PushSubscriptionInput = { endpoint: string; expirationTime?: number | null; keys: { p256dh: string; auth: string } };
 
@@ -40,16 +41,7 @@ export const cardNotificationPlugin: PluginDefinition = {
   ] },
 };
 
-export type PluginNotificationInput = {
-  kind: string;
-  title: string;
-  body?: string;
-  boardId?: string | null;
-  cardId?: string | null;
-  targetUrl?: string | null;
-  dueAt?: string | null;
-  workspaceId?: string | null;
-};
+export type PluginNotificationInput = OrbitPluginNotificationInput & { dueAt?: string | null; workspaceId?: string | null; };
 
 export type PublishedPluginNotification = {
   id: string;

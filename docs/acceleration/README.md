@@ -11,6 +11,7 @@ O ponto de entrada é `npm run orbit -- <comando>` na raiz. As ferramentas usam 
 | Catálogo de capacidades | Descoberta estática dos plugins reais, capabilities, ações, permissões, eventos e dependências, sem iniciar a aplicação |
 | Novo produto por configuração | `generate product` usa Workspace por padrão, com perfil declarativo, portas/banco próprios e runner nativo |
 | Simulação ROOT em produtos novos | Contexto por papel incluído na base DEV; o gerador documenta cobertura de papéis, fixtures próprias e fail-closed |
+| Política de IA em produtos novos | Perfis declaram `assistive-only`; `generate product` recusa plugins de código inclusive por dependência e gera configuração `.orbit` somente com `filesystem.read` |
 | Plugins e extensões desacopladas | `generate plugin`, incluindo `--extends`, fixtures e stub opt-in |
 | Stubs | Adaptador de exemplo gerado, com contrato explícito e bloqueio em produção |
 | Caminhos padrão | Fluxos de produto, plugin, promoção compartilhada, verificação, contexto e entrega descritos abaixo |
@@ -32,7 +33,7 @@ O ponto de entrada é `npm run orbit -- <comando>` na raiz. As ferramentas usam 
 
 Cada `app/orbit.shared-lock.json` fixa versão, integridade do pacote e hashes por arquivo. `shared sync --write` faz preflight e recusa mudanças locais independentes, regressão de versão e publicação de conteúdo diferente sem atualizar a versão. `shared check` verifica os seis runtimes; `shared audit` lista oportunidades de promoção e diferenças preservadas. Exclusão de módulos exige migração explícita dos consumidores.
 
-O mapa atual controla 316 arquivos fonte: 240 no pacote de core e 76 no pacote de interface, projetados e verificados nos seis runtimes. São fontes genéricas comprovadamente idênticas, além da orientação de desenvolvimento integrada. O último `shared audit` registrou 316 fontes promovidas e nenhuma diferença pendente entre runtimes. Essa igualdade de arquivos não prova equivalência comportamental; diferenças futuras continuam sob responsabilidade dos runtimes e não são substituídas automaticamente. Compatibilidade de contratos e integração continua obrigatória.
+O mapa atual controla 384 arquivos fonte: 278 no pacote de core (`@orbit/core-source` 1.17.64) e 107 no pacote de interface (`@orbit/ui-source` 1.4.61), projetados e verificados nos seis runtimes. São fontes genéricas comprovadamente idênticas, além da orientação de desenvolvimento integrada. Igualdade de arquivos não prova equivalência comportamental; diferenças futuras continuam sob responsabilidade dos runtimes e não são substituídas automaticamente. Compatibilidade de contratos e integração continua obrigatória.
 
 Para uma mudança comum:
 
@@ -47,14 +48,14 @@ O aumento da versão do pacote fonte não substitui a versão de API do core nem
 ## Criar um produto ou plugin
 
 ```sh
-npm run orbit -- generate product escola --base prod --plugins board-view,workspaces
-npm run orbit -- generate product escola --base prod --plugins board-view,workspaces --write
+npm run orbit -- generate product escola --name "Escola de Cuidados" --base prod --plugins board-view,workspaces
+npm run orbit -- generate product escola --name "Escola de Cuidados" --base prod --plugins board-view,workspaces --write
 npm run orbit -- catalog --runtime escola
 npm run orbit -- shared check --runtime escola
 npm run orbit -- generate plugin escola-notifications --runtime escola --extends notifications
 ```
 
-O produto é criado em `products/escola`; a descoberta do perfil pelo CLI é automática. Workspace (`prod`) é a base padrão; `--base <runtime>` seleciona outra explicitamente. Forge continua sendo o ponto de integração. A geração prepara código, exemplos de configuração, locks e scripts. A instalação e a preparação do banco são passos explícitos descritos no README gerado. A geração não inicia serviços e não altera configurações dos produtos existentes. Use dependências reais e registre o plugin gerado na composição do runtime após revisar seu contrato.
+O produto é criado em `products/escola`; a descoberta do perfil pelo CLI é automática. `--name` define o nome de exibição; sem ele, o gerador converte o slug em um nome legível. Workspace (`prod`) é a base padrão; `--base <runtime>` seleciona outra explicitamente. Forge continua sendo o ponto de integração. A geração prepara código, exemplos de configuração, locks e scripts, declara `orbitContextRuntime` próprio e `orbitProductName` na identidade do host, e nomeia a base no README gerado pela configuração real do runtime. A instalação e a preparação do banco são passos explícitos descritos no README gerado. A geração não inicia serviços e não altera configurações dos produtos existentes. `orbit.workspace.json.portReservations` pode reservar portas de serviços locais fora das portas Web/API dos runtimes, incluindo bancos PostgreSQL publicados no host; o gerador as valida, evita automaticamente e recusa seleção explícita. Estão reservadas `5434` para Suindá, `5435` para Rumo e `5436` para Gastro Oceânica. Use dependências reais e registre o plugin gerado na composição do runtime após revisar seu contrato.
 
 Antes de reconciliar um produto existente, compare sua origem, o manifesto de geração, arquivos locais e a base pretendida:
 
@@ -62,7 +63,21 @@ Antes de reconciliar um produto existente, compare sua origem, o manifesto de ge
 node tools/orbit/cli.mjs reconcile product --runtime rumo --base prod
 ```
 
-O comando é somente leitura. Ele identifica arquivos alinhados, divergências, fontes exclusivas, transformações registradas e migrations/schema que exigem revisão de banco; não apaga, restaura nem grava arquivos e não autoriza uma publicação. Mudanças simultâneas em um mesmo caminho precisam de integração explícita. Preserve a linhagem histórica e use o resultado como preflight para um plano de reconciliação.
+Por padrão, o comando é somente leitura. Ele identifica arquivos alinhados, divergências, fontes exclusivas, transformações registradas, migrations/schema que exigem revisão e arquivos upstream que ainda coincidem com o baseline gerado. Quando Workspace diverge do runtime de integração Forge, o caminho exige revisão e não entra no conjunto gravável. Para reconciliar um conjunto revisado desses caminhos sem conflito, use `--write-safe --paths <caminho,...>`. A escrita confere os hashes antes de cada substituição e depois da escrita, não toca em conflitos, divergências com Forge, arquivos exclusivos, transformações, configurações geridas nem migrations, e registra os hashes do snapshot-base no `generation.manifest.json` sem reescrever a origem da geração. Em erro, tenta restaurar apenas arquivos que ainda tenham o hash que ela gravou; mudanças concorrentes detectadas são preservadas e informadas. O comando não usa merge heurístico nem autoriza publicação.
+
+Exemplo de aplicação seletiva após revisar a lista devolvida pelo dry-run:
+
+```sh
+node tools/orbit/cli.mjs reconcile product --runtime rumo --base prod --write-safe --paths apps/api/src/plugins/card-types.ts,apps/web/app/boards/page.tsx
+```
+
+Diferenças de marca e composição que foram revisadas como intencionais podem ser anotadas sem alterar o produto. O registro exige caminhos explícitos e motivo, captura hashes atuais da base e do produto e grava somente `generation.manifest.json`; quando o snapshot inicial não continha o arquivo, registra `baselineSha256: null` e `baselineStatus: not-captured-at-generation`, sem inventar equivalência histórica. Se qualquer lado mudar depois, a auditoria marca o registro para nova revisão. Isso preserva a proveniência, não substitui integração comum nem aprova regras institucionais.
+
+```sh
+node tools/orbit/cli.mjs reconcile product --runtime rumo --base prod --record-intentional --paths apps/web/app/globals.css,apps/web/app/layout.tsx,apps/web/app/page.tsx,apps/web/components/orbit-shell-ui.tsx --reason "A identidade visual e a home de quadros são composição própria do Rumo."
+```
+
+Use um comando por produto. Conflitos semânticos, migrations/schema, recursos removidos pela base e transformações de geração precisam de reconciliação própria; nunca amplie a lista só para reduzir contagens.
 
 O scaffold de plugin não implementa a regra de negócio final. Stubs permitem desenvolver contra contratos enquanto a integração real é preparada; o marco deve validar o adaptador real quando ele fizer parte da entrega.
 
@@ -79,6 +94,14 @@ npm run orbit -- check --milestone --runtime dev --run
 ```
 
 `check` sem `--run` faz verificações estáticas e retorna comandos planejados, sem afirmar que eles passaram. `--run` executa em sequência, grava evidência local e reaproveita apenas resultados aprovados para as mesmas fontes. `--no-cache` força reexecução. O marco executa as suítes unitárias, TypeScript e lint dos runtimes selecionados, sem usar cache. Navegador, integrações externas e cenários que exigem banco continuam sendo revisão funcional à parte, conforme as autorizações e o ambiente disponíveis.
+
+Quando `--milestone` é combinado com `--files`, o marco conserva os testes direcionados retornados por `impact` e acrescenta TypeScript e lint dos runtimes afetados; não substitui os testes focados pela suíte inteira. Sem `--files`, mantém a suíte completa de API como gate do marco. Exemplo para uma alteração isolada de domínio:
+
+```sh
+node tools/orbit/cli.mjs check --milestone --runtime gastro-oceanica --files gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts,gastro-oceanica/app/apps/api/sql/migrations/307_gastro_finance_entry_bank_accounts.sql --run
+```
+
+Para mudanças em `tools/orbit`, o impacto seleciona o teste irmão (`arquivo.test.mjs`) quando existe, inclui diretamente os testes alterados e amplia para a suíte completa se alguma fonte não tiver teste relacionado conhecido. Assim, mudanças com cobertura dirigida não disparam desnecessariamente todos os ensaios com PostgreSQL e processos isolados; a cobertura ampla continua conservadora quando a relação fonte/teste não é conhecida.
 
 `plan` não inventa economia: exige estimativas de tarefas, coordenação e tokens do agente único antes de recomendar delegação. Mesmo com o checkbox ligado, escopo conflitante ou ganho não demonstrado leva a agente único. `context.write_scope` e verificações obrigatórias prevalecem sobre qualquer recomendação.
 
@@ -113,6 +136,8 @@ node tools/orbit/cli.mjs preflight --format json
 ```
 
 O comando compõe o inspector de fontes compartilhadas e o catálogo estático existente, com cache desativado. Não sincroniza projeções, não executa os checks recomendados e não consulta banco, providers ou serviços. O JSON inclui HEAD/branch/alterações Git, hashes canônico/projeção/lock, contratos declarados, imports diretos para módulos internos de IA e comandos recomendados. A listagem de caminhos Git não lê o conteúdo de arquivos não rastreados.
+
+O preflight também inventaria arquivos TypeScript/JavaScript/CSS/SQL sob `apps/api/src`, migrations e `apps/web` que existem em mais de um runtime, não pertencem a um mapping compartilhado e têm hashes diferentes. A saída JSON expõe esses grupos em `unmappedSourceDifferences`; o texto lista até 20 caminhos. O inventário é somente informativo: mantém `runtime-owned-product-differences` como `NOT_VERIFIED`, não certifica ownership nem autoriza copiar/sincronizar diferenças.
 
 `PASS` confirma apenas a condição estática examinada; `WARN` exige revisão (por exemplo, árvore alterada ou imports diretos); `BLOCK` indica conflito detectável ou risco de sobrescrita; `NOT_VERIFIED` indica cobertura incompleta, metadado dinâmico ou estado operacional não consultado. A agregação prioriza `BLOCK`, depois `NOT_VERIFIED`, `WARN` e `PASS`. O exit code é 1 para `BLOCK` ou `NOT_VERIFIED`, 0 para os demais. `promotionReady` permanece falso: preflight estático não homologa uma promoção.
 

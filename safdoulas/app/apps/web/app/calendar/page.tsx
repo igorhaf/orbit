@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Link2,
   Plus,
+  Printer,
   Trash2,
   Unlink,
   Users,
@@ -228,37 +229,37 @@ export default function CalendarPage() {
       ? anchor.toLocaleDateString("pt-BR", { month: "long", year: "numeric" })
       : `${current.start.toLocaleDateString("pt-BR")} — ${addDays(current.end, -1).toLocaleDateString("pt-BR")}`;
   return (
-    <div className="flex min-h-screen flex-col bg-[#f7f8fa]">
-      <AppHeader user={user} boards={boards} />
-      <div className="flex min-h-0 flex-1">
-        {canReadBoards && <WorkspaceSidebar boards={boards} onCreate={() => router.push("/boards?create=1")} onChoose={(id) => router.push(id ? `/board/${id}` : "/boards")} />}
-        <main className="mx-auto w-full min-w-0 max-w-[1400px] px-4 py-7 sm:px-7 lg:px-9">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+    <div className="flex min-h-screen flex-col bg-[#f7f8fa] print:block print:min-h-0 print:bg-white">
+      <div className="print:hidden"><AppHeader user={user} boards={boards} /></div>
+      <div className="flex min-h-0 flex-1 print:block">
+        <div className="print:hidden">{canReadBoards && <WorkspaceSidebar boards={boards} onCreate={() => router.push("/boards?create=1")} onChoose={(id) => router.push(id ? `/board/${id}` : "/boards")} />}</div>
+        <main className="mx-auto w-full min-w-0 max-w-[1400px] px-4 py-7 sm:px-7 lg:px-9 print:mx-0 print:max-w-none print:px-0 print:py-0">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 print:mb-4">
             <div>
               <p className="mb-1 text-xs font-bold uppercase tracking-[.12em] text-[#626f86]">PLANEJAMENTO</p>
               <h1 className="flex items-center gap-2.5 text-[27px] font-bold tracking-tight sm:text-[31px]"><CalendarDays size={25} className="text-[#0c66e4]" /> Calendário</h1>
               <p className="mt-1 text-sm text-[#626f86]">Acompanhe seus eventos e compromissos em todas as agendas.</p>
             </div>
-            {canWriteCalendar && sources.some((source) => source.capabilities?.create) && <button onClick={() => setCreating(true)} className="flex items-center gap-2 rounded bg-[#0c66e4] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0055cc]"><Plus size={17} /> Criar evento</button>}
+            <div className="flex flex-wrap items-center gap-2 print:hidden"><button type="button" onClick={() => window.print()} aria-label="Imprimir a agenda exibida" className="flex min-h-11 items-center gap-2 rounded border border-[#dfe1e6] px-4 py-2 text-sm font-semibold text-[#44546f] hover:bg-[#f1f2f4]"><Printer size={17} /> Imprimir agenda</button>{canWriteCalendar && sources.some((source) => source.capabilities?.create) && <button onClick={() => setCreating(true)} className="flex items-center gap-2 rounded bg-[#0c66e4] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0055cc]"><Plus size={17} /> Criar evento</button>}</div>
           </div>
-          <section className="min-w-0 overflow-hidden rounded-xl border border-[#dfe1e6] bg-white shadow-sm" aria-label="Agenda do calendário">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#dfe1e6] px-5 py-4">
+          <section className="min-w-0 overflow-hidden rounded-xl border border-[#dfe1e6] bg-white shadow-sm print:overflow-visible print:rounded-none print:border-0 print:shadow-none" aria-label="Agenda do calendário">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#dfe1e6] px-5 py-4 print:border-b-0 print:px-0 print:py-2">
             <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setAnchor(new Date())}
-              className="rounded border border-[#dfe1e6] px-3 py-1.5 text-sm font-semibold hover:bg-[#f1f2f4]"
+              className="rounded border border-[#dfe1e6] px-3 py-1.5 text-sm font-semibold hover:bg-[#f1f2f4] print:hidden"
             >
               Hoje
             </button>
             <button
               onClick={() => navigate(-1)}
-              className="rounded p-1.5 hover:bg-[#f1f2f4]"
+              className="rounded p-1.5 hover:bg-[#f1f2f4] print:hidden"
             >
               <ChevronLeft size={18} />
             </button>
             <button
               onClick={() => navigate(1)}
-              className="rounded p-1.5 hover:bg-[#f1f2f4]"
+              className="rounded p-1.5 hover:bg-[#f1f2f4] print:hidden"
             >
               <ChevronRight size={18} />
             </button>
@@ -266,7 +267,7 @@ export default function CalendarPage() {
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-xs text-[#626f86]">{items.length} {items.length === 1 ? "evento" : "eventos"}</span>
-              <div className="flex rounded bg-[#e9eaed] p-1">
+              <div className="flex rounded bg-[#e9eaed] p-1 print:hidden">
                 {Object.entries(views).map(([key, label]) => (
                   <button
                     key={key}
@@ -287,7 +288,7 @@ export default function CalendarPage() {
               {error}
             </div>
           )}
-          <div className="p-3 sm:p-4"><CalendarView
+          <div className="p-3 sm:p-4 print:p-0"><CalendarView
             view={view}
             start={current.start}
             end={current.end}
@@ -370,7 +371,7 @@ function ItemButton({
         e.dataTransfer.setData("application/x-orbit-calendar-item", item.id)
       }
       onClick={() => choose(item)}
-      className="mb-1 block w-full truncate rounded border border-[#b3d4ff] border-l-[3px] bg-[#e9f2ff] px-1.5 py-1 text-left text-[11px] font-semibold text-[#0c66e4] hover:bg-[#deebff]"
+      className="mb-1 block w-full truncate rounded border border-[#b3d4ff] border-l-[3px] bg-[#e9f2ff] px-1.5 py-1 text-left text-[11px] font-semibold text-[#0c66e4] hover:bg-[#deebff] print:border-[#999] print:bg-white print:text-black"
       style={{ borderLeftColor: eventColor(source) }}
       title={item.title}
     >
@@ -528,8 +529,8 @@ function CalendarView({
       </div>
     );
   return (
-    <div className="scrollbar-thin overflow-x-auto">
-    <div className={`grid min-w-[770px] divide-x divide-[#dfe1e6] overflow-hidden rounded-xl border border-[#dfe1e6] bg-white ${view === "month" || view === "week" ? "grid-cols-7" : "grid-cols-1"}`}>
+    <div className="scrollbar-thin overflow-x-auto print:overflow-visible">
+    <div className={`grid min-w-[770px] divide-x print:min-w-0 divide-[#dfe1e6] overflow-hidden rounded-xl border border-[#dfe1e6] bg-white ${view === "month" || view === "week" ? "grid-cols-7" : "grid-cols-1"}`}>
       {days.map((day) => (
         <div
           key={isoDate(day)}

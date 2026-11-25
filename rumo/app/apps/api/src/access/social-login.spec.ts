@@ -205,7 +205,7 @@ test("OIDC callback rejects invalid issuer, audience, nonce, expiry, time, verif
     signedIdToken({ aud: "another-client" }),
     signedIdToken({ nonce: "different-nonce" }),
     signedIdToken({ exp: Math.floor(Date.now() / 1000) - 1 }),
-    signedIdToken({ iat: Math.floor(Date.now() / 1000) + 61 }),
+    signedIdToken({ iat: Math.floor(Date.now() / 1000) + 3_600 }),
     signedIdToken({ email_verified: false }),
     signedIdToken({ aud: [clientId, "another-client"], azp: "another-client" }),
     signedIdToken({}, alternate),

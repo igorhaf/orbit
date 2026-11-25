@@ -1,4 +1,5 @@
 'use client';
+import { OrbitLoadingState } from '@/components/orbit-loading-state';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 import {RecordWorkOverview} from '@/plugins/record-cards/RecordWorkOverview';
 import {useCreationAvailability} from '@/plugins/project-boards/use-creation-availability';
@@ -83,7 +84,7 @@ export default function Home() {
     remember({label:'criar quadro',undo:[{path:`/boards/${board.id}/close`,method:'PATCH'}],redo:[{path:`/boards/${board.id}/reopen`,method:'PATCH'}]});
     router.push(`/board/${board.id}`);
   }
-  if (!ready) return <main className={`min-h-screen ${process.env.NEXT_PUBLIC_ORBIT_PRODUCT==='suinda'?'bg-[#080b12]':'bg-[#f7f8fa]'}`}><p role="status" aria-live="polite" className="sr-only">Carregando a plataforma…</p></main>;
+  if (!ready) return <OrbitLoadingState />;
   if (!user) return <AuthScreen onDone={account => {if(process.env.NEXT_PUBLIC_ORBIT_PRODUCT==='suinda'){router.replace('/suinda');return;}setCurrentUser(account);load();}}/>;
   const visibleBoards=boards.filter(board=>!board.is_inbox);
   const activeBoards=boardSection==='favorites'?data.favorites:data.recentBoards;

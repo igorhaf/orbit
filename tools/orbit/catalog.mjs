@@ -74,12 +74,19 @@ function scanner(root) {
     const next = (child, locals = scope) => evaluate(child, module, locals, depth + 1, stack);
     if (ts.isStringLiteralLike(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
     if (ts.isNumericLiteral(node)) return Number(node.text);
+    if (ts.isRegularExpressionLiteral(node)) {
+      const text = node.text;
+      const lastSlash = text.lastIndexOf('/');
+      return { source: text.slice(1, lastSlash), flags: text.slice(lastSlash + 1) };
+    }
+    if (node.kind === ts.SyntaxKind.ThisKeyword) return Object.hasOwn(scope, 'this') ? scope.this : UNKNOWN;
     if (node.kind === ts.SyntaxKind.TrueKeyword) return true;
     if (node.kind === ts.SyntaxKind.FalseKeyword) return false;
     if (node.kind === ts.SyntaxKind.NullKeyword) return null;
     if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node) || ts.isSatisfiesExpression(node) || ts.isNonNullExpression(node)) return next(node.expression);
     if (ts.isIdentifier(node)) {
       if (Object.hasOwn(scope, node.text)) return scope[node.text];
+      if (node.text === 'undefined') return undefined;
       // DI factory parameters expose metadata through their declared class fields.
       let ancestor = node.parent;
       while (ancestor && ancestor !== module.source) {
@@ -103,7 +110,7 @@ function scanner(root) {
     }
     if (ts.isClassDeclaration(node)) {
       const instance = {};
-      for (const member of node.members) if (ts.isPropertyDeclaration(member) && member.name?.text && member.initializer) instance[member.name.text] = next(member.initializer);
+      for (const member of node.members) if (ts.isPropertyDeclaration(member) && member.name?.text && member.initializer) instance[member.name.text] = evaluate(member.initializer, module, { ...scope, this: instance }, depth + 1, stack);
       return instance;
     }
     if (ts.isArrowFunction(node) || ts.isFunctionExpression(node) || ts.isFunctionDeclaration(node)) return { callable: node, module, scope };
@@ -129,9 +136,13 @@ function scanner(root) {
     }
     if (ts.isPropertyAccessExpression(node)) {
       const value = next(node.expression);
-      return value && value !== UNKNOWN ? value[node.name.text] ?? UNKNOWN : UNKNOWN;
+      return value && value !== UNKNOWN ? value[node.name.text] : UNKNOWN;
     }
-    if (ts.isElementAccessExpression(node)) { const value = next(node.expression), key = next(node.argumentExpression); return value && key !== UNKNOWN ? value[key] ?? UNKNOWN : UNKNOWN; }
+    if (ts.isElementAccessExpression(node)) { const value = next(node.expression), key = next(node.argumentExpression); return value && value !== UNKNOWN && key !== UNKNOWN ? value[key] : UNKNOWN; }
+    if (ts.isTypeOfExpression(node)) {
+      const value = next(node.expression);
+      return value === UNKNOWN ? UNKNOWN : typeof value;
+    }
     if (ts.isTemplateExpression(node)) {
       let value = node.head.text;
       for (const span of node.templateSpans) { const item = next(span.expression); if (item === UNKNOWN) return UNKNOWN; value += String(item) + span.literal.text; }
@@ -151,13 +162,51 @@ function scanner(root) {
         default: return UNKNOWN;
       }
     }
+    if (ts.isPrefixUnaryExpression(node)) {
+      const value = next(node.operand);
+      if (value === UNKNOWN) return UNKNOWN;
+      if (node.operator === ts.SyntaxKind.ExclamationToken) return !value;
+      if (node.operator === ts.SyntaxKind.PlusToken) return +value;
+      if (node.operator === ts.SyntaxKind.MinusToken) return -value;
+      return UNKNOWN;
+    }
     if (ts.isCallExpression(node)) {
       if (ts.isIdentifier(node.expression) && /^define(?:Plugin|Capability|Action|Contribution|CardLayout|CardType|BoardView)$/.test(node.expression.text)) return next(node.arguments[0]);
+      if (ts.isIdentifier(node.expression) && node.expression.text === 'Boolean') {
+        const value = next(node.arguments[0]);
+        return value === UNKNOWN ? UNKNOWN : Boolean(value);
+      }
       if (ts.isPropertyAccessExpression(node.expression)) {
         const receiver = next(node.expression.expression), method = node.expression.name.text;
+        const objectMethod = node.expression.expression.getText(module.source) === 'Object';
+        if (objectMethod && method === 'keys') {
+          const value = next(node.arguments[0]);
+          return value && value !== UNKNOWN && typeof value === 'object' ? Object.keys(value) : UNKNOWN;
+        }
+        if (objectMethod && method === 'entries') {
+          const value = next(node.arguments[0]);
+          return value && value !== UNKNOWN && typeof value === 'object' ? Object.entries(value) : UNKNOWN;
+        }
+        if (objectMethod && method === 'fromEntries') {
+          const entries = next(node.arguments[0]);
+          if (!Array.isArray(entries) || entries.some(entry => !Array.isArray(entry) || entry.length < 2 || entry[0] === UNKNOWN || entry[1] === UNKNOWN)) return UNKNOWN;
+          return Object.fromEntries(entries);
+        }
         if (typeof receiver === 'string' && ['startsWith', 'endsWith', 'includes'].includes(method)) {
           const argument = next(node.arguments[0]);
           return typeof argument === 'string' ? receiver[method](argument) : UNKNOWN;
+        }
+        if (typeof receiver === 'string' && method === 'repeat') {
+          const count = next(node.arguments[0]);
+          return Number.isInteger(count) && count >= 0 && count <= 100000 ? receiver.repeat(count) : UNKNOWN;
+        }
+        if (Array.isArray(receiver) && method === 'includes') {
+          const value = next(node.arguments[0]);
+          return value === UNKNOWN ? UNKNOWN : receiver.includes(value);
+        }
+        if (Array.isArray(receiver) && method === 'concat') {
+          const values = node.arguments.map(argument => next(argument));
+          return values.some(value => value === UNKNOWN) ? UNKNOWN : receiver.concat(...values);
         }
         if (Array.isArray(receiver) && ['map', 'flatMap', 'filter', 'find'].includes(method)) {
           const callback = next(node.arguments[0]);
@@ -167,7 +216,15 @@ function scanner(root) {
           if (method === 'find') return receiver.find((_, index) => values[index] === true) ?? UNKNOWN;
           return receiver.filter((_, index) => values[index] === true);
         }
-        if (node.expression.expression.getText(module.source) === 'Object' && ['freeze', 'seal'].includes(method)) return next(node.arguments[0]);
+        if (objectMethod && ['freeze', 'seal'].includes(method)) return next(node.arguments[0]);
+        if (node.expression.expression.getText(module.source) === 'Array' && method === 'isArray') {
+          const value = next(node.arguments[0]);
+          return value === UNKNOWN ? UNKNOWN : Array.isArray(value);
+        }
+        if (node.expression.expression.getText(module.source) === 'Boolean') {
+          const value = next(node.arguments[0]);
+          return value === UNKNOWN ? UNKNOWN : Boolean(value);
+        }
       }
       return invoke(next(node.expression), node.arguments.map(argument => next(argument)), depth + 1, stack);
     }
@@ -176,7 +233,26 @@ function scanner(root) {
   function invoke(fn, args, depth, stack) {
     if (!fn?.callable || depth > 45) return UNKNOWN;
     const { callable, module } = fn, scope = { ...fn.scope };
-    callable.parameters.forEach((parameter, index) => { if (ts.isIdentifier(parameter.name)) scope[parameter.name.text] = args[index] === undefined || args[index] === UNKNOWN ? evaluate(parameter.initializer, module, scope, depth + 1, stack) : args[index]; });
+    callable.parameters.forEach((parameter, index) => {
+      const value = parameter.dotDotDotToken
+        ? args.slice(index)
+        : args[index] === undefined || args[index] === UNKNOWN
+          ? evaluate(parameter.initializer, module, scope, depth + 1, stack)
+          : args[index];
+      if (ts.isIdentifier(parameter.name)) scope[parameter.name.text] = value;
+      else if (ts.isArrayBindingPattern(parameter.name) && Array.isArray(value)) {
+        parameter.name.elements.forEach((element, elementIndex) => {
+          if (ts.isBindingElement(element) && ts.isIdentifier(element.name)) scope[element.name.text] = value[elementIndex] ?? UNKNOWN;
+        });
+      } else if (ts.isObjectBindingPattern(parameter.name) && value && typeof value === 'object' && value !== UNKNOWN) {
+        parameter.name.elements.forEach(element => {
+          if (ts.isBindingElement(element) && ts.isIdentifier(element.name)) {
+            const key = element.propertyName?.text || element.name.text;
+            scope[element.name.text] = Object.hasOwn(value, key) ? value[key] : UNKNOWN;
+          }
+        });
+      }
+    });
     const evaluateLocal = node => evaluate(node, module, scope, depth + 1, stack);
     if (!callable.body) return UNKNOWN;
     if (!ts.isBlock(callable.body)) return evaluateLocal(callable.body);
@@ -403,12 +479,26 @@ function check(id, cwd, command, reason, extra = {}) { return { id, cwd, command
 export function analyzeImpact(root, config, inputFiles) {
   for (const path of inputFiles) if (!inside(root, path)) throw new Error(`Changed path escapes the repository: ${path}`);
   const files = unique(inputFiles.map(path => slash(relative(root, resolve(root, path))))).sort();
-  const toolingTests = () => walk(resolve(root, 'tools/orbit'), path => /\.test\.mjs$/.test(path)).map(path => slash(relative(root, path)));
+  const toolingTests = changed => {
+    const all = walk(resolve(root, 'tools/orbit'), path => /\.test\.mjs$/.test(path)).map(path => slash(relative(root, path))).sort();
+    if (changed.some(path => path === 'orbit.workspace.json' || path === 'package.json')) return all;
+    const selected = new Set();
+    let unknownSource = false;
+    for (const path of changed.filter(path => path.startsWith('tools/orbit/'))) {
+      if (/\.test\.mjs$/.test(path)) { selected.add(path); continue; }
+      if (!/\.mjs$/.test(path)) { unknownSource = true; continue; }
+      const sibling = path.replace(/\.mjs$/, '.test.mjs');
+      if (all.includes(sibling)) selected.add(sibling);
+      else unknownSource = true;
+    }
+    // Keep conservative coverage when a changed tool has no focused sibling suite.
+    return unknownSource ? all : [...selected].sort();
+  };
   const passive = path => /^(?:docs\/|tools\/orbit\/|README|MONOREPO|AGENTS\.md)/.test(path);
   if (files.every(passive)) {
     const checks = [];
     if (files.length && existsSync(resolve(root, 'scripts/verify-plugin-compatibility.mjs'))) checks.push(check('plugin-compatibility', '.', ['node', 'scripts/verify-plugin-compatibility.mjs'], 'Common plugin contracts must remain compatible across runtimes.'));
-    const tests = toolingTests();
+    const tests = toolingTests(files);
     if (files.some(path => path.startsWith('tools/orbit/')) && tests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', ...tests], 'Development tooling changed.'));
     return {files, impactedFiles:files, runtimes:[], checks, unknownFiles:[], conservative:false, requiresMilestone:files.length>0, notes:['Tooling/documentation fast path: application ASTs are not loaded.', 'Existing mandatory card checks still apply.']};
   }
@@ -478,10 +568,10 @@ export function analyzeImpact(root, config, inputFiles) {
     const unitTests = affected.filter(path => /\.(?:spec|test)\.tsx?$/.test(path) && !/\.(?:integration|browser)\.spec\./.test(path));
     if (api && broad) {
       if (existsSync(resolve(root, runtime.app, 'apps/api/package.json')) && JSON.parse(readFileSync(resolve(root, runtime.app, 'apps/api/package.json'), 'utf8')).scripts?.test) checks.push(check(`${runtime.id}:api:unit`, `${runtime.app}/apps/api`, ['npm', 'test'], 'Conservative API coverage for an unclassified shared change.'));
-    } else if (unitTests.length) checks.push(check(`${runtime.id}:unit:affected`, runtime.app, ['node', '--import', 'tsx', '--test', '--test-concurrency=1', ...unitTests.map(path => path.slice(runtime.app.length + 1))], 'These test files import affected code.'));
+    } else if (unitTests.length) checks.push(check(`${runtime.id}:unit:affected`, runtime.app, ['node', '--import', 'tsx', '--test', '--test-concurrency=1', ...unitTests.map(path => path.slice(runtime.app.length + 1))], 'These test files import affected code.', { env: { TSX_TSCONFIG_PATH: 'apps/api/tsconfig.json' } }));
     if (affected.some(path => path.includes('/sql/migrations/'))) entry.reasons.push('Database changes require migration review and an isolated integration milestone.');
   }
-  const toolTests = toolingTests();
+  const toolTests = toolingTests(files);
   if (files.some(path => /^(?:tools\/orbit\/|orbit\.workspace\.json|package\.json)/.test(path)) && toolTests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', ...toolTests], 'Development tooling changed.'));
   return { files, impactedFiles: [...impacted].sort(), runtimes, checks, unknownFiles: unknown, conservative: unknown.length > 0, requiresMilestone: files.length > 0, notes: ['Checks are recommendations only; no process is executed.', 'Existing card write_scope and post_execution_checks remain mandatory.', 'The milestone broadens functional and integration coverage; service lifecycle and browser execution follow project authorization rules.'] };
 }

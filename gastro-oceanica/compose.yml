@@ -1,0 +1,124 @@
+name: orbit-gastro-oceanica
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: orbit-gastro-oceanica-db
+    env_file: ./data/db.env
+    environment:
+      ORBIT_PRODUCT_DB_NAME: orbit_gastro_oceanica
+      ORBIT_PRODUCT_DB_USER: orbit_gastro_oceanica_app
+      ORBIT_PRODUCT_DB_PASSWORD: ${ORBIT_DB_APP_PASSWORD:?Set ORBIT_DB_APP_PASSWORD in .env}
+    volumes:
+      - gastro_db_data:/var/lib/postgresql/data
+      - ../tools/orbit/postgres-product-role.sh:/docker-entrypoint-initdb.d/10-orbit-product-role.sh:ro
+    ports: [ "127.0.0.1:5436:5432" ]
+    networks: [ gastro_database ]
+    restart: unless-stopped
+    security_opt: [ no-new-privileges:true ]
+    healthcheck:
+      test: [ CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"' ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    profiles: [ application ]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: api
+    image: orbit-api-gastro-oceanica:local
+    container_name: orbit-gastro-oceanica-api
+    env_file: ./.env
+    environment:
+      DATABASE_URL: ${DATABASE_URL_DOCKER:?Set DATABASE_URL_DOCKER in .env}
+      ORBIT_ENV: development
+      ORBIT_PRODUCT: gastro-oceanica
+      ORBIT_API_ONLY: "true"
+      API_HOST: 0.0.0.0
+      API_PORT: "4000"
+      WEB_ORIGIN: http://localhost:3011
+      ORBIT_ALLOW_EXTERNAL_AUTOMATION: "false"
+      ORBIT_NATIVE_ROOT: /home/meada/projetos/orbit
+      ORBIT_DEVELOPMENT_ROOT: /home/meada/projetos/orbit
+      ORBIT_BACKUP_DIR: /data/backups
+    volumes:
+      - ./app:/home/meada/projetos/orbit:rw
+      - gastro_node_modules:/home/meada/projetos/orbit/node_modules:rw
+      - gastro_api_config:/data/config:rw
+      - gastro_api_backups:/data/backups:rw
+    ports: [ "127.0.0.1:4011:4000" ]
+    networks: [ gastro_database, gastro_frontend, gastro_egress ]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+    user: "1000:1000"
+    security_opt: [ no-new-privileges:true ]
+    healthcheck:
+      test: [ CMD, node, -e, "fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))" ]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 60s
+    init: true
+
+  web:
+    profiles: [ application ]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: web
+      args:
+        ORBIT_API_PROXY_URL: http://api:4000
+        THEME: light
+        ORBIT_PRODUCT: gastro-oceanica
+        ORBIT_PRODUCT_NAME: Gastro Oceânica
+    image: orbit-web-gastro-oceanica:local
+    container_name: orbit-gastro-oceanica-web
+    environment:
+      ORBIT_API_PROXY_URL: http://api:4000
+      WEB_HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      THEME: light
+      NEXT_PUBLIC_ORBIT_THEME: light
+      NEXT_PUBLIC_ORBIT_PORT: "3011"
+      NEXT_PUBLIC_ORBIT_PRODUCT_NAME: Gastro Oceânica
+      ORBIT_NEXT_DIST_DIR: .next-gastro-oceanica
+      ORBIT_DEV_MEMORY_MODE: ${ORBIT_DEV_MEMORY_MODE:-conserve}
+    volumes:
+      - ./app:/home/meada/projetos/orbit:rw
+      - gastro_node_modules:/home/meada/projetos/orbit/node_modules:rw
+    ports: [ "127.0.0.1:3011:3000" ]
+    networks: [ gastro_frontend ]
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+    user: "1000:1000"
+    security_opt: [ no-new-privileges:true ]
+    healthcheck:
+      test: [ CMD, node, -e, "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))" ]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 60s
+    init: true
+
+volumes:
+  gastro_node_modules:
+    name: orbit_gastro_oceanica_node_modules
+  gastro_api_config:
+    name: orbit_gastro_oceanica_api_config
+  gastro_api_backups:
+    name: orbit_gastro_oceanica_api_backups
+  gastro_db_data:
+    name: orbit_gastro_oceanica_db_data
+
+networks:
+  gastro_database:
+    name: orbit_gastro_oceanica_database_net
+    internal: true
+  gastro_frontend:
+    name: orbit_gastro_oceanica_frontend_net
+    internal: true
+  gastro_egress:
+    name: orbit_gastro_oceanica_egress_net

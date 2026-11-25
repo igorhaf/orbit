@@ -5,7 +5,7 @@ import { Files, LoaderCircle, Terminal, XCircle } from 'lucide-react';
 import { io } from 'socket.io-client';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Board, Card, PromptActivity, PromptFileChange, PromptRun, runRevisionFreshness, runRevisionLabel, api, profileSimulationSocketAuth } from '@/lib/api';
+import { Board, Card, PromptActivity, PromptFileChange, PromptRun, runRevisionFreshness, runRevisionLabel, api, orbitSocketAuth, watchOrbitProfileSimulation } from '@/lib/api';
 
 type ProgressEvent={runId:string;cardId:string;status:'queued'|'running'|'waiting_answer'|'success'|'error'|'cancelled';message:string;output?:boolean;replace?:boolean;files?:PromptFileChange[];activity?:PromptActivity;at:string};
 const withoutSummary=(value:string)=>value.replace(/\[\[ORBIT_SUMMARY\]\][\s\S]*(?:\[\[\/ORBIT_SUMMARY\]\]|$)/i,'').trimEnd();
@@ -89,7 +89,7 @@ export function PromptExecution({card,board,active}:{card:Card;board:Board;activ
   useEffect(()=>{
     let mounted=true;
     void api<PromptRun[]>(`/cards/${card.id}/prompt-runs`).then(value=>{if(mounted){setRuns(value);setRunId(value.find(item=>['queued','running','waiting_answer'].includes(item.status))?.id||null);}}).catch(()=>undefined);
-    const socket=io({path:'/socket.io',auth:profileSimulationSocketAuth()});
+    const socket=io({path:'/socket.io',auth:orbitSocketAuth()});const unwatchProfileSimulation=watchOrbitProfileSimulation(socket);
     socket.on('connect',()=>socket.emit('board:join',board.id));
     socket.on('prompt:progress',(event:ProgressEvent)=>{
       if(event.cardId!==card.id)return;
@@ -103,7 +103,7 @@ export function PromptExecution({card,board,active}:{card:Card;board:Board;activ
       if(activity)setLiveActivities(current=>({...current,[event.runId]:[...(current[event.runId]||[]).filter(item=>item.id!==activity.id),activity]}));
       if(event.status!=='running')void api<PromptRun[]>(`/cards/${card.id}/prompt-runs`).then(value=>{if(mounted)setRuns(value);}).catch(()=>undefined);
     });
-    return()=>{mounted=false;socket.emit('board:leave',board.id);socket.disconnect();};
+    return()=>{mounted=false;socket.emit('board:leave',board.id);unwatchProfileSimulation();socket.disconnect();};
   },[board.id,card.id,card.card_revision]);
   useEffect(()=>{
     if(!runs.some(run=>['queued','running','waiting_answer'].includes(run.status)))return;
@@ -122,7 +122,8 @@ export function PromptExecution({card,board,active}:{card:Card;board:Board;activ
     finally{setAnswerBusy(false)}
   };
   const current=events.filter(event=>event.runId===displayedRunId),last=current.at(-1);
-  const dot=last?.status==='error'?'bg-[#ff8f73]':last?.status==='success'?'bg-[#0c66e4]':runId?'animate-pulse bg-[#579dff]':'bg-[#8590a2]';
+  const dot=last?.status==='error'||last?.status==='success'?'':runId?'animate-pulse bg-[#579dff]':'bg-[#8590a2]';
+  const dotStyle=last?.status==='error'?{backgroundColor:'var(--orbit-status-danger-strong, #ff8f73)'}:last?.status==='success'?{backgroundColor:'var(--orbit-status-success-strong, #7ee2b8)'}:undefined;
   const rawOutput=displayedRun?.status==='waiting_answer'?displayedRun.output:streamedOutput[displayedRunId||'']??displayedRun?.output;
   const output=rawOutput?withoutSummary(rawOutput):rawOutput;
   const changedFiles=displayedRun?.file_changes?.length?displayedRun.file_changes:liveFiles[displayedRunId||'']||[];
@@ -135,13 +136,13 @@ export function PromptExecution({card,board,active}:{card:Card;board:Board;activ
   return <section className={active?'':'hidden'} aria-label="Execução de prompt">
     <div className="mb-3 flex items-center gap-2 font-semibold"><Terminal size={21}/> Execução</div>
     <div className="overflow-hidden rounded-lg border border-white/10 bg-[#171d26] text-[#d0d9e8]">
-      <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2 text-xs"><span className={`h-2 w-2 rounded-full ${dot}`}/>{(last?.status==='running'||displayedRun?.status==='running')&&<LoaderCircle size={14} className="animate-spin text-[#79c0ff]"/>}<span>{displayedRun?.status==='waiting_answer'?'Aguardando resposta':last?.status==='error'||displayedRun?.status==='error'?'Falhou':displayedRun?.status==='cancelled'?'Cancelada':last?.status==='success'||displayedRun?.status==='success'?'Concluída':last?.status==='queued'||displayedRun?.status==='queued'?'Na fila':runId?'Em execução':'Aguardando execução'}</span>{displayedRun&&['queued','waiting_answer'].includes(displayedRun.status)&&<button type="button" onClick={()=>void cancel()} className="ml-auto rounded border border-[#ff8f73] px-2 py-1 font-semibold text-[#ff8f73]">Cancelar</button>}</div>
+      <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2 text-xs"><span className={`h-2 w-2 rounded-full ${dot}`} style={dotStyle}/>{(last?.status==='running'||displayedRun?.status==='running')&&<LoaderCircle size={14} className="animate-spin text-[#79c0ff]"/>}<span>{displayedRun?.status==='waiting_answer'?'Aguardando resposta':last?.status==='error'||displayedRun?.status==='error'?'Falhou':displayedRun?.status==='cancelled'?'Cancelada':last?.status==='success'||displayedRun?.status==='success'?'Concluída':last?.status==='queued'||displayedRun?.status==='queued'?'Na fila':runId?'Em execução':'Aguardando execução'}</span>{displayedRun&&['queued','waiting_answer'].includes(displayedRun.status)&&<button type="button" onClick={()=>void cancel()} className="ml-auto rounded border border-[#ff8f73] px-2 py-1 font-semibold text-[#ff8f73]">Cancelar</button>}</div>
       <div ref={outputRef} className="min-h-48 max-h-[44vh] overflow-y-auto p-3 font-mono text-xs leading-5">
-        {current.map((event,index)=><p key={`${event.at}:${index}`} className={event.status==='error'?'text-[#ff8f73]':event.status==='success'?'text-[#7ee2b8]':'text-[#d0d9e8]'}><span className="mr-2 text-[#738496]">{new Date(event.at).toLocaleTimeString('pt-BR')}</span>{event.message}</p>)}
+        {current.map((event,index)=><p key={`${event.at}:${index}`} className={event.status==='error'?'text-[#ff8f73]':event.status==='success'?'text-[#7ee2b8]':'text-[#d0d9e8]'} style={event.status==='error'?{color:'var(--orbit-status-danger-strong, #ff8f73)'}:event.status==='success'?{color:'var(--orbit-status-success-strong, #7ee2b8)'}:undefined}><span className="mr-2 text-[#738496]">{new Date(event.at).toLocaleTimeString('pt-BR')}</span>{event.message}</p>)}
         {displayedRun?<div className={current.length?'mt-3 border-t border-white/10 pt-3':''}>
-          <p className="flex flex-wrap items-center gap-2 text-[#d0d9e8]">{displayedRun.status==='success'?<span className="h-2 w-2 rounded-full bg-[#0c66e4]"/>:displayedRun.status==='error'?<XCircle size={15} className="text-[#ff8f73]"/>:displayedRun.status==='cancelled'?<XCircle size={15}/>:<LoaderCircle size={15} className="animate-spin text-[#579dff]"/>}<span>Execução: {displayedRun.status==='waiting_answer'?'aguardando resposta':displayedRun.status==='success'?'concluída':displayedRun.status==='error'?'falhou':displayedRun.status==='cancelled'?'cancelada':displayedRun.status==='queued'?'na fila':'em andamento'}.</span><span className="rounded border border-white/15 px-1.5 py-0.5 text-[10px] text-[#a9b8ca]">{displayedRun.multiple_agents?'Múltiplos agentes':'Agente único'}</span></p>
+          <p className="flex flex-wrap items-center gap-2 text-[#d0d9e8]">{displayedRun.status==='success'?<span className="h-2 w-2 rounded-full" style={{backgroundColor:'var(--orbit-status-success-strong, #7ee2b8)'}}/>:displayedRun.status==='error'?<XCircle size={15} className="text-[#ff8f73]" style={{color:'var(--orbit-status-danger-strong, #ff8f73)'}}/>:displayedRun.status==='cancelled'?<XCircle size={15}/>:<LoaderCircle size={15} className="animate-spin text-[#579dff]"/>}<span>Execução: {displayedRun.status==='waiting_answer'?'aguardando resposta':displayedRun.status==='success'?'concluída':displayedRun.status==='error'?'falhou':displayedRun.status==='cancelled'?'cancelada':displayedRun.status==='queued'?'na fila':'em andamento'}.</span><span className="rounded border border-white/15 px-1.5 py-0.5 text-[10px] text-[#a9b8ca]">{displayedRun.multiple_agents?'Múltiplos agentes':'Agente único'}</span></p>
           <p role="status" className={`mt-2 text-xs leading-5 ${revisionFreshness==='stale'?'font-semibold text-[#f5cd47]':'text-[#a9b8ca]'}`}>{runRevisionLabel(displayedRun,card.card_revision)}</p>
-          {displayedRun.error&&<p className="mt-3 text-[#ff8f73]">{displayedRun.error}</p>}
+          {displayedRun.error&&<p className="mt-3 text-[#ff8f73]" style={{color:'var(--orbit-status-danger-strong, #ff8f73)'}}>{displayedRun.error}</p>}
         </div>:null}
         {output&&<LiveMarkdown text={output}/>}
         <CommandActivities activities={activities}/>

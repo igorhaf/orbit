@@ -17,10 +17,18 @@ if (command === 'help' || command === '--help') {
   preflight [--runtime id] [--format json|text]  Read-only architecture readiness
   catalog [--runtime id]                 Discover real plugin definitions and contracts
   impact [--files path,...] [--base ref] Identify dependent files/runtimes and checks
-  shared check|sync [--write]            Verify or update versioned source projections
-  generate product <slug> [--write]     Create an isolated product from Workspace by default
+  shared audit                           Find identical sources and preserved differences
+  shared check [--runtime id]            Verify versioned source projections
+  shared sync [--write] [--runtime id]   Plan or update source projections and locks
+  shared bump <id> patch|minor|major     Plan a package version increment
+         [--write]                       Apply the increment before syncing
+  generate product <slug> [--name text] [--base runtime] [--write]  Create an isolated product from Workspace by default
   generate plugin <id> [--write]        Generate plugin/child, contract fixture and stub
-  reconcile product --runtime id [--base id]  Audit product/base drift without writes
+  reconcile product --runtime id [--base id]  Audit product/base drift (read-only by default)
+  reconcile product --runtime id --base id --write-safe --paths p1,p2
+                                           Apply unchanged files only when Workspace agrees with Forge
+  reconcile product --runtime id --base id --record-intentional --paths p1,p2 --reason text
+                                           Record reviewed product-specific differences without changing app files
   migrate imports ... | rollback ...    Plan/apply/revert import adaptations
   knowledge index|query|context ...     Retrieve local development context with citations
   plan --spec <file.json>               Assess independent tasks, time and token estimates

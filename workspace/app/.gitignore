@@ -24,3 +24,8 @@ dist
 
 # Host-specific project endpoints and paths
 /.orbit/runtime.json
+
+# Development compiler caches and Python validation bytecode
+apps/web/.next-*/
+__pycache__/
+*.py[cod]

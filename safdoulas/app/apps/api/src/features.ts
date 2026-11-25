@@ -1,11 +1,12 @@
 import {vaultConstants as credentialConstants} from './credential-store';
 import {AccessRequest,AccessService} from './access/access';
-import { Body, Controller, Delete, Get, HttpException, Inject, Injectable, Optional, Param, Patch, Post, Query, Req, Res } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpException, Inject, Injectable, Optional, Param, Patch, Post, Put, Query, Req, Res } from '@nestjs/common';
 import { Request,Response } from 'express';
 import * as jwt from 'jsonwebtoken';
 import { Db } from './db';
 import { OrbitEvents } from './orbit-events';
 import {configuredRequestLimit,RequestRateLimiter} from './access/request-rate-limits';
+import { PluginNotifications } from './plugins/notifications';
 
 export const SINGLE_EMAIL = 'igorhaf@gmail.com';
 const bad = (message: string, status = 400): never => { throw new HttpException({ message }, status); };
@@ -113,7 +114,7 @@ export class FeaturesService {
   }
 
   async updatePreferences(userId: string, body: Record<string, unknown>) {
-    const allowed = ['theme','notifications','browserNotifications','shortcuts','compactCards'];
+    const allowed = ['theme','notifications','emailNotifications','browserNotifications','shortcuts','compactCards'];
     const changes: Record<string, unknown> = {};
     for (const key of allowed) {
       if (body[key] === undefined) continue;
@@ -135,7 +136,23 @@ export class FeaturesService {
       if (order.some((id: string) => !valid.has(id))) bad('Ordem das categorias do cofre inválida.');
       changes.vaultCategoryOrder = order;
     }
-    await this.db.query('UPDATE users SET preferences=preferences || $2::jsonb WHERE id=$1', [userId,JSON.stringify(changes)]);
+    const client = await this.db.pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query('UPDATE users SET preferences=preferences || $2::jsonb WHERE id=$1', [userId,JSON.stringify(changes)]);
+      if (changes.notifications === false) {
+        await client.query("UPDATE notification_email_deliveries SET status='cancelled',updated_at=now() WHERE user_id=$1 AND status='pending'", [userId]);
+        await client.query("UPDATE notification_push_deliveries SET status='cancelled',updated_at=now() WHERE user_id=$1 AND status='pending'", [userId]);
+      } else if (changes.emailNotifications === false) {
+        await client.query("UPDATE notification_email_deliveries SET status='cancelled',updated_at=now() WHERE user_id=$1 AND status='pending'", [userId]);
+      }
+      await client.query('COMMIT');
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
     return this.account(userId);
   }
 
@@ -461,7 +478,9 @@ export class FeaturesService {
 
 @Controller()
 export class FeaturesController {
-  constructor(@Inject(FeaturesService) private features: FeaturesService,@Inject(RequestRateLimiter) private requestLimits:RequestRateLimiter) {}
+  constructor(@Inject(FeaturesService) private features: FeaturesService,@Inject(RequestRateLimiter) private requestLimits:RequestRateLimiter,
+    @Optional() @Inject(PluginNotifications) private pluginNotifications?: PluginNotifications) {}
+  private notificationDelivery() { return this.pluginNotifications || bad('Notificações push indisponíveis.',503); }
   private accountHistoryUser(req:Request) { const user=this.features.user(req),actor=(req as AccessRequest).orbitActor;if(actor&&actor!==user)bad('O histórico da conta está disponível somente ao titular.',403);return user; }
   private async limitSearch(operation:string,req:Request,response:Response,user:string){
     const origin=req.ip||req.socket.remoteAddress||'unknown';
@@ -495,6 +514,9 @@ export class FeaturesController {
   @Get('planner') planner(@Req() req:Request,@Query('board_id') boardId?:string){return this.features.planner(this.features.user(req),boardId);}
   @Post('planner/cards') createScheduledCard(@Req() req:Request,@Body() body:Record<string,unknown>){return this.features.createScheduledCard(this.features.user(req),body);}
   @Get('notifications') notifications(@Req() req: Request) { return this.features.notifications(this.features.user(req)); }
+  @Get('notifications/push/config') pushConfig(@Req() req: Request) { return this.notificationDelivery().pushConfig(this.features.user(req)); }
+  @Put('notifications/push/subscription') subscribePush(@Req() req:Request,@Body() body:unknown){return this.notificationDelivery().subscribePush(this.features.user(req),body);}
+  @Delete('notifications/push/subscription') unsubscribePush(@Req() req:Request,@Body() body:unknown){const endpoint=body&&typeof body==='object'&&!Array.isArray(body)?(body as {endpoint?:unknown}).endpoint:undefined;return this.notificationDelivery().unsubscribePush(this.features.user(req),endpoint);}
   @Patch('cards/:id/prompt-notifications/read') readCardPromptNotifications(@Req() req:Request,@Param('id') id:string){return this.features.markCardPromptNotificationsRead(this.features.user(req),id);}
   @Patch('notifications/read-all') readAll(@Req() req: Request) { return this.features.markAllNotifications(this.features.user(req)); }
   @Delete('notifications') clearAll(@Req() req: Request) { return this.features.clearAllNotifications(this.features.user(req)); }

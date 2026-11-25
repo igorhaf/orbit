@@ -3691,14 +3691,41 @@ export const suindaPlugin: PluginDefinition = {
       ...(context.permissions.includes("plugin.suinda-learning.read") ? [{
         id: "learning-path", title: "Trilha demonstrativa de aprendizagem", type: "course_progress", state: "in_progress",
         description: "Percurso fictício com módulos e atividades de exemplo; nenhum progresso real é consultado ou alterado.", is_demo: true as const,
+      }, {
+        id: "learning-course", title: "Fundamentos de cuidado", type: "course", state: "active",
+        description: "Trilha introdutória demonstrativa · 4 de 8 módulos concluídos.", is_demo: true as const,
+      }, {
+        id: "learning-lesson", title: "Acolhimento e escuta inicial", type: "lesson", state: "available",
+        description: "Aula demonstrativa com reflexão local; nenhum progresso real é salvo.", is_demo: true as const,
+      }, {
+        id: "learning-activity", title: "Estudo de caso: primeiro atendimento", type: "activity", state: "pending",
+        description: "Exercício fictício para praticar perguntas abertas.", is_demo: true as const,
       }] : []),
       ...(context.permissions.includes("plugin.suinda-learning.write") || context.permissions.includes("plugin.suinda-learning.publish") ? [{
         id: "teaching-review", title: "Revisar atividade de uma turma de exemplo", type: "teaching_task", state: "pending",
         description: "Exemplo somente de leitura para contextualizar o acompanhamento docente e a revisão de atividades.", is_demo: true as const,
+      }, {
+        id: "teaching-cohort", title: "Turma demonstrativa · Fundamentos de cuidado", type: "cohort", state: "active",
+        description: "Turma fictícia para contextualizar agenda docente e acompanhamento coletivo.", is_demo: true as const,
+      }, {
+        id: "teaching-session", title: "Aula demonstrativa · Avaliação inicial", type: "session", state: "scheduled",
+        description: "Horário ilustrativo, sem sala, estudante ou integração externa.", is_demo: true as const,
+      }, {
+        id: "teaching-submission", title: "Estudo de caso · Acolhimento e escuta", type: "submission", state: "pending",
+        description: "Entrega fictícia para orientação; nenhuma nota será registrada.", is_demo: true as const,
       }] : []),
       ...(context.permissions.includes("plugin.suinda-learning.manage") ? [{
         id: "academic-operations", title: "Acompanhar operação acadêmica demonstrativa", type: "academic_operation", state: "in_progress",
         description: "Cenário sintético de gestão acadêmica; não expõe matrículas, pagamentos ou documentos reais.", is_demo: true as const,
+      }, {
+        id: "academic-cohort", title: "Turma demonstrativa · Fundamentos de cuidado", type: "cohort", state: "active",
+        description: "Grupo fictício para contextualizar a visão da coordenação.", is_demo: true as const,
+      }, {
+        id: "academic-assessment", title: "Avaliações pendentes", type: "assessment_review", state: "pending",
+        description: "Duas entregas ilustrativas aguardam revisão; nenhuma nota real é consultada.", is_demo: true as const,
+      }, {
+        id: "academic-unit", title: "Resumo da unidade de exemplo", type: "unit_snapshot", state: "illustrative",
+        description: "Resumo fictício de solicitações para demonstrar o acompanhamento administrativo.", is_demo: true as const,
       }] : []),
     ],
     notifications: [

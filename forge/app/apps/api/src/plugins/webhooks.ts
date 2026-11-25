@@ -1,12 +1,15 @@
 import { createCipheriv, createDecipheriv, createHmac, randomBytes, createHash } from "node:crypto";
 import { request } from "node:https";
-import type { PoolClient } from "pg";
 import { Body, Controller, Delete, Get, HttpException, Inject, Injectable, OnModuleDestroy, OnModuleInit, Param, Patch, Post, Req } from "@nestjs/common";
 import { AccessRequest, AccessService, id, text } from "../access/access";
 import { Db } from "../db";
 import { PluginRegistry } from "../execution/registries";
 import { pinnedHttpsAgent, resolvePublicHttpsTarget, unsafeHttpsAddress, UnsafeHttpsTargetError } from "../secure-https-target";
 import type { PluginDefinition } from "./contract";
+import { enqueueWebhookEvent } from "./webhook-event-enqueue";
+export { enqueueWebhookEvent };
+import { CLAIM_WEBHOOK_DELIVERIES_SQL } from "./webhook-delivery-claim";
+export { CLAIM_WEBHOOK_DELIVERIES_SQL } from "./webhook-delivery-claim";
 
 export { unsafeHttpsAddress as unsafeWebhookAddress };
 
@@ -20,7 +23,6 @@ export function webhookEventOptions(registry: PluginRegistry): Array<{ type: str
   return options;
 }
 export type WebhookResource = { workspace_id: string; id: string; plugin_id: string; kind: string; state: string; revision: number };
-const webhookEventTypePattern = /^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+$/;
 
 export function buildWebhookEnvelope(event: { id: string; event_type: string; event_version: number; workspace_id: string; record_id: string; plugin_id: string; kind: string; state: string; revision: number; occurred_at: string }) {
   if (event.event_type.startsWith("record.")) return {
@@ -40,27 +42,6 @@ export function buildWebhookEnvelope(event: { id: string; event_type: string; ev
   };
 }
 
-/** Adds a PII-free event and its deliveries on the caller's transaction. */
-export async function enqueueWebhookEvent(client: PoolClient, resource: WebhookResource, eventType: string, eventVersion = 1) {
-  if (!webhookEventTypePattern.test(eventType) || !Number.isInteger(eventVersion) || eventVersion < 1) throw new Error("Contrato de webhook inválido.");
-  await client.query(
-    `WITH matching_subscriptions AS MATERIALIZED (
-       SELECT id FROM webhook_subscriptions
-       WHERE workspace_id=$1 AND active AND $7=ANY(event_types)
-     ), inserted_event AS (
-       INSERT INTO webhook_events(workspace_id,record_id,plugin_id,kind,state,revision,event_type,event_version)
-       SELECT $1,$2,$3,$4,$5,$6,$7,$8
-       WHERE EXISTS (SELECT 1 FROM matching_subscriptions)
-       ON CONFLICT(workspace_id,record_id,revision,event_type) DO NOTHING
-       RETURNING id
-     )
-     INSERT INTO webhook_deliveries(subscription_id,event_id)
-     SELECT subscriptions.id,events.id
-     FROM matching_subscriptions AS subscriptions CROSS JOIN inserted_event AS events
-     ON CONFLICT(subscription_id,event_id) DO NOTHING`,
-    [resource.workspace_id, resource.id, resource.plugin_id, resource.kind, resource.state, resource.revision, eventType, eventVersion],
-  );
-}
 
 export const webhooksPlugin: PluginDefinition = {
   id: "webhooks", name: "Webhooks", version: "1.0.0", scope: "workspace", configurable: true,
@@ -101,25 +82,6 @@ export async function postSecureHttpsJson(endpoint: string, body: string, header
 async function postSigned(endpoint: string, body: string, signature: string) {
   return postSecureHttpsJson(endpoint, body, {"x-orbit-signature-256":`sha256=${signature}`});
 }
-
-export const CLAIM_WEBHOOK_DELIVERIES_SQL = `
-  WITH stale_exhausted AS (
-    UPDATE webhook_deliveries
-    SET status='dead_letter',last_error='ATTEMPTS_EXHAUSTED',updated_at=now()
-    WHERE status='sending' AND updated_at<now()-interval '1 minute' AND attempt_count>=8
-    RETURNING id
-  ), due AS MATERIALIZED (
-    SELECT d.id FROM webhook_deliveries d
-    WHERE ((d.status='pending' AND d.available_at<=now() AND d.attempt_count<8)
-        OR (d.status='sending' AND d.updated_at<now()-interval '1 minute' AND d.attempt_count<8))
-    ORDER BY d.available_at LIMIT 20 FOR UPDATE OF d SKIP LOCKED
-  )
-  UPDATE webhook_deliveries d
-  SET status='sending',attempt_count=d.attempt_count+1,updated_at=now()
-  FROM due,webhook_subscriptions s,webhook_events e
-  WHERE d.id=due.id AND s.id=d.subscription_id AND e.id=d.event_id AND s.active
-  RETURNING d.id,d.subscription_id,d.attempt_count,s.endpoint,s.secret_ciphertext,e.id AS event_id,
-    e.event_type,e.event_version,e.workspace_id,e.record_id,e.plugin_id,e.kind,e.state,e.revision,e.occurred_at`;
 
 @Injectable()
 export class WebhooksService implements OnModuleInit, OnModuleDestroy {

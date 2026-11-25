@@ -1,10 +1,11 @@
 import "reflect-metadata";
+import { CLAIM_WEBHOOK_DELIVERIES_SQL } from "./webhook-delivery-claim";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { HttpException } from "@nestjs/common";
 import { PluginRegistry } from "../execution/registries";
 import { ExtensionRecords, type ExtensionRecord } from "./records/records.service";
-import { buildWebhookEnvelope, enqueueWebhookEvent, unsafeWebhookAddress, validatePublicHttpsTarget, webhookEventOptions, webhooksPlugin } from "./webhooks";
+import { buildWebhookEnvelope, enqueueWebhookEvent, unsafeWebhookAddress, validatePublicHttpsTarget, webhookEventOptions, WebhooksService, webhooksPlugin } from "./webhooks";
 
 test("plugin webhooks expõe eventos genéricos e eventos de domínio declarados", () => {
   const registry = new PluginRegistry();
@@ -60,8 +61,8 @@ test("eventos só são persistidos com assinaturas compatíveis e entregas usam 
   await enqueueWebhookEvent(client as never, resource, "records.item.published", 1);
   assert.equal(calls.length, 2, "each event is handled by one statement on the caller's transaction");
   assert.match(calls[0].sql, /ON CONFLICT\(workspace_id,record_id,revision,event_type\) DO NOTHING/);
-  assert.match(calls[0].sql, /WHERE EXISTS\(SELECT 1 FROM matching_subscriptions\)/);
-  assert.match(calls[0].sql, /FROM matching_subscriptions subscriptions CROSS JOIN inserted_event/);
+  assert.match(calls[0].sql, /WHERE EXISTS \(SELECT 1 FROM matching_subscriptions\)/);
+  assert.match(calls[0].sql, /FROM matching_subscriptions AS subscriptions CROSS JOIN inserted_event AS events/);
   assert.equal(calls[0].values[6], "records.item.published");
   assert.equal(calls[0].values.includes(resource.payload), false);
   assert.equal(events.size, 1, "idempotent snapshots create one event");
@@ -79,8 +80,8 @@ test("snapshots without active matching subscriptions create no orphan webhook e
   const client = { async query(sql: string, values: unknown[] = []) {
     calls.push(sql);
     assert.match(sql, /WITH matching_subscriptions AS MATERIALIZED/);
-    assert.match(sql, /WHERE EXISTS\(SELECT 1 FROM matching_subscriptions\)/);
-    assert.match(sql, /FROM matching_subscriptions subscriptions CROSS JOIN inserted_event/);
+    assert.match(sql, /WHERE EXISTS \(SELECT 1 FROM matching_subscriptions\)/);
+    assert.match(sql, /FROM matching_subscriptions AS subscriptions CROSS JOIN inserted_event AS events/);
     const eventType = String(values[6]);
     const matching = activeSubscriptions.filter((item) => item.event_types.includes(eventType));
     if (matching.length) {
@@ -125,4 +126,36 @@ test("destinos rejeitam HTTP e endereços não públicos", async () => {
   assert.equal(unsafeWebhookAddress("8.8.8.8"), false);
   await assert.rejects(validatePublicHttpsTarget("http://8.8.8.8/hook"), (error) => error instanceof HttpException && error.getStatus() === 400);
   await assert.rejects(validatePublicHttpsTarget("https://127.0.0.1/hook"), (error) => error instanceof HttpException && error.getStatus() === 400);
+});
+
+test("webhook dispatch uses the shared bounded retry claim", async () => {
+  const calls: string[] = [];
+  const service = new WebhooksService(
+    { async query(sql: string) { calls.push(sql); return []; } } as never,
+    {} as never,
+    { isEnabled() { return true; } } as never,
+  );
+  await service.dispatch();
+  assert.deepEqual(calls, [CLAIM_WEBHOOK_DELIVERIES_SQL]);
+});
+test("lista entregas consultando o evento associado ao invés de uma coluna inexistente", async () => {
+  const queries: string[] = [];
+  const service = new WebhooksService(
+    {
+      async one(sql: string) { queries.push(sql); return { id: "11111111-1111-4111-8111-111111111111" }; },
+      async query(sql: string) {
+        queries.push(sql);
+        if (sql.includes("FROM webhook_subscriptions")) return [{
+          id: "22222222-2222-4222-8222-222222222222", endpoint: "https://events.example.invalid/hook", event_types: ["record.created"],
+          active: true, created_at: "2030-01-01T00:00:00Z",
+        }];
+        return [{ id: "delivery-1", event_type: "record.created", status: "pending" }];
+      },
+    } as never,
+    { async isRootForAuthorization() { return true; } } as never,
+    { isEnabled() { return true; } } as never,
+  );
+  const listed = await service.list("11111111-1111-4111-8111-111111111111", "11111111-1111-4111-8111-111111111111");
+  assert.equal(listed[0].deliveries[0].event_type, "record.created");
+  assert.match(queries.at(-1) ?? "", /JOIN webhook_events e ON e\.id=d\.event_id/);
 });

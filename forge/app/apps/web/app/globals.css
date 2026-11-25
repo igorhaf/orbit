@@ -49,20 +49,25 @@ html[data-compact-cards="true"] .kanban-card > div:first-child > div { height: 1
   .notebook-paper { padding: 1rem; }
   .rich-text, .notebook-editor { overflow-wrap: anywhere; }
 }
+/* Product-specific accents use the shared Orbit shell and controls. */
+html[data-orbit-product="forge"] { --orbit-font-page-title: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+html[data-orbit-product="forge"] main h1:not(.rich-text h1):not(.notebook-editor h1) { font-family: var(--orbit-font-page-title); letter-spacing: -0.035em; }
+html[data-orbit-product="forge"] { --orbit-accent: #b54708; --orbit-accent-hover: #913e0a; --orbit-accent-deep: #913e0a; --orbit-accent-soft: #fdf2e6; --orbit-accent-soft-hover: #f8e4d0; --orbit-accent-dark: #f4b477; --orbit-accent-text-dark: #f4b477; --orbit-modal-gutter: clamp(.5rem, 2vw, 1rem); --orbit-radius-dialog: .5rem; --orbit-icon-size: 18px; --orbit-focus: var(--orbit-accent); --orbit-status-success-strong: #7ee2b8; --orbit-status-danger-strong: #ff8f73; }
+html[data-theme="dark"][data-orbit-product="forge"] { --orbit-focus: var(--orbit-accent-dark); }
+html[data-theme="dark"][data-orbit-product="forge"] :is(button,[role="button"],a):is([class~="bg-[#0c66e4]"],[class~="bg-[#0055cc]"]) { color: #fff !important; }
 /* Orbit's interface accent is purple. Re-map legacy blue utilities consistently. */
-html :is([class~="bg-[#0c66e4]"],[class~="bg-[#0055cc]"]) { background-color: #6554c0 !important; }
-html :is([class~="bg-[#0747a6]"]) { background-color: #403294 !important; }
-html :is([class~="hover:bg-[#0055cc]"],[class~="hover:bg-[#0052cc]"]):hover { background-color: #5243aa !important; }
-html :is([class~="text-[#0c66e4]"],[class~="text-[#0055cc]"]) { color: #403294 !important; }
-html :is([class~="text-[#0747a6]"]) { color: #403294 !important; }
-html :is([class~="border-[#0c66e4]"],[class~="border-[#388bff]"]) { border-color: #6554c0 !important; }
-html :is([class~="accent-[#0c66e4]"]) { accent-color: #6554c0 !important; }
-html [class~="ring-[#0c66e4]"] { --tw-ring-color: #6554c0 !important; }
-html :is([class~="hover:ring-[#388bff]"]):hover { --tw-ring-color: #6554c0 !important; }
-html [class~="from-[#0c66e4]"] { --tw-gradient-from: #6554c0 var(--tw-gradient-from-position) !important; }
-html [class~="to-[#0747a6]"] { --tw-gradient-to: #403294 var(--tw-gradient-to-position) !important; }
-html :is([class~="bg-[#e9f2ff]"],[class~="bg-[#dfeeff]"],[class~="bg-[#deebff]"],[class~="bg-[#d8e8ff]"],[class~="bg-[#cce0ff]"],[class~="bg-[#d9eef8]"]) { background-color: #e9e5fa !important; }
-html :is([class~="hover:bg-[#e9f2ff]"],[class~="hover:bg-[#deebff]"],[class~="hover:bg-[#d8e8ff]"],[class~="hover:bg-[#cce0ff]"],[class~="hover:bg-[#d9eef8]"]):hover { background-color: #ded8f5 !important; }
+html :is([class~="bg-[#0c66e4]"],[class~="bg-[#0055cc]"]) { background-color: var(--orbit-accent) !important; }
+html :is([class~="bg-[#0747a6]"]) { background-color: var(--orbit-accent-deep) !important; }
+html :is([class~="hover:bg-[#0055cc]"],[class~="hover:bg-[#0052cc]"]):hover { background-color: var(--orbit-accent-hover) !important; }
+html :is([class~="text-[#0c66e4]"],[class~="text-[#0055cc]"],[class~="text-[#0747a6]"]) { color: var(--orbit-accent-deep) !important; }
+html :is([class~="border-[#0c66e4]"],[class~="border-[#388bff]"]) { border-color: var(--orbit-accent) !important; }
+html :is([class~="accent-[#0c66e4]"]) { accent-color: var(--orbit-accent) !important; }
+html [class~="ring-[#0c66e4]"] { --tw-ring-color: var(--orbit-accent) !important; }
+html :is([class~="hover:ring-[#388bff]"]):hover { --tw-ring-color: var(--orbit-accent) !important; }
+html [class~="from-[#0c66e4]"] { --tw-gradient-from: var(--orbit-accent) var(--tw-gradient-from-position) !important; }
+html [class~="to-[#0747a6]"] { --tw-gradient-to: var(--orbit-accent-deep) var(--tw-gradient-to-position) !important; }
+html :is([class~="bg-[#e9f2ff]"],[class~="bg-[#dfeeff]"],[class~="bg-[#deebff]"],[class~="bg-[#d8e8ff]"],[class~="bg-[#cce0ff]"],[class~="bg-[#d9eef8]"]) { background-color: var(--orbit-accent-soft) !important; }
+html :is([class~="hover:bg-[#e9f2ff]"],[class~="hover:bg-[#deebff]"],[class~="hover:bg-[#d8e8ff]"],[class~="hover:bg-[#cce0ff]"],[class~="hover:bg-[#d9eef8]"]):hover { background-color: var(--orbit-accent-soft-hover) !important; }
 /* Dark theme overrides for fixed light palette values used across views. */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -102,16 +107,17 @@ html[data-theme="dark"] :is([class~="hover:bg-[#091e4214]"]):hover { background-
 html[data-theme="dark"] :is([class~="border-[#8590a2]"],[class~="border-[#c1c7d0]"],[class~="border-[#dfe1e6]"]) { border-color: var(--orbit-border) !important; }
 html[data-theme="dark"] [class~="border-[#ae2a19]"] { border-color: #ff9f8f !important; }
 html[data-theme="dark"] [class~="border-[#f1f2f4]"] { border-color: #313a43 !important; }
-html[data-theme="dark"] :is([class~="border-[#b3d4ff]"],[class~="border-[#cce0ff]"],[class~="border-[#0c66e4]"],[class~="border-[#c3b6f7]"]) { border-color: #594d7d !important; }
+html[data-theme="dark"] :is([class~="border-[#b3d4ff]"],[class~="border-[#cce0ff]"],[class~="border-[#c3b6f7]"]) { border-color: #594d7d !important; }
+html[data-theme="dark"] [class~="border-[#0c66e4]"] { border-color: var(--orbit-accent-dark) !important; }
 html[data-theme="dark"] :is([class~="border-[#ffbdad]"]) { border-color: #75403a !important; }
 html[data-theme="dark"] :is([class~="divide-[#dfe1e6]"]) { border-color: var(--orbit-border) !important; }
 html[data-theme="dark"] :is([class~="divide-[#f1f2f4]"]) { border-color: #313a43 !important; }
 html[data-theme="dark"] :is([class~="text-[#344563]"],[class~="text-[#44546f]"]) { color: #b6c2cf !important; }
-html[data-theme="dark"] :is([class~="text-[#0c66e4]"],[class~="text-[#0055cc]"]) { color: #c4b5fd !important; }
+html[data-theme="dark"] :is([class~="text-[#0c66e4]"],[class~="text-[#0055cc]"],[class~="text-[#0747a6]"]) { color: var(--orbit-accent-dark) !important; }
 html[data-theme="dark"] [class~="text-[#172b4d]"] { color: var(--orbit-text) !important; }
 html[data-theme="dark"] :is([class~="text-[#626f86]"],[class~="text-[#738496]"],[class~="text-[#8590a2]"],[class~="text-[#8993a4]"]) { color: var(--orbit-muted) !important; }
 html[data-theme="dark"] :is([class~="text-[#216e4e]"],[class~="text-[#22a06b]"]) { color: #7ee2b8 !important; }
-html[data-theme="dark"] :is([class~="text-[#403294]"],[class~="text-[#5e2a96]"],[class~="text-[#5e5a87]"],[class~="text-[#6e44a3]"],[class~="text-[#6554c0]"]) { color: #c4b5fd !important; }
+html[data-theme="dark"] :is([class~="text-[#403294]"],[class~="text-[#5e2a96]"],[class~="text-[#5e5a87]"],[class~="text-[#6e44a3]"],[class~="text-[#6554c0]"]) { color: var(--orbit-accent-dark) !important; }
 html[data-theme="dark"] .profile-theme-option[aria-pressed="true"] { background-color: #392f52 !important; border-color: #6554c0 !important; box-shadow: 0 0 0 2px rgb(101 84 192 / 25%) !important; }
 html[data-theme="dark"] :is([class~="text-[#7f5f01]"],[class~="text-[#e2b203]"]) { color: #f5d778 !important; }
 html[data-theme="dark"] :is([class~="text-[#ae2a19]"],[class~="text-[#e5484d]"],[class~="text-red-700"],[class~="text-red-800"]) { color: #ff9b8f !important; }

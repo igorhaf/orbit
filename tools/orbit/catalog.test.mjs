@@ -30,16 +30,32 @@ test('catalog resolves factory parameters, class metadata, helpers, imports and 
     function plugin(id:string) { return {plugin:{id,name:id,version:'1.0.0',dependencies:['base'],capabilities:['read','write'].map(action=>({id:action,name:action,permissions:[\`plugin.\${id}.\${action}\`]}))}}; }
     export const genericPlugins = [basePlugin,...['forms','documents'].map(id=>plugin(id).plugin)];
     export const providerDefinition=(id:string)=>({id,name:id,version:'1.0.0',dependencies:['base']});
-    export class Calendar { readonly id='calendar'; readonly name='Calendar'; }
-    export const calendarPluginDefinition=(calendar:Calendar)=>({id:calendar.id,name:calendar.name,version:'1.0.0',dependencies:['base']});
+    function object(properties:Record<string,unknown>, required=Object.keys(properties)) { return {type:'object',additionalProperties:false,properties,required}; }
+    export const schemaPlugin={id:'schema',name:'Schema',version:'1.0.0',dependencies:['base'],contributions:{recordKinds:{entry:{schema:object({title:{type:'string'},state:{type:'string'}})}}}};
+    const labels={draft:'Rascunho',active:'Ativo'};
+    const choice=(...values:string[])=>({enum:values});
+    const dynamicObject=(properties:Record<string,unknown>)=>({properties:Object.fromEntries(Object.entries(properties).map(([key,schema])=>[key,{...schema,...(!schema.title?{title:key}:{}),...(Array.isArray(schema.enum)?{enumLabels:Object.fromEntries(schema.enum.filter((value)=>typeof value==='string'&&Boolean(labels[value])).map((value)=>[value,labels[value]]))}:{})}]))});
+    export const computedPlugin={id:'computed',name:'Computed',version:'1.0.0',dependencies:['base'],contributions:{recordKinds:{entry:{schema:dynamicObject({state:{type:'string',enum:['draft','active']},mode:choice('one','two')}),pattern:/^[a-z]+$/i.source}}}};
+    export const composedPlugin={id:'composed',name:'Composed',version:'1.0.0',dependencies:['base'],capabilities:['read'].map(action=>({id:action})).concat(['reviewer'].map(role=>({id:'transition.'+role}))),contributions:{recordKinds:{entry:{transitions:{draft:['active','archived'].filter(state=>['active'].includes(state))},example:{digest:'0'.repeat(4)}}}}};
+    export class Calendar { readonly id='calendar'; readonly name='Calendar'; readonly contributions={calendarSources:[{providerId:this.id,label:this.name}]}; }
+    export const calendarPluginDefinition=(calendar:Calendar)=>({id:calendar.id,name:calendar.name,version:'1.0.0',dependencies:['base'],contributions:calendar.contributions});
   `);
   write('forge/app/apps/api/src/main.ts', `
-    import {genericPlugins,providerDefinition,calendarPluginDefinition,Calendar} from './plugins/all';
-    const create=(calendar:Calendar)=>{for(const plugin of genericPlugins)registry.register(plugin);registry.register(providerDefinition('mail'));registry.register(calendarPluginDefinition(calendar));};
+    import {genericPlugins,schemaPlugin,computedPlugin,composedPlugin,providerDefinition,calendarPluginDefinition,Calendar} from './plugins/all';
+    const create=(calendar:Calendar)=>{for(const plugin of genericPlugins)registry.register(plugin);registry.register(schemaPlugin);registry.register(computedPlugin);registry.register(composedPlugin);registry.register(providerDefinition('mail'));registry.register(calendarPluginDefinition(calendar));};
   `);
   const result = catalogRuntime(root, dev);
-  assert.deepEqual(result.plugins.map(plugin => plugin.id), ['base', 'calendar', 'documents', 'forms', 'mail']);
+  assert.deepEqual(result.plugins.map(plugin => plugin.id), ['base', 'calendar', 'composed', 'computed', 'documents', 'forms', 'mail', 'schema']);
   assert.deepEqual(result.plugins.find(plugin => plugin.id === 'forms').permissions, ['plugin.forms.read', 'plugin.forms.write']);
+  assert.deepEqual(result.plugins.find(plugin => plugin.id === 'schema').unresolvedContracts, []);
+  assert.deepEqual(result.plugins.find(plugin => plugin.id === 'schema').contributions.recordKinds.entry.schema.required, ['title', 'state']);
+  assert.deepEqual(result.plugins.find(plugin => plugin.id === 'computed').contributions.recordKinds.entry.schema.properties.state, { type: 'string', enum: ['draft', 'active'], title: 'state', enumLabels: { draft: 'Rascunho', active: 'Ativo' } });
+  assert.equal(result.plugins.find(plugin => plugin.id === 'computed').contributions.recordKinds.entry.pattern, '^[a-z]+$');
+  assert.deepEqual(result.plugins.find(plugin => plugin.id === 'computed').contributions.recordKinds.entry.schema.properties.mode.enum, ['one', 'two']);
+  assert.deepEqual(result.plugins.find(plugin => plugin.id === 'composed').capabilities, [{ id: 'read' }, { id: 'transition.reviewer' }]);
+  assert.deepEqual(result.plugins.find(plugin => plugin.id === 'composed').contributions.recordKinds.entry.transitions.draft, ['active']);
+  assert.equal(result.plugins.find(plugin => plugin.id === 'composed').contributions.recordKinds.entry.example.digest, '0000');
+  assert.equal(result.plugins.find(plugin => plugin.id === 'calendar').contributions.calendarSources[0].providerId, 'calendar');
   assert.equal(result.plugins.every(plugin => plugin.registered), true);
   assert.deepEqual(result.diagnostics, []);
 });
@@ -81,6 +97,10 @@ test('follows transitive imports and shared projections to recommend impacted te
   const commands=result.checks.flatMap(check=>check.command);
   assert.ok(commands.some(value=>value.endsWith('wrapper.spec.ts')));
   assert.ok(!commands.some(value=>value.endsWith('wrapper.integration.spec.ts')));
+  for (const check of result.checks.filter(item => item.id.endsWith(':unit:affected'))) {
+    assert.equal(check.env.TSX_TSCONFIG_PATH, 'apps/api/tsconfig.json');
+    assert.deepEqual(check.command.slice(0, 5), ['node', '--import', 'tsx', '--test', '--test-concurrency=1']);
+  }
   assert.throws(()=>analyzeImpact(root,{runtimes:[dev]},['../secret']),/escapes/);
 });
 
@@ -113,7 +133,7 @@ test('default impact includes staged, unstaged and untracked files without readi
   assert.deepEqual(result.files,['forge/app/apps/api/src/staged.ts','forge/app/apps/api/src/tracked.ts','forge/app/apps/api/src/untracked.ts']);
 });
 
-test('plugin dependency edges include consumers without source imports, while tooling changes avoid runtime-wide test runs', t => {
+test('plugin dependency edges include consumers without source imports and tooling checks focus related suites', t => {
   const {root,write,runtime}=fixture(t), dev=runtime();
   write('forge/app/apps/api/src/plugins/base.ts', "export const basePlugin={id:'base',name:'Base',version:'1.0.0',dependencies:[]};");
   write('forge/app/apps/api/src/plugins/child.ts', "export const childPlugin={id:'child',name:'Child',version:'1.0.0',dependencies:['base']};");
@@ -122,10 +142,17 @@ test('plugin dependency edges include consumers without source imports, while to
   assert.ok(impact.impactedFiles.includes('forge/app/apps/api/src/child.spec.ts'));
   assert.deepEqual(impact.runtimes[0].plugins,['base','child']);
   write('tools/orbit/feature.test.mjs','');
+  write('tools/orbit/other.test.mjs','');
   const tooling=analyzeImpact(root,{runtimes:[dev]},['tools/orbit/feature.mjs']);
   assert.deepEqual(tooling.runtimes,[]);
   assert.equal(tooling.conservative,false);
-  assert.ok(tooling.checks.some(check=>check.id==='orbit-tooling'));
+  const toolingCheck = tooling.checks.find(check => check.id === 'orbit-tooling');
+  assert.ok(toolingCheck);
+  assert.deepEqual(toolingCheck.command, ['node', '--test', 'tools/orbit/feature.test.mjs']);
+  const conservative = analyzeImpact(root,{runtimes:[dev]},['tools/orbit/unpaired.mjs']);
+  assert.ok(conservative.checks.find(check => check.id === 'orbit-tooling').command.includes('tools/orbit/other.test.mjs'));
+  const workspaceChange = analyzeImpact(root,{runtimes:[dev]},['orbit.workspace.json']);
+  assert.ok(workspaceChange.checks.find(check => check.id === 'orbit-tooling').command.includes('tools/orbit/other.test.mjs'));
 });
 
 test('metadata cache invalidates both runtime source and imported shared metadata changes', t => {

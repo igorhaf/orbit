@@ -5,7 +5,7 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "dev": "node ../../tools/orbit/native-dev.mjs",
     "suinda:dev": "DATABASE_URL=\"${SUINDA_DATABASE_URL:?Configure_SUINDA_DATABASE_URL}\" ORBIT_PRODUCT=suinda API_HOST=127.0.0.1 API_PORT=4004 API_PUBLIC_URL=http://localhost:4004 WEB_ORIGIN=http://localhost:3003 ORBIT_API_PROXY_URL=http://127.0.0.1:4004 WEB_HOSTNAME=127.0.0.1 PORT=3003 THEME=dark NEXT_PUBLIC_ORBIT_THEME=dark NEXT_PUBLIC_ORBIT_PORT=3003 NEXT_PUBLIC_ORBIT_PRODUCT_NAME=Suindá npm run dev",
     "orbit:serve": "node scripts/orbit-manager.mjs",
     "orbit:dev": "node scripts/orbit-dev-manager.mjs",

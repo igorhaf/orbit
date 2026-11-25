@@ -2615,5 +2615,832 @@
       "path": "README.md",
       "sha256": "ffdc85725b8a19cb4fc5e5ad737386fbdb89a5060d34bf41ca965401db4fd55a"
     }
+  ],
+  "reconciliations": [
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "dev",
+      "sourceApp": "forge/app",
+      "sourceMode": "working-tree-snapshot",
+      "sourceSnapshotSha256": "de7334af983fe2e3a6768f4c3ad979b041ea29c5755a0568c9b041d284e65b50",
+      "appliedAt": "2026-11-20T20:44:08.513Z",
+      "fileCount": 1,
+      "files": [
+        {
+          "path": "apps/api/src/plugins/webhooks.spec.ts",
+          "sourceSha256": "7d5159ffe7a447d64d6647c332d4d618db0b21767a4f60fcbec3d08f5c3654f0"
+        }
+      ]
+    }
+  ],
+  "intentionalDivergences": [
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "82d833c515d9d69f6a4a5d33ce4bbf52fd80d84270da74354188c2a614bcfaf8",
+      "reason": "Gastro Oceânica mantém identidade própria e composição orientada ao domínio clínico-administrativo; estes conflitos de shell e home não devem substituir a composição do produto.",
+      "recordedAt": "2026-11-21T04:36:29.431Z",
+      "files": [
+        {
+          "path": "apps/web/app/globals.css",
+          "baselineSha256": "17dcfb74b96a1cfe5b939690988cef041bdbd7f595ae9989f9112ba86e70e9c3",
+          "sourceSha256": "375583d66fcec69b3d29efc31f9cf9fefdf14d89f69c8617034740ec60cc0e9a",
+          "targetSha256": "c544a30862ee2b76ad0f6668d58761e48f60e1dbcea2fb177a1e14bbc16a485c"
+        },
+        {
+          "path": "apps/web/app/layout.tsx",
+          "baselineSha256": "0e441af235e07c0aa463735a396050dc5551cfcbe9b0ac669168e2c57d4a4caf",
+          "sourceSha256": "5064d6b24f1d633d234c1b122b81aa0af7f28cf4992cb171068efacac161e0d3",
+          "targetSha256": "12e28c2bdb70ff4895435bdb8e16633cee6cf411a43954b20291e782d6de4a7f"
+        },
+        {
+          "path": "apps/web/app/page.tsx",
+          "baselineSha256": "c6099c601c4188e9fbbce0dcb3875c105ba93e4fbfadb15ffffd893e877ec838",
+          "sourceSha256": "11602849f165d0f6c465f3a1564604fd86d4621283b58d06c4127ec3cdd8bf8b",
+          "targetSha256": "8934011d41ad6a1ec46693c5e33b8e38fd85afd09d1d4e95a23fe456ce31a52d"
+        },
+        {
+          "path": "apps/web/components/orbit-shell-ui.tsx",
+          "baselineSha256": "20bea46e1d33970561046b31994735557620a6b0a942c2e84fc2f7ecd974ed36",
+          "sourceSha256": "cb6b0d945573e4fa1524859470eefabf75a39b2096f42808ddffe99f9d62f0d4",
+          "targetSha256": "baf1e95f7cd4a372454469351fa73ddae9adaf720fce52b94967db53f4bf3ca7"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "4c8f1acf93676d25105dbaef3244320fd66a4745768a41cf682386e873247775",
+      "reason": "README próprio da Gastro Oceânica: documenta módulos administrativos, limites clínicos, capacidades de IA e runtime/banco isolados do produto.",
+      "recordedAt": "2026-11-21T05:27:55.523Z",
+      "files": [
+        {
+          "path": "README.md",
+          "baselineSha256": "5218157d3c93592c8a0c8b19173ebc874107e3842b5c91f65ab3ff533abb5a19",
+          "sourceSha256": "f733de2004f6a115c74ef059a5082fcb469a75d382ba5d22ecf2f7d151bf45df",
+          "targetSha256": "443d7b67c38b0c7d78d5d4b5508157dfa87158b75b1d3c504a5f973be5a18019"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "4c8f1acf93676d25105dbaef3244320fd66a4745768a41cf682386e873247775",
+      "reason": "README próprio da Gastro Oceânica: documenta módulos administrativos, limites clínicos, capacidades de IA e runtime/banco isolados do produto.",
+      "recordedAt": "2026-11-21T05:29:49.167Z",
+      "files": [
+        {
+          "path": "README.md",
+          "baselineSha256": "5218157d3c93592c8a0c8b19173ebc874107e3842b5c91f65ab3ff533abb5a19",
+          "sourceSha256": "f733de2004f6a115c74ef059a5082fcb469a75d382ba5d22ecf2f7d151bf45df",
+          "targetSha256": "f6159f0c0b719484526a571d1d9f7d78ade19d662bb69158295dc5e1771f9919"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "4c8f1acf93676d25105dbaef3244320fd66a4745768a41cf682386e873247775",
+      "reason": "README próprio da Gastro Oceânica: documenta módulos administrativos, limites clínicos, capacidades de IA e runtime/banco isolados do produto.",
+      "recordedAt": "2026-11-21T05:30:31.044Z",
+      "files": [
+        {
+          "path": "README.md",
+          "baselineSha256": "5218157d3c93592c8a0c8b19173ebc874107e3842b5c91f65ab3ff533abb5a19",
+          "sourceSha256": "f733de2004f6a115c74ef059a5082fcb469a75d382ba5d22ecf2f7d151bf45df",
+          "targetSha256": "668200360999817d4fe27b7d946d27f899863dde6089c72cab3c0b5d578e8f80"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "4c8f1acf93676d25105dbaef3244320fd66a4745768a41cf682386e873247775",
+      "reason": "README próprio da Gastro Oceânica: documenta módulos administrativos, limites clínicos, capacidades de IA e runtime/banco isolados do produto.",
+      "recordedAt": "2026-11-21T05:31:14.122Z",
+      "files": [
+        {
+          "path": "README.md",
+          "baselineSha256": "5218157d3c93592c8a0c8b19173ebc874107e3842b5c91f65ab3ff533abb5a19",
+          "sourceSha256": "f733de2004f6a115c74ef059a5082fcb469a75d382ba5d22ecf2f7d151bf45df",
+          "targetSha256": "0221273ffae6a594edd056f6d2ce2f420c0c1c1fcda744b23b1e03c3c895a3be"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "3f7c272ed68d73da96b456de7057f61d76108b967c51fc6c08cf194689ee498e",
+      "reason": "A tela da Gastro inclui modelos revisáveis de menor privilégio para módulos administrativos do produto; eles preenchem o formulário e não concedem acesso automaticamente.",
+      "recordedAt": "2026-11-21T05:33:51.417Z",
+      "files": [
+        {
+          "path": "apps/web/app/access/page.tsx",
+          "baselineSha256": "a4adab78e83210ca6d3dbfa3cca886e9a277c235ba002b668e4ca929d8c78a16",
+          "sourceSha256": "b92c896f29ad6ceae43b64cdcf59ee4285be3bdd20024459acb375aafdc611bc",
+          "targetSha256": "8054c482925f8b6d28434198bd2e3db5abae054be2c6154f8ff535bd163633fd"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "12388f68bf03d33f107e10b8fc6151be09078084260b7faecbf067c69343e9ee",
+      "reason": "A tela de autenticação aplica o nome de produto pelo BrandName; preserva a identidade visual da Gastro em verificação, recuperação e troca confirmada de e-mail.",
+      "recordedAt": "2026-11-21T05:38:38.262Z",
+      "files": [
+        {
+          "path": "apps/web/app/auth/[mode]/page.tsx",
+          "baselineSha256": "a575ff636d9e1d9425642f83ff91c55c79635e480a44437cefe0feab0e1a858e",
+          "sourceSha256": "bb325bd9dc10cf81c5bb7413b093524243a322d7b6be3b593dbec79bf8a6d3cf",
+          "targetSha256": "83a095eece9bccacf10790eca071b3b4ff7048e2e62239252ce005f2a0e25250"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "6225e7a9657e3b1925284cbe38654c0c5c5f5ce0103f3ec2f709841bea300605",
+      "reason": "Prompt question tests use read-only text assistance without project checks or bypass; code execution remains limited to Forge and Workspace.",
+      "recordedAt": "2026-11-21T06:27:32.958Z",
+      "files": [
+        {
+          "path": "apps/api/src/prompt-question.spec.ts",
+          "baselineSha256": "bdbe335ff7544d49dd81e8733102f3c134e27c411f439fcce144166f07f567f8",
+          "sourceSha256": "d9ea6925402b6cd4b80d290e133b22fa696eae8f866968f14a0c3cbff41db488",
+          "targetSha256": "b41d4fe4fe7727527b4ae165fd408c1702cc6b67fce651bf34e05b09fa0b58c0"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "fd54be77410d2cc08eca8f803e6d53022c2a0f4508b8d4c1038589be0e3baec6",
+      "reason": "A composição de controllers/plugins e a lista de migrations são específicas do runtime; os bancos permanecem isolados e os contratos compartilhados são verificados separadamente nos seis runtimes.",
+      "recordedAt": "2026-11-21T06:32:44.282Z",
+      "files": [
+        {
+          "path": "apps/api/src/main.ts",
+          "baselineSha256": "e82042f76d33c01d8df26cdd9b490521b4b049b023532b467b478620f4a5fd11",
+          "sourceSha256": "1ef5b6b994c2b538e8962048687049ed5d68674b546f4393f22f7a89f42827a1",
+          "targetSha256": "d0dbd23cae7dd01b3c61771da9a5049679904731dbd911657445ce92c99f6cd1"
+        },
+        {
+          "path": "apps/api/src/migrations.ts",
+          "baselineSha256": "cd5f1524054b2bdfa7d572c645a025e90e3c7b5e17c4fa4aeac6a95041ce639b",
+          "sourceSha256": "1fa3c352d7346527c78c2c3908fb6f5854ebdc4f683492be81b79988d9a98fd8",
+          "targetSha256": "5c31ff4e3adac8a4aea46363a25ae3db7a3b034a8a79db799839bd61d47ee026"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "3f7c272ed68d73da96b456de7057f61d76108b967c51fc6c08cf194689ee498e",
+      "reason": "A tela preserva modelos revisáveis de menor privilégio sem concessão automática e incorpora os fluxos compartilhados de gestão de usuários alinhados ao Workspace.",
+      "recordedAt": "2026-11-21T06:40:48.285Z",
+      "files": [
+        {
+          "path": "apps/web/app/access/page.tsx",
+          "baselineSha256": "a4adab78e83210ca6d3dbfa3cca886e9a277c235ba002b668e4ca929d8c78a16",
+          "sourceSha256": "b92c896f29ad6ceae43b64cdcf59ee4285be3bdd20024459acb375aafdc611bc",
+          "targetSha256": "b24e1d53818aaa03fdeefeabe2c50b4867d8569062489cdef05061c44a7349ae"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "16cf111cef83b832b5b536254b807e49dc084644becc7d5a30a4a621f9399786",
+      "reason": "O shell preserva a navegação e composição próprias do produto; mantém controles ROOT somente na home e apresenta o contexto simulado em painel recolhido fora do rodapé.",
+      "recordedAt": "2026-11-21T07:00:39.223Z",
+      "files": [
+        {
+          "path": "apps/web/components/orbit-shell-ui.tsx",
+          "baselineSha256": "20bea46e1d33970561046b31994735557620a6b0a942c2e84fc2f7ecd974ed36",
+          "sourceSha256": "4622256d10de187bb52e666d80dd72a95c33589c4054190d5c297ca8e77d7972",
+          "targetSha256": "69250e80ae7997073ba65007dc8b10b0364cee372447d19cd9047bcb47e5bf6c"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "f9b6fb4ea05dd84b4263c484507ac4dbd6abddaf86a6a243c3415aac524bbb2c",
+      "reason": "A composição de perfil dos produtos mantém configuração da identidade visual própria, controles de notificações push por navegador e administração de MFA; esses fluxos são preservados sem substituir a identidade ou as configurações de cada produto pela tela Workspace.",
+      "recordedAt": "2026-11-21T07:09:59.493Z",
+      "files": [
+        {
+          "path": "apps/web/app/profile/page.tsx",
+          "baselineSha256": "c41b24cea62b1b67e3a1d7e3a5083a65a080143c343ea47dfe980cd598c0f5cc",
+          "sourceSha256": "f9bf10ddc78b21e1ba47d64372a9b4c7ad45ad2495ef3d589e5cac0f6d1b340d",
+          "targetSha256": "e5fc79ab295477efe7082489fb24ac875817b4d1cda303032ecd00b557d54419"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "f0cd77ebed87a48a9a5290089a9a16af9cf4a0fae731a13e59985c8474bb6a8c",
+      "reason": "Teste do produto cobre somente assistência textual com CLI stub em modo somente leitura; bypass e execução de comandos pertencem aos ambientes de engenharia Forge e Workspace.",
+      "recordedAt": "2026-11-21T07:42:52.354Z",
+      "files": [
+        {
+          "path": "apps/api/src/prompt-question.spec.ts",
+          "baselineSha256": "bdbe335ff7544d49dd81e8733102f3c134e27c411f439fcce144166f07f567f8",
+          "sourceSha256": "93ee81f414ba6982ce3674e6d175f057d8dcdc7685be6ddc568b2f421dbabfcd",
+          "targetSha256": "f553ea696c1688729a01227143e8ace3bd84116038ad3286bb3e958c77b5c540"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "f02c5c84b57de0d8654014bd8b5b7637e2d1718df0df669adf7392abcea359e9",
+      "reason": "Cobertura própria da Gastro comprova filtros de documentos relacionados com validação do tipo allowlisted, workspace e autorização de leitura do cadastro alvo; preservada para proteger o módulo de domínio.",
+      "recordedAt": "2026-11-21T07:46:21.672Z",
+      "files": [
+        {
+          "path": "apps/api/src/plugins/records/records.spec.ts",
+          "baselineSha256": "9b653c1f76ce5e699a355096c078b0ec14ec47a2fada1a08ef56bf48bdf9907e",
+          "sourceSha256": "5a6d347a1a42699047a1293d2f39afecd7192b0912056416862e1b71627950d3",
+          "targetSha256": "51265cc1a6ec012b1bfb130e802030800dcb7da8814b78cf30bde14334664ba2"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "7baefe3a5e04cd34d6765e1494263457183bc2ee2c45369a36b428d9ea953ecb",
+      "reason": "Alinha o escopo da simulação ROOT ao AccessService por requisição, como em Workspace, mantendo bootstrap, rotas e composição de plugins próprios da Gastro Oceânica.",
+      "recordedAt": "2026-11-21T08:20:55.481Z",
+      "files": [
+        {
+          "path": "apps/api/src/main.ts",
+          "baselineSha256": "e82042f76d33c01d8df26cdd9b490521b4b049b023532b467b478620f4a5fd11",
+          "sourceSha256": "1ef5b6b994c2b538e8962048687049ed5d68674b546f4393f22f7a89f42827a1",
+          "targetSha256": "2316949713feb67b34f6975ec896976855c55c1d29392b8519b36d110b822592"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "1d8ed9674936ab28c497abefce6f8c14e249a5b65a04e61d364c122be8c67f73",
+      "reason": "Divergência revisada: mantém a composição de contexto demonstrativo com fixtures marcadas dos plugins do produto e cobertura de teste específica, preservando o contrato comum ROOT por requisição (token/actor/auditoria ROOT, sujeito sintético determinístico, permissões do papel e rotas sem fixture fail-closed). As rotas de simulação, metadados e auditoria foram alinhadas ao contrato Workspace; as diferenças restantes decorrem dos fixtures e endpoints públicos próprios do produto.",
+      "recordedAt": "2026-11-21T08:57:59.385Z",
+      "files": [
+        {
+          "path": "apps/api/src/access/access.spec.ts",
+          "baselineSha256": "86216b8115037e2cad843a1d6787f347a2df12362885116bbb43a14d148a19d7",
+          "sourceSha256": "3bc8875ab17148189a9cb83e4de9c2e6106333de7706ef5ea2ef1e2aa1b9a260",
+          "targetSha256": "f9ef905ca5d58608cb4cf5c90c2759b85ed2f0c2045b3ce65f22058c1216b14f"
+        },
+        {
+          "path": "apps/api/src/access/access.ts",
+          "baselineSha256": "9ade3f59cfebc7640ed0bfca6dc8cce8e6bd0b5b349d09fe16a176a1f5f4ffc7",
+          "sourceSha256": "546bc2bdf1fbe0b0f3b20bbe82aa16c69bb06720c51f7239176bd9212bc91174",
+          "targetSha256": "7ed8eb1b20a4ba0cd62d5d9562a766a803b225935dd7813d4ebe950ffff9ae16"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "c04c800b1b26c5ee764403c37e988f05aff56654e70b9454fcfcfb3a44b95e88",
+      "reason": "Após atualizar a base Workspace para o contrato comum `/access/profile-simulation`, os shells de Rumo e Gastro continuam com composição de navegação e home próprias. As diferenças visuais restantes preservam a identidade de cada produto e não alteram o contrato de sessão, perfil simulado ou auditoria ROOT.",
+      "recordedAt": "2026-11-21T08:58:44.633Z",
+      "files": [
+        {
+          "path": "apps/web/components/orbit-shell-ui.tsx",
+          "baselineSha256": "20bea46e1d33970561046b31994735557620a6b0a942c2e84fc2f7ecd974ed36",
+          "sourceSha256": "184b968055ca02778f8b411100a31bd8bc168a36fd8b6f976ab120ac5a0ad5bc",
+          "targetSha256": "69250e80ae7997073ba65007dc8b10b0364cee372447d19cd9047bcb47e5bf6c"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "352a38278e2e1774e82015429000a82b3f276e301eb33cd846b78457a02bbfa0",
+      "reason": "Revisado após integrar o contrato comum de simulação ROOT e o worker singleton de retenção do RAG ao Workspace. As diferenças permanecentes em main.ts e access.spec.ts são composição de módulos, fluxos e fixtures próprios do produto e testes de regressão correspondentes; não alteram a autorização nem o contexto demonstrativo compartilhado.",
+      "recordedAt": "2026-11-21T09:08:21.205Z",
+      "files": [
+        {
+          "path": "apps/api/src/access/access.spec.ts",
+          "baselineSha256": "86216b8115037e2cad843a1d6787f347a2df12362885116bbb43a14d148a19d7",
+          "sourceSha256": "8cb8cfba7d9fe416b4bf199d32e40a08cd66d8d42e991ea782ab39a750edb992",
+          "targetSha256": "f9ef905ca5d58608cb4cf5c90c2759b85ed2f0c2045b3ce65f22058c1216b14f"
+        },
+        {
+          "path": "apps/api/src/main.ts",
+          "baselineSha256": "e82042f76d33c01d8df26cdd9b490521b4b049b023532b467b478620f4a5fd11",
+          "sourceSha256": "8617f9459319472a6f3052e686fd1fa74f7d22d5933f4f3195e79084a511d484",
+          "targetSha256": "2316949713feb67b34f6975ec896976855c55c1d29392b8519b36d110b822592"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "b2c34f438a16b7cac27b32194059b8e85702f04f76a182dfd5fc32f832a19f61",
+      "reason": "Gastro Oceânica preserva tokens visuais, metadados de marca e composição própria do shell; as diferenças mantêm a identidade do produto e os contratos Orbit compartilhados.",
+      "recordedAt": "2026-11-21T10:02:59.794Z",
+      "files": [
+        {
+          "path": "apps/web/app/globals.css",
+          "baselineSha256": "17dcfb74b96a1cfe5b939690988cef041bdbd7f595ae9989f9112ba86e70e9c3",
+          "sourceSha256": "90328b9ab9b146dd3b8ff0ea45349c74dd44521b5496972f3db209b69cd5fa41",
+          "targetSha256": "8cab3c6480966f8031ff0f4eac28e5a2bf6d7eda10bc010981d33b196b2a120e"
+        },
+        {
+          "path": "apps/web/app/layout.tsx",
+          "baselineSha256": "0e441af235e07c0aa463735a396050dc5551cfcbe9b0ac669168e2c57d4a4caf",
+          "sourceSha256": "da56e4704ecb647ac64b74526554ce53059e88337438d19d309e32fcb7d28e15",
+          "targetSha256": "12e28c2bdb70ff4895435bdb8e16633cee6cf411a43954b20291e782d6de4a7f"
+        },
+        {
+          "path": "apps/web/components/orbit-shell-ui.tsx",
+          "baselineSha256": "20bea46e1d33970561046b31994735557620a6b0a942c2e84fc2f7ecd974ed36",
+          "sourceSha256": "c97c17eed003706a393b135b337187af9a85e958c46e729b96ef289448cb40ec",
+          "targetSha256": "69250e80ae7997073ba65007dc8b10b0364cee372447d19cd9047bcb47e5bf6c"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "35bc998264b2bfd9250f3da63e80da083ef941bd7205e631a3b36233ae90275b",
+      "reason": "Revisado em 21/11/2026: Gastro Oceânica mantém composição própria de perfil para identidade ROOT, MFA e notificações push. Os controles comuns de preferência de notificações permanecem no produto; a diferença para Workspace é de composição e implementação, não de sessão, autorização ou simulação ROOT. Registro atualizado após mudanças posteriores na página-base Workspace.",
+      "recordedAt": "2026-11-21T10:51:00.169Z",
+      "files": [
+        {
+          "path": "apps/web/app/profile/page.tsx",
+          "baselineSha256": "c41b24cea62b1b67e3a1d7e3a5083a65a080143c343ea47dfe980cd598c0f5cc",
+          "sourceSha256": "81a12469fa5641d9c1c2494f62241e9d9bde6ff921a8d00fb308b9f0e087ebc5",
+          "targetSha256": "e5fc79ab295477efe7082489fb24ac875817b4d1cda303032ecd00b557d54419"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "4df21e0ec7e6dc76f1f8cefaa9000ecb2bad27b44f6923fc65398ec9931cec1d",
+      "reason": "Gastro Oceânica preserva tokens de marca e composição clínica no shell, mantendo os controles Orbit compartilhados e o rodapé responsivo.",
+      "recordedAt": "2026-11-21T13:30:07.453Z",
+      "files": [
+        {
+          "path": "apps/web/components/orbit-shell-ui.tsx",
+          "baselineSha256": "20bea46e1d33970561046b31994735557620a6b0a942c2e84fc2f7ecd974ed36",
+          "sourceSha256": "fd61ca839ecc97107bd41cbc72421ae5d09385458bc1b1090dde9fe4776f42f4",
+          "targetSha256": "ec0e955d731aad00616549664cd2add406b1ccc6bf0653f2d401d7c646f764bf"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "8604b2dac27b2c74d6eb6ca98f65e9caa7d392bbeacc99d886735fe967c40beb",
+      "reason": "O texto de entrada explicita a marca e o contexto da Gastro Oceânica; preserva a identidade do produto sem alterar o fluxo de autenticação compartilhado.",
+      "recordedAt": "2026-11-21T13:30:12.588Z",
+      "files": [
+        {
+          "path": "apps/web/components/auth-screen.tsx",
+          "baselineSha256": "cbb75a9c05429604c47003aca66fba2ccd207d462659b93146281fc12cb49fc7",
+          "sourceSha256": "ee3f321efb835b42e06f8c371c92c9eb26a5c51aff5c9428ab29a78e41980470",
+          "targetSha256": "7973b21e19569fbe2fc52163aec459c8d66dd1c86679ee1c3f3c3b66b33d5029"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "bfd8fdcfd20d48fa6d509fc0adcaf48b1c171a8445c2cfec81f4faff0c78136f",
+      "reason": "O seed da Gastro define defaults de identidade e conteúdo administrativo próprios do produto, preservando a inicialização Orbit comum sem adotar a cópia genérica de quadros.",
+      "recordedAt": "2026-11-21T13:45:50.332Z",
+      "files": [
+        {
+          "path": "apps/api/src/seed.ts",
+          "baselineSha256": "b8e9f612961679eabef346b45b73be861f3056bd7c4b21b1487c5aee88d5a2dd",
+          "sourceSha256": "07f919eb482b186a881855fc6c285e8ab5be0bb95c2c716bbedf239a04e834d2",
+          "targetSha256": "1bdc73b264d969a7d6ad81466027c635a0be6b817d21420b31bfa01d6ac214bf"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "bfd8fdcfd20d48fa6d509fc0adcaf48b1c171a8445c2cfec81f4faff0c78136f",
+      "reason": "O seed da Gastro define marca, textos e ícone próprios para cadastros administrativos e agenda, mantendo o bootstrap Orbit e preservando qualquer identidade personalizada pelo ROOT.",
+      "recordedAt": "2026-11-21T14:15:30.625Z",
+      "files": [
+        {
+          "path": "apps/api/src/seed.ts",
+          "baselineSha256": "b8e9f612961679eabef346b45b73be861f3056bd7c4b21b1487c5aee88d5a2dd",
+          "sourceSha256": "07f919eb482b186a881855fc6c285e8ab5be0bb95c2c716bbedf239a04e834d2",
+          "targetSha256": "a2761337a0fbf0f8b502fd47751e7b28ab5b50216e178d7aa7d0324033a79395"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "33d09ed39801224e7180471fc8824b68ce94461cad5428560b3c1a07139be021",
+      "reason": "O teste adicional preserva a regressão transacional de tentativas MFA inválidas junto ao login-attempts; Workspace cobre essa verificação em mfa.spec.ts. A diferença é somente de organização dos testes, sem alteração do contrato ou do fluxo de autenticação.",
+      "recordedAt": "2026-11-21T14:46:48.694Z",
+      "files": [
+        {
+          "path": "apps/api/src/access/login-attempts.spec.ts",
+          "baselineSha256": "12c5bd90b09eaa84966218a8bff417c903fffa74acc7a2e2efc22b203b0e3b53",
+          "sourceSha256": "55e2fdd273981a24911423e8c0d7742e666b643b0a47672ed3dfb787f69f03a1",
+          "targetSha256": "cf3e9c80cce956665956e00699a2061391403805a10869cb88f0ced4189f6980"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "d92b119f14c0409220208b1a1d764eab14f19383ea55146ecd4c3ce7a03332c8",
+      "reason": "A navegação reage ao evento canônico orbit:profile-simulation-changed e recalcula a autenticação Socket.IO com o papel ROOT simulado. Forge/Rumo/Gastro usam profileSimulationSocketAuth; Workspace usa orbitSocketAuth. O shell mantém composição de perfil própria do produto. A diferença é intencional, revisada e preserva reautenticação no mesmo ator ROOT.",
+      "recordedAt": "2026-11-21T15:10:03.064Z",
+      "files": [
+        {
+          "path": "apps/web/components/orbit-shell-ui.tsx",
+          "baselineSha256": "20bea46e1d33970561046b31994735557620a6b0a942c2e84fc2f7ecd974ed36",
+          "sourceSha256": "5f7a8d04d1d82cb4db1631d72d22d6287d0ed1c857888b551c381af2e055f39c",
+          "targetSha256": "ec0e955d731aad00616549664cd2add406b1ccc6bf0653f2d401d7c646f764bf"
+        },
+        {
+          "path": "apps/web/lib/plugin-availability.ts",
+          "baselineSha256": "5fc68bfe4cac94420a8ffd0fd1cadfa1c5126d79974b7327e3d93f0ec7d263b6",
+          "sourceSha256": "f4f9950c949d734ca5abc86b72577b809cc59c53e265cd85597927bf8f6ea187",
+          "targetSha256": "ed0834afacf4dcf637879e3921d4b3d1ba20481e19b1c3f36613c10b186b16bd"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "1253e19e4906e27ed614fdd18e0b39111c5722c4fe5708f68a9ef825fa18e31c",
+      "reason": "The shared compatibility assertions apply to both products; the Delivery-dependent environment-management suspension test is excluded because this capability is not installed in Gastro Oceânica.",
+      "recordedAt": "2026-11-21T15:29:21.058Z",
+      "files": [
+        {
+          "path": "apps/api/src/plugins/core-compatibility.spec.ts",
+          "baselineSha256": "920a3b4961dc80fbed845c986ee8d419a01780e9500fdb7050cd3137b8994c0d",
+          "sourceSha256": "82ec06985c89d0a94e328533bb3aa709e3ec626cb4dc8fab6400b4aabf1390da",
+          "targetSha256": "920a3b4961dc80fbed845c986ee8d419a01780e9500fdb7050cd3137b8994c0d"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "2238008a2182dcacfa6101ee92f9eff80262c5c60a2abc0f40c39197b873d4ac",
+      "reason": "The webhook runtime and bounded-claim implementation/spec are byte-identical to Workspace; the product-local integration spec retains additional atomic subscription matching, no-orphan-event and retry-ceiling assertions, so it remains a deliberate stronger test projection.",
+      "recordedAt": "2026-11-21T15:36:39.776Z",
+      "files": [
+        {
+          "path": "apps/api/src/plugins/webhooks.spec.ts",
+          "baselineSha256": "7d5159ffe7a447d64d6647c332d4d618db0b21767a4f60fcbec3d08f5c3654f0",
+          "sourceSha256": "0480b4ab9c14ed98748711b9141e2253672dc267078313e3376bbe3caedbded1",
+          "targetSha256": "7d5159ffe7a447d64d6647c332d4d618db0b21767a4f60fcbec3d08f5c3654f0"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "fdc34ae66494b2d62612755ba40ea2fd0e3514c455973abe1a1637a2487f3fa6",
+      "reason": "O callback usa o contrato de sessão OAuth/MFA verificado na Forge e remove o fragmento da URL antes de tratar qualquer resultado. A superfície de autenticação deve exibir BrandMark e BrandName do runtime (Rumo/Gastro) em vez da marca Workspace; a lógica de sessão, validação de usuário e resposta MFA permanece equivalente.",
+      "recordedAt": "2026-11-21T16:00:16.486Z",
+      "files": [
+        {
+          "path": "apps/web/app/auth/social/callback/page.tsx",
+          "baselineSha256": "0c895365cbf9aa0fc3343a6d8c01132292247afa0947d18c09c94d9e6a9ec918",
+          "sourceSha256": "e53f60eda933bc89b322484e2d39f43294d9f142e6543db15b20a83b14361c96",
+          "targetSha256": "a13fd5c80aed816adfe8320f62fa33ec8ef5291a017226dfc409a96517acd452"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "7d59cf659ebe80bc8b79677a7cbe832bdf55939c56ff9ef086b26ca0788b7e76",
+      "reason": "Divergência funcional revisada contra Workspace. Este produto preserva shell, identidade e composição de domínio próprios; o Rumo mantém movimentação transacional de cartões e foco de criação; a Gastro mantém o contexto de registros na página do quadro. lib/api.ts expõe aliases profileSimulation* compatíveis com telas locais sobre os helpers orbitApiHeaders/orbitSocketAuth do Workspace. Os sockets autenticados reconectam com a simulação ROOT atual.",
+      "recordedAt": "2026-11-21T16:25:34.629Z",
+      "files": [
+        {
+          "path": "apps/web/app/board/[id]/page.tsx",
+          "baselineSha256": "79f3825e4f26ae2749a779c1343a79614904321bcc7e2dbe10ee138382d39aa2",
+          "sourceSha256": "7aa9217b8426a8f499074eb4868aef0e7935974db5cf7cc16be21a9a232ec1a0",
+          "targetSha256": "b4d7179a5d1d21f8214911df9b1cae83ad29ca13c23b26b2025189fb752e8750"
+        },
+        {
+          "path": "apps/web/components/orbit-shell-ui.tsx",
+          "baselineSha256": "20bea46e1d33970561046b31994735557620a6b0a942c2e84fc2f7ecd974ed36",
+          "sourceSha256": "5f7a8d04d1d82cb4db1631d72d22d6287d0ed1c857888b551c381af2e055f39c",
+          "targetSha256": "ffda38f3a9480ce56cb7a35e5a9b1d31d5b1a0cebb637b9be98187b989eb691c"
+        },
+        {
+          "path": "apps/web/lib/api.ts",
+          "baselineSha256": "f7f4989b22a88a28e27a84734e0e61b66706521c137beff80fb4f312f17ee758",
+          "sourceSha256": "616bc0d6da9150c9758e96325fcf869bc2a27d3af2f4b1f31b1880917497ef85",
+          "targetSha256": "079d1b1a17f81fdf0046b821fa18ef5c946f3b349f6dfb5dbd480539b1e26919"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "9f91db83e0261833d2146ddb9b1b114e658a25db4389787a1254124100e1c06a",
+      "reason": "A documentação local descreve apenas a cobertura comum de Inbox existente neste produto; a extensão específica de suspensão do plugin-base não está instalada aqui.",
+      "recordedAt": "2026-11-21T16:30:14.872Z",
+      "files": [
+        {
+          "path": "docs/inbox-assignment.md",
+          "baselineSha256": "076541b3055b77eb51b5d5cfd7f216a57380c47fdda599b59199e78b6f5a4aa7",
+          "sourceSha256": "e81f004451a4f6546fa344764066041c21aa201dfc563c6c53dbf9ce82efc450",
+          "targetSha256": "26be0b920bccff46d9dd9389c46afb97cc02eb201cbb99a61ab8e08c2d1c638a"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "3217151cbc6d35d463b1681185ade8526e3e67adb0ba4abb52509b9ea6e1e822",
+      "reason": "Gastro Oceânica aplica os tokens do tema local e alvos de toque adequados nesta integração de calendário; contratos, APIs e comportamento de seleção permanecem alinhados à base.",
+      "recordedAt": "2026-11-21T16:57:51.990Z",
+      "files": [
+        {
+          "path": "apps/web/components/calendar-integrations.tsx",
+          "baselineSha256": "cbe2744e811e82e46d64e89fbf491039454b8aed8de4f31656b5177530463f9b",
+          "sourceSha256": "49b06c01a5e44bbe16bb6139b0205c637c02ea6ace9364d84fc9c1002d493a74",
+          "targetSha256": "cbe2744e811e82e46d64e89fbf491039454b8aed8de4f31656b5177530463f9b"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "dev",
+      "sourceApp": "forge/app",
+      "sourceSnapshotSha256": "40be6f7c5a6bf6f87432f929ee96192b80224182076746423c77469de6de1d9d",
+      "reason": "Defaults de marca, textos e logotipo próprios da Gastro Oceânica; o contrato da API e os campos de persistência de branding permanecem compartilhados.",
+      "recordedAt": "2026-11-21T18:28:57.146Z",
+      "files": [
+        {
+          "path": "apps/api/src/branding.ts",
+          "baselineSha256": "6ef8addbb0cf531c2db4a5eacc052982b853dacce844240c98dff1a989f0c609",
+          "sourceSha256": "f5c50f585323dd6f8ac671c2ec41f465c6a494f3e09d69782bc7904755cecbe1",
+          "targetSha256": "2b6d1bbfec3b37b4b5e37c7ba7ddd68e19a932c0f5038dd52dca5afaf446f655"
+        },
+        {
+          "path": "apps/web/components/branding.tsx",
+          "baselineSha256": "9ab30c21fe9a92e113a7775a6a335b9e1a616e7c794121b39d3282eb0b84bee7",
+          "sourceSha256": "6b0ac678e1d466fc242625044403d38ddaf289c02f2d6761de275ae11667e371",
+          "targetSha256": "81367b1a815181f26ba169e9c003d796c6478252e823f04773442968de543f38"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "dev",
+      "sourceApp": "forge/app",
+      "sourceSnapshotSha256": "4ff4ce06fdd40806cb4c12fe7871ef4d783e590cca925b3184e3f946c47fffeb",
+      "reason": "A tela de acessos da Gastro Oceânica oferece presets de perfis administrativos próprios do produto; a autorização efetiva continua validada pela API e permissões globais.",
+      "recordedAt": "2026-11-21T18:35:55.150Z",
+      "files": [
+        {
+          "path": "apps/web/app/access/page.tsx",
+          "baselineSha256": "a4adab78e83210ca6d3dbfa3cca886e9a277c235ba002b668e4ca929d8c78a16",
+          "sourceSha256": "88efc047da28530f6d3e4c520b35f68a1e48d4e53e2c3d3ecf8e06037fcf1741",
+          "targetSha256": "b24e1d53818aaa03fdeefeabe2c50b4867d8569062489cdef05061c44a7349ae"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "dev",
+      "sourceApp": "forge/app",
+      "sourceSnapshotSha256": "f7e30348bee6e48e4c33d8276ad18f9510c3a47cbfa00d14a902a2f3a47246ff",
+      "reason": "A documentação local da Gastro Oceânica usa o banco de exemplo orbit_gastro_oceanica e as portas 4011/3011, conforme orbit.workspace.json e .env.example do runtime.",
+      "recordedAt": "2026-11-21T18:36:00.018Z",
+      "files": [
+        {
+          "path": "docs/installation.md",
+          "baselineSha256": "97ee0f84cbde5352b72bef975a197975db59487ba71a1bfab290c8cc6de7d38e",
+          "sourceSha256": "2ef951340fd84da06499c2b57cd33ab16658129c7620d8c5c2e6dec21e0ff720",
+          "targetSha256": "ed9919753b23f5b0e61a6e65c14bda0e68496c99a5515743b195d29b71aafb4d"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "dev",
+      "sourceApp": "forge/app",
+      "sourceSnapshotSha256": "1a0a1112cd7d50890e6a6791c1bcd0f9ae0e123264131910aa6e6d4125a4f6e4",
+      "reason": "Identidade própria da Gastro Oceânica, orientada a cadastros e agenda administrativos; usa componentes Orbit e mantém bloqueados fluxos clínicos não validados.",
+      "recordedAt": "2026-11-21T19:19:28.872Z",
+      "files": [
+        {
+          "path": "README.md",
+          "baselineSha256": "5218157d3c93592c8a0c8b19173ebc874107e3842b5c91f65ab3ff533abb5a19",
+          "sourceSha256": "5218157d3c93592c8a0c8b19173ebc874107e3842b5c91f65ab3ff533abb5a19",
+          "targetSha256": "0221273ffae6a594edd056f6d2ce2f420c0c1c1fcda744b23b1e03c3c895a3be"
+        },
+        {
+          "path": "apps/web/app/globals.css",
+          "baselineSha256": "17dcfb74b96a1cfe5b939690988cef041bdbd7f595ae9989f9112ba86e70e9c3",
+          "sourceSha256": "d04606fbabdff80d386cd5a980d2f35adef7c16e237057eb02b56066ce5a4a94",
+          "targetSha256": "8cab3c6480966f8031ff0f4eac28e5a2bf6d7eda10bc010981d33b196b2a120e"
+        },
+        {
+          "path": "apps/web/app/layout.tsx",
+          "baselineSha256": "0e441af235e07c0aa463735a396050dc5551cfcbe9b0ac669168e2c57d4a4caf",
+          "sourceSha256": "e45db036469d0d12a26bbe2dc7372443cecfc4483ff7419f9bfd9cbf064bd90e",
+          "targetSha256": "12e28c2bdb70ff4895435bdb8e16633cee6cf411a43954b20291e782d6de4a7f"
+        },
+        {
+          "path": "apps/web/app/page.tsx",
+          "baselineSha256": "c6099c601c4188e9fbbce0dcb3875c105ba93e4fbfadb15ffffd893e877ec838",
+          "sourceSha256": "c6099c601c4188e9fbbce0dcb3875c105ba93e4fbfadb15ffffd893e877ec838",
+          "targetSha256": "8934011d41ad6a1ec46693c5e33b8e38fd85afd09d1d4e95a23fe456ce31a52d"
+        },
+        {
+          "path": "apps/web/components/auth-screen.tsx",
+          "baselineSha256": "cbb75a9c05429604c47003aca66fba2ccd207d462659b93146281fc12cb49fc7",
+          "sourceSha256": "cbb75a9c05429604c47003aca66fba2ccd207d462659b93146281fc12cb49fc7",
+          "targetSha256": "7973b21e19569fbe2fc52163aec459c8d66dd1c86679ee1c3f3c3b66b33d5029"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "dev",
+      "sourceApp": "forge/app",
+      "sourceSnapshotSha256": "e869c80e0c2b71fa3557325c342a7a1833e55f44c9090ffb9e5c4e8a7658ff9b",
+      "reason": "Spec local cobre simulação ROOT, fixtures sintéticas e permissões administrativas de domínio; autorização comum continua no host e não concede permissão clínica automaticamente.",
+      "recordedAt": "2026-11-21T19:19:29.263Z",
+      "files": [
+        {
+          "path": "apps/api/src/access/access.spec.ts",
+          "baselineSha256": "86216b8115037e2cad843a1d6787f347a2df12362885116bbb43a14d148a19d7",
+          "sourceSha256": "8007b1647c1004c3efb9f5296e6057821004bea8234e3d797ddb67546d7f8618",
+          "targetSha256": "f9ef905ca5d58608cb4cf5c90c2759b85ed2f0c2045b3ce65f22058c1216b14f"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "dev",
+      "sourceApp": "forge/app",
+      "sourceSnapshotSha256": "a9174a5b52d1f36b287a2c2dbafb4e03784bac13baf3bcf5dcfc872d62c1cb88",
+      "reason": "Composição API registra plugins/controllers do domínio Gastro e vínculos administrativos entre documentos e cadastros; contratos comuns Orbit são preservados, sem condutas clínicas, prescrições ou regras legais.",
+      "recordedAt": "2026-11-21T19:19:29.775Z",
+      "files": [
+        {
+          "path": "apps/api/src/main.ts",
+          "baselineSha256": "e82042f76d33c01d8df26cdd9b490521b4b049b023532b467b478620f4a5fd11",
+          "sourceSha256": "467f2c0851cfe89ca3317cff08bc415c85ca97557cb5de466cbcf388f715646b",
+          "targetSha256": "2316949713feb67b34f6975ec896976855c55c1d29392b8519b36d110b822592"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "dev",
+      "sourceApp": "forge/app",
+      "sourceSnapshotSha256": "c553f3721966410c975bacf41b76284b126adcaf46aae2c0e32585420902eec8",
+      "reason": "Seed local estabelece marca e dados demonstrativos sintéticos da Gastro, preservando personalização ROOT e bootstrap comum.",
+      "recordedAt": "2026-11-21T19:19:30.115Z",
+      "files": [
+        {
+          "path": "apps/api/src/seed.ts",
+          "baselineSha256": "b8e9f612961679eabef346b45b73be861f3056bd7c4b21b1487c5aee88d5a2dd",
+          "sourceSha256": "b8e9f612961679eabef346b45b73be861f3056bd7c4b21b1487c5aee88d5a2dd",
+          "targetSha256": "a2761337a0fbf0f8b502fd47751e7b28ab5b50216e178d7aa7d0324033a79395"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "dev",
+      "sourceApp": "forge/app",
+      "sourceSnapshotSha256": "206978c910fbeaab55bb58c294632f0afeb9b42ff9b988217e545b0132df0276",
+      "reason": "Documentação local limita-se à cobertura de Inbox instalada no runtime Gastro e não presume extensões indisponíveis.",
+      "recordedAt": "2026-11-21T19:19:30.409Z",
+      "files": [
+        {
+          "path": "docs/inbox-assignment.md",
+          "baselineSha256": "076541b3055b77eb51b5d5cfd7f216a57380c47fdda599b59199e78b6f5a4aa7",
+          "sourceSha256": "076541b3055b77eb51b5d5cfd7f216a57380c47fdda599b59199e78b6f5a4aa7",
+          "targetSha256": "26be0b920bccff46d9dd9389c46afb97cc02eb201cbb99a61ab8e08c2d1c638a"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "b4c826a9e38644ec73d2e32d22928dc075a2cb78a673721d5a0b6994676f382f",
+      "reason": "Workspace release entrypoint is consumed by workspace/Dockerfile and implements ORBIT_RUNTIME_MODE=release; Gastro Oceânica has no Dockerfile/runtime consumer and preserves the Forge development entrypoint.",
+      "recordedAt": "2026-11-21T20:51:35.741Z",
+      "files": [
+        {
+          "path": ".orbit-container-entrypoint.sh",
+          "baselineSha256": "85d6199de22fa0b324a9dd1c709d746d88838cbeccb89f35db811194d75ef25e",
+          "sourceSha256": "da9f223a6eb616b7cb5f165821f92778bb286a95d54875a085f3e275ec6cc692",
+          "targetSha256": "85d6199de22fa0b324a9dd1c709d746d88838cbeccb89f35db811194d75ef25e"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "e3574fc11ea7ecf77dad5dd1911553434a530331f11c27791a08f9325f1e2a9a",
+      "reason": "Composição própria da Gastro Oceânica: o calendário navega ao registro de atendimento/bloqueio após a ACL já filtrada, e o wrapper de Registros apresenta o temporizador administrativo do atendimento; mantém o Workspace como base e as regras comuns da UI.",
+      "recordedAt": "2026-11-22T04:21:59.759Z",
+      "files": [
+        {
+          "path": "apps/web/app/calendar/page.tsx",
+          "baselineSha256": "121d11515a03c1d2732ed567a14ae8a97b5d6466725be97c22f8041763d90017",
+          "sourceSha256": "8c9f0bdd5870ac5120634dc847f8eef742e2f845384e51d0ecb000a979465137",
+          "targetSha256": "991e1a53188976c48fcf0733f72ed2697a3aeb8864be16fcdf01a78555f8fdf9"
+        },
+        {
+          "path": "apps/web/plugins/records/ExtensionPage.tsx",
+          "baselineSha256": "be6af89b4c5f54432559b046ad78b5a5ef4b32e0461a8059c53d1bfeda48463d",
+          "sourceSha256": "4875e0c509217bc6826cf40057ba1ca12346ad908332b5cee219871d57d7bf85",
+          "targetSha256": "6ce54626342bdb04671e2d6feb8641ea6a1ec353a947e57734492f1f049b5056"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "55368aaddf18af8a95c90e83ab7f0aaf6c5779f54cd8e19210e2958393c6ea9f",
+      "reason": "A cobertura da Gastro Oceânica valida a persona do perfil e exemplos sintéticos do plugin clínico com permissões efetivas; Forge mantém testes genéricos do contrato compartilhado. O arquivo não fazia parte do snapshot original e a ausência do baseline fica explícita no manifesto.",
+      "recordedAt": "2026-11-24T23:05:10.366Z",
+      "files": [
+        {
+          "path": "apps/api/src/access/profile-simulation-context.spec.ts",
+          "baselineSha256": null,
+          "baselineStatus": "not-captured-at-generation",
+          "sourceSha256": "df7f791702e89035037965580d516e98807e2b3446de41e7f48e3b77c4aa3cbc",
+          "targetSha256": "c962c9ae976a6079295f32b549f5f87a3648518dabf17f31c1c6b15c37d7b662"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "631cd3a0c185995291b9c91d1b33e7c597f0c40bf66e82ad4da467377af73ce9",
+      "reason": "O proxy da Web deste runtime usa a porta API 4011, conforme a configuração isolada da Gastro Oceânica; a base Workspace mantém a porta 4000. A diferença é necessária para o produto e é verificada pelo arquivo de configuração do próprio runtime.",
+      "recordedAt": "2026-11-24T23:06:51.690Z",
+      "files": [
+        {
+          "path": "apps/web/next.config.ts",
+          "baselineSha256": "949ec042206db98bacfc757d07d7d2025f64952d3bfb7a41fd0b1174b26aeeb7",
+          "baselineStatus": "captured",
+          "sourceSha256": "949ec042206db98bacfc757d07d7d2025f64952d3bfb7a41fd0b1174b26aeeb7",
+          "targetSha256": "f5c2c02c35b6ab3129d0c98ebb725151525982fd37a131ec345d437ee928b920"
+        }
+      ]
+    }
   ]
 }

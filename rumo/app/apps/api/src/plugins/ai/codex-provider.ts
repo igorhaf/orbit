@@ -10,7 +10,8 @@ import {spawnWorkspaceProcess} from '../../execution/workspace-process';
 import {currentWorkspaceWriteLease} from '../../execution/workspace-coordinator';
 import {runManagedProcess} from '../../execution/managed-process';
 import { prepareOrbitCodexHome } from '../../codex-home';
-import { orbitArchitecturePrompt } from '../../orbit-architecture';
+import { orbitArchitecturePrompt, orbitContextRuntime } from '../../orbit-architecture';
+import { aiCodeAssistanceUnavailableMessage, assertAiTextAssistanceExecution, assertAiTextAssistanceOnly, canUseAiCodeDevelopment, codexCodeExecutionToolArgs, filterAiTextAssistanceOutput } from '../../execution/runtime-code-policy';
 import { captureFileScope } from '../../execution/file-scope';
 import {runProjectChecks} from '../../execution/project-checks';
 import {redact} from '../../execution/security';
@@ -50,31 +51,49 @@ export class CodexAiService {
 
   async complete(instruction: string, model?: string, effort?: string): Promise<string> {
     // Text generation is not authorization to edit the application's source.
+    assertAiTextAssistanceOnly(orbitContextRuntime,instruction);
     const result=await this.run(instruction, process.cwd(), model, effort, undefined, undefined, undefined, undefined, 'planning');
-    return typeof result==='string'?result:result.output;
+    return filterAiTextAssistanceOutput(orbitContextRuntime,typeof result==='string'?result:result.output);
   }
   async execute(instruction: string, projectPath: string, model: string, effort: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[], writeScope?:string[], projectChecks:string[][]=[], allowQuestions=false, multiAgents=false, contextDelivery?:ContextDeliveryContract,contextBridge?:ContextBridgeExecutorHandle): Promise<CodexExecution> {
+    assertAiTextAssistanceOnly(orbitContextRuntime,instruction);
+    const codeDevelopmentAllowed=canUseAiCodeDevelopment(orbitContextRuntime);
+    // Product APIs may retain legacy card settings, but assistive-only runtimes
+    // must never inherit a writable mode, file scope, or process checks.
+    const effectiveExecutionMode=codeDevelopmentAllowed?executionMode:'planning';
+    const effectiveWriteScope=codeDevelopmentAllowed?writeScope:undefined;
+    const effectiveProjectChecks=codeDevelopmentAllowed?projectChecks:[];
+    assertAiTextAssistanceExecution(orbitContextRuntime,effectiveExecutionMode,(effectiveWriteScope?.length??0)>0,effectiveProjectChecks.length>0);
+    const guardedProgress:Progress|undefined=!codeDevelopmentAllowed&&progress?(message,output,replace,details)=>{
+      if(output)return;
+      if(details?.fileChanges?.length||details?.activity)return;
+      progress(message,output,replace,details);
+    }:progress;
     if(contextBridge)throw new HttpException('Context Bridge Codex não homologado; configuração MCP e sandbox preservados.',409);
     const lease=currentWorkspaceWriteLease();
-    if((executionMode!=='planning'||writeScope!==undefined||projectChecks.length)&&!lease)throw new HttpException('Execução mutável sem proteção compartilhada do workspace.',409);
+    if((effectiveExecutionMode!=='planning'||effectiveWriteScope!==undefined||effectiveProjectChecks.length)&&!lease)throw new HttpException('Execução mutável sem proteção compartilhada do workspace.',409);
     await lease?.assertActive();
     await assertIsolatedExecutionRoot(projectPath);
-    assertIsolatedChecks(projectChecks);
-    const verify=writeScope===undefined?null:await captureFileScope(projectPath,writeScope);
+    assertIsolatedChecks(effectiveProjectChecks);
+    const verify=effectiveWriteScope===undefined?null:await captureFileScope(projectPath,effectiveWriteScope);
     try{
-      const scoped=writeScope===undefined?instruction:`ESCRITA LIMITADA A ESTES ARQUIVOS (alterações fora desta lista interrompem a execução; restauração exige autoria comprovada):\n${writeScope.join('\n')}\n\n${instruction}`;
-      const result=await this.run(scoped, projectPath, model, effort, progress, sessionId, onSessionId, onHeartbeat, executionMode, images, multiAgents,contextDelivery,instruction);
+      const scoped=effectiveWriteScope===undefined?instruction:`ESCRITA LIMITADA A ESTES ARQUIVOS (alterações fora desta lista interrompem a execução; restauração exige autoria comprovada):\n${effectiveWriteScope.join('\n')}\n\n${instruction}`;
+      const result=await this.run(scoped, projectPath, model, effort, guardedProgress, sessionId, onSessionId, onHeartbeat, effectiveExecutionMode, images, multiAgents,contextDelivery,instruction);
       if(verify)await verify();
-      if(projectChecks.length&&!(allowQuestions&&extractPromptQuestion(typeof result==='string'?result:result.output))){
+      if(effectiveProjectChecks.length&&!(allowQuestions&&extractPromptQuestion(typeof result==='string'?result:result.output))){
         progress?.('Validando as verificações obrigatórias do projeto…');
         const heartbeat=setInterval(()=>void Promise.resolve(onHeartbeat?.()).catch(()=>undefined),5000);
-        try{await runProjectChecks(projectPath,projectChecks,90000,lease?.signal)}finally{clearInterval(heartbeat)}
+        try{await runProjectChecks(projectPath,effectiveProjectChecks,90000,lease?.signal)}finally{clearInterval(heartbeat)}
       }
       if(verify)await verify();
-      return typeof result==='string'?{output:result,sessionId:sessionId||null,fileChanges:[],activities:[]}:result;
+      const resultObject=typeof result==='string'?{output:result,sessionId:sessionId||null,fileChanges:[],activities:[]}:result;
+      if(!codeDevelopmentAllowed&&(resultObject.fileChanges.length||resultObject.activities.length))throw new HttpException({code:'ai_code_development_unavailable',message:aiCodeAssistanceUnavailableMessage()},403);
+      const safeOutput=filterAiTextAssistanceOutput(orbitContextRuntime,resultObject.output);
+      if(!codeDevelopmentAllowed&&progress)progress(safeOutput,true,true);
+      return {...resultObject,output:safeOutput};
     }catch(error){
       if(verify){
-        if(projectChecks.length){const restored=await verify.rollback();if(restored.length)progress?.('As alterações da execução reprovada foram restauradas.');}
+        if(effectiveProjectChecks.length){const restored=await verify.rollback();if(restored.length)progress?.('As alterações da execução reprovada foram restauradas.');}
         else await verify();
       }
       throw error;
@@ -131,9 +150,10 @@ export class CodexAiService {
       if(contextDelivery){const receipt=prepareContextDelivery(compiledInstruction,envelope,contextDelivery);await contextDelivery.onDelivery?.(receipt);}
       await new Promise<void>((resolve, reject) => {
         const executionPolicy = currentIsolatedExecution() ? isolatedCodexPolicy(executionMode!=='planning') : executionMode === 'planning' ? ['--sandbox', 'read-only'] : ['--dangerously-bypass-approvals-and-sandbox'];
+        const agentOptions=[...codexCodeExecutionToolArgs(orbitContextRuntime),...(multiAgents?['--enable','multi_agent']:[])];
         const command = sessionId
-          ? ['exec', '-C', workingDirectory, ...executionPolicy, '--skip-git-repo-check', ...(multiAgents ? ['--enable', 'multi_agent'] : []), 'resume', sessionId, ...(model ? ['--model', model] : []), ...(effort ? ['-c', `model_reasoning_effort=${JSON.stringify(effort)}`] : [])]
-          : ['exec', ...executionPolicy, '--skip-git-repo-check', ...(multiAgents ? ['--enable', 'multi_agent'] : []), ...(model ? ['--model', model] : []), ...(effort ? ['-c', `model_reasoning_effort=${JSON.stringify(effort)}`] : []), '-C', workingDirectory];
+          ? ['exec', ...agentOptions, '-C', workingDirectory, ...executionPolicy, '--skip-git-repo-check', 'resume', sessionId, ...(model ? ['--model', model] : []), ...(effort ? ['-c', `model_reasoning_effort=${JSON.stringify(effort)}`] : [])]
+          : ['exec', ...agentOptions, ...executionPolicy, '--skip-git-repo-check', ...(model ? ['--model', model] : []), ...(effort ? ['-c', `model_reasoning_effort=${JSON.stringify(effort)}`] : []), '-C', workingDirectory];
         const child = spawnWorkspaceProcess(executable, [
           ...command,
           ...imageFiles.flatMap(image=>['--image',image]),
@@ -253,7 +273,7 @@ export class CodexAiService {
       const detail = error instanceof Error ? error.message : '';
       if (sessionId && /(?:no (?:saved )?(?:session|conversation|thread|rollout)|(?:session|conversation|thread|rollout).*(?:not found|does not exist|could not be found)|could not find (?:the )?(?:session|conversation|thread|rollout))/i.test(detail)) {
         progress?.('A sessão anterior não está disponível neste armazenamento; iniciando uma nova sessão.');
-        return await this.run(instruction, workingDirectory, model, effort, progress, null, onSessionId, onHeartbeat, executionMode, images, multiAgents,contextDelivery,compiledInstruction);
+        return await this.run(instruction, workingDirectory, model, effort, progress, null, onSessionId, onHeartbeat, executionMode, images, multiAgents, contextDelivery, compiledInstruction);
       }
       console.error('[CodexAi] Execução falhou.',redact(detail));
       await sessionPersistence;

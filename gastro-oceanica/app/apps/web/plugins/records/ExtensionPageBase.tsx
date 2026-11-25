@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { api, send, authenticatedBlob, User } from "@/lib/api";
 import {
@@ -9,7 +10,8 @@ import {
   accessButton as button,
   accessPanel as panel,
 } from "@/components/access-shell";
-import SchemaFields, { Schema, fieldLabel } from "./SchemaFields";
+import SchemaFields, { Schema, fieldAccessPayload, fieldAccessState, fieldLabel } from "./SchemaFields";
+import { editableRecordKindIds, writableRecordKindIds } from "./record-write-access";
 
 type Kind = {
   id: string;
@@ -20,6 +22,10 @@ type Kind = {
   stateLabels?: Record<string, string>;
   hiddenTransitions?: string[];
   searchableFields?: string[];
+  titlePolicy?: { mode: "fixed"; value: string; displayField?: string };
+  fieldAccess?: Record<string, { read: string; write: string }>;
+  templatePreview?: { fields: string[]; tokens: Record<string, string> };
+  relatedRecordKinds?: Array<{ pluginId: string; kind: string; label: string }>;
   personalOwnerField?: string;
   selfServiceCreate?: boolean;
   detailActions?: Array<{
@@ -69,6 +75,9 @@ function recordKindsInSchema(schema: Schema): string[] {
 function pathValue(source: Record<string, unknown>, path: string): unknown {
   return path.split(".").reduce<unknown>((value, key) => value && typeof value === "object" ? (value as Record<string, unknown>)[key] : undefined, source);
 }
+function previewTemplate(value: string, tokens: Record<string, string>) {
+  return value.replace(/#[a-z_]+#/gi, token => tokens[token] ?? token);
+}
 function fillActionPath(path: string, values: Record<string, string | number>) {
   return path.replace(/\{([a-zA-Z][a-zA-Z0-9_]*)\}/g, (_match, key: string) => {
     const value = values[key];
@@ -93,6 +102,7 @@ type RecordRow = {
   revision: number;
   payload: Record<string, unknown>;
 };
+type RelatedRecordRow = RecordRow & { pluginId: string; targetLabel: string };
 type RecordCount = { kind: string; state: string; count: number };
 type Detail = RecordRow & {
   next_states: string[];
@@ -111,6 +121,7 @@ type Detail = RecordRow & {
     relation: string;
   }>;
 };
+export type ExtensionDetail = Detail;
 type Integrity = {
   valid: boolean;
   events: number;
@@ -151,15 +162,16 @@ const stateLabel = (state: string, labels?: Record<string, string>) =>
     running: "Em contagem",
     paused: "Pausado",
   })[state] || state;
-export default function ExtensionPage({ pluginId, workspaceId, recordId, embedded=false, onChanged, summaryCards=[] }: { pluginId: string; workspaceId?:string;recordId?:string;embedded?:boolean;onChanged?:()=>Promise<void>;summaryCards?:ExtensionSummaryCard[] }) {
+export default function ExtensionPage({ pluginId, workspaceId, recordId, embedded=false, onChanged, summaryCards=[], detailAdornment }: { pluginId: string; workspaceId?:string;recordId?:string;embedded?:boolean;onChanged?:()=>Promise<void>;summaryCards?:ExtensionSummaryCard[];detailAdornment?:(detail:Detail)=>ReactNode }) {
   const searchParams = useSearchParams();
   const [user, setUser] = useState<User | null>(null),
     [plugin, setPlugin] = useState<Plugin | null>(null),
     [spaces, setSpaces] = useState<Workspace[]>([]),
     [workspace, setWorkspace] = useState("");
-  const [workspaceAccess, setWorkspaceAccess] = useState({
+  const [workspaceAccess, setWorkspaceAccess] = useState<{ write: boolean; publish: boolean; writeKinds?: string[] }>({
     write: false,
     publish: false,
+    writeKinds: [],
   });
   const [rows, setRows] = useState<RecordRow[]>([]),
     [referenceRowsSnapshot, setReferenceRowsSnapshot] = useState<{ key: string; rows: RecordRow[] }>({ key: "", rows: [] }),
@@ -199,6 +211,14 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
     [sourceRevision, setSourceRevision] = useState(1);
   const [relatedRecord, setRelatedRecord] = useState("");
   const [relatedRevision, setRelatedRevision] = useState(1);
+  const [relatedRowsSnapshot, setRelatedRowsSnapshot] = useState<{ key: string; rows: RelatedRecordRow[] }>({ key: "", rows: [] });
+  const [relatedRecordSearch, setRelatedRecordSearch] = useState("");
+  const [activeRelatedSearch, setActiveRelatedSearch] = useState("");
+  const allowedRelatedTargets = useMemo(() => pluginId === "documents" ? plugin?.kinds.find(item => item.id === "document")?.relatedRecordKinds || [] : [], [pluginId, plugin]);
+  const relatedDocumentFilter = pluginId === "documents" && kindFilter === "document" && allowedRelatedTargets.length > 0;
+  const activeRelationField = relationFilter?.field || (relatedDocumentFilter ? "related_record_id" : "");
+  const relatedRowsKey = `${workspace}:${activeRelatedSearch}:${JSON.stringify(allowedRelatedTargets)}`;
+  const relatedRows = relatedRowsSnapshot.key === relatedRowsKey ? relatedRowsSnapshot.rows : [];
   const [detailActionValues, setDetailActionValues] = useState<Record<string, string>>({});
   const selection = useRef(0);
   const formSelection = useRef(0);
@@ -216,14 +236,39 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
       setPayload((current) => ({ ...current, form_id: recordId, form_revision: snapshot.revision, answers: preserveAnswers ? current.answers || {} : {} }));
     } catch (error) { if (generation === formSelection.current) setError((error as Error).message); }
   }
-  const editableKinds = (plugin?.kinds || []).filter((item) => !item.serverCreated);
+  const writableKindIds = writableRecordKindIds(workspaceAccess, (plugin?.kinds || []).map(item => item.id));
+  const catalogEditableKinds = (plugin?.kinds || []).filter((item) => !item.serverCreated);
+  const editableKinds = catalogEditableKinds.filter((item) => writableKindIds.includes(item.id));
   const visibleRows = kindFilter ? rows.filter((row) => row.kind === kindFilter) : rows;
   const definition = plugin?.kinds.find(
     (item) => item.id === (editing ? kind : detail?.kind || kind || kindFilter),
   );
+  const fieldPermissions = fieldAccessState(definition?.fieldAccess, user?.permissions || [], Boolean(user?.is_root));
+  const displayRecordTitle = (row: RecordRow) => {
+    const policy = plugin?.kinds.find((item) => item.id === row.kind)?.titlePolicy;
+    const display = policy?.displayField ? row.payload[policy.displayField] : undefined;
+    return typeof display === "string" && display.trim() ? display : row.title;
+  };
+  const renderDetailValue = (key: string, value: unknown) => {
+    const schema = definition?.schema.properties?.[key];
+    const relationKind = Array.isArray(value) ? schema?.items?.recordKind : typeof value === "string" ? schema?.recordKind : undefined;
+    const relationIds = Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === "string")
+      : typeof value === "string" && relationKind ? [value] : [];
+    if (!relationKind || relationIds.length === 0) return typeof value === "object"
+      ? <pre className="max-w-full whitespace-pre-wrap break-all rounded bg-black/15 p-3">{JSON.stringify(value, null, 2)}</pre>
+      : String(value);
+    return <div className="flex flex-wrap gap-2">{relationIds.map((id, index) => {
+      const related = referenceRows.find((row) => row.kind === relationKind && row.id === id);
+      if (!related) return <span key={`${id}:${index}`} className="text-[#626f86]">Registro relacionado indisponível</span>;
+      const query = new URLSearchParams({ workspace, kind: relationKind, record: id });
+      return <Link key={`${id}:${index}`} href={`/extensions/${encodeURIComponent(pluginId)}?${query.toString()}`}
+        className="rounded bg-[#e9f2ff] px-2 py-1 font-medium text-[#0c66e4] hover:underline">{displayRecordTitle(related)}</Link>;
+    })}</div>;
+  };
   const selfCreateKind = Boolean(definition?.selfServiceCreate && definition.personalOwnerField && user);
-  const editableKindsForForm = selfCreateKind ? editableKinds.filter((item) => item.id === kindFilter) : editableKinds;
-  const canWrite = Boolean(user?.is_root || workspaceAccess.write || selfCreateKind),
+  const editableIds = new Set(editableRecordKindIds(workspaceAccess, catalogEditableKinds.map(item => item.id), kindFilter, selfCreateKind));
+  const editableKindsForForm = catalogEditableKinds.filter((item) => editableIds.has(item.id));
+  const canWrite = Boolean(user?.is_root || editableKindsForForm.length > 0 || selfCreateKind),
     canPublish = Boolean(user?.is_root || workspaceAccess.publish);
   const countRecords = (kindId: string, states?: string[]) => recordCounts.filter((row) => row.kind === kindId && (!states || states.includes(row.state))).reduce((total, row) => total + row.count, 0);
   const staffSummary = Boolean(user?.is_root || workspaceAccess.write || workspaceAccess.publish);
@@ -248,7 +293,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
           if (requestedWorkspace && workspaces.some((space) => space.id === requestedWorkspace)) {
             void Promise.all([
               api<RecordRow[]>(recordsUrl(pluginId, requestedWorkspace, "", requestedKind)),
-              api<{ write: boolean; publish: boolean }>(`/extensions/${pluginId}/workspaces/${encodeURIComponent(requestedWorkspace)}/access`),
+              api<{ write: boolean; publish: boolean; writeKinds?: string[] }>(`/extensions/${pluginId}/workspaces/${encodeURIComponent(requestedWorkspace)}/access`),
               requestedRecord ? api<Detail>(`/extensions/${pluginId}/records/${encodeURIComponent(requestedRecord)}`) : Promise.resolve(null),
               api<{ counts: RecordCount[] }>(`/extensions/${pluginId}/workspaces/${encodeURIComponent(requestedWorkspace)}/summary`),
             ]).then(([records, permissions, selected, summary]) => {
@@ -299,10 +344,24 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
     return () => { active = false; };
   }, [detail?.kind, editing, kind, plugin, pluginId, referenceRowsKey, referenceSourceKind, workspace]);
 
+  useEffect(() => {
+    let active = true;
+    if (!workspace || pluginId !== "documents" || !allowedRelatedTargets.length || (activeRelatedSearch && activeRelatedSearch.replace(/\s/g, "").length < 2)) {
+      return () => { active = false; };
+    }
+    Promise.all(allowedRelatedTargets.map(async target => {
+      const rows = await api<RecordRow[]>(recordsUrl(target.pluginId, workspace, activeRelatedSearch, target.kind));
+      return rows.map(row => ({ ...row, pluginId: target.pluginId, targetLabel: target.label }));
+    }))
+      .then(groups => { if (active) setRelatedRowsSnapshot({ key: relatedRowsKey, rows: groups.flat() }); })
+      .catch(() => { if (active) setRelatedRowsSnapshot({ key: relatedRowsKey, rows: [] }); });
+    return () => { active = false; };
+  }, [activeRelatedSearch, allowedRelatedTargets, pluginId, relatedRowsKey, workspace]);
+
   async function chooseWorkspace(id: string) {
     const request = ++selection.current;
     setWorkspace(id);
-    setWorkspaceAccess({ write: false, publish: false });
+    setWorkspaceAccess({ write: false, publish: false, writeKinds: [] });
     setDetail(null);
     setEditing(false);
     setRows([]);
@@ -315,7 +374,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
     try {
       const [records, permissions, summary] = await Promise.all([
         api<RecordRow[]>(recordsUrl(pluginId, id, "", kindFilter)),
-        api<{ write: boolean; publish: boolean }>(
+        api<{ write: boolean; publish: boolean; writeKinds?: string[] }>(
           `/extensions/${pluginId}/workspaces/${id}/access`,
         ),
         api<{ counts: RecordCount[] }>(`/extensions/${pluginId}/workspaces/${id}/summary`),
@@ -340,7 +399,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
     setSearching(true);
     setError("");
     try {
-      const relationField = relationFilter?.field || "";
+      const relationField = activeRelationField;
       setRows(await api<RecordRow[]>(recordsUrl(pluginId, workspace, query, kindFilter, relationField, relationValues[relationField] || [])));
       setActiveSearch(query);
     } catch (error) {
@@ -368,7 +427,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
       const result = (await callback()) as RecordRow | undefined;
       setRows(
         await api<RecordRow[]>(
-          recordsUrl(pluginId, workspace, activeSearch, kindFilter, relationFilter?.field || "", relationValues[relationFilter?.field || ""] || []),
+          recordsUrl(pluginId, workspace, activeSearch, kindFilter, activeRelationField, relationValues[activeRelationField] || []),
         ),
       );
       const summary = await api<{ counts: RecordCount[] }>(`/extensions/${pluginId}/workspaces/${workspace}/summary`);
@@ -401,6 +460,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
     setSourceRevision(Number(row?.payload.source_revision || 1));
   }
   async function save() {
+    const payloadForWrite = fieldAccessPayload(payload, definition?.fieldAccess, user?.permissions || [], Boolean(user?.is_root));
     if (pluginId === "documents" && kind === "document") {
       if (!file) throw new Error("Selecione um arquivo.");
       if (file.size > 8388608) throw new Error("O arquivo excede 8 MB.");
@@ -446,16 +506,40 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
     return detail
       ? send(`/extensions/${pluginId}/records/${detail.id}/versions`, "POST", {
           title,
-          payload,
+          payload: payloadForWrite,
           reason,
           expected_revision: detail.revision,
           operation_key: operationKey(),
         })
       : send(
-          recordsUrl(pluginId, workspace, activeSearch, kindFilter, relationFilter?.field || "", relationValues[relationFilter?.field || ""] || []),
+          recordsUrl(pluginId, workspace, activeSearch, kindFilter, activeRelationField, relationValues[activeRelationField] || []),
           "POST",
-          { kind, title, payload, operation_key: operationKey() },
+          { kind, title, payload: payloadForWrite, operation_key: operationKey() },
         );
+  }
+  async function suggestNextFreeSlot() {
+    const patientId = typeof payload.patient_id === "string" ? payload.patient_id : "";
+    const professionalId = typeof payload.professional_id === "string" ? payload.professional_id : "";
+    const serviceId = typeof payload.service_id === "string" ? payload.service_id : "";
+    if (!patientId || !professionalId || !serviceId) {
+      setError("Selecione uma pessoa atendida, um profissional e um procedimento/serviço antes de buscar um horário.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    setMessage("");
+    try {
+      const query = new URLSearchParams({ patient_id: patientId, professional_id: professionalId, service_id: serviceId });
+      const suggestion = await api<{ starts_at: string; ends_at: string; duration_minutes: number }>(
+        `/gastro-clinic/workspaces/${encodeURIComponent(workspace)}/next-free-slot?${query.toString()}`,
+      );
+      setPayload(current => ({ ...current, starts_at: suggestion.starts_at, ends_at: suggestion.ends_at }));
+      setMessage("Horário sugerido. Ele não foi reservado e será validado novamente ao salvar.");
+    } catch (error) {
+      setError((error as Error).message);
+    } finally {
+      setBusy(false);
+    }
   }
   async function transition(body: Record<string, unknown>, reasonOverride?: string) {
     if (!detail) return;
@@ -588,6 +672,21 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                     </select>
                     <span className="mt-1 block text-xs text-[#8d99a8]">A lista considera pessoas associadas a qualquer profissional selecionado.</span>
                   </label>}
+                  {relatedDocumentFilter && <label className="block text-sm">
+                    Filtrar por cadastro administrativo
+                    <span className="mt-1 flex gap-2">
+                      <input className={`${input} min-w-0 flex-1`} value={relatedRecordSearch} maxLength={120} aria-label="Buscar cadastro administrativo" placeholder="Buscar cadastro" onChange={event => setRelatedRecordSearch(event.target.value)} />
+                      <button type="button" className={button} disabled={relatedRecordSearch.trim().length === 1} onClick={() => setActiveRelatedSearch(relatedRecordSearch.trim())}>Buscar</button>
+                    </span>
+                    <select multiple aria-label="Filtrar por cadastro administrativo" size={Math.min(6, Math.max(3, relatedRows.length))}
+                      value={relationValues.related_record_id || []}
+                      onChange={event => setRelationValues(current => ({ ...current,
+                        related_record_id: Array.from(event.currentTarget.selectedOptions, option => option.value) }))}
+                      className={`${input} mt-1 block w-full`}>
+                      {relatedRows.map(row => <option key={row.id} value={row.id}>{row.title}</option>)}
+                    </select>
+                    <span className="mt-1 block text-xs text-[#8d99a8]">A busca retorna apenas arquivos vinculados a cadastros que você pode consultar.</span>
+                  </label>}
                 </form>
                 <p className="mb-3 text-xs">Até 100 resultados mais recentes.</p>
                 <div className="space-y-2">
@@ -599,7 +698,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                       aria-pressed={detail?.id === row.id}
                       className="block min-h-11 w-full min-w-0 rounded border p-3 text-left"
                     >
-                      <strong className="break-words">{row.title}</strong>
+                      <strong className="break-words">{displayRecordTitle(row)}</strong>
                       <span className="block text-xs text-[#8d99a8]">{plugin?.kinds.find((item) => item.id === row.kind)?.label || row.kind}</span>
                       <span className="block text-sm">
                         {stateLabel(row.state, plugin?.kinds.find((item) => item.id === row.kind)?.stateLabels)} · v{row.revision}
@@ -631,6 +730,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                           formSelection.current++;
                           setFormSchema(null);
                           setKind(event.target.value);
+                          setTitle(plugin?.kinds.find(item => item.id === event.target.value)?.titlePolicy?.value || "");
                           setPayload({});
                         }}
                       >
@@ -649,16 +749,20 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                         {detail && !rows.some((row) => row.id === payload.form_id) && <option value={String(payload.form_id)}>{String(payload.form_id)} · v{String(payload.form_revision)}</option>}
                       </select>
                     </label>}
-                    <label className="block">
-                      Título
-                      <input
-                        className={input}
-                        required
-                        maxLength={240}
-                        value={title}
-                        onChange={(event) => setTitle(event.target.value)}
-                      />
-                    </label>
+                    {definition?.titlePolicy ? (
+                      <p className="rounded border p-3 text-sm">Título gerido pelo sistema: {definition.titlePolicy.value}</p>
+                    ) : (
+                      <label className="block">
+                        Título
+                        <input
+                          className={input}
+                          required
+                          maxLength={240}
+                          value={title}
+                          onChange={(event) => setTitle(event.target.value)}
+                        />
+                      </label>
+                    )}
                     {pluginId === "documents" && kind === "document" ? (
                       <>
                         <label className="block">
@@ -688,11 +792,22 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                         </label>
                         <details className="rounded border p-3">
                           <summary>Relacionar a um registro ou processo (opcional)</summary>
-                          <p className="my-2 text-sm">Preserva a versão do processo a que este comprovante pertence.</p>
-                          <div className="grid gap-3 sm:grid-cols-2">
-                            <label>ID do registro<input className={input} value={relatedRecord} onChange={(event) => setRelatedRecord(event.target.value)} /></label>
-                            <label>Versão do registro<input className={input} min={1} type="number" value={relatedRevision} onChange={(event) => setRelatedRevision(Number(event.target.value))} /></label>
+                          <p className="my-2 text-sm">Escolha um registro que você pode consultar neste workspace. O vínculo guarda a versão selecionada; não transforma o arquivo em documento clínico.</p>
+                          <div className="mb-3 flex gap-2">
+                            <input className={`${input} min-w-0 flex-1`} value={relatedRecordSearch} maxLength={120} aria-label="Buscar cadastro para relacionar" placeholder="Buscar cadastro administrativo" onChange={event => setRelatedRecordSearch(event.target.value)} />
+                            <button type="button" className={button} disabled={relatedRecordSearch.trim().length === 1} onClick={() => setActiveRelatedSearch(relatedRecordSearch.trim())}>Buscar</button>
                           </div>
+                          <label className="block">Registro relacionado
+                            <select className={input} value={relatedRows.some(row => row.id === relatedRecord && row.revision === relatedRevision) ? `${relatedRows.find(row => row.id === relatedRecord && row.revision === relatedRevision)!.pluginId}:${relatedRecord}:${relatedRevision}` : relatedRecord ? "__current__" : ""} onChange={event => {
+                              const selected = relatedRows.find(row => `${row.pluginId}:${row.id}:${row.revision}` === event.target.value);
+                              if (selected) { setRelatedRecord(selected.id); setRelatedRevision(selected.revision); }
+                              else if (event.target.value === "") { setRelatedRecord(""); setRelatedRevision(1); }
+                            }}>
+                              <option value="">Sem vínculo</option>
+                              {relatedRecord && !relatedRows.some(row => row.id === relatedRecord && row.revision === relatedRevision) && <option value="__current__">Vínculo atual preservado</option>}
+                              {relatedRows.map(row => <option key={`${row.pluginId}:${row.id}`} value={`${row.pluginId}:${row.id}:${row.revision}`}>{row.targetLabel} · {row.title} · versão {row.revision}</option>)}
+                            </select>
+                          </label>
                         </details>
                         {variant === "anonymized" && (
                           <div className="grid gap-3 sm:grid-cols-2">
@@ -732,6 +847,9 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                             value={payload}
                             onChange={setPayload}
                             records={[...rows, ...referenceRows]}
+                            hiddenFields={fieldPermissions.hiddenFields}
+                            readOnlyFields={fieldPermissions.readOnlyFields}
+                            writableFields={fieldPermissions.writableFields}
                             skip={
                               pluginId === "workflows" && kind === "process"
                                 ? ["current_state", "protocol"]
@@ -742,6 +860,26 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                                   : []
                             }
                           />
+                        )}
+                        {pluginId === "gastro-clinic" && kind === "appointment" && !detail && canWrite && (
+                          <div className="space-y-2 rounded border p-3">
+                            <button type="button" className={button} disabled={busy} onClick={() => void suggestNextFreeSlot()}>
+                              {busy ? "Buscando horário…" : "Sugerir próximo horário livre"}
+                            </button>
+                            <p className="text-sm">A sugestão segue a disponibilidade configurada e não reserva o horário. A agenda será validada novamente ao salvar.</p>
+                          </div>
+                        )}
+                        {definition?.templatePreview && (
+                          <aside aria-live="polite" className="space-y-2 rounded border p-3">
+                            <h3 className="font-semibold">Prévia demonstrativa local</h3>
+                            <p className="text-sm">Usa nomes fictícios; não envia mensagem nem contata destinatários.</p>
+                            {definition.templatePreview.fields.map(field => typeof payload[field] === "string" && (
+                              <div key={field}>
+                                <strong className="text-sm">{definition.schema.properties?.[field]?.title || (field === "subject" ? "Assunto" : fieldLabel(field))}</strong>
+                                <p className="whitespace-pre-wrap">{previewTemplate(String(payload[field]), definition.templatePreview!.tokens)}</p>
+                              </div>
+                            ))}
+                          </aside>
                         )}
                         <button
                           type="button"
@@ -786,7 +924,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                     <div className="flex flex-wrap justify-between gap-3">
                       <div className="min-w-0">
                         <h2 className="break-words text-xl font-semibold">
-                          {detail.title}
+                          {displayRecordTitle(detail)}
                         </h2>
                         <p>
                           {stateLabel(detail.state, definition?.stateLabels)} · versão {detail.revision}
@@ -806,6 +944,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                           </button>
                         )}
                     </div>
+                    {detailAdornment?.(detail)}
                     {detail.validation_issues !== undefined && detail.validation_issues.length > 0 && (
                       <section
                         aria-label="Validação do registro"
@@ -830,13 +969,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                             {fieldLabel(key)}
                           </dt>
                           <dd className="whitespace-pre-wrap break-words text-sm">
-                            {typeof value === "object" ? (
-                              <pre className="max-w-full whitespace-pre-wrap break-all rounded bg-black/15 p-3">
-                                {JSON.stringify(value, null, 2)}
-                              </pre>
-                            ) : (
-                              String(value)
-                            )}
+                            {renderDetailValue(key, value)}
                           </dd>
                         </div>
                       ))}

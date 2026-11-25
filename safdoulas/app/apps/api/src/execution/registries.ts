@@ -5,6 +5,17 @@ import Ajv from 'ajv';
 import {Executor,ExecutionInput,Integration,Output,Plugin,PluginAction} from './types';
 import {ActionDefinition,CapabilityDefinition,PluginActionContext,PluginDefinition} from '../plugins/contract';
 import {readResource,noSecrets} from './security';
+import {assertAiCodeDevelopmentPluginCanBeEnabled,canExposeAiCodeDevelopmentPlugin} from './runtime-code-policy';
+
+function isSafeInternalNavigationHref(href: string): boolean {
+  if (!href.startsWith('/') || href.startsWith('//') || href.includes('\\')) return false;
+  try {
+    const url = new URL(href, 'https://orbit.invalid');
+    return url.origin === 'https://orbit.invalid' && !url.hash && `${url.pathname}${url.search}` === href;
+  } catch {
+    return false;
+  }
+}
 
 export class ExecutorRegistry {
   private items=new Map<string,Executor>();
@@ -15,6 +26,7 @@ export class ExecutorRegistry {
 export class PluginRegistry {
   private items=new Map<string,Plugin>();
   private disabled=new Set<string>();
+  constructor(private readonly runtimeId='unknown'){}
   private authorizeAction?:(plugin:string,action:string,user:string)=>Promise<void>;
   setAuthorizer(authorize:(plugin:string,action:string,user:string)=>Promise<void>){this.authorizeAction=authorize}
   private ajv=new Ajv({allErrors:true}).addFormat('textarea',{type:'string',validate:()=>true});
@@ -75,12 +87,32 @@ export class PluginRegistry {
       }
       if(definition.immutable!==undefined&&(!Array.isArray(definition.immutable)||definition.immutable.some(state=>typeof state!=='string'||!state.trim())))throw new Error(`Estados imutáveis inválidos para ${plugin.id}.${kind}.`);
       if(definition.uniqueFields!==undefined&&(!Array.isArray(definition.uniqueFields)||new Set(definition.uniqueFields).size!==definition.uniqueFields.length||definition.uniqueFields.some(field=>typeof field!=='string'||!(/^[a-z][a-z0-9_]*$/.test(field))||!Object.hasOwn(definition.schema.properties||{},field))))throw new Error(`Campos únicos inválidos para ${plugin.id}.${kind}.`);
+      const declaredPermissions=new Set((plugin.capabilities||[]).flatMap(capability=>capability.permissions));
+      if(definition.fieldAccess!==undefined){
+        const rules=definition.fieldAccess;
+        if(!rules||typeof rules!=='object'||Array.isArray(rules)||Object.keys(rules).length>100)throw new Error(`Acesso por campo inválido para ${plugin.id}.${kind}.`);
+        const properties=definition.schema.properties||{};
+        const sensitive=new Set(definition.sensitiveFields||[]);
+        const searchable=new Set(definition.searchableFields||[]);
+        const unique=new Set(definition.uniqueFields||[]);
+        const publicFields=new Set(definition.publicRead?.fields||[]);
+        for(const [field,rule] of Object.entries(rules)){
+          if(!/^[a-z][a-z0-9_]*$/.test(field)||!Object.hasOwn(properties,field)||!sensitive.has(field)
+            ||searchable.has(field)||unique.has(field)||publicFields.has(field)||definition.titlePolicy?.displayField===field
+            ||!rule||typeof rule!=='object'||Array.isArray(rule)||Object.keys(rule).length!==2
+            ||typeof rule.read!=='string'||typeof rule.write!=='string'||rule.read===rule.write
+            ||!declaredPermissions.has(rule.read)||!declaredPermissions.has(rule.write))throw new Error(`Regra de acesso por campo inválida para ${plugin.id}.${kind}.${field}.`);
+          this.id(rule.read,'Field read permission');this.id(rule.write,'Field write permission');
+        }
+      }
+      if(definition.relatedRecordKinds!==undefined&&(!Array.isArray(definition.relatedRecordKinds)||definition.relatedRecordKinds.length>20||definition.relatedRecordKinds.some(target=>!target||typeof target.pluginId!=='string'||!/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/.test(target.pluginId)||typeof target.kind!=='string'||!/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/.test(target.kind)||typeof target.label!=='string'||!target.label.trim()||target.label.length>100)||new Set(definition.relatedRecordKinds.map(target=>`${target.pluginId}:${target.kind}`)).size!==definition.relatedRecordKinds.length))throw new Error(`Referências de documentos inválidas para ${plugin.id}.${kind}.`);
       if(definition.selfServiceCreate!==undefined&&(typeof definition.selfServiceCreate!=='boolean'||definition.selfServiceCreate&&(!definition.resourceScoped||!definition.personalOwnerField||!Object.hasOwn(definition.schema.properties||{},definition.personalOwnerField))))throw new Error(`Criação individual inválida para ${plugin.id}.${kind}.`);
       if(definition.publicRead!==undefined&&(!Array.isArray(definition.publicRead.states)||!definition.publicRead.states.length||definition.publicRead.states.some(state=>typeof state!=='string'||!Object.hasOwn(definition.transitions,state))||!Array.isArray(definition.publicRead.fields)||!definition.publicRead.fields.length||new Set(definition.publicRead.fields).size!==definition.publicRead.fields.length||definition.publicRead.fields.some(field=>typeof field!=='string'||!Object.hasOwn(definition.schema.properties||{},field))))throw new Error(`Projeção pública inválida para ${plugin.id}.${kind}.`);
       if(definition.validate!==undefined&&typeof definition.validate!=='function')throw new Error(`Validador semântico inválido para ${plugin.id}.${kind}.`);
       if(definition.resourceScoped!==undefined&&typeof definition.resourceScoped!=='boolean')throw new Error(`Escopo de registro inválido para ${plugin.id}.${kind}.`);
       if(definition.serverCreated!==undefined&&typeof definition.serverCreated!=='boolean')throw new Error(`Origem de criação inválida para ${plugin.id}.${kind}.`);
       if(definition.managePermission!==undefined&&(!definition.resourceScoped||!/^[-a-z0-9_.]+$/.test(definition.managePermission)))throw new Error(`Permissão administrativa inválida para ${plugin.id}.${kind}.`);
+      if(definition.managePermissions!==undefined&&(!definition.resourceScoped||!Array.isArray(definition.managePermissions)||definition.managePermissions.length<1||definition.managePermissions.length>32||new Set(definition.managePermissions).size!==definition.managePermissions.length||definition.managePermissions.some(permission=>typeof permission!=='string'||!/^[-a-z0-9_.]+$/.test(permission)||!declaredPermissions.has(permission)||permission===definition.managePermission)))throw new Error(`Permissões administrativas inválidas para ${plugin.id}.${kind}.`);
       if(definition.availableTransitions!==undefined&&typeof definition.availableTransitions!=='function')throw new Error(`Resolvedor de transições inválido para ${plugin.id}.${kind}.`);
       if(definition.authorizeTransition!==undefined&&typeof definition.authorizeTransition!=='function')throw new Error(`Autorizador de transições inválido para ${plugin.id}.${kind}.`);
       if(definition.prepareTransition!==undefined&&typeof definition.prepareTransition!=='function')throw new Error(`Preparador de transição inválido para ${plugin.id}.${kind}.`);
@@ -101,7 +133,7 @@ export class PluginRegistry {
     this.unique(plugin.contributions?.boardCreators||[],'Board creator');
     for(const creator of plugin.contributions?.boardCreators||[]){this.id(creator.id,'Board creator');this.id(creator.permission,'Board creator permission');if(!creator.name?.trim()||!/^\/[a-z0-9/-]+$/.test(creator.href))throw new Error('Criação de quadro inválida.');}
     for(const item of plugin.contributions?.navigation||[]){
-      this.id(item.id,'Navigation');if(!item.label?.trim()||!/^\/[a-z0-9/-]+$/.test(item.href))throw new Error('Link de navegação inválido.');
+      this.id(item.id,'Navigation');if(!item.label?.trim()||!isSafeInternalNavigationHref(item.href))throw new Error('Link de navegação inválido.');
       for(const group of [item.group,item.section])if(group){this.id(group.id,'Navigation group');if(!group.label?.trim()||(group.order!==undefined&&!Number.isFinite(group.order)))throw new Error('Grupo de navegação inválido.');}
       if(item.section&&!item.group)throw new Error('Seção de navegação exige um grupo.');
       if(item.order!==undefined&&!Number.isFinite(item.order))throw new Error('Ordem de navegação inválida.');
@@ -125,9 +157,19 @@ export class PluginRegistry {
   }
   getById(id:string){const plugin=this.items.get(id);if(!plugin)throw new Error(`Plugin não registrado: ${id}`);return plugin}
   private uninstalled=new Set<string>();
-  setInstalled(id:string,installed:boolean){this.getById(id);if(installed)this.uninstalled.delete(id);else this.uninstalled.add(id)}
+  private assertCodeDevelopmentChainCanBeEnabled(id:string,enabled:boolean){
+    if(!enabled)return;
+    const visited=new Set<string>();
+    const visit=(pluginId:string)=>{
+      if(visited.has(pluginId))return;visited.add(pluginId);
+      assertAiCodeDevelopmentPluginCanBeEnabled(this.runtimeId,pluginId,true);
+      for(const dependency of this.items.get(pluginId)?.dependencies||[])visit(dependency);
+    };
+    visit(id);
+  }
+  setInstalled(id:string,installed:boolean){this.getById(id);this.assertCodeDevelopmentChainCanBeEnabled(id,installed);if(installed)this.uninstalled.delete(id);else this.uninstalled.add(id)}
   isInstalled(id:string){return this.items.has(id)&&!this.isHidden(id)}
-  private isHidden(id:string){return this.uninstalled.has(id)||new Set((process.env.ORBIT_HIDDEN_PLUGINS||'').split(',').map(value=>value.trim()).filter(Boolean)).has(id)}
+  private isHidden(id:string){return this.uninstalled.has(id)||!canExposeAiCodeDevelopmentPlugin(this.runtimeId,id)||new Set((process.env.ORBIT_HIDDEN_PLUGINS||'').split(',').map(value=>value.trim()).filter(Boolean)).has(id)}
   routePlugin(path:string){return [...this.items.values()].find(plugin=>plugin.handlesRoute?.(path))?.id}
   dependencyChain(id:string,requireRegistered=true,trail:string[]=[]):string[]{
     if(trail.includes(id))throw new Error(`Dependência circular: ${[...trail,id].join(' → ')}`);
@@ -147,7 +189,12 @@ export class PluginRegistry {
     if(ids.some(id=>!resolved.includes(id)))throw new Error('Plugin sem layout de cartão.');return resolved;
   }
 
-  setEnabled(id:string,enabled:boolean){this.getById(id);if(enabled)this.disabled.delete(id);else this.disabled.add(id)}
+  setEnabled(id:string,enabled:boolean){
+    this.getById(id);
+    this.assertCodeDevelopmentChainCanBeEnabled(id,enabled);
+    assertAiCodeDevelopmentPluginCanBeEnabled(this.runtimeId,id,enabled);
+    if(enabled)this.disabled.delete(id);else this.disabled.add(id)
+  }
   list(){return [...this.items.values()].filter(plugin=>!this.isHidden(plugin.id))}
   recordAccessPolicies(targetPluginId:string,targetKind:string){
     return this.list().flatMap(plugin=>(plugin.recordAccessPolicies||[])

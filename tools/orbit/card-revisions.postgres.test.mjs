@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
+const runtimes = JSON.parse(readFileSync(join(root, 'orbit.workspace.json'), 'utf8')).runtimes;
 const require = createRequire(join(root, 'forge/app/package.json'));
 const { Pool } = require('pg');
 const pgBin = '/usr/lib/postgresql/16/bin';
@@ -116,11 +117,11 @@ test('card revisions migration and helpers preserve history in an isolated nativ
   });
 
   await t.test('the actual card PATCH SQL rejects concurrent stale overwrites in every runtime', async () => {
-    const statements = ['dev','prod','safdoulas','suinda'].map(runtime => {
-      const source = readFileSync(join(root, runtime, 'app/apps/api/src/main.ts'), 'utf8');
+    const statements = runtimes.map(runtime => {
+      const source = readFileSync(join(root, runtime.app, 'apps/api/src/main.ts'), 'utf8');
       assert.match(source, /c\.card_revision,c\.title,c\.description,slot\.url_token/, 'board response must refresh the effective source revision');
       const statement = source.match(/const card=await this\.db\.one\(`(UPDATE cards SET title=\$2,[^`]+WHERE id=\$1 AND \(\$17::integer IS NULL OR card_revision=\$17\) RETURNING \*)`,/);
-      assert.ok(statement, `${runtime} must preserve the atomic CAS query`);
+      assert.ok(statement, `${runtime.id} must preserve the atomic CAS query`);
       return statement[1];
     });
     assert.ok(statements.every(sql=>sql===statements[0]));

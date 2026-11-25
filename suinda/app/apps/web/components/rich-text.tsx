@@ -5,14 +5,20 @@ import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import Image from 'next/image';
 import { ExternalLink, Github, Link2, Youtube } from 'lucide-react';
-import { getToken, profileSimulationHeaders } from '@/lib/api';
+import { getToken, getProfileSimulation } from '@/lib/api';
 import { Modal } from './ui';
+
+function authHeaders():Record<string,string> {
+  const token=getToken();
+  const roleId=getProfileSimulation();
+  return {...(token?{Authorization:`Bearer ${token}`} :{}),...(roleId?{'X-Orbit-Profile-Simulation':roleId}:{})};
+}
 
 function ProtectedImage({src,alt,onClick}:{src:string;alt:string;onClick?:()=>void}) {
   const [url,setUrl]=useState('');
   useEffect(()=>{
     let active=true;let objectUrl='';
-    fetch(src,{headers:{Authorization:`Bearer ${getToken()||''}`,...profileSimulationHeaders()}}).then(async response=>{
+    fetch(src,{headers:authHeaders()}).then(async response=>{
       if(!response.ok)throw new Error('Imagem indisponível.');
       objectUrl=URL.createObjectURL(await response.blob());
       if(active)setUrl(objectUrl);

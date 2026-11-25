@@ -50,3 +50,14 @@ test('Cofre backup endpoints stop independently of database/configuration backup
  for(const action of [()=>service.listVault('user'),()=>service.createVault('user'),()=>service.downloadVault('user','copy'),()=>service.restoreVault('user','archive'),()=>service.uploadExistingVault('user','archive','connection')])await assert.rejects(action,/não está disponível/);
  const options=await service.options('user');assert.equal(options.destinations[0].id,'local');assert.equal(options.automatic.enabled,false);
 });
+test('Cofre mutations lock a linked card before its vault row and reject link drift',async()=>{
+ const itemId='00000000-0000-4000-8000-000000000041',userId='00000000-0000-4000-8000-000000000042',cardId='00000000-0000-4000-8000-000000000043';
+ const calls:string[]=[],service=new VaultService({} as Db,{} as FeaturesService,{} as PluginRegistry);
+ const client={async query(sql:string){calls.push(sql);if(sql.startsWith('SELECT card_id FROM vault_items'))return{rows:[{card_id:cardId}]};if(sql.startsWith('SELECT card_id,secret_data FROM vault_items'))return{rows:[{card_id:cardId,secret_data:'encrypted'}]};return{rows:[]}}};
+ const access=service as unknown as {lockVaultItemForMutation(client:unknown,id:string,userId:string):Promise<{card_id:string|null;secret_data:string}>};
+ const item=await access.lockVaultItemForMutation(client,itemId,userId);
+ assert.equal(item.card_id,cardId);assert.deepEqual(calls,['SELECT card_id FROM vault_items WHERE id=$1 AND owner_id=$2','LOCK TABLE cards IN ROW EXCLUSIVE MODE','SELECT id FROM cards WHERE id=$1 FOR UPDATE','SELECT card_id,secret_data FROM vault_items WHERE id=$1 AND owner_id=$2 FOR UPDATE']);
+ calls.length=0;
+ const changedLink={async query(sql:string){calls.push(sql);if(sql.startsWith('SELECT card_id FROM vault_items'))return{rows:[{card_id:cardId}]};if(sql.startsWith('SELECT card_id,secret_data FROM vault_items'))return{rows:[{card_id:'00000000-0000-4000-8000-000000000044',secret_data:'encrypted'}]};return{rows:[]}}};
+ await assert.rejects(()=>access.lockVaultItemForMutation(changedLink,itemId,userId),/O vínculo com o cartão mudou/);
+});

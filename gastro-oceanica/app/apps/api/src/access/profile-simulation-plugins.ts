@@ -14,9 +14,12 @@ export type ProfileSimulationPluginContext = {
 export function profileSimulationPluginExamples(
   plugins: readonly PluginDefinition[],
   context: ProfileSimulationPluginContext,
+  isEnabled: (pluginId: string) => boolean = () => true,
 ): ProfileSimulationExample[] {
   const examples: ProfileSimulationExample[] = [];
+  const seenIds = new Set<string>();
   for (const plugin of plugins) {
+    try { if (!isEnabled(plugin.id)) continue; } catch { continue; }
     const provide = plugin.contributions?.profileSimulationExamples;
     if (!provide) continue;
     let values: readonly ProfileSimulationExample[];
@@ -27,8 +30,11 @@ export function profileSimulationPluginExamples(
         || typeof item.title !== 'string' || typeof item.type !== 'string'
         || typeof item.state !== 'string' || typeof item.description !== 'string'
         || item.is_demo !== true) continue;
+      const id = `${plugin.id}:${item.id}`.slice(0, 180);
+      if (seenIds.has(id)) continue;
+      seenIds.add(id);
       examples.push({
-        id: `${plugin.id}:${item.id}`.slice(0, 180),
+        id,
         title: item.title.slice(0, 160), type: item.type.slice(0, 60),
         state: item.state.slice(0, 60), description: item.description.slice(0, 500), is_demo: true,
       });
@@ -42,8 +48,13 @@ export function withProfileSimulationPluginExamples<T extends { records: Array<{
   base: T,
   plugins: readonly PluginDefinition[],
   context: ProfileSimulationPluginContext,
+  isEnabled?: (pluginId: string) => boolean,
 ): T {
   const existing = new Set(base.records.map(record => record.id));
-  const additional = profileSimulationPluginExamples(plugins, context).filter(example => !existing.has(example.id));
+  const additional = profileSimulationPluginExamples(plugins, context, isEnabled).filter(example => {
+    if (existing.has(example.id)) return false;
+    existing.add(example.id);
+    return true;
+  });
   return { ...base, records: [...base.records, ...additional] };
 }

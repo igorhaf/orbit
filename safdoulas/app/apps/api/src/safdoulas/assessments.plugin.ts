@@ -591,6 +591,12 @@ export const safdoulasAssessmentsPlugin: PluginDefinition = {
     permissions: [`plugin.safdoulas-assessments.${action}`],
   })),
   contributions: {
+    profileSimulationExamples: context => context.permissions.includes("plugin.safdoulas-assessments.read") ? [
+      {
+        id: "document-assessment", title: "[DEMO] Análise documental — dimensão pedagógica", type: "evaluation_assignment", state: "assigned",
+        description: "Atividade de avaliação inteiramente fictícia, apresentada somente para contextualizar a leitura do perfil.", is_demo: true,
+      },
+    ] : [],
     navigation: [{ id: "safdoulas-assessments", href: "/safdoulas/assessments", label: "Avaliação" , permission: "plugin.safdoulas-assessments.read", group: { id: "accreditation", label: "Acreditação" }, section: {"id": "workflow", "label": "Tramitação", "order": 2}, order: 3}],
     recordKinds,
   },

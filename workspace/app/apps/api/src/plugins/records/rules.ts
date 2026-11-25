@@ -1,15 +1,30 @@
 import Ajv from "ajv";
 import { HttpException } from "@nestjs/common";
-import type { JsonSchema } from "../contract";
+import type { JsonSchema, RecordKindContribution } from "../contract";
 
 export type Payload = Record<string, unknown>;
 export function invalid(message: string, status = 400): never {
   throw new HttpException({ message }, status);
 }
+export function resolveRecordTitle(definition: RecordKindContribution, submittedTitle: string) {
+  const policy = definition.titlePolicy;
+  if (!policy) return submittedTitle;
+  const properties = (definition.schema.properties || {}) as Record<string, { type?: unknown }>;
+  if (policy.mode !== "fixed" || typeof policy.value !== "string" || !policy.value.trim() || policy.value.length > 240
+    || (policy.displayField !== undefined && (!/^[a-z][a-z0-9_]{0,79}$/.test(policy.displayField)
+      || properties[policy.displayField]?.type !== "string")))
+    throw new Error("Invalid titlePolicy definition for extension record kind.");
+  return policy.value.trim();
+}
 export function assertSemanticValidation(issues: Array<{ severity: "error" | "warning"; code?: string; path: string; message: string }>) {
   const blocking = issues.filter((issue) => issue.severity === "error");
   if (blocking.length)
     invalid(`Dados incompatíveis com as regras do plugin: ${blocking.map((issue) => `${issue.path}: ${issue.message}`).join("; ")}`);
+}
+export function assertRelatedRecordAllowed(definition: RecordKindContribution, pluginId: string, kind: string) {
+  const allowed = definition.relatedRecordKinds;
+  if (allowed && !allowed.some((target) => target.pluginId === pluginId && target.kind === kind))
+    invalid("Este tipo de documento não permite vínculo com esse tipo de registro.", 400);
 }
 export function assertPayloadFieldsImmutable(
   initialState: string,

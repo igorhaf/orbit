@@ -12,7 +12,7 @@ import {workspacesPlugin} from '../workspaces/workspaces.plugin';
 import {alexaOrbitPluginDefinition} from '../alexa-orbit/alexa-orbit.plugin';
 
 test('dependency selection, suspension and reactivation preserve independent configured state',()=>{
- const registry=new PluginRegistry();registry.register(definePlugin(aiPlugin));registry.register(definePlugin(softwareDevelopmentPlugin));
+ const registry=new PluginRegistry('dev');registry.register(definePlugin(aiPlugin));registry.register(definePlugin(softwareDevelopmentPlugin));
  assert.deepEqual(registry.selection(['software-development']),['ai','software-development']);
  registry.setEnabled('ai',false);assert.equal(registry.isEnabled('software-development'),false);
  assert.equal(registry.catalog().find(plugin=>plugin.id==='software-development')?.configuredEnabled,true);
@@ -26,10 +26,37 @@ test('hidden plugins are removed from instance contributions while their routes 
  finally{if(previous===undefined)delete process.env.ORBIT_HIDDEN_PLUGINS;else process.env.ORBIT_HIDDEN_PLUGINS=previous}
 });
 test('missing dependencies and cycles cannot execute; registering the missing dependency repairs availability',()=>{
- const registry=new PluginRegistry();registry.register({...softwareDevelopmentPlugin,dependencies:['ai']});assert.equal(registry.isEnabled('software-development'),false);assert.throws(()=>registry.selection(['software-development']));
+ const registry=new PluginRegistry('dev');registry.register({...softwareDevelopmentPlugin,dependencies:['ai']});assert.equal(registry.isEnabled('software-development'),false);assert.throws(()=>registry.selection(['software-development']));
  registry.register(aiPlugin);assert.equal(registry.isEnabled('software-development'),true);
  const cycle=new PluginRegistry();cycle.register({id:'a',name:'A',version:'1.0.0',dependencies:['b']});assert.throws(()=>cycle.register({id:'b',name:'B',version:'1.0.0',dependencies:['a']}),/circular/);assert.equal(cycle.isEnabled('a'),false);
  assert.throws(()=>definePlugin({id:'self',name:'Self',version:'1.0.0',dependencies:['self']}),/si mesmo/);
+});
+test('code-development plugins are absent from product catalogs and remain visible in engineering runtimes',()=>{
+ const product=new PluginRegistry('rumo');product.register(aiPlugin);product.register(softwareDevelopmentPlugin);
+ assert.equal(product.catalog().some(plugin=>plugin.id==='software-development'),false);
+ assert.equal(product.isInstalled('software-development'),false);
+ assert.equal(product.isEnabled('software-development'),false);
+ assert.throws(()=>product.setEnabled('software-development',true),/Plugins de desenvolvimento de código por IA só podem ser ativados no Forge e no Workspace/);
+ assert.equal(product.isEnabled('software-development'),false);
+ const engineering=new PluginRegistry('prod');engineering.register(aiPlugin);engineering.register(softwareDevelopmentPlugin);
+ assert.equal(engineering.catalog().some(plugin=>plugin.id==='software-development'),true);
+ assert.equal(engineering.isInstalled('software-development'),true);
+});
+test('assistive-only runtimes reject domain plugins with transitive code-development dependencies',()=>{
+ const product=new PluginRegistry('rumo');
+ product.register({id:'codex-ide',name:'Codex IDE',version:'1.0.0'});
+ product.register({id:'internal-tooling',name:'Internal tooling',version:'1.0.0',dependencies:['codex-ide']});
+ product.register({id:'domain-reporting',name:'Domain reporting',version:'1.0.0',dependencies:['internal-tooling']});
+ assert.throws(()=>product.setInstalled('domain-reporting',true),/Plugins de desenvolvimento de código por IA só podem ser ativados no Forge e no Workspace/);
+ assert.throws(()=>product.setEnabled('domain-reporting',true),/Plugins de desenvolvimento de código por IA só podem ser ativados no Forge e no Workspace/);
+ assert.equal(product.isEnabled('domain-reporting'),false);
+ const engineering=new PluginRegistry('dev');
+ engineering.register({id:'codex-ide',name:'Codex IDE',version:'1.0.0'});
+ engineering.register({id:'internal-tooling',name:'Internal tooling',version:'1.0.0',dependencies:['codex-ide']});
+ engineering.register({id:'domain-reporting',name:'Domain reporting',version:'1.0.0',dependencies:['internal-tooling']});
+ assert.doesNotThrow(()=>engineering.setInstalled('domain-reporting',true));
+ assert.doesNotThrow(()=>engineering.setEnabled('domain-reporting',true));
+ assert.equal(engineering.isEnabled('domain-reporting'),true);
 });
 test('an unavailable optional external provider does not suspend the sample domain plugin',()=>{
  const registry=new PluginRegistry();
@@ -69,7 +96,7 @@ test('catalogue explains transitive suspension and leaves explicitly disabled de
 });
 
 test('development classification labels context, denies execution and retains the classification',async()=>{
- const registry=new PluginRegistry();registry.register(aiPlugin);registry.register(softwareDevelopmentPlugin);
+ const registry=new PluginRegistry('dev');registry.register(aiPlugin);registry.register(softwareDevelopmentPlugin);
  let data={ 'software-development':{role:'context'} };
  const db={one:async(sql:string)=>sql.includes('vault_items')||sql.includes('SELECT 1 FROM card_ai_runs')?null:{plugin_ids:['software-development','ai'],data},query:async(sql:string,args:unknown[])=>{if(sql.startsWith('UPDATE'))data={'software-development':{...data['software-development'],...JSON.parse(String(args[2]))}};return []}};
  const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board'} as never,registry);

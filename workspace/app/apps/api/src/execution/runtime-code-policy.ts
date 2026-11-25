@@ -1,16 +1,91 @@
 import { ForbiddenException } from '@nestjs/common';
 
-/**
- * Runtime-level policy for the code-writing/execution product surface.
- * Legacy runtime IDs are retained for compatibility with existing databases;
- * the product names Forge and Workspace map to those IDs until their persisted
- * runtime identities are migrated explicitly.
- */
-const CODE_DEVELOPMENT_RUNTIME_IDS = new Set(['dev', 'prod', 'forge', 'workspace']);
+/** Only the persisted host runtime IDs for Forge and Workspace may use code AI. */
+const CODE_DEVELOPMENT_RUNTIME_IDS = new Set(['dev', 'prod']);
 const CODE_DEVELOPMENT_PLUGIN_IDS = new Set(['software-development', 'codex-ide']);
+const PROJECT_DEVELOPMENT_RESOURCE_KINDS = new Set(['agents', 'skills', 'rules', 'knowledge']);
+
+export function isAiCodeDevelopmentPlugin(pluginId: string): boolean {
+  return CODE_DEVELOPMENT_PLUGIN_IDS.has(pluginId);
+}
+
+export function canExposeAiCodeDevelopmentPlugin(runtimeId: string, pluginId: string): boolean {
+  return !isAiCodeDevelopmentPlugin(pluginId) || canUseAiCodeDevelopment(runtimeId);
+}
 
 export function canUseAiCodeDevelopment(runtimeId: string): boolean {
   return CODE_DEVELOPMENT_RUNTIME_IDS.has(runtimeId);
+}
+
+/** Assistive-only products do not expose project-local development prompts or skills. */
+export function canExposeProjectResourceKind(runtimeId: string, kind: string): boolean {
+  return !PROJECT_DEVELOPMENT_RESOURCE_KINDS.has(kind) || canUseAiCodeDevelopment(runtimeId);
+}
+
+/** Disables Codex's shell and Code Mode gates in assistive-only runtimes. */
+export function codexCodeExecutionToolArgs(runtimeId: string): string[] {
+  if (canUseAiCodeDevelopment(runtimeId)) return [];
+  return ['--disable', 'shell_tool', '--disable', 'code_mode', '--disable', 'code_mode_host'];
+}
+
+const CODE_REQUEST_PATTERNS = [
+  /\b(?:write|generate|create|implement|refactor|edit|modify)\b.{0,72}\b(?:source\s+code|code|script|program|function|class|endpoint|api|sql|migration|component)\b/i,
+  /\b(?:gere|crie|escreva|implemente|refatore|edite|altere|modifique)\b.{0,72}\b(?:c[oó]digo(?:-fonte)?|script|programa|fun[cç][aã]o|classe|endpoint|api|sql|migra[cç][aã]o|componente)\b/i,
+  /\b(?:write|generate|create|implement|refactor|edit|modify)\s+(?:a|an|the|me)?\s*(?:python|typescript|javascript|java|go|rust|bash|shell|react|sql)\s+(?:code|script|program|function|class|component)\b/i,
+  /\b(?:gere|crie|escreva|implemente|refatore|edite|altere|modifique)\s+(?:um|uma|o|a)?\s*(?:script|programa|fun[cç][aã]o|classe|componente)\s+(?:em|com|usando)\s+(?:python|typescript|javascript|java|go|rust|bash|shell|react|sql)\b/i,
+];
+
+const CODE_OUTPUT_PATTERNS = [
+  /```\s*(?:[a-z0-9_+#.-]+)?\s*\r?\n[\s\S]*?```/i,
+  // A shell command is executable code even when the model omits a fenced block.
+  // Keep the allowlist limited to common development/administration commands so
+  // ordinary prose such as "run the meeting" does not trigger this policy.
+  /^\s*(?:\$\s*)?(?:npm|pnpm|yarn|bun|node|npx|python3?|pip|uv|pytest|bash|sh|make|go|cargo|rustc|java|javac|git|docker|podman|kubectl|helm|terraform|ansible|psql|curl|wget|chmod|chown|systemctl|ssh)\s+(?:install|add|exec|run|test|build|start|stop|restart|status|push|pull|clone|checkout|commit|merge|rebase|reset|clean|migrate|query|SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|--?[a-z][\w-]*|[\w./:@-]+)(?:\s|$)/im,
+  /^\s*(?:SELECT|INSERT\s+INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM|CREATE\s+(?:TABLE|INDEX|FUNCTION|ROLE)|ALTER\s+TABLE|DROP\s+(?:TABLE|INDEX|ROLE))\b/im,
+  /^\s*(?:FROM\s+\S+\s+AS\s+\S+|RUN\s+(?:npm|pnpm|yarn|apt|apk|pip|python|node)\b|CMD\s+\[|ENTRYPOINT\s+\[|services\s*:|apiVersion\s*:|kind\s*:\s*(?:Deployment|Service|Pod|ConfigMap|Secret))\s*/im,
+  /^\s*(?:(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s+[\w$]+\s*\(|(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?fn\s+[\w$]+\s*\(|func\s+[\w$]+\s*\(|(?:(?:public|private|protected|abstract|final|static)\s+)*(?:class|interface|enum|record)\s+[A-Z_$][\w$]*\b)/m,
+  /^\s*(?:import\s+.+\s+from\s+|export\s+(?:default|const|function|class)\b|function\s+[\w$]+\s*\(|class\s+[\w$]+\s*[{(:]|def\s+\w+\s*\(|#!\/|<\?php|#include\s*<|SELECT\s+.+\s+FROM\s+|CREATE\s+TABLE\s+)/im,
+  /^\s*(?:const|let|var)\s+[\w$]+\s*=\s*[^\n]+;?\s*$|^\s*(?:interface|type|enum)\s+[A-Z\w$]+\b|^\s*(?:if|for|while)\s*\([^\n]*\)\s*[{:]\s*$/im,
+  /^\s*(?:from\s+\w[\w.]*\s+import\s+|@\w+(?:\([^\n]*\))?\s*$|<\/?(?:html|head|body|div|button|form|input|script)\b)/im,
+  // Catch common un-fenced, single-line calls such as Python print(...) and
+  // JavaScript console.log(...), while avoiding ordinary prose mentioning them.
+  /^\s*(?:[A-Za-z_$][\w$]*\.)*[A-Za-z_$][\w$]*\s*\([^\n]*\)\s*;?\s*$/m,
+  // Catch indented Python control-flow snippets without classifying an ordinary
+  // sentence beginning with "if" as code.
+  /^\s*(?:for\s+[A-Za-z_]\w*\s+in\s+.+|if\s+.+|while\s+.+):\s*\r?\n\s{2,}(?:print\s*\(|return\b|[A-Za-z_]\w*\s*=|[A-Za-z_]\w*\.)/m,
+];
+
+const CODE_ASSISTANCE_UNAVAILABLE = 'A assistência de IA neste ambiente não gera nem altera código. Use o Forge ou o Workspace para tarefas de desenvolvimento de software.';
+
+export function requestsAiCodeGeneration(instruction: string): boolean {
+  const bounded = instruction.slice(0, 40_000).replace(/\b(?:do not|don't|never|must not|cannot|não|nunca)\s+(?:write|generate|create|implement|refactor|edit|modify|gere|crie|escreva|implemente|refatore|edite|altere|modifique)\b[^.!?\n]{0,72}\b(?:source\s+code|code|script|program|function|class|endpoint|api|sql|migration|component|c[oó]digo(?:-fonte)?|programa|fun[cç][aã]o|classe|migra[cç][aã]o|componente)\b/gi, '');
+  return CODE_REQUEST_PATTERNS.some(pattern => pattern.test(bounded));
+}
+
+export function containsAiGeneratedCode(output: string): boolean {
+  const bounded = output.slice(0, 40_000);
+  return CODE_OUTPUT_PATTERNS.some(pattern => pattern.test(bounded));
+}
+
+export function assertAiTextAssistanceOnly(runtimeId: string, instruction: string): void {
+  if (!canUseAiCodeDevelopment(runtimeId) && requestsAiCodeGeneration(instruction)) {
+    throw new ForbiddenException({ code: 'ai_code_development_unavailable', message: CODE_ASSISTANCE_UNAVAILABLE });
+  }
+}
+
+export function assertAiTextAssistanceExecution(runtimeId: string, executionMode: 'planning' | 'bypass', hasWriteScope: boolean, hasProjectChecks: boolean): void {
+  if (!canUseAiCodeDevelopment(runtimeId) && (executionMode !== 'planning' || hasWriteScope || hasProjectChecks)) {
+    throw new ForbiddenException({ code: 'ai_code_development_unavailable', message: CODE_ASSISTANCE_UNAVAILABLE });
+  }
+}
+
+export function filterAiTextAssistanceOutput(runtimeId: string, output: string): string {
+  if (!canUseAiCodeDevelopment(runtimeId) && containsAiGeneratedCode(output)) return CODE_ASSISTANCE_UNAVAILABLE;
+  return output;
+}
+
+export function aiCodeAssistanceUnavailableMessage(): string {
+  return CODE_ASSISTANCE_UNAVAILABLE;
 }
 
 export function assertAiCodeDevelopmentAllowed(runtimeId: string): void {

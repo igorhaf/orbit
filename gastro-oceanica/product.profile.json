@@ -35,7 +35,8 @@
       "assessments",
       "gastro-clinic",
       "gastro-inventory",
-      "gastro-finance"
+      "gastro-finance",
+      "gastro-reports"
     ],
     "enabled": [
       "ai",
@@ -59,7 +60,8 @@
       "assessments",
       "gastro-clinic",
       "gastro-inventory",
-      "gastro-finance"
+      "gastro-finance",
+      "gastro-reports"
     ],
     "disabled": [
       "alexa-orbit",
@@ -412,6 +414,7 @@
     }
   ],
   "aiPolicy": "assistive-only",
+  "aiCodeDevelopment": false,
   "aiDevelopment": false,
   "dataPolicy": "synthetic-demo-only"
 }

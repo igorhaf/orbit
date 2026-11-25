@@ -18,9 +18,9 @@ O plugin usa o mesmo catálogo, ativação, autenticação, `integration_connect
 
 ## Instalação persistente dos ambientes
 
-Após autorização do administrador, `dev/Dockerfile` inclui o binário da imagem oficial `cloudflare/cloudflared:2026.10.0`, fixado pelo digest `sha256:9b49eed8f62806d5d45ddf59ecefb5710429598ea6d3fcccd2af938f621b2b07`. O binário fica em `/usr/local/bin/cloudflared` e permanece disponível ao recriar a imagem/container. Não há container adicional ou instalação no startup do plugin. O deploy de produção também instala esse mesmo binário na etapa API de `prod/Dockerfile`. A origem para o frontend de produção, vista pelo connector na API, é `http://web-prod:3000`. Ative o connector em PROD e desative o de DEV ao concluir a troca da rota; evite o mesmo tunnel atendendo os dois ambientes simultaneamente. Para publicar o frontend DEV neste mesmo contêiner, configure a origem da rota na Cloudflare como `http://localhost:3001`; a API já é encaminhada pelo frontend. `http://localhost` sem porta usa a porta 80, onde esse ambiente não atende.
+Após autorização do administrador, a imagem do Forge (serviço Compose `dev`) inclui o binário oficial `cloudflare/cloudflared:2026.10.0`, fixado pelo digest `sha256:9b49eed8f62806d5d45ddf59ecefb5710429598ea6d3fcccd2af938f621b2b07`, por meio de `forge/Dockerfile`. A imagem API do Workspace (serviço Compose `api-prod`) instala o mesmo binário por meio de `workspace/Dockerfile`. Ele permanece em `/usr/local/bin/cloudflared` após recriar a imagem; não há container adicional nem instalação no startup do plugin. Os IDs Compose `dev` e `prod` continuam estáveis, embora os diretórios de código sejam Forge e Workspace. O destino para o frontend Workspace visto pelo connector na API é `http://web-prod:3000`. Ao trocar a rota, ative o connector no Workspace e desative-o no Forge; evite um tunnel atendendo ambos simultaneamente. Para publicar o frontend Forge a partir do mesmo contêiner API, configure a origem da rota na Cloudflare como `http://localhost:3001`; a API já é encaminhada pelo frontend. `http://localhost` sem porta usa a porta 80, onde esse ambiente não atende.
 
-Para reconstruir e aplicar essa imagem no DEV, quando autorizado:
+Para reconstruir e aplicar a imagem do Forge (serviço Compose `dev`), quando autorizado:
 
 ```sh
 cd /home/meada/projetos/orbit

@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
-import { execute, persistSharedPlan, reconcileShared, safePath } from './shared.mjs';
+import { auditShared, execute, persistSharedPlan, reconcileShared, safePath } from './shared.mjs';
 
 function fixture(t) {
   const root = mkdtempSync(resolve(tmpdir(), 'orbit-shared-'));
@@ -18,6 +19,26 @@ function fixture(t) {
   metadata();
   return { root, config: { runtimes: [{ id: 'dev', app: 'forge/app' }], sharedPackages: [pkg] }, metadata, pkg };
 }
+
+test('shared audit includes identical untracked sources and excludes ignored files', t => {
+  const root = mkdtempSync(resolve(tmpdir(), 'orbit-shared-audit-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  execFileSync('git', ['init', '-q'], { cwd: root });
+  const runtimes = ['dev', 'prod', 'safdoulas', 'suinda', 'gastro-oceanica', 'rumo'].map((id, index) => ({ id, app: `${['forge', 'workspace', 'safdoulas', 'suinda', 'gastro-oceanica', 'rumo'][index]}/app` }));
+  for (const runtime of runtimes) {
+    const sourceRoot = resolve(root, runtime.app, 'apps/api/src');
+    mkdirSync(sourceRoot, { recursive: true });
+    writeFileSync(resolve(sourceRoot, 'tracked.ts'), 'export const tracked = true;\n');
+    writeFileSync(resolve(sourceRoot, 'untracked.ts'), 'export const untracked = true;\n');
+  }
+  writeFileSync(resolve(root, '.gitignore'), '**/apps/api/src/ignored.ts\n');
+  for (const runtime of runtimes) writeFileSync(resolve(root, runtime.app, 'apps/api/src/ignored.ts'), 'export const ignored = true;\n');
+  execFileSync('git', ['add', 'forge/app/apps/api/src/tracked.ts', '.gitignore'], { cwd: root });
+  const result = auditShared({ root, config: { runtimes, sharedPackages: [] } });
+  assert.ok(result.unpromotedIdenticalFiles.includes('apps/api/src/tracked.ts'));
+  assert.ok(result.unpromotedIdenticalFiles.includes('apps/api/src/untracked.ts'));
+  assert.equal(result.unpromotedIdenticalFiles.includes('apps/api/src/ignored.ts'), false);
+});
 
 test('shared source lock is reproducible and changes require a version bump', async t => {
   const context = fixture(t);

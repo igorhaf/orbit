@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.4.5",
+  "version": "1.4.61",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -29,6 +29,18 @@
       {
         "source": "src/app/extensions/page.tsx",
         "target": "apps/web/app/extensions/page.tsx"
+      },
+      {
+        "source": "src/app/error.spec.tsx",
+        "target": "apps/web/app/error.spec.tsx"
+      },
+      {
+        "source": "src/app/error.tsx",
+        "target": "apps/web/app/error.tsx"
+      },
+      {
+        "source": "src/app/loading.tsx",
+        "target": "apps/web/app/loading.tsx"
       },
       {
         "source": "src/app/monitoring/page.tsx",
@@ -87,8 +99,16 @@
         "target": "apps/web/components/card-ai.tsx"
       },
       {
+        "source": "src/components/card-attachments.tsx",
+        "target": "apps/web/components/card-attachments.tsx"
+      },
+      {
         "source": "src/components/card-checklists.tsx",
         "target": "apps/web/components/card-checklists.tsx"
+      },
+      {
+        "source": "src/components/card-comments.tsx",
+        "target": "apps/web/components/card-comments.tsx"
       },
       {
         "source": "src/components/card-contexts.tsx",
@@ -97,6 +117,10 @@
       {
         "source": "src/components/card-custom-fields.tsx",
         "target": "apps/web/components/card-custom-fields.tsx"
+      },
+      {
+        "source": "src/components/card-description-editor.tsx",
+        "target": "apps/web/components/card-description-editor.tsx"
       },
       {
         "source": "src/components/card-execution.tsx",
@@ -111,12 +135,20 @@
         "target": "apps/web/components/card-operations.tsx"
       },
       {
+        "source": "src/components/card-revision-history.tsx",
+        "target": "apps/web/components/card-revision-history.tsx"
+      },
+      {
         "source": "src/components/card-sections.tsx",
         "target": "apps/web/components/card-sections.tsx"
       },
       {
         "source": "src/components/codex-limits.tsx",
         "target": "apps/web/components/codex-limits.tsx"
+      },
+      {
+        "source": "src/components/credential-constant-select.tsx",
+        "target": "apps/web/components/credential-constant-select.tsx"
       },
       {
         "source": "src/components/email-change-form.tsx",
@@ -143,12 +175,44 @@
         "target": "apps/web/components/modal.tsx"
       },
       {
+        "source": "src/components/orbit-loading-state.spec.tsx",
+        "target": "apps/web/components/orbit-loading-state.spec.tsx"
+      },
+      {
+        "source": "src/components/orbit-loading-state.tsx",
+        "target": "apps/web/components/orbit-loading-state.tsx"
+      },
+      {
+        "source": "src/components/navigation-announcer.spec.ts",
+        "target": "apps/web/components/navigation-announcer.spec.ts"
+      },
+      {
+        "source": "src/components/navigation-announcer.tsx",
+        "target": "apps/web/components/navigation-announcer.tsx"
+      },
+      {
+        "source": "src/components/plugin-configuration.tsx",
+        "target": "apps/web/components/plugin-configuration.tsx"
+      },
+      {
         "source": "src/components/plugin-navigation.tsx",
         "target": "apps/web/components/plugin-navigation.tsx"
       },
       {
         "source": "src/components/profile-simulation-context.tsx",
         "target": "apps/web/components/profile-simulation-context.tsx"
+      },
+      {
+        "source": "src/components/prompt-execution.tsx",
+        "target": "apps/web/components/prompt-execution.tsx"
+      },
+      {
+        "source": "src/components/rich-text.tsx",
+        "target": "apps/web/components/rich-text.tsx"
+      },
+      {
+        "source": "src/components/section-choice-group.tsx",
+        "target": "apps/web/components/section-choice-group.tsx"
       },
       {
         "source": "src/components/skip-to-main.spec.ts",
@@ -183,6 +247,22 @@
         "target": "apps/web/lib/card-description.ts"
       },
       {
+        "source": "src/lib/card-move.spec.ts",
+        "target": "apps/web/lib/card-move.spec.ts"
+      },
+      {
+        "source": "src/lib/card-move.ts",
+        "target": "apps/web/lib/card-move.ts"
+      },
+      {
+        "source": "src/lib/card-revision-history.spec.ts",
+        "target": "apps/web/lib/card-revision-history.spec.ts"
+      },
+      {
+        "source": "src/lib/card-revision-history.ts",
+        "target": "apps/web/lib/card-revision-history.ts"
+      },
+      {
         "source": "src/lib/clipboard-files.ts",
         "target": "apps/web/lib/clipboard-files.ts"
       },
@@ -215,6 +295,18 @@
         "target": "apps/web/lib/plugin-navigation.ts"
       },
       {
+        "source": "src/lib/permissions.spec.ts",
+        "target": "apps/web/lib/permissions.spec.ts"
+      },
+      {
+        "source": "src/lib/permissions.ts",
+        "target": "apps/web/lib/permissions.ts"
+      },
+      {
+        "source": "src/lib/profile-simulation-socket.spec.ts",
+        "target": "apps/web/lib/profile-simulation-socket.spec.ts"
+      },
+      {
         "source": "src/lib/use-hydrated.ts",
         "target": "apps/web/lib/use-hydrated.ts"
       },
@@ -227,6 +319,10 @@
         "target": "apps/web/plugins/ai/QueuesPage.tsx"
       },
       {
+        "source": "src/plugins/alexa-orbit/AlexaOrbitPanel.tsx",
+        "target": "apps/web/plugins/alexa-orbit/AlexaOrbitPanel.tsx"
+      },
+      {
         "source": "src/plugins/board-views/BoardViewRenderer.tsx",
         "target": "apps/web/plugins/board-views/BoardViewRenderer.tsx"
       },
@@ -235,8 +331,16 @@
         "target": "apps/web/plugins/board-views/contract.ts"
       },
       {
+        "source": "src/plugins/board-views/custom-field-filter.ts",
+        "target": "apps/web/plugins/board-views/custom-field-filter.ts"
+      },
+      {
         "source": "src/plugins/board-views/hierarchy.ts",
         "target": "apps/web/plugins/board-views/hierarchy.ts"
+      },
+      {
+        "source": "src/plugins/board-views/search.ts",
+        "target": "apps/web/plugins/board-views/search.ts"
       },
       {
         "source": "src/plugins/board-views/StructuredBoardView.tsx",
@@ -265,6 +369,10 @@
       {
         "source": "src/plugins/card-layouts/contract.ts",
         "target": "apps/web/plugins/card-layouts/contract.ts"
+      },
+      {
+        "source": "src/plugins/cloudflare-tunnel/CloudflareTunnelPanel.tsx",
+        "target": "apps/web/plugins/cloudflare-tunnel/CloudflareTunnelPanel.tsx"
       },
       {
         "source": "src/plugins/collections/CollectionPanel.tsx",
@@ -301,6 +409,10 @@
       {
         "source": "src/plugins/records/ExtensionPage.tsx",
         "target": "apps/web/plugins/records/ExtensionPageBase.tsx"
+      },
+      {
+        "source": "src/plugins/records/record-write-access.ts",
+        "target": "apps/web/plugins/records/record-write-access.ts"
       },
       {
         "source": "src/plugins/records/SchemaFields.tsx",

@@ -6,8 +6,8 @@
   "basedOn": "dev",
   "theme": "light",
   "ports": {
-    "web": 3010,
-    "api": 4010
+    "web": 3012,
+    "api": 4012
   },
   "database": {
     "name": "orbit_rumo"
@@ -400,6 +400,7 @@
     }
   ],
   "aiPolicy": "assistive-only",
+  "aiCodeDevelopment": false,
   "aiDevelopment": false,
   "dataPolicy": "synthetic-demo-only"
 }

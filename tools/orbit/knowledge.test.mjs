@@ -8,11 +8,13 @@ import { syncBuiltinESMExports } from 'node:module';
 import test from 'node:test';
 import { execute, importVerificationChecks } from './knowledge.mjs';
 
+const projectRuntimes = JSON.parse(readFileSync(new URL('../../orbit.workspace.json', import.meta.url), 'utf8')).runtimes;
+
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'orbit-knowledge-'));
   execFileSync('git', ['init', '-q', root]);
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const config = { runtimes: ['dev', 'prod', 'safdoulas', 'suinda'].map((id) => ({ id, app: `${id}/app` })) };
+  const config = { runtimes: projectRuntimes.map(({ id, app }) => ({ id, app })) };
   const put = (path, text) => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), text); };
   const track = () => execFileSync('git', ['add', '.'], { cwd: root });
   return { root, config, put, track };
@@ -41,7 +43,7 @@ test('index excludes secret paths and actual tokens, reuses unchanged chunks and
   assert(result.results.every((item) => item.runtime === 'dev' || item.runtime === 'shared'));
   const course = await execute('knowledge', ['query', '--query', 'moonstone', '--runtime', 'suinda'], context);
   assert(course.results.some((item) => item.path.includes('course.ts')));
-  assert(course.results.every((item) => !item.path.includes('dev/')));
+  assert(course.results.every((item) => !item.path.startsWith('forge/app/')));
   const all = await execute('knowledge', ['query', '--query', 'moonstone', '--all'], context);
   assert.equal(all.results.length, 3);
 });
@@ -90,7 +92,7 @@ test('query deduplicates exact chunks after scope filters and prefers canonical 
   const explicitAll = await execute('knowledge', ['query', '--query', 'dependencies', '--all'], context);
   assert.equal(explicitAll.results[0].equivalentSources.length, 2);
   const artifact = await execute('knowledge', ['context', '--runtime', 'dev', '--query', 'dependencies'], context);
-  assert.match(artifact.markdown, /Equivalent scoped sources: dev\/app/);
+  assert.match(artifact.markdown, /Equivalent scoped sources: forge\/app/);
   assert.doesNotMatch(artifact.markdown, /suinda\/app/);
 });
 

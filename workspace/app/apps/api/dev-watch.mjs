@@ -43,7 +43,12 @@ function launchApi() {
 function runApiBuild() {
   return new Promise(resolveBuild => {
     console.log('[DEV API] Compilando alterações…');
-    const build = spawn(npm, ['run', 'build', '-w', 'apps/api'], {
+    const buildLock = process.env.ORBIT_DEV_BUILD_LOCK;
+    const command = buildLock ? 'flock' : npm;
+    const args = buildLock
+      ? ['--exclusive', buildLock, npm, 'run', 'build', '-w', 'apps/api']
+      : ['run', 'build', '-w', 'apps/api'];
+    const build = spawn(command, args, {
       cwd: appRoot,
       env: process.env,
       stdio: 'inherit',

@@ -10,10 +10,8 @@ import { AccessService } from './access';
 const RATE_LIMIT = 5;
 const digest = (value: string) => createHash('sha256').update(value).digest('hex');
 
-export interface AuthMailer {
-  send(to: string, subject: string, url: string): Promise<void>;
-  sendMessage?(to: string[], subject: string, text: string): Promise<{ messageId?: string }>;
-}
+import type { AuthMailer } from './auth-mailer';
+export type { AuthMailer } from './auth-mailer';
 
 export class SmtpAuthMailer implements AuthMailer {
   async send(to: string, subject: string, url: string) {
@@ -42,7 +40,7 @@ export class AuthLifecycle {
     return Number(row?.requests || 0) <= RATE_LIMIT;
   }
 
-  private async issue(userId: string, email: string, purpose: 'invite'|'verify'|'recover'|'change-email') {
+  private async issue(userId: string, email: string, purpose: 'invite'|'verify'|'recover') {
     const token = randomBytes(32).toString('base64url');
     await this.db.query(`WITH locked AS MATERIALIZED (SELECT id FROM users WHERE id=$1 FOR UPDATE),
       closed AS (UPDATE account_auth_tokens SET consumed_at=now() WHERE user_id IN (SELECT id FROM locked) AND purpose=$3 AND consumed_at IS NULL)
@@ -56,13 +54,10 @@ export class AuthLifecycle {
     }
   }
 
-  private async sendLink(email: string, purpose: 'invite'|'verify'|'recover'|'change-email', token: string) {
+  private async sendLink(email: string, purpose: 'invite'|'verify'|'recover', token: string) {
     const base = (process.env.WEB_ORIGIN || 'http://localhost:3000').replace(/\/$/, '');
-    const page = purpose === 'recover' ? 'recover' : purpose === 'change-email' ? 'change-email' : 'verify';
-    const subject = purpose === 'recover' ? 'Recuperação de senha Orbit'
-      : purpose === 'change-email' ? 'Confirmação de novo e-mail Orbit' : 'Convite e verificação de conta Orbit';
-    const url = `${base}/auth/${page}?token=${encodeURIComponent(token)}`;
-    await this.mailer.send(email, subject, url);
+    const url = `${base}/auth/${purpose === 'recover' ? 'recover' : 'verify'}?token=${encodeURIComponent(token)}`;
+    await this.mailer.send(email, purpose === 'recover' ? 'Recuperação de senha Orbit' : 'Convite e verificação de conta Orbit', url);
   }
 
   async invite(actor: string, body: Record<string, unknown>) {
@@ -147,9 +142,9 @@ export class AuthLifecycle {
       const hash = await bcrypt.hash(rawPassword,12);
       if (row.purpose === 'recover') await client.query('UPDATE users SET password_hash=$2,session_version=session_version+1 WHERE id=$1',[row.user_id,hash]);
       else await client.query('UPDATE users SET password_hash=$2,email_verified=true,session_version=session_version+1 WHERE id=$1 AND NOT is_root',[row.user_id,hash]);
+      await client.query("INSERT INTO access_audit(actor_id,action) VALUES($1,$2)",[row.user_id,row.purpose==='recover'?'account.password.changed':'account.password.set']);
       await client.query('UPDATE account_auth_tokens SET consumed_at=now() WHERE id=$1',[row.id]);
       await client.query('UPDATE account_auth_tokens SET consumed_at=now() WHERE user_id=$1 AND consumed_at IS NULL',[row.user_id]);
-      await client.query("INSERT INTO access_audit(actor_id,action) VALUES($1,$2)",[row.user_id,row.purpose==='recover'?'account.password.changed':'account.password.set']);
       await client.query('COMMIT');
       return {ok:true};
     } catch (e) { await client.query('ROLLBACK'); throw e; } finally { client.release(); }

@@ -1,16 +1,16 @@
-# Webhooks de workspace
+# Workspace webhooks
 
-Orbit can deliver record lifecycle events and versioned domain events declared by plugins to HTTPS endpoints owned by the workspace.
+Orbit delivers record lifecycle events and versioned domain events declared by plugins to HTTPS endpoints owned by a workspace.
 
 ## Configuration
 
 Set `ORBIT_WEBHOOK_ENCRYPTION_KEY` on the API host to a stable random value with at least 32 characters. Generate one with `openssl rand -hex 32`; store it separately from database, backup, vault and JWT keys. Orbit encrypts each signing secret at rest with AES-256-GCM. Losing or changing this key makes existing subscription secrets unreadable; recreate affected subscriptions after a deliberate key change.
 
-Apply the webhook migrations before enabling subscriptions: `146_orbit_webhooks.sql`, `147_plugin_webhook_events.sql` and `148_webhook_event_types_reject_nulls.sql`. The workspace detail page shows the Webhooks panel to workspace managers.
+Apply the workspace webhook, plugin event, and event type constraint migrations before enabling subscriptions. Migration numbers vary by runtime. The workspace detail page shows the Webhooks panel to workspace managers.
 
 ## Event and delivery contract
 
-The generic events are `record.created` and `record.updated`. A plugin may declare namespaced events through the Orbit plugin contract. When at least one active workspace subscription matches the event, the event and delivery rows are inserted in the same database transaction as the source record snapshot, with idempotency on workspace, record, revision and event type. Events with no matching active subscription are not persisted.
+The generic events are `record.created` and `record.updated`. A plugin may declare namespaced events through the Orbit plugin contract. When at least one active workspace subscription matches the event, the event and delivery rows are inserted in the same database transaction as the source record snapshot. Events with no matching active subscription are not persisted. Idempotency is keyed by workspace, record, revision and event type.
 
 Payloads contain only event ID/type, workspace ID, record ID, plugin ID, record kind/state/revision and timestamp (domain events use the declared event version and minimal resource metadata). They never include a record title, body or payload fields. Each request carries `X-Orbit-Signature-256: sha256=<hex>` computed as HMAC-SHA256 over the exact JSON body using the subscription secret, shown once when the subscription is created.
 
@@ -20,4 +20,4 @@ Failures retry with exponential delay, capped at six hours, for up to eight atte
 
 ## Local checks
 
-`apps/api/src/plugins/webhooks.spec.ts` covers minimal event envelopes, HMAC/HTTPS delivery guards, SSRF rejection, retry/dead-letter rules and plugin event registration. It is included in `npm test -w apps/api`. The DEV API suite passed 323/323 after adding regression coverage for the terminal retry limit, notification opt-out and DNS-pinned Web Push; the API lint and TypeScript build passed.
+`apps/api/src/plugins/webhooks.spec.ts` covers minimal event envelopes, HMAC/HTTPS delivery guards, SSRF rejection, retry/dead-letter rules and plugin event registration. Run the API test and build commands configured for the runtime being changed.

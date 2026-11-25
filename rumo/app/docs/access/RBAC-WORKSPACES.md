@@ -29,6 +29,8 @@ Para usar um recurso são necessárias duas condições independentes:
 
 Cofre, cadernos e projetos podem ser compartilhados somente para leitura ou com edição. A edição exige também o privilégio de edição da pessoa; não fornece privilégios por si. A remoção do participante/compartilhamento revoga o acesso ao recurso. ROOT é a exceção explícita. Perfis administrativos não viram membros automaticamente.
 
+Quadros comuns também aceitam compartilhamento direto com uma conta ativa já cadastrada. Quem compartilha precisa de `boards.write`; a conta destinatária mantém seus próprios privilégios globais de `boards.read`. O vínculo vale somente para aquele quadro: não cria conta, papel ou membership no workspace. A revogação remove apenas o vínculo direto; se a pessoa também pertence ao workspace, esse acesso permanece. Inbox, coleções, quadros fechados e quadros vinculados a registros são excluídos. A migration `218_board_specific_membership.sql` precisa estar aplicada para compartilhamentos em quadros de workspace.
+
 A autorização mantém a identidade real para auditoria, inclusive quando um recurso compartilhado exige resolver seu proprietário. Não compartilhar constantes de integração ou recursos privados automaticamente.
 
 ## Implantação e validação

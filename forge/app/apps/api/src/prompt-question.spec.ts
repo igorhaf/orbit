@@ -8,6 +8,8 @@ import { tmpdir } from 'node:os';
 import { extractPromptQuestion, questionGuidance } from './prompt-question';
 import { PromptSessionsService, promptRunMultipleAgents } from './prompt-sessions';
 import { CodexAiService } from './codex-ai';
+import { orbitContextRuntime } from './orbit-architecture';
+import { canUseAiCodeDevelopment } from './execution/runtime-code-policy';
 
 async function guardedCodex<T>(directory:string,action:()=>Promise<T>){
   let owner='';const db={pool:{connect:async()=>Object.assign(new EventEmitter(),{query:async()=>({rows:[{locked:true}]}),release(){}})}};
@@ -103,13 +105,16 @@ test('Codex CLI only receives multi_agent when the execution setting is enabled'
   const executable=join(directory,'codex.mjs');
   const oldBin=process.env.CODEX_BIN,oldHome=process.env.CODEX_HOME;
   try{
-    await writeFile(executable,`#!/usr/bin/env node\nimport {writeFile} from 'node:fs/promises';\nconst a=process.argv.slice(2);\nawait writeFile(a[a.indexOf('--output-last-message')+1],a.includes('--enable')&&a[a.indexOf('--enable')+1]==='multi_agent'?'enabled':'disabled');\n`);
+    await writeFile(executable,`#!/usr/bin/env node\nimport {writeFile} from 'node:fs/promises';\nconst a=process.argv.slice(2);\nconst tools=['shell_tool','unified_exec','code_mode','code_mode_tool_search','code_mode_host'];
+const restricted=tools.every(name=>{for(let i=a.indexOf('--disable');i>=0;i=a.indexOf('--disable',i+2))if(a[i+1]===name)return true;return false});
+await writeFile(a[a.indexOf('--output-last-message')+1],(a.includes('--enable')&&a[a.indexOf('--enable')+1]==='multi_agent'?'enabled':'disabled')+':'+(restricted?'restricted':'unrestricted'));\n`);
     await chmod(executable,0o755);process.env.CODEX_BIN=executable;process.env.CODEX_HOME=directory;
     const codex=new CodexAiService();Object.assign(codex,{codexHome:async()=>directory});
     const enabled=await guardedCodex(directory,()=>codex.execute('Implementar',directory,'gpt-6-luna','medium',undefined,null,undefined,undefined,'bypass',[],undefined,[],false,true));
     const disabled=await guardedCodex(directory,()=>codex.execute('Implementar',directory,'gpt-6-luna','medium',undefined,null,undefined,undefined,'bypass',[],undefined,[],false,false));
-    assert.equal(enabled.output,'enabled');
-    assert.equal(disabled.output,'disabled');
+    const toolsRestricted=!canUseAiCodeDevelopment(orbitContextRuntime);
+    assert.equal(enabled.output,`enabled:${toolsRestricted?'restricted':'unrestricted'}`);
+    assert.equal(disabled.output,`disabled:${toolsRestricted?'restricted':'unrestricted'}`);
   }finally{
     if(oldBin===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=oldBin;
     if(oldHome===undefined)delete process.env.CODEX_HOME;else process.env.CODEX_HOME=oldHome;

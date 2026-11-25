@@ -50,28 +50,32 @@ html[data-compact-cards="true"] .kanban-card > div:first-child > div { height: 1
   .rich-text, .notebook-editor { overflow-wrap: anywhere; }
 }
 /* Keep keyboard location visible across Orbit and Suindá controls. */
-html :is(a,button,input,select,textarea,[tabindex]):focus-visible { outline: 3px solid #67e8f9; outline-offset: 2px; }
-html[data-theme="dark"] :is(a,button,input,select,textarea,[tabindex]):focus-visible { outline-color: #a5f3fc !important; }
+html :is(a,button,input,select,textarea,[tabindex]):focus-visible { outline: 3px solid var(--orbit-focus, #67e8f9); outline-offset: 2px; }
+html[data-theme="dark"] :is(a,button,input,select,textarea,[tabindex]):focus-visible { outline-color: var(--orbit-focus, #a5f3fc) !important; }
 /* Native date/time inputs move keyboard focus between shadow-DOM segments. */
 html :is(input[type="date"],input[type="time"],input[type="datetime-local"],input[type="month"],input[type="week"]):focus-within { outline: 3px solid #67e8f9; outline-offset: 2px; }
 html[data-theme="dark"] :is(input[type="date"],input[type="time"],input[type="datetime-local"],input[type="month"],input[type="week"]):focus-within { outline-color: #a5f3fc; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+/* Product-specific accents use the shared Orbit shell and controls. */
+html[data-orbit-product="suinda"] { --orbit-accent: #6355bd; --orbit-accent-hover: #403294; --orbit-accent-deep: #403294; --orbit-accent-soft: #f1efff; --orbit-accent-soft-hover: #e3dfff; --orbit-accent-dark: #b9adff; --orbit-accent-text-dark: #b9adff; --suinda-font-display: ui-rounded, "Trebuchet MS", "Segoe UI", sans-serif; --orbit-modal-gutter: clamp(.75rem, 3.5vw, 1.5rem); --orbit-radius-dialog: 1rem; --orbit-icon-size: 20px; --orbit-focus: var(--orbit-accent); --orbit-status-success-strong: #7ee2b8; --orbit-status-danger-strong: #ff8f73; }
+html[data-theme="dark"][data-orbit-product="suinda"] { --orbit-focus: var(--orbit-accent-dark); }
+html[data-orbit-product="suinda"] main h1:not(.rich-text h1):not(.notebook-editor h1), html[data-orbit-product="suinda"] main h2:not(.rich-text h2):not(.notebook-editor h2) { font-family: var(--suinda-font-display); }
+html[data-theme="dark"][data-orbit-product="suinda"] :is(button,[role="button"],a):is([class~="bg-[#0c66e4]"],[class~="bg-[#0055cc]"],[class~="bg-[#6554c0]"],[class~="bg-[#403294]"]) { color: #fff !important; }
 /* Orbit's interface accent is purple. Re-map legacy blue utilities consistently. */
-html :is([class~="bg-[#0c66e4]"],[class~="bg-[#0055cc]"]) { background-color: #6554c0 !important; }
-html :is([class~="bg-[#0747a6]"]) { background-color: #403294 !important; }
-html :is([class~="hover:bg-[#0055cc]"],[class~="hover:bg-[#0052cc]"]):hover { background-color: #5243aa !important; }
-html :is([class~="text-[#0c66e4]"],[class~="text-[#0055cc]"]) { color: #403294 !important; }
-html :is([class~="text-[#0747a6]"]) { color: #403294 !important; }
-html :is([class~="border-[#0c66e4]"],[class~="border-[#388bff]"]) { border-color: #6554c0 !important; }
-html :is([class~="accent-[#0c66e4]"]) { accent-color: #6554c0 !important; }
-html [class~="ring-[#0c66e4]"] { --tw-ring-color: #6554c0 !important; }
-html :is([class~="hover:ring-[#388bff]"]):hover { --tw-ring-color: #6554c0 !important; }
-html [class~="from-[#0c66e4]"] { --tw-gradient-from: #6554c0 var(--tw-gradient-from-position) !important; }
-html [class~="to-[#0747a6]"] { --tw-gradient-to: #403294 var(--tw-gradient-to-position) !important; }
-html :is([class~="bg-[#e9f2ff]"],[class~="bg-[#dfeeff]"],[class~="bg-[#deebff]"],[class~="bg-[#d8e8ff]"],[class~="bg-[#cce0ff]"],[class~="bg-[#d9eef8]"]) { background-color: #e9e5fa !important; }
-html :is([class~="hover:bg-[#e9f2ff]"],[class~="hover:bg-[#deebff]"],[class~="hover:bg-[#d8e8ff]"],[class~="hover:bg-[#cce0ff]"],[class~="hover:bg-[#d9eef8]"]):hover { background-color: #ded8f5 !important; }
+html :is([class~="bg-[#0c66e4]"],[class~="bg-[#0055cc]"]) { background-color: var(--orbit-accent) !important; }
+html :is([class~="bg-[#0747a6]"]) { background-color: var(--orbit-accent-deep) !important; }
+html :is([class~="hover:bg-[#0055cc]"],[class~="hover:bg-[#0052cc]"]):hover { background-color: var(--orbit-accent-hover) !important; }
+html :is([class~="text-[#0c66e4]"],[class~="text-[#0055cc]"],[class~="text-[#0747a6]"]) { color: var(--orbit-accent-deep) !important; }
+html :is([class~="border-[#0c66e4]"],[class~="border-[#388bff]"]) { border-color: var(--orbit-accent) !important; }
+html :is([class~="accent-[#0c66e4]"]) { accent-color: var(--orbit-accent) !important; }
+html [class~="ring-[#0c66e4]"] { --tw-ring-color: var(--orbit-accent) !important; }
+html :is([class~="hover:ring-[#388bff]"]):hover { --tw-ring-color: var(--orbit-accent) !important; }
+html [class~="from-[#0c66e4]"] { --tw-gradient-from: var(--orbit-accent) var(--tw-gradient-from-position) !important; }
+html [class~="to-[#0747a6]"] { --tw-gradient-to: var(--orbit-accent-deep) var(--tw-gradient-to-position) !important; }
+html :is([class~="bg-[#e9f2ff]"],[class~="bg-[#dfeeff]"],[class~="bg-[#deebff]"],[class~="bg-[#d8e8ff]"],[class~="bg-[#cce0ff]"],[class~="bg-[#d9eef8]"]) { background-color: var(--orbit-accent-soft) !important; }
+html :is([class~="hover:bg-[#e9f2ff]"],[class~="hover:bg-[#deebff]"],[class~="hover:bg-[#d8e8ff]"],[class~="hover:bg-[#cce0ff]"],[class~="hover:bg-[#d9eef8]"]):hover { background-color: var(--orbit-accent-soft-hover) !important; }
 /* Dark theme overrides for fixed light palette values used across views. */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -122,11 +126,11 @@ html[data-theme="dark"] :is([class~="border-[#ffbdad]"]) { border-color: #75403a
 html[data-theme="dark"] :is([class~="divide-[#dfe1e6]"]) { border-color: var(--orbit-border) !important; }
 html[data-theme="dark"] :is([class~="divide-[#f1f2f4]"]) { border-color: var(--orbit-border) !important; }
 html[data-theme="dark"] :is([class~="text-[#344563]"],[class~="text-[#44546f]"]) { color: #b6c2cf !important; }
-html[data-theme="dark"] :is([class~="text-[#0c66e4]"],[class~="text-[#0055cc]"]) { color: #c4b5fd !important; }
+html[data-theme="dark"] :is([class~="text-[#0c66e4]"],[class~="text-[#0055cc]"],[class~="text-[#0747a6]"]) { color: var(--orbit-accent-dark) !important; }
 html[data-theme="dark"] [class~="text-[#172b4d]"] { color: var(--orbit-text) !important; }
 html[data-theme="dark"] :is([class~="text-[#626f86]"],[class~="text-[#738496]"],[class~="text-[#8590a2]"],[class~="text-[#8993a4]"]) { color: var(--orbit-muted) !important; }
 html[data-theme="dark"] :is([class~="text-[#216e4e]"],[class~="text-[#22a06b]"]) { color: #7ee2b8 !important; }
-html[data-theme="dark"] :is([class~="text-[#403294]"],[class~="text-[#5e2a96]"],[class~="text-[#5e5a87]"],[class~="text-[#6e44a3]"],[class~="text-[#6554c0]"]) { color: #c4b5fd !important; }
+html[data-theme="dark"] :is([class~="text-[#403294]"],[class~="text-[#5e2a96]"],[class~="text-[#5e5a87]"],[class~="text-[#6e44a3]"],[class~="text-[#6554c0]"]) { color: var(--orbit-accent-dark) !important; }
 html .orbit-selected-control { border-color: #6554c0 !important; }
 html[data-theme="dark"] .orbit-selected-control { border-color: #a78bfa !important; }
 html .orbit-control-boundary { border: 1px solid #718096 !important; }

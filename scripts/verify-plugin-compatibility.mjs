@@ -1,18 +1,368 @@
-import {readdirSync, readFileSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {buildCatalog} from '../tools/orbit/catalog.mjs';
 import {inspectShared} from '../tools/orbit/shared.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const environments = ['forge', 'workspace', 'safdoulas', 'suinda', 'gastro-oceanica', 'rumo'];
 const errors = [];
 try {
+  const announcer = readFileSync(resolve(root, 'packages/orbit-ui/src/components/navigation-announcer.tsx'), 'utf8');
+  for (const contract of ['role="status"', 'aria-live="polite"', 'aria-atomic="true"', 'watchNavigationHeading']) {
+    if (!announcer.includes(contract)) errors.push(`Anúncio compartilhado de navegação não cumpre o contrato ${contract}`);
+  }
+} catch {
+  errors.push('Componente compartilhado de anúncio de navegação ausente');
+}
+const revisionHistory = readFileSync(resolve(root, 'packages/orbit-ui/src/components/card-revision-history.tsx'), 'utf8');
+for (const token of ['--orbit-accent', '--orbit-accent-soft', '--orbit-accent-deep', '--orbit-accent-dark']) {
+  if (!revisionHistory.includes(`var(${token})`)) errors.push(`histórico compartilhado de revisões não usa o token ${token}`);
+}
+const workspaceManifest = JSON.parse(readFileSync(resolve(root, 'orbit.workspace.json'), 'utf8'));
+const persistedRuntimeIds = { forge: 'dev', workspace: 'prod' };
+const seenRuntimePorts = new Map();
+const seenDatabases = new Map();
+for (const environment of environments) {
+  const runtimeId = persistedRuntimeIds[environment] || environment;
+  const runtime = workspaceManifest.runtimes?.find(item => item.id === runtimeId);
+  if (!runtime) {
+    errors.push(`${environment}: runtime ${runtimeId} ausente de orbit.workspace.json`);
+    continue;
+  }
+  if (runtime.app !== `${environment}/app`) {
+    errors.push(`${environment}: caminho físico ${runtime.app} não corresponde ao runtime do produto`);
+  }
+  try {
+    const architecture = readFileSync(resolve(root, environment, 'app/apps/api/src/orbit-architecture.ts'), 'utf8');
+    const declaredRuntime = architecture.match(/export\s+const\s+orbitContextRuntime\s*=\s*['"]([^'"]+)['"]/)?.[1];
+    if (declaredRuntime !== runtimeId) {
+      errors.push(`${environment}: orbitContextRuntime deve ser ${runtimeId}, encontrado ${declaredRuntime || 'ausente'}`);
+    }
+  } catch {
+    errors.push(`${environment}: contrato API ausente para verificar orbitContextRuntime`);
+  }
+  try {
+    const exampleEnv = readFileSync(resolve(root, environment, 'app/.env.example'), 'utf8');
+    const databaseUrlValue = exampleEnv.match(/^DATABASE_URL=(.*)$/m)?.[1]?.trim().replace(/^['"]|['"]$/g, '');
+    if (!databaseUrlValue) throw new Error('DATABASE_URL ausente');
+    const databaseName = decodeURIComponent(new URL(databaseUrlValue).pathname.replace(/^\//, ''));
+    if (!databaseName) throw new Error('nome de banco ausente');
+    const databaseKey = databaseName.toLocaleLowerCase('en-US');
+    const previousDatabase = seenDatabases.get(databaseKey);
+    if (previousDatabase) errors.push(`${environment}: banco de exemplo compartilhado com ${previousDatabase}`);
+    else seenDatabases.set(databaseKey, environment);
+    if (['rumo', 'gastro-oceanica'].includes(environment)) {
+      const profile = JSON.parse(readFileSync(resolve(root, environment, 'product.profile.json'), 'utf8'));
+      if (profile.database?.name !== databaseName) errors.push(`${environment}: database.name do perfil não corresponde ao DATABASE_URL de exemplo`);
+    }
+  } catch {
+    errors.push(`${environment}: configuração de exemplo não comprova um banco isolado`);
+  }
+  for (const [kind, port] of [['web', runtime.webPort], ['api', runtime.apiPort]]) {
+    if (!Number.isInteger(port) || port < 1024 || port > 65535) errors.push(`${environment}: porta ${kind} inválida`);
+    const previous = seenRuntimePorts.get(port);
+    if (previous) errors.push(`${environment}: porta ${port} duplicada com ${previous}`);
+    else seenRuntimePorts.set(port, `${environment}/${kind}`);
+  }
+  const devManagerPath = resolve(root, environment, 'app/scripts/orbit-dev-manager.mjs');
+  if (existsSync(devManagerPath)) {
+    const devManager = readFileSync(devManagerPath, 'utf8');
+    if (!/loadRuntimeHostConfig\(root,/.test(devManager)
+      || /API_PORT\s*:\s*['"]4001['"]|PORT\s*:\s*['"]3001['"]/.test(devManager)) {
+      errors.push(`${environment}: orbit-dev-manager deve carregar as portas do runtime, sem usar defaults Forge`);
+    }
+  }
+  try {
+    const appPackage = JSON.parse(readFileSync(resolve(root, environment, 'app/package.json'), 'utf8'));
+    const webPackage = JSON.parse(readFileSync(resolve(root, environment, 'app/apps/web/package.json'), 'utf8'));
+    if (appPackage.scripts?.dev !== 'node ../../tools/orbit/native-dev.mjs') {
+      errors.push(`${environment}: npm run dev deve usar o launcher isolado do runtime`);
+    }
+    if (webPackage.scripts?.dev !== 'next dev --hostname 127.0.0.1') {
+      errors.push(`${environment}: Next dev deve ficar limitado ao loopback`);
+    }
+  } catch {
+    errors.push(`${environment}: scripts de desenvolvimento não puderam ser verificados`);
+  }
+  try {
+    const webConfig = readFileSync(resolve(root, environment, 'app/apps/web/next.config.ts'), 'utf8');
+    const proxyFallbacks = [...webConfig.matchAll(/process\.env\.ORBIT_API_PROXY_URL\s*\|\|\s*['"](http:\/\/127\.0\.0\.1:\d+)['"]/g)];
+    if (proxyFallbacks.length !== 1 || proxyFallbacks[0][1] !== `http://127.0.0.1:${runtime.apiPort}`) {
+      errors.push(`${environment}: fallback do proxy Web deve apontar para a API isolada na porta ${runtime.apiPort}`);
+    }
+  } catch {
+    errors.push(`${environment}: configuração Web ausente para verificar o proxy da API isolada`);
+  }
+  if (['rumo', 'gastro-oceanica'].includes(environment)) {
+    const profile = JSON.parse(readFileSync(resolve(root, environment, 'product.profile.json'), 'utf8'));
+    if (profile.id !== environment || profile.ports?.web !== runtime.webPort || profile.ports?.api !== runtime.apiPort) {
+      errors.push(`${environment}: portas do perfil não correspondem ao runtime configurado`);
+    }
+  }
+}
+if (!Array.isArray(workspaceManifest.portReservations)) {
+  errors.push('orbit.workspace.json: portReservations precisa ser uma lista');
+} else {
+  for (const reservation of workspaceManifest.portReservations) {
+    if (!Number.isInteger(reservation?.port) || reservation.port < 1024 || reservation.port > 65535
+      || typeof reservation.owner !== 'string' || !reservation.owner.trim()) {
+      errors.push('orbit.workspace.json: reserva de porta inválida');
+      continue;
+    }
+    const previous = seenRuntimePorts.get(reservation.port);
+    if (previous) errors.push(`porta reservada ${reservation.port} também é usada por ${previous}`);
+    else seenRuntimePorts.set(reservation.port, `reserva ${reservation.owner}`);
+  }
+}
+const relativeLuminance = (hex) => {
+  const channels = hex.slice(1).match(/.{2}/g)?.map(channel => parseInt(channel, 16) / 255);
+  if (!channels || channels.length !== 3 || channels.some(channel => Number.isNaN(channel))) return null;
+  const [r, g, b] = channels.map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrastRatio = (foreground, background) => {
+  const a = relativeLuminance(foreground);
+  const b = relativeLuminance(background);
+  if (a === null || b === null) return null;
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+};
+const productIdentity = {
+  forge: { name: 'Orbit Forge', accent: '#b54708' },
+  workspace: { name: 'Orbit Workspace', accent: '#0c66e4' },
+  safdoulas: { name: 'Safdoulas', accent: '#8a2945' },
+  suinda: { name: 'Suindá', accent: '#6355bd', icon: '/brand-suinda.svg' },
+  'gastro-oceanica': {
+    name: 'Gastro Oceânica', accent: '#087f8c', icon: '/brand-gastro-oceanica.svg', defaultBranding: 'defaultGastroBranding', seedResolver: 'resolveGastroBrandingSeed',
+    semanticTokens: {
+      light: { selector: 'html[data-orbit-product="gastro-oceanica"]', values: { '--orbit-brand': '#176d70', '--orbit-brand-strong': '#124e50', '--orbit-brand-soft': '#e3f2ef', '--orbit-focus': '#ad7347', '--orbit-product-surface': '#f5f8f6' } },
+      dark: { selector: 'html[data-theme="dark"][data-orbit-product="gastro-oceanica"]', values: { '--orbit-brand': '#2c7f82', '--orbit-brand-strong': '#81d5d8', '--orbit-brand-soft': '#183b3d', '--orbit-product-surface': '#1d2125' } },
+    },
+    interactiveRemaps: ['[class~="bg-[#0c66e4]"]', '[class~="text-[#0c66e4]"]', '[class~="border-[#0c66e4]"]'],
+    contrastPairs: [
+      ['texto claro', '#124e50', '#ffffff', 4.5],
+      ['texto escuro', '#81d5d8', '#1d2125', 4.5],
+      ['botão claro', '#176d70', '#ffffff', 4.5],
+      ['botão escuro', '#2c7f82', '#ffffff', 4.5],
+      ['foco claro', '#ad7347', '#f5f8f6', 3],
+      ['foco escuro', '#ad7347', '#1d2125', 3],
+    ],
+  },
+  rumo: {
+    name: 'Rumo', accent: '#a84332', icon: '/brand-rumo.svg', defaultBranding: 'defaultRumoBranding', seedResolver: 'resolveRumoBrandingSeed',
+    semanticTokens: {
+      light: { selector: 'html[data-orbit-product="rumo"]', values: { '--orbit-brand': '#a84332', '--orbit-brand-strong': '#7e3124', '--orbit-brand-soft': '#fae9e4', '--orbit-focus': '#805318' } },
+      dark: { selector: 'html[data-theme="dark"][data-orbit-product="rumo"]', values: { '--orbit-brand': '#ef8e78', '--orbit-brand-strong': '#ffd0c4', '--orbit-brand-soft': '#482621', '--orbit-focus': '#f4c57a' } },
+    },
+    interactiveRemaps: [
+      '[class~="hover:text-[#0c66e4]"]', '[class~="hover:border-[#0c66e4]"]',
+      '[class~="focus:border-[#0c66e4]"]', '[class~="focus-visible:ring-[#6554c0]"]',
+    ],
+    contrastPairs: [
+      ['texto claro', '#7e3124', '#ffffff', 4.5],
+      ['botão claro', '#a84332', '#ffffff', 4.5],
+      ['texto escuro', '#ffd0c4', '#1d2125', 4.5],
+      ['botão escuro', '#281613', '#ef8e78', 4.5],
+      ['foco claro', '#805318', '#f7fbfa', 3],
+      ['foco escuro', '#f4c57a', '#1d2125', 3],
+    ],
+  },
+};
+for (const [environment, identity] of Object.entries(productIdentity)) {
+  const app = resolve(root, environment, 'app');
+  try {
+    const layout = readFileSync(resolve(app, 'apps/web/app/layout.tsx'), 'utf8');
+    const styles = readFileSync(resolve(app, 'apps/web/app/globals.css'), 'utf8');
+    const cardDialog = readFileSync(resolve(app, 'apps/web/components/card-dialog.tsx'), 'utf8');
+    const accentSelector = `html[data-orbit-product="${environment}"]`;
+    const accentBlocks = [...styles.matchAll(new RegExp(`${accentSelector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{([^}]*)\\}`, 'g'))];
+    const accentDeclarations = accentBlocks.map(match => match[1]).join(';');
+    for (const token of ['--orbit-accent', '--orbit-accent-soft', '--orbit-accent-deep', '--orbit-accent-dark']) {
+      if (!accentDeclarations.includes(`${token}:`)) errors.push(`${environment}: falta token de acento ${token}`);
+    }
+    if (!cardDialog.includes('SectionChoiceGroup') || !cardDialog.includes('value={visibleTab}')) {
+      errors.push(`${environment}: diálogo do cartão não usa o seletor de seções acessível do Orbit`);
+    }
+    if (!layout.includes(`data-orbit-product="${environment}"`)) errors.push(`${environment}: layout sem identidade explícita de produto`);
+    if (!styles.includes(`html[data-orbit-product="${environment}"] { --orbit-accent: ${identity.accent};`)
+      || !styles.includes('background-color: var(--orbit-accent) !important;')
+      || !styles.includes('color: var(--orbit-accent-deep) !important;')) {
+      errors.push(`${environment}: tokens de identidade não controlam os componentes Orbit compartilhados`);
+    }
+    for (const [mode, contract] of Object.entries(identity.semanticTokens || {})) {
+      const selector = contract.selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      // Product CSS may spread one selector across several rules; inspect every matching block for late token overrides.
+      const blocks = [...styles.matchAll(new RegExp(`${selector}\\s*\\{([^}]*)\\}`, 'g'))];
+      const block = blocks.map(match => match[1]).join(';');
+      for (const [property, expected] of Object.entries(contract.values)) {
+        const actual = block.match(new RegExp(`${property}:\\s*([^;]+)`))?.[1]?.trim().toLowerCase();
+        if (actual !== expected) errors.push(`${environment}: token semântico ${property} do tema ${mode} diverge da identidade de produto`);
+      }
+    }
+    for (const selector of identity.interactiveRemaps || []) {
+      if (!styles.includes(selector)) errors.push(`${environment}: estado interativo não remapeia a identidade base: ${selector}`);
+    }
+    for (const [label, foreground, background, minimum] of identity.contrastPairs || []) {
+      const ratio = contrastRatio(foreground, background);
+      if (ratio === null || ratio < minimum) {
+        errors.push(`${environment}: contraste de ${label} abaixo de ${minimum}:1${ratio === null ? '' : ` (atual ${ratio.toFixed(2)}:1)`}`);
+      }
+    }
+    const brandPath = resolve(app, 'apps/web/components/branding.tsx');
+    const apiBrandPath = resolve(app, 'apps/api/src/branding.ts');
+    if (environment === 'workspace' || environment === 'safdoulas') {
+      const shell = readFileSync(resolve(app, 'apps/web/components/orbit-shell-ui.tsx'), 'utf8');
+      if (!shell.includes(`sm:inline">${identity.name}</span>`)) errors.push(`${environment}: cabeçalho exibe a marca genérica do Orbit`);
+    } else {
+      const brand = readFileSync(brandPath, 'utf8');
+      const apiBrand = readFileSync(apiBrandPath, 'utf8');
+      const brandingName = new RegExp(`app_name\\s*:\\s*['\"]${identity.name}['\"]`);
+      const defaultsPath = resolve(app, 'apps/api/src/branding-defaults.ts');
+      const apiDefaults = existsSync(defaultsPath) ? readFileSync(defaultsPath, 'utf8') : apiBrand;
+      if (!brandingName.test(brand) || !brandingName.test(apiDefaults)) {
+        errors.push(`${environment}: marca de fallback frontend/API não corresponde ao produto`);
+      }
+      if (brand.includes(`app_name:'Orbit'`) || apiBrand.includes(`app_name:'Orbit'`)) errors.push(`${environment}: fallback de branding ainda usa nome genérico Orbit`);
+      if (identity.defaultBranding) {
+        const seed = readFileSync(resolve(app, 'apps/api/src/seed.ts'), 'utf8');
+        if (!apiBrand.includes(identity.defaultBranding) || !apiBrand.includes("from './branding-defaults'")
+          || !seed.includes(identity.seedResolver) || !seed.includes('WHERE NOT instance_branding.login_content_customized')
+          || !seed.includes('app_name=EXCLUDED.app_name') || !seed.includes('icon_kind=EXCLUDED.icon_kind')
+          || !seed.includes('custom_icon_data=EXCLUDED.custom_icon_data')) {
+          errors.push(`${environment}: defaults do seed/API não compartilham a marca ou não preservam personalização ROOT`);
+        }
+      }
+      if (identity.icon && (!brand.includes(identity.icon) || !readFileSync(resolve(app, 'apps/web/public', identity.icon.slice(1)), 'utf8').includes('<svg'))) {
+        errors.push(`${environment}: ícone padrão de produto ausente ou não integrado`);
+      }
+    }
+  } catch {
+    errors.push(`${environment}: identidade visual incompleta ou arquivos de produto ausentes`);
+  }
+}
+for (const environment of environments) {
+  try {
+    const layout = readFileSync(resolve(root, environment, 'app/apps/web/app/layout.tsx'), 'utf8');
+    const announcesNavigation = layout.includes('<NavigationAnnouncer') || layout.includes('<BrandAwareNavigationAnnouncer');
+    if (!announcesNavigation) {
+      errors.push(`${environment}: o shell não inclui o anúncio acessível de navegação`);
+    }
+    const brandingRuntimes = ['forge', 'suinda', 'gastro-oceanica', 'rumo'];
+    if (brandingRuntimes.includes(environment) && !layout.includes('<BrandAwareNavigationAnnouncer')) {
+      errors.push(`${environment}: o anúncio deve acompanhar o nome configurado do produto`);
+    }
+    if (brandingRuntimes.includes(environment)) {
+      const branding = readFileSync(resolve(root, environment, 'app/apps/web/components/branding.tsx'), 'utf8');
+      if (!branding.includes('export function BrandAwareNavigationAnnouncer') || !branding.includes("from './navigation-announcer'") || !branding.includes('<NavigationAnnouncer productName={')) {
+        errors.push(`${environment}: wrapper de anúncio não transmite o nome da marca configurada`);
+      }
+      if (!layout.includes("import { BrandAwareNavigationAnnouncer") || !layout.includes("from '@/components/branding';")) {
+        errors.push(`${environment}: o shell não importa seu wrapper de marca para o anúncio`);
+      }
+    } else if (!layout.includes("import { NavigationAnnouncer } from '@/components/navigation-announcer';")) {
+      errors.push(`${environment}: o shell não importa o componente compartilhado de anúncio`);
+    }
+    if (environment === 'workspace' && !layout.includes('productName="Orbit Workspace"')) {
+      errors.push('workspace: o anúncio de navegação deve usar a identidade Orbit Workspace');
+    }
+    if (environment === 'safdoulas' && !layout.includes('productName="Safdoulas"')) {
+      errors.push('safdoulas: o anúncio de navegação deve usar a identidade Safdoulas');
+    }
+  } catch {
+    errors.push(`${environment}: layout Web ausente para verificar anúncio de navegação`);
+  }
+}
+for (const environment of environments) {
+  const mainPath = resolve(root, environment, 'app/apps/api/src/main.ts');
+  try {
+    const main = readFileSync(mainPath, 'utf8');
+    const importsCodeDevelopment = main.includes("import {softwareDevelopmentPlugin} from './plugins/software-development/software-development.plugin';");
+    const registersCodeDevelopment = main.includes('registry.register(softwareDevelopmentPlugin)');
+    const allowed = environment === 'forge' || environment === 'workspace';
+    if (importsCodeDevelopment !== allowed || registersCodeDevelopment !== allowed) {
+      errors.push(`${environment}: software-development deve ser registrado somente no Forge e no Workspace`);
+    }
+  } catch {
+    errors.push(`${environment}: bootstrap de API ausente para validar a composição dos plugins`);
+  }
+}
+try {
+  const policyPath = resolve(root, 'packages/orbit-core/src/execution/runtime-code-policy.ts');
+  const policy = readFileSync(policyPath, 'utf8');
+  const runtimeSet = policy.match(/const CODE_DEVELOPMENT_RUNTIME_IDS\s*=\s*new Set\(\[([^\]]*)\]\)/);
+  const pluginSet = policy.match(/const CODE_DEVELOPMENT_PLUGIN_IDS\s*=\s*new Set\(\[([^\]]*)\]\)/);
+  const values = (match) => match?.[1].match(/['"]([^'"]+)['"]/g)?.map(value => value.slice(1, -1)).sort() || null;
+  const allowedRuntimeIds = ['dev', 'prod'];
+  const codePluginIds = ['codex-ide', 'software-development'];
+  if (!runtimeSet || JSON.stringify(values(runtimeSet)) !== JSON.stringify(allowedRuntimeIds)) {
+    errors.push('Política canônica de IA deve permitir código somente nos IDs persistidos dev/prod');
+  }
+  if (!pluginSet || JSON.stringify(values(pluginSet)) !== JSON.stringify(codePluginIds)) {
+    errors.push('Política canônica de IA deve limitar o bloqueio de programação aos plugins codex-ide e software-development');
+  }
+} catch {
+  errors.push('Política canônica de IA ausente ou ilegível');
+}
+try {
   const config = JSON.parse(readFileSync(resolve(root, 'orbit.workspace.json'), 'utf8'));
+  const catalog = buildCatalog(root, config);
+  for (const diagnostic of catalog.diagnostics) {
+    const scope = diagnostic.runtime || diagnostic.runtimes?.join('/') || 'cross-runtime';
+    errors.push(`Catálogo de plugins ${scope}: ${diagnostic.code}${diagnostic.plugin ? ` (${diagnostic.plugin})` : ''}`);
+  }
+  const registered = new Map(catalog.runtimes.map(runtime => [runtime.id, new Set(runtime.plugins.filter(plugin => plugin.registered).map(plugin => plugin.id))]));
+  const workspacePlugins = registered.get('prod');
+  const codePlugins = new Set(['codex-ide', 'software-development']);
+  for (const runtimeId of ['safdoulas', 'suinda', 'gastro-oceanica', 'rumo']) {
+    for (const pluginId of codePlugins) if (registered.get(runtimeId)?.has(pluginId)) {
+      errors.push(`${runtimeId}: plugin de desenvolvimento de código registrado (${pluginId})`);
+    }
+    try {
+      const layout = readFileSync(resolve(root, runtimeId, 'app/apps/web/app/layout.tsx'), 'utf8');
+      if (layout.includes('OrbitCodexIdeSidebar') || layout.includes('codex-ide-sidebar')) {
+        errors.push(`${runtimeId}: painel Codex de desenvolvimento está montado no shell assistivo`);
+      }
+    } catch {
+      errors.push(`${runtimeId}: layout raiz ausente para verificar a montagem do painel Codex`);
+    }
+    try {
+      const main = readFileSync(resolve(root, runtimeId, 'app/apps/api/src/main.ts'), 'utf8');
+      if (main.includes('CodexIdeController') || main.includes('CodexIdeService')) {
+        errors.push(`${runtimeId}: controller/service Codex está registrado no bootstrap assistivo`);
+      }
+    } catch {
+      errors.push(`${runtimeId}: bootstrap API ausente para verificar o controller Codex`);
+    }
+  }
+  const comparePluginSet = (runtimeId, expected, reason) => {
+    const actual = registered.get(runtimeId);
+    if (!actual) { errors.push(`${runtimeId}: catálogo registrado ausente`); return; }
+    const missing = [...expected].filter(plugin => !actual.has(plugin)).sort();
+    const unexpected = [...actual].filter(plugin => !expected.has(plugin)).sort();
+    if (missing.length || unexpected.length) {
+      errors.push(`${runtimeId}: composição de plugins diverge de ${reason}; ausentes=[${missing.join(',')}], extras=[${unexpected.join(',')}]`);
+    }
+  };
+  if (workspacePlugins) {
+    const excludedForProducts = new Set(['codex-ide', 'environment-management', 'software-development']);
+    const rumoPlugins = new Set([...workspacePlugins].filter(plugin => !excludedForProducts.has(plugin)));
+    const gastroPlugins = new Set([...rumoPlugins, 'gastro-clinic', 'gastro-finance', 'gastro-inventory', 'gastro-reports']);
+    comparePluginSet('rumo', rumoPlugins, 'Workspace menos capacidades de engenharia');
+    comparePluginSet('gastro-oceanica', gastroPlugins, 'Workspace menos capacidades de engenharia e plugins de domínio Gastro');
+  } else errors.push('Workspace: catálogo registrado ausente para derivar as composições dos produtos');
   const shared = inspectShared({root, config});
   for (const diagnostic of shared.diagnostics) errors.push(`${diagnostic.path || diagnostic.package}: ${diagnostic.message}`);
   for (const projection of shared.projections) errors.push(`Projeção desatualizada: ${projection.path}`);
   for (const lock of shared.locks) errors.push(`Lock compartilhado desatualizado: ${lock.path}`);
 } catch (error) {
   errors.push(`Fontes compartilhadas: ${error.message}`);
+}
+try {
+  const sectionChoices = readFileSync(resolve(root, 'packages/orbit-ui/src/components/section-choice-group.tsx'), 'utf8');
+  if (!sectionChoices.includes('role="group"') || !sectionChoices.includes('aria-pressed={selected}')) {
+    errors.push('O componente canônico de escolhas de seção não expõe grupo e estado selecionado acessíveis');
+  }
+} catch {
+  errors.push('Componente canônico de escolhas de seção ausente');
 }
 const sharedFiles = [
   'apps/api/core-version.json',
@@ -47,6 +397,32 @@ for (const relativePath of sharedFiles) {
   }
 }
 
+try {
+  const canonical = readFileSync(resolve(root, 'packages/orbit-core/src/plugins/notification-contract.ts'), 'utf8');
+  for (const field of ['kind: string', 'title: string', 'body?: string', 'boardId?: string | null', 'cardId?: string | null', 'targetUrl?: string | null']) {
+    if (!canonical.includes(field)) errors.push(`Contrato comum de notificações sem o campo obrigatório: ${field}`);
+  }
+  if (/\b(?:dueAt|workspaceId)\??:/.test(canonical)) errors.push('Contrato comum de notificações contém campos exclusivos de produto');
+  for (const environment of environments) {
+    const api = resolve(root, environment, 'app/apps/api/src/plugins');
+    const projected = readFileSync(resolve(api, 'notification-contract.ts'), 'utf8');
+    const plugin = readFileSync(resolve(api, 'notifications.ts'), 'utf8');
+    const contract = readFileSync(resolve(api, 'contract.ts'), 'utf8');
+    if (projected !== canonical) errors.push(`${environment}: projeção do contrato de notificações diverge do Core`);
+    if (!contract.includes('import("./notification-contract").PluginNotificationInput')) errors.push(`${environment}: contrato de plugins não usa o payload comum de notificações`);
+    if (!plugin.includes('PluginNotificationInput as OrbitPluginNotificationInput')) errors.push(`${environment}: implementação local não referencia o payload comum de notificações`);
+    if (environment === 'suinda') {
+      if (!/PluginNotificationInput\s*=\s*OrbitPluginNotificationInput\s*&\s*\{[^}]*dueAt\?: string \| null;[^}]*workspaceId\?: string \| null;/.test(plugin)) {
+        errors.push('suinda: extensão local de workspace/prazo não está explícita');
+      }
+    } else if (!/export type PluginNotificationInput\s*=\s*OrbitPluginNotificationInput\s*;/.test(plugin)) {
+      errors.push(`${environment}: payload local não preserva exatamente o contrato comum`);
+    }
+  }
+} catch (error) {
+  errors.push(`Contrato de notificações: ${error.message}`);
+}
+
 for (const environment of environments) {
   const app = resolve(root, environment, 'app');
   const base = resolve(root, environment, 'app/apps/api/src');
@@ -56,6 +432,10 @@ for (const environment of environments) {
     ['execution/registries.ts', /assertCoreCompatibility\(plugin\)/],
     ['access/access.ts', /registerRecordPermissionProvider\(/],
     ['access/access.ts', /authorizeRecord\(/],
+    ['access/access.ts', /withProfileSimulationPluginExamples\(/],
+    ['access/access.ts', /simulatedDemoContext\(/],
+    ['access/access.ts', /(?:async )?(?:simulationContext|profileSimulationContext)\((?:actor|user):string\)/],
+    ['access/access.ts', /demo_context/],
   ];
   for (const [relativePath, pattern] of checks) {
     try {
@@ -83,6 +463,7 @@ for (const environment of environments) {
     const shellUi = readFileSync(resolve(app, 'apps/web/components/orbit-shell-ui.tsx'), 'utf8');
     const inboxUi = readFileSync(resolve(app, 'apps/web/components/orbit-inbox-panel.tsx'), 'utf8');
     const api = readFileSync(resolve(app, 'apps/web/lib/api.ts'), 'utf8');
+    const pluginAvailability = readFileSync(resolve(app, 'apps/web/lib/plugin-availability.ts'), 'utf8');
     if (!/export \{[^}]*\bAppHeader\b/.test(ui) || !/export \{[^}]*\bWorkspaceSidebar\b/.test(ui)
       || !/export function AppHeader\b/.test(shellUi) || !/export function WorkspaceSidebar\b/.test(shellUi)
       || !/export function InboxPanel\b/.test(inboxUi)) {
@@ -94,6 +475,12 @@ for (const environment of environments) {
       ['retorno explícito para ROOT', /Voltar a ROOT/.test(shellUi)],
       ['cabeçalho de simulação no cliente API', /X-Orbit-Profile-Simulation/.test(api)],
       ['envio do cabeçalho nas chamadas API', /profileSimulationHeaders\(\)|orbitApiHeaders\(\)/.test(api)],
+      ['evento canônico ao trocar perfil ROOT', /new Event\(['"]orbit:profile-simulation-changed['"]\)/.test(api)],
+      ['atualização da navegação após trocar perfil', /addEventListener\(['"]orbit:profile-simulation-changed['"]/.test(pluginAvailability)
+        && /removeEventListener\(['"]orbit:profile-simulation-changed['"]/.test(pluginAvailability)],
+      ['avaliação compartilhada de permissões ROOT e simulação', /import\s*\{\s*hasEffectivePermission\s*\}\s*from\s*['"]\.\/permissions['"]/.test(pluginAvailability)
+        && /const permitted\s*=\s*\(permission:\s*string\)\s*=>\s*hasEffectivePermission\(state\.user,\s*permission\)/.test(pluginAvailability)],
+      ['reautenticação do socket com o perfil simulado atual', /JSON\.stringify\((?:profileSimulationSocketAuth|orbitSocketAuth)\(\)\)|(?:const|let)\s+\w*(?:Key|Signature)\s*=\s*JSON\.stringify\(auth\)/.test(pluginAvailability)],
     ]) {
       if (!valid) errors.push(`${environment}: contrato de simulação ROOT sem ${label}`);
     }
@@ -193,6 +580,25 @@ for (const relativePath of ['suinda/compose.yml', 'forge/app/tools/dev-runtime/r
     errors.push(`suinda: configuração de runtime ausente em ${relativePath}`);
   }
 }
+
+for (const environment of ['safdoulas', 'suinda', 'gastro-oceanica', 'rumo']) {
+  try {
+    const app = resolve(root, environment, 'app');
+    const projectConfig = readFileSync(resolve(app, '.orbit/orbit.yaml'), 'utf8');
+    const filesystemPlugin = readFileSync(resolve(app, '.orbit/plugins/filesystem.yaml'), 'utf8');
+    if (!/^permissions:\s*\[filesystem\.read\]\s*$/m.test(projectConfig)
+      || /(?:^|\n)(?:default_executor|execution|agents|skills|rules|knowledge):/m.test(projectConfig)
+      || /filesystem\.write|process\.execute/.test(projectConfig)) {
+      errors.push(`${environment}: projeto assistivo expõe permissões ou contextos de desenvolvimento de código`);
+    }
+    if (!/^actions:\s*\[read\]\s*$/m.test(filesystemPlugin)) {
+      errors.push(`${environment}: plugin de arquivos assistivo deve expor somente leitura`);
+    }
+  } catch {
+    errors.push(`${environment}: configuração assistiva do projeto ausente`);
+  }
+}
+
 try {
   const layout = readFileSync(resolve(root, 'suinda/app/apps/web/app/layout.tsx'), 'utf8');
   if (!/const initialTheme\s*=\s*forcedTheme\s*\|\|\s*'dark'/.test(layout) || !/data-theme=\{initialTheme\}/.test(layout) || !/data-theme-forced=\{forcedTheme\s*\?\s*'true'\s*:\s*undefined\}/.test(layout)) {

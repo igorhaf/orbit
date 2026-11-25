@@ -197,17 +197,20 @@ export function CardCustomFields({
   board,
   values,
   mutate,
+  priorityShortcut = false,
 }: {
   card: Card;
   board: Board;
   values: CustomValue[];
   mutate: Mutate;
+  priorityShortcut?: boolean;
 }) {
   const [managing, setManaging] = useState(false);
   const [name, setName] = useState("");
   const [type, setType] = useState<CustomField["type"]>("text");
   const [options, setOptions] = useState("");
   const fields = (board.custom_fields || []).filter(field => !/^(contexto?|contexts?)$/i.test(field.name.trim()));
+  const hasPriority = fields.some(field => field.name.trim().toLocaleLowerCase("pt-BR") === "prioridade");
   return (
     <section id="card-fields">
       <div className="mb-3 flex items-center justify-between gap-2">
@@ -223,6 +226,22 @@ export function CardCustomFields({
         </button>
       </div>
       <div className="space-y-3 sm:pl-8">
+        {priorityShortcut && !hasPriority && (
+          <div className="rounded border border-[#dfe1e6] bg-[#f7f8fa] p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm text-[#44546f]">Adicione prioridade aos cartões deste quadro.</p>
+              <button type="button" onClick={() => void mutate(() => send("/boards/" + board.id + "/custom-fields", "POST", {
+                name: "Prioridade",
+                type: "dropdown",
+                options: ["Urgente", "Alta", "Média", "Baixa"],
+                show_on_card: true,
+              }))} className="rounded bg-[#0c66e4] px-3 py-1.5 text-xs font-semibold text-white">
+                Criar campo Prioridade
+              </button>
+            </div>
+            <p className="mt-1 text-xs text-[#626f86]">A prioridade usa um campo personalizado do quadro e aparece nos cartões. Quadros vinculados seguem o catálogo do quadro de referência.</p>
+          </div>
+        )}
         {fields.length ? (
           <div className="grid gap-3 sm:grid-cols-2">
             {fields.map((field) => (

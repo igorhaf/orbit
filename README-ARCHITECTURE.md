@@ -1,92 +1,72 @@
-# Orbit: CONTROL, DEV, PROD, Safdoulas e Suindá
+# Orbit — arquitetura dos seis ambientes
 
-Esta instalação usa Docker Compose em uma máquina. Os ambientes mantêm serviços,
-configurações e bancos isolados, enquanto o código está consolidado neste
-repositório, branch única `main`, com snapshot inicial marcado por
-`orbit-monorepo-baseline-2026-11-10`. Os diretórios de aplicação ainda preservam
-as cópias de cada runtime; a extração de um core compartilhado é uma etapa
-separada da consolidação Git.
+O monorepo está na branch única `main`. Forge e Workspace são os nomes físicos
+dos runtimes cujos identificadores persistidos continuam `dev` e `prod`; esses
+IDs não devem ser renomeados sem migração explícita. Safdoulas, Suindá, Gastro
+Oceânica e Rumo mantêm diretórios, configuração e dados próprios.
 
-| Ambiente | Código executado | Quadro de trabalho | Caminho alvo | Branch |
+| Produto | ID do runtime | Código | Portas Web/API reservadas | IA para desenvolvimento de código |
 | --- | --- | --- | --- | --- |
-| DEV (`:3001`) | `forge/app` | Orbit | `workspace/app` | `main` |
-| PROD (`:3000`) | `workspace/app` | Safdoulas | `safdoulas/app` | `main` |
-| Safdoulas (`:3002`) | `safdoulas/app` | validação do cliente | — | `main` |
-| Suindá (`:3003`) | `suinda/app` | plataforma de cursos | `suinda/app` | `main` |
+| Forge | `dev` | `forge/app` | `3001` / `4001` | Sim |
+| Workspace | `prod` | `workspace/app` | `3000` / `4000` | Sim |
+| Safdoulas | `safdoulas` | `safdoulas/app` | `3002` / `4003` | Não |
+| Suindá | `suinda` | `suinda/app` | `3003` / `4004` | Não |
+| Gastro Oceânica | `gastro-oceanica` | `gastro-oceanica/app` | `3011` / `4011` | Não |
+| Rumo | `rumo` | `rumo/app` | `3012` / `4012` | Não |
 
-Os caminhos acima pertencem ao mesmo repositório e branch. As cópias dos runtimes
-ainda são distintas; portanto, uma mudança no core não se propaga entre elas por
-mágica. Até a extração de módulos compartilhados, revise e integre a alteração em
-cada caminho de aplicação pertinente. A consolidação removeu a separação Git por
-ambiente, mas não fundiu automaticamente versões divergentes de código.
+As portas são reservas de configuração; não provam que exista um processo
+ouvindo ou que o ambiente esteja operacional. A árvore mantém cópias de runtime
+separadas. Fontes comuns registradas em `packages/` são canônicas e suas
+projeções são sincronizadas e verificadas pelos comandos Orbit. Forge é a bancada
+de integração e referência de compatibilidade. Workspace é a base de código e
+catálogo padrão para novos produtos. Os manifestos de linhagem de Rumo e Gastro
+ainda registram sua origem histórica Forge; não a reescreva sem reconciliação.
 
-```text
-                         HOST / Docker
-                             |
-                    orbit-control (Docker socket)
-              /          |            \
-      orbit_prod_net orbit_dev_net orbit_safdoulas_v2_net orbit_suinda_net
-          |    |       |    |            |       |
-    orbit-db-prod api  orbit-db-dev api  safdoulas-api     suinda-api
-          |                 |              |                  |
-    volume PROD        volume DEV     safdoulas-db       suinda-db
-          |                 |              |                  |
-      web-prod            web-dev       web:3002           web:3003
-```
+Abra a raiz `orbit/` como projeto no VS Code. Os diretórios `*/app` são limites
+de runtime, não repositórios ou branches independentes. Compatibilidade de
+plugins, configurações e permissões precisa ser verificada nos seis runtimes;
+uma projeção de pacote comum não substitui revisão de diferenças intencionais.
 
-PROD é uma imagem construída de `workspace/app`; a API tem sistema de arquivos
-somente leitura, exceto a montagem gravável e restrita do diretório Safdoulas em
-`/host-projects/safdoulas`. O contêiner PROD não recebe acesso ao restante do host.
-DEV monta o código `forge/app` para rodar o ambiente e usa a montagem já existente
-`/:/host-filesystem` para alcançar o checkout de produção em
-`/host-filesystem/home/meada/projetos/orbit/workspace/app`. O projeto Safdoulas não fica
-mais cadastrado no banco DEV. A pasta `/home/meada/projetos/orbit/forge/app` é o
-código executado por DEV; o checkout `/home/meada/projetos/orbit/workspace/app` é o
-destino de código selecionado pelo quadro Orbit de DEV.
+## Isolamento e composição local
 
-O quadro `SAFDOULA` no banco PROD usa o projeto `Safdoulas` em
-`/host-projects/safdoulas`. Ele aponta ao diretório físico
-`/home/meada/projetos/orbit/safdoulas/app`, dentro do mesmo repositório e
-branch `main`. Esse diretório também é montado na instância de validação da porta
-3002, que possui banco separado. Os quadros continuam limitados por caminho e
-escopo do projeto, mesmo que a branch Git seja comum.
+Os Compose versionados na raiz atendem os runtimes persistidos `dev` e `prod` e
+o helper CONTROL. Safdoulas, Suindá, Rumo e Gastro Oceânica têm Compose e
+Dockerfile próprios. Rumo e Gastro agora declaram bancos, volumes de dados,
+redes e portas distintas, com Web/API limitadas a loopback. As aplicações ficam
+no profile `application`; o Compose padrão não as inicia e migrations continuam
+explícitas. Não use o Compose raiz para operar produtos com pilha própria.
 
-Suindá é mantido à parte em `suinda/app`, na branch comum `main`, com raiz Docker,
-configuração, rede, volumes e PostgreSQL próprios em `suinda/`. A aplicação
-reutiliza o shell e os recursos genéricos do Orbit; seu domínio acadêmico fica
-em plugins filhos. A instância local usa Web `3003`, API `4004` e PostgreSQL
-`5434`, todos publicados somente em loopback. Consulte [`suinda/README.md`](suinda/README.md)
-para operação e [`suinda/app/docs/suinda/ARQUITETURA.md`](suinda/app/docs/suinda/ARQUITETURA.md)
-para contratos e decisões do produto.
-Abra a raiz `orbit/` como projeto principal no VS Code. Os diretórios `*/app`
-continuam marcando os limites dos runtimes, não repositórios independentes.
-Cada banco PostgreSQL 16 possui volume próprio, rede interna própria, credenciais
-próprias e nenhuma porta publicada. As redes `orbit_prod_net` e `orbit_dev_net`
-fornecem saída de rede apenas aos respectivos aplicativos. Não há Redis ou fila
-externa: workers, schedulers e Socket.IO fazem parte do processo API de cada
-ambiente. Não havia proxy reverso para substituir.
+Os exemplos de configuração reservam bancos distintos por produto. Isso não
+comprova existência, estado ou conectividade de bancos operacionais. Nenhum
+banco de produto deve ser compartilhado entre runtimes. Workers, schedulers e
+Socket.IO pertencem ao processo API de cada runtime; não há fila externa comum.
 
-CONTROL é um contêiner independente. Apenas ele recebe `/var/run/docker.sock` e
-executa os comandos administrativos. **O socket concede privilégios elevados sobre
-o host**; mantenha acesso ao CONTROL restrito. O atalho do host apenas executa a
-CLI dentro desse contêiner. Comandos de ambiente nomeiam serviços explicitamente;
-nenhum usa `docker compose down` ou remove o CONTROL. Não monte o socket em DEV.
+CONTROL neste repositório é um helper administrativo containerizado com acesso
+ao Docker socket, não uma interface Web pública. O socket concede privilégios
+elevados sobre o host. A CLI abaixo pode iniciar, parar ou modificar serviços e
+bancos; esses comandos não foram executados nesta consolidação. Não inicie
+containers quando o objetivo for manter Docker parado.
 
 ## Portas e URLs
 
 | Ambiente | Web | API | Banco |
 | --- | --- | --- | --- |
-| PROD | <http://localhost:3000> | <http://localhost:4000> | `db-prod:5432`, interno |
-| DEV | <http://localhost:3001> | <http://localhost:4001> | `db-dev:5432`, interno |
-| Safdoulas validação | <http://localhost:3002> | <http://localhost:4003> | banco próprio, interno |
-| Suindá | <http://localhost:3003/suinda> | <http://localhost:4004/health> | `suinda-db:5432`; host `127.0.0.1:5434` |
-| CONTROL | sem porta pública | CLI local | acesso aos dois bancos |
+| Forge (`dev`) | `3001` (loopback no Compose) | `4001` (loopback no Compose) | configuração própria |
+| Workspace (`prod`) | `3000` (loopback no Compose) | `4000` (loopback no Compose) | configuração própria |
+| Safdoulas | `3002` (loopback no Compose) | `4003` (loopback no Compose) | configuração própria |
+| Suindá | `3003` (loopback) | `4004` (loopback) | configuração própria; Compose reserva `127.0.0.1:5434` |
+| Gastro Oceânica | `3011` (loopback no Compose próprio) | `4011` (loopback no Compose próprio) | banco isolado; host reserva `5436` |
+| Rumo | `3012` (loopback no Compose próprio) | `4012` (loopback no Compose próprio) | banco isolado; host reserva `5435` |
+| CONTROL | sem porta pública neste repositório | CLI local | depende do Docker socket |
 
-As portas web e API são publicadas somente em `127.0.0.1`. As URLs OAuth existentes
-que usam `localhost:4000` ou `localhost:4001` foram mantidas. Se for adicionado um
-domínio ou proxy, confira `WEB_ORIGIN`, `API_PUBLIC_URL`, URLs de callback do Google,
-Microsoft, GitHub, Dropbox e webhooks antes da troca. Uma integração externa que
-dependa de acesso público não funcionará sem um proxy ou publicação planejada.
+Forge e Safdoulas agora declaram bindings de Web e API em loopback nos arquivos
+Compose. Workspace e Suindá também usam bindings locais explícitos. Revise o
+binding de cada runtime antes de ativar a pilha. As URLs OAuth existentes que
+usam `localhost:4000` ou `localhost:4001` foram mantidas. Se for adicionado um
+domínio ou proxy, confira `WEB_ORIGIN`, `API_PUBLIC_URL`, URLs de callback do
+Google, Microsoft, GitHub, Dropbox e webhooks antes da troca. Uma integração
+externa que dependa de acesso público não funcionará sem um proxy ou publicação
+planejada.
 
 ## Operação diária
 
@@ -141,11 +121,13 @@ não faz parte da operação normal; nunca use `down -v` para manutenção.
 
 ## Dados, migrations e segredos
 
-Migrations são de schema e rodam na API do próprio ambiente. PROD, DEV e Safdoulas
-usam bancos e volumes separados; não há replicação. Um snapshot é uma cópia
-pontual dos dados e do schema para recuperação, seguida das migrations do código
-DEV após uma restauração em DEV. DEV pode divergir de PROD sem enviar dados de
-volta. Não use seeds para copiar dados de negócio.
+Migrations são de schema e rodam na API do próprio runtime. Cada produto precisa
+de banco e configuração isolados; não há replicação entre ambientes. A presença
+de exemplos de configuração não comprova existência, estado ou conectividade de
+bancos operacionais. Um snapshot é uma cópia pontual dos dados e do schema para
+recuperação, seguida das migrations do código Forge após uma restauração no
+runtime `dev`. Forge pode divergir de Workspace sem enviar dados de volta. Não
+use seeds para copiar dados de negócio.
 
 Classificação inicial das entidades reais do Orbit:
 
@@ -160,10 +142,12 @@ Classificação inicial das entidades reais do Orbit:
 Algumas tabelas misturam classes, como `ai_projects`, `plugin_settings` e
 `integration_connections`; uma sincronização futura precisará separar campos.
 As configurações ativas estão em `workspace/data/config/` e `forge/data/config/`. Os
-atalhos `prod/.env` e `dev/.env` apontam para os respectivos arquivos de API.
-Credenciais dos bancos ficam em `prod/db.env` e `dev/db.env`; CONTROL usa
-`control/.env`. Todos são ignorados pelo Git e têm modo restrito. Os arquivos
-originais `apps/api/.env` permanecem nos diretórios de origem preservados. Nas
+atalhos `workspace/.env` e `forge/.env` apontam para os respectivos arquivos de API.
+Credenciais dos bancos ficam em `workspace/db.env` e `forge/db.env`; CONTROL usa
+`control/.env`. Todos são ignorados pelo Git e têm modo restrito.
+Os diretórios de código são `workspace/` e `forge/`; os IDs persistidos/Compose
+`prod` e `dev` permanecem estáveis e não representam nomes de diretório ou branches.
+Os arquivos originais `apps/api/.env` permanecem nos diretórios de origem preservados. Nas
 cópias de código, esses arquivos agora contêm as configurações ativas de cada
 ambiente, sem credenciais do banco nativo. Em DEV, o backup
 criptografado de configuração lê os arquivos ativos de `forge/data/config/`.
@@ -218,17 +202,15 @@ use contas e destinos de teste ao validar integrações. Para habilitar a
 automação externa em DEV de forma deliberada, ajuste
 `ORBIT_ALLOW_EXTERNAL_AUTOMATION` no Compose e recrie somente DEV.
 
-## Recuperação do estado anterior
+## Histórico de recuperação da migração de outubro
 
-O banco PostgreSQL nativo e os diretórios originais não foram apagados. Para
-reverter, registre antes qualquer escrita nova em PROD; um retorno simples ao
-banco nativo pode deixar essas escritas de fora. Pare PROD e DEV pela CLI,
-registre um snapshot PROD e pare CONTROL e os dois bancos via Compose **sem
-remover volumes**. Renomeie a nova árvore `/home/meada/projetos/orbit` para um
-nome de retenção livre; renomeie `/home/meada/projetos/orbit-prod` de volta para
-`/home/meada/projetos/orbit`. O `.env` original aponta para o banco nativo ainda
-presente. Verifique as portas e reinicie o gerenciador nativo com
-`npm run orbit:serve` no projeto original. Não havia serviço systemd, PM2 ou proxy
-Orbit ativo no inventário. Se dados novos precisarem ser levados de volta,
-restaure um dump validado em um banco de recuperação separado e compare antes
-de alterar o banco nativo; não o sobrescreva automaticamente.
+As instruções de rollback da migração de 2026-10-06 foram substituídas pela
+consolidação em monorepo descrita neste documento. Não renomeie esta árvore,
+não procure ou restaure `orbit-dev`/`orbit-prod` e não execute os comandos de
+parada/reversão daquele procedimento como forma de recuperar um runtime. Os
+seis códigos permanecem em `*/app` dentro deste repositório; os dados e bancos
+continuam isolados por produto.
+
+Uma recuperação futura precisa identificar o runtime e o dado afetado, usar um
+backup validado em destino isolado e comparar os resultados antes de qualquer
+substituição. Este documento não autoriza operações em serviços ou bancos.

@@ -128,7 +128,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     const rawName=body.name;const name=rawName===undefined?existing.name:typeof rawName==='string'&&rawName.trim()&&rawName.trim().length<=120?rawName.trim():fail('Nome inválido.');
     const localPath=body.local_path===undefined?existing.local_path:await this.localPath(body.local_path);
     if(body.local_path!==undefined&&localPath!==existing.local_path&&await this.db.one('SELECT id FROM ai_projects WHERE owner_id=$1 AND local_path=$2 AND id<>$3',[userId,localPath,projectId]))fail('Esta pasta já está cadastrada como projeto.',409);
-    const isRoot=this.features.access?await this.features.access.isRootBypass(userId):Boolean((await this.db.one<{is_root:boolean}>('SELECT is_root FROM users WHERE id=$1',[userId]))?.is_root);
+    const isRoot=Boolean(await this.features.access?.isRootForAuthorization(userId));
     if(has(body,'is_internal_orbit')&&!isRoot)fail('Somente o usuário root pode classificar um projeto como Orbit interno.',403);
     const isInternalOrbit=has(body,'is_internal_orbit')?body.is_internal_orbit===true:existing.is_internal_orbit;
     const model=!has(body,'ai_default_model')?existing.ai_default_model:body.ai_default_model===null||body.ai_default_model===''?null:selectedModel(body.ai_default_model);
@@ -155,7 +155,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     return pathIsWithin(roots.container,supplied)?resolve(roots.host,relative(roots.container,supplied)):supplied;
   }
   async projects(userId:string){
-    const root=this.features.access?await this.features.access.isRootBypass(userId):Boolean((await this.db.one('SELECT is_root FROM users WHERE id=$1',[userId]))?.is_root);const shared=await this.features.access?.sharedResources(userId,'projects')||[];
+    const root=Boolean(await this.features.access?.isRootForAuthorization(userId));const shared=await this.features.access?.sharedResources(userId,'projects')||[];
     const projects=await this.db.query<{local_path:string}>('SELECT id,name,local_path,ai_default_model,ai_default_effort,created_at,updated_at,is_internal_orbit FROM ai_projects WHERE (owner_id=$1 OR id=ANY($2::uuid[]) OR $3) ORDER BY is_internal_orbit DESC,name',[userId,shared,root]);
     return projects.map(project=>this.exposeProjectPath(project));
   }
@@ -221,7 +221,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     const localPath=await this.localPath(body.local_path,body.create_directory===true);
     const isInternalOrbit=body.is_internal_orbit===true;
     if(body.is_internal_orbit!==undefined&&typeof body.is_internal_orbit!=='boolean')fail('A classificação de projeto interno é inválida.');
-    if(isInternalOrbit&&!(this.features.access?await this.features.access.isRootBypass(userId):(await this.db.one<{is_root:boolean}>('SELECT is_root FROM users WHERE id=$1',[userId]))?.is_root===true))fail('Somente o usuário root pode classificar um projeto como Orbit interno.',403);
+    if(isInternalOrbit&&!await this.features.access?.isRootForAuthorization(userId))fail('Somente o usuário root pode classificar um projeto como Orbit interno.',403);
     const project=await this.db.one<{local_path:string}>('INSERT INTO ai_projects(owner_id,name,local_path,is_internal_orbit) VALUES($1,$2,$3,$4) ON CONFLICT(owner_id,local_path) DO NOTHING RETURNING id,name,local_path,ai_default_model,ai_default_effort,created_at,updated_at,is_internal_orbit',[userId,name.trim(),localPath,isInternalOrbit]);
     if(!project)throw new HttpException({message:'Esta pasta já está cadastrada como projeto.'},409);
     return this.exposeProjectPath(project);

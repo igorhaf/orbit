@@ -74,7 +74,7 @@ services:
       - ./workspace/data/root-orbit-sessions:/home/meada/projetos/orbit/.orbit/sessions:rw
       - ./workspace/data/api-orbit-sessions:/home/meada/projetos/orbit/apps/api/.orbit/sessions:rw
       - ./safdoulas:/host-projects/safdoulas:rw
-      - safdoulas_v2_node_modules:/host-projects/safdoulas/app/node_modules:ro
+      - safdoulas_node_modules:/host-projects/safdoulas/app/node_modules:ro
       - /home/meada/.codex/auth.json:/home/meada/.codex/auth.json:ro
     ports: [ '127.0.0.1:4000:4000' ]
     networks: [ prod_db_net, prod_net, control_net ]
@@ -162,7 +162,7 @@ services:
       - ./forge/data/api-orbit-sessions:/home/meada/projetos/orbit/apps/api/.orbit/sessions:rw
       - /home/meada/.codex/auth.json:/home/meada/.local/share/orbit-codex/auth.json:ro
       - ./control/state/dev-locks:/run/orbit-dev-locks:rw
-    ports: [ '3001:3001', '127.0.0.1:4001:4001' ]
+    ports: [ '127.0.0.1:3001:3001', '127.0.0.1:4001:4001' ]
     networks: [ dev_db_net, dev_net, control_net ]
     depends_on:
       db-dev: { condition: service_healthy }
@@ -229,6 +229,6 @@ networks:
 volumes:
   db_prod_data: { name: orbit_db_prod_data }
   db_dev_data: { name: orbit_db_dev_data }
-  safdoulas_v2_node_modules:
+  safdoulas_node_modules:
     external: true
     name: orbit_safdoulas_v2_node_modules

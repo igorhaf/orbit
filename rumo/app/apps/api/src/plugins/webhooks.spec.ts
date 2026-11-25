@@ -110,3 +110,25 @@ test("reconcilia webhooks stale no teto e impede nova tentativa acima do CHECK",
   await service.dispatch();
   assert.deepEqual(calls, [CLAIM_WEBHOOK_DELIVERIES_SQL]);
 });
+
+test("lista entregas consultando o evento associado ao invés de uma coluna inexistente", async () => {
+  const queries: string[] = [];
+  const service = new WebhooksService(
+    {
+      async one(sql: string) { queries.push(sql); return { id: "11111111-1111-4111-8111-111111111111" }; },
+      async query(sql: string) {
+        queries.push(sql);
+        if (sql.includes("FROM webhook_subscriptions")) return [{
+          id: "22222222-2222-4222-8222-222222222222", endpoint: "https://events.example.invalid/hook", event_types: ["record.created"],
+          active: true, created_at: "2030-01-01T00:00:00Z",
+        }];
+        return [{ id: "delivery-1", event_type: "record.created", status: "pending" }];
+      },
+    } as never,
+    { async isRootForAuthorization() { return true; } } as never,
+    { isEnabled() { return true; } } as never,
+  );
+  const listed = await service.list("11111111-1111-4111-8111-111111111111", "11111111-1111-4111-8111-111111111111");
+  assert.equal(listed[0].deliveries[0].event_type, "record.created");
+  assert.match(queries.at(-1) ?? "", /JOIN webhook_events e ON e\.id=d\.event_id/);
+});

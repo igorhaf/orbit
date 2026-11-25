@@ -4,7 +4,7 @@ import { Db } from './db';
 import { FeaturesService } from './features';
 
 type Brand = {app_name:string;icon_kind:'orbit'|'tree_of_life'|'custom';custom_icon_data:string|null;login_tagline:string;login_description:string;login_benefits:string[]};
-const defaults:Brand={app_name:'Orbit',icon_kind:'orbit',custom_icon_data:null,login_tagline:'Seu trabalho, com uma visão mais clara.',login_description:'Acompanhe o que vem pela frente, veja as novidades e organize seus projetos em quadros.',login_benefits:['Tarefas e prazos em destaque','Quadros, listas e cartões','Atividade e notificações em um lugar']};
+const defaults:Brand={app_name:"Suindá",icon_kind:'orbit',custom_icon_data:null,login_tagline:"Aprendizagem, docência e gestão acadêmica.",login_description:"Uma plataforma de aprendizagem organizada em trilhas, turmas e acompanhamento.",login_benefits:["Trilhas de aprendizagem", "Trabalho de turma", "Acompanhamento acadêmico"]};
 
 @Controller('branding')
 export class BrandingController {

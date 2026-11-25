@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.16.8",
+  "version": "1.17.64",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -49,6 +49,18 @@
         "target": "apps/api/sql/migrations/213_auth_email_change.sql"
       },
       {
+        "source": "sql/migrations/214_webhook_event_version.sql",
+        "target": "apps/api/sql/migrations/214_webhook_event_version.sql"
+      },
+      {
+        "source": "sql/migrations/215_auth_mfa_recent_index.sql",
+        "target": "apps/api/sql/migrations/215_auth_mfa_recent_index.sql"
+      },
+      {
+        "source": "sql/migrations/218_board_specific_membership.sql",
+        "target": "apps/api/sql/migrations/218_board_specific_membership.sql"
+      },
+      {
         "source": "src/access/auth-email-change.postgres.spec.ts",
         "target": "apps/api/src/access/auth-email-change.postgres.spec.ts"
       },
@@ -59,6 +71,18 @@
       {
         "source": "src/access/auth-email-change.ts",
         "target": "apps/api/src/access/auth-email-change.ts"
+      },
+      {
+        "source": "src/access/auth-mailer.ts",
+        "target": "apps/api/src/access/auth-mailer.ts"
+      },
+      {
+        "source": "src/access/board-membership.spec.ts",
+        "target": "apps/api/src/access/board-membership.spec.ts"
+      },
+      {
+        "source": "src/access/board-membership.ts",
+        "target": "apps/api/src/access/board-membership.ts"
       },
       {
         "source": "src/access/bootstrap-root.spec.ts",
@@ -73,6 +97,10 @@
         "target": "apps/api/src/access/editorial-permissions.ts"
       },
       {
+        "source": "src/access/login-attempts.ts",
+        "target": "apps/api/src/access/login-attempts.ts"
+      },
+      {
         "source": "src/access/login-factors.spec.ts",
         "target": "apps/api/src/access/login-factors.spec.ts"
       },
@@ -81,8 +109,20 @@
         "target": "apps/api/src/access/login-factors.ts"
       },
       {
+        "source": "src/access/login-history.ts",
+        "target": "apps/api/src/access/login-history.ts"
+      },
+      {
         "source": "src/access/management.ts",
         "target": "apps/api/src/access/management.ts"
+      },
+      {
+        "source": "src/access/mfa-contract.spec.ts",
+        "target": "apps/api/src/access/mfa-contract.spec.ts"
+      },
+      {
+        "source": "src/access/mfa.ts",
+        "target": "apps/api/src/access/mfa.ts"
       },
       {
         "source": "src/access/privileges.spec.ts",
@@ -91,6 +131,14 @@
       {
         "source": "src/access/privileges.ts",
         "target": "apps/api/src/access/privileges.ts"
+      },
+      {
+        "source": "src/access/profile-simulation-core.spec.ts",
+        "target": "apps/api/src/access/profile-simulation-core.spec.ts"
+      },
+      {
+        "source": "src/access/profile-simulation-core.ts",
+        "target": "apps/api/src/access/profile-simulation-core.ts"
       },
       {
         "source": "src/access/profile-simulation-plugins.spec.ts",
@@ -107,6 +155,10 @@
       {
         "source": "src/access/request-rate-limits.ts",
         "target": "apps/api/src/access/request-rate-limits.ts"
+      },
+      {
+        "source": "src/access/social-login.spec.ts",
+        "target": "apps/api/src/access/social-login.spec.ts"
       },
       {
         "source": "src/access/social-login.ts",
@@ -155,6 +207,14 @@
       {
         "source": "src/backup-service.ts",
         "target": "apps/api/src/backup-service.ts"
+      },
+      {
+        "source": "src/boards/board-membership.spec.ts",
+        "target": "apps/api/src/boards/board-membership.spec.ts"
+      },
+      {
+        "source": "src/boards/board-membership.ts",
+        "target": "apps/api/src/boards/board-membership.ts"
       },
       {
         "source": "src/calendar/calendar.browser.spec.ts",
@@ -259,6 +319,14 @@
       {
         "source": "src/codex-limits.ts",
         "target": "apps/api/src/codex-limits.ts"
+      },
+      {
+        "source": "src/comments/comment-bundle.spec.ts",
+        "target": "apps/api/src/comments/comment-bundle.spec.ts"
+      },
+      {
+        "source": "src/comments/comment-bundle.ts",
+        "target": "apps/api/src/comments/comment-bundle.ts"
       },
       {
         "source": "src/config-backup.spec.ts",
@@ -477,6 +545,10 @@
         "target": "apps/api/src/execution/execution.browser.spec.ts"
       },
       {
+        "source": "src/execution/execution.controller.spec.ts",
+        "target": "apps/api/src/execution/execution.controller.spec.ts"
+      },
+      {
         "source": "src/execution/execution.controller.ts",
         "target": "apps/api/src/execution/execution.controller.ts"
       },
@@ -575,6 +647,10 @@
       {
         "source": "src/execution/prompt-run-mode.ts",
         "target": "apps/api/src/execution/prompt-run-mode.ts"
+      },
+      {
+        "source": "src/execution/registries-navigation.spec.ts",
+        "target": "apps/api/src/execution/registries-navigation.spec.ts"
       },
       {
         "source": "src/execution/registries.ts",
@@ -741,6 +817,14 @@
         "target": "apps/api/src/migrate-integration-credentials.ts"
       },
       {
+        "source": "src/migration-equivalence.spec.ts",
+        "target": "apps/api/src/migration-equivalence.spec.ts"
+      },
+      {
+        "source": "src/migration-equivalence.ts",
+        "target": "apps/api/src/migration-equivalence.ts"
+      },
+      {
         "source": "src/monitoring.spec.ts",
         "target": "apps/api/src/monitoring.spec.ts"
       },
@@ -759,6 +843,10 @@
       {
         "source": "src/notebook-sanitizer.ts",
         "target": "apps/api/src/notebook-sanitizer.ts"
+      },
+      {
+        "source": "src/orbit-architecture.spec.ts",
+        "target": "apps/api/src/orbit-architecture.spec.ts"
       },
       {
         "source": "src/orbit-events.ts",
@@ -787,6 +875,14 @@
       {
         "source": "src/plugins/ai/card-service.ts",
         "target": "apps/api/src/plugins/ai/card-service.ts"
+      },
+      {
+        "source": "src/plugins/ai/codex-provider.policy.spec.ts",
+        "target": "apps/api/src/plugins/ai/codex-provider.policy.spec.ts"
+      },
+      {
+        "source": "src/plugins/ai/codex-provider.ts",
+        "target": "apps/api/src/plugins/ai/codex-provider.ts"
       },
       {
         "source": "src/plugins/ai/embeddings.ts",
@@ -849,12 +945,20 @@
         "target": "apps/api/src/plugins/core-compatibility.ts"
       },
       {
+        "source": "src/plugins/notification-contract.ts",
+        "target": "apps/api/src/plugins/notification-contract.ts"
+      },
+      {
         "source": "src/plugins/process-board/process-board.plugin.ts",
         "target": "apps/api/src/plugins/process-board/process-board.plugin.ts"
       },
       {
         "source": "src/plugins/project-boards/project-boards.plugin.ts",
         "target": "apps/api/src/plugins/project-boards/project-boards.plugin.ts"
+      },
+      {
+        "source": "src/plugins/project-boards/project-boards.spec.ts",
+        "target": "apps/api/src/plugins/project-boards/project-boards.spec.ts"
       },
       {
         "source": "src/plugins/record-cards/record-cards.plugin.ts",
@@ -897,6 +1001,10 @@
         "target": "apps/api/src/plugins/records/rules.ts"
       },
       {
+        "source": "src/plugins/sdk.spec.ts",
+        "target": "apps/api/src/plugins/sdk.spec.ts"
+      },
+      {
         "source": "src/plugins/sdk.ts",
         "target": "apps/api/src/plugins/sdk.ts"
       },
@@ -921,6 +1029,26 @@
         "target": "apps/api/src/plugins/vault/vault.spec.ts"
       },
       {
+        "source": "src/plugins/webhook-delivery-claim.spec.ts",
+        "target": "apps/api/src/plugins/webhook-delivery-claim.spec.ts"
+      },
+      {
+        "source": "src/plugins/webhook-delivery-claim.ts",
+        "target": "apps/api/src/plugins/webhook-delivery-claim.ts"
+      },
+      {
+        "source": "src/plugins/webhook-event-enqueue.spec.ts",
+        "target": "apps/api/src/plugins/webhook-event-enqueue.spec.ts"
+      },
+      {
+        "source": "src/plugins/webhook-event-enqueue.ts",
+        "target": "apps/api/src/plugins/webhook-event-enqueue.ts"
+      },
+      {
+        "source": "src/plugins/webhook-schema-migration.spec.ts",
+        "target": "apps/api/src/plugins/webhook-schema-migration.spec.ts"
+      },
+      {
         "source": "src/prompt-question.ts",
         "target": "apps/api/src/prompt-question.ts"
       },
@@ -943,6 +1071,14 @@
       {
         "source": "src/secrets.ts",
         "target": "apps/api/src/secrets.ts"
+      },
+      {
+        "source": "src/security/secure-https-target.spec.ts",
+        "target": "apps/api/src/secure-https-target.spec.ts"
+      },
+      {
+        "source": "src/security/secure-https-target.ts",
+        "target": "apps/api/src/secure-https-target.ts"
       },
       {
         "source": "src/tool-diagnostics.spec.ts",

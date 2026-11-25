@@ -23,7 +23,7 @@ export type PluginActionContext = {
     warn(message: string, metadata?: Record<string, unknown>): void;
   };
   services?: Readonly<Record<string, unknown>> & {
-    notifications?: { publish(input: import("./notifications").PluginNotificationInput): Promise<unknown> };
+    notifications?: { publish(input: import("./notification-contract").PluginNotificationInput): Promise<unknown> };
   };
 };
 
@@ -70,6 +70,7 @@ export type BoardViewContribution = { id:string; name:string; description?:strin
 export type RecordValidationIssue = { severity: "error" | "warning"; code: string; path: string; message: string };
 export type ResolvedRecordReference = { id: string; pluginId: string; kind: string; state: string; revision: number; payload: Record<string, unknown> };
 export type RecordTransitionEffect = { recordId: string; expectedRevision: number; expectedState: string; nextState: string; payload?: Record<string, unknown>; reason: string };
+export type RecordTransitionCreateEffect = { recordId: string; kind: string; title: string; payload: Record<string, unknown>; reason: string; linkRelation?: string };
 export type RecordValidationContext = {
   resolveRecord: (recordId: string, revision: number) => Promise<ResolvedRecordReference | null>;
   /** Resolves the current version of a record in the same workspace, for live entity relationships. */
@@ -121,16 +122,26 @@ export type RecordKindContribution = {
   uniqueFields?: string[];
   /** Top-level string payload fields that listing search may compare after resource authorization and decryption. */
   searchableFields?: string[];
+  /** Keeps sensitive display values out of the plaintext record title while allowing an authorized payload field in the UI. */
+  titlePolicy?: { mode: "fixed"; value: string; displayField?: string };
+  /** Local-only token substitution preview for explicitly declared string fields; never delivers a message. */
+  templatePreview?: { fields: string[]; tokens: Record<string, string> };
   /** Payload paths encrypted at rest by the shared record store; database-side ownership, state, references and uniqueness keys must remain unencrypted. */
   sensitiveFields?: string[];
+  /** Optional top-level field ACL with distinct read/write permissions; protected values must also be encrypted at rest. */
+  fieldAccess?: Record<string, { read: string; write: string }>;
   /** Encrypts uploaded attachment bytes at rest using the shared data-encryption key. */
   sensitiveAttachments?: boolean;
+  /** Optional allowlist for cross-plugin record links on document records. Omitted means the host retains its existing generic policy. */
+  relatedRecordKinds?: Array<{ pluginId: string; kind: string; label: string }>;
   /** Payload fields that become immutable after the record leaves its initial state. */
   immutablePayloadFieldsAfterInitial?: string[];
   /** When enabled, each record requires an `extension_record` scoped grant or its creator's membership. */
   resourceScoped?: boolean;
   /** Optional global capability for staff who administer every record of this kind. */
   managePermission?: string;
+  /** Additional global capabilities that can manage this kind; checked as alternatives to managePermission. */
+  managePermissions?: string[];
   /** Identifies the actor-owned payload field that can be listed in a personal dashboard. */
   personalOwnerField?: string;
   /** Allows the shared record editor to offer a self-service create action; server authorization remains authoritative. */
@@ -180,6 +191,8 @@ export type RecordKindContribution = {
   prepareTransition?: (from: string, to: string, payload: Record<string, unknown>, context: RecordValidationContext) => Record<string, unknown> | Promise<Record<string, unknown>>;
   /** Returns bounded, same-kind related state transitions to apply atomically after this transition. */
   transitionEffects?: (from: string, to: string, payload: Record<string, unknown>, context: RecordValidationContext) => RecordTransitionEffect[] | Promise<RecordTransitionEffect[]>;
+  /** Creates bounded, same-plugin records and optional source links atomically with this transition. */
+  transitionCreates?: (from: string, to: string, payload: Record<string, unknown>, context: RecordValidationContext) => RecordTransitionCreateEffect[] | Promise<RecordTransitionCreateEffect[]>;
   /** Lets a plugin pause or resume linked generic deadline clocks as part of the same atomic transition. */
   deadlineEffects?: (from: string, to: string, payload: Record<string, unknown>, context: RecordValidationContext) => Array<{ recordId: string; event: "pause" | "resume"; reason: string }> | Promise<Array<{ recordId: string; event: "pause" | "resume"; reason: string }>>;
   /** Applies exact resource-role grants atomically with a validated state transition. */

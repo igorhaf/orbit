@@ -22,10 +22,39 @@ export type Schema = {
   maxLength?: number;
   recordKind?: string;
   recordRevisionField?: string;
+  "x-orbit-system-managed"?: boolean;
   enumLabels?: Record<string, string>;
   "x-orbit-field-groups"?: SchemaFieldGroup[];
 };
 export type RecordOption = { id: string; kind: string; title: string; revision: number };
+export function fieldAccessState(
+  fieldAccess: Record<string, { read: string; write: string }> | undefined,
+  permissions: string[],
+  isRoot = false,
+) {
+  const hiddenFields: string[] = [];
+  const readOnlyFields: string[] = [];
+  const writableFields: string[] = [];
+  for (const [field, rule] of Object.entries(fieldAccess || {})) {
+    if (!isRoot && !permissions.includes(rule.read)) hiddenFields.push(field);
+    else if (!isRoot && !permissions.includes(rule.write)) readOnlyFields.push(field);
+    else writableFields.push(field);
+  }
+  return { hiddenFields, readOnlyFields, writableFields };
+}
+export function fieldAccessPayload<T extends Record<string, unknown>>(
+  payload: T,
+  fieldAccess: Record<string, { read: string; write: string }> | undefined,
+  permissions: string[],
+  isRoot = false,
+): T {
+  if (isRoot) return payload;
+  const next = { ...payload };
+  for (const [field, rule] of Object.entries(fieldAccess || {})) {
+    if (!permissions.includes(rule.read) || !permissions.includes(rule.write)) delete next[field];
+  }
+  return next;
+}
 const labels: Record<string, string> = {
   content: "Conteúdo",
   source_reference: "Referência da fonte",
@@ -91,7 +120,9 @@ export const fieldLabel = (key: string) =>
   labels[key] || key.replaceAll("_", " ");
 
 export function schemaFieldGroups(schema: Schema, skip: string[] = []): SchemaFieldGroup[] {
-  const fields = Object.keys(schema.properties || {}).filter((key) => !skip.includes(key));
+  const fields = Object.keys(schema.properties || {}).filter((key) =>
+    !skip.includes(key) && schema.properties?.[key]?.["x-orbit-system-managed"] !== true,
+  );
   const definitions = schema["x-orbit-field-groups"];
   if (!Array.isArray(definitions) || definitions.length === 0)
     return [{ id: "all", label: "", fields }];
@@ -149,13 +180,16 @@ function Field({
   onChange,
   label,
   records,
+  readOnly = false,
 }: {
   schema: Schema;
   value: unknown;
   onChange: (value: unknown) => void;
   label: string;
   records?: RecordOption[];
+  readOnly?: boolean;
 }) {
+  if (readOnly) return <textarea aria-label={label} aria-readonly="true" readOnly className={input} value={typeof value === "string" ? value : JSON.stringify(value ?? "")} />;
   const type = Array.isArray(schema.type)
     ? schema.type.find((item) => item !== "null")
     : schema.type;
@@ -329,16 +363,22 @@ export default function SchemaFields({
   onChange,
   records,
   skip = [],
+  hiddenFields = [],
+  readOnlyFields = [],
+  writableFields = [],
 }: {
   schema: Schema;
   value: Record<string, unknown>;
   onChange: (value: Record<string, unknown>) => void;
   records?: RecordOption[];
   skip?: string[];
+  hiddenFields?: string[];
+  readOnlyFields?: string[];
+  writableFields?: string[];
 }) {
   const [selectedGroup, setSelectedGroup] = useState("");
   const instanceId = useId().replaceAll(":", "");
-  const groups = schemaFieldGroups(schema, skip);
+  const groups = schemaFieldGroups(schema, [...skip, ...hiddenFields]);
   const hasGroups = Boolean(schema["x-orbit-field-groups"]?.length);
   const activeGroup = groups.find((group) => group.id === selectedGroup) || groups[0];
   const tabId = (groupId: string) => `${instanceId}-group-${groupId}`;
@@ -399,9 +439,11 @@ export default function SchemaFields({
               label={field.title || fieldLabel(key)}
               value={value[key]}
         records={records}
+              readOnly={readOnlyFields.includes(key)}
               onChange={(next) => {
                 const updated = { ...value };
-                if (next === undefined) delete updated[key];
+                if (next === undefined && writableFields.includes(key)) updated[key] = "";
+                else if (next === undefined) delete updated[key];
                 else updated[key] = next;
           if (field.recordRevisionField) {
             const selected = records?.find((record) => record.id === next);

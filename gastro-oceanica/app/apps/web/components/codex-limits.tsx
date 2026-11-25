@@ -52,7 +52,7 @@ export function CodexLimitsBar({isRoot}:{isRoot:boolean}){
     finally{setBusy(false)}
   };
   const toggleAutoResume=async(checked:boolean)=>{setBusy(true);try{const result=await send<{autoResume:boolean}>('/codex/queue','PATCH',{autoResume:checked});setAutoResume(result.autoResume);setQueueError('');window.dispatchEvent(new Event('queues:changed'))}catch(cause){setQueueError((cause as Error).message)}finally{setBusy(false)}};
-  return <div id="codex-limits-bar" role="status" className={`relative z-20 flex min-w-0 flex-[1_1_9rem] flex-nowrap items-center gap-x-1 overflow-hidden whitespace-nowrap px-1 py-1 text-[10px] sm:gap-x-3 sm:text-xs ${isRoot?'text-[#9f2d25]':'text-[#44546f]'}`}>
+  return <div id="codex-limits-bar" role="status" className={`relative z-20 flex min-w-0 flex-[2_1_12rem] sm:flex-[1_1_9rem] flex-nowrap items-center gap-x-1 overflow-hidden whitespace-nowrap px-1 py-1 text-[10px] sm:gap-x-3 sm:text-xs ${isRoot?'text-[#9f2d25]':'text-[#44546f]'}`}>
     {autoPaused&&<span className="max-w-12 shrink-0 truncate font-semibold sm:max-w-none" title={isRoot?'Fila pausada automaticamente: cota em 1% ou menos.':'Fila pausada automaticamente.'}>Pausada</span>}
     {isRoot&&(error?<span className="shrink-0" title={error}>Erro</span>:limits?<><span className="shrink-0" title={describe(300)}><strong>5h</strong> {available(300)}</span><span className="shrink-0" title={describe(10080)}><strong><span className="hidden lg:inline">Semanal</span><span className="lg:hidden">Sem.</span></strong> {available(10080)}</span></>:<span className="shrink-0">Consultando…</span>)}
     <div className="flex min-w-0 flex-nowrap items-center gap-1 sm:gap-1.5 whitespace-nowrap">

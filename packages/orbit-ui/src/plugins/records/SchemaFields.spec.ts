@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { schemaFieldGroups, type Schema } from "./SchemaFields";
+import { fieldAccessPayload, fieldAccessState, schemaFieldGroups, type Schema } from "./SchemaFields";
 
 test("schema field groups preserve every visible field once and keep skipped fields hidden", () => {
   const schema: Schema = {
-    properties: { name: {}, email: {}, address: {}, notes: {}, hidden: {} },
+    properties: { name: {}, email: {}, address: {}, notes: {}, hidden: {}, system_link: { "x-orbit-system-managed": true } },
     "x-orbit-field-groups": [
       { id: "personal", label: "Dados pessoais", fields: ["name", "email", "email", "unknown"] },
       { id: "complementary", label: "Complementares", fields: ["address"] },
@@ -19,10 +19,28 @@ test("schema field groups preserve every visible field once and keep skipped fie
   const flattened = groups.flatMap((group) => group.fields);
   assert.equal(new Set(flattened).size, flattened.length);
   assert.ok(!flattened.includes("hidden"));
+  assert.ok(!flattened.includes("system_link"));
 });
 
 test("schemas without grouping retain their ordinary field order", () => {
   assert.deepEqual(schemaFieldGroups({ properties: { first: {}, second: {} } }), [
     { id: "all", label: "", fields: ["first", "second"] },
   ]);
+});
+
+test("field access hides unreadable fields and marks readable fields without write access read-only", () => {
+  const policy = {
+    history: { read: "plugin.gastro-clinic.clinical.read", write: "plugin.gastro-clinic.clinical.write" },
+    contact_note: { read: "plugin.gastro-clinic.note.read", write: "plugin.gastro-clinic.note.write" },
+  };
+  assert.deepEqual(fieldAccessState(policy, ["plugin.gastro-clinic.clinical.read"]), {
+    hiddenFields: ["contact_note"], readOnlyFields: ["history"], writableFields: [],
+  });
+  assert.deepEqual(fieldAccessState(policy, ["plugin.gastro-clinic.clinical.read", "plugin.gastro-clinic.clinical.write"]), {
+    hiddenFields: ["contact_note"], readOnlyFields: [], writableFields: ["history"],
+  });
+  assert.deepEqual(fieldAccessState(policy, [], true), { hiddenFields: [], readOnlyFields: [], writableFields: ["history", "contact_note"] });
+  assert.deepEqual(fieldAccessPayload({ name: "Visible", history: "visible", contact_note: "hidden" }, policy, ["plugin.gastro-clinic.clinical.read"]), {
+    name: "Visible",
+  });
 });

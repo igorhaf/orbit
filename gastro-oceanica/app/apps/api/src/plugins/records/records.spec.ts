@@ -37,6 +37,42 @@ test("generic document records and independent reviews require resource-scoped a
   assert.equal(definitions.review?.managePermission, "plugin.documents.manage");
 });
 
+test("document relation filters authorize the allowlisted target in the same workspace", async () => {
+  const workspaceId = "00000000-0000-4000-8000-000000000041";
+  const patientId = "00000000-0000-4000-8000-000000000042";
+  const documentId = "00000000-0000-4000-8000-000000000043";
+  const document = { id: documentId, workspace_id: workspaceId, plugin_id: "documents", kind: "document", title: "Arquivo", state: "draft", revision: 1,
+    payload: { related_record_id: patientId, related_record_revision: 1 }, created_by: "owner", updated_by: "owner", updated_at: "2026-01-01T00:00:00.000Z", cursor_updated_at: "2026-01-01T00:00:00.000Z" };
+  const db = {
+    async one(sql: string, args: unknown[]) {
+      if (sql.includes("FROM workspaces")) return { id: workspaceId };
+      if (sql.includes("FROM extension_records WHERE id=$1"))
+        return args[0] === patientId && args[1] === workspaceId && args[2] === "gastro-clinic" && args[3] === "patient" ? { id: patientId } : null;
+      return null;
+    },
+    async query(sql: string) { return sql.includes("SELECT extension_records.*") ? [document] : []; },
+  };
+  const access = { registerRoutes() {}, registerScope() {}, registerMembership() {}, async has() { return true; }, async audit() {} };
+  const source = genericPlugins.find(plugin => plugin.id === "documents")!;
+  const documentKind = source.contributions!.recordKinds!.document!;
+  const registry = new PluginRegistry();
+  registry.register(workspacesPlugin);
+  registry.register(recordsBasePlugin);
+  registry.register({ ...source, contributions: { ...source.contributions, recordKinds: { ...source.contributions!.recordKinds,
+    document: { ...documentKind, relatedRecordKinds: [{ pluginId: "gastro-clinic", kind: "patient", label: "Cadastro administrativo" }] } } } });
+  const service = new ExtensionRecords(db as never, access as never, registry, new DocumentScanner());
+  let targetReadable = true;
+  Object.assign(service, {
+    async canRecord() { return true; },
+    async authorize(plugin: string) { if (plugin === "gastro-clinic" && !targetReadable) throw new Error("Acesso negado ao cadastro relacionado."); },
+    readableRecord(record: unknown) { return record; },
+  });
+  assert.deepEqual((await service.list("documents", workspaceId, "reader", "", "document", "related_record_id", [patientId])).map(record => record.id), [documentId]);
+  await assert.rejects(service.list("documents", workspaceId, "reader", "", "document", "related_record_id", ["00000000-0000-4000-8000-000000000044"]), /não existe neste workspace/);
+  targetReadable = false;
+  await assert.rejects(service.list("documents", workspaceId, "reader", "", "document", "related_record_id", [patientId]), /Acesso negado ao cadastro relacionado/);
+});
+
 test("record-specific child-plugin authorization runs before workspace fallback", async () => {
   const calls: unknown[][] = [];
   const access = {
@@ -82,8 +118,8 @@ test("generic record collections fill the result page after filtering inaccessib
   } });
   const visible = await service.list("scoped-fixture", workspaceId, "unit-reader");
   assert.equal(queries.length, 2);
-  assert.deepEqual(queries[0]?.slice(2), [null, null, null, 100]);
-  assert.deepEqual(queries[1]?.slice(2), [null, records[99]!.cursor_updated_at, records[99]!.id, 100]);
+  assert.deepEqual(queries[0]?.slice(3), [null, null, 100]);
+  assert.deepEqual(queries[1]?.slice(3), [records[99]!.cursor_updated_at, records[99]!.id, 100]);
   assert.deepEqual(visible.map((record) => record.id), records.slice(100).map((record) => record.id));
   assert.deepEqual(audited, records.slice(100).map((record) => record.id));
 });

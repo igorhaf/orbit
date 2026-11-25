@@ -49,6 +49,7 @@ test('Gastro inventory preserves atomic balances, idempotency, lot rules and imm
     await waitForPostgres(pool, server, () => serverError.trim());
     await pool.query('CREATE TABLE users(id uuid PRIMARY KEY,name text NOT NULL); CREATE TABLE workspaces(id uuid PRIMARY KEY,archived_at timestamptz);');
     await pool.query(await readFile(join(__dirname, '../sql/migrations/300_gastro_inventory.sql'), 'utf8'));
+    await pool.query(await readFile(join(__dirname, '../sql/migrations/308_gastro_inventory_minimum_stock.sql'), 'utf8'));
 
     const actor = randomUUID(), workspace = randomUUID();
     await pool.query('INSERT INTO users(id,name) VALUES($1,$2)', [actor, 'Conta sintética']);
@@ -62,7 +63,13 @@ test('Gastro inventory preserves atomic balances, idempotency, lot rules and imm
     const access = { require: async () => undefined, audit: async () => undefined };
     const inventory = new GastroInventoryService(db as never, access as never, plugins);
 
-    const regular = await inventory.createProduct(workspace, actor, { code: 'KIT-01', name: 'Kit sintético', unit: 'unidade' }) as { id: string };
+    const regular = await inventory.createProduct(workspace, actor, { code: 'KIT-01', name: 'Kit sintético', unit: 'unidade', minimum: 2 }) as { id: string };
+    assert.equal(Number((await pool.query('SELECT minimum FROM gastro_inventory_products WHERE id=$1', [regular.id])).rows[0].minimum), 2);
+    assert.deepEqual((await inventory.products(workspace, actor, 'low') as Array<{ id: string }>).map(item => item.id), [regular.id]);
+    await inventory.updateProduct(regular.id, actor, { code: 'KIT-01', name: 'Kit sintético', unit: 'unidade', minimum: '3' });
+    assert.equal(Number((await pool.query('SELECT minimum FROM gastro_inventory_products WHERE id=$1', [regular.id])).rows[0].minimum), 3);
+    await assert.rejects(() => pool!.query('UPDATE gastro_inventory_products SET minimum=-1 WHERE id=$1', [regular.id]));
+    assert.equal(Number((await pool.query('SELECT minimum FROM gastro_inventory_products WHERE id=$1', [regular.id])).rows[0].minimum), 3);
     const operation = randomUUID();
     const first = await inventory.move(workspace, actor, { product_id: regular.id, direction: 'entry', quantity: 3, operation_key: operation });
     const replay = await inventory.move(workspace, actor, { product_id: regular.id, direction: 'entry', quantity: 3, operation_key: operation }) as { replayed?: boolean; id: string };

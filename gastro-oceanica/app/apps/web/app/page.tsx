@@ -1,4 +1,5 @@
 'use client';
+import { OrbitLoadingState } from '@/components/orbit-loading-state';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 import {useCreationAvailability} from '@/plugins/project-boards/use-creation-availability';
 import { useCallback, useEffect, useState } from 'react';
@@ -63,7 +64,7 @@ export default function Home() {
     remember({label:'criar quadro',undo:[{path:`/boards/${board.id}/close`,method:'PATCH'}],redo:[{path:`/boards/${board.id}/reopen`,method:'PATCH'}]});
     router.push(`/board/${board.id}`);
   }
-  if (!ready) return <div className="min-h-screen bg-[#f7f8fa]"/>;
+  if (!ready) return <OrbitLoadingState />;
   if (!user) return <AuthScreen onDone={account => {setCurrentUser(account);load();}}/>;
   const visibleBoards=boards.filter(board=>!board.is_inbox);
   const activeBoards=boardSection==='favorites'?data.favorites:data.recentBoards;

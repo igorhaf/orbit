@@ -3,7 +3,7 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { ChevronDown, FolderOpen, MoreHorizontal, MoveRight, Plus, Search, Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { api, Board, Card, getToken, orbitSocketAuth, watchOrbitProfileSimulation, List, send, User } from '@/lib/api';
+import { api, Board, Card, getToken, List, orbitSocketAuth, send, User, watchOrbitProfileSimulation } from '@/lib/api';
 import { AppHeader, Modal, WorkspaceSidebar, useConfirmModal } from '@/components/ui';
 import { CardDialog } from '@/components/card-dialog';
 import { CardActivityIndicator } from '@/components/card-execution';

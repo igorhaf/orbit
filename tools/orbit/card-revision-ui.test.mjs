@@ -6,10 +6,11 @@ import vm from 'node:vm';
 
 const require = createRequire(new URL('../../forge/app/package.json', import.meta.url));
 const ts = require('typescript');
+const runtimes = JSON.parse(readFileSync(new URL('../../orbit.workspace.json', import.meta.url), 'utf8')).runtimes;
 
-for (const runtime of ['dev', 'prod', 'safdoulas', 'suinda']) {
-  test(`${runtime}: revision UI distinguishes current, pending, stale and legacy without executing API module`, () => {
-    const source = readFileSync(new URL(`../../${runtime}/app/apps/web/lib/api.ts`, import.meta.url), 'utf8');
+for (const runtime of runtimes) {
+  test(`${runtime.id}: revision UI distinguishes current, pending, stale and legacy without executing API module`, () => {
+    const source = readFileSync(new URL(`../../${runtime.app}/apps/web/lib/api.ts`, import.meta.url), 'utf8');
     const marker = 'export type RunRevisionFreshness =';
     assert.equal(source.split(marker).length, 2, 'revision helper section must be unique');
     // Compile only the pure helpers, avoiding module-level API/session/environment code.
@@ -31,13 +32,13 @@ for (const runtime of ['dev', 'prod', 'safdoulas', 'suinda']) {
     assert.match(label({ card_revision: 2, current_card_revision: 2, status: 'running' }), /Ainda não há resultado final/);
   });
 
-  test(`${runtime}: overwrite action is version-guarded and old outputs remain visible`, () => {
-    const summary = readFileSync(new URL(`../../${runtime}/app/apps/web/components/card-dialog.tsx`, import.meta.url), 'utf8');
+  test(`${runtime.id}: overwrite action is version-guarded and old outputs remain visible`, () => {
+    const summary = readFileSync(new URL(`../../${runtime.app}/apps/web/components/card-dialog.tsx`, import.meta.url), 'utf8');
     assert.match(summary, /disabled=\{busy \|\| freshness!=="current"\}/);
     assert.match(summary, /description: summary, expected_card_revision: run\.card_revision/);
     assert.match(summary, /\[card\.id, card\.card_revision, runStatus\]/);
     assert.match(summary, /\{summary\}<\/p>/, 'summary remains rendered even when stale');
-    const execution = readFileSync(new URL(`../../${runtime}/app/apps/web/components/prompt-execution.tsx`, import.meta.url), 'utf8');
+    const execution = readFileSync(new URL(`../../${runtime.app}/apps/web/components/prompt-execution.tsx`, import.meta.url), 'utf8');
     assert.match(execution, /runRevisionLabel\(displayedRun,card\.card_revision\)/);
     assert.match(execution, /\{output&&<LiveMarkdown text=\{output\}\/>\}/, 'output rendering does not depend on freshness');
   });

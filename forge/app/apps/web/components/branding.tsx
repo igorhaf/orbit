@@ -2,9 +2,10 @@
 import {createContext,useContext,useEffect,useState,ReactNode} from 'react';
 import Image from 'next/image';
 import {api} from '@/lib/api';
+import {NavigationAnnouncer} from './navigation-announcer';
 
 export type AppBrand={app_name:string;icon_kind:'orbit'|'tree_of_life'|'custom';custom_icon_data:string|null;login_tagline:string;login_description:string;login_benefits:string[]};
-const defaultBrand:AppBrand={app_name:'Orbit',icon_kind:'orbit',custom_icon_data:null,login_tagline:'Seu trabalho, com uma visão mais clara.',login_description:'Acompanhe o que vem pela frente, veja as novidades e organize seus projetos em quadros.',login_benefits:['Tarefas e prazos em destaque','Quadros, listas e cartões','Atividade e notificações em um lugar']};
+const defaultBrand:AppBrand={app_name:"Orbit Forge",icon_kind:'orbit',custom_icon_data:null,login_tagline:"Construir, integrar e validar a plataforma.",login_description:"Engenharia Orbit para core, plugins, contratos e compatibilidade.",login_benefits:["Core e plugins em inspeção", "Contratos e versões visíveis", "Integração entre runtimes"]};
 const BrandContext=createContext<AppBrand>(defaultBrand);
 export function BrandProvider({children}:{children:ReactNode}){
   const [brand,setBrand]=useState<AppBrand>(defaultBrand);
@@ -16,16 +17,19 @@ export function BrandProvider({children}:{children:ReactNode}){
     return()=>{alive=false;window.removeEventListener('orbit:branding-updated',refresh)};
   },[]);
   useEffect(()=>{
-    document.title=`${brand.app_name} | Organize seu trabalho`;
+    document.title=`${brand.app_name} | ${brand.login_tagline}`;
     let icon=document.querySelector<HTMLLinkElement>('link[rel="icon"]');
     if(!icon){icon=document.createElement('link');icon.rel='icon';document.head.appendChild(icon)}
     if(brand.icon_kind==='custom'&&brand.custom_icon_data)icon.href=brand.custom_icon_data;
     else if(brand.icon_kind==='tree_of_life')icon.href='/brand-tree-of-life.svg';
+    else if(brand.icon_kind==='orbit'&&document.documentElement.dataset.orbitProduct==='gastro-oceanica')icon.href='/brand-gastro-oceanica.svg';
+    else if(brand.icon_kind==='orbit'&&document.documentElement.dataset.orbitProduct==='rumo')icon.href='/brand-rumo.svg';
     else icon.href='/brand-orbit.svg';
   },[brand]);
   return <BrandContext.Provider value={brand}>{children}</BrandContext.Provider>;
 }
 export function useBranding(){return useContext(BrandContext)}
+export function BrandAwareNavigationAnnouncer(){const brand=useBranding();return <NavigationAnnouncer productName={brand.app_name}/>}
 export function BrandName(){const brand=useBranding();return <>{brand.app_name}</>}
 export function BrandMark({className='h-8 w-8'}:{className?:string}){
   const brand=useBranding();

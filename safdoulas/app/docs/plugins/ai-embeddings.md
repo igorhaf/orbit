@@ -32,6 +32,11 @@ Cada busca limita a 200 candidatos, 6.000 caracteres por candidato, 8.000 caract
 
 Quando a coleção atual é informada, vetores de hashes que já não fazem parte dela são removidos apenas dentro do mesmo workspace/plugin/coleção. Vetores reutilizados, inclusive em cache hit, recebem `updated_at=now()`. O serviço singleton de retenção expurga vetores sem atividade há mais de 30 dias imediatamente ao iniciar a API e depois uma vez por dia. Esse ciclo é independente do tráfego de busca e continua ativo quando embeddings estão desativados ou sem configuração. Falhas são registradas e tentadas novamente no próximo ciclo diário. A coleção informada sem candidatos remove somente seu próprio cache. A migração `147_orbit_knowledge_embeddings.sql` cria a tabela e a `148_orbit_knowledge_embedding_retention.sql` cria o índice de expurgo por data. O bootstrap `schema.sql` contém a mesma estrutura para bancos novos.
 
+## Privacidade e autorização
+
+Embeddings podem conservar relações e características do conteúdo de origem e **não são anonimização**. Antes de indexar, minimize o material e autorize a pessoa e os registros em cada consulta, limitando a busca aos dados que ela pode acessar. Avalie quais textos e perguntas serão enviados ao provedor, os termos aplicáveis, a retenção e a política institucional; não indexe dados pessoais ou confidenciais sem base e controles adequados.
+
+
 ## Limites de autorização
 
 O retriever não oferece endpoint nem autorização por conta própria. Chamadas devem ocorrer em serviços do plugin host, depois da autorização vigente, com escopo montado pelo servidor. Não aceite `workspaceId`, `pluginId` ou `collectionId` arbitrários do cliente para acessar outra partição. A dependência do plugin `ai` deve ser declarada para que a desativação do recurso base também suspenda as funcionalidades dependentes conforme o registro de plugins Orbit.

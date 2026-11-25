@@ -14,6 +14,7 @@
 
 ## Privacidade e autorização
 
+
 Um vetor pode revelar significado, tema ou características do texto de origem. Embeddings **não são anonimização** e continuam sendo dados potencialmente sensíveis. O host precisa reduzir o texto ao mínimo necessário, obter autorização antes de montar os candidatos, limitar escopo e coleção, considerar os termos de processamento/retenção do provedor e manter o recurso desativado quando não houver aprovação para envio externo. O serviço não recebe perguntas até o host chamar a recuperação e nunca as grava na tabela.
 
 Quando embeddings estiverem desativados, sem chave ou indisponíveis, os plugins host devem oferecer a recuperação lexical ou uma resposta degradada segura. Suindá usa a recuperação vetorial somente após autorizar a matrícula e filtra conteúdo publicado e liberado; essa regra pertence ao plugin filho, não ao serviço genérico.

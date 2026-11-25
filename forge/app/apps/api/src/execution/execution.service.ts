@@ -207,6 +207,9 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const userCancelled=()=>controller.signal.aborted&&controller.signal.reason?.name==='AbortError';
     const heartbeat=setInterval(()=>void this.db.query("UPDATE card_runs SET heartbeat_at=now() WHERE id=$1 AND status='running' AND worker_id=$2 RETURNING cancel_requested",[run.id,this.runs.workerId]).then(rows=>{if(!rows.length)controller.abort(new Error('A execução deixou de pertencer ao worker.'));else if(rows[0].cancel_requested)controller.abort()}).catch(()=>controller.abort(new Error('A comunicação de ownership do worker foi interrompida.'))),2000);
     try{
+      // Recheck at the worker boundary: a run queued before a runtime policy
+      // change must not retain authority to execute code after restart.
+      assertAiCodeDevelopmentAllowed(orbitContextRuntime);
       await this.layouts?.assertExecutionAllowed(run.card_id,run.user_id);
       const card=await this.card(run.card_id,run.user_id);
       await this.runs.stage(run.id,'context',`Agente: ${run.agent||'nenhum'}; executor: ${run.executor}; skills: ${run.input.config.skills.join(', ')||'nenhuma'}.`);

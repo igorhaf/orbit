@@ -1,18 +1,18 @@
-name: orbit-safdoulas-v2
+name: orbit-safdoulas
 services:
   db:
     build:
       context: ../control
       dockerfile: postgres.Dockerfile
-    container_name: orbit-safdoulas-v2-db
+    container_name: orbit-safdoulas-db
     env_file: ./data/db.env
     environment:
       POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=pt_BR.UTF-8
       LANG: pt_BR.UTF-8
     volumes:
-      - orbit_db_safdoulas_v2_data:/var/lib/postgresql/data
+      - safdoulas_db_data:/var/lib/postgresql/data
       - ./data/db-init:/docker-entrypoint-initdb.d:ro
-    networks: [ safdoulas-v2 ]
+    networks: [ safdoulas ]
     restart: unless-stopped
     security_opt: [ no-new-privileges:true ]
     healthcheck:
@@ -31,8 +31,8 @@ services:
       target: api
       args:
         ORBIT_API_PROXY_URL: http://api:4000
-    image: orbit-api-safdoulas-v2:local
-    container_name: orbit-safdoulas-v2-api
+    image: orbit-api-safdoulas:local
+    container_name: orbit-safdoulas-api
     env_file: ./data/api.env
     environment:
       ORBIT_ENV: development
@@ -55,10 +55,10 @@ services:
       - ./app:/host-projects/app:rw
       - /home/meada/.codex/auth.json:/home/meada/.local/share/orbit-codex/auth.json:ro
       - ./app:/home/meada/projetos/orbit:rw
-      - orbit_safdoulas_v2_node_modules:/home/meada/projetos/orbit/node_modules:rw
+      - safdoulas_node_modules:/home/meada/projetos/orbit/node_modules:rw
       - ../control/state/dev-locks:/run/orbit-dev-locks:rw
     ports: [ '127.0.0.1:4003:4000' ]
-    networks: [ safdoulas-v2 ]
+    networks: [ safdoulas ]
     depends_on:
       db: { condition: service_healthy }
     restart: unless-stopped
@@ -85,8 +85,8 @@ services:
       target: web
       args:
         ORBIT_API_PROXY_URL: http://api:4000
-    image: orbit-web-safdoulas-v2:local
-    container_name: orbit-safdoulas-v2-web
+    image: orbit-web-safdoulas:local
+    container_name: orbit-safdoulas-web
     environment:
       ORBIT_API_PROXY_URL: http://api:4000
       WEB_HOSTNAME: 0.0.0.0
@@ -94,14 +94,14 @@ services:
       THEME: terroso
       ORBIT_NEXT_DIST_DIR: .next-dev
       ORBIT_DEV_MEMORY_MODE: ${ORBIT_DEV_MEMORY_MODE:-conserve}
-    ports: [ '0.0.0.0:3002:3000' ]
+    ports: [ '127.0.0.1:3002:3000' ]
     command:
       - npm
       - run
       - dev:turbopack
       - -w
       - apps/web
-    networks: [ safdoulas-v2 ]
+    networks: [ safdoulas ]
     depends_on:
       api: { condition: service_healthy }
     restart: unless-stopped
@@ -122,16 +122,16 @@ services:
     mem_reservation: 384m
     volumes:
       - ./app:/home/meada/projetos/orbit:rw
-      - orbit_safdoulas_v2_web_node_modules:/home/meada/projetos/orbit/node_modules:rw
+      - safdoulas_web_node_modules:/home/meada/projetos/orbit/node_modules:rw
 
 volumes:
-  orbit_safdoulas_v2_node_modules:
+  safdoulas_node_modules:
     name: orbit_safdoulas_v2_node_modules
-  orbit_db_safdoulas_v2_data:
+  safdoulas_db_data:
     name: orbit_db_safdoulas_v2_data
-  orbit_safdoulas_v2_web_node_modules:
+  safdoulas_web_node_modules:
     external: true
     name: orbit_safdoulas_v2_web_node_modules
 networks:
-  safdoulas-v2:
-    name: orbit_safdoulas_v2_net
+  safdoulas:
+    name: orbit_safdoulas_net

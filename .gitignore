@@ -23,6 +23,12 @@ suinda/data/backups/*
 !suinda/data/sessions/
 suinda/data/sessions/*
 !suinda/data/sessions/.gitkeep
+!rumo/data/
+rumo/data/*
+!rumo/data/db.env.example
+!gastro-oceanica/data/
+gastro-oceanica/data/*
+!gastro-oceanica/data/db.env.example
 
 control/snapshots/
 control/backups/

@@ -37,6 +37,8 @@ import { CardDescriptionEditor } from "./card-description-editor";
 import { CardAttachments } from "./card-attachments";
 import { CardDatesPanel, CardLabelsPanel } from "./card-extras";
 import { CardChecklistSection, CardSections } from "./card-sections";
+import { SectionChoiceGroup } from "./section-choice-group";
+import { CardRevisionHistory } from "@/components/card-revision-history";
 import { CardComments } from "./card-comments";
 import {CardPlugins,CardPluginFields,useCardPlugins} from "@/plugins/card-layouts/CardPlugins";
 import {CardPluginSlot} from "@/plugins/card-layouts/CardSlot";
@@ -134,7 +136,7 @@ function CardPromptSummary({ card, onOpenExecution, onChanged, aiLocked, onExecu
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" disabled={busy || freshness!=="current"} title={freshness!=="current"?"Reexecute a demanda atual antes de sobrescrever a descrição com este resultado.":undefined} onClick={() => void perform(() => send<Card>(`/cards/${card.id}`, "PATCH", { description: summary, expected_card_revision: run.card_revision }))} className="rounded border border-[#c3b6f7] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#403294] hover:bg-[#eeeaff] disabled:opacity-50">Sobrescrever como descrição</button>
         <button type="button" disabled={busy} onClick={() => void perform(() => send(`/cards/${card.id}/comments`, "POST", { body: summary }))} className="flex items-center gap-1 rounded border border-[#c3b6f7] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#403294] hover:bg-[#eeeaff] disabled:opacity-50"><MessageSquare size={14} /> Adicionar como comentário</button>
-        <button type="button" disabled={busy || aiLocked} onClick={() => { onOpenExecution(); void perform(() => send(`/cards/${card.id}/prompt-runs`, "POST", {multiple_agents:run.multiple_agents===true}), true); }} className="flex items-center gap-1 rounded border border-[#c3b6f7] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#403294] hover:bg-[#eeeaff] disabled:opacity-50"><RotateCcw size={14} /> Reexecutar</button>
+        <button type="button" disabled={busy || aiLocked} onClick={() => { onOpenExecution(); void perform(() => send(`/cards/${card.id}/prompt-runs`, "POST", { multiple_agents: run.multiple_agents === true }), true); }} className="flex items-center gap-1 rounded border border-[#c3b6f7] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#403294] hover:bg-[#eeeaff] disabled:opacity-50"><RotateCcw size={14} /> Reexecutar</button>
       </div>
       {error && <p role="alert" className="mt-2 text-xs text-[#ae2a19]">{error}</p>}
     </>
@@ -381,9 +383,20 @@ export function CardDialog({
             {error}
           </div>
         )}
-        <nav className="mt-6 flex gap-1 overflow-x-auto border-b border-[#dfe1e6]" aria-label="Abas do cartão">
-          {[ ["card", "Cartão"], ...(cardPlugins.has("ai.prompt")?[["prompt", "Próximo prompt"]]:[]), ...(cardPlugins.has("ai.execution")?[["output", "Execução"]]:[]) ].map(([id, label]) => <button key={id} type="button" onClick={() => setTab(id as typeof tab)} className={`border-b-2 px-4 py-2 text-sm font-semibold ${tab === id ? "border-[#0c66e4] text-[#0c66e4]" : "border-transparent text-[#626f86] hover:text-[#172b4d]"}`}>{id === "card" && aiEnabled && (promptRunning || executionRunning) && <LoaderCircle size={14} className="mr-1 inline animate-spin" aria-label="Execução em andamento" />}<span>{label}</span>{id === "card" && aiEnabled && mainTabStatus && <span className={`ml-1 text-[11px] font-medium ${mainTabExecution ? "text-[#579dff]" : mainTabStatus === "Falhou" ? "text-[#ae2a19]" : "text-[#216e4e]"}`}>({mainTabStatus})</span>}</button>)}
-        </nav>
+        <SectionChoiceGroup
+          ariaLabel="Seções do cartão"
+          value={visibleTab}
+          onChange={(id) => setTab(id as typeof tab)}
+          className="mt-6 flex gap-1 overflow-x-auto border-b border-[#dfe1e6]"
+          buttonClassName="border-b-2 px-4 py-2 text-sm font-semibold"
+          selectedClassName="border-[#0c66e4] text-[#0c66e4]"
+          unselectedClassName="border-transparent text-[#626f86] hover:text-[#172b4d]"
+          options={[
+            { id: "card", content: <><span>Cartão</span>{aiEnabled && mainTabStatus && <span className={`ml-1 text-[11px] font-medium ${mainTabExecution ? "text-[#579dff]" : mainTabStatus === "Falhou" ? "text-[#ae2a19]" : "text-[#216e4e]"}`}>({mainTabStatus})</span>}</> },
+            ...(cardPlugins.has("ai.prompt") ? [{ id: "prompt", content: "Próximo prompt" }] : []),
+            ...(cardPlugins.has("ai.execution") ? [{ id: "output", content: "Execução" }] : []),
+          ]}
+        />
         {visibleTab === "card" && <div className={sidePanel?"mt-6 grid gap-7":"mt-6 grid gap-7 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,.92fr)]"}>
           <div className="min-w-0 space-y-7">
             <div className="flex flex-wrap gap-5 pl-1">
@@ -658,7 +671,7 @@ export function CardDialog({
               </section>
             )}
             {aiEnabled && <CardPromptSummary key={`prompt-summary:${card.id}`} card={card} onOpenExecution={() => setTab("output")} onChanged={onChanged} aiLocked={aiLocked} onExecutionStart={() => setAiActionPending(true)} onExecutionEnd={() => setAiActionPending(false)} />}
-            <CardChecklistSection card={card} board={board} onChanged={onChanged} />
+            <CardChecklistSection card={card} board={board} onChanged={onChanged} priorityShortcut />
           </div>
           <aside className={sidePanel?"min-w-0 space-y-6 border-t border-[#dfe1e6] pt-6":"min-w-0 space-y-6 border-l border-[#dfe1e6] pl-0 xl:pl-7"}>
             <CardComments
@@ -674,6 +687,7 @@ export function CardDialog({
               onAiActionStart={() => setAiActionPending(true)}
               onAiActionEnd={() => setAiActionPending(false)}
             />
+            {!board.record_scope && <CardRevisionHistory cardId={card.id} currentRevision={card.card_revision} />}
             <CardSections
               gitEnabled={cardPlugins.has("development.git")}
               key={`sections:${card.id}`}

@@ -22,6 +22,7 @@ Padronização não significa copiar literalmente a mesma tela para todo produto
 - Use nomes, exemplos, estados, indicadores, ícones, imagens, acentos de cor e conteúdo pertencentes ao produto. Quando aplicável, use os tokens e recursos de branding configuráveis do Orbit.
 - Dê destaque visual aos objetos e decisões centrais daquele domínio. A identidade deve aparecer nas telas de trabalho, não apenas no login ou em uma página pública.
 - Preserve a leitura, contraste, acessibilidade, responsividade e previsibilidade dos componentes Orbit. Não invente um segundo sistema visual sem necessidade funcional.
+- Componentes compartilhados devem consumir propriedades CSS semânticas fornecidas pelo tema do runtime para cor, foco/estado, geometria, espaçamento e tamanho de ícones. Use fallbacks compartilhados quando um token não existir; não fixe no componente valores que apaguem a identidade do produto.
 - Páginas públicas podem ter composição de marca própria quando a audiência e a finalidade forem distintas; autenticação, sessão, API, permissões e dados continuam integrados ao Orbit.
 
 ## Navegação e fluxos
@@ -37,12 +38,14 @@ Padronização não significa copiar literalmente a mesma tela para todo produto
 
 A simulação de perfil deve permitir validar o trabalho real que cada papel encontra em cada produto, não apenas remover permissões da conta ROOT. Ao selecionar um papel, preserve a sessão e a identidade de auditoria do ROOT e associe a requisição a uma persona de demonstração própria daquele runtime. A interface deve indicar claramente o produto, o perfil e o contexto de demonstração ativos.
 
+A barra de controles ROOT com seletor de perfis fica no rodapé somente na home e permanece acessível ao ator ROOT durante a simulação. O contexto demonstrativo deve aparecer como painel recolhido no conteúdo da home, fora do rodapé e sem modal automático.
+
 - Gere ou mantenha contexto para todo perfil global presente no catálogo de acesso do banco daquele runtime; não codifique uma lista incompleta de papéis. Papéis criados depois também precisam receber contexto.
 - Cada persona e seus registros ficam isolados no banco, workspace e produto correspondentes. Não reutilize usuários, matrículas, processos, quadros ou dados pessoais reais como fixtures.
 - A persona recebe as permissões do papel selecionado e registros de exemplo coerentes com as áreas e tarefas que esse papel pode consultar. Uma rota só pode ler ou alterar dados se estiver ligada a fixtures isoladas; qualquer rota ainda ligada ao banco normal deve falhar fechada durante a simulação. Enquanto não houver escrita isolada implementada, o contexto é somente leitura. Não provoque integrações externas, notificações reais, envios, deploys ou alterações de configuração do runtime.
 - Retornar a ROOT restaura permissões e dados próprios da conta sem trocar token, sessão ou identidade. Requisições paralelas e abas diferentes precisam manter seus contextos independentes.
 - A criação dos exemplos deve ser idempotente, identificável e reversível; usuários/personas de demonstração não podem autenticar, aparecer como contas reais no diretório, nem conceder acesso a dados fora do contexto.
-- O contrato comum pertence ao core Orbit. Cada produto pode contribuir fixtures de domínio, por meio de plugins, sem mudar a semântica de simulação nem duplicar regras de autorização.
+- O contrato comum pertence ao core Orbit. Cada produto pode contribuir fixtures de domínio, por meio de plugins, sem mudar a semântica de simulação nem duplicar regras de autorização. Inclua exemplos de um plugin somente quando ele estiver efetivamente habilitado no registry daquele runtime; consulte o estado atual a cada leitura. As permissões efetivas do papel continuam determinando quais exemplos o plugin pode fornecer, e fixtures nunca concedem autorização.
 
 ### Requisito para produtos novos
 
@@ -61,6 +64,12 @@ Antes de encerrar uma mudança que toque contratos ou capacidades comuns:
 3. Confirme quais runtimes precisam receber a mudança comum e quais diferenças específicas devem ser mantidas.
 4. Mantenha configuração, bancos, arquivos e dados isolados; não use dados de um produto para validar outro.
 5. Registre o que foi validado no Forge e em cada runtime, sem inferir publicação ou validação visual que não ocorreu.
+
+## Delegação responsável de trabalho
+
+Em demandas Orbit, avalie agentes paralelos somente quando houver frentes independentes e escopos de arquivo sem sobreposição. Delegue apenas quando a estimativa indicar redução do tempo total e dos tokens totais, incluindo coordenação e integração, sem perda de qualidade; use o menor número de agentes que atenda a esse critério. Caso contrário, trabalhe em sequência.
+
+Mantenha um agente integrador responsável pelo objetivo completo, contratos, integração e revisão final. Defina requisitos, arquivos permitidos e critérios de aceite para cada frente. Em execuções por cartão, `context.write_scope` e as verificações obrigatórias continuam prevalecendo; delegação não amplia autorização. Não faça commit ou deploy por causa da delegação.
 
 ## Revisão de uma experiência
 
@@ -122,7 +131,7 @@ O Discovery Journal pertence ao Core e registra apenas propostas estruturadas, l
 
 ## Capacidades de IA por produto
 
-Geração, edição e execução de código por IA ficam restritas a Forge e Workspace e são verificadas no backend. Safdoulas, Suindá, Rumo e Gastro Oceânica usam IA apenas em tarefas assistivas sem geração, alteração ou execução de código. Plugins e permissões precisam preservar a mesma barreira; bloqueios de interface são insuficientes. A simulação ROOT continua read-only, e contribuições de plugins podem fornecer exemplos sintéticos limitados sem conceder autorização.
+Geração, edição e execução de código por IA ficam restritas a Forge e Workspace e são verificadas no backend. Safdoulas, Suindá, Rumo e Gastro Oceânica usam IA apenas em tarefas assistivas sem geração, alteração ou execução de código. Plugins e permissões precisam preservar a mesma barreira; bloqueios de interface são insuficientes. Produtos criados pelo gerador declaram `aiPolicy: assistive-only` e `aiCodeDevelopment: false`; o gerador recusa `codex-ide` e `software-development`, inclusive quando selecionados explicitamente ou incluídos por dependência. A configuração de projeto `.orbit` gerada remove agentes, skills e defaults de execução de código herdados e conserva somente leitura de arquivos. A simulação ROOT continua read-only, e contribuições de plugins podem fornecer exemplos sintéticos limitados sem conceder autorização.
 
 Rumo organiza o trabalho com quadros, listas e cartões como objetos centrais, usando os componentes compartilhados de Orbit. Gastro Oceânica compõe cadastros e agenda administrativos com identidade clínica própria. Dados de saúde são sintéticos durante desenvolvimento; prontuários, prescrições, condutas e obrigações legais dependem de regras validadas antes de implementação.
 

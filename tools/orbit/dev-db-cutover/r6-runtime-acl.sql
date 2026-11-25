@@ -51,6 +51,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON public.workspace_members, public.workspa
 GRANT SELECT, INSERT, DELETE ON public.card_assignees TO :"app_role";
 GRANT SELECT ON public.board_media, public.ai_projects, public.vault_items, public.card_contexts,
   public.card_labels, public.labels TO :"app_role";
+-- Board bootstrap reads visible custom-field definitions and per-card values.
+GRANT SELECT ON public.custom_fields, public.card_custom_values TO :"app_role";
 GRANT SELECT (id,owner_id,title) ON public.notebooks TO :"app_role";
 GRANT INSERT (board_id,reference_board_id) ON public.board_architecture_contracts TO :"app_role";
 GRANT INSERT (actor_id,board_id,card_id,kind,body) ON public.activities TO :"app_role";

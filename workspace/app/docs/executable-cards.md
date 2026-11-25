@@ -167,25 +167,28 @@ Se outra decisão for necessária, a execução pode voltar à espera.
 Execuções em espera podem ser canceladas pelo endpoint de cancelamento existente.
 A espera sobrevive à reinicialização e não é considerada heartbeat vencido.
 
-### Execução com múltiplos agentes
-
-O controle **Múltiplos agentes** aparece junto à ação Executar nos cartões com
-o plugin de IA ativo. Ele vem marcado para novas execuções; desmarcá-lo inicia
-um agente único. `POST /cards/:id/prompt-runs` aceita
-`{ "instruction": "...", "multiple_agents": true|false }`. A API valida e
-persiste a opção em cada execução; o histórico e o status mostram o modo usado,
-e reexecuções reaproveitam essa escolha. Respostas a perguntas retomam o mesmo
-modo. Execuções antigas e comentários processados pela fila automática usam
-agente único.
-
-Com a opção ativa, o Orbit habilita o recurso nativo `multi_agent` do Codex CLI
-na sessão. O prompt orienta o coordenador a delegar apenas quando frentes
-independentes reduzirem tempo e tokens totais após considerar coordenação e
-integração. A delegação não amplia o escopo de escrita nem permissões; o
-coordenador revisa e integra os resultados. A migration
-`150_prompt_run_multiple_agents.sql` adiciona o campo persistido.
-
 O executor sinaliza perguntas com um bloco final não vazio
 `[[ORBIT_QUESTION]] ... [[/ORBIT_QUESTION]]`. Verificações de conclusão rodam
 quando a implementação conclui; escopo de escrita permanece validado em cada turno.
 A migração `060_prompt_questions.sql` habilita os novos valores persistidos.
+
+### Múltiplos agentes por execução
+
+O controle **Múltiplos agentes** aparece nos cartões com IA e vem marcado para
+novas execuções. Pode ser desativado antes de iniciar; a opção enviada acompanha
+a execução atual e fica registrada no histórico. `POST /cards/:id/prompt-runs`
+aceita `{ "instruction": "...", "multiple_agents": true|false }`; a API valida
+o booleano e usa `true` como padrão para novos pedidos, salvo desativação
+explícita. Responder uma pergunta retoma a mesma execução com o modo persistido.
+Execuções legadas sem modo persistido e comentários processados pela fila
+automática permanecem em agente único.
+
+Quando ativado, o Orbit habilita `multi_agent` no Codex CLI para aquela execução;
+isso permite avaliar a delegação, sem obrigar a criar subagentes. A orientação é
+delegar apenas quando frentes independentes e bem delimitadas devam reduzir
+simultaneamente o tempo total e o uso total de tokens, após considerar
+transferência de contexto, coordenação, integração e revisão. Use a menor
+quantidade de agentes necessária. A delegação não amplia permissões, escopo de
+escrita ou verificações obrigatórias; o agente integrador revisa os resultados.
+A opção não garante economia e pode aumentar o consumo se a delegação não trouxer
+ganho líquido.

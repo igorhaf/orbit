@@ -64,7 +64,7 @@ test("generic record collections fill the result page after filtering inaccessib
     async one(sql: string) { return sql.includes("FROM workspaces") ? { id: workspaceId } : null; },
     async query(_sql: string, args: unknown[]) {
       queries.push(args);
-      const cursor = args[2] as string | null;
+      const cursor = args[3] as string | null;
       return cursor === null ? records.slice(0, 100) : records.slice(100);
     },
   };
@@ -82,8 +82,8 @@ test("generic record collections fill the result page after filtering inaccessib
   } });
   const visible = await service.list("scoped-fixture", workspaceId, "unit-reader");
   assert.equal(queries.length, 2);
-  assert.deepEqual(queries[0]?.slice(2), [null, null, 100]);
-  assert.deepEqual(queries[1]?.slice(2), [records[99]!.cursor_updated_at, records[99]!.id, 100]);
+  assert.deepEqual(queries[0]?.slice(3), [null, null, 100]);
+  assert.deepEqual(queries[1]?.slice(3), [records[99]!.cursor_updated_at, records[99]!.id, 100]);
   assert.deepEqual(visible.map((record) => record.id), records.slice(100).map((record) => record.id));
   assert.deepEqual(audited, records.slice(100).map((record) => record.id));
 });

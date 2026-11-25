@@ -7,12 +7,13 @@ const workspace = '00000000-0000-4000-8000-000000000010';
 const record = (id: string, kind: string, title: string, payload: Record<string, unknown>, state = 'active', workspaceId = workspace) =>
   ({ id, workspace_id: workspaceId, kind, title, payload, state });
 
-function fixture(options: { rows?: Array<{ id: string; appointment_at: string }>; details?: Record<string, ReturnType<typeof record>>; denied?: string[]; enabled?: boolean; permissionDeniedAt?: number } = {}) {
+type FixtureRow = { id: string; appointment_at?: string; state?: string; registered_on?: string; patient_id?: string };
+function fixture(options: { rows?: FixtureRow[]; queryResults?: FixtureRow[][]; details?: Record<string, ReturnType<typeof record>>; denied?: string[]; enabled?: boolean; permissionDeniedAt?: number } = {}) {
   const calls: Array<{ sql: string; values: unknown[] }> = [];
   const permissions: unknown[][] = [];
   const db = {
     one: async () => ({ id: workspace }),
-    query: async (sql: string, values: unknown[]) => { calls.push({ sql, values }); return options.rows || []; },
+    query: async (sql: string, values: unknown[]) => { const index = calls.length; calls.push({ sql, values }); return options.queryResults?.[index] || options.rows || []; },
   };
   let checks = 0;
   const access = { require: async (...args: unknown[]) => { permissions.push(args); checks += 1; if (options.permissionDeniedAt === checks) throw new HttpException('denied', 403); } };
@@ -27,12 +28,159 @@ function fixture(options: { rows?: Array<{ id: string; appointment_at: string }>
 }
 
 test('gastro reports is a child read capability with a read-only demonstration fixture', () => {
+  assert.equal(gastroReportsPlugin.version, '1.1.0');
   assert.equal(gastroReportsPlugin.parentPlugin, 'gastro-clinic');
   assert.deepEqual(gastroReportsPlugin.dependencies, ['gastro-clinic']);
   assert.ok(gastroReportsPlugin.handlesRoute?.('/gastro-reports/workspaces/x/completed-appointments'));
+  assert.ok(gastroReportsPlugin.handlesRoute?.('/gastro-reports/workspaces/x/patients-by-indication'));
   const examples = gastroReportsPlugin.contributions?.profileSimulationExamples?.({ permissions: ['plugin.gastro-reports.read'] } as never) || [];
   assert.equal(examples.length, 1);
   assert.equal(examples[0]?.is_demo, true);
+});
+
+test('patients by indication returns only authorized records, current authorized coverage labels and no IDs', async () => {
+  const from = '2026-11-01';
+  const through = '2026-11-30';
+  const { service, calls, permissions } = fixture({
+    queryResults: [
+      [
+        { id: 'patient-a', registered_on: '2026-11-20' },
+        { id: 'patient-denied', registered_on: '2026-11-19' },
+        { id: 'patient-no-indication', registered_on: '2026-11-18' },
+        { id: 'patient-other-workspace', registered_on: '2026-11-17' },
+      ],
+      [{ id: 'coverage-a', patient_id: 'patient-a' }, { id: 'coverage-denied', patient_id: 'patient-a' }],
+    ],
+    denied: ['patient-denied', 'coverage-denied'],
+    details: {
+      'patient-a': record('patient-a', 'patient', 'Pessoa fixa', { display_name: 'Pessoa Sintética', birth_date: '1990-01-02', indication: 'Indicação de paciente', indication_observation: 'Observação sintética.' }),
+      'patient-no-indication': record('patient-no-indication', 'patient', 'Pessoa sem origem', { display_name: 'Não incluir', birth_date: '1980-01-01' }),
+      'patient-other-workspace': record('patient-other-workspace', 'patient', 'Não expor', { display_name: 'Pessoa de outro workspace', indication: 'Outro' }, 'active', '00000000-0000-4000-8000-000000000099'),
+      'coverage-a': record('coverage-a', 'patient_coverage', 'Cobertura', { patient_id: 'patient-a', provider_id: 'provider-a' }),
+      'provider-a': record('provider-a', 'insurance_provider', 'Convênio Sintético', {}),
+    },
+  });
+
+  const result = await service.patientsByIndication(workspace, 'actor', from, through);
+  const { generated_at, ...resultWithoutTimestamp } = result;
+  assert.ok(Number.isFinite(Date.parse(generated_at)));
+  assert.deepEqual(resultWithoutTimestamp, {
+    report_type: 'patient_indications', from, through, period_mode: 'range', total: 1,
+    rows: [{ registered_on: '2026-11-20', name: 'Pessoa Sintética', birth_date: '1990-01-02', indication: 'Indicação de paciente', details: 'Observação sintética.', coverages: ['Convênio Sintético'] }],
+    criteria: { date_field: 'created_at', indication_field: 'indication', coverage_basis: 'current_active_links' },
+  });
+  assert.match(calls[0]!.sql, /created_at >= \$2/);
+  assert.match(calls[0]!.sql, /kind='patient'/);
+  assert.deepEqual(calls[0]!.values, [workspace, '2026-11-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z', 501]);
+  assert.match(calls[1]!.sql, /kind='patient_coverage'/);
+  assert.ok(permissions.some(args => args[1] === 'plugin.gastro-reports.read'));
+  assert.ok(permissions.some(args => args[1] === 'plugin.gastro-clinic.read'));
+  const output = JSON.stringify(result);
+  assert.equal(output.includes('patient-a'), false);
+  assert.equal(output.includes('provider-a'), false);
+  assert.equal(output.includes('patient-denied'), false);
+  assert.equal(output.includes('Pessoa de outro workspace'), false);
+});
+
+test('patients by indication fails closed for disabled plugins, unauthorized actors, invalid periods and oversized sets', async () => {
+  const disabled = fixture({ enabled: false });
+  await assert.rejects(disabled.service.patientsByIndication(workspace, 'actor', '2026-11-01', '2026-11-30'), /plugin de relatórios/);
+  assert.equal(disabled.calls.length, 0);
+
+  const denied = fixture({ permissionDeniedAt: 1 });
+  await assert.rejects(denied.service.patientsByIndication(workspace, 'actor', '2026-11-01', '2026-11-30'), /denied/);
+  assert.equal(denied.calls.length, 0);
+
+  const deniedClinicRead = fixture({ permissionDeniedAt: 2 });
+  await assert.rejects(deniedClinicRead.service.patientsByIndication(workspace, 'actor', '2026-11-01', '2026-11-30'), /denied/);
+  assert.equal(deniedClinicRead.calls.length, 0);
+
+  const revokedBeforeReturn = fixture({ permissionDeniedAt: 3 });
+  await assert.rejects(revokedBeforeReturn.service.patientsByIndication(workspace, 'actor', '2026-11-01', '2026-11-30'), /denied/);
+
+  const invalid = fixture();
+  await assert.rejects(invalid.service.patientsByIndication(workspace, 'actor', '2026-11-30', '2026-11-01'), /período válido/);
+  assert.equal(invalid.calls.length, 0);
+
+  const tooMany = fixture({ rows: Array.from({ length: 501 }, (_, index) => ({ id: `patient-${index}`, registered_on: '2026-11-20' })) });
+  await assert.rejects(tooMany.service.patientsByIndication(workspace, 'actor', '2026-11-01', '2026-11-30'), error => error instanceof HttpException && error.getStatus() === 413);
+});
+
+test('agenda overview counts only authorized appointments inside the selected interval and exposes no people data', async () => {
+  const from = '2026-11-20T03:00:00.000Z';
+  const through = '2026-11-21T03:00:00.000Z';
+  const { service, calls, permissions } = fixture({
+    rows: [
+      { id: 'scheduled-a', state: 'scheduled', appointment_at: '2026-11-20T13:00:00.000Z' },
+      { id: 'confirmed-a', state: 'confirmed', appointment_at: '2026-11-20T14:00:00.000Z' },
+      { id: 'denied-a', state: 'completed', appointment_at: '2026-11-20T15:00:00.000Z' },
+      { id: 'outside-a', state: 'no_show', appointment_at: '2026-11-21T03:00:00.000Z' },
+    ],
+    denied: ['denied-a'],
+    details: {
+      'scheduled-a': record('scheduled-a', 'appointment', 'Private title', { starts_at: '2026-11-20T13:00:00.000Z', ends_at: '2026-11-20T13:30:00.000Z', patient_id: 'private-person', service_id: 'service-a', insurance_provider_id: 'provider-a' }, 'scheduled'),
+      'confirmed-a': record('confirmed-a', 'appointment', 'Private title', { starts_at: '2026-11-20T14:00:00.000Z', ends_at: '2026-11-20T14:45:00.000Z', patient_id: 'private-person', service_id: 'service-a', insurance_provider_id: 'provider-a' }, 'confirmed'),
+      'denied-a': record('denied-a', 'appointment', 'Private title', { starts_at: '2026-11-20T15:00:00.000Z' }, 'completed'),
+      'private-person': record('private-person', 'patient', 'Nome privado', {}),
+      'service-a': record('service-a', 'service_catalog', 'Consulta administrativa', {}),
+      'provider-a': record('provider-a', 'insurance_provider', 'Convênio demonstrativo', {}),
+    },
+  });
+  const result = await service.agendaOverview(workspace, 'actor', from, through);
+  assert.equal(result.total, 2);
+  assert.equal(result.patients, 1);
+  assert.deepEqual(result.distributions, {
+    services: [{ label: 'Consulta administrativa', count: 2 }],
+    insurance_providers: [{ label: 'Convênio demonstrativo', count: 2 }],
+    duration_minutes: [{ minutes: 30, count: 1 }, { minutes: 45, count: 1 }],
+  });
+  assert.deepEqual(result.counts.filter(item => item.count), [
+    { state: 'scheduled', count: 1 }, { state: 'confirmed', count: 1 },
+  ]);
+  assert.equal(JSON.stringify(result).includes('private-person'), false);
+  assert.equal(JSON.stringify(result).includes('Nome privado'), false);
+  assert.equal(JSON.stringify(result).includes('Private title'), false);
+  assert.match(calls[0]!.sql, /kind='appointment'/);
+  assert.match(calls[0]!.sql, /professional_id/);
+  assert.deepEqual(calls[0]!.values.slice(0, 3), [workspace, from, through]);
+  assert.ok(permissions.length >= 2 && permissions.every(args => args[1] === 'plugin.gastro-reports.read'));
+});
+
+test('agenda overview validates a bounded local period, professional reference and workspace access', async () => {
+  const from = '2026-11-20T03:00:00.000Z';
+  const through = '2026-11-21T03:00:00.000Z';
+  const professionalId = '00000000-0000-4000-8000-000000000022';
+  const { service, calls, permissions } = fixture({ details: {
+    [professionalId]: record(professionalId, 'professional', 'Profissional sintético', { active_for_agenda: true }),
+  } });
+  await service.agendaOverview(workspace, 'actor', from, through, professionalId);
+  assert.equal(calls[0]?.values[3], professionalId);
+  assert.ok(permissions.some(args => args[1] === 'plugin.gastro-reports.read'));
+  const week = await service.agendaOverview(workspace, 'actor', from, '2026-11-27T03:00:00.000Z');
+  assert.equal(week.through, '2026-11-27T03:00:00.000Z');
+  await assert.rejects(service.agendaOverview(workspace, 'actor', '2026-11-20', through), /intervalo local válido/);
+  await assert.rejects(service.agendaOverview(workspace, 'actor', from, '2026-12-23T03:00:00.000Z'), /intervalo local válido/);
+  await assert.rejects(service.agendaOverview(workspace, 'actor', from, through, 'not-a-uuid'), /ID inválido/);
+  await assert.rejects(service.agendaOverview(workspace, 'actor', from, through, '00000000-0000-4000-8000-000000000099'), /inexistente, inativo ou sem acesso/);
+});
+
+test('professional options return only active authorized labels and require both report and clinical read permissions', async () => {
+  const activeId = '00000000-0000-4000-8000-000000000031';
+  const inactiveId = '00000000-0000-4000-8000-000000000032';
+  const fixtureData = fixture({
+    rows: [{ id: activeId }, { id: inactiveId }, { id: 'denied-professional' }],
+    denied: ['denied-professional'],
+    details: {
+      [activeId]: record(activeId, 'professional', 'Profissional sintético', { active_for_agenda: true }),
+      [inactiveId]: record(inactiveId, 'professional', 'Inativo', { active_for_agenda: true }, 'inactive'),
+    },
+  });
+  const result = await fixtureData.service.professionalOptions(workspace, 'actor');
+  assert.deepEqual(result, [{ id: activeId, label: 'Profissional sintético' }]);
+  assert.deepEqual(fixtureData.permissions.map(args => args[1]), [
+    'plugin.gastro-reports.read', 'plugin.gastro-clinic.read', 'plugin.gastro-reports.read', 'plugin.gastro-clinic.read',
+  ]);
+  assert.equal(JSON.stringify(result).includes('cpf'), false);
 });
 
 test('completed appointments aggregate only authorized records and never return record ids or patient data', async () => {

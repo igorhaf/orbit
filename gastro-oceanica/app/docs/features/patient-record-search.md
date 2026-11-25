@@ -16,6 +16,12 @@ O cadastro permite associar uma pessoa atendida a até 100 profissionais ativos 
 
 Essa regra é uma decisão de produto para o protótipo: a evidência iClinic disponível confirma o controle visual multisseleção, mas não demonstra semântica equivalente no servidor. Portanto, a implementação não afirma paridade com regra interna da referência.
 
+## Pré-requisitos para indexação protegida
+
+O Core ainda não possui índice de busca cego. Os campos sensíveis são cifrados com AES-GCM e o contexto autenticado inclui plugin, tipo, ID do registro, revisão e caminho do campo. A configuração aceita chave atual e chave anterior para leitura durante rotação. Por isso, um digest simples do texto não é compatível com o contrato atual: buscas parciais normalizadas exigiriam um índice autenticado com derivação de chave separada e versionada, escopo de produto/tipo/campo, suporte à rotação e reindexação verificável. Índices de n-gramas também revelariam padrões de consulta e precisam de avaliação explícita de privacidade.
+
+Qualquer implementação futura precisa atualizar o índice na mesma transação de cada revisão do registro, cobrir criação e backfill de dados legados, preservar a autorização por registro antes de expor candidatos e validar os valores descriptografados no servidor. Não há migration, formato de índice nem procedimento de rotação definidos; até isso ser projetado e testado, a busca mantém a comparação em memória após autorização.
+
 ## Limites
 
 A interface continua mostrando no máximo 100 registros por busca, em ordem dos mais recentes. Buscas sem correspondências podem percorrer o histórico autorizado completo do workspace; dimensões muito grandes precisam de medição e possível estratégia de índice que preserve a proteção dos campos.

@@ -1,11 +1,52 @@
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
+import { existsSync, lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { inspectShared, safePath } from './shared.mjs';
 import { buildCatalog, runtimeImports } from './catalog.mjs';
 
 const ranks = { PASS: 0, WARN: 1, NOT_VERIFIED: 2, BLOCK: 3 };
 export const aggregate = findings => findings.reduce((status, item) => ranks[item.status] > ranks[status] ? item.status : status, 'PASS');
+
+function inspectUnmappedSourceDifferences(root, runtimes, sharedPackages) {
+  const sharedTargets = new Set(sharedPackages.flatMap(pkg => (pkg.files || []).map(file => file.target)));
+  const filesByRuntime = new Map();
+  const sourceRoots = ['apps/api/src', 'apps/api/sql/migrations', 'apps/web'];
+  const sourceFile = /\.(?:ts|tsx|js|mjs|cjs|sql|css)$/i;
+  for (const runtime of runtimes) {
+    const files = new Map();
+    const visit = (absolute, relativePath) => {
+      for (const entry of readdirSync(absolute, { withFileTypes: true })) {
+        if (entry.isSymbolicLink() || ['node_modules', '.next', 'dist', 'coverage', '.turbo'].includes(entry.name)) continue;
+        const childPath = `${relativePath}/${entry.name}`;
+        const child = `${absolute}/${entry.name}`;
+        const stat = lstatSync(child);
+        if (stat.isDirectory()) visit(child, childPath);
+        else if (stat.isFile() && sourceFile.test(entry.name) && !sharedTargets.has(childPath)) {
+          const hash = createHash('sha256').update(readFileSync(child)).digest('hex');
+          files.set(childPath, hash);
+        }
+      }
+    };
+    for (const sourceRoot of sourceRoots) {
+      const relativeRoot = `${runtime.app}/${sourceRoot}`;
+      const absoluteRoot = safePath(root, relativeRoot);
+      if (existsSync(absoluteRoot) && lstatSync(absoluteRoot).isDirectory()) visit(absoluteRoot, sourceRoot);
+    }
+    filesByRuntime.set(runtime.id, files);
+  }
+  const copiesByPath = new Map();
+  for (const [runtime, files] of filesByRuntime) for (const [path, sha256] of files) {
+    const copies = copiesByPath.get(path) || [];
+    copies.push({ runtime, sha256 });
+    copiesByPath.set(path, copies);
+  }
+  return [...copiesByPath]
+    .filter(([, copies]) => copies.length > 1 && new Set(copies.map(copy => copy.sha256)).size > 1)
+    .map(([path, copies]) => ({ path, copies }))
+    .sort((left, right) => left.path.localeCompare(right.path));
+}
 
 /** No cache, application import, external process except read-only Git, or mutation. */
 export function preflight({ root, config }, runtimeId) {
@@ -48,7 +89,13 @@ export function preflight({ root, config }, runtimeId) {
       runtimes.push({ id: runtime.id, coreVersion: runtime.coreVersion, plugins: runtime.plugins });
       if (!runtime.diagnostics.length) add('PASS', 'declared-plugin-contracts', { runtime: runtime.id });
       let ajv;
-      try { const require = createRequire(resolve(root, selected.find(item => item.id === runtime.id).app, 'package.json')); const Ajv = require('ajv'); ajv = new Ajv({ allErrors: true }); }
+      try {
+        const require = createRequire(resolve(root, selected.find(item => item.id === runtime.id).app, 'package.json'));
+        const Ajv = require('ajv');
+        ajv = new Ajv({ allErrors: true });
+        // Keep schema preflight aligned with the canonical Core record validator.
+        ajv.addFormat('textarea', { type: 'string', validate: () => true });
+      }
       catch { add('NOT_VERIFIED', 'schema-validator-unavailable', { runtime: runtime.id }); }
       for (const plugin of runtime.plugins) if (plugin.unresolvedContracts.length) add('NOT_VERIFIED', 'unresolved-contract-fields', { runtime: runtime.id, plugin: plugin.id, fields: plugin.unresolvedContracts });
       if (ajv) for (const plugin of runtime.plugins) {
@@ -77,18 +124,37 @@ export function preflight({ root, config }, runtimeId) {
       add('NOT_VERIFIED', 'live-plugin-state', { runtime: runtime.id, message: 'Database enablement, installation, Nest bootstrap and provider availability are not inspected.' });
     }
   } catch (error) { add('NOT_VERIFIED', 'catalog-inspection-failed', { message: error.message }); }
-  add('NOT_VERIFIED', 'runtime-owned-product-differences', { message: 'Unmapped runtime files have no canonical ownership assertion; product-specific differences require review, never automatic copying.' });
+  let unmappedSourceDifferences = [];
+  try {
+    // Ownership is cross-runtime metadata even when other checks target one runtime.
+    unmappedSourceDifferences = inspectUnmappedSourceDifferences(root, config.runtimes, config.sharedPackages);
+    add('NOT_VERIFIED', 'runtime-owned-product-differences', {
+      count: unmappedSourceDifferences.length,
+      paths: unmappedSourceDifferences,
+      message: `${unmappedSourceDifferences.length} source paths differ between runtimes outside shared mappings. Review ownership and compatibility; this inventory does not authorize copying or declare differences safe.`,
+    });
+  } catch (error) {
+    add('NOT_VERIFIED', 'runtime-owned-product-differences', { message: `Could not inventory unmapped source ownership: ${error.message}` });
+  }
   const requiredChecks = [
     { command: 'node --test tools/orbit/preflight.test.mjs tools/orbit/catalog.test.mjs tools/orbit/shared.test.mjs', safety: 'isolated filesystem fixtures' },
     { command: 'node scripts/verify-plugin-compatibility.mjs', safety: 'static read-only checker; existing failures are preserved' },
     { command: 'node --test tools/orbit/registry-foundation.test.mjs', safety: 'synthetic PluginRegistry; no application bootstrap or database' },
   ];
   const status = aggregate(findings);
-  return { schemaVersion: 1, operation: 'preflight', readOnly: true, written: false, ok: status !== 'BLOCK' && status !== 'NOT_VERIFIED', status, target: runtimeId || 'all', git, summary: Object.fromEntries(Object.keys(ranks).map(status => [status, findings.filter(item => item.status === status).length])), findings, projections, runtimes, imports, requiredChecks, promotionReady: false };
+  return { schemaVersion: 1, operation: 'preflight', readOnly: true, written: false, ok: status !== 'BLOCK' && status !== 'NOT_VERIFIED', status, target: runtimeId || 'all', git, summary: Object.fromEntries(Object.keys(ranks).map(status => [status, findings.filter(item => item.status === status).length])), findings, projections, runtimes, imports, unmappedSourceDifferences, requiredChecks, promotionReady: false };
 }
 
 export function formatText(result) {
-  return [`Orbit preflight: ${result.status} (target=${result.target}, readOnly=true)`, ...result.findings.map(item => `${item.status} ${item.code}${item.runtime ? ` [${item.runtime}]` : ''}${item.path ? ` ${item.path}` : ''}${item.message ? `: ${item.message}` : ''}`), 'Checks recommended (not executed):', ...result.requiredChecks.map(item => `  ${item.command}`)].join('\n');
+  const findings = result.findings.flatMap(item => {
+    const lines = [`${item.status} ${item.code}${item.runtime ? ` [${item.runtime}]` : ''}${item.path ? ` ${item.path}` : ''}${item.message ? `: ${item.message}` : ''}`];
+    if (item.code === 'runtime-owned-product-differences' && item.paths?.length) {
+      lines.push(...item.paths.slice(0, 20).map(entry => `  ${entry.path} [${entry.copies.map(copy => copy.runtime).join(', ')}]`));
+      if (item.paths.length > 20) lines.push(`  … ${item.paths.length - 20} more paths in JSON output`);
+    }
+    return lines;
+  });
+  return [`Orbit preflight: ${result.status} (target=${result.target}, readOnly=true)`, ...findings, 'Checks recommended (not executed):', ...result.requiredChecks.map(item => `  ${item.command}`)].join('\n');
 }
 export async function execute(command, args, context) {
   let runtime;

@@ -29,6 +29,7 @@ import {
   TrelloBoardOption,
   TrelloConnection,
 } from "@/lib/api";
+import { customFieldFilterValue } from "@/plugins/board-views/custom-field-filter";
 import { remember } from "@/lib/history";
 import { boardColorLabels, Modal, useConfirmModal } from "./ui";
 import { RichText } from "./rich-text";
@@ -241,7 +242,7 @@ export function BoardTools({
                   <SlidersHorizontal size={16} /> Filtro avançado
                 </button>
                 {advancedFilters && <div className="space-y-2 px-2 pb-2 pt-1">
-                  <select aria-label="Filtrar por checkbox" value={filters.field} onChange={event => filters.setField(event.target.value)} className="h-9 w-full rounded border border-[#c1c7d0] bg-white px-2 text-sm text-[#172b4d]"><option value="">Campos: todos</option>{board.custom_fields?.filter(field => field.type === "checkbox").flatMap(field => [<option key={`${field.id}:true`} value={`${field.id}:true`}>{field.name}: marcado</option>, <option key={`${field.id}:false`} value={`${field.id}:false`}>{field.name}: desmarcado</option>])}</select>
+                  <select aria-label="Filtrar por campo" value={filters.field} onChange={event => filters.setField(event.target.value)} className="h-9 w-full rounded border border-[#c1c7d0] bg-white px-2 text-sm text-[#172b4d]"><option value="">Campos: todos</option>{board.custom_fields?.flatMap(field => field.type === "checkbox" ? [<option key={customFieldFilterValue(field.id,"checkbox","true")} value={customFieldFilterValue(field.id,"checkbox","true")}>{field.name}: marcado</option>, <option key={customFieldFilterValue(field.id,"checkbox","false")} value={customFieldFilterValue(field.id,"checkbox","false")}>{field.name}: desmarcado</option>] : field.type === "dropdown" ? field.options.map(option => <option key={customFieldFilterValue(field.id,"dropdown",option)} value={customFieldFilterValue(field.id,"dropdown",option)}>{field.name}: {option}</option>) : [])}</select>
                   <select aria-label="Filtrar por etiqueta" value={filters.label} onChange={event => filters.setLabel(event.target.value)} className="h-9 w-full rounded border border-[#c1c7d0] bg-white px-2 text-sm text-[#172b4d]"><option value="">Todas as etiquetas</option>{board.labels?.map(label => <option key={label.id} value={label.id}>{label.name || "Sem nome"}</option>)}</select>
                   <select aria-label="Filtrar por prazo" value={filters.due} onChange={event => filters.setDue(event.target.value)} className="h-9 w-full rounded border border-[#c1c7d0] bg-white px-2 text-sm text-[#172b4d]"><option value="">Todos os prazos</option><option value="overdue">Vencidos</option><option value="week">7 dias</option><option value="none">Sem prazo</option></select>
                 </div>}

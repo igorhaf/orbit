@@ -172,23 +172,23 @@ O executor sinaliza perguntas com um bloco final não vazio
 quando a implementação conclui; escopo de escrita permanece validado em cada turno.
 A migração `060_prompt_questions.sql` habilita os novos valores persistidos.
 
-### Múltiplos agentes em cartões
+### Múltiplos agentes por execução
 
-O controle **Múltiplos agentes** da IA do cartão inicia marcado e envia
-`multiple_agents` junto ao `POST /cards/:id/prompt-runs`. A API valida o campo
-como booleano e grava a opção em cada execução; o histórico identifica se ela
-foi usada. O padrão de uma nova execução sem campo explícito é `true`, enquanto
-respostas a comentários mantêm o modo de agente único. Ao responder uma pergunta
-ou reexecutar um cartão, o modo salvo para aquela execução é preservado. Quando
-ativado, o Codex CLI recebe `--enable multi_agent`; a chave habilita uma
-avaliação, mas não exige que subagentes sejam criados. O Codex deve encontrar pelo
-menos duas frentes independentes, com interfaces e arquivos delimitados, capazes
-de avançar em paralelo sem decisões serializadas ou edição concorrente. Ele só
-deve delegar se o ganho provável de tempo superar transferência de contexto,
-coordenação, integração e revisão, e houver forte expectativa de reduzir também
-o total de tokens. Em tarefa pequena, sequencial, concentrada nos mesmos arquivos
-ou com economia incerta, usa agente único. A estimativa não garante economia;
-subagentes fazem chamadas de modelo e ferramentas próprias e podem aumentar o
-consumo. A delegação usa a menor quantidade necessária e não abre novos níveis
-recursivos. Ela mantém o mesmo escopo de escrita e as verificações obrigatórias
-do projeto; o agente integrador revisa os resultados.
+O controle **Múltiplos agentes** aparece nos cartões com IA e vem marcado para
+novas execuções. Pode ser desativado antes de iniciar; a opção enviada acompanha
+a execução atual e fica registrada no histórico. `POST /cards/:id/prompt-runs`
+aceita `{ "instruction": "...", "multiple_agents": true|false }`; a API valida
+o booleano e usa `true` como padrão para novos pedidos, salvo desativação
+explícita. Responder uma pergunta retoma a mesma execução com o modo persistido.
+Execuções legadas sem modo persistido e comentários processados pela fila
+automática permanecem em agente único.
+
+Quando ativado, o Orbit habilita `multi_agent` no Codex CLI para aquela execução;
+isso permite avaliar a delegação, sem obrigar a criar subagentes. A orientação é
+delegar apenas quando frentes independentes e bem delimitadas devam reduzir
+simultaneamente o tempo total e o uso total de tokens, após considerar
+transferência de contexto, coordenação, integração e revisão. Use a menor
+quantidade de agentes necessária. A delegação não amplia permissões, escopo de
+escrita ou verificações obrigatórias; o agente integrador revisa os resultados.
+A opção não garante economia e pode aumentar o consumo se a delegação não trouxer
+ganho líquido.

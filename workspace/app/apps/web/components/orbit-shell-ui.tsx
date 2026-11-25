@@ -29,6 +29,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { api, send, AppNotification, Board, SearchResults, ToolDiagnostics, User, boardColors, cardUrl, clearSession, getProfileSimulation, getUser, initials, orbitSocketAuth, watchOrbitProfileSimulation, setProfileSimulation, setUser } from '@/lib/api';
 
 import { historyState, redo, remember, undo } from '@/lib/history';
+import { createFavoriteBoardDragAccessibility } from '@/lib/board-drag';
 
 import { CodexLimitsBar } from './codex-limits';
 import { ProfileSimulationContextLauncher } from './profile-simulation-context';
@@ -191,10 +192,10 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
     let active=true;
     const syncSelection=()=>{const role=getProfileSimulation();setSimulationActive(role);setSimulationSelection(role)};
     syncSelection();
-    void api<Array<{id:string;name:string}>>('/access/simulation/roles').then(roles=>{if(active)setSimulationRoles(roles)}).catch(()=>{if(active)setSimulationRoles([])});
+    void api<{roles:Array<{id:string;name:string}>;active:string|null}>('/access/profile-simulation').then(result=>{if(active){setSimulationRoles(result.roles);setSimulationActive(result.active||getProfileSimulation());setSimulationSelection(result.active||getProfileSimulation()||'')}}).catch(()=>{if(active)setSimulationRoles([])});
     const changed=()=>{syncSelection();void api<User>('/auth/me').then(updateUser).catch(error=>setMessage((error as Error).message))};
-    window.addEventListener('profile-simulation:changed',changed);
-    return()=>{active=false;window.removeEventListener('profile-simulation:changed',changed)};
+    window.addEventListener('orbit:profile-simulation-changed',changed);
+    return()=>{active=false;window.removeEventListener('orbit:profile-simulation-changed',changed)};
   },[user?.is_root_actor,user?.is_root]);
 
   const enterProfileSimulation=async()=>{
@@ -203,8 +204,8 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
     setSimulationBusy(true);
     setProfileSimulation(simulationSelection);
     try{
-      const effectiveUser=await api<User>('/auth/me');
-      if(!effectiveUser.is_root_actor||effectiveUser.is_root)throw new Error('O perfil selecionado não foi aplicado.');
+      const result=await api<{active:string|null}>('/access/profile-simulation',{method:'POST'});
+      if(result.active!==simulationSelection)throw new Error('O perfil selecionado não foi aplicado.');
       window.location.reload();
     }catch(error){
       setProfileSimulation(previous);
@@ -214,11 +215,22 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
       setSimulationBusy(false);
     }
   };
-  const returnToRootProfile=()=>{
+  const returnToRootProfile=async()=>{
     if(simulationBusy)return;
+    const previous=getProfileSimulation();
     setSimulationBusy(true);
     setProfileSimulation(null);
-    window.location.reload();
+    try{
+      const result=await api<{active:string|null}>('/access/profile-simulation',{method:'POST'});
+      if(result.active!==null)throw new Error('Não foi possível retornar ao perfil ROOT.');
+      window.location.reload();
+    }catch(error){
+      setProfileSimulation(previous);
+      setSimulationActive(previous||'');
+      setSimulationSelection(previous||'');
+      setMessage((error as Error).message);
+      setSimulationBusy(false);
+    }
   };
 
   useEffect(()=>{
@@ -413,7 +425,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
   return <>{notificationToast && <div role="status" aria-live="polite" className={`fixed right-4 top-4 z-[60] w-[min(360px,calc(100vw-32px))] rounded-lg border border-[#dfe1e6] bg-white p-3 shadow-dialog transition-all duration-500 ${toastFading ? 'translate-y-1 opacity-0' : 'translate-y-0 opacity-100'}`}><div className="flex items-start gap-2"><Bell size={17} className="mt-0.5 shrink-0 text-[#0c66e4]"/><span className="min-w-0"><strong className="block truncate text-sm">{notificationToast.title}</strong>{notificationToast.body && <span className="mt-0.5 block truncate text-xs text-[#626f86]">{notificationToast.body}</span>}</span></div></div>}<header className="relative z-30 flex min-h-14 shrink-0 flex-wrap items-center gap-1.5 border-b border-[#dfe1e6] bg-white px-3 py-1 sm:gap-2 sm:px-4">
     <button onClick={() => router.push('/')} className="flex items-center gap-2 rounded px-1 py-1 text-[#172b4d] hover:bg-[#f1f2f4]" title="Home">
       <span className="flex h-7 w-7 items-center justify-center rounded bg-[#0c66e4] text-white"><LayoutDashboard size={19} strokeWidth={2.8}/></span>
-      <span className="hidden text-[21px] font-extrabold tracking-[-1px] sm:inline">Orbit</span>
+      <span className="hidden text-[21px] font-extrabold tracking-[-1px] sm:inline">Orbit Workspace</span>
     </button>
 
     <nav className="ml-1 hidden items-center gap-1 lg:flex">
@@ -485,12 +497,12 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
       <button onClick={() => {clearSession();setPanel(null);router.push('/');router.refresh();}} className="mt-1 flex w-full items-center gap-2 border-t border-[#dfe1e6] px-3 py-2 text-left text-sm hover:bg-[#f1f2f4]"><LogOut size={16}/> Sair</button>
     </div>}
     </div>
-  </header>{showSystemFooter&&<footer id="orbit-system-footer" aria-label="Controles do sistema" className="fixed inset-x-0 bottom-0 z-[70] max-h-[55dvh] overflow-x-hidden overflow-y-auto border-t border-[#dfe1e6] bg-white/95 px-3 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(9,30,66,0.12)] backdrop-blur sm:px-4"><div className="mx-auto flex min-h-12 w-full min-w-0 max-w-[1800px] flex-nowrap items-center gap-1 overflow-visible whitespace-nowrap">{(user?.is_root_actor||user?.is_root)&&<div className="flex min-w-0 flex-[1_1_9rem] max-w-[40rem] items-center gap-1.5 rounded-md border border-amber-300/70 bg-amber-50 px-2 py-1 text-xs">
+  </header>{showSystemFooter&&<ProfileSimulationContextLauncher key={simulationActive} active={Boolean(simulationActive)}/>}{showSystemFooter&&<footer id="orbit-system-footer" aria-label="Controles do sistema" className="fixed inset-x-0 bottom-0 z-[70] max-h-[55dvh] overflow-x-hidden overflow-y-auto border-t border-[#dfe1e6] bg-white/95 px-3 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(9,30,66,0.12)] backdrop-blur sm:px-4"><div className="mx-auto flex min-h-12 w-full min-w-0 max-w-[1800px] flex-nowrap items-center gap-1 overflow-visible whitespace-nowrap">{(user?.is_root_actor||user?.is_root)&&<div className="flex min-w-0 flex-[1_1_5.5rem] sm:flex-[1_1_9rem] max-w-[40rem] items-center gap-1.5 rounded-md border border-amber-300/70 bg-amber-50 px-2 py-1 text-xs">
       <label htmlFor="orbit-profile-simulation" className="hidden font-semibold text-amber-950 sm:inline">Simular perfil</label>
       <select id="orbit-profile-simulation" aria-label="Perfil para simulação ROOT" value={simulationSelection} onChange={event=>setSimulationSelection(event.target.value)} disabled={simulationBusy} className="min-h-9 min-w-0 w-0 max-w-full flex-[1_1_0%] rounded border border-amber-400 bg-white px-2 text-xs text-slate-900 disabled:opacity-60"><option value="">Selecione um perfil</option>{simulationRoles.map(role=><option key={role.id} value={role.id}>{role.name}</option>)}</select>
       <button type="button" disabled={!simulationSelection||simulationSelection===simulationActive||simulationBusy} onClick={()=>void enterProfileSimulation()} className="min-h-9 shrink-0 whitespace-nowrap rounded bg-amber-700 px-1.5 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"><span className="hidden lg:inline">{simulationActive?'Trocar':'Entrar'}</span><span className="lg:hidden">{simulationActive?'OK':'Ir'}</span></button>
       {simulationActive&&<><span className="hidden max-w-40 truncate font-semibold text-amber-950 sm:inline" role="status" aria-live="polite">Simulando: {simulationRoles.find(role=>role.id===simulationActive)?.name||simulationActive}</span><button type="button" disabled={simulationBusy} onClick={returnToRootProfile} className="min-h-9 shrink-0 whitespace-nowrap rounded border border-amber-700 px-1.5 font-semibold text-amber-950 disabled:opacity-50"><span className="hidden lg:inline">Voltar a ROOT</span><span className="lg:hidden">ROOT</span></button></>}
-    </div>}{Boolean(simulationActive)&&<ProfileSimulationContextLauncher key={simulationActive} active={Boolean(simulationActive)}/>}{developmentAiAvailable&&<button onClick={() => router.push('/tools')} title={currentToolStatus==='error'?'O último prompt falhou por causa de uma ferramenta.':currentToolStatus==='running'?'Aguardando o fim do prompt para verificar as ferramentas.':'Ferramentas sem falha detectada no último prompt.'} className="flex min-h-10 shrink-0 items-center gap-1 rounded px-1 text-xs font-semibold hover:bg-[#f1f2f4]"><Wrench size={15}/><span className="hidden lg:inline">Ferramentas</span><span aria-hidden="true" className={`h-2 w-2 rounded-full ${currentToolStatus==='error'?'bg-[#de350b]':currentToolStatus==='success'?'bg-[#22a06b]':currentToolStatus==='running'?'animate-pulse bg-[#579dff]':'bg-[#8590a2]'}`}/></button>}{canUse('plugins.read')&&<button onClick={()=>router.push('/plugins')} className="flex min-h-10 shrink-0 items-center gap-1 rounded px-1 text-xs font-semibold hover:bg-[#f1f2f4]"><FolderKanban size={15}/><span className="hidden lg:inline">Plugins</span></button>}{aiAvailable&&<CodexLimitsBar isRoot={user?.is_root===true}/>}</div></footer>}{message && <div role="alert" className="relative z-20 flex w-full shrink-0 items-center gap-2 border-b border-[#f5c2b7] bg-[#ffebe6] px-4 py-2 text-sm text-[#ae2a19] shadow-sm"><button className="shrink-0 rounded p-1 hover:bg-[#f5c2b7]" onClick={() => setMessage('')} aria-label="Fechar aviso"><X size={14}/></button><span className="min-w-0 break-words">{message}</span></div>}</>;
+    </div>}{developmentAiAvailable&&<button onClick={() => router.push('/tools')} title={currentToolStatus==='error'?'O último prompt falhou por causa de uma ferramenta.':currentToolStatus==='running'?'Aguardando o fim do prompt para verificar as ferramentas.':'Ferramentas sem falha detectada no último prompt.'} className="flex min-h-10 shrink-0 items-center gap-1 rounded px-1 text-xs font-semibold hover:bg-[#f1f2f4]"><Wrench size={15}/><span className="hidden lg:inline">Ferramentas</span><span aria-hidden="true" className={`h-2 w-2 rounded-full ${currentToolStatus==='error'?'bg-[#de350b]':currentToolStatus==='success'?'bg-[#22a06b]':currentToolStatus==='running'?'animate-pulse bg-[#579dff]':'bg-[#8590a2]'}`}/></button>}{canUse('plugins.read')&&<button onClick={()=>router.push('/plugins')} className="flex min-h-10 shrink-0 items-center gap-1 rounded px-1 text-xs font-semibold hover:bg-[#f1f2f4]"><FolderKanban size={15}/><span className="hidden lg:inline">Plugins</span></button>}{aiAvailable&&<CodexLimitsBar isRoot={user?.is_root===true}/>}</div></footer>}{message && <div role="alert" className="relative z-20 flex w-full shrink-0 items-center gap-2 border-b border-[#f5c2b7] bg-[#ffebe6] px-4 py-2 text-sm text-[#ae2a19] shadow-sm"><button className="shrink-0 rounded p-1 hover:bg-[#f5c2b7]" onClick={() => setMessage('')} aria-label="Fechar aviso"><X size={14}/></button><span className="min-w-0 break-words">{message}</span></div>}</>;
 }
 
 function SortableFavoriteBoard({ board, pinned, onChoose, onBackground, onToggleStar }: { board: Board; pinned: boolean; onChoose: (id: string) => void; onBackground: (id: string) => void; onToggleStar: (board: Board) => void }) {
@@ -563,6 +575,7 @@ export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeI
   try { const parsed: unknown = JSON.parse(favoriteIdsJson); if (Array.isArray(parsed)) savedFavoriteIds = parsed.filter((id): id is string => typeof id === 'string'); } catch { /* An invalid local order falls back to creation order. */ }
   const favoriteRanks = new Map(savedFavoriteIds.map((id,index)=>[id,index]));
   const favorites = savedFavoriteIds.length ? [...createdFavorites].sort((a,b)=>(favoriteRanks.get(a.id)??savedFavoriteIds.length)-(favoriteRanks.get(b.id)??savedFavoriteIds.length)) : createdFavorites;
+  const favoriteDragAccessibility = createFavoriteBoardDragAccessibility(id => favorites.find(board => board.id === id)?.title ?? '');
   const otherBoards = regularBoards.filter(board => !board.starred);
   const renderBoard = (board: Board) => <div key={board.id} className={`group relative flex h-9 w-full items-center rounded-lg text-sm text-[#44546f] hover:bg-[#f1f2f4] ${pinned?'justify-center lg:justify-start lg:px-2':'justify-center'}`}>
     <button onClick={() => router.push(`/board/${board.id}`)} title={board.title} aria-label={`${board.title}${board.starred ? ', favorito' : ''}`} className={`flex h-full min-w-0 flex-1 items-center gap-2 text-left ${pinned?'justify-center lg:justify-start':'justify-center'}`}>
@@ -606,7 +619,7 @@ export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeI
     <section className={`${effectiveTab === 'collections' ? 'hidden' : 'mt-4 border-t border-[#dfe1e6] pt-3'}`}>
       {favorites.length > 0 && <div className="mb-3">
         {pinned&&<h2 className="mb-1 hidden px-2 text-xs font-bold uppercase tracking-wide text-[#626f86] lg:block">Favoritos <span className="font-normal normal-case tracking-normal">· arraste para ordenar</span></h2>}
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={event=>void reorderFavorites(event)}><SortableContext items={favorites.map(board=>board.id)} strategy={verticalListSortingStrategy}><nav aria-label="Favoritos" className="space-y-1">{favorites.map(board=><SortableFavoriteBoard key={board.id} board={board} pinned={pinned} onChoose={id=>router.push(`/board/${id}`)} onBackground={id=>setBackgroundBoardId(id)} onToggleStar={toggleBoardStar}/>)}</nav></SortableContext></DndContext>
+        <DndContext accessibility={favoriteDragAccessibility} sensors={sensors} collisionDetection={closestCenter} onDragEnd={event=>void reorderFavorites(event)}><SortableContext items={favorites.map(board=>board.id)} strategy={verticalListSortingStrategy}><nav aria-label="Favoritos" className="space-y-1">{favorites.map(board=><SortableFavoriteBoard key={board.id} board={board} pinned={pinned} onChoose={id=>router.push(`/board/${id}`)} onBackground={id=>setBackgroundBoardId(id)} onToggleStar={toggleBoardStar}/>)}</nav></SortableContext></DndContext>
       {favoriteOrderError&&<p role="alert" className="px-2 pt-1 text-[11px] text-[#ae2a19]">{favoriteOrderError}</p>}
       </div>}
       {sidebarActionError&&<p role="alert" className="px-2 pb-2 text-[11px] text-[#ae2a19]">{sidebarActionError}</p>}

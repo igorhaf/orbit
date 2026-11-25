@@ -69,6 +69,7 @@ test('resource registries build selected context and reject traversal and symlin
     await assert.rejects(()=>safePath(root,'escape/passwd'));
     await assert.rejects(()=>safePath(root,'.env'));
     await assert.rejects(()=>new ContextBuilder({query:async()=>[]} as unknown as Db,registry).build(project,{...config,permissions:['filesystem.write']},{id:'id',title:'Task',description:''},'user'));
+    await assert.rejects(()=>new ContextBuilder({query:async()=>[]} as unknown as Db,registry).build(project,{...config,permissions:['process.execute']},{id:'id',title:'Task',description:''},'user'),/Projeto não autoriza process\.execute/);
   }finally{await rm(root,{recursive:true,force:true})}
 });
 test('project resources support optional directories, yml files and actionable diagnostics',async()=>{
@@ -86,6 +87,26 @@ test('project resources support optional directories, yml files and actionable d
     await writeFile(join(root,'.orbit','agents','broken.md'),'---\nid: broken');
     const refreshed=await registry.get('project','user');assert.ok(refreshed.warnings.some(warning=>warning.includes('agents/broken')));
   }finally{await rm(root,{recursive:true,force:true})}
+});
+test('project registry resolves host paths through the configured runtime mount',async()=>{
+  const host=await mkdtemp(join(tmpdir(),'orbit-host-projects-'));
+  const container=await mkdtemp(join(tmpdir(),'orbit-container-projects-'));
+  const runtimeProject=join(container,'project');
+  await mkdir(runtimeProject);
+  const previousHost=process.env.ORBIT_HOST_PROJECTS_ROOT;
+  const previousContainer=process.env.ORBIT_CONTAINER_PROJECTS_ROOT;
+  process.env.ORBIT_HOST_PROJECTS_ROOT=host;
+  process.env.ORBIT_CONTAINER_PROJECTS_ROOT=container;
+  try{
+    const db={one:async()=>({id:'project',name:'Project',local_path:join(host,'project')})} as unknown as Db;
+    const registry=new ProjectRegistry(db),project=await registry.get('project','user');
+    assert.equal(project.root,runtimeProject);
+    await assert.doesNotReject(()=>registry.revalidateSelection(project,'user',[]));
+  }finally{
+    if(previousHost===undefined)delete process.env.ORBIT_HOST_PROJECTS_ROOT;else process.env.ORBIT_HOST_PROJECTS_ROOT=previousHost;
+    if(previousContainer===undefined)delete process.env.ORBIT_CONTAINER_PROJECTS_ROOT;else process.env.ORBIT_CONTAINER_PROJECTS_ROOT=previousContainer;
+    await rm(host,{recursive:true,force:true});await rm(container,{recursive:true,force:true});
+  }
 });
 test('project skill prompts combine defaults, agent skills and card-specific skills',async()=>{
   const root=await mkdtemp(join(tmpdir(),'orbit-project-skills-'));

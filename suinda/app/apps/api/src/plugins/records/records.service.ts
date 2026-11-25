@@ -5,11 +5,12 @@ import { AccessService, id, text } from "../../access/access";
 import { Db } from "../../db";
 import { PluginRegistry } from "../../execution/registries";
 import { assertNoProtectedFieldEnvelope, isProtectedAttachmentEnvelope, openProtectedAttachment, protectRecordPayload, protectedProjectionFields, redactProtectedPaths, sealProtectedAttachment, unprotectRecordPayload } from "../../data-protector";
-import type { PluginDefinition, RecordAccessPolicy, RecordKindContribution, RecordTransitionEffect, RecordValidationContext, RecordValidationIssue, ResolvedRecordReference } from "../contract";
+import type { PluginDefinition, RecordAccessPolicy, RecordKindContribution, RecordTransitionCreateEffect, RecordTransitionEffect, RecordValidationContext, RecordValidationIssue, ResolvedRecordReference } from "../contract";
 import { decodeDocument, DocumentScanner } from "./documents";
 import { enqueueWebhookEvent } from "../webhooks";
 import {
   assertSemanticValidation,
+  assertRelatedRecordAllowed,
   assertPayloadFieldsImmutable,
   deadlineDueAt,
   deadlineTransition,
@@ -17,6 +18,7 @@ import {
   nextWorkflowState,
   only,
   Payload,
+  resolveRecordTitle,
   validate,
   validateDefinition,
 } from "./rules";
@@ -61,7 +63,12 @@ function matchesRecordSearch(record: ExtensionRecord, definition: RecordKindCont
 function matchesRecordRelation(record: ExtensionRecord, field: string, values: string[]) {
   if (!values.length) return true;
   const value = record.payload[field];
+  if (typeof value === "string") return values.includes(value);
   return Array.isArray(value) && value.some(item => typeof item === "string" && values.includes(item));
+}
+
+function kindManagePermissions(definition: RecordKindContribution) {
+  return [...new Set([definition.managePermission, ...(definition.managePermissions || [])].filter((permission): permission is string => Boolean(permission)))];
 }
 
 
@@ -121,7 +128,7 @@ export class ExtensionRecords implements OnModuleInit {
         for (const definition of Object.values(kinds)) {
           const permissions = [
             definition.resourceScoped ? `plugin.${plugin.id}.write` : "",
-            definition.managePermission || "",
+            ...kindManagePermissions(definition),
           ].filter(Boolean);
           for (const permission of permissions)
             if (await this.access.has(user, permission)) {
@@ -218,13 +225,15 @@ export class ExtensionRecords implements OnModuleInit {
     const rows = await this.db.query<{ id: string; workspace_id: string; state: string; revision: number; payload: Payload }>(
       `SELECT id,workspace_id,state,revision,payload FROM extension_records
        WHERE plugin_id=$1 AND kind=$2 AND payload->>$3 >= $4 AND payload->>$3 <= $5
-       ORDER BY payload->>$3,id LIMIT 5000`,
+       ORDER BY payload->>$3,id LIMIT 5001`,
       [plugin, kind, startField, from, until],
     );
+    if (rows.length > 5000)
+      throw new Error("A janela do calendário excedeu o limite seguro; reduza o intervalo para evitar uma agenda incompleta.");
     const result: Array<{ id: string; workspaceId: string; state: string; start: string; end: string; allDay?: boolean }> = [];
     for (const row of rows) {
       if (!(await this.canRecord(user, plugin, kind, row.id, "read"))) continue;
-      const payload = this.readablePayload(plugin, kind, row.id, row.revision, row.payload);
+      const payload = await this.visiblePayload(user, plugin, kind, row.id, row.revision, row.payload);
       const startsAt = typeof payload[startField] === "string" ? Date.parse(payload[startField] as string) : NaN;
       const endsAt = typeof payload[endField] === "string" ? Date.parse(payload[endField] as string) : NaN;
       if (!Number.isFinite(startsAt) || !Number.isFinite(endsAt) || endsAt <= startsAt || endsAt <= start.getTime() || startsAt >= end.getTime()) continue;
@@ -267,8 +276,49 @@ export class ExtensionRecords implements OnModuleInit {
     return { ...record, payload: this.readablePayload(record.plugin_id, record.kind, record.id, record.revision, record.payload) };
   }
 
-  private readableReference<T extends ResolvedRecordReference>(record: T): T {
-    return { ...record, payload: this.readablePayload(record.pluginId, record.kind, record.id, record.revision, record.payload as Payload) };
+  protected async visiblePayload(user: string, plugin: string, kind: string, recordId: string, revision: number, payload: Payload) {
+    const visible = this.readablePayload(plugin, kind, recordId, revision, payload);
+    for (const [field, rule] of Object.entries(this.definition(plugin, kind).fieldAccess || {})) {
+      if (!await this.access.has(user, rule.read)) delete visible[field];
+    }
+    return visible;
+  }
+
+  protected async visibleRecord<T extends ExtensionRecord>(record: T, user: string): Promise<T> {
+    const policy = this.definition(record.plugin_id, record.kind).titlePolicy;
+    return { ...record, ...(policy?.mode === "fixed" ? { title: policy.value } : {}), payload: await this.visiblePayload(user, record.plugin_id, record.kind, record.id, record.revision, record.payload) };
+  }
+
+  private async visibleResult<T>(plugin: string, value: T, user: string, context?: { id: string; kind: string }): Promise<T> {
+    if (Array.isArray(value)) return Promise.all(value.map(entry => this.visibleResult(plugin, entry, user, context))) as T;
+    if (!value || typeof value !== "object" || Buffer.isBuffer(value)) return value;
+    const object = value as Record<string, unknown>;
+    const recordId = typeof object.id === "string" ? object.id : context?.id;
+    const kind = typeof object.kind === "string" ? object.kind : context?.kind;
+    const owner = object.plugin_id === plugin || object.pluginId === plugin
+      ? { id: typeof object.id === "string" ? object.id : recordId || "", kind: typeof object.kind === "string" ? object.kind : kind || "" }
+      : context;
+    const next: Record<string, unknown> = {};
+    for (const [key, entry] of Object.entries(object)) {
+      if (key === "title" && owner?.kind) {
+        const titlePolicy = this.definition(plugin, owner.kind).titlePolicy;
+        next.title = titlePolicy?.mode === "fixed" ? titlePolicy.value : entry;
+        continue;
+      }
+      if (key === "payload" && owner?.id && owner.kind && entry && typeof entry === "object" && !Array.isArray(entry)) {
+        const revision = Number(object.revision);
+        const parentRevision = Number((value as Record<string, unknown>).revision);
+        const effectiveRevision = Number.isInteger(revision) && revision > 0 ? revision : Number.isInteger(parentRevision) && parentRevision > 0 ? parentRevision : 1;
+        next.payload = await this.visiblePayload(user, plugin, owner.kind, owner.id, effectiveRevision, entry as Payload);
+      } else {
+        next[key] = await this.visibleResult(plugin, entry, user, owner);
+      }
+    }
+    return next as T;
+  }
+
+  private async readableReference<T extends ResolvedRecordReference>(record: T, user: string): Promise<T> {
+    return { ...record, payload: await this.visiblePayload(user, record.pluginId, record.kind, record.id, record.revision, record.payload as Payload) };
   }
 
   private operationValue(plugin: string, value: unknown, action: "seal" | "open"): unknown {
@@ -296,7 +346,8 @@ export class ExtensionRecords implements OnModuleInit {
     const definition = this.definition(plugin, kind);
     if (!definition.resourceScoped)
       return this.access.has(user, `plugin.${plugin}.${action}`, "workspace", (await this.db.one<{ workspace_id: string }>("SELECT workspace_id FROM extension_records WHERE id=$1", [id(recordId)]))?.workspace_id || "");
-    if (definition.managePermission && await this.access.has(user, definition.managePermission)) return true;
+    for (const permission of kindManagePermissions(definition))
+      if (await this.access.has(user, permission)) return true;
     if (definition.authorizeRecord) {
       const record = await this.db.one<{ workspace_id: string; state: string; payload: Payload }>(
         "SELECT workspace_id,state,payload FROM extension_records WHERE id=$1 AND plugin_id=$2 AND kind=$3",
@@ -361,7 +412,7 @@ export class ExtensionRecords implements OnModuleInit {
           if (!publicRead?.states.includes(reference.state)) return null;
           return { ...reference, payload: this.publicPayload(reference.pluginId, reference.kind, reference.payload as Payload) };
         }
-        return this.readableReference(reference);
+        return this.readableReference(reference, user);
       },
       listCurrentRecordAttachments: async () => {
         if (!recordId) return null;
@@ -396,7 +447,7 @@ export class ExtensionRecords implements OnModuleInit {
           if (!publicRead?.states.includes(reference.state)) return null;
           return { ...reference, payload: this.publicPayload(reference.pluginId, reference.kind, reference.payload as Payload) };
         }
-        return this.readableReference(reference);
+        return this.readableReference(reference, user);
       },
       countLatestRecordsByPayloadValue: async (pluginId, kind, state, field, value, lockScope, excludeRecordId) => {
         if (!this.registry.isEnabled(pluginId) || !/^[a-z][a-z0-9_]{0,79}$/.test(field) || !/^[a-fA-F0-9-]{36}$/.test(value)) return null;
@@ -495,7 +546,7 @@ export class ExtensionRecords implements OnModuleInit {
           );
         const readable: ResolvedRecordReference[] = [];
         for (const row of rows) {
-          if (await this.canRecord(user, pluginId, row.kind, row.id, "read")) readable.push(this.readableReference(row));
+          if (await this.canRecord(user, pluginId, row.kind, row.id, "read")) readable.push(await this.readableReference(row, user));
           else {
             const redacted = redactProtectedPaths(row.payload as Payload, this.sensitivePaths(pluginId, row.kind));
             assertNoProtectedFieldEnvelope(redacted);
@@ -616,7 +667,8 @@ export class ExtensionRecords implements OnModuleInit {
         await this.access.requireScoped(user, `plugin.${plugin}.${action}`, "extension_record", recordId);
         return;
       }
-      if (definition.managePermission && await this.access.has(user, definition.managePermission)) return;
+      for (const permission of kindManagePermissions(definition))
+        if (await this.access.has(user, permission)) return;
       if (createPayload && definition.authorizeCreate) {
         if (await definition.authorizeCreate(user, createPayload, this.validationContext(workspace, user))) return;
         invalid("Acesso não autorizado para criar este registro.", 403);
@@ -653,10 +705,30 @@ export class ExtensionRecords implements OnModuleInit {
     const filterField = typeof relationField === "string" ? relationField.trim() : "";
     if (values.length) {
       if (!requestedKind || !/^[a-z][a-z0-9_]{0,79}$/.test(filterField)) invalid("Filtro de relação incompleto.", 400);
-      const properties = (definitions[requestedKind]!.schema.properties || {}) as Record<string, { type?: unknown; items?: { type?: unknown; recordKind?: unknown } }>;
+      const definition = definitions[requestedKind]!;
+      const properties = (definition.schema.properties || {}) as Record<string, { type?: unknown; items?: { type?: unknown; recordKind?: unknown } }>;
       const property = properties[filterField];
-      if (property?.type !== "array" || property.items?.type !== "string" || typeof property.items.recordKind !== "string"
-        || !Object.hasOwn(definitions, property.items.recordKind)) invalid("Este tipo não permite filtrar por essa relação.", 400);
+      const samePluginArray = property?.type === "array" && property.items?.type === "string"
+        && typeof property.items.recordKind === "string" && Object.hasOwn(definitions, property.items.recordKind);
+      const allowlistedDocumentLink = filterField === "related_record_id" && property?.type === "string"
+        && Array.isArray(definition.relatedRecordKinds) && definition.relatedRecordKinds.length > 0;
+      if (!samePluginArray && !allowlistedDocumentLink) invalid("Este tipo não permite filtrar por essa relação.", 400);
+      if (allowlistedDocumentLink) {
+        for (const targetId of values) {
+          let authorizedTarget = false;
+          for (const target of definition.relatedRecordKinds!) {
+            const targetRecord = await this.db.one<{ id: string }>(
+              "SELECT id FROM extension_records WHERE id=$1 AND workspace_id=$2 AND plugin_id=$3 AND kind=$4",
+              [id(targetId), id(workspace), target.pluginId, target.kind],
+            );
+            if (!targetRecord) continue;
+            await this.authorize(target.pluginId, workspace, user, "read", target.kind, targetRecord.id);
+            authorizedTarget = true;
+            break;
+          }
+          if (!authorizedTarget) invalid("O registro relacionado não existe neste workspace ou não é permitido.", 404);
+        }
+      }
     }
     const visible: ExtensionRecord[] = [];
     let cursorUpdatedAt: string | null = null;
@@ -676,7 +748,7 @@ export class ExtensionRecords implements OnModuleInit {
         delete record.cursor_updated_at;
         if (requestedKind && record.kind !== requestedKind) continue;
         if (await this.canRecord(user, plugin, record.kind, record.id, "read")) {
-          const readable = this.readableRecord(record);
+          const readable = await this.visibleRecord(record, user);
           const definition = this.definition(plugin, record.kind);
           if (definition.resourceScoped)
             await this.access.audit(user, `${plugin}.record.read`, record.id, { type: "extension_record", id: record.id });
@@ -711,7 +783,7 @@ export class ExtensionRecords implements OnModuleInit {
     const visible: ExtensionRecord[] = [];
     for (const record of records) {
       if (record.payload[ownerField] !== user || !(await this.canRecord(user, plugin, kind, record.id, "read"))) continue;
-      visible.push(this.readableRecord(record));
+      visible.push(await this.visibleRecord(record, user));
       await this.access.audit(user, `${plugin}.record.read`, record.id, { type: "extension_record", id: record.id });
     }
     return visible;
@@ -993,9 +1065,15 @@ export class ExtensionRecords implements OnModuleInit {
     const recordScopedOnly = kinds.length > 0 && kinds.every((definition) => definition.resourceScoped);
     const scopeType = recordScopedOnly ? "global" : "workspace";
     const scopeId = recordScopedOnly ? "*" : workspace;
-    const managesRecords = (await Promise.all(kinds.map((definition) =>
-      definition.managePermission ? this.access.has(user, definition.managePermission) : false,
-    ))).some(Boolean);
+    const writeKinds: string[] = [];
+    let managesLegacyKinds = false;
+    for (const [kind, definition] of Object.entries(registered.contributions.recordKinds)) {
+      const managesKind = await Promise.all(kindManagePermissions(definition).map(permission => this.access.has(user, permission)));
+      const hasLegacyWrite = await this.access.has(user, `plugin.${plugin}.write`, scopeType, scopeId);
+      if (managesKind.some(Boolean) || hasLegacyWrite) writeKinds.push(kind);
+      if (definition.managePermission && await this.access.has(user, definition.managePermission)) managesLegacyKinds = true;
+    }
+    const managesRecords = writeKinds.length > 0;
     return {
       write: managesRecords || await this.access.has(
         user,
@@ -1003,7 +1081,8 @@ export class ExtensionRecords implements OnModuleInit {
         scopeType,
         scopeId,
       ),
-      publish: managesRecords || await this.access.has(
+      writeKinds,
+      publish: managesLegacyKinds || await this.access.has(
         user,
         `plugin.${plugin}.publish`,
         scopeType,
@@ -1026,7 +1105,7 @@ export class ExtensionRecords implements OnModuleInit {
     await this.authorize(plugin, record.workspace_id, user, action, record.kind, record.id);
     if (action === "read" && this.definition(plugin, record.kind).resourceScoped)
       await this.access.audit(user, `${plugin}.record.read`, record.id, { type: "extension_record", id: record.id });
-    return this.readableRecord(record);
+    return action === "read" ? this.visibleRecord(record, user) : this.readableRecord(record);
   }
 
   async detail(plugin: string, recordId: string, user: string) {
@@ -1067,10 +1146,11 @@ export class ExtensionRecords implements OnModuleInit {
         .filter((edge) => edge.from === record.payload.current_state)
         .map((edge) => edge.to);
     }
-    const readableVersions = versions.map((version) => ({
+    const readableVersions = await Promise.all(versions.map(async (version) => ({
       ...version,
-      payload: this.readablePayload(plugin, record.kind, record.id, Number(version.revision), version.payload as Payload),
-    }));
+      ...(definition.titlePolicy?.mode === "fixed" ? { title: definition.titlePolicy.value } : {}),
+      payload: await this.visiblePayload(user, plugin, record.kind, record.id, Number(version.revision), version.payload as Payload),
+    })));
     return { ...record, versions: readableVersions, links, acceptances, next_states: nextStates, validation_issues: validationIssues, record_permissions: recordPermissions };
   }
 
@@ -1097,7 +1177,7 @@ export class ExtensionRecords implements OnModuleInit {
       kind: current.kind,
       title: current.title,
       ...version,
-      payload: this.readablePayload(plugin, current.kind, current.id, revision, version.payload),
+      payload: await this.visiblePayload(user, plugin, current.kind, current.id, revision, version.payload),
     };
   }
 
@@ -1128,7 +1208,7 @@ export class ExtensionRecords implements OnModuleInit {
         if (prior.request_hash !== hash)
           invalid("A chave de operação já foi usada com outro conteúdo.", 409);
         await client.query("COMMIT");
-        return this.operationValue(plugin, prior.response, "open") as T;
+        return this.visibleResult(plugin, this.operationValue(plugin, prior.response, "open") as T, user);
       }
       const response = await callback(client);
       if (!this.registry.isEnabled(plugin))
@@ -1138,7 +1218,7 @@ export class ExtensionRecords implements OnModuleInit {
         [workspace, plugin, user, operation, hash, JSON.stringify(this.operationValue(plugin, response, "seal"))],
       );
       await client.query("COMMIT");
-      return response;
+      return this.visibleResult(plugin, response, user);
     } catch (error) {
       await client.query("ROLLBACK");
       throw error;
@@ -1222,7 +1302,7 @@ export class ExtensionRecords implements OnModuleInit {
     if (!row || row.workspace_id !== workspace)
       invalid("A referência precisa existir no mesmo workspace.", 404);
     await this.authorize(row.plugin_id, workspace, user, "read", row.kind, row.id);
-    row.payload = this.readablePayload(row.plugin_id, row.kind, row.id, row.revision, row.payload);
+    row.payload = await this.visiblePayload(user, row.plugin_id, row.kind, row.id, row.revision, row.payload);
     if (
       published &&
       !["published", "submitted", "completed", "resolved"].includes(row.state)
@@ -1242,13 +1322,36 @@ export class ExtensionRecords implements OnModuleInit {
     workspace: string,
     user: string,
     prior?: ExtensionRecord,
+    validationContext?: RecordValidationContext,
   ) {
     const definition = this.definition(plugin, kind);
     validate(definition.schema, input);
     validateDefinition(plugin, kind, input);
     const payload = JSON.parse(JSON.stringify(input)) as Payload;
+    if (definition.fieldAccess) {
+      const previousPayload = prior
+        ? this.readablePayload(plugin, kind, prior.id, prior.revision, prior.payload)
+        : {};
+      for (const [field, rule] of Object.entries(definition.fieldAccess)) {
+        const canRead = await this.access.has(user, rule.read);
+        const canWrite = await this.access.has(user, rule.write);
+        if (canWrite) {
+          if (!canRead && !Object.hasOwn(payload, field)) {
+            if (Object.hasOwn(previousPayload, field)) payload[field] = previousPayload[field];
+          }
+          continue;
+        }
+        const hadPreviousValue = Object.hasOwn(previousPayload, field);
+        if (Object.hasOwn(payload, field)) {
+          await this.access.audit(user, "access.denied", rule.write);
+          invalid("Sem permissão para alterar este campo.", 403);
+        }
+        if (hadPreviousValue) payload[field] = previousPayload[field];
+        else delete payload[field];
+      }
+    }
     if (prior) assertPayloadFieldsImmutable(definition.initial, prior.state, prior.payload, payload, definition.immutablePayloadFieldsAfterInitial || []);
-    const validationIssues: RecordValidationIssue[] = await definition.validate?.(payload, this.validationContext(workspace, user, client, prior?.id)) || [];
+    const validationIssues: RecordValidationIssue[] = await definition.validate?.(payload, validationContext || this.validationContext(workspace, user, client, prior?.id)) || [];
     assertSemanticValidation(validationIssues);
     for (const field of definition.uniqueFields || []) {
       const value = payload[field];
@@ -1437,8 +1540,9 @@ export class ExtensionRecords implements OnModuleInit {
   private async createWithOrigin(plugin: string, workspace: string, user: string, body: Payload, generated: boolean) {
     only(body, generated ? ["kind", "title", "payload", "operation_key", "initial_state"] : ["kind", "title", "payload", "operation_key"]);
     const kind = text(body.kind, 80),
-      title = text(body.title, 240),
+      submittedTitle = text(body.title, 240),
       definition = this.definition(plugin, kind);
+    const title = resolveRecordTitle(definition, submittedTitle);
     if (Boolean(definition.serverCreated) !== generated)
       invalid(generated ? "Este tipo de registro não aceita criação pelo plugin." : "Este registro é criado por uma operação do plugin.", 403);
     const createPayload = body.payload && typeof body.payload === "object" && !Array.isArray(body.payload)
@@ -1547,7 +1651,7 @@ export class ExtensionRecords implements OnModuleInit {
           user,
           current,
         );
-        const title = text(body.title, 240),
+        const title = resolveRecordTitle(definition, text(body.title, 240)),
           reason = text(body.reason, 2000);
         const saved = await this.save(
           client,
@@ -1637,6 +1741,63 @@ export class ExtensionRecords implements OnModuleInit {
         [actor, `${target.plugin_id}.${target.kind}.transition_effect`, target.id, target.id],
       );
       if (targetDefinition.carryAttachmentsOnVersion) await this.carryRecordAttachments(client, target.id, target.revision, saved.revision);
+    }
+  }
+
+  protected async applyTransitionCreates(
+    client: PoolClient,
+    definition: RecordKindContribution,
+    previous: ExtensionRecord,
+    updated: ExtensionRecord,
+    actor: string,
+  ) {
+    if (!definition.transitionCreates) return;
+    const context = this.validationContext(previous.workspace_id, actor, client, previous.id);
+    const effects = await definition.transitionCreates(previous.state, updated.state, updated.payload, context);
+    if (!Array.isArray(effects) || effects.length > 10)
+      invalid("O limite de criações relacionadas foi excedido.", 409);
+    const createdIds = new Set<string>();
+    for (const effect of effects as RecordTransitionCreateEffect[]) {
+      if (!effect || typeof effect !== "object" || Array.isArray(effect))
+        invalid("Efeito de criação relacionado inválido.", 409);
+      only(effect as unknown as Payload, ["recordId", "kind", "title", "payload", "reason", "linkRelation"]);
+      const recordId = id(effect.recordId);
+      const kind = text(effect.kind, 80);
+      if (recordId === previous.id || createdIds.has(recordId) || kind === previous.kind)
+        invalid("Efeito de criação relacionado duplicado ou recursivo.", 409);
+      createdIds.add(recordId);
+      const targetDefinition = this.definition(previous.plugin_id, kind);
+      if (!previous.workspace_id || !targetDefinition.resourceScoped)
+        invalid("A criação relacionada exige registros do mesmo plugin e workspace.", 409);
+      const payload = effect.payload && typeof effect.payload === "object" && !Array.isArray(effect.payload)
+        ? effect.payload as Payload
+        : invalid("O conteúdo do registro relacionado é inválido.", 409);
+      const title = text(effect.title, 240);
+      const reason = text(effect.reason, 2000);
+      const linkRelation = effect.linkRelation === undefined ? undefined : text(effect.linkRelation, 80);
+
+      // Creation must pass the target kind's normal authorization and validation,
+      // inside the same operation transaction as the source transition.
+      await this.authorize(previous.plugin_id, previous.workspace_id, actor, "write", kind, undefined, payload);
+      const normalized = await this.payload(
+        client, previous.plugin_id, kind, payload, previous.workspace_id, actor,
+      );
+      const storedPayload = this.storedPayload(previous.plugin_id, kind, recordId, 1, normalized);
+      const row = (await client.query<ExtensionRecord>(
+        "INSERT INTO extension_records(id,workspace_id,plugin_id,kind,title,state,payload,created_by,updated_by) VALUES($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$8) RETURNING *",
+        [recordId, previous.workspace_id, previous.plugin_id, kind, title, targetDefinition.initial, JSON.stringify(storedPayload), actor],
+      )).rows[0];
+      await this.snapshot(client, row, actor, reason);
+      if (linkRelation) {
+        await client.query(
+          "INSERT INTO extension_record_links(record_id,target_record_id,target_revision,relation,actor_id,workspace_id) VALUES($1,$2,1,$3,$4,$5)",
+          [previous.id, recordId, linkRelation, actor, previous.workspace_id],
+        );
+        await client.query(
+          "INSERT INTO access_audit(actor_id,action,target,scope_type,scope_id) VALUES($1,$2,$3,'extension_record',$4)",
+          [actor, `${previous.plugin_id}.${previous.kind}.transition_linked`, previous.id, previous.id],
+        );
+      }
     }
   }
 
@@ -1759,14 +1920,15 @@ export class ExtensionRecords implements OnModuleInit {
         if (definition.authorizeTransition && !(await definition.authorizeTransition(current.state, state, current.payload,
           this.validationContext(current.workspace_id, user, client, current.id))))
           invalid("Seu perfil não está autorizado a realizar esta transição.", 403);
+        const transitionContext = this.validationContext(current.workspace_id, user, client, current.id);
+        transitionContext.transition = { from: current.state, to: state };
         if (definition.prepareTransition) {
-          const context = this.validationContext(current.workspace_id, user, client, current.id);
           try {
-            payload = await definition.prepareTransition(current.state, state, payload, context);
+            payload = await definition.prepareTransition(current.state, state, payload, transitionContext);
           } catch (error) {
             invalid(error instanceof Error ? error.message : "Não foi possível preparar esta transição.", 409);
           }
-          payload = await this.payload(client, plugin, current.kind, payload, current.workspace_id, user, current);
+          payload = await this.payload(client, plugin, current.kind, payload, current.workspace_id, user, current, transitionContext);
         }
         if (
           plugin === "privacy" &&
@@ -1822,8 +1984,6 @@ export class ExtensionRecords implements OnModuleInit {
         if (definition.immutable?.includes(current.state) && fingerprint(current.payload) !== fingerprint(payload))
           invalid("Uma transição de registro finalizado não pode modificar seu conteúdo.", 409);
         assertPayloadFieldsImmutable(definition.initial, current.state, current.payload, payload, definition.immutablePayloadFieldsAfterInitial || []);
-        const transitionContext = this.validationContext(current.workspace_id, user, client, current.id);
-        transitionContext.transition = { from: current.state, to: state };
         assertSemanticValidation(await definition.validate?.(payload, transitionContext) || []);
         const roleEffects = definition.recordRoleEffects
           ? await definition.recordRoleEffects(current.state, state, payload, this.validationContext(current.workspace_id, user, client, current.id))
@@ -1839,6 +1999,7 @@ export class ExtensionRecords implements OnModuleInit {
           reason,
         );
         await this.applyTransitionEffects(client, definition, current, updated, user);
+        await this.applyTransitionCreates(client, definition, current, updated, user);
         if (definition.carryAttachmentsOnVersion) await this.carryRecordAttachments(client, current.id, current.revision, updated.revision);
         if (definition.deadlineEffects) {
           const context = this.validationContext(current.workspace_id, user, client, current.id);
@@ -2031,6 +2192,7 @@ export class ExtensionRecords implements OnModuleInit {
         if (relatedId !== undefined) {
           const related = await this.pinned(client, relatedId, relatedRevision, workspace, user, false);
           if (related.id === current?.id) invalid("Um documento não pode ser relacionado a si mesmo.");
+          assertRelatedRecordAllowed(this.definition("documents", "document"), related.plugin_id, related.kind);
           payload.related_record_id = related.id;
           payload.related_record_revision = related.revision;
         }

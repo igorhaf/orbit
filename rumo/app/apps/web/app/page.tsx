@@ -1,4 +1,5 @@
 'use client';
+import { OrbitLoadingState } from '@/components/orbit-loading-state';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 import {useCreationAvailability} from '@/plugins/project-boards/use-creation-availability';
 import { useCallback, useEffect, useState } from 'react';
@@ -62,7 +63,7 @@ export default function Home() {
     remember({label:'criar quadro',undo:[{path:`/boards/${board.id}/close`,method:'PATCH'}],redo:[{path:`/boards/${board.id}/reopen`,method:'PATCH'}]});
     router.push(`/board/${board.id}`);
   }
-  if (!ready) return <div className="min-h-screen bg-[var(--orbit-product-surface)]"/>;
+  if (!ready) return <OrbitLoadingState />;
   if (!user) return <AuthScreen onDone={account => {setCurrentUser(account);load();}}/>;
   const visibleBoards=boards.filter(board=>!board.is_inbox);
   const activeBoards=boardSection==='favorites'?data.favorites:data.recentBoards;
@@ -97,7 +98,7 @@ export default function Home() {
           </div>
           {boardTiles.length||processBoards.length
             ? <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
-                {processBoards.map(board=><button key={board.id} onClick={()=>router.push(board.href)} className="min-h-28 min-w-0 rounded-xl border border-[#dfe1e6] bg-[#e0f3ee] p-4 text-left hover:border-[var(--orbit-brand)]"><strong className="block break-words">{board.name}</strong><span className="mt-2 block text-xs text-[#626f86]">Gestão de processos</span></button>)}
+                {processBoards.map(board=><button key={board.id} onClick={()=>router.push(board.href)} className="min-h-28 min-w-0 rounded-xl border border-[#dfe1e6] bg-[var(--orbit-brand-soft)] p-4 text-left hover:border-[var(--orbit-brand)]"><strong className="block break-words">{board.name}</strong><span className="mt-2 block text-xs text-[#626f86]">Gestão de processos</span></button>)}
                 {boardTiles.slice(0,8).map(board=><BoardTile key={board.id} board={boardStats(board)} onClick={()=>router.push(`/board/${board.id}`)}/>)}
               </div>
             : <div className="rounded-lg border border-dashed border-[#c1c7d0] p-8 text-center">
@@ -110,9 +111,9 @@ export default function Home() {
         </section>
 
         <section aria-label="Busca global" className="mt-5 rounded-xl border border-[#dfe1e6] bg-white p-5 shadow-sm">
-          <div className="flex items-center gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#e0f3ee] text-[var(--orbit-brand-strong)]"><Search size={20}/></span><div><h2 className="font-bold">Encontrar trabalho</h2><p className="text-xs text-[#626f86]">Busque cartões e quadros em todos os seus projetos.</p></div></div>
+          <div className="flex items-center gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[var(--orbit-brand-soft)] text-[var(--orbit-brand-strong)]"><Search size={20}/></span><div><h2 className="font-bold">Encontrar trabalho</h2><p className="text-xs text-[#626f86]">Busque cartões e quadros em todos os seus projetos.</p></div></div>
           <div className="relative mt-4"><Search size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#626f86]"/><input aria-label="Buscar cartões e quadros" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Buscar cartões e quadros" className="w-full rounded-lg border border-[#8590a2] bg-white py-2.5 pl-10 pr-3 text-sm outline-none focus:border-[var(--orbit-brand)] focus:ring-2 focus:ring-[var(--orbit-focus)]"/></div>
-          {query.trim().length>=2&&<div aria-live="polite" className="mt-3">{searchLoading||searchResultsTerm!==query.trim()?<p className="py-3 text-sm text-[#626f86]">Pesquisando…</p>:searchResults.boards.length+searchResults.cards.length===0?<p className="py-3 text-sm text-[#626f86]">Nenhum resultado para “{query}”.</p>:<div className="grid gap-2 md:grid-cols-2">{searchResults.boards.slice(0,3).map(board=><button key={`b:${board.id}`} onClick={()=>router.push(`/board/${board.id}`)} className="flex items-center gap-3 rounded-lg bg-[#f3f7f5] p-3 text-left hover:bg-[#e0f3ee]"><span className="h-8 w-2 shrink-0 rounded" style={{background:board.background}}/><span className="min-w-0 flex-1"><strong className="block truncate text-sm">{board.title}</strong><span className="text-xs text-[#626f86]">Quadro</span></span><ArrowRight size={15}/></button>)}{searchResults.cards.slice(0,5).map(card=><button key={`c:${card.id}`} onClick={()=>router.push(cardUrl(card.board_id,card.id,card.url_token))} className="flex items-center gap-3 rounded-lg bg-[#f3f7f5] p-3 text-left hover:bg-[#e0f3ee]"><span className="h-8 w-2 shrink-0 rounded" style={{background:card.background}}/><span className="min-w-0 flex-1"><strong className="block truncate text-sm">{card.title}</strong><span className="block truncate text-xs text-[#626f86]">{card.board_title} · {card.list_title}</span></span><ArrowRight size={15}/></button>)}</div>}</div>}
+          {query.trim().length>=2&&<div aria-live="polite" className="mt-3">{searchLoading||searchResultsTerm!==query.trim()?<p className="py-3 text-sm text-[#626f86]">Pesquisando…</p>:searchResults.boards.length+searchResults.cards.length===0?<p className="py-3 text-sm text-[#626f86]">Nenhum resultado para “{query}”.</p>:<div className="grid gap-2 md:grid-cols-2">{searchResults.boards.slice(0,3).map(board=><button key={`b:${board.id}`} onClick={()=>router.push(`/board/${board.id}`)} className="flex items-center gap-3 rounded-lg bg-[var(--orbit-brand-soft)] p-3 text-left hover:bg-[var(--orbit-brand-soft-hover)]"><span className="h-8 w-2 shrink-0 rounded" style={{background:board.background}}/><span className="min-w-0 flex-1"><strong className="block truncate text-sm">{board.title}</strong><span className="text-xs text-[#626f86]">Quadro</span></span><ArrowRight size={15}/></button>)}{searchResults.cards.slice(0,5).map(card=><button key={`c:${card.id}`} onClick={()=>router.push(cardUrl(card.board_id,card.id,card.url_token))} className="flex items-center gap-3 rounded-lg bg-[var(--orbit-brand-soft)] p-3 text-left hover:bg-[var(--orbit-brand-soft-hover)]"><span className="h-8 w-2 shrink-0 rounded" style={{background:card.background}}/><span className="min-w-0 flex-1"><strong className="block truncate text-sm">{card.title}</strong><span className="block truncate text-xs text-[#626f86]">{card.board_title} · {card.list_title}</span></span><ArrowRight size={15}/></button>)}</div>}</div>}
         </section>
       </main>
     </div>

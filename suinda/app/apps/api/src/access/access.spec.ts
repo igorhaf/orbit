@@ -32,16 +32,23 @@ test('request-scoped grants cannot override a denied or disabled permission', as
 
 test('ROOT bypasses existing and future capabilities and absent scope providers',async()=>{const {access}=fixture();assert.ok(allowed(true,[],'future.plugin.admin'));assert.ok(await access.has(root,'future.plugin.admin','uninstalled','unknown'));assert.ok(await access.boardPermission('board',root,'boards.write'))});
 test('ROOT profile simulation scopes permissions to the selected role without changing actor or session',async()=>{
- const db={async one(sql:string,args:unknown[]=[]){if(sql.includes('FROM users'))return {id:args[0],is_root:args[0]===root,disabled:false,session_version:7};if(sql.includes('FROM access_roles'))return {id:'reviewer',name:'Revisora',permissions:['boards.read']};return null},async query(sql:string){if(sql.includes('access_permission_settings'))return [];return []}} as unknown as Db;
+ const db={async one(sql:string,args:unknown[]=[]){if(sql.includes('FROM users'))return {id:args[0],is_root:args[0]===root,disabled:false,session_version:7};if(sql.includes('FROM access_roles'))return {id:'reviewer',name:'Revisora',permissions:['boards.read']};return null},async query(sql:string){if(sql.includes('SELECT * FROM access_roles'))return [{id:'reviewer',name:'Revisora',permissions:['boards.read']}];if(sql.includes('access_permission_settings'))return [];return []}} as unknown as Db;
  const access=new AccessService(db);
  const result=await access.runWithRequestContext({path:'/boards',method:'GET'},async()=>{
   const selected=await access.simulateProfile(root,'reviewer');
   assert.equal(selected.id,'reviewer');
-  assert.equal((await access.account(root)).id,root);
-  assert.equal((await access.account(root)).session_version,7);
+  const account=await access.account(root);
+  assert.equal(account.id,root);
+  assert.equal(account.session_version,7);
+  assert.equal(account.is_root,false);
+  assert.equal(account.is_root_actor,true);
   assert.equal(await access.isRoot(root),false);
   assert.equal(await access.has(root,'boards.read'),true);
   assert.equal(await access.has(root,'access.manage'),false);
+  const availableProfiles=await access.simulationRoles(root);
+  assert.equal(availableProfiles[0].demo_context.mode,'read_only_demo');
+  assert.equal(availableProfiles[0].demo_context.role.id,'reviewer');
+  assert.ok(availableProfiles[0].demo_context.records.every(record=>record.is_demo));
   const me=await access.me(root);
   assert.deepEqual(me.roles.map(role=>role.role_id),['reviewer']);
   assert.equal(me.is_root,false);
@@ -118,14 +125,14 @@ test('strict resource scopes ignore global, group and allow grants and honor exa
  assert.equal(await access.hasScoped(reader,'documents.read','extension_record','record-b'),false);
 });
 
-test('scoped role assignment records only a validated scope and revokes the target session',async()=>{const calls:Array<{sql:string;args?:unknown[]}>=[];let revoked='';const process='00000000-0000-4000-8000-000000000003';const client={async query(sql:string,args?:unknown[]){calls.push({sql,args});return {rows:[]}},release(){}};const db={async one(sql:string,args:unknown[]){if(sql.includes('FROM users'))return {id:args[0],is_root:args[0]===root,disabled:false,session_version:0};return null},async query(sql:string){if(sql.startsWith('SELECT * FROM access_roles'))return [{id:'reviewer',name:'Revisora',permissions:['sample.process.review']}];return []},pool:{async connect(){return client}}} as unknown as Db;const access=new AccessService(db);access.registerPermissions(['sample.process.review'],'sample');access.registerScope('process',async scope=>scope===process);access.onRevoke(user=>{revoked=user});const result=await access.assignScopedRoles(root,reader,'process',process,['reviewer']);assert.deepEqual(result,{ok:true,roles:['reviewer']});assert.ok(calls.some(call=>call.sql.includes('INSERT INTO access_grants(user_id,role_id,scope_type,scope_id)')&&call.args?.[2]==='process'&&call.args?.[3]===process));assert.ok(calls.some(call=>call.sql.includes('UPDATE users SET session_version=session_version+1')&&call.args?.[0]===reader));assert.equal(revoked,reader);await assert.rejects(()=>access.assignScopedRoles(root,reader,'process','00000000-0000-4000-8000-000000000004',['reviewer']),/Escopo inexistente/);await assert.rejects(()=>access.assignScopedRoles(root,root,'process',process,['reviewer']),/ROOT é protegida/)});
+test('scoped role assignment records only a validated scope and revokes the target session',async()=>{const calls:Array<{sql:string;args?:unknown[]}>=[];let revoked='';const process='00000000-0000-4000-8000-000000000003';const client={async query(sql:string,args?:unknown[]){calls.push({sql,args});return {rows:[]}},release(){}};const db={async one(sql:string,args:unknown[]){if(sql.includes('FROM users'))return {id:args[0],is_root:args[0]===root,disabled:false,session_version:0};return null},async query(sql:string){if(sql.startsWith('SELECT * FROM access_roles'))return [{id:'reviewer',name:'Revisora',permissions:['sample.process.review']}];return []},pool:{async connect(){return client}}} as unknown as Db;const access=new AccessService(db);access.registerPermissions(['sample.process.review'],'sample');access.registerScope('process',async scope=>scope===process);access.onRevoke(user=>{revoked=user});const result=await access.assignScopedRoles(root,reader,'process',process,['reviewer']);assert.deepEqual(result,{ok:true,roles:['reviewer']});assert.ok(calls.some(call=>call.sql.includes('INSERT INTO access_grants(user_id,role_id,scope_type,scope_id)')&&call.args?.[2]==='process'&&call.args?.[3]===process));assert.ok(calls.some(call=>call.sql.includes('UPDATE users SET session_version=session_version+1')&&call.args?.[0]===reader));const sessionUpdateIndex=calls.findIndex(call=>call.sql.startsWith('UPDATE users SET session_version=session_version+1 WHERE id=$1'));const grantDeleteIndex=calls.findIndex(call=>call.sql.startsWith('DELETE FROM access_grants WHERE user_id=$1 AND scope_type=$2 AND scope_id=$3'));assert.ok(sessionUpdateIndex>=0&&grantDeleteIndex>=0&&sessionUpdateIndex<grantDeleteIndex);assert.equal(revoked,reader);await assert.rejects(()=>access.assignScopedRoles(root,reader,'process','00000000-0000-4000-8000-000000000004',['reviewer']),/Escopo inexistente/);await assert.rejects(()=>access.assignScopedRoles(root,root,'process',process,['reviewer']),/ROOT é protegida/)});
 
 
 test('delegated private plugin routes still authenticate and populate both actor identities', async () => {
   const { access } = fixture();
   access.bindPlugins([{ id: 'delegated-private', name: 'Delegated', version: '1.0.0', handlesRoute: path => path === '/extensions', routePermission: () => null }]);
   const actor = '00000000-0000-4000-8000-000000000099';
-  access.authenticate = async () => ({ id: actor, name: 'Root', email: 'root@example.test', is_root: true, disabled: false, session_version: 0 });
+  access.authenticate = async () => ({ id: actor, name: 'Root', email: 'root@example.test', is_root: true, is_root_actor: true, disabled: false, session_version: 0 });
   const guard = new AccessGuard(access, {} as Db);
   const anonymous = { path: '/extensions', method: 'GET', headers: {} };
   await assert.rejects(() => guard.canActivate({ switchToHttp: () => ({ getRequest: () => anonymous }) } as never), /Faça login/);
@@ -136,3 +143,23 @@ test('delegated private plugin routes still authenticate and populate both actor
 });
 
 test('Inbox endpoints use board privileges and do not accept arbitrary subroutes',()=>{assert.equal(routePermission('/inbox/cards','GET'),'boards.read');assert.equal(routePermission('/inbox/cards','POST'),'boards.write');assert.equal(routePermission('/inbox/private','POST'),'root.only')});
+
+test('ROOT profile simulation blocks writes to routes without isolated fixtures',async()=>{
+ const db={async one(sql:string,args:unknown[]=[]):Promise<unknown>{if(sql.includes('FROM users'))return {id:args[0],is_root:args[0]===root,disabled:false,session_version:0};if(sql.includes('FROM access_roles'))return {id:String(args[0]),name:'Editor',permissions:['boards.read','boards.write']};return null},async query():Promise<unknown[]>{return []}} as unknown as Db;
+ const access=new AccessService(db),guard=new AccessGuard(access,db);
+ access.authenticate=async()=>({id:root,name:'ROOT',email:'root@example.test',is_root:true,is_root_actor:true,disabled:false,session_version:0});
+ const req={path:'/boards',method:'POST',headers:{authorization:'Bearer unchanged-root-session','x-orbit-profile-simulation':'writer'}};
+ const run=()=>guard.canActivate({switchToHttp:()=>({getRequest:()=>req})} as never);
+ await access.runWithRequestContext(req,()=>assert.rejects(run,/simula|demonstrativo|isolado/i));
+});
+
+test('administrator can rename non-ROOT users with transactional audit and session revocation',async()=>{
+ const userId='00000000-0000-4000-8000-000000000002',actor='00000000-0000-4000-8000-000000000001',transaction:Array<{sql:string;args?:unknown[]}>=[],audit:Array<{sql:string;args?:unknown[]}>=[];let targetRoot=false,revoked='';
+ const client={async query(sql:string,args?:unknown[]){transaction.push({sql,args});return {rows:[]}},release(){}};
+ const db={async one(){return {is_root:targetRoot}},async query(sql:string,args:unknown[]=[]){audit.push({sql,args});return []},pool:{async connect(){return client}}} as unknown as Db;
+ const access=new AccessService(db);access.require=async(_actor:string,permission:string)=>{assert.equal(permission,'access.manage')};access.onRevoke(user=>{revoked=user});
+ assert.deepEqual(await access.updateUser(actor,userId,{name:'  Maria Silva  '}),{ok:true});
+ assert.ok(transaction.some(call=>call.sql.includes('UPDATE users SET name=COALESCE')&&JSON.stringify(call.args)===JSON.stringify([userId,'Maria Silva',null,null])));
+ assert.ok(transaction.some(call=>call.sql.includes('account.access.admin_changed')));assert.ok(audit.some(call=>call.args?.[0]===actor&&call.args?.[1]==='user.updated'&&call.args?.[2]===userId));assert.equal(revoked,userId);
+ await assert.rejects(()=>access.updateUser(actor,userId,{name:'   '}),/Valor inválido/);await assert.rejects(()=>access.updateUser(actor,userId,{name:'Maria',unexpected:true}),/Campo de usuário inválido/);targetRoot=true;await assert.rejects(()=>access.updateUser(actor,userId,{name:'Maria'}),/ROOT é protegida/);
+});

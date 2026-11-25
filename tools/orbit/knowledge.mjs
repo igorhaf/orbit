@@ -320,17 +320,21 @@ function verificationReport(root, reportPath, expectedHash) {
 
 function verificationProof(context, check, helpers, snapshots = new Map()) {
   const { root, config } = context;
+  const evidenceReference = typeof check.evidence === 'string' && /^\.orbit\/cache\/checks\/([a-f0-9]{64})(?:-([a-f0-9-]{36}))?\.json$/.exec(check.evidence);
   if (typeof check.id !== 'string' || !Array.isArray(check.command) || !check.command.length || check.command.some((item) => typeof item !== 'string')
-    || typeof check.cwd !== 'string' || typeof check.evidence !== 'string' || !/^\.orbit\/cache\/checks\/[a-f0-9]{64}\.json$/.test(check.evidence)
+    || typeof check.cwd !== 'string' || !evidenceReference
     || !/^[a-f0-9]{64}$/.test(check.evidenceHash || '') || !/^[a-f0-9]{64}$/.test(check.key || '')) throw new Error('Verification check lacks executable provenance or a valid cache evidence reference.');
   if (check.cwd !== '.') safePath(root, check.cwd);
   const raw = readFileSync(safePath(root, check.evidence)), evidence = JSON.parse(raw);
   const actual = helpers.verificationCommand(check, root, config);
   const scopes = helpers.verificationScopes(config, check);
-  const key = hash(JSON.stringify({ id: check.id, command: actual, cwd: check.cwd, snapshot: evidence.sourceHash }));
+  const environment = check.env || {};
+  const key = hash(JSON.stringify({ id: check.id, command: actual, cwd: check.cwd, environment, snapshot: evidence.sourceHash }));
   if (hash(raw) !== check.evidenceHash || evidence.exitCode !== 0 || evidence.sourcesStable !== true || evidence.timedOut !== false || evidence.error
-    || evidence.id !== check.id || evidence.key !== check.key || evidence.key !== key || !check.evidence.endsWith(`/${key}.json`)
-    || evidence.cwd !== check.cwd || JSON.stringify(evidence.command) !== JSON.stringify(actual) || !availableExecutable(actual[0])
+    || evidence.id !== check.id || evidence.key !== check.key || evidence.key !== key || evidenceReference[1] !== key
+    || (evidenceReference[2] && evidence.executionId !== evidenceReference[2])
+    || evidence.cwd !== check.cwd || JSON.stringify(evidence.command) !== JSON.stringify(actual)
+    || JSON.stringify(evidence.environment || {}) !== JSON.stringify(environment) || !availableExecutable(actual[0])
     || evidence.executedAt !== check.executedAt || !Number.isFinite(Date.parse(evidence.executedAt)) || !Number.isFinite(evidence.elapsedMs) || evidence.elapsedMs < 0
     || typeof evidence.output !== 'string' || !/^[a-f0-9]{64}$/.test(evidence.sourceHash || '')) throw new Error(`Invalid or altered execution evidence for ${check.id}.`);
   const scopeKey = JSON.stringify(scopes);

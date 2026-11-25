@@ -1,15 +1,14 @@
 # rumo
 
-Gerado da base Orbit DEV no commit 48b332820ff271d8c407b2072c6a505af0462a75. Interface, permissões e lógica vêm da base existente.
+Gerado historicamente da base Forge (runtime `dev`) no commit `48b332820ff271d8c407b2072c6a505af0462a75`. Interface, permissões e lógica reutilizam a base Orbit; a linhagem continua registrada no manifesto do produto e não foi reescrita nesta integração.
 
 Execute os comandos abaixo na raiz deste produto.
 
-1. Revise product.profile.json, copie .env.example para .env e configure os segredos próprios. JWT_SECRET precisa de pelo menos 32 caracteres. Em banco novo, configure ORBIT_BOOTSTRAP_ROOT_NAME, ORBIT_BOOTSTRAP_ROOT_EMAIL e ORBIT_BOOTSTRAP_ROOT_PASSWORD (mínimo 12 caracteres; máximo 72 bytes UTF-8). Contas ROOT existentes são preservadas.
-2. Provisione o banco PostgreSQL isolado orbit_rumo; nenhum banco foi criado pelo gerador.
-3. Instale dependências com npm --prefix app ci.
-4. Execute npm run db:prepare para aplicar migrations e seed somente no banco declarado no perfil.
-5. Execute npm run profile:plan e npm run profile:apply para configurar os plugins.
-6. Revise o resultado e inicie explicitamente com npm run dev. Web: 3010; API: 4010.
+1. Revise `product.profile.json`, copie `.env.example` para `.env` e configure segredos próprios. `DATABASE_URL` aponta à porta local `5435`; `DATABASE_URL_DOCKER` usa o hostname `db`. Mantenha o mesmo segredo do papel de aplicação em `ORBIT_DB_APP_PASSWORD` e nas duas URLs. `JWT_SECRET` precisa ter pelo menos 32 caracteres.
+2. Copie `data/db.env.example` para `data/db.env` e configure a senha privada do administrador PostgreSQL. O script de bootstrap cria o papel de aplicação sem superusuário e um banco próprio `orbit_rumo`.
+3. Instale dependências com `npm --prefix app ci` e inicie somente o banco com `docker compose up -d db` quando decidir usar esta pilha local.
+4. Execute `npm run db:prepare` para aplicar migrations e seed somente no banco declarado no perfil. Esse comando é explícito e não é executado no startup do API. Em seguida, use `npm run profile:plan` e `npm run profile:apply` para configurar plugins.
+5. Para executar em containers, inicie Web e API explicitamente com `docker compose --profile application up -d`; Web/API ficam em `3012/4012`, publicados em loopback. Para execução no host, use `npm run dev`. A aplicação não é iniciada pelo Compose padrão, que deixa apenas a configuração do banco disponível.
 
 Os comandos db:migrate e db:seed também podem ser usados separadamente. O runner carrega .env e encaminha ORBIT_NATIVE_ROOT para a aplicação; o exemplo já aponta para app deste produto.
 

@@ -1,12 +1,15 @@
 import { createCipheriv, createDecipheriv, createHmac, randomBytes, createHash } from "node:crypto";
 import { request } from "node:https";
-import type { PoolClient } from "pg";
 import { Body, Controller, Delete, Get, HttpException, Inject, Injectable, OnModuleDestroy, OnModuleInit, Param, Patch, Post, Req } from "@nestjs/common";
 import { AccessRequest, AccessService, id, text } from "../access/access";
 import { Db } from "../db";
 import { PluginRegistry } from "../execution/registries";
 import { pinnedHttpsAgent, resolvePublicHttpsTarget, unsafeHttpsAddress, UnsafeHttpsTargetError } from "../secure-https-target";
 import type { PluginDefinition } from "./contract";
+import { enqueueWebhookEvent } from "./webhook-event-enqueue";
+export { enqueueWebhookEvent };
+import { CLAIM_WEBHOOK_DELIVERIES_SQL } from "./webhook-delivery-claim";
+export { CLAIM_WEBHOOK_DELIVERIES_SQL } from "./webhook-delivery-claim";
 
 export { unsafeHttpsAddress as unsafeWebhookAddress };
 
@@ -20,7 +23,6 @@ export function webhookEventOptions(registry: PluginRegistry): Array<{ type: str
   return options;
 }
 export type WebhookResource = { workspace_id: string; id: string; plugin_id: string; kind: string; state: string; revision: number };
-const webhookEventTypePattern = /^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+$/;
 
 export function buildWebhookEnvelope(event: { id: string; event_type: string; event_version: number; workspace_id: string; record_id: string; plugin_id: string; kind: string; state: string; revision: number; occurred_at: string }) {
   if (event.event_type.startsWith("record.")) return {
@@ -40,27 +42,6 @@ export function buildWebhookEnvelope(event: { id: string; event_type: string; ev
   };
 }
 
-/** Adds a PII-free event and its deliveries on the caller's transaction. */
-export async function enqueueWebhookEvent(client: PoolClient, resource: WebhookResource, eventType: string, eventVersion = 1) {
-  if (!webhookEventTypePattern.test(eventType) || !Number.isInteger(eventVersion) || eventVersion < 1) throw new Error("Contrato de webhook inválido.");
-  await client.query(
-    `WITH matching_subscriptions AS MATERIALIZED (
-       SELECT id FROM webhook_subscriptions
-       WHERE workspace_id=$1 AND active AND $7=ANY(event_types)
-     ), inserted_event AS (
-       INSERT INTO webhook_events(workspace_id,record_id,plugin_id,kind,state,revision,event_type,event_version)
-       SELECT $1,$2,$3,$4,$5,$6,$7,$8
-       WHERE EXISTS (SELECT 1 FROM matching_subscriptions)
-       ON CONFLICT(workspace_id,record_id,revision,event_type) DO NOTHING
-       RETURNING id
-     )
-     INSERT INTO webhook_deliveries(subscription_id,event_id)
-     SELECT subscriptions.id,events.id
-     FROM matching_subscriptions AS subscriptions CROSS JOIN inserted_event AS events
-     ON CONFLICT(subscription_id,event_id) DO NOTHING`,
-    [resource.workspace_id, resource.id, resource.plugin_id, resource.kind, resource.state, resource.revision, eventType, eventVersion],
-  );
-}
 
 export const webhooksPlugin: PluginDefinition = {
   id: "webhooks", name: "Webhooks", version: "1.0.0", scope: "workspace", configurable: true,
@@ -102,25 +83,6 @@ async function postSigned(endpoint: string, body: string, signature: string) {
   return postSecureHttpsJson(endpoint, body, {"x-orbit-signature-256":`sha256=${signature}`});
 }
 
-export const CLAIM_WEBHOOK_DELIVERIES_SQL = `
-  WITH stale_exhausted AS (
-    UPDATE webhook_deliveries
-    SET status='dead_letter',last_error='ATTEMPTS_EXHAUSTED',updated_at=now()
-    WHERE status='sending' AND updated_at<now()-interval '1 minute' AND attempt_count>=8
-    RETURNING id
-  ), due AS MATERIALIZED (
-    SELECT d.id FROM webhook_deliveries d
-    WHERE ((d.status='pending' AND d.available_at<=now() AND d.attempt_count<8)
-        OR (d.status='sending' AND d.updated_at<now()-interval '1 minute' AND d.attempt_count<8))
-    ORDER BY d.available_at LIMIT 20 FOR UPDATE OF d SKIP LOCKED
-  )
-  UPDATE webhook_deliveries d
-  SET status='sending',attempt_count=d.attempt_count+1,updated_at=now()
-  FROM due,webhook_subscriptions s,webhook_events e
-  WHERE d.id=due.id AND s.id=d.subscription_id AND e.id=d.event_id AND s.active
-  RETURNING d.id,d.subscription_id,d.attempt_count,s.endpoint,s.secret_ciphertext,e.id AS event_id,
-    e.event_type,e.event_version,e.workspace_id,e.record_id,e.plugin_id,e.kind,e.state,e.revision,e.occurred_at`;
-
 @Injectable()
 export class WebhooksService implements OnModuleInit, OnModuleDestroy {
   private timer?: NodeJS.Timeout; private running=false;
@@ -132,7 +94,7 @@ export class WebhooksService implements OnModuleInit, OnModuleDestroy {
   private validEvents(events:unknown):events is string[]{const allowed=new Set(this.eventOptions().map(event=>event.type));return Array.isArray(events)&&events.length>0&&events.length<=allowed.size&&events.every((event)=>typeof event==="string"&&allowed.has(event))&&new Set(events).size===events.length}
   async eventTypes(user:string,workspace:string){this.assertEnabled();await this.manage(user,workspace);return this.eventOptions()}
   private async manage(user:string,workspace:string){id(workspace);const ws=await this.db.one<{id:string}>('SELECT id FROM workspaces WHERE id=$1 AND archived_at IS NULL',[workspace]);if(!ws)throw new HttpException("Workspace não encontrado.",404);if(!await this.access.isRootForAuthorization(user)){await this.access.require(user,"webhooks.manage","workspace",workspace);if(!await this.db.one('SELECT user_id FROM workspace_members WHERE workspace_id=$1 AND user_id=$2 AND can_manage',[workspace,user]))throw new HttpException("Somente administradores do workspace podem gerenciar webhooks.",403)}}
-  async list(user:string,workspace:string){this.assertEnabled();await this.manage(user,workspace);const subscriptions=await this.db.query<{id:string;endpoint:string;event_types:string[];active:boolean;created_at:string}>(`SELECT id,endpoint,event_types,active,created_at FROM webhook_subscriptions WHERE workspace_id=$1 ORDER BY created_at DESC`,[workspace]);return Promise.all(subscriptions.map(async item=>{let endpoint="Destino HTTPS";try{const url=new URL(item.endpoint);endpoint=`https://${url.host}/…`}catch(error){void error}return {id:item.id,endpoint,event_types:item.event_types,active:item.active,created_at:item.created_at,deliveries:await this.db.query(`SELECT id,event_type,status,attempt_count,last_error,created_at,updated_at FROM webhook_deliveries WHERE subscription_id=$1 ORDER BY created_at DESC LIMIT 20`,[item.id])}}))}
+  async list(user:string,workspace:string){this.assertEnabled();await this.manage(user,workspace);const subscriptions=await this.db.query<{id:string;endpoint:string;event_types:string[];active:boolean;created_at:string}>(`SELECT id,endpoint,event_types,active,created_at FROM webhook_subscriptions WHERE workspace_id=$1 ORDER BY created_at DESC`,[workspace]);return Promise.all(subscriptions.map(async item=>{let endpoint="Destino HTTPS";try{const url=new URL(item.endpoint);endpoint=`https://${url.host}/…`}catch(error){void error}return {id:item.id,endpoint,event_types:item.event_types,active:item.active,created_at:item.created_at,deliveries:await this.db.query(`SELECT d.id,e.event_type,d.status,d.attempt_count,d.last_error,d.created_at,d.updated_at FROM webhook_deliveries d JOIN webhook_events e ON e.id=d.event_id WHERE d.subscription_id=$1 ORDER BY d.created_at DESC LIMIT 20`,[item.id])}}))}
   async create(user:string,workspace:string,input:Record<string,unknown>){this.assertEnabled();await this.manage(user,workspace);if(Object.keys(input).some(k=>!['endpoint','event_types'].includes(k)))throw new HttpException("Campos inválidos.",400);const endpoint=text(input.endpoint,2048);await validatePublicHttpsTarget(endpoint);const events=input.event_types;if(!this.validEvents(events))throw new HttpException("Selecione eventos de webhook habilitados.",400);const secret=randomBytes(32).toString('base64url');key();const row=await this.db.one<{id:string}>('INSERT INTO webhook_subscriptions(workspace_id,endpoint,event_types,secret_ciphertext,created_by) VALUES($1,$2,$3,$4,$5) RETURNING id',[workspace,endpoint,events,encrypt(secret),user]);await this.access.audit(user,"webhook.subscription.created",row!.id,{type:"workspace",id:workspace});return {id:row!.id,secret};}
   async update(user:string,workspace:string,subscription:string,input:Record<string,unknown>){this.assertEnabled();await this.manage(user,workspace);if(Object.keys(input).some(k=>!['endpoint','event_types','active'].includes(k))||input.active!==undefined&&typeof input.active!=="boolean")throw new HttpException("Campos inválidos.",400);const current=await this.db.one<{endpoint:string;event_types:string[]}>('SELECT endpoint,event_types FROM webhook_subscriptions WHERE id=$1 AND workspace_id=$2',[id(subscription),workspace]);if(!current)throw new HttpException("Assinatura não encontrada.",404);const endpoint=input.endpoint===undefined?current.endpoint:text(input.endpoint,2048);await validatePublicHttpsTarget(endpoint);const events=input.event_types===undefined?current.event_types:input.event_types;if(!this.validEvents(events))throw new HttpException("Selecione eventos de webhook habilitados.",400);await this.db.query('UPDATE webhook_subscriptions SET endpoint=$3,event_types=$4,active=COALESCE($5,active) WHERE id=$1 AND workspace_id=$2',[subscription,workspace,endpoint,events,input.active??null]);await this.access.audit(user,"webhook.subscription.updated",subscription,{type:"workspace",id:workspace});return {ok:true}}
   async remove(user:string,workspace:string,subscription:string){this.assertEnabled();await this.manage(user,workspace);await this.db.query('DELETE FROM webhook_subscriptions WHERE id=$1 AND workspace_id=$2',[id(subscription),workspace]);await this.access.audit(user,"webhook.subscription.deleted",subscription,{type:"workspace",id:workspace});return {ok:true}}

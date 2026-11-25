@@ -1,10 +1,10 @@
-# Orbit
+# Rumo
 
-Orbit é uma aplicação Kanban feita com Next.js, NestJS, PostgreSQL e Tailwind CSS. Roda diretamente na máquina, sem Docker.
+Gestão visual de projetos e tarefas baseada no Orbit. Quadros, listas e cartões são o centro do fluxo; o produto reutiliza os contratos, permissões e componentes compartilhados do Orbit com composição própria. Roda diretamente na máquina, sem Docker.
 
 ## Funcionalidades desta etapa
 
-- Acesso por e-mail e senha para uma conta única
+- Acesso e perfis administrados pelo RBAC Orbit
 - Perfil com nome, avatar, atividade, cartões atribuídos e preferências pessoais
 - Temas claro e escuro, cartões compactos, atalhos e preferências de notificações
 - Home com Up Next, Highlights, Your Items, conversas, quadros recentes e favoritos
@@ -39,129 +39,21 @@ Orbit é uma aplicação Kanban feita com Next.js, NestJS, PostgreSQL e Tailwind
 
 Arquivos podem ter até 10 MB; imagens para capa, até 2 MB. A prévia de links usa informações da URL; vídeos do YouTube também podem mostrar a miniatura pública. O link abre o serviço original.
 
-O cadastro e os convites estão desativados nesta etapa de conta única. Exclusões permanentes não entram no histórico de desfazer.
+Contas, perfis e permissões seguem o modelo de acesso Orbit; dados e sessões pertencem somente a este produto.
 
-## Requisitos
+## Desenvolvimento local
 
-- Node.js 20.19+ e npm
-- PostgreSQL local ou remoto
+Este runtime é isolado de Forge, Workspace, Safdoulas, Suindá e dos demais produtos. Use configuração e banco próprios; não reutilize credenciais ou dados de outro ambiente.
 
-## Instalação
+- Banco deste produto: `orbit_rumo`
+- Web: `http://localhost:3012`
+- API: `http://localhost:4012`
+- Exemplo de configuração: `app/.env.example` (o runtime carrega `../.env`, na raiz do produto)
+- Inicialização local: `npm run orbit:dev` (após preparar as dependências e a configuração do produto)
 
-1. Crie um banco vazio no PostgreSQL. Exemplo, usando uma conta com permissão:
+O script do runtime valida se `DATABASE_URL` aponta para o banco declarado no perfil e exige `JWT_SECRET` com pelo menos 32 caracteres. Migrações, início/parada de serviços e deploy devem seguir o procedimento autorizado do ambiente.
 
-   ```bash
-   createdb orbit
-   ```
-
-2. Instale as dependências e prepare as variáveis:
-
-   ```bash
-   npm install
-   cp .env.example apps/api/.env
-   cp .env.example apps/web/.env.local
-   ```
-
-3. Edite `DATABASE_URL` em `apps/api/.env` com a conexão real do seu PostgreSQL. Defina `JWT_SECRET` com uma chave aleatória de pelo menos 32 caracteres (por exemplo, gere uma com `openssl rand -hex 32`) e configure `ORBIT_BACKUP_KEY` com `openssl rand -hex 32`; guarde a chave de backup fora do servidor. Se alterar as portas, ajuste `WEB_ORIGIN` e `NEXT_PUBLIC_API_URL` também.
-
-4. Crie as tabelas, configure a conta inicial e inicie os servidores:
-
-   ```bash
-   npm run db:prepare
-   npm run dev
-   ```
-
-Para publicar o Orbit DEV na instalação principal, execute `/home/meada/projetos/deploy-orbit.sh`. Ele valida e compila o desenvolvimento, atualiza `/home/meada/projetos/orbit`, aplica migrações e reinicia os serviços sem criar commits ou enviar alterações ao Git remoto.
-
-Abra **http://localhost:3000**. A API fica em **http://localhost:4000** e oferece `GET /health` para checagem.
-
-## Instâncias principal e desenvolvimento
-
-Os runtimes principal (`workspace/app`) e DEV (`forge/app`) estão no monorepo Orbit, branch única `main`, e mantêm bancos e volumes de arquivos isolados. A principal usa `http://localhost:3000` e API `4000`; desenvolvimento usa `http://localhost:3001` e API `4001`. O código deste runtime fica em `forge/app`.
-
-### Operação essencial
-
-Use uma única instância de cada gerenciador. Se uma porta já estiver ocupada, verifique o estado antes de executar o comando de início novamente.
-
-Para parar o Orbit DEV:
-
-```bash
-cd /home/meada/projetos/orbit/forge/app
-test -f .orbit-dev-manager.pid && kill "$(cat .orbit-dev-manager.pid)"
-```
-
-Para parar o Orbit de produção:
-
-```bash
-cd /home/meada/projetos/orbit
-test -f .orbit-manager.pid && kill "$(cat .orbit-manager.pid)"
-```
-
-Se o arquivo de PID não existir ou algum processo filho continuar ativo, derrube os servidores diretamente pelas portas:
-
-```bash
-# Orbit DEV: web 3001 e API 4001
-fuser -k 3001/tcp 4001/tcp
-
-# Orbit produção: web 3000 e API 4000
-fuser -k 3000/tcp 4000/tcp
-```
-
-Confira se as portas foram liberadas:
-
-```bash
-ss -ltnp | rg ':(3000|3001|4000|4001)\\b'
-```
-
-Para reconstruir e levantar o Orbit DEV:
-
-```bash
-cd /home/meada/projetos/orbit/forge/app
-npm run db:prepare
-npm run build
-npm run orbit:dev
-```
-
-Com o gerenciador DEV já ativo, `npm run orbit:rebuild-dev` recompila e solicita o reinício automático; não execute `npm run orbit:dev` em paralelo.
-
-Para reconstruir e levantar o Orbit de produção:
-
-```bash
-cd /home/meada/projetos/orbit
-npm run db:prepare
-npm run build
-npm run orbit:serve
-```
-
-Para conferir as instâncias:
-
-```bash
-curl http://localhost:4001/health # DEV
-curl http://localhost:4000/health # produção
-```
-
-Para acessar pelo celular, conecte-o à mesma rede Wi-Fi da máquina e abra no navegador o endereço `http://IP-DA-MAQUINA:3000` (por exemplo, `http://192.168.68.57:3000`). O frontend usa um proxy local para encaminhar as chamadas à API, então não é necessário configurar o IP do celular.
-
-## Conta inicial
-
-- E-mail: `igorhaf@gmail.com`
-- Senha: a senha informada na especificação desta etapa
-
-A migração guarda apenas o hash da senha. Em execuções seguintes, ela preserva a senha existente. Altere a senha inicial antes de disponibilizar o sistema publicamente.
-
-## Cartões executáveis (opcional)
-
-Cartões comuns continuam funcionando sem configuração. Na seção **Execução opcional** do cartão, selecione projeto, agente, executor e contexto para executar uma tarefa e acompanhar resultados e histórico. O primeiro executor usa o Codex local com a sessão ChatGPT do servidor; integrações ficam atrás de um registry genérico. Automações podem reagir ao resultado.
-
-Consulte [arquitetura, migrations, permissões, APIs e exemplo funcional](docs/executable-cards.md). Recursos de exemplo ficam em `.orbit/`. Execute `npm run db:migrate` antes de iniciar a nova versão.
-
-Para instalar e selecionar a versão compatível do Codex CLI no Linux, consulte o [guia de instalação](docs/installation.md).
-
-## Calendar Workspace
-
-Abra **Calendário** para combinar Cards agendados e qualquer quantidade de contas/calendários Google nas views de mês, semana, dia, agenda e timeline. O Workspace funciona sem Google; providers são desacoplados pelo Calendar Source Registry e os eventos externos são lidos do mirror local.
-
-Consulte [arquitetura, OAuth, sync incremental, watch channels, ExternalResources e automações](docs/calendar-workspace.md). Configure as variáveis Google somente no backend e execute `npm run db:migrate`.
+A IA auxilia organização, redação e documentação autorizadas; geração, edição e execução de código por IA permanecem desativadas neste runtime. Os exemplos da simulação ROOT são fictícios, isolados e somente para leitura.
 
 ## Acessibilidade
 

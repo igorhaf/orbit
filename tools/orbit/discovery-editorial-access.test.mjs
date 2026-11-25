@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
+const runtimes = new Map(JSON.parse(readFileSync(join(root, 'orbit.workspace.json'), 'utf8')).runtimes.map(runtime => [runtime.id, runtime]));
 const simulation = {
   dev: `require('./apps/api/src/access/profile-simulation-context.ts').profileSimulationContext.run({actorId: root, profile: {id: 'administrator', name: 'Fixture', permissions: [permission]}}, fn)`,
   prod: `access.runRequest(async () => { await access.activateProfileSimulation(root, 'administrator'); await fn(); })`,
@@ -14,7 +16,7 @@ const simulation = {
 
 for (const [runtime, runSimulation] of Object.entries(simulation)) {
   test(`${runtime}: editorial grants are explicit and simulation cannot authorize editorial access`, () => {
-    const cwd = join(root, runtime, 'app');
+    const cwd = join(root, runtimes.get(runtime).app);
     execFileSync(process.execPath, ['--import', join(cwd, 'node_modules/tsx/dist/loader.mjs'), '--eval', `
       const assert = require('node:assert/strict');
       const { AccessService } = require('./apps/api/src/access/access.ts');

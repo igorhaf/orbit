@@ -28,9 +28,14 @@ Na chamada ativa, a API envia a pergunta e o texto dos candidatos selecionados a
 
 Cada busca limita a 200 candidatos, 6.000 caracteres por candidato, 8.000 caracteres por consulta e lotes de até 64 entradas ao provedor. A busca classifica por similaridade cosseno, filtra resultados abaixo de `0.15` e retorna até oito (cinco por padrão). O chamador continua responsável por preparar o texto de indexação com minimização adequada e por aplicar qualquer filtro adicional de produto.
 
+## Privacidade e autorização
+
+Embeddings podem conservar relações e características do conteúdo de origem e **não são anonimização**. Antes de indexar, minimize o material e autorize a pessoa e os registros em cada consulta, limitando a busca aos dados que ela pode acessar. Avalie quais textos e perguntas serão enviados ao provedor, os termos aplicáveis, a retenção e a política institucional; não indexe dados pessoais ou confidenciais sem base e controles adequados.
+
+
 ## Cache e retenção
 
-Quando a coleção atual é informada, vetores de hashes que já não fazem parte dela são removidos apenas dentro do mesmo workspace/plugin/coleção. Cache utilizado tem `updated_at` renovado. O worker singleton `OrbitKnowledgeEmbeddingRetentionService` expurga os vetores sem atividade há mais de 30 dias no boot e diariamente, mesmo quando embeddings estão desativados ou nenhum host chama `rank()`. A tentativa inicial não bloqueia o boot; falhas são registradas sem texto de conteúdo e tentadas novamente no próximo ciclo. O timer é `unref()` e cancelado no encerramento do módulo. Uma coleção informada sem candidatos ainda remove somente seu próprio cache. A migração `151_orbit_knowledge_embeddings.sql` cria a tabela e a `152_orbit_knowledge_embedding_retention.sql` cria o índice de expurgo por data. O bootstrap `schema.sql` contém a mesma estrutura para bancos novos.
+Quando a coleção atual é informada, vetores que já não pertencem àquele escopo são removidos somente dentro do mesmo workspace/plugin/coleção. Um vetor reutilizado recebe `updated_at` renovado para que a retenção de 30 dias represente inatividade real. O serviço singleton `OrbitKnowledgeRetentionService` expurga vetores expirados no boot e a cada 24 horas, mesmo quando embeddings estão desativados ou sem chamadas de busca. O timer não mantém o processo ativo e é cancelado no encerramento; falhas são registradas sem conteúdo e tentadas novamente no ciclo seguinte. Uma coleção informada sem candidatos remove apenas seu próprio cache. Os nomes numéricos de migrations de embeddings variam entre runtimes; consulte os arquivos e o ledger do ambiente correspondente.
 
 ## Limites de autorização
 

@@ -172,18 +172,23 @@ O executor sinaliza perguntas com um bloco final não vazio
 quando a implementação conclui; escopo de escrita permanece validado em cada turno.
 A migração `060_prompt_questions.sql` habilita os novos valores persistidos.
 
-### Execução com múltiplos agentes
+### Múltiplos agentes por execução
 
-O campo **Múltiplos agentes** aparece ao lado de Executar nos cartões com IA.
-Vem marcado em novas sessões; desmarcá-lo usa um agente único. `POST
-/cards/:id/prompt-runs` aceita `{ "instruction": "...", "multiple_agents": true|false }`;
-o valor é validado e armazenado por execução para que o histórico e as respostas
-a perguntas mantenham o modo original. Execuções anteriores à migração
-`146_prompt_run_multiple_agents.sql` aparecem como agente único. Execuções
-automáticas iniciadas por comentários continuam em agente único.
+O controle **Múltiplos agentes** aparece nos cartões com IA e vem marcado para
+novas execuções. Pode ser desativado antes de iniciar; a opção enviada acompanha
+a execução atual e fica registrada no histórico. `POST /cards/:id/prompt-runs`
+aceita `{ "instruction": "...", "multiple_agents": true|false }`; a API valida
+o booleano e usa `true` como padrão para novos pedidos, salvo desativação
+explícita. Responder uma pergunta retoma a mesma execução com o modo persistido.
+Execuções legadas sem modo persistido e comentários processados pela fila
+automática permanecem em agente único.
 
-Com a opção ativa, o Orbit habilita a função nativa `multi_agent` do Codex CLI
-somente para aquela sessão. A orientação pede delegação apenas quando frentes
-independentes reduzirem tempo e tokens totais após coordenação e integração.
-Delegar não amplia permissões, escopo de escrita ou verificações; o agente
-coordenador integra e revisa os resultados. O modo usado aparece no histórico.
+Quando ativado, o Orbit habilita `multi_agent` no Codex CLI para aquela execução;
+isso permite avaliar a delegação, sem obrigar a criar subagentes. A orientação é
+delegar apenas quando frentes independentes e bem delimitadas devam reduzir
+simultaneamente o tempo total e o uso total de tokens, após considerar
+transferência de contexto, coordenação, integração e revisão. Use a menor
+quantidade de agentes necessária. A delegação não amplia permissões, escopo de
+escrita ou verificações obrigatórias; o agente integrador revisa os resultados.
+A opção não garante economia e pode aumentar o consumo se a delegação não trouxer
+ganho líquido.

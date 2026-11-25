@@ -2,11 +2,67 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Activity, CalendarDays, ClipboardList, Users } from 'lucide-react';
+import { Activity, ArrowUpRight, CalendarDays, ClipboardList, Users } from 'lucide-react';
 import { api, type User, type Workspace } from '@/lib/api';
+import { hasEffectivePermission } from '@/lib/permissions';
 
 type Count = { kind: string; state: string; count: number };
 type Summary = { counts: Count[] };
+type ProfessionalOption = { id: string; label: string };
+type Distribution = { label: string; count: number };
+type DailyOverview = {
+  total: number;
+  patients: number;
+  counts: Array<{ state: string; count: number }>;
+  distributions: {
+    services: Distribution[];
+    insurance_providers: Distribution[];
+    duration_minutes: Array<{ minutes: number; count: number }>;
+  };
+};
+
+function localDateValue(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function localDayBounds(value: string) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const start = new Date(0);
+  start.setHours(0, 0, 0, 0);
+  start.setFullYear(year, month - 1, day);
+  if (start.getFullYear() !== year || start.getMonth() !== month - 1 || start.getDate() !== day) return null;
+  const end = new Date(start);
+  end.setDate(end.getDate() + 1);
+  return { from: start.toISOString(), through: end.toISOString() };
+}
+
+function localPeriodBounds(startDay: string, endDay: string) {
+  const parseOrdinal = (value: string) => {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    if (!match) return null;
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const date = new Date(0);
+    date.setUTCHours(0, 0, 0, 0);
+    date.setUTCFullYear(year, month - 1, day);
+    const ordinal = date.getTime();
+    return new Date(ordinal).toISOString().slice(0, 10) === value ? ordinal : null;
+  };
+  const first = parseOrdinal(startDay);
+  const last = parseOrdinal(endDay);
+  if (first === null || last === null || last < first || last - first >= 31 * 24 * 60 * 60 * 1000) return null;
+  const start = localDayBounds(startDay);
+  const end = localDayBounds(endDay);
+  return start && end ? { from: start.from, through: end.through } : null;
+}
 
 const cards = [
   { kind: 'patient', label: 'Pessoas atendidas', state: null, icon: Users },
@@ -19,6 +75,21 @@ export function GastroOperationsOverview({ user }: { user: User }) {
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [workspaceId, setWorkspaceId] = useState('');
   const [summary, setSummary] = useState<Summary | null>(null);
+  const [periodStart, setPeriodStart] = useState(localDateValue);
+  const [periodEnd, setPeriodEnd] = useState(localDateValue);
+  const [professionalId, setProfessionalId] = useState('');
+  const [professionals, setProfessionals] = useState<ProfessionalOption[]>([]);
+  const [professionalsWorkspaceId, setProfessionalsWorkspaceId] = useState('');
+  const [dailyOverview, setDailyOverview] = useState<DailyOverview | null>(null);
+  const [dailyUnavailable, setDailyUnavailable] = useState(false);
+  const [loadingDailyOverview, setLoadingDailyOverview] = useState(false);
+  const hasPermission = (permission: string) => hasEffectivePermission(user, permission);
+  const canReadClinic = hasPermission('plugin.gastro-clinic.read');
+  const canReadReports = hasPermission('plugin.gastro-reports.read');
+  const canReadProfessionals = canReadReports && canReadClinic;
+  const canReadEncounters = canReadClinic;
+  const activeProfessionalId = canReadProfessionals && professionalsWorkspaceId === workspaceId ? professionalId : '';
+  const periodInvalid = localPeriodBounds(periodStart, periodEnd) === null;
   const [loadingWorkspaces, setLoadingWorkspaces] = useState(true);
   const [workspaceLoadFailed, setWorkspaceLoadFailed] = useState(false);
   const [workspaceReload, setWorkspaceReload] = useState(0);
@@ -45,7 +116,7 @@ export function GastroOperationsOverview({ user }: { user: User }) {
   }, [user.id, workspaceReload]);
 
   const loadSummary = useCallback(async () => {
-    if (!workspaceId) { setSummary(null); return; }
+    if (!workspaceId || !canReadClinic) { setSummary(null); setUnavailable(false); return; }
     setLoadingSummary(true);
     try {
       const result = await api<Summary>(`/extensions/gastro-clinic/workspaces/${encodeURIComponent(workspaceId)}/summary`);
@@ -57,7 +128,25 @@ export function GastroOperationsOverview({ user }: { user: User }) {
     } finally {
       setLoadingSummary(false);
     }
-  }, [workspaceId]);
+  }, [canReadClinic, workspaceId]);
+
+  const loadDailyOverview = useCallback(async () => {
+    const bounds = localPeriodBounds(periodStart, periodEnd);
+    if (!workspaceId || !bounds || !canReadReports) { setDailyOverview(null); setDailyUnavailable(false); return; }
+    setLoadingDailyOverview(true);
+    try {
+      const query = new URLSearchParams({ from: bounds.from, through: bounds.through });
+      if (activeProfessionalId) query.set('professional_id', activeProfessionalId);
+      const result = await api<DailyOverview>(`/gastro-reports/workspaces/${encodeURIComponent(workspaceId)}/agenda-overview?${query}`);
+      setDailyOverview(result);
+      setDailyUnavailable(false);
+    } catch {
+      setDailyOverview(null);
+      setDailyUnavailable(true);
+    } finally {
+      setLoadingDailyOverview(false);
+    }
+  }, [activeProfessionalId, canReadReports, periodEnd, periodStart, workspaceId]);
 
   useEffect(() => {
     const initialLoad = window.setTimeout(() => { void loadSummary(); }, 0);
@@ -65,6 +154,27 @@ export function GastroOperationsOverview({ user }: { user: User }) {
     window.addEventListener('data:changed', refresh);
     return () => { window.clearTimeout(initialLoad); window.removeEventListener('data:changed', refresh); };
   }, [loadSummary]);
+
+  useEffect(() => {
+    if (!workspaceId || !canReadProfessionals) return;
+    let active = true;
+    api<ProfessionalOption[]>(`/gastro-reports/workspaces/${encodeURIComponent(workspaceId)}/professionals`)
+      .then(rows => {
+        if (!active) return;
+        setProfessionals(rows);
+        setProfessionalsWorkspaceId(workspaceId);
+        setProfessionalId(current => rows.some(row => row.id === current) ? current : '');
+      })
+      .catch(() => { if (active) setProfessionals([]); });
+    return () => { active = false; };
+  }, [canReadProfessionals, workspaceId]);
+
+  useEffect(() => {
+    const initialLoad = window.setTimeout(() => { void loadDailyOverview(); }, 0);
+    const refresh = () => { void loadDailyOverview(); };
+    window.addEventListener('data:changed', refresh);
+    return () => { window.clearTimeout(initialLoad); window.removeEventListener('data:changed', refresh); };
+  }, [loadDailyOverview]);
 
   const countFor = (kind: string, state: string | null) => {
     if (!summary) return null;
@@ -88,19 +198,70 @@ export function GastroOperationsOverview({ user }: { user: User }) {
     </div>
 
     {workspaces.length > 0 && <>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-live="polite">
+      {canReadClinic && <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-live="polite">
         {cards.map(card => {
           const Icon = card.icon;
           const value = countFor(card.kind, card.state);
-          return <article key={card.kind} className="rounded-xl border border-[#e0e9e9] bg-[#f7faf9] p-4">
+          const content = <>
             <div className="flex items-center gap-2 text-sm font-medium text-[#52666a]"><Icon size={17} aria-hidden="true"/><span>{card.label}</span></div>
             <p className="mt-3 text-3xl font-bold tabular-nums text-[#193b3b]">{loadingSummary ? '…' : value === null ? '—' : value}</p>
-          </article>;
+            {card.kind === 'encounter' && canReadEncounters && workspaceId && <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#176c67] group-hover:underline">Abrir registros de atendimento <ArrowUpRight size={16} aria-hidden="true"/></span>}
+          </>;
+          const cardClass = 'rounded-xl border border-[#e0e9e9] bg-[#f7faf9] p-4';
+          return card.kind === 'encounter' && canReadEncounters && workspaceId
+            ? <Link key={card.kind} href={`/extensions/gastro-clinic?workspace=${encodeURIComponent(workspaceId)}&kind=encounter`} aria-label={`Abrir registros de atendimento no workspace selecionado; ${card.label}: ${value ?? 'indisponível'}`} className={`${cardClass} group block min-h-11 hover:border-[#176c67] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176c67]`}>{content}</Link>
+            : <article key={card.kind} className={cardClass}>{content}</article>;
         })}
-      </div>
-      <p className="mt-3 min-h-5 text-xs text-[#52666a]" role={unavailable ? 'status' : undefined}>
-        {loadingSummary ? 'Atualizando indicadores…' : unavailable ? 'Indicadores indisponíveis para este workspace ou perfil.' : summary?.counts.length === 0 ? 'Nenhum indicador foi disponibilizado no escopo atual.' : 'Os valores refletem apenas registros autorizados no workspace selecionado.'}
+      </div>}
+      <p className="mt-3 min-h-5 text-xs text-[#52666a]" role={unavailable || !canReadClinic ? 'status' : undefined}>
+        {canReadClinic ? loadingSummary ? 'Atualizando indicadores…' : unavailable ? 'Indicadores indisponíveis para este workspace ou perfil.' : summary?.counts.length === 0 ? 'Nenhum indicador foi disponibilizado no escopo atual.' : 'Os valores refletem apenas registros autorizados no workspace selecionado.' : 'Os indicadores de cadastros clínicos não estão disponíveis para este perfil.'}
       </p>
+      {canReadReports && <section aria-labelledby="gastro-daily-title" className="mt-6 border-t border-[#e0e9e9] pt-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h3 id="gastro-daily-title" className="text-base font-bold text-[#193b3b]">Movimento da agenda</h3>
+            <p className="mt-1 text-sm text-[#52666a]">Totais do período selecionado; sem nomes ou finalidade de atendimento.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <label className="text-sm font-medium text-[#33494d]">De
+              <input aria-label="Início do período da agenda" type="date" value={periodStart} onChange={event => setPeriodStart(event.target.value)} className="mt-1 block min-h-11 rounded-lg border border-[#9aaeb1] bg-white px-3 text-sm text-[#193b3b] focus:border-[#176c67] focus:outline-none focus:ring-2 focus:ring-[#176c67]/20"/>
+            </label>
+            <label className="text-sm font-medium text-[#33494d]">Até
+              <input aria-label="Fim do período da agenda" type="date" value={periodEnd} onChange={event => setPeriodEnd(event.target.value)} className="mt-1 block min-h-11 rounded-lg border border-[#9aaeb1] bg-white px-3 text-sm text-[#193b3b] focus:border-[#176c67] focus:outline-none focus:ring-2 focus:ring-[#176c67]/20"/>
+            </label>
+            {canReadProfessionals && <label className="min-w-[220px] text-sm font-medium text-[#33494d]">Profissional
+              <select aria-label="Filtrar movimento por profissional" value={professionalId} onChange={event => setProfessionalId(event.target.value)} className="mt-1 block min-h-11 w-full rounded-lg border border-[#9aaeb1] bg-white px-3 text-sm text-[#193b3b] focus:border-[#176c67] focus:outline-none focus:ring-2 focus:ring-[#176c67]/20">
+                <option value="">Todos os profissionais</option>
+                {(professionalsWorkspaceId === workspaceId ? professionals : []).map(professional => <option key={professional.id} value={professional.id}>{professional.label}</option>)}
+              </select>
+            </label>}
+          </div>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-live="polite">
+          {[
+            ['patients', 'Pessoas atendidas'], ['scheduled', 'Agendados'], ['confirmed', 'Confirmados'], ['waiting', 'Aguardando atendimento'],
+            ['completed', 'Atendidos'], ['no_show', 'Não compareceram'], ['cancelled', 'Cancelados'],
+          ].map(([state, label]) => <article key={state} className="rounded-xl border border-[#e0e9e9] bg-[#f7faf9] p-4">
+            <p className="text-sm font-medium text-[#52666a]">{label}</p>
+            <p className="mt-2 text-2xl font-bold tabular-nums text-[#193b3b]">{loadingDailyOverview ? '…' : dailyUnavailable || periodInvalid ? '—' : state === 'patients' ? dailyOverview?.patients ?? 0 : dailyOverview?.counts.find(item => item.state === state)?.count ?? 0}</p>
+          </article>)}
+        </div>
+        <p className="mt-3 min-h-5 text-xs text-[#52666a]" role={dailyUnavailable || periodInvalid ? 'status' : undefined}>
+          {loadingDailyOverview ? 'Atualizando movimento…' : periodInvalid ? 'Selecione um intervalo válido de até 31 dias.' : dailyUnavailable ? 'Movimento indisponível para este workspace ou perfil.' : `${dailyOverview?.total ?? 0} agendamento(s) no período selecionado.`}
+        </p>
+        {!dailyUnavailable && !periodInvalid && <div className="mt-5 grid gap-3 lg:grid-cols-3">
+          {[
+            { id: 'services', title: 'Procedimentos e serviços', rows: dailyOverview?.distributions.services.map(item => ({ label: item.label, value: item.count })) || [] },
+            { id: 'insurance', title: 'Convênios', rows: dailyOverview?.distributions.insurance_providers.map(item => ({ label: item.label, value: item.count })) || [] },
+            { id: 'duration', title: 'Duração registrada', rows: dailyOverview?.distributions.duration_minutes.map(item => ({ label: `${item.minutes} min`, value: item.count })) || [] },
+          ].map(group => <section key={group.id} aria-labelledby={`gastro-daily-${group.id}`} className="rounded-xl border border-[#e0e9e9] bg-[#f7faf9] p-4">
+            <h4 id={`gastro-daily-${group.id}`} className="text-sm font-bold text-[#193b3b]">{group.title}</h4>
+            {loadingDailyOverview ? <p className="mt-3 text-sm text-[#52666a]">Carregando…</p> : group.rows.length ? <ul className="mt-3 space-y-2 text-sm">
+              {group.rows.map((item, index) => <li key={`${item.label}-${index}`} className="flex items-start justify-between gap-3 text-[#52666a]"><span className="min-w-0 break-words">{item.label}</span><span className="shrink-0 font-semibold tabular-nums text-[#193b3b]">{item.value}</span></li>)}
+            </ul> : <p className="mt-3 text-sm text-[#52666a]">Sem dados autorizados neste dia.</p>}
+          </section>)}
+        </div>}
+      </section>}
     </>}
 
     {workspaces.length === 0 && !loadingWorkspaces && <div className="mt-5 rounded-lg bg-[#f7faf9] p-4 text-sm text-[#52666a]">
@@ -109,13 +270,15 @@ export function GastroOperationsOverview({ user }: { user: User }) {
     </div>}
 
     <nav aria-label="Acessos rápidos da Gastro Oceânica" className="mt-4 flex flex-wrap gap-2">
-      <Link href="/extensions/gastro-clinic" className="inline-flex min-h-11 items-center rounded-lg bg-[#176c67] px-4 text-sm font-semibold text-white hover:bg-[#125a56]">Abrir cadastros</Link>
-      <Link href="/extensions/gastro-clinic?kind=patient" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Pessoas atendidas</Link>
-      <Link href="/extensions/gastro-clinic?kind=appointment" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Agendamentos</Link>
-      <Link href="/calendar" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Abrir agenda</Link>
-      <Link href="/gastro-reports" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Relatórios</Link>
-      <Link href="/gastro-inventory" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Abrir estoque</Link>
-      <Link href="/gastro-finance" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Abrir financeiro</Link>
+      {canReadClinic && <>
+        <Link href="/extensions/gastro-clinic" className="inline-flex min-h-11 items-center rounded-lg bg-[#176c67] px-4 text-sm font-semibold text-white hover:bg-[#125a56]">Abrir cadastros</Link>
+        <Link href="/extensions/gastro-clinic?kind=patient" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Pessoas atendidas</Link>
+        <Link href="/extensions/gastro-clinic?kind=appointment" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Agendamentos</Link>
+        <Link href="/calendar" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Abrir agenda</Link>
+      </>}
+      {canReadReports && <Link href="/gastro-reports" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Relatórios</Link>}
+      {hasPermission('plugin.gastro-inventory.read') && <Link href="/gastro-inventory" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Abrir estoque</Link>}
+      {hasPermission('plugin.gastro-finance.read') && <Link href="/gastro-finance" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Abrir financeiro</Link>}
     </nav>
   </section>;
 }

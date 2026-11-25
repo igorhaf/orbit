@@ -77,6 +77,35 @@ test('Gastro coverage and waitlist persist with workspace authorization and prot
       kind, title, payload, operation_key: randomUUID(),
     }) as Promise<{ id: string; revision: number }>;
 
+    const template = await create(workspace, 'clinical_template', 'Modelo de formulário sintético', {
+      code: 'GO-MOD-TEST-001', name: 'Modelo administrativo sintético', sections: [{ id: 'dados', title: 'Dados de exemplo', fields: [
+        { id: 'texto', label: 'Texto fictício', type: 'text', required: false },
+        { id: 'numero', label: 'Medida demonstrativa', type: 'number', required: false, unit: 'kg', decimal_places: 2 },
+        { id: 'opcao', label: 'Alternativa demonstrativa', type: 'multiple_choice', required: false, options: ['Opção A', 'Opção B'] },
+      ] }],
+    });
+    const templateDetail = await records.detail('gastro-clinic', template.id, owner) as { state: string; revision: number; payload: Record<string, unknown> };
+    assert.equal(templateDetail.state, 'draft');
+    assert.equal(templateDetail.revision, 1);
+    const updatedTemplate = await records.version('gastro-clinic', template.id, owner, {
+      title: 'Modelo administrativo sintético revisto', payload: templateDetail.payload,
+      reason: 'Ajuste administrativo de rascunho.', expected_revision: 1, operation_key: randomUUID(),
+    }) as { state: string; revision: number };
+    assert.equal(updatedTemplate.state, 'draft');
+    assert.equal(updatedTemplate.revision, 2);
+    await assert.rejects(() => create(workspace, 'clinical_template', 'Modelo inválido', {
+      code: 'GO-MOD-TEST-002', name: 'Modelo com alternativas duplicadas', sections: [{ id: 'dados', title: 'Dados', fields: [
+        { id: 'opcao', label: 'Alternativa', type: 'multiple_choice', required: false, options: ['Sim', 'sim'] },
+      ] }],
+    }), /alternativas|duplicatas/i);
+    const otherTemplate = await create(otherWorkspace, 'clinical_template', 'Mesmo código em outro espaço', {
+      code: 'GO-MOD-TEST-001', name: 'Modelo isolado', sections: [{ id: 'dados', title: 'Dados', fields: [{ id: 'texto', label: 'Texto', type: 'text', required: false }] }],
+    });
+    const templateScopes = await pool.query<{ id: string; workspace_id: string }>('SELECT id,workspace_id FROM extension_records WHERE plugin_id=$1 AND kind=$2 AND id=ANY($3::uuid[]) ORDER BY id', ['gastro-clinic', 'clinical_template', [template.id, otherTemplate.id]]);
+    assert.equal(templateScopes.rows.length, 2);
+    assert.equal(templateScopes.rows.find(row => row.id === template.id)?.workspace_id, workspace);
+    assert.equal(templateScopes.rows.find(row => row.id === otherTemplate.id)?.workspace_id, otherWorkspace);
+
     const patient = await create(workspace, 'patient', 'Paciente sintético', {
       code: 'GO-TEST-001', display_name: 'Paciente Sintético', birth_date: '1990-01-01', mobile_phone: '0000000000',
     });
@@ -99,6 +128,75 @@ test('Gastro coverage and waitlist persist with workspace authorization and prot
     });
     const history = await pool.query<{ state: string }>('SELECT state FROM extension_record_versions WHERE record_id=$1 ORDER BY revision', [waiting.id]);
     assert.deepEqual(history.rows.map(row => row.state), ['waiting', 'removed']);
+
+    const professional = await create(workspace, 'professional', 'Profissional sintético', {
+      code: 'GO-TEST-PRO-001', display_name: 'Profissional Sintético', team: 'Equipe demonstrativa', active_for_agenda: true,
+    });
+    const scheduledWaitlist = await create(workspace, 'appointment_waitlist', 'Espera com horário', {
+      patient_id: patient.id, professional_id: professional.id,
+      starts_at: '2026-12-01T13:00:00.000Z', ends_at: '2026-12-01T13:30:00.000Z', purpose: 'Consulta administrativa demonstrativa',
+    });
+    const scheduleCommand = {
+      state: 'scheduled', expected_revision: scheduledWaitlist.revision,
+      reason: 'Horário oferecido e aceito no fluxo administrativo.', operation_key: randomUUID(),
+    };
+    const scheduled = await records.transition('gastro-clinic', scheduledWaitlist.id, owner, scheduleCommand) as {
+      id: string; state: string; revision: number; payload: Record<string, unknown>;
+    };
+    assert.equal(scheduled.state, 'scheduled');
+    assert.equal(scheduled.revision, 2);
+    assert.match(String(scheduled.payload.appointment_id), /^[0-9a-f-]{36}$/i);
+    const replay = await records.transition('gastro-clinic', scheduledWaitlist.id, owner, scheduleCommand) as typeof scheduled;
+    assert.equal(replay.payload.appointment_id, scheduled.payload.appointment_id);
+    assert.equal(replay.revision, 2);
+    const appointmentId = String(scheduled.payload.appointment_id);
+    const appointment = await pool.query<{ state: string; payload: Record<string, unknown> }>(
+      'SELECT state,payload FROM extension_records WHERE id=$1 AND workspace_id=$2 AND plugin_id=$3 AND kind=$4',
+      [appointmentId, workspace, 'gastro-clinic', 'appointment'],
+    );
+    assert.equal(appointment.rows.length, 1);
+    assert.equal(appointment.rows[0]?.state, 'scheduled');
+    assert.equal(appointment.rows[0]?.payload.patient_id, patient.id);
+    assert.equal(appointment.rows[0]?.payload.professional_id, professional.id);
+    assert.equal(isProtectedFieldEnvelope(appointment.rows[0]?.payload.purpose), true);
+    const waitlistDetail = await records.detail('gastro-clinic', scheduledWaitlist.id, owner) as unknown as {
+      links: Array<{ target_record_id: string; relation: string }>;
+      validation_issues: Array<{ code: string }>;
+    };
+    assert.deepEqual(waitlistDetail.links.map(link => [link.target_record_id, link.relation]), [[appointmentId, 'Agendamento criado']]);
+    assert.deepEqual(waitlistDetail.validation_issues, []);
+
+    const incompleteWaitlist = await create(workspace, 'appointment_waitlist', 'Espera sem horário', { patient_id: patient.id });
+    await assert.rejects(() => records.transition('gastro-clinic', incompleteWaitlist.id, owner, {
+      state: 'scheduled', expected_revision: incompleteWaitlist.revision, reason: 'Tentativa incompleta.', operation_key: randomUUID(),
+    }), /profissional|horário|finalidade/i);
+    const incompleteState = await pool.query<{ state: string; revision: number }>(
+      'SELECT state,revision FROM extension_records WHERE id=$1', [incompleteWaitlist.id],
+    );
+    assert.deepEqual(incompleteState.rows[0], { state: 'waiting', revision: 1 });
+
+    await pool.query(`CREATE FUNCTION fail_waitlist_appointment_insert() RETURNS trigger LANGUAGE plpgsql AS $$
+      BEGIN IF NEW.plugin_id='gastro-clinic' AND NEW.kind='appointment' THEN RAISE EXCEPTION 'synthetic appointment insert failure'; END IF; RETURN NEW; END $$`);
+    await pool.query(`CREATE TRIGGER fail_waitlist_appointment_insert BEFORE INSERT ON extension_records
+      FOR EACH ROW EXECUTE FUNCTION fail_waitlist_appointment_insert()`);
+    const rollbackWaitlist = await create(workspace, 'appointment_waitlist', 'Espera com falha sintética', {
+      patient_id: patient.id, professional_id: professional.id,
+      starts_at: '2026-12-02T13:00:00.000Z', ends_at: '2026-12-02T13:30:00.000Z', purpose: 'Teste transacional',
+    });
+    await assert.rejects(() => records.transition('gastro-clinic', rollbackWaitlist.id, owner, {
+      state: 'scheduled', expected_revision: rollbackWaitlist.revision, reason: 'Falha durante criação relacionada.', operation_key: randomUUID(),
+    }), /synthetic appointment insert failure/);
+    await pool.query('DROP TRIGGER fail_waitlist_appointment_insert ON extension_records');
+    await pool.query('DROP FUNCTION fail_waitlist_appointment_insert()');
+    const rollbackState = await pool.query<{ state: string; revision: number }>(
+      'SELECT state,revision FROM extension_records WHERE id=$1', [rollbackWaitlist.id],
+    );
+    assert.deepEqual(rollbackState.rows[0], { state: 'waiting', revision: 1 });
+    const appointmentCount = await pool.query<{ count: number }>(
+      "SELECT count(*)::int AS count FROM extension_records WHERE workspace_id=$1 AND plugin_id='gastro-clinic' AND kind='appointment'",
+      [workspace],
+    );
+    assert.equal(appointmentCount.rows[0]?.count, 1);
   } finally {
     if (previousKey === undefined) delete process.env.ORBIT_DATA_ENCRYPTION_KEY;
     else process.env.ORBIT_DATA_ENCRYPTION_KEY = previousKey;

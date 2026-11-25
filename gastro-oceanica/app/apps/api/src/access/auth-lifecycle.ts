@@ -10,10 +10,8 @@ import { AccessService } from './access';
 const RATE_LIMIT = 5;
 const digest = (value: string) => createHash('sha256').update(value).digest('hex');
 
-export interface AuthMailer {
-  send(to: string, subject: string, url: string): Promise<void>;
-  sendMessage?(to: string[], subject: string, text: string): Promise<{ messageId?: string }>;
-}
+import type { AuthMailer } from './auth-mailer';
+export type { AuthMailer } from './auth-mailer';
 
 export class SmtpAuthMailer implements AuthMailer {
   async send(to: string, subject: string, url: string) {

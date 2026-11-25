@@ -2,14 +2,14 @@ import { Body, Controller, Get, HttpException, Inject, Patch, Req } from '@nestj
 import { Request } from 'express';
 import { Db } from './db';
 import { FeaturesService } from './features';
+import { defaultGastroBranding, type GastroBranding } from './branding-defaults';
 
-type Brand = {app_name:string;icon_kind:'orbit'|'tree_of_life'|'custom';custom_icon_data:string|null;login_tagline:string;login_description:string;login_benefits:string[]};
-const defaults:Brand={app_name:'Orbit',icon_kind:'orbit',custom_icon_data:null,login_tagline:'Seu trabalho, com uma visão mais clara.',login_description:'Acompanhe o que vem pela frente, veja as novidades e organize seus projetos em quadros.',login_benefits:['Tarefas e prazos em destaque','Quadros, listas e cartões','Atividade e notificações em um lugar']};
+type Brand = GastroBranding;
 
 @Controller('branding')
 export class BrandingController {
   constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService) {}
-  private async read():Promise<Brand>{return await this.db.one<Brand>('SELECT app_name,icon_kind,custom_icon_data,login_tagline,login_description,login_benefits FROM instance_branding WHERE id=true')||defaults}
+  private async read():Promise<Brand>{return await this.db.one<Brand>('SELECT app_name,icon_kind,custom_icon_data,login_tagline,login_description,login_benefits FROM instance_branding WHERE id=true')||defaultGastroBranding}
   @Get()
   async publicBrand(){const brand=await this.read();return brand}
   @Patch()

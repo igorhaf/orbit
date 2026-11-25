@@ -18,10 +18,9 @@ import {
   Comment,
   commentAttachmentBlob,
   cardUrl,
-  profileSimulationSocketAuth,
+  orbitSocketAuth,
   send,
-  withExpansion,
-} from "@/lib/api";
+  withExpansion, watchOrbitProfileSimulation } from "@/lib/api";
 import { Avatar, Modal } from "./ui";
 import { RichText } from "./rich-text";
 import Image from "next/image";
@@ -111,12 +110,12 @@ export function CardComments({
   const [aiBusy, setAiBusy] = useState(false);
   const [aiAction, setAiAction] = useState<CommentAiAction>("elaborate");
   useEffect(() => {
-    const socket=io({path:"/socket.io",auth:profileSimulationSocketAuth()});
+    const socket=io({path:"/socket.io",auth:orbitSocketAuth()});const unwatchProfileSimulation=watchOrbitProfileSimulation(socket);
     socket.on("connect",()=>socket.emit("board:join",board.id));
     socket.on("comment:changed",(event:{boardId:string;cardId:string})=>{
       if(event.boardId===board.id&&event.cardId===card.id)void refreshDetails();
     });
-    return()=>{socket.emit("board:leave",board.id);socket.disconnect();};
+    return()=>{socket.emit("board:leave",board.id);unwatchProfileSimulation();socket.disconnect();};
   },[board.id,card.id,refreshDetails]);
   const hasPendingReply = hasPendingCommentReply(details.comments);
   useEffect(() => {

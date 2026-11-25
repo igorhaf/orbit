@@ -40,7 +40,7 @@ test("MFA code issuance is serialized and capped at five attempts per purpose pe
   const service = new MfaService(db, { async sendMessage() { mailed++; return {}; } } as never);
   await assert.rejects(() => service.requestLogin("00000000-0000-4000-8000-000000000001"), /Limite de códigos de verificação/);
   assert.ok(statements.some((sql) => sql.includes("pg_advisory_xact_lock")));
-  assert.ok(statements.some((sql) => sql.includes("created_at>now()-interval '1 hour'")));
+  assert.ok(statements.some((sql) => sql.includes("created_at>=now()-interval '1 hour'")));
   assert.equal(statements.some((sql) => sql.includes("INSERT INTO auth_mfa_challenges")), false);
   assert.equal(mailed, 0);
 });

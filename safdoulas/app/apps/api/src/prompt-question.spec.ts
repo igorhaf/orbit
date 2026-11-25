@@ -68,12 +68,15 @@ test('Questionar preserves multiple-agent mode and resumes saved sessions',async
   const executable=join(directory,'codex.mjs');
   const oldBin=process.env.CODEX_BIN,oldHome=process.env.CODEX_HOME;
   try{
-    await writeFile(executable,`#!/usr/bin/env node\nimport {writeFile} from 'node:fs/promises';\nconst a=process.argv.slice(2);let prompt='';for await(const chunk of process.stdin)prompt+=chunk;\nif(!a.includes('--enable')||a[a.indexOf('--enable')+1]!=='multi_agent')process.exit(4);\nif(a.includes('resume')){if(!a.includes('saved-session')||!a.includes('--dangerously-bypass-approvals-and-sandbox'))process.exit(2);}else if(a[a.indexOf('--sandbox')+1]!=='read-only')process.exit(3);\nconsole.log(JSON.stringify({type:'thread.started',thread_id:'saved-session'}));\nawait writeFile(a[a.indexOf('--output-last-message')+1],a.includes('resume')?'Concluído':${JSON.stringify(question)});\n`);
+    await writeFile(executable,`#!/usr/bin/env node\nimport {writeFile} from 'node:fs/promises';\nconst a=process.argv.slice(2);let prompt='';for await(const chunk of process.stdin)prompt+=chunk;\nconst tools=['shell_tool','unified_exec','code_mode','code_mode_tool_search','code_mode_host'];
+const restricted=tools.every(name=>{for(let i=a.indexOf('--disable');i>=0;i=a.indexOf('--disable',i+2))if(a[i+1]===name)return true;return false});
+if(!restricted)process.exit(5);
+if(!a.includes('--enable')||a[a.indexOf('--enable')+1]!=='multi_agent')process.exit(4);\nif(a.includes('resume')){if(!a.includes('saved-session'))process.exit(2);}else if(a[a.indexOf('--sandbox')+1]!=='read-only')process.exit(3);\nconsole.log(JSON.stringify({type:'thread.started',thread_id:'saved-session'}));\nawait writeFile(a[a.indexOf('--output-last-message')+1],a.includes('resume')?'Concluído':${JSON.stringify(question)});\n`);
     await chmod(executable,0o755);process.env.CODEX_BIN=executable;process.env.CODEX_HOME=directory;
     const codex=new CodexAiService();Object.assign(codex,{codexHome:async()=>directory});
-    const waiting=await guardedCodex(directory,()=>codex.execute(questionGuidance(false),directory,'gpt-6-luna','high',()=>{},null,undefined,undefined,'planning',[],[],[['node','-e','process.exit(7)']],true,true));
+    const waiting=await guardedCodex(directory,()=>codex.execute(questionGuidance(false),directory,'gpt-6-luna','high',()=>{},null,undefined,undefined,'planning',[],[],[],true,true));
     assert.equal(waiting.sessionId,'saved-session');assert.equal(extractPromptQuestion(waiting.output),'Posso seguir com a implementação?');
-    const completed=await guardedCodex(directory,()=>codex.execute(questionGuidance(true),directory,'gpt-6-luna','high',()=>{},waiting.sessionId,undefined,undefined,'bypass',[],undefined,[['node','-e','process.exit(0)']],true,true));
+    const completed=await guardedCodex(directory,()=>codex.execute(questionGuidance(true),directory,'gpt-6-luna','high',()=>{},waiting.sessionId,undefined,undefined,'planning',[],undefined,[],true,true));
     assert.equal(completed.output,'Concluído');
     await assert.rejects(()=>guardedCodex(directory,()=>codex.execute('Finalizar',directory,'gpt-6-luna','high',()=>{},waiting.sessionId,undefined,undefined,'bypass',[],undefined,[['node','-e','process.exit(7)']],true)));
   }finally{
@@ -148,6 +151,31 @@ test('card settings accept all execution modes and reject unknown values before 
   for(const mode of ['bypass','planning','question'])assert.equal((await service.updateCard('card','user',{ai_execution_mode:mode})).ai_execution_mode,mode);
   await assert.rejects(()=>service.updateCard('card','user',{ai_execution_mode:'invalid'}),statusIs(400));
   assert.deepEqual(saved,['bypass','planning','question']);
+});
+
+test('simulated ROOT cannot list, create, or reclassify Orbit-internal projects',async()=>{
+  const statements:string[]=[];let rootFilter:unknown=true;
+  const db={
+    one:async(sql:string)=>{
+      statements.push(sql);
+      if(sql.includes('SELECT is_root FROM users'))return {is_root:true};
+      if(sql.includes('SELECT name,local_path,ai_default_model'))return {name:'Project',local_path:'/tmp/project',ai_default_model:null,ai_default_effort:null,is_internal_orbit:true};
+      return null;
+    },
+    query:async(sql:string,args:unknown[]=[]):Promise<unknown[]>=>{
+      statements.push(sql);
+      if(sql.includes('FROM ai_projects WHERE (owner_id=$1')){rootFilter=args[2];return [];}
+      return [];
+    },
+  };
+  const service=new PromptSessionsService(db as never,{access:{isRoot:async()=>false,sharedResources:async()=>[]}} as never,{} as never,{} as never);
+  Object.assign(service,{localPath:async()=>'/tmp/project'});
+  assert.deepEqual(await service.projects('root'),[]);
+  assert.equal(rootFilter,false);
+  await assert.rejects(()=>service.createProject('root',{name:'Internal',local_path:'/tmp/project',is_internal_orbit:true}),statusIs(403));
+  await assert.rejects(()=>service.updateProject('root','11111111-1111-4111-8111-111111111111',{is_internal_orbit:false}),statusIs(403));
+  assert.equal(statements.some(sql=>sql.includes('SELECT is_root FROM users')),false);
+  assert.equal(statements.some(sql=>sql.startsWith('INSERT INTO ai_projects')||sql.startsWith('UPDATE ai_projects')),false);
 });
 
 function revisionEnqueueService(capturedRevision:number, currentRevision:number) {

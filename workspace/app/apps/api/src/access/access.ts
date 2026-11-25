@@ -1,4 +1,5 @@
 import {discoveryEditorialPermissions} from './editorial-permissions';
+import {boardMembershipAllowsPermission} from './board-membership';
 import type {PluginDefinition} from '../plugins/contract';
 import {corePrivileges,permissionForRoute,evaluatePermissions,Privilege} from './privileges';
 import {Body,CanActivate,Controller,ExecutionContext,Get,HttpException,Inject,Injectable,Param,Patch,Post,Put,Query,Req} from '@nestjs/common';
@@ -9,7 +10,9 @@ import {AsyncLocalStorage} from 'node:async_hooks';
 import * as jwt from 'jsonwebtoken';
 import * as bcrypt from 'bcryptjs';
 import {Db} from '../db';
-import {simulatedDemoContext} from './profile-simulation-context';
+import {simulatedSubjectId} from './profile-simulation-context';
+import {simulatedDemoContext} from './profile-simulation-core';
+import {orbitProductName} from '../orbit-architecture';
 import {withProfileSimulationPluginExamples} from './profile-simulation-plugins';
 
 export const permissions = corePrivileges.map(p=>p.id);
@@ -33,12 +36,13 @@ export class AccessService {
  private readonly requestContext=new AsyncLocalStorage<RequestAccessContext>();
  runRequest<T>(callback:()=>T){return this.requestContext.run({},callback)}
  private simulation(user:string){const simulation=this.requestContext.getStore()?.profileSimulation;return simulation?.actor===user?simulation:null}
- async isRootBypass(user:string){return (await this.account(user)).is_root}
- async isRoot(user:string){return this.isRootBypass(user)}
+ async isRootForAuthorization(user:string){return Boolean((await this.account(user)).is_root&&!this.simulation(user))}
+ async isRootBypass(user:string){return this.isRootForAuthorization(user)}
+ async isRoot(user:string){return this.isRootForAuthorization(user)}
  isProfileSimulation(user:string){return Boolean(this.simulation(user))}
  profileSimulationRoleId(user:string){return this.simulation(user)?.role.id}
  simulatedProfile(user:string){return this.simulation(user)?.role}
- private demoContext(profile:{id:string;name:string;permissions:string[]},effective:readonly string[]){return withProfileSimulationPluginExamples(simulatedDemoContext(profile,[...effective]),[...this.pluginDefinitions.values()],{roleId:profile.id,roleName:profile.name,permissions:effective})}
+ private demoContext(profile:{id:string;name:string;permissions:string[]},effective:readonly string[]){return withProfileSimulationPluginExamples(simulatedDemoContext(profile,[...effective],orbitProductName),[...this.pluginDefinitions.values()].filter(plugin=>this.simulationPluginIsEnabled(plugin.id)),{roleId:profile.id,roleName:profile.name,permissions:effective})}
  async simulationContext(user:string){const profile=this.simulation(user)?.role;return profile?this.demoContext(profile,await this.effective(user)):null}
  async activateProfileSimulation(actor:string,roleId:string){
   const context=this.requestContext.getStore();if(!context)deny('Contexto da requisição indisponível.',500);
@@ -46,7 +50,9 @@ export class AccessService {
   if(!role)deny('Perfil inexistente ou inativo.',400);
   context!.profileSimulation={actor,role:{...role,permissions:Array.isArray(role.permissions)?role.permissions:[]}};
  }
- async simulationRolesForRoot(actor:string){const account=await this.db.one<{is_root:boolean;disabled:boolean}>('SELECT is_root,disabled FROM users WHERE id=$1',[actor]);if(!account?.is_root||account.disabled)deny();const roles=await this.db.query<{id:string;name:string;permissions:string[]}>('SELECT id,name,permissions FROM access_roles ORDER BY name'),disabled=await this.db.query<{permission_id:string}>('SELECT permission_id FROM access_permission_settings WHERE NOT enabled');return roles.map(role=>({...role,demo_context:this.demoContext({...role,permissions:Array.isArray(role.permissions)?role.permissions:[]},evaluatePermissions(false,Array.isArray(role.permissions)?role.permissions:[],[],[],disabled.map(p=>p.permission_id),this.catalog()))}))}
+ async simulationRoles(actor:string){if(!(await this.account(actor)).is_root_actor)deny();const profile=this.simulation(actor)?.role,roles=await this.roles(),disabled=await this.db.query<{permission_id:string}>('SELECT permission_id FROM access_permission_settings WHERE NOT enabled');const contextFor=(role:{id:string;name:string;permissions:string[]})=>this.demoContext(role,evaluatePermissions(false,role.permissions||[],[],[],disabled.map(p=>p.permission_id),this.catalog()));return {roles:roles.map(role=>({...role,demo_context:contextFor(role)})),active:profile?.id||null,context:profile?contextFor(profile):null}}
+ async simulationRolesForRoot(actor:string){return (await this.simulationRoles(actor)).roles}
+ async recordSimulation(actor:string){if(!(await this.account(actor)).is_root_actor)deny();const profile=this.simulation(actor)?.role;await this.audit(actor,profile?'root.profile_simulation.started':'root.profile_simulation.returned',profile?.id);return {ok:true,active:profile?.id||null}}
  private resourceAvailability:Array<(type:string)=>boolean>=[];
  registerResourceAvailability(provider:(type:string)=>boolean){this.resourceAvailability.push(provider)}
  resourceAvailable(type:string){return this.resourceAvailability.every(provider=>provider(type))}
@@ -73,19 +79,20 @@ export class AccessService {
  private registeredPermissions=new Map<string,Privilege>([...corePrivileges,...discoveryEditorialPermissions.map(id=>({id,label:id,source:'core'}))].map(p=>[p.id,p]));
  private routePlugins=new Map<string,string>();
  private pluginDefinitions=new Map<string,PluginDefinition>();
+ private simulationPluginIsEnabled:(id:string)=>boolean=()=>true;
  private pluginRoutes=new Set<string>();
  registerPermissions(values:string[],source='core'){for(const value of values)if(!this.registeredPermissions.has(value))this.registeredPermissions.set(value,{id:value,label:value,source})}
  catalog(){return Array.from(this.registeredPermissions.keys())}
  async privilegeCatalog(){const states=await this.db.query<{permission_id:string;enabled:boolean}>('SELECT * FROM access_permission_settings');return Array.from(this.registeredPermissions.values()).map(p=>({...p,enabled:states.find(state=>state.permission_id===p.id)?.enabled!==false}))}
  registerPlugins(plugins:PluginDefinition[]){for(const plugin of plugins){this.registerPermissions(['read','write','manage'].map(action=>`plugin.${plugin.id}.${action}`),plugin.id);for(const action of [...plugin.capabilities||[],...plugin.actions||[]])this.registerPermissions(action.permissions||[],plugin.id);for(const type of plugin.contributions?.cardTypes||[])this.registerPermissions([`cards.type.${type.id}.use`],plugin.id);for(const view of plugin.contributions?.boardViews||[]){this.registerPermissions([view.permission],plugin.id);this.registeredPermissions.set(view.permission,{id:view.permission,label:'Visualização: '+view.name,source:plugin.id})}}const prefixes:Record<string,string>={'/git':'git','/github':'github','/delivery':'delivery','/planner':'planner','/ai/schedule':'planner','/google/drive':'google_drive','/calendar/google':'google_calendar','/calendar/microsoft':'outlook_calendar','/dropbox':'dropbox','/mail/gmail':'gmail','/mail/outlook_mail':'outlook_mail','/trello':'trello'};for(const [prefix,plugin] of Object.entries(prefixes))this.routePlugins.set(prefix,plugin)}
  permission(path:string,method:string){if(/^\/boards\/[^/]+\/views(?:\/|$)/.test(path))return 'boards.read';for(const plugin of this.pluginDefinitions.values())if(plugin.handlesRoute?.(path))return plugin.routePermission?.(path,method)||`plugin.${plugin.id}.${['GET','HEAD'].includes(method)?'read':'write'}`;for(const [prefix,plugin] of this.routePlugins)if(path===prefix||path.startsWith(prefix+'/'))return `plugin.${plugin}.${['GET','HEAD'].includes(method)?'read':'write'}`;const configuration=path.match(/^\/plugins\/([^/]+)\//)||path.match(/^\/settings\/environment\/plugins\/([^/]+)(?:\/|$)/);if(configuration)return `plugin.${configuration[1]}.manage`;return routePermission(path,method)}
- bindPlugins(plugins:PluginDefinition[]){for(const plugin of plugins)this.pluginDefinitions.set(plugin.id,plugin)}
+ bindPlugins(plugins:PluginDefinition[],isEnabled?:(id:string)=>boolean){for(const plugin of plugins)this.pluginDefinitions.set(plugin.id,plugin);if(isEnabled)this.simulationPluginIsEnabled=isEnabled}
  async authorizePluginAction(user:string,pluginId:string,actionId:string){const plugin=this.pluginDefinitions.get(pluginId),action=plugin?.actions?.find(item=>item.id===actionId);if(!action)deny('Ação não registrada.',404);const required=[...new Set([...(action.permissions||[]),...(plugin?.capabilities||[]).filter(cap=>(action.requiredCapabilities||[]).includes(cap.id)).flatMap(cap=>cap.permissions||[])])];for(const permission of required)await this.require(user,permission)}
 
  async pluginRequest(user:string,pluginId:string,mode:string,path:string){if((await this.account(user)).is_root)return true;const granted=await this.effective(user);if(mode==='manage')return granted.includes(`plugin.${pluginId}.manage`);const plugin=this.pluginDefinitions.get(pluginId);const declared=[...new Set([...(plugin?.capabilities||[]).flatMap(cap=>cap.permissions||[]),...(plugin?.actions||[]).flatMap(action=>action.permissions||[])])];const kind=declared.filter(permission=>mode==='read'?permission.endsWith('.read'):!permission.endsWith('.read'));const normalize=(value:string)=>value.toLowerCase().replace(/ies$/,'y').replace(/s$/,'').replace(/[._-]/g,'');const segments=path.split('/').map(normalize);const action=plugin?.actions?.find(action=>segments.includes(normalize(action.id)));const required=action?[...action.permissions||[],...(plugin?.capabilities||[]).filter(cap=>(action.requiredCapabilities||[]).includes(cap.id)).flatMap(cap=>cap.permissions||[])]:kind.filter(permission=>segments.includes(normalize(permission.split('.')[0])));const explicitDenied=await this.db.query<{permission_id:string}>("SELECT permission_id FROM access_user_exceptions WHERE user_id=$1 AND effect='deny' UNION SELECT permission_id FROM access_permission_settings WHERE NOT enabled",[user]);if(required.some(permission=>explicitDenied.some(row=>row.permission_id===permission)))return false;if(granted.includes(`plugin.${pluginId}.${mode}`))return true;return required.length>0?required.every(permission=>granted.includes(permission)):kind.some(permission=>granted.includes(permission))}
  registerRoutes(prefix:string){this.pluginRoutes.add(prefix)}
- pluginRoute(path:string){return [...this.pluginDefinitions.values()].some(plugin=>plugin.handlesRoute?.(path))||[...this.pluginRoutes].some(prefix=>path===prefix||path.startsWith(prefix+'/'))}
- pluginPermission(path:string,method:string){const plugin=[...this.pluginDefinitions.values()].find(item=>item.handlesRoute?.(path));return plugin?.routePermission?.(path,method)}
+ pluginRoute(path:string){return [...this.pluginDefinitions.values()].filter(plugin=>this.simulationPluginIsEnabled(plugin.id)).some(plugin=>plugin.handlesRoute?.(path))||[...this.pluginRoutes].some(prefix=>path===prefix||path.startsWith(prefix+'/'))}
+ pluginPermission(path:string,method:string){const plugin=[...this.pluginDefinitions.values()].filter(plugin=>this.simulationPluginIsEnabled(plugin.id)).find(item=>item.handlesRoute?.(path));return plugin?.routePermission?.(path,method)}
  private revokeListeners:Array<(user:string)=>void>=[];
  onRevoke(listener:(user:string)=>void){this.revokeListeners.push(listener)}
  revoke(user:string){for(const listener of this.revokeListeners)listener(user)}
@@ -159,19 +166,39 @@ export class AccessService {
   for(const provider of this.boardAccessProviders){const allowed=await provider(board,user,permission);if(allowed!==null)return allowed;}
   for(const policy of this.boardPolicies)if(!await policy(board,user,permission))return false;
   const account=await this.account(user);if(account.is_root)return true;if(!await this.has(user,permission))return false;
-  const row=await this.db.one('SELECT b.workspace_id,bm.role FROM boards b LEFT JOIN board_members bm ON bm.board_id=b.id AND bm.user_id=$2 WHERE b.id=$1',[board,user]);if(!row)return false;
-  if(row.workspace_id)return this.has(user,permission,'workspace',String(row.workspace_id));
-  return Boolean(row.role);
+  const row=await this.db.one("SELECT b.workspace_id,bm.role,b.is_inbox,b.owner_id,NOT EXISTS(SELECT 1 FROM plugin_settings WHERE plugin_id='workspaces' AND NOT enabled) AS workspaces_enabled FROM boards b LEFT JOIN board_members bm ON bm.board_id=b.id AND bm.user_id=$2 WHERE b.id=$1",[board,user]);if(!row)return false;
+  const workspacePermission=row.workspace_id?await this.has(user,permission,'workspace',String(row.workspace_id)):false;
+  return boardMembershipAllowsPermission({hasGlobalPermission:true,hasWorkspacePermission:workspacePermission,hasDirectBoardMembership:Boolean(row.role),isWorkspaceBoard:Boolean(row.workspace_id),workspacesEnabled:Boolean(row.workspaces_enabled),isInbox:Boolean(row.is_inbox),isInboxOwner:String(row.owner_id)===user});
  }
- async me(user:string){const simulation=this.simulation(user),account=await this.account(user);if(simulation){const effective=await this.effective(user),demo=simulatedDemoContext(simulation.role,effective);return {id:user,name:demo.persona.name,email:demo.persona.email,is_root:false,is_root_actor:true,is_demo:true,roles:[{role_id:simulation.role.id,name:simulation.role.name,permissions:effective}],permissions:effective,is_admin:await this.isAdmin(user),profile_simulation:{role_id:simulation.role.id,role_name:simulation.role.name}}}return {...account,roles:await this.grants(user),permissions:await this.effective(user),is_admin:await this.isAdmin(user),profile_simulation:null}}
+ async me(user:string){const simulation=this.simulation(user)?.role,account=await this.account(user);if(simulation){const effective=await this.effective(user),demo=this.demoContext(simulation,effective);return {id:demo.persona.id,name:demo.persona.name,email:demo.persona.email,is_root:false,is_root_actor:true,is_demo:true,roles:[{role_id:simulation.id,name:simulation.name,permissions:effective}],permissions:effective,is_admin:['administrator','platform_admin'].includes(simulation.id),profile_simulation:{role_id:simulation.id,role_name:simulation.name}}}return {...account,roles:await this.grants(user),permissions:await this.effective(user),is_admin:await this.isAdmin(user),profile_simulation:null}}
 
  async audit(actor:string,action:string,target?:string,scope?:{type:string;id:string}){const type=scope?text(scope.type,80):null;const scopeId=scope?id(scope.id):null;await this.db.query('INSERT INTO access_audit(actor_id,action,target,scope_type,scope_id) VALUES($1,$2,$3,$4,$5)',[actor,action,target||null,type,scopeId])}
- async roles(){return this.db.query('SELECT * FROM access_roles ORDER BY name')}
+ async roles(){return this.db.query<{id:string;name:string;permissions:string[]}>('SELECT * FROM access_roles ORDER BY name')}
  private async assertScope(type:string,scope:string){const provider=this.scopes.get(type);if(!provider)deny('Tipo de escopo não registrado.',404);if(!await provider(scope))deny('Escopo inexistente ou indisponível.',404)}
  async scopedAssignments(actor:string,type:string,scope:string){await this.require(actor,'access.manage');type=text(type,80);scope=text(scope,120);await this.assertScope(type,scope);return this.db.query(`SELECT u.id AS user_id,u.name,u.email,COALESCE(array_agg(g.role_id) FILTER(WHERE g.role_id IS NOT NULL),'{}') AS roles
    FROM users u LEFT JOIN access_grants g ON g.user_id=u.id AND g.scope_type=$1 AND g.scope_id=$2
    WHERE NOT u.disabled AND g.user_id IS NOT NULL GROUP BY u.id ORDER BY u.name`,[type,scope])}
- async assignScopedRoles(actor:string,user:string,type:string,scope:string,values:unknown){await this.require(actor,'access.manage');user=id(user);type=text(type,80);scope=text(scope,120);await this.assertScope(type,scope);const target=await this.db.one<{id:string;is_root:boolean}>('SELECT id,is_root FROM users WHERE id=$1',[user]);if(!target)deny('Usuário não encontrado.',404);if(target.is_root)deny('A conta ROOT é protegida.');const roles=await this.validateRoles(actor,values);const client=await this.db.pool.connect();try{await client.query('BEGIN');await client.query('DELETE FROM access_grants WHERE user_id=$1 AND scope_type=$2 AND scope_id=$3',[user,type,scope]);for(const role of roles)await client.query('INSERT INTO access_grants(user_id,role_id,scope_type,scope_id) VALUES($1,$2,$3,$4)',[user,role,type,scope]);await client.query('UPDATE users SET session_version=session_version+1 WHERE id=$1',[user]);await client.query('COMMIT');this.revoke(user);await this.audit(actor,'role.scope.updated',`${type}:${scope}:${user}`,{type,id:scope});return {ok:true,roles}}catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}}
+ async assignScopedRoles(actor:string,user:string,type:string,scope:string,values:unknown){
+  await this.require(actor,'access.manage');
+  user=id(user);type=text(type,80);
+  await this.assertScope(type,scope);
+  const target=await this.db.one<{id:string;is_root:boolean}>('SELECT id,is_root FROM users WHERE id=$1',[user]);
+  if(!target)deny('Usuário não encontrado.',404);
+  if(target.is_root)deny('A conta ROOT é protegida.');
+  const roles=await this.validateRoles(actor,values);
+  const client=await this.db.pool.connect();
+  try{
+   await client.query('BEGIN');
+   // Keep user invalidation and grants in the same transaction, in editorial lock order.
+   await client.query('UPDATE users SET session_version=session_version+1 WHERE id=$1',[user]);
+   await client.query('DELETE FROM access_grants WHERE user_id=$1 AND scope_type=$2 AND scope_id=$3',[user,type,scope]);
+   for(const role of roles)await client.query('INSERT INTO access_grants(user_id,role_id,scope_type,scope_id) VALUES($1,$2,$3,$4)',[user,role,type,scope]);
+   await client.query('COMMIT');
+   this.revoke(user);
+   await this.audit(actor,'role.scope.updated',`${type}:${scope}:${user}`,{type,id:scope});
+   return {ok:true,roles};
+  }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
+ }
  async users(){return this.db.query(`SELECT u.id,u.name,u.email,u.is_root,u.disabled,u.created_at,COALESCE(array_agg(g.role_id) FILTER(WHERE g.role_id IS NOT NULL),'{}') AS roles FROM users u LEFT JOIN access_grants g ON g.user_id=u.id AND g.scope_type='global' GROUP BY u.id ORDER BY u.is_root DESC,u.name`)}
  async validateRoles(actor:string,values:unknown){if(!Array.isArray(values)||values.some(v=>typeof v!=='string')||values.length>20)deny('Perfis inválidos.',400);const roles=await this.roles();const selected=roles.filter(role=>values.includes(role.id));if(selected.length!==new Set(values).size)deny('Perfil inexistente.',400);const me=await this.me(actor);if(!me.is_root&&!me.is_admin&&selected.some(role=>(role.permissions as string[]).some(p=>!me.permissions.includes(p))))deny('Não é permitido delegar permissões que você não possui.');return [...new Set(values)] as string[]}
  async createUser(actor:string,body:Record<string,unknown>){await this.require(actor,'access.manage');if(Object.keys(body).some(key=>!['name','email','password','roles'].includes(key)))deny('Campo de usuário inválido.',400);const name=text(body.name);const email=text(body.email,255).toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))deny('E-mail inválido.',400);const password=text(body.password,200);if(password.length<12)deny('Use uma senha com pelo menos 12 caracteres.',400);const roles=await this.validateRoles(actor,body.roles===undefined?['user']:body.roles);const client=await this.db.pool.connect();try{await client.query('BEGIN');const user=(await client.query('INSERT INTO users(name,email,password_hash) VALUES($1,$2,$3) RETURNING id',[name,email,await bcrypt.hash(password,12)])).rows[0];for(const role of roles)await client.query('INSERT INTO access_grants(user_id,role_id) VALUES($1,$2)',[user.id,role]);await client.query('COMMIT');await this.audit(actor,'user.created',user.id);return {id:user.id}}catch(error){await client.query('ROLLBACK');if((error as {code?:string}).code==='23505')deny('E-mail já cadastrado.',409);throw error}finally{client.release()}}
@@ -183,9 +210,9 @@ export class AccessService {
 export class AccessGuard implements CanActivate {
  constructor(@Inject(AccessService) private access:AccessService,@Inject(Db) private db:Db){}
  async canActivate(context:ExecutionContext){const req=context.switchToHttp().getRequest<AccessRequest>();const path=req.path;
-  if(req.headers['x-orbit-profile-simulation']!==undefined&&!((req.method==='GET'&&['/auth/me','/plugins','/access/me','/access/simulation/roles','/access/simulation/context','/access/profile-simulation/context'].includes(path))))deny('A simulação de perfil não pode acessar esta rota.',409);
-  if(path==='/health'||path==='/auth/social/providers'||((req.method==='GET'||req.method==='POST')&&/^\/auth\/social\/[a-z][a-z0-9_-]{1,39}\/callback$/.test(path))||(req.method==='POST'&&['/auth/login','/auth/register','/auth/recovery','/auth/complete','/auth/email-change/complete','/email/comments','/email/inbox','/integrations/alexa/orbit'].includes(path))||(req.method==='POST'&&/^\/auth\/social\/[a-z][a-z0-9_-]{1,39}\/start$/.test(path))||(/^\/(calendar\/(google|microsoft)|google\/drive|dropbox|mail\/(gmail|outlook_mail))\/oauth\/callback$/.test(path)&&req.method==='GET'))return true;
-  if(path.startsWith('/public/')&&this.access.pluginRoute(path)&&this.access.pluginPermission(path,req.method)===null)return true;
+  if(req.headers['x-orbit-profile-simulation']!==undefined&&!((req.method==='GET'&&['/auth/me','/plugins','/access/me','/access/simulation/roles','/access/simulation/context','/access/profile-simulation','/access/profile-simulation-roles','/access/profile-simulation/context'].includes(path))||(req.method==='POST'&&path==='/access/profile-simulation')))deny('A simulação de perfil não pode acessar esta rota.',409);
+  if(path==='/health'||(path==='/auth/social/providers'&&req.method==='GET')||(/^\/auth\/social\/[a-z][a-z0-9_-]{1,39}\/start$/.test(path)&&req.method==='POST')||(/^\/auth\/social\/[a-z][a-z0-9_-]{1,39}\/callback$/.test(path)&&['GET','POST'].includes(req.method))||(req.method==='POST'&&['/auth/login','/auth/register','/auth/recovery','/auth/complete','/auth/email-change/complete','/email/comments','/email/inbox','/integrations/alexa/orbit'].includes(path))||(/^\/(calendar\/(google|microsoft)|google\/drive|dropbox|mail\/(gmail|outlook_mail))\/oauth\/callback$/.test(path)&&req.method==='GET'))return true;
+  if((path.startsWith('/public/')||path.startsWith('/.well-known/'))&&this.access.pluginRoute(path)&&this.access.pluginPermission(path,req.method)===null)return true;
   const token=req.headers.authorization?.replace(/^Bearer /i,'');if(!token)deny('Faça login para continuar.',401);const account=await this.access.authenticate(token!);req.orbitActor=account.id;req.orbitUser=account.id;
   const as=req.headers['x-orbit-act-as'],simulationHeader=req.headers['x-orbit-profile-simulation'];
   if(as!==undefined&&simulationHeader!==undefined)deny('Não combine x-orbit-act-as com simulação de perfil.',400);
@@ -194,10 +221,13 @@ export class AccessGuard implements CanActivate {
   if(simulationHeader!==undefined){if(!account.is_root||typeof simulationHeader!=='string'||!(/^[a-z][a-z0-9_-]{1,60}$/.test(simulationHeader)))deny('Simulação de perfil não autorizada.',403);try{await this.access.activateProfileSimulation(account.id,simulationHeader)}catch(error){if(path!=='/auth/me'||!(error instanceof HttpException)||error.getStatus()!==400)throw error}}
   const simulated=this.access.isProfileSimulation(account.id);
   if(simulated){
+    const profile=this.access.simulatedProfile(account.id)!;
+    req.orbitUser=simulatedSubjectId(profile.id);
    // Keep the authenticated ROOT actor stable for session and audit identity.
    // Existing domain handlers are backed by the real database. Keep profile
    // simulation fail-closed until handlers are wired to an isolated fixture.
-   if(req.method==='GET'&&['/access/me','/access/simulation/roles','/access/simulation/context','/access/profile-simulation/context'].includes(path))return true;
+   if(req.method==='GET'&&['/access/me','/access/simulation/roles','/access/simulation/context','/access/profile-simulation','/access/profile-simulation-roles','/access/profile-simulation/context'].includes(path))return true;
+   if(req.method==='POST'&&path==='/access/profile-simulation')return true;
    if(req.method==='GET'&&path==='/auth/me'){req.orbitDemoUser=await this.access.me(account.id);return true;}
    if(req.method==='GET'&&path==='/plugins')return true;
    deny('O contexto demonstrativo é somente leitura e esta rota ainda não oferece dados isolados.',409);
@@ -237,6 +267,9 @@ export class AccessGuard implements CanActivate {
 export class AccessController {
  constructor(@Inject(AccessService) private access:AccessService,@Inject(Db) private db:Db){}
  @Get('me') me(@Req() req:AccessRequest){return this.access.me(req.orbitActor!)}
+ @Get('profile-simulation') profileSimulation(@Req() req:AccessRequest){return this.access.simulationRoles(req.orbitActor!)}
+ @Get('profile-simulation-roles') async profileSimulationRolesForShell(@Req() req:AccessRequest){if(!(await this.access.account(req.orbitActor!)).is_root_actor)deny();return (await this.access.roles()).map(role=>({id:role.id,name:role.name}))}
+ @Post('profile-simulation') recordProfileSimulation(@Req() req:AccessRequest){return this.access.recordSimulation(req.orbitActor!)}
  @Get('simulation/roles') simulationRoles(@Req() req:AccessRequest){return this.access.simulationRolesForRoot(req.orbitActor!)}
  @Get('simulation/context') simulationContext(@Req() req:AccessRequest){return this.access.simulationContext(req.orbitActor!)}
  @Get('profile-simulation/context') profileSimulationContext(@Req() req:AccessRequest){return this.access.simulationContext(req.orbitActor!)}

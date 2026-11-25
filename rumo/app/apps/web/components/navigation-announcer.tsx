@@ -2,7 +2,6 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { useBranding } from './branding';
 
 type NavigationEnvironment = {
   document: Pick<Document, 'body' | 'querySelector'>;
@@ -66,10 +65,8 @@ export function watchNavigationHeading(
   };
 }
 
-export function NavigationAnnouncer() {
+export function NavigationAnnouncer({ productName }: { productName: string }) {
   const pathname = usePathname();
-  const brand = useBranding();
-  const productName = brand.app_name;
   const [lastAnnouncement, setLastAnnouncement] = useState<{ pathname: string; text: string } | null>(null);
   const currentPathname = useRef(pathname);
 

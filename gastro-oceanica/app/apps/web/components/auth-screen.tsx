@@ -39,7 +39,7 @@ export function AuthScreen({ onDone }: { onDone: (user: User) => void }) {
           {error&&<p role="alert" className="rounded bg-[#ffebe6] px-3 py-2 text-xs text-[#ae2a19]">{error}</p>}<button disabled={busy||Boolean(mfaChallenge&&mfaCode.length!==6)} className="flex min-h-11 w-full items-center justify-center gap-2 rounded bg-[#0c66e4] py-2.5 text-sm font-semibold text-white hover:bg-[#0055cc] disabled:opacity-60">{busy?'Aguarde...':mfaChallenge?'Confirmar código':'Entrar'} <ArrowRight size={16}/></button>
         </form>
         {mfaChallenge?<button type="button" onClick={()=>{setMfaChallenge(null);setMfaCode('')}} className="mt-3 min-h-11 text-sm font-semibold text-[#0c66e4]">Voltar ao login</button>:<><Link href="/auth/recover" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#0c66e4] hover:underline">Esqueci minha senha</Link>{providers.length>0&&<div className="mt-5 border-t border-[#dfe1e6] pt-4"><p className="mb-3 text-center text-xs text-[#626f86]">ou entre com</p><div className="grid gap-2">{providers.map(provider=><button key={provider.id} type="button" disabled={busy} onClick={()=>void socialLogin(provider.id)} className="min-h-11 rounded border border-[#dfe1e6] px-3 text-sm font-semibold hover:bg-[#f7f8fa] disabled:opacity-60">Continuar com {provider.name}</button>)}</div></div>}</>}
-        <p className="mt-6 border-t border-[#dfe1e6] pt-5 text-center text-xs text-[#626f86]">Acesso seguro aos seus quadros e projetos.</p>
+        <p className="mt-6 border-t border-[#dfe1e6] pt-5 text-center text-xs text-[#626f86]">Acesso autorizado conforme seu perfil na Gastro Oceânica.</p>
       </div>
     </div>
   </div>;

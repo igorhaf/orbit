@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api, getToken, send, User, Workspace } from '@/lib/api';
 import { AccessShell, accessButton, accessInput, accessPanel } from '@/components/access-shell';
 
-type Product = { id: string; code: string | null; name: string; unit: string; tracks_lots: boolean; current_balance: number; lot_balance: number; next_expiry: string | null; expired_lots: number; expiring_lots: number };
+type Product = { id: string; code: string | null; name: string; unit: string; minimum: number; tracks_lots: boolean; current_balance: number; lot_balance: number; next_expiry: string | null; expired_lots: number; expiring_lots: number };
 type Lot = { id: string; code: string; expires_on: string | null; current_balance: number };
 type Movement = { id: string; direction: 'entry' | 'exit'; quantity: number; product_name: string; product_code: string | null; unit: string; lot_code: string | null; expires_on: string | null; actor_name: string; created_at: string };
 const field = accessInput;
@@ -80,14 +80,15 @@ export default function GastroInventoryPage() {
     {workspace && <>
       <section className={`${accessPanel} space-y-4`}>
         <h2 className="text-lg font-bold">Cadastrar produto</h2>
-        <form className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5" onSubmit={event => {
+        <form className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6" onSubmit={event => {
           event.preventDefault(); const data = new FormData(event.currentTarget);
           const form = event.currentTarget;
-          void action(async () => { await send(`/gastro-inventory/workspaces/${workspace}/products`, 'POST', { name: data.get('name'), code: data.get('code'), unit: data.get('unit'), tracks_lots: data.get('tracks_lots') === 'on' }); form.reset(); }, 'Produto cadastrado.');
+          void action(async () => { await send(`/gastro-inventory/workspaces/${workspace}/products`, 'POST', { name: data.get('name'), code: data.get('code'), unit: data.get('unit'), minimum: data.get('minimum'), tracks_lots: data.get('tracks_lots') === 'on' }); form.reset(); }, 'Produto cadastrado.');
         }}>
           <label className="text-sm">Produto<input required name="name" maxLength={120} className={field}/></label>
           <label className="text-sm">Código<input name="code" maxLength={32} className={field}/></label>
           <label className="text-sm">Unidade<input required name="unit" maxLength={40} className={field}/></label>
+          <label className="text-sm">Estoque mínimo<input name="minimum" type="number" min="0" max="2147483647" step="1" defaultValue="0" className={field}/></label>
           <label className="flex min-h-11 items-center gap-2 pt-5 text-sm"><input name="tracks_lots" type="checkbox"/> Controla por lote</label>
           <button disabled={busy} className={`${accessButton} self-end`}>Salvar produto</button>
         </form>
@@ -95,18 +96,18 @@ export default function GastroInventoryPage() {
 
       <section className={`${accessPanel} space-y-4`}>
         <div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-lg font-bold">Produtos</h2><p className="text-sm">Saldo atual e lotes com validade.</p></div>
-          <div className="flex flex-wrap gap-2"><label className="text-sm">Disponibilidade<select className={field} value={availability} onChange={event => setAvailability(event.target.value)}><option value="all">Todos</option><option value="available">Com saldo</option><option value="empty">Sem saldo</option></select></label>
+          <div className="flex flex-wrap gap-2"><label className="text-sm">Disponibilidade<select className={field} value={availability} onChange={event => setAvailability(event.target.value)}><option value="all">Todos</option><option value="available">Com saldo</option><option value="empty">Sem saldo</option><option value="low">Estoque baixo</option></select></label>
             <label className="text-sm">Validade<select className={field} value={expiry} onChange={event => setExpiry(event.target.value)}><option value="all">Todas</option><option value="30days">Vencem em 30 dias</option><option value="expired">Vencidas</option></select></label></div>
         </div>
-        <div className="overflow-x-auto"><table className="w-full min-w-[680px] border-collapse text-left text-sm"><thead><tr className="border-b"><th className="p-2">Produto</th><th className="p-2">Código</th><th className="p-2">Saldo</th><th className="p-2">Lotes</th><th className="p-2">Validade</th><th className="p-2">Ação</th></tr></thead>
-          <tbody>{products.map(product => <tr key={product.id} className="border-b"><td className="p-2 font-medium">{product.name}</td><td className="p-2">{product.code || '—'}</td><td className="p-2">{product.current_balance} {product.unit}</td><td className="p-2">{product.tracks_lots ? `${product.lot_balance} · ${product.expired_lots} vencido(s)` : 'Não controlado'}</td><td className="p-2">{product.next_expiry ? new Date(`${product.next_expiry}T12:00:00`).toLocaleDateString('pt-BR') : '—'}</td><td className="p-2"><div className="flex flex-wrap gap-2"><button className="min-h-11 rounded-lg border px-3" onClick={() => { setProductId(product.id); setEditingProduct(true); }}>Editar</button><button className="min-h-11 rounded-lg border px-3" onClick={() => { setProductId(product.id); setEditingProduct(false); }}>Movimentar</button></div></td></tr>)}</tbody>
+        <div className="overflow-x-auto"><table className="w-full min-w-[760px] border-collapse text-left text-sm"><thead><tr className="border-b"><th className="p-2">Produto</th><th className="p-2">Código</th><th className="p-2">Saldo</th><th className="p-2">Mínimo</th><th className="p-2">Lotes</th><th className="p-2">Validade</th><th className="p-2">Ação</th></tr></thead>
+          <tbody>{products.map(product => <tr key={product.id} className="border-b"><td className="p-2 font-medium">{product.name}</td><td className="p-2">{product.code || '—'}</td><td className="p-2">{product.current_balance} {product.unit}</td><td className="p-2">{product.minimum} {product.unit}</td><td className="p-2">{product.tracks_lots ? `${product.lot_balance} · ${product.expired_lots} vencido(s)` : 'Não controlado'}</td><td className="p-2">{product.next_expiry ? new Date(`${product.next_expiry}T12:00:00`).toLocaleDateString('pt-BR') : '—'}</td><td className="p-2"><div className="flex flex-wrap gap-2"><button className="min-h-11 rounded-lg border px-3" onClick={() => { setProductId(product.id); setEditingProduct(true); }}>Editar</button><button className="min-h-11 rounded-lg border px-3" onClick={() => { setProductId(product.id); setEditingProduct(false); }}>Movimentar</button></div></td></tr>)}</tbody>
         </table></div>
         {products.length === 0 && <p className="text-sm text-[#626f86]">Nenhum produto para estes filtros.</p>}
         {selectedProduct && editingProduct && <form key={selectedProduct.id} className="grid gap-3 rounded-lg border p-3 sm:grid-cols-2 lg:grid-cols-5" onSubmit={event => {
           event.preventDefault(); const data = new FormData(event.currentTarget);
-          void action(async () => { await send(`/gastro-inventory/products/${selectedProduct.id}`, 'PATCH', { name: data.get('name'), code: data.get('code'), unit: data.get('unit'), tracks_lots: data.get('tracks_lots') === 'on' }); setEditingProduct(false); }, 'Produto atualizado.');
-        }}><h3 className="sm:col-span-2 lg:col-span-5 font-semibold">Editar {selectedProduct.name}</h3>
-          <label className="text-sm">Produto<input required name="name" maxLength={120} defaultValue={selectedProduct.name} className={field}/></label><label className="text-sm">Código<input name="code" maxLength={32} defaultValue={selectedProduct.code || ''} className={field}/></label><label className="text-sm">Unidade<input required name="unit" maxLength={40} defaultValue={selectedProduct.unit} className={field}/></label>
+          void action(async () => { await send(`/gastro-inventory/products/${selectedProduct.id}`, 'PATCH', { name: data.get('name'), code: data.get('code'), unit: data.get('unit'), minimum: data.get('minimum'), tracks_lots: data.get('tracks_lots') === 'on' }); setEditingProduct(false); }, 'Produto atualizado.');
+        }}><h3 className="sm:col-span-2 lg:col-span-6 font-semibold">Editar {selectedProduct.name}</h3>
+          <label className="text-sm">Produto<input required name="name" maxLength={120} defaultValue={selectedProduct.name} className={field}/></label><label className="text-sm">Código<input name="code" maxLength={32} defaultValue={selectedProduct.code || ''} className={field}/></label><label className="text-sm">Unidade<input required name="unit" maxLength={40} defaultValue={selectedProduct.unit} className={field}/></label><label className="text-sm">Estoque mínimo<input name="minimum" type="number" min="0" max="2147483647" step="1" required defaultValue={selectedProduct.minimum} className={field}/></label>
           <label className="flex min-h-11 items-center gap-2 pt-5 text-sm"><input name="tracks_lots" type="checkbox" defaultChecked={selectedProduct.tracks_lots}/> Controla por lote</label><button disabled={busy} className={`${accessButton} self-end`}>Salvar alterações</button>
           <div className="flex flex-wrap items-end gap-2 sm:col-span-2 lg:col-span-5"><button type="button" disabled={busy || selectedProduct.current_balance !== 0} className="min-h-11 rounded-lg border border-[#ae2a19] px-3 text-[#ae2a19] disabled:opacity-50" onClick={() => void action(async () => { await send(`/gastro-inventory/products/${selectedProduct.id}/archive`, 'POST'); setEditingProduct(false); setProductId(''); }, 'Produto arquivado; histórico preservado.')}>Arquivar produto</button><span className="text-sm text-[#626f86]">O produto só pode ser arquivado com saldo zero. Movimentos anteriores permanecem no histórico.</span></div>
         </form>}

@@ -1,6 +1,7 @@
 export type Preferences = {
   theme: 'light' | 'dark' | 'terroso';
   notifications: boolean;
+  emailNotifications?: boolean;
   browserNotifications: boolean;
   shortcuts: boolean;
   compactCards: boolean;
@@ -16,6 +17,7 @@ export type User = {
   ai_default_effort?: AiEffort | null;
   created_at?: string;
   role?: string;
+  direct_board_share?: boolean;
   is_root?: boolean;
   /** Identifies the ROOT account while its effective permissions are simulated. */
   is_root_actor?: boolean;
@@ -162,15 +164,15 @@ export type PluginCatalogItem = {id:string;name:string;version:string;enabled:bo
 // Keep API calls on the same origin by default. Next.js proxies /api to Nest,
 // which also makes the app work from another device on the local network.
 const BASE = process.env.NEXT_PUBLIC_API_URL || '/api';
+export const PROFILE_SIMULATION_STORAGE_KEY = 'orbit_profile_simulation';
+export function getProfileSimulation(){if(typeof window==='undefined')return '';return localStorage.getItem(PROFILE_SIMULATION_STORAGE_KEY)||''}
+export function setProfileSimulation(roleId:string|null){if(typeof window==='undefined')return;if(roleId)localStorage.setItem(PROFILE_SIMULATION_STORAGE_KEY,roleId);else localStorage.removeItem(PROFILE_SIMULATION_STORAGE_KEY);window.dispatchEvent(new Event('orbit:profile-simulation-changed'))}
+export function orbitApiHeaders():Record<string,string>{const token=getToken(),roleId=getProfileSimulation();return {...(token?{Authorization:'Bearer '+token}:{}),...(roleId?{'X-Orbit-Profile-Simulation':roleId}:{})}}
+export function orbitSocketAuth(){const token=getToken(),profileSimulation=getProfileSimulation();return {...(token?{token}:{}),...(profileSimulation?{profileSimulation}:{})}}
 export const getToken = () => typeof window === 'undefined' ? null : localStorage.getItem('orbit_token');
-export const getProfileSimulation = () => typeof window === 'undefined' ? null : localStorage.getItem('orbit_profile_simulation');
-export const profileSimulationHeaders = ():Record<string,string> => getProfileSimulation() ? { 'X-Orbit-Profile-Simulation': getProfileSimulation()! } : {};
-export const profileSimulationSocketAuth = () => ({ ...(getToken() ? { token:getToken()! } : {}), ...(getProfileSimulation() ? { profileSimulation:getProfileSimulation()! } : {}) });
-export function setProfileSimulation(roleId:string|null){
-  if(typeof window==='undefined')return;
-  if(roleId)localStorage.setItem('orbit_profile_simulation',roleId);else localStorage.removeItem('orbit_profile_simulation');
-  window.dispatchEvent(new Event('profile-simulation:changed'));
-}
+export function profileSimulationHeaders():Record<string,string>{const roleId=getProfileSimulation();return roleId?{'X-Orbit-Profile-Simulation':roleId}:{}}
+export function profileSimulationSocketAuth(){return orbitSocketAuth()}
+export function watchOrbitProfileSimulation<T extends {auth:unknown;disconnect:()=>unknown;connect:()=>unknown}>(socket:T){const refresh=()=>{socket.disconnect();socket.auth=orbitSocketAuth() as T['auth'];socket.connect()};window.addEventListener('orbit:profile-simulation-changed',refresh);return()=>window.removeEventListener('orbit:profile-simulation-changed',refresh)}
 export const setSession = (token: string, user: User) => {
   setProfileSimulation(null);
   localStorage.setItem('orbit_token', token);
@@ -210,8 +212,7 @@ export async function api<T = unknown>(path: string, options: RequestInit = {}):
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}),
-        ...profileSimulationHeaders(),
+        ...orbitApiHeaders(),
         ...options.headers,
       },
       cache: 'no-store',
@@ -240,7 +241,7 @@ export async function apiBlob(path: string): Promise<Blob> {
   let response: Response;
   try {
     response = await fetch(`${BASE}${path}`, {
-      headers: {...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}),...profileSimulationHeaders()},
+      headers: orbitApiHeaders(),
       cache: 'no-store',
     });
   } catch (reason) {
@@ -261,12 +262,12 @@ export async function apiBlob(path: string): Promise<Blob> {
 export const send = <T = unknown>(path: string, method: 'POST' | 'PATCH' | 'PUT' | 'DELETE', body?: unknown) =>
   api<T>(path, { method, body: body === undefined ? undefined : JSON.stringify(body) });
 export async function commentAttachmentBlob(id:string):Promise<Blob>{
-  const response=await fetch(`${BASE}/comment-attachments/${id}/content`,{headers:{Authorization:`Bearer ${getToken()||''}`,...profileSimulationHeaders()}});
+  const response=await fetch(`${BASE}/comment-attachments/${id}/content`,{headers:orbitApiHeaders()});
   if(!response.ok)throw new Error('Não foi possível abrir o anexo.');
   return response.blob();
 }
 export async function authenticatedBlob(path:string):Promise<Blob>{
-  const response=await fetch(`${BASE}${path}`,{headers:{Authorization:`Bearer ${getToken()||''}`,...profileSimulationHeaders()},cache:'no-store'});
+  const response=await fetch(`${BASE}${path}`,{headers:orbitApiHeaders(),cache:'no-store'});
   if(!response.ok)throw new Error('Não foi possível baixar o arquivo autorizado.');
   return response.blob();
 }

@@ -1,45 +1,35 @@
-# Orbit account authentication
+# Autenticação e segurança da conta
 
-## Existing behavior before account lifecycle support
+## Cadastro e sessões
 
-- `POST /auth/login` looked up an account by normalized email, checked its bcrypt password hash, rejected disabled accounts, and issued a 14-day JWT carrying the current `session_version`.
-- `AccessService.authenticate` reloaded the account for each request and rejected disabled accounts or a stale session version. Administrative password changes already incremented the version; ROOT was excluded from account updates and remained an unconditional authorization bypass.
-- `POST /auth/register` deliberately returned 403. Accounts were created by an authorized administrator with a password and optional delegable roles.
-- Migrations 065–078 defined the account/RBAC state, including `is_root`, `disabled`, and `session_version`; there was no email verification or lifecycle-token storage.
-- Gmail and Outlook mail plugins handled user-connected mailbox operations. SMTP settings existed, but there was no core account-message sender.
+O cadastro público permanece desativado. Contas são criadas por administradores com `access.manage`, por convite com papéis que o autor pode delegar, ou por fluxos administrativos específicos do produto. A verificação de e-mail não concede papéis. O login consulta a conta pelo e-mail normalizado, verifica a senha e bloqueia contas desativadas ou não verificadas quando o fluxo exige verificação.
 
-## Invitation decision
+Cada sessão é validada contra a conta e a versão atual de `session_version`. Alterações sensíveis de credenciais ou acesso revogam sessões anteriores. Convites e recuperação usam tokens aleatórios de uso único; persistem somente hashes, expiram em 30 minutos e são consumidos transacionalmente. Respostas de recuperação não revelam se uma conta existe, está desativada ou limitada.
 
-Public registration remains disabled. An actor with `access.manage` can invite an account with only roles that `AccessService.validateRoles` permits that actor to delegate. The new account remains unverified until the invitation token is completed with a password. Existing accounts remain verified by migration default, preserving their current login behavior. Verification does not grant roles; ROOT cannot be invited or recovered through this flow.
+## Proteção contra abuso
 
-## Lifecycle guarantees
+Limites de login são compartilhados entre instâncias pela base PostgreSQL: até cinco tentativas não resolvidas por conta em 15 minutos e vinte por origem de rede. Os identificadores são HMACs com segredo do servidor; IPs e e-mails brutos não são armazenados nos buckets. Locks transacionais tornam a reserva concorrente. A aplicação usa o IP da conexão e só considera cabeçalhos encaminhados quando há proxy confiável configurado.
 
-Invitation and recovery links use cryptographically random one-time tokens. Only SHA-256 token digests are stored, tokens expire after 30 minutes, and completion updates the password, marks the address verified, consumes outstanding tokens, and increments `session_version` in one transaction. Recovery responses are identical for unknown, disabled, limited, and eligible addresses. Requests are limited per normalized email digest so one address does not consume another account's allowance. Mail is delivered through SMTP configuration; missing or failed delivery invalidates the token and returns operational guidance without exposing token contents.
+## Administração de contas e troca de e-mail
 
-## Login abuse protection
+Com `access.manage`, um administrador pode alterar nome, papéis globais delegáveis, estado ativo e senha de uma conta não ROOT em `PATCH /access/users/:id`. Campos desconhecidos são rejeitados; a mudança ocorre em transação, atualiza a versão da sessão e gera auditoria. E-mail e exclusão não são alterados por essa rota.
 
-Login attempts use shared PostgreSQL buckets so parallel API instances enforce the same limits. The account bucket allows five unresolved attempts per fifteen-minute window; the network-origin bucket allows twenty. Both identifiers are HMAC digests keyed with the server JWT secret, so raw e-mail and IP values are not stored. PostgreSQL advisory locks make reservations atomic under concurrency. A successful login releases only its own reservations, preserving earlier failures; expired rows are cleaned after 24 hours. Unknown accounts use the same bcrypt comparison path and response as invalid credentials for existing accounts. The API uses the connection-derived request IP and does not trust forwarded headers unless proxy trust is explicitly configured.
+A troca de e-mail do próprio usuário exige senha atual e confirmação por um link de uso único enviado ao novo endereço. O endereço vigente só muda após a confirmação; o token tem validade de 30 minutos e apenas seu hash é persistido. A confirmação revalida unicidade, atualiza o endereço verificado e revoga sessões na mesma transação. O fluxo administrativo separado `POST /access/users/:id/email-change` atende contas não ROOT ativas, exige confirmação no novo endereço e não grava o endereço de destino nos detalhes de auditoria.
 
-Administrators with `access.manage` can update a non-ROOT account's display name, global roles, disabled state, or password through `PATCH /access/users/:id`. Unknown fields are rejected. Each update runs transactionally, increments `session_version`, revokes the active session, and writes an audit event. E-mail changes and account deletion are not exposed by this general account-update endpoint.
+## Histórico de acesso
 
-## Self-service verified e-mail change
+`GET /account/login-history` mostra até 100 logins recentes da própria conta, limitados a 180 dias. O servidor guarda somente uma descrição aproximada de navegador/plataforma, não o User-Agent nem o IP bruto. Em logins bem-sucedidos, registros antigos e excedentes ao limite de retenção por conta são removidos. Falhas de login não aparecem nesse histórico.
 
-A signed-in user can request an e-mail change from the account profile. The request requires the current password, validates the normalized target address, applies rate limits, and leaves the active address untouched until a one-time 30-minute token sent to the new mailbox is confirmed. The database stores only the token digest and target address. Confirmation locks the token and account, checks uniqueness again, updates the verified e-mail and increments `session_version` atomically; outstanding account tokens are consumed and the previous session is revoked. E-mail-change tokens cannot be used with the password recovery/completion endpoint. The audit records request and completion without storing the target address as an audit detail.
+`GET /account/security-activity` mostra rótulos de uma lista explícita de eventos relevantes nos últimos 180 dias; não expõe alvos nem detalhes da auditoria. Alterações de perfil, credenciais e recuperação são auditadas na mesma transação da operação correspondente quando aplicável.
 
-An administrator with `access.manage` can request a verified e-mail change for a non-ROOT account through `POST /access/users/:id/email-change`. The service sends a one-time link to the target address, retains the current address until confirmation, rejects disabled/ROOT accounts, and writes an audit event without putting the new address in audit details. The account-management UI uses this separate flow instead of directly editing the address.
+## Login social OIDC
 
-## User-visible access and account security history
+Provedores aparecem somente quando configurados em `ORBIT_SOCIAL_PROVIDERS` com `ORBIT_OAUTH_<ID>_CLIENT_ID`, `ORBIT_OAUTH_<ID>_CLIENT_SECRET` e `ORBIT_OAUTH_<ID>_ISSUER`. Configure `API_PUBLIC_URL` para o callback registrado e `WEB_ORIGIN` para o retorno ao cliente. O fluxo usa Authorization Code com PKCE S256, estado e nonce de uso único, HTTPS, validação de issuer/audience/expiração/assinatura e e-mail confirmado correspondente a uma conta Orbit existente, verificada e ativa. Login social não cria contas nem concede papéis. OIDC respeita o MFA já ativado na conta; o callback de formulário tem limite de 16 KiB.
 
-Successful logins append a row to `auth_login_history` through migration `156_auth_login_history.sql`. The server stores only a coarse browser/platform label; it does not persist the raw User-Agent or IP. `GET /account/login-history` returns at most 100 entries for the authenticated account, limited to 180 days. On each successful login, rows older than 180 days and rows beyond the newest 1,000 per account are removed. Failed attempts are not shown in this history.
+## Verificação em duas etapas por e-mail
 
-`GET /account/security-activity` returns labels for an explicit allowlist of relevant account events from the previous 180 days. It does not expose audit targets or event details. Profile changes and password setup/recovery are recorded in `access_audit` atomically with the corresponding account change. Both histories appear in the profile's activity view.
+O usuário pode ativar ou desativar MFA no perfil. A mudança exige a senha atual e um código enviado ao endereço confirmado. Códigos de login são de uso único, expiram em dez minutos, ficam armazenados como HMAC, são vinculados à versão da sessão e aceitam até cinco tentativas inválidas. A emissão é serializada e limitada a cinco por conta, finalidade e janela móvel de uma hora. Solicitações e confirmações também são limitadas por conta e origem. O envio depende da configuração SMTP do ambiente.
 
-## Optional OIDC login
+## Migrações por runtime
 
-The sign-in page lists only the OIDC providers configured through `ORBIT_SOCIAL_PROVIDERS` and the matching `ORBIT_OAUTH_<PROVIDER>_CLIENT_ID`, `CLIENT_SECRET`, and `ISSUER` settings. The issuer must publish HTTPS OpenID Connect metadata, and `API_PUBLIC_URL` must be the public API origin used to register `/auth/social/<provider>/callback`. The API uses authorization code with PKCE (S256), one-time state and nonce values, verifies the signed ID token against provider JWKS, and accepts only verified e-mail addresses that match an existing verified Orbit account. Social login does not create accounts or grant roles. Apple uses `form_post`; the API parses that content type only on `/auth/social` and enforces a 16 KiB body limit.
-
-The callback returns session material in the browser URL fragment, removes it from the address bar immediately, and stores it through the same session helper as password login. Fragments are not sent in HTTP requests or referrer headers. If the account has MFA enabled, social login issues the same one-time e-mail challenge as password login and does not issue a session until that challenge succeeds.
-
-## E-mail MFA
-
-Users can enable or disable the second factor in the account profile. A change requires the current password and a six-digit code sent to the account's verified e-mail. Login codes expire after ten minutes, are stored only as HMAC digests, are bound to the current session version, allow at most five failed attempts, and are consumed exactly once. Code issuance is serialized and capped at five per account, purpose, and rolling hour; committed challenges count even when SMTP delivery fails. Social login follows the same MFA step. Migrations `157_auth_mfa.sql` and `158_auth_mfa_session_version.sql` add the challenge store and account flag; the flow requires working SMTP delivery. Requests and confirmations are rate limited by account and request origin.
+Os seis runtimes mantêm históricos e identificadores de migrations próprios. Consulte e aplique somente os arquivos do runtime e do banco correspondentes; nomes numéricos semelhantes não comprovam equivalência de ledger. Nenhuma migration operacional deve ser executada como parte da leitura deste documento.

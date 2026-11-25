@@ -2,9 +2,11 @@ import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadRuntimeHostConfig } from '../../../tools/orbit/runtime-host-config.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const environment={...process.env,API_HOST:'127.0.0.1',API_PORT:'4001',WEB_HOSTNAME:'127.0.0.1',WEB_ORIGIN:'http://localhost:3001',ORBIT_API_PROXY_URL:'http://127.0.0.1:4001',ORBIT_ENV:'development',THEME:'dark',PORT:'3001'};
+const runtime=loadRuntimeHostConfig(root,{theme:process.env.THEME||'dark'});
+const environment={...process.env,...runtime.environment};
 const restartRequest=resolve(root,'.orbit-dev-restart-request');
 const restartAcknowledgement=resolve(root,'.orbit-dev-restart-ack');
 const managerLock=resolve(root,'.orbit-dev-manager.pid');
@@ -23,7 +25,7 @@ function releaseLock(){
   try{if(Number(readFileSync(managerLock,'utf8').trim())===process.pid)unlinkSync(managerLock)}catch{/* Lock already released. */}
 }
 process.on('exit',releaseLock);
-console.log('\nOrbit DEV ativo em http://localhost:3001 (API: http://localhost:4001).\n');
+console.log(`\nOrbit ${runtime.name} ativo em http://localhost:${runtime.webPort} (API: http://localhost:${runtime.apiPort}).\n`);
 let stopping=false;
 let restarting=false;
 let webRestarting=false;

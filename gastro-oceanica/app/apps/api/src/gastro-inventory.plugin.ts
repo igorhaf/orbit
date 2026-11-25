@@ -8,7 +8,7 @@ import type { PluginDefinition } from './plugins/contract';
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 type InventoryDirection = 'entry' | 'exit';
-type ProductInput = { code?: unknown; name?: unknown; unit?: unknown; tracks_lots?: unknown };
+type ProductInput = { code?: unknown; name?: unknown; unit?: unknown; minimum?: unknown; tracks_lots?: unknown };
 type MovementInput = { product_id?: unknown; direction?: unknown; quantity?: unknown; operation_key?: unknown; lot_id?: unknown; lot_code?: unknown; expires_on?: unknown };
 const fail = (message: string, status = 400): never => { throw new HttpException(message, status); };
 const cleanText = (value: unknown, label: string, max: number, required = true) => {
@@ -21,10 +21,17 @@ const validDate = (value: unknown) => {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(Date.parse(`${value}T00:00:00Z`)) || new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) !== value) return fail('Validade inválida.');
   return value;
 };
+export function inventoryMinimum(value: unknown, fallback = 0) {
+  if (value === undefined || value === null || value === '') return fallback;
+  const parsed = typeof value === 'number' ? value
+    : typeof value === 'string' && /^\d+$/.test(value.trim()) ? Number(value.trim()) : NaN;
+  if (!Number.isSafeInteger(parsed) || parsed < 0 || parsed > 2147483647) return fail('Estoque mínimo inválido.');
+  return parsed;
+}
 const requestFingerprint = (value: Record<string, unknown>) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 export const gastroInventoryPlugin: PluginDefinition = {
-  id: 'gastro-inventory', name: 'Estoque clínico', version: '1.1.0', parentPlugin: 'gastro-clinic', dependencies: ['gastro-clinic'],
+  id: 'gastro-inventory', name: 'Estoque clínico', version: '1.2.0', parentPlugin: 'gastro-clinic', dependencies: ['gastro-clinic'],
   description: 'Produtos, lotes e movimentos de estoque com saldo transacional e histórico imutável.',
   capabilities: [
     { id: 'read', name: 'Consultar estoque', permissions: ['plugin.gastro-inventory.read'] },
@@ -60,15 +67,16 @@ export class GastroInventoryService {
 
   async products(workspaceId: string, user: string, availability = 'all', expiry = 'all') {
     await this.workspace(user, workspaceId);
-    if (!['all', 'available', 'empty'].includes(availability) || !['all', 'expired', '30days'].includes(expiry)) fail('Filtro de estoque inválido.');
-    return this.db.query(`SELECT p.id,p.workspace_id,p.code,p.name,p.unit,p.tracks_lots,p.current_balance,p.archived_at,
+    if (!['all', 'available', 'empty', 'low'].includes(availability) || !['all', 'expired', '30days'].includes(expiry)) fail('Filtro de estoque inválido.');
+    return this.db.query(`SELECT p.id,p.workspace_id,p.code,p.name,p.unit,p.minimum,p.tracks_lots,p.current_balance,p.archived_at,
         COALESCE(SUM(l.current_balance),0)::int AS lot_balance,
         MIN(l.expires_on) FILTER (WHERE l.current_balance>0) AS next_expiry,
         COUNT(*) FILTER (WHERE l.current_balance>0 AND l.expires_on<CURRENT_DATE)::int AS expired_lots,
         COUNT(*) FILTER (WHERE l.current_balance>0 AND l.expires_on>=CURRENT_DATE AND l.expires_on<CURRENT_DATE+30)::int AS expiring_lots
       FROM gastro_inventory_products p LEFT JOIN gastro_inventory_lots l ON l.product_id=p.id
       WHERE p.workspace_id=$1 AND p.archived_at IS NULL
-        AND ($2='all' OR ($2='available' AND p.current_balance>0) OR ($2='empty' AND p.current_balance=0))
+        AND ($2='all' OR ($2='available' AND p.current_balance>0) OR ($2='empty' AND p.current_balance=0)
+          OR ($2='low' AND p.minimum>0 AND p.current_balance<=p.minimum))
         AND ($3='all' OR ($3='expired' AND EXISTS(SELECT 1 FROM gastro_inventory_lots el WHERE el.product_id=p.id AND el.current_balance>0 AND el.expires_on<CURRENT_DATE))
           OR ($3='30days' AND EXISTS(SELECT 1 FROM gastro_inventory_lots el WHERE el.product_id=p.id AND el.current_balance>0 AND el.expires_on>=CURRENT_DATE AND el.expires_on<CURRENT_DATE+30)))
       GROUP BY p.id ORDER BY p.name,p.id`, [workspaceId, availability, expiry]);
@@ -79,10 +87,11 @@ export class GastroInventoryService {
     const name = cleanText(input.name, 'Produto', 120)!;
     const unit = cleanText(input.unit, 'Unidade', 40)!;
     const code = cleanText(input.code, 'Código', 32, false);
+    const minimum = inventoryMinimum(input.minimum);
     if (input.tracks_lots !== undefined && typeof input.tracks_lots !== 'boolean') fail('Controle por lote inválido.');
     try {
-      const row = await this.db.one(`INSERT INTO gastro_inventory_products(workspace_id,code,name,unit,tracks_lots,created_by,updated_by)
-        VALUES($1,$2,$3,$4,$5,$6,$6) RETURNING *`, [workspaceId, code, name, unit, input.tracks_lots === true, user]);
+      const row = await this.db.one(`INSERT INTO gastro_inventory_products(workspace_id,code,name,unit,minimum,tracks_lots,created_by,updated_by)
+        VALUES($1,$2,$3,$4,$5,$6,$7,$7) RETURNING *`, [workspaceId, code, name, unit, minimum, input.tracks_lots === true, user]);
       await this.access.audit(user, 'gastro_inventory.product.created', String(row?.id));
       return row;
     } catch (error) {
@@ -103,8 +112,9 @@ export class GastroInventoryService {
     const client = await this.db.pool.connect();
     try {
       await client.query('BEGIN');
-      const product = (await client.query('SELECT workspace_id,unit,tracks_lots,current_balance FROM gastro_inventory_products WHERE id=$1 AND archived_at IS NULL FOR UPDATE', [productId])).rows[0];
+      const product = (await client.query('SELECT workspace_id,unit,minimum,tracks_lots,current_balance FROM gastro_inventory_products WHERE id=$1 AND archived_at IS NULL FOR UPDATE', [productId])).rows[0];
       if (!product || product.workspace_id !== initial.workspace_id) fail('Produto não encontrado.', 404);
+      const minimum = inventoryMinimum(input.minimum, Number(product.minimum));
       const tracksLots = input.tracks_lots === undefined ? product.tracks_lots : input.tracks_lots;
       if (tracksLots !== product.tracks_lots) {
         const history = (await client.query('SELECT EXISTS(SELECT 1 FROM gastro_inventory_movements WHERE product_id=$1) AS exists', [productId])).rows[0];
@@ -112,7 +122,7 @@ export class GastroInventoryService {
       }
       const history = (await client.query('SELECT EXISTS(SELECT 1 FROM gastro_inventory_movements WHERE product_id=$1) AS exists', [productId])).rows[0];
       if (history.exists && unit !== product.unit) fail('A unidade não pode mudar depois do primeiro movimento.', 409);
-      const row = (await client.query('UPDATE gastro_inventory_products SET code=$2,name=$3,unit=$4,tracks_lots=$5,updated_by=$6,updated_at=now() WHERE id=$1 RETURNING *', [productId, code, name, unit, tracksLots, user])).rows[0];
+      const row = (await client.query('UPDATE gastro_inventory_products SET code=$2,name=$3,unit=$4,minimum=$5,tracks_lots=$6,updated_by=$7,updated_at=now() WHERE id=$1 RETURNING *', [productId, code, name, unit, minimum, tracksLots, user])).rows[0];
       await client.query('COMMIT');
       await this.access.audit(user, 'gastro_inventory.product.updated', productId);
       return row;

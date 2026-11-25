@@ -3,6 +3,7 @@ import { useState } from "react";
 import {
   DndContext,
   DragEndEvent,
+  KeyboardSensor,
   PointerSensor,
   closestCenter,
   useSensor,
@@ -10,6 +11,7 @@ import {
 } from "@dnd-kit/core";
 import {
   SortableContext,
+  sortableKeyboardCoordinates,
   useSortable,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
@@ -218,7 +220,41 @@ export function CardChecklists({ card, groups, mutate }: Props) {
     : 0;
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
   );
+  const itemLabel = (id: string | number) => {
+    const item = checklistItems.find(
+      (candidate) => "item:" + candidate.id === String(id),
+    );
+    return item?.text ? `o item ${item.text}` : "o item do checklist";
+  };
+  const accessibility = {
+    screenReaderInstructions: {
+      draggable: "Para mover este item, pressione Espaço. Use as setas para escolher a posição, Espaço para soltar ou Escape para cancelar.",
+    },
+    announcements: {
+      onDragStart: ({ active }: { active: { id: string | number } }) =>
+        `Movendo ${itemLabel(active.id)}. Use as setas para escolher a posição.`,
+      onDragOver: ({ active, over }: {
+        active: { id: string | number };
+        over: { id: string | number } | null;
+      }) =>
+        over ? `${itemLabel(active.id)} sobre ${itemLabel(over.id)}.` : undefined,
+      onDragEnd: ({ active, over }: {
+        active: { id: string | number };
+        over: { id: string | number } | null;
+      }) => {
+        if (!over || active.id === over.id) {
+          return `${itemLabel(active.id)} permaneceu na posição anterior.`;
+        }
+        return `${itemLabel(active.id)} solto. A nova posição está sendo salva.`;
+      },
+      onDragCancel: ({ active }: { active: { id: string | number } }) =>
+        `Movimentação de ${itemLabel(active.id)} cancelada.`,
+    },
+  };
   async function onDragEnd(event: DragEndEvent) {
     const active = String(event.active.id),
       over = String(event.over?.id || "");
@@ -254,6 +290,7 @@ export function CardChecklists({ card, groups, mutate }: Props) {
       </div>
       <div className="space-y-3 sm:pl-8">
         <DndContext
+          accessibility={accessibility}
           sensors={sensors}
           collisionDetection={closestCenter}
           onDragEnd={(event) => void onDragEnd(event)}

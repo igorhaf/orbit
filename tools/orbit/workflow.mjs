@@ -226,7 +226,7 @@ async function action(state, payload, context) {
     if (supplied && supplied!==state.runtime.id) throw failure('Generator runtime differs from the project runtime.', 'scope-denied');
     if (!supplied) args.push('--runtime',state.runtime.id);
   }
-  if (spec.command==='generate' && args[0]==='product' && state.runtime.id!=='dev') throw failure('New products must use the generic DEV base.', 'scope-denied');
+  if (spec.command==='generate' && args[0]==='product' && state.runtime.id!=='dev') throw failure('Product generation must be initiated from Forge; Workspace is the default source base.', 'scope-denied');
   const before=capture(context.root); scopeCheck(context.root,state,delta(state.baseline,before));
   const plan=await generate(spec.command,args,context);
   if (!Array.isArray(plan.writePaths) || plan.writePaths.some(path=>typeof path!=='string')) throw failure('Generator did not provide a complete source-write plan.', 'invalid-action-plan');

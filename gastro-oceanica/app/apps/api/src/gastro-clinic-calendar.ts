@@ -38,13 +38,13 @@ export class GastroClinicCalendarSource implements CalendarSourceProvider {
       id: `gastro-appointment:${record.id}`, sourceId: source.id, resourceType: "event",
       title: "Agendamento", description: null, start: record.start, end: record.end,
       allDay: false, externalResourceId: record.id, status: record.state,
-      metadata: { product: "gastro-oceanica", recordKind: "appointment" },
+      metadata: { product: "gastro-oceanica", recordKind: "appointment", recordId: record.id, workspaceId: record.workspaceId, readOnly: true },
     }));
     const blockItems: CalendarItem[] = blocks.filter(record => record.state !== "cancelled").map(record => ({
       id: `gastro-schedule-block:${record.id}`, sourceId: source.id, resourceType: "event",
       title: "Bloqueio de horário", description: null, start: record.start, end: record.end,
       allDay: record.allDay === true, externalResourceId: record.id, status: record.state,
-      metadata: { product: "gastro-oceanica", recordKind: "schedule_block" },
+      metadata: { product: "gastro-oceanica", recordKind: "schedule_block", recordId: record.id, workspaceId: record.workspaceId, readOnly: true },
     }));
     return [...appointmentItems, ...blockItems].sort((left, right) => left.start.localeCompare(right.start));
   }

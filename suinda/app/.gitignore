@@ -2,6 +2,8 @@ node_modules
 .next
 apps/web/.next-dev/
 apps/web/.next-*/
+__pycache__/
+*.py[cod]
 dist
 .env
 .env.local

@@ -328,7 +328,7 @@ export function auditShared({ root, config }) {
   const base = config.runtimes.find(runtime => runtime.id === 'dev');
   if (!base) throw new Error('The shared audit requires a DEV source runtime.');
   const prefix = `${base.app}/`;
-  const files = execFileSync('git', ['ls-files', '-z', '--', `${base.app}/apps/api/src`, `${base.app}/apps/web`], { cwd: root, encoding: 'utf8' }).split('\0').filter(path => path && /\.(?:ts|tsx|css)$/.test(path) && !path.endsWith('next-env.d.ts'));
+  const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', `${base.app}/apps/api/src`, `${base.app}/apps/web`], { cwd: root, encoding: 'utf8' }).split('\0').filter(path => path && /\.(?:ts|tsx|css)$/.test(path) && !path.endsWith('next-env.d.ts'));
   const owned = new Map(config.sharedPackages.flatMap(pkg => pkg.files.map(file => [file.target, pkg.id])));
   const candidates = [], divergent = [], productSpecific = [], missing = [];
   for (const path of files) {
@@ -348,6 +348,16 @@ export function auditShared({ root, config }) {
 
 export async function execute(command, args, context) {
   const operation = args[0] || 'check';
+  if (operation === 'help' || operation === '--help') return {
+    ok: true,
+    commands: [
+      { name: 'audit', usage: 'shared audit', purpose: 'List generic identical promotion candidates and preserved differences.' },
+      { name: 'check', usage: 'shared check [--runtime id]', purpose: 'Verify package mappings, projections and locks without writing.' },
+      { name: 'sync', usage: 'shared sync [--write] [--runtime id]', purpose: 'Plan or write deterministic projections and locks.' },
+      { name: 'bump', usage: 'shared bump <package-id> patch|minor|major [--write]', purpose: 'Plan or apply a package source version increment before sync.' },
+    ],
+    notes: ['A release requires an explicit version bump.', 'Review the sync plan before using --write.'],
+  };
   if (operation === 'audit') return auditShared(context);
   if (operation === 'reconcile') {
     const flags = {};
@@ -379,7 +389,7 @@ export async function execute(command, args, context) {
     if (written) { atomic(path, json(metadata)); atomic(configPath, json(config)); }
     return { ok: true, package: id, previous, next: pkg.version, written, nextStep: 'shared sync --write, then shared check and impact' };
   }
-  if (!['check', 'sync'].includes(operation)) throw new Error('Use shared check or shared sync [--write] [--runtime id].');
+  if (!['check', 'sync'].includes(operation)) throw new Error('Use shared audit, check, sync or bump; run shared --help for usage.');
   const selectedIndex = args.indexOf('--runtime');
   const selected = selectedIndex < 0 ? undefined : args[selectedIndex + 1];
   if (selectedIndex >= 0 && (!selected || selected.startsWith('--'))) throw new Error('--runtime requires an id.');
