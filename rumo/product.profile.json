@@ -3,7 +3,7 @@
   "id": "rumo",
   "name": "Rumo",
   "app": "rumo/app",
-  "basedOn": "dev",
+  "basedOn": "prod",
   "theme": "light",
   "ports": {
     "web": 3012,

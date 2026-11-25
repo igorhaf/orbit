@@ -23,7 +23,7 @@ test('allows AI code development only for the persisted Forge and Workspace runt
 
 test('Codex code-execution tools are disabled in assistive-only runtimes',()=>{
   assert.deepEqual(codexCodeExecutionToolArgs('dev'),[]);assert.deepEqual(codexCodeExecutionToolArgs('prod'),[]);
-  const disabled=['--disable','shell_tool','--disable','code_mode','--disable','code_mode_host'];
+  const disabled=['--disable','shell_tool','--disable','unified_exec','--disable','code_mode','--disable','code_mode_tool_search','--disable','code_mode_host'];
   for(const runtime of ['safdoulas','suinda','rumo','gastro-oceanica'])assert.deepEqual(codexCodeExecutionToolArgs(runtime),disabled,runtime);
 });
 

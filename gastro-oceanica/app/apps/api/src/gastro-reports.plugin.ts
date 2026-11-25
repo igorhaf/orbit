@@ -3,7 +3,7 @@ import type { AccessRequest } from './access/access';
 import { AccessService, id } from './access/access';
 import { Db } from './db';
 import { PluginRegistry } from './execution/registries';
-import type { PluginDefinition } from './plugins/contract';
+import type { PluginDefinition, ProfileSimulationExample } from './plugins/contract';
 import { ExtensionRecords } from './plugins/records/records.service';
 
 const fail = (message: string, status = 400): never => { throw new HttpException(message, status); };
@@ -48,18 +48,43 @@ function reportPeriod(from: unknown, through: unknown, allPeriod: boolean) {
   return { start: new Date(start).toISOString(), until: new Date(until).toISOString() };
 }
 
+function ageAtDateOfBirth(value: unknown, asOf: Date) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const timestamp = Date.parse(`${value}T00:00:00.000Z`);
+  if (!Number.isFinite(timestamp) || new Date(timestamp).toISOString().slice(0, 10) !== value) return null;
+  const [year, month, day] = value.split('-').map(Number);
+  let age = asOf.getUTCFullYear() - year!;
+  const monthNow = asOf.getUTCMonth() + 1;
+  const dayNow = asOf.getUTCDate();
+  if (monthNow < month! || (monthNow === month && dayNow < day!)) age -= 1;
+  return age >= 0 && age <= 120 ? age : null;
+}
+
+function ageBand(age: number) {
+  const start = Math.floor(age / 10) * 10;
+  return start >= 100 ? '100+' : `${start}–${start + 9}`;
+}
+
 export const gastroReportsPlugin: PluginDefinition = {
-  id: 'gastro-reports', name: 'Relatórios administrativos', version: '1.1.0',
+  id: 'gastro-reports', name: 'Relatórios administrativos', version: '1.3.0',
   parentPlugin: 'gastro-clinic', dependencies: ['gastro-clinic'],
-  description: 'Consultas administrativas somente de leitura de agenda, atendimentos e cadastros por indicação.',
+    description: 'Consultas administrativas somente de leitura de agenda, atendimentos, indicadores demográficos, aniversariantes e cadastros por indicação.',
   capabilities: [{ id: 'read', name: 'Consultar relatórios administrativos', permissions: ['plugin.gastro-reports.read'] }],
   handlesRoute: path => /^\/gastro-reports(?:\/|$)/.test(path),
   routePermission: () => null,
   contributions: {
     navigation: [{ id: 'gastro-reports', label: 'Relatórios', href: '/gastro-reports', permission: 'plugin.gastro-reports.read', order: 27 }],
-    profileSimulationExamples: context => context.permissions.includes('plugin.gastro-reports.read') ? [
-      { id: 'attendances-demo', title: 'Atendimentos concluídos', type: 'relatório', state: 'somente leitura', description: 'Exemplo sintético de agrupamento; nenhum dado de pessoas é consultado.', is_demo: true },
-    ] : [],
+    profileSimulationExamples: (context): readonly ProfileSimulationExample[] => {
+      if (!context.permissions.includes('plugin.gastro-reports.read')) return [];
+      const examples: ProfileSimulationExample[] = [
+        { id: 'attendances-demo', title: 'Atendimentos concluídos', type: 'relatório', state: 'somente leitura', description: 'Exemplo sintético de agrupamento; nenhum dado de pessoas é consultado.', is_demo: true },
+      ];
+      if (context.permissions.includes('plugin.gastro-clinic.read')) examples.push(
+        { id: 'age-distribution-demo', title: 'Distribuição etária', type: 'indicador demográfico', state: 'somente leitura', description: 'Faixas fictícias: 20–29 anos · 6 pessoas; 30–39 anos · 8 pessoas. Totais demonstrativos, sem consulta a registros.', is_demo: true },
+        { id: 'birthdays-demo', title: 'Aniversariantes do dia', type: 'agenda administrativa', state: 'somente leitura', description: 'Exemplo sintético com nomes fictícios; nenhum dado de nascimento real é consultado.', is_demo: true },
+      );
+      return examples;
+    },
   },
 };
 
@@ -78,6 +103,52 @@ export class GastroReportsService {
 
   patientAbsences(workspaceId: string, user: string, from: unknown, through: unknown, periodMode?: unknown) {
     return this.aggregateAppointments(workspaceId, user, from, through, 'patient', undefined, periodMode, 'no_show', 'patient_absences');
+  }
+
+  async birthdays(workspaceId: string, user: string, day: unknown) {
+    id(workspaceId);
+    if (!this.plugins.isEnabled('gastro-reports')) fail('O plugin de relatórios ou uma dependência está desativado.', 409);
+    const dayValue = typeof day === 'string' ? day : fail('Informe uma data válida para consultar os aniversariantes.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dayValue)
+      || !Number.isFinite(Date.parse(`${dayValue}T00:00:00.000Z`))
+      || new Date(`${dayValue}T00:00:00.000Z`).toISOString().slice(0, 10) !== dayValue)
+      fail('Informe uma data válida para consultar os aniversariantes.');
+    await this.access.require(user, 'plugin.gastro-reports.read', 'workspace', workspaceId);
+    await this.access.require(user, 'plugin.gastro-clinic.read', 'workspace', workspaceId);
+    if (!await this.db.one('SELECT id FROM workspaces WHERE id=$1 AND archived_at IS NULL', [workspaceId])) fail('Workspace não encontrado ou arquivado.', 404);
+
+    // DOB is encrypted in the shared record store, so candidate records must be
+    // opened through ExtensionRecords, which reauthorizes each record read.
+    const maximumPatients = 5_000;
+    const candidates = await this.db.query<{ id: string }>(`
+      SELECT id FROM extension_records
+      WHERE workspace_id=$1 AND plugin_id='gastro-clinic' AND kind='patient'
+      ORDER BY id LIMIT $2`, [workspaceId, maximumPatients + 1]);
+    if (candidates.length > maximumPatients) fail('A consulta de aniversariantes excede 5.000 cadastros; refine o workspace antes de consultar.', 413);
+
+    const [, month, date] = dayValue.split('-');
+    const birthdays: Array<{ name: string; day: string }> = [];
+    for (let offset = 0; offset < candidates.length; offset += 20) {
+      const batch = await Promise.all(candidates.slice(offset, offset + 20).map(async candidate => {
+        const patient = await this.readReferenceRecord(candidate.id, 'patient', workspaceId, user);
+        if (!patient || patient.state !== 'active') return null;
+        const birthDate = typeof patient.payload.birth_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(patient.payload.birth_date)
+          ? patient.payload.birth_date : null;
+        if (!birthDate || !Number.isFinite(Date.parse(`${birthDate}T00:00:00.000Z`))
+          || new Date(`${birthDate}T00:00:00.000Z`).toISOString().slice(0, 10) !== birthDate
+          || birthDate.slice(5) !== `${month}-${date}`) return null;
+        return {
+          name: typeof patient.payload.display_name === 'string' && patient.payload.display_name.trim()
+            ? patient.payload.display_name.trim().slice(0, 120) : 'Pessoa atendida',
+          day: birthDate.slice(5),
+        };
+      }));
+      birthdays.push(...batch.filter((item): item is NonNullable<typeof item> => item !== null));
+    }
+    await this.access.require(user, 'plugin.gastro-reports.read', 'workspace', workspaceId);
+    await this.access.require(user, 'plugin.gastro-clinic.read', 'workspace', workspaceId);
+    birthdays.sort((left, right) => left.name.localeCompare(right.name, 'pt-BR'));
+    return { day, total: birthdays.length, birthdays, generated_at: new Date().toISOString() };
   }
 
   async patientsByIndication(workspaceId: string, user: string, from: unknown, through: unknown) {
@@ -173,6 +244,8 @@ export class GastroReportsService {
     const selectedProfessional = professionalId === undefined || professionalId === '' ? null : id(professionalId);
     await this.access.require(user, 'plugin.gastro-reports.read', 'workspace', workspaceId);
     if (!await this.db.one('SELECT id FROM workspaces WHERE id=$1 AND archived_at IS NULL', [workspaceId])) fail('Workspace não encontrado ou arquivado.', 404);
+    const canReadClinic = await this.access.has(user, 'plugin.gastro-clinic.read', 'workspace', workspaceId);
+    const ageAsOf = new Date();
 
     if (selectedProfessional) {
       const professional = await this.readReferenceRecord(selectedProfessional, 'professional', workspaceId, user);
@@ -197,6 +270,7 @@ export class GastroReportsService {
 
     const counts = Object.fromEntries(appointmentStates.map(state => [state, 0])) as Record<(typeof appointmentStates)[number], number>;
     const patients = new Set<string>();
+    const patientAges = new Map<string, number>();
     const serviceCounts = new Map<string, { label: string; count: number }>();
     const insuranceCounts = new Map<string, { label: string; count: number }>();
     const durations = new Map<number, number>();
@@ -235,6 +309,7 @@ export class GastroReportsService {
         return {
           state: appointment.state as (typeof appointmentStates)[number],
           patientId: patient?.id ?? null,
+          birthDate: canReadClinic ? patient?.payload.birth_date : null,
           service: serviceLabel === null ? null : { key: typeof appointment.payload.service_id === 'string' ? appointment.payload.service_id : 'missing', label: serviceLabel },
           insurance: insuranceLabel === null ? null : { key: typeof appointment.payload.insurance_provider_id === 'string' ? appointment.payload.insurance_provider_id : 'missing', label: insuranceLabel },
           duration,
@@ -243,7 +318,13 @@ export class GastroReportsService {
       for (const item of batch) {
         if (!item) continue;
         counts[item.state] += 1;
-        if (item.patientId) patients.add(item.patientId);
+        if (item.patientId) {
+          patients.add(item.patientId);
+          if (canReadClinic && !patientAges.has(item.patientId)) {
+            const age = ageAtDateOfBirth(item.birthDate, ageAsOf);
+            if (age !== null) patientAges.set(item.patientId, age);
+          }
+        }
         if (item.service) addDistribution(serviceCounts, item.service.key, item.service.label);
         else addDistribution(serviceCounts, 'unavailable', 'Não informado ou sem acesso');
         if (item.insurance) addDistribution(insuranceCounts, item.insurance.key, item.insurance.label);
@@ -253,6 +334,14 @@ export class GastroReportsService {
     }
 
     await this.access.require(user, 'plugin.gastro-reports.read', 'workspace', workspaceId);
+    const ageBandCounts = new Map<string, number>();
+    for (const age of patientAges.values()) {
+      const band = ageBand(age);
+      ageBandCounts.set(band, (ageBandCounts.get(band) || 0) + 1);
+    }
+    const ageBands = [...ageBandCounts.entries()].filter(([, count]) => count >= 5)
+      .sort((left, right) => Number.parseInt(left[0], 10) - Number.parseInt(right[0], 10))
+      .map(([range, count]) => ({ range, count }));
     return {
       from: range.start,
       through: range.until,
@@ -264,6 +353,9 @@ export class GastroReportsService {
         services: [...serviceCounts.values()].sort((left, right) => right.count - left.count || left.label.localeCompare(right.label, 'pt-BR')).slice(0, 10),
         insurance_providers: [...insuranceCounts.values()].sort((left, right) => right.count - left.count || left.label.localeCompare(right.label, 'pt-BR')).slice(0, 10),
         duration_minutes: [...durations.entries()].sort((left, right) => right[1] - left[1] || left[0] - right[0]).slice(0, 10).map(([minutes, count]) => ({ minutes, count })),
+        age_bands: canReadClinic ? ageBands : null,
+        suppressed_age_bands: canReadClinic && ageBands.length < ageBandCounts.size,
+        age_as_of_utc: canReadClinic ? ageAsOf.toISOString().slice(0, 10) : null,
       },
       generated_at: new Date().toISOString(),
     };
@@ -403,6 +495,14 @@ export class GastroReportsService {
 @Controller('gastro-reports')
 export class GastroReportsController {
   constructor(@Inject(GastroReportsService) private readonly reports: GastroReportsService) {}
+  @Get('workspaces/:workspace/birthdays') birthdays(
+    @Req() req: AccessRequest,
+    @Param('workspace') workspace: string,
+    @Query('day') day: string,
+  ) {
+    return this.reports.birthdays(workspace, String(req.orbitUser), day);
+  }
+
   @Get('workspaces/:workspace/agenda-overview') agendaOverview(
     @Req() req: AccessRequest,
     @Param('workspace') workspace: string,

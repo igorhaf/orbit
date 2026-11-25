@@ -22,6 +22,7 @@ export default function GastroInventoryPage() {
   const [direction, setDirection] = useState<'entry' | 'exit'>('entry');
   const [availability, setAvailability] = useState('all');
   const [expiry, setExpiry] = useState('all');
+  const [search, setSearch] = useState('');
   const [directionFilter, setDirectionFilter] = useState('all');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -31,13 +32,13 @@ export default function GastroInventoryPage() {
   const load = useCallback(async (space = workspace) => {
     if (!space) return;
     const [inventory, history] = await Promise.all([
-      api<Product[]>(`/gastro-inventory/workspaces/${space}/products?availability=${availability}&expiry=${expiry}`),
+      api<Product[]>(`/gastro-inventory/workspaces/${space}/products?availability=${availability}&expiry=${expiry}&search=${encodeURIComponent(search)}`),
       api<Movement[]>(`/gastro-inventory/workspaces/${space}/movements?direction=${directionFilter}&limit=100`),
     ]);
     setProducts(inventory);
     setMovements(history);
     if (productId && !inventory.some(product => product.id === productId)) setProductId('');
-  }, [workspace, availability, expiry, directionFilter, productId]);
+  }, [workspace, availability, expiry, directionFilter, productId, search]);
 
   useEffect(() => {
     if (!getToken()) return;
@@ -51,7 +52,7 @@ export default function GastroInventoryPage() {
     return () => { alive = false; };
   }, []);
 
-  useEffect(() => { const timer = window.setTimeout(() => { void load().catch(reason => setError((reason as Error).message)); }, 0); return () => window.clearTimeout(timer); }, [load]);
+  useEffect(() => { const timer = window.setTimeout(() => { void load().catch(reason => setError((reason as Error).message)); }, 200); return () => window.clearTimeout(timer); }, [load]);
   useEffect(() => {
     if (!productId) return;
     void api<Lot[]>(`/gastro-inventory/products/${productId}/lots`).then(rows => { setLots(rows); setLotsProductId(productId); }).catch(reason => setError((reason as Error).message));
@@ -96,6 +97,7 @@ export default function GastroInventoryPage() {
 
       <section className={`${accessPanel} space-y-4`}>
         <div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-lg font-bold">Produtos</h2><p className="text-sm">Saldo atual e lotes com validade.</p></div>
+          <label className="text-sm">Buscar produto ou código<input className={field} type="search" maxLength={100} value={search} onChange={event => setSearch(event.target.value)} placeholder="Nome ou código"/></label>
           <div className="flex flex-wrap gap-2"><label className="text-sm">Disponibilidade<select className={field} value={availability} onChange={event => setAvailability(event.target.value)}><option value="all">Todos</option><option value="available">Com saldo</option><option value="empty">Sem saldo</option><option value="low">Estoque baixo</option></select></label>
             <label className="text-sm">Validade<select className={field} value={expiry} onChange={event => setExpiry(event.target.value)}><option value="all">Todas</option><option value="30days">Vencem em 30 dias</option><option value="expired">Vencidas</option></select></label></div>
         </div>

@@ -1,15 +1,16 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Activity, ArrowUpRight, CalendarDays, ClipboardList, Users } from 'lucide-react';
-import { api, type User, type Workspace } from '@/lib/api';
+import { api, getProfileSimulation, type User, type Workspace } from '@/lib/api';
 import { hasEffectivePermission } from '@/lib/permissions';
 
 type Count = { kind: string; state: string; count: number };
 type Summary = { counts: Count[] };
 type ProfessionalOption = { id: string; label: string };
 type Distribution = { label: string; count: number };
+type BirthdayList = { day: string; total: number; birthdays: Array<{ name: string; day: string }> };
 type DailyOverview = {
   total: number;
   patients: number;
@@ -18,6 +19,9 @@ type DailyOverview = {
     services: Distribution[];
     insurance_providers: Distribution[];
     duration_minutes: Array<{ minutes: number; count: number }>;
+    age_bands: Array<{ range: string; count: number }> | null;
+    suppressed_age_bands: boolean;
+    age_as_of_utc: string | null;
   };
 };
 
@@ -81,11 +85,34 @@ export function GastroOperationsOverview({ user }: { user: User }) {
   const [professionals, setProfessionals] = useState<ProfessionalOption[]>([]);
   const [professionalsWorkspaceId, setProfessionalsWorkspaceId] = useState('');
   const [dailyOverview, setDailyOverview] = useState<DailyOverview | null>(null);
+  const [birthdayState, setBirthdayState] = useState<{ scope: string; list: BirthdayList | null; unavailable: boolean; loading: boolean; requested: boolean; expanded: boolean }>({ scope: '', list: null, unavailable: false, loading: false, requested: false, expanded: false });
+  const [activeProfileSimulation, setActiveProfileSimulation] = useState('');
+  const [profileSimulationVersion, setProfileSimulationVersion] = useState(0);
+  const birthdayRequestScope = JSON.stringify([user.id, user.is_root, [...(user.permissions || [])].sort(), activeProfileSimulation, profileSimulationVersion, workspaceId]);
+  const birthdayScopeRef = useRef(birthdayRequestScope);
+  const currentBirthdayState = birthdayState.scope === birthdayRequestScope ? birthdayState : null;
+  const birthdayList = currentBirthdayState?.list ?? null;
+  const birthdayUnavailable = currentBirthdayState?.unavailable ?? false;
+  const loadingBirthdays = currentBirthdayState?.loading ?? false;
+  const birthdaysExpanded = currentBirthdayState?.expanded ?? false;
+  const birthdaysRequested = currentBirthdayState?.requested ?? false;
+  const updateBirthdayState = useCallback((update: Partial<Omit<typeof birthdayState, 'scope'>>) => {
+    setBirthdayState(current => ({
+      scope: birthdayRequestScope,
+      list: current.scope === birthdayRequestScope ? current.list : null,
+      unavailable: current.scope === birthdayRequestScope ? current.unavailable : false,
+      loading: current.scope === birthdayRequestScope ? current.loading : false,
+      requested: current.scope === birthdayRequestScope ? current.requested : false,
+      expanded: current.scope === birthdayRequestScope ? current.expanded : false,
+      ...update,
+    }));
+  }, [birthdayRequestScope]);
   const [dailyUnavailable, setDailyUnavailable] = useState(false);
   const [loadingDailyOverview, setLoadingDailyOverview] = useState(false);
   const hasPermission = (permission: string) => hasEffectivePermission(user, permission);
   const canReadClinic = hasPermission('plugin.gastro-clinic.read');
   const canReadReports = hasPermission('plugin.gastro-reports.read');
+  const canReadBirthdays = canReadClinic && canReadReports && !activeProfileSimulation;
   const canReadProfessionals = canReadReports && canReadClinic;
   const canReadEncounters = canReadClinic;
   const activeProfessionalId = canReadProfessionals && professionalsWorkspaceId === workspaceId ? professionalId : '';
@@ -147,6 +174,37 @@ export function GastroOperationsOverview({ user }: { user: User }) {
       setLoadingDailyOverview(false);
     }
   }, [activeProfessionalId, canReadReports, periodEnd, periodStart, workspaceId]);
+
+  const loadBirthdays = useCallback(async () => {
+    if (!workspaceId || !canReadBirthdays) { updateBirthdayState({ list: null, unavailable: false }); return; }
+    updateBirthdayState({ requested: true, loading: true });
+    try {
+      const query = new URLSearchParams({ day: localDateValue() });
+      const result = await api<BirthdayList>(`/gastro-reports/workspaces/${encodeURIComponent(workspaceId)}/birthdays?${query}`);
+      if (birthdayScopeRef.current !== birthdayRequestScope) return;
+      updateBirthdayState({ list: result, unavailable: false });
+    } catch {
+      if (birthdayScopeRef.current !== birthdayRequestScope) return;
+      updateBirthdayState({ list: null, unavailable: true });
+    } finally {
+      if (birthdayScopeRef.current === birthdayRequestScope) updateBirthdayState({ loading: false });
+    }
+  }, [birthdayRequestScope, canReadBirthdays, updateBirthdayState, workspaceId]);
+
+  useEffect(() => {
+    birthdayScopeRef.current = birthdayRequestScope;
+  }, [birthdayRequestScope]);
+
+  useEffect(() => {
+    const updateSimulation = () => {
+      birthdayScopeRef.current = `invalid:${birthdayScopeRef.current}`;
+      setActiveProfileSimulation(getProfileSimulation());
+      setProfileSimulationVersion(version => version + 1);
+    };
+    updateSimulation();
+    window.addEventListener('orbit:profile-simulation-changed', updateSimulation);
+    return () => window.removeEventListener('orbit:profile-simulation-changed', updateSimulation);
+  }, []);
 
   useEffect(() => {
     const initialLoad = window.setTimeout(() => { void loadSummary(); }, 0);
@@ -249,18 +307,40 @@ export function GastroOperationsOverview({ user }: { user: User }) {
         <p className="mt-3 min-h-5 text-xs text-[#52666a]" role={dailyUnavailable || periodInvalid ? 'status' : undefined}>
           {loadingDailyOverview ? 'Atualizando movimento…' : periodInvalid ? 'Selecione um intervalo válido de até 31 dias.' : dailyUnavailable ? 'Movimento indisponível para este workspace ou perfil.' : `${dailyOverview?.total ?? 0} agendamento(s) no período selecionado.`}
         </p>
-        {!dailyUnavailable && !periodInvalid && <div className="mt-5 grid gap-3 lg:grid-cols-3">
+        {!dailyUnavailable && !periodInvalid && <div className="mt-5 grid gap-3 lg:grid-cols-2 2xl:grid-cols-4">
           {[
             { id: 'services', title: 'Procedimentos e serviços', rows: dailyOverview?.distributions.services.map(item => ({ label: item.label, value: item.count })) || [] },
             { id: 'insurance', title: 'Convênios', rows: dailyOverview?.distributions.insurance_providers.map(item => ({ label: item.label, value: item.count })) || [] },
             { id: 'duration', title: 'Duração registrada', rows: dailyOverview?.distributions.duration_minutes.map(item => ({ label: `${item.minutes} min`, value: item.count })) || [] },
+            ...(canReadClinic ? [{ id: 'age', title: 'Distribuição etária · faixas de 10 anos', rows: (dailyOverview?.distributions.age_bands || []).map(item => ({ label: `${item.range} anos`, value: item.count })) }] : []),
           ].map(group => <section key={group.id} aria-labelledby={`gastro-daily-${group.id}`} className="rounded-xl border border-[#e0e9e9] bg-[#f7faf9] p-4">
             <h4 id={`gastro-daily-${group.id}`} className="text-sm font-bold text-[#193b3b]">{group.title}</h4>
             {loadingDailyOverview ? <p className="mt-3 text-sm text-[#52666a]">Carregando…</p> : group.rows.length ? <ul className="mt-3 space-y-2 text-sm">
               {group.rows.map((item, index) => <li key={`${item.label}-${index}`} className="flex items-start justify-between gap-3 text-[#52666a]"><span className="min-w-0 break-words">{item.label}</span><span className="shrink-0 font-semibold tabular-nums text-[#193b3b]">{item.value}</span></li>)}
             </ul> : <p className="mt-3 text-sm text-[#52666a]">Sem dados autorizados neste dia.</p>}
+            {group.id === 'age' && dailyOverview?.distributions.suppressed_age_bands && <p className="mt-3 text-xs text-[#52666a]">Faixas com menos de cinco pessoas foram omitidas para proteger a privacidade.</p>}
+            {group.id === 'age' && dailyOverview?.distributions.age_as_of_utc && <p className="mt-1 text-xs text-[#52666a]">Idades calculadas em {new Date(`${dailyOverview.distributions.age_as_of_utc}T00:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}.</p>}
           </section>)}
         </div>}
+      </section>}
+      {canReadBirthdays && <section aria-labelledby="gastro-birthdays-title" className="mt-6 border-t border-[#e0e9e9] pt-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 id="gastro-birthdays-title" className="text-base font-bold text-[#193b3b]">Aniversariantes do dia</h3>
+            <p className="mt-1 text-sm text-[#52666a]">Nomes exibidos para quem tem acesso aos cadastros clínicos; o ano de nascimento não é retornado.</p>
+          </div>
+          <button type="button" onClick={() => { if (!birthdaysRequested || birthdayUnavailable || (birthdayList && birthdayList.total <= 5)) void loadBirthdays(); else updateBirthdayState({ expanded: !birthdaysExpanded }); }} disabled={loadingBirthdays || !workspaceId} className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5] disabled:opacity-60">
+            {loadingBirthdays ? 'Carregando…' : birthdayUnavailable ? 'Tentar novamente' : birthdaysRequested && birthdayList?.total && birthdayList.total > 5 ? birthdaysExpanded ? 'Mostrar menos' : 'Ver lista completa' : birthdaysRequested ? 'Atualizar lista' : 'Carregar lista'}
+          </button>
+        </div>
+        {birthdayUnavailable && <p className="mt-3 text-sm text-[#52666a]" role="status">Não foi possível consultar a lista. Workspaces com mais de 5.000 cadastros precisam de uma projeção indexada antes de habilitar esta consulta.</p>}
+        {birthdayList && <>
+          <p className="mt-3 text-xs text-[#52666a]">{birthdayList.total} pessoa(s) fazem aniversário hoje, conforme a data local do navegador.</p>
+          {birthdayList.total === 0 ? <p className="mt-3 rounded-xl border border-[#e0e9e9] bg-[#f7faf9] p-4 text-sm text-[#52666a]">Nenhum aniversário encontrado para hoje.</p> : <ul className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3" aria-live="polite">
+            {(birthdaysExpanded ? birthdayList.birthdays : birthdayList.birthdays.slice(0, 5)).map((birthday, index) => <li key={`${birthday.day}-${birthday.name}-${index}`} className="rounded-xl border border-[#e0e9e9] bg-[#f7faf9] p-3 text-sm font-medium text-[#193b3b]">{birthday.name}</li>)}
+          </ul>}
+          {!birthdaysExpanded && birthdayList.total > 5 && <p className="mt-2 text-xs text-[#52666a]">Mostrando 5 de {birthdayList.total}.</p>}
+        </>}
       </section>}
     </>}
 

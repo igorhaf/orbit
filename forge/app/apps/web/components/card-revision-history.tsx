@@ -9,30 +9,30 @@ type CardRevision = { revision: number; snapshot: CardRevisionSnapshot; created_
 
 export function CardRevisionHistory({ cardId, currentRevision }: { cardId: string; currentRevision?: number }) {
   const [open, setOpen] = useState(false);
-  const [items, setItems] = useState<CardRevision[] | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [requestRevision, setRequestRevision] = useState(0);
+  const [result, setResult] = useState<{ key: string; items?: CardRevision[]; error?: string } | null>(null);
+  const requestKey = `${cardId}:${requestRevision}`;
+  const isCurrentResult = result?.key === requestKey;
+  const items = isCurrentResult ? result.items ?? null : null;
+  const error = isCurrentResult ? result.error ?? '' : '';
+  const loading = open && !isCurrentResult;
 
   useEffect(() => {
     if (!open) return;
     let active = true;
-    setItems(null);
-    setLoading(true);
-    setError('');
     void api<CardRevision[]>(`/cards/${cardId}/revisions`)
-      .then(rows => { if (active) setItems(Array.isArray(rows) ? rows : []); })
-      .catch(cause => { if (active) setError((cause as Error).message || 'Não foi possível carregar o histórico.'); })
-      .finally(() => { if (active) setLoading(false); });
+      .then(rows => { if (active) setResult({ key: requestKey, items: Array.isArray(rows) ? rows : [] }); })
+      .catch(cause => { if (active) setResult({ key: requestKey, error: (cause as Error).message || 'Não foi possível carregar o histórico.' }); });
     return () => { active = false; };
-  }, [cardId, open]);
+  }, [cardId, open, requestKey]);
 
   function reload() {
-    setItems(null);
     setOpen(true);
+    setRequestRevision(value => value + 1);
   }
 
   return <section className="rounded-lg border border-[#dfe1e6] bg-white p-3 dark:border-[#80909d] dark:bg-[#22272b]">
-    <button type="button" aria-expanded={open} aria-controls={`card-revision-history-${cardId}`} onClick={() => setOpen(value => !value)} className="flex min-h-11 w-full items-center gap-2 text-left text-sm font-semibold">
+    <button type="button" aria-expanded={open} aria-controls={`card-revision-history-${cardId}`} onClick={() => { if (!open) setRequestRevision(value => value + 1); setOpen(value => !value); }} className="flex min-h-11 w-full items-center gap-2 text-left text-sm font-semibold">
       <History size={16} aria-hidden="true"/><span className="flex-1">Histórico de alterações</span>{open ? <ChevronUp size={16} aria-hidden="true"/> : <ChevronDown size={16} aria-hidden="true"/>}
     </button>
     {open && <div id={`card-revision-history-${cardId}`} className="mt-2 border-t border-[#dfe1e6] pt-3 dark:border-[#80909d]">

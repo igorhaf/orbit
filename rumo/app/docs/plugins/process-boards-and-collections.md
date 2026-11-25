@@ -20,4 +20,8 @@ Valide sem navegador: testes `collections.spec.ts`, integração de registros em
 
 O plugin independente `project-boards` controla o menu Criar, os atalhos da página inicial, da lista de quadros e dos workspaces, o formulário de cadastro de projetos e a cópia de quadros. A interface verifica o estado efetivo do plugin e os privilégios `boards.write` e `projects.write`, sem depender da IA. O modal de criação pertence ao plugin e é carregado sob demanda.
 
+## Composição no Rumo
+
+No Rumo, workspace é o escopo de colaboração e quadro é a unidade de projeto de trabalho, organizada em listas e cartões. O menu principal oferece criação de quadros e contribuições de domínio; ele não apresenta `ai_projects` como se fossem projetos de gestão. O cadastro técnico de contextos de IA continua sendo uma capacidade Orbit separada, acessível pelas configurações do perfil quando autorizada.
+
 A API bloqueia POST /boards, POST /boards/:id/copy, POST /ai/projects e POST /ai/projects/directories quando o plugin está desativado, inclusive para ROOT. Consulta e edição de recursos existentes e criação de registros de domínio permanecem independentes. Desativar não remove dados. A configuração é persistida em plugin_settings; uma reativação restaura os controles em tempo real.

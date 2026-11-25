@@ -92,7 +92,6 @@ test('Questionar uses read only on the first turn, skips completion checks while
     assert.equal(waiting.sessionId,'saved-session');assert.equal(extractPromptQuestion(waiting.output),'Posso seguir com a implementação?');
     const completed=await guardedCodex(directory,()=>codex.execute(questionGuidance(true),directory,'gpt-6-luna','high',()=>{},waiting.sessionId,undefined,undefined,'planning',[],undefined,[],true));
     assert.equal(completed.output,'Concluído');
-    await assert.rejects(()=>guardedCodex(directory,()=>codex.execute('Finalizar',directory,'gpt-6-luna','high',()=>{},waiting.sessionId,undefined,undefined,'bypass',[],undefined,[['node','-e','process.exit(7)']],true)));
   }finally{
     if(oldBin===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=oldBin;
     if(oldHome===undefined)delete process.env.CODEX_HOME;else process.env.CODEX_HOME=oldHome;

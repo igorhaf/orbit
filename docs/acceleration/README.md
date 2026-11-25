@@ -10,7 +10,7 @@ O ponto de entrada é `npm run orbit -- <comando>` na raiz. As ferramentas usam 
 | Dependências e compatibilidade | Contratos/SDK existentes, `catalog`, `shared check` e `scripts/verify-plugin-compatibility.mjs` |
 | Catálogo de capacidades | Descoberta estática dos plugins reais, capabilities, ações, permissões, eventos e dependências, sem iniciar a aplicação |
 | Novo produto por configuração | `generate product` usa Workspace por padrão, com perfil declarativo, portas/banco próprios e runner nativo |
-| Simulação ROOT em produtos novos | Contexto por papel incluído na base DEV; o gerador documenta cobertura de papéis, fixtures próprias e fail-closed |
+| Simulação ROOT em produtos novos | Contexto genérico do Core compartilhado acompanha a base Workspace padrão; o host percorre os papéis do catálogo vigente e plugins de domínio ativos acrescentam fixtures próprias. O gerador documenta cobertura, isolamento e fail-closed |
 | Política de IA em produtos novos | Perfis declaram `assistive-only`; `generate product` recusa plugins de código inclusive por dependência e gera configuração `.orbit` somente com `filesystem.read` |
 | Plugins e extensões desacopladas | `generate plugin`, incluindo `--extends`, fixtures e stub opt-in |
 | Stubs | Adaptador de exemplo gerado, com contrato explícito e bloqueio em produção |
@@ -71,7 +71,7 @@ Exemplo de aplicação seletiva após revisar a lista devolvida pelo dry-run:
 node tools/orbit/cli.mjs reconcile product --runtime rumo --base prod --write-safe --paths apps/api/src/plugins/card-types.ts,apps/web/app/boards/page.tsx
 ```
 
-Diferenças de marca e composição que foram revisadas como intencionais podem ser anotadas sem alterar o produto. O registro exige caminhos explícitos e motivo, captura hashes atuais da base e do produto e grava somente `generation.manifest.json`; quando o snapshot inicial não continha o arquivo, registra `baselineSha256: null` e `baselineStatus: not-captured-at-generation`, sem inventar equivalência histórica. Se qualquer lado mudar depois, a auditoria marca o registro para nova revisão. Isso preserva a proveniência, não substitui integração comum nem aprova regras institucionais.
+Diferenças de marca e composição que foram revisadas como intencionais podem ser anotadas sem alterar o produto. O registro exige caminhos explícitos e motivo, captura hashes atuais da base e do produto e grava somente `generation.manifest.json`; quando o snapshot inicial não continha o arquivo, registra `baselineSha256: null` e `baselineStatus: not-captured-at-generation`, sem inventar equivalência histórica. A auditoria compara o estado atual com todo o histórico append-only: um par de hashes já revisado continua reconhecido se o produto voltar exatamente a ele; uma combinação nova é marcada para revisão e pode ser registrada novamente com caminho e motivo explícitos. Se a base deixar de conter um caminho que o produto preserva, ele aparece como `target-only`; a ferramenta não o apaga. Isso preserva a proveniência, não substitui integração comum nem aprova regras institucionais.
 
 ```sh
 node tools/orbit/cli.mjs reconcile product --runtime rumo --base prod --record-intentional --paths apps/web/app/globals.css,apps/web/app/layout.tsx,apps/web/app/page.tsx,apps/web/components/orbit-shell-ui.tsx --reason "A identidade visual e a home de quadros são composição própria do Rumo."

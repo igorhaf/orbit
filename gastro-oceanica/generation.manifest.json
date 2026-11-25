@@ -3441,6 +3441,123 @@
           "targetSha256": "f5c2c02c35b6ab3129d0c98ebb725151525982fd37a131ec345d437ee928b920"
         }
       ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "52d0e2de6ac65b2b161b636308718a4bb32117617beb11b0d5f35a95be9b6fd8",
+      "reason": "A identidade visual e a composição da home administrativa da Gastro Oceânica são próprias do domínio; preservar estes caminhos ao acompanhar o Workspace.",
+      "recordedAt": "2026-11-25T05:59:29.904Z",
+      "files": [
+        {
+          "path": "apps/web/app/globals.css",
+          "baselineSha256": "17dcfb74b96a1cfe5b939690988cef041bdbd7f595ae9989f9112ba86e70e9c3",
+          "baselineStatus": "captured",
+          "sourceSha256": "005f96d7c38e8612154ca92dde1c2f60a8c2f1ce8bf685b4e0281905e050a0df",
+          "targetSha256": "6647a961d08d00057c1fcfecdd357f12c4f8cd09da67120e07aa40824a7abd1d"
+        },
+        {
+          "path": "apps/web/app/layout.tsx",
+          "baselineSha256": "0e441af235e07c0aa463735a396050dc5551cfcbe9b0ac669168e2c57d4a4caf",
+          "baselineStatus": "captured",
+          "sourceSha256": "d94c72b5e2ffa9b91a04f081629d01c590eac9a3abf3348b4e2c9fdcea1daa48",
+          "targetSha256": "50eda9e6fdc0b04c7b97fdbaa81c80e9b05c2097825de44b655d91d32f6ed33b"
+        },
+        {
+          "path": "apps/web/app/page.tsx",
+          "baselineSha256": "c6099c601c4188e9fbbce0dcb3875c105ba93e4fbfadb15ffffd893e877ec838",
+          "baselineStatus": "captured",
+          "sourceSha256": "e74b7c9cb121518415b265c54f0f7882a0c7a089dd48129d810b0bf60fd9b4de",
+          "targetSha256": "2e208fdd2014129d95a94bfc68bdde3e8fb9134f21cd55baea15858394ed669e"
+        },
+        {
+          "path": "apps/web/components/orbit-shell-ui.tsx",
+          "baselineSha256": "20bea46e1d33970561046b31994735557620a6b0a942c2e84fc2f7ecd974ed36",
+          "baselineStatus": "captured",
+          "sourceSha256": "4641bffc64504699c9fcf17cb72570bc67cf79ba8a444df652a6a4d1fff18e70",
+          "targetSha256": "4c9c218ea72b9ddf0801cee17564139e6e2795ca8e60bd8582ab0d60a14e16ef"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "7b137735f67882c1ce3acc39dccc6ca18004e0f2d000b30ab59f9924cede717d",
+      "reason": "README e documentação de instalação da Gastro Oceânica descrevem a identidade e a operação administrativa próprias do produto; preservar esta versão revisada ao acompanhar Workspace.",
+      "recordedAt": "2026-11-25T06:10:40.813Z",
+      "files": [
+        {
+          "path": "README.md",
+          "baselineSha256": "5218157d3c93592c8a0c8b19173ebc874107e3842b5c91f65ab3ff533abb5a19",
+          "baselineStatus": "captured",
+          "sourceSha256": "5c779858a7ca9b0503b9bc3ccbd734139daf3b19134a688314bdc68d747fb080",
+          "targetSha256": "0221273ffae6a594edd056f6d2ce2f420c0c1c1fcda744b23b1e03c3c895a3be"
+        },
+        {
+          "path": "docs/installation.md",
+          "baselineSha256": "97ee0f84cbde5352b72bef975a197975db59487ba71a1bfab290c8cc6de7d38e",
+          "baselineStatus": "captured",
+          "sourceSha256": "f2b90bd8e79b8fed0e7d9cd5909e066bb2d34fb47228d6fc9411fc1926b6ac90",
+          "targetSha256": "d74075e886d158f01cedf2979a3e9614489c496a8eb366c5324ad773b3bedc60"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "3ad35c66228ee01c8cf31fa90d7b64630e5419d35e2516cf6b825e60d6c11d0b",
+      "reason": "As páginas de acesso e quadros da Gastro compõem a navegação administrativa própria do produto; preservar esta experiência ao acompanhar Workspace.",
+      "recordedAt": "2026-11-25T06:12:40.739Z",
+      "files": [
+        {
+          "path": "apps/web/app/access/page.tsx",
+          "baselineSha256": "a4adab78e83210ca6d3dbfa3cca886e9a277c235ba002b668e4ca929d8c78a16",
+          "baselineStatus": "captured",
+          "sourceSha256": "b92c896f29ad6ceae43b64cdcf59ee4285be3bdd20024459acb375aafdc611bc",
+          "targetSha256": "d439d7468fa3a2af3adcafbfbb157b68d704d83951d029c312cd93d6760d71b0"
+        },
+        {
+          "path": "apps/web/app/board/[id]/page.tsx",
+          "baselineSha256": "79f3825e4f26ae2749a779c1343a79614904321bcc7e2dbe10ee138382d39aa2",
+          "baselineStatus": "captured",
+          "sourceSha256": "3b8ffd682c8171e29797662de3362c05e4d65f26a35847a153b1a09c8f48c723",
+          "targetSha256": "c48ee6f55cf33e7c5c6d71afcbcd6ace85d47575c48224b5c57a27d1cc6730f0"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "83f3367769666af7bea832770af2cf5a75a22f191bd7ee6511666917c7c85c5c",
+      "reason": "A spec e o serviço de acesso preservam os contratos Orbit e acrescentam o contexto ROOT e permissões de domínio da Gastro; main registra a composição administrativa assistiva validada pelo catálogo. Preservar a adaptação do produto e os guards atuais ao acompanhar Workspace.",
+      "recordedAt": "2026-11-25T06:17:34.327Z",
+      "files": [
+        {
+          "path": "apps/api/src/access/access.spec.ts",
+          "baselineSha256": "86216b8115037e2cad843a1d6787f347a2df12362885116bbb43a14d148a19d7",
+          "baselineStatus": "captured",
+          "sourceSha256": "f5c81312eee1fc249ad66a709f30c8cfdaa81dbff8c1df1b13e9c1e8c152a382",
+          "targetSha256": "c3ca312202b588f68888c40b8a4b69833bb40f290fb813ccdfcc784d81de1664"
+        },
+        {
+          "path": "apps/api/src/access/access.ts",
+          "baselineSha256": "9ade3f59cfebc7640ed0bfca6dc8cce8e6bd0b5b349d09fe16a176a1f5f4ffc7",
+          "baselineStatus": "captured",
+          "sourceSha256": "b9da292d1cb9800beafc0263ab0a985a67d44b1063595f3462fa0f4cfe61eb61",
+          "targetSha256": "2e774b37881d2d8e9d4fff0af88c3988b635a9f24177488ae7e025e0cc86150c"
+        },
+        {
+          "path": "apps/api/src/main.ts",
+          "baselineSha256": "e82042f76d33c01d8df26cdd9b490521b4b049b023532b467b478620f4a5fd11",
+          "baselineStatus": "captured",
+          "sourceSha256": "c9c30aa45cd53a9a646c0ff710d146832e266aa8bca01cdc6bc03448a5b2b6da",
+          "targetSha256": "7e8d8d83332b3e38b23ade1fb9ca2999f91e69f42c7b4b44e0063f7d136c3d81"
+        }
+      ]
     }
   ]
 }

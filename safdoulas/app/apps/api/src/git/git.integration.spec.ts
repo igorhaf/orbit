@@ -42,7 +42,9 @@ test('Git plugin versions without deploy, uses configured branches and tracks a 
     const card=(await db.one<{id:string}>('INSERT INTO cards(list_id,title,description) VALUES($1,$2,$3) RETURNING id',[list,'Build feature','']))!.id;
     const plugin=new GitPlugin(db,new FeaturesService(db),new SecretVault());
     const registry=new PluginRegistry();registry.register(gitPluginDefinition(plugin));
-    assert.deepEqual(registry.catalog().find(item=>item.id==='git')?.actions.map(action=>action.id),['history','commit','operation','repository_operation','deploy']);
+    const gitIsHidden=(process.env.ORBIT_HIDDEN_PLUGINS||'').split(',').map(value=>value.trim()).includes('git');
+    if(gitIsHidden)assert.equal(registry.catalog().find(item=>item.id==='git'),undefined);
+    else assert.deepEqual(registry.catalog().find(item=>item.id==='git')?.actions.map(action=>action.id),['history','commit','operation','repository_operation','deploy']);
     await assert.rejects(()=>plugin.addRepository(project,owner,{name:'Missing',relative_path:'./dev',branches:['main']}),/pasta do repositório não existe/);
     const repo=await plugin.addRepository(project,owner,{name:'App',relative_path:'.',branches:['main','develop'],remote_name:'origin'}) as {id:string};
     const empty=await plugin.projectConfig(project,owner);assert.equal(empty.targets.length,0);

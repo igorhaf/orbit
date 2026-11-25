@@ -31,7 +31,7 @@ export function inventoryMinimum(value: unknown, fallback = 0) {
 const requestFingerprint = (value: Record<string, unknown>) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 export const gastroInventoryPlugin: PluginDefinition = {
-  id: 'gastro-inventory', name: 'Estoque clínico', version: '1.2.0', parentPlugin: 'gastro-clinic', dependencies: ['gastro-clinic'],
+  id: 'gastro-inventory', name: 'Estoque clínico', version: '1.3.0', parentPlugin: 'gastro-clinic', dependencies: ['gastro-clinic'],
   description: 'Produtos, lotes e movimentos de estoque com saldo transacional e histórico imutável.',
   capabilities: [
     { id: 'read', name: 'Consultar estoque', permissions: ['plugin.gastro-inventory.read'] },
@@ -65,9 +65,10 @@ export class GastroInventoryService {
     if (!await this.db.one('SELECT id FROM workspaces WHERE id=$1 AND archived_at IS NULL', [workspaceId])) fail('Workspace não encontrado ou arquivado.', 404);
   }
 
-  async products(workspaceId: string, user: string, availability = 'all', expiry = 'all') {
+  async products(workspaceId: string, user: string, availability = 'all', expiry = 'all', rawSearch: string | undefined = '') {
     await this.workspace(user, workspaceId);
     if (!['all', 'available', 'empty', 'low'].includes(availability) || !['all', 'expired', '30days'].includes(expiry)) fail('Filtro de estoque inválido.');
+    const search = cleanText(rawSearch, 'Busca', 100, false) || '';
     return this.db.query(`SELECT p.id,p.workspace_id,p.code,p.name,p.unit,p.minimum,p.tracks_lots,p.current_balance,p.archived_at,
         COALESCE(SUM(l.current_balance),0)::int AS lot_balance,
         MIN(l.expires_on) FILTER (WHERE l.current_balance>0) AS next_expiry,
@@ -79,7 +80,8 @@ export class GastroInventoryService {
           OR ($2='low' AND p.minimum>0 AND p.current_balance<=p.minimum))
         AND ($3='all' OR ($3='expired' AND EXISTS(SELECT 1 FROM gastro_inventory_lots el WHERE el.product_id=p.id AND el.current_balance>0 AND el.expires_on<CURRENT_DATE))
           OR ($3='30days' AND EXISTS(SELECT 1 FROM gastro_inventory_lots el WHERE el.product_id=p.id AND el.current_balance>0 AND el.expires_on>=CURRENT_DATE AND el.expires_on<CURRENT_DATE+30)))
-      GROUP BY p.id ORDER BY p.name,p.id`, [workspaceId, availability, expiry]);
+        AND ($4='' OR position(lower($4) in lower(p.name))>0 OR position(lower($4) in lower(COALESCE(p.code,'')))>0)
+      GROUP BY p.id ORDER BY p.name,p.id`, [workspaceId, availability, expiry, search]);
   }
 
   async createProduct(workspaceId: string, user: string, input: ProductInput) {
@@ -232,7 +234,7 @@ export class GastroInventoryService {
 @Controller('gastro-inventory')
 export class GastroInventoryController {
   constructor(@Inject(GastroInventoryService) private readonly inventory: GastroInventoryService) {}
-  @Get('workspaces/:workspace/products') products(@Req() req: AccessRequest, @Param('workspace') workspace: string, @Query('availability') availability?: string, @Query('expiry') expiry?: string) { return this.inventory.products(workspace, String(req.orbitUser), availability, expiry); }
+  @Get('workspaces/:workspace/products') products(@Req() req: AccessRequest, @Param('workspace') workspace: string, @Query('availability') availability?: string, @Query('expiry') expiry?: string, @Query('search') search?: string) { return this.inventory.products(workspace, String(req.orbitUser), availability, expiry, search); }
   @Post('workspaces/:workspace/products') create(@Req() req: AccessRequest, @Param('workspace') workspace: string, @Body() body: ProductInput) { return this.inventory.createProduct(workspace, String(req.orbitUser), body); }
   @Patch('products/:id') update(@Req() req: AccessRequest, @Param('id') productId: string, @Body() body: ProductInput) { return this.inventory.updateProduct(productId, String(req.orbitUser), body); }
   @Post('products/:id/archive') archive(@Req() req: AccessRequest, @Param('id') productId: string) { return this.inventory.archiveProduct(productId, String(req.orbitUser)); }

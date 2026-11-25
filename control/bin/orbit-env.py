@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Environment operations are deliberately limited to explicit services."""
 import hashlib
+import json
 import os
 from pathlib import Path
+import socket
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -10,6 +12,8 @@ from urllib.parse import unquote, urlparse
 from uuid import uuid4
 
 COMPOSE = '/home/meada/projetos/orbit/compose.yml'
+ORBIT_ROOT = Path(__file__).resolve().parents[2]
+WORKSPACE_MANIFEST = ORBIT_ROOT / 'orbit.workspace.json'
 SNAPSHOTS = Path('/control/snapshots')
 SERVICES = {'dev': ('db-dev', 'dev'), 'prod': ('db-prod', 'api-prod', 'web-prod')}
 RUNTIME = {'dev': ('dev',), 'prod': ('api-prod', 'web-prod')}
@@ -146,11 +150,60 @@ def file_digest(path):
     return digest.hexdigest()
 
 
+def local_port_status(port):
+    try:
+        with socket.create_connection(('127.0.0.1', port), timeout=0.25):
+            return 'LISTENING'
+    except ConnectionRefusedError:
+        return 'NO LISTENER'
+    except (TimeoutError, socket.timeout):
+        return 'UNKNOWN (timeout)'
+    except OSError as error:
+        return f'UNKNOWN ({error.__class__.__name__})'
+
+
+def show_runtime_status():
+    """Read-only local TCP presence for every configured Orbit runtime."""
+    try:
+        with WORKSPACE_MANIFEST.open(encoding='utf-8') as manifest_file:
+            manifest = json.load(manifest_file)
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(f'Manifesto Orbit indisponível ou inválido: {error.__class__.__name__}.') from error
+    if not isinstance(manifest, dict):
+        raise ValueError('O manifesto Orbit tem formato inválido.')
+    runtimes = manifest.get('runtimes')
+    if not isinstance(runtimes, list) or not runtimes:
+        raise ValueError('O manifesto Orbit não declara runtimes.')
+
+    print('Estado local dos runtimes Orbit (somente conexão TCP; não verifica saúde da aplicação):')
+    for runtime in runtimes:
+        if not isinstance(runtime, dict):
+            raise ValueError('O manifesto contém um runtime inválido.')
+        runtime_id = runtime.get('id')
+        name = runtime.get('name') or runtime_id
+        app = runtime.get('app')
+        if not isinstance(runtime_id, str) or not isinstance(name, str) or not isinstance(app, str):
+            raise ValueError('O manifesto contém runtime sem identidade ou caminho válidos.')
+        app_path = (ORBIT_ROOT / app).resolve()
+        if app_path != ORBIT_ROOT and ORBIT_ROOT not in app_path.parents:
+            raise ValueError(f'Caminho da aplicação fora do monorepo: {runtime_id}.')
+        path_status = 'APP OK' if app_path.is_dir() else 'APP MISSING'
+        endpoints = []
+        for label, key in (('web', 'webPort'), ('api', 'apiPort')):
+            port = runtime.get(key)
+            if type(port) is not int or not 1 <= port <= 65535:
+                raise ValueError(f'Porta {key} inválida para o runtime {runtime_id}.')
+            endpoints.append(f'{label}:{port} {local_port_status(port)}')
+        print(f'{name} ({runtime_id}) · {app} · {path_status} · ' + ' · '.join(endpoints))
+
+
 def main(args):
     if not args:
-        raise ValueError('Use status, health, logs, start, stop, restart, rebuild, migrate, snapshot, restore, reset-data, sync-data ou destroy.')
+        raise ValueError('Use runtimes (leitura local), status, health, logs, start, stop, restart, rebuild, migrate, snapshot, restore, reset-data, sync-data ou destroy.')
     action = args[0]
-    if action == 'status' and len(args) == 1:
+    if action == 'runtimes' and len(args) == 1:
+        show_runtime_status()
+    elif action == 'status' and len(args) == 1:
         compose('ps', '-a')
     elif action == 'health' and len(args) == 2:
         name = require_environment(args)

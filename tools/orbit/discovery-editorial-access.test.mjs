@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const runtimes = new Map(JSON.parse(readFileSync(join(root, 'orbit.workspace.json'), 'utf8')).runtimes.map(runtime => [runtime.id, runtime]));
 const simulation = {
-  dev: `require('./apps/api/src/access/profile-simulation-context.ts').profileSimulationContext.run({actorId: root, profile: {id: 'administrator', name: 'Fixture', permissions: [permission]}}, fn)`,
+  dev: `access.runRequest(async () => { await access.activateProfileSimulation(root, 'administrator'); await fn(); })`,
   prod: `access.runRequest(async () => { await access.activateProfileSimulation(root, 'administrator'); await fn(); })`,
   safdoulas: `new Promise((resolve, reject) => access.runRequestContext(() => { access.setProfileSimulation(root, {actorId: root, roleId: 'administrator', name: 'Fixture', permissions: [permission]}); fn().then(resolve, reject); }))`,
   suinda: `access.runWithRequestContext({path: '/fixture', method: 'GET'}, async () => { access.setProfileSimulation(root, 'administrator', 'Fixture', [permission]); await fn(); })`,

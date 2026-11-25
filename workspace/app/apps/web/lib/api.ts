@@ -19,6 +19,7 @@ export type User = {
   role?: string;
   direct_board_share?: boolean;
   is_root?: boolean;
+  /** True when this authenticated session belongs to ROOT, including simulated mode. */
   is_root_actor?: boolean;
   permissions?: string[];
 };
@@ -173,7 +174,7 @@ export function profileSimulationHeaders():Record<string,string>{const roleId=ge
 export function profileSimulationSocketAuth(){return orbitSocketAuth()}
 export function watchOrbitProfileSimulation<T extends {auth:unknown;disconnect:()=>unknown;connect:()=>unknown}>(socket:T){const refresh=()=>{socket.disconnect();socket.auth=orbitSocketAuth() as T['auth'];socket.connect()};window.addEventListener('orbit:profile-simulation-changed',refresh);return()=>window.removeEventListener('orbit:profile-simulation-changed',refresh)}
 export const setSession = (token: string, user: User) => {
-  localStorage.removeItem(PROFILE_SIMULATION_STORAGE_KEY);
+  setProfileSimulation(null);
   localStorage.setItem('orbit_token', token);
   localStorage.setItem('orbit_user', JSON.stringify(user));
   applyTheme(user.preferences?.theme || 'light');
@@ -181,7 +182,7 @@ export const setSession = (token: string, user: User) => {
   window.dispatchEvent(new Event('account:changed'));
 };
 export const clearSession = () => {
-  localStorage.removeItem(PROFILE_SIMULATION_STORAGE_KEY);
+  setProfileSimulation(null);
   localStorage.removeItem('orbit_token');
   localStorage.removeItem('orbit_user');
   applyTheme('light');

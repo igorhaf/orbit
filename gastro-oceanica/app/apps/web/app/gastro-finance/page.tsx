@@ -11,6 +11,7 @@ type CostCenter = { id: string; name: string };
 type FinancePaymentMethod = { id: string; method_type: string; display_name: string; enabled: boolean };
 type FinanceBankAccount = { id: string; account_name: string; bank_name: string; opening_balance_minor: string; opening_balance_date: string | null };
 type AccountTransfer = { id: string; source_account_id: string; source_account_label: string; destination_account_id: string; destination_account_label: string; amount_minor: string; transfer_date: string; note: string; created_at: string };
+type FinanceSummary = { direction: Entry['direction']; entry_count: string; void_count: string; recorded_minor: string; settled_minor: string; outstanding_minor: string };
 const field = accessInput;
 const maxAmountMinor = 99_999_999_999_999;
 const bankNames = ['Não é Conta Corrente (Ex: Caixinha)', 'Banco do Brasil', 'Bradesco', 'Itaú', 'Santander', 'Banco de Brasília', 'Banco do Nordeste', 'Banco Real', 'Banco Safra', 'Bancoob', 'Banestes', 'BankBoston', 'Banpara', 'Banrisul', 'BCN', 'Caixa Econômica', 'Citibank', 'Credisan', 'HSBC', 'Mercantil do Brasil', 'Nossa Caixa', 'Sicoob', 'Sicredi', 'Sudameris', 'Unibanco', 'Viacredi', 'Outro Banco'];
@@ -39,9 +40,13 @@ function parseOpeningBalance(value: string) {
 }
 
 function money(value: string | number) {
-  const minor = Number(value);
-  if (!Number.isSafeInteger(minor)) return '—';
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(minor / 100);
+  const raw = String(value);
+  if (!/^-?\d+$/.test(raw)) return '—';
+  const minor = BigInt(raw), zero = BigInt(0), hundred = BigInt(100);
+  const negative = minor < zero, absolute = negative ? -minor : minor;
+  const whole = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 }).format(absolute / hundred);
+  const cents = String(absolute % hundred).padStart(2, '0');
+  return `${negative ? '−' : ''}R$ ${whole},${cents}`;
 }
 
 export default function GastroFinancePage() {
@@ -55,6 +60,7 @@ export default function GastroFinancePage() {
   const [paymentMethods, setPaymentMethods] = useState<FinancePaymentMethod[]>([]);
   const [bankAccounts, setBankAccounts] = useState<FinanceBankAccount[]>([]);
   const [accountTransfers, setAccountTransfers] = useState<AccountTransfer[]>([]);
+  const [summary, setSummary] = useState<FinanceSummary[] | null>(null);
   const [direction, setDirection] = useState('all');
   const [status, setStatus] = useState('all');
   const [entryDirection, setEntryDirection] = useState<Entry['direction']>('receivable');
@@ -82,8 +88,8 @@ export default function GastroFinancePage() {
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(async (workspaceId = workspace) => {
-    if (!workspaceId) { setEntries([]); setMovements([]); setCategories([]); setCostCenters([]); setPaymentMethods([]); setBankAccounts([]); setAccountTransfers([]); return; }
-    const [entryRows, movementRows, categoryRows, costCenterRows, paymentMethodRows, bankAccountRows, transferRows] = await Promise.all([
+    if (!workspaceId) { setEntries([]); setMovements([]); setCategories([]); setCostCenters([]); setPaymentMethods([]); setBankAccounts([]); setAccountTransfers([]); setSummary(null); return; }
+    const [entryRows, movementRows, categoryRows, costCenterRows, paymentMethodRows, bankAccountRows, transferRows, summaryRows] = await Promise.all([
       api<Entry[]>(`/gastro-finance/workspaces/${workspaceId}/entries?direction=${direction}&status=${status}&limit=300`),
       api<Movement[]>(`/gastro-finance/workspaces/${workspaceId}/movements?limit=300`),
       api<FinanceCategory[]>(`/gastro-finance/workspaces/${workspaceId}/categories`),
@@ -91,6 +97,7 @@ export default function GastroFinancePage() {
       api<FinancePaymentMethod[]>(`/gastro-finance/workspaces/${workspaceId}/payment-methods`),
       api<FinanceBankAccount[]>(`/gastro-finance/workspaces/${workspaceId}/bank-accounts`),
       api<AccountTransfer[]>(`/gastro-finance/workspaces/${workspaceId}/account-transfers?limit=300`),
+      api<FinanceSummary[]>(`/gastro-finance/workspaces/${workspaceId}/summary`),
     ]);
     setEntries(entryRows);
     setMovements(movementRows);
@@ -99,6 +106,7 @@ export default function GastroFinancePage() {
     setPaymentMethods(paymentMethodRows);
     setBankAccounts(bankAccountRows);
     setAccountTransfers(transferRows);
+    setSummary(summaryRows);
   }, [workspace, direction, status]);
 
   useEffect(() => {
@@ -132,7 +140,7 @@ export default function GastroFinancePage() {
     {message && <p role="status" className="rounded-lg bg-[#dcfff1] p-3 text-sm">{message}</p>}
     <section className={accessPanel}>
       <label className="block max-w-xl text-sm font-semibold">Workspace
-        <select aria-label="Selecionar workspace financeiro" className={field} value={workspace} onChange={event => setWorkspace(event.target.value)}>
+        <select aria-label="Selecionar workspace financeiro" className={field} value={workspace} onChange={event => { setSummary(null); setWorkspace(event.target.value); }}>
           <option value="">Selecione um workspace</option>
           {workspaces.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
@@ -140,6 +148,20 @@ export default function GastroFinancePage() {
     </section>
 
     {workspace && <>
+      {summary && <section className={`${accessPanel} space-y-4`}>
+        <div><h2 className="text-lg font-bold">Resumo administrativo do livro auxiliar</h2><p className="text-sm text-[#626f86]">Todo o histórico do workspace. Exclui lançamentos anulados; liquidações consideram estornos registrados. Não representa saldo bancário, fluxo de caixa ou escrituração contábil.</p></div>
+        <div className="grid gap-3 md:grid-cols-2">
+          {summary.map(row => <article key={row.direction} className="rounded-lg border p-4">
+            <h3 className="font-semibold">{row.direction === 'receivable' ? 'A receber' : 'A pagar'}</h3>
+            <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
+              <div><dt className="text-[#626f86]">Lançado</dt><dd className="font-semibold tabular-nums">{money(row.recorded_minor)}</dd></div>
+              <div><dt className="text-[#626f86]">Liquidado</dt><dd className="font-semibold tabular-nums">{money(row.settled_minor)}</dd></div>
+              <div><dt className="text-[#626f86]">Em aberto</dt><dd className="font-semibold tabular-nums">{money(row.outstanding_minor)}</dd></div>
+            </dl>
+            <p className="mt-3 text-xs text-[#626f86]">{row.entry_count} lançamento(s) ativo(s) · {row.void_count} anulado(s)</p>
+          </article>)}
+        </div>
+      </section>}
       <section className={`${accessPanel} space-y-4`}>
         <div><h2 className="text-lg font-bold">Contas bancárias</h2><p className="text-sm text-[#626f86]">Cadastro de conta e saldo inicial informado. Esse valor permanece como configuração administrativa; não compõe o saldo dos lançamentos nem se conecta a bancos.</p></div>
         <form className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" onSubmit={event => {

@@ -190,6 +190,48 @@ test('intentional product divergence records hashes and rationale without changi
     write('workspace/app/apps/web/globals.css', 'new workspace shell');
     const drifted = auditProductReconciliation({ ...options, paths: undefined, reason: undefined });
     assert.equal(drifted.counts['intentional-divergence-drift'], 1);
+
+    const rerecorded = recordIntentionalProductDivergences({
+      ...options,
+      reason: 'A identidade do produto foi revisada contra a nova base Workspace.',
+    });
+    assert.equal(rerecorded.counts['intentional-divergence'], 1);
+    write('workspace/app/apps/web/globals.css', 'workspace theme');
+    const revertedToReviewed = auditProductReconciliation({ ...options, paths: undefined, reason: undefined });
+    assert.equal(revertedToReviewed.counts['intentional-divergence'], 1);
+    assert.equal(revertedToReviewed.counts['intentional-divergence-drift'] || 0, 0);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('a reviewed file removed from the new base remains a product-only file', () => {
+  const root = mkdtempSync(join(tmpdir(), 'orbit-product-reconcile-upstream-removal-'));
+  const write = (path, value) => { const full = resolve(root, path); mkdirSync(full.slice(0, full.lastIndexOf('/')), { recursive: true }); writeFileSync(full, value); };
+  const digest = value => createHash('sha256').update(value).digest('hex');
+  try {
+    write('products/demo/app/apps/api/branding.ts', 'product branding');
+    write('forge/app/apps/api/branding.ts', 'historical forge branding');
+    write('products/demo/product.profile.json', JSON.stringify({ id: 'demo', app: 'products/demo/app', basedOn: 'dev' }));
+    write('products/demo/generation.manifest.json', JSON.stringify({
+      generator: 'orbit.generate.product', source: { app: 'forge/app', mode: 'working-tree', dirty: false },
+      files: [{ path: 'app/apps/api/branding.ts', sha256: digest('historical forge branding') }],
+      intentionalDivergences: [{
+        schemaVersion: 1, baseRuntime: 'dev', sourceApp: 'forge/app', reason: 'A marca do produto é própria.',
+        recordedAt: '2026-01-01T00:00:00.000Z', files: [{
+          path: 'apps/api/branding.ts', baselineSha256: digest('historical forge branding'), baselineStatus: 'captured',
+          sourceSha256: digest('historical forge branding'), targetSha256: digest('product branding'),
+        }],
+      }],
+    }));
+
+    const result = auditProductReconciliation({
+      root,
+      runtime: { id: 'demo', app: 'products/demo/app' },
+      baseRuntime: { id: 'prod', app: 'workspace/app' },
+      integrationRuntime: { id: 'dev', app: 'forge/app' },
+    });
+    assert.equal(result.counts['target-only'], 1);
+    assert.equal(result.counts['intentional-divergence-drift'] || 0, 0);
+    assert.equal(readFileSync(resolve(root, 'products/demo/app/apps/api/branding.ts'), 'utf8'), 'product branding');
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 

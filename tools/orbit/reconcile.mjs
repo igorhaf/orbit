@@ -122,7 +122,9 @@ export function auditProductReconciliation({ root, runtime, baseRuntime, integra
       if (typeof item.path !== 'string' || !/^[a-f0-9]{64}$/.test(item.sourceSha256 || '') || !/^[a-f0-9]{64}$/.test(item.targetSha256 || ''))
         throw new Error('Invalid intentional divergence entry.');
       safePath(root, item.path);
-      intentionalByPath.set(item.path, item);
+      const pathHistory = intentionalByPath.get(item.path) || [];
+      pathHistory.push(item);
+      intentionalByPath.set(item.path, pathHistory);
     }
   }
   const counts = {};
@@ -149,9 +151,9 @@ export function auditProductReconciliation({ root, runtime, baseRuntime, integra
     const integrationHash = integrationRoot && targetFiles.has(path)
       ? fileHash(root, `${integrationRuntime.app}/${path}`) : null;
     if (status === 'upstream-change' && integrationRoot && integrationHash !== sourceHash) status = 'integration-review';
-    const intentional = intentionalByPath.get(path);
-    if (intentional && (sourceHash !== targetHash)) {
-      status = sourceHash === intentional.sourceSha256 && targetHash === intentional.targetSha256
+    const intentionalHistoryForPath = intentionalByPath.get(path);
+    if (intentionalHistoryForPath?.length && sourceHash && sourceHash !== targetHash) {
+      status = intentionalHistoryForPath.some(item => sourceHash === item.sourceSha256 && targetHash === item.targetSha256)
         ? 'intentional-divergence'
         : 'intentional-divergence-drift';
     }

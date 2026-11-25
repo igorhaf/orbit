@@ -25,7 +25,7 @@ export function canExposeProjectResourceKind(runtimeId: string, kind: string): b
 /** Disables Codex's shell and Code Mode gates in assistive-only runtimes. */
 export function codexCodeExecutionToolArgs(runtimeId: string): string[] {
   if (canUseAiCodeDevelopment(runtimeId)) return [];
-  return ['--disable', 'shell_tool', '--disable', 'code_mode', '--disable', 'code_mode_host'];
+  return ['--disable', 'shell_tool', '--disable', 'unified_exec', '--disable', 'code_mode', '--disable', 'code_mode_tool_search', '--disable', 'code_mode_host'];
 }
 
 const CODE_REQUEST_PATTERNS = [

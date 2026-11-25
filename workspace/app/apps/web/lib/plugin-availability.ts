@@ -18,8 +18,8 @@ export function usePluginAvailability() {
       const current = ++generation;
       const token=getToken();
       if (!token) { socket.disconnect();socketToken=null;setState({ ready: true, plugins: [], user: null }); return; }
-      const signature=JSON.stringify(orbitSocketAuth());
-      if(signature!==socketToken){socket.disconnect();socket.auth=orbitSocketAuth();socketToken=signature;socket.connect();}
+      const auth=orbitSocketAuth();const authKey=JSON.stringify(auth);
+      if(authKey!==socketToken){socket.disconnect();socket.auth=auth;socketToken=authKey;socket.connect();}
       try {
         const [catalog, user] = await Promise.all([api<{ plugins: Plugin[] }>('/plugins'), api<User>('/auth/me')]);
         if (active && current === generation) setState({ ready: true, plugins: catalog.plugins, user });
@@ -28,8 +28,8 @@ export function usePluginAvailability() {
     socket.on('plugins:changed',refresh);
     socket.on('connect',refresh);
     void refresh();
-    window.addEventListener('plugins:changed', refresh); window.addEventListener('account:changed', refresh);window.addEventListener('orbit:profile-simulation-changed',refresh);
-    return () => { active = false; generation++; socket.disconnect(); window.removeEventListener('plugins:changed', refresh); window.removeEventListener('account:changed', refresh);window.removeEventListener('orbit:profile-simulation-changed',refresh); };
+    window.addEventListener('plugins:changed', refresh); window.addEventListener('account:changed', refresh); window.addEventListener('orbit:profile-simulation-changed', refresh);
+    return () => { active = false; generation++; socket.disconnect(); window.removeEventListener('plugins:changed', refresh); window.removeEventListener('account:changed', refresh); window.removeEventListener('orbit:profile-simulation-changed', refresh); };
   }, []);
   const permitted = (permission: string) => hasEffectivePermission(state.user, permission);
   const enabled = (id: string, permission = `plugin.${id}.read`) => state.plugins.some(plugin => plugin.id === id && plugin.enabled) && permitted(permission);

@@ -1,6 +1,6 @@
 # rumo
 
-Gerado historicamente da base Forge (runtime `dev`) no commit `48b332820ff271d8c407b2072c6a505af0462a75`. Interface, permissões e lógica reutilizam a base Orbit; a linhagem continua registrada no manifesto do produto e não foi reescrita nesta integração.
+Gerado historicamente da base Forge (runtime `dev`) no commit `48b332820ff271d8c407b2072c6a505af0462a75`. O manifesto preserva essa origem; `product.profile.json` agora usa Workspace (`prod`) como base corrente de comparação. Interface, permissões e lógica continuam reutilizando a base Orbit.
 
 Execute os comandos abaixo na raiz deste produto.
 

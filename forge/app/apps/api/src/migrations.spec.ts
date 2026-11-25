@@ -10,9 +10,9 @@ test('distinct full filenames with the same numeric prefix migrate independently
   context.after(async () => rm(directory, { recursive: true, force: true }));
 
   const files = [
-    '149_notification_email_delivery.sql',
-    '149_auth_mfa_session_version.sql',
-    '150_notification_web_push.sql',
+    '900_fixture_alpha.sql',
+    '900_fixture_beta.sql',
+    '901_fixture_gamma.sql',
   ];
   for (const file of files) await writeFile(join(directory, file), `SELECT '${file}';\n`, { mode: 0o600 });
   await writeFile(join(directory, 'README.md'), 'ignored');

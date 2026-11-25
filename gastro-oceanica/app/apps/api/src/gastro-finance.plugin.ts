@@ -36,6 +36,7 @@ type FinanceAccountTransfer = { id: string; workspace_id: string; source_account
 type SettlementInput = { amount_minor?: unknown; method?: unknown; payment_method_id?: unknown; operation_key?: unknown };
 type ReversalInput = { reason?: unknown; operation_key?: unknown };
 type EntryRow = { id: string; workspace_id: string; direction: EntryDirection; category: string; amount_minor: string; settled_minor: string; balance_minor: string; currency: 'BRL'; due_on: string | null; bank_account_id: string | null; bank_account_label: string | null; status: 'open' | 'partial' | 'settled' | 'void'; created_by: string; created_at: string };
+type FinanceSummaryRow = { direction: EntryDirection; entry_count: string; void_count: string; recorded_minor: string; settled_minor: string; outstanding_minor: string };
 
 const fail = (message: string, status = 400): never => { throw new HttpException(message, status); };
 const fingerprint = (value: Record<string, unknown>) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -68,7 +69,7 @@ const nonnegativeAmount = (value: unknown) => {
 };
 
 export const gastroFinancePlugin: PluginDefinition = {
-  id: 'gastro-finance', name: 'Financeiro administrativo', version: '1.6.0', parentPlugin: 'gastro-clinic', dependencies: ['gastro-clinic'],
+  id: 'gastro-finance', name: 'Financeiro administrativo', version: '1.7.0', parentPlugin: 'gastro-clinic', dependencies: ['gastro-clinic'],
   description: 'Lançamentos internos vinculados a conta administrativa, liquidações e estornos auditáveis; não emite documentos fiscais.',
   capabilities: [
     { id: 'read', name: 'Consultar lançamentos financeiros', permissions: ['plugin.gastro-finance.read'] },
@@ -81,6 +82,7 @@ export const gastroFinancePlugin: PluginDefinition = {
     profileSimulationExamples: context => context.permissions.includes('plugin.gastro-finance.read') ? [
       { id: 'receivable-demo', title: 'Serviços administrativos', type: 'A receber', state: 'parcial', description: 'R$ 280,00 fictícios · exercício de consulta somente leitura.', is_demo: true },
       { id: 'payable-demo', title: 'Suprimentos', type: 'A pagar', state: 'em aberto', description: 'R$ 145,00 fictícios · exercício de consulta somente leitura.', is_demo: true },
+      { id: 'ledger-summary-demo', title: 'Resumo do livro auxiliar', type: 'indicador financeiro', state: 'somente leitura', description: 'A receber: R$ 280,00 lançados · R$ 75,00 liquidados · R$ 205,00 em aberto. Valores fictícios; nenhum registro financeiro real é consultado.', is_demo: true },
     ] : [],
   },
 };
@@ -108,6 +110,36 @@ export class GastroFinanceService {
     return this.db.query<FinanceAccountTransfer>(`SELECT id,workspace_id,source_account_id,source_account_label,destination_account_id,destination_account_label,
         amount_minor::text,transfer_date::text,note,created_by,created_at
       FROM gastro_finance_account_transfers WHERE workspace_id=$1 ORDER BY transfer_date DESC,created_at DESC,id DESC LIMIT $2`, [workspaceId, limit]);
+  }
+
+  async summary(workspaceId: string, user: string) {
+    await this.workspace(user, workspaceId);
+    return this.db.query<FinanceSummaryRow>(`WITH entry_balances AS (
+        SELECT e.id,e.direction,e.status,e.amount_minor::numeric AS amount_minor,
+          COALESCE(SUM(CASE WHEN m.movement_type='settlement' THEN m.amount_minor::numeric
+            WHEN m.movement_type='reversal' THEN -m.amount_minor::numeric ELSE 0 END),0) AS settled_minor
+        FROM gastro_finance_entries e
+        LEFT JOIN gastro_finance_movements m ON m.entry_id=e.id
+        WHERE e.workspace_id=$1
+        GROUP BY e.id
+      ), classified AS (
+        SELECT id,direction,amount_minor,settled_minor,amount_minor-settled_minor AS outstanding_minor,
+          CASE WHEN status='void' THEN 'void'
+            WHEN settled_minor=0 THEN 'open'
+            WHEN settled_minor=amount_minor THEN 'settled'
+            ELSE 'partial' END AS effective_status
+        FROM entry_balances
+      )
+      SELECT directions.direction,
+        COUNT(c.id) FILTER (WHERE c.effective_status<>'void')::text AS entry_count,
+        COUNT(c.id) FILTER (WHERE c.effective_status='void')::text AS void_count,
+        COALESCE(SUM(c.amount_minor) FILTER (WHERE c.effective_status<>'void'),0)::text AS recorded_minor,
+        COALESCE(SUM(c.settled_minor) FILTER (WHERE c.effective_status<>'void'),0)::text AS settled_minor,
+        COALESCE(SUM(c.outstanding_minor) FILTER (WHERE c.effective_status IN ('open','partial')),0)::text AS outstanding_minor
+      FROM (VALUES ('receivable'::text),('payable'::text)) AS directions(direction)
+      LEFT JOIN classified c ON c.direction=directions.direction
+      GROUP BY directions.direction
+      ORDER BY CASE directions.direction WHEN 'receivable' THEN 0 ELSE 1 END`, [workspaceId]);
   }
 
   async createAccountTransfer(workspaceId: string, user: string, input: AccountTransferInput) {
@@ -543,6 +575,7 @@ export class GastroFinanceService {
 @Controller('gastro-finance')
 export class GastroFinanceController {
   constructor(@Inject(GastroFinanceService) private readonly finance: GastroFinanceService) {}
+  @Get('workspaces/:workspace/summary') summary(@Req() req: AccessRequest, @Param('workspace') workspace: string) { return this.finance.summary(workspace, String(req.orbitUser)); }
   @Get('workspaces/:workspace/bank-accounts') bankAccounts(@Req() req: AccessRequest, @Param('workspace') workspace: string) { return this.finance.bankAccounts(workspace, String(req.orbitUser)); }
   @Get('workspaces/:workspace/account-transfers') accountTransfers(@Req() req: AccessRequest, @Param('workspace') workspace: string, @Query('limit') limit?: string) { return this.finance.accountTransfers(workspace, String(req.orbitUser), limit === undefined ? 200 : Number(limit)); }
   @Post('workspaces/:workspace/account-transfers') createAccountTransfer(@Req() req: AccessRequest, @Param('workspace') workspace: string, @Body() body: AccountTransferInput) { return this.finance.createAccountTransfer(workspace, String(req.orbitUser), body); }

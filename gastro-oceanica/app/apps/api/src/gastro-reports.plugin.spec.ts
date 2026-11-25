@@ -8,7 +8,7 @@ const record = (id: string, kind: string, title: string, payload: Record<string,
   ({ id, workspace_id: workspaceId, kind, title, payload, state });
 
 type FixtureRow = { id: string; appointment_at?: string; state?: string; registered_on?: string; patient_id?: string };
-function fixture(options: { rows?: FixtureRow[]; queryResults?: FixtureRow[][]; details?: Record<string, ReturnType<typeof record>>; denied?: string[]; enabled?: boolean; permissionDeniedAt?: number } = {}) {
+function fixture(options: { rows?: FixtureRow[]; queryResults?: FixtureRow[][]; details?: Record<string, ReturnType<typeof record>>; denied?: string[]; enabled?: boolean; permissionDeniedAt?: number; clinicRead?: boolean } = {}) {
   const calls: Array<{ sql: string; values: unknown[] }> = [];
   const permissions: unknown[][] = [];
   const db = {
@@ -16,7 +16,7 @@ function fixture(options: { rows?: FixtureRow[]; queryResults?: FixtureRow[][]; 
     query: async (sql: string, values: unknown[]) => { const index = calls.length; calls.push({ sql, values }); return options.queryResults?.[index] || options.rows || []; },
   };
   let checks = 0;
-  const access = { require: async (...args: unknown[]) => { permissions.push(args); checks += 1; if (options.permissionDeniedAt === checks) throw new HttpException('denied', 403); } };
+  const access = { require: async (...args: unknown[]) => { permissions.push(args); checks += 1; if (options.permissionDeniedAt === checks) throw new HttpException('denied', 403); }, has: async () => options.clinicRead !== false };
   const plugins = { isEnabled: () => options.enabled !== false };
   const records = { detail: async (_plugin: string, id: string) => {
     if (options.denied?.includes(id)) throw new HttpException('denied', 403);
@@ -28,14 +28,19 @@ function fixture(options: { rows?: FixtureRow[]; queryResults?: FixtureRow[][]; 
 }
 
 test('gastro reports is a child read capability with a read-only demonstration fixture', () => {
-  assert.equal(gastroReportsPlugin.version, '1.1.0');
+  assert.equal(gastroReportsPlugin.version, '1.3.0');
   assert.equal(gastroReportsPlugin.parentPlugin, 'gastro-clinic');
   assert.deepEqual(gastroReportsPlugin.dependencies, ['gastro-clinic']);
   assert.ok(gastroReportsPlugin.handlesRoute?.('/gastro-reports/workspaces/x/completed-appointments'));
   assert.ok(gastroReportsPlugin.handlesRoute?.('/gastro-reports/workspaces/x/patients-by-indication'));
+  assert.ok(gastroReportsPlugin.handlesRoute?.('/gastro-reports/workspaces/x/birthdays'));
   const examples = gastroReportsPlugin.contributions?.profileSimulationExamples?.({ permissions: ['plugin.gastro-reports.read'] } as never) || [];
   assert.equal(examples.length, 1);
   assert.equal(examples[0]?.is_demo, true);
+  const clinicalExamples = gastroReportsPlugin.contributions?.profileSimulationExamples?.({ permissions: ['plugin.gastro-reports.read', 'plugin.gastro-clinic.read'] } as never) || [];
+  assert.equal(clinicalExamples.length, 3);
+  assert.equal(clinicalExamples[1]?.type, 'indicador demográfico');
+  assert.equal(clinicalExamples[2]?.title, 'Aniversariantes do dia');
 });
 
 test('patients by indication returns only authorized records, current authorized coverage labels and no IDs', async () => {
@@ -127,12 +132,15 @@ test('agenda overview counts only authorized appointments inside the selected in
     },
   });
   const result = await service.agendaOverview(workspace, 'actor', from, through);
+  const ageAsOf = result.distributions.age_as_of_utc;
+  assert.match(ageAsOf || '', /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(result.total, 2);
   assert.equal(result.patients, 1);
   assert.deepEqual(result.distributions, {
     services: [{ label: 'Consulta administrativa', count: 2 }],
     insurance_providers: [{ label: 'Convênio demonstrativo', count: 2 }],
     duration_minutes: [{ minutes: 30, count: 1 }, { minutes: 45, count: 1 }],
+    age_bands: [], suppressed_age_bands: false, age_as_of_utc: ageAsOf,
   });
   assert.deepEqual(result.counts.filter(item => item.count), [
     { state: 'scheduled', count: 1 }, { state: 'confirmed', count: 1 },
@@ -144,6 +152,27 @@ test('agenda overview counts only authorized appointments inside the selected in
   assert.match(calls[0]!.sql, /professional_id/);
   assert.deepEqual(calls[0]!.values.slice(0, 3), [workspace, from, through]);
   assert.ok(permissions.length >= 2 && permissions.every(args => args[1] === 'plugin.gastro-reports.read'));
+});
+
+test('agenda overview returns only privacy-suppressed age bands for authorized distinct patients', async () => {
+  const from = '2026-11-20T03:00:00.000Z';
+  const through = '2026-11-21T03:00:00.000Z';
+  const rows = Array.from({ length: 5 }, (_, index) => ({ id: `appointment-${index}`, state: 'completed', appointment_at: '2026-11-20T13:00:00.000Z' }));
+  const details: Record<string, ReturnType<typeof record>> = {};
+  for (let index = 0; index < 5; index += 1) {
+    details[`appointment-${index}`] = record(`appointment-${index}`, 'appointment', `Privado ${index}`, {
+      starts_at: '2026-11-20T13:00:00.000Z', patient_id: `patient-${index}`,
+    }, 'completed');
+    details[`patient-${index}`] = record(`patient-${index}`, 'patient', `Pessoa ${index}`, { birth_date: '1990-01-01' });
+  }
+  const { service } = fixture({ rows, details });
+  const result = await service.agendaOverview(workspace, 'actor', from, through);
+  assert.equal(result.distributions.age_bands?.length, 1);
+  assert.match(result.distributions.age_bands?.[0]?.range || '', /^(?:\d{1,2}–\d{1,2}|100\+)$/);
+  assert.equal(result.distributions.age_bands?.[0]?.count, 5);
+  assert.equal(result.distributions.suppressed_age_bands, false);
+  assert.equal(JSON.stringify(result).includes('Pessoa 0'), false);
+  assert.equal(JSON.stringify(result).includes('patient-0'), false);
 });
 
 test('agenda overview validates a bounded local period, professional reference and workspace access', async () => {

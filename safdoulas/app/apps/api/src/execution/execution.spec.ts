@@ -1,6 +1,8 @@
 import 'reflect-metadata';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import { canUseAiCodeDevelopment } from './runtime-code-policy';
+const codeDevelopmentEnabled = canUseAiCodeDevelopment(process.env.ORBIT_TEST_RUNTIME || 'dev');
 import {mkdtemp,mkdir,writeFile,symlink,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -72,7 +74,7 @@ test('resource registries build selected context and reject traversal and symlin
     await assert.rejects(()=>new ContextBuilder({query:async()=>[]} as unknown as Db,registry).build(project,{...config,permissions:['process.execute']},{id:'id',title:'Task',description:''},'user'),/Projeto não autoriza process\.execute/);
   }finally{await rm(root,{recursive:true,force:true})}
 });
-test('project resources support optional directories, yml files and actionable diagnostics',async()=>{
+test('project resources support optional directories, yml files and actionable diagnostics', {skip: !codeDevelopmentEnabled && 'project agents and skills are unavailable in assistive-only runtimes'}, async()=>{
   const root=await mkdtemp(join(tmpdir(),'orbit-project-registry-'));
   try{
     await mkdir(join(root,'.orbit'));await mkdir(join(root,'.orbit','agents'));await mkdir(join(root,'.orbit','skills'));
@@ -108,7 +110,7 @@ test('project registry resolves host paths through the configured runtime mount'
     await rm(host,{recursive:true,force:true});await rm(container,{recursive:true,force:true});
   }
 });
-test('project skill prompts combine defaults, agent skills and card-specific skills',async()=>{
+test('project skill prompts combine defaults, agent skills and card-specific skills', {skip: !codeDevelopmentEnabled && 'project agents and skills are unavailable in assistive-only runtimes'}, async()=>{
   const root=await mkdtemp(join(tmpdir(),'orbit-project-skills-'));
   try{
     await mkdir(join(root,'.orbit','agents'),{recursive:true});await mkdir(join(root,'.orbit','skills'));

@@ -91,7 +91,7 @@ test('operational namespaces cannot expand write scope and unrelated data source
 test('operational links are never followed while source replacement still restores another project safely',async()=>{
   const root=await mkdtemp(join(tmpdir(),'orbit-scope-operational-links-')),outside=await mkdtemp(join(tmpdir(),'orbit-scope-external-'));
   try{
-    await mkdir(join(root,'.orbit'),{recursive:true});await mkdir(join(root,'products/new-course/app/.orbit'),{recursive:true});await mkdir(join(root,'dev'),{recursive:true});
+    await mkdir(join(root,'.orbit'),{recursive:true});await mkdir(join(root,'products/new-course/app/.orbit'),{recursive:true});await mkdir(join(root,'dev'),{recursive:true});await mkdir(join(root,'forge'),{recursive:true});
     await writeFile(join(outside,'secret.ts'),'another project');
     await symlink(outside,join(root,'.orbit/cache'),'dir');await symlink(outside,join(root,'products/new-course/app/.orbit/local'),'dir');await symlink(outside,join(root,'forge/data'),'dir');
     await mkdir(join(root,'src/data'),{recursive:true});await writeFile(join(root,'src/data/secret.ts'),'protected code');

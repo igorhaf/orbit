@@ -3,7 +3,7 @@
   "id": "gastro-oceanica",
   "name": "Gastro Oceânica",
   "app": "gastro-oceanica/app",
-  "basedOn": "dev",
+  "basedOn": "prod",
   "theme": "light",
   "ports": {
     "web": 3011,

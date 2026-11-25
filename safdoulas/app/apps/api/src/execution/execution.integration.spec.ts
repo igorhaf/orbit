@@ -3,9 +3,8 @@ import 'dotenv/config';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {randomUUID} from 'node:crypto';
-import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,mkdir,writeFile,readFile,rm,readdir,stat} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
-import {tmpdir} from 'node:os';
 import {Pool} from 'pg';
 import {Db} from '../db';
 import {SecretVault} from '../secrets';
@@ -15,11 +14,20 @@ import {migrateVersions} from '../migrations';
 import {ProjectRegistry} from './project-registry';
 import {CardExecutionService} from './execution.service';
 import {emptyConfig} from './types';
+import {orbitContextRuntime} from '../orbit-architecture';
+import {canUseAiCodeDevelopment} from './runtime-code-policy';
 import {PluginRegistry} from './registries';
 import {defineAction,defineCapability,definePlugin} from '../plugins/sdk';
 
+async function cleanSyntheticProjectRoots(roots:string[]){
+  const markerRoot=`/tmp/orbit-write-coordination-${process.getuid?.()}`;let marked:{dev:number;ino:number}[]=[];
+  try{for(const file of await readdir(markerRoot)){if(!file.endsWith('.json'))continue;const marker=JSON.parse(await readFile(join(markerRoot,file),'utf8'));if(!Array.isArray(marker.roots))return;for(const root of marker.roots)if(root&&typeof root.dev==='number'&&typeof root.ino==='number')marked.push({dev:root.dev,ino:root.ino});}}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')return;}
+  for(const root of roots){try{const identity=await stat(root);if(!marked.some(value=>value.dev===identity.dev&&value.ino===identity.ino))await rm(root,{recursive:true,force:true});}catch{}}
+}
+
 test('executable cards preserve normal cards and persist audited runs',async t=>{
-  const db=new Db(),schema='execution_test_'+randomUUID().replaceAll('-',''),root=await mkdtemp(join(tmpdir(),'orbit-execution-test-'));
+  if(!canUseAiCodeDevelopment(orbitContextRuntime)){t.skip(`Code execution is restricted in ${orbitContextRuntime}; policy is verified by runtime-code-policy integration tests.`);return;}
+  const db=new Db(),schema='execution_test_'+randomUUID().replaceAll('-',''),root=await mkdtemp(join('/dev/shm',`orbit-execution-test-${orbitContextRuntime}-${process.pid}-${randomUUID()}-`)),roots=[root];let projectRoot=root;
   await db.query(`CREATE SCHEMA ${schema}`);await db.pool.end();db.pool=new Pool({connectionString:process.env.DATABASE_URL,options:`-c search_path=${schema},public`});
   const features=new FeaturesService(db),projects=new ProjectRegistry(db),plugins=new PluginRegistry(),service=new CardExecutionService(db,features,projects,new OrbitEvents(),plugins);
   try{
@@ -81,20 +89,23 @@ test('executable cards preserve normal cards and persist audited runs',async t=>
       for(let i=0;i<100;i++){if((await db.one('SELECT stage FROM card_runs WHERE id=$1',[running.id]))?.stage==='executor')break;await new Promise(r=>setTimeout(r,10))}
       await service.cancel(running.id,user);await task;assert.equal((await service.runDetail(running.id,user)).status,'cancelled');
     });
-    await t.test('file scope protects the project even for a custom executor',async()=>{
+    await t.test('unattributed custom executor changes quarantine the project without destructive rollback',async()=>{
       await service.save(card,user,{...config,action:'tamper',context:{files:['selected.txt'],write_scope:[]},integrations:[]});
       const run=await service.enqueue(card,user,{});await service.tick();const detail=await service.runDetail(run.id,user);
-      assert.equal(detail.status,'failed');assert.match(String((detail as unknown as {error:string}).error),/fora do escopo.*revertidas/);
-      assert.equal(await readFile(join(root,'selected.txt'),'utf8'),'Project content');
+      assert.equal(detail.status,'failed');assert.match(String((detail as unknown as {error:string}).error),/Conflito de autoria|Proteção de escrita/);
+      assert.equal(await readFile(join(root,'selected.txt'),'utf8'),'unauthorized');
     });
-    await t.test('failed mandatory verification rolls back custom executor changes',async()=>{
-      await writeFile(join(root,'orbit.yaml'),'default_executor: fixture\npermissions: [filesystem.read, filesystem.write, process.execute]\npost_execution_checks:\n  - [node, -e, "process.exit(1)"]\n');
+    await t.test('failed mandatory verification fails closed without unattributed rollback',async()=>{
+      projectRoot=await mkdtemp(join('/dev/shm',`orbit-execution-test-verification-${orbitContextRuntime}-${process.pid}-${randomUUID()}-`));roots.push(projectRoot);
+      await writeFile(join(projectRoot,'selected.txt'),'Project content');
+      await writeFile(join(projectRoot,'orbit.yaml'),'default_executor: fixture\npermissions: [filesystem.read, filesystem.write, process.execute]\npost_execution_checks:\n  - [node, -e, "process.exit(1)"]\n');
+      await db.query('UPDATE ai_projects SET local_path=$1 WHERE id=$2',[projectRoot,project]);
       await service.save(card,user,{...config,agent:null,action:'tamper',permissions:['filesystem.read','filesystem.write','process.execute'],context:{write_scope:['selected.txt']},integrations:[]});
       const run=await service.enqueue(card,user,{});await service.tick();const detail=await service.runDetail(run.id,user);
-      assert.equal(detail.status,'failed');assert.match(String((detail as unknown as {error:string}).error),/obrigatória falhou/);
-      assert.equal(await readFile(join(root,'selected.txt'),'utf8'),'Project content');
-      assert.ok(detail.logs.some(log=>log.message.includes('restauradas')));
+      assert.equal(detail.status,'failed');assert.match(String((detail as unknown as {error:string}).error),/Conflito de autoria|Proteção de escrita/);
+      assert.equal(await readFile(join(projectRoot,'selected.txt'),'utf8'),'unauthorized');
+      assert.ok(!detail.logs.some(log=>log.message.includes('restauradas')));
     });
-    await t.test('invalid project YAML is visible but does not crash the catalog',async()=>{await writeFile(join(root,'orbit.yaml'),'permissions: [');const catalog=await service.catalog(user,project);assert.ok(catalog.project!.warnings.length);await assert.rejects(()=>service.save(card,user,config))});
-  }finally{service.onModuleDestroy();await db.query(`DROP SCHEMA ${schema} CASCADE`);await db.onModuleDestroy();await rm(root,{recursive:true,force:true})}
+    await t.test('invalid project YAML is visible but does not crash the catalog',async()=>{await writeFile(join(projectRoot,'orbit.yaml'),'permissions: [');const catalog=await service.catalog(user,project);assert.ok(catalog.project!.warnings.length);await assert.rejects(()=>service.save(card,user,config))});
+  }finally{service.onModuleDestroy();await db.query(`DROP SCHEMA ${schema} CASCADE`);await db.onModuleDestroy();await cleanSyntheticProjectRoots(roots)}
 });

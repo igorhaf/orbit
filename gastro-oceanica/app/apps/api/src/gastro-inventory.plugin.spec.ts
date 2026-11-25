@@ -43,10 +43,12 @@ test('Gastro inventory minimum is an optional nonnegative integer and low-stock 
     query: async (sql: string, values: unknown[]) => { statements.push({ sql, values }); return []; },
   };
   const service = new GastroInventoryService(db as never, { require: async () => undefined } as never, registry());
-  await service.products(space, 'actor', 'low');
+  await service.products(space, 'actor', 'low', 'all', 'agulha');
   assert.match(statements[0].sql, /p\.minimum>0 AND p\.current_balance<=p\.minimum/);
-  assert.deepEqual(statements[0].values, [space, 'low', 'all']);
-  assert.equal(gastroInventoryPlugin.version, '1.2.0');
+  assert.match(statements[0].sql, /position\(lower\(\$4\) in lower\(p\.name\)\)/);
+  assert.match(statements[0].sql, /position\(lower\(\$4\) in lower\(COALESCE\(p\.code,''\)\)\)/);
+  assert.deepEqual(statements[0].values, [space, 'low', 'all', 'agulha']);
+  assert.equal(gastroInventoryPlugin.version, '1.3.0');
 });
 
 test('Gastro inventory contributes only synthetic ROOT examples to profiles with inventory read access', () => {

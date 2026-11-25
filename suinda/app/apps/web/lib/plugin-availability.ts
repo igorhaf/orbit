@@ -18,7 +18,8 @@ export function usePluginAvailability() {
       const current = ++generation;
       const token=getToken();
       if (!token) { socket.disconnect();socketToken=null;setState({ ready: true, plugins: [], user: null }); return; }
-      const auth=orbitSocketAuth();const authKey=JSON.stringify(auth);if(authKey!==socketToken){socket.disconnect();socket.auth=auth;socketToken=authKey;socket.connect();}
+      const auth=orbitSocketAuth();const authKey=JSON.stringify(auth);
+      if(authKey!==socketToken){socket.disconnect();socket.auth=auth;socketToken=authKey;socket.connect();}
       try {
         const [catalog, user] = await Promise.all([api<{ plugins: Plugin[] }>('/plugins'), api<User>('/auth/me')]);
         if (active && current === generation) setState({ ready: true, plugins: catalog.plugins, user });
