@@ -17,7 +17,7 @@ const {createContextManifest}=require(join(root,'packages/orbit-core/src/executi
 const {compileContext,compilationMetadata,defaultContextCompilerPolicy}=require(join(root,'packages/orbit-core/src/execution/context-compiler.ts'));
 const {withWorkspaceWriteLease}=require(join(root,'packages/orbit-core/src/execution/workspace-coordinator.ts'));
 const {spawnWorkspaceProcess}=require(join(root,'packages/orbit-core/src/execution/workspace-process.ts'));
-const limits={maxRequests:16,maxResponseBytes:4096,maxTotalBytes:18000,requestTimeoutMs:2000,maxConcurrent:1,maxSources:16,maxDependencyDepth:2,maxRequestBytes:4096};
+const limits={maxRequests:16,maxResponseBytes:4096,maxTotalBytes:18000,requestTimeoutMs:2000,maxConcurrent:2,maxSources:16,maxDependencyDepth:2,maxRequestBytes:4096};
 for(const {queue,failure,dynamic=false,presentation='structured'} of [{queue:'card_runs',failure:''},{queue:'card_ai_runs',failure:''},{queue:'card_runs',failure:'mcp_crash'},{queue:'card_runs',failure:'bad_handshake'},{queue:'card_runs',failure:'',dynamic:true},{queue:'card_ai_runs',failure:'',dynamic:true,presentation:'text'}])test(`F2/F3/F4/F5/F12/F13 ${queue}/${failure||'normal'}/${dynamic?presentation:'legacy'} supervised synthetic launcher reaches actual MCP entry and real broker`,{timeout:20000},async()=>{
  const dir=mkdtempSync(join(tmpdir(),'orbit06c-chain-'));mkdirSync(join(dir,'home'),{mode:0o700});
  const db={pool:{connect:async()=>Object.assign(new EventEmitter(),{query:async()=>({rows:[{locked:true}]}),release(){}})}};

@@ -139,7 +139,7 @@ export class AlexaOrbitService implements OnModuleInit,OnModuleDestroy{
    const timeZone=config.timeZone||source?.time_zone||'';if(!settings?.ai_default_model)throw new Error('IA não configurada.');
    const skills=this.projects?(await Promise.all(projectRows.filter(row=>row.ai_default_project_id).map(row=>this.projects!.skillPrompt(row.ai_default_project_id!,job.owner_id)))).map(result=>result.text).join('\n'):'';
    const inferenceStarted=Date.now();
-   const output=await this.ai.complete(interpretationPrompt(input.utterance,timeZone,input.receivedAt,skills,input.history||[]),settings.ai_default_model,config.aiEffort||'low');
+   const output=await this.ai.complete(interpretationPrompt(input.utterance,timeZone,input.receivedAt,skills,input.history||[]),settings.ai_default_model,config.aiEffort||'low',{actorId:job.owner_id,kind:'assistant',title:'Assistente de voz'});
    inferenceMs=Date.now()-inferenceStarted;
    const action=interpretation(output,timeZone);
    if(action.kind==='clarify'){state='needs_input';text=oneLine(action.question)}

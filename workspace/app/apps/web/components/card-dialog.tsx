@@ -40,6 +40,7 @@ import { SectionChoiceGroup } from "./section-choice-group";
 import { CardRevisionHistory } from "@/components/card-revision-history";
 import { CardComments } from "./card-comments";
 import {CardPlugins,CardPluginFields,useCardPlugins} from "@/plugins/card-layouts/CardPlugins";
+import {GastroCardImpact} from "@/plugins/card-layouts/GastroCardImpact";
 import {CardPluginSlot} from "@/plugins/card-layouts/CardSlot";
 import {CardTypeSelector} from "@/plugins/card-layouts/CardTypeSelector";
 import { CardOperations } from "./card-operations";
@@ -500,6 +501,7 @@ export function CardDialog({
               {['normal','template'].includes(card.kind||'normal')&&<CardTypeSelector cardId={card.id} onChanged={onChanged}/>}
               {recordContent}
               {!managedRecord&&<CardPlugins model={cardPlugins}/>}
+              <GastroCardImpact cardId={card.id} boardId={board.id}/>
               <CardPluginFields key={card.id+cardPlugins.state.selected.join()} cardId={card.id} model={cardPlugins}/>
               <div className="grid gap-4">
               {aiEnabled && <CardPluginSlot slot="ai.controls" slots={cardPlugins.state.slots}
@@ -689,6 +691,7 @@ export function CardDialog({
             {!board.record_scope && <CardRevisionHistory cardId={card.id} currentRevision={card.card_revision} />}
             <CardSections
               gitEnabled={cardPlugins.has("development.git")}
+              developmentTemplateEnabled={cardPlugins.has("development.template")}
               key={`sections:${card.id}`}
               card={card}
               board={board}

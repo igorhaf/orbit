@@ -10,7 +10,7 @@ import {contextTechnicalState,executionContextIdentity,manifestForExecution,obse
 import {PluginRegistry} from '../../execution/registries';
 import {promptRunMultipleAgents} from '../../execution/prompt-run-mode';
 export {promptRunMultipleAgents} from '../../execution/prompt-run-mode';
-import {orbitArchitecturePrompt} from '../../orbit-architecture';
+import {orbitArchitecturePrompt,orbitContextRuntime} from '../../orbit-architecture';
 import {relative as relativeContextPath} from 'node:path';
 import {captureIsolationRequest,validateIsolationRequest,withIsolatedCheckout,IsolatedCheckoutRequest} from '../../execution/isolated-checkout';
 import {withIsolatedExecution} from '../../execution/isolated-execution-policy';
@@ -508,7 +508,16 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     }
     const imagePrompt=promptImages.length?`\n\nIMAGENS ANEXADAS AO CARTÃO: ${promptImages.length} arquivo(s) de imagem foram anexados ao cartão e estão disponíveis visualmente nesta solicitação. Analise seu conteúdo junto com o texto e identifique os elementos visuais solicitados.`:'';
     const summaryLineLimit=card.ai_execution_mode==='planning'?null:10;
-    const summaryInstruction=`\n\nFORMATO FINAL OBRIGATÓRIO:\nDepois da implementação, responda em português com no máximo 5 tópicos curtos, sem repetir o prompt, o histórico, arquivos inteiros ou logs. Em seguida, encerre com um resumo objetivo e didático${summaryLineLimit===null?'':' em até 10 linhas físicas (use menos quando bastar)'}, exatamente neste bloco:\n${summaryStart}\n${summaryLineLimit===null?'[resumo objetivo e didático, sem limite de linhas]':'[resumo em até 10 linhas]'}\n[[ORBIT_COMMIT_TYPE]]\n[um tipo Conventional Commit em minúsculas, como feat, fix, chore, docs, refactor, test ou outro tipo apropriado]\n[[ORBIT_COMMIT_SUMMARY]]\n[descrição simples e objetiva do que foi feito, em uma única linha, sem prefixo de tipo]\n${summaryEnd}\nNão escreva nada depois do marcador final. Relate o que foi feito e o resultado das verificações; não invente resultados.`;
+    let impactSchemaAvailable=true;let currentImpact:{classification_source:'manual'|'ai'}|null=null;if(context.boardId==='6f858652-d753-4819-88a6-f3165dc6e8ad'){try{currentImpact=await this.db.one('SELECT classification_source FROM card_change_impacts WHERE card_id=$1',[cardId])}catch(error){if(error&&typeof error==='object'&&'code'in error&&(error as {code?:unknown}).code==='42P01')impactSchemaAvailable=false;else throw error}}
+    const impactClassificationFields=impactSchemaAvailable&&context.boardId==='6f858652-d753-4819-88a6-f3165dc6e8ad'&&currentImpact?.classification_source!=='manual'?`\n[[ORBIT_COMPONENTS]]\n[IDs de componente da Gastro: prontuario, agenda, cadastros, unidades, equipe, acessos, modelos-documentais, comunicacao, gestao-financeira, estoque, relatorios; selecione apenas áreas realmente afetadas]
+[[ORBIT_CORE_IMPACT]]
+[yes ou no]
+[[ORBIT_PLUGIN_IMPACTS]]
+[IDs de plugins registrados realmente afetados, separados por vírgula; catálogo: ${(this.pluginRegistry?.list()||[]).map(plugin=>plugin.id+': '+plugin.name).join(', ')}]
+[[ORBIT_IMPACT_RATIONALE]]
+[justificativa técnica curta]
+`:'';
+    const summaryInstruction=`\n\nFORMATO FINAL OBRIGATÓRIO:\nDepois da implementação, responda em português com no máximo 5 tópicos curtos, sem repetir o prompt, o histórico, arquivos inteiros ou logs. Em seguida, encerre com um resumo objetivo e didático${summaryLineLimit===null?'':' em até 10 linhas físicas (use menos quando bastar)'}, exatamente neste bloco:\n${summaryStart}\n${summaryLineLimit===null?'[resumo objetivo e didático, sem limite de linhas]':'[resumo em até 10 linhas]'}\n[[ORBIT_COMMIT_TYPE]]\n[um tipo Conventional Commit em minúsculas, como feat, fix, chore, docs, refactor, test ou outro tipo apropriado]\n[[ORBIT_COMMIT_SUMMARY]]\n[descrição simples e objetiva do que foi feito, em uma única linha, sem prefixo de tipo]\n${impactClassificationFields}${summaryEnd}\nNão escreva nada depois do marcador final. Relate o que foi feito e o resultado das verificações; não invente resultados.`;
     const questionMode=Boolean(resume)||card.ai_execution_mode==='question';
     const initialQuestion=questionMode&&!resume;
     const modeGuidance=questionMode?`\n\n${questionGuidance(Boolean(resume))}${resume?`\n\nPERGUNTA ANTERIOR:\n${resume.output}`:''}`:'';
@@ -759,6 +768,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
           if(!completed.length)throw new Error("A execução deixou de pertencer a este worker.");
           await this.features.record(userId,context.boardId,cardId,'prompt_execution',`${continuing?'continuou':'iniciou'} a conversa com ${model} em ${currentProject.name}`);
         }
+        if(promptResult.impact&&this.layouts)await this.layouts.suggestAiImpact(cardId,userId,context.boardId,promptResult.impact);
         await this.features.notify(userId,context.boardId,cardId,'prompt_execution','Prompt concluído',`O cartão “${card.title}” terminou de processar o prompt.`);
         this.events.promptProgress(context.boardId,cardId,{runId:run!.id,status:'success',message:'Execução concluída.'});
         };
@@ -801,5 +811,22 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       }
     })().catch(error=>console.error('Não foi possível finalizar a execução de prompt.',error));
     return {id:run!.id,project_id:currentProject.id,model,effort,multiple_agents:multipleAgents,status:'queued' as const};
+  }
+  async autorunCardRevision(cardId:string,userId:string,revision:number){
+    if(String(orbitContextRuntime)!=='prod')return {queued:false,reason:'unavailable'};
+    const account=await this.db.one<{preferences:Record<string,unknown>}>('SELECT preferences FROM users WHERE id=$1',[userId]);
+    if(account?.preferences?.codexWorkspaceAutoRun!==true)return {queued:false,reason:'disabled'};
+    try{
+      if(!this.features.access||!await this.features.access.has(userId,'ai.write'))throw new HttpException('O autorun foi ignorado porque sua permissão de IA não está mais ativa.',403);
+      const run=await this.execute(cardId,userId,{request_key:`workspace-autorun:${revision}`});
+      return {queued:true,run};
+    }catch(error){
+      const card=await this.db.one<{board_id:string;project_id:string|null}>('SELECT l.board_id,COALESCE(c.ai_project_id,b.ai_default_project_id) AS project_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id WHERE c.id=$1',[cardId]);
+      if(card)await this.db.query(`INSERT INTO ai_activity_events(id,actor_id,kind,title,project_id,card_id,status,content,source_ref)
+        VALUES($1,$2,'card','Autorun não entrou na fila',$3,$4,'error',$5,$6)
+        ON CONFLICT(actor_id,source_ref) WHERE source_ref IS NOT NULL DO UPDATE SET status='error',content=EXCLUDED.content,updated_at=now()`,
+        [randomUUID(),userId,card.project_id,cardId,redact(error instanceof Error?error.message:'Não foi possível enfileirar o cartão.').slice(0,4000),`autorun:${cardId}:${revision}`]);
+      return {queued:false,reason:error instanceof Error?error.message:'Não foi possível enfileirar o cartão.'};
+    }
   }
 }

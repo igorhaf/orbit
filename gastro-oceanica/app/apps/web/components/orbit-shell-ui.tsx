@@ -18,7 +18,7 @@ import { usePathname, useRouter } from 'next/navigation';
 
 import Image from 'next/image';
 
-import { Bell, CalendarDays, Check, ChevronDown, FolderKanban, Home, LayoutDashboard, LogOut, Wrench, Menu, DatabaseBackup, Archive, Moon, Search, Settings, Star, Sun, Undo2, Redo2, UserRound, X, Pin, PinOff, CreditCard, CheckSquare, Inbox, NotebookPen, FolderOpen, GripVertical, MoreHorizontal, Paintbrush, UsersRound } from 'lucide-react';
+import { Bell, CalendarDays, CalendarClock, Check, ChevronDown, FolderKanban, Home, LayoutDashboard, LogOut, Wrench, Menu, DatabaseBackup, Archive, Moon, Search, Settings, Star, Sun, Undo2, Redo2, UserRound, X, Pin, PinOff, CreditCard, CheckSquare, Inbox, NotebookPen, FolderOpen, GripVertical, MoreHorizontal, Paintbrush, UsersRound, FileClock } from 'lucide-react';
 
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useDroppable, useSensor, useSensors, DragEndEvent } from '@dnd-kit/core';
 
@@ -40,6 +40,8 @@ import { BrandMark, useBranding } from '@/components/branding';
 const InboxPanel = dynamic(() => import('./orbit-inbox-panel').then((module) => module.InboxPanel));
 
 const CollectionPanel=dynamic(()=>import('@/plugins/collections/CollectionPanel').then(module=>module.CollectionPanel));
+const GastroRecentRecordsPanel=dynamic(()=>import('@/plugins/gastro-recent-records/GastroRecentRecordsPanel').then(module=>module.GastroRecentRecordsPanel));
+const GastroUpcomingAppointmentsPanel=dynamic(()=>import('@/plugins/gastro-upcoming-appointments/GastroUpcomingAppointmentsPanel').then(module=>module.GastroUpcomingAppointmentsPanel));
 
 const subscribeAccountSnapshot=(callback:()=>void)=>{window.addEventListener('account:changed',callback);window.addEventListener('storage',callback);return()=>{window.removeEventListener('account:changed',callback);window.removeEventListener('storage',callback)}};
 
@@ -337,8 +339,10 @@ export function AppHeader({ user: initialUser, boards = [], onCreate, showBoards
     ...(showBoards?[{label:'Quadros',href:'/boards',icon:LayoutDashboard}]:[]),
     ...(canUse('calendar.read')?[{label:'Calendário',href:'/calendar',icon:CalendarDays}]:[]),
     ...(pluginEnabled('planner')?[{label:'Planner',href:'/planner',icon:CalendarDays}]:[]),
-    {label:'Inbox',href:'/inbox',icon:Inbox},
-    ...(collectionsAvailable?[{label:'Coleções',href:'/collections',icon:FolderOpen}]:[]),
+    ...(isGastro ? [
+      ...(pluginEnabled('gastro-recent-records','plugin.gastro-clinic.read') && canUse('plugin.gastro-clinic.read') ? [{label:'Últimos prontuários',href:'/gastro-recent-records',icon:FileClock}] : []),
+      ...(pluginEnabled('gastro-upcoming-appointments','plugin.gastro-clinic.read') && canUse('plugin.gastro-clinic.read') ? [{label:'Próximas consultas',href:'/gastro-upcoming-appointments',icon:CalendarClock}] : []),
+    ] : [{label:'Inbox',href:'/inbox',icon:Inbox}, ...(collectionsAvailable?[{label:'Coleções',href:'/collections',icon:FolderOpen}]:[])]),
     ...(canUse('notebooks.read')?[{label:'Anotações',href:'/notebooks',icon:NotebookPen}]:[]),
     ...(canUse('backups.read')?[{label:'Backups',href:'/backups',icon:DatabaseBackup}]:[]),
     ...(user?.is_root||user?.permissions?.includes('access.manage')?[{label:'Acessos · RBAC',href:'/access',icon:Settings}]:[]),
@@ -531,6 +535,7 @@ export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeI
   const pathname = usePathname();
   const {setNodeRef: setInboxTabDropRef,isOver: isInboxTabOver}=useDroppable({id:'inbox:tab',data:{type:'inbox'}});
   const [mobileInbox,setMobileInbox]=useState(false);
+  const [gastroTab,setGastroTab]=useState<'recent'|'upcoming'>(pathname==='/gastro-upcoming-appointments'?'upcoming':'recent');
   const [pinned, setPinned] = useState(true);
   const favoriteIdsJson = useSyncExternalStore(subscribeFavoriteIds, getFavoriteIdsSnapshot, getFavoriteIdsServerSnapshot);
   const [favoriteOrderError,setFavoriteOrderError] = useState('');
@@ -542,6 +547,9 @@ export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeI
   const scope=useRecordBoardScope(activeId||pathname.match(/^\/board\/([a-f0-9-]{36})/)?.[1]);
   const [tab, setTab] = useState<'inbox'|'collections'|'models'>(pathname === '/collections' ? 'collections' : pathname.startsWith('/board/')?'models':'inbox');
   const {enabled:pluginEnabled,processBoards} = usePluginAvailability();
+  const recentSidebarEnabled=pluginEnabled('gastro-recent-records','plugin.gastro-clinic.read');
+  const upcomingSidebarEnabled=pluginEnabled('gastro-upcoming-appointments','plugin.gastro-clinic.read');
+  const activeGastroTab=pathname==='/gastro-upcoming-appointments'&&upcomingSidebarEnabled?'upcoming':pathname==='/gastro-recent-records'&&recentSidebarEnabled?'recent':gastroTab==='recent'&&!recentSidebarEnabled?'upcoming':'recent';
   useEffect(()=>{const show=()=>{setTab('inbox');if(window.innerWidth<1024)setMobileInbox(true)};const open=()=>setMobileInbox(true);window.addEventListener('inbox:show',show);window.addEventListener('inbox:open',open);return()=>{window.removeEventListener('inbox:show',show);window.removeEventListener('inbox:open',open)}},[]);
   const collectionsAvailable=pluginEnabled('collections');
   const effectiveTab=scope?(tab==='inbox'?'inbox':'models'):(collectionsAvailable&&tab==='collections'?'collections':'inbox');
@@ -558,10 +566,13 @@ export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeI
   const favorites = savedFavoriteIds.length ? [...createdFavorites].sort((a,b)=>(favoriteRanks.get(a.id)??savedFavoriteIds.length)-(favoriteRanks.get(b.id)??savedFavoriteIds.length)) : createdFavorites;
   const favoriteDragAccessibility = createFavoriteBoardDragAccessibility(id => favorites.find(board => board.id === id)?.title ?? '');
   const otherBoards = regularBoards.filter(board => !board.starred);
-  if (isGastro) return <aside aria-label="Menu lateral" className="scrollbar-thin hidden w-[64px] shrink-0 overflow-y-auto border-r border-[#dfe1e6] bg-white px-2 py-4 lg:block lg:w-[220px] lg:px-3">
+  if (isGastro) return <aside aria-label="Menu lateral" className="scrollbar-thin hidden w-[64px] shrink-0 overflow-y-auto border-r border-[#dfe1e6] bg-white px-2 py-4 lg:block lg:w-[260px] lg:px-3">
     <nav aria-label="Navegação clínica" className="space-y-1">
-      {(account?.is_root || account?.permissions?.includes('plugin.gastro-clinic.read')) && <button onClick={()=>router.push('/extensions/gastro-clinic?kind=patient')} aria-current={pathname.startsWith('/extensions/gastro-clinic')?'page':undefined} className={`flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-sm font-semibold ${pathname.startsWith('/extensions/gastro-clinic')?'bg-[#e9f2ff] text-[#0c66e4]':'text-[#44546f] hover:bg-[#f1f2f4]'}`}><UsersRound size={18} className="shrink-0"/><span className="truncate">Prontuários</span></button>}
+      {(account?.is_root || account?.permissions?.includes('plugin.gastro-clinic.read')) && <button onClick={()=>router.push('/extensions/gastro-clinic?kind=patient')} aria-current={pathname.startsWith('/extensions/gastro-clinic')&&new URLSearchParams(typeof window==='undefined'?'':window.location.search).get('kind')!=='appointment'?'page':undefined} className={`flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-sm font-semibold ${pathname.startsWith('/extensions/gastro-clinic')&&new URLSearchParams(typeof window==='undefined'?'':window.location.search).get('kind')!=='appointment'?'bg-[#e9f2ff] text-[#0c66e4]':'text-[#44546f] hover:bg-[#f1f2f4]'}`}><UsersRound size={18} className="shrink-0"/><span className="truncate">Prontuários</span></button>}
+      {recentSidebarEnabled&&<button type="button" onClick={()=>setGastroTab('recent')} aria-pressed={activeGastroTab==='recent'} className={`flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-sm font-semibold ${activeGastroTab==='recent'?'bg-[#e9f2ff] text-[#0c66e4]':'text-[#44546f] hover:bg-[#f1f2f4]'}`}><FileClock size={18} className="shrink-0"/><span className="truncate">Últimos prontuários</span></button>}
+      {upcomingSidebarEnabled&&<button type="button" onClick={()=>setGastroTab('upcoming')} aria-pressed={activeGastroTab==='upcoming'} className={`flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-sm font-semibold ${activeGastroTab==='upcoming'?'bg-[#e9f2ff] text-[#0c66e4]':'text-[#44546f] hover:bg-[#f1f2f4]'}`}><CalendarClock size={18} className="shrink-0"/><span className="truncate">Próximas consultas</span></button>}
     </nav>
+    {(recentSidebarEnabled||upcomingSidebarEnabled)&&<div className="mt-3 border-t border-[#dfe1e6] pt-2">{activeGastroTab==='recent'?<GastroRecentRecordsPanel compact/>:<GastroUpcomingAppointmentsPanel compact/>}</div>}
   </aside>;
   const renderBoard = (board: Board) => <div key={board.id} className={`group relative flex h-9 w-full items-center rounded-lg text-sm text-[#44546f] hover:bg-[#f1f2f4] ${pinned?'justify-center lg:justify-start lg:px-2':'justify-center'}`}>
     <button onClick={() => router.push(`/board/${board.id}`)} title={board.title} aria-label={`${board.title}${board.starred ? ', favorito' : ''}`} className={`flex h-full min-w-0 flex-1 items-center gap-2 text-left ${pinned?'justify-center lg:justify-start':'justify-center'}`}>

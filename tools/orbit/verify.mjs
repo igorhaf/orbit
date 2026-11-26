@@ -107,7 +107,7 @@ export async function execute(command, args, context) {
       } catch { /* An invalid cache pointer causes a fresh execution. */ }
     }
     process.stderr.write(`Orbit check: ${check.id}\n`);
-    const execution = await run(actual, check.cwd === '.' ? root : safePath(root, check.cwd), 300_000, environment);
+    const execution = await run(actual, check.cwd === '.' ? root : safePath(root, check.cwd), check.timeout ?? 300_000, environment);
     const after = getVerificationSnapshot(root, scopes);
     const stable = before === after;
     const executionId = randomUUID();

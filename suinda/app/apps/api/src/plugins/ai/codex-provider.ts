@@ -3,6 +3,7 @@ import {prepareContextDelivery,type ContextDeliveryContract} from '../../executi
 import {currentIsolatedExecution,assertIsolatedExecutionRoot,isolatedCodexPolicy,assertIsolatedChecks,isolatedProcessEnvironment} from '../../execution/isolated-execution-policy';
 import { extractPromptQuestion } from '../../prompt-question';
 import { HttpException, Injectable } from '@nestjs/common';
+import {randomUUID} from 'node:crypto';
 import { mkdtemp, readFile, realpath, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { isAbsolute, join, relative, resolve as resolvePath, sep } from 'node:path';
@@ -28,6 +29,8 @@ type ProgressDetails = {fileChanges?:Array<Pick<PromptFileChange,'path'|'kind'>>
 type Progress = (message:string,output?:boolean,replace?:boolean,details?:ProgressDetails)=>void;
 export type CodexExecution = { output:string; sessionId:string|null;fileChanges:PromptFileChange[];activities:PromptActivity[] };
 export type CodexPromptImage = { name:string; mimeType:string; data:Buffer };
+export type AiActivityContext={actorId:string;kind:'card'|'comment'|'planning'|'assistant'|'plugin';title:string;projectId?:string|null;cardId?:string|null};
+export type AiActivityEvent=AiActivityContext&{id:string;status:'running'|'success'|'error';updatedAt:string;content?:string|null};
 export const codexErrorMessage=(detail:string) => {
   if (/ENOENT/.test(detail)) return 'O executável local do Codex não foi encontrado. Configure CODEX_BIN no servidor.';
   if (/mountinfo path is not absolute/i.test(detail)) return 'O Codex CLI instalado tem uma falha no sandbox Linux (mountinfo path is not absolute). Atualize o CODEX_BIN para uma versão estável posterior à correção e reinicie a API.';
@@ -45,15 +48,23 @@ export const codexErrorMessage=(detail:string) => {
 @Injectable()
 export class CodexAiService {
   private available:()=>boolean=()=>true;
+  private activitySink:((event:AiActivityEvent)=>Promise<void>|void)|undefined;
   private async codexHome(){return prepareOrbitCodexHome()}
   setAvailability(check:()=>boolean){this.available=check}
+  setActivitySink(sink:(event:AiActivityEvent)=>Promise<void>|void){this.activitySink=sink}
   isAvailable(){return this.available()}
 
-  async complete(instruction: string, model?: string, effort?: string): Promise<string> {
+  async complete(instruction: string, model?: string, effort?: string, activity?:AiActivityContext): Promise<string> {
     // Text generation is not authorization to edit the application's source.
     assertAiTextAssistanceOnly(orbitContextRuntime,instruction);
-    const result=await this.run(instruction, process.cwd(), model, effort, undefined, undefined, undefined, undefined, 'planning');
-    return filterAiTextAssistanceOutput(orbitContextRuntime,typeof result==='string'?result:result.output);
+    const id=activity&&this.activitySink?randomUUID():null;
+    const record=async(status:AiActivityEvent['status'],content?:string)=>{if(!id||!activity||!this.activitySink)return;try{await this.activitySink({...activity,id,status,updatedAt:new Date().toISOString(),...(content===undefined?{}:{content:redact(content).slice(0,100000)})})}catch{/* Activity visibility must never interrupt an authorized AI request. */}};
+    await record('running');
+    try{
+      const result=await this.run(instruction, process.cwd(), model, effort, undefined, undefined, undefined, undefined, 'planning');
+      const output=filterAiTextAssistanceOutput(orbitContextRuntime,typeof result==='string'?result:result.output);
+      await record('success',output);return output;
+    }catch(error){await record('error');throw error}
   }
   async execute(instruction: string, projectPath: string, model: string, effort: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[], writeScope?:string[], projectChecks:string[][]=[], allowQuestions=false, multiAgents=false, contextDelivery?:ContextDeliveryContract,contextBridge?:ContextBridgeExecutorHandle): Promise<CodexExecution> {
     assertAiTextAssistanceOnly(orbitContextRuntime,instruction);

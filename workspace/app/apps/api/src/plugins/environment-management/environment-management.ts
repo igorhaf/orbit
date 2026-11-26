@@ -1,4 +1,4 @@
-import {Body,Controller,Get,HttpException,Inject,Injectable,OnModuleInit,Param,Post,Req} from '@nestjs/common';
+import {Body,Controller,Get,HttpException,Inject,Injectable,OnModuleInit,Param,Post,Query,Req} from '@nestjs/common';
 import {writeFile,rename,mkdir} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {AccessService,type AccessRequest} from '../../access/access';
@@ -22,6 +22,7 @@ export class EnvironmentManagementController{
  constructor(@Inject(EnvironmentControl)private control:EnvironmentControl,@Inject(CoreCompatibilityReport)private report:CoreCompatibilityReport,@Inject(AccessService)private access:AccessService){}
  private user(req:AccessRequest){if(!req.orbitActor)throw new HttpException('Autenticação necessária.',401);return req.orbitActor}
  @Get()list(@Req()req:AccessRequest){return this.control.request(this.user(req),'/environments')}
+ @Get('ai-metrics')aiMetrics(@Req()req:AccessRequest,@Query('days')days='30'){if(!['7','30','90'].includes(days))throw new HttpException('Período inválido; use 7, 30 ou 90 dias.',400);return this.control.request(this.user(req),`/ai-metrics?days=${days}`)}
  @Get('runtime')async runtime(@Req()req:AccessRequest){await this.access.require(this.user(req),'environments.read');return this.report.report()}
  @Post('plans')plan(@Req()req:AccessRequest,@Body()body:Record<string,unknown>){if(Object.keys(body).some(k=>k!=='target')||typeof body.target!=='string')throw new HttpException('Destino inválido.',400);return this.control.request(this.user(req),'/plans',{target:body.target})}
  @Post('jobs')start(@Req()req:AccessRequest,@Body()body:Record<string,unknown>){if(Object.keys(body).some(k=>!['target','operation','planId'].includes(k))||!['check','update'].includes(String(body.operation))||typeof body.target!=='string')throw new HttpException('Operação inválida.',400);return this.control.request(this.user(req),'/jobs',body)}

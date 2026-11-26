@@ -14,9 +14,10 @@ function fixture(overrides: {
   listLessonMaterials?: () => Promise<unknown>;
   uploadLessonMaterial?: (_id: string, _user: string, body: Record<string, unknown>) => Promise<unknown>;
 } = {}) {
-  const registry = new PluginRegistry();
+  const registry = new PluginRegistry("suinda");
   registry.register({ id: "suinda-learning", name: "Suindá", version: "1.0.0" });
   registry.register(suindaGoogleDrivePlugin);
+  registry.setInstalled(SUINDA_GOOGLE_DRIVE_PLUGIN_ID, true);
   const google = {
     configured: () => true,
     available: async () => [{ id: connectionId, name: "Conta de teste", pluginId: "google" }],

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { api, send } from '@/lib/api';
 import { accessButton, accessInput, accessPanel } from '@/components/access-shell';
 import { useGastroUnits, type GastroUnit } from '@/components/gastro-units';
@@ -16,8 +16,8 @@ function UnitMembers({ unitId }: { unitId: string }) {
   const [roleIds, setRoleIds] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  async function load() { setData(await api<UnitMembersResult>(`/units/${encodeURIComponent(unitId)}/members`)); }
-  useEffect(() => { void load().catch(reason => setError((reason as Error).message)); }, [unitId]);
+  const load = useCallback(async () => { setData(await api<UnitMembersResult>(`/units/${encodeURIComponent(unitId)}/members`)); }, [unitId]);
+  useEffect(() => { const timer = window.setTimeout(() => { void load().catch(reason => setError((reason as Error).message)); }, 0); return () => window.clearTimeout(timer); }, [load]);
   async function save(memberId: string, selectedRoles: string[]) {
     setBusy(true); setError('');
     try { await send(`/units/${encodeURIComponent(unitId)}/members/${encodeURIComponent(memberId)}`, 'PUT', { role_ids: selectedRoles }); await load(); }
@@ -56,8 +56,8 @@ export function GastroUnitsAdmin() {
   const [message, setMessage] = useState('');
   const [membersUnitId, setMembersUnitId] = useState('');
   const context = useGastroUnits();
-  async function load() { setUnits(await api<GastroUnit[]>('/units')); }
-  useEffect(() => { void load().catch(reason => setError((reason as Error).message)); }, []);
+  const load = useCallback(async () => { setUnits(await api<GastroUnit[]>('/units')); }, []);
+  useEffect(() => { const timer = window.setTimeout(() => { void load().catch(reason => setError((reason as Error).message)); }, 0); return () => window.clearTimeout(timer); }, [load]);
   async function mutate(action: () => Promise<unknown>, success: string) {
     setBusy(true); setError(''); setMessage('');
     try { await action(); await load(); await context.refresh(); setMessage(success); }

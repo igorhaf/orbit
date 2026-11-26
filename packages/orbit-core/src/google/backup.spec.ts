@@ -56,7 +56,7 @@ test('backup destinations remain independent registrations',()=>{
 });
 
 test('Drive plugin exposes an executable backup action',async()=>{
-  const registry=new PluginRegistry();registry.register(googleDriveBackupPluginDefinition({uploadExisting:async()=>({status:'success'})} as never));
+  const registry=new PluginRegistry('dev');registry.register(googleDriveBackupPluginDefinition({uploadExisting:async()=>({status:'success'})} as never));
   const action=registry.getAction('google_drive','upload_existing');
   assert.deepEqual(await action.execute?.({archive:'orbit-2026-10-06T00-00-00.backup.enc',connectionId:'connection'},{userId:'owner'}),{type:'backup',label:'Backup enviado ao Google Drive',value:{status:'success'}});
 });

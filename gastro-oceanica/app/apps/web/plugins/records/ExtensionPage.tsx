@@ -1,17 +1,18 @@
 "use client";
 
-import ExtensionPageBase, { type ExtensionDetail } from "./ExtensionPageBase";
+import ExtensionPageBase, { type ExtensionDetail as SharedExtensionDetail } from "./ExtensionPageBase";
+import GastroRecordsPageBase, { type ExtensionDetail as GastroExtensionDetail, type ExtensionSummaryCard } from "../gastro-clinic/GastroRecordsPageBase";
 import EncounterTimer from "./EncounterTimer";
 import GastroPatientChart from "./GastroPatientChart";
 import type { ComponentProps } from "react";
 
 type Props = ComponentProps<typeof ExtensionPageBase>;
 
-export default function ExtensionPage(props: Props) {
+function GastroRecordsPage(props: Props & { summaryCards?: ExtensionSummaryCard[] }) {
   return (
-    <ExtensionPageBase
+    <GastroRecordsPageBase
       {...props}
-      detailAdornment={(detail: ExtensionDetail) =>
+      detailAdornment={(detail: GastroExtensionDetail) =>
         props.pluginId === "gastro-clinic" && detail.kind === "encounter"
           ? <EncounterTimer detail={detail} />
           : props.pluginId === "gastro-clinic" && detail.kind === "patient" && props.workspaceId
@@ -22,4 +23,9 @@ export default function ExtensionPage(props: Props) {
   );
 }
 
-export type { ExtensionSummaryCard } from "./ExtensionPageBase";
+export default function ExtensionPage(props: Props) {
+  if (props.pluginId === "gastro-clinic") return <GastroRecordsPage {...props} />;
+  return <ExtensionPageBase {...props} detailAdornment={(detail: SharedExtensionDetail) => props.detailAdornment?.(detail) ?? null} />;
+}
+
+export type { ExtensionSummaryCard } from "../gastro-clinic/GastroRecordsPageBase";

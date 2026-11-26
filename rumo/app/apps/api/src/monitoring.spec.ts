@@ -6,6 +6,8 @@ import { AccessGuard, AccessService } from './access/access';
 import { corePrivileges, permissionForRoute } from './access/privileges';
 import jwt from 'jsonwebtoken';
 
+const usesDeliveryQueue = process.env.ORBIT_TEST_RUNTIME === 'safdoulas';
+
 function response() {
   const emitter = new EventEmitter() as EventEmitter & { statusCode: number; locals: Record<string, unknown>; headers: Map<string, string>; setHeader(name: string, value: string): void };
   emitter.statusCode = 200;
@@ -70,7 +72,7 @@ test('a missing operational metric source does not degrade unrelated monitoring 
   const db = {
     async query(sql: string) {
       if (sql === 'SELECT 1') return [];
-      if (sql.includes('FROM card_ai_runs')) return [{ kind: 'prompt', status: 'success', count: 2, average_duration_ms: 100 }];
+      if (sql.includes(usesDeliveryQueue ? 'FROM delivery_runs' : 'FROM card_ai_runs')) return [{ kind: usesDeliveryQueue ? 'delivery' : 'prompt', status: 'success', count: 2, average_duration_ms: 100 }];
       if (sql.includes('FROM backup_cloud_copies')) throw new Error('optional backup provider schema unavailable');
       if (sql.includes('FROM access_audit')) return [{ blinded_accesses: 1, document_events: 2, document_generation_successes: 0, document_generation_failures: 0, mail_delivery_attempts: 3, mail_delivery_failures: 0 }];
       if (sql.includes('FROM monitoring_alert_profiles')) throw new Error('migration pending');
@@ -91,7 +93,7 @@ test('monitoring snapshot aggregates queues, backups, blinded access, documents,
   const db = {
     async query(sql: string) {
       if (sql === 'SELECT 1') return [];
-      if (sql.includes('FROM card_ai_runs')) return [{ kind: 'prompt', status: 'error', count: 2, average_duration_ms: 425 }];
+      if (sql.includes(usesDeliveryQueue ? 'FROM delivery_runs' : 'FROM card_ai_runs')) return [{ kind: usesDeliveryQueue ? 'delivery' : 'prompt', status: 'error', count: 2, average_duration_ms: 425 }];
       if (sql.includes('FROM backup_cloud_copies')) return [{ kind: 'database', status: 'failed', count: 1 }];
       if (sql.includes('FROM access_audit')) return [{ blinded_accesses: 3, document_events: 4, document_generation_successes: 2, document_generation_failures: 1, mail_delivery_attempts: 5, mail_delivery_failures: 1 }];
       throw new Error('unexpected query');
@@ -99,7 +101,7 @@ test('monitoring snapshot aggregates queues, backups, blinded access, documents,
   };
   const service = new MonitoringService(db as never);
   const snapshot = await service.snapshot();
-  assert.deepEqual(snapshot.operationalMetrics.queues.byKindAndStatus, [{ kind: 'prompt', status: 'error', count: 2, average_duration_ms: 425 }]);
+  assert.deepEqual(snapshot.operationalMetrics.queues.byKindAndStatus, [{ kind: usesDeliveryQueue ? 'delivery' : 'prompt', status: 'error', count: 2, average_duration_ms: 425 }]);
   assert.deepEqual(snapshot.operationalMetrics.backups.byKindAndStatus, [{ kind: 'database', status: 'failed', count: 1 }]);
   assert.equal(snapshot.operationalMetrics.blindedAccesses.count, 3);
   assert.equal(snapshot.operationalMetrics.documentEvents.count, 4);
@@ -117,7 +119,7 @@ test('monitoring alerts are computed only from the caller profile settings', asy
     async query(sql: string, params: unknown[] = []) {
       statements.push({ sql, params });
       if (sql === 'SELECT 1') return [];
-      if (sql.includes('FROM card_ai_runs')) return [{ kind: 'prompt', status: 'failed', count: 1, average_duration_ms: 10 }];
+      if (sql.includes(usesDeliveryQueue ? 'FROM delivery_runs' : 'FROM card_ai_runs')) return [{ kind: usesDeliveryQueue ? 'delivery' : 'prompt', status: 'failed', count: 1, average_duration_ms: 10 }];
       if (sql.includes('FROM backup_cloud_copies')) return [{ kind: 'database', status: 'failed', count: 1 }];
       if (sql.includes('FROM access_audit')) return [{ blinded_accesses: 0, document_events: 0, document_generation_successes: 0, document_generation_failures: 0, mail_delivery_attempts: 1, mail_delivery_failures: 1 }];
       if (sql.includes('FROM monitoring_alert_profiles')) return !Array.isArray(params[0]) || params[0].length === 0 ? [] : [{

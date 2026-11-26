@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.4.77",
+  "version": "1.4.82",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -129,6 +129,10 @@
       {
         "source": "src/components/card-extras.tsx",
         "target": "apps/web/components/card-extras.tsx"
+      },
+      {
+        "source": "src/components/card-labels.tsx",
+        "target": "apps/web/components/card-labels.tsx"
       },
       {
         "source": "src/components/card-operations.tsx",

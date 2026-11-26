@@ -68,7 +68,7 @@ test("shared Microsoft connection isolates capability tokens without duplicating
 });
 
 test("Outlook and Teams register beside Google without changing Calendar Workspace", () => {
-  const outlook=new OutlookCalendarPlugin({} as never,{} as never,{} as never),teams=new MicrosoftTeamsPlugin({} as never,{} as never),plugins=new PluginRegistry();
+  const outlook=new OutlookCalendarPlugin({} as never,{} as never,{} as never),teams=new MicrosoftTeamsPlugin({} as never,{} as never),plugins=new PluginRegistry('dev');
   plugins.register(googleCalendarPluginDefinition(new GoogleCalendarPlugin({} as never,{} as never)));
   plugins.register(outlookCalendarPluginDefinition(outlook));plugins.register(microsoftTeamsPluginDefinition(teams));
   assert.deepEqual(plugins.list().map(item=>item.id),["google_calendar","outlook_calendar","microsoft_teams"]);

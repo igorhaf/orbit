@@ -38,7 +38,7 @@ test("mail plugins expose actions, permissions and connection providers", () => 
   const fakeService = {
     compose: async () => ({}), list: async () => ({}), thread: async () => ({}), message: async () => ({}),
   } as never;
-  const plugins = new PluginRegistry();
+  const plugins = new PluginRegistry('dev');
   plugins.register(mailPluginDefinition("gmail", "Gmail", fakeService));
   plugins.register(mailPluginDefinition("outlook_mail", "Outlook Mail", fakeService));
   assert.equal(plugins.getAction("gmail", "send").permissions?.[0], "mail.send");

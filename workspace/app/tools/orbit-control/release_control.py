@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Durable, allowlisted release coordinator. Configuration lives outside client code."""
 import contextlib
+from concurrent.futures import ThreadPoolExecutor
 import fcntl
 import hashlib
 import hmac
@@ -16,12 +17,18 @@ import tarfile
 import time
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 ROOT = Path(os.environ.get('ORBIT_PLATFORM_ROOT', '/home/meada/projetos/orbit'))
 STATE = Path(os.environ.get('ORBIT_PLATFORM_STATE', str(ROOT / 'control/state/platform')))
 REGISTRY = ROOT / 'control/environments.json'
 TERMINAL = {'success', 'failed', 'blocked', 'recovery_required', 'interrupted', 'recovered'}
+AI_METRICS_CONTAINERS = {
+    'dev': 'orbit-db-dev', 'prod': 'orbit-db-prod',
+    'safdoulas': 'orbit-safdoulas-db', 'suinda': 'suinda-db',
+    'gastro-oceanica': 'orbit-gastro-oceanica-db', 'rumo': 'orbit-rumo-db',
+}
 
 
 def now():
@@ -291,6 +298,91 @@ def db_command(env, sql):
     return run('docker', 'exec', env['db'], 'sh', '-c',
                'exec psql -X -tA -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1" -c "$2"',
                'platform-sql', database, sql)
+
+
+def ai_metrics_command(container, database, sql):
+    if not re.fullmatch(r'[a-zA-Z0-9_.-]{1,128}', container) or not re.fullmatch(r'[a-zA-Z_][a-zA-Z0-9_-]{0,62}', database):
+        raise ValueError('Destino do banco de métricas inválido.')
+    return run('docker', 'exec', container, 'sh', '-c',
+               'exec psql -X -tA -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1" -c "$2"',
+               'platform-ai-metrics', database, sql, timeout=6)
+
+
+def empty_ai_metrics():
+    return {'successfulActions': 0, 'failedActions': 0, 'measuredActions': 0,
+            'unmeasuredActions': 0, 'estimatedTokensSaved': 0,
+            'averageEstimatedTokensSaved': None}
+
+
+def environment_ai_metrics(identifier, env, days):
+    if days not in (7, 30, 90):
+        raise ValueError('Período de métricas inválido.')
+    container = AI_METRICS_CONTAINERS.get(identifier)
+    database = env.get('database')
+    if not container or not isinstance(database,str):
+        return {**empty_ai_metrics(), 'status': 'unavailable', 'error': 'Banco de métricas não cadastrado.'}
+    try:
+        tables = set(filter(None, ai_metrics_command(container, database,
+            "SELECT table_name FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('ai_activity_events','card_ai_runs','context_run_manifests') ORDER BY table_name").splitlines()))
+        actions = []
+        interval = f"now()-interval '{days} days'"
+        if 'ai_activity_events' in tables:
+            actions.append(f"SELECT status,NULL::numeric AS saved FROM ai_activity_events WHERE created_at >= {interval}")
+        if 'card_ai_runs' in tables:
+            if 'context_run_manifests' in tables:
+                actions.append(f"""SELECT r.status,
+                  CASE WHEN context.metrics->>'estimator'='utf8-bytes-upper-bound/1'
+                    AND context.metrics->>'originalEligibleEstimatedTokens' ~ '^[0-9]+$'
+                    AND context.metrics->>'compiledEstimatedTokens' ~ '^[0-9]+$'
+                  THEN GREATEST(0,(context.metrics->>'originalEligibleEstimatedTokens')::numeric-(context.metrics->>'compiledEstimatedTokens')::numeric)
+                  ELSE NULL END AS saved
+                  FROM card_ai_runs r LEFT JOIN LATERAL (
+                    SELECT m.manifest->'configuration'->'contextCompilation'->'metrics' AS metrics
+                    FROM context_run_manifests m WHERE m.queue='card_ai_runs' AND m.run_id=r.id
+                    ORDER BY m.turn DESC LIMIT 1
+                  ) context ON true WHERE r.created_at >= {interval}""")
+            else:
+                actions.append(f"SELECT status,NULL::numeric AS saved FROM card_ai_runs WHERE created_at >= {interval}")
+        if actions:
+            sql = "WITH actions AS (" + " UNION ALL ".join(actions) + ") SELECT json_build_object(" \
+                "'successfulActions',count(*) FILTER (WHERE status='success')," \
+                "'failedActions',count(*) FILTER (WHERE status='error')," \
+                "'measuredActions',count(*) FILTER (WHERE status='success' AND saved IS NOT NULL)," \
+                "'unmeasuredActions',count(*) FILTER (WHERE status='success' AND saved IS NULL)," \
+                "'estimatedTokensSaved',COALESCE(sum(saved) FILTER (WHERE status='success'),0)," \
+                "'averageEstimatedTokensSaved',round(avg(saved) FILTER (WHERE status='success' AND saved IS NOT NULL),1)) FROM actions"
+            result = json.loads(ai_metrics_command(container, database, sql))
+        else:
+            result = empty_ai_metrics()
+        result['status'] = 'available'
+        return result
+    except (ValueError, OSError, subprocess.SubprocessError, json.JSONDecodeError):
+        return {**empty_ai_metrics(), 'status': 'unavailable', 'error': 'Consulta indisponível neste ambiente.'}
+
+
+def ai_metrics(days=30):
+    catalog = registry()
+    with ThreadPoolExecutor(max_workers=min(6, max(1, len(catalog)))) as pool:
+        futures = {identifier: pool.submit(environment_ai_metrics, identifier, env, days) for identifier, env in catalog.items()}
+        environments = [{'id': identifier, 'name': catalog[identifier]['name'], **future.result()}
+                         for identifier, future in futures.items()]
+    available = [item for item in environments if item['status'] == 'available']
+    total_actions = sum(item['successfulActions'] for item in available)
+    measured_actions = sum(item['measuredActions'] for item in available)
+    saved = sum(item['estimatedTokensSaved'] for item in available)
+    return {'generatedAt': now(), 'windowDays': days,
+            'estimator': 'utf8-bytes-upper-bound/1',
+            'totals': {'successfulActions': total_actions,
+                       'failedActions': sum(item['failedActions'] for item in available),
+                       'measuredActions': measured_actions,
+                       'unmeasuredActions': sum(item['unmeasuredActions'] for item in available),
+                       'estimatedTokensSaved': saved,
+                       'averageEstimatedTokensSaved': round(saved / measured_actions, 1) if measured_actions else None,
+                       'availableEnvironments': len(available), 'environmentCount': len(environments)},
+            'environments': environments,
+            'limitations': ['Estimativa baseada na diferença do material elegível e compilado pelo Context Compiler.',
+                            'A régua UTF-8 é uma estimativa conservadora, não uso ou faturamento reportado pelo provider.',
+                            'Ações sem métricas de compilação são listadas como não medidas; cache de provider, imagens e contexto interno não são contabilizados.']}
 
 
 def assert_idle(env):
@@ -612,11 +704,18 @@ class Handler(BaseHTTPRequestHandler):
         token = os.environ.get('ORBIT_PLATFORM_TOKEN', '')
         if not token or not hmac.compare_digest(self.headers.get('Authorization', ''), 'Bearer ' + token):
             return self.reply(401, {'message': 'Autenticação do CONTROL necessária.'})
-        path = self.path.split('?')[0]
+        parsed_path = urlsplit(self.path)
+        path = parsed_path.path
         try:
             if self.command == 'GET':
                 if path == '/environments':
                     return self.reply(200, {'environments': inventory(), 'jobs': jobs()})
+                if path == '/ai-metrics':
+                    values = parse_qs(parsed_path.query, strict_parsing=True)
+                    raw_days = values.get('days', ['30'])
+                    if len(raw_days) != 1 or raw_days[0] not in ('7', '30', '90'):
+                        raise ValueError('Período inválido; use 7, 30 ou 90 dias.')
+                    return self.reply(200, ai_metrics(int(raw_days[0])))
                 if re.fullmatch('/jobs/[0-9a-f-]{36}', path):
                     return self.reply(200, json.loads(job_file(path.rsplit('/', 1)[1]).read_text()))
                 if re.fullmatch('/jobs/[0-9a-f-]{36}/log', path):

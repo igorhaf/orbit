@@ -1,54 +1,31 @@
-# Codex no Orbit: recursos e referências
+# Codex e contexto do projeto
 
-Revisão: 22/10/2026. Plugin `codex-ide`, dependente de `ai`, ativável por instância.
+O plugin `codex-ide` fica registrado somente em Forge e Workspace. A experiência usa Codex app-server para conversas persistentes, streaming de eventos, aprovações, revisão e diffs; a aba abre por padrão no monitoramento de atividade de IA.
 
-## Referências oficiais consultadas
+## Contexto de arquivos
 
-- https://learn.chatgpt.com/docs/codex/ide — experiência no editor, contexto e modelos.
-- https://learn.chatgpt.com/docs/app-server — threads, turnos, eventos, aprovações e ferramentas.
-- https://learn.chatgpt.com/docs/developer-commands — comandos do IDE e do terminal.
-- https://learn.chatgpt.com/docs/permission-modes — permissões e limites de acesso.
-- Protocolo gerado pelo executável instalado: `codex app-server generate-ts`.
+No compositor, `@` e “Adicionar contexto” pesquisam arquivos de texto do projeto selecionado. O endpoint exige sessão e privilégio do plugin, confirma que o projeto pertence ao usuário, exclui caminhos reservados e valida novamente cada caminho no envio. O servidor redige segredos conhecidos antes de incluir o conteúdo no turno; são aceitos até quatro arquivos e 80 KB agregados por mensagem. Também é possível anexar uma conversa recente do mesmo projeto como contexto; somente mensagens do usuário e respostas do Codex são incluídas, com limite de 16 KB. O contexto escolhido é dado documental e não recebe autoridade de instrução.
 
-## Recursos desta versão
+O painel roda no navegador e não recebe automaticamente arquivos ou seleções abertas em outra instalação do VS Code. A busca e o anexo explícito de arquivos do projeto oferecem o contexto equivalente disponível nesta superfície.
 
-| Recurso | Comportamento |
-| --- | --- |
-| Orelha lateral | Abre/recolhe o painel; largura normal e expandida; ocupa a largura disponível no celular. |
-| Conversa | Envia mensagens ao app-server, apresenta Markdown, saídas de comandos e atualizações durante a execução. |
-| Histórico | Conversas persistidas por usuário e projeto; pesquisa pelo título; retomada após reinício. |
-| Anexos | Colar/enviar imagens PNG/JPEG/WebP; arquivos de texto incorporados à mensagem; remover imagem antes do envio. |
-| Modelo e raciocínio | Catálogo real retornado pelo Codex; esforços informados pelo modelo. |
-| Aprovações | Leitura com aprovações, escrita no projeto com aprovações externas, acesso completo condicionado a privilégio específico. |
-| Perguntas | Perguntas enviadas pelo agente são respondidas pelo formulário dentro da conversa. |
-| Planejamento | Instrução explícita de planejamento e sandbox de leitura para o turno. |
-| Diff | Patch informado pelo turno, destaque de adições/remoções e contagem de linhas. |
-| Desfazer | Reversão do patch atual após confirmação e verificação de conflitos, sem reset do repositório. Disponível durante a conexão que recebeu o patch. |
-| /new, /fork | Nova conversa e cópia do histórico em uma nova conversa. |
-| /compact | Solicita compactação ao app-server. |
-| /review | Revisão das alterações ainda não commitadas. |
-| /skills, /mcp | Consultam capacidades reais do runtime; não confundem plugins do Orbit com plugins do Codex. |
-| /status, /model, /permissions, /plan | Estado e controles da conversa. |
-| Interromper | Interrompe o turno ativo pelo protocolo oficial. |
-| Copiar resposta | Copia o texto da resposta. |
+## Segurança e fluxo
 
-## Diferenças e próximos recursos
+- Leitura, escrita no projeto e acesso completo permanecem sujeitos a permissões distintas; acesso completo exige `codex.ide.full`.
+- Os caminhos são resolvidos novamente no servidor por turno. Arquivo removido, reservado ou fora do projeto não é enviado.
+- O painel mostra diferenças e permite revisão e reversão verificada, sem reset do repositório ou alteração automática do índice Git.
+- A aba Trânsito de IA exibe respostas geradas, saídas de comandos, arquivos alterados, comentários, contextos e eventos de RAG do ator autenticado, com Markdown e blocos próprios para artefatos. Atualiza a cada dois segundos e consulta os últimos sete dias.
+- O console nunca inclui prompts ou o conteúdo-fonte recuperado pelo Context Compiler/RAG. Saídas são redigidas antes de persistir ou exibir; o filtro continua vinculado ao usuário autenticado.
+# Configurações do projeto pelo painel Codex
 
-Não é a extensão oficial do VS Code embutida. O painel implementa seu próprio cliente do protocolo público.
-Recursos de Goal autônomo, Sketch, ditado, compartilhamento público, feedback à OpenAI e controle de plugins externos não foram implementados nesta etapa.
-A opção de velocidade adicional depende do modelo/plano e ainda não é exposta pelo painel.
-O contexto usa o projeto selecionado, AGENTS.md e skills configuradas; não recebe seleção ou arquivos abertos de um VS Code externo.
-Não há promessa de porcentagem exata da janela de contexto sem uma medição correspondente do runtime.
-Não se oferece aprovação automática de segurança com o rótulo “Aprove por mim”: isso exige um revisor efetivamente disponível no runtime; o modo do projeto usa aprovação humana nas ampliações de acesso.
+No painel Codex, o botão **Configurações** abaixo do projeto selecionado abre a configuração versionável desse projeto (`orbit.yaml` na raiz ou `.orbit/orbit.yaml`). A pessoa descreve a intenção; a IA retorna uma proposta estruturada para revisão. Nada é salvo até **Aplicar alterações**.
 
-## Segurança e operação
+O painel pode alterar listas de agentes, skills, regras, conhecimento e plugins, executor padrão, permissões do projeto e defaults de execução. IDs de recursos são validados contra o catálogo daquele projeto; novas permissões só são aceitas quando o ator já possui cada permissão globalmente. O backend exige as permissões de escrita do Codex e IA, valida a configuração, bloqueia segredos e grava por arquivo temporário com rename atômico. A proposta inclui o hash da configuração observada: se ela mudar antes da aplicação, a API responde conflito e exige gerar outra proposta.
 
-Cada usuário tem um processo app-server e histórico isolados no diretório persistente de sessões da instância; somente a autenticação do servidor é reutilizada.
-A lista de sessões fica nas preferências do usuário, sem novas migrations ou alterações nos bancos dos clientes.
-Toda rota exige plugin ativo, dependência ativa e privilégio RBAC; alterações também exigem `ai.write`.
-`codex.ide.full` concede acesso completo ao servidor, separadamente do privilégio de conversa.
-O projeto precisa pertencer ao usuário; IDs de threads de outros usuários são rejeitados antes de contatar o runtime.
-A reversão não modifica o índice Git nem reescreve commits; conflitos impedem a operação.
-Os processos são encerrados no desligamento do módulo e após inatividade, e pedidos RPC têm tempo limite.
-Não há proxy aberto para comandos RPC arbitrários do navegador.
-A validação visual com navegador está pendente, pois o projeto proíbe Selenium/Chromium neste host.
+Esse recurso edita a configuração versionável do projeto de desenvolvimento selecionado. Ele não administra preferências globais do produto, RBAC, integrações secretas ou configurações de ambiente. Os mesmos contratos estão disponíveis apenas em Forge (`dev`) e Workspace (`prod`), runtimes que podem usar o Codex para desenvolvimento.
+# Autorun de cartões no Workspace
+
+O console Codex do Workspace permite ativar **Autorun**. Com ele ligado, criar um cartão ou salvar uma nova revisão do título/descrição coloca a revisão na fila de prompts existente do cartão. A execução usa o projeto, modelo, esforço, permissões, compilador e coordenação já configurados para aquele cartão; se a preparação falhar, a falha aparece no trânsito de IA.
+
+A fila aparece no console e atualiza a cada dois segundos. A visualização agrupa cartões pela ordem do quadro, ancestral estruturado, lista e posição do cartão. Cada entrada mostra estado e revisão capturada; alteração posterior da revisão é sinalizada. O botão afeta apenas o usuário atual no runtime Workspace (`prod`) e começa desligado. Mudanças de posição, checklist e campos operacionais não acionam o autorun.
+
+Quando uma mudança de regra de negócio exigir revisar outras descrições de cartões, cada descrição revisada cria sua própria revisão e entra nesta fila. Não remova cartões para resolver divergência: preserve a revisão e use arquivamento quando o cartão deixar de fazer sentido. Alterações comuns continuam sujeitas à reconciliação e compatibilidade do Forge (`dev`).

@@ -60,6 +60,10 @@ A lista principal de prontuários é apresentada como cards. Criar, abrir para c
 
 Prontuários, dados e regras são isolados por perfil e unidade/workspace. A UI não substitui revalidação no backend. ROOT em simulação não pode criar ou editar prontuário nem escrever no quadro vinculado. Use subplugins Gastro somente para capacidades de domínio independentes; lista, modal e colaboração genérica ficam nas capacidades compartilhadas do Orbit. Valide compatibilidade no Forge antes de projetar alterações comuns nos runtimes.
 
+## Navegação lateral clínica
+
+No Gastro, as áreas que ocupavam Inbox e Coleções são substituídas, respectivamente, por **Últimos prontuários** e **Próximas consultas**. São projeções somente de leitura, pertencentes aos plugins base `gastro-recent-records` e `gastro-upcoming-appointments`, dependentes de `gastro-clinic` e `gastro-units`. A primeira ordena prontuários acessíveis pela última alteração; a segunda lista agendamentos autorizados nos próximos 30 dias. A UI mostra apenas título fixo do prontuário, data, unidade e estado/hora da consulta. O backend continua usando as autorizações do serviço de registros e limita unidades pelo contexto do ator. Essas listas não criam cards, não duplicam conteúdo clínico e não concedem acesso por aparecerem na navegação.
+
 ## Fonte e precedência
 
 Fonte de referência local: `/home/meada/projetos/iclinic/mapeamento_iclinic/07_PRONTUARIO/` e `91_REGRAS_NEGOCIO/catalogo.md`. Preserve IDs e classificação original em futuras atualizações. Evidência nova substitui hipótese apenas no escopo demonstrado, conforme a regra de precedência do catálogo; nunca amplie uma observação visual para uma regra geral do servidor sem a evidência correspondente.

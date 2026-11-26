@@ -16,6 +16,6 @@ export function CardChecklistSection({card,board,onChanged,priorityShortcut=fals
   return <div className="space-y-7">{error&&<p role="alert" className="rounded bg-[#ffebe6] p-2 text-sm text-[#ae2a19]">{error}</p>}{data&&<><CardChecklists card={card} board={board} groups={data.checklists} mutate={mutate}/><CardCustomFields card={card} board={board} values={data.values} mutate={mutate} priorityShortcut={priorityShortcut}/></>}</div>;
 }
 
-export function CardSections({card,board,onChanged,gitEnabled=true}: {card:Card;board:Board;onChanged:()=>Promise<void>;gitEnabled?:boolean}){
-  return <div className="space-y-7"><CardPluginSlot slot="development.git" slots={gitEnabled?["development.git"]:[]} card={card} board={board} onChanged={onChanged}/><CardContexts key={`contexts:${card.id}`} card={card} board={board} onChanged={onChanged}/></div>;
+export function CardSections({card,board,onChanged,gitEnabled=true,developmentTemplateEnabled=false}: {card:Card;board:Board;onChanged:()=>Promise<void>;gitEnabled?:boolean;developmentTemplateEnabled?:boolean}){
+  return <div className="space-y-7"><CardPluginSlot slot="development.template" slots={developmentTemplateEnabled?["development.template"]:[]} card={card} board={board} onChanged={onChanged}/><CardPluginSlot slot="development.git" slots={gitEnabled?["development.git"]:[]} card={card} board={board} onChanged={onChanged}/><CardContexts key={`contexts:${card.id}`} card={card} board={board} onChanged={onChanged}/></div>;
 }

@@ -31,7 +31,7 @@ test("calendar source registry supports many providers and rejects duplicate ids
 });
 
 test("Google Calendar registration preserves the existing Trello integration", () => {
-  const registry = new PluginRegistry();
+  const registry = new PluginRegistry('dev');
   registry.register(trelloPluginDefinition);
   registry.register(googleCalendarPluginDefinition(new GoogleCalendarPlugin({} as never,{} as never)));
   assert.deepEqual(

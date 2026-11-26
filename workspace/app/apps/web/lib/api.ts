@@ -29,6 +29,7 @@ export type CustomValue = { field_id:string;name?:string;type?:CustomField['type
 export type ChecklistGroup = { id:string;card_id:string;title:string;position:number;items:ChecklistItem[] };
 export type CardExtensions = { checklists:ChecklistGroup[];values:CustomValue[] };
 export type Card = {managed_record?:boolean;
+  change_impact?:{impact_revision:number;component_ids:string[];core_affected:boolean;core_version:string|null;plugin_ids:string[];plugin_versions:Record<string,string>;classification_source:'manual'|'ai';rationale:string|null;confidence:number|null}|null;
   card_revision?:number;
   plugin_badges?:Array<{pluginId:string;field:string;value:string;label:string;color:string}>;
   execution_blocked?:boolean;

@@ -75,6 +75,8 @@ test('compares contracts across runtimes and reports unresolved declared depende
   const { root, write, runtime } = fixture(t), dev = runtime(), prod = runtime('prod');
   write('forge/app/apps/api/src/plugins/feature.ts', "export const featurePlugin={id:'feature',name:'Feature',version:'1.0.0',dependencies:[]};");
   write('workspace/app/apps/api/src/plugins/feature.ts', "export const featurePlugin={id:'feature',name:'Feature',version:'1.1.0',dependencies:[]}; export const unknownPlugin={id:'unknown',name:'Unknown',version:'1.0.0',dependencies:externalDependencies()};");
+  write('forge/app/apps/api/src/main.ts', "import {featurePlugin} from './plugins/feature'; registry.register(featurePlugin);");
+  write('workspace/app/apps/api/src/main.ts', "import {featurePlugin,unknownPlugin} from './plugins/feature'; registry.register(featurePlugin); registry.register(unknownPlugin);");
   const result = buildCatalog(root, {runtimes:[dev,prod]});
   assert.equal(result.ok,false);
   assert.ok(result.diagnostics.some(item=>item.code==='divergent-plugin-contract'));
@@ -148,7 +150,7 @@ test('plugin dependency edges include consumers without source imports and tooli
   assert.equal(tooling.conservative,false);
   const toolingCheck = tooling.checks.find(check => check.id === 'orbit-tooling');
   assert.ok(toolingCheck);
-  assert.deepEqual(toolingCheck.command, ['node', '--test', 'tools/orbit/feature.test.mjs']);
+  assert.deepEqual(toolingCheck.command, ['node', '--test', '--test-concurrency=1', 'tools/orbit/feature.test.mjs']);
   const conservative = analyzeImpact(root,{runtimes:[dev]},['tools/orbit/unpaired.mjs']);
   assert.ok(conservative.checks.find(check => check.id === 'orbit-tooling').command.includes('tools/orbit/other.test.mjs'));
   const workspaceChange = analyzeImpact(root,{runtimes:[dev]},['orbit.workspace.json']);

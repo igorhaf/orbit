@@ -447,6 +447,7 @@ export function buildCatalog(root, config, runtimeId, options = {}) {
   const diagnostics = runtimes.flatMap(runtime => runtime.diagnostics.map(item => ({ runtime: runtime.id, ...item })));
   const versions = new Map();
   for (const runtime of runtimes) for (const plugin of runtime.plugins) {
+    if (!plugin.registered) continue;
     const signature = JSON.stringify(stable({ version: plugin.version, dependencies: [...plugin.dependencies].sort(), parentPlugin: plugin.parentPlugin, coreCompatibility: plugin.coreCompatibility || { minVersion: '1.0.0', maxExclusive: '2.0.0', pluginApiVersion: 1 }, capabilities: plugin.capabilities, actions: plugin.actions, events: plugin.events, contributions: plugin.contributions }));
     const previous = versions.get(plugin.id);
     if (previous && previous.signature !== signature) diagnostics.push({ severity: 'error', code: 'divergent-plugin-contract', plugin: plugin.id, runtimes: [previous.runtime, runtime.id], paths: [previous.path, plugin.path] });
@@ -499,7 +500,7 @@ export function analyzeImpact(root, config, inputFiles) {
     const checks = [];
     if (files.length && existsSync(resolve(root, 'scripts/verify-plugin-compatibility.mjs'))) checks.push(check('plugin-compatibility', '.', ['node', 'scripts/verify-plugin-compatibility.mjs'], 'Common plugin contracts must remain compatible across runtimes.'));
     const tests = toolingTests(files);
-    if (files.some(path => path.startsWith('tools/orbit/')) && tests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', ...tests], 'Development tooling changed.'));
+    if (files.some(path => path.startsWith('tools/orbit/')) && tests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', '--test-concurrency=1', ...tests], 'Development tooling changed.'));
     return {files, impactedFiles:files, runtimes:[], checks, unknownFiles:[], conservative:false, requiresMilestone:files.length>0, notes:['Tooling/documentation fast path: application ASTs are not loaded.', 'Existing mandatory card checks still apply.']};
   }
   const ts = parser(root), reverse = new Map(), sourceFiles = [];
@@ -572,7 +573,7 @@ export function analyzeImpact(root, config, inputFiles) {
     if (affected.some(path => path.includes('/sql/migrations/'))) entry.reasons.push('Database changes require migration review and an isolated integration milestone.');
   }
   const toolTests = toolingTests(files);
-  if (files.some(path => /^(?:tools\/orbit\/|orbit\.workspace\.json|package\.json)/.test(path)) && toolTests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', ...toolTests], 'Development tooling changed.'));
+  if (files.some(path => /^(?:tools\/orbit\/|orbit\.workspace\.json|package\.json)/.test(path)) && toolTests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', '--test-concurrency=1', ...toolTests], 'Development tooling changed.', { timeout: 900_000 }));
   return { files, impactedFiles: [...impacted].sort(), runtimes, checks, unknownFiles: unknown, conservative: unknown.length > 0, requiresMilestone: files.length > 0, notes: ['Checks are recommendations only; no process is executed.', 'Existing card write_scope and post_execution_checks remain mandatory.', 'The milestone broadens functional and integration coverage; service lifecycle and browser execution follow project authorization rules.'] };
 }
 

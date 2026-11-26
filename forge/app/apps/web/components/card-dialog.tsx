@@ -689,6 +689,7 @@ export function CardDialog({
             {!board.record_scope && <CardRevisionHistory cardId={card.id} currentRevision={card.card_revision} />}
             <CardSections
               gitEnabled={cardPlugins.has("development.git")}
+              developmentTemplateEnabled={cardPlugins.has("development.template")}
               key={`sections:${card.id}`}
               card={card}
               board={board}

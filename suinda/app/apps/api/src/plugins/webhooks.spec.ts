@@ -13,7 +13,7 @@ test("webhook plugin owns only its workspace subscription routes and permission"
 });
 
 test("plugins declaram eventos de domínio no contrato reutilizável sem acoplamento ao produto", () => {
-  const registry = new PluginRegistry();
+  const registry = new PluginRegistry('dev');
   registry.register(webhooksPlugin);
   registry.register({ id: "source-domain", name: "Source", version: "1.0.0" });
   registry.register({

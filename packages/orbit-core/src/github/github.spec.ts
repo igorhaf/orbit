@@ -5,7 +5,7 @@ import { PluginRegistry } from "../execution/registries";
 import { githubPluginDefinition, GitHubPlugin } from "./github.plugin";
 
 test("GitHub plugin exposes the complete first-class capability contract", () => {
-  const plugin = githubPluginDefinition({} as GitHubPlugin), registry = new PluginRegistry();
+  const plugin = githubPluginDefinition({} as GitHubPlugin), registry = new PluginRegistry('dev');
   registry.register(plugin);
   assert.deepEqual((plugin.actions || []).map(item=>item.id), ["list_repositories","get_issue","create_issue","update_issue","create_branch","get_pull_request","create_pull_request","comment_pull_request","list_pull_request_files","get_pull_request_diff"]);
   assert.equal(registry.getAction("github","create_pull_request").requiredCapabilities?.[0],"pull_requests.write");

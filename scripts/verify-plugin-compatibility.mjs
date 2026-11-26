@@ -211,7 +211,10 @@ for (const [environment, identity] of Object.entries(productIdentity)) {
     const apiBrandPath = resolve(app, 'apps/api/src/branding.ts');
     if (environment === 'workspace' || environment === 'safdoulas') {
       const shell = readFileSync(resolve(app, 'apps/web/components/orbit-shell-ui.tsx'), 'utf8');
-      if (!shell.includes(`sm:inline">${identity.name}</span>`)) errors.push(`${environment}: cabeçalho exibe a marca genérica da Orbita`);
+      const hasProductBrand = environment === 'workspace'
+        ? shell.includes("const productLabel = isControlSurface ? 'Orbita Control' : 'Orbita Workspace'") && shell.includes('{productLabel}</span>')
+        : shell.includes(`sm:inline">${identity.name}</span>`);
+      if (!hasProductBrand) errors.push(`${environment}: cabeçalho exibe a marca genérica da Orbita`);
     } else {
       const brand = readFileSync(brandPath, 'utf8');
       const apiBrand = readFileSync(apiBrandPath, 'utf8');
@@ -343,9 +346,12 @@ try {
     }
   };
   if (workspacePlugins) {
-    const excludedForProducts = new Set(['codex-ide', 'environment-management', 'software-development']);
+    const excludedForProducts = new Set(['codex-ide', 'control-console', 'environment-management', 'software-development']);
     const rumoPlugins = new Set([...workspacePlugins].filter(plugin => !excludedForProducts.has(plugin)));
-    const gastroPlugins = new Set([...rumoPlugins, 'gastro-clinic', 'gastro-finance', 'gastro-inventory', 'gastro-reports']);
+    // Meta's conversational assistant is a Rumo-only integration; Gastro has no AI capabilities.
+    const rumoOnlyPlugins = new Set(['meta-whatsapp-assistant']);
+    const gastroPlugins = new Set([...rumoPlugins].filter(plugin => !rumoOnlyPlugins.has(plugin) && plugin !== 'vault'));
+    for (const plugin of ['annotations', 'gastro-clinic', 'gastro-finance', 'gastro-inventory', 'gastro-reports', 'gastro-recent-records', 'gastro-units', 'gastro-upcoming-appointments']) gastroPlugins.add(plugin);
     comparePluginSet('rumo', rumoPlugins, 'Workspace menos capacidades de engenharia');
     comparePluginSet('gastro-oceanica', gastroPlugins, 'Workspace menos capacidades de engenharia e plugins de domínio Gastro');
   } else errors.push('Workspace: catálogo registrado ausente para derivar as composições dos produtos');
@@ -464,7 +470,7 @@ for (const environment of environments) {
     const inboxUi = readFileSync(resolve(app, 'apps/web/components/orbit-inbox-panel.tsx'), 'utf8');
     const api = readFileSync(resolve(app, 'apps/web/lib/api.ts'), 'utf8');
     const pluginAvailability = readFileSync(resolve(app, 'apps/web/lib/plugin-availability.ts'), 'utf8');
-    if (!/export \{[^}]*\bAppHeader\b/.test(ui) || !/export \{[^}]*\bWorkspaceSidebar\b/.test(ui)
+    if (!/(?:export \{[^}]*\bAppHeader\b|export function AppHeader\b)/.test(ui) || !/(?:export \{[^}]*\bWorkspaceSidebar\b|export function WorkspaceSidebar\b)/.test(ui)
       || !/export function AppHeader\b/.test(shellUi) || !/export function WorkspaceSidebar\b/.test(shellUi)
       || !/export function InboxPanel\b/.test(inboxUi)) {
       errors.push(`${environment}: fachada e módulos desacoplados da interface Orbit não preservam os exports públicos`);
@@ -515,13 +521,18 @@ for (const environment of environments) {
     errors.push(`${environment}: arquivos de bootstrap genérico ausentes`);
   }
 
-  for (const [relativePath, pattern] of [
+  const identityIntegrations = [
     ['apps/api/src/main.ts', /registry\.register\(workspaceBrandingPlugin\)/],
     ['apps/api/src/main.ts', /WorkspaceBrandingService/],
     ['apps/api/src/main.ts', /WorkspaceBrandingController,PublicWorkspaceBrandingController/],
-    ['apps/web/plugins/workspaces/WorkspacesPage.tsx', /<WorkspaceBrandingSettings\b/],
     ['apps/api/package.json', /src\/workspaces\/workspace-branding\.spec\.ts/],
-  ]) {
+  ];
+  if (environment === 'gastro-oceanica') {
+    identityIntegrations.push(['apps/web/app/access/page.tsx', /<GastroUnitsAdmin\s*\/>/]);
+  } else {
+    identityIntegrations.push(['apps/web/plugins/workspaces/WorkspacesPage.tsx', /<WorkspaceBrandingSettings\b/]);
+  }
+  for (const [relativePath, pattern] of identityIntegrations) {
     try {
       if (!pattern.test(readFileSync(resolve(app, relativePath), 'utf8'))) {
         errors.push(`${environment}: identidade genérica de workspace não integrada em ${relativePath}`);

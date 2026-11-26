@@ -290,7 +290,7 @@ test("plugin registry rejects duplicates, missing plugins and malformed definiti
 });
 
 test("existing Trello integration exposes the stable plugin contract", () => {
-  const registry = new PluginRegistry();
+  const registry = new PluginRegistry('dev');
   registry.register(trelloPluginDefinition);
   assert.equal(registry.getById("trello").scope, "board");
   assert.deepEqual(registry.connectionProviders()[0].capabilities, [

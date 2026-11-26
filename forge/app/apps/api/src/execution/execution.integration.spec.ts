@@ -20,9 +20,9 @@ import {PluginRegistry} from './registries';
 import {defineAction,defineCapability,definePlugin} from '../plugins/sdk';
 
 async function cleanSyntheticProjectRoots(roots:string[]){
-  const markerRoot=`/tmp/orbit-write-coordination-${process.getuid?.()}`;let marked:{dev:number;ino:number}[]=[];
+  const markerRoot=`/tmp/orbit-write-coordination-${process.getuid?.()}`;const marked:{dev:number;ino:number}[]=[];
   try{for(const file of await readdir(markerRoot)){if(!file.endsWith('.json'))continue;const marker=JSON.parse(await readFile(join(markerRoot,file),'utf8'));if(!Array.isArray(marker.roots))return;for(const root of marker.roots)if(root&&typeof root.dev==='number'&&typeof root.ino==='number')marked.push({dev:root.dev,ino:root.ino});}}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')return;}
-  for(const root of roots){try{const identity=await stat(root);if(!marked.some(value=>value.dev===identity.dev&&value.ino===identity.ino))await rm(root,{recursive:true,force:true});}catch{}}
+  for(const root of roots){try{const identity=await stat(root);if(!marked.some(value=>value.dev===identity.dev&&value.ino===identity.ino))await rm(root,{recursive:true,force:true});}catch{/* Keep cleanup best-effort when a synthetic root is already gone. */}}
 }
 
 test('executable cards preserve normal cards and persist audited runs',async t=>{

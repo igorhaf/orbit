@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Activity, ArrowUpRight, CalendarDays, ClipboardList, Users } from 'lucide-react';
 import { api, getProfileSimulation, type User, type Workspace } from '@/lib/api';
@@ -121,23 +121,25 @@ export function GastroOperationsOverview({ user }: { user: User }) {
   const periodInvalid = localPeriodBounds(periodStart, periodEnd) === null;
   const [loadingWorkspaces, setLoadingWorkspaces] = useState(true);
   const [workspaceLoadFailed, setWorkspaceLoadFailed] = useState(false);
-  const [unitAccessUnavailable, setUnitAccessUnavailable] = useState(false);
+  const activeUnitId = unitContext.soleActiveUnitId;
+  const availableUnits = useMemo(() => unitContext.units.filter(unit => unit.is_enabled).map(unit => ({ id: unit.id, name: unit.name, board_count: unit.board_count || 0 })), [unitContext.units]);
+  const unitAccessible = Boolean(activeUnitId && availableUnits.some(row => row.id === activeUnitId));
+  const unitAccessUnavailable = unitContext.ready && !unitContext.showUnitSelector && !unitAccessible;
   const [workspaceReload, setWorkspaceReload] = useState(0);
   const [loadingSummary, setLoadingSummary] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
     if (!unitContext.ready) return;
-    const availableUnits = unitContext.units.filter(unit => unit.is_enabled).map(unit => ({ id: unit.id, name: unit.name, board_count: unit.board_count || 0 }));
-    const activeUnitId = unitContext.soleActiveUnitId;
-    const unitAccessible = Boolean(activeUnitId && availableUnits.some(row => row.id === activeUnitId));
-    setUnitAccessUnavailable(!unitContext.showUnitSelector && !unitAccessible);
-    setWorkspaces(availableUnits);
-    setWorkspaceId(current => !unitContext.showUnitSelector ? (unitAccessible ? activeUnitId || '' : '') : availableUnits.some(workspace => workspace.id === current) ? current
-      : availableUnits[0]?.id || '');
-    setWorkspaceLoadFailed(false);
-    setLoadingWorkspaces(false);
-  }, [user.id, workspaceReload, unitContext.ready, unitContext.showUnitSelector, unitContext.soleActiveUnitId, unitContext.units]);
+    const timer = window.setTimeout(() => {
+      setWorkspaces(availableUnits);
+      setWorkspaceId(current => !unitContext.showUnitSelector ? (unitAccessible ? activeUnitId || '' : '') : availableUnits.some(workspace => workspace.id === current) ? current
+        : availableUnits[0]?.id || '');
+      setWorkspaceLoadFailed(false);
+      setLoadingWorkspaces(false);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [user.id, workspaceReload, unitContext.ready, unitContext.showUnitSelector, activeUnitId, unitAccessible, availableUnits]);
 
   const loadSummary = useCallback(async () => {
     if (!workspaceId || !canReadClinic) { setSummary(null); setUnavailable(false); return; }

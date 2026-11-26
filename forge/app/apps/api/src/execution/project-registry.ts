@@ -1,11 +1,11 @@
-import {Inject,Injectable} from '@nestjs/common';
-import {mkdir,readdir,realpath,stat,writeFile} from 'node:fs/promises';
+import {HttpException,Inject,Injectable} from '@nestjs/common';
+import {mkdir,readdir,realpath,stat,writeFile,rename,unlink} from 'node:fs/promises';
 import {join,relative,resolve,isAbsolute,sep,parse as parsePath} from 'node:path';
-import {createHash} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import {parseDocument,stringify} from 'yaml';
 import {Db} from '../db';
 import {DocumentResource,Resource,ResourceKind,permissions} from './types';
-import {identifier,readResource,safePath,redact} from './security';
+import {identifier,readResource,safePath,redact,noSecrets} from './security';
 import {ContextSource,hashContextText,hashContextValue} from './context-manifest';
 import {orbitContextRuntime,orbitArchitecturePrompt} from '../orbit-architecture';
 import {canExposeProjectResourceKind} from './runtime-code-policy';
@@ -189,6 +189,37 @@ export class ProjectRegistry {
     await mkdir(project.resourcesRoot,{recursive:true});
     await writeFile(target,stringify(next),'utf8');
     return this.get(project.id,user);
+  }
+  async saveWorkspaceSettings(id:string,user:string,patch:Record<string,unknown>,expectedHash:string|null){
+    const project=await this.get(id,user);
+    if(project.contextWarnings?.length)throw new HttpException('Corrija a configuração atual do projeto antes de alterá-la.',409);
+    if(project.configObservation?.hash!==expectedHash)throw new HttpException('As configurações mudaram desde a proposta. Gere uma nova proposta antes de aplicar.',409);
+    const next={...project.config,...patch};
+    if(patch.execution&&typeof patch.execution==='object'&&!Array.isArray(patch.execution)){
+      const before=project.config.execution&&typeof project.config.execution==='object'&&!Array.isArray(project.config.execution)?project.config.execution as Record<string,unknown>:{};
+      const incoming=patch.execution as Record<string,unknown>;
+      const execution={...before,...incoming};
+      if(incoming.context&&typeof incoming.context==='object'&&!Array.isArray(incoming.context)){
+        const context=before.context&&typeof before.context==='object'&&!Array.isArray(before.context)?before.context as Record<string,unknown>:{};
+        execution.context={...context,...incoming.context};
+      }
+      next.execution=execution;
+    }
+    noSecrets(next);
+    const contents=stringify(next);if(Buffer.byteLength(contents)>64000)throw new HttpException('A configuração excede 64 KB.',400);
+    await mkdir(project.resourcesRoot,{recursive:true});
+    const target=join(project.resourcesRoot,'orbit.yaml');let previous:string|null=null;
+    try{previous=await readResource(project.resourcesRoot,'orbit.yaml')}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error}
+    if((previous===null?null:hashContextText(previous))!==expectedHash)throw new HttpException('As configurações foram alteradas por outro processo. Gere uma nova proposta.',409);
+    const destination=previous===null?target:await safePath(project.resourcesRoot,'orbit.yaml');
+    const temporary=`${destination}.${randomUUID()}.tmp`;
+    await writeFile(temporary,contents,{flag:'wx',mode:0o600});
+    try{
+      let latest:string|null=null;try{latest=await readResource(project.resourcesRoot,'orbit.yaml')}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error}
+      if((latest===null?null:hashContextText(latest))!==expectedHash)throw new HttpException('As configurações foram alteradas por outro processo. Gere uma nova proposta.',409);
+      await rename(temporary,destination);
+    }catch(error){await unlink(temporary).catch(()=>undefined);throw error}
+    return this.get(id,user);
   }
 }
 export class AgentRegistry {constructor(private projects:ProjectRegistry){}resolve(project:Project,id:string){return this.projects.document(project,'agents',id)}}

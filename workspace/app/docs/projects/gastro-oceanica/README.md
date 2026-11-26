@@ -32,3 +32,15 @@ O documento antigo do Gastro citava 17 cartões sem registrar seu conteúdo; a t
 O catálogo `91_REGRAS_NEGOCIO/catalogo.md` foi importado integralmente como cartões rastreáveis por ID: **206 regras observadas** e **45 itens inferidos/lacunas**, em listas separadas por domínio. Cada cartão contém o texto completo da entrada do catálogo, condição, resultado/limite, critério, escopo e evidências quando presentes. As entradas inferidas são explicitamente identificadas e não são apresentadas como regras confirmadas.
 
 O quadro contém agora 24 listas e 268 cartões: 251 entradas do catálogo e os 17 cartões de visão geral preexistentes. Os cartões-fonte do catálogo ficam incompletos por padrão; a classificação de evidência não foi convertida em estado de implementação.
+
+## Áreas de impacto e atualização do catálogo
+
+No Workspace, **Ver por componente** é uma visão de organização do quadro Gastro; as listas originais continuam representando o fluxo de trabalho e não são renomeadas nem reordenadas para misturar status com domínio. Um cartão pode aparecer em mais de um componente. Cartões sem classificação aparecem em **A classificar**.
+
+O catálogo de componentes é: prontuário, agenda e consultas, pacientes e cadastros, unidades e grupos, profissionais e equipe, perfis e permissões, modelos e documentos, comunicação, gestão financeira, estoque e relatórios. São agrupamentos de trabalho derivados das áreas documentadas em `gastro-oceanica/app/docs/features/`; eles não afirmam que um comportamento observado no iClinic já esteja implementado no Orbit.
+
+Cada cartão pode registrar componentes e alvos técnicos afetados (Orbit Core e/ou plugins), com uma revisão de impacto append-only, as versões capturadas do Core e dos plugins reconhecidos pelo catálogo compatibilizado do Forge, origem da classificação e justificativa. Isso é separado de `card_revision`, que continua versionando título/descrição, e de `card_plugin_layouts.plugin_ids`, que significa plugins ativos/configurados no cartão. Classificação manual tem precedência; a IA classifica ou atualiza apenas registros de origem IA, e cada ID é validado no backend. O modelo recebe esse pedido dentro da execução existente, sem chamada adicional.
+
+Forge é a referência de versões e compatibilidade de plugins. A visão de componentes no Workspace não instala, modifica nem publica plugins; ela registra o impacto para facilitar que as mudanças sejam versionadas e reconciliadas no Forge.
+
+**Atualidade da fonte:** o mapeamento local indica `catalogo.md` e `regras.json` atualizados em 18/11/2026. No snapshot desta implementação, os SHA-256 observados foram `fd5f9b4bff3fe731d4bba25835ef53689bea63cf8370b239efb59432b82b2196` e `2e3666f83df0b5a85e64c997685b93ef94625920a84d1bab4b252f7ccec3ebb1`, respectivamente. A importação anterior registra 206 regras observadas e 45 inferidas/lacunas, mas ainda não existe sincronizador que compare a fonte com os 251 cartões. Até essa comparação ser executada no banco Workspace, não afirmar que a cópia viva está atualizada só com base neste README; preserve os IDs, evidências e limites da fonte.

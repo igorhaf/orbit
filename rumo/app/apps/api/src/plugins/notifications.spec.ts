@@ -38,7 +38,7 @@ test("email worker sends only to currently verified accounts with both notificat
   await worker.dispatchNotificationEmails();
   assert.deepEqual(sent[0]?.to, ["person@example.test"]);
   assert.equal(sent[0]?.subject, "Orbita: A tarefa venceu");
-  assert.match(sent[0]?.text || "", /Abrir Orbit: http:\/\/localhost:3000\/boards/);
+  assert.match(sent[0]?.text || "", /Abrir Orbita: http:\/\/localhost:3000\/boards/);
   assert.ok(calls.some((call) => call.sql.includes("emailNotifications")));
   assert.ok(calls.some((call) => call.sql.includes("status='sent'")));
 
