@@ -30,7 +30,7 @@ test("Suindá product profile isolates development plugins and preserves course 
 
     assert.deepEqual(disabled.sort(), [
       "alexa-orbit", "cloudflare-tunnel", "codex-ide", "delivery", "dropbox", "git", "github", "gmail",
-      "google_drive", "outlook_mail", "planner", "ssh", "software-development", "trello",
+      "google_drive", "outlook_mail", "planner", "ssh", "software-development",
     ].sort());
     for (const id of ["ai", "google-calendar", "outlook-calendar", "microsoft-teams", "zoom", "suinda-learning"])
       assert.equal(productProfileDisablesPlugin(id), false, `${id} deve permanecer disponível neste perfil.`);

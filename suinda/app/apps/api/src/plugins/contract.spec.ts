@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { PluginRegistry } from "../execution/registries";
 import { PluginDefinition } from "./contract";
-import { trelloPluginDefinition } from "../trello-sync";
 
 const example = (): PluginDefinition => ({
   id: "example",
@@ -289,15 +288,6 @@ test("plugin registry rejects duplicates, missing plugins and malformed definiti
   );
 });
 
-test("existing Trello integration exposes the stable plugin contract", () => {
-  const registry = new PluginRegistry('dev');
-  registry.register(trelloPluginDefinition);
-  assert.equal(registry.getById("trello").scope, "board");
-  assert.deepEqual(registry.connectionProviders()[0].capabilities, [
-    "cards.external.read",
-    "cards.external.write",
-  ]);
-});
 
 
 test("navigation groups are declared by plugins and malformed sections are rejected",()=>{

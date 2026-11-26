@@ -72,7 +72,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.17.97",
+      "version": "1.17.99",
       "files": [
         {
           "source": "core-version.json",
@@ -1173,10 +1173,6 @@
         {
           "source": "src/tool-diagnostics.ts",
           "target": "apps/api/src/tool-diagnostics.ts"
-        },
-        {
-          "source": "src/trello-sync.ts",
-          "target": "apps/api/src/trello-sync.ts"
         },
         {
           "source": "src/turndown-plugin-gfm.d.ts",

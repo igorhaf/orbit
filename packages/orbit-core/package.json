@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.17.97",
+  "version": "1.17.99",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -1111,10 +1111,6 @@
       {
         "source": "src/tool-diagnostics.ts",
         "target": "apps/api/src/tool-diagnostics.ts"
-      },
-      {
-        "source": "src/trello-sync.ts",
-        "target": "apps/api/src/trello-sync.ts"
       },
       {
         "source": "src/turndown-plugin-gfm.d.ts",

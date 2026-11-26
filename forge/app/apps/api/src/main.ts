@@ -70,7 +70,7 @@ import { CardExtensionsController, CardExtensionsService } from './card-extensio
 import { CodexAiService } from './codex-ai';
 import { Server } from 'socket.io';
 import { OrbitEvents } from './orbit-events';
-import { TrelloController, TrelloSyncService, trelloPluginDefinition } from './trello-sync';
+import { trelloPluginDefinition } from './trello-sync';
 import { PromptSessionsService } from './prompt-sessions';
 import { PluginRegistry } from './execution/registries';
 import { notebooksPlugin } from './plugins/notebooks';
@@ -319,14 +319,7 @@ class Service {
     await this.features.visit(boardId,userId);
     const board = await this.db.one(`SELECT b.id,b.title,b.background,b.description,b.closed_at,b.starred,b.owner_id,b.created_at,b.workspace_id,b.favorite_position,b.is_inbox,b.is_collection,b.ai_default_project_id,b.ai_default_model,b.ai_default_effort,u.ai_default_model AS ai_global_model,u.ai_default_effort AS ai_global_effort,
       (SELECT 'data:'||m.mime_type||';base64,'||replace(encode(m.data,'base64'), E'\n', '') FROM board_media m WHERE m.board_id=b.id) AS background_image FROM boards b JOIN users u ON u.id=$2 WHERE b.id=$1`, [boardId,userId]);
-    const lists = await this.db.query(`SELECT l.id,l.board_id,l.title,l.position,l.parent_list_id,l.color,l.collapsed,
-      COALESCE((SELECT json_agg(json_build_object(
-        'id',connection.id,'service','Trello','direction','bidirectional',
-        'source_name',connection.trello_board_name,'external_list_name',mapping.trello_list_name,
-        'enabled',connection.enabled AND COALESCE((SELECT enabled FROM plugin_settings WHERE plugin_id='trello'),true),
-        'last_error',connection.last_error) ORDER BY connection.trello_board_name,connection.id)
-        FROM trello_list_mappings mapping JOIN trello_connections connection ON connection.id=mapping.connection_id
-        WHERE mapping.orbit_list_id=l.id AND connection.board_id=l.board_id),'[]'::json) AS integrations
+    const lists = await this.db.query(`SELECT l.id,l.board_id,l.title,l.position,l.parent_list_id,l.color,l.collapsed
       FROM lists l WHERE l.board_id=$1 AND l.archived_at IS NULL ORDER BY l.parent_list_id NULLS FIRST,l.position,l.created_at`, [boardId]);
     const cards = await this.db.query(`SELECT slot.id,slot.list_id,slot.position,slot.kind,slot.target_board_id,slot.link_url,
       slot.mirror_source_id AS source_card_id,slot.mirror_expanded,c.kind AS source_kind,
@@ -1327,7 +1320,7 @@ class ApiController {
   @Delete('checklist/:id') deleteChecklist(@Req() req: Request,@Param('id') id: string) { return this.service.deleteChecklist(id,this.service.user(req)); }
 }
 
-@Module({ imports:[AiPluginModule], providers: [VaultService,RecordCardsService,ExtensionRecords,DocumentScanner,MonitoringService,QueueManagement,OrbitKnowledgeRetentionService,...aiCardProviders,LabelsManagerService,CardLayoutsService,CardTypesService,BoardViewsService,AccessManagement,AccessService,AccessGuard,AuthLifecycle,MfaService,SocialLoginService,{provide:'AUTH_MAILER',useClass:SmtpAuthMailer},RequestRateLimiter,WorkspacesService,WorkspaceBrandingService,AlexaOrbitService,MetaWhatsAppAssistantService,AlexaSecurity,{provide:META_WHATSAPP_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),updateCard:(card:string,owner:string,patch:Record<string,unknown>)=>service.updateCard(card,owner,patch)}),inject:[Service]},{provide:ORBIT_VOICE_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),scheduleCard:(card:string,owner:string,schedule:unknown)=>service.updateCard(card,owner,{schedule})}),inject:[Service]},CloudflareTunnelPlugin, Db, FeaturesService, Service, CardExtensionsService, OrbitEvents, TrelloSyncService, PromptSessionsService, ProjectRegistry, SecretVault, GoogleCredentials,GoogleDriveBackupPlugin,BackupService,PluginNotifications, WebhooksService, OrbitCardCalendarSource, GoogleCalendarPlugin, CalendarService, MailConnectionClient, GmailProvider, OutlookMailProvider, MailService, GitHubClient, GitHubPlugin, GitPlugin, DropboxClient, DropboxPlugin, MicrosoftGraphClient, MicrosoftGraphSubscriptionManager, OutlookCalendarPlugin, MicrosoftTeamsPlugin, PlannerPlugin,LocalCommandExecutor,SshCommandExecutor,DeliveryCredentialService,DeliveryGitService,DeliveryHandlers,DeliveryManagement,DeliveryRunner,
+@Module({ imports:[AiPluginModule], providers: [VaultService,RecordCardsService,ExtensionRecords,DocumentScanner,MonitoringService,QueueManagement,OrbitKnowledgeRetentionService,...aiCardProviders,LabelsManagerService,CardLayoutsService,CardTypesService,BoardViewsService,AccessManagement,AccessService,AccessGuard,AuthLifecycle,MfaService,SocialLoginService,{provide:'AUTH_MAILER',useClass:SmtpAuthMailer},RequestRateLimiter,WorkspacesService,WorkspaceBrandingService,AlexaOrbitService,MetaWhatsAppAssistantService,AlexaSecurity,{provide:META_WHATSAPP_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),updateCard:(card:string,owner:string,patch:Record<string,unknown>)=>service.updateCard(card,owner,patch)}),inject:[Service]},{provide:ORBIT_VOICE_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),scheduleCard:(card:string,owner:string,schedule:unknown)=>service.updateCard(card,owner,{schedule})}),inject:[Service]},CloudflareTunnelPlugin, Db, FeaturesService, Service, CardExtensionsService, OrbitEvents, PromptSessionsService, ProjectRegistry, SecretVault, GoogleCredentials,GoogleDriveBackupPlugin,BackupService,PluginNotifications, WebhooksService, OrbitCardCalendarSource, GoogleCalendarPlugin, CalendarService, MailConnectionClient, GmailProvider, OutlookMailProvider, MailService, GitHubClient, GitHubPlugin, GitPlugin, DropboxClient, DropboxPlugin, MicrosoftGraphClient, MicrosoftGraphSubscriptionManager, OutlookCalendarPlugin, MicrosoftTeamsPlugin, PlannerPlugin,LocalCommandExecutor,SshCommandExecutor,DeliveryCredentialService,DeliveryGitService,DeliveryHandlers,DeliveryManagement,DeliveryRunner,
   {provide:BackupDestinationRegistry,useFactory:(drive:GoogleDriveBackupPlugin)=>{const registry=new BackupDestinationRegistry();registry.register(drive);return registry},inject:[GoogleDriveBackupPlugin]},
   {provide:CommandExecutorRegistry,useFactory:(local:LocalCommandExecutor,ssh:SshCommandExecutor)=>{const registry=new CommandExecutorRegistry();registry.register(local);registry.register(ssh);return registry},inject:[LocalCommandExecutor,SshCommandExecutor]},
   {provide:DeploymentStrategyRegistry,useFactory:()=>new DeploymentStrategyRegistry()},
@@ -1339,7 +1332,7 @@ class ApiController {
   {provide:PluginSettingsService,useFactory:(db:Db,registry:PluginRegistry,events:OrbitEvents)=>
     composePluginSettingsHost(db,registry,new Map([['alexa-orbit',false],['meta-whatsapp-assistant',false],['cloudflare-tunnel',false]]),
       id=>events.pluginsChanged(id),process.env),inject:[Db,PluginRegistry,OrbitEvents]},
-  CardExecutionService,CodexIdeService], controllers: [LabelsManagerController,CodexIdeController,VaultController,RecordCardsController,ExtensionRecordsController,WebhooksController,AuditHistoryController,MonitoringController,BrandingController,CardLayoutsController,CardImpactController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,WorkspaceBrandingController,PublicWorkspaceBrandingController,AlexaOrbitController,MetaWhatsAppAssistantController,CloudflareTunnelController, ApiController, PluginSettingsController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CardExecutionController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController, TrelloController] })
+  CardExecutionService,CodexIdeService], controllers: [LabelsManagerController,CodexIdeController,VaultController,RecordCardsController,ExtensionRecordsController,WebhooksController,AuditHistoryController,MonitoringController,BrandingController,CardLayoutsController,CardImpactController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,WorkspaceBrandingController,PublicWorkspaceBrandingController,AlexaOrbitController,MetaWhatsAppAssistantController,CloudflareTunnelController, ApiController, PluginSettingsController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CardExecutionController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController] })
 class AppModule {}
 
 async function bootstrap() {
@@ -1395,7 +1388,6 @@ async function bootstrap() {
     else if(path==='/calendar/google'||path.startsWith('/calendar/google/'))pluginId='google_calendar';
     else if(path==='/calendar/microsoft'||path.startsWith('/calendar/microsoft/'))pluginId='outlook_calendar';
     else if(path==='/mail'||path.startsWith('/mail/')){const provider=path.split('/')[2];if(provider==='gmail')pluginId='gmail';else if(provider==='outlook_mail')pluginId='outlook_mail';else if(!plugins.isEnabled('gmail')&&!plugins.isEnabled('outlook_mail'))return res.status(409).json({message:'Os plugins de e-mail estão desativados.'});}
-    else if(/^\/(?:boards|lists)\/[^/]+\/trello(?:\/|$)/.test(path))pluginId='trello';
     if(pluginId&&!plugins.isEnabled(pluginId))return res.status(409).json({message:'Este plugin ou uma dependência está desativado.'});
     const card=path.match(/^\/cards\/([^/]+)\/(?:ai|comments\/ai|prompt-runs|prompt-settings|runs)(?:\/|$)/);
     const savedComment=path.match(/^\/comments\/([^/]+)\/execute$/);

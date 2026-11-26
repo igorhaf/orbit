@@ -6,7 +6,6 @@ import { CalendarSourceProvider } from "./types";
 import { SecretVault } from "../secrets";
 import { GoogleCalendarPlugin, googleCalendarPluginDefinition } from "./google-calendar.plugin";
 import { PluginRegistry } from "../execution/registries";
-import { trelloPluginDefinition } from "../trello-sync";
 
 const provider = (id: string): CalendarSourceProvider => ({
   id,
@@ -30,16 +29,6 @@ test("calendar source registry supports many providers and rejects duplicate ids
   assert.throws(() => registry.register(provider("google_calendar")));
 });
 
-test("Google Calendar registration preserves the existing Trello integration", () => {
-  const registry = new PluginRegistry('dev');
-  registry.register(trelloPluginDefinition);
-  registry.register(googleCalendarPluginDefinition(new GoogleCalendarPlugin({} as never,{} as never)));
-  assert.deepEqual(
-    registry.list().map((item) => item.id),
-    ["trello", "google_calendar"],
-  );
-  assert.equal(registry.getById("trello").scope, "board");
-});
 
 test("secret vault encrypts OAuth tokens with authenticated encryption", () => {
   const previous = process.env.ORBIT_SECRET_KEY;

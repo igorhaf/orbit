@@ -6,7 +6,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CodexAiService, codexErrorMessage } from './codex-ai';
 import { PromptSessionsService } from './prompt-sessions';
-import { TrelloSyncService } from './trello-sync';
 import { orbitArchitecturePrompt } from './orbit-architecture';
 import { withWorkspaceWriteLease } from './execution/workspace-coordinator';
 
@@ -166,35 +165,4 @@ test('mounted project paths remain executable without mapping the container pref
     if(previousContainerRoot===undefined)delete process.env.ORBIT_CONTAINER_PROJECTS_ROOT;else process.env.ORBIT_CONTAINER_PROJECTS_ROOT=previousContainerRoot;
     await rm(directory,{recursive:true,force:true});
   }
-});
-
-test('connecting Trello only registers the board and does not import cards',async()=>{
-  const writes:string[]=[];
-  const db={
-    one:async(sql:string)=>{writes.push(sql);if(sql.includes('INSERT INTO trello_connections'))return {id:'connection-1',board_id:'board-1',trello_board_id:'remote-board',trello_board_name:'Remote',created_by:'user-1',created_at:new Date()};return {id:'connection-1'};},
-    query:async()=>[],
-  };
-  const features={member:async()=>undefined};
-  const service=new TrelloSyncService(db as never,features as never,{} as never);
-  (service as unknown as {request:<T>()=>Promise<T>}).request=async<T>()=>({id:'remoteboard',name:'Remote',closed:false} as T);
-  let syncs=0;
-  (service as unknown as {sync:(id:string)=>Promise<unknown>}).sync=async()=>{syncs++;return {};};
-  await service.connect('board-1','user-1','remoteboard');
-  assert.equal(syncs,0);
-  assert.equal(writes.some(sql=>sql.includes('INSERT INTO cards')),false);
-});
-
-test('Trello sync pulls only explicitly mapped columns',async()=>{
-  const requested:string[]=[],queries:string[]=[];
-  const db={
-    one:async(sql:string)=>{queries.push(sql);if(sql.includes('SELECT * FROM trello_connections'))return {id:'connection-1',board_id:'board-1',trello_board_id:'remote-board',trello_board_name:'Remote',created_by:'user-1',created_at:new Date()};if(sql.includes('SELECT id FROM labels'))return {id:'label-1'};if(sql.includes('SELECT orbit_card_id'))return {orbit_card_id:'card-1',last_trello_activity:null};return null;},
-    query:async(sql:string)=>{queries.push(sql);if(sql.includes('FROM trello_list_mappings WHERE connection_id'))return [{trello_list_id:'mapped-list',orbit_list_id:'local-list'}];if(sql.includes('SELECT c.id'))return [];return [];},
-  };
-  const service=new TrelloSyncService(db as never,{} as never,{boardChanged:()=>undefined} as never);
-  (service as unknown as {request:<T>(path:string)=>Promise<T>}).request=async<T>(path:string)=>{requested.push(path);return path.includes('/cards')?[{id:'remote-card',name:'Changed remotely',dateLastActivity:new Date().toISOString()}] as T:({} as T);};
-  const result=await service.sync('connection-1') as {lists:number;cards:number};
-  assert.deepEqual(requested,['lists/mapped-list/cards']);
-  assert.deepEqual(result,{id:'connection-1',status:'ok',lists:1,cards:1});
-  assert.equal(queries.some(sql=>sql.includes('INSERT INTO lists')),false);
-  assert.equal(queries.some(sql=>sql.includes('UPDATE cards SET list_id')),true);
 });

@@ -12,7 +12,6 @@ import {
   MoreHorizontal,
   Paintbrush,
   Printer,
-  RefreshCw,
   RotateCcw,
   Sparkles,
   Trash2,
@@ -26,8 +25,6 @@ import {
   Board,
   boardColors,
   send,
-  TrelloBoardOption,
-  TrelloConnection,
 } from "@/lib/api";
 import { customFieldFilterValue } from "@/plugins/board-views/custom-field-filter";
 import { remember } from "@/lib/history";
@@ -37,10 +34,9 @@ import { AiEffortField, AiModelFields } from "./ai-model-fields";
 export { RichText } from "./rich-text";
 
 type Panel =
-  "about" | "activity" | "background" | "copy" | "trello" | "ai" | null;
+  "about" | "activity" | "background" | "copy" | "ai" | null;
 export function BoardTools({
   board,
-  trelloEnabled,
   onChanged,
   onClosed,
   onDeleted,
@@ -48,7 +44,6 @@ export function BoardTools({
   aiEnabled = true,
 }: {
   board: Board;
-  trelloEnabled: boolean;
   aiEnabled?: boolean;
   onChanged: () => Promise<void>;
   onClosed: () => void;
@@ -71,9 +66,6 @@ export function BoardTools({
   const [copyTitle, setCopyTitle] = useState(`${board.title} (cópia)`);
   const [activities, setActivities] = useState<Activity[]>([]);
   const [commentsOnly, setCommentsOnly] = useState(false);
-  const [connections, setConnections] = useState<TrelloConnection[]>([]);
-  const [trelloBoards, setTrelloBoards] = useState<TrelloBoardOption[]>([]);
-  const [trelloBoardId, setTrelloBoardId] = useState("");
   const [models, setModels] = useState<AiModel[]>([]);
   const [projects, setProjects] = useState<AiProject[]>([]);
   const selectedAiProject = projects.find((project) => project.id === board.ai_default_project_id);
@@ -98,19 +90,6 @@ export function BoardTools({
       .then(setActivities)
       .catch((err) => setError((err as Error).message));
   }, [board.id, panel, commentsOnly]);
-  useEffect(() => {
-    if (panel !== "trello") return;
-    Promise.all([
-      api<TrelloConnection[]>(`/boards/${board.id}/trello`),
-      api<TrelloBoardOption[]>(`/boards/${board.id}/trello/available`),
-    ])
-      .then(([linked, available]) => {
-        setConnections(linked);
-        setTrelloBoards(available);
-        if (!trelloBoardId) setTrelloBoardId(available[0]?.id || "");
-      })
-      .catch((err) => setError((err as Error).message));
-  }, [board.id, panel, trelloBoardId]);
   useEffect(() => {
     if (aiEnabled && panel === "ai")
       Promise.all([
@@ -269,13 +248,6 @@ export function BoardTools({
               onClick={() => open("ai")}
             />
             )}
-            {!board.closed_at && trelloEnabled && (
-              <MenuButton
-                icon={<RefreshCw size={16} />}
-                label="Sincronização Trello"
-                onClick={() => open("trello")}
-              />
-            )}
             {!board.closed_at && (
               <MenuButton
                 icon={<Paintbrush size={16} />}
@@ -356,8 +328,6 @@ export function BoardTools({
                   ? "Atividade do quadro"
                   : panel === "background"
                     ? "Plano de fundo"
-                    : panel === "trello"
-                      ? "Sincronização Trello"
                       : panel === "ai"
                         ? "Padrões de IA do quadro"
                         : "Copiar quadro"}
@@ -456,132 +426,6 @@ export function BoardTools({
                     disabled={busy}
                     onChange={async (value) => { await run(() => send(`/boards/${board.id}/prompt-settings`, "PATCH", { ai_default_effort: value })); }}
                   />
-                </div>
-              </div>
-            )}
-            {panel === "trello" && (
-              <div className="space-y-4">
-                <p className="text-sm text-[#626f86]">
-                  Conecte o quadro e depois escolha, nas configurações de cada
-                  coluna local, qual coluna do Trello será sincronizada nos
-                  dois sentidos. Cartões importados recebem as etiquetas{" "}
-                  <strong>trello</strong> e o nome do quadro de origem.
-                </p>
-                <form
-                  onSubmit={async (event) => {
-                    event.preventDefault();
-                    if (!trelloBoardId) return;
-                    if (
-                      await run(() =>
-                        send(`/boards/${board.id}/trello`, "POST", {
-                          trello_board_id: trelloBoardId,
-                        }),
-                      )
-                    ) {
-                      setConnections(
-                        await api<TrelloConnection[]>(
-                          `/boards/${board.id}/trello`,
-                        ),
-                      );
-                      await onChanged();
-                    }
-                  }}
-                  className="flex flex-col gap-2 rounded border border-[#dfe1e6] p-3"
-                >
-                  <label className="text-sm font-semibold">
-                    Adicionar quadro Trello
-                  </label>
-                  <select
-                    value={trelloBoardId}
-                    onChange={(event) => setTrelloBoardId(event.target.value)}
-                    className="rounded border border-[#8590a2] bg-white p-2 text-sm"
-                  >
-                    <option value="">Selecione um quadro</option>
-                    {trelloBoards.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.name}
-                      </option>
-                    ))}
-                  </select>
-                  <button
-                    disabled={busy || !trelloBoardId}
-                    className="self-start rounded bg-[#0c66e4] px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
-                  >
-                    Conectar quadro
-                  </button>
-                </form>
-                <div className="space-y-2">
-                  {connections.length === 0 && (
-                    <p className="text-sm text-[#626f86]">
-                      Nenhum quadro Trello conectado.
-                    </p>
-                  )}
-                  {connections.map((connection) => (
-                    <div
-                      key={connection.id}
-                      className="rounded border border-[#dfe1e6] p-3"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <p className="font-semibold">
-                            {connection.trello_board_name}
-                          </p>
-                          <p className="text-xs text-[#626f86]">
-                            {connection.last_synced_at
-                              ? `Última sincronização: ${new Date(connection.last_synced_at).toLocaleString("pt-BR")}`
-                              : "Aguardando primeira sincronização."}
-                          </p>
-                          {connection.last_error && (
-                            <p className="mt-1 text-xs text-[#ae2a19]">
-                              {connection.last_error}
-                            </p>
-                          )}
-                        </div>
-                        <div className="flex gap-2">
-                          <button
-                            type="button"
-                            disabled={busy}
-                            onClick={() =>
-                              void run(async () => {
-                                await send(
-                                  `/boards/${board.id}/trello/sync`,
-                                  "POST",
-                                );
-                                setConnections(
-                                  await api<TrelloConnection[]>(
-                                    `/boards/${board.id}/trello`,
-                                  ),
-                                );
-                              })
-                            }
-                            className="rounded bg-[#f1f2f4] px-2 py-1 text-xs"
-                          >
-                            Sincronizar
-                          </button>
-                          <button
-                            type="button"
-                            disabled={busy}
-                            onClick={() =>
-                              void run(async () => {
-                                await send(
-                                  `/boards/${board.id}/trello/${connection.id}`,
-                                  "DELETE",
-                                );
-                                setConnections(
-                                  await api<TrelloConnection[]>(
-                                    `/boards/${board.id}/trello`,
-                                  ),
-                                );
-                              })
-                            }
-                            className="rounded bg-[#ffebe6] px-2 py-1 text-xs text-[#ae2a19]"
-                          >
-                            Desconectar
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
                 </div>
               </div>
             )}

@@ -77,16 +77,7 @@ export type Card = {managed_record?:boolean;
   checklist_done: number;
   custom_values?: CustomValue[];
 };
-export type ListIntegration = {
-  id: string;
-  service: string;
-  direction: 'inbound' | 'outbound' | 'bidirectional';
-  source_name: string;
-  external_list_name: string | null;
-  enabled: boolean;
-  last_error: string | null;
-};
-export type List = { id: string; board_id: string; title: string; position: number; parent_list_id?: string | null; color: string | null; collapsed: boolean; archived_at?: string | null; card_count?: number; integrations?: ListIntegration[]; cards: Card[] };
+export type List = { id: string; board_id: string; title: string; position: number; parent_list_id?: string | null; color: string | null; collapsed: boolean; archived_at?: string | null; card_count?: number; cards: Card[] };
 export type RecordBoardScope={board_id:string;record_id:string;plugin_id:string;workspace_id:string;primary_card_id:string;label:string;fixed_scope:true;state:string;record_href:string;can_write:boolean;phases:Array<{id:string;label:string;list_id:string}>;templates:Array<{id:string;name:string;phase:string;description:string;checklist:string[]}>};
 export type Board = {
   record_scope?:RecordBoardScope|null;
@@ -126,9 +117,6 @@ export type PromptActivity={id:string;kind:'command';command:string;output:strin
 export type PromptRun = {write_coordination?:{phase?:string;owner?:string;resource?:string};id:string;card_revision?:number|null;current_card_revision?:number;freshness?:'pending'|'current'|'stale'|'unversioned';finished_card_revision?:number|null;project_id?:string;model:string;effort?:AiEffort;source?:'description'|'comment';multiple_agents?:boolean;summary?:string|null;file_changes?:PromptFileChange[];activities?:PromptActivity[];status:'queued'|'running'|'waiting_answer'|'success'|'error'|'cancelled';prompt?:string;output?:string|null;error?:string|null;codex_session_id?:string|null;started_at:string;finished_at?:string|null};
 export type ToolDiagnostic={run_id:string;card_id:string;board_id:string;card_title:string;board_title:string;created_at:string;kind:'missing'|'permission'|'command'|'authentication'|'version';tool:string;title:string;details:string;installCommands:string[];failedCommand:string|null};
 export type ToolDiagnostics={status:'error'|'success'|'running';issues:ToolDiagnostic[]};
-export type TrelloConnection = { id:string; trello_board_id:string; trello_board_name:string; enabled:boolean; last_synced_at:string|null; last_error:string|null; created_at:string };
-export type TrelloBoardOption = { id:string; name:string; url:string|null };
-export type TrelloListOption = {connection_id:string;trello_board_name:string;mapped_list_id:string|null;lists:{id:string;name:string}[]};
 export type Workspace = { id: string; name: string; board_count: number };
 export type Notebook = {id:string;title:string;content_html:string;created_at:string;updated_at:string};
 export type VaultItem = {id:string;title:string;category:string;created_at:string;updated_at:string;card_id?:string|null;board_id?:string|null;url_token?:string|null};

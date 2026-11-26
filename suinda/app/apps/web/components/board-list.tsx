@@ -16,7 +16,7 @@ import {
   Plus,
   X,
 } from "lucide-react";
-import { api, send, Board, Card, List, TrelloListOption } from "@/lib/api";
+import { api, send, Board, Card, List } from "@/lib/api";
 import { matchesCustomFieldFilter } from "@/plugins/board-views/custom-field-filter";
 import { useConfirmModal } from "./ui";
 
@@ -82,7 +82,7 @@ export function BoardList({
   const [listTitle, setListTitle] = useState(list.title);
   const [menu, setMenu] = useState(false);
   const [section, setSection] = useState<
-    "main" | "copy" | "move" | "cards" | "sort" | "archived" | "trello"
+    "main" | "copy" | "move" | "cards" | "sort" | "archived"
   >("main");
   const [targetBoard, setTargetBoard] = useState(list.board_id);
   const [targetList, setTargetList] = useState("");
@@ -100,8 +100,6 @@ export function BoardList({
   );
   const cardsRef = useRef<HTMLDivElement>(null);
   const [actionError, setActionError] = useState("");
-  const [trelloOptions, setTrelloOptions] = useState<TrelloListOption[]>([]);
-  const [trelloMapping, setTrelloMapping] = useState("");
   const visible = list.cards.filter((card) => {
     const fieldMatch = matchesCustomFieldFilter(card.custom_values, fieldFilter);
     // eslint-disable-next-line react-hooks/purity
@@ -188,39 +186,6 @@ export function BoardList({
       setActionError("");
     } catch (err) {
       setActionError((err as Error).message);
-    }
-  }
-  async function showTrello() {
-    try {
-      const options = await api<TrelloListOption[]>(`/lists/${list.id}/trello`);
-      setTrelloOptions(options);
-      const mapped = options.find((option) => option.mapped_list_id);
-      setTrelloMapping(
-        mapped ? `${mapped.connection_id}:${mapped.mapped_list_id}` : "",
-      );
-      setSection("trello");
-      setActionError("");
-    } catch (err) {
-      setActionError((err as Error).message);
-    }
-  }
-  async function saveTrelloMapping() {
-    const separator = trelloMapping.indexOf(":");
-    const connectionId = separator > 0 ? trelloMapping.slice(0, separator) : null;
-    const trelloListId = separator > 0 ? trelloMapping.slice(separator + 1) : null;
-    setBusy(true);
-    try {
-      await send(`/lists/${list.id}/trello`, "PATCH", {
-        connection_id: connectionId,
-        trello_list_id: trelloListId,
-      });
-      setActionError("");
-      close();
-      await onAction("refresh");
-    } catch (err) {
-      setActionError((err as Error).message);
-    } finally {
-      setBusy(false);
     }
   }
   const openComposer = (position: number) => {
@@ -548,9 +513,7 @@ export function BoardList({
               {menuButton("Copiar lista", () => setSection("copy"))}
               {menuButton("Ações dos cartões", () => setSection("cards"))}
               {menuButton("Ordenar cartões", () => setSection("sort"))}
-              {menuButton("Cartões arquivados", () => void showArchived())}
-              {menuButton("Integração Trello", () => void showTrello())}
-              <div className="mt-2 border-t border-[#dfe1e6] pt-2">
+              {menuButton("Cartões arquivados", () => void showArchived())}              <div className="mt-2 border-t border-[#dfe1e6] pt-2">
                 <p className="px-2 text-xs font-semibold">Cor da lista</p>
                 <div className="flex flex-wrap gap-1 p-2">
                   <button
@@ -731,50 +694,6 @@ export function BoardList({
                 ))
               )}
             </>
-          )}
-          {section === "trello" && (
-            <div className="space-y-3">
-              <p className="text-xs text-[#626f86]">
-                Vincule esta coluna local a uma coluna do Trello. Somente os
-                cartões dessas duas colunas serão sincronizados.
-              </p>
-              {trelloOptions.length === 0 ? (
-                <p className="rounded bg-[#fff7d6] p-2 text-xs text-[#7f5f01]">
-                  Conecte primeiro um quadro Trello no menu do quadro.
-                </p>
-              ) : (
-                <select
-                  value={trelloMapping}
-                  onChange={(event) => setTrelloMapping(event.target.value)}
-                  className="w-full rounded border border-[#8590a2] bg-white p-2 text-sm"
-                >
-                  <option value="">Sem sincronização</option>
-                  {trelloOptions.map((option) => (
-                    <optgroup
-                      key={option.connection_id}
-                      label={option.trello_board_name}
-                    >
-                      {option.lists.map((remote) => (
-                        <option
-                          key={remote.id}
-                          value={`${option.connection_id}:${remote.id}`}
-                        >
-                          {remote.name}
-                        </option>
-                      ))}
-                    </optgroup>
-                  ))}
-                </select>
-              )}
-              <button
-                type="button"
-                disabled={busy || trelloOptions.length === 0}
-                onClick={() => void saveTrelloMapping()}
-                className="rounded bg-[#0c66e4] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
-              >
-                Salvar integração
-              </button>
-            </div>
           )}
           {section !== "main" &&
             menuButton("← Voltar", () => setSection("main"))}

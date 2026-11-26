@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.17.97",
-      "integrity": "3a3eacbe4c3a5f8dcc08d29479876846016018d85fed95d2f2386dbc67e23b01",
+      "version": "1.17.99",
+      "integrity": "0e83f83e4f564da2a60314174b6467345bfa6104b780b7ab4aeb2e1c6e5267bc",
       "files": {
         "apps/api/core-version.json": "068058483a08082d3fac1278865411823a2bd1544897fc4801c569da26decd30",
         "apps/api/sql/migrations/157_card_revisions.sql": "9b27fe92e7678e1e40cc7b1a0244ef26dfa0bc4ec24fbe886fe73093401cf6f5",
@@ -173,7 +173,7 @@
         "apps/api/src/execution/registries.ts": "dc8d82958987ffd003ccf76604cece4e84e9f0451ec6559a769525c5ee7b5d30",
         "apps/api/src/execution/run-repository.ts": "54d5fe73bbefff6b34cc1507804f46a1eee8529dae18d40a00fad021a5486107",
         "apps/api/src/execution/runtime-code-policy.spec.ts": "8ea3f51f4593dfc49dbf2eb69568f6f9cc9672b5ab2e13256969f46b379c5c87",
-        "apps/api/src/execution/runtime-code-policy.ts": "aa72d208173296604f4f727e0d42474034c0add77158f5ac7db92a15f67ad057",
+        "apps/api/src/execution/runtime-code-policy.ts": "6551b651a701606b387bb89a2076e0359966f335e57082e786a6a67c64dbf393",
         "apps/api/src/execution/security.ts": "cf9536c6a185cc6115696f816e3ec364459360b93e5361a57fbdde1c807db5f8",
         "apps/api/src/execution/types.ts": "d44ecda790c4243f33769798e3fa1110351243124521076b2795bae377c8bb70",
         "apps/api/src/execution/workspace-coordinator.spec.ts": "fe676d981d78ce8f7303fea07d2ef5afcad1457f34ca65f4d2ce119babec267f",
@@ -220,8 +220,8 @@
         "apps/api/src/notebook-sanitizer.ts": "8634ebdb3dfb31ac7e5ea5fec98963e5f2dc040649282725b352a626bdec1fe9",
         "apps/api/src/orbit-architecture.spec.ts": "a950c1522506f92c043183d67d5d7226cbf2c4a61d3f2b99022504c9cb656986",
         "apps/api/src/orbit-events.ts": "8800cc939250d488b6fd5ae9ba3d2f24c4b5d996b5e34b928ec2248efc4a1397",
-        "apps/api/src/pending-fixes.browser.spec.ts": "65f4a1b61c597936247fec8c0f671a86dde3c260bc44a3e8fc2d2acb94a9b21b",
-        "apps/api/src/pending-fixes.spec.ts": "39747bd374e166d94baf88929785f4d232f7ede2ec6c002f09653fc65e721693",
+        "apps/api/src/pending-fixes.browser.spec.ts": "0a1fdfedc27f5db14f3b3106080ef1eb457ee0a788c28751e26fbce07f76f281",
+        "apps/api/src/pending-fixes.spec.ts": "d1f53fdad5b5aaa3af5df14bf47993ea7f44739464be4bfcb9d0b3e4af27cfc1",
         "apps/api/src/planner/planner.integration.spec.ts": "98ad10409017252f03bb3f890ba35c20ce9e8fc5a93cc2f0ed3ea5af5f9cb33f",
         "apps/api/src/planner/planner.plugin.ts": "33f78dea46eb6750daf8bd204238d7550728d4034015244bc30875b4fe4354e4",
         "apps/api/src/plugins/ai-port.ts": "366fc1c2a09680162fd917721e7c52cce3eae7bdfb4aed618915e473944af517",
@@ -282,7 +282,6 @@
         "apps/api/src/secure-https-target.ts": "a4eb7b4a85d41393c248b98bc76eb262d898d3fa596723a3961421b902f7bb62",
         "apps/api/src/tool-diagnostics.spec.ts": "817226aa012b11806ec11d161a53b14242cef2a706f9847e691324fcd1199beb",
         "apps/api/src/tool-diagnostics.ts": "93104d546a0269a856c7f01a0b364f484390e3001649f6ecf7bd4a24919419bc",
-        "apps/api/src/trello-sync.ts": "4e953c381a8036ceb694fd091dcfef6693d41e11c20b329189d5404320a8a88e",
         "apps/api/src/turndown-plugin-gfm.d.ts": "1c1a768cdd5296d47ce99820160e14f9290dad34df2e43839443d5e2b321d6c4",
         "apps/api/src/vault-backup.ts": "0854df872879524a20ccef4ba0c41cc0b9638c89bec93a2062d5db804e76c5ef",
         "apps/api/src/vault-credentials.spec.ts": "6b92efeca87784f9b17a3e27eb733b99d31c83dbb6fd251e30a56affd9876082",

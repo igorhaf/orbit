@@ -6,7 +6,7 @@ const CODE_DEVELOPMENT_PLUGIN_IDS = new Set(['software-development', 'codex-ide'
 const CENTRAL_INTEGRATION_PLUGIN_IDS = new Set([
   'alexa-orbit', 'cloudflare-tunnel', 'delivery', 'dropbox', 'git', 'github', 'gmail',
   'google_calendar', 'google_drive', 'microsoft_teams', 'outlook_calendar', 'outlook_mail',
-  'ssh', 'suinda-google-drive', 'suinda-whatsapp', 'trello', 'webhooks',
+  'ssh', 'suinda-google-drive', 'suinda-whatsapp', 'webhooks',
 ]);
 const PROJECT_DEVELOPMENT_RESOURCE_KINDS = new Set(['agents', 'skills', 'rules', 'knowledge']);
 
