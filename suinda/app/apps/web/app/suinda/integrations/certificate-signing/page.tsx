@@ -77,7 +77,7 @@ export default function CertificateSigningSettingsPage() {
   }
 
   async function remove() {
-    if (!workspaceId || saving || !window.confirm("Remover a credencial institucional deste workspace? Novos downloads continuarão como PDFs sem assinatura digital.")) return;
+    if (!workspaceId || saving || !window.confirm("Remover a credencial institucional deste grupo? Novos downloads continuarão como PDFs sem assinatura digital.")) return;
     setSaving(true); setError(""); setMessage("");
     try {
       await api(`/extensions/suinda-certificate-signing/workspaces/${encodeURIComponent(workspaceId)}/config`, { method: "DELETE" });
@@ -92,7 +92,7 @@ export default function CertificateSigningSettingsPage() {
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Suindá · integrações</p>
       <h1 className="text-2xl font-semibold text-white sm:text-3xl">Assinatura de certificados PDF</h1>
       <p className="max-w-3xl text-sm leading-6 text-[#aeb9c4]">Configure o arquivo PKCS#12/PFX de assinatura fornecido pela instituição. Sem uma credencial configurada e válida, o download continua disponível, mas o PDF será explicitamente entregue sem assinatura digital.</p>
-      <p className="max-w-3xl rounded-lg border border-amber-200/20 bg-amber-200/[0.05] p-3 text-xs leading-5 text-amber-100">Envie somente uma credencial institucional autorizada. O arquivo e a senha ficam cifrados pelo cofre SecretVault do Orbit e nunca são devolvidos pela API. A assinatura usa o subfiltro ETSI.CAdES.detached; este recurso não declara conformidade ICP-Brasil nem substitui validação institucional/ITI.</p>
+      <p className="max-w-3xl rounded-lg border border-amber-200/20 bg-amber-200/[0.05] p-3 text-xs leading-5 text-amber-100">Envie somente uma credencial institucional autorizada. O arquivo e a senha ficam cifrados pelo cofre SecretVault da Orbita e nunca são devolvidos pela API. A assinatura usa o subfiltro ETSI.CAdES.detached; este recurso não declara conformidade ICP-Brasil nem substitui validação institucional/ITI.</p>
     </header>
     {workspaces.length > 1 && <label className="grid max-w-xl gap-1 text-xs text-[#aeb9c4]">Instituição
       <select value={workspaceId} onChange={(event) => { setSettings(null); setFile(null); setPassphrase(""); setMessage(""); setWorkspaceId(event.target.value); }} className="min-h-11 rounded-lg border border-[#46515c] bg-[#1d2125] px-3 text-sm text-white focus:border-cyan-300 focus:outline-none">

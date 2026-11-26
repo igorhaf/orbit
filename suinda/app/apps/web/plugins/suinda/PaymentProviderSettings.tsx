@@ -29,7 +29,7 @@ export function PaymentProviderSettings({ workspaceId }: { workspaceId: string }
       void Promise.resolve().then(() => {
         if (cancelled) return;
         setLoading(false);
-        setError("Selecione um workspace para configurar os pagamentos.");
+        setError("Selecione um grupo para configurar os pagamentos.");
       });
       return () => { cancelled = true; };
     }

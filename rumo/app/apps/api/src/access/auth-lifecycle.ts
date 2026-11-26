@@ -57,7 +57,7 @@ export class AuthLifecycle {
   private async sendLink(email: string, purpose: 'invite'|'verify'|'recover', token: string) {
     const base = (process.env.WEB_ORIGIN || 'http://localhost:3000').replace(/\/$/, '');
     const url = `${base}/auth/${purpose === 'recover' ? 'recover' : 'verify'}?token=${encodeURIComponent(token)}`;
-    await this.mailer.send(email, purpose === 'recover' ? 'Recuperação de senha Orbit' : 'Convite e verificação de conta Orbit', url);
+    await this.mailer.send(email, purpose === 'recover' ? 'Recuperação de senha Orbita' : 'Convite e verificação de conta Orbita', url);
   }
 
   async invite(actor: string, body: Record<string, unknown>) {
@@ -96,7 +96,7 @@ export class AuthLifecycle {
       this.db,
       this.access,
       (email) => this.limit(email),
-      (email, token) => this.mailer.send(email, 'Confirmação de novo e-mail Orbit', `${base}/auth/change-email?token=${encodeURIComponent(token)}`),
+      (email, token) => this.mailer.send(email, 'Confirmação de novo e-mail Orbita', `${base}/auth/change-email?token=${encodeURIComponent(token)}`),
     );
   }
 

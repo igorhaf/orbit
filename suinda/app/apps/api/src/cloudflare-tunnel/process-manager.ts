@@ -51,10 +51,10 @@ export class CloudflaredProcessManager {
   }
   detect() {return this.serial(async()=>{await this.prepare();return this.detection;});}
   validate() {return this.serial(async()=>{if(this.config.managedBy==='system'){await this.prepare();return {valid:this.detection.installed,issues:this.detection.installed?[]:['cloudflared não encontrado.']};}return this.validateInternal();});}
-  private async observe() {this.externalPid=await this.adapter.external();this.state=this.externalPid?'DEGRADED':this.detection.installed?'STOPPED':'NOT_INSTALLED';this.lastError=this.externalPid?'Processo externo observado. Conectividade e logs não são controlados pelo Orbit.':null;}
+  private async observe() {this.externalPid=await this.adapter.external();this.state=this.externalPid?'DEGRADED':this.detection.installed?'STOPPED':'NOT_INSTALLED';this.lastError=this.externalPid?'Processo externo observado. Conectividade e logs não são controlados pelo Orbita.':null;}
   start() {return this.serial(async()=>{
     if(!this.enabled)throw new Error('Este plugin está desativado.');
-    if(this.config.managedBy!=='orbit')throw new Error('Processo administrado pelo sistema: o Orbit apenas observa.');
+    if(this.config.managedBy!=='orbit')throw new Error('Processo administrado pelo sistema: a Orbita apenas observa.');
     if(this.identity)return this.snapshot();
     this.cancelRestart();this.restartTimes=[];this.restartCount=0;
     if(!(await this.validateInternal()).valid)throw new Error(this.lastError||'Configuração inválida.');
@@ -72,7 +72,7 @@ export class CloudflaredProcessManager {
     launched.process.once('exit',()=>{void this.serial(()=>this.exited(current)).catch(error=>this.failure(error));});
     launched.process.once('error',()=>{void this.serial(()=>this.exited(current)).catch(error=>this.failure(error));});
     try {await this.persist(current);}catch {this.desiredRunning=false;await this.stopInternal();this.failure(new Error('Não foi possível persistir a propriedade do processo; o tunnel foi encerrado.'));throw new Error(this.lastError!);}
-    this.append('orbit','cloudflared iniciado pelo Orbit.');
+    this.append('orbit','cloudflared iniciado pelo Orbita.');
     if(launched.process.exitCode!==null)await this.exited(current);
   }
   private bindStream(stream:ChildProcess['stdout'],kind:'stdout'|'stderr',marker:string) {
@@ -122,8 +122,8 @@ export class CloudflaredProcessManager {
     this.identity=null;this.child=null;this.connections.clear();this.temporaryUrl=null;await this.persist(null);
     this.state=this.enabled?'STOPPED':'DISABLED';
   }
-  stop() {return this.serial(async()=>{if(this.config.managedBy==='system')throw new Error('Processo administrado pelo sistema: o Orbit apenas observa.');this.desiredRunning=false;await this.stopInternal();return this.snapshot();});}
-  restart() {return this.serial(async()=>{if(!this.enabled||this.config.managedBy==='system')throw new Error('Ative o plugin e use administração pelo Orbit para reiniciar.');this.desiredRunning=false;await this.stopInternal();this.restartTimes=[];this.restartCount=0;if(!(await this.validateInternal()).valid)throw new Error(this.lastError!);await this.startInternal();return this.snapshot();});}
+  stop() {return this.serial(async()=>{if(this.config.managedBy==='system')throw new Error('Processo administrado pelo sistema: a Orbita apenas observa.');this.desiredRunning=false;await this.stopInternal();return this.snapshot();});}
+  restart() {return this.serial(async()=>{if(!this.enabled||this.config.managedBy==='system')throw new Error('Ative o plugin e use administração pelo Orbita para reiniciar.');this.desiredRunning=false;await this.stopInternal();this.restartTimes=[];this.restartCount=0;if(!(await this.validateInternal()).valid)throw new Error(this.lastError!);await this.startInternal();return this.snapshot();});}
   private async monitorInternal() {
     if(this.config.managedBy==='system'){await this.observe();return;}
     const current=this.identity;

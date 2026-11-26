@@ -3451,7 +3451,7 @@ export const suindaPlugin: PluginDefinition = {
   id: "suinda-learning",
   name: "Suindá · Plataforma de cursos",
   version: "1.1.0",
-  description: "Cursos, turmas, aprendizagem, avaliações, frequência, bolsas e certificação em workspaces do Orbit.",
+  description: "Cursos, turmas, aprendizagem, avaliações, frequência, bolsas e certificação em workspaces da Orbita.",
   scope: "workspace",
   parentPlugin: "versioned-records",
   dependencies: ["versioned-records", "workspaces"],

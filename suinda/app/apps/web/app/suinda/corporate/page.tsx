@@ -49,7 +49,7 @@ export default function SuindaCorporatePage() {
       if (!active) return;
       setWorkspaces(items);
       setWorkspaceId(items[0]?.id || "");
-      if (!items.length) setError("Nenhum workspace disponível para sua conta.");
+      if (!items.length) setError("Nenhum grupo disponível para sua conta.");
     }).catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "Não foi possível carregar workspaces."))
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
@@ -108,7 +108,7 @@ export default function SuindaCorporatePage() {
     </header>
 
     <section className="rounded-2xl border border-white/10 bg-[#2c333a] p-4 sm:p-5">
-      <label className="grid max-w-xl gap-1 text-xs text-[#aeb9c4]">Workspace institucional
+      <label className="grid max-w-xl gap-1 text-xs text-[#aeb9c4]">Grupo institucional
         <select value={workspaceId} onChange={(event) => {
           const nextWorkspaceId = event.target.value;
           reportRequestId.current += 1;
@@ -120,7 +120,7 @@ export default function SuindaCorporatePage() {
           {workspaces.map((space) => <option key={space.id} value={space.id}>{space.name}</option>)}
         </select>
       </label>
-      {loading && <p className="mt-3 text-sm text-[#9fadbc]">Carregando workspaces…</p>}
+      {loading && <p className="mt-3 text-sm text-[#9fadbc]">Carregando grupos…</p>}
       <div role="region" aria-label="Relatório de matrículas corporativas" tabIndex={0}
         className="mt-5 overflow-x-auto rounded-xl border border-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
         <table className="w-full min-w-[720px] border-collapse text-left text-sm">
@@ -133,7 +133,7 @@ export default function SuindaCorporatePage() {
             <td className="px-4 py-3">{row.enrollments}</td><td className="px-4 py-3">{row.active}</td><td className="px-4 py-3">{row.completed}</td><td className="px-4 py-3">{row.distinct_learners}</td>
           </tr>)}</tbody>
         </table>
-        {!report.length && !loading && !reportBusy && !reportError && <p className="px-4 py-5 text-sm text-[#9fadbc]">Nenhum contrato corporativo ativo foi encontrado neste workspace.</p>}
+        {!report.length && !loading && !reportBusy && !reportError && <p className="px-4 py-5 text-sm text-[#9fadbc]">Nenhum contrato corporativo ativo foi encontrado neste grupo.</p>}
       </div>
       {workspaceId && <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-[#9fadbc]" aria-live="polite">{reportBusy && !report.length ? "Carregando relatório corporativo…" : `Exibindo ${report.length} de ${reportTotal} turmas corporativas.`}</p>

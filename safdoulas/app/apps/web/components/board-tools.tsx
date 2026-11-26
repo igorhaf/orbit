@@ -45,9 +45,11 @@ export function BoardTools({
   onClosed,
   onDeleted,
   filters,
+  aiEnabled = true,
 }: {
   board: Board;
   trelloEnabled: boolean;
+  aiEnabled?: boolean;
   onChanged: () => Promise<void>;
   onClosed: () => void;
   onDeleted: () => void;
@@ -110,7 +112,7 @@ export function BoardTools({
       .catch((err) => setError((err as Error).message));
   }, [board.id, panel, trelloBoardId]);
   useEffect(() => {
-    if (panel === "ai")
+    if (aiEnabled && panel === "ai")
       Promise.all([
         api<AiModel[]>("/ai/models"),
         api<AiProject[]>("/ai/projects"),
@@ -120,7 +122,7 @@ export function BoardTools({
           setProjects(availableProjects);
         })
         .catch((err) => setError((err as Error).message));
-  }, [panel]);
+  }, [panel, aiEnabled]);
   async function run(action: () => Promise<unknown>, refresh = true) {
     setBusy(true);
     setError("");
@@ -215,7 +217,7 @@ export function BoardTools({
   }
   return (
     <>
-      {!board.closed_at && (
+      {aiEnabled && !board.closed_at && (
         <button
           type="button"
           onClick={() => open("ai")}
@@ -260,7 +262,7 @@ export function BoardTools({
               label="Atividade"
               onClick={() => open("activity")}
             />
-            {!board.closed_at && (
+            {aiEnabled && !board.closed_at && (
             <MenuButton
               icon={<Sparkles size={16} />}
               label="Padrões de IA dos cartões"
@@ -404,7 +406,7 @@ export function BoardTools({
                 )}
               </div>
             )}
-            {panel === "ai" && (
+            {aiEnabled && panel === "ai" && (
               <div className="space-y-5">
                 <p className="text-sm text-[#626f86]">
                   Modelo, versão e esforço padrão para os cartões deste quadro. Cada cartão pode substituir esses valores nas configurações de IA do próprio cartão.

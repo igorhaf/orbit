@@ -5,6 +5,10 @@ export type NavigationSection = {id:string;label:string;order?:number;links:Plug
 export type NavigationMenu = {id:string;label:string;order?:number;sections:NavigationSection[]};
 const reserved=new Set(['/','/boards','/calendar','/plugins','/extensions']);
 const validGroup=(value:unknown):value is NavigationGroup=>Boolean(value&&typeof value==='object'&&'id' in value&&typeof value.id==='string'&&/^[a-z][a-z0-9-]*$/.test(value.id)&&'label' in value&&typeof value.label==='string'&&value.label.trim());
+function isSafeInternalNavigationHref(href:string){
+ if(!href.startsWith('/')||href.startsWith('//')||href.includes('\\'))return false;
+ try{const url=new URL(href,'https://orbit.invalid');return url.origin==='https://orbit.invalid'&&!url.hash&&`${url.pathname}${url.search}`===href}catch{return false}
+}
 const compare=(a:{order?:number},b:{order?:number})=>(a.order??0)-(b.order??0);
 
 /** Only enabled, authorized contributions enter either desktop or mobile navigation. */
@@ -13,7 +17,7 @@ export function pluginNavigation(catalog:NavigationCatalogPlugin[],permitted:(pe
  for(const plugin of catalog.filter(item=>item.enabled))for(const raw of plugin.contributions?.navigation||[]){
   if(!raw||typeof raw!=='object')continue;
   const item=raw as Partial<PluginNavigationLink>;
-  if(typeof item.id!=='string'||!item.id||typeof item.label!=='string'||!item.label.trim()||typeof item.href!=='string'||!/^\/[a-z0-9/-]+$/.test(item.href)||reserved.has(item.href)||seen.has(item.href))continue;
+  if(typeof item.id!=='string'||!item.id||typeof item.label!=='string'||!item.label.trim()||typeof item.href!=='string'||!isSafeInternalNavigationHref(item.href)||reserved.has(item.href)||seen.has(item.href))continue;
   if(item.permission&&!permitted(item.permission))continue;
   if(item.group!==undefined&&!validGroup(item.group)||item.section!==undefined&&(!item.group||!validGroup(item.section)))continue;
   seen.add(item.href);links.push(item as PluginNavigationLink);

@@ -28,7 +28,7 @@ export async function seedCollections(pool:Pool,userId:string) {
   await pool.query(
     `INSERT INTO cards(list_id,title,description,position)
      SELECT l.id,'Reiniciar ambiente de desenvolvimento',
-       'Reinicia os serviços locais do Orbit para começar o dia com o ambiente limpo.',0
+       'Reinicia os serviços locais da Orbita para começar o dia com o ambiente limpo.',0
      FROM lists l JOIN boards b ON b.id=l.board_id
      WHERE b.owner_id=$1 AND b.is_collection AND l.title='Desenvolvimento'
        AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.list_id=l.id AND c.title='Reiniciar ambiente de desenvolvimento')`,

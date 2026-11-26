@@ -18,7 +18,7 @@ test('add, partial merge, ignore, commit and push use only the configured branch
   const cardId=randomUUID(),projectId=randomUUID(),ownerId=randomUUID(),repoId=randomUUID(),boardId=randomUUID(),listId=randomUUID();
   const git=async(...args:string[])=>(await run('git',args,{cwd:root})).stdout.trim();
   try{
-    await git('init','-b','develop');await git('config','user.name','Orbit Test');await git('config','user.email','orbit-test@example.invalid');
+    await git('init','-b','develop');await git('config','user.name','Orbita Test');await git('config','user.email','orbit-test@example.invalid');
     await writeFile(join(root,'feature.txt'),'one\ntwo\nthree\n');await writeFile(join(root,'tracked.log'),'old\n');await git('add','feature.txt','tracked.log');await git('commit','-m','chore: initial');
     await run('git',['init','--bare',remote]);await git('remote','add','origin',remote);await git('push','-u','origin','develop');
     await writeFile(join(root,'feature.txt'),'ONE\ntwo\nTHREE\n');await writeFile(join(root,'notes.tmp'),'local only\n');await writeFile(join(root,'tracked.log'),'new\n');
@@ -63,7 +63,7 @@ test('desfazer e refazer commit do cartão criam commits reversíveis sem mover 
   const cardId=randomUUID(),projectId=randomUUID(),ownerId=randomUUID(),repoId=randomUUID(),boardId=randomUUID(),listId=randomUUID();
   const git=async(...args:string[])=>(await run('git',args,{cwd:root})).stdout.trim();
   try{
-    await git('init','-b','develop');await git('config','user.name','Orbit Test');await git('config','user.email','orbit-test@example.invalid');
+    await git('init','-b','develop');await git('config','user.name','Orbita Test');await git('config','user.email','orbit-test@example.invalid');
     await writeFile(join(root,'feature.txt'),'before\n');await git('add','.');await git('commit','-m','chore: initial');
     await writeFile(join(root,'feature.txt'),'after\n');await git('add','.');await git('commit','-m','feat: card change');
     const original=await git('rev-parse','HEAD');let latest:{sha:string;action:'undo'|'redo'}|null=null;

@@ -1,11 +1,11 @@
-# Consolidação do repositório Orbit
+# Consolidação do repositório Orbita
 
 ## Marco inicial
 
 Em 10/11/2026, o diretório `/home/meada/projetos/orbit` passou a ser o repositório Git único, na branch `main`. Os checkouts locais anteriores foram consolidados como conteúdo da árvore atual:
 
-- `forge/app` — runtime Orbit DEV;
-- `workspace/app` — runtime Orbit PROD;
+- `forge/app` — runtime Orbita Forge;
+- `workspace/app` — runtime Orbita Workspace;
 - `safdoulas/app` — runtime Safdoulas;
 - `suinda/app` — runtime Suindá.
 

@@ -37,7 +37,7 @@ export const codexErrorMessage=(detail:string) => {
   if (/(?:not logged in|not authenticated|authentication required|unauthorized|invalid api key|login required|http\s*401|status\s*401)/i.test(detail)) return 'O Codex local não está autenticado. Execute `codex login` no servidor e tente novamente.';
   if (/(?:model_not_found|unknown model|model .* (?:not found|unavailable|not supported)|unsupported model|model does not exist)/i.test(detail)) return 'O modelo selecionado não está disponível nesta conta do Codex. Escolha outro modelo nas configurações de IA.';
   if (/(?:invalid|unsupported|unknown) (?:model )?(?:reasoning )?effort|reasoning_effort.*(?:invalid|unsupported)|effort.*not supported/i.test(detail)) return 'O esforço selecionado não é compatível com este modelo ou versão do Codex. Atualize o Codex ou escolha outro esforço.';
-  if (/(?:unknown|unexpected|unrecognized) (?:argument|option|flag)|usage: codex/i.test(detail)) return 'A versão instalada do Codex CLI não aceita as opções usadas pelo Orbit. Atualize o Codex CLI no servidor.';
+  if (/(?:unknown|unexpected|unrecognized) (?:argument|option|flag)|usage: codex/i.test(detail)) return 'A versão instalada do Codex CLI não aceita as opções usadas pelo Orbita. Atualize o Codex CLI no servidor.';
   if (/(?:enotfound|econnreset|econnrefused|network error|failed to connect|connection error|service unavailable|http\s*5\d\d|status\s*5\d\d)/i.test(detail)) return 'Não foi possível conectar ao serviço do Codex. Verifique a conexão do servidor e tente novamente.';
   return 'Não foi possível gerar a sugestão com o Codex local.';
 };

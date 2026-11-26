@@ -201,7 +201,7 @@ export class SuindaWhatsAppService implements OnModuleInit, OnModuleDestroy {
       "SELECT announcement_template_name,announcement_template_language FROM suinda_whatsapp_config WHERE workspace_id=$1", [scope]);
     if (!template?.announcement_template_name || !template.announcement_template_language) fail("Configure o modelo aprovado de comunicados WhatsApp neste workspace.", 409);
     const actor = await this.db.one<{ id: string }>("SELECT id FROM users WHERE email='orbit-system-actor@orbit.invalid' AND disabled");
-    if (!actor) fail("O ator de sistema do Orbit não existe; execute as migrações da API.", 503);
+    if (!actor) fail("O ator de sistema da Orbita não existe; execute as migrações da API.", 503);
     const title = announcement.title;
     const body = typeof announcement.payload.body === "string" ? announcement.payload.body : "";
     if ([...title].length > 500 || [...body].length > 500) fail("O comunicado excede o limite de parâmetros do template WhatsApp.", 422);
@@ -287,7 +287,7 @@ export class SuindaWhatsAppService implements OnModuleInit, OnModuleDestroy {
     const actor = pending.length ? await this.db.one<{ id: string }>("SELECT id FROM users WHERE email='orbit-system-actor@orbit.invalid' AND disabled") : null;
     if (pending.length && !actor) {
       await this.db.query("UPDATE suinda_whatsapp_notification_queue SET state='pending',updated_at=now() WHERE notification_id=ANY($1::uuid[])", [pending.map((item) => item.notification_id)]);
-      throw new Error("O ator de sistema do Orbit não existe; execute as migrações da API.");
+      throw new Error("O ator de sistema da Orbita não existe; execute as migrações da API.");
     }
     for (const item of pending) {
       try {

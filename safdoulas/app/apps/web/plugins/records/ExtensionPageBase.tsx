@@ -288,7 +288,9 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
           setUser(account);
           setSpaces(workspaces);
           const query = new URLSearchParams(window.location.search);
-          const requestedWorkspace = workspaceId || query.get("workspace");
+          const requestedWorkspace = workspaceId || query.get("workspace") || (process.env.NEXT_PUBLIC_ORBIT_PRODUCT === "gastro-oceanica"
+            ? workspaces.find((space) => space.name === "Unidade Gastro Oceânica · Demonstração")?.id || workspaces[0]?.id
+            : null);
           const requestedRecord = recordId || query.get("record");
           if (requestedWorkspace && workspaces.some((space) => space.id === requestedWorkspace)) {
             void Promise.all([
@@ -617,7 +619,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
             </p>
           )}
           <label className="block max-w-xl">
-            Workspace
+            Grupo
             <select
               className={input}
               value={workspace}
@@ -706,7 +708,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                     </button>
                   ))}
                 </div>
-                {!visibleRows.length && <p>{kindFilter ? "Nenhum registro desta área neste workspace." : "Nenhum registro neste workspace."}</p>}
+                {!visibleRows.length && <p>{kindFilter ? "Nenhum registro desta área neste grupo." : "Nenhum registro neste grupo."}</p>}
               </section>
               <section className={`${panel} min-w-0`}>
                 {editing ? (
@@ -792,7 +794,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                         </label>
                         <details className="rounded border p-3">
                           <summary>Relacionar a um registro ou processo (opcional)</summary>
-                          <p className="my-2 text-sm">Escolha um registro que você pode consultar neste workspace. O vínculo guarda a versão selecionada; não transforma o arquivo em documento clínico.</p>
+                          <p className="my-2 text-sm">Escolha um registro que você pode consultar neste grupo. O vínculo guarda a versão selecionada; não transforma o arquivo em documento clínico.</p>
                           <div className="mb-3 flex gap-2">
                             <input className={`${input} min-w-0 flex-1`} value={relatedRecordSearch} maxLength={120} aria-label="Buscar cadastro para relacionar" placeholder="Buscar cadastro administrativo" onChange={event => setRelatedRecordSearch(event.target.value)} />
                             <button type="button" className={button} disabled={relatedRecordSearch.trim().length === 1} onClick={() => setActiveRelatedSearch(relatedRecordSearch.trim())}>Buscar</button>

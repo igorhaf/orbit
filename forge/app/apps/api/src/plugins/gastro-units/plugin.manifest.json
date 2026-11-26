@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "gastro-units",
+  "version": "1.0.0",
+  "parentPlugin": "workspaces",
+  "dependencies": [
+    "workspaces"
+  ],
+  "coreCompatibility": {
+    "minVersion": "1.0.0",
+    "maxExclusive": "2.0.0",
+    "pluginApiVersion": 1
+  },
+  "permissions": [
+    "gastro-units.read"
+  ],
+  "registration": {
+    "export": "gastroUnitsPlugin",
+    "module": "./definition",
+    "automatic": false
+  }
+}

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Activity, ArrowUpRight, CalendarDays, ClipboardList, Users } from 'lucide-react';
 import { api, getProfileSimulation, type User, type Workspace } from '@/lib/api';
 import { hasEffectivePermission } from '@/lib/permissions';
+import { useGastroUnits } from '@/components/gastro-units';
 
 type Count = { kind: string; state: string; count: number };
 type Summary = { counts: Count[] };
@@ -69,13 +70,14 @@ function localPeriodBounds(startDay: string, endDay: string) {
 }
 
 const cards = [
-  { kind: 'patient', label: 'Pessoas atendidas', state: null, icon: Users },
+  { kind: 'patient', label: 'Prontuários', state: null, icon: Users },
   { kind: 'professional', label: 'Profissionais ativos', state: 'active', icon: Activity },
   { kind: 'appointment', label: 'Agendamentos', state: null, icon: CalendarDays },
   { kind: 'encounter', label: 'Atendimentos em andamento', state: 'in_progress', icon: ClipboardList },
 ] as const;
 
 export function GastroOperationsOverview({ user }: { user: User }) {
+  const unitContext = useGastroUnits();
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [workspaceId, setWorkspaceId] = useState('');
   const [summary, setSummary] = useState<Summary | null>(null);
@@ -119,28 +121,23 @@ export function GastroOperationsOverview({ user }: { user: User }) {
   const periodInvalid = localPeriodBounds(periodStart, periodEnd) === null;
   const [loadingWorkspaces, setLoadingWorkspaces] = useState(true);
   const [workspaceLoadFailed, setWorkspaceLoadFailed] = useState(false);
+  const [unitAccessUnavailable, setUnitAccessUnavailable] = useState(false);
   const [workspaceReload, setWorkspaceReload] = useState(0);
   const [loadingSummary, setLoadingSummary] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
-    let active = true;
-    api<Workspace[]>('/workspaces').then(rows => {
-      if (!active) return;
-      setWorkspaces(rows);
-      setWorkspaceId(current => rows.some(workspace => workspace.id === current) ? current : rows[0]?.id || '');
-      setWorkspaceLoadFailed(false);
-    }).catch(() => {
-      if (active) {
-        setWorkspaces([]);
-        setWorkspaceId('');
-        setWorkspaceLoadFailed(true);
-      }
-    }).finally(() => {
-      if (active) setLoadingWorkspaces(false);
-    });
-    return () => { active = false; };
-  }, [user.id, workspaceReload]);
+    if (!unitContext.ready) return;
+    const availableUnits = unitContext.units.filter(unit => unit.is_enabled).map(unit => ({ id: unit.id, name: unit.name, board_count: unit.board_count || 0 }));
+    const activeUnitId = unitContext.soleActiveUnitId;
+    const unitAccessible = Boolean(activeUnitId && availableUnits.some(row => row.id === activeUnitId));
+    setUnitAccessUnavailable(!unitContext.showUnitSelector && !unitAccessible);
+    setWorkspaces(availableUnits);
+    setWorkspaceId(current => !unitContext.showUnitSelector ? (unitAccessible ? activeUnitId || '' : '') : availableUnits.some(workspace => workspace.id === current) ? current
+      : availableUnits[0]?.id || '');
+    setWorkspaceLoadFailed(false);
+    setLoadingWorkspaces(false);
+  }, [user.id, workspaceReload, unitContext.ready, unitContext.showUnitSelector, unitContext.soleActiveUnitId, unitContext.units]);
 
   const loadSummary = useCallback(async () => {
     if (!workspaceId || !canReadClinic) { setSummary(null); setUnavailable(false); return; }
@@ -244,15 +241,15 @@ export function GastroOperationsOverview({ user }: { user: User }) {
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
         <p className="text-xs font-bold uppercase tracking-[.12em] text-[#52716f]">ROTINA ASSISTENCIAL E ADMINISTRATIVA</p>
-        <h2 id="gastro-operations-title" className="mt-1 text-xl font-bold tracking-tight text-[#193b3b]">Painel do workspace</h2>
+        <h2 id="gastro-operations-title" className="mt-1 text-xl font-bold tracking-tight text-[#193b3b]">Painel operacional</h2>
         <p className="mt-1 max-w-2xl text-sm text-[#52666a]">Indicadores agregados dos registros que sua conta pode consultar. O painel não exibe nomes, contatos nem finalidade de atendimentos.</p>
       </div>
-      <label className="min-w-[220px] text-sm font-medium text-[#33494d]">Workspace
-        <select aria-label="Selecionar workspace da Gastro Oceânica" disabled={loadingWorkspaces || workspaces.length === 0} value={workspaceId} onChange={event => setWorkspaceId(event.target.value)} className="mt-1 block min-h-11 w-full rounded-lg border border-[#9aaeb1] bg-white px-3 text-sm text-[#193b3b] focus:border-[#176c67] focus:outline-none focus:ring-2 focus:ring-[#176c67]/20">
-          {workspaces.length === 0 && <option value="">{loadingWorkspaces ? 'Carregando…' : 'Nenhum workspace disponível'}</option>}
+      {unitContext.showUnitSelector && <label className="min-w-[220px] text-sm font-medium text-[#33494d]">Unidade/Filial
+        <select aria-label="Selecionar unidade/filial da Gastro Oceânica" disabled={loadingWorkspaces || workspaces.length === 0} value={workspaceId} onChange={event => setWorkspaceId(event.target.value)} className="mt-1 block min-h-11 w-full rounded-lg border border-[#9aaeb1] bg-white px-3 text-sm text-[#193b3b] focus:border-[#176c67] focus:outline-none focus:ring-2 focus:ring-[#176c67]/20">
+          {workspaces.length === 0 && <option value="">{loadingWorkspaces ? 'Carregando…' : 'Nenhuma unidade disponível'}</option>}
           {workspaces.map(workspace => <option key={workspace.id} value={workspace.id}>{workspace.name}</option>)}
         </select>
-      </label>
+      </label>}
     </div>
 
     {workspaces.length > 0 && <>
@@ -267,12 +264,12 @@ export function GastroOperationsOverview({ user }: { user: User }) {
           </>;
           const cardClass = 'rounded-xl border border-[#e0e9e9] bg-[#f7faf9] p-4';
           return card.kind === 'encounter' && canReadEncounters && workspaceId
-            ? <Link key={card.kind} href={`/extensions/gastro-clinic?workspace=${encodeURIComponent(workspaceId)}&kind=encounter`} aria-label={`Abrir registros de atendimento no workspace selecionado; ${card.label}: ${value ?? 'indisponível'}`} className={`${cardClass} group block min-h-11 hover:border-[#176c67] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176c67]`}>{content}</Link>
+            ? <Link key={card.kind} href={`/extensions/gastro-clinic?workspace=${encodeURIComponent(workspaceId)}&kind=encounter`} aria-label={`Abrir registros de atendimento no escopo selecionado; ${card.label}: ${value ?? 'indisponível'}`} className={`${cardClass} group block min-h-11 hover:border-[#176c67] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176c67]`}>{content}</Link>
             : <article key={card.kind} className={cardClass}>{content}</article>;
         })}
       </div>}
       <p className="mt-3 min-h-5 text-xs text-[#52666a]" role={unavailable || !canReadClinic ? 'status' : undefined}>
-        {canReadClinic ? loadingSummary ? 'Atualizando indicadores…' : unavailable ? 'Indicadores indisponíveis para este workspace ou perfil.' : summary?.counts.length === 0 ? 'Nenhum indicador foi disponibilizado no escopo atual.' : 'Os valores refletem apenas registros autorizados no workspace selecionado.' : 'Os indicadores de cadastros clínicos não estão disponíveis para este perfil.'}
+        {canReadClinic ? loadingSummary ? 'Atualizando indicadores…' : unavailable ? 'Indicadores indisponíveis para a unidade/filial selecionada ou perfil.' : summary?.counts.length === 0 ? 'Nenhum indicador foi disponibilizado no escopo atual.' : 'Os valores refletem apenas registros autorizados no escopo selecionado.' : 'Os indicadores de cadastros clínicos não estão disponíveis para este perfil.'}
       </p>
       {canReadReports && <section aria-labelledby="gastro-daily-title" className="mt-6 border-t border-[#e0e9e9] pt-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -297,7 +294,7 @@ export function GastroOperationsOverview({ user }: { user: User }) {
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-live="polite">
           {[
-            ['patients', 'Pessoas atendidas'], ['scheduled', 'Agendados'], ['confirmed', 'Confirmados'], ['waiting', 'Aguardando atendimento'],
+            ['patients', 'Prontuários'], ['scheduled', 'Agendados'], ['confirmed', 'Confirmados'], ['waiting', 'Aguardando atendimento'],
             ['completed', 'Atendidos'], ['no_show', 'Não compareceram'], ['cancelled', 'Cancelados'],
           ].map(([state, label]) => <article key={state} className="rounded-xl border border-[#e0e9e9] bg-[#f7faf9] p-4">
             <p className="text-sm font-medium text-[#52666a]">{label}</p>
@@ -305,7 +302,7 @@ export function GastroOperationsOverview({ user }: { user: User }) {
           </article>)}
         </div>
         <p className="mt-3 min-h-5 text-xs text-[#52666a]" role={dailyUnavailable || periodInvalid ? 'status' : undefined}>
-          {loadingDailyOverview ? 'Atualizando movimento…' : periodInvalid ? 'Selecione um intervalo válido de até 31 dias.' : dailyUnavailable ? 'Movimento indisponível para este workspace ou perfil.' : `${dailyOverview?.total ?? 0} agendamento(s) no período selecionado.`}
+          {loadingDailyOverview ? 'Atualizando movimento…' : periodInvalid ? 'Selecione um intervalo válido de até 31 dias.' : dailyUnavailable ? 'Movimento indisponível para a unidade/filial selecionada ou perfil.' : `${dailyOverview?.total ?? 0} agendamento(s) no período selecionado.`}
         </p>
         {!dailyUnavailable && !periodInvalid && <div className="mt-5 grid gap-3 lg:grid-cols-2 2xl:grid-cols-4">
           {[
@@ -333,7 +330,7 @@ export function GastroOperationsOverview({ user }: { user: User }) {
             {loadingBirthdays ? 'Carregando…' : birthdayUnavailable ? 'Tentar novamente' : birthdaysRequested && birthdayList?.total && birthdayList.total > 5 ? birthdaysExpanded ? 'Mostrar menos' : 'Ver lista completa' : birthdaysRequested ? 'Atualizar lista' : 'Carregar lista'}
           </button>
         </div>
-        {birthdayUnavailable && <p className="mt-3 text-sm text-[#52666a]" role="status">Não foi possível consultar a lista. Workspaces com mais de 5.000 cadastros precisam de uma projeção indexada antes de habilitar esta consulta.</p>}
+        {birthdayUnavailable && <p className="mt-3 text-sm text-[#52666a]" role="status">Não foi possível consultar a lista. Unidades com mais de 5.000 cadastros precisam de uma projeção indexada antes de habilitar esta consulta.</p>}
         {birthdayList && <>
           <p className="mt-3 text-xs text-[#52666a]">{birthdayList.total} pessoa(s) fazem aniversário hoje, conforme a data local do navegador.</p>
           {birthdayList.total === 0 ? <p className="mt-3 rounded-xl border border-[#e0e9e9] bg-[#f7faf9] p-4 text-sm text-[#52666a]">Nenhum aniversário encontrado para hoje.</p> : <ul className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3" aria-live="polite">
@@ -344,15 +341,15 @@ export function GastroOperationsOverview({ user }: { user: User }) {
       </section>}
     </>}
 
-    {workspaces.length === 0 && !loadingWorkspaces && <div className="mt-5 rounded-lg bg-[#f7faf9] p-4 text-sm text-[#52666a]">
-      <p>{workspaceLoadFailed ? 'Não foi possível carregar os workspaces agora.' : 'Crie ou peça acesso a um workspace para visualizar a operação.'}</p>
+    {(workspaces.length === 0 || unitAccessUnavailable) && !loadingWorkspaces && <div className="mt-5 rounded-lg bg-[#f7faf9] p-4 text-sm text-[#52666a]">
+      <p>{unitAccessUnavailable ? 'Seu perfil não tem acesso à unidade ativa. Peça ao ROOT para conceder acesso em Acessos → Unidades / Filiais.' : workspaceLoadFailed ? 'Não foi possível carregar as unidades agora.' : 'Crie ou peça acesso a uma unidade para visualizar a operação.'}</p>
       {workspaceLoadFailed && <button type="button" onClick={() => setWorkspaceReload(value => value + 1)} className="mt-2 min-h-10 rounded-lg border border-[#9aaeb1] px-3 font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Tentar novamente</button>}
     </div>}
 
     <nav aria-label="Acessos rápidos da Gastro Oceânica" className="mt-4 flex flex-wrap gap-2">
       {canReadClinic && <>
         <Link href="/extensions/gastro-clinic" className="inline-flex min-h-11 items-center rounded-lg bg-[#176c67] px-4 text-sm font-semibold text-white hover:bg-[#125a56]">Abrir cadastros</Link>
-        <Link href="/extensions/gastro-clinic?kind=patient" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Pessoas atendidas</Link>
+        <Link href="/extensions/gastro-clinic?kind=patient" className="inline-flex min-h-11 items-center rounded-lg border border-[#176c67] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Abrir prontuários</Link>
         <Link href="/extensions/gastro-clinic?kind=appointment" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Agendamentos</Link>
         <Link href="/calendar" className="inline-flex min-h-11 items-center rounded-lg border border-[#9aaeb1] px-4 text-sm font-semibold text-[#193b3b] hover:bg-[#f1f6f5]">Abrir agenda</Link>
       </>}

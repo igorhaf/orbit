@@ -53,7 +53,7 @@ function embeddingVector(first: number, second = 0) {
   return result;
 }
 
-test("embeddings Orbit exigem opt-in e uma chave dedicada", () => {
+test("embeddings Orbita exigem opt-in e uma chave dedicada", () => {
   const enabled = process.env.ORBIT_AI_EMBEDDINGS_ENABLED, key = process.env.ORBIT_OPENAI_EMBEDDINGS_API_KEY;
   try {
     delete process.env.ORBIT_AI_EMBEDDINGS_ENABLED;
@@ -70,7 +70,7 @@ test("embeddings Orbit exigem opt-in e uma chave dedicada", () => {
   }
 });
 
-test("embeddings Orbit restauram a ordem do provedor e rejeitam vetores inválidos", async () => {
+test("embeddings Orbita restauram a ordem do provedor e rejeitam vetores inválidos", async () => {
   const previousKey = process.env.ORBIT_OPENAI_EMBEDDINGS_API_KEY, previousEnabled = process.env.ORBIT_AI_EMBEDDINGS_ENABLED;
   const previousFetch = global.fetch;
   process.env.ORBIT_OPENAI_EMBEDDINGS_API_KEY = "test-key";
@@ -92,7 +92,7 @@ test("embeddings Orbit restauram a ordem do provedor e rejeitam vetores inválid
   }
 });
 
-test("index vetorial Orbit ordena só o acervo recebido e persiste hash e embedding por escopo", async () => {
+test("index vetorial Orbita ordena só o acervo recebido e persiste hash e embedding por escopo", async () => {
   const inserts: unknown[][] = [], queries: string[] = [];
   const db = { async query(sql: string, params: unknown[] = []) {
     queries.push(sql);

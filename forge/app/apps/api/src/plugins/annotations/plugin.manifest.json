@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "annotations",
+  "version": "1.0.0",
+  "parentPlugin": "notebooks",
+  "dependencies": [
+    "notebooks"
+  ],
+  "coreCompatibility": {
+    "minVersion": "1.0.0",
+    "maxExclusive": "2.0.0",
+    "pluginApiVersion": 1
+  },
+  "permissions": [],
+  "registration": {
+    "export": "annotationsPlugin",
+    "module": "./definition",
+    "automatic": false
+  },
+  "description": "Extensão nominal de Cadernos. Rotas, permissões e armazenamento pertencem ao plugin pai."
+}

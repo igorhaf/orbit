@@ -798,7 +798,7 @@ export class SuindaAccountingService {
       });
       const uniquelyMatched = classified.flatMap((row) => row.matches.length === 1 ? [row.matches[0].id] : []);
       if (new Set(uniquelyMatched).size !== uniquelyMatched.length)
-        fail("O mesmo lançamento Orbit corresponde a mais de uma linha deste extrato. Remova a linha duplicada ou corrija a referência na origem.", 409);
+        fail("O mesmo lançamento Orbita corresponde a mais de uma linha deste extrato. Remova a linha duplicada ou corrija a referência na origem.", 409);
       const matchedCount = classified.filter((row) => row.matchStatus === "matched").length;
       const ambiguousCount = classified.filter((row) => row.matchStatus === "ambiguous").length;
       const unmatchedCount = classified.filter((row) => row.matchStatus === "unmatched").length;

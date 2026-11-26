@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api, getToken, send, User, Workspace } from '@/lib/api';
 import { AccessShell, accessButton, accessInput, accessPanel } from '@/components/access-shell';
+import { useGastroUnits } from '@/components/gastro-units';
 
 type Product = { id: string; code: string | null; name: string; unit: string; minimum: number; tracks_lots: boolean; current_balance: number; lot_balance: number; next_expiry: string | null; expired_lots: number; expiring_lots: number };
 type Lot = { id: string; code: string; expires_on: string | null; current_balance: number };
@@ -10,6 +11,7 @@ type Movement = { id: string; direction: 'entry' | 'exit'; quantity: number; pro
 const field = accessInput;
 
 export default function GastroInventoryPage() {
+  const unitContext = useGastroUnits();
   const [user, setUser] = useState<User | null>(null);
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [workspace, setWorkspace] = useState('');
@@ -41,16 +43,21 @@ export default function GastroInventoryPage() {
   }, [workspace, availability, expiry, directionFilter, productId, search]);
 
   useEffect(() => {
+    if (!unitContext.ready) return;
     if (!getToken()) return;
     let alive = true;
-    Promise.all([api<User>('/auth/me'), api<Workspace[]>('/workspaces')]).then(([account, spaces]) => {
+    api<User>('/auth/me').then(account => {
       if (!alive) return;
       setUser(account);
-      setWorkspaces(spaces);
-      setWorkspace(spaces[0]?.id || '');
+      const availableUnits = unitContext.units.filter(unit => unit.is_enabled).map(unit => ({ id: unit.id, name: unit.name, board_count: unit.board_count || 0 }));
+      setWorkspaces(availableUnits);
+      const activeUnitId = unitContext.soleActiveUnitId;
+      if (!unitContext.showUnitSelector && (!activeUnitId || !unitContext.units.some(item => item.id === activeUnitId && item.is_enabled))) {
+        setWorkspace(''); setError('Seu perfil não tem acesso à unidade ativa. Peça ao ROOT para conceder acesso em Acessos → Unidades / Filiais.');
+      } else setWorkspace(unitContext.showUnitSelector ? availableUnits[0]?.id || '' : activeUnitId || '');
     }).catch(reason => { if (alive) setError((reason as Error).message); });
     return () => { alive = false; };
-  }, []);
+  }, [unitContext.ready, unitContext.showUnitSelector, unitContext.soleActiveUnitId, unitContext.units]);
 
   useEffect(() => { const timer = window.setTimeout(() => { void load().catch(reason => setError((reason as Error).message)); }, 200); return () => window.clearTimeout(timer); }, [load]);
   useEffect(() => {
@@ -70,12 +77,12 @@ export default function GastroInventoryPage() {
     {error && <p role="alert" className="rounded-lg bg-[#ffebe6] p-3 text-sm text-[#ae2a19]">{error}</p>}
     {message && <p role="status" className="rounded-lg bg-[#dcfff1] p-3 text-sm">{message}</p>}
     <section className={accessPanel}>
-      <label className="block max-w-xl text-sm font-semibold">Espaço de trabalho
-        <select className={field} value={workspace} onChange={event => setWorkspace(event.target.value)}>
-          <option value="">Selecione um workspace</option>
+      {unitContext.showUnitSelector && <label className="block max-w-xl text-sm font-semibold">Unidade/Filial
+        <select aria-label="Selecionar unidade/filial do estoque" className={field} value={workspace} onChange={event => setWorkspace(event.target.value)}>
+          <option value="">Selecione uma unidade/filial</option>
           {workspaces.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
-      </label>
+      </label>}
     </section>
 
     {workspace && <>

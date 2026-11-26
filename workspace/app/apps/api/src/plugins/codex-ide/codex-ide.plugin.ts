@@ -1,6 +1,6 @@
 import type {PluginDefinition} from '../contract';
 export const codexIdePlugin:PluginDefinition={
- id:'codex-ide',name:'Codex no Orbit',version:'2.0.0',
+ id:'codex-ide',name:'Codex na Orbita',version:'2.0.0',
  description:'Conversas com Codex, histórico, revisão, anexos, comandos e aprovações no painel lateral.',
  dependencies:['ai'],handlesRoute:path=>/^\/codex-ide(?:\/|$)/.test(path),
  routePermission:(_path,method)=>['GET','HEAD'].includes(method)?'codex.ide.read':'codex.ide.write',

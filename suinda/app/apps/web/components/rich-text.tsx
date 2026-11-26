@@ -32,7 +32,7 @@ function linkInfo(href:string){
   try{
     const url=new URL(href,'http://localhost');
     const parts=url.pathname.split('/').filter(Boolean);
-    if(parts[0]==='board'&&parts[1]&&(url.hostname==='localhost'||(typeof window!=='undefined'&&url.origin===window.location.origin)))return {icon:<Link2 size={13}/>,label:url.searchParams.has('card')?'Cartão Orbit':'Quadro Orbit',detail:parts[1].slice(0,8)};
+    if(parts[0]==='board'&&parts[1]&&(url.hostname==='localhost'||(typeof window!=='undefined'&&url.origin===window.location.origin)))return {icon:<Link2 size={13}/>,label:url.searchParams.has('card')?'Cartão Orbita':'Quadro Orbita',detail:parts[1].slice(0,8)};
     if(url.hostname==='github.com'&&parts.length>=2)return {icon:<Github size={13}/>,label:'GitHub',detail:parts.slice(0,4).join(' / ')};
     if(url.hostname==='youtube.com'||url.hostname==='www.youtube.com'||url.hostname==='youtu.be')return {icon:<Youtube size={13}/>,label:'YouTube',detail:url.searchParams.get('v')||parts[0]||'Vídeo'};
     if(url.hostname==='figma.com'||url.hostname==='www.figma.com')return {icon:<Link2 size={13}/>,label:'Figma',detail:parts.slice(0,3).join(' / ')};

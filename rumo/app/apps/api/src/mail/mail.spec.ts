@@ -26,11 +26,11 @@ test("mail providers share one provider contract", () => {
   assert.throws(() => registry.register(provider("gmail")), /duplicado/);
 });
 
-test("mail content is sanitized before reaching Orbit UI", () => {
+test("mail content is sanitized before reaching Orbita UI", () => {
   const dirty = '<p onclick="steal()">Hello</p><script>steal()</script><a href="javascript:steal()">x</a>';
   const safe = sanitizeMailHtml(dirty);
   assert.doesNotMatch(safe, /script|onclick|javascript:/i);
-  assert.equal(plainText("<p>Hello&nbsp;Orbit</p>"), "Hello Orbit");
+  assert.equal(plainText("<p>Hello&nbsp;Orbita</p>"), "Hello Orbita");
   assert.throws(() => validateCompose({ to: [{ address: "bad" }], subject: "x", text: "y" }), /inválido/);
 });
 

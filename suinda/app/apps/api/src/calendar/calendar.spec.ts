@@ -116,7 +116,7 @@ test("google event normalization distinguishes all-day and timed values with tim
   assert.equal(timed.timeZone, "America/Recife");
 });
 
-test("Google Meet conference data exposes a normalized join URL to Orbit calendar consumers", () => {
+test("Google Meet conference data exposes a normalized join URL to Orbita calendar consumers", () => {
   const plugin = new GoogleCalendarPlugin({} as never, {} as never) as unknown as {
     normalizeConference(value: unknown): unknown;
   };

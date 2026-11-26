@@ -4,7 +4,7 @@ import { Pool } from 'pg';
 import { ensureBootstrapRoot } from './access/bootstrap-root';
 
 export async function seedDatabase(pool: Pool) {
-  const brandName=(process.env.ORBIT_APP_NAME||'Orbit').trim().slice(0,80)||'Orbit';
+  const brandName=(process.env.ORBIT_APP_NAME||'Orbita').trim().slice(0,80)||'Orbita';
   const brandIcon=['orbit','tree_of_life'].includes(process.env.ORBIT_APP_ICON_KIND||'')?process.env.ORBIT_APP_ICON_KIND:'orbit';
   const loginTagline=(process.env.ORBIT_LOGIN_TAGLINE||'Seu trabalho, com uma visão mais clara.').trim().slice(0,180);
   const loginDescription=(process.env.ORBIT_LOGIN_DESCRIPTION||'Acompanhe o que vem pela frente, veja as novidades e organize seus projetos em quadros.').trim().slice(0,500);

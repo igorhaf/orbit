@@ -90,7 +90,7 @@ export async function prepareOrbitAutomation(options: OrbitAutomationOptions): P
         const value = JSON.parse(result.stdout) as AutomationResult;
         if (result.code !== 0 && value.ok !== false) throw new Error(result.stderr || 'Workflow exited without a valid failure report.');
         return value;
-      } catch (error) { throw new Error(`Automação Orbit: ${redact((result.stderr || (error as Error).message).slice(-3_000))}`); }
+      } catch (error) { throw new Error(`Automação Orbita: ${redact((result.stderr || (error as Error).message).slice(-3_000))}`); }
     } finally { clearInterval(heartbeat); }
   };
   const cleanup = async () => { options.signal?.removeEventListener('abort', abort); await rm(directory, { recursive: true, force: true }); };

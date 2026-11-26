@@ -4,7 +4,7 @@ import {assertCoreCompatibility} from './core-compatibility';
 import {PluginRegistry} from '../execution/registries';
 import {definePlugin} from './sdk';
 
-test('legacy plugins inherit the supported Orbit core and plugin API range',()=>{
+test('legacy plugins inherit the supported Orbita core and plugin API range',()=>{
   assert.doesNotThrow(()=>assertCoreCompatibility({id:'legacy'}));
   assert.throws(()=>assertCoreCompatibility({id:'legacy'},{version:'2.0.0',pluginApiVersion:1,releaseFormat:1}),/incompatível/);
 });

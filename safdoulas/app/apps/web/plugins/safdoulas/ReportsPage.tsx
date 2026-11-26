@@ -107,13 +107,13 @@ export default function SafdoulasReportsPage() {
   return (
     <AccessShell user={user} title="Painéis SAFDOULAS">
       <p className="max-w-3xl text-sm text-[#44546f]">
-        Os indicadores são calculados somente sobre processos e registros que seu perfil pode consultar neste workspace.
+        Os indicadores são calculados somente sobre processos e registros que seu perfil pode consultar neste grupo.
       </p>
       <section className={`${accessPanel} grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end`} aria-label="Filtros do painel">
         <label className="min-w-0 space-y-1 text-sm font-semibold" htmlFor="report-workspace">
-          Workspace
+          Grupo
           <select id="report-workspace" value={workspaceId} onChange={(event) => { setLoading(true); setError(""); setFilterQuery(""); setFilters({ q: "", state: "", type: "", region: "", modality: "", from: "", to: "" }); setWorkspaceId(event.target.value); }} className={accessInput}>
-            <option value="">Selecione um workspace</option>
+            <option value="">Selecione um grupo</option>
             {workspaces.map((workspace) => <option key={workspace.id} value={workspace.id}>{workspace.name}</option>)}
           </select>
         </label>
@@ -122,7 +122,7 @@ export default function SafdoulasReportsPage() {
         </button>
       </section>
       {error && <p role="alert" className="rounded-lg border border-[#f5c2c7] bg-[#fff1f0] p-3 text-sm text-[#ae2a19]">{error}</p>}
-      {!workspaces.length && !error && <p className={accessPanel}>Nenhum workspace está disponível para este perfil.</p>}
+      {!workspaces.length && !error && <p className={accessPanel}>Nenhum grupo está disponível para este perfil.</p>}
       {loading && <p role="status" className={accessPanel}>Atualizando indicadores…</p>}
       {dashboard && !loading && <>
         {dashboard.partial && <p role="status" className="rounded-lg border border-[#e6c76b] bg-[#fff7d6] p-3 text-sm">Algumas listas atingiram o limite de consulta de 100 registros; os totais correspondentes podem estar incompletos.</p>}
@@ -130,7 +130,7 @@ export default function SafdoulasReportsPage() {
         {dashboard.perspectives.length > 1 && <nav aria-label="Perspectiva do painel" className="flex flex-wrap gap-2">
           {dashboard.perspectives.map((item) => <button key={item.id} type="button" aria-pressed={perspective?.id === item.id} onClick={() => setActivePerspective(item.id)} className={`${accessButton} ${perspective?.id === item.id ? "!bg-[#0c66e4]" : "!bg-[#44546f]"}`}>{item.label}</button>)}
         </nav>}
-        {!perspective && <p className={accessPanel}>Este perfil não tem uma perspectiva de painel habilitada neste workspace.</p>}
+        {!perspective && <p className={accessPanel}>Este perfil não tem uma perspectiva de painel habilitada neste grupo.</p>}
         {perspective && <>
           <section aria-label={`Indicadores: ${perspective.label}`} className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {perspective.metrics.map((metric) => <article key={metric.key} className={`${accessPanel} min-w-0`}><h2 className="text-sm font-semibold text-[#44546f]">{metric.label}</h2><p className="mt-2 text-3xl font-bold tabular-nums">{metric.value}</p></article>)}
@@ -139,7 +139,7 @@ export default function SafdoulasReportsPage() {
             <h2 className="text-lg font-semibold">Processos por etapa</h2>
             {Object.keys(perspective.process_states).length ? <dl className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {Object.entries(perspective.process_states).map(([state, count]) => <div key={state} className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[#dfe1e6] px-3 py-2"><dt className="break-words text-sm">{stateLabels[state] || state}</dt><dd className="shrink-0 font-semibold tabular-nums">{count}</dd></div>)}
-            </dl> : <p className="mt-3 text-sm text-[#626f86]">Nenhum processo visível neste workspace.</p>}
+            </dl> : <p className="mt-3 text-sm text-[#626f86]">Nenhum processo visível neste grupo.</p>}
           </section>}
         <section className={`${accessPanel} min-w-0`} aria-labelledby="process-search-heading">
           <div className="flex flex-wrap items-start justify-between gap-2">

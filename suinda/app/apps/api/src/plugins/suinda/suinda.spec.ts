@@ -1117,7 +1117,7 @@ test("download da biblioteca autentica a matrícula, verifica hash e revalida o 
   await assert.rejects(service.learnerAcademicDocumentAttachment(enrollmentId, termId, 4, attachmentId, learnerId), /falha de integridade/);
 });
 
-test("anexos acadêmicos privados declaram cifra em repouso no armazenamento compartilhado do Orbit", () => {
+test("anexos acadêmicos privados declaram cifra em repouso no armazenamento compartilhado da Orbita", () => {
   for (const kind of ["staff_credential", "learner_document", "attendance_justification", "lesson", "submission", "scholarship_application", "scholarship_counterparty"] as const)
     assert.equal(suindaRecordKinds[kind].sensitiveAttachments, true, kind);
 });
@@ -2107,7 +2107,7 @@ test("comunicado unitário não é enviado se o grant for revogado após o lock 
   assert.equal(inserts, 0);
 });
 
-test("comunicado por e-mail cria notificação Orbit deduplicável por matrícula e desativa recibo de leitura", async () => {
+test("comunicado por e-mail cria notificação Orbita deduplicável por matrícula e desativa recibo de leitura", async () => {
   const teacherId = "00000000-0000-4000-8000-000000000152";
   const enrollmentId = "00000000-0000-4000-8000-000000000153";
   const announcementId = "00000000-0000-4000-8000-000000000154";

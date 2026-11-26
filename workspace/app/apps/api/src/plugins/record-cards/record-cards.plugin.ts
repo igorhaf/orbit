@@ -16,6 +16,7 @@ export class RecordCardsService{
   if(!this.plugins.isEnabled('record-cards')||!this.plugins.isEnabled(plugin))throw new HttpException('O plugin de cartões ou uma dependência está desativado.',409);
   await this.access.require(user,`plugin.record-cards.${write?'write':'read'}`);
   const record=await this.records.detail(plugin,id(recordId),user);
+  if(write&&record.record_permissions?.write!==true)throw new HttpException('A gravação no cartão exige permissão de escrita no prontuário de origem.',403);
   const projection=this.plugins.getById(plugin).contributions?.recordCards?.find(item=>item.kind===record.kind);
   if(!projection)throw new HttpException('Este registro não contribui cartões.',404);
   let title=record.title;
@@ -45,7 +46,7 @@ export class RecordCardsService{
  async scope(board:string,user:string){
   const map=await this.mapping(board);if(!map)return null;const {record,projection}=await this.authorize(map.plugin_id,map.record_id,user);if(!projection.board)return null;
   const phases=await this.db.query<{phase_id:string;list_id:string}>('SELECT phase_id,list_id FROM record_board_phases WHERE board_id=$1',[board]);
-  return {board_id:board,record_id:map.record_id,plugin_id:map.plugin_id,workspace_id:record.workspace_id,primary_card_id:map.card_id,label:projection.label,fixed_scope:true,state:record.state,record_href:`${projection.href||`/extensions/${map.plugin_id}`}?workspace=${record.workspace_id}&${projection.recordParam||'record'}=${record.id}`,phases:projection.board.phases.map(phase=>({...phase,list_id:phases.find(row=>row.phase_id===phase.id)?.list_id})),templates:projection.board.templates,can_write:await this.access.has(user,'plugin.record-cards.write')};
+  return {board_id:board,record_id:map.record_id,plugin_id:map.plugin_id,workspace_id:record.workspace_id,primary_card_id:map.card_id,label:projection.label,fixed_scope:true,state:record.state,record_href:`${projection.href||`/extensions/${map.plugin_id}`}?workspace=${record.workspace_id}&${projection.recordParam||'record'}=${record.id}`,phases:projection.board.phases.map(phase=>({...phase,list_id:phases.find(row=>row.phase_id===phase.id)?.list_id})),templates:projection.board.templates,can_write:record.record_permissions?.write===true&&await this.access.has(user,'plugin.record-cards.write')};
  }
  private async ensureScope(link:Mapping,record:{state:string},definition:NonNullable<NonNullable<PluginDefinition['contributions']>['recordCards']>[number]['board']){
   if(!definition)return;const client=await this.db.pool.connect();
@@ -115,7 +116,7 @@ export class RecordCardsService{
   }
   if(!link)throw new HttpException('Cartão ainda não aberto.',404);
   if(create)await this.ensureScope(link,record,projection.board);
-  const permissions={write:await this.access.has(user,'plugin.record-cards.write')};
+  const permissions={write:record.record_permissions?.write===true&&await this.access.has(user,'plugin.record-cards.write')};
   return{...link,plugin_id:plugin,record_id:record.id,workspace_id:record.workspace_id,record_state:record.state,record_revision:record.revision,title,permissions};
  }
  async mine(user:string){

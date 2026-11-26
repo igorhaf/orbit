@@ -28,10 +28,10 @@ test("workspace email template routes defer scoped authorization to the workspac
 test("workspace email template rendering replaces allowed fields and constrains subject output", () => {
   const output = renderWorkspaceEmailTemplate({ subject_template: "{{institution_name}}\n{{notification_title}}",
     body_template: "{{learner_name}}\n{{notification_body}}\n{{course_link}}" }, {
-    learner_name: "Ana", institution_name: "Escola Orbit", notification_title: "Atividade próxima",
+    learner_name: "Ana", institution_name: "Escola Orbita", notification_title: "Atividade próxima",
     notification_body: "Prazo amanhã", course_link: "https://example.test/course", product_name: "Suindá",
   });
-  assert.equal(output.subject, "Escola Orbit Atividade próxima");
+  assert.equal(output.subject, "Escola Orbita Atividade próxima");
   assert.equal(output.body, "Ana\nPrazo amanhã\nhttps://example.test/course");
 });
 

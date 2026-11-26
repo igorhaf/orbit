@@ -129,7 +129,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     const localPath=body.local_path===undefined?existing.local_path:await this.localPath(body.local_path);
     if(body.local_path!==undefined&&localPath!==existing.local_path&&await this.db.one('SELECT id FROM ai_projects WHERE owner_id=$1 AND local_path=$2 AND id<>$3',[userId,localPath,projectId]))fail('Esta pasta já está cadastrada como projeto.',409);
     const isRoot=Boolean(await this.features.access?.isRoot(userId));
-    if(has(body,'is_internal_orbit')&&!isRoot)fail('Somente o usuário root pode classificar um projeto como Orbit interno.',403);
+    if(has(body,'is_internal_orbit')&&!isRoot)fail('Somente o usuário root pode classificar um projeto como Orbita interno.',403);
     const isInternalOrbit=has(body,'is_internal_orbit')?body.is_internal_orbit===true:existing.is_internal_orbit;
     const model=!has(body,'ai_default_model')?existing.ai_default_model:body.ai_default_model===null||body.ai_default_model===''?null:selectedModel(body.ai_default_model);
     const effort=!has(body,'ai_default_effort')?existing.ai_default_effort:body.ai_default_effort===null||body.ai_default_effort===''?null:selectedEffort(body.ai_default_effort);
@@ -170,7 +170,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     const requested=typeof input==='string'&&input.trim()?input:roots?.host||homedir();
     if(roots&&!pathIsWithin(roots.host,resolve(requested)))fail(`Navegue dentro da raiz de projetos do host: “${roots.host}”.`,403);
     const directory=this.projectPathToContainer(requested);
-    const entries=await readdir(directory,{withFileTypes:true}).catch(error=>{const code=(error as NodeJS.ErrnoException).code;if(code==='EACCES'||code==='EPERM')fail('O Orbit não tem permissão para listar esta pasta.',403);if(code==='ENOTDIR')fail('O caminho informado não é uma pasta.');if(code==='ENOENT'&&roots&&(directory===roots.container||directory.startsWith(`${roots.container}/`)))fail(`A pasta do host não está montada no contêiner em “${roots.container}”. Confira o volume no serviço da API e recrie o contêiner.` ,409);if(code==='ENOENT')fail('Esta pasta não existe.',404);return fail('Não foi possível listar esta pasta.',400);});
+    const entries=await readdir(directory,{withFileTypes:true}).catch(error=>{const code=(error as NodeJS.ErrnoException).code;if(code==='EACCES'||code==='EPERM')fail('A Orbita não tem permissão para listar esta pasta.',403);if(code==='ENOTDIR')fail('O caminho informado não é uma pasta.');if(code==='ENOENT'&&roots&&(directory===roots.container||directory.startsWith(`${roots.container}/`)))fail(`A pasta do host não está montada no contêiner em “${roots.container}”. Confira o volume no serviço da API e recrie o contêiner.` ,409);if(code==='ENOENT')fail('Esta pasta não existe.',404);return fail('Não foi possível listar esta pasta.',400);});
     const folders=entries.filter(entry=>entry.isDirectory()).map(entry=>({name:entry.name,path:resolve(directory,entry.name)})).sort((a,b)=>a.name.localeCompare(b.name));
     const parentDirectory=roots&&directory===roots.container?null:dirname(directory)===directory?null:dirname(directory);
     return {path:this.projectPathToHost(directory),parent:parentDirectory?this.projectPathToHost(parentDirectory):null,name:basename(directory)||directory,folders:folders.map(folder=>({...folder,path:this.projectPathToHost(folder.path)}))};
@@ -181,7 +181,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     if(!name||name==='.'||name==='..'||name.includes('/')||name.includes('\\')||name.length>120)fail('Informe um nome de pasta válido.');
     try { await stat(parent); } catch(error) { if((error as NodeJS.ErrnoException).code==='ENOENT')fail('A pasta atual não existe.',404); throw error; }
     const target=resolve(parent,name);
-    try { await mkdir(target); } catch(error){const code=(error as NodeJS.ErrnoException).code;if(code==='EEXIST')fail('Já existe uma pasta com esse nome.',409);if(code==='EACCES'||code==='EPERM')fail('O Orbit não tem permissão para criar essa pasta.');fail('Não foi possível criar a pasta.');}
+    try { await mkdir(target); } catch(error){const code=(error as NodeJS.ErrnoException).code;if(code==='EEXIST')fail('Já existe uma pasta com esse nome.',409);if(code==='EACCES'||code==='EPERM')fail('A Orbita não tem permissão para criar essa pasta.');fail('Não foi possível criar a pasta.');}
     return {path:this.projectPathToHost(target)};
   }
   private async localPath(value:unknown,createIfMissing=false,mapHostPath=true):Promise<string>{
@@ -192,7 +192,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     if(supplied===parse(supplied).root)fail('Não é permitido usar a raiz do sistema como projeto.');
     if(createIfMissing){
       try { await mkdir(supplied,{recursive:true}); }
-      catch(error){const code=(error as NodeJS.ErrnoException).code;if(code==='EACCES'||code==='EPERM')fail('O Orbit não tem permissão para criar essa pasta.');if(code==='ENOTDIR'||code==='EEXIST')fail('O caminho informado contém um item que não é pasta.');fail('Não foi possível criar a pasta neste caminho.');}
+      catch(error){const code=(error as NodeJS.ErrnoException).code;if(code==='EACCES'||code==='EPERM')fail('A Orbita não tem permissão para criar essa pasta.');if(code==='ENOTDIR'||code==='EEXIST')fail('O caminho informado contém um item que não é pasta.');fail('Não foi possível criar a pasta neste caminho.');}
     }
     let canonical='';
     try {
@@ -206,10 +206,10 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       if(code==='ENOENT'&&!createIfMissing){
         const roots=this.projectPathRoots();
         const mapsToContainerMount=roots&&pathIsWithin(roots.container,supplied);
-        if(this.runningInContainer()&&(!roots&&supplied.startsWith('/home/')||mapsToContainerMount))throw new HttpException({code:'PROJECT_HOST_MOUNT_REQUIRED',message:`A pasta “${value}” não está montada no contêiner do Orbit. Configure um volume Docker de leitura e escrita para essa pasta e os caminhos ORBIT_HOST_PROJECTS_ROOT e ORBIT_CONTAINER_PROJECTS_ROOT.`},409);
+        if(this.runningInContainer()&&(!roots&&supplied.startsWith('/home/')||mapsToContainerMount))throw new HttpException({code:'PROJECT_HOST_MOUNT_REQUIRED',message:`A pasta “${value}” não está montada no contêiner da Orbita. Configure um volume Docker de leitura e escrita para essa pasta e os caminhos ORBIT_HOST_PROJECTS_ROOT e ORBIT_CONTAINER_PROJECTS_ROOT.`},409);
         throw new HttpException({code:'PROJECT_DIRECTORY_MISSING',message:`A pasta “${supplied}” não existe. Deseja criá-la?`},409);
       }
-      if(code==='EACCES'||code==='EPERM')fail('O Orbit não tem permissão para acessar ou gravar nessa pasta.');
+      if(code==='EACCES'||code==='EPERM')fail('A Orbita não tem permissão para acessar ou gravar nessa pasta.');
       if(code==='ENOTDIR')fail('O caminho informado contém um item que não é pasta.');
       fail('A pasta local não existe ou não está acessível.');
     }
@@ -221,7 +221,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     const localPath=await this.localPath(body.local_path,body.create_directory===true);
     const isInternalOrbit=body.is_internal_orbit===true;
     if(body.is_internal_orbit!==undefined&&typeof body.is_internal_orbit!=='boolean')fail('A classificação de projeto interno é inválida.');
-    if(isInternalOrbit&&!await this.features.access?.isRoot(userId))fail('Somente o usuário root pode classificar um projeto como Orbit interno.',403);
+    if(isInternalOrbit&&!await this.features.access?.isRoot(userId))fail('Somente o usuário root pode classificar um projeto como Orbita interno.',403);
     const project=await this.db.one<{local_path:string}>('INSERT INTO ai_projects(owner_id,name,local_path,is_internal_orbit) VALUES($1,$2,$3,$4) ON CONFLICT(owner_id,local_path) DO NOTHING RETURNING id,name,local_path,ai_default_model,ai_default_effort,created_at,updated_at,is_internal_orbit',[userId,name.trim(),localPath,isInternalOrbit]);
     if(!project)throw new HttpException({message:'Esta pasta já está cadastrada como projeto.'},409);
     return this.exposeProjectPath(project);
@@ -516,7 +516,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     const developmentGuidance=orbitDevelopmentGuidance(Boolean(currentProject.is_internal_orbit||existsSync(resolve(localPath,'orbit.workspace.json'))||existsSync(resolve(localPath,'orbit.shared-lock.json'))),multipleAgents);
     const makePrompt=()=>(continuing
       ? `${executionGuidance}${delegationGuidance}${developmentGuidance}\n\nContinue a conversa deste cartão. A descrição atual é a fonte de requisitos; só altere o projeto quando a mensagem pedir. ${commentReply?'A conversa completa já está nesta sessão; use-a como contexto e processe somente o comentário novo abaixo. ':''}Esta orientação substitui instruções anteriores da sessão que impeçam a implementação ou a validação local.\n\nCARTÃO: ${card.title}${skillsPrompt}\n\nDESCRIÇÃO ATUAL:\n${card.description||card.title}${imagePrompt}${contextsPrompt}${checklistPrompt}${commentReply?'':conversationPrompt}\n\n${commentReply?'NOVA MENSAGEM DO COMENTÁRIO':'NOVA INSTRUÇÃO'}:\n${additional||'Continue a implementação e informe o próximo resultado.'}${summaryInstruction}`
-      : `${executionGuidance}${delegationGuidance}${developmentGuidance}\n\nVocê está iniciando a sessão de prompt do Orbit no projeto selecionado. Trabalhe somente dentro do diretório atual.\n\nCARTÃO: ${card.title}${skillsPrompt}\n\nINSTRUÇÃO PRINCIPAL:\n${card.description||card.title}${imagePrompt}${contextsPrompt}${checklistPrompt}${conversationPrompt}${additional&&!initialCommentIsAlreadyInHistory?`\n\n${commentReply?'COMENTÁRIO INICIAL':'INSTRUÇÃO ADICIONAL'}:\n${additional}`:''}${summaryInstruction}`)+modeGuidance;
+      : `${executionGuidance}${delegationGuidance}${developmentGuidance}\n\nVocê está iniciando a sessão de prompt da Orbita no projeto selecionado. Trabalhe somente dentro do diretório atual.\n\nCARTÃO: ${card.title}${skillsPrompt}\n\nINSTRUÇÃO PRINCIPAL:\n${card.description||card.title}${imagePrompt}${contextsPrompt}${checklistPrompt}${conversationPrompt}${additional&&!initialCommentIsAlreadyInHistory?`\n\n${commentReply?'COMENTÁRIO INICIAL':'INSTRUÇÃO ADICIONAL'}:\n${additional}`:''}${summaryInstruction}`)+modeGuidance;
     let prompt=redact(makePrompt());
     if(checkoutRequest){
       if(projectChecks.length)fail('Verificações requerem provisionamento seguro antes de executar em worktree isolada.',409);
@@ -579,7 +579,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         for(const row of linked)add(`related-${row.id}`,'dependencies',[`card:${row.id}`],cardContextsPrompt([row]),false,'related');
         // Whole comment records are optional history. The current instruction is always mandatory above.
         conversation.forEach((row,index)=>add(`history-${index}`,'history',['prompt:conversation'],JSON.stringify(row),false,'historical'));
-        add('images','dependencies',['prompt:images'],images.length?`${images.length} imagens anexadas são entregues separadamente. Seu custo de tokens não é conhecido; o orçamento limita apenas o texto controlado pelo Orbit.`:'');
+        add('images','dependencies',['prompt:images'],images.length?`${images.length} imagens anexadas são entregues separadamente. Seu custo de tokens não é conhecido; o orçamento limita apenas o texto controlado pelo Orbita.`:'');
         const retrieval=knowledgePolicy?await prepareProjectKnowledge({projects:this.projectRegistry,project:selectedProject,user:userId,scope,permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard}):null;
         if(retrieval){for(const source of retrieval.sources){const existing=sources.find(s=>s.id===source.id);if(existing){if(existing.contentHash!==source.contentHash)throw new Error('Uma fonte recuperada divergiu do contexto explícito.');if(existing.version===null)existing.version=source.version;}else sources.push(source);}blocks.push(...retrieval.blocks);}
         const compilation=compileContext({identity:scope,turn:compilationTurn,sources,blocks,policy:compilerPolicy});

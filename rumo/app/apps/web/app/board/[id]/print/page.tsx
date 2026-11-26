@@ -1,11 +1,16 @@
 'use client';
 import { use, useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { redirect, useRouter } from 'next/navigation';
 import { ArrowLeft, Printer } from 'lucide-react';
 import { api, Board, Card, CardDetails, CardExtensions, dateLabel, getToken, labelColors, labelTextColor } from '@/lib/api';
 import { RichText } from '@/components/board-tools';
 
 export default function PrintPage({params}:{params:Promise<{id:string}>}) {
+  if (process.env.NEXT_PUBLIC_ORBIT_PRODUCT === 'gastro-oceanica') redirect('/');
+  return <PrintPageContent params={params} />;
+}
+
+function PrintPageContent({params}:{params:Promise<{id:string}>}) {
   const {id}=use(params);
   const router=useRouter();
   const [board,setBoard]=useState<Board|null>(null);

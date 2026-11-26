@@ -18,7 +18,7 @@ import { usePathname, useRouter } from 'next/navigation';
 
 import Image from 'next/image';
 
-import { Bell, CalendarDays, Check, ChevronDown, FolderKanban, Home, LayoutDashboard, LogOut, Wrench, Menu, DatabaseBackup, Archive, Moon, Search, Settings, Star, Sun, Undo2, Redo2, UserRound, X, Pin, PinOff, CreditCard, CheckSquare, Inbox, NotebookPen, Vault, FolderOpen, GripVertical, MoreHorizontal, Paintbrush } from 'lucide-react';
+import { Bell, CalendarDays, Check, ChevronDown, FolderKanban, Home, LayoutDashboard, LogOut, Wrench, Menu, DatabaseBackup, Archive, Moon, Search, Settings, Star, Sun, Undo2, Redo2, UserRound, X, Pin, PinOff, CreditCard, CheckSquare, Inbox, NotebookPen, FolderOpen, GripVertical, MoreHorizontal, Paintbrush, UsersRound } from 'lucide-react';
 
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useDroppable, useSensor, useSensors, DragEndEvent } from '@dnd-kit/core';
 
@@ -31,7 +31,6 @@ import { api, send, AppNotification, Board, SearchResults, ToolDiagnostics, User
 import { historyState, redo, remember, undo } from '@/lib/history';
 import { createFavoriteBoardDragAccessibility } from '@/lib/board-drag';
 
-import { CodexLimitsBar } from './codex-limits';
 import { ProfileSimulationContextLauncher } from './profile-simulation-context';
 
 import { io } from 'socket.io-client';
@@ -99,11 +98,13 @@ function NotificationPanel({ items, onRead, onReadAll, onClearAll, onChoose }: {
   </div>;
 }
 
-export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: User | null; boards?: Board[]; onCreate?: (restoreFocusTo?: HTMLElement) => void; onSearch?: (s:string)=>void }) {
+export function AppHeader({ user: initialUser, boards = [], onCreate, showBoards = true }: { user: User | null; boards?: Board[]; onCreate?: (restoreFocusTo?: HTMLElement) => void; onSearch?: (s:string)=>void; showBoards?: boolean }) {
+  const isGastro = process.env.NEXT_PUBLIC_ORBIT_PRODUCT === 'gastro-oceanica';
   const brand=useBranding();
-  const [aiAvailable,setAiAvailable]=useState(false);
   const [developmentAiAvailable,setDevelopmentAiAvailable]=useState(false);
   const {enabled:pluginEnabled,processBoards:pluginBoards,navigation} = usePluginAvailability();
+  const headerMenus=navigation.menus.map(menu=>({...menu,sections:menu.sections.map(section=>({...section,links:section.links.filter(item=>item.href!=='/workspaces'&&!item.href.startsWith('/workspaces/'))})).filter(section=>section.links.length>0)})).filter(menu=>menu.sections.length>0);
+  const headerStandalone=navigation.standalone.filter(item=>item.href!=='/workspaces'&&!item.href.startsWith('/workspaces/'));
   const collectionsAvailable=pluginEnabled('collections');
   const {canCreateBoard,canCreateProject,boardCreators}=useCreationAvailability();
   const router = useRouter();
@@ -195,7 +196,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
   useEffect(()=>{
     if(!userId)return;
     let active=true;
-    const refresh=()=>void api<{plugins:Array<{id:string;enabled:boolean}>}>('/plugins').then(({plugins})=>{if(active){const ai=plugins.some(plugin=>plugin.id==='ai'&&plugin.enabled);setAiAvailable(ai);setDevelopmentAiAvailable(ai&&plugins.some(plugin=>plugin.id==='software-development'&&plugin.enabled))}}).catch(()=>{if(active){setAiAvailable(false);setDevelopmentAiAvailable(false)}});
+    const refresh=()=>void api<{plugins:Array<{id:string;enabled:boolean}>}>('/plugins').then(({plugins})=>{if(active){setDevelopmentAiAvailable(plugins.some(plugin=>plugin.id==='ai'&&plugin.enabled)&&plugins.some(plugin=>plugin.id==='software-development'&&plugin.enabled))}}).catch(()=>{if(active){setDevelopmentAiAvailable(false)}});
     refresh();window.addEventListener('plugins:changed',refresh);
     return()=>{active=false;window.removeEventListener('plugins:changed',refresh)};
   },[userId]);
@@ -329,15 +330,16 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
   function openList(boardId:string,listId:string) { setPanel(null); router.push(`/board/${boardId}?list=${encodeURIComponent(listId)}`); }
   const unread = notifications.filter(item => !item.read_at).length;
   const canUse=(permission:string)=>Boolean(user?.is_root||user?.permissions?.includes(permission));
+  const canCreatePatient = Boolean(user?.is_root || user?.permissions?.includes('plugin.gastro-clinic.patient.write'));
   const mobileLinks = [
     {label:'Home',href:'/',icon:Home},
-    {label:'Quadros',href:'/boards',icon:LayoutDashboard},
+    ...(isGastro&&canUse('plugin.gastro-clinic.read')?[{label:'Prontuários',href:'/extensions/gastro-clinic?kind=patient',icon:UsersRound}]:[]),
+    ...(showBoards?[{label:'Quadros',href:'/boards',icon:LayoutDashboard}]:[]),
     ...(canUse('calendar.read')?[{label:'Calendário',href:'/calendar',icon:CalendarDays}]:[]),
     ...(pluginEnabled('planner')?[{label:'Planner',href:'/planner',icon:CalendarDays}]:[]),
     {label:'Inbox',href:'/inbox',icon:Inbox},
     ...(collectionsAvailable?[{label:'Coleções',href:'/collections',icon:FolderOpen}]:[]),
-    ...(canUse('notebooks.read')?[{label:'Cadernos',href:'/notebooks',icon:NotebookPen}]:[]),
-    ...(pluginEnabled('vault','vault.read')?[{label:'Cofre',href:'/vault',icon:Vault}]:[]),
+    ...(canUse('notebooks.read')?[{label:'Anotações',href:'/notebooks',icon:NotebookPen}]:[]),
     ...(canUse('backups.read')?[{label:'Backups',href:'/backups',icon:DatabaseBackup}]:[]),
     ...(user?.is_root||user?.permissions?.includes('access.manage')?[{label:'Acessos · RBAC',href:'/access',icon:Settings}]:[]),
     {label:'Perfil e configurações',href:'/profile',icon:Settings},
@@ -411,7 +413,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
     </button>
     <nav className="ml-1 hidden items-center gap-1 lg:flex">
       <button onClick={() => router.push('/')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]">Home</button>
-      <div ref={boardsMenuRef} className="relative" onMouseLeave={() => { if (panel === 'boards') setPanel(null); }}>
+      {showBoards&&<div ref={boardsMenuRef} className="relative" onMouseLeave={() => { if (panel === 'boards') setPanel(null); }}>
         <button ref={boardsTriggerRef} onClick={() => setPanel(panel === 'boards' ? null : 'boards')} aria-expanded={panel === 'boards'} aria-controls="orbit-boards-menu" className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]">Quadros <ChevronDown size={13} className="inline"/></button>
         {panel === 'boards' && <div id="orbit-boards-menu" role="region" aria-label="Alternar quadro" className="absolute left-0 top-full z-40 w-72 rounded-lg border border-[#dfe1e6] bg-white p-2 shadow-dialog">
           <div className="flex items-center justify-between px-2 py-2"><strong className="text-sm">Alternar quadro</strong><button onClick={togglePin} className="rounded p-1 text-[#626f86] hover:bg-[#f1f2f4]" title={pinned ? 'Desafixar painel lateral' : 'Fixar painel lateral'}>{pinned ? <PinOff size={16}/> : <Pin size={16}/>}</button></div>
@@ -419,34 +421,35 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
           <div className="scrollbar-thin max-h-64 overflow-y-auto">{pluginBoards.filter(board=>board.name.toLowerCase().includes(query.toLowerCase())).map(board=><button key={board.id} onClick={()=>{setPanel(null);router.push(board.href)}} className="flex min-h-11 w-full min-w-0 items-center gap-2 rounded px-2 py-2 text-left text-sm hover:bg-[#f1f2f4]"><FolderKanban size={18} className="shrink-0"/><span className="truncate">{board.name}</span></button>)}{boardMatches.map(board => <button key={board.id} onClick={() => openBoard(board.id)} className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-[#f1f2f4]"><span className="h-5 w-7 shrink-0 rounded" style={{background:boardColors[board.background]}}/><span className="min-w-0 flex-1 truncate">{board.title}</span>{board.starred && <Star size={13} fill="currentColor" className="text-[#e2b203]"/>}</button>)}</div>
           <button onClick={() => { setPanel(null); router.push('/boards'); }} className="mt-2 w-full border-t border-[#dfe1e6] px-2 py-2 text-left text-sm font-semibold text-[#0c66e4]">Ver todos os quadros</button>
         </div>}
-      </div>
+      </div>}
       {canUse('calendar.read')&&<button onClick={() => router.push('/calendar')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><CalendarDays size={15} className="mr-1 inline"/>Calendário</button>}
-      <PluginNavigation menus={navigation.menus} standalone={navigation.standalone}/>
-      {canUse('notebooks.read')&&<button onClick={() => router.push('/notebooks')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><NotebookPen size={15} className="mr-1 inline"/>Cadernos</button>}
-      {pluginEnabled('vault','vault.read')&&<button onClick={() => router.push('/vault')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><Vault size={15} className="mr-1 inline"/>Cofre</button>}
+      <PluginNavigation menus={headerMenus} standalone={headerStandalone}/>
+      {canUse('notebooks.read')&&<button onClick={() => router.push('/notebooks')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><NotebookPen size={15} className="mr-1 inline"/>Anotações</button>}
 
     </nav>
-<button
+{showBoards&&<button
   onClick={() => router.push('/boards')}
   className="min-h-11 min-w-11 rounded p-2 text-[#44546f] hover:bg-[#f1f2f4] lg:hidden"
   title="Quadros"
 >
   <LayoutDashboard size={19}/>
-</button>
+</button>}
 <button onClick={() => router.push('/')} className="min-h-11 min-w-11 rounded p-2 text-[#44546f] hover:bg-[#f1f2f4] lg:hidden" title="Home"><Home size={19}/></button>
-<div className="relative lg:hidden"><button ref={mobileNavigationTriggerRef} onClick={() => setPanel(panel==='mobile'?null:'mobile')} aria-label="Abrir navegação" aria-expanded={panel==='mobile'} aria-controls="orbit-mobile-navigation" className="min-h-11 min-w-11 rounded p-2 text-[#44546f] hover:bg-[#f1f2f4]"><Menu size={19}/></button>{panel==='mobile'&&<nav id="orbit-mobile-navigation" aria-label="Navegação principal" className="fixed left-2 right-2 top-[calc(3.5rem+env(safe-area-inset-top))] z-[60] grid max-h-[min(70dvh,560px)] w-auto translate-x-0 grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-[#dfe1e6] bg-white p-2 shadow-dialog sm:grid-cols-3">{mobileLinks.map(item=><button key={`${item.href}:${item.label}`} onClick={()=>{setPanel(null);router.push(item.href)}} className="flex min-h-12 min-w-0 items-center gap-2 rounded-lg px-2 py-2 text-left text-xs font-semibold hover:bg-[#f1f2f4]"><item.icon size={17} className="shrink-0 text-[#6554c0]"/><span className="min-w-0 break-words">{item.label}</span></button>)}<PluginNavigation menus={navigation.menus} standalone={navigation.standalone} mobile onNavigate={()=>setPanel(null)}/></nav>}</div>
-    {(canCreateBoard||canCreateProject||boardCreators.length>0)&&<div ref={createMenuRef} className="relative ml-1">
+<div className="relative lg:hidden"><button ref={mobileNavigationTriggerRef} onClick={() => setPanel(panel==='mobile'?null:'mobile')} aria-label="Abrir navegação" aria-expanded={panel==='mobile'} aria-controls="orbit-mobile-navigation" className="min-h-11 min-w-11 rounded p-2 text-[#44546f] hover:bg-[#f1f2f4]"><Menu size={19}/></button>{panel==='mobile'&&<nav id="orbit-mobile-navigation" aria-label="Navegação principal" className="fixed left-2 right-2 top-[calc(3.5rem+env(safe-area-inset-top))] z-[60] grid max-h-[min(70dvh,560px)] w-auto translate-x-0 grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-[#dfe1e6] bg-white p-2 shadow-dialog sm:grid-cols-3">{mobileLinks.map(item=><button key={`${item.href}:${item.label}`} onClick={()=>{setPanel(null);router.push(item.href)}} className="flex min-h-12 min-w-0 items-center gap-2 rounded-lg px-2 py-2 text-left text-xs font-semibold hover:bg-[#f1f2f4]"><item.icon size={17} className="shrink-0 text-[#6554c0]"/><span className="min-w-0 break-words">{item.label}</span></button>)}<PluginNavigation menus={headerMenus} standalone={headerStandalone} mobile onNavigate={()=>setPanel(null)}/></nav>}</div>
+    {isGastro ? canCreatePatient && <div className="relative ml-1">
+      <button onClick={() => router.push('/extensions/gastro-clinic?kind=patient&create=1')} className="rounded bg-[#0c66e4] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#0055cc]">Criar</button>
+    </div> : (showBoards&&(canCreateBoard||boardCreators.length>0)||canCreateProject)&&<div ref={createMenuRef} className="relative ml-1">
       <button ref={createTriggerRef} onClick={() => setPanel(panel === 'create' ? null : 'create')} aria-expanded={panel === 'create'} aria-controls="orbit-create-menu" className="rounded bg-[#0c66e4] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#0055cc]">Criar</button>
       {panel === 'create' && <div id="orbit-create-menu" role="region" aria-label="Ações de criação" className="absolute left-0 top-full z-40 mt-1 w-56 rounded-lg border border-[#dfe1e6] bg-white p-2 shadow-dialog">
-        {boardCreators.map(item=><button key={item.id} onClick={()=>{setPanel(null);router.push(item.href)}} className="flex min-h-11 w-full items-center gap-2 rounded px-2 text-left text-sm hover:bg-[#f1f2f4]"><FolderKanban size={16}/>{item.name}</button>)}
-        {canCreateBoard&&<button onClick={() => { const restoreFocusTo = createTriggerRef.current || undefined; setPanel(null); if (onCreate) { onCreate(restoreFocusTo); } else { router.push('/boards?create=1'); } }} className="flex w-full items-center gap-2 rounded px-2 py-2 text-left text-sm hover:bg-[#f1f2f4]"><LayoutDashboard size={16}/> Criar quadro</button>}
+        {showBoards&&boardCreators.map(item=><button key={item.id} onClick={()=>{setPanel(null);router.push(item.href)}} className="flex min-h-11 w-full items-center gap-2 rounded px-2 text-left text-sm hover:bg-[#f1f2f4]"><FolderKanban size={16}/>{item.name}</button>)}
+        {showBoards&&canCreateBoard&&<button onClick={() => { const restoreFocusTo = createTriggerRef.current || undefined; setPanel(null); if (onCreate) { onCreate(restoreFocusTo); } else { router.push('/boards?create=1'); } }} className="flex w-full items-center gap-2 rounded px-2 py-2 text-left text-sm hover:bg-[#f1f2f4]"><LayoutDashboard size={16}/> Criar quadro</button>}
         {canCreateProject&&<button onClick={() => { setPanel(null); router.push('/profile?tab=projects'); }} className="flex w-full items-center gap-2 rounded px-2 py-2 text-left text-sm hover:bg-[#f1f2f4]"><FolderKanban size={16}/> Criar projeto</button>}
       </div>}
     </div>}
     <div className="flex-1"/>
     <button onClick={() => undo().catch(error => setMessage((error as Error).message))} disabled={!history.canUndo} aria-label="Desfazer" aria-keyshortcuts="Control+Z Meta+Z" className="rounded p-1.5 text-[#44546f] hover:bg-[#f1f2f4] disabled:cursor-not-allowed disabled:opacity-35" title={`${history.undoLabel ? `Desfazer: ${history.undoLabel}` : 'Desfazer'} (Ctrl/Cmd+Z)`}><Undo2 size={18}/></button>
     <button onClick={() => redo().catch(error => setMessage((error as Error).message))} disabled={!history.canRedo} aria-label="Refazer" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y Meta+Y" className="rounded p-1.5 text-[#44546f] hover:bg-[#f1f2f4] disabled:cursor-not-allowed disabled:opacity-35" title={`${history.redoLabel ? `Refazer: ${history.redoLabel}` : 'Refazer'} (Ctrl/Cmd+Shift+Z ou Ctrl/Cmd+Y)`}><Redo2 size={18}/></button>
-    <button onClick={event => { searchReturnFocusRef.current = event.currentTarget; setPanel('search'); }} className="flex items-center gap-2 rounded border border-transparent p-2 text-[#44546f] hover:bg-[#f1f2f4] sm:w-44 sm:border-[#8590a2] sm:px-3 sm:py-1.5" aria-label="Pesquisar em todos os quadros" aria-expanded={panel === 'search'} aria-controls="global-search-panel"><Search size={17}/><span className="hidden text-sm text-[#626f86] sm:inline">Pesquisar</span></button>
+    {showBoards&&<button onClick={event => { searchReturnFocusRef.current = event.currentTarget; setPanel('search'); }} className="flex items-center gap-2 rounded border border-transparent p-2 text-[#44546f] hover:bg-[#f1f2f4] sm:w-44 sm:border-[#8590a2] sm:px-3 sm:py-1.5" aria-label="Pesquisar em todos os quadros" aria-expanded={panel === 'search'} aria-controls="global-search-panel"><Search size={17}/><span className="hidden text-sm text-[#626f86] sm:inline">Pesquisar</span></button>}
     <div ref={notificationsMenuRef} className="relative" onMouseLeave={() => { if (panel === 'notifications') setPanel(null); }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPanel(null); }}>
     <button ref={notificationsTriggerRef} onClick={() => setPanel(panel === 'notifications' ? null : 'notifications')} aria-label={unread > 0 ? `Notificações, ${unread} ${unread === 1 ? "não lida" : "não lidas"}` : "Notificações"} aria-expanded={panel === 'notifications'} aria-controls="notification-panel" className="relative rounded-full p-2 text-[#44546f] hover:bg-[#f1f2f4]" title="Notificações"><Bell size={19}/>{unread > 0 && <span aria-hidden="true" className="absolute right-0 top-0 min-w-4 rounded-full bg-[#d32f2f] px-0.5 text-[10px] font-bold text-white">{unread > 9 ? '9+' : unread}</span>}</button>
     {panel === 'notifications' && <NotificationPanel items={notifications} onRead={id => markRead(id).catch(() => {})} onReadAll={() => markAll().catch(() => {})} onClearAll={() => clearAllNotifications().catch(() => {})} onChoose={chooseNotification}/>}
@@ -454,7 +457,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
     <div ref={accountMenuRef} className="relative" onMouseLeave={() => { if (panel === 'account') setPanel(null); }}>
     <button ref={accountTriggerRef} onClick={() => setPanel(panel === 'account' ? null : 'account')} title="Conta" aria-label="Conta" aria-expanded={panel === 'account'} aria-controls="orbit-account-menu" className="rounded-full"><Avatar name={user?.name || 'Igor'} url={user?.avatar_url}/></button>
 
-    {panel === 'search' && <div id="global-search-panel" role="search" aria-label="Pesquisar em todos os quadros" className="fixed left-2 right-2 top-14 z-40 overflow-hidden rounded-lg border border-[#dfe1e6] bg-white shadow-dialog sm:left-auto sm:right-28 sm:top-16 sm:w-[430px]">
+    {showBoards&&panel === 'search' && <div id="global-search-panel" role="search" aria-label="Pesquisar em todos os quadros" className="fixed left-2 right-2 top-14 z-40 overflow-hidden rounded-lg border border-[#dfe1e6] bg-white shadow-dialog sm:left-auto sm:right-28 sm:top-16 sm:w-[430px]">
       <div className="flex items-center gap-2 border-b border-[#dfe1e6] px-3 py-2"><Search size={17} className="text-[#626f86]"/><input ref={searchRef} value={query} onChange={e => setQuery(e.target.value)} placeholder="Pesquisar cartões e quadros..." aria-label="Pesquisar cartões e quadros" className="orbit-control-boundary min-w-0 flex-1 rounded bg-transparent px-2 py-1 text-sm focus-visible:ring-2 focus-visible:ring-[#6554c0]"/><button onClick={() => setPanel(null)} aria-label="Fechar pesquisa"><X size={17}/></button></div>
       <div className="scrollbar-thin max-h-[380px] overflow-y-auto p-2">{query.trim().length < 2 ? <p className="p-4 text-center text-xs text-[#626f86]">Digite pelo menos 2 caracteres para buscar em todos os quadros.</p> : <>
         {results.boards.length > 0 && <p className="px-2 py-1 text-[11px] font-bold uppercase text-[#626f86]">Quadros</p>}
@@ -477,7 +480,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
       <button onClick={() => {clearSession();setPanel(null);router.push('/');router.refresh();}} className="mt-1 flex w-full items-center gap-2 border-t border-[#dfe1e6] px-3 py-2 text-left text-sm hover:bg-[#f1f2f4]"><LogOut size={16}/> Sair</button>
     </div>}
     </div>
-  </header>{showSystemFooter&&<ProfileSimulationContextLauncher key={activeSimulation} active={Boolean(activeSimulation)}/>}{showSystemFooter&&<footer id="orbit-system-footer" aria-label="Controles do sistema" className="fixed inset-x-0 bottom-0 z-[70] max-h-[55dvh] overflow-x-hidden overflow-y-auto border-t border-[#dfe1e6] bg-white/95 px-3 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(9,30,66,0.12)] backdrop-blur sm:px-4"><div className="mx-auto flex min-h-12 w-full min-w-0 max-w-[1800px] flex-nowrap items-center gap-1 overflow-visible whitespace-nowrap">{(user?.is_root_actor||user?.is_root)&&<div className="flex min-w-0 flex-[1_1_5.5rem] sm:flex-[1_1_9rem] max-w-[40rem] items-center gap-1.5 rounded-lg border border-[#6554c0]/40 bg-[#6554c0]/10 px-2 py-1"><label htmlFor="root-profile-simulation" className="sr-only">Simular perfil do sistema</label><select id="root-profile-simulation" aria-label="Perfil a simular" value={selectedSimulation} onChange={event=>setSelectedSimulation(event.target.value)} disabled={simulationBusy} className="min-w-0 w-0 max-w-full flex-[1_1_0%] rounded border border-[#dfe1e6] bg-white px-2 py-1.5 text-xs text-[#172b4d]"><option value="">{activeSimulation?'Escolha outro perfil…':'Simular perfil…'}</option>{simulationRoles.map(role=><option key={role.id} value={role.id}>{role.name}</option>)}</select>{activeSimulation?<><span className="hidden max-w-28 truncate text-[11px] font-semibold text-[#6554c0] lg:inline" title={simulationRoles.find(role=>role.id===activeSimulation)?.name}>Simulando</span><button onClick={()=>void enterSimulatedProfile()} disabled={!selectedSimulation||selectedSimulation===activeSimulation||simulationBusy} className="shrink-0 whitespace-nowrap rounded bg-[#6554c0] px-1.5 py-1.5 text-xs font-semibold text-white disabled:opacity-50"><span className="hidden lg:inline">Trocar</span><span className="lg:hidden">OK</span></button><button onClick={()=>void returnToRoot()} disabled={simulationBusy} className="shrink-0 whitespace-nowrap rounded border border-[#6554c0] px-1.5 py-1.5 text-xs font-semibold text-[#403294] disabled:opacity-50"><span className="hidden lg:inline">Voltar a ROOT</span><span className="lg:hidden">ROOT</span></button></>:<button onClick={()=>void enterSimulatedProfile()} disabled={!selectedSimulation||simulationBusy} className="whitespace-nowrap rounded bg-[#6554c0] px-2 py-1.5 text-xs font-semibold text-white disabled:opacity-50"><span className="hidden lg:inline">Entrar</span><span className="lg:hidden">Ir</span></button>}</div>}{developmentAiAvailable&&<button onClick={() => router.push('/tools')} title={currentToolStatus==='error'?'O último prompt falhou por causa de uma ferramenta.':currentToolStatus==='running'?'Aguardando o fim do prompt para verificar as ferramentas.':'Ferramentas sem falha detectada no último prompt.'} className="flex min-h-10 shrink-0 items-center gap-1 rounded px-1 text-xs font-semibold hover:bg-[#f1f2f4]"><Wrench size={15}/><span className="hidden lg:inline">Ferramentas</span><span aria-hidden="true" className={`h-2 w-2 rounded-full ${currentToolStatus==='error'?'bg-[#de350b]':currentToolStatus==='success'?'bg-[#22a06b]':currentToolStatus==='running'?'animate-pulse bg-[#579dff]':'bg-[#8590a2]'}`}/></button>}{canUse('plugins.read')&&<button onClick={()=>router.push('/plugins')} className="flex min-h-10 shrink-0 items-center gap-1 rounded px-1 text-xs font-semibold hover:bg-[#f1f2f4]"><FolderKanban size={15}/><span className="hidden lg:inline">Plugins</span></button>}{aiAvailable&&<CodexLimitsBar isRoot={user?.is_root===true}/>}</div></footer>}{message && <div role="alert" className="relative z-20 flex w-full shrink-0 items-center gap-2 border-b border-[#f5c2b7] bg-[#ffebe6] px-4 py-2 text-sm text-[#ae2a19] shadow-sm"><button className="shrink-0 rounded p-1 hover:bg-[#f5c2b7]" onClick={() => setMessage('')} aria-label="Fechar aviso"><X size={14}/></button><span className="min-w-0 break-words">{message}</span></div>}</>;
+  </header>{showSystemFooter&&<ProfileSimulationContextLauncher key={activeSimulation} active={Boolean(activeSimulation)}/>}{showSystemFooter&&<footer id="orbit-system-footer" aria-label="Controles do sistema" className="fixed inset-x-0 bottom-0 z-[70] max-h-[55dvh] overflow-x-hidden overflow-y-auto border-t border-[#dfe1e6] bg-white/95 px-3 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(9,30,66,0.12)] backdrop-blur sm:px-4"><div className="mx-auto flex min-h-12 w-full min-w-0 max-w-[1800px] flex-nowrap items-center gap-1 overflow-visible whitespace-nowrap">{(user?.is_root_actor||user?.is_root)&&<div className="flex min-w-0 flex-[1_1_5.5rem] sm:flex-[1_1_9rem] max-w-[40rem] items-center gap-1.5 rounded-lg border border-[#6554c0]/40 bg-[#6554c0]/10 px-2 py-1"><label htmlFor="root-profile-simulation" className="sr-only">Simular perfil do sistema</label><select id="root-profile-simulation" aria-label="Perfil a simular" value={selectedSimulation} onChange={event=>setSelectedSimulation(event.target.value)} disabled={simulationBusy} className="min-w-0 w-0 max-w-full flex-[1_1_0%] rounded border border-[#dfe1e6] bg-white px-2 py-1.5 text-xs text-[#172b4d]"><option value="">{activeSimulation?'Escolha outro perfil…':'Simular perfil…'}</option>{simulationRoles.map(role=><option key={role.id} value={role.id}>{role.name}</option>)}</select>{activeSimulation?<><span className="hidden max-w-28 truncate text-[11px] font-semibold text-[#6554c0] lg:inline" title={simulationRoles.find(role=>role.id===activeSimulation)?.name}>Simulando</span><button onClick={()=>void enterSimulatedProfile()} disabled={!selectedSimulation||selectedSimulation===activeSimulation||simulationBusy} className="shrink-0 whitespace-nowrap rounded bg-[#6554c0] px-1.5 py-1.5 text-xs font-semibold text-white disabled:opacity-50"><span className="hidden lg:inline">Trocar</span><span className="lg:hidden">OK</span></button><button onClick={()=>void returnToRoot()} disabled={simulationBusy} className="shrink-0 whitespace-nowrap rounded border border-[#6554c0] px-1.5 py-1.5 text-xs font-semibold text-[#403294] disabled:opacity-50"><span className="hidden lg:inline">Voltar a ROOT</span><span className="lg:hidden">ROOT</span></button></>:<button onClick={()=>void enterSimulatedProfile()} disabled={!selectedSimulation||simulationBusy} className="whitespace-nowrap rounded bg-[#6554c0] px-2 py-1.5 text-xs font-semibold text-white disabled:opacity-50"><span className="hidden lg:inline">Entrar</span><span className="lg:hidden">Ir</span></button>}</div>}{developmentAiAvailable&&<button onClick={() => router.push('/tools')} title={currentToolStatus==='error'?'O último prompt falhou por causa de uma ferramenta.':currentToolStatus==='running'?'Aguardando o fim do prompt para verificar as ferramentas.':'Ferramentas sem falha detectada no último prompt.'} className="flex min-h-10 shrink-0 items-center gap-1 rounded px-1 text-xs font-semibold hover:bg-[#f1f2f4]"><Wrench size={15}/><span className="hidden lg:inline">Ferramentas</span><span aria-hidden="true" className={`h-2 w-2 rounded-full ${currentToolStatus==='error'?'bg-[#de350b]':currentToolStatus==='success'?'bg-[#22a06b]':currentToolStatus==='running'?'animate-pulse bg-[#579dff]':'bg-[#8590a2]'}`}/></button>}{canUse('plugins.read')&&<button onClick={()=>router.push('/plugins')} className="flex min-h-10 shrink-0 items-center gap-1 rounded px-1 text-xs font-semibold hover:bg-[#f1f2f4]"><FolderKanban size={15}/><span className="hidden lg:inline">Plugins</span></button>}</div></footer>}{message && <div role="alert" className="relative z-20 flex w-full shrink-0 items-center gap-2 border-b border-[#f5c2b7] bg-[#ffebe6] px-4 py-2 text-sm text-[#ae2a19] shadow-sm"><button className="shrink-0 rounded p-1 hover:bg-[#f5c2b7]" onClick={() => setMessage('')} aria-label="Fechar aviso"><X size={14}/></button><span className="min-w-0 break-words">{message}</span></div>}</>;
 }
 
 function SortableFavoriteBoard({ board, pinned, onChoose, onBackground, onToggleStar }: { board: Board; pinned: boolean; onChoose: (id: string) => void; onBackground: (id: string) => void; onToggleStar: (board: Board) => void }) {
@@ -521,6 +524,9 @@ function BoardBackgroundPopup({ board, onClose, onChanged }: { board: Board; onC
 }
 
 export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeId?: string; onCreate: ()=>void; onChoose: (id:string)=>void }) {
+  const isGastro = process.env.NEXT_PUBLIC_ORBIT_PRODUCT === 'gastro-oceanica';
+  const accountSnapshot = useSyncExternalStore(subscribeAccountSnapshot, getAccountSnapshot, getServerAccountSnapshot);
+  const account = parseAccountSnapshot(accountSnapshot);
   const router = useRouter();
   const pathname = usePathname();
   const {setNodeRef: setInboxTabDropRef,isOver: isInboxTabOver}=useDroppable({id:'inbox:tab',data:{type:'inbox'}});
@@ -552,6 +558,11 @@ export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeI
   const favorites = savedFavoriteIds.length ? [...createdFavorites].sort((a,b)=>(favoriteRanks.get(a.id)??savedFavoriteIds.length)-(favoriteRanks.get(b.id)??savedFavoriteIds.length)) : createdFavorites;
   const favoriteDragAccessibility = createFavoriteBoardDragAccessibility(id => favorites.find(board => board.id === id)?.title ?? '');
   const otherBoards = regularBoards.filter(board => !board.starred);
+  if (isGastro) return <aside aria-label="Menu lateral" className="scrollbar-thin hidden w-[64px] shrink-0 overflow-y-auto border-r border-[#dfe1e6] bg-white px-2 py-4 lg:block lg:w-[220px] lg:px-3">
+    <nav aria-label="Navegação clínica" className="space-y-1">
+      {(account?.is_root || account?.permissions?.includes('plugin.gastro-clinic.read')) && <button onClick={()=>router.push('/extensions/gastro-clinic?kind=patient')} aria-current={pathname.startsWith('/extensions/gastro-clinic')?'page':undefined} className={`flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-sm font-semibold ${pathname.startsWith('/extensions/gastro-clinic')?'bg-[#e9f2ff] text-[#0c66e4]':'text-[#44546f] hover:bg-[#f1f2f4]'}`}><UsersRound size={18} className="shrink-0"/><span className="truncate">Prontuários</span></button>}
+    </nav>
+  </aside>;
   const renderBoard = (board: Board) => <div key={board.id} className={`group relative flex h-9 w-full items-center rounded-lg text-sm text-[#44546f] hover:bg-[#f1f2f4] ${pinned?'justify-center lg:justify-start lg:px-2':'justify-center'}`}>
     <button onClick={() => router.push(`/board/${board.id}`)} title={board.title} aria-label={`${board.title}${board.starred ? ', favorito' : ''}`} className={`flex h-full min-w-0 flex-1 items-center gap-2 text-left ${pinned?'justify-center lg:justify-start':'justify-center'}`}>
       <span className="relative h-5 w-6 shrink-0 rounded" style={{background:board.background_image&&!backgroundOverrides[board.id]?`url("${board.background_image}") center/cover`:boardColors[backgroundOverrides[board.id]||board.background]||boardColors.blue}}/>
@@ -592,18 +603,22 @@ export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeI
     <div className="mb-3 flex gap-1"><button ref={setInboxTabDropRef} data-orbit-inbox-tab-drop onClick={()=>setTab('inbox')} aria-pressed={effectiveTab === 'inbox'} aria-label="Aba Inbox" className={`flex h-9 flex-1 items-center justify-center rounded-lg ${isInboxTabOver?'ring-2 ring-[#0c66e4]':''} ${effectiveTab === 'inbox' ? 'bg-[#e9f2ff] text-[#0c66e4]' : 'text-[#44546f] hover:bg-[#f1f2f4]'}`}><Inbox size={18}/><span className="ml-2 hidden text-sm font-semibold lg:inline">Inbox</span></button>{scope?<button onClick={()=>setTab('models')} aria-pressed={effectiveTab==='models'} className="min-h-11 flex-1 rounded-lg px-2 text-sm font-semibold hover:bg-[#f0edff]">Modelos</button>:collectionsAvailable&&<button onClick={()=>setTab('collections')} aria-pressed={effectiveTab === 'collections'} aria-label="Aba Coleções" className={`flex h-9 flex-1 items-center justify-center rounded-lg ${effectiveTab === 'collections' ? 'bg-[#f0edff] text-[#6554c0]' : 'text-[#44546f] hover:bg-[#f1f2f4]'}`}><FolderOpen size={18}/><span className="ml-2 hidden text-sm font-semibold lg:inline">Coleções</span></button>}</div>
     {pinned && <div className="hidden lg:block">{effectiveTab==='models'&&scope?<RecordBoardModels scope={scope}/>:effectiveTab === 'collections' ? <CollectionPanel boards={boards}/> : <InboxPanel boards={collectionsAvailable?boards:boards.filter(board=>!board.is_collection)}/>}</div>}
     <section className={`${effectiveTab === 'collections' ? 'hidden' : 'mt-4 border-t border-[#dfe1e6] pt-3'}`}>
-      {favorites.length > 0 && <div className="mb-3">
+      {!isGastro && favorites.length > 0 && <div className="mb-3">
         {pinned&&<h2 className="mb-1 hidden px-2 text-xs font-bold uppercase tracking-wide text-[#626f86] lg:block">Favoritos <span className="font-normal normal-case tracking-normal">· arraste para ordenar</span></h2>}
         <DndContext accessibility={favoriteDragAccessibility} sensors={sensors} collisionDetection={closestCenter} onDragEnd={event=>void reorderFavorites(event)}><SortableContext items={favorites.map(board=>board.id)} strategy={verticalListSortingStrategy}><nav aria-label="Favoritos" className="space-y-1">{favorites.map(board=><SortableFavoriteBoard key={board.id} board={board} pinned={pinned} onChoose={id=>router.push(`/board/${id}`)} onBackground={id=>setBackgroundBoardId(id)} onToggleStar={toggleBoardStar}/>)}</nav></SortableContext></DndContext>
       {favoriteOrderError&&<p role="alert" className="px-2 pt-1 text-[11px] text-[#ae2a19]">{favoriteOrderError}</p>}
       </div>}
-      {sidebarActionError&&<p role="alert" className="px-2 pb-2 text-[11px] text-[#ae2a19]">{sidebarActionError}</p>}
+      {!isGastro && sidebarActionError&&<p role="alert" className="px-2 pb-2 text-[11px] text-[#ae2a19]">{sidebarActionError}</p>}
+      {isGastro ? <nav aria-label="Navegação clínica" className="space-y-1">
+        <button onClick={()=>router.push('/extensions/gastro-clinic?kind=patient')} aria-current={pathname.startsWith('/extensions/gastro-clinic')&&new URLSearchParams(typeof window==='undefined'?'':window.location.search).get('kind')==='patient'?'page':undefined} className={`flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-sm font-semibold ${pathname.startsWith('/extensions/gastro-clinic')?'bg-[#e9f2ff] text-[#0c66e4]':'text-[#44546f] hover:bg-[#f1f2f4]'}`}><UsersRound size={18} className="shrink-0"/>{pinned&&<span className="truncate">Prontuários</span>}</button>
+      </nav> : <>
       {pinned&&<h2 className="mb-2 hidden px-2 text-xs font-bold uppercase tracking-wide text-[#626f86] lg:block">Seus quadros</h2>}
       <nav aria-label="Seus quadros" className="space-y-1">
   {processBoards.map(board=><button key={board.id} onClick={()=>router.push(board.href)} className="flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-sm hover:bg-[#f1f2f4]"><FolderKanban size={18} className="shrink-0"/>{pinned&&<span className="truncate">{board.name}</span>}</button>)}
       {otherBoards.map(renderBoard)}
         {pinned&&<button onClick={()=>router.push('/boards')} className="hidden w-full rounded-lg px-2 py-2 text-left text-xs font-semibold text-[#0c66e4] hover:bg-[#f1f2f4] lg:block">Ver todos os quadros</button>}
       </nav>
+      </>}
     </section>
     {backgroundBoardId&&(()=>{const board=regularBoards.find(item=>item.id===backgroundBoardId);return board?<BoardBackgroundPopup board={board} onClose={()=>setBackgroundBoardId('')} onChanged={background=>setBackgroundOverrides(current=>({...current,[board.id]:background}))}/>:null})()}
   </aside>{mobileInbox&&<Modal onClose={()=>setMobileInbox(false)}><div className="max-h-[80dvh] w-[min(92vw,420px)] overflow-y-auto p-4"><h2 className="mb-4 pr-10 text-xl font-bold">Meu Inbox</h2><InboxPanel boards={collectionsAvailable?boards:boards.filter(board=>!board.is_collection)} dropId="inbox:mobile-panel"/></div></Modal>}</>;

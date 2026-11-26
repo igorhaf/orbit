@@ -5,7 +5,7 @@ import {api} from '@/lib/api';
 import {NavigationAnnouncer} from './navigation-announcer';
 
 export type AppBrand={app_name:string;icon_kind:'orbit'|'tree_of_life'|'custom';custom_icon_data:string|null;login_tagline:string;login_description:string;login_benefits:string[]};
-const defaultBrand:AppBrand={app_name:"Orbit Forge",icon_kind:'orbit',custom_icon_data:null,login_tagline:"Construir, integrar e validar a plataforma.",login_description:"Engenharia Orbit para core, plugins, contratos e compatibilidade.",login_benefits:["Core e plugins em inspeção", "Contratos e versões visíveis", "Integração entre runtimes"]};
+const defaultBrand:AppBrand={app_name:"Orbita Forge",icon_kind:'orbit',custom_icon_data:null,login_tagline:"Construir, integrar e validar a plataforma.",login_description:"Engenharia Orbita para core, plugins, contratos e compatibilidade.",login_benefits:["Core e plugins em inspeção", "Contratos e versões visíveis", "Integração entre runtimes"]};
 const BrandContext=createContext<AppBrand>(defaultBrand);
 export function BrandProvider({children}:{children:ReactNode}){
   const [brand,setBrand]=useState<AppBrand>(defaultBrand);

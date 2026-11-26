@@ -57,7 +57,7 @@ export default function InstitutionalEmailTemplates() {
         kind, ...draft,
       });
       setTemplates((current) => [...current.filter((item) => item.kind !== kind), saved]);
-      setMessage(draft.enabled ? "Modelo salvo e selecionado para este workspace." : "Modelo salvo e desativado; o formato Orbit padrão continuará em uso.");
+      setMessage(draft.enabled ? "Modelo salvo e selecionado para este grupo." : "Modelo salvo e desativado; o formato Orbita padrão continuará em uso.");
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Não foi possível salvar o modelo."); }
     finally { setBusy(false); }
   }
@@ -66,11 +66,11 @@ export default function InstitutionalEmailTemplates() {
     <h2 id="institutional-email-templates-title" className="text-sm font-semibold text-white">Modelos institucionais de e-mail</h2>
     <p className="mt-1 max-w-3xl text-xs leading-5 text-[#9fadbc]">Personalize e selecione o modelo usado nas notificações educacionais por e-mail. Os campos permitidos são: <code className="break-words text-cyan-100">{fields}</code>. O conteúdo é enviado como texto simples e os e-mails continuam sujeitos à preferência de notificações do aluno.</p>
     <div className="mt-4 grid gap-3 sm:grid-cols-2">
-      <label className="grid gap-1 text-xs text-[#9fadbc]">Workspace<select value={workspaceId} disabled={busy} onChange={(event) => { setWorkspaceId(event.target.value); void load(event.target.value); }} className={control}>{workspaces.map((space) => <option key={space.id} value={space.id}>{space.name}</option>)}</select></label>
+      <label className="grid gap-1 text-xs text-[#9fadbc]">Grupo<select value={workspaceId} disabled={busy} onChange={(event) => { setWorkspaceId(event.target.value); void load(event.target.value); }} className={control}>{workspaces.map((space) => <option key={space.id} value={space.id}>{space.name}</option>)}</select></label>
       <label className="grid gap-1 text-xs text-[#9fadbc]">Tipo de mensagem<select value={kind} disabled={busy} onChange={(event) => setKind(event.target.value)} className={control}>{kinds.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
       <label className="grid gap-1 text-xs text-[#9fadbc] sm:col-span-2">Assunto<input maxLength={250} value={draft.subject_template} disabled={busy} onChange={(event) => setDrafts((current) => ({ ...current, [draftKey]: { ...draft, subject_template: event.target.value } }))} className={control}/></label>
       <label className="grid gap-1 text-xs text-[#9fadbc] sm:col-span-2">Corpo do e-mail<textarea maxLength={10000} rows={7} value={draft.body_template} disabled={busy} onChange={(event) => setDrafts((current) => ({ ...current, [draftKey]: { ...draft, body_template: event.target.value } }))} className={`${control} py-2 font-mono text-xs`}/></label>
-      <label className="flex min-h-10 items-center gap-2 text-sm text-[#dee4ea] sm:col-span-2"><input type="checkbox" checked={draft.enabled} disabled={busy} onChange={(event) => setDrafts((current) => ({ ...current, [draftKey]: { ...draft, enabled: event.target.checked } }))} className="accent-cyan-400"/>Usar este modelo neste workspace e tipo</label>
+      <label className="flex min-h-10 items-center gap-2 text-sm text-[#dee4ea] sm:col-span-2"><input type="checkbox" checked={draft.enabled} disabled={busy} onChange={(event) => setDrafts((current) => ({ ...current, [draftKey]: { ...draft, enabled: event.target.checked } }))} className="accent-cyan-400"/>Usar este modelo neste grupo e tipo</label>
     </div>
     <div className="mt-3 flex flex-wrap items-center gap-3"><button type="button" disabled={busy || !workspaceId} onClick={() => void save()} className="min-h-10 rounded-lg border border-cyan-200/20 bg-cyan-200/10 px-4 text-sm font-medium text-cyan-100 hover:bg-cyan-200/15 disabled:opacity-50">Salvar modelo</button>{busy && <span role="status" className="text-xs text-[#9fadbc]">Salvando…</span>}</div>
     {error && <p role="alert" className="mt-3 text-xs text-rose-200">{error}</p>}{message && <p role="status" className="mt-3 text-xs text-emerald-200">{message}</p>}

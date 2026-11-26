@@ -1,16 +1,16 @@
-# Orbit · ambientes e projetos
+# Orbita · ambientes e projetos
 
-Esta é a raiz do monorepo Orbit e da instalação local. Os ambientes e produtos permanecem em diretórios próprios para preservar seus Docker Compose e isolamento de execução. O código está na branch única `main`; o snapshot inicial está marcado por `orbit-monorepo-baseline-2026-11-10`.
+Esta é a raiz do monorepo Orbita e da instalação local. Os ambientes e produtos permanecem em diretórios próprios para preservar seus Docker Compose e isolamento de execução. O código está na branch única `main`; o snapshot inicial está marcado por `orbit-monorepo-baseline-2026-11-10`.
 
 ## Mapa dos ambientes
 
 | Ambiente/produto | Código-fonte | Branch | Web / API | Uso |
 | --- | --- | --- | --- | --- |
-| Orbit DEV | [`forge/app`](forge/app/) | `main` | `3001` / `4001` | Desenvolvimento do Orbit |
-| Orbit PROD | [`workspace/app`](workspace/app/) | `main` | `3000` / `4000` | Produção do Orbit |
+| Orbita Forge | [`forge/app`](forge/app/) | `main` | `3001` / `4001` | Desenvolvimento da plataforma |
+| Orbita Workspace | [`workspace/app`](workspace/app/) | `main` | `3000` / `4000` | Produção da plataforma |
 | Safdoulas | [`safdoulas/app`](safdoulas/app/) | `main` | `3002` / `4003` | Validação do produto Safdoulas |
-| Suindá | [`suinda/app`](suinda/app/) | `main` | `3003` / `4004` | Plataforma de cursos sobre Orbit |
-| CONTROL | [`control`](control/) | ferramentas operacionais | sem interface pública | Administração explícita dos ambientes |
+| Suindá | [`suinda/app`](suinda/app/) | `main` | `3003` / `4004` | Plataforma de cursos sobre Orbita |
+| Orbita Control | [`control`](control/) | ferramentas operacionais | sem interface pública | Administração explícita dos ambientes |
 
 Cada ambiente possui configuração, banco e volumes próprios. As fontes comuns registradas em `orbit.workspace.json` ficam em `packages/` e são projetadas nas aplicações com versão e hash. Outros módulos ainda têm variantes locais e exigem revisão de integração entre os ambientes.
 
@@ -22,7 +22,7 @@ Cada ambiente possui configuração, banco e volumes próprios. As fontes comuns
 - [Decisões de domínio e plugins do Suindá](suinda/app/docs/suinda/ARQUITETURA.md)
 - [Requisitos e estado reconciliado do Suindá](suinda/app/docs/suinda/REQUISITOS.md)
 - [Checklist de cenários sintéticos e limites de homologação](suinda/app/docs/suinda/INTEGRACOES-DEMO.md)
-- [Comandos operacionais CONTROL](control/bin/orbit-env)
+- [Comandos operacionais Orbita Control](control/bin/orbit-env)
 
 ## Regras de trabalho
 

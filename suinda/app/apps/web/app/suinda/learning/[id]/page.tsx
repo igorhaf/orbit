@@ -190,7 +190,7 @@ function GoogleDriveEmbed({ src, sourceUrl, title, externalVideo = false }: { sr
     <iframe title={`Pré-visualização: ${title}`} src={src} loading="lazy" referrerPolicy="no-referrer"
       sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads" allowFullScreen
       className="h-[65vh] min-h-[24rem] w-full border-b border-[#3b4754] bg-white" />
-    <div className="flex flex-wrap items-center justify-between gap-3 p-3"><p className="max-w-2xl text-xs text-[#9fadbc]">Prévia fornecida pelo Google; disponibilidade e permissões dependem do compartilhamento do arquivo.{externalVideo ? " O tempo de reprodução não é sincronizado pelo Orbit; use Marcar como concluída para registrar a aula." : ""}</p>
+    <div className="flex flex-wrap items-center justify-between gap-3 p-3"><p className="max-w-2xl text-xs text-[#9fadbc]">Prévia fornecida pelo Google; disponibilidade e permissões dependem do compartilhamento do arquivo.{externalVideo ? " O tempo de reprodução não é sincronizado pelo Orbita; use Marcar como concluída para registrar a aula." : ""}</p>
       <a href={sourceUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg border border-cyan-200/20 px-3 text-xs font-medium text-cyan-100 hover:bg-cyan-200/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">Abrir no Google Drive <ArrowUpRight size={14} aria-hidden="true" /></a></div>
   </section>;
 }

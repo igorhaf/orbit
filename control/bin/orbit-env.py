@@ -163,19 +163,19 @@ def local_port_status(port):
 
 
 def show_runtime_status():
-    """Read-only local TCP presence for every configured Orbit runtime."""
+    """Read-only local TCP presence for every configured Orbita runtime."""
     try:
         with WORKSPACE_MANIFEST.open(encoding='utf-8') as manifest_file:
             manifest = json.load(manifest_file)
     except (OSError, json.JSONDecodeError) as error:
-        raise ValueError(f'Manifesto Orbit indisponível ou inválido: {error.__class__.__name__}.') from error
+        raise ValueError(f'Manifesto Orbita indisponível ou inválido: {error.__class__.__name__}.') from error
     if not isinstance(manifest, dict):
-        raise ValueError('O manifesto Orbit tem formato inválido.')
+        raise ValueError('O manifesto Orbita tem formato inválido.')
     runtimes = manifest.get('runtimes')
     if not isinstance(runtimes, list) or not runtimes:
-        raise ValueError('O manifesto Orbit não declara runtimes.')
+        raise ValueError('O manifesto Orbita não declara runtimes.')
 
-    print('Estado local dos runtimes Orbit (somente conexão TCP; não verifica saúde da aplicação):')
+    print('Estado local dos runtimes Orbita (somente conexão TCP; não verifica saúde da aplicação):')
     for runtime in runtimes:
         if not isinstance(runtime, dict):
             raise ValueError('O manifesto contém um runtime inválido.')

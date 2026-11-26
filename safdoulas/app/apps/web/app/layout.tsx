@@ -3,7 +3,7 @@ import './globals.css';
 import { SkipToMain } from '@/components/skip-to-main';
 import { NavigationAnnouncer } from '@/components/navigation-announcer';
 
-export const metadata: Metadata = { title: 'Safdoulas | Acreditação de cursos de doulagem', description: 'Gestão de processos, evidências e decisões para acreditação de cursos de formação em doulagem, integrada à arquitetura Orbit.' };
+export const metadata: Metadata = { title: 'Safdoulas | Acreditação de cursos de doulagem', description: 'Gestão de processos, evidências e decisões para acreditação de cursos de formação em doulagem, integrada à arquitetura Orbita.' };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const forcedTheme = process.env.NEXT_PUBLIC_ORBIT_THEME;
   const initialTheme = forcedTheme || 'terroso';

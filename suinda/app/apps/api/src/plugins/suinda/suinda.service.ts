@@ -266,7 +266,7 @@ export function privacyAccountScopeIssue(scope: string, accountFields: string[])
   return null;
 }
 export function privacyAccountSharedIdentityIssue(shared: boolean) {
-  return shared ? "A conta possui outros papéis, workspaces ou identidades Orbit vinculadas; a anonimização global foi recusada." : null;
+  return shared ? "A conta possui outros papéis, workspaces ou identidades Orbita vinculadas; a anonimização global foi recusada." : null;
 }
 const PRIVACY_ACCOUNT_SHARED_IDENTITY_SQL = `SELECT
   EXISTS(SELECT 1 FROM workspace_members WHERE user_id=$1 AND (workspace_id<>$2 OR can_manage))
@@ -1956,7 +1956,7 @@ export class SuindaLearningService extends ExtensionRecords implements OnModuleI
   private async convocateScholarshipWaitlists() {
     if (!this.registry.isEnabled("suinda-learning")) return;
     const actor = await this.db.one<{ id: string }>("SELECT id FROM users WHERE email='orbit-system-actor@orbit.invalid' AND disabled");
-    if (!actor) throw new Error("O ator de sistema do Orbit não existe; execute as migrações da API.");
+    if (!actor) throw new Error("O ator de sistema da Orbita não existe; execute as migrações da API.");
     const programs = await this.db.query<{ id: string; workspace_id: string }>(
       `SELECT p.id,p.workspace_id FROM extension_records p
        WHERE p.plugin_id='suinda-learning' AND p.kind='scholarship' AND p.state='open'
@@ -2037,7 +2037,7 @@ export class SuindaLearningService extends ExtensionRecords implements OnModuleI
   private async closeExpiredEnrollmentWindows() {
     if (!this.registry.isEnabled("suinda-learning")) return;
     const actor = await this.db.one<{ id: string }>("SELECT id FROM users WHERE email='orbit-system-actor@orbit.invalid' AND disabled");
-    if (!actor) throw new Error("O ator de sistema do Orbit não existe; execute as migrações da API.");
+    if (!actor) throw new Error("O ator de sistema da Orbita não existe; execute as migrações da API.");
     const expired = await this.db.query<ExtensionRecord>(
       `SELECT c.* FROM extension_records c
        WHERE c.plugin_id='suinda-learning' AND c.state=CASE c.kind WHEN 'course' THEN 'enrollment_open' ELSE 'enrolling' END
@@ -2581,7 +2581,7 @@ export class SuindaLearningService extends ExtensionRecords implements OnModuleI
       // This scheduled transition only changes the lifecycle state. Revalidating related records
       // here would make an otherwise valid cohort impossible to close after its parent course is
       // archived, because archived courses intentionally stop resolving as public references.
-      // Preserve and schema-check the already accepted payload, then use Orbit's normal version,
+      // Preserve and schema-check the already accepted payload, then use Orbita's normal version,
       // audit, and transition-effect pipeline for the state change.
       const payload = current.payload;
       validate(definition.schema, payload);
@@ -6621,7 +6621,7 @@ export class SuindaLearningService extends ExtensionRecords implements OnModuleI
   }
 
   private async mercadoPagoConnection(workspaceId: string) {
-    if (!this.secretVault) invalid("O cofre de integrações do Orbit não está disponível.", 503);
+    if (!this.secretVault) invalid("O cofre de integrações da Orbita não está disponível.", 503);
     const row = await this.db.one<{ id: string; owner_id: string; credentials_encrypted: string }>(
       "SELECT id,owner_id,credentials_encrypted FROM integration_connections WHERE plugin_id='suinda-mercado-pago' AND external_account_id=$1 AND enabled ORDER BY updated_at DESC,id LIMIT 1",
       [id(workspaceId)],
@@ -6854,7 +6854,7 @@ export class SuindaLearningService extends ExtensionRecords implements OnModuleI
     if (!(await this.access.has(user, "plugin.suinda-learning.manage", "workspace", workspace)
       || await this.access.has(user, "plugin.suinda-learning.manage")))
       invalid("Somente a gestão acadêmica pode configurar o provedor de pagamentos.", 403);
-    if (!this.secretVault) invalid("O cofre de integrações do Orbit não está disponível.", 503);
+    if (!this.secretVault) invalid("O cofre de integrações da Orbita não está disponível.", 503);
     const accessToken = text(body.access_token, 2048);
     const webhookSecret = text(body.webhook_secret, 4096);
     if (!/^(APP_USR|TEST)-[A-Za-z0-9_-]{16,}$/.test(accessToken) || webhookSecret.length < 16)
@@ -7543,7 +7543,7 @@ export class SuindaLearningService extends ExtensionRecords implements OnModuleI
         )).rows[0];
         const normalizedName = (value: string) => value.normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase("pt-BR");
         if (!signer || normalizedName(enteredSignatureName) !== normalizedName(signer.name))
-          invalid("Digite seu nome exatamente como aparece no perfil do Orbit para assinar os termos.");
+          invalid("Digite seu nome exatamente como aparece no perfil da Orbita para assinar os termos.");
         if (enrollment.payload.course_record_id !== courseId || !Array.isArray(program.payload.course_record_ids)
           || !program.payload.course_record_ids.includes(courseId)) invalid("O programa não oferece bolsa para o curso desta inscrição.", 409);
         const requiredDocuments = Array.isArray(program.payload.required_documents)
@@ -12696,7 +12696,7 @@ async createSessionMeeting(sessionId: string, user: string, body: Payload) {
     const sourceId = id(body.source_id);
     const expectedRevision = Number(body.expected_revision);
     if (!Number.isInteger(expectedRevision) || expectedRevision < 1) invalid("Informe a revisão atual do encontro.");
-    if (!this.calendar) invalid("O calendário do Orbit está indisponível.", 503);
+    if (!this.calendar) invalid("O calendário da Orbita está indisponível.", 503);
     const sessionRef = await this.db.one<{ workspace_id: string }>(
       "SELECT workspace_id FROM extension_records WHERE id=$1 AND plugin_id='suinda-learning' AND kind='session'",
       [id(sessionId)],
@@ -12742,7 +12742,7 @@ async createSessionMeeting(sessionId: string, user: string, body: Payload) {
       let meetingProvider: "google_meet" | "teams" | "zoom" | null = null;
       if (source && ["google_calendar", "outlook_calendar"].includes(source.provider_id)) {
         if (!source.capabilities?.create) invalid("Este calendário não permite criar eventos.", 403);
-        if (!this.calendar) invalid("O calendário do Orbit está indisponível.", 503);
+        if (!this.calendar) invalid("O calendário da Orbita está indisponível.", 503);
         const event = await this.calendar.create(user, sourceId, {
           title: `Suindá · ${session.title}`,
           description: `${course.title} · ${cohort.title}`,
@@ -12801,7 +12801,7 @@ async reconcileSessionZoomMeeting(sessionId: string, user: string, body: Payload
     const meetingId = text(body.meeting_id, 100);
     const expectedRevision = Number(body.expected_revision);
     if (!Number.isInteger(expectedRevision) || expectedRevision < 1) invalid("Informe a revisão atual do encontro.");
-    if (!this.zoom) invalid("A integração Zoom do Orbit está indisponível.", 503);
+    if (!this.zoom) invalid("A integração Zoom da Orbita está indisponível.", 503);
     const sessionRef = await this.db.one<{ workspace_id: string }>(
       "SELECT workspace_id FROM extension_records WHERE id=$1 AND plugin_id='suinda-learning' AND kind='session'", [id(sessionId)],
     );
@@ -12861,7 +12861,7 @@ async reconcileSessionZoomMeeting(sessionId: string, user: string, body: Payload
     const operationKey = id(body.operation_key);
     const expectedRevision = Number(body.expected_revision);
     if (!Number.isInteger(expectedRevision) || expectedRevision < 1) invalid("Informe a revisão atual do encontro.");
-    if (!this.zoom) invalid("A integração Zoom do Orbit está indisponível.", 503);
+    if (!this.zoom) invalid("A integração Zoom da Orbita está indisponível.", 503);
     const sessionRef = await this.db.one<ExtensionRecord>(
       "SELECT * FROM extension_records WHERE id=$1 AND plugin_id='suinda-learning' AND kind='session'", [id(sessionId)],
     );
@@ -12990,8 +12990,8 @@ async reconcileSessionZoomMeeting(sessionId: string, user: string, body: Payload
     const operationKey = id(body.operation_key);
     const expectedRevision = Number(body.expected_revision);
     if (!Number.isInteger(expectedRevision) || expectedRevision < 1) invalid("Informe a revisão atual do encontro.");
-    if (provider === "google_meet" && !this.google) invalid("A integração Google Meet do Orbit está indisponível.", 503);
-    if (provider === "teams" && !this.microsoftGraph) invalid("A integração Microsoft Teams do Orbit está indisponível.", 503);
+    if (provider === "google_meet" && !this.google) invalid("A integração Google Meet da Orbita está indisponível.", 503);
+    if (provider === "teams" && !this.microsoftGraph) invalid("A integração Microsoft Teams da Orbita está indisponível.", 503);
     const sessionRef = await this.db.one<ExtensionRecord>(
       "SELECT * FROM extension_records WHERE id=$1 AND plugin_id='suinda-learning' AND kind='session'", [id(sessionId)],
     );

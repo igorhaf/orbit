@@ -72,7 +72,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.17.69",
+      "version": "1.17.79",
       "files": [
         {
           "source": "core-version.json",
@@ -1011,6 +1011,10 @@
           "target": "apps/api/src/plugins/notification-contract.ts"
         },
         {
+          "source": "src/plugins/notebooks.ts",
+          "target": "apps/api/src/plugins/notebooks.ts"
+        },
+        {
           "source": "src/plugins/process-board/process-board.plugin.ts",
           "target": "apps/api/src/plugins/process-board/process-board.plugin.ts"
         },
@@ -1191,7 +1195,7 @@
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.4.62",
+      "version": "1.4.77",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",
@@ -1324,10 +1328,6 @@
         {
           "source": "src/components/card-sections.tsx",
           "target": "apps/web/components/card-sections.tsx"
-        },
-        {
-          "source": "src/components/codex-limits.tsx",
-          "target": "apps/web/components/codex-limits.tsx"
         },
         {
           "source": "src/components/credential-constant-select.tsx",

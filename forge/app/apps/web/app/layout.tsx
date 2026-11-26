@@ -3,7 +3,7 @@ import './globals.css';
 import { SkipToMain } from '@/components/skip-to-main';
 import { BrandAwareNavigationAnnouncer, BrandProvider } from '@/components/branding';
 
-export const metadata: Metadata = { title: 'Orbit Forge | Desenvolvimento da plataforma', description: 'Engenharia, plugins e compatibilidade da plataforma Orbit.', icons: { icon: '/brand-orbit.svg' } };
+export const metadata: Metadata = { title: 'Orbita Forge | Desenvolvimento da plataforma', description: 'Engenharia, plugins e compatibilidade da plataforma Orbita.', icons: { icon: '/brand-orbit.svg' } };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const forcedTheme = process.env.NEXT_PUBLIC_ORBIT_THEME;
   const development = process.env.NEXT_PUBLIC_ORBIT_ENV === 'development';

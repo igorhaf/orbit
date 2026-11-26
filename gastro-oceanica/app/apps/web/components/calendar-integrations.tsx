@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, CalendarSource, send } from "@/lib/api";
 
 type Provider = { id: string; name: string; connectable: boolean; connectOptions?: Array<{ id: string; label: string }> };
-const groupName = (source: CalendarSource) => source.provider_id === "orbit_cards" ? "Orbit" : source.connection_name || source.provider_id;
+const groupName = (source: CalendarSource) => source.provider_id === "orbit_cards" ? "Orbita" : source.connection_name || source.provider_id;
 
 export function CalendarIntegrations({ providerId, optionId, showSources = true }: { providerId?: string; optionId?: string; showSources?: boolean } = {}) {
   const [sources, setSources] = useState<CalendarSource[]>([]);
@@ -46,8 +46,8 @@ export function CalendarIntegrations({ providerId, optionId, showSources = true 
   }
 
   return <section className={`max-w-4xl rounded-xl border p-6 shadow-sm ${dark ? "border-[#3b4754] bg-[#252b31] text-[#dee4ea]" : "border-[#dfe1e6] bg-white text-[#172b4d]"}`}>
-    <h2 className="text-lg font-bold">{providerId === "orbit_cards" ? "Calendário do Orbit" : "Contas de calendário"}</h2>
-    <p className={`mt-1 text-sm ${muted}`}>{providerId === "orbit_cards" ? "Escolha como os cartões do Orbit aparecem no calendário." : "Conecte uma conta e escolha as agendas que deseja usar no Orbit."}</p>
+    <h2 className="text-lg font-bold">{providerId === "orbit_cards" ? "Calendário da Orbita" : "Contas de calendário"}</h2>
+    <p className={`mt-1 text-sm ${muted}`}>{providerId === "orbit_cards" ? "Escolha como os cartões da Orbita aparecem no calendário." : "Conecte uma conta e escolha as agendas que deseja usar na Orbita."}</p>
     {error && <p role="alert" className={`mt-4 rounded p-3 text-sm ${dark ? "bg-rose-300/10 text-rose-200" : "bg-[#ffebe6] text-[#ae2a19]"}`}>{error}</p>}
     {providerId !== "orbit_cards" && <div className="mt-4 flex flex-wrap gap-2">
       {providers.filter(provider => provider.connectable).map(provider => provider.connectOptions?.length

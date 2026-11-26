@@ -498,7 +498,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
             </p>
           )}
           <label className="block max-w-xl">
-            Workspace
+            Grupo
             <select
               className={input}
               value={workspace}
@@ -550,7 +550,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                     </button>
                   ))}
                 </div>
-                {!visibleRows.length && <p>{kindFilter ? "Nenhum registro desta área neste workspace." : "Nenhum registro neste workspace."}</p>}
+                {!visibleRows.length && <p>{kindFilter ? "Nenhum registro desta área neste grupo." : "Nenhum registro neste grupo."}</p>}
               </section>
               <section className={`${panel} min-w-0`}>
                 {editing ? (

@@ -151,7 +151,7 @@ export function ErpDeliveryPanel({ workspaceId, units }: { workspaceId: string; 
       <button type="submit" className="min-h-10 rounded-lg bg-cyan-200 px-4 text-sm font-semibold text-slate-950 hover:bg-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50" disabled={loading || busy || !workspaceId}>{busy ? "Salvando…" : "Salvar integração"}</button>
       <label className="flex min-h-10 items-center gap-2 text-sm text-[#d2dae2] md:col-span-2">
         <input type="checkbox" checked={active} onChange={(event) => setActive(event.target.checked)} disabled={loading || busy} className="size-4 accent-cyan-200" />
-        Ativar entregas para este workspace
+        Ativar entregas para este grupo
       </label>
       {config?.configured && <button type="button" className={`${button} border-rose-200/20 text-rose-100 hover:bg-rose-200/5`} onClick={() => void removeConfig()} disabled={loading || busy}>Remover integração</button>}
     </form>

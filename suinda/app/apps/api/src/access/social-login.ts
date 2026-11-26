@@ -172,9 +172,9 @@ export class SocialLoginService {
           `SELECT id,name,email,avatar_url,preferences,is_root,disabled,email_verified,session_version,mfa_enabled
            FROM users WHERE lower(email)=$1 AND email_verified=true AND NOT disabled ORDER BY id LIMIT 2 FOR UPDATE`, [email],
         );
-        if (matches.rows.length > 1) throw new HttpException("Há mais de uma conta Orbit com este endereço normalizado; a equipe precisa revisar o cadastro.", 409);
+        if (matches.rows.length > 1) throw new HttpException("Há mais de uma conta Orbita com este endereço normalizado; a equipe precisa revisar o cadastro.", 409);
         row = matches.rows[0];
-        if (!row) throw new HttpException("Não há uma conta Orbit verificada para este endereço. Crie ou solicite uma conta antes de entrar com login social.", 403);
+        if (!row) throw new HttpException("Não há uma conta Orbita verificada para este endereço. Crie ou solicite uma conta antes de entrar com login social.", 403);
         await identityClient.query("INSERT INTO auth_social_identities(user_id,issuer,subject,email) VALUES($1,$2,$3,$4)", [row.id, metadata.issuer, identity.sub, email]);
         await identityClient.query("INSERT INTO access_audit(actor_id,action,target) VALUES($1,'account.social_identity.linked',$2)", [row.id, config.provider]);
       }

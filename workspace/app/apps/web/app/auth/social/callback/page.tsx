@@ -47,7 +47,7 @@ export default function SocialLoginCallbackPage() {
 
   return <main className="flex min-h-screen items-center justify-center bg-[#f8f9fb] px-4 py-10 text-[#172b4d]">
     <section className="w-full max-w-md rounded-2xl border border-[#dfe1e6] bg-white p-7 shadow-xl">
-      <p className="flex items-center justify-center gap-2 text-2xl font-bold"><span className="flex h-8 w-8 items-center justify-center rounded bg-[#0c66e4] text-white"><LayoutDashboard size={20}/></span>Orbit</p>
+      <p className="flex items-center justify-center gap-2 text-2xl font-bold"><span className="flex h-8 w-8 items-center justify-center rounded bg-[#0c66e4] text-white"><LayoutDashboard size={20}/></span>Orbita</p>
       {loading ? <p role="status" className="mt-6 text-center text-sm text-[#626f86]">Validando sua conta…</p> : challengeId ? <>
         <div className="mt-6 flex items-center justify-center gap-2"><ShieldCheck size={18}/><h1 className="text-lg font-semibold">Confirmação em duas etapas</h1></div>
         <p className="mt-2 text-center text-sm text-[#626f86]">Enviamos um código para {emailHint}. Ele é necessário para concluir o login social.</p>

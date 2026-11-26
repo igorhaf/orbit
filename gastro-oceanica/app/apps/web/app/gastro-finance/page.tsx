@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, getToken, send, type User, type Workspace } from '@/lib/api';
 import { AccessShell, accessButton, accessInput, accessPanel } from '@/components/access-shell';
+import { useGastroUnits } from '@/components/gastro-units';
 
 type Entry = { id: string; direction: 'receivable' | 'payable'; category: string; amount_minor: string; settled_minor: string; balance_minor: string; currency: 'BRL'; due_on: string | null; bank_account_id: string | null; bank_account_label: string | null; status: 'open' | 'partial' | 'settled' | 'void'; created_at: string };
 type Movement = { id: string; entry_id: string; movement_type: 'settlement' | 'reversal'; amount_minor: string; method: string; method_label: string | null; reverses_id: string | null; reversal_reason: string | null; actor_id: string; created_at: string; direction: Entry['direction']; category: string; is_reversed: boolean };
@@ -50,6 +51,7 @@ function money(value: string | number) {
 }
 
 export default function GastroFinancePage() {
+  const unitContext = useGastroUnits();
   const [user, setUser] = useState<User | null>(null);
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [workspace, setWorkspace] = useState('');
@@ -110,16 +112,21 @@ export default function GastroFinancePage() {
   }, [workspace, direction, status]);
 
   useEffect(() => {
+    if (!unitContext.ready) return;
     if (!getToken()) return;
     let active = true;
-    Promise.all([api<User>('/auth/me'), api<Workspace[]>('/workspaces')]).then(([account, spaces]) => {
+    api<User>('/auth/me').then(account => {
       if (!active) return;
       setUser(account);
-      setWorkspaces(spaces);
-      setWorkspace(spaces[0]?.id || '');
+      const availableUnits = unitContext.units.filter(unit => unit.is_enabled).map(unit => ({ id: unit.id, name: unit.name, board_count: unit.board_count || 0 }));
+      setWorkspaces(availableUnits);
+      const activeUnitId = unitContext.soleActiveUnitId;
+      if (!unitContext.showUnitSelector && (!activeUnitId || !unitContext.units.some(item => item.id === activeUnitId && item.is_enabled))) {
+        setWorkspace(''); setError('Seu perfil não tem acesso à unidade ativa. Peça ao ROOT para conceder acesso em Acessos → Unidades / Filiais.');
+      } else setWorkspace(unitContext.showUnitSelector ? availableUnits[0]?.id || '' : activeUnitId || '');
     }).catch(reason => { if (active) setError((reason as Error).message); });
     return () => { active = false; };
-  }, []);
+  }, [unitContext.ready, unitContext.showUnitSelector, unitContext.soleActiveUnitId, unitContext.units]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => { void load().catch(reason => setError((reason as Error).message)); }, 0);
@@ -139,17 +146,17 @@ export default function GastroFinancePage() {
     {error && <p role="alert" className="rounded-lg bg-[#ffebe6] p-3 text-sm text-[#ae2a19]">{error}</p>}
     {message && <p role="status" className="rounded-lg bg-[#dcfff1] p-3 text-sm">{message}</p>}
     <section className={accessPanel}>
-      <label className="block max-w-xl text-sm font-semibold">Workspace
-        <select aria-label="Selecionar workspace financeiro" className={field} value={workspace} onChange={event => { setSummary(null); setWorkspace(event.target.value); }}>
-          <option value="">Selecione um workspace</option>
+      {unitContext.showUnitSelector && <label className="block max-w-xl text-sm font-semibold">Unidade/Filial
+        <select aria-label="Selecionar unidade/filial financeira" className={field} value={workspace} onChange={event => { setSummary(null); setWorkspace(event.target.value); }}>
+          <option value="">Selecione uma unidade/filial</option>
           {workspaces.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
-      </label>
+      </label>}
     </section>
 
     {workspace && <>
       {summary && <section className={`${accessPanel} space-y-4`}>
-        <div><h2 className="text-lg font-bold">Resumo administrativo do livro auxiliar</h2><p className="text-sm text-[#626f86]">Todo o histórico do workspace. Exclui lançamentos anulados; liquidações consideram estornos registrados. Não representa saldo bancário, fluxo de caixa ou escrituração contábil.</p></div>
+        <div><h2 className="text-lg font-bold">Resumo administrativo do livro auxiliar</h2><p className="text-sm text-[#626f86]">Todo o histórico da unidade/filial. Exclui lançamentos anulados; liquidações consideram estornos registrados. Não representa saldo bancário, fluxo de caixa ou escrituração contábil.</p></div>
         <div className="grid gap-3 md:grid-cols-2">
           {summary.map(row => <article key={row.direction} className="rounded-lg border p-4">
             <h3 className="font-semibold">{row.direction === 'receivable' ? 'A receber' : 'A pagar'}</h3>
@@ -191,7 +198,7 @@ export default function GastroFinancePage() {
       </section>
 
       <section className={`${accessPanel} space-y-4`}>
-        <div><h2 className="text-lg font-bold">Transferências entre contas</h2><p className="text-sm text-[#626f86]">Registro administrativo imutável entre duas contas do mesmo workspace. Não move valores em bancos, não atualiza saldos e não se conecta a instituições financeiras.</p></div>
+        <div><h2 className="text-lg font-bold">Transferências entre contas</h2><p className="text-sm text-[#626f86]">Registro administrativo imutável entre duas contas da mesma unidade/filial. Não move valores em bancos, não atualiza saldos e não se conecta a instituições financeiras.</p></div>
         {bankAccounts.length < 2 ? <p className="text-sm text-[#626f86]">Cadastre pelo menos duas contas para registrar uma transferência.</p> : <form className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5" onSubmit={event => {
           event.preventDefault(); const form = event.currentTarget; const data = new FormData(form);
           let amountMinor: number;
@@ -238,7 +245,7 @@ export default function GastroFinancePage() {
       </section>
 
       <section className={`${accessPanel} space-y-4`}>
-        <div><h2 className="text-lg font-bold">Centros de custo</h2><p className="text-sm text-[#626f86]">Cadastro administrativo por workspace. Não altera saldo, lançamento ou liquidação.</p></div>
+        <div><h2 className="text-lg font-bold">Centros de custo</h2><p className="text-sm text-[#626f86]">Cadastro administrativo por unidade/filial. Não altera saldo, lançamento ou liquidação.</p></div>
         <form className="flex flex-wrap items-end gap-3" onSubmit={event => {
           event.preventDefault();
           void action(() => send(`/gastro-finance/workspaces/${workspace}/cost-centers`, 'POST', { name: costCenterName }), 'Centro de custo criado.', () => setCostCenterName(''));
@@ -256,7 +263,7 @@ export default function GastroFinancePage() {
       </section>
 
       <section className={`${accessPanel} space-y-4`}>
-        <div><h2 className="text-lg font-bold">Formas de pagamento</h2><p className="text-sm text-[#626f86]">Cadastre formas personalizadas para o workspace. Novas liquidações podem usar as formas ativas; renomear ou desativar mantém o rótulo histórico.</p></div>
+        <div><h2 className="text-lg font-bold">Formas de pagamento</h2><p className="text-sm text-[#626f86]">Cadastre formas personalizadas para a unidade/filial. Novas liquidações podem usar as formas ativas; renomear ou desativar mantém o rótulo histórico.</p></div>
         <form className="grid gap-3 sm:grid-cols-3" onSubmit={event => {
           event.preventDefault();
           void action(() => send(`/gastro-finance/workspaces/${workspace}/payment-methods`, 'POST', { method_type: paymentMethodType, display_name: paymentMethodName }), 'Forma de pagamento criada.', () => setPaymentMethodName(''));
@@ -288,7 +295,7 @@ export default function GastroFinancePage() {
           void action(async () => { await send(`/gastro-finance/workspaces/${workspace}/entries`, 'POST', { direction: data.get('direction'), ...categoryPayload, bank_account_id: data.get('bank_account_id'), amount_minor: amountMinor, due_on: data.get('due_on') || undefined, operation_key: crypto.randomUUID() }); }, 'Lançamento criado.', () => form.reset());
         }}>
           <label className="text-sm">Tipo<select required name="direction" className={field} value={entryDirection} onChange={event => setEntryDirection(event.target.value as Entry['direction'])}><option value="receivable">A receber</option><option value="payable">A pagar</option></select></label>
-          <label className="text-sm">Categoria<select required name="category_choice" className={field}><optgroup label="Categorias do Orbit">{Object.entries(categoryLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</optgroup><optgroup label="Categorias deste workspace">{categories.filter(category => category.direction === entryDirection).map(category => <option key={category.id} value={`custom:${category.id}`}>{category.parent_id ? `${categories.find(parent => parent.id === category.parent_id)?.name || ''} › ` : ''}{category.name}</option>)}</optgroup></select></label>
+          <label className="text-sm">Categoria<select required name="category_choice" className={field}><optgroup label="Categorias da Orbita">{Object.entries(categoryLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</optgroup><optgroup label="Categorias desta unidade/filial">{categories.filter(category => category.direction === entryDirection).map(category => <option key={category.id} value={`custom:${category.id}`}>{category.parent_id ? `${categories.find(parent => parent.id === category.parent_id)?.name || ''} › ` : ''}{category.name}</option>)}</optgroup></select></label>
           <label className="text-sm">Conta<select required name="bank_account_id" className={field} defaultValue=""><option value="" disabled>Selecione uma conta</option>{bankAccounts.map(account => <option key={account.id} value={account.id}>{account.bank_name} · {account.account_name}</option>)}</select></label>
           <label className="text-sm">Valor (R$)<input required name="amount" inputMode="decimal" autoComplete="off" placeholder="0,00" className={field}/></label>
           <label className="text-sm">Vencimento<input name="due_on" type="date" className={field}/></label>

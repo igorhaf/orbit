@@ -45,7 +45,7 @@ export function buildWebhookEnvelope(event: { id: string; event_type: string; ev
 
 export const webhooksPlugin: PluginDefinition = {
   id: "webhooks", name: "Webhooks", version: "1.0.0", scope: "workspace", configurable: true,
-  description: "Assinaturas HTTPS para eventos genéricos do Orbit e eventos de domínio declarados por plugins.",
+  description: "Assinaturas HTTPS para eventos genéricos da Orbita e eventos de domínio declarados por plugins.",
   capabilities: [{ id: "webhooks.manage", name: "Administrar webhooks", permissions: ["webhooks.manage"] }],
   handlesRoute: (path) => /^\/workspaces\/[^/]+\/webhooks(?:\/|$)/.test(path),
   routePermission: (path) => /^\/workspaces\/[^/]+\/webhooks/.test(path) ? "webhooks.manage" : null,
@@ -74,7 +74,7 @@ export async function postSecureHttpsJson(endpoint: string, body: string, header
   const target=await validatePublicHttpsTarget(endpoint),agent=pinnedHttpsAgent(target);
   try {
     return await new Promise<void>((resolve,reject)=>{
-      const req=request(target.url,{method:"POST",headers:{"content-type":"application/json","content-length":Buffer.byteLength(body),"user-agent":"Orbit-Webhooks/1.0",...headers},timeout:8000,agent},res=>{let received=0;res.on("data",chunk=>{received+=Buffer.byteLength(chunk);if(received>8192)res.destroy(new Error("RESPONSE_TOO_LARGE"))});res.on("end",()=>{if(res.statusCode&&res.statusCode>=200&&res.statusCode<300)resolve();else reject(new Error(`HTTP_${res.statusCode||0}`))});res.on("error",reject)});
+      const req=request(target.url,{method:"POST",headers:{"content-type":"application/json","content-length":Buffer.byteLength(body),"user-agent":"Orbita-Webhooks/1.0",...headers},timeout:8000,agent},res=>{let received=0;res.on("data",chunk=>{received+=Buffer.byteLength(chunk);if(received>8192)res.destroy(new Error("RESPONSE_TOO_LARGE"))});res.on("end",()=>{if(res.statusCode&&res.statusCode>=200&&res.statusCode<300)resolve();else reject(new Error(`HTTP_${res.statusCode||0}`))});res.on("error",reject)});
       req.on("timeout",()=>req.destroy(new Error("TIMEOUT")));req.on("error",reject);req.end(body);
     });
   } finally { agent.destroy(); }

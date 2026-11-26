@@ -43,7 +43,7 @@ export function WorkspaceBrandingSettings({ workspace, canManage }: { workspace:
   }
 
   return <section className={`${panel} space-y-4`}>
-    <div><h3 className="font-semibold">Identidade institucional</h3><p className="text-sm opacity-75">Marca, cores e domínio próprios deste workspace.</p></div>
+    <div><h3 className="font-semibold">Identidade institucional</h3><p className="text-sm opacity-75">Marca, cores e domínio próprios deste grupo.</p></div>
     {error && <p role="alert" className="rounded-lg border border-red-500/40 bg-red-950/30 p-3 text-red-200">{error}</p>}
     {message && <p role="status" className="rounded-lg border border-emerald-500/40 bg-emerald-950/30 p-3 text-emerald-200">{message}</p>}
     <p className="text-sm opacity-75">Para manter o contraste no tema escuro, a cor principal precisa atingir 4,5:1 com texto branco e a cor de destaque 4,5:1 sobre a superfície escura.</p>

@@ -1,6 +1,6 @@
-# Orbit Workspace
+# Orbita Workspace
 
-Orbit é uma aplicação Kanban feita com Next.js, NestJS, PostgreSQL e Tailwind CSS. Roda diretamente na máquina, sem Docker.
+Orbita é uma aplicação Kanban feita com Next.js, NestJS, PostgreSQL e Tailwind CSS. Roda diretamente na máquina, sem Docker.
 
 ## Funcionalidades desta etapa
 
@@ -27,7 +27,7 @@ Orbit é uma aplicação Kanban feita com Next.js, NestJS, PostgreSQL e Tailwind
 - Múltiplos checklists por cartão, cópia entre cartões do quadro, colagem em massa, arrastar itens entre grupos e conversão de item em cartão
 - Responsável e prazo independentes por item; cinco tipos de campos personalizados por quadro, com valores próprios por cartão
 - Arquivos no PostgreSQL, anexos por arraste ou colagem de imagem, links externos e internos, prévia, download e reordenação
-- Links reconhecidos de Orbit, GitHub, YouTube e Figma; capas com cor ou imagem em tamanho parcial ou completo
+- Links reconhecidos de Orbita, GitHub, YouTube e Figma; capas com cor ou imagem em tamanho parcial ou completo
 - Cartões normais, modelos reutilizáveis, links de quadros, separadores, links externos com prévia visual e espelhos sincronizados com recolhimento próprio
 - Mover e copiar cartões entre listas, quadros e Inbox; cópia com escolha de descrição, datas, etiquetas, membros, checklists, anexos, campos, comentários e capa
 - Arquivar e restaurar cartões; exclusão definitiva somente após arquivar
@@ -35,7 +35,7 @@ Orbit é uma aplicação Kanban feita com Next.js, NestJS, PostgreSQL e Tailwind
 - Comentários com anexos de arquivos, cartões e quadros; links diretos, menções `@card` e `@board`, e acompanhamento de cartão, lista ou quadro
 - A configuração de IA herda modelo, versão e esforço nesta ordem: global → projeto → quadro → cartão; cada nível substitui os anteriores, e campos sem configuração permanecem vazios até serem escolhidos
 - Em cartões com projeto e configuração de IA resolvida, cada comentário enviado continua o chat daquele cartão e projeto; a resposta do GPT entra como próximo comentário, identificada pelo modelo, versão e esforço. Mensagens enviadas ao chat ficam preservadas como histórico
-- Cada cartão exibe um endereço de comentário por e-mail. O recebimento exige configurar `COMMENT_EMAIL_DOMAIN` e um provedor para encaminhar mensagens ao endpoint protegido do Orbit
+- Cada cartão exibe um endereço de comentário por e-mail. O recebimento exige configurar `COMMENT_EMAIL_DOMAIN` e um provedor para encaminhar mensagens ao endpoint protegido da Orbita
 
 Arquivos podem ter até 10 MB; imagens para capa, até 2 MB. A prévia de links usa informações da URL; vídeos do YouTube também podem mostrar a miniatura pública. O link abre o serviço original.
 
@@ -71,26 +71,26 @@ O cadastro e os convites estão desativados nesta etapa de conta única. Exclus�
    npm run dev
    ```
 
-Para publicar o Orbit DEV na instalação principal, execute `/home/meada/projetos/deploy-orbit.sh`. Ele valida e compila o desenvolvimento, atualiza `/home/meada/projetos/orbit`, aplica migrações e reinicia os serviços sem criar commits ou enviar alterações ao Git remoto.
+Para publicar a Orbita DEV na instalação principal, execute `/home/meada/projetos/deploy-orbit.sh`. Ele valida e compila o desenvolvimento, atualiza `/home/meada/projetos/orbit`, aplica migrações e reinicia os serviços sem criar commits ou enviar alterações ao Git remoto.
 
 Abra **http://localhost:3000**. A API fica em **http://localhost:4000** e oferece `GET /health` para checagem.
 
 ## Instâncias principal e desenvolvimento
 
-Os runtimes principal (`workspace/app`) e DEV (`forge/app`) estão no monorepo Orbit, branch única `main`, e mantêm bancos e volumes de arquivos isolados. A principal usa `http://localhost:3000` e API `4000`; desenvolvimento usa `http://localhost:3001` e API `4001`. O código deste runtime fica em `workspace/app`.
+Os runtimes principal (`workspace/app`) e DEV (`forge/app`) estão no monorepo Orbita, branch única `main`, e mantêm bancos e volumes de arquivos isolados. A principal usa `http://localhost:3000` e API `4000`; desenvolvimento usa `http://localhost:3001` e API `4001`. O código deste runtime fica em `workspace/app`.
 
 ### Operação essencial
 
 Use uma única instância de cada gerenciador. Se uma porta já estiver ocupada, verifique o estado antes de executar o comando de início novamente.
 
-Para parar o Orbit DEV:
+Para parar a Orbita DEV:
 
 ```bash
 cd /home/meada/projetos/orbit/forge/app
 test -f .orbit-dev-manager.pid && kill "$(cat .orbit-dev-manager.pid)"
 ```
 
-Para parar o Orbit de produção:
+Para parar a Orbita de produção:
 
 ```bash
 cd /home/meada/projetos/orbit/workspace/app
@@ -103,7 +103,7 @@ Se o arquivo de PID não existir, identifique o processo que escuta nas portas a
 ss -ltnp | rg ':(3000|3001|4000|4001)\b'
 ```
 
-Para reconstruir e levantar o Orbit DEV:
+Para reconstruir e levantar a Orbita DEV:
 
 ```bash
 cd /home/meada/projetos/orbit/forge/app
@@ -114,7 +114,7 @@ npm run orbit:dev
 
 Com o gerenciador DEV já ativo, `npm run orbit:rebuild-dev` recompila e solicita o reinício automático; não execute `npm run orbit:dev` em paralelo.
 
-Para reconstruir e levantar o Orbit de produção:
+Para reconstruir e levantar a Orbita de produção:
 
 ```bash
 cd /home/meada/projetos/orbit/workspace/app

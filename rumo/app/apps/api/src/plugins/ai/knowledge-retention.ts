@@ -30,7 +30,7 @@ export class OrbitKnowledgeRetentionService implements OnModuleInit, OnModuleDes
     const running = Promise.resolve().then(async () => {
       await this.db.query(ORBIT_KNOWLEDGE_RETENTION_SQL);
     }).catch((error: unknown) => {
-      this.logger.error("Could not purge expired Orbit embedding vectors; the next scheduled cycle will retry.");
+      this.logger.error("Could not purge expired Orbita embedding vectors; the next scheduled cycle will retry.");
       throw error;
     }).finally(() => {
       if (this.sweep === running) this.sweep = undefined;

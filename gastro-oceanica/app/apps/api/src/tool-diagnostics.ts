@@ -33,7 +33,7 @@ export function diagnoseToolFailures(run:ToolRunInput):ToolProblem[]{
     const known=installCommands[tool];
     add({kind:'missing',tool,title:`Ferramenta ausente: ${tool}`,details:known?'Instale a ferramenta no mesmo ambiente que executa o prompt e tente novamente.':'A ferramenta não foi encontrada no ambiente de execução. Peça ao administrador para instalá-la ou informar o caminho do executável.',installCommands:known||[],failedCommand:command});
   };
-  const permission=(tool:string,command:string|null)=>add({kind:'permission',tool,title:`Permissão insuficiente ao usar ${tool}`,details:'Confira qual usuário executa o Orbit e conceda somente a permissão necessária ao executável ou caminho indicado. Evite permissões recursivas.',installCommands:[],failedCommand:command});
+  const permission=(tool:string,command:string|null)=>add({kind:'permission',tool,title:`Permissão insuficiente ao usar ${tool}`,details:'Confira qual usuário executa a Orbita e conceda somente a permissão necessária ao executável ou caminho indicado. Evite permissões recursivas.',installCommands:[],failedCommand:command});
   const failedActivities=run.activities?.filter(activity=>activity.status==='failed')||[];
   const missingPattern=/command not found|not recognized as an internal or external command|spawn\s+[^\n]*\bENOENT\b|executable[^\n]*(?:not found|não foi encontrado)|could not start[^\n]*(?:command|executable)|cannot find (?:the )?(?:command|executable)/i;
   const permissionPattern=/permission denied|access is denied|\bEACCES\b|\bEPERM\b|operation not permitted|permissão negada|sem permissão/i;

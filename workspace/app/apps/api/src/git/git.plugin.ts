@@ -46,7 +46,7 @@ export class GitPlugin {
     catch(error){
       const code=(error as NodeJS.ErrnoException).code;
       if(code==='ENOENT'||code==='ENOTDIR')bad('A pasta do repositório não existe dentro do projeto. Use "." quando o projeto já é a raiz do repositório Git.',400);
-      if(code==='EACCES'||code==='EPERM')bad('O Orbit não tem permissão para acessar a pasta do repositório.',403);
+      if(code==='EACCES'||code==='EPERM')bad('A Orbita não tem permissão para acessar a pasta do repositório.',403);
       throw error;
     }
     const rel=relative(root,dir);

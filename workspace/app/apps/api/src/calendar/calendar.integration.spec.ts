@@ -14,7 +14,7 @@ import { CalendarSourceRegistry } from "./source-registry";
 import { FeaturesService } from "../features";
 import { PluginRegistry } from "../execution/registries";
 
-test("calendar migration persists multiple accounts, sources, mirror items and scheduled Orbit Cards", async () => {
+test("calendar migration persists multiple accounts, sources, mirror items and scheduled Orbita Cards", async () => {
   const db = new Db(),
     schema = "calendar_test_" + randomUUID().replaceAll("-", "");
   await db.query(`CREATE SCHEMA ${schema}`);

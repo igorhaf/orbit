@@ -35,7 +35,6 @@ import {auditHistoryPlugin,AuditHistoryController} from './plugins/records/audit
 import {visualBoardPlugin,structuredViewPlugin} from './plugins/board-views/board-view.plugins';
 import {BoardViewsService,BoardViewsController} from './plugins/board-views/board-views';
 import {hasBoardViewAfterChange,REQUIRED_BOARD_VIEW_PLUGIN_IDS} from './plugins/board-views/required-views';
-import {QueueManagement} from './plugins/ai/queue-management';
 import {AccessManagement,AccessManagementController} from './access/management';
 import {AuthLifecycle,SmtpAuthMailer} from './access/auth-lifecycle';
 import {LoginAttemptLimiter,authenticateLoginAccount,type LoginAccount} from './access/login-attempts';
@@ -46,21 +45,12 @@ import {configuredRequestLimit,RequestRateLimiter} from './access/request-rate-l
 import {AccessService,AccessGuard,AccessController} from './access/access';
 import {WorkspacesService,WorkspacesController,workspacesPlugin} from './workspaces/workspaces.plugin';
 import {WorkspaceBrandingService,WorkspaceBrandingController,PublicWorkspaceBrandingController,workspaceBrandingPlugin} from './workspaces/workspace-branding';
-import {AiPluginModule,aiPluginDefinition} from './plugins/ai/ai.plugin';
-import { OrbitEmbeddingsService } from './plugins/ai/embeddings';
-import { OrbitKnowledgeRetrievalService } from './plugins/ai/knowledge-retrieval';
-import { OrbitKnowledgeRetentionService } from './plugins/ai/knowledge-retention';
 import { WebhooksController, WebhooksService, webhooksPlugin } from './plugins/webhooks';
 import {CardLayoutsService,CardLayoutsController} from './plugins/card-layouts';
 import {CardTypesService,CardTypesController} from './plugins/card-types';
 import 'reflect-metadata';
-import { enforceCodexQuota, readCodexLimits } from './codex-limits';
 import 'dotenv/config';
 import { Module, Injectable, Controller, Get, Post, Patch, Delete, Body, Param, Query, Req, Res, HttpException, Inject, Optional } from '@nestjs/common';
-import {AlexaOrbitService,ORBIT_VOICE_OPERATIONS} from './alexa-orbit/alexa-orbit.service';
-import {AlexaSecurity} from './alexa-orbit/security';
-import {alexaOrbitBodyParser} from './alexa-orbit/body-parser';
-import {AlexaOrbitController,alexaOrbitPluginDefinition} from './alexa-orbit/alexa-orbit.plugin';
 import { MonitoringController, MonitoringService } from './monitoring';
 import { NestFactory } from '@nestjs/core';
 import { NextFunction, Request, Response, json, urlencoded } from 'express';
@@ -72,22 +62,16 @@ import { PoolClient } from 'pg';
 import { Db } from './db';
 import {insertCommentBundle, type PreparedCommentAttachment} from './comments/comment-bundle';
 import {recordSuccessfulLogin} from './access/login-history';
-import {ORBIT_AI_CARD,AiCardOperations} from './plugins/ai-port';
-import {aiCardProviders} from './plugins/ai/card-service';
 import { assertOrbitFields, orbitArchitecture, orbitContextRuntime } from './orbit-architecture';
 import { assertAiCodeDevelopmentPluginCanBeEnabled } from './execution/runtime-code-policy';
-import { ProjectRegistry } from './execution/project-registry';
-import { CardExecutionService } from './execution/execution.service';
-import { CardExecutionController } from './execution/execution.controller';
 import { FeaturesController, FeaturesService, SINGLE_EMAIL } from './features';
 import { cardKindFromTitle, descriptionAfterTitleEdit, dueDateFromTitle, labelColorOptions, recurrenceOptions, reminderOptions } from './card-rules';
 import { CardExtensionsController, CardExtensionsService } from './card-extensions';
-import { CodexAiService } from './codex-ai';
 import { Server } from 'socket.io';
 import { OrbitEvents } from './orbit-events';
 import { TrelloController, TrelloSyncService, trelloPluginDefinition } from './trello-sync';
-import { PromptSessionsService } from './prompt-sessions';
 import { PluginRegistry } from './execution/registries';
+import { notebooksPlugin } from './plugins/notebooks';
 import { PluginNotifications, cardNotificationPlugin } from './plugins/notifications';
 import { CalendarController, CalendarService } from './calendar/calendar.service';
 import { CalendarSourceRegistry } from './calendar/source-registry';
@@ -153,7 +137,7 @@ const listColors = new Set(['blue','green','yellow','orange','red','purple','pin
 
 @Injectable()
 class Service {
-  constructor(@Inject(Db) private db: Db, @Inject(FeaturesService) private features: FeaturesService, @Optional() @Inject(ORBIT_AI_CARD) private ai:AiCardOperations|undefined,@Inject(PromptSessionsService) private prompts:PromptSessionsService,@Inject(OrbitEvents) private events:OrbitEvents,@Inject(DeliveryRunner) private delivery:DeliveryRunner,@Inject(CardTypesService) private cardTypes:CardTypesService,@Inject(CardLayoutsService) private cardLayouts:CardLayoutsService,@Inject(MfaService) private mfa:MfaService,@Optional() @Inject(BackupService) private backups?:BackupService) {}
+  constructor(@Inject(Db) private db: Db, @Inject(FeaturesService) private features: FeaturesService, @Inject(OrbitEvents) private events:OrbitEvents,@Inject(DeliveryRunner) private delivery:DeliveryRunner,@Inject(CardTypesService) private cardTypes:CardTypesService,@Inject(CardLayoutsService) private cardLayouts:CardLayoutsService,@Inject(MfaService) private mfa:MfaService,@Optional() @Inject(BackupService) private backups?:BackupService) {}
   private async classifyTitle(title:string,userId:string){
     const result=cardKindFromTitle(title,process.env.WEB_ORIGIN||'http://localhost:3000');
     if(result.targetBoardId)await this.member(result.targetBoardId,userId);
@@ -247,7 +231,8 @@ class Service {
   async login(body: Payload,origin='unknown',userAgent?:string) {
     const email = value(body.email, 'E-mail', 255).toLowerCase();
     const attempts=new LoginAttemptLimiter(this.db);
-    if(!await attempts.tryStartAttempt(email,origin))throw new HttpException({message:'Muitas tentativas de acesso. Aguarde antes de tentar novamente.',retry_after_seconds:await attempts.retryAfterSeconds(email,origin)},429);
+    const rootAccount=await this.db.one<{is_root:boolean}>('SELECT is_root FROM users WHERE email=$1',[email]);
+    if(!rootAccount?.is_root&&!await attempts.tryStartAttempt(email,origin))throw new HttpException({message:'Muitas tentativas de acesso. Aguarde antes de tentar novamente.',retry_after_seconds:await attempts.retryAfterSeconds(email,origin)},429);
     const resolution=await resolveLoginFactors(email,body.mfa_challenge_id,body.mfa_code,()=>authenticateLoginAccount(this.db,email,value(body.password,'Senha',200)),this.mfa,()=>attempts.recordSuccess(email,origin));
     if(resolution.kind==='challenge')return {mfa_required:true,...resolution.challenge,email:resolution.email};
     return this.issueSession(resolution.account,userAgent);
@@ -265,16 +250,10 @@ class Service {
     return this.createCard(inbox!.id,user!.id,{title:subject,description:text});
   }
   async me(userId: string) { return this.features.account(userId); }
-  private aiOperations(){if(!this.ai)fail('O plugin de IA não está instalado.',409);return this.ai!;}
-  aiCard(card:string,user:string,body:Payload){return this.aiOperations().aiCard(card,user,body)}
-  aiComment(card:string,user:string,body:Payload){return this.aiOperations().aiComment(card,user,body)}
-  aiMerge(user:string,body:Payload){return this.aiOperations().aiMerge(user,body)}
-  aiEmailSummary(user:string,body:Payload,project?:string|null){return this.aiOperations().aiEmailSummary(user,{...body,email:typeof body.email==='string'?redact(body.email):body.email},project)}
   async createEmailCard(userId:string,body:Payload){
     const email=redact(optionalText(body.email,20_000));const sender=body.sender===undefined?null:redact(optionalText(body.sender,255));const subject=body.subject===undefined?null:redact(optionalText(body.subject,500));let listId:string|undefined;
     if(body.list_id!==undefined)listId=uuid(value(body.list_id,'Lista',36));else {const inbox=await this.db.one(`SELECT l.id FROM lists l JOIN boards b ON b.id=l.board_id WHERE b.owner_id=$1 AND b.is_inbox AND l.archived_at IS NULL ORDER BY l.position LIMIT 1`,[userId]);listId=typeof inbox?.id==='string'?inbox.id:undefined}if(!listId)fail('Inbox não encontrada.',404);const targetListId=listId as string;await this.listBoard(targetListId,userId);
-    const target=await this.db.one<{ai_default_project_id:string|null}>(`SELECT b.ai_default_project_id FROM lists l JOIN boards b ON b.id=l.board_id WHERE l.id=$1 AND b.owner_id=$2`,[targetListId,userId]);
-    const proposal=await this.aiEmailSummary(userId,{email},target?.ai_default_project_id||null);this.assertCardTextSafe(proposal.title);this.assertCardTextSafe(proposal.summary);for(const item of proposal.items)this.assertCardTextSafe(item);const created=await this.createCards(targetListId,userId,[proposal.title],undefined);const cardId=created[0].id;await this.db.query('UPDATE cards SET description=$2,due_date=$3,updated_at=now() WHERE id=$1',[cardId,proposal.summary,proposal.due_date]);const group=await this.db.one(`INSERT INTO checklists(card_id,title,position) VALUES($1,'Checklist do e-mail',0) RETURNING id`,[cardId]);for(let index=0;index<proposal.items.length;index++)await this.db.query('INSERT INTO checklist_items(card_id,checklist_id,text,position) VALUES($1,$2,$3,$4)',[cardId,group!.id,proposal.items[index],index]);await this.db.query('INSERT INTO email_sources(card_id,sender,subject,body) VALUES($1,$2,$3,$4)',[cardId,sender,subject,email]);return {card_id:cardId,...proposal};
+    const title=subject||'E-mail recebido';this.assertCardTextSafe(title);this.assertCardTextSafe(email);const created=await this.createCards(targetListId,userId,[title],undefined);const cardId=created[0].id;await this.db.query('UPDATE cards SET description=$2,updated_at=now() WHERE id=$1',[cardId,email]);await this.db.query('INSERT INTO email_sources(card_id,sender,subject,body) VALUES($1,$2,$3,$4)',[cardId,sender,subject,email]);return {card_id:cardId,title};
   }
   async inboundEmailCard(body:Payload,token:string|undefined){if(!process.env.EMAIL_INGEST_TOKEN||token!==process.env.EMAIL_INGEST_TOKEN)fail('Canal de e-mail não autorizado.',401);const account=await this.db.one('SELECT id FROM users WHERE email=$1',[SINGLE_EMAIL]);if(!account)fail('Conta não encontrada.',404);return this.createEmailCard(String((account as Payload).id),{email:body.body,sender:body.sender,subject:body.subject,list_id:body.list_id})}
   async boards(userId: string, status: string) {
@@ -316,10 +295,6 @@ class Service {
       await client.query('BEGIN');
       const { rows: [board] } = await client.query('INSERT INTO boards(title,background,owner_id,workspace_id) VALUES($1,$2,$3,$4) RETURNING *', [title,background,userId,workspaceId]);
       await client.query('INSERT INTO board_members(board_id,user_id,role) VALUES($1,$2,$3)', [board.id,userId,'owner']);
-      await client.query(`INSERT INTO board_architecture_contracts(board_id,reference_board_id)
-        SELECT $1,b.id FROM boards b JOIN ai_projects p ON p.id=b.ai_default_project_id
-        WHERE b.owner_id=$2 AND p.is_internal_orbit AND b.closed_at IS NULL AND b.id<>$1
-        ORDER BY b.created_at LIMIT 1`,[board.id,userId]);
       await client.query('COMMIT');
       await this.features.record(userId,board.id,null,'board_created',`criou o quadro ${title}`);
       return board;
@@ -328,8 +303,8 @@ class Service {
   async board(boardId: string, userId: string) {
     await this.member(boardId,userId,true);
     await this.features.visit(boardId,userId);
-    const board = await this.db.one(`SELECT b.id,b.title,b.background,b.description,b.closed_at,b.starred,b.owner_id,b.created_at,b.workspace_id,b.favorite_position,b.is_inbox,b.is_collection,b.ai_default_project_id,b.ai_default_model,b.ai_default_effort,u.ai_default_model AS ai_global_model,u.ai_default_effort AS ai_global_effort,
-      (SELECT 'data:'||m.mime_type||';base64,'||replace(encode(m.data,'base64'), E'\n', '') FROM board_media m WHERE m.board_id=b.id) AS background_image FROM boards b JOIN users u ON u.id=$2 WHERE b.id=$1`, [boardId,userId]);
+    const board = await this.db.one(`SELECT b.id,b.title,b.background,b.description,b.closed_at,b.starred,b.owner_id,b.created_at,b.workspace_id,b.favorite_position,b.is_inbox,b.is_collection,
+      (SELECT 'data:'||m.mime_type||';base64,'||replace(encode(m.data,'base64'), E'\n', '') FROM board_media m WHERE m.board_id=b.id) AS background_image FROM boards b WHERE b.id=$1`, [boardId]);
     const lists = await this.db.query(`SELECT l.id,l.board_id,l.title,l.position,l.parent_list_id,l.color,l.collapsed,
       COALESCE((SELECT json_agg(json_build_object(
         'id',connection.id,'service','Trello','direction','bidirectional',
@@ -343,26 +318,9 @@ class Service {
       slot.mirror_source_id AS source_card_id,slot.mirror_expanded,c.kind AS source_kind,
       source_board.id AS source_board_id,source_board.title AS source_board_title,
       (SELECT title FROM boards WHERE id=slot.target_board_id) AS target_board_title,
-      c.card_revision,c.title,c.description,slot.url_token,c.start_date,c.due_date,c.reminder_minutes,c.recurrence,false AS completed,c.ai_project_id,c.ai_model,c.ai_effort,c.ai_execution_mode,p.ai_default_model AS ai_project_default_model,p.ai_default_effort AS ai_project_default_effort,u.ai_default_model AS ai_global_model,u.ai_default_effort AS ai_global_effort,c.created_at,c.updated_at,
+      c.card_revision,c.title,c.description,slot.url_token,c.start_date,c.due_date,c.reminder_minutes,c.recurrence,false AS completed,c.created_at,c.updated_at,
       c.schedule_start_at,c.schedule_end_at,c.schedule_all_day,c.schedule_time_zone,
       CASE WHEN c.schedule_start_at IS NULL THEN NULL ELSE json_build_object('startAt',c.schedule_start_at,'endAt',c.schedule_end_at,'allDay',c.schedule_all_day,'timeZone',c.schedule_time_zone) END AS schedule,
-      (SELECT json_build_object('enabled',e.enabled,'project_id',e.project_id,'agent',e.agent,'executor',e.executor) FROM card_execution_configs e WHERE e.card_id=c.id AND e.enabled) AS execution,
-      (SELECT json_build_object('status',CASE WHEN EXISTS(SELECT 1 FROM notifications failed WHERE failed.user_id=$2 AND failed.card_id=c.id
-          AND failed.kind='card_execution' AND failed.title='Falha na execução' AND failed.read_at IS NULL) THEN 'failed' ELSE r.status END,
-        'unread',EXISTS(SELECT 1 FROM notifications n WHERE n.user_id=$2 AND n.card_id=c.id AND n.kind='card_execution' AND n.read_at IS NULL))
-        FROM card_runs r WHERE r.card_id=c.id ORDER BY r.created_at DESC LIMIT 1) AS result,
-      (SELECT json_build_object('status',COALESCE(
-        (SELECT active.status FROM card_ai_runs active WHERE active.card_id=c.id AND active.status IN ('queued','running','waiting_answer') ORDER BY CASE active.status WHEN 'waiting_answer' THEN 0 WHEN 'running' THEN 1 ELSE 2 END,active.created_at DESC,active.id DESC LIMIT 1),
-        (SELECT CASE WHEN bool_or(jobs.status='running') THEN 'running' WHEN count(*) > 0 THEN 'queued' END FROM card_ai_comment_jobs jobs WHERE jobs.card_id=c.id AND jobs.status IN ('queued','running')),
-        (SELECT 'error' WHERE EXISTS(SELECT 1 FROM notifications failed WHERE failed.user_id=$2 AND failed.card_id=c.id
-          AND failed.kind='prompt_execution' AND failed.title='Falha no prompt' AND failed.read_at IS NULL)),
-        (SELECT latest.status FROM card_ai_runs latest WHERE latest.card_id=c.id ORDER BY latest.started_at DESC,latest.id DESC LIMIT 1)),
-        'finished_at',NULLIF(GREATEST(
-          COALESCE((SELECT latest.finished_at FROM card_ai_runs latest WHERE latest.card_id=c.id ORDER BY latest.started_at DESC,latest.id DESC LIMIT 1),'-infinity'::timestamptz),
-          COALESCE((SELECT max(n.created_at) FROM notifications n WHERE n.user_id=$2 AND n.card_id=c.id AND n.kind IN ('prompt_execution','card_execution')),'-infinity'::timestamptz)),
-          '-infinity'::timestamptz),
-        'unread',EXISTS(SELECT 1 FROM notifications n WHERE n.user_id=$2 AND n.card_id=c.id
-          AND n.kind='prompt_execution' AND n.title<>'Prompt na fila' AND n.read_at IS NULL))) AS prompt,
       (c.due_date IS NOT NULL AND c.due_date<now()) AS overdue,
       COALESCE((SELECT json_agg(json_build_object('id',label.id,'name',label.name,'color',label.color) ORDER BY label.name,label.id) FROM card_labels cl JOIN labels label ON label.id=cl.label_id WHERE cl.card_id=c.id),'[]'::json) AS labels,
       (SELECT count(*)::int FROM comments cm WHERE cm.card_id=c.id) AS comment_count,
@@ -380,7 +338,6 @@ class Service {
       FROM cards slot JOIN lists li ON li.id=slot.list_id
       JOIN cards c ON c.id=COALESCE(slot.mirror_source_id,slot.id)
       JOIN lists source_list ON source_list.id=c.list_id JOIN boards source_board ON source_board.id=source_list.board_id
-      LEFT JOIN ai_projects p ON p.id=COALESCE(c.ai_project_id,(SELECT ai_default_project_id FROM boards WHERE id=source_board.id)) JOIN users u ON u.id=$2
       WHERE li.board_id=$1 AND li.archived_at IS NULL AND slot.archived_at IS NULL AND c.archived_at IS NULL
         AND NOT EXISTS(SELECT 1 FROM vault_items vaulted WHERE vaulted.card_id=c.id)
       ORDER BY slot.position,slot.created_at`, [boardId,userId]);
@@ -908,12 +865,6 @@ class Service {
       }
       order.splice(index,0,...created.map(card=>card.id as string));
       for (let i=0;i<order.length;i++) await client.query('UPDATE cards SET position=$2 WHERE id=$1',[order[i],i]);
-      const project=(await client.query<{name:string}>('SELECT p.name FROM boards b JOIN ai_projects p ON p.id=b.ai_default_project_id WHERE b.id=$1',[boardId])).rows[0];
-      if(project){
-        const existing=(await client.query<{id:string}>('SELECT id FROM labels WHERE board_id=$1 AND name=$2 LIMIT 1',[boardId,project.name])).rows[0];
-        const labelId=existing?.id||(await client.query<{id:string}>('INSERT INTO labels(board_id,name,color) VALUES($1,$2,$3) RETURNING id',[boardId,project.name,'green_dark'])).rows[0].id;
-        await client.query('INSERT INTO card_labels(card_id,label_id) SELECT id,$2 FROM unnest($1::uuid[]) AS cards(id) ON CONFLICT DO NOTHING',[created.map(card=>card.id),labelId]);
-      }
       await client.query('COMMIT');
     } catch(error) { await client.query('ROLLBACK'); throw error; } finally { client.release(); }
     await this.features.record(userId,boardId,null,'card_created',titles.length===1?`criou o cartão ${titles[0]}`:`criou ${titles.length} cartões na lista`);
@@ -1023,10 +974,9 @@ class Service {
       // Close any work that has not started yet. A worker that claims a run
       // concurrently will change it to running, which the following check catches.
       await client.query("UPDATE card_runs SET status='cancelled',error='Cartão excluído.',finished_at=now() WHERE card_id=$1 AND status='queued'",[id]);
-      await client.query("UPDATE card_ai_runs SET status='cancelled',error='Cartão excluído.',finished_at=now() WHERE card_id=$1 AND status IN ('queued','waiting_answer')",[id]);
       const activeRun=await client.query(`SELECT
         EXISTS(SELECT 1 FROM card_runs WHERE card_id=$1 AND status='running')
-        OR EXISTS(SELECT 1 FROM card_ai_runs WHERE card_id=$1 AND status='running') AS active`,[id]);
+        AS active`,[id]);
       if(activeRun.rows[0]?.active){await client.query('ROLLBACK');fail('Não é possível excluir um cartão enquanto houver uma execução ativa.',409);}
       await client.query('DELETE FROM cards WHERE id=$1',[id]);
       await client.query('COMMIT');
@@ -1036,10 +986,9 @@ class Service {
   }
   async cardDetails(id: string,userId: string) {
     await this.cardBoard(id,userId,true);
-    const comments = await this.db.query(`SELECT c.id,c.body,c.created_at,c.edited_at,u.id AS author_id,COALESCE(c.author_label,u.name) AS author_name,c.author_label IS NOT NULL AS is_ai,
-      jobs.status AS ai_status,jobs.error AS ai_error,
+    const comments = await this.db.query(`SELECT c.id,c.body,c.created_at,c.edited_at,u.id AS author_id,COALESCE(c.author_label,u.name) AS author_name,
       COALESCE((SELECT json_agg(json_build_object('id',a.id,'kind',a.kind,'name',a.name,'url',a.url,'target_id',a.target_id,'mime_type',a.mime_type,'size_bytes',a.size_bytes)) FROM comment_attachments a WHERE a.comment_id=c.id),'[]'::json) AS attachments
-      FROM comments c JOIN users u ON u.id=c.author_id LEFT JOIN card_ai_comment_jobs jobs ON jobs.comment_id=c.id WHERE c.card_id=$1 ORDER BY c.created_at DESC,c.author_label IS NULL,c.id DESC`,[id]);
+      FROM comments c JOIN users u ON u.id=c.author_id WHERE c.card_id=$1 ORDER BY c.created_at DESC,c.author_label IS NULL,c.id DESC`,[id]);
     const checklist = await this.db.query('SELECT id,text,completed,position,due_date FROM checklist_items WHERE card_id=$1 ORDER BY position',[id]);
     const externalResources=await this.db.query(`SELECT id,plugin_id,connection_id,resource_type,external_id,external_parent_id,url,etag,metadata,created_at,updated_at
       FROM external_resources WHERE owner_id=$2 AND orbit_entity_type='card' AND orbit_entity_id=$1 ORDER BY created_at`,[id,userId]);
@@ -1050,14 +999,11 @@ class Service {
     const boardId=await this.contentCard(id,userId);
     const text = value(body.body,'Comentário',5000);
     this.assertCardTextSafe(text);
-    const execute = body.execute === true;
     if(body.attachments!==undefined&&(!Array.isArray(body.attachments)||body.attachments.length>10))fail('Anexos inválidos.');
-    const promptSettings=execute ? await this.prompts.commentSettings(id,userId) : null;
     const preparedAttachments:PreparedCommentAttachment[]=[];
     for(const attachment of (body.attachments||[]) as unknown[])preparedAttachments.push(await this.prepareCommentAttachment(userId,attachment));
     const {comment,fileAttachmentIds}=await insertCommentBundle(this.db.pool,{cardId:id,userId,body:text,attachments:preparedAttachments});
     for(const attachmentId of fileAttachmentIds)void this.backups?.syncAttachment(userId,'comment',attachmentId).catch(error=>console.warn(`Attachment backup: ${(error as Error).message}`));
-    if(promptSettings){await this.prompts.enqueueComment(comment.id as string,id,userId,promptSettings);await this.prompts.startCommentQueue(id,userId);}
     await this.features.record(userId,boardId,id,'comment',`comentou: ${text.slice(0,180)}`);
     await this.features.mention(userId,boardId,id,text);
     await this.features.notifyAssignees(userId,boardId,id,'comment','Novo comentário',text);
@@ -1094,20 +1040,18 @@ class Service {
     return {kind:attachmentKind,name,url,targetId,mimeType,data};
   }
   async updateComment(id:string,userId:string,body:Payload){
-    uuid(id);const old=await this.db.one('SELECT c.author_id,c.author_label,c.card_id,l.board_id,jobs.status AS ai_status FROM comments c JOIN cards card ON card.id=c.card_id JOIN lists l ON l.id=card.list_id LEFT JOIN card_ai_comment_jobs jobs ON jobs.comment_id=c.id WHERE c.id=$1',[id]);
-    if(!old)fail('Comentário não encontrado.',404);await this.member(old!.board_id,userId);if(old!.author_label)fail('Comentários do GPT não podem ser editados.',403);if(old!.ai_status)fail('Comentários que fazem parte do chat não podem ser editados.',409);if(old!.author_id!==userId)fail('Você só pode editar seus comentários.',403);
+    uuid(id);const old=await this.db.one('SELECT c.author_id,c.author_label,c.card_id,l.board_id FROM comments c JOIN cards card ON card.id=c.card_id JOIN lists l ON l.id=card.list_id WHERE c.id=$1',[id]);
+    if(!old)fail('Comentário não encontrado.',404);await this.member(old!.board_id,userId);if(old!.author_label)fail('Este comentário é de sistema e não pode ser editado.',403);if(old!.author_id!==userId)fail('Você só pode editar seus comentários.',403);
     const text=value(body.body,'Comentário',5000);this.assertCardTextSafe(text);const updated=await this.db.one('UPDATE comments SET body=$2,edited_at=now() WHERE id=$1 RETURNING *',[id,text]);
     await this.features.record(userId,old!.board_id,old!.card_id,'comment_updated','editou um comentário');return updated;
   }
   async deleteComment(id: string,userId: string) {
     uuid(id);
-    const row = await this.db.one('SELECT cm.author_id,cm.author_label,l.board_id,jobs.status AS ai_status,jobs.answer_comment_id FROM comments cm JOIN cards c ON c.id=cm.card_id JOIN lists l ON l.id=c.list_id LEFT JOIN card_ai_comment_jobs jobs ON jobs.comment_id=cm.id WHERE cm.id=$1',[id]);
+    const row = await this.db.one('SELECT cm.author_id,cm.author_label,l.board_id FROM comments cm JOIN cards c ON c.id=cm.card_id JOIN lists l ON l.id=c.list_id WHERE cm.id=$1',[id]);
     if (!row) return fail('Comentário não encontrado.',404);
     await this.member(row.board_id,userId);
-    if(row.author_label)fail('Comentários do GPT não podem ser excluídos.',403);
+    if(row.author_label)fail('Este comentário é de sistema e não pode ser excluído.',403);
     if (row.author_id !== userId) fail('Você só pode excluir seus comentários.',403);
-    if(row.ai_status)fail('Comentários que fazem parte do chat não podem ser excluídos.',409);
-    if(row.answer_comment_id)await this.db.query('DELETE FROM comments WHERE id=$1',[row.answer_comment_id]);
     await this.db.query('DELETE FROM comments WHERE id=$1',[id]); return {ok:true};
   }
   async commentAttachmentContent(id:string,userId:string,response:Response){
@@ -1115,7 +1059,7 @@ class Service {
     if(!row)fail('Anexo não encontrado.',404);await this.contentCard(row!.card_id,userId);if(row!.kind!=='file'||!row!.data)fail('Arquivo indisponível.',404);
     response.setHeader('Content-Type',row!.mime_type||'application/octet-stream');response.setHeader('Content-Length',row!.data.length);response.setHeader('X-Content-Type-Options','nosniff');response.setHeader('Content-Disposition',`attachment; filename*=UTF-8''${encodeURIComponent(row!.name)}`);response.send(row!.data);
   }
-  async cardEmail(id:string,userId:string){await this.contentCard(id,userId);const domain=process.env.COMMENT_EMAIL_DOMAIN||'orbit.local';return {address:`card+${id}@${domain}`,enabled:Boolean(process.env.COMMENT_EMAIL_DOMAIN),instructions:'Configure your email provider to forward messages to the Orbit inbound endpoint.'};}
+  async cardEmail(id:string,userId:string){await this.contentCard(id,userId);const domain=process.env.COMMENT_EMAIL_DOMAIN||'orbit.local';return {address:`card+${id}@${domain}`,enabled:Boolean(process.env.COMMENT_EMAIL_DOMAIN),instructions:'Configure your email provider to forward messages to the Orbita inbound endpoint.'};}
   async inboundComment(body:Payload,token:string|undefined){if(!process.env.EMAIL_INGEST_TOKEN||token!==process.env.EMAIL_INGEST_TOKEN)fail('Canal de e-mail não autorizado.',401);const cardId=uuid(value(body.card_id,'Cartão',36));const row=await this.db.one('SELECT l.board_id FROM cards c JOIN lists l ON l.id=c.list_id WHERE c.id=$1',[cardId]);if(!row)fail('Cartão não encontrado.',404);const account=await this.db.one('SELECT id FROM users WHERE email=$1',[SINGLE_EMAIL]);const text=value(body.body,'Comentário',5000);this.assertCardTextSafe(text);const comment=await this.db.one('INSERT INTO comments(card_id,author_id,body) VALUES($1,$2,$3) RETURNING *',[cardId,account!.id,text]);await this.features.record(account!.id,row!.board_id,cardId,'email_comment','comentou por e-mail');return comment;}
   async createChecklist(id: string,userId: string,body: Payload) {
     const boardId=await this.contentCard(id,userId);
@@ -1203,24 +1147,13 @@ class Service {
 
 @Controller()
 class ApiController {
-  constructor(@Inject(Service) private service: Service,@Inject(PromptSessionsService) private prompts:PromptSessionsService,@Inject(PluginRegistry) private plugins:PluginRegistry,@Inject(Db) private db:Db,@Inject(BackupService) private backupService:BackupService,@Inject(QueueManagement) private queues:QueueManagement,@Inject(AuthLifecycle) private auth:AuthLifecycle,@Inject(RequestRateLimiter) private requestLimits:RequestRateLimiter,@Inject(SocialLoginService) private social:SocialLoginService,@Inject(AccessService) private access:AccessService) {}
+  constructor(@Inject(Service) private service: Service,@Inject(PluginRegistry) private plugins:PluginRegistry,@Inject(Db) private db:Db,@Inject(BackupService) private backupService:BackupService,@Inject(AuthLifecycle) private auth:AuthLifecycle,@Inject(RequestRateLimiter) private requestLimits:RequestRateLimiter,@Inject(SocialLoginService) private social:SocialLoginService,@Inject(AccessService) private access:AccessService) {}
   private async checkRequestLimit(operation:string,req:Request,response:Response,identity:string,identityLimit:number,originLimit:number,windowMs:number){
     const origin=req.ip||req.socket.remoteAddress||'unknown';
     const result=await this.requestLimits.consume(operation,[{kind:'identity',value:identity,limit:identityLimit},{kind:'origin',value:origin,limit:originLimit}],windowMs);
     if(!result.allowed){response.setHeader('Retry-After',String(result.retryAfterSeconds));response.setHeader('Cache-Control','no-store');}
     return result;
   }
-  @Get('codex/limits') async codexLimits(@Req() req:Request){
-    this.service.user(req);
-    try{return await readCodexLimits()}catch(error){return fail((error as Error).message,502)}
-  }
-  @Get('codex/queue') async codexQueue(@Req() req:Request){
-    const userId=this.service.user(req);
-    await enforceCodexQuota(this.db);
-    return {...await this.queues.settings(userId),waitingAnswers:await this.prompts.waitingAnswers(userId)};
-  }
-  @Patch('codex/queue') setCodexQueue(@Req() req:Request,@Body() body:Payload){return this.queues.update(this.service.user(req),body)}
-  @Get('codex/queues') allQueues(@Req() req:Request){return this.queues.list(this.service.user(req)).then(result=>({...result,aiAvailable:this.plugins.isEnabled('ai')}))}
   @Get('architecture') architecture(@Req() req:Request) { this.service.user(req);return orbitArchitecture; }
   @Get('auth/social/providers') socialProviders(){return this.social.listProviders()}
   @Post('auth/social/:provider/start') async socialLoginStart(@Req() req:Request,@Res({passthrough:true}) response:Response,@Param('provider') provider:string){const limit=await this.checkRequestLimit('auth.social.start',req,response,provider,10,40,15*60_000);if(!limit.allowed)throw new HttpException('Limite de tentativas atingido.',429);response.setHeader('Cache-Control','no-store');return this.social.start(provider)}
@@ -1312,33 +1245,13 @@ class ApiController {
   @Patch('notebooks/:id') updateNotebook(@Req() req:Request,@Param('id') id:string,@Body() body:Payload){return this.service.updateNotebook(id,this.service.user(req),body);}
   @Delete('notebooks/:id') deleteNotebook(@Req() req:Request,@Param('id') id:string){return this.service.deleteNotebook(id,this.service.user(req));}
   @Post('notebooks/:id/copy-to-card') copyNotebookToCard(@Req() req:Request,@Param('id') id:string,@Body() body:Payload){return this.service.copyNotebookToCard(id,this.service.user(req),body);}
-  @Post('cards/ai/merge') aiMerge(@Req() req:Request,@Body() body:Payload){return this.service.aiMerge(this.service.user(req),body);}
-  @Get('tools/diagnostics') toolDiagnostics(@Req() req:Request){return this.prompts.toolDiagnostics(this.service.user(req));}
-  @Post('ai/email-summary') aiEmailSummary(@Req() req:Request,@Body() body:Payload){return this.service.aiEmailSummary(this.service.user(req),body);}
   @Post('email/cards') createEmailCard(@Req() req:Request,@Body() body:Payload){return this.service.createEmailCard(this.service.user(req),body);}
   @Post('email/inbox') inboundEmailCard(@Req() req:Request,@Body() body:Payload){return this.service.inboundEmailCard(body,typeof req.headers['x-orbit-email-token']==='string'?req.headers['x-orbit-email-token']:undefined)}
-  @Post('cards/:id/ai') aiCard(@Req() req:Request,@Param('id') id:string,@Body() body:Payload){return this.service.aiCard(id,this.service.user(req),body);}
-  @Post('cards/:id/comments/ai') aiComment(@Req() req:Request,@Param('id') id:string,@Body() body:Payload){return this.service.aiComment(id,this.service.user(req),body);}
-  @Get('ai/models') aiModels(){return this.prompts.models();}
-  @Patch('ai/settings') updateGlobalAiSettings(@Req() req:Request,@Body() body:Payload){return this.prompts.updateGlobal(this.service.user(req),body);}
-  @Get('ai/projects') aiProjects(@Req() req:Request){return this.prompts.projects(this.service.user(req));}
-  @Get('ai/execution-projects') aiExecutionProjects(@Req() req:Request){return this.prompts.executionProjects(this.service.user(req));}
-  @Get('ai/projects/directories') aiProjectDirectories(@Req() req:Request,@Query('path') path?:string){this.service.user(req);return this.prompts.projectDirectories(path);}
-  @Post('ai/projects/directories') createAiProjectDirectory(@Req() req:Request,@Body() body:Payload){this.service.user(req);return this.prompts.createProjectDirectory(body);}
-  @Post('ai/projects') createAiProject(@Req() req:Request,@Body() body:Payload){return this.prompts.createProject(this.service.user(req),body);}
-  @Patch('ai/projects/:id') updateAiProject(@Req() req:Request,@Param('id') id:string,@Body() body:Payload){return this.prompts.updateProject(this.service.user(req),id,body);}
-  @Delete('ai/projects/:id') deleteAiProject(@Req() req:Request,@Param('id') id:string){return this.prompts.deleteProject(this.service.user(req),id);}
-  @Patch('boards/:id/prompt-settings') updateBoardPrompt(@Req() req:Request,@Param('id') id:string,@Body() body:Payload){return this.prompts.updateBoard(id,this.service.user(req),body);}
-  @Patch('cards/:id/prompt-settings') updateCardPrompt(@Req() req:Request,@Param('id') id:string,@Body() body:Payload){return this.prompts.updateCard(id,this.service.user(req),body);}
 
 
 
 
 
-  @Get('cards/:id/prompt-runs') promptRuns(@Req() req:Request,@Param('id') id:string){return this.prompts.runs(id,this.service.user(req));}
-  @Post('cards/:id/prompt-runs') executePrompt(@Req() req:Request,@Param('id') id:string,@Body() body:Payload){return this.prompts.execute(id,this.service.user(req),body);}
-  @Post('cards/:id/prompt-runs/:runId/answer') answerPrompt(@Req() req:Request,@Param('id') id:string,@Param('runId') runId:string,@Body() body:Payload){return this.prompts.answerRun(id,runId,this.service.user(req),body);}
-  @Post('cards/:id/prompt-runs/:runId/cancel') cancelPrompt(@Req() req:Request,@Param('id') id:string,@Param('runId') runId:string){return this.prompts.cancelRun(id,runId,this.service.user(req));}
   @Get('boards') boards(@Req() req: Request,@Query('status') status='active') { return this.service.boards(this.service.user(req),status); }
   @Post('boards') createBoard(@Req() req: Request,@Body() body: Payload) { return this.service.createBoard(this.service.user(req),body); }
   @Get('boards/:id') board(@Req() req: Request,@Param('id') id: string) { return this.service.board(id,this.service.user(req)); }
@@ -1385,7 +1298,6 @@ class ApiController {
     if(Array.isArray(body.attachments)&&body.attachments.length){const limit=await this.checkRequestLimit('attachment.comment-upload',req,response,actor,configuredRequestLimit('ORBIT_RATE_LIMIT_UPLOAD_IDENTITY',30),configuredRequestLimit('ORBIT_RATE_LIMIT_UPLOAD_ORIGIN',120),60_000);if(!limit.allowed)throw new HttpException('Limite de envio de anexos atingido. Tente novamente em instantes.',429);}
     return this.service.comment(id,actor,body);
   }
-  @Post('comments/:id/execute') executeComment(@Req() req: Request,@Param('id') id: string) { return this.prompts.executeSavedComment(id,this.service.user(req)); }
   @Get('cards/:id/comment-email') commentEmail(@Req() req:Request,@Param('id') id:string){return this.service.cardEmail(id,this.service.user(req));}
   @Post('email/comments') inboundComment(@Req() req:Request,@Body() body:Payload){return this.service.inboundComment(body,typeof req.headers['x-orbit-email-token']==='string'?req.headers['x-orbit-email-token']:undefined)}
   @Patch('comments/:id') updateComment(@Req() req:Request,@Param('id') id:string,@Body() body:Payload){return this.service.updateComment(id,this.service.user(req),body)}
@@ -1399,7 +1311,7 @@ class ApiController {
   @Post('cards/:cardId/labels/:labelId/toggle') toggleLabel(@Req() req: Request,@Param('cardId') cardId: string,@Param('labelId') labelId: string) { return this.service.toggleLabel(cardId,labelId,this.service.user(req)); }
 }
 
-@Module({ imports:[AiPluginModule], providers: [{provide:OrbitKnowledgeRetrievalService,useFactory:(db:Db,embeddings:OrbitEmbeddingsService)=>new OrbitKnowledgeRetrievalService(db,embeddings),inject:[Db,OrbitEmbeddingsService]},{provide:OrbitKnowledgeRetentionService,useFactory:(db:Db)=>new OrbitKnowledgeRetentionService(db),inject:[Db]},WebhooksService,EnvironmentControl,CoreCompatibilityReport,VaultService,RecordCardsService,ExtensionRecords,DocumentScanner,MonitoringService,QueueManagement,...aiCardProviders,CardLayoutsService,CardTypesService,BoardViewsService,AccessManagement,AccessService,AccessGuard,AuthLifecycle,MfaService,SocialLoginService,{provide:'AUTH_MAILER',useClass:SmtpAuthMailer},RequestRateLimiter,WorkspacesService,WorkspaceBrandingService,AlexaOrbitService,AlexaSecurity,{provide:ORBIT_VOICE_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),scheduleCard:(card:string,owner:string,schedule:unknown)=>service.updateCard(card,owner,{schedule})}),inject:[Service]},CloudflareTunnelPlugin, Db, FeaturesService, Service, CardExtensionsService, OrbitEvents, TrelloSyncService, PromptSessionsService, ProjectRegistry, SecretVault, GoogleCredentials,GoogleDriveBackupPlugin,BackupService,PluginNotifications, OrbitCardCalendarSource, GoogleCalendarPlugin, CalendarService, MailConnectionClient, GmailProvider, OutlookMailProvider, MailService, GitHubClient, GitHubPlugin, GitPlugin, DropboxClient, DropboxPlugin, MicrosoftGraphClient, MicrosoftGraphSubscriptionManager, OutlookCalendarPlugin, MicrosoftTeamsPlugin, PlannerPlugin,LocalCommandExecutor,SshCommandExecutor,DeliveryCredentialService,DeliveryGitService,DeliveryHandlers,DeliveryManagement,DeliveryRunner,
+@Module({ providers: [WebhooksService,EnvironmentControl,CoreCompatibilityReport,VaultService,RecordCardsService,ExtensionRecords,DocumentScanner,MonitoringService,CardLayoutsService,CardTypesService,BoardViewsService,AccessManagement,AccessService,AccessGuard,AuthLifecycle,MfaService,SocialLoginService,{provide:'AUTH_MAILER',useClass:SmtpAuthMailer},RequestRateLimiter,WorkspacesService,WorkspaceBrandingService,CloudflareTunnelPlugin, Db, FeaturesService, Service, CardExtensionsService, OrbitEvents, TrelloSyncService, SecretVault, GoogleCredentials,GoogleDriveBackupPlugin,BackupService,PluginNotifications, OrbitCardCalendarSource, GoogleCalendarPlugin, CalendarService, MailConnectionClient, GmailProvider, OutlookMailProvider, MailService, GitHubClient, GitHubPlugin, GitPlugin, DropboxClient, DropboxPlugin, MicrosoftGraphClient, MicrosoftGraphSubscriptionManager, OutlookCalendarPlugin, MicrosoftTeamsPlugin, PlannerPlugin,LocalCommandExecutor,SshCommandExecutor,DeliveryCredentialService,DeliveryGitService,DeliveryHandlers,DeliveryManagement,DeliveryRunner,
   {provide:BackupDestinationRegistry,useFactory:(drive:GoogleDriveBackupPlugin)=>{const registry=new BackupDestinationRegistry();registry.register(drive);return registry},inject:[GoogleDriveBackupPlugin]},
   {provide:CommandExecutorRegistry,useFactory:(local:LocalCommandExecutor,ssh:SshCommandExecutor)=>{const registry=new CommandExecutorRegistry();registry.register(local);registry.register(ssh);return registry},inject:[LocalCommandExecutor,SshCommandExecutor]},
   {provide:DeploymentStrategyRegistry,useFactory:()=>new DeploymentStrategyRegistry()},
@@ -1407,7 +1319,7 @@ class ApiController {
   {provide:StepHandlerRegistry,useFactory:(handlers:DeliveryHandlers,deployments:DeploymentStrategyRegistry,promotions:PromotionStrategyRegistry)=>{const registry=new StepHandlerRegistry();handlers.register(registry,deployments,promotions);return registry},inject:[DeliveryHandlers,DeploymentStrategyRegistry,PromotionStrategyRegistry]},
   {provide:CalendarSourceRegistry,useFactory:(orbit:OrbitCardCalendarSource,google:GoogleCalendarPlugin,outlook:OutlookCalendarPlugin)=>{const registry=new CalendarSourceRegistry();registry.register(orbit);registry.register(google);registry.register(outlook);return registry;},inject:[OrbitCardCalendarSource,GoogleCalendarPlugin,OutlookCalendarPlugin]},
   {provide:MailProviderRegistry,useFactory:(gmail:GmailProvider,outlook:OutlookMailProvider)=>{const registry=new MailProviderRegistry();registry.register(gmail);registry.register(outlook);return registry;},inject:[GmailProvider,OutlookMailProvider]},
-  {provide:PluginRegistry,useFactory:async(db:Db,ai:CodexAiService,google:GoogleCalendarPlugin,mail:MailService,github:GitHubPlugin,git:GitPlugin,dropbox:DropboxPlugin,outlook:OutlookCalendarPlugin,teams:MicrosoftTeamsPlugin,planner:PlannerPlugin,ssh:SshCommandExecutor,delivery:DeliveryRunner,deliveryGit:DeliveryGitService,backups:BackupService,cloudflare:CloudflareTunnelPlugin)=>{const registry=new PluginRegistry(orbitContextRuntime);registry.register(aiPluginDefinition(ai));registry.register(environmentManagementPlugin);registry.register(visualBoardPlugin);registry.register(structuredViewPlugin);registry.register(collectionsPlugin);registry.register(projectBoardsPlugin);registry.register(vaultPlugin);registry.register(processBoardPlugin);registry.register(recordCardsPlugin);registry.register(workspacesPlugin);registry.register(workspaceBrandingPlugin);registry.register(webhooksPlugin);for(const plugin of [...genericPlugins,auditHistoryPlugin])registry.register(plugin);registry.register(safdoulasGovernancePlugin);registry.register(safdoulasRegistryPlugin);registry.register(safdoulasProcessesPlugin);registry.register(safdoulasAccreditorsPlugin);registry.register(safdoulasTriagePlugin);registry.register(safdoulasBlindingPlugin);registry.register(safdoulasAssessmentsPlugin);registry.register(safdoulasDiligencesPlugin);registry.register(safdoulasDecisionsPlugin);registry.register(safdoulasAccreditationPlugin);registry.register(safdoulasReportingPlugin);registry.register(safdoulasPublicPortalPlugin);registry.register(safdoulasDataProtectionPlugin);registry.register(safdoulasCaseworkPlugin);registry.register(alexaOrbitPluginDefinition);registry.setEnabled('alexa-orbit',false);registry.register(cloudflareTunnelPluginDefinition(cloudflare));registry.setEnabled('cloudflare-tunnel',false);registry.register(cardNotificationPlugin);registry.register(trelloPluginDefinition);registry.register(googleCalendarPluginDefinition(google));registry.register(googleDriveBackupPluginDefinition(backups));registry.register(mailPluginDefinition('gmail','Gmail',mail));registry.register(mailPluginDefinition('outlook_mail','Outlook Mail',mail));registry.register(githubPluginDefinition(github));registry.register(gitPluginDefinition(git,deliveryGit));registry.register(sshPluginDefinition(ssh));registry.register(deliveryPluginDefinition(delivery));registry.register(dropboxPluginDefinition(dropbox));registry.register(outlookCalendarPluginDefinition(outlook));registry.register(microsoftTeamsPluginDefinition(teams));registry.register(plannerPluginDefinition(planner));for(const state of await db.query<{plugin_id:string;enabled:boolean}>('SELECT plugin_id,enabled FROM plugin_settings')){try{registry.setEnabled(state.plugin_id,state.enabled)}catch{continue}}for(const row of await db.query<{plugin_id:string;installed:boolean}>('SELECT plugin_id,installed FROM plugin_installations')){try{registry.setInstalled(row.plugin_id,row.installed)}catch{continue}}backups.setVaultAvailability(()=>registry.isEnabled('vault'));ai.setAvailability(()=>registry.isEnabled('ai'));return registry;},inject:[Db,CodexAiService,GoogleCalendarPlugin,MailService,GitHubPlugin,GitPlugin,DropboxPlugin,OutlookCalendarPlugin,MicrosoftTeamsPlugin,PlannerPlugin,SshCommandExecutor,DeliveryRunner,DeliveryGitService,BackupService,CloudflareTunnelPlugin]}, CardExecutionService], controllers:[EnvironmentManagementController,WebhooksController,VaultController,RecordCardsController,SafdoulasAccreditorCertificateController,SafdoulasCaseworkController,ExtensionRecordsController,AuditHistoryController,MonitoringController,CardLayoutsController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,WorkspaceBrandingController,PublicWorkspaceBrandingController,AlexaOrbitController,CloudflareTunnelController, ApiController, EnvironmentSettingsController, FeaturesController, CardExtensionsController,CardExecutionController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController, TrelloController, SafdoulasCommunicationController,SafdoulasPublicAccreditationController,SafdoulasAssessmentRecommendationController,SafdoulasReportingController,SafdoulasPublicPortalController,SafdoulasConcessionDocumentController] })
+  {provide:PluginRegistry,useFactory:async(db:Db,google:GoogleCalendarPlugin,mail:MailService,github:GitHubPlugin,git:GitPlugin,dropbox:DropboxPlugin,outlook:OutlookCalendarPlugin,teams:MicrosoftTeamsPlugin,planner:PlannerPlugin,ssh:SshCommandExecutor,delivery:DeliveryRunner,deliveryGit:DeliveryGitService,backups:BackupService,cloudflare:CloudflareTunnelPlugin)=>{const registry=new PluginRegistry(orbitContextRuntime);registry.register(notebooksPlugin);registry.register(environmentManagementPlugin);registry.register(visualBoardPlugin);registry.register(structuredViewPlugin);registry.register(collectionsPlugin);registry.register(projectBoardsPlugin);registry.register(vaultPlugin);registry.register(processBoardPlugin);registry.register(recordCardsPlugin);registry.register(workspacesPlugin);registry.register(workspaceBrandingPlugin);registry.register(webhooksPlugin);for(const plugin of [...genericPlugins,auditHistoryPlugin])registry.register(plugin);registry.register(safdoulasGovernancePlugin);registry.register(safdoulasRegistryPlugin);registry.register(safdoulasProcessesPlugin);registry.register(safdoulasAccreditorsPlugin);registry.register(safdoulasTriagePlugin);registry.register(safdoulasBlindingPlugin);registry.register(safdoulasAssessmentsPlugin);registry.register(safdoulasDiligencesPlugin);registry.register(safdoulasDecisionsPlugin);registry.register(safdoulasAccreditationPlugin);registry.register(safdoulasReportingPlugin);registry.register(safdoulasPublicPortalPlugin);registry.register(safdoulasDataProtectionPlugin);registry.register(safdoulasCaseworkPlugin);registry.register(cloudflareTunnelPluginDefinition(cloudflare));registry.setEnabled('cloudflare-tunnel',false);registry.register(cardNotificationPlugin);registry.register(trelloPluginDefinition);registry.register(googleCalendarPluginDefinition(google));registry.register(googleDriveBackupPluginDefinition(backups));registry.register(mailPluginDefinition('gmail','Gmail',mail));registry.register(mailPluginDefinition('outlook_mail','Outlook Mail',mail));registry.register(githubPluginDefinition(github));registry.register(gitPluginDefinition(git,deliveryGit));registry.register(sshPluginDefinition(ssh));registry.register(deliveryPluginDefinition(delivery));registry.register(dropboxPluginDefinition(dropbox));registry.register(outlookCalendarPluginDefinition(outlook));registry.register(microsoftTeamsPluginDefinition(teams));registry.register(plannerPluginDefinition(planner));for(const state of await db.query<{plugin_id:string;enabled:boolean}>('SELECT plugin_id,enabled FROM plugin_settings')){try{registry.setEnabled(state.plugin_id,state.enabled)}catch{continue}}for(const row of await db.query<{plugin_id:string;installed:boolean}>('SELECT plugin_id,installed FROM plugin_installations')){try{registry.setInstalled(row.plugin_id,row.installed)}catch{continue}}backups.setVaultAvailability(()=>registry.isEnabled('vault'));return registry;},inject:[Db,GoogleCalendarPlugin,MailService,GitHubPlugin,GitPlugin,DropboxPlugin,OutlookCalendarPlugin,MicrosoftTeamsPlugin,PlannerPlugin,SshCommandExecutor,DeliveryRunner,DeliveryGitService,BackupService,CloudflareTunnelPlugin]}], controllers:[EnvironmentManagementController,WebhooksController,VaultController,RecordCardsController,SafdoulasAccreditorCertificateController,SafdoulasCaseworkController,ExtensionRecordsController,AuditHistoryController,MonitoringController,CardLayoutsController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,WorkspaceBrandingController,PublicWorkspaceBrandingController,CloudflareTunnelController, ApiController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController, TrelloController, SafdoulasCommunicationController,SafdoulasPublicAccreditationController,SafdoulasAssessmentRecommendationController,SafdoulasReportingController,SafdoulasPublicPortalController,SafdoulasConcessionDocumentController] })
 class AppModule {}
 
 async function bootstrap() {
@@ -1417,24 +1329,17 @@ async function bootstrap() {
   app.use((req:Request,res:Response,next:NextFunction)=>app.get(AccessService).runRequestContext(next));
   app.enableShutdownHooks();
   app.useGlobalGuards(app.get(AccessGuard));
-  const trustedProxies=(process.env.ORBIT_TRUSTED_PROXY_CIDRS||'').split(',').map(value=>value.trim()).filter(Boolean);
+  const trustedProxies=(process.env.ORBIT_TRUSTED_PROXY_CIDRS||'').split(',').map(value=>value.trim()).filter((origin): origin is string => Boolean(origin));
   if(trustedProxies.length)app.getHttpAdapter().getInstance().set('trust proxy',trustedProxies);
-  app.enableCors({ origin: process.env.WEB_ORIGIN || 'http://localhost:3000' });
-  app.use('/integrations/alexa/orbit',alexaOrbitBodyParser);
-  app.use('/integrations/alexa/orbit',async(req:Request,res:Response,next:NextFunction)=>{
-    try{
-      const origin=req.ip||req.socket.remoteAddress||'unknown';
-      const limit=await app.get(RequestRateLimiter).consume('alexa.request',[{kind:'origin',value:origin,limit:configuredRequestLimit('ORBIT_RATE_LIMIT_ALEXA_ORIGIN',120)}],60_000);
-      if(!limit.allowed)return res.setHeader('Retry-After',String(limit.retryAfterSeconds)),res.setHeader('Cache-Control','no-store'),res.status(429).json({message:'Limite de solicitações atingido.'});
-      return next();
-    }catch(error){return next(error)}
-  });
-  app.use((req:Request,res:Response,next:()=>void)=>{if(!['GET','HEAD','OPTIONS'].includes(req.method)&&!req.path.startsWith('/environment-management')&&existsSync(process.env.ORBIT_PLATFORM_MAINTENANCE_FILE || '/data/config/.platform-maintenance.json')){res.status(503).json({message:'Atualização do ambiente em andamento. Tente novamente após a publicação.'});return}next()});
+  const webCorsOrigins=[process.env.WEB_ORIGIN||'http://localhost:3000',process.env.WEB_LOCAL_ORIGIN].filter((origin): origin is string => Boolean(origin));
+  const allowWebOrigin=(origin:string|undefined,callback:(error:Error|null,allowed?:boolean)=>void)=>callback(null,!origin||webCorsOrigins.includes(origin));
+  app.enableCors({ origin: allowWebOrigin });
+    app.use((req:Request,res:Response,next:()=>void)=>{if(!['GET','HEAD','OPTIONS'].includes(req.method)&&!req.path.startsWith('/environment-management')&&existsSync(process.env.ORBIT_PLATFORM_MAINTENANCE_FILE || '/data/config/.platform-maintenance.json')){res.status(503).json({message:'Atualização do ambiente em andamento. Tente novamente após a publicação.'});return}next()});
   app.use('/auth/social',urlencoded({extended:false,limit:'16kb',parameterLimit:20}));
   app.use(json({limit:'16mb'}));
   app.use(app.get(MonitoringService).requestMiddleware);
+  app.use('/ai',(_req:Request,res:Response)=>res.status(404).json({message:'IA não está habilitada neste produto.'}));
   const plugins=app.get(PluginRegistry);
-  app.get(CodexAiService).setAvailability(()=>plugins.isEnabled('ai'));
   app.get(AccessService).registerPlugins(plugins.catalog());
   app.get(AccessService).bindPlugins(plugins.list(),pluginId=>plugins.isEnabled(pluginId));
   installVaultAccess(plugins,app.get(AccessService));
@@ -1452,7 +1357,7 @@ async function bootstrap() {
     const path=req.path;let pluginId:string|undefined;
     pluginId=plugins.routePlugin(path);
     if(!pluginId&&(path==='/workspaces'||path.startsWith('/workspaces/')))pluginId='workspaces';
-    else if(!pluginId&&(path==='/planner'||path.startsWith('/planner/')||path==='/ai/schedule'))pluginId='planner';
+    else if(!pluginId&&(path==='/planner'||path.startsWith('/planner/')))pluginId='planner';
     else if(path==='/github'||path.startsWith('/github/'))pluginId='github';
     else if(path==='/git'||path.startsWith('/git/'))pluginId='git';
     else if(path==='/delivery'||path.startsWith('/delivery/'))pluginId='delivery';
@@ -1465,16 +1370,11 @@ async function bootstrap() {
     else if(path==='/mail'||path.startsWith('/mail/')){const provider=path.split('/')[2];if(provider==='gmail')pluginId='gmail';else if(provider==='outlook_mail')pluginId='outlook_mail';else if(!plugins.isEnabled('gmail')&&!plugins.isEnabled('outlook_mail'))return res.status(409).json({message:'Os plugins de e-mail estão desativados.'});}
     else if(/^\/(?:boards|lists)\/[^/]+\/trello(?:\/|$)/.test(path))pluginId='trello';
     if(pluginId&&!plugins.isEnabled(pluginId))return res.status(409).json({message:'Este plugin ou uma dependência está desativado.'});
-    const card=path.match(/^\/cards\/([^/]+)\/(?:ai|comments\/ai|prompt-runs|prompt-settings|runs)(?:\/|$)/);
-    const savedComment=path.match(/^\/comments\/([^/]+)\/execute$/);
-    if(!['GET','HEAD'].includes(req.method)&&(card||savedComment)){
-      void (async()=>{const user=await app.get(AccessService).authenticate(String(req.headers.authorization||'').replace(/^Bearer /,''));const id=card?.[1]||(await app.get(Db).one<{card_id:string}>('SELECT card_id FROM comments WHERE id=$1',[savedComment![1]]))?.card_id;if(!id)throw new HttpException('Cartão não encontrado.',404);const layout=await app.get(CardLayoutsService).get(id,user.id);if(layout.executionBlocked)throw new HttpException('Este cartão é Contexto. Classifique-o como Executável para iniciar uma execução.',409);if(!layout.slots.includes('ai.controls'))throw new HttpException('Adicione o plugin de IA a este cartão antes de executar.',409);next()})().catch(error=>res.status(error instanceof HttpException?error.getStatus():500).json({message:error instanceof Error?error.message:'Não foi possível validar o plugin.'}));return;
-    }
     next();
   });
   const events=app.get(OrbitEvents);
   const features=app.get(FeaturesService);
-  const sockets=new Server(app.getHttpServer(),{cors:{origin:process.env.WEB_ORIGIN||'http://localhost:3000'}});
+  const sockets=new Server(app.getHttpServer(),{cors:{origin:allowWebOrigin}});
   sockets.use((socket,next)=>{void app.get(AccessService).authenticate(String(socket.handshake.auth.token||'')).then(async user=>{const roleId=socket.handshake.auth.profileSimulation;if(roleId!==undefined){if(!user.is_root||typeof roleId!=='string')throw new Error('Não autorizado.');const role=await app.get(Db).one<{id:string;name:string;permissions:string[]}>('SELECT id,name,permissions FROM access_roles WHERE id=$1',[roleId]);if(!role)throw new Error('Não autorizado.');socket.data.profileSimulation={actorId:user.id,roleId:role.id,name:role.name,permissions:role.permissions}}socket.data.userId=user.id;next()}).catch(()=>next(new Error('Não autorizado.')))});
   sockets.on('connection',socket=>{
     if(!socket.data.profileSimulation)socket.join(`user:${String(socket.data.userId)}`);

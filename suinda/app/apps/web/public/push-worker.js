@@ -1,9 +1,9 @@
-/* Minimal Web Push worker shared by Orbit products. Keep notification targets same-origin. */
+/* Minimal Web Push worker shared by Orbita products. Keep notification targets same-origin. */
 self.addEventListener("push", (event) => {
   let message = {};
   try { message = event.data ? event.data.json() : {}; }
   catch { message = { body: event.data ? event.data.text() : "Você tem uma nova notificação." }; }
-  const title = typeof message.title === "string" && message.title.trim() ? message.title.slice(0, 120) : "Orbit";
+  const title = typeof message.title === "string" && message.title.trim() ? message.title.slice(0, 120) : "Orbita";
   const body = typeof message.body === "string" ? message.body.slice(0, 500) : "Você tem uma nova notificação.";
   const target = typeof message.target_url === "string" ? message.target_url : typeof message.url === "string" ? message.url : "/";
   let url = "/";

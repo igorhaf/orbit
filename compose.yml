@@ -188,7 +188,7 @@ services:
 
   control:
     build:
-      context: ./forge/app
+      context: ./workspace/app
       dockerfile: tools/orbit-control/Dockerfile
     image: orbit-control:local
     container_name: orbit-control

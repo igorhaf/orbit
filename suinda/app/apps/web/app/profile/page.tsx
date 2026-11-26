@@ -94,7 +94,7 @@ export default function ProfilePage() {
   const [environmentDraft, setEnvironmentDraft] = useState<Record<string,string>>({});
   const [clearEnvironment, setClearEnvironment] = useState<string[]>([]);
   const [savingEnvironment, setSavingEnvironment] = useState(false);
-  const [brandDraft,setBrandDraft]=useState<AppBrand>({app_name:'Orbit',icon_kind:'orbit',custom_icon_data:null,login_tagline:'Seu trabalho, com uma visão mais clara.',login_description:'Acompanhe o que vem pela frente, veja as novidades e organize seus projetos em quadros.',login_benefits:['Tarefas e prazos em destaque','Quadros, listas e cartões','Atividade e notificações em um lugar']});
+  const [brandDraft,setBrandDraft]=useState<AppBrand>({app_name:'Orbita',icon_kind:'orbit',custom_icon_data:null,login_tagline:'Seu trabalho, com uma visão mais clara.',login_description:'Acompanhe o que vem pela frente, veja as novidades e organize seus projetos em quadros.',login_benefits:['Tarefas e prazos em destaque','Quadros, listas e cartões','Atividade e notificações em um lugar']});
   const [savingBrand,setSavingBrand]=useState(false);
   const ready = useHydrated();
   const [tab, setTab] = useState<Tab>("profile");
@@ -369,7 +369,7 @@ export default function ProfilePage() {
           return;
         }
         if ((err as Error & { code?:string }).code !== "PROJECT_DIRECTORY_MISSING") throw err;
-        confirm({ title: "Criar pasta do projeto", description: `${(err as Error).message}\n\nDeseja criar essa pasta no servidor do Orbit e cadastrar o projeto?`, confirmLabel: "Criar pasta", destructive: false }, async () => {
+        confirm({ title: "Criar pasta do projeto", description: `${(err as Error).message}\n\nDeseja criar essa pasta no servidor da Orbita e cadastrar o projeto?`, confirmLabel: "Criar pasta", destructive: false }, async () => {
           const createdProject = await send<AiProject>("/ai/projects", "POST", { ...payload, create_directory:true });
           setProjects(current => [...current, createdProject].sort((a, b) => a.name.localeCompare(b.name)));
           setProjectName("");
@@ -646,7 +646,7 @@ export default function ProfilePage() {
               )}
               <div className="border-t border-[#dfe1e6] px-5 py-4">
                 <h2 className="text-lg font-bold">Acessos recentes</h2>
-                <p className="mt-1 text-xs text-[#626f86]">Entradas confirmadas na sua conta nos últimos 180 dias. O Orbit guarda apenas o tipo de navegador e dispositivo, sem armazenar o endereço IP.</p>
+                <p className="mt-1 text-xs text-[#626f86]">Entradas confirmadas na sua conta nos últimos 180 dias. A Orbita guarda apenas o tipo de navegador e dispositivo, sem armazenar o endereço IP.</p>
                 {loginHistory.length === 0 ? <p className="mt-4 text-sm text-[#626f86]">Os próximos acessos aparecerão aqui.</p> : <ul className="mt-3 divide-y divide-[#f1f2f4]">{loginHistory.map((item) => <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"><span className="font-medium">{item.device_label}</span><time dateTime={item.logged_at} className="text-xs text-[#626f86]">{new Date(item.logged_at).toLocaleString("pt-BR")}</time></li>)}</ul>}
               </div>
               <div className="border-t border-[#dfe1e6] px-5 py-4">
@@ -729,7 +729,7 @@ export default function ProfilePage() {
                           </strong>
                           {project.is_internal_orbit && (
                             <span className="text-xs font-semibold text-[#6554c0]">
-                              Orbit interno
+                              Orbita interno
                             </span>
                           )}
                           <code className="block truncate text-xs text-[#626f86]">
@@ -752,7 +752,7 @@ export default function ProfilePage() {
                               <AiEffortField value={project.ai_default_effort} inheritedValue={user?.ai_default_effort} onChange={(value) => saveProjectAi(project.id, { ai_default_effort: value })} />
                             </div>
                           </details>}
-                          {user?.is_root && <label className="mt-3 flex items-start gap-2 text-xs font-semibold"><input type="checkbox" checked={Boolean(project.is_internal_orbit)} onChange={event=>void saveProjectAi(project.id,{is_internal_orbit:event.target.checked})} className="mt-0.5"/><span>Este projeto é uma instância interna do Orbit<span className="mt-0.5 block font-normal text-[#626f86]">Use para vincular quadros de desenvolvimento a outra instalação do Orbit.</span></span></label>}
+                          {user?.is_root && <label className="mt-3 flex items-start gap-2 text-xs font-semibold"><input type="checkbox" checked={Boolean(project.is_internal_orbit)} onChange={event=>void saveProjectAi(project.id,{is_internal_orbit:event.target.checked})} className="mt-0.5"/><span>Este projeto é uma instância interna da Orbita<span className="mt-0.5 block font-normal text-[#626f86]">Use para vincular quadros de desenvolvimento a outra instalação da Orbita.</span></span></label>}
                           <GitProjectSettings projectId={project.id} isInternalOrbit={project.is_internal_orbit} />
                           <DeliveryProjectSettings projectId={project.id} />
                         </div>
@@ -788,9 +788,9 @@ export default function ProfilePage() {
                     placeholder="/home/meada/projetos/exemplo"
                   />
                 </label>
-                {user?.is_root&&<label className="mt-3 flex items-start gap-2 text-xs font-semibold"><input type="checkbox" checked={projectInternalOrbit} onChange={event=>setProjectInternalOrbit(event.target.checked)} className="mt-0.5"/><span>Este projeto é uma instância interna do Orbit<span className="mt-0.5 block font-normal text-[#626f86]">Classifique repositórios de outras instalações do Orbit para usá-los como referência arquitetural.</span></span></label>}
+                {user?.is_root&&<label className="mt-3 flex items-start gap-2 text-xs font-semibold"><input type="checkbox" checked={projectInternalOrbit} onChange={event=>setProjectInternalOrbit(event.target.checked)} className="mt-0.5"/><span>Este projeto é uma instância interna da Orbita<span className="mt-0.5 block font-normal text-[#626f86]">Classifique repositórios de outras instalações da Orbita para usá-los como referência arquitetural.</span></span></label>}
                 <button type="button" onClick={() => { setDirectoryPickerOpen(true); void browseProjectDirectory(); }} className="mt-2 rounded border border-[#c1c7d0] px-3 py-2 text-xs font-semibold text-[#344563] hover:bg-[#f7f8fa]">Navegar pelas pastas</button>
-                    <p className="mt-2 text-xs text-[#626f86]">Informe ou selecione um caminho absoluto acessível pela API do Orbit. Em instalações Docker, pastas do host precisam estar montadas no contêiner.</p>
+                    <p className="mt-2 text-xs text-[#626f86]">Informe ou selecione um caminho absoluto acessível pela API da Orbita. Em instalações Docker, pastas do host precisam estar montadas no contêiner.</p>
                 <button disabled={savingProject || !projectName.trim() || !projectPath.trim()} className="mt-4 rounded bg-[#0c66e4] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
                   {savingProject ? "Salvando..." : "Adicionar"}
                 </button>
@@ -867,7 +867,7 @@ export default function ProfilePage() {
                 <div><h2 className="text-lg font-bold">Identidade desta instância</h2><p className="text-sm text-[#626f86]">Nome, título do navegador e ícone são salvos separadamente em cada banco de dados.</p></div>
               </div>
               <form onSubmit={saveBrand} className="space-y-5">
-                <label className="block text-sm font-semibold">Nome da aplicação<input required maxLength={80} value={brandDraft.app_name} onChange={event=>setBrandDraft(current=>({...current,app_name:event.target.value}))} className="mt-1 min-h-11 w-full rounded border border-[#8590a2] px-3 py-2 font-normal" placeholder="Ex.: Orbit Dev"/></label>
+                <label className="block text-sm font-semibold">Nome da aplicação<input required maxLength={80} value={brandDraft.app_name} onChange={event=>setBrandDraft(current=>({...current,app_name:event.target.value}))} className="mt-1 min-h-11 w-full rounded border border-[#8590a2] px-3 py-2 font-normal" placeholder="Ex.: Orbita Dev"/></label>
                 <div className="space-y-4 rounded-lg border border-[#dfe1e6] bg-[#f7f8fa] p-4">
                   <div><h3 className="text-sm font-bold">Apresentação da tela de login</h3><p className="mt-1 text-xs text-[#626f86]">Este conteúdo aparece ao lado do formulário em telas maiores.</p></div>
                   <label className="block text-sm font-semibold">Título<textarea required maxLength={180} rows={2} value={brandDraft.login_tagline} onChange={event=>setBrandDraft(current=>({...current,login_tagline:event.target.value}))} className="mt-1 w-full rounded border border-[#8590a2] bg-white px-3 py-2 font-normal"/></label>
@@ -875,7 +875,7 @@ export default function ProfilePage() {
                   <fieldset><legend className="mb-2 text-sm font-semibold">Destaques</legend><div className="space-y-2">{brandDraft.login_benefits.map((item,index)=><div key={index} className="flex gap-2"><input required maxLength={120} aria-label={`Destaque ${index+1}`} value={item} onChange={event=>setBrandDraft(current=>({...current,login_benefits:current.login_benefits.map((benefit,i)=>i===index?event.target.value:benefit)}))} className="min-h-11 min-w-0 flex-1 rounded border border-[#8590a2] bg-white px-3 py-2 text-sm font-normal"/><button type="button" disabled={brandDraft.login_benefits.length<=1} onClick={()=>setBrandDraft(current=>({...current,login_benefits:current.login_benefits.filter((_,i)=>i!==index)}))} className="min-h-11 rounded border border-[#dfe1e6] px-3 text-sm text-[#ae2a19] disabled:opacity-40" aria-label={`Remover destaque ${index+1}`}>Remover</button></div>)}</div><button type="button" disabled={brandDraft.login_benefits.length>=5} onClick={()=>setBrandDraft(current=>({...current,login_benefits:[...current.login_benefits,'']}))} className="mt-2 min-h-10 rounded border border-[#c1c7d0] px-3 text-sm font-semibold disabled:opacity-40">Adicionar destaque</button></fieldset>
                 </div>
                 <fieldset><legend className="mb-2 text-sm font-semibold">Marca do ícone</legend><div className="grid gap-2 sm:grid-cols-3">
-                  <button type="button" aria-pressed={brandDraft.icon_kind==='orbit'} onClick={()=>setBrandDraft(current=>({...current,icon_kind:'orbit',custom_icon_data:null}))} className={`min-h-12 rounded-lg border px-3 text-sm font-semibold ${brandDraft.icon_kind==='orbit'?'border-[#0c66e4] bg-[#e9f2ff] text-[#0c66e4]':'border-[#dfe1e6]'}`}>Marca Orbit atual</button>
+                  <button type="button" aria-pressed={brandDraft.icon_kind==='orbit'} onClick={()=>setBrandDraft(current=>({...current,icon_kind:'orbit',custom_icon_data:null}))} className={`min-h-12 rounded-lg border px-3 text-sm font-semibold ${brandDraft.icon_kind==='orbit'?'border-[#0c66e4] bg-[#e9f2ff] text-[#0c66e4]':'border-[#dfe1e6]'}`}>Marca Orbita atual</button>
                   <button type="button" aria-pressed={brandDraft.icon_kind==='tree_of_life'} onClick={()=>setBrandDraft(current=>({...current,icon_kind:'tree_of_life',custom_icon_data:null}))} className={`min-h-12 rounded-lg border px-3 text-sm font-semibold ${brandDraft.icon_kind==='tree_of_life'?'border-[#0c66e4] bg-[#e9f2ff] text-[#0c66e4]':'border-[#dfe1e6]'}`}>Árvore da vida</button>
                   <label className={`flex min-h-12 cursor-pointer items-center justify-center rounded-lg border px-3 text-center text-sm font-semibold ${brandDraft.icon_kind==='custom'?'border-[#0c66e4] bg-[#e9f2ff] text-[#0c66e4]':'border-[#dfe1e6]'}`}>Enviar ícone<input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={event=>{void uploadBrandIcon(event.target.files?.[0]||null);event.currentTarget.value=''}}/></label>
                 </div><p className="mt-2 text-xs text-[#626f86]">Ícone enviado: PNG, JPEG ou WebP, até 250 KB. A árvore da vida usa tons de vinho, terra e oliva.</p></fieldset>
@@ -972,7 +972,7 @@ export default function ProfilePage() {
                   <div className="border-t border-[#dfe1e6] pt-4">
                     <label className="flex items-center justify-between gap-3 text-sm">
                       <span>
-                        <strong>Notificações enquanto o Orbit está aberto</strong>
+                        <strong>Notificações enquanto a Orbita está aberto</strong>
                         <small className="mt-1 block text-[#626f86]">
                           Avisos locais para atividades recebidas enquanto a aplicação está aberta.
                         </small>
@@ -992,7 +992,7 @@ export default function ProfilePage() {
                     <span>
                       <strong>Notificações push</strong>
                       <small className="mt-1 block text-[#626f86]">
-                        Receba avisos neste dispositivo mesmo com o Orbit fechado. O conteúdo pode aparecer na tela bloqueada.
+                        Receba avisos neste dispositivo mesmo mesmo quando você não estiver usando a Orbita. O conteúdo pode aparecer na tela bloqueada.
                       </small>
                     </span>
                     <input

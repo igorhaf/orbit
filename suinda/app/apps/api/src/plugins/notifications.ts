@@ -251,7 +251,7 @@ export class PluginNotifications implements OnModuleInit, OnModuleDestroy {
           await this.db.query("UPDATE notification_email_deliveries SET status='cancelled',updated_at=now() WHERE id=$1 AND status='sending'", [delivery.id]);
           continue;
         }
-        const product = delivery.notification_plugin_id === "suinda-learning" ? "Suindá" : "Orbit";
+        const product = delivery.notification_plugin_id === "suinda-learning" ? "Suindá" : "Orbita";
         const destination = delivery.target_url ? `${origin}${delivery.target_url}` : `${origin}/profile`;
         const templateValues: Record<WorkspaceEmailTemplateField, string> = {
           learner_name: account.name || "",

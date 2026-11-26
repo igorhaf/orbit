@@ -47,7 +47,7 @@ export function WebhooksPanel({ workspace, canManage }: { workspace: string; can
   }
 
   return <section className="space-y-3 border-t pt-4">
-    <h3 className="font-semibold">Webhooks do Orbit</h3>
+    <h3 className="font-semibold">Webhooks da Orbita</h3>
     <p className="text-sm">Eventos genéricos preservam o contrato existente. Eventos acadêmicos Suindá têm versão própria e enviam somente identificadores de recurso, estado mínimo e data; não enviam nome, e-mail, título, notas, valor ou conteúdo do registro.</p>
     {error && <p role="alert" className="text-[#ae2a19]">{error}</p>}
     {canManage && <form className="grid min-w-0 gap-3" onSubmit={(event) => void create(event)}>

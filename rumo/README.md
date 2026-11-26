@@ -1,6 +1,6 @@
 # rumo
 
-Gerado historicamente da base Forge (runtime `dev`) no commit `48b332820ff271d8c407b2072c6a505af0462a75`. O manifesto preserva essa origem; `product.profile.json` agora usa Workspace (`prod`) como base corrente de comparação. Interface, permissões e lógica continuam reutilizando a base Orbit.
+Gerado historicamente da base Forge (runtime `dev`) no commit `48b332820ff271d8c407b2072c6a505af0462a75`. O manifesto preserva essa origem; `product.profile.json` agora usa Workspace (`prod`) como base corrente de comparação. Interface, permissões e lógica continuam reutilizando a base Orbita.
 
 Execute os comandos abaixo na raiz deste produto.
 
@@ -16,10 +16,10 @@ Os comandos db:migrate e db:seed também podem ser usados separadamente. O runne
 
 A simulação preserva a sessão e o ator de auditoria ROOT e apresenta contexto fictício para todos os papéis do catálogo, incluindo papéis de plugins. Mantenha personas e fixtures isoladas por produto. Rotas ainda ligadas aos dados normais devem falhar fechadas; o modo permanece somente leitura até que as escritas estejam restritas às fixtures. Siga `docs/profile-simulation.md` ao acrescentar fluxos de domínio.
 
-Perfis com `boards.read` também recebem exemplos sintéticos de planejamento, quadro e tarefa, contribuídos pelo plugin Orbit `project-boards`. Esses exemplos são apresentados somente como contexto de simulação; não correspondem a registros persistidos e não habilitam operações.
+Perfis com `boards.read` também recebem exemplos sintéticos de planejamento, quadro e tarefa, contribuídos pelo plugin Orbita `project-boards`. Esses exemplos são apresentados somente como contexto de simulação; não correspondem a registros persistidos e não habilitam operações.
 
 O gerador não inicia serviços. Não copie .env, dados ou credenciais de outros produtos. Plugins filhos devem declarar parentPlugin e dependencies; regras específicas deste produto ficam em plugins próprios. As capacidades não selecionadas continuam no código reutilizável e são desativadas pelo perfil no banco isolado.
 
 ## Produto
 
-Rumo compõe os quadros, listas e cartões do Orbit para gestão visual de projetos. A base inclui quadros de projeto, cartões com checklists, responsáveis, etiquetas, prazos, comentários, anexos e histórico, com busca e filtros do ambiente Orbit. A identidade visual usa tokens próprios e mantém o shell e componentes compartilhados. A geração/edição/execução de código por IA é bloqueada no backend; recursos de IA assistiva permanecem sujeitos às permissões do ambiente.
+Rumo compõe os quadros, listas e cartões da Orbita para gestão visual de projetos. A base inclui quadros de projeto, cartões com checklists, responsáveis, etiquetas, prazos, comentários, anexos e histórico, com busca e filtros do ambiente Orbita. A identidade visual usa tokens próprios e mantém o shell e componentes compartilhados. A geração/edição/execução de código por IA é bloqueada no backend; recursos de IA assistiva permanecem sujeitos às permissões do ambiente.

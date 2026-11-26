@@ -86,19 +86,19 @@ function WhatsAppSettingsWorkspace() {
       if (!active) return;
       setWorkspaces(rows);
       setWorkspaceId(rows[0]?.id || "");
-      if (!rows.length) setError("Nenhum workspace disponível para sua conta.");
+      if (!rows.length) setError("Nenhum grupo disponível para sua conta.");
     }).catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : "Não foi possível carregar os workspaces."); });
     return () => { active = false; };
   }, []);
   return <section className="mt-4 rounded-2xl border border-white/10 bg-[#24292e] p-4 sm:p-5">
-    <label className="grid max-w-md gap-1 text-xs text-[#9fadbc]">Workspace
+    <label className="grid max-w-md gap-1 text-xs text-[#9fadbc]">Grupo
       <select value={workspaceId} onChange={(event) => setWorkspaceId(event.target.value)} className="min-h-10 rounded-lg border border-[#3b4754] bg-[#1d2125] px-3 text-sm text-[#dee4ea]">
         {workspaces.map((workspace) => <option key={workspace.id} value={workspace.id}>{workspace.name}</option>)}
       </select>
     </label>
     {error && <p role="alert" className="mt-3 text-xs text-rose-200">{error}</p>}
     {!error && workspaceId && <SuindaWhatsAppSettings key={workspaceId} workspaceId={workspaceId} />}
-    {!workspaces.length && !error && <p className="mt-3 text-xs text-[#9fadbc]">Carregando workspaces…</p>}
+    {!workspaces.length && !error && <p className="mt-3 text-xs text-[#9fadbc]">Carregando grupos…</p>}
   </section>;
 }
 
@@ -117,20 +117,20 @@ function FinancialNegotiationWorkspaceQueue() {
       if (!active) return;
       setWorkspaces(spaces);
       setWorkspaceId(spaces[0]?.id || "");
-      if (!spaces.length) setError("Nenhum workspace disponível para sua conta.");
+      if (!spaces.length) setError("Nenhum grupo disponível para sua conta.");
     }).catch((cause: unknown) => {
       if (active) setError(cause instanceof Error ? cause.message : "Não foi possível carregar os workspaces.");
     }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
 
-  return <section className="mt-4 rounded-2xl border border-violet-200/15 bg-[#2c333a] p-4 sm:p-5" aria-label="Workspace para negociação financeira">
-    <label className="grid max-w-md gap-1 text-xs text-[#9fadbc]">Workspace
+  return <section className="mt-4 rounded-2xl border border-violet-200/15 bg-[#2c333a] p-4 sm:p-5" aria-label="Grupo para negociação financeira">
+    <label className="grid max-w-md gap-1 text-xs text-[#9fadbc]">Grupo
       <select value={workspaceId} onChange={(event) => setWorkspaceId(event.target.value)} disabled={loading || workspaces.length === 0} className="min-h-10 rounded-lg border border-[#3b4754] bg-[#1d2125] px-3 text-sm text-white">
         {workspaces.map((space) => <option key={space.id} value={space.id}>{space.name}</option>)}
       </select>
     </label>
-    {loading && <p className="mt-3 text-xs text-[#9fadbc]">Carregando workspaces…</p>}
+    {loading && <p className="mt-3 text-xs text-[#9fadbc]">Carregando grupos…</p>}
     {error && <p role="alert" className="mt-3 text-xs text-rose-200">{error}</p>}
     {!loading && !error && workspaceId && <FinancialNegotiationManagement key={workspaceId} workspaceId={workspaceId} />}
   </section>;
@@ -176,7 +176,7 @@ function RetentionReviewQueue() {
 
   return <section className="mt-4 rounded-2xl border border-amber-200/15 bg-[#2c333a] p-4 sm:p-5" aria-labelledby="retention-review-title">
     <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 id="retention-review-title" className="text-sm font-semibold text-white">Revisão de retenção</h2><p className="mt-1 max-w-3xl text-xs leading-5 text-[#9fadbc]">Registros que ultrapassaram o prazo declarado por uma política publicada aparecem aqui para análise institucional. A fila não elimina nem altera históricos automaticamente; confira obrigações acadêmicas e legais antes de decidir.</p></div><span className="rounded-full bg-amber-100/10 px-2.5 py-1 text-xs text-amber-100">{total} para revisar</span></div>
-    <label className="mt-3 inline-grid gap-1 text-[11px] text-[#9fadbc]">Workspace<select value={workspaceId} onChange={(event) => { const selected = event.target.value; setWorkspaceId(selected); setCandidates([]); setTotal(0); setNextCursor(null); void load(selected); }} disabled={loading} className="min-h-9 rounded-lg border border-[#3b4754] bg-[#1d2125] px-2 text-xs text-[#dee4ea]">{workspaces.map((space) => <option key={space.id} value={space.id}>{space.name}</option>)}</select></label>
+    <label className="mt-3 inline-grid gap-1 text-[11px] text-[#9fadbc]">Grupo<select value={workspaceId} onChange={(event) => { const selected = event.target.value; setWorkspaceId(selected); setCandidates([]); setTotal(0); setNextCursor(null); void load(selected); }} disabled={loading} className="min-h-9 rounded-lg border border-[#3b4754] bg-[#1d2125] px-2 text-xs text-[#dee4ea]">{workspaces.map((space) => <option key={space.id} value={space.id}>{space.name}</option>)}</select></label>
     {error && <p role="alert" className="mt-3 text-xs text-rose-200">{error}</p>}
     {loading && !candidates.length && <p className="mt-3 text-xs text-[#9fadbc]" role="status">Carregando…</p>}
     {candidates.length ? <ul className="mt-3 grid gap-2">{candidates.map((item) => <li key={item.id} className="rounded-lg border border-[#3b4754] bg-white/[0.025] p-3"><div className="flex flex-wrap justify-between gap-2"><span className="text-sm font-medium text-[#dee4ea]">{item.title}</span><time dateTime={item.due_at} className="text-xs text-amber-100">Prazo: {new Date(item.due_at).toLocaleDateString("pt-BR")}</time></div><p className="mt-1 text-xs text-[#9fadbc]">{item.kind} · finalidade {item.purpose_code} · categorias: {item.data_categories.join(" · ") || "não informadas"}</p><p className="mt-1 text-xs text-[#9fadbc]">{item.retention_description}</p></li>)}</ul> : !loading && !error && <p className="mt-3 text-xs text-[#9fadbc]">Nenhum registro vencido pela política publicada selecionada.</p>}
@@ -257,7 +257,7 @@ function CurriculumOrderEditor({ itemKind }: { itemKind: "module" | "learning_un
 
   return <section className="mt-4 rounded-2xl border border-cyan-200/15 bg-[#2c333a] p-4 sm:p-5" aria-labelledby="curriculum-order-title">
     <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 id="curriculum-order-title" className="text-sm font-semibold text-white">Sequência pedagógica · {itemKind === "module" ? "módulos" : itemKind === "learning_unit" ? "unidades" : "aulas"}</h2><p className="mt-1 text-xs text-[#9fadbc]">Arraste para reorganizar ou use os botões de posição. Cada item mantém seu histórico de versões.</p></div><button type="button" disabled={busy || order.length < 2 || !order.some((item, index) => item.id !== items[index]?.id)} onClick={() => void saveOrder()} className="min-h-9 rounded-lg bg-cyan-200 px-3 text-xs font-semibold text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200 disabled:opacity-50">{busy ? "Salvando…" : "Salvar sequência"}</button></div>
-    <div className="mt-3 flex flex-wrap gap-2"><label className="grid gap-1 text-[11px] text-[#9fadbc]">Workspace<select value={workspaceId} onChange={(event) => void changeWorkspace(event.target.value)} className="min-h-9 rounded-lg border border-[#3b4754] bg-[#1d2125] px-2 text-xs text-[#dee4ea]">{workspaces.map((space) => <option key={space.id} value={space.id}>{space.name}</option>)}</select></label><label className="grid gap-1 text-[11px] text-[#9fadbc]">Curso<select value={courseId} onChange={(event) => { setCourseId(event.target.value); setModuleId(""); setDraftOrder([]); }} className="min-h-9 min-w-48 rounded-lg border border-[#3b4754] bg-[#1d2125] px-2 text-xs text-[#dee4ea]"><option value="">Selecione um curso</option>{courses.map((course) => <option key={course.id} value={course.id}>{course.title}</option>)}</select></label>{itemKind !== "module" && <label className="grid gap-1 text-[11px] text-[#9fadbc]">Módulo<select value={moduleId} onChange={(event) => { setModuleId(event.target.value); setDraftOrder([]); }} className="min-h-9 min-w-48 rounded-lg border border-[#3b4754] bg-[#1d2125] px-2 text-xs text-[#dee4ea]"><option value="">Selecione um módulo</option>{modules.map((module) => <option key={module.id} value={module.id}>{module.title}</option>)}</select></label>}</div>
+    <div className="mt-3 flex flex-wrap gap-2"><label className="grid gap-1 text-[11px] text-[#9fadbc]">Grupo<select value={workspaceId} onChange={(event) => void changeWorkspace(event.target.value)} className="min-h-9 rounded-lg border border-[#3b4754] bg-[#1d2125] px-2 text-xs text-[#dee4ea]">{workspaces.map((space) => <option key={space.id} value={space.id}>{space.name}</option>)}</select></label><label className="grid gap-1 text-[11px] text-[#9fadbc]">Curso<select value={courseId} onChange={(event) => { setCourseId(event.target.value); setModuleId(""); setDraftOrder([]); }} className="min-h-9 min-w-48 rounded-lg border border-[#3b4754] bg-[#1d2125] px-2 text-xs text-[#dee4ea]"><option value="">Selecione um curso</option>{courses.map((course) => <option key={course.id} value={course.id}>{course.title}</option>)}</select></label>{itemKind !== "module" && <label className="grid gap-1 text-[11px] text-[#9fadbc]">Módulo<select value={moduleId} onChange={(event) => { setModuleId(event.target.value); setDraftOrder([]); }} className="min-h-9 min-w-48 rounded-lg border border-[#3b4754] bg-[#1d2125] px-2 text-xs text-[#dee4ea]"><option value="">Selecione um módulo</option>{modules.map((module) => <option key={module.id} value={module.id}>{module.title}</option>)}</select></label>}</div>
     {(itemKind === "module" ? courseId : moduleId) && <ol className="mt-3 grid gap-2" aria-label={itemKind === "module" ? "Ordem dos módulos" : itemKind === "learning_unit" ? "Ordem das unidades de aprendizagem" : "Ordem das aulas"}>{order.map((item, index) => <li key={item.id} draggable onDragStart={() => setDraggedId(item.id)} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); const from = order.findIndex((row) => row.id === draggedId); move(from, index); setDraggedId(""); }} onDragEnd={() => setDraggedId("")} className={`flex min-h-12 items-center gap-2 rounded-lg border border-[#3b4754] bg-white/[0.025] px-3 ${draggedId === item.id ? "opacity-50" : ""}`}><span aria-hidden="true" className="cursor-grab text-[#9fadbc]">⠿</span><span className="min-w-0 flex-1 truncate text-sm text-[#b6c2cf]">{item.title}</span><span className="text-[10px] text-[#9fadbc]">{item.state === "published" ? "Publicado" : item.state === "scheduled" ? "Agendado" : "Rascunho"} · posição {index + 1} de {order.length}</span><button type="button" aria-label={`Mover ${item.title} para cima`} disabled={index === 0} onClick={() => move(index, index - 1)} className="min-h-8 rounded border border-[#3b4754] px-2 text-xs text-[#b6c2cf] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200 disabled:opacity-40">↑</button><button type="button" aria-label={`Mover ${item.title} para baixo`} disabled={index === order.length - 1} onClick={() => move(index, index + 1)} className="min-h-8 rounded border border-[#3b4754] px-2 text-xs text-[#b6c2cf] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200 disabled:opacity-40">↓</button></li>)}</ol>}
     {(itemKind === "module" ? courseId : moduleId) && <p className="sr-only" role="status" aria-live="polite">{reorderAnnouncement}</p>}
     {!order.length && <p className="mt-3 text-xs text-[#9fadbc]">{itemKind === "module" ? "Selecione um curso para ordenar seus módulos." : selectedCourse && !selectedModule ? "Selecione um módulo para continuar." : selectedModule ? `Este módulo ainda não tem ${itemKind === "learning_unit" ? "unidades de aprendizagem" : "aulas"} ativas.` : "Selecione um curso e módulo para continuar."}</p>}

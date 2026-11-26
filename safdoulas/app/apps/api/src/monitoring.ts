@@ -114,10 +114,7 @@ export class MonitoringService {
       safeAggregate(`SELECT kind,status,count(*)::int AS count,
         COALESCE(round(avg(EXTRACT(epoch FROM (finished_at-started_at))*1000) FILTER(WHERE started_at IS NOT NULL AND finished_at IS NOT NULL))::int,0) AS average_duration_ms
         FROM (
-          SELECT 'prompt'::text AS kind,status,started_at,finished_at FROM card_ai_runs WHERE created_at>=now()-interval '30 days'
-          UNION ALL SELECT 'comment',status,started_at,finished_at FROM card_ai_comment_jobs WHERE created_at>=now()-interval '30 days'
-          UNION ALL SELECT 'execution',status,started_at,finished_at FROM card_runs WHERE created_at>=now()-interval '30 days'
-          UNION ALL SELECT 'delivery',status,started_at,finished_at FROM delivery_runs WHERE created_at>=now()-interval '30 days'
+          SELECT 'delivery'::text AS kind,status,started_at,finished_at FROM delivery_runs WHERE created_at>=now()-interval '30 days'
         ) runs GROUP BY kind,status ORDER BY kind,status`),
       safeAggregate(`SELECT kind,status,count(*)::int AS count FROM (
           SELECT 'database'::text AS kind,status FROM backup_cloud_copies WHERE created_at>=now()-interval '30 days'
@@ -136,7 +133,7 @@ export class MonitoringService {
       safeAggregate(`SELECT role_id,enabled,minimum_requests,failure_rate_percent::float AS failure_rate_percent,route_latency_ms,
           queue_failures,backup_failures,outbound_mail_failures
         FROM monitoring_alert_profiles WHERE enabled AND ($1::text[] IS NULL OR role_id=ANY($1::text[]))`, profileIds === undefined ? [null] : [profileIds]),
-    ]) : [{ status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }];
+    ]) : [{ status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }];
     const eventTotals = privacyAndDocuments.rows[0] || {};
     const alerts: Array<{ profile_id: string; code: string; severity: 'warning' | 'critical'; route?: string }> = [];
     for (const profile of configuredAlerts.rows) {
@@ -157,6 +154,7 @@ export class MonitoringService {
       requestMetrics: { retention: 'process-memory', seriesLimit: this.maxSeries, routes: requests },
       operationalMetrics: {
         window: '30 days',
+        aiEnabled: false,
         queues: { status: queues.status, byKindAndStatus: queues.rows },
         backups: { status: backups.status, byKindAndStatus: backups.rows },
         blindedAccesses: { status: privacyAndDocuments.status, count: Number(eventTotals.blinded_accesses || 0) },

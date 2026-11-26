@@ -64,7 +64,7 @@ export function PaymentReviewQueue({ workspaceId }: { workspaceId: string }) {
       void Promise.resolve().then(() => {
         if (cancelled) return;
         setLoading(false);
-        setError("Selecione um workspace para consultar pagamentos em revisão.");
+        setError("Selecione um grupo para consultar pagamentos em revisão.");
       });
       return () => { cancelled = true; };
     }
@@ -117,7 +117,7 @@ export function PaymentReviewQueue({ workspaceId }: { workspaceId: string }) {
       <div className="mt-4" aria-live="polite" aria-atomic="true">
         {loading ? <p role="status" className="text-sm text-[#9fadbc]">Carregando pagamentos…</p>
           : error ? <p role="alert" className="text-sm text-rose-200">{error}</p>
-            : items.length === 0 ? <p className="rounded-xl border border-white/[0.08] bg-black/10 p-4 text-sm text-[#9fadbc]">Não há pagamentos aguardando revisão neste workspace.</p>
+            : items.length === 0 ? <p className="rounded-xl border border-white/[0.08] bg-black/10 p-4 text-sm text-[#9fadbc]">Não há pagamentos aguardando revisão neste grupo.</p>
               : <ul className="grid gap-3">{items.map((item) => (
                 <li key={item.checkout_id} className="rounded-xl border border-white/[0.08] bg-black/10 p-4">
                   <div className="flex flex-wrap items-start justify-between gap-3">

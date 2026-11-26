@@ -18,7 +18,7 @@ test('card commit draft selects only its dirty files and leaves other work untou
   const cardId=randomUUID(),projectId=randomUUID(),ownerId=randomUUID(),repoId=randomUUID(),boardId=randomUUID(),listId=randomUUID();
   const git=async(...args:string[])=>(await run('git',args,{cwd:root})).stdout.trim();
   try{
-    await git('init','-b','develop');await git('config','user.name','Orbit Test');await git('config','user.email','orbit-test@example.invalid');
+    await git('init','-b','develop');await git('config','user.name','Orbita Test');await git('config','user.email','orbit-test@example.invalid');
     await mkdir(join(root,'src'));await writeFile(join(root,'src/a.ts'),'export const a=1;\n');await git('add','src/a.ts');await git('commit','-m','chore: initial');
     await writeFile(join(root,'src/a.ts'),'export const a=2;\n');await writeFile(join(root,'src/b.ts'),'export const b=1;\n');await writeFile(join(root,'.env'),'SECRET=fixture\n');
     const repository={id:repoId,project_id:projectId,owner_id:ownerId,name:'App',relative_path:'.',remote_name:'origin',branches:['develop'],local_path:root};

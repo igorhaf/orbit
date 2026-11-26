@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.17.69",
+  "version": "1.17.79",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -947,6 +947,10 @@
       {
         "source": "src/plugins/notification-contract.ts",
         "target": "apps/api/src/plugins/notification-contract.ts"
+      },
+      {
+        "source": "src/plugins/notebooks.ts",
+        "target": "apps/api/src/plugins/notebooks.ts"
       },
       {
         "source": "src/plugins/process-board/process-board.plugin.ts",

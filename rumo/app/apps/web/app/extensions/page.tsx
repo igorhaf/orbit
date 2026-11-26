@@ -43,7 +43,7 @@ export default function ExtensionsPage() {
     <AccessShell user={user} title="Extensões">
       <p>
         Recursos independentes para organizar informações, documentos e
-        processos nos seus workspaces.
+        processos nos seus grupos.
       </p>
       {error && (
         <p role="alert" className={panel}>

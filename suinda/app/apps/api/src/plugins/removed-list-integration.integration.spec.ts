@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {Pool} from 'pg';
 import {integrationAdminUrl} from '../integration-test-db';
-test('retired list integration removal preserves linked Orbit content and other plugins',async()=>{
+test('retired list integration removal preserves linked Orbita content and other plugins',async()=>{
  const url=new URL(process.env.DATABASE_URL!);url.hostname=process.env.ORBIT_SELENIUM_DB_HOST||url.hostname;const adminUrl=integrationAdminUrl(url);
  const pool=new Pool({connectionString:adminUrl.toString()}),client=await pool.connect(),schema=`removed_lists_${randomUUID().replaceAll('-','')}`;
  try{

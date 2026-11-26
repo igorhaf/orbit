@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { api, Board } from '@/lib/api';
 
-export function BulkCardActions({board,boards,count,onCancel,onAction}: {board:Board;boards:Board[];count:number;onCancel:()=>void;onAction:(action:'move'|'copy'|'merge'|'archive'|'delete',listId?:string,inbox?:boolean)=>Promise<void>}){
+export function BulkCardActions({board,boards,count,onCancel,onAction,allowMerge=true}: {board:Board;boards:Board[];count:number;onCancel:()=>void;allowMerge?:boolean;onAction:(action:'move'|'copy'|'merge'|'archive'|'delete',listId?:string,inbox?:boolean)=>Promise<void>}){
   const [targetBoardId,setTargetBoardId]=useState(board.id);
   const [remoteTarget,setRemoteTarget]=useState<Board|null>(null);
   const target=targetBoardId===board.id?board:remoteTarget;
@@ -24,7 +24,7 @@ export function BulkCardActions({board,boards,count,onCancel,onAction}: {board:B
       <select aria-label="Quadro de destino" value={targetBoardId} onChange={event=>{const next=event.target.value;setTargetBoardId(next);setListId(next===board.id?board.lists?.[0]?.id||'':'')}} className={`${control} max-w-40`}>{boards.filter(item=>!item.is_inbox).map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select>
       <select aria-label="Lista de destino" value={listId} onChange={event=>setListId(event.target.value)} className={`${control} max-w-40`}>{target?.lists?.map(list=><option key={list.id} value={list.id}>{list.title}</option>)}</select>
       <button disabled={busy||!listId} onClick={()=>void act('move')} className={`${button} bg-[#e9f2ff] text-[#0c66e4] hover:bg-[#d6e7ff]`}>Mover</button><button disabled={busy} onClick={()=>void act('move',true)} className={`${button} bg-[#e9f2ff] text-[#0c66e4] hover:bg-[#d6e7ff]`}>Mover para Inbox</button><button disabled={busy||!listId} onClick={()=>void act('copy')} className={`${button} bg-[#e9f2ff] text-[#0c66e4] hover:bg-[#d6e7ff]`}>Copiar</button><button disabled={busy} onClick={()=>void act('copy',true)} className={`${button} bg-[#e9f2ff] text-[#0c66e4] hover:bg-[#d6e7ff]`}>Copiar para Inbox</button>
-      {count>=2&&targetBoardId===board.id&&<button disabled={busy||!listId} onClick={()=>void act('merge')} className={`${button} bg-[#e9f2ff] text-[#0c66e4] hover:bg-[#d6e7ff]`}>Mesclar</button>}
+      {allowMerge&&count>=2&&targetBoardId===board.id&&<button disabled={busy||!listId} onClick={()=>void act('merge')} className={`${button} bg-[#e9f2ff] text-[#0c66e4] hover:bg-[#d6e7ff]`}>Mesclar</button>}
     </div>
   </section>;
 }

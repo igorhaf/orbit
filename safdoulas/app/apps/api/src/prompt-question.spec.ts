@@ -152,7 +152,7 @@ test('card settings accept all execution modes and reject unknown values before 
   assert.deepEqual(saved,['bypass','planning','question']);
 });
 
-test('simulated ROOT cannot list, create, or reclassify Orbit-internal projects',async()=>{
+test('simulated ROOT cannot list, create, or reclassify Orbita-internal projects',async()=>{
   const statements:string[]=[];let rootFilter:unknown=true;
   const db={
     one:async(sql:string)=>{

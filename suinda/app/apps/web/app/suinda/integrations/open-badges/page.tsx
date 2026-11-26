@@ -24,7 +24,7 @@ export default function OpenBadgesSettingsPage() {
       setWorkspaces(items);
       const requested = new URLSearchParams(window.location.search).get("workspaceId") || "";
       setWorkspaceId(requested && items.some((item) => item.id === requested) ? requested : items[0]?.id || "");
-      if (!items.length) setError("Nenhum workspace administrável foi encontrado.");
+      if (!items.length) setError("Nenhum grupo administrável foi encontrado.");
     }).catch((cause: unknown) => {
       if (active) setError(cause instanceof Error ? cause.message : "Não foi possível carregar as instituições.");
     }).finally(() => { if (active) setLoading(false); });
@@ -60,7 +60,7 @@ export default function OpenBadgesSettingsPage() {
     <header className="space-y-2">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Suindá · integrações</p>
       <h1 className="text-2xl font-semibold text-white sm:text-3xl">Certificados Open Badges</h1>
-      <p className="max-w-3xl text-sm leading-6 text-[#aeb9c4]">Configure o nome institucional que assina as credenciais portáteis Open Badges 3.0. O Orbit gera e guarda a chave privada cifrada; validadores públicos recebem apenas a chave pública.</p>
+      <p className="max-w-3xl text-sm leading-6 text-[#aeb9c4]">Configure o nome institucional que assina as credenciais portáteis Open Badges 3.0. A Orbita gera e guarda a chave privada cifrada; validadores públicos recebem apenas a chave pública.</p>
     </header>
     {workspaces.length > 1 && <label className="grid max-w-xl gap-1 text-xs text-[#aeb9c4]">Instituição
       <select value={workspaceId} onChange={(event) => setWorkspaceId(event.target.value)} className="min-h-11 rounded-lg border border-[#46515c] bg-[#1d2125] px-3 text-sm text-white focus:border-cyan-300 focus:outline-none">

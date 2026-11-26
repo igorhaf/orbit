@@ -183,7 +183,7 @@ export function StaffProfessionalManagement() {
   async function inviteStaff(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!workspaceId) {
-      setInviteError("Selecione um workspace antes de enviar o convite.");
+      setInviteError("Selecione um grupo antes de enviar o convite.");
       return;
     }
     setInviteBusy(true);
@@ -206,7 +206,7 @@ export function StaffProfessionalManagement() {
       setInviteEmail("");
       setInviteMessage(result.invited
         ? "Convite enviado por e-mail para a pessoa da equipe."
-        : "A conta ativa foi vinculada à equipe deste workspace.");
+        : "A conta ativa foi vinculada à equipe deste grupo.");
     } catch (cause) {
       setInviteError(cause instanceof Error ? cause.message : "Não foi possível convidar ou vincular a pessoa à equipe.");
     } finally {
@@ -216,7 +216,7 @@ export function StaffProfessionalManagement() {
   return <section className="mt-6 rounded-2xl border border-[#3b4754] bg-[#1d2125] p-4 sm:p-6">
     <h2 className="text-lg font-semibold text-white">Equipe acadêmica</h2>
     <p className="mt-1 text-sm text-[#9fadbc]">Convide ou vincule profissionais, revise credenciais e registre honorários manuais.</p>
-    <label htmlFor="suinda-staff-workspace" className="mt-4 grid max-w-lg gap-1 text-sm text-[#b6c2cf]">Workspace<select id="suinda-staff-workspace" className={input} value={workspaceId} onChange={(event) => { setWorkspaceId(event.target.value); setInviteError(""); setInviteMessage(""); }}><option value="">Selecione um workspace</option>{workspaces.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+    <label htmlFor="suinda-staff-workspace" className="mt-4 grid max-w-lg gap-1 text-sm text-[#b6c2cf]">Grupo<select id="suinda-staff-workspace" className={input} value={workspaceId} onChange={(event) => { setWorkspaceId(event.target.value); setInviteError(""); setInviteMessage(""); }}><option value="">Selecione um grupo</option>{workspaces.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
     {error && <p role="alert" className="mt-3 text-sm text-rose-200">{error}</p>}
     {workspaceId && <>
       <form onSubmit={(event) => void inviteStaff(event)} aria-describedby="suinda-staff-invite-help" className="mt-5 grid gap-3 rounded-xl border border-[#3b4754] bg-[#242a30] p-4 sm:grid-cols-2">
@@ -224,7 +224,7 @@ export function StaffProfessionalManagement() {
         <label htmlFor="suinda-staff-invite-name" className="text-sm text-[#b6c2cf]">Nome<input id="suinda-staff-invite-name" required autoComplete="name" maxLength={200} className={`${input} mt-1`} value={inviteName} onChange={(event) => setInviteName(event.target.value)} /></label>
         <label htmlFor="suinda-staff-invite-email" className="text-sm text-[#b6c2cf]">E-mail<input id="suinda-staff-invite-email" required type="email" autoComplete="email" maxLength={320} className={`${input} mt-1`} value={inviteEmail} onChange={(event) => setInviteEmail(event.target.value)} /></label>
         <label htmlFor="suinda-staff-invite-role" className="text-sm text-[#b6c2cf]">Função profissional<select id="suinda-staff-invite-role" className={`${input} mt-1`} value={inviteRole} onChange={(event) => setInviteRole(event.target.value as typeof inviteRole)}><option value="instructor">Professor</option><option value="tutor">Tutor</option><option value="preceptor">Preceptor</option><option value="coordinator">Coordenador</option></select></label>
-        <p className="self-center text-xs text-[#9fadbc]">A função profissional identifica o papel acadêmico; ela não concede permissões de acesso do Orbit.</p>
+        <p className="self-center text-xs text-[#9fadbc]">A função profissional identifica o papel acadêmico; ela não concede permissões de acesso da Orbita.</p>
         {inviteError && <p id="suinda-staff-invite-error" role="alert" className="sm:col-span-2 rounded-lg border border-rose-300/20 bg-rose-300/10 p-3 text-sm text-rose-100">{inviteError}</p>}
         {inviteMessage && <p role="status" aria-live="polite" className="sm:col-span-2 text-sm text-emerald-200">{inviteMessage}</p>}
         <button type="submit" disabled={inviteBusy || !workspaceId} aria-describedby={inviteError ? "suinda-staff-invite-error" : undefined} className="min-h-10 rounded-lg bg-cyan-200 px-4 text-sm font-semibold text-slate-950 disabled:opacity-50 sm:col-span-2">{inviteBusy ? "Processando…" : "Convidar ou vincular profissional"}</button>

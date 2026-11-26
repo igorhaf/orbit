@@ -25,12 +25,20 @@ type MonitoringSnapshot = {
   requestMetrics: { retention: string; seriesLimit: number; routes: Array<{ route: string; count: number; successes: number; errors: number; averageLatencyMs: number; maxLatencyMs: number }> };
   operationalMetrics: {
     window: string;
+    aiEnabled?: boolean;
     queues: { status: string; byKindAndStatus: Array<{ kind: string; status: string; count: number; average_duration_ms: number }> };
     backups: { status: string; byKindAndStatus: Array<{ kind: string; status: string; count: number }> };
     blindedAccesses: { status: string; count: number };
     documentEvents: { status: string; count: number };
     documentGeneration: { status: string; successes: number; failures: number };
     outboundMail: { status: string; attempts: number; failures: number };
+    rag: {
+      window: string;
+      projectRetrieval: { status: string; retrievals: number; matched: number; no_match: number; insufficient_corpus: number; selected_chunks: number; with_warnings: number };
+      dynamicSearch: { status: string; searches: number; failures: number; found: number; returned: number; omitted: number };
+      domainAssistant: { status: string; searches: number; matched: number; no_match: number; candidates: number; selected: number; lexical_searches: number; vector_searches: number; vector_fallbacks: number };
+      vectorStore: { status: string; embeddings_enabled: boolean; embeddings: number; plugins: number; workspaces: number; last_updated_at: string | null };
+    };
   };
   alertProfiles: { status: string };
   alerts: Array<{ profile_id: string; code: string; severity: 'warning' | 'critical'; route?: string }>;
@@ -146,6 +154,18 @@ export default function MonitoringPage() {
               <Metric label="Geração documental" value={metrics?.documentGeneration.status === 'available' ? metrics.documentGeneration.successes : 'Indisponível'} detail={`${metrics?.documentGeneration.failures ?? 0} falhas · eventos de auditoria, sem conteúdo`}/>
               <Metric label="E-mail de saída" value={metrics?.outboundMail.status === 'available' ? metrics.outboundMail.failures : 'Indisponível'} detail={`${metrics?.outboundMail.attempts ?? 0} tentativas · falhas na janela`}/>
             </section>
+
+            {metrics?.aiEnabled !== false && <section aria-label="Monitoramento do RAG" className="rounded-xl border border-[#dfe1e6] bg-white p-4 sm:p-5">
+              <div className="mb-4"><h2 className="text-lg font-bold">Recuperação de conhecimento (RAG)</h2><p className="text-sm text-[#626f86]">Atividade dos últimos {metrics?.rag.window ?? '30 dias'}. A tela mostra somente contagens agregadas; consultas, documentos e respostas não são exibidos.</p></div>
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                <Metric label="Recuperação em execuções" value={metrics?.rag.projectRetrieval.status === 'available' ? metrics.rag.projectRetrieval.retrievals : 'Indisponível'} detail={metrics?.rag.projectRetrieval.status === 'available' ? `${metrics.rag.projectRetrieval.matched} com resultado · ${metrics.rag.projectRetrieval.no_match} sem resultado · ${metrics.rag.projectRetrieval.selected_chunks} trechos selecionados` : 'Fonte de métricas indisponível neste banco'}/>
+                <Metric label="Busca dinâmica pelo Bridge" value={metrics?.rag.dynamicSearch.status === 'available' ? metrics.rag.dynamicSearch.searches : 'Indisponível'} detail={metrics?.rag.dynamicSearch.status === 'available' ? `${metrics.rag.dynamicSearch.returned} fontes devolvidas · ${metrics.rag.dynamicSearch.failures} falhas · ${metrics.rag.dynamicSearch.omitted} omitidas` : 'Auditoria da busca dinâmica indisponível neste banco'}/>
+                <Metric label="Assistente de domínio" value={metrics?.rag.domainAssistant.status === 'available' ? metrics.rag.domainAssistant.searches : 'Indisponível'} detail={metrics?.rag.domainAssistant.status === 'available' ? `${metrics.rag.domainAssistant.lexical_searches} lexicais · ${metrics.rag.domainAssistant.vector_searches} vetoriais · ${metrics.rag.domainAssistant.vector_fallbacks} fallback vetorial · ${metrics.rag.domainAssistant.selected} trechos selecionados` : 'Sem telemetria disponível neste banco'}/>
+                <Metric label="Armazenamento vetorial" value={metrics?.rag.vectorStore.status === 'available' ? metrics.rag.vectorStore.embeddings : 'Indisponível'} detail={metrics?.rag.vectorStore.status === 'available' ? `Embeddings ${metrics.rag.vectorStore.embeddings_enabled ? 'habilitados' : 'desabilitados'} · ${metrics.rag.vectorStore.plugins} plugins · ${metrics.rag.vectorStore.workspaces} grupos` : 'Tabela de embeddings indisponível neste banco'}/>
+              </div>
+              {metrics?.rag.projectRetrieval.status !== 'available' || metrics.rag.dynamicSearch.status !== 'available' || metrics.rag.domainAssistant.status !== 'available' ? <p role="status" className="mt-3 rounded-lg bg-[#fff7d6] p-3 text-sm text-[#7f5f01]">Algumas fontes de monitoramento do RAG ainda não estão disponíveis neste banco. Os valores indisponíveis não são tratados como zero.</p> : null}
+              <p className="mt-3 text-xs text-[#626f86]">Recuperação registrada não comprova que o modelo recebeu ou utilizou o conteúdo.</p>
+            </section>}
 
             <section className="rounded-xl border border-[#dfe1e6] bg-white p-4 sm:p-5">
               <div className="mb-4"><h2 className="text-lg font-bold">Alertas por perfil</h2><p className="text-sm text-[#626f86]">Cada perfil define seus próprios limites. Os privilégios de leitura e gravação são conferidos pela API.</p></div>

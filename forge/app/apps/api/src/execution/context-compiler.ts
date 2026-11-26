@@ -96,7 +96,7 @@ function render(blocks:ContextCompileBlock[],bodies:Map<string,string>,sources:M
     const members=blocks.filter(block=>block.section===section&&bodies.has(block.id));
     return members.length?[`## ${section}\n`+members.map(block=>renderBlock(block,bodies.get(block.id)!,sources)).join('\n')]:[];
   });
-  return sections.length?'# Orbit context — orbit-context-compiler/1\n'+sections.join('\n\n'):'';
+  return sections.length?'# Orbita context — orbit-context-compiler/1\n'+sections.join('\n\n'):'';
 }
 
 /** Pure compilation of already-authorized host observations. It performs no I/O,

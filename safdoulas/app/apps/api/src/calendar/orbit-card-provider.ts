@@ -5,7 +5,7 @@ import { CalendarItem, CalendarSource, CalendarSourceProvider } from "./types";
 @Injectable()
 export class OrbitCardCalendarSource implements CalendarSourceProvider {
   readonly id = "orbit_cards";
-  readonly name = "Orbit · Cards agendados";
+  readonly name = "Orbita · Cards agendados";
   constructor(@Inject(Db) private db: Db) {}
   private supplements:Array<(user:string,source:string,start:Date,end:Date)=>Promise<CalendarItem[]>>=[];
   registerSupplement(provider:(user:string,source:string,start:Date,end:Date)=>Promise<CalendarItem[]>){this.supplements.push(provider)}

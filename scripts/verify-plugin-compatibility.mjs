@@ -127,8 +127,8 @@ const contrastRatio = (foreground, background) => {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 };
 const productIdentity = {
-  forge: { name: 'Orbit Forge', accent: '#b54708' },
-  workspace: { name: 'Orbit Workspace', accent: '#0c66e4' },
+  forge: { name: 'Orbita Forge', accent: '#b54708' },
+  workspace: { name: 'Orbita Workspace', accent: '#0c66e4' },
   safdoulas: { name: 'Safdoulas', accent: '#8a2945' },
   suinda: { name: 'Suindá', accent: '#6355bd', icon: '/brand-suinda.svg' },
   'gastro-oceanica': {
@@ -180,13 +180,13 @@ for (const [environment, identity] of Object.entries(productIdentity)) {
       if (!accentDeclarations.includes(`${token}:`)) errors.push(`${environment}: falta token de acento ${token}`);
     }
     if (!cardDialog.includes('SectionChoiceGroup') || !cardDialog.includes('value={visibleTab}')) {
-      errors.push(`${environment}: diálogo do cartão não usa o seletor de seções acessível do Orbit`);
+      errors.push(`${environment}: diálogo do cartão não usa o seletor de seções acessível da Orbita`);
     }
     if (!layout.includes(`data-orbit-product="${environment}"`)) errors.push(`${environment}: layout sem identidade explícita de produto`);
     if (!styles.includes(`html[data-orbit-product="${environment}"] { --orbit-accent: ${identity.accent};`)
       || !styles.includes('background-color: var(--orbit-accent) !important;')
       || !styles.includes('color: var(--orbit-accent-deep) !important;')) {
-      errors.push(`${environment}: tokens de identidade não controlam os componentes Orbit compartilhados`);
+      errors.push(`${environment}: tokens de identidade não controlam os componentes Orbita compartilhados`);
     }
     for (const [mode, contract] of Object.entries(identity.semanticTokens || {})) {
       const selector = contract.selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -211,7 +211,7 @@ for (const [environment, identity] of Object.entries(productIdentity)) {
     const apiBrandPath = resolve(app, 'apps/api/src/branding.ts');
     if (environment === 'workspace' || environment === 'safdoulas') {
       const shell = readFileSync(resolve(app, 'apps/web/components/orbit-shell-ui.tsx'), 'utf8');
-      if (!shell.includes(`sm:inline">${identity.name}</span>`)) errors.push(`${environment}: cabeçalho exibe a marca genérica do Orbit`);
+      if (!shell.includes(`sm:inline">${identity.name}</span>`)) errors.push(`${environment}: cabeçalho exibe a marca genérica da Orbita`);
     } else {
       const brand = readFileSync(brandPath, 'utf8');
       const apiBrand = readFileSync(apiBrandPath, 'utf8');
@@ -261,8 +261,8 @@ for (const environment of environments) {
     } else if (!layout.includes("import { NavigationAnnouncer } from '@/components/navigation-announcer';")) {
       errors.push(`${environment}: o shell não importa o componente compartilhado de anúncio`);
     }
-    if (environment === 'workspace' && !layout.includes('productName="Orbit Workspace"')) {
-      errors.push('workspace: o anúncio de navegação deve usar a identidade Orbit Workspace');
+    if (environment === 'workspace' && !layout.includes('productName="Orbita Workspace"')) {
+      errors.push('workspace: o anúncio de navegação deve usar a identidade Orbita Workspace');
     }
     if (environment === 'safdoulas' && !layout.includes('productName="Safdoulas"')) {
       errors.push('safdoulas: o anúncio de navegação deve usar a identidade Safdoulas');

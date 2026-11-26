@@ -29,7 +29,7 @@ function profile(overrides: Record<string, unknown> = {}) {
   };
 }
 
-test("accreditor administration is a leaf over Orbit records, forms, terms, documents and SafDoulas governance", () => {
+test("accreditor administration is a leaf over Orbita records, forms, terms, documents and SafDoulas governance", () => {
   const registry = new PluginRegistry();
   registry.register(workspacesPlugin);
   for (const plugin of genericPlugins) registry.register(plugin);

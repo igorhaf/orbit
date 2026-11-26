@@ -8,6 +8,8 @@ import { useCallback, useState } from 'react';
 import { Star } from 'lucide-react';
 
 import { Board, boardColors } from '@/lib/api';
+import type { ComponentProps } from 'react';
+import { AppHeader as OrbitAppHeader, WorkspaceSidebar as OrbitWorkspaceSidebar } from './orbit-shell-ui';
 
 export { Modal };
 
@@ -38,5 +40,11 @@ export const CreateBoardModal=dynamic(()=>import('@/plugins/project-boards/Creat
 
 export function EmptyHint({children}:{children:React.ReactNode}) { return <div className="rounded-lg border border-dashed border-[#c1c7d0] bg-white p-8 text-center text-sm text-[#626f86]">{children}</div>; }
 
-export { Avatar, AppHeader, boardColorLabels, WorkspaceSidebar } from './orbit-shell-ui';
+export { Avatar, boardColorLabels } from './orbit-shell-ui';
+export function AppHeader(props: ComponentProps<typeof OrbitAppHeader>) {
+  return <OrbitAppHeader {...props} showBoards={false} />;
+}
+export function WorkspaceSidebar(props: ComponentProps<typeof OrbitWorkspaceSidebar>) {
+  return process.env.NEXT_PUBLIC_ORBIT_PRODUCT === 'gastro-oceanica' ? <OrbitWorkspaceSidebar {...props}/> : null;
+}
 export { TransferCardModal } from './orbit-inbox-panel';

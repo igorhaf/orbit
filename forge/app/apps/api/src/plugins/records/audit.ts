@@ -12,7 +12,7 @@ export const auditHistoryPlugin: PluginDefinition = {
   scope: "account",
   dependencies: ["versioned-records"],
   description:
-    "Verificação de integridade da cadeia de eventos auditados do Orbit.",
+    "Verificação de integridade da cadeia de eventos auditados da Orbita.",
   capabilities: [
     {
       id: "read",

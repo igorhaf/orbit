@@ -32,7 +32,7 @@ export class CloudflareTunnelPlugin implements OnModuleInit, OnModuleDestroy {
   constructor(@Inject(Db) private db:Db,@Inject(SecretVault) private vault:SecretVault) {}
   private run<T>(action:()=>Promise<T>) {const result=this.pending.then(action);this.pending=result.catch(()=>{});return result;}
   async onModuleInit() {
-    try{await this.run(()=>this.reconcile());}catch{this.manager.reportFailure(new Error('Não foi possível carregar o plugin. O Orbit continua disponível.'));}
+    try{await this.run(()=>this.reconcile());}catch{this.manager.reportFailure(new Error('Não foi possível carregar o plugin. A Orbita continua disponível.'));}
     this.timer=setInterval(()=>{if(!this.closing)void this.run(()=>this.reconcile()).catch(()=>this.manager.reportFailure(new Error('Não foi possível reconciliar o plugin.')));},2000);
     this.timer.unref();
   }
@@ -67,10 +67,10 @@ export class CloudflareTunnelPlugin implements OnModuleInit, OnModuleDestroy {
     if(!this.initialized){
       await this.load();
       const runtime=validIdentity(this.row?.metadata.runtime);
-      if((enabled||runtime)&&!await this.takeLock()){this.manager.reportFailure(new Error('Outro processo Orbit administra este plugin.'));return;}
+      if((enabled||runtime)&&!await this.takeLock()){this.manager.reportFailure(new Error('Outro processo Orbita administra este plugin.'));return;}
       await this.manager.initialize(enabled,this.config,this.token,runtime);this.initialized=true;this.enabled=enabled;
     }else if(enabled!==this.enabled){
-      if(enabled&&!await this.takeLock()){this.manager.reportFailure(new Error('Outro processo Orbit administra este plugin.'));return;}
+      if(enabled&&!await this.takeLock()){this.manager.reportFailure(new Error('Outro processo Orbita administra este plugin.'));return;}
       await this.manager.setEnabled(enabled);this.enabled=enabled;
     }
     if(this.enabled)await this.manager.tick();else if(!this.manager.isRunning())await this.releaseLock();
@@ -80,7 +80,7 @@ export class CloudflareTunnelPlugin implements OnModuleInit, OnModuleDestroy {
   configuration(ownerId:string) {return this.run(async()=>{await this.reconcile();await this.load();this.owner(ownerId);return {configuration:this.config,tokenConfigured:Boolean(this.token),tokenReference:this.row?parseVaultReference(this.vault.open<{token?:string}>(this.row.credentials_encrypted).token||'')?this.vault.open<{token:string}>(this.row.credentials_encrypted).token:undefined:undefined,enabled:this.enabled};});}
   save(ownerId:string,input:Record<string,unknown>) {return this.run(async()=>{
     await this.reconcile();
-    if(!this.initialized||!await this.takeLock())throw new HttpException('Outro processo Orbit administra este plugin.',409);
+    if(!this.initialized||!await this.takeLock())throw new HttpException('Outro processo Orbita administra este plugin.',409);
     try{
     await this.load();this.owner(ownerId);
     if(Object.keys(input).some(key=>!['configuration','token','removeToken'].includes(key)))throw new HttpException('Campo desconhecido.',400);
@@ -101,7 +101,7 @@ export class CloudflareTunnelPlugin implements OnModuleInit, OnModuleDestroy {
     await this.reconcile();this.owner(ownerId);
     if(!this.initialized)throw new HttpException('O controle deste plugin está indisponível.',409);
     if(['start','restart'].includes(action)&&!this.enabled)throw new HttpException('Ative o plugin antes de executar esta operação.',409);
-    if(this.enabled&&!this.lock)throw new HttpException('Outro processo Orbit administra este plugin.',409);
+    if(this.enabled&&!this.lock)throw new HttpException('Outro processo Orbita administra este plugin.',409);
     return this.manager[action]();
   });}
 }

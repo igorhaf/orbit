@@ -31,7 +31,6 @@ import { api, send, AppNotification, Board, SearchResults, ToolDiagnostics, User
 import { historyState, redo, remember, undo } from '@/lib/history';
 import { createFavoriteBoardDragAccessibility } from '@/lib/board-drag';
 
-import { CodexLimitsBar } from './codex-limits';
 import { ProfileSimulationContextLauncher } from './profile-simulation-context';
 
 import { io } from 'socket.io-client';
@@ -91,13 +90,14 @@ function NotificationPanel({ items, onRead, onReadAll, onClearAll, onChoose }: {
 }
 
 export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: User | null; boards?: Board[]; onCreate?: () => void; onSearch?: (s:string)=>void }) {
-  const [aiAvailable,setAiAvailable]=useState(false);
   const [developmentAiAvailable,setDevelopmentAiAvailable]=useState(false);
   const {enabled:pluginEnabled,processBoards:pluginBoards,navigation} = usePluginAvailability();
   const collectionsAvailable=pluginEnabled('collections');
   const {canCreateBoard,canCreateProject,boardCreators}=useCreationAvailability();
   const router = useRouter();
   const pathname = usePathname();
+  const isControlSurface = pathname === '/environments' || pathname.startsWith('/environments/') || pathname === '/release-pipeline' || pathname.startsWith('/release-pipeline/');
+  const productLabel = isControlSurface ? 'Orbita Control' : 'Orbita Workspace';
   const accountSnapshot=useSyncExternalStore(subscribeAccountSnapshot,getAccountSnapshot,getServerAccountSnapshot);
   const [userState, updateUser] = useState<User | null>(initialUser);
   const user=useMemo(()=>userState??parseAccountSnapshot(accountSnapshot),[accountSnapshot,userState]);
@@ -165,7 +165,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
   useEffect(()=>{
     if(!userId)return;
     let active=true;
-    const refresh=()=>void api<{plugins:Array<{id:string;enabled:boolean}>}>('/plugins').then(({plugins})=>{if(active){const ai=plugins.some(plugin=>plugin.id==='ai'&&plugin.enabled);setAiAvailable(ai);setDevelopmentAiAvailable(ai&&plugins.some(plugin=>plugin.id==='software-development'&&plugin.enabled))}}).catch(()=>{if(active){setAiAvailable(false);setDevelopmentAiAvailable(false)}});
+    const refresh=()=>void api<{plugins:Array<{id:string;enabled:boolean}>}>('/plugins').then(({plugins})=>{if(active){setDevelopmentAiAvailable(plugins.some(plugin=>plugin.id==='ai'&&plugin.enabled)&&plugins.some(plugin=>plugin.id==='software-development'&&plugin.enabled))}}).catch(()=>{if(active){setDevelopmentAiAvailable(false)}});
     refresh();window.addEventListener('plugins:changed',refresh);
     return()=>{active=false;window.removeEventListener('plugins:changed',refresh)};
   },[userId]);
@@ -423,9 +423,9 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
   }, [showSystemFooter]);
 
   return <>{notificationToast && <div role="status" aria-live="polite" className={`fixed right-4 top-4 z-[60] w-[min(360px,calc(100vw-32px))] rounded-lg border border-[#dfe1e6] bg-white p-3 shadow-dialog transition-all duration-500 ${toastFading ? 'translate-y-1 opacity-0' : 'translate-y-0 opacity-100'}`}><div className="flex items-start gap-2"><Bell size={17} className="mt-0.5 shrink-0 text-[#0c66e4]"/><span className="min-w-0"><strong className="block truncate text-sm">{notificationToast.title}</strong>{notificationToast.body && <span className="mt-0.5 block truncate text-xs text-[#626f86]">{notificationToast.body}</span>}</span></div></div>}<header className="relative z-30 flex min-h-14 shrink-0 flex-wrap items-center gap-1.5 border-b border-[#dfe1e6] bg-white px-3 py-1 sm:gap-2 sm:px-4">
-    <button onClick={() => router.push('/')} className="flex items-center gap-2 rounded px-1 py-1 text-[#172b4d] hover:bg-[#f1f2f4]" title="Home">
+    <button onClick={() => router.push('/')} aria-label={`${productLabel} · Home`} className="flex items-center gap-2 rounded px-1 py-1 text-[#172b4d] hover:bg-[#f1f2f4]" title="Home">
       <span className="flex h-7 w-7 items-center justify-center rounded bg-[#0c66e4] text-white"><LayoutDashboard size={19} strokeWidth={2.8}/></span>
-      <span className="hidden text-[21px] font-extrabold tracking-[-1px] sm:inline">Orbit Workspace</span>
+      <span className="hidden text-[21px] font-extrabold tracking-[-1px] sm:inline">{productLabel}</span>
     </button>
 
     <nav className="ml-1 hidden items-center gap-1 lg:flex">
@@ -502,7 +502,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
       <select id="orbit-profile-simulation" aria-label="Perfil para simulação ROOT" value={simulationSelection} onChange={event=>setSimulationSelection(event.target.value)} disabled={simulationBusy} className="min-h-9 min-w-0 w-0 max-w-full flex-[1_1_0%] rounded border border-amber-400 bg-white px-2 text-xs text-slate-900 disabled:opacity-60"><option value="">Selecione um perfil</option>{simulationRoles.map(role=><option key={role.id} value={role.id}>{role.name}</option>)}</select>
       <button type="button" disabled={!simulationSelection||simulationSelection===simulationActive||simulationBusy} onClick={()=>void enterProfileSimulation()} className="min-h-9 shrink-0 whitespace-nowrap rounded bg-amber-700 px-1.5 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"><span className="hidden lg:inline">{simulationActive?'Trocar':'Entrar'}</span><span className="lg:hidden">{simulationActive?'OK':'Ir'}</span></button>
       {simulationActive&&<><span className="hidden max-w-40 truncate font-semibold text-amber-950 sm:inline" role="status" aria-live="polite">Simulando: {simulationRoles.find(role=>role.id===simulationActive)?.name||simulationActive}</span><button type="button" disabled={simulationBusy} onClick={returnToRootProfile} className="min-h-9 shrink-0 whitespace-nowrap rounded border border-amber-700 px-1.5 font-semibold text-amber-950 disabled:opacity-50"><span className="hidden lg:inline">Voltar a ROOT</span><span className="lg:hidden">ROOT</span></button></>}
-    </div>}{developmentAiAvailable&&<button onClick={() => router.push('/tools')} title={currentToolStatus==='error'?'O último prompt falhou por causa de uma ferramenta.':currentToolStatus==='running'?'Aguardando o fim do prompt para verificar as ferramentas.':'Ferramentas sem falha detectada no último prompt.'} className="flex min-h-10 shrink-0 items-center gap-1 rounded px-1 text-xs font-semibold hover:bg-[#f1f2f4]"><Wrench size={15}/><span className="hidden lg:inline">Ferramentas</span><span aria-hidden="true" className={`h-2 w-2 rounded-full ${currentToolStatus==='error'?'bg-[#de350b]':currentToolStatus==='success'?'bg-[#22a06b]':currentToolStatus==='running'?'animate-pulse bg-[#579dff]':'bg-[#8590a2]'}`}/></button>}{canUse('plugins.read')&&<button onClick={()=>router.push('/plugins')} className="flex min-h-10 shrink-0 items-center gap-1 rounded px-1 text-xs font-semibold hover:bg-[#f1f2f4]"><FolderKanban size={15}/><span className="hidden lg:inline">Plugins</span></button>}{aiAvailable&&<CodexLimitsBar isRoot={user?.is_root===true}/>}</div></footer>}{message && <div role="alert" className="relative z-20 flex w-full shrink-0 items-center gap-2 border-b border-[#f5c2b7] bg-[#ffebe6] px-4 py-2 text-sm text-[#ae2a19] shadow-sm"><button className="shrink-0 rounded p-1 hover:bg-[#f5c2b7]" onClick={() => setMessage('')} aria-label="Fechar aviso"><X size={14}/></button><span className="min-w-0 break-words">{message}</span></div>}</>;
+    </div>}{developmentAiAvailable&&<button onClick={() => router.push('/tools')} title={currentToolStatus==='error'?'O último prompt falhou por causa de uma ferramenta.':currentToolStatus==='running'?'Aguardando o fim do prompt para verificar as ferramentas.':'Ferramentas sem falha detectada no último prompt.'} className="flex min-h-10 shrink-0 items-center gap-1 rounded px-1 text-xs font-semibold hover:bg-[#f1f2f4]"><Wrench size={15}/><span className="hidden lg:inline">Ferramentas</span><span aria-hidden="true" className={`h-2 w-2 rounded-full ${currentToolStatus==='error'?'bg-[#de350b]':currentToolStatus==='success'?'bg-[#22a06b]':currentToolStatus==='running'?'animate-pulse bg-[#579dff]':'bg-[#8590a2]'}`}/></button>}{canUse('plugins.read')&&<button onClick={()=>router.push('/plugins')} className="flex min-h-10 shrink-0 items-center gap-1 rounded px-1 text-xs font-semibold hover:bg-[#f1f2f4]"><FolderKanban size={15}/><span className="hidden lg:inline">Plugins</span></button>}</div></footer>}{message && <div role="alert" className="relative z-20 flex w-full shrink-0 items-center gap-2 border-b border-[#f5c2b7] bg-[#ffebe6] px-4 py-2 text-sm text-[#ae2a19] shadow-sm"><button className="shrink-0 rounded p-1 hover:bg-[#f5c2b7]" onClick={() => setMessage('')} aria-label="Fechar aviso"><X size={14}/></button><span className="min-w-0 break-words">{message}</span></div>}</>;
 }
 
 function SortableFavoriteBoard({ board, pinned, onChoose, onBackground, onToggleStar }: { board: Board; pinned: boolean; onChoose: (id: string) => void; onBackground: (id: string) => void; onToggleStar: (board: Board) => void }) {

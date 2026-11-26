@@ -158,7 +158,7 @@ export async function signCertificatePdfWithP12(input: {
     signingTime: input.signingTime ?? new Date(),
     signatureLength: SIGNATURE_PLACEHOLDER_BYTES,
     subFilter: SUBFILTER_ETSI_CADES_DETACHED,
-    appName: "Suindá / Orbit",
+    appName: "Suindá / Orbita",
   });
   const prepared = Buffer.from(await pdfDoc.save({ useObjectStreams: false }));
   return withP12Files(input.p12, input.passphrase, async (_dir, p12Path, certPath, chainPath) => {
@@ -292,7 +292,7 @@ export class SuindaCertificateSigningService {
     if (!row) return { data: pdf, signed: false as const, reason: "not_configured" as const };
     let secret: { p12_base64?: unknown; passphrase?: unknown };
     try { secret = this.vault.open(row.p12_encrypted); }
-    catch { return fail("A credencial institucional não pôde ser aberta; verifique a chave do cofre Orbit.", 503); }
+    catch { return fail("A credencial institucional não pôde ser aberta; verifique a chave do cofre Orbita.", 503); }
     if (typeof secret.p12_base64 !== "string" || typeof secret.passphrase !== "string") fail("A credencial institucional armazenada está incompleta.", 503);
     const p12 = decodeP12(secret.p12_base64);
     const metadata = await extractCertificate(p12, secret.passphrase);

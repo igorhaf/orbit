@@ -1,25 +1,25 @@
 # Suindá
 
-Suindá é a plataforma de cursos construída sobre Orbit. Esta pasta contém sua execução isolada; o código em `app/` pertence ao monorepo Orbit e à branch única `main`.
+Suindá é a plataforma de cursos construída sobre Orbita. Esta pasta contém sua execução isolada; o código em `app/` pertence ao monorepo Orbita e à branch única `main`.
 
 ## Mapa
 
 | Caminho | Conteúdo |
 | --- | --- |
-| `app/` | Runtime Orbit/Suindá versionado pelo repositório raiz Orbit |
+| `app/` | Runtime Orbita/Suindá versionado pelo repositório raiz Orbita |
 | `compose.yml`, `Dockerfile`, `docker-entrypoint.sh` | Definição dos serviços Suindá |
 | `data/config/` | Configuração local privada da API |
 | `data/db-init/` | Inicialização local do banco |
 | `data/backups/` | Backups locais do produto |
 | `data/sessions/` | Estado local de sessões de execução |
 
-Não mova `app/` para dentro de outro repositório nem misture seus dados ou volumes com DEV/PROD. Core Orbit reutilizável deve continuar compatível com os demais checkouts; funcionalidades de domínio acadêmico ficam em plugins filhos do Suindá.
+Não mova `app/` para dentro de outro repositório nem misture seus dados ou volumes com DEV/PROD. O core Orbita reutilizável deve continuar compatível com os demais checkouts; funcionalidades de domínio acadêmico ficam em plugins filhos do Suindá.
 
 ## Endereços locais
 
 | Serviço | Endereço |
 | --- | --- |
-| Interface no shell Orbit escuro | <http://localhost:3003/suinda> |
+| Interface no shell Orbita escuro | <http://localhost:3003/suinda> |
 | API / health | <http://localhost:4004/health> |
 | PostgreSQL dedicado | `127.0.0.1:5434` |
 
@@ -51,4 +51,4 @@ docker compose -f compose.yml config --quiet
 docker compose -f compose.yml ps
 ```
 
-Os comandos rodam nesta pasta. Não use o Compose da raiz Orbit para administrar Suindá, nem `docker compose down` na pilha agregada. Para código, acesse `app/` e leia [`../AGENTS.md`](../AGENTS.md) e quaisquer instruções locais antes de editar. O seed genérico da API cria/atualiza uma conta ROOT Orbit e não é um seed de demonstração do Suindá.
+Os comandos rodam nesta pasta. Não use o Compose da raiz Orbita para administrar Suindá, nem `docker compose down` na pilha agregada. Para código, acesse `app/` e leia [`../AGENTS.md`](../AGENTS.md) e quaisquer instruções locais antes de editar. O seed genérico da API cria/atualiza uma conta ROOT Orbita e não é um seed de demonstração do Suindá.

@@ -7,7 +7,7 @@ import { clinicalTemplateFieldTypes, gastroClinicPlugin, professionalAppointment
 import { profileSimulationPluginExamples } from './access/profile-simulation-plugins';
 import { isProtectedFieldEnvelope, protectRecordPayload, unprotectRecordPayload } from './data-protector';
 
-test('Gastro clinic contribution declares patient, professional and appointment records under Orbit contracts', () => {
+test('Gastro clinic contribution declares patient, professional and appointment records under Orbita contracts', () => {
   assert.deepEqual(Object.keys(gastroClinicPlugin.contributions?.recordKinds || {}).sort(), ['appointment', 'appointment_waitlist', 'clinical_template', 'communication_setting_draft', 'communication_template', 'contact', 'encounter', 'insurance_plan', 'insurance_provider', 'patient', 'patient_coverage', 'professional', 'professional_schedule', 'schedule_block', 'service_catalog', 'specialty', 'team_catalog']);
   assert.deepEqual(gastroClinicPlugin.dependencies, ['versioned-records', 'workspaces']);
   assert.equal(gastroClinicPlugin.parentPlugin, 'versioned-records');
@@ -213,7 +213,7 @@ test('appointment creation applies professional service and duration defaults wi
   });
 });
 
-test('Gastro professional identifiers are encrypted and restored with the Orbit record protection contract', () => {
+test('Gastro professional identifiers are encrypted and restored with the Orbita record protection contract', () => {
   const professional = gastroClinicPlugin.contributions!.recordKinds!.professional;
   const payload = {
     code: 'GO-DEMO-P02', display_name: 'Profissional sintético', team: 'Equipe demonstrativa',

@@ -203,6 +203,8 @@ export class LearningAssistantService {
 
     const sources = learningAssistantSources(learning);
     let selected = retrieveLearningSources(question, sources);
+    let retrievalMethod: 'lexical' | 'vector' = 'lexical';
+    let vectorFallback = false;
     if (this.db && this.embeddings?.isAvailable() && sources.length) {
       try {
         const scope = await this.db.one<{ workspace_id: string }>(
@@ -216,9 +218,16 @@ export class LearningAssistantService {
               text: `${source.lessonTitle}\n${source.moduleTitle}\n${source.objectives}\n${source.content}`, value: source })),
           );
           const vectorSelection = selectLearningSources(ranked.map(({ value, score }) => ({ source: value, score })));
-          if (vectorSelection.length) selected = vectorSelection;
+          if (vectorSelection.length) { selected = vectorSelection; retrievalMethod = 'vector'; }
         }
-      } catch { /* Keep the bounded lexical retrieval available when embedding is unavailable. */ }
+      } catch { vectorFallback = true; /* Keep the bounded lexical retrieval available when embedding is unavailable. */ }
+    }
+    // Aggregate-only telemetry for Control: no question, actor, course, lesson,
+    // source text, or identifier is stored in this monitoring event.
+    if (this.db) {
+      const status = selected.length ? 'matched' : 'no_match';
+      const target = JSON.stringify({ method: retrievalMethod, status, candidates: sources.length, selected: selected.length, vector_fallback: vectorFallback });
+      try { await this.db.query("INSERT INTO access_audit(actor_id,action,target) VALUES(NULL,'knowledge.retrieval.completed',$1)", [target]); } catch { /* Monitoring must not make learning assistance unavailable. */ }
     }
     if (!selected.length) return { answer: "Não encontrei conteúdo liberado suficiente para responder a essa pergunta. Tente mencionar o tema ou os termos usados nas aulas.", citations: [] as LearningAssistantCitation[] };
     let answer: string;

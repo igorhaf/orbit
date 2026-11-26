@@ -181,6 +181,9 @@ export class PluginSettingsController {
 
   @Patch(':id')
   toggle(@Req() request: AccessRequest, @Param('id') id: string, @Body() body?: { enabled?: unknown }) {
+    if (id === 'workspaces' || id === 'gastro-units') {
+      reject(409, 'A estrutura de unidades é necessária para os escopos operacionais da Gastro Oceânica.');
+    }
     // The globally registered AccessGuard supplies the actor. Reauthenticate at
     // execution time in case a locally queued request outlives its session.
     const actor = request.orbitActor;

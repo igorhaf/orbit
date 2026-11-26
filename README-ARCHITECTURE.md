@@ -1,4 +1,4 @@
-# Orbit — arquitetura dos seis ambientes
+# Orbita — arquitetura dos seis ambientes
 
 O monorepo está na branch única `main`. Forge e Workspace são os nomes físicos
 dos runtimes cujos identificadores persistidos continuam `dev` e `prod`; esses
@@ -17,7 +17,7 @@ Oceânica e Rumo mantêm diretórios, configuração e dados próprios.
 As portas são reservas de configuração; não provam que exista um processo
 ouvindo ou que o ambiente esteja operacional. A árvore mantém cópias de runtime
 separadas. Fontes comuns registradas em `packages/` são canônicas e suas
-projeções são sincronizadas e verificadas pelos comandos Orbit. Forge é a bancada
+projeções são sincronizadas e verificadas pelos comandos Orbita. Forge é a bancada
 de integração e referência de compatibilidade. Workspace é a base de código e
 catálogo padrão para novos produtos. Os manifestos de linhagem de Rumo e Gastro
 ainda registram sua origem histórica Forge; não a reescreva sem reconciliação.
@@ -70,7 +70,7 @@ planejada.
 
 ## Operação diária
 
-Use `/home/meada/projetos/orbit/control/bin/orbit-env` (ou execute-o após `cd`). A ferramenta administra os ambientes Orbit/cliente cobertos pela configuração; Suindá tem Compose próprio em `suinda/compose.yml`:
+Use `/home/meada/projetos/orbit/control/bin/orbit-env` (ou execute-o após `cd`). A ferramenta administra os ambientes Orbita/cliente cobertos pela configuração; Suindá tem Compose próprio em `suinda/compose.yml`:
 
 ```bash
 ./control/bin/orbit-env status

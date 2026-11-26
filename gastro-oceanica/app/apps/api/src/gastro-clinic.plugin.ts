@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { PluginDefinition, RecordValidationContext } from './plugins/contract';
+import { gastroCboOptions, gastroProfessionOptions } from './professional-profile-catalog';
 
 const string = (maxLength: number) => ({ type: 'string', minLength: 1, maxLength });
 const issue = (code: string, path: string, message: string) => ({ severity: 'error' as const, code, path, message });
@@ -16,7 +17,7 @@ const patientFieldGroups = [
   { id: 'chart-tags', label: 'Marcadores do prontuário', fields: ['tags'] },
 ];
 const professionalFieldGroups = [
-  { id: 'profile', label: 'Perfil profissional', fields: ['code', 'display_name', 'team', 'team_id', 'specialty_id', 'cbo', 'active_for_agenda'] },
+  { id: 'profile', label: 'Perfil profissional', fields: ['code', 'display_name', 'team', 'team_id', 'specialty_id', 'profession', 'cbo', 'active_for_agenda'] },
   { id: 'insurance-links', label: 'Vínculos administrativos', fields: ['insurance_provider_ids'] },
   { id: 'credentials', label: 'Contato e registros', fields: ['email', 'cpf', 'mobile_phone', 'council_number', 'rqe', 'cnes'] },
 ];
@@ -324,16 +325,16 @@ export function validateClinicalTemplate(payload: Record<string, unknown>) {
 export const gastroClinicPlugin: PluginDefinition = {
   id: 'gastro-clinic',
   name: 'Gestão clínica administrativa',
-  version: '1.3.0',
+  version: '1.4.0',
   parentPlugin: 'versioned-records',
   dependencies: ['versioned-records', 'workspaces'],
-    description: 'Cadastros administrativos e agenda. O catálogo não define protocolos, prontuários ou condutas clínicas.',
+    description: 'Prontuário, histórico, antecedentes protegidos, atendimento, agenda e cadastros da Gastro Oceânica, conforme regras documentadas do produto.',
   capabilities: [
-    { id: 'read', name: 'Consultar cadastros clínicos', permissions: ['plugin.gastro-clinic.read'] },
+    { id: 'read', name: 'Consultar prontuários e cadastros clínicos', permissions: ['plugin.gastro-clinic.read'] },
     { id: 'write', name: 'Administrar cadastros e agenda', permissions: ['plugin.gastro-clinic.write'] },
     { id: 'clinical-read', name: 'Consultar antecedentes de saúde', permissions: ['plugin.gastro-clinic.clinical.read'] },
     { id: 'clinical-write', name: 'Editar antecedentes de saúde', permissions: ['plugin.gastro-clinic.clinical.write'] },
-    { id: 'manage-patient-records', name: 'Administrar cadastros de pessoas atendidas', permissions: ['plugin.gastro-clinic.patient.write'] },
+    { id: 'manage-patient-records', name: 'Administrar prontuários e cadastros vinculados', permissions: ['plugin.gastro-clinic.patient.write'] },
     { id: 'manage-appointments', name: 'Administrar agendamentos', permissions: ['plugin.gastro-clinic.appointment.write'] },
     { id: 'manage-encounters', name: 'Administrar ciclo administrativo de atendimentos', permissions: ['plugin.gastro-clinic.encounter.write'] },
     { id: 'manage-waitlist', name: 'Administrar lista de espera', permissions: ['plugin.gastro-clinic.appointment_waitlist.write'] },
@@ -352,15 +353,34 @@ export const gastroClinicPlugin: PluginDefinition = {
     { id: 'manage-patient-coverage', name: 'Administrar coberturas', permissions: ['plugin.gastro-clinic.patient_coverage.write'] },
   ],
   contributions: {
+    recordCards: [{
+      kind: 'patient',
+      label: 'Acompanhamento do prontuário',
+      description: 'Atividades administrativas vinculadas ao prontuário. Não registre conteúdo clínico neste quadro.',
+      href: '/extensions/gastro-clinic',
+      recordParam: 'record',
+      board: {
+        visible: true,
+        fixedScope: true,
+        phases: [{ id: 'active', label: 'Ativo' }, { id: 'inactive', label: 'Inativo' }],
+        templates: [{
+          id: 'administrative-follow-up',
+          name: 'Tarefa administrativa',
+          phase: 'active',
+          description: 'Acompanhamento administrativo vinculado ao prontuário, com acesso herdado do registro.',
+          checklist: ['Definir responsável autorizado', 'Confirmar prazo administrativo'],
+        }],
+      },
+    }],
     navigation: [
-      { id: 'gastro-agenda', label: 'Calendário', href: '/calendar', permission: 'plugin.gastro-clinic.read', order: 18, group: { id: 'gastro-care', label: 'Atendimento', order: 1 } },
-      { id: 'gastro-appointments', label: 'Agendamentos', href: '/extensions/gastro-clinic?kind=appointment', permission: 'plugin.gastro-clinic.read', order: 19, group: { id: 'gastro-care', label: 'Atendimento', order: 1 } },
-      { id: 'gastro-schedule-blocks', label: 'Bloqueios de horário', href: '/extensions/gastro-clinic?kind=schedule_block', permission: 'plugin.gastro-clinic.read', order: 20, group: { id: 'gastro-care', label: 'Atendimento', order: 1 } },
-      { id: 'gastro-patients', label: 'Pessoas atendidas', href: '/extensions/gastro-clinic?kind=patient', permission: 'plugin.gastro-clinic.read', order: 21, group: { id: 'gastro-people', label: 'Pessoas e equipe', order: 2 } },
-      { id: 'gastro-professionals', label: 'Profissionais', href: '/extensions/gastro-clinic?kind=professional', permission: 'plugin.gastro-clinic.read', order: 22, group: { id: 'gastro-people', label: 'Pessoas e equipe', order: 2 } },
-      { id: 'gastro-teams', label: 'Equipes', href: '/extensions/gastro-clinic?kind=team_catalog', permission: 'plugin.gastro-clinic.read', order: 23, group: { id: 'gastro-people', label: 'Pessoas e equipe', order: 2 } },
-      { id: 'gastro-professional-schedule', label: 'Disponibilidade profissional', href: '/extensions/gastro-clinic?kind=professional_schedule', permission: 'plugin.gastro-clinic.read', order: 24, group: { id: 'gastro-people', label: 'Pessoas e equipe', order: 2 } },
-      { id: 'gastro-contacts', label: 'Contatos auxiliares', href: '/extensions/gastro-clinic?kind=contact', permission: 'plugin.gastro-clinic.read', order: 25, group: { id: 'gastro-people', label: 'Pessoas e equipe', order: 2 } },
+      { id: 'gastro-patients', label: 'Prontuários', href: '/extensions/gastro-clinic?kind=patient', permission: 'plugin.gastro-clinic.read', order: 10, group: { id: 'gastro-chart', label: 'Prontuário', order: 1 } },
+      { id: 'gastro-agenda', label: 'Agenda', href: '/calendar', permission: 'plugin.gastro-clinic.read', order: 18, group: { id: 'gastro-care', label: 'Agenda e atendimento', order: 2 } },
+      { id: 'gastro-appointments', label: 'Agendamentos', href: '/extensions/gastro-clinic?kind=appointment', permission: 'plugin.gastro-clinic.read', order: 19, group: { id: 'gastro-care', label: 'Agenda e atendimento', order: 2 } },
+      { id: 'gastro-schedule-blocks', label: 'Bloqueios de horário', href: '/extensions/gastro-clinic?kind=schedule_block', permission: 'plugin.gastro-clinic.read', order: 20, group: { id: 'gastro-care', label: 'Agenda e atendimento', order: 2 } },
+      { id: 'gastro-professionals', label: 'Profissionais', href: '/extensions/gastro-clinic?kind=professional', permission: 'plugin.gastro-clinic.read', order: 22, group: { id: 'gastro-people', label: 'Equipe', order: 3 } },
+      { id: 'gastro-teams', label: 'Equipes', href: '/extensions/gastro-clinic?kind=team_catalog', permission: 'plugin.gastro-clinic.read', order: 23, group: { id: 'gastro-people', label: 'Equipe', order: 3 } },
+      { id: 'gastro-professional-schedule', label: 'Disponibilidade profissional', href: '/extensions/gastro-clinic?kind=professional_schedule', permission: 'plugin.gastro-clinic.read', order: 24, group: { id: 'gastro-people', label: 'Equipe', order: 3 } },
+      { id: 'gastro-contacts', label: 'Contatos auxiliares', href: '/extensions/gastro-clinic?kind=contact', permission: 'plugin.gastro-clinic.read', order: 25, group: { id: 'gastro-people', label: 'Equipe', order: 3 } },
       { id: 'gastro-specialties', label: 'Especialidades', href: '/extensions/gastro-clinic?kind=specialty', permission: 'plugin.gastro-clinic.read', order: 24, group: { id: 'gastro-catalogs', label: 'Cadastros administrativos', order: 3 } },
       { id: 'gastro-services', label: 'Procedimentos e serviços', href: '/extensions/gastro-clinic?kind=service_catalog', permission: 'plugin.gastro-clinic.read', order: 25, group: { id: 'gastro-catalogs', label: 'Cadastros administrativos', order: 3 } },
       { id: 'gastro-insurance', label: 'Convênios e planos', href: '/extensions/gastro-clinic?kind=insurance_provider', permission: 'plugin.gastro-clinic.read', order: 26, group: { id: 'gastro-catalogs', label: 'Cadastros administrativos', order: 3 } },
@@ -545,7 +565,7 @@ export const gastroClinicPlugin: PluginDefinition = {
       },
       professional: {
         label: 'Profissional', initial: 'active', transitions: { active: ['inactive'], inactive: ['active'] },
-        stateLabels: { active: 'Ativo', inactive: 'Inativo' }, uniqueFields: ['code'], resourceScoped: true, managePermission: 'plugin.gastro-clinic.write', managePermissions: ['plugin.gastro-clinic.professional.write'],
+        stateLabels: { active: 'Ativo', inactive: 'Inativo' }, uniqueFields: ['code'], searchableFields: ['code', 'display_name', 'cbo'], resourceScoped: true, managePermission: 'plugin.gastro-clinic.write', managePermissions: ['plugin.gastro-clinic.professional.write'],
         sensitiveFields: ['display_name', 'email', 'cpf', 'mobile_phone', 'council_number', 'rqe', 'cnes', 'cbo'],
         schema: { type: 'object', additionalProperties: false, required: ['code', 'display_name', 'team'], properties: {
           code: { ...string(32), pattern: '^GO-[A-Z0-9-]+$' },
@@ -553,7 +573,8 @@ export const gastroClinicPlugin: PluginDefinition = {
           team: { ...string(80), title: 'Equipe' },
           team_id: { type: 'string', format: 'uuid', title: 'Equipe cadastrada', description: 'Vínculo organizacional opcional. Não concede permissões de usuário.', recordKind: 'team_catalog' },
           specialty_id: { type: 'string', format: 'uuid', title: 'Especialidade', recordKind: 'specialty' },
-          cbo: { ...string(80), title: 'CBO (informado)', description: 'Código informado pela instituição; não é validado contra catálogo oficial.' },
+          profession: { type: 'string', enum: [...gastroProfessionOptions], title: 'Profissão', description: 'Seletor independente do CBO; combinações demonstrativas não atestam formação ou licença.' },
+          cbo: { type: 'string', enum: [...gastroCboOptions], title: 'CBO', description: 'Especialidade conforme o catálogo de perfis mapeado; não é validação de habilitação profissional.' },
           insurance_provider_ids: { type: 'array', uniqueItems: true, maxItems: 100, title: 'Convênios associados · vínculo administrativo', items: { type: 'string', format: 'uuid', recordKind: 'insurance_provider' } },
           active_for_agenda: { type: 'boolean', title: 'Ativo para agenda' },
           email: { type: 'string', maxLength: 254, format: 'email', title: 'E-mail' },

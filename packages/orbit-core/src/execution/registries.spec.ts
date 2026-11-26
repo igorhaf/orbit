@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { PluginRegistry } from "./registries";
 
-test("plugin registry accepts Orbit textarea presentation format in record schemas", () => {
+test("plugin registry accepts Orbita textarea presentation format in record schemas", () => {
   const registry = new PluginRegistry();
   assert.doesNotThrow(() => registry.register({
     id: "textarea-fixture",

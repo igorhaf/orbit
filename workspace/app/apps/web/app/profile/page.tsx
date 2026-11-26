@@ -326,7 +326,7 @@ export default function ProfilePage() {
           return;
         }
         if ((err as Error & { code?:string }).code !== "PROJECT_DIRECTORY_MISSING") throw err;
-        confirm({ title: "Criar pasta do projeto", description: `${(err as Error).message}\n\nDeseja criar essa pasta no servidor do Orbit e cadastrar o projeto?`, confirmLabel: "Criar pasta", destructive: false }, async () => {
+        confirm({ title: "Criar pasta do projeto", description: `${(err as Error).message}\n\nDeseja criar essa pasta no servidor da Orbita e cadastrar o projeto?`, confirmLabel: "Criar pasta", destructive: false }, async () => {
           const createdProject = await send<AiProject>("/ai/projects", "POST", { ...payload, create_directory:true });
           setProjects(current => [...current, createdProject].sort((a, b) => a.name.localeCompare(b.name)));
           setProjectName("");
@@ -681,7 +681,7 @@ export default function ProfilePage() {
                           </strong>
                           {project.is_internal_orbit && (
                             <span className="text-xs font-semibold text-[#6554c0]">
-                              Orbit interno
+                              Orbita interno
                             </span>
                           )}
                           <code className="block truncate text-xs text-[#626f86]">
@@ -704,7 +704,7 @@ export default function ProfilePage() {
                               <AiEffortField value={project.ai_default_effort} inheritedValue={user?.ai_default_effort} onChange={(value) => saveProjectAi(project.id, { ai_default_effort: value })} />
                             </div>
                           </details>}
-                          {user?.is_root && <label className="mt-3 flex items-start gap-2 text-xs font-semibold"><input type="checkbox" checked={Boolean(project.is_internal_orbit)} onChange={event=>void saveProjectAi(project.id,{is_internal_orbit:event.target.checked})} className="mt-0.5"/><span>Este projeto é uma instância interna do Orbit<span className="mt-0.5 block font-normal text-[#626f86]">Use para vincular quadros de desenvolvimento a outra instalação do Orbit.</span></span></label>}
+                          {user?.is_root && <label className="mt-3 flex items-start gap-2 text-xs font-semibold"><input type="checkbox" checked={Boolean(project.is_internal_orbit)} onChange={event=>void saveProjectAi(project.id,{is_internal_orbit:event.target.checked})} className="mt-0.5"/><span>Este projeto é uma instância interna da Orbita<span className="mt-0.5 block font-normal text-[#626f86]">Use para vincular quadros de desenvolvimento a outra instalação da Orbita.</span></span></label>}
                           <GitProjectSettings projectId={project.id} isInternalOrbit={project.is_internal_orbit} />
                           <DeliveryProjectSettings projectId={project.id} />
                         </div>
@@ -740,9 +740,9 @@ export default function ProfilePage() {
                     placeholder="/home/meada/projetos/exemplo"
                   />
                 </label>
-                {user?.is_root&&<label className="mt-3 flex items-start gap-2 text-xs font-semibold"><input type="checkbox" checked={projectInternalOrbit} onChange={event=>setProjectInternalOrbit(event.target.checked)} className="mt-0.5"/><span>Este projeto é uma instância interna do Orbit<span className="mt-0.5 block font-normal text-[#626f86]">Classifique repositórios de outras instalações do Orbit para usá-los como referência arquitetural.</span></span></label>}
+                {user?.is_root&&<label className="mt-3 flex items-start gap-2 text-xs font-semibold"><input type="checkbox" checked={projectInternalOrbit} onChange={event=>setProjectInternalOrbit(event.target.checked)} className="mt-0.5"/><span>Este projeto é uma instância interna da Orbita<span className="mt-0.5 block font-normal text-[#626f86]">Classifique repositórios de outras instalações da Orbita para usá-los como referência arquitetural.</span></span></label>}
                 <button type="button" onClick={() => { setDirectoryPickerOpen(true); void browseProjectDirectory(); }} className="mt-2 rounded border border-[#c1c7d0] px-3 py-2 text-xs font-semibold text-[#344563] hover:bg-[#f7f8fa]">Navegar pelas pastas</button>
-                    <p className="mt-2 text-xs text-[#626f86]">Informe ou selecione um caminho absoluto acessível pela API do Orbit. Em instalações Docker, pastas do host precisam estar montadas no contêiner.</p>
+                    <p className="mt-2 text-xs text-[#626f86]">Informe ou selecione um caminho absoluto acessível pela API da Orbita. Em instalações Docker, pastas do host precisam estar montadas no contêiner.</p>
                 <button disabled={savingProject || !projectName.trim() || !projectPath.trim()} className="mt-4 rounded bg-[#0c66e4] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
                   {savingProject ? "Salvando..." : "Adicionar"}
                 </button>
@@ -922,7 +922,7 @@ export default function ProfilePage() {
                     <span>
                       <strong>Notificações push</strong>
                       <small className="mt-1 block text-[#626f86]">
-                        Receba avisos neste dispositivo mesmo com o Orbit fechado. O conteúdo pode aparecer na tela bloqueada.
+                        Receba avisos neste dispositivo mesmo mesmo quando você não estiver usando a Orbita. O conteúdo pode aparecer na tela bloqueada.
                       </small>
                     </span>
                     <input

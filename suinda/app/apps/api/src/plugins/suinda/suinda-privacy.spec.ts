@@ -32,7 +32,7 @@ test("anonimização da conta exige escopo explícito de perfil e bloqueia mapa 
   assert.equal(privacyAccountScopeIssue("academic_record", []), null);
 });
 
-test("anonimização global falha fechada quando a conta tem outro papel ou identidade Orbit", () => {
+test("anonimização global falha fechada quando a conta tem outro papel ou identidade Orbita", () => {
   assert.equal(privacyAccountSharedIdentityIssue(false), null);
   assert.match(String(privacyAccountSharedIdentityIssue(true)), /outros papéis, workspaces ou identidades Orbit/);
 });

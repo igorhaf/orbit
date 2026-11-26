@@ -67,9 +67,9 @@ export default function PluginsPage() {
       <main className="mx-auto w-full max-w-[1400px] px-4 py-7 sm:px-7 lg:px-9">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em] text-[#0c66e4]"><PlugZap size={15}/> Orbit Plugins</p>
-          <h1 className="text-3xl font-bold tracking-tight text-[#172b4d]">Estenda o que o Orbit faz</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#626f86]">Ative ou desative os recursos externos e módulos internos do Orbit. Um plugin desativado deixa de contribuir com navegação, automações e ações.</p>
+          <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em] text-[#0c66e4]"><PlugZap size={15}/> Orbita Plugins</p>
+          <h1 className="text-3xl font-bold tracking-tight text-[#172b4d]">Estenda o que a Orbita faz</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#626f86]">Ative ou desative os recursos externos e módulos internos da Orbita. Um plugin desativado deixa de contribuir com navegação, automações e ações.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2"><div className="flex items-center gap-2 rounded-lg border border-[#cce0ff] bg-[#e9f2ff] px-3 py-2 text-xs font-semibold text-[#0c66e4]"><ShieldCheck size={16}/> Catálogo seguro do sistema</div>{user?.is_root&&<button type="button" onClick={()=>router.push('/card-types')} className="min-h-11 rounded-lg bg-[#403294] px-3 py-2 text-sm font-semibold text-white">Tipos de cartão</button>}</div>
       </div>

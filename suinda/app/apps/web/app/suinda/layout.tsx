@@ -3,7 +3,7 @@ import SuindaOrbitShell from "./orbit-shell";
 
 export const metadata: Metadata = {
   title: "Suindá | Plataforma de cursos",
-  description: "Cursos, turmas e aprendizagem com a experiência Orbit.",
+  description: "Cursos, turmas e aprendizagem com a experiência Orbita.",
 };
 
 export default function SuindaLayout({ children }: Readonly<{ children: React.ReactNode }>) {

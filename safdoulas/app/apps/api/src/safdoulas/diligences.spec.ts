@@ -73,7 +73,7 @@ test("preliminary admissibility diligence is tied to a completed correction tria
   assert.equal((await diligenceIssues(payload, invalidContext))[0].code, "preliminary_correction_not_recommended");
 });
 
-test("diligence transitions request automatic pause and resume of the linked Orbit deadline", () => {
+test("diligence transitions request automatic pause and resume of the linked Orbita deadline", () => {
   const base = { pause_process_deadline: true, pause_reason: "Aguardando instituição.", deadline_record_id: deadlineId };
   assert.deepEqual(diligenceDeadlineEffects("draft", "requested", base), [{ recordId: deadlineId, event: "pause", reason: "Aguardando instituição." }]);
   assert.deepEqual(diligenceDeadlineEffects("requested", "response_received", base), [{ recordId: deadlineId, event: "resume", reason: "Prazo retomado após o recebimento da resposta institucional." }]);

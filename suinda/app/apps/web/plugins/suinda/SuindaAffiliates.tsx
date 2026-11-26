@@ -39,7 +39,7 @@ export default function SuindaAffiliates() {
     void api<Workspace[]>("/workspaces").then((items) => {
       if (!active) return;
       setWorkspaces(items); setWorkspaceId(items[0]?.id || "");
-      if (!items.length) setError("Nenhum workspace autorizado está disponível.");
+      if (!items.length) setError("Nenhum grupo autorizado está disponível.");
     }).catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "Não foi possível carregar workspaces."));
     return () => { active = false; };
   }, []);
@@ -80,7 +80,7 @@ export default function SuindaAffiliates() {
       await api(`/extensions/suinda-affiliates/workspaces/${encodeURIComponent(workspaceId)}/affiliates`, {
         method: "POST", body: JSON.stringify({ display_name: name.trim(), contact_reference: contact.trim() || null }),
       });
-      setName(""); setContact(""); setMessage("Afiliado cadastrado neste workspace."); await refresh();
+      setName(""); setContact(""); setMessage("Afiliado cadastrado neste grupo."); await refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Não foi possível cadastrar o afiliado."); }
     finally { setBusy(false); }
   }
@@ -115,7 +115,7 @@ export default function SuindaAffiliates() {
       <h1 className="text-2xl font-semibold text-white sm:text-3xl">Afiliados e comissões</h1>
       <p className="max-w-3xl text-sm leading-6 text-[#aeb9c4]">Associe cupons publicados a afiliados, defina uma taxa por período e apure comissões sobre recebimentos registrados. Reembolsos geram ajustes proporcionais. Os repasses são processados fora do sistema.</p>
     </header>
-    {workspaces.length > 1 && <label className="grid max-w-xl gap-1 text-xs text-[#aeb9bc]">Workspace
+    {workspaces.length > 1 && <label className="grid max-w-xl gap-1 text-xs text-[#aeb9bc]">Grupo
       <select value={workspaceId} onChange={(event) => { setWorkspaceId(event.target.value); setReconciliation(null); }} className={input}>{workspaces.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
     </label>}
     {(error || message) && <p role={error ? "alert" : "status"} className={`rounded-lg border px-4 py-3 text-sm ${error ? "border-rose-300/20 bg-rose-300/5 text-rose-100" : "border-cyan-300/20 bg-cyan-300/5 text-cyan-100"}`}>{error || message}</p>}
@@ -137,7 +137,7 @@ export default function SuindaAffiliates() {
       </section>
     </div>
     <section className={panel} aria-labelledby="suinda-affiliate-links"><h2 id="suinda-affiliate-links" className="text-lg font-semibold text-white">Associações vigentes e históricas</h2>
-      <div role="region" aria-label="Associações entre afiliados, cupons e comissões" tabIndex={0} className="mt-3 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"><table className="w-full min-w-[620px] text-left text-sm"><thead className="text-xs uppercase tracking-wide text-[#9fadbc]"><tr><th className="py-2 pr-4">Afiliado</th><th className="py-2 pr-4">Cupom</th><th className="py-2 pr-4">Taxa</th><th className="py-2 pr-4">Início da vigência</th></tr></thead><tbody>{associations.map((item) => <tr key={item.id} className="border-t border-white/10"><td className="py-3 pr-4">{item.affiliate_title}</td><td className="py-3 pr-4">{item.coupon_code}</td><td className="py-3 pr-4">{(item.payload.commission_rate_bps / 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%</td><td className="py-3 pr-4">{new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(new Date(item.payload.effective_from))}</td></tr>)}</tbody></table>{!associations.length && <p className="py-4 text-sm text-[#9fadbc]">Nenhuma associação cadastrada neste workspace.</p>}</div>
+      <div role="region" aria-label="Associações entre afiliados, cupons e comissões" tabIndex={0} className="mt-3 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"><table className="w-full min-w-[620px] text-left text-sm"><thead className="text-xs uppercase tracking-wide text-[#9fadbc]"><tr><th className="py-2 pr-4">Afiliado</th><th className="py-2 pr-4">Cupom</th><th className="py-2 pr-4">Taxa</th><th className="py-2 pr-4">Início da vigência</th></tr></thead><tbody>{associations.map((item) => <tr key={item.id} className="border-t border-white/10"><td className="py-3 pr-4">{item.affiliate_title}</td><td className="py-3 pr-4">{item.coupon_code}</td><td className="py-3 pr-4">{(item.payload.commission_rate_bps / 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%</td><td className="py-3 pr-4">{new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(new Date(item.payload.effective_from))}</td></tr>)}</tbody></table>{!associations.length && <p className="py-4 text-sm text-[#9fadbc]">Nenhuma associação cadastrada neste grupo.</p>}</div>
     </section>
     <section className={panel} aria-labelledby="suinda-commission-report"><div className="flex flex-wrap items-start justify-between gap-3"><div><h2 id="suinda-commission-report" className="text-lg font-semibold text-white">Apuração de comissões</h2><p className="mt-1 text-xs text-[#9fadbc]">Somente pagamentos registrados. Estornos reduzem o saldo; recebimentos continuam no ledger financeiro existente.</p></div><button type="button" disabled={busy || !workspaceId} onClick={() => void reconcile()} className="min-h-10 rounded-lg border border-cyan-200/25 bg-cyan-200/10 px-4 text-sm font-medium text-cyan-100 hover:bg-cyan-200/15 disabled:opacity-50">{busy ? "Apurando…" : "Conciliar pagamentos"}</button></div>
       {reconciliation && <ul className="mt-4 flex flex-wrap gap-3 text-xs text-[#b6c2cf]">{reconciliation.balances.map((item) => <li key={`${item.affiliate_record_id}:${item.currency}`} className="rounded-lg border border-white/10 px-3 py-2">Saldo por afiliado ({item.currency}): {new Intl.NumberFormat("pt-BR", { style: "currency", currency: item.currency }).format(Number(item.balance))}</li>)}</ul>}

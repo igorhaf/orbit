@@ -19,6 +19,6 @@ export class CodexTransport{
  private fail(message:string){this.closed=true;for(const pending of this.pending.values()){clearTimeout(pending.timer);pending.reject(new Error(message))}this.pending.clear()}
  send(message:RpcMessage){if(this.closed)throw new Error('Conexão Codex encerrada.');this.child.stdin.write(JSON.stringify(message)+'\n')}
  call<T=Record<string,unknown>>(method:string,params:Record<string,unknown>={}):Promise<T>{if(this.closed)return Promise.reject(new Error('Conexão Codex encerrada.'));const id=++this.sequence;return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{this.pending.delete(id);reject(new Error(`O Codex não respondeu a ${method} dentro de 30 segundos.`))},30_000);this.pending.set(id,{resolve:value=>resolve(value as T),reject,timer});this.send({id,method,params})})}
- async initialize(){await this.call('initialize',{clientInfo:{name:'orbit_codex_ide',title:'Orbit Codex',version:'2.0.0'},capabilities:{experimentalApi:true}});this.send({method:'initialized',params:{}})}
+ async initialize(){await this.call('initialize',{clientInfo:{name:'orbit_codex_ide',title:'Orbita Codex',version:'2.0.0'},capabilities:{experimentalApi:true}});this.send({method:'initialized',params:{}})}
  close(){this.fail('Painel Codex desconectado.');this.child.kill('SIGTERM')}
 }

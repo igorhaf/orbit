@@ -14,7 +14,7 @@ export const trelloPluginDefinition=definePlugin({
     {key:'TRELLO_TOKEN',label:'Trello Token',secret:true},
     {key:'TRELLO_CONFIG_PATH',label:'Arquivo externo de configuração',secret:false},
     {key:'TRELLO_DEFAULT_BOARD_ID',label:'ID do quadro de origem',secret:false},
-    {key:'TRELLO_DEFAULT_ORBIT_BOARD_ID',label:'ID do quadro Orbit',secret:false},
+    {key:'TRELLO_DEFAULT_ORBIT_BOARD_ID',label:'ID do quadro Orbita',secret:false},
     {key:'TRELLO_SYNC_INTERVAL_MS',label:'Intervalo de sincronização (ms)',secret:false},
   ],
   capabilities:[

@@ -7,7 +7,7 @@ export function simulatedSubjectId(roleId:string){
 }
 
 /** Generic read-only ROOT simulation context, parameterized by the host product. */
-export function simulatedDemoContext(profile:DemoProfile,effectivePermissions=profile.permissions,productName='Orbit'){
+export function simulatedDemoContext(profile:DemoProfile,effectivePermissions=profile.permissions,productName='Orbita'){
  const subjectId=simulatedSubjectId(profile.id),tag=`DEMO · ${profile.name}`,grants=new Set(effectivePermissions);
  const allowed=(permission:string)=>grants.has('*')||grants.has(permission);
  const isRumo=productName==='Rumo';

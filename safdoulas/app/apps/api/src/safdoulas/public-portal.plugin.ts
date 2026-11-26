@@ -57,7 +57,7 @@ function publicationIssues(payload: Record<string, unknown>): RecordValidationIs
   if (typeof payload.public_authorization_reference !== "string" || !payload.public_authorization_reference.trim())
     issues.push({ severity: "error", code: "public_authorization_required", path: "public_authorization_reference", message: "Registre a referência da autorização institucional antes de publicar conteúdo no portal." });
   if (!safePortalUrl(payload.url) || !safePortalUrl(payload.contact_url) || !safePortalUrl(payload.help_url) || !safePortalUrl(payload.application_url))
-    issues.push({ severity: "error", code: "unsafe_public_url", path: "url", message: "Links públicos devem usar HTTPS ou caminhos relativos seguros do próprio Orbit." });
+    issues.push({ severity: "error", code: "unsafe_public_url", path: "url", message: "Links públicos devem usar HTTPS ou caminhos relativos seguros do próprio Orbita." });
   if (typeof payload.contact_email === "string" && payload.contact_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.contact_email))
     issues.push({ severity: "error", code: "invalid_public_contact", path: "contact_email", message: "Informe um e-mail de contato válido ou deixe o campo vazio." });
   if (payload.section && !(typeof payload.body === "string" && payload.body.trim()) && !(typeof payload.url === "string" && payload.url.trim()))

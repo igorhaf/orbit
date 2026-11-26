@@ -94,7 +94,7 @@ export function SuindaWhatsAppConsent({ workspaceId }: { workspaceId: string }) 
       setConsent(result);
       setOptedIn(result.opted_in);
       setSelectedCategories(result.categories.filter((category) => categories.some(([value]) => value === category)));
-      setMessage(result.opted_in ? "Consentimento salvo para este workspace." : "Consentimento revogado neste workspace.");
+      setMessage(result.opted_in ? "Consentimento salvo para este grupo." : "Consentimento revogado neste grupo.");
     } catch (cause: unknown) {
       if (unavailableError(cause)) setUnavailable(true);
       else setError(cause instanceof Error ? cause.message : "Não foi possível salvar seu consentimento.");
@@ -103,11 +103,11 @@ export function SuindaWhatsAppConsent({ workspaceId }: { workspaceId: string }) 
 
   return <section aria-labelledby={`whatsapp-consent-title-${workspaceId}`} className="mb-5 rounded-xl border border-emerald-200/15 bg-[#252b31] p-4">
     <h3 id={`whatsapp-consent-title-${workspaceId}`} className="text-sm font-semibold text-white">Consentimento para mensagens por WhatsApp</h3>
-    <p className="mt-1 text-xs leading-5 text-[#b6c2cf]">Este consentimento vale somente para {"este workspace"}. Você escolhe as categorias e pode revogar a autorização quando quiser. O número é exibido de forma mascarada após o salvamento.</p>
+    <p className="mt-1 text-xs leading-5 text-[#b6c2cf]">Este consentimento vale somente para {"este grupo"}. Você escolhe as categorias e pode revogar a autorização quando quiser. O número é exibido de forma mascarada após o salvamento.</p>
     {loading ? <p role="status" className="mt-3 text-sm text-[#b6c2cf]">Carregando consentimento…</p> : unavailable ? <div className="mt-3 rounded-lg border border-amber-200/15 bg-amber-200/[0.04] p-3"><p className="text-sm text-amber-100">O consentimento por WhatsApp está indisponível neste momento ou o recurso está desativado. Seu perfil acadêmico continua disponível.</p>{error && <p role="alert" className="mt-2 text-xs text-[#b6c2cf]">{error}</p>}<button type="button" onClick={retry} className="mt-2 min-h-9 rounded-lg border border-white/15 px-3 text-xs text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-200">Tentar novamente</button></div> : <>
       {consent?.phone_masked && <p className="mt-3 text-xs text-[#b6c2cf]">Número registrado: <span className="font-medium text-white">{consent.phone_masked}</span></p>}
       {consent?.consented_at && <p className="mt-1 text-xs text-[#9fadbc]">Autorizado em {dateLabel(consent.consented_at)}{consent.revoked_at ? ` · revogado em ${dateLabel(consent.revoked_at)}` : ""}</p>}
-      {consent && !consent.configured && <p className="mt-3 text-xs text-[#b6c2cf]">Nenhum consentimento foi salvo para este workspace.</p>}
+      {consent && !consent.configured && <p className="mt-3 text-xs text-[#b6c2cf]">Nenhum consentimento foi salvo para este grupo.</p>}
       <form onSubmit={(event) => void save(event)} className="mt-4 grid gap-3">
         <label className="grid gap-1 text-xs font-medium text-[#b6c2cf]">Número do WhatsApp em formato internacional E.164
           <input type="tel" inputMode="tel" autoComplete="tel" required pattern="\+[1-9][0-9]{7,14}" title="Use +, o código do país e de 8 a 15 dígitos, sem espaços ou separadores." placeholder="+5511999999999" value={phone} onChange={(event) => setPhone(event.target.value)} disabled={saving} className={inputClass} />
@@ -116,7 +116,7 @@ export function SuindaWhatsAppConsent({ workspaceId }: { workspaceId: string }) 
           <legend className="text-xs font-medium text-[#b6c2cf]">Categorias de mensagens</legend>
           {categories.map(([value, label]) => <label key={value} className="flex items-start gap-2 text-sm text-[#b6c2cf]"><input type="checkbox" checked={selectedCategories.includes(value)} disabled={saving || !optedIn} onChange={(event) => setSelectedCategories((current) => event.target.checked ? [...current, value] : current.filter((category) => category !== value))} className="mt-0.5 size-4 accent-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200" /><span>{label}</span></label>)}
         </fieldset>
-        <label className="flex items-start gap-2 rounded-lg border border-white/10 bg-black/10 p-3 text-sm text-white"><input type="checkbox" checked={optedIn} disabled={saving} onChange={(event) => { setOptedIn(event.target.checked); setError(""); }} className="mt-0.5 size-4 accent-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200" /><span>Autorizo receber mensagens de WhatsApp nas categorias selecionadas neste workspace.</span></label>
+        <label className="flex items-start gap-2 rounded-lg border border-white/10 bg-black/10 p-3 text-sm text-white"><input type="checkbox" checked={optedIn} disabled={saving} onChange={(event) => { setOptedIn(event.target.checked); setError(""); }} className="mt-0.5 size-4 accent-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200" /><span>Autorizo receber mensagens de WhatsApp nas categorias selecionadas neste grupo.</span></label>
         {error && <p role="alert" className="text-sm text-rose-200">{error}</p>}
         {message && <p role="status" aria-live="polite" className="text-sm text-emerald-200">{message}</p>}
         <button type="submit" disabled={saving} className="min-h-10 justify-self-start rounded-lg bg-cyan-200 px-4 text-sm font-semibold text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200 disabled:opacity-50">{saving ? "Salvando…" : optedIn ? "Salvar consentimento" : consent?.opted_in ? "Revogar consentimento" : "Salvar preferência"}</button>

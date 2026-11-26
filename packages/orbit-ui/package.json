@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.4.62",
+  "version": "1.4.77",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -141,10 +141,6 @@
       {
         "source": "src/components/card-sections.tsx",
         "target": "apps/web/components/card-sections.tsx"
-      },
-      {
-        "source": "src/components/codex-limits.tsx",
-        "target": "apps/web/components/codex-limits.tsx"
       },
       {
         "source": "src/components/credential-constant-select.tsx",

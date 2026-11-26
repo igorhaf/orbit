@@ -5,7 +5,7 @@ import Ajv from 'ajv';
 import {Executor,ExecutionInput,Integration,Output,Plugin,PluginAction} from './types';
 import {ActionDefinition,CapabilityDefinition,PluginActionContext,PluginDefinition} from '../plugins/contract';
 import {readResource,noSecrets} from './security';
-import {assertAiCodeDevelopmentPluginCanBeEnabled,canExposeAiCodeDevelopmentPlugin} from './runtime-code-policy';
+import {assertAiCodeDevelopmentPluginCanBeEnabled,canExposeAiCodeDevelopmentPlugin,canExposeCentralIntegrationPlugin} from './runtime-code-policy';
 
 function isSafeInternalNavigationHref(href: string): boolean {
   if (!href.startsWith('/') || href.startsWith('//') || href.includes('\\')) return false;
@@ -157,6 +157,7 @@ export class PluginRegistry {
   }
   getById(id:string){const plugin=this.items.get(id);if(!plugin)throw new Error(`Plugin não registrado: ${id}`);return plugin}
   private uninstalled=new Set<string>();
+  private installationOverrides=new Map<string,boolean>();
   private assertCodeDevelopmentChainCanBeEnabled(id:string,enabled:boolean){
     if(!enabled)return;
     const visited=new Set<string>();
@@ -167,9 +168,9 @@ export class PluginRegistry {
     };
     visit(id);
   }
-  setInstalled(id:string,installed:boolean){this.getById(id);this.assertCodeDevelopmentChainCanBeEnabled(id,installed);if(installed)this.uninstalled.delete(id);else this.uninstalled.add(id)}
+  setInstalled(id:string,installed:boolean){this.getById(id);this.assertCodeDevelopmentChainCanBeEnabled(id,installed);this.installationOverrides.set(id,installed);if(installed)this.uninstalled.delete(id);else this.uninstalled.add(id)}
   isInstalled(id:string){return this.items.has(id)&&!this.isHidden(id)}
-  private isHidden(id:string){return this.uninstalled.has(id)||!canExposeAiCodeDevelopmentPlugin(this.runtimeId,id)||new Set((process.env.ORBIT_HIDDEN_PLUGINS||'').split(',').map(value=>value.trim()).filter(Boolean)).has(id)}
+  private isHidden(id:string){const explicitlyInstalled=this.installationOverrides.get(id);return this.uninstalled.has(id)||!canExposeAiCodeDevelopmentPlugin(this.runtimeId,id)||!canExposeCentralIntegrationPlugin(this.runtimeId,id,explicitlyInstalled??(this.runtimeId==='dev'))||new Set((process.env.ORBIT_HIDDEN_PLUGINS||'').split(',').map(value=>value.trim()).filter(Boolean)).has(id)}
   routePlugin(path:string){return [...this.items.values()].find(plugin=>plugin.handlesRoute?.(path))?.id}
   dependencyChain(id:string,requireRegistered=true,trail:string[]=[]):string[]{
     if(trail.includes(id))throw new Error(`Dependência circular: ${[...trail,id].join(' → ')}`);

@@ -20,7 +20,7 @@ export default function CrmIntegrationPage() {
       setWorkspaces(items);
       const requested = new URLSearchParams(window.location.search).get("workspaceId") || "";
       setWorkspaceId(requested && items.some((item) => item.id === requested) ? requested : items[0]?.id || "");
-      if (!items.length) setError("Nenhum workspace administrável foi encontrado.");
+      if (!items.length) setError("Nenhum grupo administrável foi encontrado.");
     }).catch((cause: unknown) => {
       if (active) setError(cause instanceof Error ? cause.message : "Não foi possível carregar as instituições.");
     }).finally(() => { if (active) setLoading(false); });

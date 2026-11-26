@@ -204,12 +204,35 @@ def jobs(limit=100):
     return values if limit is None else values[:limit]
 
 
-def save_job(job, status=None, message=None):
+def append_log(job, message):
+    log = STATE / 'logs' / (job['id'] + '.log')
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open('ab') as output:
+        output.write((f"[{now()}] {redact_log_line(str(message))}\n").encode('utf-8', errors='replace'))
+
+
+def redact_log_line(value):
+    value = re.sub(r'(?i)\bBearer\s+[^\s,;]+', 'Bearer [REDACTED]', value)
+    value = re.sub(r'(?i)\b(password|passwd|secret|api[_-]?key|access[_-]?token|refresh[_-]?token|authorization)(\s*[=:]\s*)([^\s,;]+)', r'\1\2[REDACTED]', value)
+    for name, secret in os.environ.items():
+        if secret and len(secret) >= 8 and re.search(r'(?:secret|token|password|passwd|credential|private[_-]?key)', name, re.I):
+            value = value.replace(secret, '[REDACTED]')
+    return value
+
+
+def save_job(job, status=None, message=None, stage=None):
     if status:
         job['status'] = status
+    if stage:
+        job['stage'] = stage
     job['updatedAt'] = now()
     if message:
-        job.setdefault('events', []).append({'at': now(), 'message': message})
+        message = redact_log_line(str(message))
+        event = {'at': now(), 'message': message}
+        if stage:
+            event['stage'] = stage
+        job.setdefault('events', []).append(event)
+        append_log(job, message)
     write_json(job_file(job['id']), job)
 
 
@@ -217,7 +240,14 @@ def long_command(job, args, cwd=None, timeout=1800):
     log = STATE / 'logs' / (job['id'] + '.log')
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open('ab') as output:
-        process = subprocess.Popen(args, cwd=cwd, stdout=output, stderr=output, start_new_session=True)
+        process = subprocess.Popen(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                   text=True, encoding='utf-8', errors='replace', bufsize=1, start_new_session=True)
+        def stream_output():
+            for line in process.stdout:
+                output.write(redact_log_line(line).encode('utf-8', errors='replace'))
+                output.flush()
+        reader = threading.Thread(target=stream_output, daemon=True)
+        reader.start()
         try:
             code = process.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
@@ -227,8 +257,12 @@ def long_command(job, args, cwd=None, timeout=1800):
             except subprocess.TimeoutExpired:
                 os.killpg(process.pid, signal.SIGKILL)
                 process.wait()
+            reader.join(timeout=5)
+            append_log(job, 'Comando interrompido por exceder o tempo limite.')
             raise ValueError('A operação excedeu o tempo limite. Consulte o registro de execução.')
+        reader.join()
         if code:
+            append_log(job, f'Comando terminou com código {code}.')
             raise ValueError('Uma verificação ou comando falhou. Consulte o registro de execução.')
 
 
@@ -289,15 +323,24 @@ def backup(env, job):
         subprocess.run(['docker', 'exec', '-i', env['db'], 'pg_restore', '-l'], stdin=stream, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True, timeout=60)
     checksum = fingerprint(path)
     job['backup'] = {'file': path.name, 'sha256': checksum, 'role': role, 'database': database}
-    save_job(job, message='Backup do banco do destino verificado.')
+    save_job(job, message='Backup do banco do destino verificado.', stage='backup')
 
 
-def wait_healthy(env, seconds=180):
+def wait_healthy(env, seconds=180, job=None, stage='verify'):
     deadline = time.monotonic() + seconds
+    last_summary = None
+    last_report = 0.0
     while time.monotonic() < deadline:
         state = containers(env)
         if all(c['state'] == 'running' and c['health'] == 'healthy' for c in state):
+            if job:
+                save_job(job, message='Todos os serviços do destino estão saudáveis.', stage=stage)
             return
+        summary = ', '.join(f"{item['name']}: {item['state']}/{item['health']}" for item in state)
+        current = time.monotonic()
+        if job and (summary != last_summary or current - last_report >= 15):
+            save_job(job, message='Aguardando saúde do destino · ' + summary, stage=stage)
+            last_summary, last_report = summary, current
         time.sleep(3)
     raise ValueError('O ambiente não ficou saudável dentro do prazo de publicação.')
 
@@ -305,8 +348,9 @@ def wait_healthy(env, seconds=180):
 def restore_images(job, env):
     for image, previous in job.get('previousImages', {}).items():
         run('docker', 'tag', previous, image)
+    save_job(job, message='Restaurando imagens anteriores após falha de publicação.', stage='recovery')
     long_command(job, compose(env, 'up', '-d', '--no-deps', '--force-recreate', *env['services']))
-    wait_healthy(env)
+    wait_healthy(env, job=job, stage='recovery')
 
 
 def candidate_context(env, job, candidate):
@@ -386,51 +430,62 @@ def execute(job):
     gates = []
     try:
         with lock_environment(job['target']):
+            save_job(job, stage='preflight', message='Conferindo proteção, filas e estado dos ambientes de origem e destino.')
             if env.get('protected'):
                 raise ValueError(env.get('reason', 'Ambiente protegido.'))
             assert_idle(env)
             if source:
                 assert_idle(source)
             if job['operation'] == 'check':
-                save_job(job, 'running', 'Validando build e testes no código atual, sem publicar.')
+                save_job(job, 'running', 'Validando build e testes no código atual, sem publicar.', stage='build')
                 # The application Dockerfile is the existing build gate, including API/web lint and TypeScript.
                 override = override_for(env, job)
                 long_command(job, compose(env, 'build', *env['services'], override=override))
+                save_job(job, message='Build concluído; executando testes automatizados.', stage='tests')
                 validate_candidate(job, env, override)
-                save_job(job, 'success', 'Build e testes passaram; nenhuma instância foi reiniciada.')
+                save_job(job, 'success', 'Build e testes passaram; nenhuma instância foi reiniciada.', stage='complete')
                 return
             saved = json.loads((STATE / 'plans' / (identifier(job['planId']) + '.json')).read_text())
+            save_job(job, stage='preflight', message='Revalidando plano, commits e compatibilidade antes de preparar a publicação.')
             fresh = plan(job['target'], job['actor'])
             if not fresh['ready']:
                 raise ValueError('; '.join(fresh['blockers']))
             if any(saved.get(key) != fresh.get(key) for key in ('sourceHead', 'targetHead', 'registryHash')):
                 raise ValueError('Origem ou destino mudou desde a verificação. Prepare outra atualização.')
-            save_job(job, 'running', 'Preparando integração isolada com a versão aprovada.')
+            save_job(job, 'running', 'Preparando integração isolada com a versão aprovada.', stage='repository')
             target = Path(env['path'])
             candidate = STATE / 'candidates' / job['id']
             candidate.parent.mkdir(parents=True, exist_ok=True)
             if os.geteuid() == 0:
                 owner = target.stat()
                 os.chown(candidate.parent, owner.st_uid, owner.st_gid)
+            save_job(job, message=f"Buscando Forge {source['branch']} · {saved['sourceHead'][:12]} para preparar a integração.", stage='repository')
             git(target, 'fetch', '--no-tags', source['path'], saved['sourceHead'])
+            save_job(job, message=f"Criando worktree isolada a partir do commit de Produção {saved['targetHead'][:12]}.", stage='repository')
             git(target, 'worktree', 'add', '--detach', str(candidate), saved['targetHead'])
             try:
+                save_job(job, message=f"Mesclando Forge {saved['sourceHead'][:12]} na candidata com --no-ff.", stage='repository')
                 git(candidate, '-c', 'user.name=Orbit Release', '-c', 'user.email=release@orbit.local', 'merge', '--no-ff', '--no-edit', saved['sourceHead'])
             except ValueError:
+                save_job(job, message='Conflito no merge Git. A candidata foi descartada e os checkouts originais permanecem preservados.', stage='repository')
                 raise ValueError('Conflito de integração: o checkout original e o ambiente foram preservados. Resolva os conflitos antes de preparar outra atualização.')
             revision = git(candidate, 'rev-parse', 'HEAD')
             job['candidateHead'] = revision
             job['targetHead'] = saved['targetHead']
+            save_job(job, message=f'Candidata integrada em {revision[:12]}; preparando imagens sem alterar o checkout de Produção.', stage='repository')
             override = override_for(env, job, candidate)
-            save_job(job, message='Construindo a versão candidata e executando os testes.')
+            save_job(job, message='Construindo as imagens candidatas a partir da worktree isolada.', stage='build')
             long_command(job, compose(env, 'build', *env['services'], override=override))
+            save_job(job, message='Build concluído; executando verificações e testes da candidata.', stage='tests')
             validate_candidate(job, env, override)
+            save_job(job, message='Build e testes passaram; verificando novamente que o checkout não mudou.', stage='recheck')
             if checkout(env)['dirty'] or git(target, 'rev-parse', 'HEAD') != saved['targetHead']:
                 raise ValueError('O destino foi editado durante a preparação. A publicação foi interrompida.')
             for gated in [env] + ([source] if source else []):
                 maintenance(gated, job, True)
                 gates.append(gated)
                 assert_idle(gated)
+            save_job(job, message='Filas drenadas; calculando a assinatura do schema antes da publicação.', stage='backup')
             before = schema(env)
             job['schemaBefore'] = before
             # Pin actual running image IDs before recreating containers.
@@ -441,19 +496,23 @@ def execute(job):
                 run('docker', 'tag', image_id, tag)
                 job['previousImages'][image] = tag
             backup(env, job)
-            save_job(job, message='Publicando a candidata; o banco e as configurações permanecem exclusivos do destino.')
+            save_job(job, message='Publicando imagens da candidata. Banco e configurações permanecem exclusivos de Produção.', stage='publish')
             job['publicationStarted'] = True
             save_job(job)
             for published, built in job['candidateImages'].items():
+                save_job(job, message=f'Associando imagem candidata ao serviço {published}.', stage='publish')
                 run('docker', 'tag', built, published)
             long_command(job, compose(env, 'up', '-d', '--no-deps', '--force-recreate', *env['services']))
-            wait_healthy(env)
+            save_job(job, message='Serviços recriados; aguardando healthchecks do ambiente.', stage='verify')
+            wait_healthy(env, job=job, stage='verify')
+            save_job(job, message=f'Fast-forward do checkout de Produção para {revision[:12]}.', stage='record')
             git(target, 'merge', '--ff-only', revision)
             installed = {'target': job['target'], 'source': env['upstream'], 'sourceHead': saved['sourceHead'],
                          'head': revision, 'core': saved['core'], 'jobId': job['id'], 'installedAt': now()}
             write_json(STATE / 'installed' / (job['target'] + '.json'), installed)
-            save_job(job, 'success', 'Versão publicada, checkout atualizado e saúde confirmada.')
+            save_job(job, 'success', 'Versão publicada, checkout atualizado e saúde confirmada.', stage='complete')
     except Exception as error:
+        failed_stage = job.get('stage') or 'preflight'
         if job.get('publicationStarted'):
             for container in env['containers']:
                 try:
@@ -463,13 +522,13 @@ def execute(job):
             try:
                 if schema(env) == job['schemaBefore']:
                     restore_images(job, env)
-                    save_job(job, 'failed', 'Publicação reprovada; imagens anteriores restauradas. ' + str(error))
+                    save_job(job, 'failed', 'Publicação reprovada na etapa ' + failed_stage + '; imagens anteriores restauradas. ' + str(error), stage=failed_stage)
                 else:
-                    save_job(job, 'recovery_required', 'O schema mudou: recuperação exige revisão do backup; nenhum banco foi restaurado automaticamente. ' + str(error))
+                    save_job(job, 'recovery_required', 'O schema mudou: recuperação exige revisão do backup; nenhum banco foi restaurado automaticamente. ' + str(error), stage='recovery')
             except Exception as recovery:
-                save_job(job, 'recovery_required', 'Recuperação precisa de atenção: ' + str(recovery))
+                save_job(job, 'recovery_required', 'Recuperação precisa de atenção: ' + str(recovery), stage='recovery')
         else:
-            save_job(job, 'blocked' if isinstance(error, ValueError) else 'failed', str(error)[:2000])
+            save_job(job, 'blocked' if isinstance(error, ValueError) else 'failed', str(error)[:2000], stage=failed_stage)
     finally:
         for gated in gates:
             if job.get('status') != 'recovery_required' or gated is not env:

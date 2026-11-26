@@ -37,7 +37,7 @@ test("Suindá product profile isolates development plugins and preserves course 
   });
 });
 
-test("Orbit keeps its default profile and independent web origins", () => {
+test("Orbita keeps its default profile and independent web origins", () => {
   withEnv({ ORBIT_PRODUCT: undefined, WEB_ORIGIN: undefined, SUINDA_WEB_ORIGIN: "https://suinda.example" }, () => {
     assert.equal(activeProductProfile(), "orbit");
     assert.equal(productWebOrigin(), "http://localhost:3000");

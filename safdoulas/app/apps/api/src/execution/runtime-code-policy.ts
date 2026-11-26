@@ -3,6 +3,11 @@ import { ForbiddenException } from '@nestjs/common';
 /** Only the persisted host runtime IDs for Forge and Workspace may use code AI. */
 const CODE_DEVELOPMENT_RUNTIME_IDS = new Set(['dev', 'prod']);
 const CODE_DEVELOPMENT_PLUGIN_IDS = new Set(['software-development', 'codex-ide']);
+const CENTRAL_INTEGRATION_PLUGIN_IDS = new Set([
+  'alexa-orbit', 'cloudflare-tunnel', 'delivery', 'dropbox', 'git', 'github', 'gmail',
+  'google_calendar', 'google_drive', 'microsoft_teams', 'outlook_calendar', 'outlook_mail',
+  'ssh', 'suinda-google-drive', 'suinda-whatsapp', 'trello', 'webhooks',
+]);
 const PROJECT_DEVELOPMENT_RESOURCE_KINDS = new Set(['agents', 'skills', 'rules', 'knowledge']);
 
 export function isAiCodeDevelopmentPlugin(pluginId: string): boolean {
@@ -15,6 +20,15 @@ export function canExposeAiCodeDevelopmentPlugin(runtimeId: string, pluginId: st
 
 export function canUseAiCodeDevelopment(runtimeId: string): boolean {
   return CODE_DEVELOPMENT_RUNTIME_IDS.has(runtimeId);
+}
+
+/** External automation connectors have their source of truth in Forge. Other runtimes expose them only after an explicit Store installation. */
+export function isCentralIntegrationPlugin(pluginId: string): boolean {
+  return CENTRAL_INTEGRATION_PLUGIN_IDS.has(pluginId);
+}
+
+export function canExposeCentralIntegrationPlugin(runtimeId: string, pluginId: string, installed = false): boolean {
+  return !isCentralIntegrationPlugin(pluginId) || runtimeId === 'dev' || installed;
 }
 
 /** Assistive-only products do not expose project-local development prompts or skills. */

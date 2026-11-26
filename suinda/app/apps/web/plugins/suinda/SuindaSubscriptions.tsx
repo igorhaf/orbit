@@ -176,7 +176,7 @@ export function SuindaSubscriptions({ workspaceId }: { workspaceId: string }) {
         <p className="mt-4 text-2xl font-semibold text-white">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: plan.payload.currency }).format(plan.payload.price_amount)}<span className="text-sm font-normal text-slate-400"> / {intervalLabel[plan.payload.billing_interval]}</span></p>
         <button type="button" disabled={busy !== null} onClick={() => void subscribe(plan)} className="mt-5 rounded-lg bg-cyan-200 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-cyan-100 disabled:cursor-not-allowed disabled:opacity-50">{busy === plan.id ? 'Enviando…' : 'Solicitar assinatura'}</button>
       </article>)}
-      {!plans.length && <p className="text-sm text-slate-400">Nenhum plano publicado neste workspace.</p>}
+      {!plans.length && <p className="text-sm text-slate-400">Nenhum plano publicado neste grupo.</p>}
     </div>
     <div>
       <h3 className="mb-3 text-lg font-semibold text-white">Minhas assinaturas</h3>

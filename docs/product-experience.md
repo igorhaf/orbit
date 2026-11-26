@@ -2,6 +2,10 @@
 
 Este documento define como criar experiências próprias para Safdoulas, Suindá e produtos futuros sem romper o modelo arquitetônico e os padrões de interação do Orbit.
 
+## Nome visível
+
+A marca apresentada nas interfaces dos seis produtos é **Orbita**. Use Orbita em cabeçalhos, login, títulos, mensagens e demais textos visíveis. Preserve `Orbit` nos identificadores técnicos, pacotes, APIs, eventos, rotas e dados persistidos de compatibilidade.
+
 ## Regra central
 
 Cada produto deve parecer uma experiência Orbit contextualizada pelo seu domínio. Compartilhe a arquitetura e os padrões de uso do Orbit; expresse a identidade do produto pela hierarquia das tarefas, linguagem, composição das páginas, marca, tokens visuais e fluxos de domínio.
@@ -11,7 +15,7 @@ Padronização não significa copiar literalmente a mesma tela para todo produto
 ## O que vem do Orbit
 
 - O shell autenticado, os pontos globais de navegação e os controles persistentes devem reutilizar os componentes comuns do Orbit.
-- Workspaces continuam definindo o escopo organizacional dos dados; RBAC e permissões de recurso continuam sendo a fonte de autorização.
+- Grupos continuam definindo o escopo organizacional dos dados; RBAC e permissões de recurso continuam sendo a fonte de autorização.
 - Use os contratos de plugins, o registry, registros e revisões, quadros e cartões, documentos, auditoria, notificações e demais capacidades existentes quando forem adequados ao domínio.
 - Use os padrões Orbit de pesquisa, filtros, listas, formulários, estados vazios, confirmações, foco, teclado, responsividade e feedback de ações.
 - Mantenha plug-ins de produto desacoplados, declarando dependências e contribuições reais. O domínio do produto pode ter componentes próprios; não deve clonar serviços ou capacidades comuns do core.
@@ -24,6 +28,10 @@ Padronização não significa copiar literalmente a mesma tela para todo produto
 - Preserve a leitura, contraste, acessibilidade, responsividade e previsibilidade dos componentes Orbit. Não invente um segundo sistema visual sem necessidade funcional.
 - Componentes compartilhados devem consumir propriedades CSS semânticas fornecidas pelo tema do runtime para cor, foco/estado, geometria, espaçamento e tamanho de ícones. Use fallbacks compartilhados quando um token não existir; não fixe no componente valores que apaguem a identidade do produto.
 - Páginas públicas podem ter composição de marca própria quando a audiência e a finalidade forem distintas; autenticação, sessão, API, permissões e dados continuam integrados ao Orbit.
+
+## Terminologia de grupos
+
+Use **Grupo(s)** nas interfaces e na documentação de produto para a entidade organizacional que agrupa pessoas, quadros, registros e recursos. **Workspace** é o nome do produto/ambiente de runtime `prod`, e não deve ser confundido com essa entidade. Os contratos persistidos continuam usando nomes legados (`workspace_id`, `/workspaces`, `workspaces.*`) até uma migração versionada; não altere silenciosamente IDs, rotas, permissões, schemas ou dados ao ajustar os rótulos.
 
 ## Navegação e fluxos
 
@@ -41,7 +49,7 @@ A simulação de perfil deve permitir validar o trabalho real que cada papel enc
 A barra de controles ROOT com seletor de perfis fica no rodapé somente na home e permanece acessível ao ator ROOT durante a simulação. O contexto demonstrativo deve aparecer como painel recolhido no conteúdo da home, fora do rodapé e sem modal automático.
 
 - Gere ou mantenha contexto para todo perfil global presente no catálogo de acesso do banco daquele runtime; não codifique uma lista incompleta de papéis. Papéis criados depois também precisam receber contexto.
-- Cada persona e seus registros ficam isolados no banco, workspace e produto correspondentes. Não reutilize usuários, matrículas, processos, quadros ou dados pessoais reais como fixtures.
+- Cada persona e seus registros ficam isolados no banco, grupo e produto correspondentes. Não reutilize usuários, matrículas, processos, quadros ou dados pessoais reais como fixtures.
 - A persona recebe as permissões do papel selecionado e registros de exemplo coerentes com as áreas e tarefas que esse papel pode consultar. Uma rota só pode ler ou alterar dados se estiver ligada a fixtures isoladas; qualquer rota ainda ligada ao banco normal deve falhar fechada durante a simulação. Enquanto não houver escrita isolada implementada, o contexto é somente leitura. Não provoque integrações externas, notificações reais, envios, deploys ou alterações de configuração do runtime.
 - Retornar a ROOT restaura permissões e dados próprios da conta sem trocar token, sessão ou identidade. Requisições paralelas e abas diferentes precisam manter seus contextos independentes.
 - A criação dos exemplos deve ser idempotente, identificável e reversível; usuários/personas de demonstração não podem autenticar, aparecer como contas reais no diretório, nem conceder acesso a dados fora do contexto.
@@ -56,6 +64,10 @@ O gerador de produtos deve carregar este contrato desde o início. Cada projeto 
 O monorepo contém seis runtimes de aplicação independentes: `forge/app`, `workspace/app`, `safdoulas/app`, `suinda/app`, `rumo/app` e `gastro-oceanica/app`. Eles compartilham a branch Git `main`, mas ainda têm cópias que podem divergir; bancos, arquivos, configuração, dados e serviços permanecem isolados por ambiente/produto.
 
 O Forge (identidade persistida `dev`) é o ponto de interseção para desenvolver e validar compatibilidade das capacidades comuns. Mudanças de core ou plugins comuns precisam ser reconciliadas no Forge, onde se conferem contratos, dependências, permissões, eventos, versões, referências de core, schemas e comportamento conjunto. Depois, determine e atualize os runtimes aplicáveis, preservando customizações e diferenças de produto intencionais. Não trate a cópia do Forge como publicação automática para Workspace, Safdoulas, Suindá, Rumo ou Gastro Oceânica; a compatibilidade é verificada e integrada, e a implantação permanece um passo separado e autorizado.
+
+Plugins de integração e automação externa (por exemplo, Trello e Google) têm implementação versionada e compatibilizada no Forge; o catálogo da Loja no Control deriva dessa fonte. Runtimes de produto só expõem essas integrações após instalação explícita e compatível, e o registry e o backend bloqueiam seus endpoints quando ausentes ou desativadas. Instalação e remoção pertencem ao Control, são limitadas ao ambiente selecionado e precisam tratar código empacotado, configurações e recursos do plugin juntos, preservando o isolamento de bancos e dados. A Loja não deve anunciar instalação enquanto esse fluxo real não estiver disponível.
+
+A barra de status de IA, limites e fila é uma superfície exclusiva do painel Control. Componha-a no painel fora do shell global, do Core compartilhado e de plugins, sem exibi-la nos rodapés ROOT dos produtos. O Control consome as APIs autenticadas do runtime para obter estado e executar controles de fila autorizados.
 
 Antes de encerrar uma mudança que toque contratos ou capacidades comuns:
 
@@ -80,7 +92,7 @@ Antes de concluir uma tela ou fluxo novo, confirme:
 - A home ou página de entrada prioriza o contexto e a próxima ação do perfil ativo?
 - Existe uma superfície principal para cada fluxo, sem duplicação de hubs ou caminhos contraditórios?
 - A identidade do produto está visível nas áreas autenticadas e combina com o conteúdo e as ações daquele domínio?
-- Workspaces, permissões e políticas de dados são respeitados tanto na interface quanto no servidor?
+- Grupos, permissões e políticas de dados são respeitados tanto na interface quanto no servidor?
 - A solução reutiliza capacidades Orbit onde apropriado e mantém extensões de domínio desacopladas?
 - O resultado funciona em desktop e mobile, por teclado e com feedback acessível?
 - Se há contratos comuns envolvidos, a compatibilidade foi reconciliada no Forge e nos runtimes aplicáveis?
@@ -131,9 +143,9 @@ O Discovery Journal pertence ao Core e registra apenas propostas estruturadas, l
 
 ## Capacidades de IA por produto
 
-Geração, edição e execução de código por IA ficam restritas a Forge e Workspace e são verificadas no backend. Safdoulas, Suindá, Rumo e Gastro Oceânica usam IA apenas em tarefas assistivas sem geração, alteração ou execução de código. Plugins e permissões precisam preservar a mesma barreira; bloqueios de interface são insuficientes. Produtos criados pelo gerador declaram `aiPolicy: assistive-only` e `aiCodeDevelopment: false`; o gerador recusa `codex-ide` e `software-development`, inclusive quando selecionados explicitamente ou incluídos por dependência. A configuração de projeto `.orbit` gerada remove agentes, skills e defaults de execução de código herdados e conserva somente leitura de arquivos. A simulação ROOT continua read-only, e contribuições de plugins podem fornecer exemplos sintéticos limitados sem conceder autorização.
+IA para desenvolvimento de software fica restrita a Forge e Workspace e é verificada no backend. Suindá e Rumo podem usar IA assistiva, sem geração, alteração ou execução de código. Safdoulas e Gastro Oceânica não registram nem expõem plugins, endpoints ou capacidades de IA no produto. Plugins e permissões precisam preservar essas fronteiras; bloqueios de interface são insuficientes. Produtos criados pelo gerador declaram `aiPolicy: assistive-only` e `aiCodeDevelopment: false`; o gerador recusa `codex-ide` e `software-development`, inclusive quando selecionados explicitamente ou incluídos por dependência. A configuração de projeto `.orbit` gerada remove agentes, skills e defaults de execução de código herdados e conserva somente leitura de arquivos. A simulação ROOT continua read-only, e contribuições de plugins podem fornecer exemplos sintéticos limitados sem conceder autorização.
 
-Rumo organiza projetos de trabalho como workspace → quadro → listas → cartões, usando os componentes compartilhados de Orbit. O recurso técnico `ai_projects` permanece separado e não aparece como criação de projeto na navegação principal do Rumo. Gastro Oceânica compõe cadastros e agenda administrativos com identidade clínica própria. Dados de saúde são sintéticos durante desenvolvimento; prontuários, prescrições, condutas e obrigações legais dependem de regras validadas antes de implementação.
+Rumo organiza projetos de trabalho como grupo → quadro → listas → cartões, usando os componentes compartilhados de Orbit. O recurso técnico `ai_projects` permanece separado e não aparece como criação de projeto na navegação principal do Rumo. O prontuário é o fluxo central da Gastro Oceânica e organiza histórico, acompanhamentos, prescrições, atendimento, antecedentes e tags conforme as regras e evidências em `gastro-oceanica/app/docs/features/prontuario.md`. A lista de prontuários usa cards; criação, consulta/edição e ações de domínio acontecem em modais. Reutilize listas, formulários, modais e colaboração de cards do Orbit por composição de plugins. O card é uma projeção vinculada ao prontuário versionado, nunca uma cópia de conteúdo clínico. `gastro-clinic` mantém domínio, schemas, regras, campos sensíveis e autorização; `record-cards` fornece somente colaboração genérica vinculada. Reautorize no backend cada ação por ator, prontuário, grupo/unidade e permissão de escrita efetiva no registro de origem. Os dados e regras de negócio pertencem ao perfil correspondente; ROOT em simulação continua somente leitura. Recursos de domínio independentes podem ser subplugins Gastro; capacidades genéricas permanecem no Core/Orbit. Preserve a navegação e os comportamentos observados; lacunas de evolução, assinatura, prescrição e exportação devem ser validadas individualmente, sem bloquear o módulo inteiro. Não invente decisões clínicas, protocolos, elegibilidade, faturamento ou obrigações legais não especificados. Dados de saúde são sempre sintéticos no desenvolvimento.
 
 ## Base para novos produtos
 

@@ -46,7 +46,7 @@ test('Alexa middleware preserves exact signed bytes ahead of the global JSON par
 });
 
 @Module({controllers:[AlexaOrbitController],providers:[
- {provide:AlexaOrbitService,useValue:{enabled:()=>true,resolved:async()=>({owner,config}),handle:async()=>({version:'1.0',response:{outputSpeech:{type:'PlainText',text:'Orbit aberto.'},shouldEndSession:false}})}},
+ {provide:AlexaOrbitService,useValue:{enabled:()=>true,resolved:async()=>({owner,config}),handle:async()=>({version:'1.0',response:{outputSpeech:{type:'PlainText',text:'Orbita aberto.'},shouldEndSession:false}})}},
  {provide:AlexaSecurity,useValue:{verify:async()=>envelope('AMAZON.HelpIntent')}},
  {provide:FeaturesService,useValue:{user:()=>owner}}
 ]})
@@ -54,7 +54,7 @@ class HttpProtocolFixture{}
 test('HTTP protocol returns 200 and the Alexa envelope for successful POST',async()=>{
  // Isolated loopback fixture: validates HTTP semantics, not Amazon signature authenticity.
  const app=await NestFactory.create(HttpProtocolFixture,{logger:false});await app.listen(0,'127.0.0.1');
- try{const address=app.getHttpServer().address();const result=await fetch(`http://127.0.0.1:${address.port}/integrations/alexa/orbit`,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});assert.equal(result.status,200);const body=await result.json() as {version:string;response:{outputSpeech:{text:string}}};assert.equal(body.version,'1.0');assert.equal(body.response.outputSpeech.text,'Orbit aberto.')}finally{await app.close()}
+ try{const address=app.getHttpServer().address();const result=await fetch(`http://127.0.0.1:${address.port}/integrations/alexa/orbit`,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});assert.equal(result.status,200);const body=await result.json() as {version:string;response:{outputSpeech:{text:string}}};assert.equal(body.version,'1.0');assert.equal(body.response.outputSpeech.text,'Orbita aberto.')}finally{await app.close()}
 });
 
 test('free speech starts on launch; AI interpretation rejects invented fields and invalid appointments',async()=>{

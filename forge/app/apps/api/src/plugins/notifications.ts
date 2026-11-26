@@ -226,8 +226,8 @@ export class PluginNotifications implements OnModuleInit, OnModuleDestroy {
         const target = delivery.target_url && delivery.target_url.startsWith("/") && !delivery.target_url.startsWith("//") ? delivery.target_url.slice(0, 600) : "/profile";
         const destination = `${origin}${target}`;
         const title = delivery.title.replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").slice(0, 250);
-        const subject = `Orbit: ${title}`.slice(0, 250);
-        const lines = [account.name ? `Olá, ${account.name}.` : "Olá.", "", delivery.title, delivery.body || "", "", `Abrir Orbit: ${destination}`, `Gerenciar notificações por e-mail: ${origin}/profile`];
+        const subject = `Orbita: ${title}`.slice(0, 250);
+        const lines = [account.name ? `Olá, ${account.name}.` : "Olá.", "", delivery.title, delivery.body || "", "", `Abrir Orbita: ${destination}`, `Gerenciar notificações por e-mail: ${origin}/profile`];
         await this.mailer.sendMessage([account.email], subject, lines.join("\n"));
         await this.db.query("UPDATE notification_email_deliveries SET status='sent',sent_at=now(),updated_at=now() WHERE id=$1 AND status='sending'", [delivery.id]);
       } catch (error) {

@@ -110,7 +110,7 @@ export class MonitoringService {
       try { return { status: 'available', rows: await this.db.query<MetricRow>(sql, params) }; }
       catch { return { status: 'unavailable', rows: [] }; }
     };
-    const [queues, backups, privacyAndDocuments, configuredAlerts] = database === 'ok' ? await Promise.all([
+    const [queues, backups, privacyAndDocuments, ragRuns, ragBridge, ragAssistant, ragVectors, configuredAlerts] = database === 'ok' ? await Promise.all([
       safeAggregate(`SELECT kind,status,count(*)::int AS count,
         COALESCE(round(avg(EXTRACT(epoch FROM (finished_at-started_at))*1000) FILTER(WHERE started_at IS NOT NULL AND finished_at IS NOT NULL))::int,0) AS average_duration_ms
         FROM (
@@ -133,10 +133,39 @@ export class MonitoringService {
           count(*) FILTER(WHERE action IN ('mail.delivery.succeeded','mail.delivery.failed'))::int AS mail_delivery_attempts,
           count(*) FILTER(WHERE action='mail.delivery.failed')::int AS mail_delivery_failures
         FROM access_audit WHERE created_at>=now()-interval '30 days'`),
+      safeAggregate(`SELECT count(*)::int AS retrievals,
+          count(*) FILTER(WHERE manifest->'configuration'->'knowledgeRetrieval'->>'status'='matched')::int AS matched,
+          count(*) FILTER(WHERE manifest->'configuration'->'knowledgeRetrieval'->>'status'='no_match')::int AS no_match,
+          count(*) FILTER(WHERE manifest->'configuration'->'knowledgeRetrieval'->>'status'='insufficient_corpus')::int AS insufficient_corpus,
+          COALESCE(sum(jsonb_array_length(CASE WHEN jsonb_typeof(manifest->'configuration'->'knowledgeRetrieval'->'selected')='array' THEN manifest->'configuration'->'knowledgeRetrieval'->'selected' ELSE '[]'::jsonb END)),0)::int AS selected_chunks,
+          count(*) FILTER(WHERE jsonb_array_length(CASE WHEN jsonb_typeof(manifest->'configuration'->'knowledgeRetrieval'->'warnings')='array' THEN manifest->'configuration'->'knowledgeRetrieval'->'warnings' ELSE '[]'::jsonb END)>0)::int AS with_warnings
+        FROM context_run_manifests WHERE created_at>=now()-interval '30 days'
+          AND manifest->'configuration'->'knowledgeRetrieval'->'policy'->>'id'='orbit-lexical-retrieval/1'`),
+      safeAggregate(`SELECT count(*)::int AS searches,
+          count(*) FILTER(WHERE status IS DISTINCT FROM 'ok')::int AS failures,
+          COALESCE(sum((knowledge_metadata->>'found')::int),0)::int AS found,
+          COALESCE(sum((knowledge_metadata->>'returned')::int),0)::int AS returned,
+          COALESCE(sum((knowledge_metadata->>'omitted')::int),0)::int AS omitted
+        FROM context_bridge_events WHERE observed_at>=now()-interval '30 days' AND capability='knowledge.search'
+          AND (phase='denied' OR (phase='response_prepared' AND knowledge_metadata IS NOT NULL))`),
+      safeAggregate(`SELECT count(*)::int AS searches,
+          count(*) FILTER(WHERE target::jsonb->>'status'='matched')::int AS matched,
+          count(*) FILTER(WHERE target::jsonb->>'status'='no_match')::int AS no_match,
+          COALESCE(sum((target::jsonb->>'candidates')::int),0)::int AS candidates,
+          COALESCE(sum((target::jsonb->>'selected')::int),0)::int AS selected,
+          count(*) FILTER(WHERE target::jsonb->>'method'='lexical')::int AS lexical_searches,
+          count(*) FILTER(WHERE target::jsonb->>'method'='vector')::int AS vector_searches,
+          count(*) FILTER(WHERE target::jsonb->>'vector_fallback'='true')::int AS vector_fallbacks
+        FROM access_audit WHERE created_at>=now()-interval '30 days' AND action='knowledge.retrieval.completed'`),
+      safeAggregate(`SELECT count(*)::int AS embeddings,
+          count(DISTINCT owner_plugin_id)::int AS plugins,
+          count(DISTINCT workspace_id)::int AS workspaces,
+          max(updated_at) AS last_updated_at
+        FROM orbit_knowledge_embeddings`),
       safeAggregate(`SELECT role_id,enabled,minimum_requests,failure_rate_percent::float AS failure_rate_percent,route_latency_ms,
           queue_failures,backup_failures,outbound_mail_failures
         FROM monitoring_alert_profiles WHERE enabled AND ($1::text[] IS NULL OR role_id=ANY($1::text[]))`, profileIds === undefined ? [null] : [profileIds]),
-    ]) : [{ status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }];
+    ]) : [{ status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }];
     const eventTotals = privacyAndDocuments.rows[0] || {};
     const alerts: Array<{ profile_id: string; code: string; severity: 'warning' | 'critical'; route?: string }> = [];
     for (const profile of configuredAlerts.rows) {
@@ -170,6 +199,13 @@ export class MonitoringService {
           status: privacyAndDocuments.status,
           attempts: Number(eventTotals.mail_delivery_attempts || 0),
           failures: Number(eventTotals.mail_delivery_failures || 0),
+        },
+        rag: {
+          window: '30 dias',
+          projectRetrieval: { status: ragRuns.status, retrievals: 0, matched: 0, no_match: 0, insufficient_corpus: 0, selected_chunks: 0, with_warnings: 0, ...ragRuns.rows[0] },
+          dynamicSearch: { status: ragBridge.status, searches: 0, failures: 0, found: 0, returned: 0, omitted: 0, ...ragBridge.rows[0] },
+          domainAssistant: { status: ragAssistant.status, searches: 0, matched: 0, no_match: 0, candidates: 0, selected: 0, lexical_searches: 0, vector_searches: 0, vector_fallbacks: 0, ...ragAssistant.rows[0] },
+          vectorStore: { status: ragVectors.status, embeddings_enabled: process.env.ORBIT_AI_EMBEDDINGS_ENABLED?.trim().toLowerCase() === 'true' && Boolean(process.env.ORBIT_OPENAI_EMBEDDINGS_API_KEY?.trim()), embeddings: 0, plugins: 0, workspaces: 0, last_updated_at: null, ...ragVectors.rows[0] },
         },
       },
       alertProfiles: { status: configuredAlerts.status },

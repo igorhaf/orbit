@@ -52,5 +52,5 @@ if(require.main===module){
     if(!raw||Buffer.byteLength(raw)>4096)throw new Error('MCP bootstrap missing.');
     const parsed:unknown=JSON.parse(raw);if(!isRecord(parsed))throw new Error('MCP bootstrap shape is invalid.');
     await runContextBridgeMcpEntrypoint(parsed as unknown as ContextBridgeMcpBootstrap,process.stdin,process.stdout,controller.signal);
-  })().then(()=>{process.stdin.destroy();process.exitCode=0},()=>{process.stderr.write('Orbit MCP closed: bootstrap, authority or transport failure.\n');process.stdin.destroy();process.exitCode=1});
+  })().then(()=>{process.stdin.destroy();process.exitCode=0},()=>{process.stderr.write('Orbita MCP closed: bootstrap, authority or transport failure.\n');process.stdin.destroy();process.exitCode=1});
 }

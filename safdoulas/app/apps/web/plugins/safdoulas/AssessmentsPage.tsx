@@ -352,7 +352,7 @@ export default function SafdoulasAssessmentsPage() {
     <p className="max-w-3xl text-sm text-[#44546f]">Veja pares recomendados com base em habilitação vigente, conflitos declarados, experiência, regionalidade e carga. A decisão de distribuição continua com a administração.</p>
     {!canManage && <p role="alert" className="rounded-lg border border-[#f5c2c7] bg-[#fff1f0] p-3 text-sm text-[#ae2a19]">Seu perfil não tem permissão para distribuir avaliações.</p>}
     <section className={`${accessPanel} grid min-w-0 gap-3 sm:grid-cols-2`} aria-label="Selecionar processo">
-      <label className="min-w-0 space-y-1 text-sm font-semibold">Workspace
+      <label className="min-w-0 space-y-1 text-sm font-semibold">Grupo
         <select value={workspaceId} onChange={(event) => { setLoading(true); setError(""); setProcesses([]); setRecommendation(null); setWorkspaceId(event.target.value); }} className={accessInput}><option value="">Selecione</option>{workspaces.map((workspace) => <option key={workspace.id} value={workspace.id}>{workspace.name}</option>)}</select>
       </label>
       <label className="min-w-0 space-y-1 text-sm font-semibold">Processo em análise
@@ -362,7 +362,7 @@ export default function SafdoulasAssessmentsPage() {
     </section>
     {error && <p role="alert" className="break-words rounded-lg border border-[#f5c2c7] bg-[#fff1f0] p-3 text-sm text-[#ae2a19]">{error}</p>}
     {notice && <p role="status" className="rounded-lg border border-[#abf5d1] bg-[#e3fcef] p-3 text-sm text-[#216e4e]">{notice}</p>}
-    {loading && <p role="status" className={accessPanel}>Carregando workspaces e processos…</p>}
+    {loading && <p role="status" className={accessPanel}>Carregando grupos e processos…</p>}
     {canManage && <section className={`${accessPanel} min-w-0`} aria-labelledby="consolidations-title">
       <h2 id="consolidations-title" className="text-lg font-semibold">Consolidação de avaliações</h2>
       <p className="mt-1 text-sm text-[#626f86]">Compare os pareceres independentes por critério. O sistema destaca diferenças de resultado; a administração registra a síntese e classifica divergências substanciais.</p>
@@ -397,7 +397,7 @@ export default function SafdoulasAssessmentsPage() {
     </section>}
     {canReview && <section className={`${accessPanel} min-w-0`} aria-labelledby="my-assessments-title">
       <h2 id="my-assessments-title" className="text-lg font-semibold">Minhas avaliações</h2>
-      {!assignments.length && <p className="mt-2 text-sm text-[#626f86]">Não há avaliações atribuídas à sua conta neste workspace.</p>}
+      {!assignments.length && <p className="mt-2 text-sm text-[#626f86]">Não há avaliações atribuídas à sua conta neste grupo.</p>}
       <div className="mt-3 grid gap-2">{assignments.map((task) => <div key={task.assignment.id} className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-lg border border-[#dfe1e6] p-3">
         <div className="min-w-0"><strong className="block break-words">{task.process.protocol_number || `Processo ${task.assignment.id.slice(0, 8)}`}</strong><span className="text-sm text-[#626f86]">{task.assignment.role === "third" ? "Terceira avaliação" : task.assignment.role === "first" ? "Primeira avaliação" : "Segunda avaliação"} · {task.evaluation?.state === "submitted" ? "Submetida" : task.evaluation ? "Rascunho iniciado" : "Ainda não iniciada"}</span></div>
         <button type="button" onClick={() => void startEvaluation(task)} disabled={working} className={accessButton}>{working ? "Abrindo…" : task.evaluation ? "Continuar avaliação" : "Iniciar avaliação"}</button>
@@ -442,7 +442,7 @@ export default function SafdoulasAssessmentsPage() {
       <label className="grid min-w-0 gap-1 text-sm font-semibold">Parecer preliminar<textarea disabled={submitted} value={draft.preliminary_opinion} onChange={(event) => setDraft((current) => ({ ...current, preliminary_opinion: event.target.value }))} rows={5} className={accessInput}/></label>
       <div className="flex flex-wrap gap-2">{!submitted && <><button type="button" disabled={working} onClick={() => void saveEvaluation(false)} className={accessButton}>{working ? "Salvando…" : "Salvar rascunho"}</button><button type="button" disabled={working} onClick={() => void saveEvaluation(true)} className="rounded-lg bg-[#0c66e4] px-4 py-2 font-semibold text-white disabled:opacity-50">{working ? "Enviando…" : "Submeter avaliação"}</button></>}{submitted && <span className="rounded-lg bg-[#e3fcef] px-3 py-2 text-sm font-semibold text-[#216e4e]">Avaliação submetida e somente leitura</span>}</div>
     </section>}
-    {!loading && workspaceId && processes.length === 0 && <p className={accessPanel}>Não há processos em análise neste workspace.</p>}
+    {!loading && workspaceId && processes.length === 0 && <p className={accessPanel}>Não há processos em análise neste grupo.</p>}
     {selectedProcess && <p className="text-sm text-[#626f86]">Processo selecionado: <strong>{String(selectedProcess.payload.protocol_number || selectedProcess.title)}</strong>. As recomendações usam a matriz e os documentos cegados vinculados à versão do processo.</p>}
     {recommendation && <section className={`${accessPanel} min-w-0`} aria-labelledby="recommendations-title">
       <div className="flex flex-wrap items-start justify-between gap-2"><div><h2 id="recommendations-title" className="text-lg font-semibold">Pares recomendados</h2><p className="text-sm text-[#626f86]">{recommendation.eligible_count} acreditadora(s) elegível(is) · até cinco combinações classificadas</p></div><span className="rounded-full bg-[#e9f2ff] px-3 py-1 text-sm">Matriz v{recommendation.matrix.revision}</span></div>

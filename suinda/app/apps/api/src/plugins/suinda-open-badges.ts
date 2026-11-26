@@ -140,7 +140,7 @@ export class SuindaOpenBadgesService {
     const row = await this.db.one<IssuerRow>("SELECT workspace_id,issuer_name,private_key_encrypted FROM suinda_open_badge_issuers WHERE workspace_id=$1", [workspaceId]);
     if (!row) fail("O emissor Open Badges deste workspace ainda não foi configurado.", 409);
     let secrets: { private_key_pem?: unknown };
-    try { secrets = this.vault.open(row.private_key_encrypted); } catch { return fail("A chave do emissor não pôde ser aberta; verifique as chaves Orbit configuradas.", 503); }
+    try { secrets = this.vault.open(row.private_key_encrypted); } catch { return fail("A chave do emissor não pôde ser aberta; verifique as chaves Orbita configuradas.", 503); }
     if (typeof secrets.private_key_pem !== "string") fail("A chave privada do emissor está inválida.", 503);
     const privateKey = createPrivateKey(secrets.private_key_pem);
     if (privateKey.asymmetricKeyType !== "rsa" || (privateKey.asymmetricKeyDetails?.modulusLength ?? 0) < 2048) fail("A chave RSA do emissor não atende ao mínimo criptográfico.", 503);
@@ -173,7 +173,7 @@ export class SuindaOpenBadgesService {
     const keys = issuers.map((issuer) => {
       let privatePem: unknown;
       try { privatePem = this.vault.open<{ private_key_pem?: unknown }>(issuer.private_key_encrypted).private_key_pem; }
-      catch { return fail("Uma chave de emissor não pôde ser aberta; verifique as chaves Orbit configuradas.", 503); }
+      catch { return fail("Uma chave de emissor não pôde ser aberta; verifique as chaves Orbita configuradas.", 503); }
       if (typeof privatePem !== "string") fail("Uma chave de emissor armazenada está inválida.", 503);
       const privateKey = createPrivateKey(privatePem);
       if (privateKey.asymmetricKeyType !== "rsa" || (privateKey.asymmetricKeyDetails?.modulusLength ?? 0) < 2048) {

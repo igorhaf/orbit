@@ -49,7 +49,7 @@ export class DeliveryGitService {
       let env:Record<string,string>|undefined,temporary:string|undefined;
       try{
         if(row.credential_id){
-          if(executor.id!=='local')throw new Error('Credencial Git do Orbit só pode ser usada no executor local; configure Git no servidor para SSH.');
+          if(executor.id!=='local')throw new Error('Credencial Git da Orbita só pode ser usada no executor local; configure Git no servidor para SSH.');
           const credential=await this.credentials.resolve(row.credential_id,services.userId,['GIT_TOKEN','GIT_SSH_KEY']);
           if(credential.kind==='GIT_TOKEN'){
             if(!row.url.startsWith('https://'))throw new Error('GIT_TOKEN exige remote HTTPS.');

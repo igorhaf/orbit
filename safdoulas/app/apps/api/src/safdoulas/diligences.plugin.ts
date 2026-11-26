@@ -419,7 +419,7 @@ const recordKinds: Record<string, RecordKindContribution> = {
     transitions: { draft: ["queued"], queued: ["sent", "failed"], sent: ["delivered", "failed"], delivered: ["acknowledged"], failed: ["queued"], acknowledged: [] },
     immutable: ["acknowledged"],
     detailActions: [{
-      id: "send-case-email", label: "Enviar e-mail", retryLabel: "Tentar enviar novamente", description: "O envio usa o SMTP configurado no Orbit e somente destinatários com conta ativa e e-mail verificado.",
+      id: "send-case-email", label: "Enviar e-mail", retryLabel: "Tentar enviar novamente", description: "O envio usa o SMTP configurado na Orbita e somente destinatários com conta ativa e e-mail verificado.",
       states: ["draft", "failed"], permission: "publish", ownsTransitions: true, path: "/safdoulas/communications/{recordId}/send",
       when: { "payload.channel": "email" },
     }],
@@ -493,7 +493,7 @@ export class SafdoulasCommunicationController {
       [recipients],
     );
     if (accounts.length !== recipients.length)
-      throw new HttpException("Todos os destinatários precisam ter uma conta ativa e e-mail verificado no Orbit.", 409);
+      throw new HttpException("Todos os destinatários precisam ter uma conta ativa e e-mail verificado na Orbita.", 409);
 
     const queued = await this.records.transition("safdoulas-diligences", record.id, actorId, {
       state: "queued", expected_revision: record.revision, reason: "Envio solicitado pelo painel de comunicações.",

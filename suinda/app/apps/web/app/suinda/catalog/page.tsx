@@ -205,7 +205,7 @@ export default function SuindaCatalogPage() {
         <header className="mb-5 border-b border-[#3b4754] pb-5">
           <p className="text-xs font-semibold uppercase tracking-[.14em] text-cyan-200">Suindá · aprendizagem</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Catálogo de cursos</h1>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-[#b6c2cf]">Encontre formações por tema, modalidade, carga horária e instituição. Cada curso mantém currículo e matrículas versionados nos workspaces do Orbit.</p>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-[#b6c2cf]">Encontre formações por tema, modalidade, carga horária e instituição. Cada curso mantém currículo e matrículas versionados nos grupos da Orbita.</p>
         </header>
         <section aria-label="Filtros do catálogo" className="mb-7 rounded-xl border border-[#3b4754] bg-[#22272b] p-3 sm:p-4">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -329,7 +329,7 @@ export default function SuindaCatalogPage() {
             ))}
           </div>
         </section>
-        <footer className="mt-12 border-t border-white/[0.08] py-6 text-center text-xs text-[#9fadbc]">Suindá · uma plataforma de aprendizagem construída com Orbit</footer>
+        <footer className="mt-12 border-t border-white/[0.08] py-6 text-center text-xs text-[#9fadbc]">Suindá · uma plataforma de aprendizagem construída com Orbita</footer>
       </div>
     </main>
   );

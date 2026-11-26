@@ -1,6 +1,3 @@
-import {VaultService} from './plugins/vault/vault.service';
-import {VaultController} from './plugins/vault/vault.controller';
-import {vaultPlugin,installVaultAccess,vaultFeatureAccess} from './plugins/vault/vault.plugin';
 import {recordCardsPlugin,RecordCardsService,RecordCardsController} from './plugins/record-cards/record-cards.plugin';
 import { projectBoardsPlugin, projectBoardCreationAccess } from './plugins/project-boards/project-boards.plugin';
 import { BoardMembershipService } from './boards/board-membership';
@@ -9,7 +6,7 @@ import { processBoardPlugin } from './plugins/process-board/process-board.plugin
 import {genericPlugins} from './plugins/records/catalog';
 import {gastroClinicPlugin} from './gastro-clinic.plugin';
 const gastroDocumentKind = genericPlugins.find(plugin => plugin.id === 'documents')?.contributions?.recordKinds?.document;
-if (!gastroDocumentKind) throw new Error('O produto Gastro Oceânica exige o tipo Orbit de documentos.');
+if (!gastroDocumentKind) throw new Error('O produto Gastro Oceânica exige o tipo Orbita de documentos.');
 gastroDocumentKind.relatedRecordKinds = [
   { pluginId: 'gastro-clinic', kind: 'patient', label: 'Cadastro administrativo' },
 ];
@@ -39,6 +36,8 @@ import {configuredRequestLimit,RequestRateLimiter} from './access/request-rate-l
 import {AccessService,AccessGuard,AccessController} from './access/access';
 import type {AccessRequest} from './access/access';
 import {WorkspacesService,WorkspacesController,workspacesPlugin} from './workspaces/workspaces.plugin';
+import {gastroUnitsPlugin} from './plugins/gastro-units/definition';
+import {GastroUnitsController,GastroUnitsService} from './plugins/gastro-units/units-api';
 import {WorkspaceBrandingService,WorkspaceBrandingController,PublicWorkspaceBrandingController,workspaceBrandingPlugin} from './workspaces/workspace-branding';
 import {AiPluginModule,aiPluginDefinition} from './plugins/ai/ai.plugin';
 import {CardLayoutsService,CardLayoutsController} from './plugins/card-layouts';
@@ -77,6 +76,8 @@ import { OrbitEvents } from './orbit-events';
 import { TrelloController, TrelloSyncService, trelloPluginDefinition } from './trello-sync';
 import { PromptSessionsService } from './prompt-sessions';
 import { PluginRegistry } from './execution/registries';
+import { notebooksPlugin } from './plugins/notebooks';
+import { annotationsPlugin } from './plugins/annotations/definition';
 import { PluginNotifications, cardNotificationPlugin } from './plugins/notifications';
 import { WebhooksController, WebhooksService, webhooksPlugin } from './plugins/webhooks';
 import { CalendarController, CalendarService } from './calendar/calendar.service';
@@ -143,7 +144,7 @@ const listColors = new Set(['blue','green','yellow','orange','red','purple','pin
 
 @Injectable()
 class Service {
-  constructor(@Inject(Db) private db: Db, @Inject(FeaturesService) private features: FeaturesService, @Optional() @Inject(ORBIT_AI_CARD) private ai:AiCardOperations|undefined,@Inject(PromptSessionsService) private prompts:PromptSessionsService,@Inject(OrbitEvents) private events:OrbitEvents,@Inject(DeliveryRunner) private delivery:DeliveryRunner,@Inject(CardTypesService) private cardTypes:CardTypesService,@Inject(CardLayoutsService) private cardLayouts:CardLayoutsService,@Inject(MfaService) private mfa:MfaService,@Optional() @Inject(BackupService) private backups?:BackupService) {}
+  constructor(@Inject(Db) private db: Db, @Inject(FeaturesService) private features: FeaturesService, @Inject(GastroUnitsService) private units:GastroUnitsService, @Optional() @Inject(ORBIT_AI_CARD) private ai:AiCardOperations|undefined,@Inject(PromptSessionsService) private prompts:PromptSessionsService,@Inject(OrbitEvents) private events:OrbitEvents,@Inject(DeliveryRunner) private delivery:DeliveryRunner,@Inject(CardTypesService) private cardTypes:CardTypesService,@Inject(CardLayoutsService) private cardLayouts:CardLayoutsService,@Inject(MfaService) private mfa:MfaService,@Optional() @Inject(BackupService) private backups?:BackupService) {}
   private async classifyTitle(title:string,userId:string){
     const result=cardKindFromTitle(title,process.env.WEB_ORIGIN||'http://localhost:3000');
     if(result.targetBoardId)await this.member(result.targetBoardId,userId);
@@ -237,7 +238,8 @@ class Service {
   async login(body: Payload,origin='unknown',userAgent?:string) {
     const email = value(body.email, 'E-mail', 255).toLowerCase();
     const attempts=new LoginAttemptLimiter(this.db);
-    if(!await attempts.tryStartAttempt(email,origin))throw new HttpException({message:'Muitas tentativas de acesso. Aguarde antes de tentar novamente.',retry_after_seconds:await attempts.retryAfterSeconds(email,origin)},429);
+    const rootAccount=await this.db.one<{is_root:boolean}>('SELECT is_root FROM users WHERE email=$1',[email]);
+    if(!rootAccount?.is_root&&!await attempts.tryStartAttempt(email,origin))throw new HttpException({message:'Muitas tentativas de acesso. Aguarde antes de tentar novamente.',retry_after_seconds:await attempts.retryAfterSeconds(email,origin)},429);
     const resolution=await resolveLoginFactors(email,body.mfa_challenge_id,body.mfa_code,()=>authenticateLoginAccount(this.db,email,value(body.password,'Senha',200)),this.mfa,()=>attempts.recordSuccess(email,origin));
     if(resolution.kind==='challenge')return {mfa_required:true,...resolution.challenge,email:resolution.email};
     return this.issueSession(resolution.account,userAgent);
@@ -295,15 +297,13 @@ class Service {
     let workspaceId: string;
     if (body.workspace_id) {
       workspaceId=uuid(value(body.workspace_id, 'Área de trabalho', 36));
-      if (!(this.features.access&&await this.features.access.has(userId,'boards.write','workspace',workspaceId))&&!await this.db.one('SELECT id FROM workspaces WHERE id=$1 AND owner_id=$2',[workspaceId,userId])) fail('Área de trabalho não encontrada.',404);
-    } else {
-      const workspace=await this.db.one('SELECT id FROM workspaces WHERE owner_id=$1 ORDER BY created_at LIMIT 1',[userId]);
-      if (!workspace) return fail('Área de trabalho não encontrada.',404);
-      workspaceId=workspace.id;
-    }
+      if (!(this.features.access&&await this.features.access.has(userId,'boards.write','workspace',workspaceId))&&!await this.db.one('SELECT id FROM workspaces WHERE id=$1 AND owner_id=$2 AND is_enabled AND archived_at IS NULL',[workspaceId,userId])) fail('Área de trabalho não encontrada.',404);
+    } else workspaceId=await this.units.resolveSoleActiveUnit(userId);
     const client = await this.db.pool.connect();
     try {
       await client.query('BEGIN');
+      const activeUnit=(await client.query('SELECT id FROM workspaces WHERE id=$1 AND is_enabled AND archived_at IS NULL FOR SHARE',[workspaceId])).rows[0];
+      if(!activeUnit)fail('Unidade inexistente ou desativada.',404);
       const { rows: [board] } = await client.query('INSERT INTO boards(title,background,owner_id,workspace_id) VALUES($1,$2,$3,$4) RETURNING *', [title,background,userId,workspaceId]);
       await client.query('INSERT INTO board_members(board_id,user_id,role) VALUES($1,$2,$3)', [board.id,userId,'owner']);
       await client.query(`INSERT INTO board_architecture_contracts(board_id,reference_board_id)
@@ -395,7 +395,7 @@ class Service {
     let workspaceId: string | null = null;
     if (body.workspace_id !== undefined) {
       workspaceId=uuid(value(body.workspace_id, 'Área de trabalho', 36));
-      if (!(this.features.access&&await this.features.access.has(userId,'boards.write','workspace',workspaceId))&&!await this.db.one('SELECT id FROM workspaces WHERE id=$1 AND owner_id=$2',[workspaceId,userId])) fail('Área de trabalho não encontrada.',404);
+      if (!(this.features.access&&await this.features.access.has(userId,'boards.write','workspace',workspaceId))&&!await this.db.one('SELECT id FROM workspaces WHERE id=$1 AND owner_id=$2 AND is_enabled AND archived_at IS NULL',[workspaceId,userId])) fail('Área de trabalho não encontrada.',404);
     }
     const before=await this.db.one('SELECT starred,favorite_position FROM boards WHERE id=$1',[boardId]);
     let favoritePosition: number | null | undefined;
@@ -1105,7 +1105,7 @@ class Service {
     if(!row)fail('Anexo não encontrado.',404);await this.contentCard(row!.card_id,userId);if(row!.kind!=='file'||!row!.data)fail('Arquivo indisponível.',404);
     response.setHeader('Content-Type',row!.mime_type||'application/octet-stream');response.setHeader('Content-Length',row!.data.length);response.setHeader('X-Content-Type-Options','nosniff');response.setHeader('Content-Disposition',`attachment; filename*=UTF-8''${encodeURIComponent(row!.name)}`);response.send(row!.data);
   }
-  async cardEmail(id:string,userId:string){await this.contentCard(id,userId);const domain=process.env.COMMENT_EMAIL_DOMAIN||'orbit.local';return {address:`card+${id}@${domain}`,enabled:Boolean(process.env.COMMENT_EMAIL_DOMAIN),instructions:'Configure your email provider to forward messages to the Orbit inbound endpoint.'};}
+  async cardEmail(id:string,userId:string){await this.contentCard(id,userId);const domain=process.env.COMMENT_EMAIL_DOMAIN||'orbit.local';return {address:`card+${id}@${domain}`,enabled:Boolean(process.env.COMMENT_EMAIL_DOMAIN),instructions:'Configure your email provider to forward messages to the Orbita inbound endpoint.'};}
   async inboundComment(body:Payload,token:string|undefined){if(!process.env.EMAIL_INGEST_TOKEN||token!==process.env.EMAIL_INGEST_TOKEN)fail('Canal de e-mail não autorizado.',401);const cardId=uuid(value(body.card_id,'Cartão',36));const row=await this.db.one('SELECT l.board_id FROM cards c JOIN lists l ON l.id=c.list_id WHERE c.id=$1',[cardId]);if(!row)fail('Cartão não encontrado.',404);const account=await this.db.one('SELECT id FROM users WHERE email=$1',[SINGLE_EMAIL]);const text=value(body.body,'Comentário',5000);this.assertCardTextSafe(text);const comment=await this.db.one('INSERT INTO comments(card_id,author_id,body) VALUES($1,$2,$3) RETURNING *',[cardId,account!.id,text]);await this.features.record(account!.id,row!.board_id,cardId,'email_comment','comentou por e-mail');return comment;}
   async createChecklist(id: string,userId: string,body: Payload) {
     const boardId=await this.contentCard(id,userId);
@@ -1377,7 +1377,7 @@ class ApiController {
   @Post('cards/:cardId/labels/:labelId/toggle') toggleLabel(@Req() req: Request,@Param('cardId') cardId: string,@Param('labelId') labelId: string) { return this.service.toggleLabel(cardId,labelId,this.service.user(req)); }
 }
 
-@Module({ imports:[AiPluginModule], providers: [VaultService,RecordCardsService,ExtensionRecords,DocumentScanner,GastroClinicSchedulingService,GastroInventoryService,GastroFinanceService,GastroReportsService,MonitoringService,QueueManagement,OrbitKnowledgeRetentionService,...aiCardProviders,CardLayoutsService,CardTypesService,BoardViewsService,AccessManagement,AccessService,AccessGuard,AuthLifecycle,MfaService,SocialLoginService,{provide:'AUTH_MAILER',useClass:SmtpAuthMailer},RequestRateLimiter,WorkspacesService,WorkspaceBrandingService,AlexaOrbitService,AlexaSecurity,{provide:ORBIT_VOICE_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),scheduleCard:(card:string,owner:string,schedule:unknown)=>service.updateCard(card,owner,{schedule})}),inject:[Service]},CloudflareTunnelPlugin, Db, FeaturesService, Service, CardExtensionsService, OrbitEvents, TrelloSyncService, PromptSessionsService, ProjectRegistry, SecretVault, GoogleCredentials,GoogleDriveBackupPlugin,BackupService,PluginNotifications, WebhooksService, OrbitCardCalendarSource, GastroClinicCalendarSource, GoogleCalendarPlugin, CalendarService, MailConnectionClient, GmailProvider, OutlookMailProvider, MailService, GitHubClient, GitHubPlugin, GitPlugin, DropboxClient, DropboxPlugin, MicrosoftGraphClient, MicrosoftGraphSubscriptionManager, OutlookCalendarPlugin, MicrosoftTeamsPlugin, PlannerPlugin,LocalCommandExecutor,SshCommandExecutor,DeliveryCredentialService,DeliveryGitService,DeliveryHandlers,DeliveryManagement,DeliveryRunner,
+@Module({ imports:[AiPluginModule], providers: [RecordCardsService,ExtensionRecords,DocumentScanner,GastroClinicSchedulingService,GastroInventoryService,GastroFinanceService,GastroReportsService,MonitoringService,QueueManagement,OrbitKnowledgeRetentionService,...aiCardProviders,CardLayoutsService,CardTypesService,BoardViewsService,AccessManagement,AccessService,AccessGuard,AuthLifecycle,MfaService,SocialLoginService,{provide:'AUTH_MAILER',useClass:SmtpAuthMailer},RequestRateLimiter,WorkspacesService,GastroUnitsService,WorkspaceBrandingService,AlexaOrbitService,AlexaSecurity,{provide:ORBIT_VOICE_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),scheduleCard:(card:string,owner:string,schedule:unknown)=>service.updateCard(card,owner,{schedule})}),inject:[Service]},CloudflareTunnelPlugin, Db, FeaturesService, Service, CardExtensionsService, OrbitEvents, TrelloSyncService, PromptSessionsService, ProjectRegistry, SecretVault, GoogleCredentials,GoogleDriveBackupPlugin,BackupService,PluginNotifications, WebhooksService, OrbitCardCalendarSource, GastroClinicCalendarSource, GoogleCalendarPlugin, CalendarService, MailConnectionClient, GmailProvider, OutlookMailProvider, MailService, GitHubClient, GitHubPlugin, GitPlugin, DropboxClient, DropboxPlugin, MicrosoftGraphClient, MicrosoftGraphSubscriptionManager, OutlookCalendarPlugin, MicrosoftTeamsPlugin, PlannerPlugin,LocalCommandExecutor,SshCommandExecutor,DeliveryCredentialService,DeliveryGitService,DeliveryHandlers,DeliveryManagement,DeliveryRunner,
   {provide:BackupDestinationRegistry,useFactory:(drive:GoogleDriveBackupPlugin)=>{const registry=new BackupDestinationRegistry();registry.register(drive);return registry},inject:[GoogleDriveBackupPlugin]},
   {provide:CommandExecutorRegistry,useFactory:(local:LocalCommandExecutor,ssh:SshCommandExecutor)=>{const registry=new CommandExecutorRegistry();registry.register(local);registry.register(ssh);return registry},inject:[LocalCommandExecutor,SshCommandExecutor]},
   {provide:DeploymentStrategyRegistry,useFactory:()=>new DeploymentStrategyRegistry()},
@@ -1385,11 +1385,11 @@ class ApiController {
   {provide:StepHandlerRegistry,useFactory:(handlers:DeliveryHandlers,deployments:DeploymentStrategyRegistry,promotions:PromotionStrategyRegistry)=>{const registry=new StepHandlerRegistry();handlers.register(registry,deployments,promotions);return registry},inject:[DeliveryHandlers,DeploymentStrategyRegistry,PromotionStrategyRegistry]},
   {provide:CalendarSourceRegistry,useFactory:(orbit:OrbitCardCalendarSource,gastro:GastroClinicCalendarSource,google:GoogleCalendarPlugin,outlook:OutlookCalendarPlugin)=>{const registry=new CalendarSourceRegistry();registry.register(orbit);registry.register(gastro);registry.register(google);registry.register(outlook);return registry;},inject:[OrbitCardCalendarSource,GastroClinicCalendarSource,GoogleCalendarPlugin,OutlookCalendarPlugin]},
   {provide:MailProviderRegistry,useFactory:(gmail:GmailProvider,outlook:OutlookMailProvider)=>{const registry=new MailProviderRegistry();registry.register(gmail);registry.register(outlook);return registry;},inject:[GmailProvider,OutlookMailProvider]},
-  {provide:PluginRegistry,useFactory:async(db:Db,ai:CodexAiService,google:GoogleCalendarPlugin,mail:MailService,github:GitHubPlugin,git:GitPlugin,dropbox:DropboxPlugin,outlook:OutlookCalendarPlugin,teams:MicrosoftTeamsPlugin,planner:PlannerPlugin,ssh:SshCommandExecutor,delivery:DeliveryRunner,deliveryGit:DeliveryGitService,backups:BackupService,cloudflare:CloudflareTunnelPlugin)=>{const registry=new PluginRegistry(orbitContextRuntime);registry.register(aiPluginDefinition(ai));registry.register(gastroClinicPlugin);registry.register(gastroInventoryPlugin);registry.register(gastroFinancePlugin);registry.register(gastroReportsPlugin);registry.register(visualBoardPlugin);registry.register(structuredViewPlugin);registry.register(collectionsPlugin);registry.register(projectBoardsPlugin);registry.register(vaultPlugin);registry.register(processBoardPlugin);registry.register(recordCardsPlugin);registry.register(workspacesPlugin);registry.register(workspaceBrandingPlugin);registry.register(webhooksPlugin);for(const plugin of [...genericPlugins,auditHistoryPlugin])registry.register(plugin);registry.register(alexaOrbitPluginDefinition);registry.setEnabled('alexa-orbit',false);registry.register(cloudflareTunnelPluginDefinition(cloudflare));registry.setEnabled('cloudflare-tunnel',false);registry.register(cardNotificationPlugin);registry.register(trelloPluginDefinition);registry.register(googleCalendarPluginDefinition(google));registry.register(googleDriveBackupPluginDefinition(backups));registry.register(mailPluginDefinition('gmail','Gmail',mail));registry.register(mailPluginDefinition('outlook_mail','Outlook Mail',mail));registry.register(githubPluginDefinition(github));registry.register(gitPluginDefinition(git,deliveryGit));registry.register(sshPluginDefinition(ssh));registry.register(deliveryPluginDefinition(delivery));registry.register(dropboxPluginDefinition(dropbox));registry.register(outlookCalendarPluginDefinition(outlook));registry.register(microsoftTeamsPluginDefinition(teams));registry.register(plannerPluginDefinition(planner));for(const state of await db.query<{plugin_id:string;enabled:boolean}>('SELECT plugin_id,enabled FROM plugin_settings')){try{registry.setEnabled(state.plugin_id,state.enabled)}catch{continue}}for(const row of await db.query<{plugin_id:string;installed:boolean}>('SELECT plugin_id,installed FROM plugin_installations')){try{registry.setInstalled(row.plugin_id,row.installed)}catch{continue}}backups.setVaultAvailability(()=>registry.isEnabled('vault'));ai.setAvailability(()=>registry.isEnabled('ai'));return registry;},inject:[Db,CodexAiService,GoogleCalendarPlugin,MailService,GitHubPlugin,GitPlugin,DropboxPlugin,OutlookCalendarPlugin,MicrosoftTeamsPlugin,PlannerPlugin,SshCommandExecutor,DeliveryRunner,DeliveryGitService,BackupService,CloudflareTunnelPlugin]},
+  {provide:PluginRegistry,useFactory:async(db:Db,ai:CodexAiService,google:GoogleCalendarPlugin,mail:MailService,github:GitHubPlugin,git:GitPlugin,dropbox:DropboxPlugin,outlook:OutlookCalendarPlugin,teams:MicrosoftTeamsPlugin,planner:PlannerPlugin,ssh:SshCommandExecutor,delivery:DeliveryRunner,deliveryGit:DeliveryGitService,backups:BackupService,cloudflare:CloudflareTunnelPlugin)=>{const registry=new PluginRegistry(orbitContextRuntime);registry.register(notebooksPlugin);registry.register(annotationsPlugin);registry.register(aiPluginDefinition(ai));registry.register(gastroClinicPlugin);registry.register(gastroInventoryPlugin);registry.register(gastroFinancePlugin);registry.register(gastroReportsPlugin);registry.register(visualBoardPlugin);registry.register(structuredViewPlugin);registry.register(collectionsPlugin);registry.register(projectBoardsPlugin);registry.register(processBoardPlugin);registry.register(recordCardsPlugin);registry.register(workspacesPlugin);registry.register(gastroUnitsPlugin);registry.register(workspaceBrandingPlugin);registry.register(webhooksPlugin);for(const plugin of [...genericPlugins,auditHistoryPlugin])registry.register(plugin);registry.register(alexaOrbitPluginDefinition);registry.setEnabled('alexa-orbit',false);registry.register(cloudflareTunnelPluginDefinition(cloudflare));registry.setEnabled('cloudflare-tunnel',false);registry.register(cardNotificationPlugin);registry.register(trelloPluginDefinition);registry.register(googleCalendarPluginDefinition(google));registry.register(googleDriveBackupPluginDefinition(backups));registry.register(mailPluginDefinition('gmail','Gmail',mail));registry.register(mailPluginDefinition('outlook_mail','Outlook Mail',mail));registry.register(githubPluginDefinition(github));registry.register(gitPluginDefinition(git,deliveryGit));registry.register(sshPluginDefinition(ssh));registry.register(deliveryPluginDefinition(delivery));registry.register(dropboxPluginDefinition(dropbox));registry.register(outlookCalendarPluginDefinition(outlook));registry.register(microsoftTeamsPluginDefinition(teams));registry.register(plannerPluginDefinition(planner));for(const state of await db.query<{plugin_id:string;enabled:boolean}>('SELECT plugin_id,enabled FROM plugin_settings')){try{registry.setEnabled(state.plugin_id,state.enabled)}catch{continue}}for(const row of await db.query<{plugin_id:string;installed:boolean}>('SELECT plugin_id,installed FROM plugin_installations')){try{registry.setInstalled(row.plugin_id,row.installed)}catch{continue}}backups.setVaultAvailability(()=>registry.isEnabled('vault'));ai.setAvailability(()=>registry.isEnabled('ai'));return registry;},inject:[Db,CodexAiService,GoogleCalendarPlugin,MailService,GitHubPlugin,GitPlugin,DropboxPlugin,OutlookCalendarPlugin,MicrosoftTeamsPlugin,PlannerPlugin,SshCommandExecutor,DeliveryRunner,DeliveryGitService,BackupService,CloudflareTunnelPlugin]},
   {provide:PluginSettingsService,useFactory:(db:Db,registry:PluginRegistry,events:OrbitEvents)=>
     composePluginSettingsHost(db,registry,new Map([['alexa-orbit',false],['cloudflare-tunnel',false]]),
       id=>events.pluginsChanged(id),process.env),inject:[Db,PluginRegistry,OrbitEvents]},
-  CardExecutionService], controllers: [GastroClinicSchedulingController,GastroInventoryController,GastroFinanceController,GastroReportsController,VaultController,RecordCardsController,ExtensionRecordsController,WebhooksController,AuditHistoryController,MonitoringController,BrandingController,CardLayoutsController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,WorkspaceBrandingController,PublicWorkspaceBrandingController,AlexaOrbitController,CloudflareTunnelController, ApiController, PluginSettingsController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CardExecutionController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController, TrelloController] })
+  CardExecutionService], controllers: [GastroClinicSchedulingController,GastroInventoryController,GastroFinanceController,GastroReportsController,RecordCardsController,ExtensionRecordsController,WebhooksController,AuditHistoryController,MonitoringController,BrandingController,CardLayoutsController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,GastroUnitsController,WorkspaceBrandingController,PublicWorkspaceBrandingController,AlexaOrbitController,CloudflareTunnelController, ApiController, PluginSettingsController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CardExecutionController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController, TrelloController] })
 class AppModule {}
 
 async function bootstrap() {
@@ -1399,9 +1399,11 @@ async function bootstrap() {
   app.use((req:Request,_res:Response,next:NextFunction)=>app.get(AccessService).runRequest(next));
   app.enableShutdownHooks();
   app.useGlobalGuards(app.get(AccessGuard));
-  const trustedProxies=(process.env.ORBIT_TRUSTED_PROXY_CIDRS||'').split(',').map(value=>value.trim()).filter(Boolean);
+  const trustedProxies=(process.env.ORBIT_TRUSTED_PROXY_CIDRS||'').split(',').map(value=>value.trim()).filter((origin): origin is string => Boolean(origin));
   if(trustedProxies.length)app.getHttpAdapter().getInstance().set('trust proxy',trustedProxies);
-  app.enableCors({ origin: process.env.WEB_ORIGIN || 'http://localhost:3000' });
+  const webCorsOrigins=[process.env.WEB_ORIGIN||'http://localhost:3000',process.env.WEB_LOCAL_ORIGIN].filter((origin): origin is string => Boolean(origin));
+  const allowWebOrigin=(origin:string|undefined,callback:(error:Error|null,allowed?:boolean)=>void)=>callback(null,!origin||webCorsOrigins.includes(origin));
+  app.enableCors({ origin: allowWebOrigin });
   app.use('/integrations/alexa/orbit',alexaOrbitBodyParser);
   app.use('/integrations/alexa/orbit',async(req:Request,res:Response,next:NextFunction)=>{
     try{
@@ -1418,8 +1420,6 @@ async function bootstrap() {
   app.get(CodexAiService).setAvailability(()=>plugins.isEnabled('ai'));
   app.get(AccessService).registerPlugins(plugins.catalog());
   app.get(AccessService).bindPlugins(plugins.list(),pluginId=>plugins.isEnabled(pluginId));
-  installVaultAccess(plugins,app.get(AccessService));
-  app.use(vaultFeatureAccess(plugins));
   installCollectionsAccess(app.get(Db),plugins,app.get(AccessService));
   app.use(projectBoardCreationAccess(plugins));
   app.get(RecordCardsService).install();
@@ -1453,7 +1453,7 @@ async function bootstrap() {
   });
   const events=app.get(OrbitEvents);
   const features=app.get(FeaturesService);
-  const sockets=new Server(app.getHttpServer(),{cors:{origin:process.env.WEB_ORIGIN||'http://localhost:3000'}});
+  const sockets=new Server(app.getHttpServer(),{cors:{origin:allowWebOrigin}});
   sockets.use((socket,next)=>{void (async()=>{const access=app.get(AccessService),user=await access.authenticate(String(socket.handshake.auth.token||''));socket.data.userId=user.id;const selected=socket.handshake.auth.profileSimulation;if(selected!==undefined){if(!user.is_root||typeof selected!=='string')throw new Error('Não autorizado.');const {roles}=await access.simulationRoles(user.id);const role=roles.find((item: {id:string})=>item.id===selected) as {id:string;name:string;permissions:string[]}|undefined;if(!role)throw new Error('Não autorizado.');socket.data.profileSimulation={id:role.id,name:role.name,permissions:role.permissions||[]};}next()})().catch(()=>next(new Error('Não autorizado.')))});
   sockets.on('connection',socket=>{
     if(!socket.data.profileSimulation)socket.join(`user:${String(socket.data.userId)}`);

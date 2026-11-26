@@ -154,5 +154,5 @@ test('system ownership never adopts even a previously valid saved identity',asyn
 });
 
 test('tunnel identity and hostname are saved as reference without accepting URLs or invalid UUIDs',()=>{
- const identity={tunnelName:'Orbit Dev',tunnelId:'204a6bd0-1b1e-408c-a01f-b04359867c6e',publicHostname:'orbit.meadadigital.com'};assert.equal(parseConfiguration(identity).publicHostname,identity.publicHostname);assert.throws(()=>parseConfiguration({publicHostname:'https://orbit.meadadigital.com'}));assert.throws(()=>parseConfiguration({tunnelId:'invalid'}));assert.throws(()=>parseConfiguration({publicHostname:'bad-.example.com'}));
+ const identity={tunnelName:'Orbita Dev',tunnelId:'204a6bd0-1b1e-408c-a01f-b04359867c6e',publicHostname:'orbit.meadadigital.com'};assert.equal(parseConfiguration(identity).publicHostname,identity.publicHostname);assert.throws(()=>parseConfiguration({publicHostname:'https://orbit.meadadigital.com'}));assert.throws(()=>parseConfiguration({tunnelId:'invalid'}));assert.throws(()=>parseConfiguration({publicHostname:'bad-.example.com'}));
 });

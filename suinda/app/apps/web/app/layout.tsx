@@ -3,7 +3,7 @@ import './globals.css';
 import { BrandAwareNavigationAnnouncer, BrandProvider } from '@/components/branding';
 import { SkipToMain } from '@/components/skip-to-main';
 
-export const metadata: Metadata = { title: 'Suindá | Aprendizagem e gestão acadêmica', description: 'Aprendizagem, docência e gestão acadêmica em uma plataforma Orbit contextualizada para educação.', icons: { icon: '/brand-suinda.svg' } };
+export const metadata: Metadata = { title: 'Suindá | Aprendizagem e gestão acadêmica', description: 'Aprendizagem, docência e gestão acadêmica em uma plataforma Orbita contextualizada para educação.', icons: { icon: '/brand-suinda.svg' } };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const forcedTheme = process.env.NEXT_PUBLIC_ORBIT_THEME;
   const initialTheme = forcedTheme || 'dark';

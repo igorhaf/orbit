@@ -68,10 +68,10 @@ export class AuthLifecycle {
       throw error;
     } finally { client.release(); }
     try {
-      const subject = purpose === 'login' ? 'Código de acesso Orbit' : 'Confirmação da verificação em duas etapas Orbit';
+      const subject = purpose === 'login' ? 'Código de acesso Orbita' : 'Confirmação da verificação em duas etapas Orbita';
       if (!this.mailer.sendMessage) throw new Error('O serviço de e-mail não oferece envio de códigos.');
       await this.mailer.sendMessage([account!.email], subject,
-        `Seu código Orbit é ${code}. Ele expira em 10 minutos e só pode ser usado uma vez. Se você não solicitou este código, ignore esta mensagem.`);
+        `Seu código Orbita é ${code}. Ele expira em 10 minutos e só pode ser usado uma vez. Se você não solicitou este código, ignore esta mensagem.`);
     } catch {
       await this.db.query('UPDATE auth_mfa_challenges SET consumed_at=now() WHERE id=$1', [challengeId]);
       throw new HttpException('Não foi possível enviar o código. Verifique a configuração de e-mail e tente novamente.', 503);
@@ -148,8 +148,8 @@ export class AuthLifecycle {
   private async sendLink(email: string, purpose: 'invite'|'verify'|'recover'|'change-email', token: string) {
     const base = productWebOrigin().replace(/\/$/, '');
     const page = purpose === 'recover' ? 'recover' : purpose === 'change-email' ? 'change-email' : 'verify';
-    const subject = purpose === 'recover' ? 'Recuperação de senha Orbit'
-      : purpose === 'change-email' ? 'Confirmação de novo e-mail Orbit' : 'Convite e verificação de conta Orbit';
+    const subject = purpose === 'recover' ? 'Recuperação de senha Orbita'
+      : purpose === 'change-email' ? 'Confirmação de novo e-mail Orbita' : 'Convite e verificação de conta Orbita';
     const url = `${base}/auth/${page}?token=${encodeURIComponent(token)}`;
     await this.mailer.send(email, subject, url);
   }
@@ -297,7 +297,7 @@ export class AuthLifecycle {
       this.db,
       this.access,
       (email) => this.limit(email),
-      (email, token) => this.mailer.send(email, 'Confirmação de novo e-mail Orbit', `${base}/auth/change-email?token=${encodeURIComponent(token)}`),
+      (email, token) => this.mailer.send(email, 'Confirmação de novo e-mail Orbita', `${base}/auth/change-email?token=${encodeURIComponent(token)}`),
     );
   }
 

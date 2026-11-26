@@ -5,7 +5,7 @@ export const suindaDomainWebhooksPlugin: PluginDefinition = {
   id: "suinda-domain-webhooks",
   name: "Suindá · Eventos de integração",
   version: "1.0.0",
-  description: "Publica eventos acadêmicos versionados e minimizados pela outbox compartilhada do Orbit.",
+  description: "Publica eventos acadêmicos versionados e minimizados pela outbox compartilhada da Orbita.",
   parentPlugin: "suinda-learning",
   dependencies: ["suinda-learning", "webhooks"],
   scope: "workspace",

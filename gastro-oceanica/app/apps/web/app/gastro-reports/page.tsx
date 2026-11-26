@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { AccessShell, accessButton, accessInput, accessPanel } from '@/components/access-shell';
 import { api, getToken, type User, type Workspace } from '@/lib/api';
 import { reportDateRange, type ReportPeriodPreset } from '@/lib/gastro-report-period';
+import { useGastroUnits } from '@/components/gastro-units';
 
 type GroupBy = 'patient' | 'insurance' | 'service' | 'professional';
 type ReportKind = 'completed' | 'patient_absences' | 'patient_indications';
@@ -15,6 +16,7 @@ const groupLabels: Record<GroupBy, string> = { patient: 'Pessoa atendida', insur
 const initialRange = reportDateRange('month')!;
 
 export default function GastroReportsPage() {
+  const unitContext = useGastroUnits();
   const [user, setUser] = useState<User | null>(null);
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [workspace, setWorkspace] = useState('');
@@ -32,16 +34,21 @@ export default function GastroReportsPage() {
   const canReadClinic = Boolean(user?.permissions?.includes('*') || user?.permissions?.includes('plugin.gastro-clinic.read'));
 
   useEffect(() => {
+    if (!unitContext.ready) return;
     if (!getToken()) return;
     let active = true;
-    Promise.all([api<User>('/auth/me'), api<Workspace[]>('/workspaces')]).then(([account, spaces]) => {
+    api<User>('/auth/me').then(account => {
       if (!active) return;
       setUser(account);
-      setWorkspaces(spaces);
-      setWorkspace(spaces[0]?.id || '');
+      const availableUnits = unitContext.units.filter(unit => unit.is_enabled).map(unit => ({ id: unit.id, name: unit.name, board_count: unit.board_count || 0 }));
+      setWorkspaces(availableUnits);
+      const activeUnitId = unitContext.soleActiveUnitId;
+      if (!unitContext.showUnitSelector && (!activeUnitId || !unitContext.units.some(item => item.id === activeUnitId && item.is_enabled))) {
+        setWorkspace(''); setError('Seu perfil não tem acesso à unidade ativa. Peça ao ROOT para conceder acesso em Acessos → Unidades / Filiais.');
+      } else setWorkspace(unitContext.showUnitSelector ? availableUnits[0]?.id || '' : activeUnitId || '');
     }).catch(reason => { if (active) setError((reason as Error).message); });
     return () => { active = false; };
-  }, []);
+  }, [unitContext.ready, unitContext.showUnitSelector, unitContext.soleActiveUnitId, unitContext.units]);
 
   async function generate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -95,15 +102,14 @@ export default function GastroReportsPage() {
     <p className="rounded-lg border border-[#9aaeb1] bg-[#f1f6f5] p-3 text-sm text-[#193b3b]">{reportKind === 'patient_indications' ? 'O critério local usa a data de cadastro e o campo “Como conheceu?” atual. São exibidos apenas registros autorizados individualmente, com dados visíveis ao seu perfil. Convênios mostram vínculos ativos atualmente cadastrados, não elegibilidade nem cobertura. Limite de 500 cadastros; sem exportação ou alteração.' : 'Período interpretado em UTC, incluindo o dia inicial e o dia final. O relatório completo é limitado a 5.000 atendimentos e falha se exceder esse limite. O agrupamento respeita o acesso a cada agendamento e cadastro relacionado; ao agrupar por pessoa, só aparece o título do cadastro autorizado. Relatórios não representam faturamento nem critérios clínicos.'}</p>
     {error && <p role="alert" className="rounded-lg bg-[#ffebe6] p-3 text-sm text-[#ae2a19]">{error}</p>}
     <form onSubmit={generate} className={`${accessPanel} grid gap-3 sm:grid-cols-2 lg:grid-cols-3`}>
+      {unitContext.showUnitSelector && <label className="text-sm font-semibold">Unidade/Filial
+        <select aria-label="Selecionar unidade/filial do relatório" className={accessInput} required value={workspace} onChange={event => { setWorkspace(event.target.value); setReport(null); }}>
+          <option value="">Selecione uma unidade/filial</option>{workspaces.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+        </select>
+      </label>}
       <label className="text-sm font-semibold">Relatório
         <select aria-label="Tipo de relatório" className={accessInput} value={reportKind} onChange={event => selectReportKind(event.target.value as ReportKind)}>
           <option value="completed">Atendimentos realizados</option><option value="patient_absences">Faltas por pessoa atendida</option><option value="patient_indications" disabled={!canReadClinic}>Pessoas por indicação{canReadClinic ? '' : ' · requer leitura da Gastro'}</option>
-        </select>
-      </label>
-      <label className="text-sm font-semibold">Workspace
-        <select aria-label="Selecionar workspace do relatório" className={accessInput} required value={workspace} onChange={event => { setWorkspace(event.target.value); setReport(null); }}>
-          <option value="">Selecione um workspace</option>
-          {workspaces.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
       </label>
       <label className="text-sm font-semibold">Período
@@ -111,7 +117,7 @@ export default function GastroReportsPage() {
           {reportKind === 'patient_absences' ? <><option value="today">Hoje</option><option value="last7">Últimos 7 dias</option><option value="last30">Últimos 30 dias</option><option value="custom">Personalizado</option></> : reportKind === 'patient_indications' ? <><option value="last30">Últimos 30 dias</option><option value="nextMonth">Próximo mês</option><option value="custom">Personalizado</option></> : <><option value="today">Hoje</option><option value="week">Esta semana</option><option value="month">Este mês</option><option value="last30">Últimos 30 dias</option><option value="all">Todos</option><option value="custom">Personalizado</option></>}
         </select>
       </label>
-      {periodPreset === 'all' ? <div className="flex items-end text-sm text-[#626f86]">Todos os registros disponíveis no workspace.</div> : <>
+      {periodPreset === 'all' ? <div className="flex items-end text-sm text-[#626f86]">Todos os registros disponíveis no escopo atual.</div> : <>
         <label className="text-sm font-semibold">Data inicial (UTC)<input required type="date" className={accessInput} value={from} onChange={event => { setFrom(event.target.value); setPeriodPreset('custom'); setReport(null); }}/></label>
         <label className="text-sm font-semibold">Data final (UTC)<input required type="date" className={accessInput} value={through} onChange={event => { setThrough(event.target.value); setPeriodPreset('custom'); setReport(null); }}/></label>
       </>}

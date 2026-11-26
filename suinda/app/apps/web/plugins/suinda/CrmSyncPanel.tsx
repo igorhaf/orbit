@@ -119,7 +119,7 @@ export function CrmSyncPanel({ workspaceId, workspaceName }: { workspaceId: stri
       <button type="submit" className="min-h-10 rounded-lg bg-cyan-200 px-4 text-sm font-semibold text-slate-950 hover:bg-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50" disabled={disabled}>{saving ? "Salvando…" : "Salvar integração"}</button>
       <label className="flex min-h-10 items-center gap-2 text-sm text-[#d2dae2] md:col-span-2">
         <input type="checkbox" checked={active} onChange={(event) => setActive(event.target.checked)} disabled={disabled} className="size-4 accent-cyan-200" />
-        Ativar sincronização para este workspace
+        Ativar sincronização para este grupo
       </label>
       <label className="flex min-h-10 items-center gap-2 text-sm text-[#d2dae2] md:col-span-2">
         <input type="checkbox" checked={includePhone} onChange={(event) => setIncludePhone(event.target.checked)} disabled={disabled} className="size-4 accent-cyan-200" />

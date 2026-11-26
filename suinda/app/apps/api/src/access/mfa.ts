@@ -43,9 +43,9 @@ export class MfaService {
     } finally { client.release(); }
     try {
       if (!this.mailer.sendMessage) throw new Error("O serviço de e-mail não oferece envio de códigos.");
-      const subject = purpose === "login" ? "Código de acesso Orbit" : "Confirmação da verificação em duas etapas Orbit";
+      const subject = purpose === "login" ? "Código de acesso Orbita" : "Confirmação da verificação em duas etapas Orbita";
       await this.mailer.sendMessage([account!.email], subject,
-        `Seu código Orbit é ${code}. Ele expira em 10 minutos e só pode ser usado uma vez. Se você não solicitou este código, ignore esta mensagem.`);
+        `Seu código Orbita é ${code}. Ele expira em 10 minutos e só pode ser usado uma vez. Se você não solicitou este código, ignore esta mensagem.`);
     } catch {
       await this.db.query("UPDATE auth_mfa_challenges SET consumed_at=now() WHERE id=$1", [challengeId]);
       throw new HttpException("Não foi possível enviar o código. Verifique a configuração de e-mail e tente novamente.", 503);

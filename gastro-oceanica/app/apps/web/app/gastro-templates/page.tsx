@@ -5,6 +5,7 @@ import { AccessShell, accessButton, accessInput, accessPanel } from '@/component
 import { ClinicalTemplatePreviewField, type ClinicalPreviewValue } from '@/components/clinical-template-preview';
 import { checkRequiredPreviewFields } from '@/components/clinical-template-validation';
 import { api, getToken, send, type User, type Workspace } from '@/lib/api';
+import { useGastroUnits } from '@/components/gastro-units';
 
 type TemplateField = { id: string; label: string; type: 'text' | 'long_text' | 'number' | 'bmi_calculation' | 'boolean' | 'single_choice' | 'multiple_choice' | 'date' | 'table_lookup' | 'budget' | 'dpp_ig' | 'growth_curve' | 'optical_prescription' | 'odontogram'; required: boolean; unit?: string; decimal_places?: number; options?: string[]; source_label?: 'CID-10'; price_table_label?: 'TUSS' };
 type TemplateSection = { id: string; title: string; fields: TemplateField[] };
@@ -24,6 +25,7 @@ const fieldTypeLabels: Record<TemplateField['type'], string> = {
 };
 
 export default function GastroTemplatesPage() {
+  const unitContext = useGastroUnits();
   const [user, setUser] = useState<PageUser | null>(null);
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [workspace, setWorkspace] = useState('');
@@ -60,6 +62,7 @@ export default function GastroTemplatesPage() {
   }, [workspace, canRead, user?.is_demo, searchQuery]);
 
   useEffect(() => {
+    if (!unitContext.ready) return;
     if (!getToken()) {
       const timer = window.setTimeout(() => setLoading(false), 0);
       return () => window.clearTimeout(timer);
@@ -78,15 +81,18 @@ export default function GastroTemplatesPage() {
         return;
       }
       try {
-        const spaces = await api<Workspace[]>('/workspaces');
         if (!active) return;
-        setWorkspaces(spaces);
-        setWorkspace(spaces[0]?.id || '');
+        const availableUnits = unitContext.units.filter(unit => unit.is_enabled).map(unit => ({ id: unit.id, name: unit.name, board_count: unit.board_count || 0 }));
+        setWorkspaces(availableUnits);
+        const activeUnitId = unitContext.soleActiveUnitId;
+        if (!unitContext.showUnitSelector && (!activeUnitId || !unitContext.units.some(unit => unit.id === activeUnitId && unit.is_enabled))) {
+          setWorkspace(''); setError('Seu perfil não tem acesso à unidade ativa. Peça ao ROOT para conceder acesso em Acessos → Unidades / Filiais.');
+        } else setWorkspace(unitContext.showUnitSelector ? availableUnits[0]?.id || '' : activeUnitId || '');
       } catch (reason) { if (active) setError((reason as Error).message); }
       finally { if (active) setLoading(false); }
     }).catch(reason => { if (active) { setError((reason as Error).message); setLoading(false); } });
     return () => { active = false; };
-  }, []);
+  }, [unitContext.ready, unitContext.showUnitSelector, unitContext.soleActiveUnitId, unitContext.units]);
 
   useEffect(() => {
     if (!user || user.is_demo) return;
@@ -138,20 +144,20 @@ export default function GastroTemplatesPage() {
     {error && <p role="alert" className="rounded-lg bg-[#ffebe6] p-3 text-sm text-[#ae2a19]">{error}</p>}
     {message && <p role="status" className="rounded-lg bg-[#e3fcef] p-3 text-sm text-[#216e4e]">{message}</p>}
     {!canRead && !loading && <section className={accessPanel}><h2 className="font-semibold">Acesso não disponível</h2><p className="mt-2 text-sm">Este perfil não tem permissão para consultar modelos de formulário.</p></section>}
-    {user?.is_demo && canRead && <section className={accessPanel}><h2 className="font-semibold">Exemplos deste perfil</h2><p className="mb-4 mt-1 text-sm text-[#626f86]">Ficção somente de leitura; nenhum workspace ou cadastro real foi consultado.</p>{demoTemplates.map(row => <article key={row.id} className="rounded-lg border p-4"><h3 className="font-semibold">{row.title}</h3><p className="mt-1 text-sm">Rascunho · revisão {row.revision}</p><p className="mt-2 text-sm">{row.payload.sections[0].title}: {row.payload.sections[0].fields[0].label}</p></article>)}</section>}
+    {user?.is_demo && canRead && <section className={accessPanel}><h2 className="font-semibold">Exemplos deste perfil</h2><p className="mb-4 mt-1 text-sm text-[#626f86]">Ficção somente de leitura; nenhuma unidade operacional ou cadastro real foi consultado.</p>{demoTemplates.map(row => <article key={row.id} className="rounded-lg border p-4"><h3 className="font-semibold">{row.title}</h3><p className="mt-1 text-sm">Rascunho · revisão {row.revision}</p><p className="mt-2 text-sm">{row.payload.sections[0].title}: {row.payload.sections[0].fields[0].label}</p></article>)}</section>}
     {!user?.is_demo && canRead && <>
       <section className={accessPanel}>
-        <div className="flex flex-wrap items-end gap-3"><label className="min-w-56 flex-1 text-sm font-semibold">Workspace<select aria-label="Workspace dos modelos" className={accessInput} value={workspace} onChange={event => { setWorkspace(event.target.value); setEditing(null); }}><option value="">Selecione</option>{workspaces.map(space => <option key={space.id} value={space.id}>{space.name}</option>)}</select></label>{canWrite && <button type="button" className={accessButton} onClick={beginCreate}>Novo modelo</button>}</div>
+        <div className="flex flex-wrap items-end gap-3">{unitContext.showUnitSelector && <label className="min-w-56 flex-1 text-sm font-semibold">Unidade/Filial<select aria-label="Unidade/Filial dos modelos" className={accessInput} value={workspace} onChange={event => { setWorkspace(event.target.value); setEditing(null); }}><option value="">Selecione</option>{workspaces.map(space => <option key={space.id} value={space.id}>{space.name}</option>)}</select></label>}{canWrite && <button type="button" className={accessButton} onClick={beginCreate}>Novo modelo</button>}</div>
         <form className="mt-4 flex flex-wrap items-end gap-2" onSubmit={event => { event.preventDefault(); const value = search.trim(); if (value && value.replace(/\s/g, '').length < 2) { setError('Informe ao menos dois caracteres para buscar.'); return; } setError(''); setSearchQuery(value); }}>
           <label className="min-w-56 flex-1 text-sm font-semibold">Buscar código ou nome<input className={accessInput} maxLength={120} value={search} onChange={event => setSearch(event.target.value)} placeholder="Ex.: GO-MOD ou cadastro" /></label>
           <button className={accessButton}>Buscar</button>
           {searchQuery && <button type="button" className="min-h-11 rounded-lg border px-3" onClick={() => { setSearch(''); setSearchQuery(''); }}>Limpar busca</button>}
         </form>
-        {loading ? <p className="mt-4">Carregando modelos…</p> : !rows.length ? <p className="mt-4 text-sm">{searchQuery ? 'Nenhum rascunho corresponde à busca.' : 'Nenhum rascunho de modelo neste workspace.'}</p> : <ul className="mt-4 divide-y">{rows.map(row => <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><div><h2 className="font-semibold">{row.title}</h2><p className="text-sm text-[#626f86]">{row.payload.code} · Rascunho · versão {row.revision} · {row.payload.sections.length} seção(ões)</p></div>{canWrite && <button type="button" className={`${accessButton} !bg-[#44546f]`} onClick={() => beginEdit(row)}>Editar rascunho</button>}</li>)}</ul>}
+        {loading ? <p className="mt-4">Carregando modelos…</p> : !rows.length ? <p className="mt-4 text-sm">{searchQuery ? 'Nenhum rascunho corresponde à busca.' : 'Nenhum rascunho de modelo nesta unidade/filial.'}</p> : <ul className="mt-4 divide-y">{rows.map(row => <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><div><h2 className="font-semibold">{row.title}</h2><p className="text-sm text-[#626f86]">{row.payload.code} · Rascunho · versão {row.revision} · {row.payload.sections.length} seção(ões)</p></div>{canWrite && <button type="button" className={`${accessButton} !bg-[#44546f]`} onClick={() => beginEdit(row)}>Editar rascunho</button>}</li>)}</ul>}
       </section>
       {canWrite && (editing || draft.name || message === '') && <section className={accessPanel}>
         <h2 className="mb-1 text-lg font-semibold">{editing ? 'Editar rascunho' : 'Novo rascunho'}</h2>
-        <p className="mb-4 text-sm text-[#626f86]">A gravação cria uma revisão imutável no histórico Orbit. Não existe ação para publicar ou aplicar o modelo.</p>
+        <p className="mb-4 text-sm text-[#626f86]">A gravação cria uma revisão imutável no histórico Orbita. Não existe ação para publicar ou aplicar o modelo.</p>
         <form onSubmit={save} className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold">Código<input required pattern="GO-MOD-[A-Z0-9-]+" maxLength={32} className={accessInput} value={draft.code} onChange={event => setDraft(current => ({ ...current, code: event.target.value.toUpperCase() }))}/></label><label className="text-sm font-semibold">Nome do modelo<input required maxLength={120} className={accessInput} value={draft.name} onChange={event => setDraft(current => ({ ...current, name: event.target.value }))}/></label></div>
           <label className="block text-sm font-semibold">Descrição administrativa<textarea maxLength={500} className={accessInput} value={draft.description || ''} onChange={event => setDraft(current => ({ ...current, description: event.target.value }))}/></label>

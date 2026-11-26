@@ -65,7 +65,7 @@ test("failed retention sweep is logged, releases its lock, and can retry next cy
     service.onModuleInit();
     await assert.rejects(service.purgeExpiredVectors(), /temporary database failure/);
     assert.equal(db.calls, 1);
-    assert.deepEqual(logged, [["Could not purge expired Orbit embedding vectors; the next scheduled cycle will retry."]],
+    assert.deepEqual(logged, [["Could not purge expired Orbita embedding vectors; the next scheduled cycle will retry."]],
       "log only the generic retry message, without database error or stack details");
 
     timer.callback?.();
