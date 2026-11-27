@@ -17,7 +17,7 @@
 
 ## Core
 
-O Core de runtime declara compatibilidade `1.0.0`, API de plugins `1` e formato de release `1`. O pacote de fontes compartilhadas está em `@orbit/core-source 1.17.108`; esse número identifica a projeção de fontes e não substitui a versão de compatibilidade do Core. O inventário abaixo agrupa as capacidades funcionais presentes nas fontes compartilhadas e nos contratos dos seis hosts.
+O Core de runtime declara compatibilidade `1.0.0`, API de plugins `1` e formato de release `1`. O pacote de fontes compartilhadas está em `@orbit/core-source 1.17.109`; esse número identifica a projeção de fontes e não substitui a versão de compatibilidade do Core. O inventário abaixo agrupa as capacidades funcionais presentes nas fontes compartilhadas e nos contratos dos seis hosts.
 
 | Recurso | O que é | Efeito no sistema |
 | --- | --- | --- |

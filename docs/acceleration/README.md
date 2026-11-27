@@ -33,7 +33,7 @@ O ponto de entrada é `npm run orbit -- <comando>` na raiz. As ferramentas usam 
 
 Cada `app/orbit.shared-lock.json` fixa versão, integridade do pacote e hashes por arquivo. `shared sync --write` faz preflight e recusa mudanças locais independentes, regressão de versão e publicação de conteúdo diferente sem atualizar a versão. `shared check` verifica os seis runtimes; `shared audit` lista oportunidades de promoção e diferenças preservadas. Exclusão de módulos exige migração explícita dos consumidores.
 
-O mapa atual controla 394 arquivos fonte: 287 no pacote de core (`@orbit/core-source` 1.17.108) e 107 no pacote de interface (`@orbit/ui-source` 1.4.82), projetados e verificados nos seis runtimes e nos produtos gerados registrados. São fontes genéricas comprovadamente idênticas, além da orientação de desenvolvimento integrada. Igualdade de arquivos não prova equivalência comportamental; diferenças futuras continuam sob responsabilidade dos runtimes e não são substituídas automaticamente. Compatibilidade de contratos e integração continua obrigatória.
+O mapa atual controla 394 arquivos fonte: 287 no pacote de core (`@orbit/core-source` 1.17.109) e 107 no pacote de interface (`@orbit/ui-source` 1.4.82), projetados e verificados nos seis runtimes e nos produtos gerados registrados. São fontes genéricas comprovadamente idênticas, além da orientação de desenvolvimento integrada. Igualdade de arquivos não prova equivalência comportamental; diferenças futuras continuam sob responsabilidade dos runtimes e não são substituídas automaticamente. Compatibilidade de contratos e integração continua obrigatória.
 
 Para uma mudança comum:
 

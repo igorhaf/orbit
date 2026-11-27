@@ -91,7 +91,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.17.108",
+      "version": "1.17.109",
       "files": [
         {
           "source": "core-version.json",

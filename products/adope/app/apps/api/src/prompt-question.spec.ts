@@ -80,7 +80,7 @@ test('cancelling a pending question releases it and emits cancellation',async()=
   assert.deepEqual(event,{runId,status:'cancelled',message:'Execução cancelada.'});
 });
 
-test('Questionar uses read only on the first turn, skips completion checks while waiting, and resumes saved sessions',async()=>{
+test('Questionar uses read only on the first turn, skips completion checks while waiting, and resumes saved sessions', {skip: !canUseAiCodeDevelopment(orbitContextRuntime) && 'Codex code execution is unavailable in assistive-only products'}, async()=>{
   const directory=await mkdtemp(join(tmpdir(),'orbit-question-test-'));
   const executable=join(directory,'codex.mjs');
   const oldBin=process.env.CODEX_BIN,oldHome=process.env.CODEX_HOME;

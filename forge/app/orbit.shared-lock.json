@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.17.108",
-      "integrity": "0a6110362d1b430f3376fa7d9e359f6aedbed81d9f7609820c4e15895129eec1",
+      "version": "1.17.109",
+      "integrity": "ce954bbfaee932db35f64a555875a14fb4c33ddd40d74d62ae6282f3ffaacdc5",
       "files": {
         "apps/api/core-version.json": "068058483a08082d3fac1278865411823a2bd1544897fc4801c569da26decd30",
         "apps/api/sql/migrations/157_card_revisions.sql": "9b27fe92e7678e1e40cc7b1a0244ef26dfa0bc4ec24fbe886fe73093401cf6f5",
@@ -291,7 +291,7 @@
         "apps/api/src/workspaces/workspace-branding.spec.ts": "612f77b8aa5fc01d1add70bd9f63bce60367a0fe8c9abb7ccdd61bd25417a48e",
         "apps/api/src/workspaces/workspace-branding.ts": "1947a501ed5738b9135478ac87bf05c0aac4866a73d509e2d8e24e29738b7eed",
         "apps/api/sql/migrations/224_card_change_impact.sql": "e35a3240143ac3c7ccf43dfeb398fe15c25e7a9bbdd8e187ce3247c6a3fc7dce",
-        "apps/api/src/plugins/cms/cms.plugin.ts": "79c15a8742c723480bcf2dad00ac4a1c34f6ffd6df3ac0ab1bb9b46c43b24ad4",
+        "apps/api/src/plugins/cms/cms.plugin.ts": "1e6ef3c1235d3d023fd5f3dd7067a8f26e7a867e64637f5b04a4ef0e9846bde9",
         "apps/api/src/plugins/cms/adope-site.plugin.ts": "9e777418394dca3253eea2cedc82d3f4c1927a822d6264efd509cf35b4a42626",
         "apps/api/sql/migrations/225_cms_toolkit.sql": "a894c83641b7ddc226d8c084891238a1256dbe3adac1580ff14cd094e103e023"
       }
