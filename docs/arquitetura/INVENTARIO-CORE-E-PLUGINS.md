@@ -17,7 +17,7 @@
 
 ## Core
 
-O Core de runtime declara compatibilidade `1.0.0`, API de plugins `1` e formato de release `1`. O pacote de fontes compartilhadas está em `@orbit/core-source 1.17.94`; esse número identifica a projeção de fontes e não substitui a versão de compatibilidade do Core. O inventário abaixo agrupa as capacidades funcionais presentes nas fontes compartilhadas e nos contratos dos seis hosts.
+O Core de runtime declara compatibilidade `1.0.0`, API de plugins `1` e formato de release `1`. O pacote de fontes compartilhadas está em `@orbit/core-source 1.17.108`; esse número identifica a projeção de fontes e não substitui a versão de compatibilidade do Core. O inventário abaixo agrupa as capacidades funcionais presentes nas fontes compartilhadas e nos contratos dos seis hosts.
 
 | Recurso | O que é | Efeito no sistema |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ O Core de runtime declara compatibilidade `1.0.0`, API de plugins `1` e formato 
 | Backups e migrações | Infraestrutura comum de backup, criptografia e evolução do schema. | Permite recuperar dados e aplicar mudanças persistentes mantendo bancos isolados. |
 | Instruções de arquitetura Orbit | Contrato de orientação do runtime injetado nas execuções por cartão e no painel Codex. | Mantém políticas arquiteturais disponíveis para os fluxos que usam IA. |
 
-**Tamanho do pacote fonte neste snapshot:** 291 arquivos em `packages/orbit-core/src` e 18 migrations em `packages/orbit-core/sql/migrations`. Os números incluem implementações de plugins e testes do pacote; a tabela descreve recursos funcionais, não uma contagem de arquivos por recurso.
+**Tamanho do pacote fonte neste snapshot:** 292 arquivos em `packages/orbit-core/src` e 19 migrations em `packages/orbit-core/sql/migrations`. Os números incluem implementações de plugins e testes do pacote; a tabela descreve recursos funcionais, não uma contagem de arquivos por recurso.
 
 ## Plugins
 
@@ -64,6 +64,12 @@ O Core de runtime declara compatibilidade `1.0.0`, API de plugins `1` e formato 
 | `cloudflare-tunnel` — Cloudflare Tunnel | Configuração e gerenciamento do túnel Cloudflare do host. | Não. | — | — | F, W, S, U, G, R |
 | `codex-ide` — Codex na Orbita | Painel de atividade e integração do fluxo Codex/IA no projeto. | Não. | `ai` | — | F, W |
 | `collections` — Coleções | Agrupamento e navegação de coleções de trabalho. | Não. | — | — | F, W, S, U, G, R |
+| `cms-content` — Conteúdo e páginas | Páginas e artigos com rascunho, publicação, agendamento, links permanentes e revisões. | **Base:** `cms-taxonomy`, `cms-navigation`, `cms-templates`, `adope-site`. | `cms-toolkit` | `cms-toolkit` | F, W, S, U, G, R |
+| `cms-media` — Biblioteca de mídia | Biblioteca de imagens por upload ou URL, texto alternativo e imagem destacada. | **Base:** `adope-site`. | `cms-toolkit` | `cms-toolkit` | F, W, S, U, G, R |
+| `cms-navigation` — Menus de navegação | Menus com links internos ou externos e apresentação pública. | **Base:** `adope-site`. | `cms-toolkit`, `cms-content` | `cms-toolkit` | F, W, S, U, G, R |
+| `cms-taxonomy` — Categorias e tags | Classificações vinculadas às páginas e artigos. | **Base:** `adope-site`. | `cms-toolkit`, `cms-content` | `cms-toolkit` | F, W, S, U, G, R |
+| `cms-templates` — Templates do site | Templates que definem regiões de apresentação de páginas e artigos. | **Base:** `adope-site`. | `cms-toolkit`, `cms-content` | `cms-toolkit` | F, W, S, U, G, R |
+| `cms-toolkit` — Toolkit de site | Capacidade transversal que agrupa os módulos editoriais do CMS. | **Base:** `cms-content`, `cms-media`, `cms-navigation`, `cms-taxonomy`, `cms-templates`, `adope-site`. | — | — | F, W, S, U, G, R |
 | `compliance` — Declarações e conflitos | Registros de declarações, conflitos e acompanhamento de conformidade. | Não. | `versioned-records` | — | F, W, S, U, G, R |
 | `deadlines` — Prazos e SLA | Registros e acompanhamento de prazos e acordos de nível de serviço. | Base: Diligências SAFDOULAS. | `versioned-records` | — | F, W, S, U, G, R |
 | `delivery` — Delivery Pipelines | Definições e execução de pipelines de entrega e atualização. | Base: Ambientes e atualizações. | — | — | F, W, S, U, G, R |
@@ -100,6 +106,14 @@ O Core de runtime declara compatibilidade `1.0.0`, API de plugins `1` e formato 
 | `workspace-branding` — Identidade visual de workspace | Preferências de marca e apresentação de workspace. | Não. | — | — | F, W, S, U, G, R |
 | `workspaces` — Grupos | Áreas de trabalho, membros e configurações de workspace/grupo. | **Base:** `gastro-units`, `versioned-records`, `safdoulas-public-portal`, `safdoulas-reporting`, `suinda-learning`, `gastro-clinic`. | — | Pai explícito de Gastro Unidades. | F, W, S, U, G, R |
 | `zoom` — Zoom Meetings | Integração de reuniões Zoom no fluxo educacional do Suindá. | Não. | — | — | U |
+
+### Composição do produto Adopê
+
+| Plugin | Resumo e efeito | Base e dependentes diretos | Dependências | Herdado de | Runtimes registrados |
+| --- | --- | --- | --- | --- | --- |
+| `adope-site` — Site Adopê | Composição editorial do Adopê sobre o toolkit CMS; ativa a superfície nativa **Site** e seus defaults. | Não. | `cms-toolkit`, `cms-content`, `cms-media`, `cms-taxonomy`, `cms-navigation`, `cms-templates` | `cms-toolkit` | F, W; produto Adopê |
+
+Os plugins `cms-*` ficam desativados por padrão nos runtimes existentes. O perfil isolado do Adopê ativa a composição completa; `adope-site` permanece como plugin filho próprio do produto e não habilita IA.
 
 ### Plugins de engenharia e operação
 

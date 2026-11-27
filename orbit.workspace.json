@@ -91,7 +91,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.17.101",
+      "version": "1.17.108",
       "files": [
         {
           "source": "core-version.json",
@@ -1228,6 +1228,18 @@
         {
           "source": "sql/migrations/224_card_change_impact.sql",
           "target": "apps/api/sql/migrations/224_card_change_impact.sql"
+        },
+        {
+          "source": "src/plugins/cms/cms.plugin.ts",
+          "target": "apps/api/src/plugins/cms/cms.plugin.ts"
+        },
+        {
+          "source": "src/plugins/cms/adope-site.plugin.ts",
+          "target": "apps/api/src/plugins/cms/adope-site.plugin.ts"
+        },
+        {
+          "source": "sql/migrations/225_cms_toolkit.sql",
+          "target": "apps/api/sql/migrations/225_cms_toolkit.sql"
         }
       ]
     },

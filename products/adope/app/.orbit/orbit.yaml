@@ -1,0 +1,5 @@
+project:
+  name: "Adopê"
+  type: product
+plugins: [filesystem]
+permissions: [filesystem.read]
