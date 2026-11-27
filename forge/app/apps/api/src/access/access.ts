@@ -9,6 +9,7 @@ import type {ContextQueryClient} from '../execution/context-manifest';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import * as jwt from 'jsonwebtoken';
 import * as bcrypt from 'bcryptjs';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import {Db} from '../db';
 import {simulatedSubjectId} from './profile-simulation-context';
 import {simulatedDemoContext} from './profile-simulation-core';
@@ -218,7 +219,7 @@ export class AccessService {
 @Injectable()
 export class AccessGuard implements CanActivate {
  constructor(@Inject(AccessService) private access:AccessService,@Inject(Db) private db:Db){}
- async canActivate(context:ExecutionContext){const req=context.switchToHttp().getRequest<AccessRequest>();const path=req.path;if(this.access.integrationRouteUnavailable(path))deny('Esta integração não está instalada neste ambiente.',404);
+ async canActivate(context:ExecutionContext){const req=context.switchToHttp().getRequest<AccessRequest>();const path=req.path;if(/^\/spider-operations(?:\/|$)/.test(path)){const expected=process.env.ORBIT_SPIDER_CONTROL_API_TOKEN?.trim();if(!expected||expected.length<32)deny('A credencial operacional de rastreio não está configurada.',503);const supplied=String(req.headers.authorization||'').replace(/^Bearer\s+/i,'').trim();const expectedHash=createHash('sha256').update(expected).digest(),suppliedHash=createHash('sha256').update(supplied).digest();if(!supplied||!timingSafeEqual(expectedHash,suppliedHash))deny('Credencial operacional inválida.',401);if(!(['GET','HEAD','POST'].includes(req.method)))deny('Método não permitido.',405);return true;}if(this.access.integrationRouteUnavailable(path))deny('Esta integração não está instalada neste ambiente.',404);
   if(req.headers['x-orbit-profile-simulation']!==undefined&&!((req.method==='GET'&&['/auth/me','/plugins','/access/me','/access/profile-simulation','/access/profile-simulation-roles','/access/profile-simulation/context'].includes(path))||(req.method==='POST'&&path==='/access/profile-simulation')))deny('A simulação de perfil não pode acessar esta rota.',409);
   if(path==='/health'||(path==='/branding'&&req.method==='GET')||(path==='/auth/social/providers'&&req.method==='GET')||(req.method==='POST'&&['/auth/login','/auth/register','/auth/recovery','/auth/complete','/auth/email-change/complete','/auth/social/providers','/email/comments','/email/inbox','/integrations/alexa/orbit'].includes(path))||(path.startsWith('/auth/social/')&&((req.method==='POST'&&path.endsWith('/start'))||((req.method==='GET'||req.method==='POST')&&path.endsWith('/callback'))))||(/^\/(calendar\/(google|microsoft)|google\/drive|dropbox|mail\/(gmail|outlook_mail))\/oauth\/callback$/.test(path)&&req.method==='GET'))return true;
   if((path.startsWith('/public/')||path.startsWith('/.well-known/'))&&this.access.pluginRoute(path)&&this.access.pluginPermission(path,req.method)===null)return true;

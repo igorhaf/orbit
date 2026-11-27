@@ -33,7 +33,7 @@ O ponto de entrada é `npm run orbit -- <comando>` na raiz. As ferramentas usam 
 
 Cada `app/orbit.shared-lock.json` fixa versão, integridade do pacote e hashes por arquivo. `shared sync --write` faz preflight e recusa mudanças locais independentes, regressão de versão e publicação de conteúdo diferente sem atualizar a versão. `shared check` verifica os seis runtimes; `shared audit` lista oportunidades de promoção e diferenças preservadas. Exclusão de módulos exige migração explícita dos consumidores.
 
-O mapa atual controla 384 arquivos fonte: 278 no pacote de core (`@orbit/core-source` 1.17.64) e 107 no pacote de interface (`@orbit/ui-source` 1.4.61), projetados e verificados nos seis runtimes. São fontes genéricas comprovadamente idênticas, além da orientação de desenvolvimento integrada. Igualdade de arquivos não prova equivalência comportamental; diferenças futuras continuam sob responsabilidade dos runtimes e não são substituídas automaticamente. Compatibilidade de contratos e integração continua obrigatória.
+O mapa atual controla 391 arquivos fonte: 284 no pacote de core (`@orbit/core-source` 1.17.99) e 107 no pacote de interface (`@orbit/ui-source` 1.4.82), projetados e verificados nos seis runtimes. São fontes genéricas comprovadamente idênticas, além da orientação de desenvolvimento integrada. Igualdade de arquivos não prova equivalência comportamental; diferenças futuras continuam sob responsabilidade dos runtimes e não são substituídas automaticamente. Compatibilidade de contratos e integração continua obrigatória.
 
 Para uma mudança comum:
 
@@ -44,6 +44,17 @@ Para uma mudança comum:
 5. Execute as verificações afetadas e registre a entrega; faça revisão funcional no marco.
 
 O aumento da versão do pacote fonte não substitui a versão de API do core nem a declaração de compatibilidade do plugin. Mudanças de contrato precisam preservar os consumidores ou incluir sua migração.
+
+## Validação em duas etapas: Forge e Core
+
+`core` é uma faixa de validação isolada declarada em `orbit.workspace.json`; não é um sétimo produto, runtime, aplicação ou banco. O Forge (`dev`) continua sendo a primeira etapa e reconcilia o catálogo completo de plugins, dependências, contratos, permissões, eventos, schemas e projeções. Depois, Core compara o contrato de API do Forge com a fonte canônica mais recente `@orbit/core-source`, confirma a compatibilidade dos plugins registrados e executa a suíte unitária do Core sem suítes de plugins de domínio.
+
+```sh
+npm run orbit -- core verify       # plano, versões, catálogo e bloqueios
+npm run orbit -- core verify --run # executa as duas etapas em sequência
+```
+
+Por padrão, `core verify` é somente leitura. `--run` imprime os passos no terminal, executa primeiro `scripts/verify-plugin-compatibility.mjs` e `shared check`, e só inicia os testes do Core quando Forge passar. Produtos em `products/*` cujo perfil declare `coreValidationEnvironment: core` entram automaticamente na matriz de compilação Core; produtos gerados recebem essa declaração. Qualquer falha bloqueia a etapa seguinte e impede aprovação. `packageVersion` da fonte compartilhada (SemVer) e `coreApiVersion` de `core-version.json` são apresentados separadamente; não são versões intercambiáveis. O fluxo não inicia aplicações, acessa bancos, aplica migrações nem publica código.
 
 ## Criar um produto ou plugin
 

@@ -4,7 +4,7 @@ Este documento define como criar experiências próprias para Safdoulas, Suindá
 
 ## Nome visível
 
-A marca apresentada nas interfaces dos seis produtos é **Orbita**. Use Orbita em cabeçalhos, login, títulos, mensagens e demais textos visíveis. Preserve `Orbit` nos identificadores técnicos, pacotes, APIs, eventos, rotas e dados persistidos de compatibilidade.
+A marca apresentada nas interfaces dos produtos Orbita é **Orbita**. Use Orbita em cabeçalhos, login, títulos, mensagens e demais textos visíveis. Preserve `Orbit` nos identificadores técnicos, pacotes, APIs, eventos, rotas e dados persistidos de compatibilidade.
 
 ## Regra central
 
@@ -64,6 +64,8 @@ O gerador de produtos deve carregar este contrato desde o início. Cada projeto 
 O monorepo contém seis runtimes de aplicação independentes: `forge/app`, `workspace/app`, `safdoulas/app`, `suinda/app`, `rumo/app` e `gastro-oceanica/app`. Eles compartilham a branch Git `main`, mas ainda têm cópias que podem divergir; bancos, arquivos, configuração, dados e serviços permanecem isolados por ambiente/produto.
 
 O Forge (identidade persistida `dev`) é o ponto de interseção para desenvolver e validar compatibilidade das capacidades comuns. Mudanças de core ou plugins comuns precisam ser reconciliadas no Forge, onde se conferem contratos, dependências, permissões, eventos, versões, referências de core, schemas e comportamento conjunto. Depois, determine e atualize os runtimes aplicáveis, preservando customizações e diferenças de produto intencionais. Não trate a cópia do Forge como publicação automática para Workspace, Safdoulas, Suindá, Rumo ou Gastro Oceânica; a compatibilidade é verificada e integrada, e a implantação permanece um passo separado e autorizado.
+
+O ambiente de validação **Core** complementa o Forge em uma segunda etapa. Primeiro, Forge valida o conjunto de plugins e as projeções compartilhadas. Só após aprovação dessa etapa, Core valida todos os plugins desacoplados contra a versão mais recente da API canônica em `@orbit/core-source` e executa os testes do Core sem plugins de domínio, para detectar regressões na aplicação-base. Uma falha em qualquer etapa bloqueia a aprovação. Core é uma faixa de validação, não um produto: não possui runtime servido, banco, dados ou migrações próprios.
 
 Plugins de integração e automação externa (por exemplo, Trello e Google) têm implementação versionada e compatibilizada no Forge; o catálogo da Loja no Control deriva dessa fonte. Runtimes de produto só expõem essas integrações após instalação explícita e compatível, e o registry e o backend bloqueiam seus endpoints quando ausentes ou desativadas. Instalação e remoção pertencem ao Control, são limitadas ao ambiente selecionado e precisam tratar código empacotado, configurações e recursos do plugin juntos, preservando o isolamento de bancos e dados. A Loja não deve anunciar instalação enquanto esse fluxo real não estiver disponível. A sincronização Trello de quadros/listas e as barras entre listas são específicas do Rumo: Forge mantém a fonte versionada para compatibilidade, mas somente Rumo expõe suas telas, endpoints e sincronização. Não projete essa feature no Workspace, no Core compartilhado ou nos demais produtos.
 
@@ -166,3 +168,11 @@ No quadro Gastro de desenvolvimento em Workspace, preserve as listas como fluxo 
 ## Base para novos produtos
 
 Produtos novos devem partir do Workspace (`prod`) por padrão e selecionar somente os plugins e capacidades necessários ao domínio. Forge (`dev`) permanece como ponto de integração para reconciliar e validar compatibilidade entre ambientes. Um produto derivado mantém banco, dados, configuração e serviços próprios, além da identidade de runtime que o gerador atribui.
+
+## Orbita Control
+
+Orbita Control é um produto operacional separado, com runtime, banco e permissões próprios. Reutiliza o shell do Workspace, sem expor quadros e recursos de engenharia como navegação principal. Sua home consolida disponibilidade de host e dos ambientes, com atualização frequente; páginas próprias apresentam inventário, pipeline Forge → Workspace, economia estimada de IA e monitoramento RAG read-only. A telemetria respeita a capacidade real de cada produto: ambientes sem IA não recebem métricas ou componentes RAG. A implementação do painel e das APIs roda no runtime Control, sem dependência de um serviço Control paralelo.
+
+O Control é composto a partir do shell Workspace e validado pela faixa Core. Core segue sendo uma faixa sem aplicação servida, runtime ou banco próprio; a validação executa a conciliação de plugins no Forge, os testes Core e a compilação da API Control contra o Core atual.
+
+Control oferece uma página de provisionamento para gerar produtos isolados a partir de Workspace e cadastrar seus metadados de monitoramento; geração não instala dependências, migra bancos nem inicia processos. A criação de quadros de desenvolvimento chama a API autenticada do Workspace, inclui o ambiente escolhido no nome do quadro e não acessa seus bancos diretamente. O plugin operacional `spider-operations` acompanha jobs do plugin base spider e permite ações limitadas quando a API Forge estiver conectada; a interface não habilita Codex ou IA no Control. Rastreios e assistência por IA acontecem em Forge/Workspace, limitados a páginas públicas autorizadas, com evidência e revisão humana antes de converter propostas em cards.

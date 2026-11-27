@@ -18,6 +18,11 @@ export function canExposeAiCodeDevelopmentPlugin(runtimeId: string, pluginId: st
   return !isAiCodeDevelopmentPlugin(pluginId) || canUseAiCodeDevelopment(runtimeId);
 }
 
+/** Control observes AI activity but does not run AI requests itself. */
+export function canExposeAssistiveAiPlugin(runtimeId: string, pluginId: string): boolean {
+  return pluginId !== 'ai' || runtimeId !== 'control';
+}
+
 export function canUseAiCodeDevelopment(runtimeId: string): boolean {
   return CODE_DEVELOPMENT_RUNTIME_IDS.has(runtimeId);
 }

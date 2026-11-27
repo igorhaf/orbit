@@ -348,8 +348,12 @@ try {
   if (workspacePlugins) {
     const excludedForProducts = new Set(['codex-ide', 'control-console', 'environment-management', 'software-development']);
     const rumoPlugins = new Set([...workspacePlugins].filter(plugin => !excludedForProducts.has(plugin)));
-    // Meta's conversational assistant is a Rumo-only integration; Gastro has no AI capabilities.
-    const rumoOnlyPlugins = new Set(['meta-whatsapp-assistant']);
+    // Meta's assistant and Trello are Rumo-only integrations; Gastro has no AI capabilities.
+    const rumoOnlyPlugins = new Set(['meta-whatsapp-assistant', 'trello']);
+    for (const plugin of rumoOnlyPlugins) rumoPlugins.add(plugin);
+    for (const runtimeId of ['prod', 'safdoulas', 'suinda', 'gastro-oceanica']) {
+      if (registered.get(runtimeId)?.has('trello')) errors.push(`${runtimeId}: o plugin Trello está registrado fora do Rumo`);
+    }
     const gastroPlugins = new Set([...rumoPlugins].filter(plugin => !rumoOnlyPlugins.has(plugin) && plugin !== 'vault'));
     for (const plugin of ['annotations', 'gastro-clinic', 'gastro-finance', 'gastro-inventory', 'gastro-reports', 'gastro-recent-records', 'gastro-units', 'gastro-upcoming-appointments']) gastroPlugins.add(plugin);
     comparePluginSet('rumo', rumoPlugins, 'Workspace menos capacidades de engenharia');

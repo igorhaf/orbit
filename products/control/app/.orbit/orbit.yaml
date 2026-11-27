@@ -1,0 +1,5 @@
+project:
+  name: "Orbita Control"
+  type: product
+plugins: [filesystem]
+permissions: [filesystem.read]

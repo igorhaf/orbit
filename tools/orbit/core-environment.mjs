@@ -1,0 +1,180 @@
+import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { buildCatalog } from './catalog.mjs';
+
+const forbiddenTestSegments = new Set(['plugins']);
+const forbiddenTestMarkers = ['.postgres.', '.integration.', '.browser.'];
+
+function packageFor(config) {
+  const matches = config.sharedPackages.filter(pkg => pkg.id === '@orbit/core-source');
+  if (matches.length !== 1) throw new Error('A validação Core exige exatamente uma fonte canônica @orbit/core-source.');
+  return matches[0];
+}
+
+function runtimeFor(root, config, id) {
+  const matches = config.runtimes.filter(runtime => runtime.id === id);
+  if (matches.length > 1) throw new Error(`Runtime de integração duplicado: ${id}.`);
+  if (matches.length === 1) return matches[0];
+  const profilePath = resolve(root, `products/${id}/product.profile.json`);
+  if (!existsSync(profilePath) || lstatSync(profilePath).isSymbolicLink()) throw new Error(`Runtime de integração ausente ou duplicado: ${id}.`);
+  const profile = JSON.parse(readFileSync(profilePath, 'utf8'));
+  if (profile.id !== id || profile.app !== `products/${id}/app`) throw new Error(`Perfil de runtime inválido: ${id}.`);
+  return { id, app: profile.app, webPort: profile.ports?.web, apiPort: profile.ports?.api };
+}
+
+function productValidationTargets(root, environment) {
+  const directory = resolve(root, 'products');
+  if (!existsSync(directory) || lstatSync(directory).isSymbolicLink()) return [];
+  return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+    if (!entry.isDirectory() || entry.isSymbolicLink()) return [];
+    const profilePath = resolve(directory, entry.name, 'product.profile.json');
+    try {
+      const stat = lstatSync(profilePath);
+      if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 2_000_000) return [];
+      const profile = JSON.parse(readFileSync(profilePath, 'utf8'));
+      return profile.id === entry.name && profile.app === `products/${entry.name}/app` && profile.coreValidationEnvironment === environment.id ? [entry.name] : [];
+    } catch { return []; }
+  });
+}
+
+function validateEnvironment(root, config) {
+  if (config.runtimes.some(runtime => runtime.id === 'core')) throw new Error('Core deve permanecer em validationEnvironments, fora da lista de produtos/runtimes.');
+  const environments = config.validationEnvironments || [];
+  const matches = environments.filter(environment => environment.id === 'core');
+  if (matches.length !== 1) throw new Error('Declare exatamente um ambiente de validação com id "core" em orbit.workspace.json.');
+  const environment = matches[0];
+  if (environment.kind !== 'isolated-core-validation' || environment.sourcePackage !== '@orbit/core-source') {
+    throw new Error('O ambiente core deve validar isoladamente a fonte canônica @orbit/core-source.');
+  }
+  if (environment.integrationRuntime !== 'dev') throw new Error('O ambiente core deve usar Forge (runtime dev) como origem da primeira etapa.');
+  const targets = [...new Set([...(environment.targets || []), ...productValidationTargets(root, environment)])];
+  for (const target of targets) {
+    const runtime = runtimeFor(root, config, target);
+    const profilePath = resolve(root, `products/${target}/product.profile.json`);
+    if (!existsSync(profilePath)) throw new Error(`Runtime gerado ${target} não tem product.profile.json para provar a faixa Core como validação.`);
+    const profile = JSON.parse(readFileSync(profilePath, 'utf8'));
+    if (profile.id !== target || profile.app !== runtime.app || profile.coreValidationEnvironment !== 'core') {
+      throw new Error(`O perfil de ${target} não declara Core como sua faixa de validação.`);
+    }
+    if (profile.aiPolicy !== 'assistive-only' || profile.aiCodeDevelopment !== false
+      || (profile.plugins?.enabled || []).some(id => ['ai', 'codex-ide', 'software-development'].includes(id))) {
+      throw new Error(`O perfil de ${target} deve manter a IA desativada e não pode expor plugins de execução de IA.`);
+    }
+  }
+  return { environment: { ...environment, targets }, integrationRuntime: runtimeFor(root, config, environment.integrationRuntime), corePackage: packageFor(config) };
+}
+
+function coreSpecs(root, corePackage, runtime, catalog) {
+  const sourceByTarget = new Map(corePackage.files.map(file => [file.target, file.source]));
+  const pluginDirectories = new Set();
+  for (const plugin of catalog.runtimes[0]?.plugins.filter(item => item.registered) || []) {
+    const runtimeRelative = plugin.path.startsWith(`${runtime.app}/`) ? plugin.path.slice(runtime.app.length + 1) : null;
+    const source = runtimeRelative && sourceByTarget.get(runtimeRelative);
+    if (source) pluginDirectories.add(source.slice(0, source.lastIndexOf('/')));
+  }
+  const specs = corePackage.files
+    .filter(file => /^src\/.*\.spec\.ts$/.test(file.source))
+    .filter(file => !file.source.split('/').some(segment => forbiddenTestSegments.has(segment)))
+    .filter(file => ![...pluginDirectories].some(directory => file.source === directory || file.source.startsWith(`${directory}/`)))
+    .filter(file => !forbiddenTestMarkers.some(marker => file.source.includes(marker)))
+    .map(file => file.target)
+    .filter(target => existsSync(resolve(root, runtime.app, target)))
+    .sort();
+  if (!specs.length) throw new Error('Nenhum teste unitário do Core, sem plugins de domínio, foi encontrado na projeção Forge.');
+  return specs;
+}
+
+function command(id, cwd, args, reason) {
+  return { id, cwd, executable: process.execPath, args, reason };
+}
+
+export function buildCoreValidationPlan(root, config) {
+  const { environment, integrationRuntime, corePackage } = validateEnvironment(root, config);
+  const packagePath = resolve(root, corePackage.path, 'package.json');
+  const sourceVersionPath = resolve(root, corePackage.path, 'core-version.json');
+  const projectedVersionPath = resolve(root, integrationRuntime.app, 'apps/api/core-version.json');
+  for (const path of [packagePath, sourceVersionPath, projectedVersionPath]) if (!existsSync(path)) throw new Error(`Arquivo necessário para a validação Core ausente: ${path}`);
+  const metadata = JSON.parse(readFileSync(packagePath, 'utf8'));
+  const sourceApi = JSON.parse(readFileSync(sourceVersionPath, 'utf8'));
+  const forgeApi = JSON.parse(readFileSync(projectedVersionPath, 'utf8'));
+  const versionErrors = [];
+  if (metadata.name !== corePackage.id || metadata.version !== corePackage.version) versionErrors.push('package.json e orbit.workspace.json divergem na versão da fonte Core.');
+  if (JSON.stringify(sourceApi) !== JSON.stringify(forgeApi)) versionErrors.push('A versão de API projetada no Forge não corresponde à versão canônica mais recente.');
+
+  const catalog = buildCatalog(root, config, integrationRuntime.id, { cache: false });
+  const targetCatalogs = (environment.targets || []).map(id => ({ id, result: buildCatalog(root, config, id, { cache: false }) }));
+  const registeredPlugins = catalog.runtimes[0]?.plugins.filter(plugin => plugin.registered) || [];
+  const catalogErrors = [
+    ...catalog.diagnostics.filter(item => item.severity === 'error'),
+    ...targetCatalogs.flatMap(({ id, result }) => result.diagnostics.filter(item => item.severity === 'error').map(item => ({ ...item, runtime: id }))),
+  ];
+  const coreTestFiles = coreSpecs(root, corePackage, integrationRuntime, catalog);
+  const forgeCommands = [
+    command('forge-plugin-reconciliation', '.', ['scripts/verify-plugin-compatibility.mjs'], 'Compatibilidade, dependências, composição e projeções dos plugins Orbit.'),
+    command('forge-canonical-projection', '.', ['tools/orbit/cli.mjs', 'shared', 'check'], 'Confirma as projeções canônicas nos runtimes de produto antes da segunda etapa.'),
+  ];
+  const coreCommands = [
+    command('core-only-tests', integrationRuntime.app, ['--import', 'tsx', '--test', '--test-concurrency=1', ...coreTestFiles.map(path => `./${path}`)], 'Executa testes unitários da projeção Forge sem suítes de plugins, banco ou navegador.'),
+    ...targetCatalogs.map(({ id }) => ({ id: `${id}-api-build`, cwd: `${runtimeFor(root, config, id).app}`, executable: 'npm', args: ['run', 'build', '-w', 'apps/api'], reason: `Compila o runtime ${id} contra a projeção do Core atual.` })),
+  ];
+  const blockers = [
+    ...versionErrors.map(message => ({ code: 'core-version-mismatch', message })),
+    ...catalogErrors.map(item => ({ code: item.code, plugin: item.plugin, message: item.message || item.code })),
+  ];
+  return {
+    ok: blockers.length === 0,
+    id: environment.id,
+    name: environment.name,
+    mode: 'two-stage-validation',
+    source: { package: metadata.name, packageVersion: metadata.version, coreApiVersion: sourceApi.version, pluginApiVersion: sourceApi.pluginApiVersion, releaseFormat: sourceApi.releaseFormat },
+    forge: { runtime: integrationRuntime.id, registeredPlugins: registeredPlugins.length, pluginIds: registeredPlugins.map(plugin => plugin.id).sort(), catalogDiagnostics: catalog.diagnostics.length },
+    targets: targetCatalogs.map(({ id, result }) => ({ runtime: id, registeredPlugins: result.runtimes[0]?.plugins.filter(plugin => plugin.registered).map(plugin => plugin.id).sort() || [], catalogDiagnostics: result.diagnostics.length })),
+    stages: [
+      { id: 'forge-plugin-reconciliation', label: '1. Conciliação no Forge', commands: forgeCommands, status: blockers.length ? 'blocked' : 'planned' },
+      { id: 'latest-core-compatibility', label: '2. Core canônico mais recente, sem plugins de domínio', apiVersion: sourceApi.version, coreOnlyTestCount: coreTestFiles.length, commands: coreCommands, status: blockers.length ? 'blocked' : 'planned' },
+    ],
+    blockers,
+    verificationStatus: 'planned',
+    note: 'Core é uma faixa de validação, sem aplicação servida, runtime, banco ou migração próprios.',
+  };
+}
+
+function run(commandPlan, root) {
+  const cwd = commandPlan.cwd === '.' ? root : resolve(root, commandPlan.cwd);
+  console.log(`\n[${commandPlan.id}] ${commandPlan.reason}`);
+  const env = commandPlan.id === 'core-only-tests'
+    ? { ...process.env, TSX_TSCONFIG_PATH: resolve(root, cwd, 'apps/api/tsconfig.json'), TSX_DISABLE_CACHE: '1' }
+    : process.env;
+  const executable = commandPlan.executable === 'npm' ? (process.platform === 'win32' ? 'npm.cmd' : 'npm') : commandPlan.executable;
+  const result = spawnSync(executable, commandPlan.args, { cwd, env, stdio: 'inherit', timeout: 15 * 60 * 1000, windowsHide: true });
+  if (result.error) return { id: commandPlan.id, status: 'failed', error: result.error.message };
+  if (result.signal) return { id: commandPlan.id, status: 'failed', signal: result.signal };
+  return { id: commandPlan.id, status: result.status === 0 ? 'passed' : 'failed', exitCode: result.status };
+}
+
+export async function execute(_command, args, { root, config }) {
+  if (args[0] !== 'verify') throw new Error('Use: npm run orbit -- core verify [--run].');
+  const unsupported = args.filter(arg => !['verify', '--run'].includes(arg));
+  if (unsupported.length) throw new Error(`Argumentos não suportados: ${unsupported.join(', ')}.`);
+  const plan = buildCoreValidationPlan(root, config);
+  if (!plan.ok) return { ...plan, verificationStatus: 'blocked' };
+  const shouldRun = args.includes('--run');
+  if (!shouldRun) return plan;
+
+  const results = [];
+  for (const stage of plan.stages) {
+    stage.status = 'running';
+    for (const task of stage.commands) {
+      const result = run(task, root);
+      results.push(result);
+      if (result.status !== 'passed') {
+        stage.status = 'failed';
+        for (const pending of plan.stages.filter(item => item.status === 'planned')) pending.status = 'blocked';
+        return { ...plan, ok: false, verificationStatus: 'failed', commandResults: results };
+      }
+    }
+    stage.status = 'passed';
+  }
+  return { ...plan, verificationStatus: 'passed', commandResults: results, approvedCoreApiVersion: plan.source.coreApiVersion };
+}

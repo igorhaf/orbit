@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const [command = 'help', ...args] = process.argv.slice(2);
 const modules = {
-  catalog: './catalog.mjs', impact: './catalog.mjs', generate: './generate.mjs', migrate: './generate.mjs', reconcile: './reconcile.mjs',
+  catalog: './catalog.mjs', impact: './catalog.mjs', generate: './generate.mjs', migrate: './generate.mjs', reconcile: './reconcile.mjs', core: './core-environment.mjs',
   knowledge: './knowledge.mjs', metrics: './knowledge.mjs', delivery: './knowledge.mjs',
   preflight: './preflight.mjs', shared: './shared.mjs', plan: './plan.mjs', check: './verify.mjs', verify: './verify.mjs',
 };
@@ -16,6 +16,7 @@ if (command === 'help' || command === '--help') {
 
   preflight [--runtime id] [--format json|text]  Read-only architecture readiness
   catalog [--runtime id]                 Discover real plugin definitions and contracts
+  core verify [--run]                    Validate Forge plugins against the latest isolated Core
   impact [--files path,...] [--base ref] Identify dependent files/runtimes and checks
   shared audit                           Find identical sources and preserved differences
   shared check [--runtime id]            Verify versioned source projections

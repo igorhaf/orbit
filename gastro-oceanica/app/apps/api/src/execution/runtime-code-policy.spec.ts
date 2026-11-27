@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { aiCodeAssistanceUnavailableMessage, assertAiTextAssistanceExecution, assertAiTextAssistanceOnly, canUseAiCodeDevelopment, canExposeAiCodeDevelopmentPlugin, canExposeProjectResourceKind, assertAiCodeDevelopmentAllowed, assertAiCodeDevelopmentPluginCanBeEnabled, containsAiGeneratedCode, filterAiTextAssistanceOutput, requestsAiCodeGeneration, codexCodeExecutionToolArgs } from './runtime-code-policy';
+import { aiCodeAssistanceUnavailableMessage, assertAiTextAssistanceExecution, assertAiTextAssistanceOnly, canUseAiCodeDevelopment, canExposeAiCodeDevelopmentPlugin, canExposeAssistiveAiPlugin, canExposeProjectResourceKind, assertAiCodeDevelopmentAllowed, assertAiCodeDevelopmentPluginCanBeEnabled, containsAiGeneratedCode, filterAiTextAssistanceOutput, requestsAiCodeGeneration, codexCodeExecutionToolArgs } from './runtime-code-policy';
 
 test('allows AI code development only for the persisted Forge and Workspace runtime IDs', () => {
   for (const runtime of ['dev', 'prod']) {
@@ -19,6 +19,9 @@ test('allows AI code development only for the persisted Forge and Workspace runt
   assert.doesNotThrow(() => assertAiCodeDevelopmentPluginCanBeEnabled('dev', 'software-development', true));
   assert.equal(canExposeAiCodeDevelopmentPlugin('dev', 'software-development'), true);
   assert.equal(canExposeAiCodeDevelopmentPlugin('prod', 'codex-ide'), true);
+  assert.equal(canExposeAssistiveAiPlugin('control', 'ai'), false);
+  assert.equal(canExposeAssistiveAiPlugin('control', 'control-console'), true);
+  assert.equal(canExposeAssistiveAiPlugin('rumo', 'ai'), true);
 });
 
 test('Codex code-execution tools are disabled in assistive-only runtimes',()=>{

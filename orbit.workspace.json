@@ -68,11 +68,30 @@
       "aiCodeDevelopment": false
     }
   ],
+  "validationEnvironments": [
+    {
+      "id": "core",
+      "name": "Core",
+      "kind": "isolated-core-validation",
+      "sourcePackage": "@orbit/core-source",
+      "integrationRuntime": "dev",
+      "targets": [
+        "control"
+      ],
+      "description": "Segunda etapa de validação: testa o Core canônico mais recente e aprova compatibilidade de plugins desacoplados depois da reconciliação no Forge.",
+      "stages": [
+        "forge-plugin-reconciliation",
+        "latest-core-compatibility",
+        "core-only-tests",
+        "control-api-build"
+      ]
+    }
+  ],
   "sharedPackages": [
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.17.99",
+      "version": "1.17.101",
       "files": [
         {
           "source": "core-version.json",

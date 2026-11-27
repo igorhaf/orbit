@@ -83,6 +83,7 @@ test('product generation uses canonical source, isolated profile and explicit wr
     const plan = await execute('generate', ['product', 'academy', '--name', 'Academia Exemplo'], context);
     assert.equal(plan.mode, 'plan');
     assert.equal(plan.profile.basedOn, 'prod', 'Workspace is the default product base');
+    assert.equal(plan.profile.coreValidationEnvironment, 'core', 'generated products declare Core as their compatibility lane');
     const explicitForgePlan = await execute('generate', ['product', 'forge-derived', '--base', 'dev'], context);
     assert.equal(explicitForgePlan.profile.basedOn, 'dev', 'the caller can explicitly select Forge');
     assert.equal(existsSync(resolve(context.root, plan.destination)), false);
@@ -90,13 +91,14 @@ test('product generation uses canonical source, isolated profile and explicit wr
     const base = resolve(context.root, result.destination);
     const profile = JSON.parse(readFileSync(resolve(base, 'product.profile.json'), 'utf8'));
     assert.equal(profile.name, 'Academia Exemplo');
+    assert.equal(profile.coreValidationEnvironment, 'core');
     assert.equal(profile.aiPolicy, 'assistive-only');
     assert.equal(profile.aiCodeDevelopment, false);
     assert.deepEqual(profile.plugins.enabled, ['board-view', 'workspaces']);
     assert.ok(profile.plugins.enabled.every(plugin => !['codex-ide', 'software-development'].includes(plugin)));
     assert.deepEqual(profile.plugins.disabled, ['code-tool-bundle', 'codex-ide', 'external', 'software-development']);
     assert.equal(profile.database.name, 'orbit_academy');
-    assert.match(readFileSync(resolve(base,'app/apps/api/src/orbit-architecture.ts'),'utf8'),/orbitContextRuntime="academy"/);
+    assert.match(readFileSync(resolve(base,'app/apps/api/src/orbit-architecture.ts'),'utf8'),/orbitContextRuntime:\s*string="academy"/);
     assert.match(readFileSync(resolve(base,'app/apps/api/src/orbit-architecture.ts'),'utf8'),/orbitProductName="Academia Exemplo"/);
     assert.match(readFileSync(resolve(base,'app/.orbit/orbit.yaml'),'utf8'),/name: "Academia Exemplo"/);
     assert.match(readFileSync(resolve(base,'README.md'),'utf8'),/^# Academia Exemplo/m);

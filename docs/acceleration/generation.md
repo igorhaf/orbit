@@ -9,7 +9,7 @@ node tools/orbit/cli.mjs generate product escola --base prod --plugins board-vie
 node tools/orbit/cli.mjs generate product escola --base prod --plugins board-view,workspaces --write
 ```
 
-O destino padrão é `products/escola`, com a aplicação em `products/escola/app`. `--target` permite escolher outro caminho relativo dentro do monorepo. Destinos existentes, caminhos fora do repositório, links simbólicos e colisões com portas configuradas são recusados. `--web-port`, `--api-port` e `--theme` permitem configurar o produto. O perfil padrão usa tema escuro, portas não reservadas no workspace a partir de 3010/4010 e banco `orbit_escola`.
+O destino padrão é `products/escola`, com a aplicação em `products/escola/app`. `--target` permite escolher outro caminho relativo dentro do monorepo. Destinos existentes, caminhos fora do repositório, links simbólicos e colisões com portas configuradas são recusados. `--web-port`, `--api-port` e `--theme` permitem configurar o produto. O perfil padrão usa tema escuro, portas não reservadas no workspace a partir de 3010/4010, banco `orbit_escola` e declara `coreValidationEnvironment: core` para a faixa de compatibilidade do produto.
 
 O identificador do novo produto precisa ser exclusivo entre runtimes e produtos configurados. Destinos dentro de aplicações existentes, fontes dos pacotes compartilhados ou diretórios `.orbit`, `control` e `tools` são reservados e recusados, inclusive com `--target` explícito.
 
