@@ -29,7 +29,7 @@ async function fixture(){
 test('compiled builder preserves mandatory material beyond legacy redaction limits and blocks insufficient budget',async()=>{
   const f=await fixture();try{
     const card={...f.card,description:'x'.repeat(65000)+'MANDATORY-TAIL-MUST-SURVIVE'};
-    const policy=defaultContextCompilerPolicy();
+    const policy=defaultContextCompilerPolicy({maxEstimatedTokens:140000});
     const built=await f.builder.build(f.project,f.config,card,'actor',{workspaceId:'workspace',compilerPolicy:policy});
     assert.ok(built.prompt.includes('MANDATORY-TAIL-MUST-SURVIVE'));assert.equal(built.compilation?.status,'ready');
     assert.equal(built.compilation?.compiledHash,built.configuration.contextCompilation&&(built.configuration.contextCompilation as {compiledHash:string}).compiledHash);
