@@ -1,0 +1,4 @@
+permissions:
+  - filesystem.read
+  - filesystem.write
+  - process.execute

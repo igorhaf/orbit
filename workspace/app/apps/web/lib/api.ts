@@ -97,6 +97,8 @@ export type Board = {
   card_count?: number;
   workspace_id?: string;
   workspace_name?: string;
+  project_environment_id?: string;
+  project_environment_name?: string;
   favorite_position?: number | null;
   visited_at?: string | null;
   member_count?: number;

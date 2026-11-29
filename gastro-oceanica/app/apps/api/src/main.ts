@@ -79,7 +79,7 @@ import { OrbitEvents } from './orbit-events';
 
 import { PromptSessionsService } from './prompt-sessions';
 import { PluginRegistry } from './execution/registries';
-import { CmsService, CmsController, cmsToolkitPlugin, cmsContentPlugin, cmsMediaPlugin, cmsTaxonomyPlugin, cmsNavigationPlugin, cmsTemplatesPlugin, cmsFeatureAccess } from './plugins/cms/cms.plugin';
+import { cmsToolkitPlugin, cmsContentPlugin, cmsMediaPlugin, cmsTaxonomyPlugin, cmsNavigationPlugin, cmsTemplatesPlugin } from './plugins/cms/cms.plugin';
 import { notebooksPlugin } from './plugins/notebooks';
 import { annotationsPlugin } from './plugins/annotations/definition';
 import { PluginNotifications, cardNotificationPlugin } from './plugins/notifications';

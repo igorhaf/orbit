@@ -23,7 +23,7 @@ if (command === 'help' || command === '--help') {
   shared sync [--write] [--runtime id]   Plan or update source projections and locks
   shared bump <id> patch|minor|major     Plan a package version increment
          [--write]                       Apply the increment before syncing
-  generate product <slug> [--name text] [--base runtime] [--write]  Create an isolated product from Workspace by default
+  generate product <slug> [--name text] [--base runtime] [--write]  Create an isolated environment (Control flow; Core scaffold pending)
   generate plugin <id> [--write]        Generate plugin/child, contract fixture and stub
   reconcile product --runtime id [--base id]  Audit product/base drift (read-only by default)
   reconcile product --runtime id --base id --write-safe --paths p1,p2

@@ -1,5 +1,7 @@
 # Orbit agent instructions
 
+Orbita Control does not enable or expose AI. Keep the `ai`, Codex, and code executor capabilities disabled; token-savings pages report observed telemetry only.
+
 Use [`.agents/skills/orbit-development/SKILL.md`](.agents/skills/orbit-development/SKILL.md) for Orbit feature development and interface changes.
 
 ## Ciclo de vida das aplicações

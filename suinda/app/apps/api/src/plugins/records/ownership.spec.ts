@@ -76,6 +76,38 @@ test("kind-specific manage permissions grant only that record kind and retain th
   assert.equal(legacyAccess.publish, true, "legacy managePermission retains its prior publish behavior");
 });
 
+test("record-specific authorization overrides broad kind-management permissions", async () => {
+  const plugin = "authoritative-record-fixture";
+  const registry = new PluginRegistry();
+  registry.register({ id: plugin, name: "Authoritative records", version: "1.0.0", capabilities: [
+    { id: "manage", name: "Manage", permissions: [`plugin.${plugin}.patient.write`] },
+  ], contributions: { recordKinds: { patient: {
+    label: "Patient", schema: { type: "object" }, initial: "active", transitions: { active: [] }, example: {},
+    resourceScoped: true, managePermissions: [`plugin.${plugin}.patient.write`],
+    authorizeRecord: async (actor, _action, _state, _payload, context) => Boolean(
+      context.recordId && await context.isRecordOwner?.(context.recordId, actor),
+    ),
+  } } } });
+  const workspace = "00000000-0000-4000-8000-000000000101";
+  const owner = "00000000-0000-4000-8000-000000000102";
+  const recordId = "00000000-0000-4000-8000-000000000103";
+  const db = { async one(sql: string) {
+    if (sql.includes("SELECT workspace_id,state,payload")) return { workspace_id: workspace, state: "active", payload: {} };
+    if (sql.includes("SELECT created_by FROM extension_records")) return { created_by: owner };
+    return null;
+  }, async query(sql: string) {
+    if (sql.includes("SELECT created_by FROM extension_records")) return [{ created_by: owner }];
+    return [];
+  } };
+  const access = { async authorizeRecord() { return null; }, async has() { return true; }, async hasScoped() { return false; } };
+  const service = new ExtensionRecords(db as never, access as never, registry, new DocumentScanner());
+  const canRecord = (service as unknown as { canRecord(user: string, plugin: string, kind: string, recordId: string, action: string): Promise<boolean> }).canRecord.bind(service);
+
+  assert.equal(await canRecord(owner, plugin, "patient", recordId, "read"), true);
+  assert.equal(await canRecord("00000000-0000-4000-8000-000000000104", plugin, "patient", recordId, "read"), false,
+    "a global kind-management grant must not bypass an authoritative owner policy");
+});
+
 test("kind-specific manage permissions must be declared by the owning plugin", () => {
   const registry = new PluginRegistry();
   assert.throws(() => registry.register({ id: "undeclared-kind-manage", name: "Undeclared", version: "1.0.0",

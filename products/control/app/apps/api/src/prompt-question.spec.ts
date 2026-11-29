@@ -18,6 +18,7 @@ async function guardedCodex<T>(directory:string,action:()=>Promise<T>){
 }
 const runId='11111111-1111-4111-8111-111111111111';
 const question='[[ORBIT_QUESTION]]\nPosso seguir com a implementação?\n[[/ORBIT_QUESTION]]';
+const codeDevelopmentEnabled = canUseAiCodeDevelopment(orbitContextRuntime);
 const statusIs=(status:number)=>(error:unknown)=>(error as {getStatus():number}).getStatus()===status;
 
 test('disabled AI startup keeps pending work intact and stops without database writes',async()=>{
@@ -80,7 +81,7 @@ test('cancelling a pending question releases it and emits cancellation',async()=
   assert.deepEqual(event,{runId,status:'cancelled',message:'Execução cancelada.'});
 });
 
-test('Questionar uses read only on the first turn, skips completion checks while waiting, and resumes saved sessions',async()=>{
+test('Questionar uses read only on the first turn, skips completion checks while waiting, and resumes saved sessions',{skip:!codeDevelopmentEnabled&&'Codex execution is restricted to Forge and Workspace'},async()=>{
   const directory=await mkdtemp(join(tmpdir(),'orbit-question-test-'));
   const executable=join(directory,'codex.mjs');
   const oldBin=process.env.CODEX_BIN,oldHome=process.env.CODEX_HOME;

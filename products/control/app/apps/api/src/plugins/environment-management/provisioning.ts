@@ -14,7 +14,7 @@ const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}
 const safeText = (value: unknown, max: number) => typeof value === 'string' && value.trim().length > 0 && value.trim().length <= max ? value.trim() : '';
 
 type ProductProfile = { id: string; name: string; app: string; basedOn: string; coreValidationEnvironment?: string; ports: { web: number; api: number }; database: { name: string }; plugins: { enabled: string[] } };
-export type WorkspaceProjectInput = { requestId: string; title: string; groupId: string; environmentId?: string; lists?: string[]; sourceJobId?: string; demandIds?: string[] };
+export type WorkspaceProjectInput = { requestId: string; title: string; groupId: string; environmentId: string; lists?: string[]; sourceJobId?: string; demandIds?: string[] };
 const redactPublicText = (value: string) => value
   .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[e-mail removido]')
   .replace(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g, '[CPF removido]')
@@ -115,10 +115,10 @@ export class EnvironmentProvisioningService {
 
   async createWorkspaceProject(input: WorkspaceProjectInput) {
     if (!input || !uuidPattern.test(input.requestId) || !uuidPattern.test(input.groupId)) throw new HttpException('Solicitação ou grupo do Workspace inválido.', 400);
-    const requestedTitle = safeText(input.title, input.environmentId ? 120 : 160);
-    const environmentId = input.environmentId === undefined ? '' : safeText(input.environmentId, 80);
+    const requestedTitle = safeText(input.title, 120);
+    const environmentId = safeText(input.environmentId, 80);
     const environment = environmentId ? readRegistry().applications.find(item => item.id === environmentId) : undefined;
-    if (input.environmentId !== undefined && (!slugPattern.test(environmentId) || !environment)) throw new HttpException('Selecione um ambiente listado no Control.', 400);
+    if (!slugPattern.test(environmentId) || !environment) throw new HttpException('Selecione um ambiente listado no Control.', 400);
     const title = requestedTitle && environment ? `${environment.name} · ${requestedTitle}`.slice(0, 160) : requestedTitle;
     const demandIds = input.demandIds ?? [];
     if (!title || !Array.isArray(demandIds) || demandIds.length > 500 || new Set(demandIds).size !== demandIds.length || demandIds.some(id => !/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,119}$/.test(id)) || Boolean(demandIds.length) !== Boolean(input.sourceJobId) || input.sourceJobId && !/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,119}$/.test(input.sourceJobId)) throw new HttpException('Título ou referências de demandas inválidos.', 400);
@@ -144,7 +144,7 @@ export class EnvironmentProvisioningService {
       await this.persistRequestHistory(requestFile, history);
       let boardId: string | undefined;
       try {
-        const board = await this.workspaceRequest<{ id: string }>(service.base, service.token, '/boards', 'POST', { title, workspace_id: input.groupId, background: 'blue' });
+        const board = await this.workspaceRequest<{ id: string; project_environment_id: string }>(service.base, service.token, '/boards', 'POST', { title, workspace_id: input.groupId, background: 'blue', project_environment_id: environment.id, project_environment_name: environment.name });
         if (!board.id || !uuidPattern.test(board.id)) throw new ServiceUnavailableException('Workspace não retornou um identificador de quadro válido.');
         boardId = board.id;
         const createdLists = new Map<string, string>();
@@ -178,7 +178,7 @@ export class EnvironmentProvisioningService {
         history[input.requestId] = { status: 'complete', boardId, title };
         await this.persistRequestHistory(requestFile, history);
         const webBase = process.env.ORBIT_CONTROL_WORKSPACE_WEB_URL || service.base.replace(/:4000$/, ':3000');
-        return { ok: true, boardId, title, environmentId: environment?.id, listCount: listTitles.length, cardCount, workspaceUrl: `${webBase.replace(/\/$/, '')}/boards/${boardId}` };
+        return { ok: true, boardId, title, environmentId: environment.id, listCount: listTitles.length, cardCount, workspaceUrl: `${webBase.replace(/\/$/, '')}/boards/${boardId}` };
       } catch (error) {
         if (boardId) {
           try { await this.workspaceRequest(service.base, service.token, `/boards/${boardId}`, 'DELETE'); history[input.requestId] = { status: 'rolled-back', boardId, title }; await this.persistRequestHistory(requestFile, history); }

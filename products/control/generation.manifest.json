@@ -198,6 +198,37 @@
           "targetSha256": "4dce5c0882776b1d45ac34e44461b291c947ed4325d305b78fe4a5ebf581d8e9"
         }
       ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "c676978d4556f0a9651bcec6313c49f95e2dcdd197ad2a904cebe9ef5bbac5a1",
+      "reason": "Composição Orbita Control: documentação administrativa própria e plugins de operação com catálogo e permissões próprios sobre a base compartilhada Workspace.",
+      "recordedAt": "2026-11-27T18:17:00.089Z",
+      "files": [
+        {
+          "path": "README.md",
+          "baselineSha256": "fdd34678add20ee70b4b82d1b858f9473483a14901f3327d7680aa9a4b4216e9",
+          "baselineStatus": "captured",
+          "sourceSha256": "fdd34678add20ee70b4b82d1b858f9473483a14901f3327d7680aa9a4b4216e9",
+          "targetSha256": "bd5bcbb3e37348f1083cdeab1010265fe86def4f6f1b90c48f3c9b9906534bf1"
+        },
+        {
+          "path": "apps/api/src/plugins/environment-management/ai-economy.plugin.ts",
+          "baselineSha256": "cc9ed9d2191ee8d6eb34dc6687507f87d7eb578e44edfa55cc97e6813c3ef2b1",
+          "baselineStatus": "captured",
+          "sourceSha256": "6a1f83b8bd0c8ac820e63c53119ce4461dd95e9e592365f87eab3f277eb7a161",
+          "targetSha256": "d1e47428b18d096b4f526f8a4efb8ab5fa88f62775c7961af872bd0fadc46dce"
+        },
+        {
+          "path": "apps/api/src/plugins/environment-management/environment-management.plugin.ts",
+          "baselineSha256": "e62737496616c41db706e63473443cd5af65cdace021fe6d800539e2aba4d493",
+          "baselineStatus": "captured",
+          "sourceSha256": "e62737496616c41db706e63473443cd5af65cdace021fe6d800539e2aba4d493",
+          "targetSha256": "8919ac0b2d2e610df7880ce1791a377ec62c7949d6b0a11dbef1b03ddd1c9243"
+        }
+      ]
     }
   ],
   "profile": "product.profile.json",

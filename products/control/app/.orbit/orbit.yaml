@@ -1,5 +1,14 @@
 project:
   name: "Orbita Control"
   type: product
+default_executor: codex
+execution:
+  agent: control-maintainer
+  executor: codex
+  action: implement-feature
+  working_directory: .
+  mode: manual
+  permissions: [filesystem.read, filesystem.write, process.execute]
+agents: [control-maintainer, control-reviewer]
 plugins: [filesystem]
-permissions: [filesystem.read]
+permissions: [filesystem.read, filesystem.write, process.execute]

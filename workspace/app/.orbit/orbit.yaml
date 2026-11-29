@@ -3,7 +3,7 @@ project:
   type: software
 default_executor: codex
 execution:
-  agent: developer
+  agent: workspace-orchestrator
   executor: codex
   action: implement-feature
   skills: [implement-feature, create-tests]
@@ -13,7 +13,7 @@ execution:
   context:
     knowledge: [architecture]
     rules: [coding, git]
-agents: [developer, qa]
+agents: [developer, qa, workspace-orchestrator, workspace-reviewer]
 plugins: [filesystem]
 permissions:
   - filesystem.read

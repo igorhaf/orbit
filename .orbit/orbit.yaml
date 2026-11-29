@@ -1,0 +1,28 @@
+project:
+  name: Orbita Monorepo
+  type: software
+
+default_executor: codex
+agents:
+  - forge-reconciler
+  - workspace-orchestrator
+  - control-maintainer
+  - forge-reviewer
+  - developer
+  - qa
+skills:
+  - implement-feature
+  - create-tests
+  - review-code
+rules:
+  - coding
+  - git
+knowledge:
+  - architecture
+plugins:
+  - filesystem
+permissions:
+  - filesystem.read
+  - filesystem.write
+  - process.execute
+require_write_scope: true

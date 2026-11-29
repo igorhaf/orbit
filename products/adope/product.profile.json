@@ -17,14 +17,10 @@
   },
   "plugins": {
     "requested": [
-      "board-view",
-      "workspaces",
       "cms-toolkit",
       "adope-site"
     ],
     "enabled": [
-      "board-view",
-      "workspaces",
       "cms-toolkit",
       "cms-content",
       "cms-media",
@@ -38,6 +34,7 @@
       "alexa-orbit",
       "assessments",
       "audit-history",
+      "board-view",
       "cards",
       "cloudflare-tunnel",
       "codex-ide",
@@ -76,7 +73,8 @@
       "versioned-records",
       "webhooks",
       "workflows",
-      "workspace-branding"
+      "workspace-branding",
+      "workspaces"
     ]
   },
   "sharedPackages": [

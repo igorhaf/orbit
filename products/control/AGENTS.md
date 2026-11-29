@@ -6,7 +6,7 @@ Edite capacidades comuns nas fontes canônicas em packages e sincronize as proje
 
 A simulação ROOT precisa oferecer contexto demonstrativo para cada papel global do catálogo, inclusive papéis novos e papéis de plugins. Use fixtures de domínio próprias, mantenha sessão e auditoria do ROOT, não consulte dados reais e faça rotas sem fixtures falharem fechadas; até a escrita segura existir, a simulação é somente leitura. Consulte docs/profile-simulation.md e inclua essa cobertura na revisão do produto.
 
-Produtos gerados permitem apenas IA assistiva. Não reintroduza agentes, skills, permissões de escrita ou execução de código na configuração .orbit; mantenha somente filesystem.read.
+O gerador marca produtos como `assistive-only` por limite máximo, mas Orbita Control não instala nem expõe IA de qualquer tipo: mantenha `ai` desativado, não registre Codex nem executores, e trate economia de tokens como telemetria observada. Não reintroduza agentes, skills ou permissões de escrita/execução na configuração `.orbit`; mantenha somente `filesystem.read`.
 
 Não inicie, pare ou reinicie serviços automaticamente; operações de ciclo de vida e deploy dependem de pedido explícito. Use o perfil e app/.orbit/runtime.json deste produto para selecionar endpoints de validação.
 

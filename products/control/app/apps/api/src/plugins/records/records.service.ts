@@ -346,8 +346,6 @@ export class ExtensionRecords implements OnModuleInit {
     const definition = this.definition(plugin, kind);
     if (!definition.resourceScoped)
       return this.access.has(user, `plugin.${plugin}.${action}`, "workspace", (await this.db.one<{ workspace_id: string }>("SELECT workspace_id FROM extension_records WHERE id=$1", [id(recordId)]))?.workspace_id || "");
-    for (const permission of kindManagePermissions(definition))
-      if (await this.access.has(user, permission)) return true;
     if (definition.authorizeRecord) {
       const record = await this.db.one<{ workspace_id: string; state: string; payload: Payload }>(
         "SELECT workspace_id,state,payload FROM extension_records WHERE id=$1 AND plugin_id=$2 AND kind=$3",
@@ -362,6 +360,8 @@ export class ExtensionRecords implements OnModuleInit {
         this.validationContext(record.workspace_id, user, undefined, recordId),
       );
     }
+    for (const permission of kindManagePermissions(definition))
+      if (await this.access.has(user, permission)) return true;
     const record = await this.db.one<{ created_by: string }>(
       "SELECT created_by FROM extension_records WHERE id=$1 AND plugin_id=$2 AND kind=$3",
       [id(recordId), plugin, kind],

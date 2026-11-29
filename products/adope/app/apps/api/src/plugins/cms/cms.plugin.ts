@@ -26,7 +26,9 @@ const route=(path:string,method:string)=>{
  return `cms.content.${action}`;
 };
 
-export const cmsToolkitPlugin:PluginDefinition={id:'cms-toolkit',name:'Toolkit de site',version:'1.0.0',description:'Capacidade transversal para publicar páginas nativas em produtos Orbit.',capabilities:[capability('content','read'),capability('content','write')]};
+// The base is a catalog/compatibility anchor only. It is intentionally inert:
+// feature permissions and routes belong to the installed child plugins.
+export const cmsToolkitPlugin:PluginDefinition={id:'cms-toolkit',name:'Toolkit de CMS',version:'2.0.0',description:'Plugin base agnóstico para composição de CMS; sem subplugins não registra rotas, permissões nem recursos de produto.'};
 export const cmsContentPlugin:PluginDefinition={id:'cms-content',name:'Conteúdo e páginas',version:'1.0.0',parentPlugin:'cms-toolkit',dependencies:['cms-toolkit'],description:'Páginas, artigos, estados de publicação, links permanentes e revisões.',handlesRoute:owns('/site'),routePermission:route,capabilities:[capability('content','read'),capability('content','write')]};
 export const cmsMediaPlugin:PluginDefinition={id:'cms-media',name:'Biblioteca de mídia',version:'1.0.0',parentPlugin:'cms-toolkit',dependencies:['cms-toolkit'],description:'Biblioteca de mídia e imagens destacadas.',capabilities:[capability('media','read'),capability('media','write')]};
 export const cmsTaxonomyPlugin:PluginDefinition={id:'cms-taxonomy',name:'Categorias e tags',version:'1.0.0',parentPlugin:'cms-toolkit',dependencies:['cms-toolkit','cms-content'],description:'Taxonomias reutilizáveis para classificar páginas e artigos.',capabilities:[capability('taxonomy','read'),capability('taxonomy','write')]};

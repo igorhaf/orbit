@@ -1,9 +1,9 @@
 import type {PluginDefinition} from '../contract';
 
-/** Control-only navigation for environment operations and AI context economy. */
+/** Orbita Control surface for operations, telemetry and estimated AI savings. */
 export const controlConsolePlugin:PluginDefinition={
- id:'control-console',name:'Console Orbita',version:'1.0.0',parentPlugin:'environment-management',dependencies:['environment-management'],
- description:'Visão operacional da Orbita, monitoramento RAG, ambientes, pipeline e economia de IA.',
+ id:'control-console',name:'Orbita Control',version:'1.0.0',parentPlugin:'environment-management',dependencies:['environment-management'],
+ description:'Painel administrativo da Orbita para ambientes, telemetria RAG somente leitura, pipeline e economia estimada de IA.',
  contributions:{navigation:[
   {id:'environments',label:'Ambientes',href:'/environments',permission:'environments.read',group:{id:'platform',label:'Plataforma',order:90}},
   {id:'environment-provisioning',label:'Provisionamento',href:'/provisioning',permission:'environments.manage',group:{id:'platform',label:'Plataforma',order:91}},

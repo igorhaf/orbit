@@ -59,6 +59,18 @@ test('Gastro coverage and waitlist persist with workspace authorization and prot
     await pool.query('INSERT INTO workspaces(id,name,owner_id) VALUES($1,$2,$3),($4,$5,$3)', [workspace, 'Clínica sintética', owner, otherWorkspace, 'Outro espaço sintético']);
     await pool.query('INSERT INTO workspace_members(workspace_id,user_id) VALUES($1,$2),($3,$2)', [workspace, owner, otherWorkspace]);
 
+    const board = randomUUID(), otherBoard = randomUUID(), list = randomUUID(), otherList = randomUUID();
+    await pool.query('INSERT INTO boards(id,title,owner_id,workspace_id) VALUES($1,$2,$3,$4),($5,$6,$3,$4)', [board, 'Quadro administrativo', owner, workspace, otherBoard, 'Outro quadro administrativo']);
+    await pool.query('INSERT INTO lists(id,board_id,title) VALUES($1,$2,$3),($4,$5,$6)', [list, board, 'Acompanhamento administrativo', otherList, otherBoard, 'Outra lista administrativa']);
+    await pool.query('INSERT INTO record_board_phases(board_id,phase_id,list_id) VALUES($1,$2,$3)', [board, 'active', list]);
+    await assert.rejects(
+      () => pool!.query('INSERT INTO record_board_phases(board_id,phase_id,list_id) VALUES($1,$2,$3)', [board, 'other', otherList]),
+      /record_board_phases_board_list_fk/,
+    );
+    await pool.query('DELETE FROM lists WHERE id=$1', [list]);
+    assert.equal(Number((await pool.query('SELECT count(*)::int AS count FROM record_board_phases WHERE board_id=$1', [board])).rows[0].count), 0,
+      'deleting a phase list cascades through the board phase link');
+
     const db = new Db();
     await db.pool.end();
     db.pool = pool;

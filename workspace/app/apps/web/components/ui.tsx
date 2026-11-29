@@ -26,7 +26,8 @@ export function useConfirmModal() {
 export function BoardTile({ board, onClick }: { board: Board; onClick: () => void }) {
   const total = board.card_count || 0;
   return <button onClick={onClick} className="group relative flex h-[112px] w-full flex-col overflow-hidden rounded-[5px] p-3 text-left text-white shadow-sm transition hover:brightness-90" style={{background:board.background_image ? `linear-gradient(#0005,#0005),url("${board.background_image}") center/cover` : boardColors[board.background] || boardColors.blue}}>
-    <span className="relative z-10 rounded bg-black/35 px-1.5 py-1 text-[10px] font-semibold">{total} cartões</span>
+    <span className="relative z-10 max-w-[90%] truncate rounded bg-black/35 px-1.5 py-1 text-[10px] font-semibold">{board.project_environment_name || board.project_environment_id || 'Workspace'}</span>
+    <span className="relative z-10 mt-1 rounded bg-black/35 px-1.5 py-1 text-[10px] font-semibold">{total} cartões</span>
     <strong className="relative z-10 mt-auto max-w-[90%] truncate text-[16px] leading-5">{board.title}</strong>
     <span className="absolute -bottom-6 -right-6 h-28 w-28 rounded-full bg-white/10"/>
     <span className="absolute -top-10 right-8 h-28 w-28 rounded-full bg-white/5"/>

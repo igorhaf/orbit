@@ -4,6 +4,19 @@ import { gastroCboOptions, gastroProfessionOptions } from './professional-profil
 
 const string = (maxLength: number) => ({ type: 'string', minLength: 1, maxLength });
 const issue = (code: string, path: string, message: string) => ({ severity: 'error' as const, code, path, message });
+const patientRecordAccess = async (actor: string, action: string, _state: string, _payload: Record<string, unknown>, context: RecordValidationContext) => {
+  const recordId = context.recordId;
+  if (!recordId) return false;
+  const owner = await context.isRecordOwner?.(recordId, actor) === true;
+  const permissions = action === 'read'
+    ? ['plugin.gastro-clinic.read', 'plugin.gastro-clinic.patient.write', 'plugin.gastro-clinic.write']
+    : ['plugin.gastro-clinic.patient.write', 'plugin.gastro-clinic.write'];
+  for (const permission of permissions) {
+    if (owner && (await context.hasPermission?.(permission) || await context.hasWorkspacePermission?.(permission) || await context.hasGlobalPermission?.(permission))) return true;
+    if (await context.hasPermissionOnResource?.(permission, recordId)) return true;
+  }
+  return false;
+};
 const patientFieldGroups = [
   {
     id: 'personal', label: 'Dados pessoais',
@@ -325,7 +338,7 @@ export function validateClinicalTemplate(payload: Record<string, unknown>) {
 export const gastroClinicPlugin: PluginDefinition = {
   id: 'gastro-clinic',
   name: 'Gestão clínica administrativa',
-  version: '1.4.0',
+  version: '1.4.1',
   parentPlugin: 'versioned-records',
   dependencies: ['versioned-records', 'workspaces'],
     description: 'Prontuário, histórico, antecedentes protegidos, atendimento, agenda e cadastros da Gastro Oceânica, conforme regras documentadas do produto.',
@@ -429,6 +442,7 @@ export const gastroClinicPlugin: PluginDefinition = {
       patient: {
         label: 'Pessoa atendida', initial: 'active', transitions: { active: ['inactive'], inactive: ['active'] },
         stateLabels: { active: 'Ativo', inactive: 'Inativo' }, uniqueFields: ['code'], resourceScoped: true, managePermission: 'plugin.gastro-clinic.write', managePermissions: ['plugin.gastro-clinic.patient.write'],
+        authorizeRecord: patientRecordAccess,
         titlePolicy: { mode: 'fixed', value: 'Pessoa atendida', displayField: 'display_name' },
         fieldAccess: Object.fromEntries(['clinical_background', 'surgical_background', 'family_background', 'habits', 'tags'].map(field => [field, {
           read: 'plugin.gastro-clinic.clinical.read', write: 'plugin.gastro-clinic.clinical.write',

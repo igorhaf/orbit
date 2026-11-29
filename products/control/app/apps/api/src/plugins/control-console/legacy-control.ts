@@ -82,6 +82,7 @@ export class LegacyControlService {
     const result: Item = {
       id, name: releaseName(value.id, safeText(value.name, value.id)), upstream: id === 'prod' ? 'dev' : identifier(value.upstream) || undefined,
       protected: true, reason: 'Processos nativos disponíveis na plataforma. Publicação e recuperação legadas indisponíveis.',
+      processControlAvailable: value.monitoringOnly !== true && value.nativeReady === true,
       branch: safeText(value.branch, 'unknown'), port: typeof value.port === 'number' ? value.port : undefined,
       mode: 'development', executionMode: 'native', capabilities: this.capabilities, installed: null, containers: [],
     };

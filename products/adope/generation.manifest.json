@@ -129,6 +129,14 @@
   "profile": "product.profile.json",
   "files": [
     {
+      "path": ".env.example",
+      "sha256": "085de9ea1ae8bbf1cd50f6ed16cbe392b551c6c56a02b14de825b5d9239e8373"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "543e3243268a558dfef54abe77602bb76f1dcf83c6a8e5917a3d8b7581781e25"
+    },
+    {
       "path": "app/.agents/skills/orbit-development/SKILL.md",
       "sha256": "1f33ee38b7b1843d3da0f7b21395538a67238d7f7253545a59f9c7a60f653cbb"
     },
@@ -157,12 +165,20 @@
       "sha256": "da9f223a6eb616b7cb5f165821f92778bb286a95d54875a085f3e275ec6cc692"
     },
     {
-      "path": "app/AGENTS.md",
-      "sha256": "01d74552510c0282d7f0f5eb7045fe0716deb8041a2bda9b76195205f2812f22"
+      "path": "app/.orbit/orbit.yaml",
+      "sha256": "3f94b3fb6daba9808f9f59cb80426c83d07af0aa503904ff8551b8cdb49ca3e7"
     },
     {
-      "path": "app/README.md",
-      "sha256": "fdd34678add20ee70b4b82d1b858f9473483a14901f3327d7680aa9a4b4216e9"
+      "path": "app/.orbit/plugins/filesystem.yaml",
+      "sha256": "0f68883f6cabcc937976959c571b639398e7e0f2fd9b5b35fcd63434642a2577"
+    },
+    {
+      "path": "app/.orbit/runtime.json",
+      "sha256": "73f43379be407144527c9ec57118d46813d7c8fa1bff106a30f27bc4c4a4224b"
+    },
+    {
+      "path": "app/AGENTS.md",
+      "sha256": "01d74552510c0282d7f0f5eb7045fe0716deb8041a2bda9b76195205f2812f22"
     },
     {
       "path": "app/apps/api/core-version.json",
@@ -705,6 +721,14 @@
       "sha256": "e35a3240143ac3c7ccf43dfeb398fe15c25e7a9bbdd8e187ce3247c6a3fc7dce"
     },
     {
+      "path": "app/apps/api/sql/migrations/225_cms_toolkit.sql",
+      "sha256": "e959fe7f4298ccf4df3347d78a8f760d37aeeb5582325523e9b72b8ba35eae47"
+    },
+    {
+      "path": "app/apps/api/sql/migrations/325_cms_toolkit.sql",
+      "sha256": "fa69cf449c4ad5de2794e401a3dfd450242aef12c19f691897d896e204a00567"
+    },
+    {
       "path": "app/apps/api/sql/pre-022-compat.sql",
       "sha256": "cec4dcf44e6cf299c85769ebc1fae1b7043637558e1a1fdb687d2d7dc86c68de"
     },
@@ -869,10 +893,6 @@
       "sha256": "5c59bb72842d4140ac14a683e06b868a8dc8dfa88307696e64aed31f52fe5304"
     },
     {
-      "path": "app/apps/api/src/alexa-orbit/README.md",
-      "sha256": "366a1d82d7930ed19387ec97b0dc0226d05b3569ad5e552076ab8b85f4717784"
-    },
-    {
       "path": "app/apps/api/src/alexa-orbit/alexa-orbit.plugin.ts",
       "sha256": "4a909b0438f3b6e10c1d942885e4690229792824e4b6af206e0eda7a6dda3c1f"
     },
@@ -899,6 +919,10 @@
     {
       "path": "app/apps/api/src/alexa-orbit/model.ts",
       "sha256": "32e1fb5414c037db9da9480b41705f9227bdf10b5e3f396dbb79887796fe879b"
+    },
+    {
+      "path": "app/apps/api/src/alexa-orbit/README.md",
+      "sha256": "366a1d82d7930ed19387ec97b0dc0226d05b3569ad5e552076ab8b85f4717784"
     },
     {
       "path": "app/apps/api/src/alexa-orbit/security.ts",
@@ -1777,6 +1801,14 @@
       "sha256": "00dba2103ca292e08b045f1dc2f6680d278d0926eee585c843927cbee61c06a2"
     },
     {
+      "path": "app/apps/api/src/plugins/cms/adope-site.plugin.ts",
+      "sha256": "9e777418394dca3253eea2cedc82d3f4c1927a822d6264efd509cf35b4a42626"
+    },
+    {
+      "path": "app/apps/api/src/plugins/cms/cms.plugin.ts",
+      "sha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b"
+    },
+    {
       "path": "app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
       "sha256": "6c37952eaafafdf77099577a9e97e6433c46874e9f19d1f214320d280c53fb06"
     },
@@ -2097,10 +2129,6 @@
       "sha256": "063098f6cb31bb44c6f8fbea25b3876de7ee1e5f7d00a50dbab506f6415eb7f0"
     },
     {
-      "path": "app/apps/web/CLAUDE.md",
-      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
-    },
-    {
       "path": "app/apps/web/app/access/page.tsx",
       "sha256": "14c433d7120300dffb5f9727a7cef8fc787b5b99815b1c06a218e86c3789adf6"
     },
@@ -2190,7 +2218,7 @@
     },
     {
       "path": "app/apps/web/app/page.tsx",
-      "sha256": "e74b7c9cb121518415b265c54f0f7882a0c7a089dd48129d810b0bf60fd9b4de"
+      "sha256": "951375c7f3e64a4a310f1df9c9254d62eea72e1e28034e3eac146c5da76187f4"
     },
     {
       "path": "app/apps/web/app/planner/page.tsx",
@@ -2217,6 +2245,10 @@
       "sha256": "2314995243c9282aa8489281f89b35e0541289213e481249d69a99ba04fe56fb"
     },
     {
+      "path": "app/apps/web/app/site/page.tsx",
+      "sha256": "aa6a8bd2b12f5c83b51bc8d5fef63413eea7bec8ce2224dd69a3fd8bfb1d3417"
+    },
+    {
       "path": "app/apps/web/app/tools/page.tsx",
       "sha256": "008f3d0011a1f6de6bfd1bf360d1fd87eab08d06587b13c255f8612f8fe868a0"
     },
@@ -2231,6 +2263,10 @@
     {
       "path": "app/apps/web/app/workspaces/page.tsx",
       "sha256": "d1c5ac9f724eda33cd1b2a63ed2ede5fdae1bb4415d2bc04269f1baa56a42847"
+    },
+    {
+      "path": "app/apps/web/CLAUDE.md",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
     },
     {
       "path": "app/apps/web/components/access-management.tsx",
@@ -2545,10 +2581,6 @@
       "sha256": "7cd3511a05046b40ec5034d36a2c1ec4cf0e4b464362794a281e4151c4aa5971"
     },
     {
-      "path": "app/apps/web/plugins/ai/QueuesPage.tsx",
-      "sha256": "11557238781477596056feb85131ac2917711583ddd3890a9f3d9f5f2f121cbb"
-    },
-    {
       "path": "app/apps/web/plugins/ai/card-ai.tsx",
       "sha256": "49fd58926fc3f6b568b2b124e8181009d8e5a79ec3387b2437b5baa915c3e43d"
     },
@@ -2557,16 +2589,16 @@
       "sha256": "77fc86b91971a803856c84ccd5e1ca0478d8aacdc7e5f78e2ad8d9b7eafd7d33"
     },
     {
+      "path": "app/apps/web/plugins/ai/QueuesPage.tsx",
+      "sha256": "11557238781477596056feb85131ac2917711583ddd3890a9f3d9f5f2f121cbb"
+    },
+    {
       "path": "app/apps/web/plugins/alexa-orbit/AlexaOrbitPanel.tsx",
       "sha256": "9a631af34752e6791b9161b02356ece5a86c4d369e3eaad8e830df4ea09d7233"
     },
     {
       "path": "app/apps/web/plugins/board-views/BoardViewRenderer.tsx",
       "sha256": "8c90552815d7f1f35b8a77add9f6bff450215270dbcacfa85b90d6913f7b9765"
-    },
-    {
-      "path": "app/apps/web/plugins/board-views/StructuredBoardView.tsx",
-      "sha256": "e75ca8da81bee44ac776e8681c357d5b38559bc7681d2f1d469df0d9896fd46c"
     },
     {
       "path": "app/apps/web/plugins/board-views/contract.ts",
@@ -2583,6 +2615,10 @@
     {
       "path": "app/apps/web/plugins/board-views/search.ts",
       "sha256": "4824607b9beb8d0208e519101f9ed4390b09b38f21b6f26c67e1606f0cc222e3"
+    },
+    {
+      "path": "app/apps/web/plugins/board-views/StructuredBoardView.tsx",
+      "sha256": "e75ca8da81bee44ac776e8681c357d5b38559bc7681d2f1d469df0d9896fd46c"
     },
     {
       "path": "app/apps/web/plugins/card-layouts/CardBadges.tsx",
@@ -2605,12 +2641,12 @@
       "sha256": "1ccd89a95a4007c00aadcbe7bebfd98ea881b605994e5dcabcfd696d68f15c7f"
     },
     {
-      "path": "app/apps/web/plugins/card-layouts/GastroCardImpact.tsx",
-      "sha256": "02c4fd78980d864bfe4bda381b5948a8c563b210a7f8c436bce39c1a421d2a48"
-    },
-    {
       "path": "app/apps/web/plugins/card-layouts/contract.ts",
       "sha256": "d2706994ed73aebdd281aef7c949bde1a2bde599170abe4af0cdd10b6f990505"
+    },
+    {
+      "path": "app/apps/web/plugins/card-layouts/GastroCardImpact.tsx",
+      "sha256": "02c4fd78980d864bfe4bda381b5948a8c563b210a7f8c436bce39c1a421d2a48"
     },
     {
       "path": "app/apps/web/plugins/cloudflare-tunnel/CloudflareTunnelPanel.tsx",
@@ -2621,20 +2657,20 @@
       "sha256": "11a36f14e166873032fdbd3b158547463414790da4efa10a9b6141702acccfe9"
     },
     {
-      "path": "app/apps/web/plugins/codex-ide/Sidebar.tsx",
-      "sha256": "8f73a95f4550b321cd141e46d0fd4c39842c83661f8077af3440af0f3eeebad9"
-    },
-    {
-      "path": "app/apps/web/plugins/codex-ide/WorkspaceSettingsPanel.tsx",
-      "sha256": "a00821c9be951f85d91ba3e3b8d4d5a70db48a53b24331397a53a430c72e7efc"
-    },
-    {
       "path": "app/apps/web/plugins/codex-ide/sidebar.css",
       "sha256": "ccbea01e95fa6c44e3baa582edfedd6d4d68ed06f8e0d3897510d330c5bc2ae5"
     },
     {
+      "path": "app/apps/web/plugins/codex-ide/Sidebar.tsx",
+      "sha256": "8f73a95f4550b321cd141e46d0fd4c39842c83661f8077af3440af0f3eeebad9"
+    },
+    {
       "path": "app/apps/web/plugins/codex-ide/types.ts",
       "sha256": "046efa990dc8a1a293a68bdd75ea71e76670ea8de1be64cc8e9c93db2ad160df"
+    },
+    {
+      "path": "app/apps/web/plugins/codex-ide/WorkspaceSettingsPanel.tsx",
+      "sha256": "a00821c9be951f85d91ba3e3b8d4d5a70db48a53b24331397a53a430c72e7efc"
     },
     {
       "path": "app/apps/web/plugins/collections/CollectionPanel.tsx",
@@ -2697,12 +2733,12 @@
       "sha256": "f115761c5d09ef7ee5e8f0cff875257541531eb29329f379563c6aeb5b215dfa"
     },
     {
-      "path": "app/apps/web/plugins/records/SchemaFields.tsx",
-      "sha256": "7300b3abcc23f246a8b8cfa66fc491d737fb16b77db883968b8964b42c011ad0"
-    },
-    {
       "path": "app/apps/web/plugins/records/record-write-access.ts",
       "sha256": "ed72b8d6657a89a8906a242bc5e119ce460aeb6d3cc3dbd1939b44e2bd467fcc"
+    },
+    {
+      "path": "app/apps/web/plugins/records/SchemaFields.tsx",
+      "sha256": "7300b3abcc23f246a8b8cfa66fc491d737fb16b77db883968b8964b42c011ad0"
     },
     {
       "path": "app/apps/web/plugins/software-development/card-renderers.tsx",
@@ -2745,10 +2781,6 @@
       "sha256": "56192477b3d1c2df8364d6f006988725578c5afee6570a8d25e83219b8ccaeb8"
     },
     {
-      "path": "app/docs/RESULTADO-REESTRUTURACAO.md",
-      "sha256": "2c83b96b89c2f04043d822de916c0876a7725d55f7b3689a8674d00d6269ffb2"
-    },
-    {
       "path": "app/docs/access/RBAC-WORKSPACES.md",
       "sha256": "a53affb4f6ded834bab75a89d1ea503dbe9ce301c46fb328d4a8c644b1364881"
     },
@@ -2773,12 +2805,12 @@
       "sha256": "d1b4f0644fc943fce34e9e3ff496a4628f02855df6ed6a60d3d17957f854a535"
     },
     {
-      "path": "app/docs/delivery-pipelines/README.md",
-      "sha256": "8538ddf1cc8ac5c1c398bcb31bbca4a5f1ed4fbd9e340bff553f292bd20a4e86"
-    },
-    {
       "path": "app/docs/delivery-pipelines/delivery-default.example.json",
       "sha256": "81cc7e8bd9ba03fd81dbd3959f430f5632780e54be398ece56ce329612818901"
+    },
+    {
+      "path": "app/docs/delivery-pipelines/README.md",
+      "sha256": "8538ddf1cc8ac5c1c398bcb31bbca4a5f1ed4fbd9e340bff553f292bd20a4e86"
     },
     {
       "path": "app/docs/delivery-release-and-rollback.md",
@@ -2829,22 +2861,6 @@
       "sha256": "f693d57fdb29580d4888cf756378b6d69b5c98265205c00ea2c930501b861aed"
     },
     {
-      "path": "app/docs/plugins/BOARD-VIEWS.md",
-      "sha256": "905164ca9646d2a9d5cb295ebfd52ea88a1e5b68fb60dfacaf0d114894222aec"
-    },
-    {
-      "path": "app/docs/plugins/CARD-LAYOUTS.md",
-      "sha256": "2512b1cc4e7957f23ec82445ac3bc33ba3adf3b4a6a47f7186b87b533e44c2b7"
-    },
-    {
-      "path": "app/docs/plugins/DECOMPOSITION-PLAN.md",
-      "sha256": "b5795834266e8053dc34922f0aee1bb4e984d348edd859947cce7e4e00e72195"
-    },
-    {
-      "path": "app/docs/plugins/QUEUES.md",
-      "sha256": "87d342513da7509cb56ff002b2d8ae578c790c5e56c18741ea39ca2a83bfa0b9"
-    },
-    {
       "path": "app/docs/plugins/ai-embeddings.md",
       "sha256": "6770e93b220c82d161a8259aa8fd0e7ee63ce44458178487921e05ebab7ee44a"
     },
@@ -2853,8 +2869,20 @@
       "sha256": "890274a057495aca67eb50ee9167279f43d20b5741a1a0c55a8933e17a47af1a"
     },
     {
+      "path": "app/docs/plugins/BOARD-VIEWS.md",
+      "sha256": "905164ca9646d2a9d5cb295ebfd52ea88a1e5b68fb60dfacaf0d114894222aec"
+    },
+    {
+      "path": "app/docs/plugins/CARD-LAYOUTS.md",
+      "sha256": "2512b1cc4e7957f23ec82445ac3bc33ba3adf3b4a6a47f7186b87b533e44c2b7"
+    },
+    {
       "path": "app/docs/plugins/cloudflare-tunnel.md",
       "sha256": "14bc5690c570e0964b933a469f432024a162dbed4db0ec189c03985d1cbd5a0f"
+    },
+    {
+      "path": "app/docs/plugins/DECOMPOSITION-PLAN.md",
+      "sha256": "b5795834266e8053dc34922f0aee1bb4e984d348edd859947cce7e4e00e72195"
     },
     {
       "path": "app/docs/plugins/generic-records.md",
@@ -2867,6 +2895,10 @@
     {
       "path": "app/docs/plugins/process-boards-and-collections.md",
       "sha256": "2d3538c9482f426346ce93edd0c2289aa9e30a981d8b3909385015494b43f9b2"
+    },
+    {
+      "path": "app/docs/plugins/QUEUES.md",
+      "sha256": "87d342513da7509cb56ff002b2d8ae578c790c5e56c18741ea39ca2a83bfa0b9"
     },
     {
       "path": "app/docs/plugins/record-cards.md",
@@ -2885,8 +2917,16 @@
       "sha256": "1b959312d542b8d0299d391aec63d102459615713aaf774c4f4c98f087406981"
     },
     {
+      "path": "app/docs/RESULTADO-REESTRUTURACAO.md",
+      "sha256": "2c83b96b89c2f04043d822de916c0876a7725d55f7b3689a8674d00d6269ffb2"
+    },
+    {
       "path": "app/docs/security-controls.md",
       "sha256": "bdcbbf10ed125556fbf6be9f3d0e93560de7429d2a12f5bdf98488ee536f0a48"
+    },
+    {
+      "path": "app/orbit.shared-lock.json",
+      "sha256": "8c24d8a704d9b2ffa9cff0d808bbb9d63dd6a0757ff594a54afddd3df88e93ba"
     },
     {
       "path": "app/package-lock.json",
@@ -2895,6 +2935,10 @@
     {
       "path": "app/package.json",
       "sha256": "a60d08925949fd8188387dcb9ae92ab8f825ca931593b48b083618426e398336"
+    },
+    {
+      "path": "app/README.md",
+      "sha256": "32b1ee0b621d1008afd8f57b15ef705df21bc9d0de9a80834625b95f154be5a2"
     },
     {
       "path": "app/scripts/orbit-manager.mjs",
@@ -2909,54 +2953,6 @@
       "sha256": "87ff500d79158afc785b86e0c5cf8af25eced3354b57b5eb22de1e7bf8d73c64"
     },
     {
-      "path": "app/apps/api/src/plugins/cms/cms.plugin.ts",
-      "sha256": "abe7c2cef8c2d228c08245ae9536dd029359bf62b8788e55d5bb54de59a84f25"
-    },
-    {
-      "path": "app/apps/api/src/plugins/cms/adope-site.plugin.ts",
-      "sha256": "9e777418394dca3253eea2cedc82d3f4c1927a822d6264efd509cf35b4a42626"
-    },
-    {
-      "path": "app/apps/api/sql/migrations/225_cms_toolkit.sql",
-      "sha256": "f7dc168b256fe6bea37a0f658515cf794b4558784f90addceb8b957b88578abd"
-    },
-    {
-      "path": "app/.orbit/orbit.yaml",
-      "sha256": "3f94b3fb6daba9808f9f59cb80426c83d07af0aa503904ff8551b8cdb49ca3e7"
-    },
-    {
-      "path": "app/.orbit/plugins/filesystem.yaml",
-      "sha256": "0f68883f6cabcc937976959c571b639398e7e0f2fd9b5b35fcd63434642a2577"
-    },
-    {
-      "path": "product.profile.json",
-      "sha256": "0a3c512d7f5b28108866b1380756d45c8a3667f4dbf5d0f5f954980624e822d5"
-    },
-    {
-      "path": ".env.example",
-      "sha256": "085de9ea1ae8bbf1cd50f6ed16cbe392b551c6c56a02b14de825b5d9239e8373"
-    },
-    {
-      "path": "app/orbit.shared-lock.json",
-      "sha256": "c32987536f3dae61f01715736b9ce37b8e558630d9f5cf4814633ec53964fac1"
-    },
-    {
-      "path": "app/.orbit/runtime.json",
-      "sha256": "73f43379be407144527c9ec57118d46813d7c8fa1bff106a30f27bc4c4a4224b"
-    },
-    {
-      "path": "docs/profile-simulation.md",
-      "sha256": "ef16fd5b8642731bde4389b4a56a46fcbaf2242dc59704d520423823051e931b"
-    },
-    {
-      "path": "AGENTS.md",
-      "sha256": "543e3243268a558dfef54abe77602bb76f1dcf83c6a8e5917a3d8b7581781e25"
-    },
-    {
-      "path": "runtime.mjs",
-      "sha256": "0d2f3ce44df92bfc48abea993c9bac2bcee508c3e3b5c1ad12a9e541d1108ff9"
-    },
-    {
       "path": "apply-profile.mjs",
       "sha256": "b945f2703f4015573260638845ca85166d6665986d3ca871868cb44088b15ed1"
     },
@@ -2965,12 +2961,24 @@
       "sha256": "f08d956aa699b4515ebaf209a1532f8368ddbda3ca0dd9fa29491d3a2841140b"
     },
     {
+      "path": "docs/profile-simulation.md",
+      "sha256": "ef16fd5b8642731bde4389b4a56a46fcbaf2242dc59704d520423823051e931b"
+    },
+    {
       "path": "package.json",
       "sha256": "03381f708c8a72018bce7c08d365d1b9809fe642d531a1ac889c23f278d521ab"
     },
     {
+      "path": "product.profile.json",
+      "sha256": "36d40115b6085ed4a8fca2d58265d239417e04aa043b8be946254da27bde817a"
+    },
+    {
       "path": "README.md",
       "sha256": "59514d510e3c0e5f222425b8ece51e6e5e3822ae973c8b840e82ade59a407319"
+    },
+    {
+      "path": "runtime.mjs",
+      "sha256": "0d2f3ce44df92bfc48abea993c9bac2bcee508c3e3b5c1ad12a9e541d1108ff9"
     }
   ]
 }

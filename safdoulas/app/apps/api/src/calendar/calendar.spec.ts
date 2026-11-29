@@ -5,7 +5,6 @@ import { CalendarSourceRegistry } from "./source-registry";
 import { CalendarSourceProvider } from "./types";
 import { SecretVault } from "../secrets";
 import { GoogleCalendarPlugin, googleCalendarPluginDefinition } from "./google-calendar.plugin";
-import { PluginRegistry } from "../execution/registries";
 
 const provider = (id: string): CalendarSourceProvider => ({
   id,

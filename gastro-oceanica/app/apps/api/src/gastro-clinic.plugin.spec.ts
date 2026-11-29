@@ -6,6 +6,7 @@ import { DocumentScanner } from './plugins/records/documents';
 import { clinicalTemplateFieldTypes, gastroClinicPlugin, professionalAppointmentDefaults, validateClinicalTemplate, validateCommunicationSettingDraft, validateCommunicationTemplate, validateProfessionalSchedule } from './gastro-clinic.plugin';
 import { profileSimulationPluginExamples } from './access/profile-simulation-plugins';
 import { isProtectedFieldEnvelope, protectRecordPayload, unprotectRecordPayload } from './data-protector';
+import type { RecordValidationContext } from './plugins/contract';
 
 test('Gastro clinic contribution declares patient, professional and appointment records under Orbita contracts', () => {
   assert.deepEqual(Object.keys(gastroClinicPlugin.contributions?.recordKinds || {}).sort(), ['appointment', 'appointment_waitlist', 'clinical_template', 'communication_setting_draft', 'communication_template', 'contact', 'encounter', 'insurance_plan', 'insurance_provider', 'patient', 'patient_coverage', 'professional', 'professional_schedule', 'schedule_block', 'service_catalog', 'specialty', 'team_catalog']);
@@ -81,7 +82,7 @@ test('Gastro clinic contribution declares patient, professional and appointment 
 });
 
 test('patient chart markers are local, versioned, encrypted and protected by clinical permissions', () => {
-  assert.equal(gastroClinicPlugin.version, '1.3.0');
+  assert.equal(gastroClinicPlugin.version, '1.4.1');
   const patient = gastroClinicPlugin.contributions!.recordKinds!.patient;
   const tags = (patient.schema.properties as Record<string, unknown>).tags;
   assert.deepEqual(tags, {
@@ -95,6 +96,28 @@ test('patient chart markers are local, versioned, encrypted and protected by cli
   assert.ok(patient.sensitiveFields?.includes('tags'));
   const groups = patient.schema['x-orbit-field-groups'] as Array<{ id: string; fields: string[] }>;
   assert.ok(groups.some(group => group.id === 'chart-tags' && group.fields.includes('tags')));
+});
+
+test('patient records remain private to their creator or an explicit resource grant', async () => {
+  const authorize = gastroClinicPlugin.contributions!.recordKinds!.patient.authorizeRecord!;
+  const recordId = '00000000-0000-4000-8000-000000000121';
+  const makeContext = (owner: boolean, granted: boolean): RecordValidationContext => ({
+    actorId: owner ? 'owner' : 'administrator', recordId,
+    isRecordOwner: async () => owner,
+    resolveRecord: async () => null,
+    hasPermission: async () => true,
+    hasGlobalPermission: async () => true,
+    hasWorkspacePermission: async () => true,
+    hasPermissionOnResource: async () => granted,
+  });
+
+  assert.equal(await authorize('owner', 'read', 'active', {}, makeContext(true, false)), true);
+  assert.equal(await authorize('owner', 'write', 'active', {}, makeContext(true, false)), true);
+  assert.equal(await authorize('administrator', 'read', 'active', {}, makeContext(false, false)), false,
+    'global administrative permissions do not share another profile’s patient records');
+  assert.equal(await authorize('administrator', 'write', 'active', {}, makeContext(false, false)), false);
+  assert.equal(await authorize('administrator', 'read', 'active', {}, makeContext(false, true)), true,
+    'a separately authorized record grant permits access');
 });
 
 test('clinical form templates accept only bounded generic fields and remain draft configuration', () => {
@@ -130,8 +153,8 @@ test('Gastro professional records expose observed administrative identifiers wit
   assert.deepEqual(professional.schema.required, ['code', 'display_name', 'team']);
   for (const field of ['email', 'cpf', 'mobile_phone', 'council_number', 'rqe', 'cnes', 'cbo']) assert.ok(properties[field]);
   assert.equal(properties.email.format, 'email');
-  assert.equal(properties.cbo.title, 'CBO (informado)');
-  assert.match(String(properties.cbo.description), /não é validado contra catálogo oficial/);
+  assert.equal(properties.cbo.title, 'CBO');
+  assert.match(String(properties.cbo.description), /não é validação de habilitação profissional/);
   assert.ok(!('password' in properties) && !('confirmPassword' in properties));
   for (const field of ['display_name', 'email', 'cpf', 'mobile_phone', 'council_number', 'rqe', 'cnes', 'cbo'])
     assert.ok(professional.sensitiveFields?.includes(field), `${field} is protected before storage`);
@@ -159,7 +182,7 @@ test('professional insurance links accept only active providers from the same wo
 });
 
 test('professional team catalog links are optional, same-product and active without granting access', async () => {
-  assert.equal(gastroClinicPlugin.version, '1.3.0');
+  assert.equal(gastroClinicPlugin.version, '1.4.1');
   const teams = gastroClinicPlugin.contributions!.recordKinds!.team_catalog;
   const professional = gastroClinicPlugin.contributions!.recordKinds!.professional;
   const properties = professional.schema.properties as Record<string, Record<string, unknown>>;
@@ -581,7 +604,7 @@ test('Gastro administrative catalog links only to active specialties from the sa
 
 test('professional availability is scoped, versioned and has an explicit inactive state', async () => {
   const kind = gastroClinicPlugin.contributions!.recordKinds!.professional_schedule;
-  assert.equal(gastroClinicPlugin.version, '1.3.0');
+  assert.equal(gastroClinicPlugin.version, '1.4.1');
   assert.equal(kind.initial, 'active');
   assert.deepEqual(kind.transitions, { active: ['inactive'], inactive: ['active'] });
   assert.equal(kind.resourceScoped, true);
