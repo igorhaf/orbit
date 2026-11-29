@@ -1,4 +1,4 @@
-import {Body,Controller,Get,HttpException,Inject,Injectable,Param,Patch,Post,Query,Req} from '@nestjs/common';
+import {Body,Controller,Get,HttpException,Inject,Injectable,Optional,Param,Patch,Post,Query,Req} from '@nestjs/common';
 import {Db} from '../../db';
 import {AccessService,type AccessRequest} from '../../access/access';
 import {PluginRegistry} from '../../execution/registries';
@@ -6,6 +6,7 @@ import {ProjectRegistry} from '../../execution/project-registry';
 import {assertAiCodeDevelopmentAllowed} from '../../execution/runtime-code-policy';
 import {orbitContextRuntime} from '../../orbit-architecture';
 import {callForgeCodex} from './forge-gateway.client';
+import {CardExecutionService} from '../../execution/execution.service';
 
 type Payload = Record<string,unknown>;
 type Session = {id:string;projectId:string;title:string;createdAt:string};
@@ -17,6 +18,7 @@ export class CodexIdeService {
     @Inject(AccessService) private access:AccessService,
     @Inject(PluginRegistry) private plugins:PluginRegistry,
     @Inject(ProjectRegistry) private projects:ProjectRegistry,
+    @Optional() @Inject(CardExecutionService) private executions?:CardExecutionService,
   ){}
 
   async authorize(user:string,write=false){
@@ -25,6 +27,15 @@ export class CodexIdeService {
     if(!this.plugins.isEnabled('codex-ide'))throw new HttpException('O painel Codex está desativado.',409);
     await this.access.require(user,write?'codex.ide.write':'codex.ide.read');
     if(write)await this.access.require(user,'ai.write');
+  }
+
+  async authorizeWorkspaceRun(payload:Payload){
+    const actorId=payload.actorId;
+    if(typeof actorId!=='string')throw new HttpException('Identidade de execução inválida.',400);
+    assertAiCodeDevelopmentAllowed(orbitContextRuntime);
+    await this.access.account(actorId);await this.access.require(actorId,'ai.write');await this.access.require(actorId,'projects.read');
+    if(!this.executions)throw new HttpException('Validador de execução do Workspace indisponível.',503);
+    return this.executions.authorizeForgeRun(payload);
   }
 
   private async storedSessions(user:string){

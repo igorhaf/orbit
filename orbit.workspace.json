@@ -91,7 +91,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.17.125",
+      "version": "1.17.132",
       "files": [
         {
           "source": "core-version.json",
@@ -152,6 +152,14 @@
         {
           "source": "sql/migrations/222_codex_activity_events.sql",
           "target": "apps/api/sql/migrations/222_codex_activity_events.sql"
+        },
+        {
+          "source": "sql/migrations/224_card_change_impact.sql",
+          "target": "apps/api/sql/migrations/224_card_change_impact.sql"
+        },
+        {
+          "source": "sql/migrations/225_cms_toolkit.sql",
+          "target": "apps/api/sql/migrations/225_cms_toolkit.sql"
         },
         {
           "source": "src/access/auth-email-change.postgres.spec.ts",
@@ -666,6 +674,14 @@
           "target": "apps/api/src/execution/file-scope.ts"
         },
         {
+          "source": "src/execution/forge-run-contract.ts",
+          "target": "apps/api/src/execution/forge-run-contract.ts"
+        },
+        {
+          "source": "src/execution/forge-run-service-client.ts",
+          "target": "apps/api/src/execution/forge-run-service-client.ts"
+        },
+        {
           "source": "src/execution/isolated-checkout.ts",
           "target": "apps/api/src/execution/isolated-checkout.ts"
         },
@@ -784,6 +800,14 @@
         {
           "source": "src/execution/workspace-process.ts",
           "target": "apps/api/src/execution/workspace-process.ts"
+        },
+        {
+          "source": "src/execution/workspace-run-repository.spec.ts",
+          "target": "apps/api/src/execution/workspace-run-repository.spec.ts"
+        },
+        {
+          "source": "src/execution/workspace-run-repository.ts",
+          "target": "apps/api/src/execution/workspace-run-repository.ts"
         },
         {
           "source": "src/execution/workspace-supervisor.py",
@@ -1014,12 +1038,16 @@
           "target": "apps/api/src/plugins/card-layouts.ts"
         },
         {
-          "source": "src/plugins/labels/labels.manager.ts",
-          "target": "apps/api/src/plugins/labels/labels.manager.ts"
+          "source": "src/plugins/cms.plugin.ts",
+          "target": "apps/api/src/plugins/cms/cms.plugin.ts"
         },
         {
-          "source": "src/plugins/labels/labels.plugin.ts",
-          "target": "apps/api/src/plugins/labels/labels.plugin.ts"
+          "source": "src/plugins/codex-ide/forge-run-gateway.spec.ts",
+          "target": "apps/api/src/plugins/codex-ide/forge-run-gateway.spec.ts"
+        },
+        {
+          "source": "src/plugins/codex-ide/forge-run-gateway.ts",
+          "target": "apps/api/src/plugins/codex-ide/forge-run-gateway.ts"
         },
         {
           "source": "src/plugins/collections/collections.plugin.ts",
@@ -1046,12 +1074,20 @@
           "target": "apps/api/src/plugins/core-compatibility.ts"
         },
         {
-          "source": "src/plugins/notification-contract.ts",
-          "target": "apps/api/src/plugins/notification-contract.ts"
+          "source": "src/plugins/labels/labels.manager.ts",
+          "target": "apps/api/src/plugins/labels/labels.manager.ts"
+        },
+        {
+          "source": "src/plugins/labels/labels.plugin.ts",
+          "target": "apps/api/src/plugins/labels/labels.plugin.ts"
         },
         {
           "source": "src/plugins/notebooks.ts",
           "target": "apps/api/src/plugins/notebooks.ts"
+        },
+        {
+          "source": "src/plugins/notification-contract.ts",
+          "target": "apps/api/src/plugins/notification-contract.ts"
         },
         {
           "source": "src/plugins/process-board/process-board.plugin.ts",
@@ -1224,14 +1260,6 @@
         {
           "source": "src/workspaces/workspace-branding.ts",
           "target": "apps/api/src/workspaces/workspace-branding.ts"
-        },
-        {
-          "source": "sql/migrations/224_card_change_impact.sql",
-          "target": "apps/api/sql/migrations/224_card_change_impact.sql"
-        },
-        {
-          "source": "sql/migrations/225_cms_toolkit.sql",
-          "target": "apps/api/sql/migrations/225_cms_toolkit.sql"
         }
       ]
     },

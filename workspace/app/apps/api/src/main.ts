@@ -37,6 +37,7 @@ import {OrbitKnowledgeRetentionService} from './plugins/ai/knowledge-retention';
 import {WebhooksController,WebhooksService,webhooksPlugin} from './plugins/webhooks';
 import {codexIdePlugin} from './plugins/codex-ide/codex-ide.plugin';
 import {CodexIdeService,CodexIdeController} from './plugins/codex-ide/codex-ide.controller';
+import {forgeRunGatewayHandler,forgeRunGatewayPath} from './plugins/codex-ide/forge-run-gateway';
 import {softwareDevelopmentPlugin} from './plugins/software-development/software-development.plugin';
 import {CardLayoutsService,CardLayoutsController,CardImpactController} from './plugins/card-layouts';
 import {labelsPlugin} from './plugins/labels/labels.plugin';
@@ -1382,6 +1383,20 @@ async function bootstrap() {
   });
   app.use((req:Request,res:Response,next:()=>void)=>{if(!['GET','HEAD','OPTIONS'].includes(req.method)&&!req.path.startsWith('/environment-management')&&existsSync(process.env.ORBIT_PLATFORM_MAINTENANCE_FILE || '/data/config/.platform-maintenance.json')){res.status(503).json({message:'Atualização do ambiente em andamento. Tente novamente após a publicação.'});return}next()});
   app.use('/auth/social',urlencoded({extended:false,limit:'16kb'}));
+  const forgeRunGateway=forgeRunGatewayHandler({
+    secret:process.env.ORBIT_FORGE_CODEX_SECRET,
+    allowLoopbackHttp:process.env.ORBIT_ENV==='development'&&process.env.ORBIT_WORKSPACE_CODEX_LOOPBACK_HTTP==='1',
+    consumeNonce:async(nonce,expires)=>{
+      const db=app.get(Db);
+      await db.query("DELETE FROM forge_run_gateway_nonces WHERE expires_at < now() - interval '1 minute'");
+      return Boolean(await db.one('INSERT INTO forge_run_gateway_nonces(nonce,expires_at) VALUES($1,to_timestamp($2::double precision / 1000)) ON CONFLICT DO NOTHING RETURNING nonce',[nonce,expires]));
+    },
+    dispatch:payload=>app.get(CodexIdeService).authorizeWorkspaceRun(payload),
+  });
+  app.use((req:Request,res:Response,next:NextFunction)=>{
+    if(req.path!==forgeRunGatewayPath){next();return;}
+    void forgeRunGateway(req,res);
+  });
   app.use(json({limit:'16mb'}));
   app.use(app.get(MonitoringService).requestMiddleware);
   const plugins=app.get(PluginRegistry);

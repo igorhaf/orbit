@@ -16,6 +16,7 @@ export function forgeGatewayRequest(
   if(secret.length<32)throw new Error('Chave do gateway indisponível.');
   const url=forgeGatewayUrl(origin,allowLoopbackHttp);
   const method='POST',body=JSON.stringify(payload);
+  if(Buffer.byteLength(body,'utf8')>1024*1024)throw new Error('Solicitação de execução excede o limite do gateway.');
   const audience='orbit-forge-codex',expires=String(Date.now()+30_000);
   const nonce=randomUUID(),requestId=randomUUID();
   const digest=createHash('sha256').update(body).digest('hex');

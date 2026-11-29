@@ -5,7 +5,7 @@ import {QueueManagement} from './queue-management';
 test('queue settings retain manual pause and only root edits another owner',async()=>{
  let preferences:Record<string,unknown>={codexQueuePaused:false,codexQueueAutoPaused:true,codexQueueAutoResume:true};const updates:Array<Record<string,unknown>>=[];
  const db={one:async()=>({preferences}),query:async(sql:string,args:unknown[])=>{if(sql.startsWith('UPDATE users')){const patch=JSON.parse(String(args[1]));updates.push(patch);preferences={...preferences,...patch}}return []}};
- let root=false;const manager=new QueueManagement(db as never,{account:async()=>({is_root:root}),isRootForAuthorization:async()=>root,audit:async()=>{}} as never);
+ let root=false;const manager=new QueueManagement(db as never,{account:async()=>({is_root:root}),isRoot:async()=>root,audit:async()=>{}} as never);
  assert.deepEqual(await manager.settings('owner'),{paused:false});
  assert.deepEqual(await manager.update('owner',{paused:true}),{paused:true});
  assert.deepEqual(await manager.update('owner',{paused:false}),{paused:false});

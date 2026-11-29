@@ -9,6 +9,9 @@ import {prepareOrbitCodexHome} from '../../codex-home';
 import {CodexTransport,type RpcMessage} from './transport';
 import {orbitArchitecturePrompt,orbitContextRuntime} from '../../orbit-architecture';
 import {redact} from '../../execution/security';
+import {CardExecutionService} from '../../execution/execution.service';
+import {WorkspaceRunInput,validateWorkspaceRunInput} from '../../execution/workspace-run-repository';
+import {authorizeWorkspaceRun} from '../../execution/forge-run-service-client';
 type Payload=Record<string,unknown>;
 type Session={id:string;projectId:string;title:string;createdAt:string};
 type HistoryTurn={id:string;status:string;items:Payload[]};
@@ -22,7 +25,7 @@ function fail(message:string,status=400):never{throw new HttpException({message}
 export class CodexIdeService implements OnModuleDestroy{
  private connections=new Map<string,Promise<Connection>>();
  private cleanup=setInterval(()=>{for(const [user,pending]of this.connections)void pending.then(c=>{if(!this.plugins.isEnabled('ai')||(Date.now()-c.touched>30*60_000&&!c.active.size)){c.rpc.close();this.connections.delete(user)}}).catch(()=>undefined)},5_000);
- constructor(@Inject(Db)private db:Db,@Inject(AccessService)private access:AccessService,@Inject(PluginRegistry)private plugins:PluginRegistry,@Inject(ProjectRegistry)private projects:ProjectRegistry){this.cleanup.unref()}
+ constructor(@Inject(Db)private db:Db,@Inject(AccessService)private access:AccessService,@Inject(PluginRegistry)private plugins:PluginRegistry,@Inject(ProjectRegistry)private projects:ProjectRegistry,@Inject(CardExecutionService)private executions:CardExecutionService){this.cleanup.unref()}
  async onModuleDestroy(){clearInterval(this.cleanup);for(const pending of this.connections.values())try{(await pending).rpc.close()}catch{/* already closed */}}
  async sessions(user:string){const row=await this.db.one<{sessions:Record<string,Session>}>('SELECT preferences->\'forgePlanningSessions\' AS sessions FROM users WHERE id=$1',[user]);return Object.values(row?.sessions||{}).sort((a,b)=>b.createdAt.localeCompare(a.createdAt))}
  async owner(user:string,id:string){const session=(await this.sessions(user)).find(s=>s.id===id);if(!session)fail('Conversa não encontrada.',404);await this.projects.get(session!.projectId,user);return session!}
@@ -101,20 +104,32 @@ export class CodexIdeService implements OnModuleDestroy{
 
  async gateway(payload:Payload){
   const {actorId, projectId, operation, sessionId, text}=payload;
-  if(Object.keys(payload).some(key=>!['actorId','projectId','operation','sessionId','text','after'].includes(key)))fail('Operação inválida.');
+  if(Object.keys(payload).some(key=>!['actorId','projectId','operation','sessionId','text','after','run','sourceRunId'].includes(key)))fail('Operação inválida.');
   const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
   if(typeof actorId!=='string'||!uuid.test(actorId)||typeof projectId!=='string'||!uuid.test(projectId))fail('Identidade inválida.');
   if(orbitContextRuntime!=='dev'||!this.plugins.isEnabled('ai'))fail('Planejamento indisponível.',503);
   await this.access.account(actorId);
+  if(operation==='run_enqueue'||operation==='run_read'||operation==='run_cancel'){
+   const expected=operation==='run_enqueue'?['actorId','projectId','operation','run']:['actorId','projectId','operation','sourceRunId'];
+   if(Object.keys(payload).some(key=>!expected.includes(key)))fail('Operação de execução inválida.');
+   if(operation==='run_read')await this.access.require(actorId,'ai.read');else await this.access.require(actorId,'ai.write');
+   await this.access.require(actorId,'projects.read');
+   if(typeof projectId!=='string'||!uuid.test(projectId))fail('Projeto inválido.');
+   const target=await this.mappedProject(projectId,actorId);
+   if(operation==='run_enqueue'){
+    let input:WorkspaceRunInput;try{input=validateWorkspaceRunInput(payload.run)}catch{fail('Snapshot de execução inválido.');}
+    if(input!.actorId!==actorId||input!.sourceProjectId!==projectId)fail('Identidade da execução divergente.',403);
+    await authorizeWorkspaceRun({operation:'authorize_run',actorId,sourceRunId:input!.sourceRunId,sourceCardId:input!.sourceCardId,sourceProjectId:input!.sourceProjectId,cardRevision:input!.cardRevision,contextManifestId:input!.contextManifestId,contextManifestHash:input!.contextManifestHash,promptHash:input!.promptHash,dispatchDigest:input!.dispatchDigest});
+    return this.executions.acceptWorkspaceRun(input!,target);
+   }
+   if(typeof payload.sourceRunId!=='string'||!uuid.test(payload.sourceRunId))fail('Execução inválida.');
+   const remote=operation==='run_read'?await this.executions.workspaceRunDetail(actorId,payload.sourceRunId,target):await this.executions.cancelWorkspaceRun(actorId,payload.sourceRunId,target);
+   if(!remote)fail('Execução não encontrada.',404);
+   return remote;
+  }
   if(operation!=='read')await this.access.require(actorId,'ai.write');
   await this.access.require(actorId,'projects.read');
-  const configured=process.env.ORBIT_FORGE_CODEX_PROJECT_MAP;
-  if(!configured)fail('Mapeamento indisponível.',503);
-  let map:Record<string,unknown>;
-  try{map=JSON.parse(configured);}catch{fail('Mapeamento inválido.',503);}
-  const target=map && Object.hasOwn(map,projectId) ? map[projectId] : undefined;
-  if(typeof target!=='string'||!uuid.test(target))fail('Projeto sem mapeamento.',403);
-  await this.projects.get(target,actorId);
+  const target=await this.mappedProject(projectId,actorId);
   if(operation==='create'){
    const result=await this.create(actorId,{projectId:target});
    return {...result,projectId};
@@ -138,6 +153,14 @@ export class CodexIdeService implements OnModuleDestroy{
    }))},cursor:result.cursor,activeTurnId:result.activeTurnId,partials:result.partials.map(part=>({...part,text:redact(part.text)}))};
   }
   return fail('Operação inválida.');
+ }
+ private async mappedProject(projectId:string,actorId:string){
+  const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+  const configured=process.env.ORBIT_FORGE_CODEX_PROJECT_MAP;if(!configured)fail('Mapeamento indisponível.',503);
+  let map:Record<string,unknown>;try{map=JSON.parse(configured)}catch{fail('Mapeamento inválido.',503)}
+  const target=map&&Object.hasOwn(map,projectId)?map[projectId]:undefined;
+  if(typeof target!=='string'||!uuid.test(target))fail('Projeto sem mapeamento.',403);
+  await this.projects.get(target,actorId);return target;
  }
  private async create(user:string,body:{projectId:string}){
   if((await this.sessions(user)).length>=100)fail('Limite de 100 conversas atingido.');

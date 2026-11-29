@@ -23,14 +23,16 @@ test('prompt-run contract accepts only the instruction and per-run multi-agent o
   assert.throws(() => assertOrbitFields({ instruction: 'Implementar', model: 'inventado' }, orbitArchitecture.promptRunExecute), /Campos fora da arquitetura/);
 });
 
-test('persistent product guidance distinguishes the current scaffold and planning gateway from Forge-only code execution', () => {
+test('persistent product guidance routes Workspace development through the authenticated Forge queue', () => {
   assert.match(orbitArchitecturePrompt, /Workspace \(orbitContextRuntime=prod\) como base de código e catálogo por padrão exclusivamente para o scaffold técnico/);
   assert.match(orbitArchitecturePrompt, /Forge \(orbitContextRuntime=dev\) é a bancada central de integração/);
   assert.match(orbitArchitecturePrompt, /só declare derivação do Core, inclusive em basedOn, quando o gerador usar um template comprovadamente extraído da base mínima/i);
   assert.match(orbitArchitecturePrompt, /nunca inicia worker local de código, executor ou Codex app-server/);
   assert.match(orbitArchitecturePrompt, /deve ser executado exclusivamente no Forge/);
-  assert.match(orbitArchitecturePrompt, /gateway autenticado Workspace → Forge para conversas de planejamento está implementado no código-fonte e aguarda ativação no host/);
-  assert.match(orbitArchitecturePrompt, /despacho de cartões de código no Workspace está indisponível e retorna HTTP 503/);
+  assert.match(orbitArchitecturePrompt, /gateway autenticado Workspace ↔ Forge encaminha planejamento e execuções de desenvolvimento/);
+  assert.match(orbitArchitecturePrompt, /mantém fila persistente, usa o coordenador físico do Core e revalida no Workspace ACL, configuração, revisão e fontes imediatamente antes do executor/);
+  assert.match(orbitArchitecturePrompt, /Workspace acompanha estado, etapa, logs, resultado e cancelamento pela API assinada e nunca executa código local/);
+  assert.match(orbitArchitecturePrompt, /Execução isolada solicitada não pode cair silenciosamente no checkout compartilhado/);
   assert.match(orbitArchitecturePrompt, /a interface visual e a aba lateral existem somente no Workspace/);
   assert.match(orbitArchitecturePrompt, /Control não expõe Codex/);
   assert.match(orbitArchitecturePrompt, /barra de controles ROOT com seletor de perfis fica no rodapé somente na home/);

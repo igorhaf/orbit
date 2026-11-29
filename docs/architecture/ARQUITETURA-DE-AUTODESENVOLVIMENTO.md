@@ -401,3 +401,50 @@ Workspace e não há gateway autenticado Workspace → Forge. As linhas da matri
 que descrevem ausência de sessão ROOT ficam substituídas por esta revalidação;
 as lacunas de execução, integração Control, catálogo e quadros Core/Control
 continuam abertas.
+
+### Atualização de execução Workspace → Forge — 2026-11-29
+
+Esta atualização substitui as afirmações anteriores deste documento sobre a
+ausência do gateway e sobre a execução de cartões no Workspace. O serviço agora
+despacha execuções Codex para uma fila persistida no Forge. Workspace conserva
+o run e seu histórico; Forge é o único worker e executor de código. O protocolo
+assina o payload e a audiência com HMAC, consome nonces de uso único e mantém o
+mesmo UUID da execução nos dois bancos, sem cartão sombra.
+
+Antes de despachar, Workspace captura a revisão monotônica do cartão, o contexto
+compilado, o manifesto, o ator, as permissões e o escopo de escrita. Forge
+revalida a autorização no Workspace antes de executar e novamente dentro do
+lease físico, imediatamente antes de chamar Codex. Mudanças no cartão, contexto,
+configuração, permissões ou autorização cancelam a execução. Status, etapa,
+logs, saída e cancelamento retornam ao Workspace por gateway autenticado. O
+Workspace não inicia worker Codex nem faz fallback local.
+
+Limites ainda explícitos: execução remota com checkout isolado não está
+disponível e retorna conflito; executor de plugin e integrações também são
+recusados até terem contratos e conexões conciliados no Forge. Os serviços
+locais Workspace e Forge foram recompilados e reiniciados. Ambos responderam
+200 em `/health`; sondagens com HMAC válido e payload incompleto chegaram à
+validação de negócio e retornaram 400 nos dois sentidos, sem disparar Codex.
+Durante a sondagem foi corrigida uma falha no callback do Workspace que enviava
+headers de sucesso antes de aguardar a autorização; a regressão tem teste
+dedicado.
+
+As migrações 228 da fila Forge e do registro de nonces Workspace foram aplicadas
+nos bancos locais isolados. O backup pré-migração do Forge foi criado e
+verificado como arquivo local criptografado; a cópia em nuvem não foi enviada no
+modo local-only de desenvolvimento. A permissão de leitura, inserção e remoção
+da tabela de nonces foi concedida ao papel da aplicação Forge porque a tabela
+existente pertencia ao papel PostgreSQL e impedia o backup e a operação do
+gateway.
+
+Validação desta atualização: `shared check` aprovado em `@orbit/core-source`
+1.17.132; TypeScript passou nas APIs de Forge, Workspace, Safdoulas, Suindá,
+Gastro Oceânica, Rumo, Adope e Control; as suites completas anteriores de API
+passaram no Workspace (401 testes) e Forge (414 testes). Testes focados do
+gateway e da fila passaram em Workspace e Forge, incluindo a rejeição de
+autorização sem queda do servidor. A verificação global de catálogo continua reportando uma
+divergência pré-existente do contrato `environment-management` entre Forge e
+Adope; ela não foi declarada aprovada por esta mudança. Os demais gaps da
+matriz anterior — incluindo instalação e remoção de plugins pelo Control,
+scaffold realmente derivado do Core e deploy resiliente pelo board — permanecem
+em aberto e não são resolvidos pelo gateway de execução.

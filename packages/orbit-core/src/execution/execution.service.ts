@@ -5,7 +5,7 @@ import {knowledgePolicyForManifest} from './knowledge-host';
 import type {KnowledgeRetrievalPolicy} from './knowledge-retrieval';
 import {contextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,openContextBridge} from './context-bridge-host';
 import {ContextBridgeRepository} from './context-bridge-repository';
-import {ContextManifestRepository,compareContextManifest,ContextManifest,createContextManifest} from './context-manifest';
+import {ContextManifestRepository,compareContextManifest,ContextManifest,createContextManifest,hashContextText,assertContextManifestIntegrity} from './context-manifest';
 import {contextTechnicalState,executionContextIdentity,manifestForExecution,relevantPluginSources,currentContext,verifyRunContext,finalRunContext,contextManifestDto} from './context-runtime';
 import type {IsolatedCheckoutRequest} from './isolated-checkout';
 import type {Project} from './project-registry';
@@ -38,19 +38,28 @@ import {validateConfig} from './config';
 import {redact,safePath} from './security';
 import {PluginActionExecutor} from './plugin-action-executor';
 import {PluginNotifications} from '../plugins/notifications';
+import {forgeRunDispatchDigest,ForgeRunDispatch} from './forge-run-contract';
+import {WorkspaceRunRepository,WorkspaceRun,WorkspaceRunInput,validateWorkspaceRunInput} from './workspace-run-repository';
+import {authorizeWorkspaceRun,callForgeRunGateway} from './forge-run-service-client';
 
 function assertIsolatedChecksForEnqueue(value:unknown){if(validateProjectChecks(value).length)throw new Error('Verificações requerem provisionamento seguro antes de executar em worktree isolada.');}
 
+type ForgeRemoteMetadata={dispatch_digest?:string;synced_log_count?:number;[key:string]:unknown};
+type RunMetadata={forge_remote?:ForgeRemoteMetadata;[key:string]:unknown};
+type ForgeRunStatus={id?:unknown;status?:unknown;stage?:unknown;logs?:unknown;output?:unknown;error?:unknown;started_at?:unknown;finished_at?:unknown};
+type AuthorizedCardRun={id:string;card_id:string;project_id:string;user_id:string;status:string;card_revision:number;metadata:RunMetadata;input:{context_manifest_id?:string;card?:{id?:string;title?:string;description?:string;card_revision?:number}}};
+
 @Injectable()
 export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
-  readonly contextManifests:ContextManifestRepository;readonly executors=new ExecutorRegistry();readonly plugins:PluginRegistry;readonly runs:RunRepository;readonly context:ContextBuilder;
+  readonly contextManifests:ContextManifestRepository;readonly executors=new ExecutorRegistry();readonly plugins:PluginRegistry;readonly runs:RunRepository;readonly workspaceRuns:WorkspaceRunRepository;readonly context:ContextBuilder;
   private timer?:ReturnType<typeof setInterval>;private active=false;private stopping=false;
   private controllers=new Map<string,AbortController>();
+  private workspaceRunControllers=new Map<string,AbortController>();
   private notifications:PluginNotifications;
   constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(ProjectRegistry) private projects:ProjectRegistry,@Inject(OrbitEvents) private events:OrbitEvents,@Inject(PluginRegistry) plugins:PluginRegistry,@Optional() @Inject(PluginNotifications) notifications?:PluginNotifications,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService){
     this.plugins=plugins;this.contextManifests=new ContextManifestRepository(db);
     this.notifications=notifications||new PluginNotifications(this.db);
-    this.runs=new RunRepository(db);this.context=new ContextBuilder(db,projects);
+    this.runs=new RunRepository(db);this.workspaceRuns=new WorkspaceRunRepository(db);this.context=new ContextBuilder(db,projects);
     this.executors.register(new CodexExecutor(()=>this.plugins.isEnabled('ai')));
     this.executors.register(new PluginActionExecutor(this.plugins,this.notifications));
     this.plugins.register(filesystemPlugin());
@@ -59,7 +68,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(!canExecuteCodeLocally(orbitContextRuntime))return;
     this.timer=setInterval(()=>void this.tick(),2000);this.timer.unref();
   }
-  onModuleDestroy(){this.stopping=true;if(this.timer)clearInterval(this.timer);for(const controller of this.controllers.values())controller.abort()}
+  onModuleDestroy(){this.stopping=true;if(this.timer)clearInterval(this.timer);for(const controller of this.controllers.values())controller.abort();for(const controller of this.workspaceRunControllers.values())controller.abort()}
   async card(id:string,user:string){await this.features.cardBoard(id,user);const row=await this.db.one('SELECT c.*,l.board_id,b.workspace_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id WHERE c.id=$1 AND NOT EXISTS(SELECT 1 FROM vault_items WHERE card_id=c.id)',[id]);if(!row)throw new HttpException('Cartões no cofre não possuem execução.',409);return row as {id:string;title:string;description:string;board_id:string;workspace_id?:string;card_revision:number}}
   async config(id:string):Promise<ExecutionConfig>{const row=await this.db.one('SELECT * FROM card_execution_configs WHERE card_id=$1',[id]);return row?validateConfig(Object.fromEntries(Object.keys(emptyConfig()).map(key=>[key,row[key]]))):emptyConfig()}
   async catalog(user:string,id?:string){
@@ -68,12 +77,49 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     return {projects:await this.projects.list(user),project:project?{id:project.id,name:project.name,config:project.config,resources:project.resources,warnings:project.warnings}:null,executors:this.executors.catalog(),plugins:this.plugins.catalog(),permissions};
   }
   async details(id:string,user:string){
-    await this.card(id,user);
+    await this.card(id,user);await this.syncForgeRuns(id,user);
     const config=await this.config(id),runs=await this.db.query(`SELECT r.id,r.agent,r.executor,r.action,r.status,r.stage,r.output,r.error,r.created_at,r.started_at,r.finished_at,r.cancel_requested,r.metadata->'write_coordination' AS write_coordination,r.card_revision,r.finished_card_revision,c.card_revision AS current_card_revision,${cardRevisionFreshnessSql('r','c')} AS freshness FROM card_runs r JOIN cards c ON c.id=r.card_id WHERE r.card_id=$1 ORDER BY r.created_at DESC LIMIT 50`,[id]);
     const outputs=await this.db.query('SELECT id,run_id,position,type,label,value,created_at FROM card_outputs WHERE card_id=$1 ORDER BY created_at DESC,position',[id]);
     return {execution:config,result:runs[0]?{status:runs[0].status,...runs[0].output,error:runs[0].error,card_revision:runs[0].card_revision,current_card_revision:runs[0].current_card_revision,freshness:runs[0].freshness}:{status:'idle'},runs,outputs};
   }
-  async runDetail(id:string,user:string){if(!isId(id))throw new HttpException('Run inválido.',400);const run=await this.db.one<Run>(`SELECT r.*,c.card_revision AS current_card_revision,${cardRevisionFreshnessSql('r','c')} AS freshness FROM card_runs r JOIN cards c ON c.id=r.card_id WHERE r.id=$1`,[id]);if(!run)throw new HttpException('Run não encontrado.',404);await this.card(run.card_id,user);return {...run,logs:await this.db.query('SELECT stage,message,created_at FROM card_run_logs WHERE run_id=$1 ORDER BY id',[id]),outputs:await this.db.query('SELECT id,position,type,label,value,created_at FROM card_outputs WHERE run_id=$1 ORDER BY position',[id])}}
+  async runDetail(id:string,user:string){if(!isId(id))throw new HttpException('Run inválido.',400);const owner=await this.db.one<{card_id:string}>('SELECT card_id FROM card_runs WHERE id=$1',[id]);if(!owner)throw new HttpException('Run não encontrado.',404);await this.card(owner.card_id,user);await this.syncForgeRun(id,user);const run=await this.db.one<Run>(`SELECT r.*,c.card_revision AS current_card_revision,${cardRevisionFreshnessSql('r','c')} AS freshness FROM card_runs r JOIN cards c ON c.id=r.card_id WHERE r.id=$1`,[id]);if(!run)throw new HttpException('Run não encontrado.',404);return {...run,logs:await this.db.query('SELECT stage,message,created_at FROM card_run_logs WHERE run_id=$1 ORDER BY id',[id]),outputs:await this.db.query('SELECT id,position,type,label,value,created_at FROM card_outputs WHERE run_id=$1 ORDER BY position',[id])}}
+  private async syncForgeRuns(cardId:string,user:string){
+    if(String(orbitContextRuntime)!=='prod')return;
+    const rows=await this.db.query<{id:string}>('SELECT id FROM card_runs WHERE card_id=$1 AND metadata ? \'forge_remote\' ORDER BY created_at DESC LIMIT 10',[cardId]);
+    await Promise.all(rows.map(row=>this.syncForgeRun(row.id,user).catch(()=>undefined)));
+  }
+  private async syncForgeRun(id:string,user:string){
+    if(String(orbitContextRuntime)!=='prod')return;
+    const local=await this.db.one<{id:string;project_id:string;status:string;stage:string;metadata:RunMetadata;card_id:string}>('SELECT id,project_id,status,stage,metadata,card_id FROM card_runs WHERE id=$1',[id]);
+    const remote=local?.metadata?.forge_remote;if(!local||typeof remote?.dispatch_digest!=='string'||!local.project_id)return;
+    const result=await callForgeRunGateway({actorId:user,projectId:local.project_id,operation:'run_read',sourceRunId:id}) as ForgeRunStatus;
+    if(result.id!==id||typeof result.status!=='string'||!['queued','running','success','failed','cancelled'].includes(result.status)||typeof result.stage!=='string')return;
+    const logs:unknown[]=Array.isArray(result.logs)?result.logs.slice(0,500) as unknown[]:[];
+    const client=await this.db.pool.connect();let changed=false;
+    try{
+      await client.query('BEGIN');await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[id]);
+      const current=(await client.query<{status:string;stage:string;metadata:RunMetadata}>('SELECT status,stage,metadata FROM card_runs WHERE id=$1 FOR UPDATE',[id])).rows[0];
+      if(!current){await client.query('COMMIT');return;}
+      const offset=Number(current.metadata?.forge_remote?.synced_log_count)||0;
+      for(const item of logs.slice(offset)){
+        const entry=item&&typeof item==='object'&&!Array.isArray(item)?item as Record<string,unknown>:null;
+        if(!entry||typeof entry.stage!=='string'||typeof entry.message!=='string')continue;
+        await client.query('INSERT INTO card_run_logs(run_id,stage,message,created_at) VALUES($1,$2,$3,COALESCE($4::timestamptz,now()))',[id,entry.stage,redact(entry.message),typeof entry.created_at==='string'?entry.created_at:null]);
+      }
+      const output=result.output&&typeof result.output==='object'&&!Array.isArray(result.output)?result.output as Record<string,unknown>:null;
+      await client.query(`UPDATE card_runs SET status=$2,stage=$3,output=$4::jsonb,error=$5,started_at=COALESCE(started_at,$6::timestamptz),finished_at=$7::timestamptz,heartbeat_at=now(),metadata=jsonb_set(COALESCE(metadata,'{}'::jsonb),'{forge_remote}',COALESCE(metadata->'forge_remote','{}'::jsonb)||$8::jsonb,true) WHERE id=$1`,[id,result.status,result.stage,output?JSON.stringify(output):null,typeof result.error==='string'?redact(result.error):null,typeof result.started_at==='string'?result.started_at:null,typeof result.finished_at==='string'?result.finished_at:null,JSON.stringify({state:result.status,synced_log_count:logs.length})]);
+      if(result.status==='success'&&Array.isArray(output?.outputs)){
+        await client.query('DELETE FROM card_outputs WHERE run_id=$1',[id]);
+        for(let position=0;position<output.outputs.length&&position<30;position++){
+          const item=output.outputs[position];const entry=item&&typeof item==='object'&&!Array.isArray(item)?item as Record<string,unknown>:null;if(!entry||typeof entry.type!=='string')continue;
+          await client.query('INSERT INTO card_outputs(card_id,run_id,position,type,label,value) VALUES($1,$2,$3,$4,$5,$6::jsonb)',[local.card_id,id,position,entry.type,typeof entry.label==='string'?entry.label:null,JSON.stringify(entry.value??null)]);
+        }
+      }
+      changed=current.status!==result.status||current.stage!==result.stage;
+      await client.query('COMMIT');
+    }catch(error){await client.query('ROLLBACK').catch(()=>undefined);throw error}finally{client.release()}
+    if(changed){const board=await this.db.one<{board_id:string}>('SELECT board_id FROM lists WHERE id=(SELECT list_id FROM cards WHERE id=$1)',[local.card_id]);if(board)this.events.boardChanged(board.board_id,'orbit')}
+  }
   private async resolved(config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,compilerPolicy?:ContextCompilerPolicy|null,knowledgePolicy?:KnowledgeRetrievalPolicy|null){
     if(!config.project_id)throw new Error('Selecione um projeto.');
     const project=await this.projects.get(config.project_id,user);
@@ -87,6 +133,36 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     for(const integration of config.integrations){if(!enabledPlugins.includes(integration.plugin))throw new Error(`Plugin ${integration.plugin} não habilitado no projeto.`);this.plugins.validate(integration,config.permissions)}
     if(config.executor==='plugin'&&!config.integrations.length)throw new Error('Adicione uma integração.');
     return {project,context,executor};
+  }
+  async authorizeForgeRun(payload:Record<string,unknown>){
+    const fields=['operation','actorId','sourceRunId','sourceCardId','sourceProjectId','cardRevision','contextManifestId','contextManifestHash','promptHash','dispatchDigest'];
+    if(Object.keys(payload).some(key=>!fields.includes(key))||payload.operation!=='authorize_run')throw new HttpException('Autorização de execução inválida.',400);
+    const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i,sha=/^[0-9a-f]{64}$/;
+    const {actorId,sourceRunId,sourceCardId,sourceProjectId,contextManifestId,contextManifestHash,promptHash,dispatchDigest}=payload;
+    if(typeof actorId!=='string'||!uuid.test(actorId)||typeof sourceRunId!=='string'||!uuid.test(sourceRunId)||typeof sourceCardId!=='string'||!uuid.test(sourceCardId)||typeof sourceProjectId!=='string'||!uuid.test(sourceProjectId)||typeof contextManifestId!=='string'||!uuid.test(contextManifestId)||!Number.isSafeInteger(payload.cardRevision)||Number(payload.cardRevision)<1||![contextManifestHash,promptHash,dispatchDigest].every(value=>typeof value==='string'&&sha.test(value)))throw new HttpException('Identidade de execução inválida.',400);
+    assertAiCodeDevelopmentAllowed(orbitContextRuntime);
+    if(!this.plugins.isEnabled('ai'))throw new HttpException('A execução exige o plugin de IA ativo no Workspace.',409);
+    await this.features.cardBoard(sourceCardId,actorId);await this.layouts?.assertExecutionAllowed(sourceCardId,actorId);
+    const run=await this.db.one<AuthorizedCardRun>('SELECT * FROM card_runs WHERE id=$1 AND card_id=$2 AND project_id=$3 AND user_id=$4',[sourceRunId,sourceCardId,sourceProjectId,actorId]);
+    if(!run||!['queued','running'].includes(run.status)||run.card_revision!==payload.cardRevision)throw new HttpException('A execução não está mais autorizada no Workspace.',409);
+    const remote=run.metadata?.forge_remote;
+    if(!remote||remote.dispatch_digest!==dispatchDigest||remote.context_manifest_id!==contextManifestId||remote.context_manifest_hash!==contextManifestHash||remote.prompt_hash!==promptHash||run.input?.context_manifest_id!==contextManifestId)throw new HttpException('O snapshot remoto diverge do registro local.',403);
+    const card=await this.card(sourceCardId,actorId);
+    if(card.card_revision!==payload.cardRevision)throw new HttpException('O cartão mudou desde a captura da execução.',409);
+    const snapshot=run.input?.card;
+    if(!snapshot||snapshot.id!==sourceCardId||snapshot.title!==card.title||snapshot.description!==card.description||snapshot.card_revision!==payload.cardRevision)throw new HttpException('O conteúdo do cartão diverge do snapshot autorizado.',409);
+    const config=await this.config(sourceCardId);
+    if(!config.enabled||config.project_id!==sourceProjectId||config.executor!=='codex'||!config.action)throw new HttpException('A configuração de execução mudou ou não usa o executor Forge.',409);
+    const record=await this.contextManifests.get(contextManifestId);
+    if(!record||record.runId!==sourceRunId||record.manifest.integrityHash!==contextManifestHash)throw new HttpException('Manifesto de contexto divergente.',409);
+    assertContextManifestIntegrity(record.manifest);
+    const identity=record.manifest.identity;
+    if(identity.runtimeId!==orbitContextRuntime||identity.projectId!==sourceProjectId||identity.cardId!==sourceCardId||identity.actorId!==actorId||identity.cardRevision!==payload.cardRevision||identity.workspaceId!==(card.workspace_id??null))throw new HttpException('Manifesto fora do escopo atual.',403);
+    const resolved=await this.resolved(config,card,actorId,compilerPolicyForManifest(record.manifest),knowledgePolicyForManifest(record.manifest));
+    if(hashContextText(resolved.context.prompt)!==promptHash||record.manifest.material.promptHash!==promptHash)throw new HttpException('O contexto compilado mudou desde a captura.',409);
+    const observed=await this.preparedContextManifest(sourceRunId,resolved.project,resolved.context,config,card,actorId,undefined,undefined,record.manifest);
+    if(compareContextManifest(record.manifest,currentContext(observed)).status!=='compatible')throw new HttpException('As fontes do contexto mudaram; gere uma nova execução.',409);
+    return {authorized:true,dispatchDigest};
   }
   async save(id:string,user:string,input:unknown){
     const card=await this.card(id,user);let config:ExecutionConfig;
@@ -157,14 +233,17 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
   }
   async enqueue(id:string,user:string,body:{request_key?:string;workspace_mode?:'isolated'}){
     assertAiCodeDevelopmentAllowed(orbitContextRuntime);
-    if(String(orbitContextRuntime)==='prod')throw new HttpException({code:'forge_card_dispatch_unavailable',message:'O envio de execuções de cartão ao Forge ainda está indisponível.'},503);
-    assertLocalCodeExecutionAllowed(orbitContextRuntime);
+    const remote=String(orbitContextRuntime)==='prod';
+    if(!remote)assertLocalCodeExecutionAllowed(orbitContextRuntime);
     await this.layouts?.assertExecutionAllowed(id,user);
     const card=await this.card(id,user),config=await this.config(id);
     if(body.workspace_mode!==undefined&&body.workspace_mode!=='isolated')throw new HttpException('Modo de workspace inválido.',400);
+    if(remote&&body.workspace_mode==='isolated')throw new HttpException({code:'forge_isolated_checkout_unavailable',message:'Esta execução requer workspace compartilhado; checkout isolado remoto ainda não está habilitado.'},409);
     // A repeated request retains the original run even if HEAD or the card changed.
     if(body.request_key){const previous=await this.db.one('SELECT id,status FROM card_runs WHERE card_id=$1 AND request_key=$2',[id,body.request_key]);if(previous)return {id:previous.id,status:previous.status};}
     if(!config.enabled)throw new HttpException('Habilite a execução neste cartão.',409);
+    if(remote&&config.executor!=='codex')throw new HttpException({code:'forge_executor_required',message:'No Workspace, a execução de desenvolvimento precisa usar o executor Codex do Forge.'},409);
+    if(remote&&config.integrations.length)throw new HttpException({code:'forge_integrations_unavailable',message:'A execução com integrações ainda não está ligada ao catálogo e às conexões do Forge.'},409);
     let checkoutRequest:Awaited<ReturnType<typeof captureIsolationRequest>>|undefined;
     let prepared:Awaited<ReturnType<CardExecutionService['resolved']>>;
     let preparedManifest:ContextManifest;
@@ -185,18 +264,44 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if(checkoutRequest)await validateIsolationRequest({...prepared.project,workspace_id:card.workspace_id},checkoutRequest);
     }catch(error){throw new HttpException({message:redact((error as Error).message)},400)}
     const key=body.request_key||randomUUID();if(typeof key!=='string'||key.length>150)throw new HttpException('Chave de execução inválida.',400);
-    const client=await this.db.pool.connect();try{
+    const client=await this.db.pool.connect();let remoteDispatch:ForgeRunDispatch|undefined,committed=false;try{
       await client.query('BEGIN');
       const run=await this.runs.enqueue(client,card,user,config,key,checkoutRequest,async(client,inserted)=>{
         const manifest=createContextManifest({identity:{...preparedManifest.identity,runId:inserted.id},sources:preparedManifest.sources,configuration:preparedManifest.configuration,git:preparedManifest.git,checkout:preparedManifest.checkout,assemblyPolicy:preparedManifest.assemblyPolicy,material:preparedManifest.material,capturedAt:preparedManifest.capturedAt});
         const record=await this.contextManifests.store(client,manifest);
         await client.query("UPDATE card_runs SET input=input||jsonb_build_object('context_manifest_id',$2::text) WHERE id=$1",[inserted.id,record.id]);
+        if(remote){
+          const workingDirectory=relative(prepared.project.root,prepared.context.workingDirectory).split('\\').join('/')||'.';
+          const dispatchBase:Omit<ForgeRunDispatch,'dispatchDigest'>={sourceRuntime:'prod',sourceRunId:inserted.id,sourceCardId:card.id,sourceProjectId:prepared.project.id,actorId:user,cardRevision:card.card_revision,contextManifestId:record.id,contextManifestHash:record.manifest.integrityHash,promptHash:hashContextText(prepared.context.prompt),title:card.title,prompt:prepared.context.prompt,workingDirectory,action:config.action as ForgeRunDispatch['action'],permissions:config.permissions,...(config.context.write_scope?{writeScope:config.context.write_scope}:{})};
+          remoteDispatch={...dispatchBase,dispatchDigest:''};remoteDispatch.dispatchDigest=forgeRunDispatchDigest(remoteDispatch);
+          await client.query("UPDATE card_runs SET metadata=jsonb_set(COALESCE(metadata,'{}'::jsonb),'{forge_remote}',$2::jsonb,true) WHERE id=$1",[inserted.id,JSON.stringify({dispatch_digest:remoteDispatch.dispatchDigest,context_manifest_id:record.id,context_manifest_hash:record.manifest.integrityHash,prompt_hash:remoteDispatch.promptHash,state:'queued'})]);
+        }
       });
-      await client.query('COMMIT');this.events.boardChanged(card.board_id,'orbit');return {id:run.id,status:run.status};
-    }catch(error){await client.query('ROLLBACK');if(error instanceof HttpException)throw error;throw new HttpException({message:redact((error as Error).message)},409)}finally{client.release()}
+      await client.query('COMMIT');committed=true;this.events.boardChanged(card.board_id,'orbit');
+      if(remoteDispatch){
+        try{
+          const accepted=await callForgeRunGateway({actorId:user,projectId:remoteDispatch.sourceProjectId,operation:'run_enqueue',run:remoteDispatch}) as {id?:string;status?:string};
+          if(accepted?.id!==run.id)throw new Error('O Forge retornou um identificador diferente.');
+          await this.db.query("UPDATE card_runs SET metadata=jsonb_set(COALESCE(metadata,'{}'::jsonb),'{forge_remote,state}','\"dispatched\"'::jsonb,true) WHERE id=$1 AND status='queued'",[run.id]);
+        }catch{
+          await this.db.query("UPDATE card_runs SET status='failed',stage='dispatch',error='Não foi possível encaminhar a execução ao Forge.',finished_at=now(),metadata=jsonb_set(COALESCE(metadata,'{}'::jsonb),'{forge_remote,state}','\"dispatch_failed\"'::jsonb,true) WHERE id=$1 AND status='queued'",[run.id]);
+          await this.db.query("INSERT INTO card_run_logs(run_id,stage,message) VALUES($1,'dispatch','Não foi possível encaminhar a execução ao Forge.')",[run.id]);
+          throw new HttpException({code:'forge_dispatch_unavailable',message:'O Forge não recebeu a execução. A tentativa foi registrada no histórico.'},503);
+        }
+      }
+      return {id:run.id,status:remoteDispatch?'queued':run.status};
+    }catch(error){if(!committed)await client.query('ROLLBACK').catch(()=>undefined);if(error instanceof HttpException)throw error;throw new HttpException({message:redact((error as Error).message)},409)}finally{client.release()}
   }
   async cancel(id:string,user:string){
     await this.runDetail(id,user);
+    if(String(orbitContextRuntime)==='prod'){
+      const remote=await this.db.one<{project_id:string;metadata:RunMetadata}>('SELECT project_id,metadata FROM card_runs WHERE id=$1',[id]);
+      if(remote?.metadata?.forge_remote?.dispatch_digest){
+        const result=await callForgeRunGateway({actorId:user,projectId:remote.project_id,operation:'run_cancel',sourceRunId:id}) as {id?:string};
+        if(result?.id!==id)throw new HttpException('O Forge não confirmou o cancelamento.',503);
+        await this.syncForgeRun(id,user);return {ok:true};
+      }
+    }
     const queued=await this.db.query("UPDATE card_runs SET status='cancelled',cancel_requested=true,error='Cancelado pelo usuário.',finished_at=now(),heartbeat_at=now() WHERE id=$1 AND status='queued' RETURNING id",[id]);
     if(queued.length){await this.db.query("INSERT INTO card_run_logs(run_id,stage,message) VALUES($1,'cancelled','Cancelado pelo usuário.')",[id]);return {ok:true}}
     const running=await this.db.query("UPDATE card_runs SET cancel_requested=true WHERE id=$1 AND status='running' RETURNING id",[id]);
@@ -323,11 +428,54 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if(!controller.signal.aborted){const card=await this.card(run.card_id,run.user_id).catch(()=>null);if(card)await this.features.notify(run.user_id,card.board_id,run.card_id,'card_execution','Falha na execução',`A execução do cartão “${run.input.card.title}” falhou: ${redact((error as Error).message)}`)}
     }finally{clearInterval(heartbeat);this.controllers.delete(run.id);const row=await this.db.one('SELECT board_id FROM lists WHERE id=(SELECT list_id FROM cards WHERE id=$1)',[run.card_id]);if(row)this.events.boardChanged(row.board_id,'orbit')}
   }
+  async acceptWorkspaceRun(input:WorkspaceRunInput,forgeProjectId:string){
+    if(String(orbitContextRuntime)!=='dev')throw new HttpException('Execução remota disponível somente no Forge.',503);
+    const existing=await this.workspaceRuns.enqueue(input,forgeProjectId);
+    return {id:existing.source_run_id,status:existing.status};
+  }
+  async workspaceRunDetail(actorId:string,sourceRunId:string,forgeProjectId:string){return this.workspaceRuns.detail(actorId,sourceRunId,forgeProjectId)}
+  async cancelWorkspaceRun(actorId:string,sourceRunId:string,forgeProjectId:string){
+    const cancelled=await this.workspaceRuns.cancel(actorId,sourceRunId,forgeProjectId);if(!cancelled)return null;
+    this.workspaceRunControllers.get(sourceRunId)?.abort(new Error('Execução cancelada pelo Workspace.'));
+    return {id:sourceRunId,status:cancelled.status};
+  }
   async tick(){
     if(!canExecuteCodeLocally(orbitContextRuntime)||this.active||this.stopping)return;this.active=true;
     try{
       await this.db.query("UPDATE card_runs SET status='failed',error='Worker interrompido. O workspace pode exigir revisão de quarentena.',finished_at=now() WHERE status='running' AND heartbeat_at<now()-interval '2 minutes'");
-      const run=await this.runs.claim();if(run)await this.processRun(run);
+      const run=await this.runs.claim();if(run)await this.processRun(run);else{const remote=await this.workspaceRuns.claim();if(remote)await this.processWorkspaceRun(remote)}
     }catch(error){console.error('Execution worker:',redact((error as Error).message))}finally{this.active=false}
+  }
+  private async processWorkspaceRun(run:WorkspaceRun){
+    assertLocalCodeExecutionAllowed(orbitContextRuntime);
+    const controller=new AbortController(),id=run.source_run_id;
+    this.workspaceRunControllers.set(id,controller);
+    const heartbeat=setInterval(()=>void this.workspaceRuns.heartbeat(id,controller).catch(()=>controller.abort(new Error('A comunicação de ownership da execução remota foi interrompida.'))),2000);heartbeat.unref();
+    let output:ExecutionResult|undefined;
+    try{
+      const input=validateWorkspaceRunInput(run.input);
+      if(input.sourceRunId!==id||input.actorId!==run.actor_id||input.sourceCardId!==run.source_card_id||input.sourceProjectId!==run.source_project_id||input.cardRevision!==run.card_revision||input.contextManifestId!==run.context_manifest_id||input.contextManifestHash!==run.context_manifest_hash||input.promptHash!==run.prompt_hash||input.dispatchDigest!==run.dispatch_digest)throw new Error('Snapshot persistido diverge do contrato da execução.');
+      if(input.action==='implement-feature'&&(!input.permissions.includes('filesystem.write')||!input.permissions.includes('process.execute')))throw new Error('Permissões insuficientes para implementar código.');
+      if(!input.permissions.includes('filesystem.read')||!input.permissions.includes('process.execute'))throw new Error('Permissões insuficientes para execução no Forge.');
+      const project=await this.projects.get(run.forge_project_id,run.actor_id);
+      const workingDirectory=await safePath(project.root,input.workingDirectory,'directory');
+      const executor=this.executors.get('codex');
+      const action=executor.actions.find(item=>item.id===input.action);
+      if(!action||action.permissions.some(permission=>!input.permissions.includes(permission)))throw new Error('A ação do executor exige permissões que não foram autorizadas.');
+      await this.workspaceRuns.stage(id,'authorization','Revalidando cartão, permissões e manifesto no Workspace.');
+      const authorization={operation:'authorize_run',actorId:input.actorId,sourceRunId:input.sourceRunId,sourceCardId:input.sourceCardId,sourceProjectId:input.sourceProjectId,cardRevision:input.cardRevision,contextManifestId:input.contextManifestId,contextManifestHash:input.contextManifestHash,promptHash:input.promptHash,dispatchDigest:input.dispatchDigest};
+      await authorizeWorkspaceRun(authorization);
+      await this.workspaceRuns.stage(id,'context','Manifesto e contexto autorizados pelo Workspace.');
+      await withWorkspaceWriteLease(this.db,{queue:'workspace_remote_runs',runId:id,cardId:input.sourceCardId,projectId:project.id,projectRoot:project.root,workingDirectory,signal:controller.signal},async lease=>{
+        await lease.assertActive();await authorizeWorkspaceRun(authorization);await lease.assertActive();
+        await this.workspaceRuns.stage(id,'executor','Executando Codex na raiz validada do Forge.');
+        const verifyScope=input.writeScope?.length?await captureFileScope(project.root,input.writeScope):null;
+        output=await executor.execute({runId:id,cardId:input.sourceCardId,userId:input.actorId,projectId:project.id,title:input.title,prompt:input.prompt,workingDirectory,projectRoot:project.root,permissions:input.permissions,action:input.action,integrations:[],signal:AbortSignal.any([controller.signal,lease.signal]),writeScope:input.writeScope});
+        if(!output||typeof output.summary!=='string'||!Array.isArray(output.outputs)||output.outputs.length>30||JSON.stringify(output).length>200000)throw new Error('Resultado do executor inválido.');
+        if(verifyScope)await verifyScope();await lease.assertActive();
+      });
+      await this.workspaceRuns.finish(id,'success',output);
+    }catch(error){await this.workspaceRuns.finish(id,controller.signal.aborted?'cancelled':'failed',undefined,redact((error as Error).message));}
+    finally{clearInterval(heartbeat);this.workspaceRunControllers.delete(id)}
   }
 }

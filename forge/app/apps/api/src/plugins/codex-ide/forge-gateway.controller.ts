@@ -8,7 +8,7 @@ type GatewayOptions = {
   dispatch: (payload: Record<string,unknown>) => Promise<unknown>;
 };
 
-const maxBodyBytes=64*1024;
+const maxBodyBytes=1024*1024;
 const header=(req:IncomingMessage,name:string)=>{
   const value=req.headers[name];
   return typeof value==='string'?value:'';
