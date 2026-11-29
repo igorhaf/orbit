@@ -33,6 +33,7 @@ gastro-oceanica/data/*
 control/snapshots/
 control/backups/
 control/state/
+products/control/state/
 **/backups/
 **/.orbit/sessions
 

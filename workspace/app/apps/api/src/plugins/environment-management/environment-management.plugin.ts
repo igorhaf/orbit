@@ -10,7 +10,8 @@ export const environmentManagementPlugin:PluginDefinition={
  routePermission:(_path,method)=>['GET','HEAD'].includes(method)?'environments.read':'environments.manage',
  configuration:[
   {key:'ORBIT_ENVIRONMENT_CONTROL_URL',label:'Endereço privado do CONTROL',secret:false,type:'url'},
-  {key:'ORBIT_ENVIRONMENT_CONTROL_TOKEN',label:'Credencial do CONTROL',secret:true},
+  {key:'ORBIT_ENVIRONMENT_CONTROL_SECRET',label:'Chave da ponte Workspace–Control',secret:true},
+  {key:'ORBIT_ENVIRONMENT_CONTROL_ALLOW_LOOPBACK_HTTP',label:'Permitir HTTP local para o Control',secret:false,type:'boolean'},
  ],
  capabilities:[
   {id:'environments.read',name:'Consultar ambientes e compatibilidade',permissions:['environments.read']},

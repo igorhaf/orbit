@@ -3,6 +3,8 @@ import {environmentUpdateStep} from './plugins/environment-management/delivery-a
 import {environmentManagementPlugin} from './plugins/environment-management/environment-management.plugin';
 import {controlConsolePlugin} from './plugins/environment-management/ai-economy.plugin';
 import {EnvironmentControl,EnvironmentManagementController,CoreCompatibilityReport} from './plugins/environment-management/environment-management';
+import {controlServiceGatewayHandler,controlServiceGatewayPath} from './plugins/environment-management/control-service-gateway';
+import {dispatchControlServiceRequest} from './plugins/environment-management/control-service-dispatch';
 import {ControlService} from './plugins/control-console/control.service';
 import {LegacyControlService} from './plugins/control-console/legacy-control';
 import {RagMonitoringService} from './plugins/control-console/rag-monitoring';
@@ -1381,6 +1383,23 @@ async function bootstrap() {
   });
   app.use((req:Request,res:Response,next:()=>void)=>{if(!['GET','HEAD','OPTIONS'].includes(req.method)&&!req.path.startsWith('/environment-management')&&existsSync(process.env.ORBIT_PLATFORM_MAINTENANCE_FILE || '/data/config/.platform-maintenance.json')){res.status(503).json({message:'Atualização do ambiente em andamento. Tente novamente após a publicação.'});return}next()});
   app.use('/auth/social',urlencoded({extended:false,limit:'16kb'}));
+  const controlServiceGateway=controlServiceGatewayHandler({
+    secret:process.env.ORBIT_ENVIRONMENT_CONTROL_SECRET,
+    allowLoopbackHttp:process.env.ORBIT_ENVIRONMENT_CONTROL_ALLOW_LOOPBACK_HTTP==='1',
+    consumeNonce:async(nonce,expires)=>{
+      const db=app.get(Db);
+      await db.query("DELETE FROM workspace_control_gateway_nonces WHERE expires_at < now() - interval '1 minute'");
+      return Boolean(await db.one('INSERT INTO workspace_control_gateway_nonces(nonce,expires_at) VALUES($1,to_timestamp($2::double precision / 1000)) ON CONFLICT DO NOTHING RETURNING nonce',[nonce,expires]));
+    },
+    dispatch:request=>dispatchControlServiceRequest(request,{
+      db:app.get(Db),access:app.get(AccessService),control:app.get(EnvironmentControl),report:app.get(CoreCompatibilityReport),
+      provisioning:app.get(EnvironmentProvisioningService),spider:app.get(SpiderOperationsService),
+    }),
+  });
+  app.use((req:Request,res:Response,next:NextFunction)=>{
+    if(req.url!==controlServiceGatewayPath){next();return;}
+    void controlServiceGateway(req,res);
+  });
   app.use(json({limit:'16mb'}));
   app.use(app.get(MonitoringService).requestMiddleware);
   const plugins=app.get(PluginRegistry);

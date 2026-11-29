@@ -20,6 +20,25 @@ export const migrationEquivalenceGroups = [
   { checksum: '4d00767d9d0f8a6ecae419ff72369c40013618b54d2bbd9d9152281516ef25e2', versions: ['150_notification_web_push.sql', '217_notification_web_push.sql'] },
 ] as const;
 
+/**
+ * Explicit checksum transitions for migrations that were safely retired from
+ * clean product installs after their domain schema moved to an opt-in plugin.
+ * The stored ledger value is preserved; only this exact old/current pair is
+ * accepted, and no SQL is reapplied for an already-recorded migration.
+ */
+export const migrationChecksumReplacements = [
+  {
+    version: '225_cms_toolkit.sql',
+    previousChecksum: 'a894c83641b7ddc226d8c084891238a1256dbe3adac1580ff14cd094e103e023',
+    currentChecksum: 'e959fe7f4298ccf4df3347d78a8f760d37aeeb5582325523e9b72b8ba35eae47',
+  },
+] as const;
+
+export function acceptsAppliedMigrationChecksumReplacement(version: string, appliedChecksum: string, currentChecksum: string): boolean {
+  return migrationChecksumReplacements.some(replacement => replacement.version === version
+    && replacement.previousChecksum === appliedChecksum && replacement.currentChecksum === currentChecksum);
+}
+
 export interface MigrationLedgerClient {
   query(sql: string, params?: unknown[]): Promise<{ rows: Array<{ version?: unknown; checksum?: unknown }> }>;
 }

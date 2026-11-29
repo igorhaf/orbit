@@ -1,8 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { findAppliedEquivalentMigration, migrationEquivalenceGroups } from './migration-equivalence';
+import { acceptsAppliedMigrationChecksumReplacement, findAppliedEquivalentMigration, migrationChecksumReplacements, migrationEquivalenceGroups } from './migration-equivalence';
 
 const emailChangeChecksum = '985d10aad74fe540026d151a8b82a6bf5b93b6f837fbf80b73aa598d0bb7687b';
+
+test('accepts only the checksum-pinned retirement of the historical CMS migration', () => {
+  const replacement = migrationChecksumReplacements[0];
+  assert.equal(acceptsAppliedMigrationChecksumReplacement(replacement.version, replacement.previousChecksum, replacement.currentChecksum), true);
+  assert.equal(acceptsAppliedMigrationChecksumReplacement(replacement.version, replacement.previousChecksum, '0'.repeat(64)), false);
+  assert.equal(acceptsAppliedMigrationChecksumReplacement('226_other.sql', replacement.previousChecksum, replacement.currentChecksum), false);
+  assert.equal(acceptsAppliedMigrationChecksumReplacement(replacement.version, '0'.repeat(64), replacement.currentChecksum), false);
+});
+
 test('finds only explicitly registered and checksum-identical migration aliases', async () => {
   const queries: Array<{ sql: string; params?: unknown[] }> = [];
   const client = {

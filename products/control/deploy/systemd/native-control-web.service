@@ -1,0 +1,18 @@
+[Unit]
+Description=Orbita Control Web
+After=network.target native-control-api.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/projetos/orbit/products/control/app/apps/web
+EnvironmentFile=%h/projetos/orbit/products/control/.env
+Environment=PATH=%h/.nvm/versions/node/v24.20.0/bin:/usr/local/bin:/usr/bin:/bin
+UnsetEnvironment=CODEX_HOME CODEX_BIN OPENAI_API_KEY ANTHROPIC_API_KEY GOOGLE_API_KEY
+ExecStart=/usr/bin/env NODE_ENV=development PORT=3013 ORBIT_ROOT_DIR=%h/projetos/orbit ORBIT_API_PROXY_URL=http://127.0.0.1:4013 THEME=dark NEXT_PUBLIC_ORBIT_THEME=dark %h/.nvm/versions/node/v24.20.0/bin/node %h/projetos/orbit/products/control/app/node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3013
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

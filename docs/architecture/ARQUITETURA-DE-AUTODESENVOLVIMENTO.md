@@ -448,3 +448,54 @@ Adope; ela não foi declarada aprovada por esta mudança. Os demais gaps da
 matriz anterior — incluindo instalação e remoção de plugins pelo Control,
 scaffold realmente derivado do Core e deploy resiliente pelo board — permanecem
 em aberto e não são resolvidos pelo gateway de execução.
+
+### Revalidação operacional Workspace–Control — 2026-11-29
+
+Esta atualização substitui os diagnósticos anteriores deste documento sobre a
+ponte e o monitoramento do Control. Workspace agora encaminha as operações de
+ambiente por uma requisição HMAC de curta duração, com audiência, hash do corpo,
+ID, nonce e allowlist de rotas. Control valida a assinatura e consome o nonce
+na tabela `workspace_control_gateway_nonces` antes de despachar a operação. O
+Workspace verifica `environments.read` ou `environments.manage` antes de assinar;
+as rotas de escrita continuam submetidas às permissões locais do Control.
+
+Para provisionar quadros, Control usa a API autenticada do Workspace com uma
+identidade local de serviço que possui `workspaces.read`, `boards.read`,
+`boards.write` e `projects.write`, além de participação nos Grupos existentes.
+O token fica somente no `.env` privado do Control. A operação passa pela API
+Workspace e mantém a validação e o vínculo `project_environment_id`; não acessa
+o banco Workspace diretamente.
+
+O Control local foi registrado como unidades de usuário
+`native-control-api.service` e `native-control-web.service`, ambas limitadas a
+loopback. O API usa `products/control/control-applications.json` e diretórios
+isolados em `products/control/state/` e `products/control/backups/`. As variáveis
+de runtime são aplicadas depois do ambiente importado pelo systemd para impedir
+que overrides herdados de outro produto apontem o Control para catálogo ou
+estado da Safdoulas. Workspace e Control responderam 200 nos healthchecks; a
+Web do Control respondeu 200 em `http://127.0.0.1:3013/`.
+
+A migration `226_workspace_control_gateway.sql` foi aplicada no banco isolado
+`orbit_control`, e a tabela anti-replay foi confirmada. O ledger histórico da
+migration `225_cms_toolkit.sql` não foi reescrito: a camada compartilhada aceita
+somente o par de checksums antigo/atual explicitamente registrado e não reaplica
+o SQL de uma migration já aplicada. O `shared check` passou em
+`@orbit/core-source` 1.17.133 e `@orbit/ui-source` 1.4.85.
+
+A verificação autenticada ponta a ponta retornou 200 para o inventário de oito
+ambientes, compatibilidade do runtime, monitoramento RAG e métricas de economia
+de IA. O endpoint de provisionamento consultou o Grupo existente pelo token de
+serviço. A credencial bearer antiga do Workspace foi removida da configuração
+local depois da migração para HMAC.
+
+A conciliação também revelou registros CMS indevidos em Rumo e Gastro. Eles
+foram removidos desses dois bootstraps; Forge mantém as definições da fonte de
+verdade e Adope mantém a composição de CMS. `scripts/verify-plugin-compatibility.mjs`
+voltou a passar. `npm run orbit -- core verify --run` passou nas duas etapas:
+reconciliação Forge, projeções compartilhadas, 60 testes do Core sem plugins de
+domínio e builds de Control e Adope. Os builds de API de Rumo e Gastro passaram.
+
+Suites completas de API executadas nesta atualização: Control, 404 aprovados e
+3 ignorados; Workspace, 408 aprovados e 1 ignorado. Os builds de API de Control
+e Workspace também passaram. Serviços e endpoints foram conferidos novamente
+após carregar as configurações locais atualizadas.

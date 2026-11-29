@@ -13,7 +13,7 @@ const children = [];
 let stopping = false;
 function stop(code = 0) { if (stopping) return; stopping = true; for (const child of children) { try { if (process.platform === 'win32') child.kill('SIGTERM'); else if (child.pid) process.kill(-child.pid, 'SIGTERM'); } catch { /* O processo pode ter encerrado. */ } } process.exitCode = code; }
 for (const name of ['api', 'web']) {
-  const env = { ...process.env, API_PORT: String(profile.ports.api), PORT: String(profile.ports.web), WEB_ORIGIN: 'http://localhost:' + profile.ports.web, ORBIT_API_PROXY_URL: 'http://127.0.0.1:' + profile.ports.api, THEME: profile.theme, NEXT_PUBLIC_ORBIT_THEME: profile.theme, ORBIT_ROOT_DIR: orbitRoot };
+  const env = { ...process.env, API_HOST: '127.0.0.1', API_PORT: String(profile.ports.api), PORT: String(profile.ports.web), WEB_ORIGIN: 'http://localhost:' + profile.ports.web, ORBIT_API_PROXY_URL: 'http://127.0.0.1:' + profile.ports.api, THEME: profile.theme, NEXT_PUBLIC_ORBIT_THEME: profile.theme, ORBIT_ROOT_DIR: orbitRoot };
   const child = spawn(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', 'dev', '-w', 'apps/' + name], { cwd, env, stdio: 'inherit', detached: process.platform !== 'win32' });
   children.push(child);
   child.on('error', error => { console.error(error.message); stop(1); });

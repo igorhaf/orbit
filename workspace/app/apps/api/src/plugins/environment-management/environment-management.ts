@@ -4,6 +4,7 @@ import {dirname} from 'node:path';
 import {AccessService,type AccessRequest} from '../../access/access';
 import {PluginRegistry} from '../../execution/registries';
 import {coreVersion,inheritedCoreCompatibility} from '../core-compatibility';
+import {callControlService} from './control-service-request';
 
 /** Publishes a private, secret-free compatibility inventory even in customer instances. */
 @Injectable()
@@ -20,14 +21,11 @@ export class EnvironmentControl{
  private async forward(user:string,path:string,body?:Record<string,unknown>){
   if(!this.plugins.isEnabled('environment-management'))throw new HttpException('A gestão de ambientes está desativada.',409);
   await this.access.require(user,body?'environments.manage':'environments.read');
-  const configured=process.env.ORBIT_ENVIRONMENT_CONTROL_URL,token=process.env.ORBIT_ENVIRONMENT_CONTROL_TOKEN;
-  if(!configured||!token)throw new HttpException('Configure a conexão autenticada com o Control nas configurações do plugin.',409);
+  const configured=process.env.ORBIT_ENVIRONMENT_CONTROL_URL;
+  if(!configured||!process.env.ORBIT_ENVIRONMENT_CONTROL_SECRET)throw new HttpException('Configure a ponte autenticada com o Control nas configurações do plugin.',409);
   let base:URL;try{base=new URL(configured)}catch{throw new HttpException('Endereço do Control inválido.',409)}
-  if(!['http:','https:'].includes(base.protocol)||base.username||base.password||base.search||base.hash)throw new HttpException('Endereço do Control inválido.',409);
-  const target=new URL(path,base.origin);
-  let response:Response;try{response=await fetch(target,{method:body?'POST':'GET',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(20000),redirect:'error'})}catch{throw new HttpException('O Control não respondeu. As operações já registradas continuam independentes da aplicação.',503)}
-  let result:unknown;try{result=await response.json()}catch{result={message:'Resposta inválida do Control.'}}
-  if(!response.ok)throw new HttpException(typeof result==='string'?result:result&&typeof result==='object'?result:{message:'Falha na solicitação ao Control.'},response.status);return result;
+  if(!['http:','https:'].includes(base.protocol)||base.username||base.password||base.pathname!=='/'||base.search||base.hash)throw new HttpException('Endereço do Control inválido.',409);
+  return callControlService(base.origin,path,body?'POST':'GET',body,user);
  }
 }
 @Controller('environment-management')
