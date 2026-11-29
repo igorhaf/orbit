@@ -5,6 +5,7 @@ import {Activity,ArrowUpRight,Cpu,HardDrive,RefreshCw,Server} from 'lucide-react
 import {AccessShell,accessPanel as panel} from '@/components/access-shell';
 import {AuthScreen} from '@/components/auth-screen';
 import {api,type User} from '@/lib/api';
+import {usePluginAvailability} from '@/lib/plugin-availability';
 
 type Component={kind:'api'|'web';status:string;unitStatus?:string;pid?:number;memoryBytes?:number;cpuPercent?:number};
 type Environment={id:string;name:string;path:string;webUrl:string;status:string;health:string;controlsAvailable:boolean;memoryBytes:number;cpuPercent:number;components:Component[]};
@@ -14,17 +15,30 @@ const names:Record<string,string>={running:'Disponível',partial:'Parcial',start
 const tone=(status:string)=>status==='running'?'bg-[#dcfff1] text-[#216e4e]':status==='partial'||status==='starting'?'bg-[#fff7d6] text-[#7f5f01]':status==='failed'?'bg-[#ffebe6] text-[#ae2a19]':'bg-[#e9f2ff] text-[#0c66e4]';
 
 export default function OrbitaOverviewPage(){
+ const availability=usePluginAvailability();
  const [user,setUser]=useState<User|null>(null),[report,setReport]=useState<Overview|null>(null),[error,setError]=useState(''),[updated,setUpdated]=useState('');
  useEffect(()=>{let active=true;void api<User>('/auth/me').then(value=>{if(active)setUser(value)}).catch(()=>undefined);return()=>{active=false}},[]);
  const refresh=useCallback(async()=>{try{const value=await api<Overview>('/environment-management/overview');setReport(value);setUpdated(new Date().toISOString());setError('')}catch(cause){setError((cause as Error).message)}},[]);
  useEffect(()=>{let active=true,inFlight=false;const load=async()=>{if(inFlight)return;inFlight=true;try{const value=await api<Overview>('/environment-management/overview');if(active){setReport(value);setUpdated(new Date().toISOString());setError('')}}catch(cause){if(active)setError((cause as Error).message)}finally{inFlight=false}};void load();const timer=window.setInterval(()=>void load(),5000);return()=>{active=false;clearInterval(timer)}},[]);
  if(!user)return <AuthScreen onDone={setUser}/>;
  const total=report?.host.totalBytes||0,available=report?.host.availableBytes||0;
+ const operationLinks=[
+  ['/environments','Ambientes','Saúde, versões e operações'],
+  ['/rag-monitoring','Monitoramento RAG','Recuperação e contexto'],
+  ['/ai-economy','Economia de IA','Consumo observado e estimativas'],
+  ['/release-pipeline','Deploy de produção','Pipeline Forge → Workspace'],
+  ...(availability.enabled('environment-management','environments.manage')?[
+   ['/provisioning','Criar ambiente e quadro','Cadastro controlado com projeto vinculado'],
+  ]:[]),
+  ...(availability.enabled('environment-management','environments.read')?[
+   ['/spider-operations','Rastreios externos','Acompanhar evidências e demandas propostas'],
+  ]:[]),
+ ];
  return <AccessShell user={user} title="Visão geral da Orbita">
   <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="max-w-3xl text-sm text-[#626f86]">Estado operacional, recursos do host e disponibilidade dos ambientes.</p><p className="mt-1 text-xs text-[#626f86]" aria-live="polite">{updated?`Atualizado ${new Date(updated).toLocaleTimeString('pt-BR')} · atualização a cada 5 segundos`:'Conectando à telemetria…'}</p></div><button onClick={()=>void refresh()} className="min-h-11 rounded-lg border border-[#c1c7d0] bg-white px-4 text-sm font-semibold"><RefreshCw size={15} className="mr-2 inline"/>Atualizar</button></div>
   {error&&<p role="alert" className="rounded-lg bg-[#ffebe6] p-4 text-sm text-[#ae2a19]">Telemetria indisponível: {error}</p>}
+  <nav aria-label="Painéis de operação" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">{operationLinks.map(([href,title,description])=><a key={href} href={href} className="rounded-xl border border-[#dfe1e6] bg-white p-4 hover:border-[#0c66e4]"><strong className="block text-sm">{title}</strong><span className="mt-1 block text-xs text-[#626f86]">{description}</span></a>)}</nav>
   {report&&<>
-   <nav aria-label="Painéis de operação" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">{[['/environments','Ambientes','Saúde, versões e pipeline'],['/rag-monitoring','Monitoramento RAG','Recuperação e contexto'],['/ai-economy','Economia de IA','Média e cobertura estimadas'],['/release-pipeline','Deploy de produção','Pipeline Forge → Workspace']].map(([href,title,description])=><a key={href} href={href} className="rounded-xl border border-[#dfe1e6] bg-white p-4 hover:border-[#0c66e4]"><strong className="block text-sm">{title}</strong><span className="mt-1 block text-xs text-[#626f86]">{description}</span></a>)}</nav>
    <section aria-label="Recursos do host" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
     <Metric icon={<Cpu size={17}/>} label="CPU do host" value={`${report.host.cpuPercent.toFixed(1)}%`} detail={`${report.host.cpuCount} núcleos`}/>
     <Metric icon={<HardDrive size={17}/>} label="Memória disponível" value={formatBytes(available)} detail={`${formatBytes(Math.max(0,total-available))} usados de ${formatBytes(total)}`}/>

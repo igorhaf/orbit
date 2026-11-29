@@ -20,11 +20,13 @@ Esse trabalho também requer snapshot transacional na origem, endpoint de autori
 
 ## Configuração pendente no host
 
-- Aplicar `227_workspace_dispatch.sql` apenas no banco do Forge. A migração cria o registro de nonces do planejamento.
+- A migração `227_workspace_dispatch.sql` foi aplicada em 2026-11-29 ao banco local de desenvolvimento do Forge (`orbit_native_dev`). O checksum foi registrado em `schema_migrations` e a tabela de nonces foi confirmada. Essa migração cobre somente o replay do gateway de planejamento; ela não habilita a execução remota de cartões.
 - Configurar `ORBIT_FORGE_CODEX_SECRET` nos dois serviços por meio do mecanismo de segredos do host. Provisionar credencial dedicada com ao menos 32 bytes e manter essa chave fora dos subprocessos.
 - Configurar no Workspace `ORBIT_FORGE_CODEX_ORIGIN` com a origem HTTPS privada do Forge. O Forge pode terminar TLS no listener Nest com `ORBIT_FORGE_TLS_CERT_PATH` e `ORBIT_FORGE_TLS_KEY_PATH`. O cliente precisa confiar na CA usada. Restringir a rota na rede e validar a compatibilidade com o encaminhamento e as sondas do host.
 - HTTP direto aceita apenas IPv4 ou IPv6 de loopback, mediante `ORBIT_ENV=development` e `ORBIT_FORGE_CODEX_LOOPBACK_HTTP=1` nos dois hosts. O Forge rejeita cabeçalhos de encaminhamento nesse modo.
 - Provisionar no Forge o mapeamento `ORBIT_FORGE_CODEX_PROJECT_MAP` como JSON de UUID de projeto Workspace para UUID de projeto Forge. Prover contas com o mesmo identificador de ator em ambos os serviços, acesso ao respectivo projeto e permissões conforme a ação. O mapeamento não concede acesso.
 - Homologar versão e opções do app-server Codex, TLS, replay com PostgreSQL, retomada e cancelamento em dois serviços isolados. A implantação do planejamento não habilita a execução de cartões. A homologação da execução depende do supervisor externo, das worktrees e da fronteira de autoridade descrita acima.
 
-O checkout não foi publicado e nenhuma migração foi aplicada.
+Estado local em 2026-11-29: o gateway de desenvolvimento foi provisionado nos `.env` ignorados pelo Git. Uma chave de serviço aleatória foi gravada nos dois arquivos com permissão `0600`; Workspace aponta para `http://127.0.0.1:4001` e Forge contém seis mapeamentos explícitos de projetos. A identidade ROOT e a propriedade desses projetos foram conferidas nos bancos isolados. O runtime host injeta `ORBIT_ENV=development`, exigido pelo transporte loopback. O host de produção ainda requer origem HTTPS, certificado confiável, segredo e mapeamento próprios. O banco local teve de ser consultado como usuário PostgreSQL do sistema porque os hostnames dos `.env` não resolvem fora da rede dos serviços.
+
+O código e a migração foram publicados no monorepo pela tag `NA-RC5`. Os serviços não foram reiniciados nesta etapa; a integração ainda precisa de um teste funcional quando Forge e Workspace forem iniciados pelo launcher do produto.

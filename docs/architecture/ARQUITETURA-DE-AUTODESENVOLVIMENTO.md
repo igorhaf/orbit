@@ -219,6 +219,33 @@ dedicada; o Control registra a identidade dessa credencial, não uma identidade
 delegada comprovada do usuário original. Não existe ainda contrato de identidade
 federada entre esses bancos isolados.
 
+## Revisão de implementação em 2026-11-29
+
+- O cabeçalho do Workspace agora oferece acesso direto a **Operações** no menu
+  principal e no menu móvel, condicionado ao plugin e à permissão
+  `environments.read`. A visão geral mantém os atalhos de ambientes, RAG,
+  economia de IA e pipeline, e também expõe provisionamento e rastreios quando
+  as permissões correspondentes existem. As telas usam a fachada autenticada
+  do Workspace para consultar o Control.
+- Essas rotas continuam identificadas como parte do Orbita Workspace, evitando
+  que o usuário precise trocar para uma segunda interface para acompanhar as
+  operações diárias.
+- A dependência de `delivery` foi removida do contrato
+  `environment-management` no Forge e em Safdoulas. O catálogo dos seis
+  runtimes agora passa pela verificação de compatibilidade, e o teste do Forge
+  confirma que desligar Delivery não desativa a gestão de ambientes.
+- A migração `227_workspace_dispatch.sql` foi aplicada e verificada apenas no
+  banco local de desenvolvimento do Forge (`orbit_native_dev`). O gateway local
+  agora tem chave de serviço compartilhada, origem loopback e seis projetos
+  mapeados nos `.env` ignorados pelo Git; identidade e propriedade dos projetos
+  foram conferidas nos bancos isolados. Os processos não foram reiniciados, então
+  falta validar o planejamento remoto com os dois serviços ativos. Produção
+  ainda precisa de configuração HTTPS própria.
+- A execução de cartões ainda retorna 503 no Workspace. Este continua sendo o
+  próximo fluxo de desenvolvimento: despachar snapshot de origem e revisão,
+  revalidar autorização no Workspace no limite do executor Forge e devolver
+  estados/eventos duráveis ao cartão sem iniciar worker de código no Workspace.
+
 Para completar a consolidação, Control precisa aceitar uma asserção de ator
 delegado assinada (ou uma troca de credenciais de curta duração) e aplicar suas
 próprias permissões ao ator mapeado. A Loja deve então chamar APIs versionadas

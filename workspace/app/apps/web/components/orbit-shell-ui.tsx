@@ -18,7 +18,7 @@ import { usePathname, useRouter } from 'next/navigation';
 
 import Image from 'next/image';
 
-import { Bell, CalendarDays, Check, ChevronDown, FolderKanban, Home, LayoutDashboard, LogOut, Wrench, Menu, DatabaseBackup, Archive, Moon, Search, Settings, Star, Sun, Undo2, Redo2, UserRound, X, Pin, PinOff, CreditCard, CheckSquare, Inbox, NotebookPen, Vault, FolderOpen, GripVertical, MoreHorizontal, Paintbrush } from 'lucide-react';
+import { Activity, Bell, CalendarDays, Check, ChevronDown, FolderKanban, Home, LayoutDashboard, LogOut, Wrench, Menu, DatabaseBackup, Archive, Moon, Search, Settings, Star, Sun, Undo2, Redo2, UserRound, X, Pin, PinOff, CreditCard, CheckSquare, Inbox, NotebookPen, Vault, FolderOpen, GripVertical, MoreHorizontal, Paintbrush } from 'lucide-react';
 
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useDroppable, useSensor, useSensors, DragEndEvent } from '@dnd-kit/core';
 
@@ -96,8 +96,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
   const {canCreateBoard,canCreateProject,boardCreators}=useCreationAvailability();
   const router = useRouter();
   const pathname = usePathname();
-  const isControlSurface = pathname === '/environments' || pathname.startsWith('/environments/') || pathname === '/release-pipeline' || pathname.startsWith('/release-pipeline/') || pathname === '/ai-economy' || pathname.startsWith('/ai-economy/');
-  const productLabel = isControlSurface ? 'Orbita Control' : 'Orbita Workspace';
+  const productLabel = 'Orbita Workspace';
   const accountSnapshot=useSyncExternalStore(subscribeAccountSnapshot,getAccountSnapshot,getServerAccountSnapshot);
   const [userState, updateUser] = useState<User | null>(initialUser);
   const user=useMemo(()=>userState??parseAccountSnapshot(accountSnapshot),[accountSnapshot,userState]);
@@ -350,6 +349,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
   const mobileLinks = [
     {label:'Home',href:'/',icon:Home},
     {label:'Quadros',href:'/boards',icon:LayoutDashboard},
+    ...(pluginEnabled('environment-management','environments.read')&&canUse('environments.read')?[{label:'Operações Orbita',href:'/overview',icon:Activity}]:[]),
     ...(canUse('calendar.read')?[{label:'Calendário',href:'/calendar',icon:CalendarDays}]:[]),
     ...(pluginEnabled('planner')?[{label:'Planner',href:'/planner',icon:CalendarDays}]:[]),
     {label:'Inbox',href:'/inbox',icon:Inbox},
@@ -430,6 +430,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
 
     <nav className="ml-1 hidden items-center gap-1 lg:flex">
       <button onClick={() => router.push('/')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]">Home</button>
+      {pluginEnabled('environment-management','environments.read')&&canUse('environments.read')&&<button onClick={() => router.push('/overview')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><Activity size={15} className="mr-1 inline"/>Operações</button>}
       <div ref={boardsMenuRef} className="relative" onMouseLeave={() => { if (panel === 'boards') setPanel(null); }}>
         <button ref={boardsTriggerRef} onClick={() => setPanel(panel === 'boards' ? null : 'boards')} aria-expanded={panel === 'boards'} aria-controls="orbit-boards-menu" className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]">Quadros <ChevronDown size={13} className="inline"/></button>
         {panel === 'boards' && <div id="orbit-boards-menu" role="region" aria-label="Alternar quadro" className="absolute left-0 top-full z-40 w-72 rounded-lg border border-[#dfe1e6] bg-white p-2 shadow-dialog">

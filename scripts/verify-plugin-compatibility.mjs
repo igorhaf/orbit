@@ -212,7 +212,7 @@ for (const [environment, identity] of Object.entries(productIdentity)) {
     if (environment === 'workspace' || environment === 'safdoulas') {
       const shell = readFileSync(resolve(app, 'apps/web/components/orbit-shell-ui.tsx'), 'utf8');
       const hasProductBrand = environment === 'workspace'
-        ? shell.includes("const productLabel = isControlSurface ? 'Orbita Control' : 'Orbita Workspace'") && shell.includes('{productLabel}</span>')
+        ? shell.includes("const productLabel = 'Orbita Workspace'") && shell.includes('{productLabel}</span>')
         : shell.includes(`sm:inline">${identity.name}</span>`);
       if (!hasProductBrand) errors.push(`${environment}: cabeçalho exibe a marca genérica da Orbita`);
     } else {

@@ -4,7 +4,6 @@ export const environmentManagementPlugin:PluginDefinition={
  id:'environment-management',
  name:'Ambientes e atualizações',
  version:'1.0.0',
- dependencies:['delivery'],
  coreCompatibility:{minVersion:'1.0.0',maxExclusive:'2.0.0',pluginApiVersion:1},
  description:'Atualizações do core entre ambientes, compatibilidade, verificações e histórico de publicação.',
  handlesRoute:path=>/^\/environment-management(?:\/|$)/.test(path),
