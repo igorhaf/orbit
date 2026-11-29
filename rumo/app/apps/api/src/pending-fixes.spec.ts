@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { test } from 'node:test';
-import { chmod, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { chmod, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CodexAiService, codexErrorMessage } from './codex-ai';
 import { PromptSessionsService } from './prompt-sessions';
-import { orbitArchitecturePrompt } from './orbit-architecture';
+import { orbitArchitecturePrompt, orbitContextRuntime } from './orbit-architecture';
+import { canExecuteCodeLocally } from './execution/runtime-code-policy';
 import { withWorkspaceWriteLease } from './execution/workspace-coordinator';
 
 function codexServiceAt(home:string){
@@ -56,18 +57,17 @@ test('Codex errors explain authentication, unavailable models and CLI incompatib
 test('Codex receives long prompts through stdin instead of process arguments',async()=>{
   const directory=await mkdtemp(join(tmpdir(),'orbit-codex-test-'));
   const executable=join(directory,'fake-codex.mjs');
-  const previousBin=process.env.CODEX_BIN;const previousHome=process.env.CODEX_HOME;
+  const previousBin=process.env.CODEX_BIN;
   const prompt='context '.repeat(20_000);
   try{
     await writeFile(executable,`#!/usr/bin/env node\nimport {writeFile} from 'node:fs/promises';\nconst args=process.argv.slice(2);\nconst output=args[args.indexOf('--output-last-message')+1];\nif(args.at(-1)!=='-'||args.includes('--dangerously-bypass-approvals-and-sandbox')||args[args.indexOf('--sandbox')+1]!=='read-only')process.exit(2);\nlet prompt='';for await(const chunk of process.stdin)prompt+=chunk;\nawait writeFile(output,String(prompt.length));\n`);
     await chmod(executable,0o755);
-    process.env.CODEX_BIN=executable;process.env.CODEX_HOME=directory;
+    process.env.CODEX_BIN=executable;
     assert.match(orbitArchitecturePrompt,/Delegação em demandas Orbit é opcional/);
     assert.match(orbitArchitecturePrompt,/respeite context\.write_scope/);
     assert.equal(await codexServiceAt(directory).complete(prompt,'gpt-6-luna','high'),String(`${orbitArchitecturePrompt}\n\n${prompt}`.length));
   }finally{
     if(previousBin===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=previousBin;
-    if(previousHome===undefined)delete process.env.CODEX_HOME;else process.env.CODEX_HOME=previousHome;
     await rm(directory,{recursive:true,force:true});
   }
 });
@@ -75,57 +75,83 @@ test('Codex receives long prompts through stdin instead of process arguments',as
 test('Codex kills a silent process after the inactivity deadline',async()=>{
   const directory=await mkdtemp(join(tmpdir(),'orbit-codex-idle-'));
   const executable=join(directory,'silent-codex.mjs');
-  const previous={bin:process.env.CODEX_BIN,home:process.env.CODEX_HOME,idle:process.env.CODEX_AI_TIMEOUT_MS,max:process.env.CODEX_AI_MAX_RUNTIME_MS};
+  const previous={bin:process.env.CODEX_BIN,idle:process.env.CODEX_AI_TIMEOUT_MS,max:process.env.CODEX_AI_MAX_RUNTIME_MS};
   try{
     await writeFile(executable,`#!/usr/bin/env node\nawait new Promise(resolve=>setTimeout(resolve,5000));\n`);
     await chmod(executable,0o755);
-    process.env.CODEX_BIN=executable;process.env.CODEX_HOME=directory;process.env.CODEX_AI_TIMEOUT_MS='120';process.env.CODEX_AI_MAX_RUNTIME_MS='2000';
+    process.env.CODEX_BIN=executable;process.env.CODEX_AI_TIMEOUT_MS='120';process.env.CODEX_AI_MAX_RUNTIME_MS='2000';
     await assert.rejects(()=>codexServiceAt(directory).complete('travou','gpt-6-luna','low'),/inatividade/);
   }finally{
     if(previous.bin===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=previous.bin;
-    if(previous.home===undefined)delete process.env.CODEX_HOME;else process.env.CODEX_HOME=previous.home;
     if(previous.idle===undefined)delete process.env.CODEX_AI_TIMEOUT_MS;else process.env.CODEX_AI_TIMEOUT_MS=previous.idle;
     if(previous.max===undefined)delete process.env.CODEX_AI_MAX_RUNTIME_MS;else process.env.CODEX_AI_MAX_RUNTIME_MS=previous.max;
     await rm(directory,{recursive:true,force:true});
   }
 });
 
-test('Codex enforces an absolute deadline even when a process keeps producing output',async()=>{
-  const directory=await mkdtemp(join(tmpdir(),'orbit-codex-deadline-'));
-  const executable=join(directory,'chatty-codex.mjs');
-  const previous={bin:process.env.CODEX_BIN,home:process.env.CODEX_HOME,idle:process.env.CODEX_AI_TIMEOUT_MS,max:process.env.CODEX_AI_MAX_RUNTIME_MS};
-  try{
-    await writeFile(executable,`#!/usr/bin/env node\nsetInterval(()=>process.stdout.write('still alive\\n'),15);\n`);
-    await chmod(executable,0o755);
-    process.env.CODEX_BIN=executable;process.env.CODEX_HOME=directory;process.env.CODEX_AI_TIMEOUT_MS='500';process.env.CODEX_AI_MAX_RUNTIME_MS='160';
-    await assert.rejects(()=>guardedCodex(directory,()=>codexServiceAt(directory).execute('travou',directory,'gpt-6-luna','low',()=>undefined)),error=>/tempo máximo/.test(errorChain(error)));
-  }finally{
-    if(previous.bin===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=previous.bin;
-    if(previous.home===undefined)delete process.env.CODEX_HOME;else process.env.CODEX_HOME=previous.home;
-    if(previous.idle===undefined)delete process.env.CODEX_AI_TIMEOUT_MS;else process.env.CODEX_AI_TIMEOUT_MS=previous.idle;
-    if(previous.max===undefined)delete process.env.CODEX_AI_MAX_RUNTIME_MS;else process.env.CODEX_AI_MAX_RUNTIME_MS=previous.max;
-    await rm(directory,{recursive:true,force:true});
-  }
-});
+if (canExecuteCodeLocally(orbitContextRuntime)) {
+  test('Codex enforces an absolute deadline even when a process keeps producing output',async()=>{
+    const directory=await mkdtemp(join(tmpdir(),'orbit-codex-deadline-'));
+    const executable=join(directory,'chatty-codex.mjs');
+    const previous={bin:process.env.CODEX_BIN,idle:process.env.CODEX_AI_TIMEOUT_MS,max:process.env.CODEX_AI_MAX_RUNTIME_MS};
+    try{
+      await writeFile(executable,`#!/usr/bin/env node\nsetInterval(()=>process.stdout.write('still alive\\n'),15);\n`);
+      await chmod(executable,0o755);
+      process.env.CODEX_BIN=executable;process.env.CODEX_AI_TIMEOUT_MS='500';process.env.CODEX_AI_MAX_RUNTIME_MS='160';
+      await assert.rejects(()=>guardedCodex(directory,()=>codexServiceAt(directory).execute('travou',directory,'gpt-6-luna','low',()=>undefined)),error=>/tempo máximo/.test(errorChain(error)));
+    }finally{
+      if(previous.bin===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=previous.bin;
+      if(previous.idle===undefined)delete process.env.CODEX_AI_TIMEOUT_MS;else process.env.CODEX_AI_TIMEOUT_MS=previous.idle;
+      if(previous.max===undefined)delete process.env.CODEX_AI_MAX_RUNTIME_MS;else process.env.CODEX_AI_MAX_RUNTIME_MS=previous.max;
+      await rm(directory,{recursive:true,force:true});
+    }
+  });
 
-test('Codex stops promptly when the run is no longer owned by its worker',async()=>{
-  const directory=await mkdtemp(join(tmpdir(),'orbit-codex-orphan-'));
-  const executable=join(directory,'orphan-codex.mjs');
-  const previous={bin:process.env.CODEX_BIN,home:process.env.CODEX_HOME,idle:process.env.CODEX_AI_TIMEOUT_MS,max:process.env.CODEX_AI_MAX_RUNTIME_MS,heartbeat:process.env.CODEX_AI_HEARTBEAT_INTERVAL_MS};
-  try{
-    await writeFile(executable,`#!/usr/bin/env node\nsetInterval(()=>process.stdout.write('still alive\\n'),15);\n`);
-    await chmod(executable,0o755);
-    process.env.CODEX_BIN=executable;process.env.CODEX_HOME=directory;process.env.CODEX_AI_TIMEOUT_MS='1000';process.env.CODEX_AI_MAX_RUNTIME_MS='2000';process.env.CODEX_AI_HEARTBEAT_INTERVAL_MS='100';
-    await assert.rejects(()=>guardedCodex(directory,()=>codexServiceAt(directory).execute('órfão',directory,'gpt-6-luna','low',()=>undefined,null,undefined,()=>false)),error=>/não está mais ativa/.test(errorChain(error)));
-  }finally{
-    if(previous.bin===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=previous.bin;
-    if(previous.home===undefined)delete process.env.CODEX_HOME;else process.env.CODEX_HOME=previous.home;
-    if(previous.idle===undefined)delete process.env.CODEX_AI_TIMEOUT_MS;else process.env.CODEX_AI_TIMEOUT_MS=previous.idle;
-    if(previous.max===undefined)delete process.env.CODEX_AI_MAX_RUNTIME_MS;else process.env.CODEX_AI_MAX_RUNTIME_MS=previous.max;
-    if(previous.heartbeat===undefined)delete process.env.CODEX_AI_HEARTBEAT_INTERVAL_MS;else process.env.CODEX_AI_HEARTBEAT_INTERVAL_MS=previous.heartbeat;
-    await rm(directory,{recursive:true,force:true});
-  }
-});
+  test('Codex stops promptly when the run is no longer owned by its worker',async()=>{
+    const directory=await mkdtemp(join(tmpdir(),'orbit-codex-orphan-'));
+    const executable=join(directory,'orphan-codex.mjs');
+    const previous={bin:process.env.CODEX_BIN,idle:process.env.CODEX_AI_TIMEOUT_MS,max:process.env.CODEX_AI_MAX_RUNTIME_MS,heartbeat:process.env.CODEX_AI_HEARTBEAT_INTERVAL_MS};
+    try{
+      await writeFile(executable,`#!/usr/bin/env node\nsetInterval(()=>process.stdout.write('still alive\\n'),15);\n`);
+      await chmod(executable,0o755);
+      process.env.CODEX_BIN=executable;process.env.CODEX_AI_TIMEOUT_MS='1000';process.env.CODEX_AI_MAX_RUNTIME_MS='2000';process.env.CODEX_AI_HEARTBEAT_INTERVAL_MS='100';
+      await assert.rejects(()=>guardedCodex(directory,()=>codexServiceAt(directory).execute('órfão',directory,'gpt-6-luna','low',()=>undefined,null,undefined,()=>false)),error=>/não está mais ativa/.test(errorChain(error)));
+    }finally{
+      if(previous.bin===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=previous.bin;
+      if(previous.idle===undefined)delete process.env.CODEX_AI_TIMEOUT_MS;else process.env.CODEX_AI_TIMEOUT_MS=previous.idle;
+      if(previous.max===undefined)delete process.env.CODEX_AI_MAX_RUNTIME_MS;else process.env.CODEX_AI_MAX_RUNTIME_MS=previous.max;
+      if(previous.heartbeat===undefined)delete process.env.CODEX_AI_HEARTBEAT_INTERVAL_MS;else process.env.CODEX_AI_HEARTBEAT_INTERVAL_MS=previous.heartbeat;
+      await rm(directory,{recursive:true,force:true});
+    }
+  });
+} else if (['prod'].includes(orbitContextRuntime)) {
+  test('Workspace rejects mutable Codex execution before starting a local process',async()=>{
+    const directory=await mkdtemp(join(tmpdir(),'orbit-codex-denied-'));
+    try{
+      const service=new CodexAiService();
+      Object.assign(service,{run:()=>assert.fail('Workspace started the local provider')});
+      await assert.rejects(
+        ()=>service.execute('Task',directory,'gpt-6-luna','low'),
+        {status:403,message:/não gera nem altera código/},
+      );
+      assert.deepEqual(await readdir(directory),[]);
+    }finally{await rm(directory,{recursive:true,force:true})}
+  });
+
+  test('Workspace rejects mutable Codex execution before the worker heartbeat starts',async()=>{
+    const directory=await mkdtemp(join(tmpdir(),'orbit-codex-heartbeat-denied-'));
+    try{
+      const service=new CodexAiService();
+      Object.assign(service,{run:()=>assert.fail('Workspace started the local provider')});
+      const heartbeat=()=>assert.fail('Workspace started the worker heartbeat');
+      await assert.rejects(
+        ()=>service.execute('Task',directory,'gpt-6-luna','low',undefined,null,undefined,heartbeat),
+        {status:403,message:/não gera nem altera código/},
+      );
+      assert.deepEqual(await readdir(directory),[]);
+    }finally{await rm(directory,{recursive:true,force:true})}
+  });
+}
 
 test('project creation reports a duplicate path instead of an internal error',async()=>{
   const service=new PromptSessionsService({one:async()=>null} as never,{} as never,{} as never,{} as never);

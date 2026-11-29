@@ -31,7 +31,7 @@ import type {ContextCompilerPolicy} from './context-compiler';
 import {ContextBuilder} from './context-builder';
 import {ExecutorRegistry,PluginRegistry,filesystemPlugin} from './registries';
 import {CodexExecutor} from './codex-executor';
-import {assertAiCodeDevelopmentAllowed} from './runtime-code-policy';
+import {assertAiCodeDevelopmentAllowed,assertLocalCodeExecutionAllowed,canExecuteCodeLocally} from './runtime-code-policy';
 import {Run,RunRepository} from './run-repository';
 import {emptyConfig,ExecutionConfig,ExecutionInput,ExecutionResult,permissions} from './types';
 import {validateConfig} from './config';
@@ -56,6 +56,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     this.plugins.register(filesystemPlugin());
   }
   onModuleInit(){
+    if(!canExecuteCodeLocally(orbitContextRuntime))return;
     this.timer=setInterval(()=>void this.tick(),2000);this.timer.unref();
   }
   onModuleDestroy(){this.stopping=true;if(this.timer)clearInterval(this.timer);for(const controller of this.controllers.values())controller.abort()}
@@ -156,6 +157,8 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
   }
   async enqueue(id:string,user:string,body:{request_key?:string;workspace_mode?:'isolated'}){
     assertAiCodeDevelopmentAllowed(orbitContextRuntime);
+    if(String(orbitContextRuntime)==='prod')throw new HttpException({code:'forge_card_dispatch_unavailable',message:'O envio de execuções de cartão ao Forge ainda está indisponível.'},503);
+    assertLocalCodeExecutionAllowed(orbitContextRuntime);
     await this.layouts?.assertExecutionAllowed(id,user);
     const card=await this.card(id,user),config=await this.config(id);
     if(body.workspace_mode!==undefined&&body.workspace_mode!=='isolated')throw new HttpException('Modo de workspace inválido.',400);
@@ -193,23 +196,26 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     }catch(error){await client.query('ROLLBACK');if(error instanceof HttpException)throw error;throw new HttpException({message:redact((error as Error).message)},409)}finally{client.release()}
   }
   async cancel(id:string,user:string){
-    const run=await this.runDetail(id,user);
+    await this.runDetail(id,user);
     const queued=await this.db.query("UPDATE card_runs SET status='cancelled',cancel_requested=true,error='Cancelado pelo usuário.',finished_at=now(),heartbeat_at=now() WHERE id=$1 AND status='queued' RETURNING id",[id]);
     if(queued.length){await this.db.query("INSERT INTO card_run_logs(run_id,stage,message) VALUES($1,'cancelled','Cancelado pelo usuário.')",[id]);return {ok:true}}
     const running=await this.db.query("UPDATE card_runs SET cancel_requested=true WHERE id=$1 AND status='running' RETURNING id",[id]);
     if(running.length){this.controllers.get(id)?.abort();return {ok:true}}
     // The run became terminal after runDetail read it; cancellation is already complete.
-    if(['success','failed','cancelled'].includes(run.status))return {ok:true};
+    const current=await this.db.one('SELECT status FROM card_runs WHERE id=$1',[id]);
+    if(['success','failed','cancelled'].includes(current?.status))return {ok:true};
     throw new HttpException('Execução não pode ser cancelada neste estado.',409);
   }
   async processRun(run:Run){
+    assertLocalCodeExecutionAllowed(orbitContextRuntime);
     const controller=new AbortController();this.controllers.set(run.id,controller);
     const userCancelled=()=>controller.signal.aborted&&controller.signal.reason?.name==='AbortError';
     const heartbeat=setInterval(()=>void this.db.query("UPDATE card_runs SET heartbeat_at=now() WHERE id=$1 AND status='running' AND worker_id=$2 RETURNING cancel_requested",[run.id,this.runs.workerId]).then(rows=>{if(!rows.length)controller.abort(new Error('A execução deixou de pertencer ao worker.'));else if(rows[0].cancel_requested)controller.abort()}).catch(()=>controller.abort(new Error('A comunicação de ownership do worker foi interrompida.'))),2000);
     try{
-      // Recheck at the worker boundary: a run queued before a runtime policy
-      // change must not retain authority to execute code after restart.
-      assertAiCodeDevelopmentAllowed(orbitContextRuntime);
+      // Detect cancellation that won the race before this worker registered its controller.
+      const claim=await this.db.one("SELECT cancel_requested FROM card_runs WHERE id=$1 AND worker_id=$2 AND status='running'",[run.id,this.runs.workerId]);
+      if(!claim)throw new Error('A execução deixou de pertencer ao worker.');
+      if(claim.cancel_requested){controller.abort();await this.runs.finish(run,'cancelled');return;}
       await this.layouts?.assertExecutionAllowed(run.card_id,run.user_id);
       const card=await this.card(run.card_id,run.user_id);
       await this.runs.stage(run.id,'context',`Agente: ${run.agent||'nenhum'}; executor: ${run.executor}; skills: ${run.input.config.skills.join(', ')||'nenhuma'}.`);
@@ -259,6 +265,11 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       const checks=validateProjectChecks(project.config.post_execution_checks);
       try{
       if(contextRecord&&contextBridgePolicyForManifest(contextRecord.manifest)){activeBridge=await openContextBridge({db:this.db,projects:this.projects,plugins:this.plugins,record:contextRecord,project,lease,workerId:this.runs.workerId,signal:input.signal,card:()=>this.card(run.card_id,run.user_id)});input.contextBridge=activeBridge.handle;}
+      await lease.assertActive();
+      const currentClaim=await this.db.one("SELECT cancel_requested FROM card_runs WHERE id=$1 AND worker_id=$2 AND status='running'",[run.id,this.runs.workerId]);
+      if(!currentClaim)throw new Error('A execução deixou de pertencer ao worker.');
+      if(currentClaim.cancel_requested)controller.abort();
+      input.signal?.throwIfAborted();
       result=await executor.execute(input);
       if(run.executor!=='plugin')for(const integration of run.input.config.integrations){if(controller.signal.aborted)throw new Error('Execução cancelada.');await this.runs.stage(run.id,'plugin',`Executando ${integration.plugin}.${integration.action}.`);result.outputs.push(await this.plugins.execute(integration,input,{notifications:{publish:(notification)=>this.notifications.publish(integration.plugin,input.userId,notification)}}))}
       if(!result||typeof result.summary!=='string'||!Array.isArray(result.outputs)||result.outputs.length>30||JSON.stringify(result).length>200000)throw new Error('Resultado do executor inválido.');
@@ -313,7 +324,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     }finally{clearInterval(heartbeat);this.controllers.delete(run.id);const row=await this.db.one('SELECT board_id FROM lists WHERE id=(SELECT list_id FROM cards WHERE id=$1)',[run.card_id]);if(row)this.events.boardChanged(row.board_id,'orbit')}
   }
   async tick(){
-    if(this.active||this.stopping)return;this.active=true;
+    if(!canExecuteCodeLocally(orbitContextRuntime)||this.active||this.stopping)return;this.active=true;
     try{
       await this.db.query("UPDATE card_runs SET status='failed',error='Worker interrompido. O workspace pode exigir revisão de quarentena.',finished_at=now() WHERE status='running' AND heartbeat_at<now()-interval '2 minutes'");
       const run=await this.runs.claim();if(run)await this.processRun(run);

@@ -23,6 +23,15 @@ const timeoutSetting=(key:string,fallback:number)=>{
   const parsed=Number(process.env[key]);
   return Number.isFinite(parsed)?Math.min(3_600_000,Math.max(100,Math.floor(parsed))):fallback;
 };
+let codexExecutionTail:Promise<void>=Promise.resolve();
+async function acquireCodexExecutionSlot():Promise<()=>void>{
+  const previous=codexExecutionTail;
+  let release!:()=>void;
+  codexExecutionTail=new Promise<void>(resolve=>{release=resolve});
+  await previous;
+  let released=false;
+  return ()=>{if(!released){released=true;release()}};
+}
 export type PromptFileChange = {path:string;kind:'add'|'delete'|'update';additions:number;deletions:number;diff:string};
 export type PromptActivity = {id:string;kind:'command';command:string;output:string;status:'running'|'completed'|'failed';exitCode?:number};
 type ProgressDetails = {fileChanges?:Array<Pick<PromptFileChange,'path'|'kind'>>;activity?:PromptActivity};
@@ -172,7 +181,8 @@ export class CodexAiService {
       }
       const envelope=contextDelivery?instruction:`${orbitArchitecturePrompt}\n\n${instruction}`;
       if(contextDelivery){const receipt=prepareContextDelivery(compiledInstruction,envelope,contextDelivery);await contextDelivery.onDelivery?.(receipt);}
-      await new Promise<void>((resolve, reject) => {
+      const releaseExecution=await acquireCodexExecutionSlot();
+      try{await new Promise<void>((resolve, reject) => {
         const executionPolicy = currentIsolatedExecution() ? isolatedCodexPolicy(executionMode!=='planning') : executionMode === 'planning' ? ['--sandbox', 'read-only'] : ['--dangerously-bypass-approvals-and-sandbox'];
         const agentOptions=[...codexCodeExecutionToolArgs(orbitContextRuntime),...(disableExecutionTools?UNTRUSTED_TEXT_TOOL_ARGS:[]),...(multiAgents?['--enable','multi_agent']:[])];
         const command = sessionId
@@ -285,7 +295,7 @@ export class CodexAiService {
           else if (code === 0) finish();
           else finish(new Error(stderr || 'O Codex não conseguiu concluir a solicitação.'));
         });
-      });
+      })}finally{releaseExecution()}
       await sessionPersistence;
       if(sessionPersistenceError)throw sessionPersistenceError;
       const text = (await readFile(output, 'utf8')).trim();

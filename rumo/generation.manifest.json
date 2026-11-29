@@ -2084,10 +2084,6 @@
       "sha256": "33c732a021b9d8c28f0a5d3d9667718c6b428d99b6c9e139155e5e41a06370af"
     },
     {
-      "path": "app/apps/web/components/codex-limits.tsx",
-      "sha256": "df1fd5f56af58fd91746ac7eecc72da6327d49cd05ebe89c7a3f331553ebdf3e"
-    },
-    {
       "path": "app/apps/web/components/credential-constant-select.tsx",
       "sha256": "374ad56a0347751828291f7cbaf31a6aa40c3c507e6814bd82b59cb7791b51ae"
     },

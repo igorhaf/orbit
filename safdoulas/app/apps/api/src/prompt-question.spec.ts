@@ -66,13 +66,13 @@ test('cancelling a pending question releases it and emits cancellation',async()=
 test('Questionar preserves multiple-agent mode and resumes saved sessions',async()=>{
   const directory=await mkdtemp(join(tmpdir(),'orbit-question-test-'));
   const executable=join(directory,'codex.mjs');
-  const oldBin=process.env.CODEX_BIN,oldHome=process.env.CODEX_HOME;
+  const oldBin=process.env.CODEX_BIN,oldOrbitHome=process.env.ORBIT_CODEX_HOME;
   try{
     await writeFile(executable,`#!/usr/bin/env node\nimport {writeFile} from 'node:fs/promises';\nconst a=process.argv.slice(2);let prompt='';for await(const chunk of process.stdin)prompt+=chunk;\nconst tools=['shell_tool','unified_exec','code_mode','code_mode_tool_search','code_mode_host'];
 const restricted=tools.every(name=>{for(let i=a.indexOf('--disable');i>=0;i=a.indexOf('--disable',i+2))if(a[i+1]===name)return true;return false});
 if(!restricted)process.exit(5);
 if(!a.includes('--enable')||a[a.indexOf('--enable')+1]!=='multi_agent')process.exit(4);\nif(a.includes('resume')){if(!a.includes('saved-session'))process.exit(2);}else if(a[a.indexOf('--sandbox')+1]!=='read-only')process.exit(3);\nconsole.log(JSON.stringify({type:'thread.started',thread_id:'saved-session'}));\nawait writeFile(a[a.indexOf('--output-last-message')+1],a.includes('resume')?'Concluído':${JSON.stringify(question)});\n`);
-    await chmod(executable,0o755);process.env.CODEX_BIN=executable;process.env.CODEX_HOME=directory;
+    await chmod(executable,0o755);process.env.CODEX_BIN=executable;process.env.ORBIT_CODEX_HOME=directory;
     const codex=new CodexAiService();Object.assign(codex,{codexHome:async()=>directory});
     const waiting=await guardedCodex(directory,()=>codex.execute(questionGuidance(false),directory,'gpt-6-luna','high',()=>{},null,undefined,undefined,'planning',[],[],[],true,true));
     assert.equal(waiting.sessionId,'saved-session');assert.equal(extractPromptQuestion(waiting.output),'Posso seguir com a implementação?');
@@ -80,7 +80,7 @@ if(!a.includes('--enable')||a[a.indexOf('--enable')+1]!=='multi_agent')process.e
     assert.equal(completed.output,'Concluído');
   }finally{
     if(oldBin===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=oldBin;
-    if(oldHome===undefined)delete process.env.CODEX_HOME;else process.env.CODEX_HOME=oldHome;
+    if(oldOrbitHome===undefined)delete process.env.ORBIT_CODEX_HOME;else process.env.ORBIT_CODEX_HOME=oldOrbitHome;
     await rm(directory,{recursive:true,force:true});
   }
 });

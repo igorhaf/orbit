@@ -5,6 +5,7 @@ export const environmentManagementPlugin: PluginDefinition = {
   id: 'environment-management',
   name: 'Gestão de ambientes',
   version: '1.0.0',
+  dependencies: ['delivery'],
   coreCompatibility: inheritedCoreCompatibility,
   capabilities: [
     { id: 'environments.read', name: 'Consultar ambientes e compatibilidade', permissions: ['environments.read'] },

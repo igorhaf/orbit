@@ -43,7 +43,7 @@ import {ExternalProjectSpiderController} from './plugins/external-project-spider
 import {ExternalProjectSpiderService} from './plugins/external-project-spider/spider.service';
 import {SpiderOperationsController} from './plugins/external-project-spider/operations.controller';
 import 'reflect-metadata';
-import { enforceCodexQuota, readCodexLimits } from './codex-limits';
+import { enforceCodexQuota } from './codex-limits';
 import 'dotenv/config';
 import { Module, Injectable, Controller, Get, Post, Patch, Delete, Body, Param, Query, Req, Res, HttpException, Inject, Optional } from '@nestjs/common';
 import {AlexaOrbitService,ORBIT_VOICE_OPERATIONS} from './alexa-orbit/alexa-orbit.service';
@@ -54,6 +54,7 @@ import {AlexaOrbitController,alexaOrbitPluginDefinition} from './alexa-orbit/ale
 import { MonitoringController, MonitoringService } from './monitoring';
 import { BrandingController } from './branding';
 import { NestFactory } from '@nestjs/core';
+import {readFile} from 'node:fs/promises';
 import { NextFunction, Request, Response, json, urlencoded } from 'express';
 import * as jwt from 'jsonwebtoken';
 import {containsSecretText,redact} from './execution/security';
@@ -66,6 +67,9 @@ import {ORBIT_AI_CARD,AiCardOperations} from './plugins/ai-port';
 import {aiCardProviders} from './plugins/ai/card-service';
 import { assertOrbitFields, orbitArchitecture, orbitContextRuntime } from './orbit-architecture';
 import { ProjectRegistry } from './execution/project-registry';
+import {CodexIdeService} from './plugins/codex-ide/codex-ide.controller';
+import {forgeGatewayHandler} from './plugins/codex-ide/forge-gateway.controller';
+import {forgeGatewayPath} from './plugins/codex-ide/forge-gateway';
 import { CardExecutionService } from './execution/execution.service';
 import { CardExecutionController } from './execution/execution.controller';
 import { FeaturesController, FeaturesService, SINGLE_EMAIL } from './features';
@@ -1159,10 +1163,6 @@ class ApiController {
     if(!result.allowed){response.setHeader('Retry-After',String(result.retryAfterSeconds));response.setHeader('Cache-Control','no-store');}
     return result;
   }
-  @Get('codex/limits') async codexLimits(@Req() req:Request){
-    this.service.user(req);
-    try{return await readCodexLimits()}catch(error){return fail((error as Error).message,502)}
-  }
   @Get('codex/queue') async codexQueue(@Req() req:Request){
     const userId=this.service.user(req);
     await enforceCodexQuota(this.db);
@@ -1344,13 +1344,17 @@ class ApiController {
   {provide:PluginSettingsService,useFactory:(db:Db,registry:PluginRegistry,events:OrbitEvents)=>
     composePluginSettingsHost(db,registry,new Map([['alexa-orbit',false],['meta-whatsapp-assistant',false],['cloudflare-tunnel',false]]),
       id=>events.pluginsChanged(id),process.env),inject:[Db,PluginRegistry,OrbitEvents]},
-  ExternalProjectSpiderService,CardExecutionService], controllers: [SpiderOperationsController,ExternalProjectSpiderController,CmsController,LabelsManagerController,VaultController,RecordCardsController,ExtensionRecordsController,WebhooksController,AuditHistoryController,MonitoringController,BrandingController,CardLayoutsController,CardImpactController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,WorkspaceBrandingController,PublicWorkspaceBrandingController,AlexaOrbitController,MetaWhatsAppAssistantController,CloudflareTunnelController, ApiController, PluginSettingsController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CardExecutionController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController] })
+  ExternalProjectSpiderService,CardExecutionService,CodexIdeService], controllers: [SpiderOperationsController,ExternalProjectSpiderController,CmsController,LabelsManagerController,VaultController,RecordCardsController,ExtensionRecordsController,WebhooksController,AuditHistoryController,MonitoringController,BrandingController,CardLayoutsController,CardImpactController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,WorkspaceBrandingController,PublicWorkspaceBrandingController,AlexaOrbitController,MetaWhatsAppAssistantController,CloudflareTunnelController, ApiController, PluginSettingsController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CardExecutionController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController] })
 class AppModule {}
 
 async function bootstrap() {
   if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) throw new Error('JWT_SECRET must contain at least 32 characters');
   if(Object.values(process.env).some(value=>value?.startsWith('orbit-vault://'))){const db=new Db();try{await loadVaultEnvironment(db)}finally{await db.pool.end()}}
-  const app = await NestFactory.create(AppModule,{rawBody:true});
+  const certPath=process.env.ORBIT_FORGE_TLS_CERT_PATH;
+  const keyPath=process.env.ORBIT_FORGE_TLS_KEY_PATH;
+  if(Boolean(certPath)!==Boolean(keyPath))throw new Error('Configure o certificado e a chave TLS do Forge juntos.');
+  const httpsOptions=certPath&&keyPath?{cert:await readFile(certPath),key:await readFile(keyPath)}:undefined;
+  const app = await NestFactory.create(AppModule,{rawBody:true,...(httpsOptions?{httpsOptions}:{})});
   app.use((req:Request,_res:Response,next:NextFunction)=>app.get(AccessService).runRequest(next));
   app.enableShutdownHooks();
   app.useGlobalGuards(app.get(AccessGuard));
@@ -1369,6 +1373,22 @@ async function bootstrap() {
     }catch(error){return next(error)}
   });
   app.use('/auth/social',urlencoded({extended:false,limit:'16kb'}));
+  if(orbitContextRuntime==='dev'){
+    const db=app.get(Db);
+    const gateway=forgeGatewayHandler({
+      secret:process.env.ORBIT_FORGE_CODEX_SECRET,
+      allowLoopbackHttp:process.env.ORBIT_ENV==='development'&&process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP==='1',
+      consumeNonce:async(nonce,expires)=>{
+        await db.query("DELETE FROM workspace_codex_gateway_nonces WHERE expires_at < now() - interval '1 minute'");
+        return Boolean(await db.one('INSERT INTO workspace_codex_gateway_nonces(nonce,expires_at) VALUES($1,to_timestamp($2::double precision / 1000)) ON CONFLICT DO NOTHING RETURNING nonce',[nonce,expires]));
+      },
+      dispatch:payload=>app.get(CodexIdeService).gateway(payload),
+    });
+    app.use((req:Request,res:Response,next:NextFunction)=>{
+      if(req.path!==forgeGatewayPath){next();return;}
+      void gateway(req,res);
+    });
+  }
   app.use(json({limit:'16mb'}));
   app.use(app.get(MonitoringService).requestMiddleware);
   const plugins=app.get(PluginRegistry);

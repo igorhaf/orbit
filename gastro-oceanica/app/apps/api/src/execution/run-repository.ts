@@ -1,4 +1,6 @@
 import type {IsolatedCheckoutRequest} from './isolated-checkout';
+import {orbitContextRuntime} from '../orbit-architecture';
+import {assertLocalCodeExecutionAllowed} from './runtime-code-policy';
 import {randomUUID} from 'node:crypto';
 import {assertCardRevision} from '../card-versions';
 import { enforceCodexQuota } from '../codex-limits';
@@ -22,10 +24,10 @@ export class RunRepository {
     await this.log(client,run.id,'queued','Execução criada.');return run;
   }
   async log(client:PoolClient,id:string,stage:string,message:string){await client.query('INSERT INTO card_run_logs(run_id,stage,message) VALUES($1,$2,$3)',[id,stage,redact(message)])}
-  async claim(){await enforceCodexQuota(this.db);const client=await this.db.pool.connect();try{await client.query('BEGIN');const run=(await client.query<Run>("UPDATE card_runs SET status='running',stage='context',worker_id=$1,started_at=now(),heartbeat_at=now() WHERE id=(SELECT id FROM card_runs WHERE status='queued' AND NOT EXISTS (SELECT 1 FROM users WHERE users.id=card_runs.user_id AND preferences->>'codexQueuePaused'='true') ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING *",[this.workerId])).rows[0];if(run)await this.log(client,run.id,'started','Execução iniciada.');await client.query('COMMIT');return run}catch(e){await client.query('ROLLBACK');throw e}finally{client.release()}}
+  async claim(){assertLocalCodeExecutionAllowed(orbitContextRuntime);await enforceCodexQuota(this.db);const client=await this.db.pool.connect();try{await client.query('BEGIN');const run=(await client.query<Run>("UPDATE card_runs SET status='running',stage='context',worker_id=$1,started_at=now(),heartbeat_at=now() WHERE id=(SELECT id FROM card_runs WHERE status='queued' AND NOT EXISTS (SELECT 1 FROM users WHERE users.id=card_runs.user_id AND preferences->>'codexQueuePaused'='true') ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING *",[this.workerId])).rows[0];if(run)await this.log(client,run.id,'started','Execução iniciada.');await client.query('COMMIT');return run}catch(e){await client.query('ROLLBACK');throw e}finally{client.release()}}
   async stage(id:string,stage:string,message:string){const client=await this.db.pool.connect();try{await client.query('BEGIN');const written=await client.query("UPDATE card_runs SET stage=$2,heartbeat_at=now(),metadata=CASE WHEN $2 LIKE '%workspace' THEN jsonb_set(metadata,'{write_coordination}',COALESCE(metadata->'write_coordination','{}'::jsonb)||jsonb_build_object('phase',$2)) ELSE metadata END WHERE id=$1 AND status='running' AND worker_id=$3 RETURNING id",[id,stage,this.workerId]);if(!written.rows.length)throw new Error("A execução deixou de pertencer a este worker.");await this.log(client,id,stage,message);await client.query('COMMIT')}catch(e){await client.query('ROLLBACK');throw e}finally{client.release()}}
   async finish(run:Run,status:'success'|'failed'|'cancelled',output?:ExecutionResult,error?:string,after?:(client:PoolClient)=>Promise<void>){
-    await enforceCodexQuota(this.db,true);
+    await enforceCodexQuota(this.db);
     const client=await this.db.pool.connect();try{
       await client.query('BEGIN');const locked=(await client.query('SELECT status,cancel_requested,worker_id FROM card_runs WHERE id=$1 FOR UPDATE',[run.id])).rows[0];
       if(!locked||locked.worker_id!==this.workerId||!['queued','running'].includes(locked.status)){await client.query('COMMIT');return}

@@ -347,7 +347,6 @@
         "apps/web/components/card-extras.tsx": "bb0cb62c84dbaa9f92ba120e1d0cdce4118d3eb7123335da84e655dac42ab4da",
         "apps/web/components/card-operations.tsx": "4328609886b198c8e1cc93bc98cdcec1d629937319aa72ac0b4bcce7a1fe8128",
         "apps/web/components/card-sections.tsx": "33c732a021b9d8c28f0a5d3d9667718c6b428d99b6c9e139155e5e41a06370af",
-        "apps/web/components/codex-limits.tsx": "b3b8ded273eae97b0504265d2ea34fbf8d5f7c12a6f0750dfaa7beca77427f76",
         "apps/web/components/git-card-panel.tsx": "79c532e86e7c0e490f5cab869276a0063be7af94d3afef46bccec85ccb2f8abd",
         "apps/web/components/git-card-workflow.tsx": "3097df33dab0b7e8c63e3f1beb94cce39b6a2195eca778be28f1207f009bd540",
         "apps/web/components/git-project-settings.tsx": "857a7711146f131468865db977415c43c83dbd0f5d3dd22d9d715bdbb8d2fd75",

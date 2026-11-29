@@ -2365,10 +2365,6 @@
       "sha256": "41a04138709c61d846cb8fce3cfc49004080421f8783924039e2c8f0fab05179"
     },
     {
-      "path": "app/apps/web/components/control-ai-status-footer.tsx",
-      "sha256": "0994614c1c8bfcdc198ec0edd993afa42b16d953006dfded6ef780c6401abcc1"
-    },
-    {
       "path": "app/apps/web/components/credential-constant-select.tsx",
       "sha256": "374ad56a0347751828291f7cbaf31a6aa40c3c507e6814bd82b59cb7791b51ae"
     },

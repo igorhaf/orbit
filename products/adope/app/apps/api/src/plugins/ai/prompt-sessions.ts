@@ -75,7 +75,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
   private readonly workerId=`${process.env.ORBIT_ENV||'main'}:${process.pid}:${randomUUID()}`;
   constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(CodexAiService) private codex:CodexAiService,@Inject(OrbitEvents) private events:OrbitEvents,@Optional() @Inject(ProjectRegistry) private projectRegistry?:ProjectRegistry,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(PluginRegistry) private pluginRegistry?:PluginRegistry){}
   private traceContextAvailable(){if(!this.projectRegistry||!this.pluginRegistry)fail('O host precisa fornecer os registries de projeto e plugins para capturar o contexto.',409);return true;}
-  private async quota(force=false){return enforceCodexQuota(this.db,force)}
+  private async quota(){return enforceCodexQuota(this.db)}
   private async member(boardId:string,userId:string){if(!await this.db.one('SELECT board_id FROM board_members WHERE board_id=$1 AND user_id=$2',[boardId,userId]))fail('Quadro não encontrado.',404);}
   async onModuleInit(){
     this.staleRunTimer=setInterval(()=>void this.maintainAiQueues().catch(error=>console.error('Não foi possível atualizar as filas de IA.',error)),5_000);
@@ -723,7 +723,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         },initialQuestion?'planning':questionMode?'bypass':card.ai_execution_mode==='planning'?'planning':'bypass',promptImages,initialQuestion?[]:writeScope,initialQuestion?[]:projectChecks,questionMode,multipleAgents,compilerPolicy&&contextRecord?{compiledHash:contextRecord.manifest.material.promptHash,policy:compilerPolicy,...(bridgePolicy?{dynamicContextBudgetBytes:bridgePolicy.limits.maxTotalBytes}:{}),onDelivery:receipt=>contextRepository.observe(contextRecord!.id,{phase:'delivered',compatibility:{status:'compatible',changes:[],reasons:['Material compilado verificado na fronteira do adaptador.']},delivery:receipt}).then(()=>undefined)}:undefined,activeBridge?.handle);
         }finally{if(activeBridge)await activeBridge.close().catch(()=>console.error('Context Bridge close audit unavailable.'));}})();
         if(contextRecord)await finalRunContext(contextRepository,contextRecord,async()=>manifestForExecution(identityFor(run!.id),await collectContext(false,checkoutRequest?executionPath:undefined),await contextTechnicalState(executionPath,checkoutRequest)),{boundary:'codex_provider_result',requestedSessionHash:previousSessionId?hashContextText(previousSessionId):null,resultSessionHash:result.sessionId?hashContextText(result.sessionId):null});
-        await this.quota(true);
+        await this.quota();
         for(const change of redactFileChanges(result.fileChanges))fileChanges.set(change.path,change);
         for(const activity of result.activities)activities.set(activity.id,{...activity,command:redact(activity.command),output:redact(activity.output)});
         await outputWrite;

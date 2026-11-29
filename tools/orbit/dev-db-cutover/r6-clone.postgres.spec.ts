@@ -358,16 +358,16 @@ test('R6 schema only rehearsal in private PostgreSQL 16', { skip: !enabled, time
             throw error;
           } finally { connection.release(); }
         }
-        const vars = ['CODEX_BIN', 'CODEX_HOME'].map(key => [key, process.env[key]] as const);
+        const vars = ['CODEX_BIN', 'ORBIT_CODEX_HOME'].map(key => [key, process.env[key]] as const);
         try {
           process.env.CODEX_BIN = '/usr/bin/false';
-          process.env.CODEX_HOME = join(socket, 'codex-do-not-use-real-login');
+          process.env.ORBIT_CODEX_HOME = join(socket, 'codex-do-not-use-real-login');
           const request = randomUUID();
           const run = await enqueue(worker, request);
           assert.equal((await enqueue(otherWorker, request)).id, run.id);
           assert.equal(run.card_revision, cardSnapshot.card_revision);
           const queues = new QueueManagement(db as any, access);
-          assert.equal((await queues.update(actor, { paused: true, autoResume: false })).paused, true);
+          assert.equal((await queues.update(actor, { paused: true })).paused, true);
           assert.equal(await worker.claim(), undefined);
           assert.equal((await queues.update(actor, { paused: false })).paused, false);
           const claims = (await Promise.all([worker.claim(), otherWorker.claim()])).filter(Boolean);

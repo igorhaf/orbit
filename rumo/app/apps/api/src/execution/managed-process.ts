@@ -1,3 +1,4 @@
+import {StringDecoder} from 'node:string_decoder';
 import {spawnWorkspaceProcess} from './workspace-process';
 import {currentWorkspaceWriteLease,assertWorkspaceWriteCoverage} from './workspace-coordinator';
 
@@ -12,8 +13,10 @@ export async function runManagedProcess(file:string,args:string[],options:Manage
     if(signalInput?.aborted){reject(new Error('O comando foi cancelado antes de iniciar.'));return}
     const child=spawnWorkspaceProcess(file,args,{cwd:options.cwd,env:options.env,stdio:['ignore','pipe','pipe'],detached:process.platform!=='win32',shell:false});
     const outputLimit=options.maxOutputBytes??256*1024;
+    const stdoutDecoder=new StringDecoder('utf8');
+    const stderrDecoder=new StringDecoder('utf8');
     let stdout='';let stderr='';let settled=false;let stopReason:string|null=null;let killTimer:ReturnType<typeof setTimeout>|undefined;
-    const append=(current:string,chunk:Buffer)=>`${current}${chunk.toString()}`.slice(-outputLimit);
+    const append=(current:string,text:string)=>(current+text).slice(-outputLimit);
     const clear=()=>{clearTimeout(timeoutTimer);signalInput?.removeEventListener('abort',abort);if(killTimer&&!stopReason)clearTimeout(killTimer)};
     const signal=(value:NodeJS.Signals)=>{try{if(process.platform!=='win32'&&child.pid)process.kill(-child.pid,value);else child.kill(value)}catch{/* Process already exited. */}};
     const finish=(error?:Error,result?:ManagedProcessResult)=>{if(settled)return;settled=true;clear();if(error)reject(error);else resolve(result!)};
@@ -27,10 +30,12 @@ export async function runManagedProcess(file:string,args:string[],options:Manage
     const timeoutTimer=setTimeout(()=>stop(`O comando ${file} excedeu o prazo de ${options.timeoutMs} ms.`),options.timeoutMs);
     timeoutTimer.unref();
     signalInput?.addEventListener('abort',abort,{once:true});
-    child.stdout?.on('data',(chunk:Buffer)=>{stdout=append(stdout,chunk)});
-    child.stderr?.on('data',(chunk:Buffer)=>{stderr=append(stderr,chunk)});
+    child.stdout?.on('data',(chunk:Buffer)=>{stdout=append(stdout,stdoutDecoder.write(chunk))});
+    child.stderr?.on('data',(chunk:Buffer)=>{stderr=append(stderr,stderrDecoder.write(chunk))});
     child.once('error',(error)=>finish(error));
     child.once('close',(code,terminationSignal)=>{
+      stdout=append(stdout,stdoutDecoder.end());
+      stderr=append(stderr,stderrDecoder.end());
       if(stopReason)finish(new Error(stopReason));
       else finish(undefined,{code,signal:terminationSignal,stdout,stderr});
     });

@@ -75,9 +75,13 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
   private readonly workerId=`${process.env.ORBIT_ENV||'main'}:${process.pid}:${randomUUID()}`;
   constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(CodexAiService) private codex:CodexAiService,@Inject(OrbitEvents) private events:OrbitEvents,@Optional() @Inject(ProjectRegistry) private projectRegistry?:ProjectRegistry,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(PluginRegistry) private pluginRegistry?:PluginRegistry){}
   private traceContextAvailable(){if(!this.projectRegistry||!this.pluginRegistry)fail('O host precisa fornecer os registries de projeto e plugins para capturar o contexto.',409);return true;}
-  private async quota(force=false){return enforceCodexQuota(this.db,force)}
+  private async quota(){return enforceCodexQuota(this.db)}
   private async member(boardId:string,userId:string){if(!await this.db.one('SELECT board_id FROM board_members WHERE board_id=$1 AND user_id=$2',[boardId,userId]))fail('Quadro não encontrado.',404);}
+  private assertLocalCardAiUnavailable(): never {
+    throw new HttpException({code:'forge_card_ai_dispatch_unavailable',message:'A execução de IA de cartões e comentários ainda está indisponível no Workspace.'},503);
+  }
   async onModuleInit(){
+    if(String(orbitContextRuntime)==='prod')return;
     this.staleRunTimer=setInterval(()=>void this.maintainAiQueues().catch(error=>console.error('Não foi possível atualizar as filas de IA.',error)),5_000);
     this.staleRunTimer.unref();
     if(!this.codex.isAvailable())return;
@@ -85,6 +89,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     await this.maintainAiQueues();
   }
   private async maintainAiQueues(){
+    if(String(orbitContextRuntime)==='prod')return;
     if(!this.codex.isAvailable())return;
     await this.quota();
     await this.recoverStaleRuns();
@@ -270,6 +275,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     return settings.projectId?this.skillInstructions(settings.projectId,userId,cardId):'';
   }
   async commentSettings(cardId:string,userId:string):Promise<CommentSettings>{
+    if(String(orbitContextRuntime)==='prod')this.assertLocalCardAiUnavailable();
     const settings=await this.settingsForCard(cardId,userId);
     if(!settings.projectId)fail('Selecione o projeto do cartão ou configure o projeto padrão do quadro antes de comentar.',409);
     if(!settings.model)fail('Selecione o modelo do cartão ou configure o modelo padrão do quadro antes de comentar.',409);
@@ -277,6 +283,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     return {projectId:settings.projectId as string,model:settings.model as string,effort:settings.effort as Effort};
   }
   async enqueueComment(commentId:string,cardId:string,userId:string,settings:CommentSettings,client?:PoolClient){
+    if(String(orbitContextRuntime)==='prod')this.assertLocalCardAiUnavailable();
     await this.layouts?.assertExecutionAllowed(cardId,userId);
     const sql='INSERT INTO card_ai_comment_jobs(comment_id,card_id,user_id,project_id,model,effort) VALUES($1,$2,$3,$4,$5,$6)';
     if(client)await client.query(sql,[commentId,cardId,userId,settings.projectId,settings.model,settings.effort]);
@@ -295,6 +302,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     return {queued:true};
   }
   async startCommentQueue(cardId:string,userId:string){
+    if(String(orbitContextRuntime)==='prod')this.assertLocalCardAiUnavailable();
     const {boardId}=await this.card(cardId,userId);
     this.events.commentChanged(boardId,cardId);
     void this.drainCommentQueue(cardId).catch((error:unknown)=>console.error('Não foi possível processar a fila de comentários do GPT.',error));
@@ -313,6 +321,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     return row?.paused||false;
   }
   private async runCommentQueue(cardId:string){
+    if(String(orbitContextRuntime)==='prod')return;
     const lock=this.db.pool.connect();
     const client=await lock;const lockName=`orbit-comment-queue:${cardId}`;let locked=false;
     try{
@@ -413,6 +422,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     return {ok:true,status:'cancelled' as const};
   }
   async answerRun(cardId:string,runId:string,userId:string,body:Payload){
+    if(String(orbitContextRuntime)==='prod')this.assertLocalCardAiUnavailable();
     await this.card(cardId,userId);
     assertOrbitFields(body,orbitArchitecture.promptRunAnswer);
     const id=uuid(runId,'Execução');
@@ -429,6 +439,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       WHERE r.user_id=$1 AND r.status='waiting_answer' ORDER BY r.created_at,r.id`,[userId]);
   }
   async execute(cardId:string,userId:string,body:Payload={},commentReply?:CommentReply,resume?:{id:string;project_id:string;model:string;effort:Effort;codex_session_id:string|null;output:string;multiple_agents?:boolean;checkout_request?:IsolatedCheckoutRequest|null}){
+    if(String(orbitContextRuntime)==='prod')this.assertLocalCardAiUnavailable();
     assertOrbitFields(body,orbitArchitecture.promptRunExecute);
     if(body.multiple_agents!==undefined&&typeof body.multiple_agents!=='boolean')fail('A opção de múltiplos agentes precisa ser booleana.');
     const multipleAgents=promptRunMultipleAgents(body,commentReply,resume);
@@ -723,7 +734,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         },initialQuestion?'planning':questionMode?'bypass':card.ai_execution_mode==='planning'?'planning':'bypass',promptImages,initialQuestion?[]:writeScope,initialQuestion?[]:projectChecks,questionMode,multipleAgents,compilerPolicy&&contextRecord?{compiledHash:contextRecord.manifest.material.promptHash,policy:compilerPolicy,...(bridgePolicy?{dynamicContextBudgetBytes:bridgePolicy.limits.maxTotalBytes}:{}),onDelivery:receipt=>contextRepository.observe(contextRecord!.id,{phase:'delivered',compatibility:{status:'compatible',changes:[],reasons:['Material compilado verificado na fronteira do adaptador.']},delivery:receipt}).then(()=>undefined)}:undefined,activeBridge?.handle);
         }finally{if(activeBridge)await activeBridge.close().catch(()=>console.error('Context Bridge close audit unavailable.'));}})();
         if(contextRecord)await finalRunContext(contextRepository,contextRecord,async()=>manifestForExecution(identityFor(run!.id),await collectContext(false,checkoutRequest?executionPath:undefined),await contextTechnicalState(executionPath,checkoutRequest)),{boundary:'codex_provider_result',requestedSessionHash:previousSessionId?hashContextText(previousSessionId):null,resultSessionHash:result.sessionId?hashContextText(result.sessionId):null});
-        await this.quota(true);
+        await this.quota();
         for(const change of redactFileChanges(result.fileChanges))fileChanges.set(change.path,change);
         for(const activity of result.activities)activities.set(activity.id,{...activity,command:redact(activity.command),output:redact(activity.output)});
         await outputWrite;
@@ -812,21 +823,10 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     })().catch(error=>console.error('Não foi possível finalizar a execução de prompt.',error));
     return {id:run!.id,project_id:currentProject.id,model,effort,multiple_agents:multipleAgents,status:'queued' as const};
   }
-  async autorunCardRevision(cardId:string,userId:string,revision:number){
-    if(orbitContextRuntime!=='prod')return {queued:false,reason:'unavailable'};
-    const account=await this.db.one<{preferences:Record<string,unknown>}>('SELECT preferences FROM users WHERE id=$1',[userId]);
-    if(account?.preferences?.codexWorkspaceAutoRun!==true)return {queued:false,reason:'disabled'};
-    try{
-      if(!this.features.access||!await this.features.access.has(userId,'ai.write'))throw new HttpException('O autorun foi ignorado porque sua permissão de IA não está mais ativa.',403);
-      const run=await this.execute(cardId,userId,{request_key:`workspace-autorun:${revision}`});
-      return {queued:true,run};
-    }catch(error){
-      const card=await this.db.one<{board_id:string;project_id:string|null}>('SELECT l.board_id,COALESCE(c.ai_project_id,b.ai_default_project_id) AS project_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id WHERE c.id=$1',[cardId]);
-      if(card)await this.db.query(`INSERT INTO ai_activity_events(id,actor_id,kind,title,project_id,card_id,status,content,source_ref)
-        VALUES($1,$2,'card','Autorun não entrou na fila',$3,$4,'error',$5,$6)
-        ON CONFLICT(actor_id,source_ref) WHERE source_ref IS NOT NULL DO UPDATE SET status='error',content=EXCLUDED.content,updated_at=now()`,
-        [randomUUID(),userId,card.project_id,cardId,redact(error instanceof Error?error.message:'Não foi possível enfileirar o cartão.').slice(0,4000),`autorun:${cardId}:${revision}`]);
-      return {queued:false,reason:error instanceof Error?error.message:'Não foi possível enfileirar o cartão.'};
-    }
+  async autorunCardRevision(_cardId:string,_userId:string,_revision:number){
+    void _cardId;
+    void _userId;
+    void _revision;
+    return {queued:false,reason:'unavailable'};
   }
 }

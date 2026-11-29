@@ -1,58 +1,118 @@
 'use client';
-import {useCallback,useEffect,useRef,useState} from 'react';
+
+import {useEffect,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {Activity,ArrowUp,ArrowLeft,Check,ChevronDown,Code2,Copy,FileDiff,History,Maximize2,Minimize2,MoreHorizontal,Paperclip,Plus,Search,Settings,Settings2,Shield,Square,Terminal,X} from 'lucide-react';
-import Image from 'next/image';
+import {Activity,ArrowUp,Maximize2,Minimize2,Plus,Square,Terminal,X} from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import {api,send,getToken} from '@/lib/api';
+import {api,getToken,send} from '@/lib/api';
 import {usePluginAvailability} from '@/lib/plugin-availability';
-import {commands,type Session,type Model,type Snapshot,type Item} from './types';
+import type {Session,Snapshot} from './types';
 import {ActivityFeed} from './ActivityFeed';
-import {WorkspaceSettingsPanel} from './WorkspaceSettingsPanel';
 import './sidebar.css';
-type Menu='history'|'add'|'commands'|'settings'|'permissions'|'model'|'diff'|null;
-function Content({item}:{item:Item}){
- if(item.type==='userMessage')return <div className="ci-user">{item.content?.map((c,i)=>c.type==='image'?<Image key={i} src={c.url||''} alt="Imagem enviada" width={160} height={160} unoptimized/>:<span key={i}>{c.text}</span>)}</div>;
- if(item.type==='agentMessage'||item.type==='plan')return <div className="ci-markdown"><ReactMarkdown remarkPlugins={[remarkGfm]}>{item.text||''}</ReactMarkdown><button className="ci-icon" title="Copiar resposta" onClick={()=>void navigator.clipboard.writeText(item.text||'')}><Copy size={14}/></button></div>;
- if(item.type==='commandExecution')return <details className="ci-tool"><summary><Terminal size={14}/><code>{item.command}</code><small>{item.status}</small></summary><pre>{item.aggregatedOutput||'Aguardando saída…'}</pre></details>;
- if(item.type==='fileChange')return <details className="ci-tool"><summary><FileDiff size={14}/>{item.changes?.length||0} arquivo(s) alterado(s)</summary>{item.changes?.map(c=><div key={c.path}><strong>{c.path}</strong><Diff diff={c.diff||''}/></div>)}</details>;
- return null;
-}
-function Diff({diff}:{diff:string}){return <pre className="ci-diff">{diff.split('\n').map((line,i)=><div key={i} className={line.startsWith('+')?'ci-added':line.startsWith('-')?'ci-removed':line.startsWith('@@')?'ci-hunk':''}>{line||' '}</div>)}</pre>}
+
 export function CodexIdeSidebar(){
- const availability=usePluginAvailability();const allowed=availability.enabled('codex-ide','codex.ide.read');const write=availability.enabled('codex-ide','codex.ide.write');const full=availability.enabled('codex-ide','codex.ide.full');
- const [open,setOpen]=useState(false),[wide,setWide]=useState(false),[view,setView]=useState<'activity'|'codex'|'workspace-settings'>('activity'),[menu,setMenu]=useState<Menu>(null),[sessions,setSessions]=useState<Session[]>([]),[selected,setSelected]=useState<Session|null>(null),[projects,setProjects]=useState<Array<{id:string;name:string}>>([]),[project,setProject]=useState(''),[models,setModels]=useState<Model[]>([]),[model,setModel]=useState(''),[effort,setEffort]=useState('medium'),[permission,setPermission]=useState('ask'),[plan,setPlan]=useState(false),[text,setText]=useState(''),[images,setImages]=useState<Array<{name:string;url:string}>>([]),[contextFiles,setContextFiles]=useState<string[]>([]),[contextChats,setContextChats]=useState<Session[]>([]),[fileQuery,setFileQuery]=useState(''),[fileResults,setFileResults]=useState<string[]>([]),[fileSearchBusy,setFileSearchBusy]=useState(false),[snapshot,setSnapshot]=useState<Snapshot|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[info,setInfo]=useState(''),[search,setSearch]=useState(''),[font,setFont]=useState(14);
- const composer=useRef<HTMLTextAreaElement>(null),fileInput=useRef<HTMLInputElement>(null),bottom=useRef<HTMLDivElement>(null),cursor=useRef(0);
- const loadSessions=useCallback(async()=>setSessions(await api<Session[]>('/codex-ide/sessions')),[]);
- useEffect(()=>{if(!open||!allowed)return;let active=true;void Promise.all([api<{models:{data:Model[]};projects:Array<{id:string;name:string}>}>('/codex-ide/catalog'),api<Session[]>('/codex-ide/sessions')]).then(([catalog,all])=>{if(!active)return;setProjects(catalog.projects);setModels(catalog.models.data);setModel(v=>v||catalog.models.data.find(m=>m.isDefault)?.model||catalog.models.data[0]?.model||'');setProject(v=>v||catalog.projects[0]?.id||'');setSessions(all)}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[open,allowed]);
- useEffect(()=>{if(!open||!allowed||menu!=='add'||!project||fileQuery.trim().length<2)return;let active=true;const timer=window.setTimeout(()=>{setFileSearchBusy(true);void api<Array<{path:string}>>(`/codex-ide/files?projectId=${encodeURIComponent(project)}&q=${encodeURIComponent(fileQuery.trim())}`).then(rows=>{if(active)setFileResults(rows.map(row=>row.path))}).catch(e=>{if(active)setError((e as Error).message)}).finally(()=>{if(active)setFileSearchBusy(false)})},180);return()=>{active=false;clearTimeout(timer)}},[open,allowed,menu,project,fileQuery]);
- useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){if(menu)setMenu(null);else setOpen(false)}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[menu]);
- useEffect(()=>{if(!allowed||!open||!selected)return;let active=true,inFlight=false;const refresh=async()=>{if(inFlight)return;inFlight=true;try{const data=await api<Snapshot>(`/codex-ide/sessions/${selected.id}?after=${cursor.current}`);if(!active)return;cursor.current=data.cursor;setSnapshot(data);setError('')}catch(e){if(active)setError((e as Error).message)}finally{inFlight=false}};void refresh();const timer=window.setInterval(()=>void refresh(),2000);return()=>{active=false;clearInterval(timer)}},[allowed,open,selected]);
- const outputLength=snapshot?.thread.turns.reduce((n,t)=>n+t.items.reduce((m,i)=>m+(i.text?.length||0)+(i.aggregatedOutput?.length||0),0),0)||0;
- useEffect(()=>{bottom.current?.scrollIntoView({block:'nearest'})},[outputLength,snapshot?.activeTurnId]);
- const choose=(s:Session)=>{cursor.current=0;setSnapshot(null);setSelected(s);setProject(s.projectId);setContextFiles([]);setContextChats([]);setView('codex');setMenu(null);setPermission('ask');setInfo('');setError('')};
- const run=async(task:()=>Promise<void>)=>{setBusy(true);setError('');try{await task()}catch(e){setError((e as Error).message)}finally{setBusy(false)}};
- const create=async()=>{if(!project)throw new Error('Selecione um projeto.');const s=await send<Session>('/codex-ide/sessions','POST',{projectId:project});choose(s);await loadSessions();return s};
- const addContextFile=(path:string)=>{setContextFiles(files=>files.includes(path)||files.length>=4?files:[...files,path]);setText(value=>value.replace(/(?:^|\s)@[\w./-]*$/,' ').trimEnd());setFileQuery('');setFileResults([]);setMenu(null);composer.current?.focus()};
- const addContextChat=(session:Session)=>{setContextChats([session]);setMenu(null);composer.current?.focus()};
- const action=async(name:string,extra:Record<string,unknown>={})=>{if(!selected)throw new Error('Abra uma conversa primeiro.');return send<unknown>(`/codex-ide/sessions/${selected.id}/action`,'POST',{action:name,...extra})};
- const command=async(id:string)=>{setMenu(null);setText('');if(id==='new'){setSelected(null);setSnapshot(null);setContextFiles([]);setContextChats([]);return}if(id==='plan'){setPlan(v=>!v);return}if(['model','permissions','settings'].includes(id)){setMenu(id as Menu);return}if(id==='review'&&!selected){await run(async()=>{const s=await create();await send(`/codex-ide/sessions/${s.id}/action`,'POST',{action:'review'})});return}if(id==='status'){setInfo(`Projeto: ${projects.find(p=>p.id===project)?.name||'—'}\nModelo: ${model}\nEsforço: ${effort}\nEstado: ${snapshot?.activeTurnId?'Executando':'Pronto'}\nConversa: ${selected?.id||'Nova'}`);return}await run(async()=>{const result=await action(id);if(id==='fork'){choose(result as Session);await loadSessions()}else if(id==='mcp'||id==='skills')setInfo(JSON.stringify(result,null,2));else setInfo(id==='compact'?'Compactação solicitada ao Codex.':'Revisão solicitada ao Codex.')})};
- const submit=async()=>{if(!text.trim()||busy)return;if(text.startsWith('/')&&commands.some(c=>c.id===text.trim().slice(1))){await command(text.trim().slice(1));return}const selectedFiles=contextFiles,selectedChats=contextChats.map(chat=>chat.id);await run(async()=>{const s=selected||await create();await send(`/codex-ide/sessions/${s.id}/turn`,'POST',{text,files:selectedFiles,chats:selectedChats,images:images.map(i=>i.url),model,effort,permission,plan});setText('');setImages([]);setContextFiles([]);setContextChats([]);setSnapshot(old=>old?{...old,activeTurnId:'starting'}:old);await loadSessions()})};
- const attach=async(files:File[])=>{await run(async()=>{for(const file of files){if(/^image\/(png|jpeg|webp)$/.test(file.type)){if(file.size>2_000_000)throw new Error('Cada imagem pode ter até 2 MB.');const url=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file)});setImages(old=>[...old,{name:file.name,url}].slice(0,5))}else{if(file.size>100000)throw new Error('Arquivo de texto limitado a 100 KB.');setText(old=>old+`\n\nArquivo: ${file.name}\n\n${''}`);const content=await file.text();setText(old=>old+'\n'+content)}}})};
- if(!allowed||!getToken())return null;
- const active=Boolean(snapshot?.activeTurnId),matching=commands.filter(c=>c.id.includes(text.slice(1).toLowerCase())||c.label.toLowerCase().includes(text.slice(1).toLowerCase()));
- const modelInfo=models.find(m=>m.model===model);const efforts=modelInfo?.supportedReasoningEfforts||[];
- return createPortal(<div className="codex-ide-root" style={{'--ci-font':`${font}px`} as React.CSSProperties}>{!open?<button className="ci-ear" onClick={()=>setOpen(true)} aria-label="Abrir atividade de IA"><Terminal size={18}/><span>IA</span></button>:<aside className={`ci-panel ${wide?'ci-wide':''}`} aria-label="Assistente e atividade de IA"><header className="ci-header"><button className="ci-icon" onClick={()=>{setView('codex');setMenu('history')}} title="Histórico"><ArrowLeft size={17}/></button><strong>{view==='activity'?'Trânsito de IA':view==='workspace-settings'?'Configurações do projeto':selected?.title||'Codex'}</strong><button className="ci-icon" title={view==='activity'?'Abrir conversas':'Ver atividade de IA'} onClick={()=>{setView(view==='activity'?'codex':'activity');setMenu(null)}}>{view==='activity'?<Code2 size={17}/>:<Activity size={17}/>}</button><button className="ci-icon" title="Comandos" onClick={()=>setMenu(menu==='commands'?null:'commands')}><MoreHorizontal size={18}/></button><button className="ci-icon" title="Histórico" onClick={()=>setMenu(menu==='history'?null:'history')}><History size={18}/></button><button className="ci-icon" title="Configurações" onClick={()=>setMenu(menu==='settings'?null:'settings')}><Settings size={18}/></button><button className="ci-icon" title="Nova conversa" onClick={()=>void command('new')}><Plus size={18}/></button><button className="ci-icon" title={wide?'Reduzir':'Expandir'} onClick={()=>setWide(!wide)}>{wide?<Minimize2 size={16}/>:<Maximize2 size={16}/>}</button><button className="ci-icon" title="Recolher painel" onClick={()=>setOpen(false)}><X size={18}/></button></header>
- {view==='codex'&&<div className="ci-context"><select aria-label="Projeto do Codex" disabled={Boolean(selected)} value={project} onChange={e=>{setProject(e.target.value);setContextFiles([])}}><option value="">Selecione um projeto</option>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select>{plan&&<span>Planejamento</span>}<button type="button" className="ci-context-settings" disabled={!project||!write} onClick={()=>{setView('workspace-settings');setMenu(null);setError('')}}><Settings2 size={15}/> Configurações</button></div>}
- <div className="ci-conversation" aria-live="polite">{view==='activity'?<ActivityFeed canWrite={write}/>:view==='workspace-settings'?<WorkspaceSettingsPanel projectId={project} projectName={projects.find(item=>item.id===project)?.name||'Projeto'} model={model} effort={effort} onBack={()=>setView('codex')}/>:<>{!selected&&<div className="ci-welcome"><Terminal size={30}/><h2>O que vamos desenvolver?</h2><p>Converse sobre o projeto, planeje alterações ou peça uma revisão do código.</p><button onClick={()=>void command('review')}>Revisar alterações</button><button onClick={()=>{setPlan(true);composer.current?.focus()}}>Planejar uma tarefa</button></div>}{snapshot?.thread.turns.map(turn=><section key={turn.id} className="ci-turn">{turn.items.map(item=><Content key={item.id} item={item}/>)}{turn.error&&<p className="ci-error">{turn.error.message}</p>}</section>)}{snapshot?.partials?.map(item=><Content key={item.id} item={{...item,type:'agentMessage'}}/>)}{active&&<p className="ci-working"><span/> Codex trabalhando…</p>}{snapshot?.diff&&<div className="ci-changes"><FileDiff size={20}/><div><strong>Arquivos alterados</strong><small><em>+{snapshot.diff.split('\n').filter(l=>l.startsWith('+')&&!l.startsWith('+++')).length}</em> <b>−{snapshot.diff.split('\n').filter(l=>l.startsWith('-')&&!l.startsWith('---')).length}</b></small></div><button onClick={()=>setMenu('diff')}>Ver alterações</button><button disabled={busy||active} title="Reverter somente o patch desta execução, se ele ainda puder ser aplicado sem conflitos" onClick={()=>{if(window.confirm('Desfazer as alterações desta execução? Alterações posteriores que causem conflito impedirão a operação.'))void run(async()=>{await action('undo');setInfo('Alterações desta execução desfeitas.')})}}>Desfazer</button></div>}{snapshot?.requests.map(request=><section className="ci-approval" key={request.id}><strong>{request.method==='item/tool/requestUserInput'?'Codex precisa de uma resposta':'Aprovação necessária'}</strong><p>{request.params.reason||request.params.command||request.method}</p>{request.params.questions&&<form onSubmit={e=>{e.preventDefault();const values=new FormData(e.currentTarget);const answers=Object.fromEntries(request.params.questions!.map(q=>[q.id,{answers:[String(values.get(q.id)||'')]}]));void run(async()=>{await action('approval',{requestId:request.id,answers})})}}>{request.params.questions.map(q=><label key={q.id}>{q.question}<input name={q.id} required list={`ci-options-${q.id}`}/><datalist id={`ci-options-${q.id}`}>{q.options?.map(o=><option key={o.label} value={o.label}/>)}</datalist></label>)}<button disabled={busy}>Responder</button></form>}{!request.params.questions&&<div><button disabled={busy} onClick={()=>void run(async()=>{await action('approval',{requestId:request.id,decision:'accept'})})}>Aprovar</button><button disabled={busy} onClick={()=>void run(async()=>{await action('approval',{requestId:request.id,decision:'decline'})})}>Recusar</button></div>}</section>)}{info&&<div className="ci-info"><button className="ci-icon" onClick={()=>setInfo('')}><X size={14}/></button><pre>{info}</pre></div>}{error&&<p className="ci-error" role="alert">{error}</p>}<div ref={bottom}/></>}</div>
- {view==='codex'&&<div className="ci-composer"><input ref={fileInput} type="file" multiple hidden onChange={e=>{void attach(Array.from(e.target.files||[]));e.target.value=''}}/>{(contextFiles.length>0||contextChats.length>0)&&<div className="ci-context-files">{contextFiles.map(path=><span key={path}><Code2 size={13}/><code>{path}</code><button type="button" aria-label={`Remover ${path}`} onClick={()=>setContextFiles(files=>files.filter(file=>file!==path))}><X size={12}/></button></span>)}{contextChats.map(chat=><span key={chat.id}><History size={13}/><code>{chat.title}</code><button type="button" aria-label={`Remover conversa ${chat.title}`} onClick={()=>setContextChats([])}><X size={12}/></button></span>)}</div>}{images.length>0&&<div className="ci-images">{images.map((image,i)=><div key={i}><Image src={image.url} alt={image.name} width={90} height={90} unoptimized/><button aria-label={`Remover ${image.name}`} onClick={()=>setImages(old=>old.filter((_,n)=>n!==i))}><X size={12}/></button></div>)}</div>}<textarea ref={composer} aria-label="Mensagem para Codex" placeholder={selected?'Peça alterações ou continue a conversa…':'Pergunte ao Codex…'} disabled={!write} value={text} onChange={e=>{const value=e.target.value;setText(value);const reference=value.match(/(?:^|\s)@([\w./-]*)$/);if(reference){setFileQuery(reference[1]);setMenu('add')}else if(value.startsWith('/'))setMenu('commands');else if(menu==='commands'||menu==='add')setMenu(null)}} onPaste={e=>{const files=Array.from(e.clipboardData.files);if(files.length){e.preventDefault();void attach(files)}}} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();void submit()}}}/><div className="ci-composer-actions"><button className="ci-icon" title="Adicionar contexto do projeto" onClick={()=>{setFileQuery('');setMenu(menu==='add'?null:'add')}}><Plus size={22}/></button><button className={`ci-permission ${permission==='full'?'ci-full':''}`} onClick={()=>setMenu(menu==='permissions'?null:'permissions')}><Shield size={15}/>{permission==='full'?'Acesso completo':permission==='workspace'?'Acesso ao projeto':'Pedir aprovação'}</button><button className="ci-model" onClick={()=>setMenu(menu==='model'?null:'model')}>{modelInfo?.displayName||model||'Modelo'} · {effort}<ChevronDown size={13}/></button>{active?<button className="ci-send" title="Interromper" onClick={()=>void run(async()=>{await action('interrupt')})}><Square size={15}/></button>:<button className="ci-send" title="Enviar" disabled={busy||!write||!text.trim()||!project} onClick={()=>void submit()}><ArrowUp size={19}/></button>}</div></div>}
- {view==='codex'&&menu&&<div className={`ci-popover ${menu==='diff'?'ci-diff-popover':''}`} role="dialog" aria-label="Opções do Codex"><button className="ci-popover-close ci-icon" aria-label="Fechar opções" onClick={()=>setMenu(null)}><X size={16}/></button>
- {menu==='history'&&<><h3>Conversas</h3><input placeholder="Pesquisar conversas" value={search} onChange={e=>setSearch(e.target.value)}/>{sessions.filter(s=>s.title.toLowerCase().includes(search.toLowerCase())).map(s=><button key={s.id} className="ci-menu-row" onClick={()=>choose(s)}><History size={16}/><span>{s.title}<small>{projects.find(p=>p.id===s.projectId)?.name} · {new Date(s.createdAt).toLocaleDateString('pt-BR')}</small></span></button>)}{!sessions.length&&<p>Nenhuma conversa iniciada.</p>}</>}
- {(menu==='commands'||menu==='add')&&<><h3>{menu==='add'?'Adicionar contexto':'Comandos'}</h3>{menu==='add'&&<><label className="ci-file-search"><Search size={15}/><input autoFocus aria-label="Buscar arquivos do projeto" placeholder="Buscar arquivo por nome ou caminho" value={fileQuery} onChange={e=>{setFileQuery(e.target.value);setFileResults([])}}/></label><p>Digite ao menos dois caracteres. Os arquivos serão verificados novamente e enviados como contexto desta mensagem.</p><div className="ci-file-results">{fileSearchBusy&&<small>Buscando arquivos…</small>}{!fileSearchBusy&&fileQuery.trim().length>=2&&!fileResults.length&&<small>Nenhum arquivo de texto encontrado.</small>}{fileResults.map(path=><button type="button" key={path} className="ci-menu-row" disabled={contextFiles.includes(path)||contextFiles.length>=4} onClick={()=>addContextFile(path)}><Code2 size={15}/><span>{path}<small>{contextFiles.includes(path)?'Já anexado':'Adicionar à mensagem'}</small></span><Plus size={14}/></button>)}{contextFiles.length>=4&&<small>Limite de quatro arquivos por mensagem.</small>}</div><div className="ci-recent-chats"><strong>Conversas recentes</strong>{sessions.filter(chat=>chat.projectId===project&&chat.id!==selected?.id).slice(0,6).map(chat=><button type="button" key={chat.id} className="ci-menu-row" disabled={contextChats.some(item=>item.id===chat.id)} onClick={()=>addContextChat(chat)}><History size={15}/><span>{chat.title}<small>{contextChats.some(item=>item.id===chat.id)?'Já anexada':'Adicionar como contexto'}</small></span><Plus size={14}/></button>)}{!sessions.some(chat=>chat.projectId===project&&chat.id!==selected?.id)&&<small>Nenhuma conversa anterior neste projeto.</small>}</div><button className="ci-menu-row" onClick={()=>{fileInput.current?.click();setMenu(null)}}><Paperclip size={17}/><span>Enviar arquivos e imagens<small>Também é possível colar imagens na mensagem</small></span></button></>}{menu==='commands'&&matching.map(c=><button key={c.id} className="ci-menu-row" onClick={()=>void command(c.id)}><Terminal size={16}/><span>/{c.id} · {c.label}<small>{c.detail}</small></span></button>)}</>}
- {menu==='permissions'&&<><h3>Como aprovar as ações?</h3>{[{id:'ask',title:'Pedir aprovação',detail:'Leitura; escrita e comandos ampliados exigem aprovação.'},{id:'workspace',title:'Acesso ao projeto',detail:'Pode editar o projeto. Pede aprovação para ampliar acesso.'},...(full?[{id:'full',title:'Acesso completo',detail:'Pode editar arquivos e usar a rede sem pedir aprovação.'}]:[])].map(p=><button className="ci-menu-row" key={p.id} onClick={()=>{setPermission(p.id);setMenu(null)}}><Shield size={17}/><span>{p.title}<small>{p.detail}</small></span>{permission===p.id&&<Check size={16}/>}</button>)}</>}
- {menu==='model'&&<><h3>Modelo e raciocínio</h3><label>Modelo<select value={model} onChange={e=>{setModel(e.target.value);setEffort(models.find(m=>m.model===e.target.value)?.defaultReasoningEffort||'medium')}}>{models.map(m=><option key={m.id} value={m.model}>{m.displayName}</option>)}</select></label><label>Esforço<select value={effort} onChange={e=>setEffort(e.target.value)}>{(efforts.length?efforts.map(e=>e.reasoningEffort):['low','medium','high','xhigh']).map(e=><option key={e} value={e}>{e}</option>)}</select></label><p>{efforts.find(e=>e.reasoningEffort===effort)?.description}</p></>}
- {menu==='settings'&&<><h3>Configurações do painel</h3><label>Tamanho do texto<input type="range" min={12} max={20} value={font} onChange={e=>setFont(Number(e.target.value))}/></label><label><input type="checkbox" checked={plan} onChange={e=>setPlan(e.target.checked)}/> Planejar antes de implementar</label><p>Enter envia · Shift+Enter quebra linha · Esc recolhe</p><a href="https://learn.chatgpt.com/docs/codex/ide" target="_blank" rel="noreferrer">Documentação oficial do Codex</a></>}
- {menu==='diff'&&<><h3>Alterações desta execução</h3><Diff diff={snapshot?.diff||''}/></>}
- </div>}</aside>}</div>,document.body);
+  const availability=usePluginAvailability();
+  const allowed=availability.enabled('codex-ide','codex.ide.read');
+  const write=availability.enabled('codex-ide','codex.ide.write');
+  const [open,setOpen]=useState(false),[wide,setWide]=useState(false);
+  const [view,setView]=useState<'activity'|'codex'>('activity');
+  const [sessions,setSessions]=useState<Session[]>([]),[session,setSession]=useState<Session|null>(null);
+  const [projects,setProjects]=useState<Array<{id:string;name:string}>>([]),[project,setProject]=useState('');
+  const [snapshot,setSnapshot]=useState<Snapshot|null>(null),[text,setText]=useState('');
+  const [busy,setBusy]=useState(false),[sending,setSending]=useState(false),[error,setError]=useState('');
+
+  useEffect(()=>{
+    if(!open||!allowed||view!=='codex')return;
+    let mounted=true;
+    void Promise.all([api<{projects:Array<{id:string;name:string}>}>('/codex-ide/catalog'),api<Session[]>('/codex-ide/sessions')])
+      .then(([catalog,all])=>{if(mounted){setProjects(catalog.projects);setSessions(all);setProject(current=>current||catalog.projects[0]?.id||'');}})
+      .catch((failure:Error)=>{if(mounted)setError(failure.message);});
+    return ()=>{mounted=false;};
+  },[allowed,open,view]);
+
+  useEffect(()=>{
+    if(!allowed||!open||view!=='codex'||!session||sending)return;
+    let mounted=true,inFlight=false;
+    const refresh=async()=>{
+      if(inFlight)return;
+      inFlight=true;
+      try{
+        const result=await api<Snapshot>(`/codex-ide/sessions/${session.id}`);
+        if(mounted)setSnapshot(result);
+      }catch(failure){if(mounted)setError((failure as Error).message);}
+      finally{inFlight=false;}
+    };
+    void refresh();
+    const timer=window.setInterval(()=>void refresh(),1500);
+    return ()=>{mounted=false;window.clearInterval(timer);};
+  },[allowed,open,view,session,sending]);
+
+  const active=Boolean(snapshot?.activeTurnId);
+  const submit=async()=>{
+    if(!text.trim()||busy||active||!write||(!session&&!project))return;
+    setBusy(true);setSending(true);setError('');
+    try{
+      let target=session;
+      if(!target){
+        target=await send<Session>('/codex-ide/sessions','POST',{projectId:project});
+        setSessions(items=>[target!,...items]);setSession(target);
+      }
+      await send(`/codex-ide/sessions/${target.id}/turn`,'POST',{text});
+      setText('');
+    }catch(failure){setError((failure as Error).message);}
+    finally{setBusy(false);setSending(false);}
+  };
+  const interrupt=async()=>{
+    if(!session||busy)return;
+    setBusy(true);setError('');
+    try{await send(`/codex-ide/sessions/${session.id}/action`,'POST',{action:'interrupt'});}
+    catch(failure){setError((failure as Error).message);}
+    finally{setBusy(false);}
+  };
+  if(!allowed||!getToken())return null;
+
+  return createPortal(<div className="codex-ide-root">
+    {!open?<button className="ci-ear" onClick={()=>setOpen(true)} aria-label="Abrir atividade de IA"><Terminal size={18}/><span>IA</span></button>:
+    <aside className={`ci-panel ${wide?'ci-wide':''}`} aria-label="Assistente e atividade de IA">
+      <header className="ci-header">
+        <button className="ci-icon" aria-label="Atividade" onClick={()=>{setError('');setView('activity');}}><Activity size={18}/></button>
+        <button className="ci-icon" aria-label="Planejamento no Forge" onClick={()=>{setError('');setView('codex');}}><Terminal size={18}/></button>
+        <strong>{view==='codex'?'Planejamento no Forge':'Atividade de IA'}</strong>
+        <button className="ci-icon" aria-label={wide?'Reduzir painel':'Ampliar painel'} onClick={()=>setWide(!wide)}>{wide?<Minimize2 size={16}/>:<Maximize2 size={16}/>}</button>
+        <button className="ci-icon" aria-label="Fechar" onClick={()=>setOpen(false)}><X size={18}/></button>
+      </header>
+      {view==='codex'&&<div className="ci-context">
+        <select aria-label="Projeto do Codex" disabled={Boolean(session)||busy} value={session?.projectId||project} onChange={event=>setProject(event.target.value)}>
+          <option value="">Selecione um projeto</option>
+          {projects.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
+        </select>
+        <select aria-label="Conversa do Forge" disabled={busy} value={session?.id||''} onChange={event=>{
+          setSession(sessions.find(item=>item.id===event.target.value)||null);setSnapshot(null);setError('');
+        }}>
+          <option value="">Nova conversa</option>
+          {sessions.map(item=><option key={item.id} value={item.id}>{item.title} · {new Date(item.createdAt).toLocaleString('pt-BR')}</option>)}
+        </select>
+        {write&&<button className="ci-icon" disabled={busy} aria-label="Nova conversa" onClick={()=>{setSession(null);setSnapshot(null);setError('');}}><Plus size={16}/></button>}
+      </div>}
+      <div className="ci-conversation" aria-live="polite">
+        {view==='activity'?<ActivityFeed/>:<>
+          {error&&<p className="ci-activity-error" role="alert">{error}</p>}
+          {snapshot?.thread.turns.map(turn=><div key={turn.id}>
+            {turn.items.map(item=>item.type==='userMessage'
+              ? <div key={item.id} className="ci-user">{item.content?.map((part,index)=><span key={index}>{part.text}</span>)}</div>
+              : <div key={item.id} className="ci-markdown"><ReactMarkdown remarkPlugins={[remarkGfm]} allowedElements={['p','em','strong','pre','code','ul','ol','li','blockquote','h2','h3','hr','table','thead','tbody','tr','th','td']} unwrapDisallowed>{item.text||''}</ReactMarkdown></div>)}
+            {turn.status==='failed'&&<p role="status">A solicitação de planejamento falhou.</p>}
+          </div>)}
+          {snapshot?.partials?.map(item=><p key={item.id}>{item.text}</p>)}
+          {active&&<p role="status">Planejando…</p>}
+        </>}
+      </div>
+      {view==='codex'&&write&&<form className="ci-composer" onSubmit={event=>{event.preventDefault();void submit();}}>
+        <textarea aria-label="Solicitação de planejamento" placeholder="Descreva o que deseja planejar" value={text} maxLength={40_000} onChange={event=>setText(event.target.value)}/>
+        {active?<button className="ci-icon" type="button" disabled={busy} aria-label="Interromper" onClick={()=>void interrupt()}><Square size={16}/></button>:
+          <button className="ci-icon" type="submit" disabled={busy||!text.trim()||(!session&&!project)} aria-label="Enviar"><ArrowUp size={18}/></button>}
+      </form>}
+    </aside>}
+  </div>,document.body);
 }

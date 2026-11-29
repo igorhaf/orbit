@@ -91,7 +91,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.17.114",
+      "version": "1.17.125",
       "files": [
         {
           "source": "core-version.json",
@@ -1238,7 +1238,7 @@
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.4.84",
+      "version": "1.4.85",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",

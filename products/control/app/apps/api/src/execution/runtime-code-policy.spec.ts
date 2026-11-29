@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { aiCodeAssistanceUnavailableMessage, assertAiTextAssistanceExecution, assertAiTextAssistanceOnly, canUseAiCodeDevelopment, canExposeAiCodeDevelopmentPlugin, canExposeAssistiveAiPlugin, canExposeProjectResourceKind, assertAiCodeDevelopmentAllowed, assertAiCodeDevelopmentPluginCanBeEnabled, containsAiGeneratedCode, filterAiTextAssistanceOutput, requestsAiCodeGeneration, codexCodeExecutionToolArgs } from './runtime-code-policy';
+import { canExecuteCodeLocally, assertLocalCodeExecutionAllowed, aiCodeAssistanceUnavailableMessage, assertAiTextAssistanceExecution, assertAiTextAssistanceOnly, canUseAiCodeDevelopment, canExposeAiCodeDevelopmentPlugin, canExposeAssistiveAiPlugin, canExposeProjectResourceKind, assertAiCodeDevelopmentAllowed, assertAiCodeDevelopmentPluginCanBeEnabled, containsAiGeneratedCode, filterAiTextAssistanceOutput, requestsAiCodeGeneration, codexCodeExecutionToolArgs } from './runtime-code-policy';
 
 test('allows AI code development only for the persisted Forge and Workspace runtime IDs', () => {
   for (const runtime of ['dev', 'prod']) {
@@ -25,9 +25,9 @@ test('allows AI code development only for the persisted Forge and Workspace runt
 });
 
 test('Codex code-execution tools are disabled in assistive-only runtimes',()=>{
-  assert.deepEqual(codexCodeExecutionToolArgs('dev'),[]);assert.deepEqual(codexCodeExecutionToolArgs('prod'),[]);
+  assert.deepEqual(codexCodeExecutionToolArgs('dev'),[]);
   const disabled=['--disable','shell_tool','--disable','unified_exec','--disable','code_mode','--disable','code_mode_tool_search','--disable','code_mode_host'];
-  for(const runtime of ['safdoulas','suinda','rumo','gastro-oceanica'])assert.deepEqual(codexCodeExecutionToolArgs(runtime),disabled,runtime);
+  for(const runtime of ['prod','safdoulas','suinda','rumo','gastro-oceanica'])assert.deepEqual(codexCodeExecutionToolArgs(runtime),disabled,runtime);
 });
 
 test('assistive-only runtimes do not expose project development agents, skills, rules or knowledge',()=>{
@@ -56,15 +56,13 @@ test('text-only AI runtimes reject explicit code-generation requests without blo
 });
 
 test('text-only AI runtimes cannot bypass read-only prompt execution', () => {
-  for (const runtime of ['forge', 'workspace', 'safdoulas', 'suinda', 'rumo', 'gastro-oceanica']) {
+  for (const runtime of ['prod', 'forge', 'workspace', 'safdoulas', 'suinda', 'rumo', 'gastro-oceanica']) {
     assert.doesNotThrow(() => assertAiTextAssistanceExecution(runtime, 'planning', false, false));
     assert.throws(() => assertAiTextAssistanceExecution(runtime, 'bypass', false, false), /não gera nem altera código/);
     assert.throws(() => assertAiTextAssistanceExecution(runtime, 'planning', true, false), /não gera nem altera código/);
     assert.throws(() => assertAiTextAssistanceExecution(runtime, 'planning', false, true), /não gera nem altera código/);
   }
-  for (const runtime of ['dev', 'prod']) {
-    assert.doesNotThrow(() => assertAiTextAssistanceExecution(runtime, 'bypass', true, true));
-  }
+  assert.doesNotThrow(() => assertAiTextAssistanceExecution('dev', 'bypass', true, true));
 });
 
 test('text-only AI runtimes filter recognizable source-code responses and preserve prose', () => {
@@ -95,4 +93,15 @@ test('text-only AI runtimes filter recognizable source-code responses and preser
   assert.equal(containsAiGeneratedCode('The system logs each event.'), false);
   assert.equal(containsAiGeneratedCode('O total do relatório foi atualizado.'), false);
   assert.equal(containsAiGeneratedCode('A agenda tem 8 horários disponíveis.'), false);
+});
+
+test('Workspace exposes development plugins without local execution authority',()=>{
+  assert.equal(canExecuteCodeLocally('dev'),true);
+  assert.doesNotThrow(()=>assertLocalCodeExecutionAllowed('dev'));
+  for(const runtime of ['prod','control','rumo','suinda','unknown']){
+    assert.equal(canExecuteCodeLocally(runtime),false);
+    assert.throws(()=>assertLocalCodeExecutionAllowed(runtime),/exclusiva do Forge/);
+    assert.throws(()=>assertAiTextAssistanceExecution(runtime,'bypass',false,false));
+    assert.doesNotThrow(()=>assertAiTextAssistanceExecution(runtime,'planning',false,false));
+  }
 });

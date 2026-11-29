@@ -27,6 +27,19 @@ export function canUseAiCodeDevelopment(runtimeId: string): boolean {
   return CODE_DEVELOPMENT_RUNTIME_IDS.has(runtimeId);
 }
 
+export function canExecuteCodeLocally(runtimeId: string): boolean {
+  return runtimeId === 'dev';
+}
+
+export function assertLocalCodeExecutionAllowed(runtimeId: string): void {
+  if (!canExecuteCodeLocally(runtimeId)) {
+    throw new ForbiddenException({
+      code: 'local_code_execution_unavailable',
+      message: 'A execução local de código é exclusiva do Forge.',
+    });
+  }
+}
+
 /** External automation connectors have their source of truth in Forge. Other runtimes expose them only after an explicit Store installation. */
 export function isCentralIntegrationPlugin(pluginId: string): boolean {
   return CENTRAL_INTEGRATION_PLUGIN_IDS.has(pluginId);
@@ -43,7 +56,7 @@ export function canExposeProjectResourceKind(runtimeId: string, kind: string): b
 
 /** Disables Codex's shell and Code Mode gates in assistive-only runtimes. */
 export function codexCodeExecutionToolArgs(runtimeId: string): string[] {
-  if (canUseAiCodeDevelopment(runtimeId)) return [];
+  if (canExecuteCodeLocally(runtimeId)) return [];
   return ['--disable', 'shell_tool', '--disable', 'unified_exec', '--disable', 'code_mode', '--disable', 'code_mode_tool_search', '--disable', 'code_mode_host'];
 }
 
@@ -93,7 +106,7 @@ export function assertAiTextAssistanceOnly(runtimeId: string, instruction: strin
 }
 
 export function assertAiTextAssistanceExecution(runtimeId: string, executionMode: 'planning' | 'bypass', hasWriteScope: boolean, hasProjectChecks: boolean): void {
-  if (!canUseAiCodeDevelopment(runtimeId) && (executionMode !== 'planning' || hasWriteScope || hasProjectChecks)) {
+  if (!canExecuteCodeLocally(runtimeId) && (executionMode !== 'planning' || hasWriteScope || hasProjectChecks)) {
     throw new ForbiddenException({ code: 'ai_code_development_unavailable', message: CODE_ASSISTANCE_UNAVAILABLE });
   }
 }

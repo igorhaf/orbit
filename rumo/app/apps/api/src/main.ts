@@ -35,7 +35,7 @@ import {labelsPlugin} from './plugins/labels/labels.plugin';
 import {LabelsManagerService,LabelsManagerController} from './plugins/labels/labels.manager';
 import {CardTypesService,CardTypesController} from './plugins/card-types';
 import 'reflect-metadata';
-import { enforceCodexQuota, readCodexLimits } from './codex-limits';
+import { enforceCodexQuota } from './codex-limits';
 import 'dotenv/config';
 import { Module, Injectable, Controller, Get, Post, Patch, Delete, Body, Param, Query, Req, Res, HttpException, Inject, Optional } from '@nestjs/common';
 import {AlexaOrbitService,ORBIT_VOICE_OPERATIONS} from './alexa-orbit/alexa-orbit.service';
@@ -1144,10 +1144,6 @@ class ApiController {
     const result=await this.requestLimits.consume(operation,[{kind:'identity',value:identity,limit:identityLimit},{kind:'origin',value:origin,limit:originLimit}],windowMs);
     if(!result.allowed){response.setHeader('Retry-After',String(result.retryAfterSeconds));response.setHeader('Cache-Control','no-store');}
     return result;
-  }
-  @Get('codex/limits') async codexLimits(@Req() req:Request){
-    this.service.user(req);
-    try{return await readCodexLimits()}catch(error){return fail((error as Error).message,502)}
   }
   @Get('codex/queue') async codexQueue(@Req() req:Request){
     const userId=this.service.user(req);

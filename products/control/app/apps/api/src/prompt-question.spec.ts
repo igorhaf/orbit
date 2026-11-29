@@ -84,10 +84,10 @@ test('cancelling a pending question releases it and emits cancellation',async()=
 test('Questionar uses read only on the first turn, skips completion checks while waiting, and resumes saved sessions',{skip:!codeDevelopmentEnabled&&'Codex execution is restricted to Forge and Workspace'},async()=>{
   const directory=await mkdtemp(join(tmpdir(),'orbit-question-test-'));
   const executable=join(directory,'codex.mjs');
-  const oldBin=process.env.CODEX_BIN,oldHome=process.env.CODEX_HOME;
+  const oldBin=process.env.CODEX_BIN,oldOrbitHome=process.env.ORBIT_CODEX_HOME;
   try{
     await writeFile(executable,`#!/usr/bin/env node\nimport {writeFile} from 'node:fs/promises';\nconst a=process.argv.slice(2);let prompt='';for await(const chunk of process.stdin)prompt+=chunk;\nif(a.includes('resume')){if(!a.includes('saved-session')||!a.includes('--dangerously-bypass-approvals-and-sandbox'))process.exit(2);}else if(a[a.indexOf('--sandbox')+1]!=='read-only')process.exit(3);\nconsole.log(JSON.stringify({type:'thread.started',thread_id:'saved-session'}));\nawait writeFile(a[a.indexOf('--output-last-message')+1],a.includes('resume')?'Concluído':${JSON.stringify(question)});\n`);
-    await chmod(executable,0o755);process.env.CODEX_BIN=executable;process.env.CODEX_HOME=directory;
+    await chmod(executable,0o755);process.env.CODEX_BIN=executable;process.env.ORBIT_CODEX_HOME=directory;
     const codex=new CodexAiService();Object.assign(codex,{codexHome:async()=>directory});
     const waiting=await guardedCodex(directory,()=>codex.execute(questionGuidance(false),directory,'gpt-6-luna','high',()=>{},null,undefined,undefined,'planning',[],[],[['node','-e','process.exit(7)']],true));
     assert.equal(waiting.sessionId,'saved-session');assert.equal(extractPromptQuestion(waiting.output),'Posso seguir com a implementação?');
@@ -95,7 +95,7 @@ test('Questionar uses read only on the first turn, skips completion checks while
     assert.equal(completed.output,'Concluído');
   }finally{
     if(oldBin===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=oldBin;
-    if(oldHome===undefined)delete process.env.CODEX_HOME;else process.env.CODEX_HOME=oldHome;
+    if(oldOrbitHome===undefined)delete process.env.ORBIT_CODEX_HOME;else process.env.ORBIT_CODEX_HOME=oldOrbitHome;
     await rm(directory,{recursive:true,force:true});
   }
 });
@@ -103,12 +103,12 @@ test('Questionar uses read only on the first turn, skips completion checks while
 test('Codex CLI only receives multi_agent when the execution setting is enabled',async()=>{
   const directory=await mkdtemp(join(tmpdir(),'orbit-multiple-agents-test-'));
   const executable=join(directory,'codex.mjs');
-  const oldBin=process.env.CODEX_BIN,oldHome=process.env.CODEX_HOME;
+  const oldBin=process.env.CODEX_BIN,oldOrbitHome=process.env.ORBIT_CODEX_HOME;
   try{
     await writeFile(executable,`#!/usr/bin/env node\nimport {writeFile} from 'node:fs/promises';\nconst a=process.argv.slice(2);\nconst tools=['shell_tool','unified_exec','code_mode','code_mode_tool_search','code_mode_host'];
 const restricted=tools.every(name=>{for(let i=a.indexOf('--disable');i>=0;i=a.indexOf('--disable',i+2))if(a[i+1]===name)return true;return false});
 await writeFile(a[a.indexOf('--output-last-message')+1],(a.includes('--enable')&&a[a.indexOf('--enable')+1]==='multi_agent'?'enabled':'disabled')+':'+(restricted?'restricted':'unrestricted'));\n`);
-    await chmod(executable,0o755);process.env.CODEX_BIN=executable;process.env.CODEX_HOME=directory;
+    await chmod(executable,0o755);process.env.CODEX_BIN=executable;process.env.ORBIT_CODEX_HOME=directory;
     const codex=new CodexAiService();Object.assign(codex,{codexHome:async()=>directory});
     const enabled=await guardedCodex(directory,()=>codex.execute('Implementar',directory,'gpt-6-luna','medium',undefined,null,undefined,undefined,'bypass',[],undefined,[],false,true));
     const disabled=await guardedCodex(directory,()=>codex.execute('Implementar',directory,'gpt-6-luna','medium',undefined,null,undefined,undefined,'bypass',[],undefined,[],false,false));
@@ -117,7 +117,7 @@ await writeFile(a[a.indexOf('--output-last-message')+1],(a.includes('--enable')&
     assert.equal(disabled.output,`disabled:${toolsRestricted?'restricted':'unrestricted'}`);
   }finally{
     if(oldBin===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=oldBin;
-    if(oldHome===undefined)delete process.env.CODEX_HOME;else process.env.CODEX_HOME=oldHome;
+    if(oldOrbitHome===undefined)delete process.env.ORBIT_CODEX_HOME;else process.env.ORBIT_CODEX_HOME=oldOrbitHome;
     await rm(directory,{recursive:true,force:true});
   }
 });
