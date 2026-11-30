@@ -50,8 +50,6 @@ export async function dispatchControlServiceRequest(request: ControlServiceReque
     }
     const action = path.match(/^\/environment-management\/applications\/([a-z][a-z0-9-]{0,79})\/actions$/);
     if (action && write) return services.control.action(actor.id, action[1], object(body).action);
-    const docker = path.match(/^\/environment-management\/docker\/([a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127})\/stop$/);
-    if (docker && write) return services.control.stopDocker(actor.id, docker[1]);
     const localPath = suffix || '/environments';
     return services.control.request(actor.id, `${localPath}${target.search}`, write ? object(body) : undefined);
   }

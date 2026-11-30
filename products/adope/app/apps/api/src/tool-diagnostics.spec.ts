@@ -20,8 +20,8 @@ test('recognizes an unavailable executable checked with command -v',()=>{
 });
 
 test('lists multiple missing tools checked in one failed command without flagging found tools',()=>{
-  const issues=diagnoseToolFailures({status:'error',activities:[{command:'command -v rg; command -v psql; command -v docker',output:'/usr/bin/rg',status:'failed',exitCode:1}]});
-  assert.deepEqual(issues.map(issue=>issue.tool),['psql','docker']);
+  const issues=diagnoseToolFailures({status:'error',activities:[{command:'command -v rg; command -v psql',output:'/usr/bin/rg',status:'failed',exitCode:1}]});
+  assert.deepEqual(issues.map(issue=>issue.tool),['psql']);
 });
 
 test('reports permission and malformed command issues without suggesting installation',()=>{

@@ -586,16 +586,6 @@ try {
   errors.push('suinda: página de aprendizagem ausente');
 }
 
-for (const relativePath of ['suinda/compose.yml', 'forge/app/tools/dev-runtime/runtime/suinda.compose.snapshot.yml']) {
-  try {
-    if (!/NEXT_PUBLIC_ORBIT_THEME:\s*dark\b/.test(readFileSync(resolve(root, relativePath), 'utf8'))) {
-      errors.push(`suinda: tema escuro não fixado em ${relativePath}`);
-    }
-  } catch {
-    errors.push(`suinda: configuração de runtime ausente em ${relativePath}`);
-  }
-}
-
 for (const environment of ['safdoulas', 'suinda', 'gastro-oceanica', 'rumo']) {
   try {
     const app = resolve(root, environment, 'app');

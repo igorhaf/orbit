@@ -5,7 +5,6 @@ export type ToolRunInput={status:string;error?:string|null;activities?:ToolComma
 export type ToolProblem={kind:'missing'|'permission'|'command'|'authentication'|'version';tool:string;title:string;details:string;installCommands:string[];failedCommand:string|null};
 
 const installCommands:Record<string,string[]>={
-  docker:['Linux (Debian/Ubuntu): sudo apt-get update && sudo apt-get install -y docker.io','macOS: brew install --cask docker','Windows: winget install Docker.DockerDesktop'],
   codex:['npm: npm install -g @openai/codex@latest','Homebrew: brew update && brew upgrade --cask codex','Depois da instalação, confirme com: codex --version'],
   git:['Linux (Debian/Ubuntu): sudo apt-get update && sudo apt-get install -y git','macOS: brew install git','Windows: winget install Git.Git'],
   node:['Linux (Debian/Ubuntu): sudo apt-get update && sudo apt-get install -y nodejs npm','macOS: brew install node','Windows: winget install OpenJS.NodeJS.LTS'],

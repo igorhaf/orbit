@@ -1,6 +1,6 @@
 # Rumo
 
-Gestão visual de projetos e tarefas baseada no Orbit. Quadros, listas e cartões são o centro do fluxo; o produto reutiliza os contratos, permissões e componentes compartilhados do Orbit com composição própria. Roda diretamente na máquina, sem Docker.
+Gestão visual de projetos e tarefas baseada no Orbit. Quadros, listas e cartões são o centro do fluxo; o produto reutiliza os contratos, permissões e componentes compartilhados do Orbit com composição própria. Roda como processos nativos do host.
 
 ## Funcionalidades desta etapa
 

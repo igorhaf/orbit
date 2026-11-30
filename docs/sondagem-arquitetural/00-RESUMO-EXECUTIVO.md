@@ -1,5 +1,7 @@
 # Resumo executivo — sondagem do Orbit
 
+> Arquivo histórico da inspeção de 13/11/2026. Ele registra caminhos e uma topologia que foram alterados depois; referências a `dev/`, `prod/`, Control antigo, Docker e serviços daquela época não descrevem a árvore ou operação atual. Consulte [arquitetura atual](../architecture/README-ARCHITECTURE.md) e [visão do monorepo](../project/overview.md) antes de usar qualquer procedimento.
+
 **Data da inspeção:** 2026-11-13  
 **Escopo observado:** repositório `/home/meada/projetos/orbit`, com ênfase no runtime DEV e comparação estrutural com PROD, Safdoulas, Suindá e CONTROL.  
 **Natureza:** leitura estática de código, migrations, testes e documentação. Nenhum serviço, teste, migração, banco ou deploy foi executado.

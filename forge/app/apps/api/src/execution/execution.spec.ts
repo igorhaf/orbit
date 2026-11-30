@@ -90,26 +90,6 @@ test('project resources support optional directories, yml files and actionable d
     const refreshed=await registry.get('project','user');assert.ok(refreshed.warnings.some(warning=>warning.includes('agents/broken')));
   }finally{await rm(root,{recursive:true,force:true})}
 });
-test('project registry resolves host paths through the configured runtime mount',async()=>{
-  const host=await mkdtemp(join(tmpdir(),'orbit-host-projects-'));
-  const container=await mkdtemp(join(tmpdir(),'orbit-container-projects-'));
-  const runtimeProject=join(container,'project');
-  await mkdir(runtimeProject);
-  const previousHost=process.env.ORBIT_HOST_PROJECTS_ROOT;
-  const previousContainer=process.env.ORBIT_CONTAINER_PROJECTS_ROOT;
-  process.env.ORBIT_HOST_PROJECTS_ROOT=host;
-  process.env.ORBIT_CONTAINER_PROJECTS_ROOT=container;
-  try{
-    const db={one:async()=>({id:'project',name:'Project',local_path:join(host,'project')})} as unknown as Db;
-    const registry=new ProjectRegistry(db),project=await registry.get('project','user');
-    assert.equal(project.root,runtimeProject);
-    await assert.doesNotReject(()=>registry.revalidateSelection(project,'user',[]));
-  }finally{
-    if(previousHost===undefined)delete process.env.ORBIT_HOST_PROJECTS_ROOT;else process.env.ORBIT_HOST_PROJECTS_ROOT=previousHost;
-    if(previousContainer===undefined)delete process.env.ORBIT_CONTAINER_PROJECTS_ROOT;else process.env.ORBIT_CONTAINER_PROJECTS_ROOT=previousContainer;
-    await rm(host,{recursive:true,force:true});await rm(container,{recursive:true,force:true});
-  }
-});
 test('project skill prompts combine defaults, agent skills and card-specific skills', {skip: !codeDevelopmentEnabled && 'project agents and skills are unavailable in assistive-only runtimes'}, async()=>{
   const root=await mkdtemp(join(tmpdir(),'orbit-project-skills-'));
   try{

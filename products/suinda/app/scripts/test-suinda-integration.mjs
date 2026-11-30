@@ -55,7 +55,6 @@ const env = {
   JWT_SECRET: randomBytes(32).toString("hex"),
 };
 delete env.ORBIT_SELENIUM_DB_HOST;
-delete env.ORBIT_TEST_DB_CONTAINER;
 delete env.ORBIT_SECRET_KEY_PREVIOUS;
 delete env.ORBIT_DATA_ENCRYPTION_KEY_PREVIOUS;
 delete env.VAULT_ENCRYPTION_KEY_PREVIOUS;

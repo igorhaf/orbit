@@ -29,7 +29,7 @@ import { access, mkdir, realpath, stat, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { constants } from 'node:fs';
 import { randomUUID,createHash } from 'node:crypto';
-import { basename, dirname, isAbsolute, parse, relative, resolve, sep } from 'node:path';
+import { basename, dirname, isAbsolute, parse, relative, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { PoolClient } from 'pg';
 import { CodexAiService, CodexPromptImage } from '../../codex-ai';
@@ -61,7 +61,6 @@ const uuid=(value:unknown,label:string):string=>{if(typeof value!=='string'||!/^
 const selectedModel=(value:unknown):string=>{if(typeof value!=='string'||!catalog.some(item=>item.id===value))fail('Modelo inválido.');return value as string;};
 const selectedEffort=(value:unknown):Effort=>{if(value!=='low'&&value!=='medium'&&value!=='high'&&value!=='xhigh')fail('Esforço inválido.');return value as Effort;};
 const has=(body:Payload,key:string)=>Object.prototype.hasOwnProperty.call(body,key);
-const pathIsWithin=(root:string,path:string)=>{const rel=relative(root,path);return rel===''||(rel!=='..'&&!rel.startsWith(`..${sep}`)&&!isAbsolute(rel));};
 const summaryStart='[[ORBIT_SUMMARY]]';
 const summaryEnd='[[/ORBIT_SUMMARY]]';
 // Heartbeats run every five seconds. Two minutes tolerate temporary process or
@@ -136,24 +135,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     const updated=await this.db.one<{local_path:string}>('UPDATE ai_projects SET name=$3,local_path=$4,ai_default_model=$5,ai_default_effort=$6,is_internal_orbit=$7,updated_at=now() WHERE id=$1 AND owner_id=$2 RETURNING id,name,local_path,ai_default_model,ai_default_effort,created_at,updated_at,is_internal_orbit',[projectId,userId,name,localPath,model,effort,isInternalOrbit]);
     return updated?this.exposeProjectPath(updated):updated;
   }
-  private runningInContainer(){return existsSync('/.dockerenv')||Boolean(process.env.KUBERNETES_SERVICE_HOST);}
-  private projectPathRoots(){
-    const host=process.env.ORBIT_HOST_PROJECTS_ROOT,container=process.env.ORBIT_CONTAINER_PROJECTS_ROOT;
-    if(Boolean(host)!==Boolean(container))fail('Configure ORBIT_HOST_PROJECTS_ROOT e ORBIT_CONTAINER_PROJECTS_ROOT juntos.',500);
-    return host&&container?{host:resolve(host),container:resolve(container)}:null;
-  }
-  private exposeProjectPath<T extends {local_path:string}>(project:T):T{return {...project,local_path:this.projectPathToHost(project.local_path)};}
-  private projectPathToContainer(value:string){
-    const roots=this.projectPathRoots();if(!roots)return value;
-    const supplied=resolve(value);
-    if(pathIsWithin(roots.container,supplied))return supplied;
-    return pathIsWithin(roots.host,supplied)?resolve(roots.container,relative(roots.host,supplied)):supplied;
-  }
-  private projectPathToHost(value:string){
-    const roots=this.projectPathRoots();if(!roots)return value;
-    const supplied=resolve(value);
-    return pathIsWithin(roots.container,supplied)?resolve(roots.host,relative(roots.container,supplied)):supplied;
-  }
+  private exposeProjectPath<T extends {local_path:string}>(project:T):T{return {...project};}
   async projects(userId:string){
     const root=Boolean(await this.features.access?.isRoot(userId));const shared=await this.features.access?.sharedResources(userId,'projects')||[];
     const projects=await this.db.query<{local_path:string}>('SELECT id,name,local_path,ai_default_model,ai_default_effort,created_at,updated_at,is_internal_orbit FROM ai_projects WHERE (owner_id=$1 OR id=ANY($2::uuid[]) OR $3) ORDER BY is_internal_orbit DESC,name',[userId,shared,root]);
@@ -165,30 +147,26 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     return rows.map(row=>({name:row.name,mimeType:row.mime_type,data:row.data}));
   }
   async projectDirectories(input?:string){
-    const roots=this.projectPathRoots();
-    if(this.runningInContainer()&&!roots)fail('O seletor está vendo apenas os arquivos do contêiner. Monte a pasta do host no serviço da API e configure ORBIT_HOST_PROJECTS_ROOT e ORBIT_CONTAINER_PROJECTS_ROOT.',409);
-    const requested=typeof input==='string'&&input.trim()?input:roots?.host||homedir();
-    if(roots&&!pathIsWithin(roots.host,resolve(requested)))fail(`Navegue dentro da raiz de projetos do host: “${roots.host}”.`,403);
-    const directory=this.projectPathToContainer(requested);
-    const entries=await readdir(directory,{withFileTypes:true}).catch(error=>{const code=(error as NodeJS.ErrnoException).code;if(code==='EACCES'||code==='EPERM')fail('A Orbita não tem permissão para listar esta pasta.',403);if(code==='ENOTDIR')fail('O caminho informado não é uma pasta.');if(code==='ENOENT'&&roots&&(directory===roots.container||directory.startsWith(`${roots.container}/`)))fail(`A pasta do host não está montada no contêiner em “${roots.container}”. Confira o volume no serviço da API e recrie o contêiner.` ,409);if(code==='ENOENT')fail('Esta pasta não existe.',404);return fail('Não foi possível listar esta pasta.',400);});
+    const directory=resolve(typeof input==='string'&&input.trim()?input:homedir());
+    const entries=await readdir(directory,{withFileTypes:true}).catch(error=>{const code=(error as NodeJS.ErrnoException).code;if(code==='EACCES'||code==='EPERM')fail('A Orbita não tem permissão para listar esta pasta.',403);if(code==='ENOTDIR')fail('O caminho informado não é uma pasta.');if(code==='ENOENT')fail('Esta pasta não existe.',404);return fail('Não foi possível listar esta pasta.',400);});
     const folders=entries.filter(entry=>entry.isDirectory()).map(entry=>({name:entry.name,path:resolve(directory,entry.name)})).sort((a,b)=>a.name.localeCompare(b.name));
-    const parentDirectory=roots&&directory===roots.container?null:dirname(directory)===directory?null:dirname(directory);
-    return {path:this.projectPathToHost(directory),parent:parentDirectory?this.projectPathToHost(parentDirectory):null,name:basename(directory)||directory,folders:folders.map(folder=>({...folder,path:this.projectPathToHost(folder.path)}))};
+    const parentDirectory=dirname(directory)===directory?null:dirname(directory);
+    return {path:directory,parent:parentDirectory,name:basename(directory)||directory,folders};
   }
   async createProjectDirectory(input:Payload){
-    const parent=this.projectPathToContainer(typeof input.path==='string'&&input.path.trim()?input.path:this.projectPathRoots()?.host||homedir());
+    const parent=resolve(typeof input.path==='string'&&input.path.trim()?input.path:homedir());
     const name=typeof input.name==='string'?input.name.trim():'';
     if(!name||name==='.'||name==='..'||name.includes('/')||name.includes('\\')||name.length>120)fail('Informe um nome de pasta válido.');
     try { await stat(parent); } catch(error) { if((error as NodeJS.ErrnoException).code==='ENOENT')fail('A pasta atual não existe.',404); throw error; }
     const target=resolve(parent,name);
     try { await mkdir(target); } catch(error){const code=(error as NodeJS.ErrnoException).code;if(code==='EEXIST')fail('Já existe uma pasta com esse nome.',409);if(code==='EACCES'||code==='EPERM')fail('A Orbita não tem permissão para criar essa pasta.');fail('Não foi possível criar a pasta.');}
-    return {path:this.projectPathToHost(target)};
+    return {path:target};
   }
-  private async localPath(value:unknown,createIfMissing=false,mapHostPath=true):Promise<string>{
+  private async localPath(value:unknown,createIfMissing=false):Promise<string>{
     if(typeof value!=='string'||!value.trim()||value.length>2000||!isAbsolute(value))fail('Informe uma pasta local absoluta.');
     const requested=resolve(value as string);
     if(requested===parse(requested).root)fail('Não é permitido usar a raiz do sistema como projeto.');
-    const supplied=mapHostPath?this.projectPathToContainer(requested):requested;
+    const supplied=requested;
     if(supplied===parse(supplied).root)fail('Não é permitido usar a raiz do sistema como projeto.');
     if(createIfMissing){
       try { await mkdir(supplied,{recursive:true}); }
@@ -204,9 +182,6 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       if(error instanceof HttpException)throw error;
       const code=(error as NodeJS.ErrnoException).code;
       if(code==='ENOENT'&&!createIfMissing){
-        const roots=this.projectPathRoots();
-        const mapsToContainerMount=roots&&pathIsWithin(roots.container,supplied);
-        if(this.runningInContainer()&&(!roots&&supplied.startsWith('/home/')||mapsToContainerMount))throw new HttpException({code:'PROJECT_HOST_MOUNT_REQUIRED',message:`A pasta “${value}” não está montada no contêiner da Orbita. Configure um volume Docker de leitura e escrita para essa pasta e os caminhos ORBIT_HOST_PROJECTS_ROOT e ORBIT_CONTAINER_PROJECTS_ROOT.`},409);
         throw new HttpException({code:'PROJECT_DIRECTORY_MISSING',message:`A pasta “${supplied}” não existe. Deseja criá-la?`},409);
       }
       if(code==='EACCES'||code==='EPERM')fail('A Orbita não tem permissão para acessar ou gravar nessa pasta.');

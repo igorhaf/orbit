@@ -23,17 +23,17 @@ O botão **Publicar atualização** autoriza a integração e seu registro Git l
 - Cada instância gera `/data/config/runtime-compatibility.json` sem credenciais. O inventário inclui versões e dependências dos plugins instalados, mesmo quando suas funcionalidades estão desativadas.
 - O plugin desacoplado `environment-management` depende de `delivery`. Acrescenta a tela de Ambientes, privilégios `environments.read` e `environments.manage`, e configurações privadas do CONTROL em seu próprio botão de configuração.
 - O handler `environment.update` permite usar o mesmo coordenador em Delivery Pipelines. Recebe `target` e `planId`, exige as permissões do operador e acompanha a operação persistente. Verificações de compatibilidade, backup e destino continuam obrigatórias.
-- A execução de infraestrutura fica fora das aplicações, no CONTROL, com Docker e Git. O navegador nunca recebe o token do CONTROL e não pode enviar comandos shell ou caminhos arbitrários.
+- A execução de infraestrutura fica fora das aplicações, no CONTROL, com serviços nativos e Git. O navegador nunca recebe o token do CONTROL e não pode enviar comandos shell ou caminhos arbitrários.
 - O catálogo das instâncias fica em `products/control/control-applications.json`, fora dos repositórios de aplicação. Cada registro estabelece origem, branch, caminhos, serviços, imagens, banco e eventual proteção.
-- Orbita Control é um produto separado em `products/control/app`, com API e Web próprias. O helper e o container CONTROL antigos foram removidos.
+- Orbita Control é um produto separado em `products/control/app`, com API e Web próprias. Os auxiliares e o diretório de execução legado do Control foram removidos.
 
 ## Publicação e isolamento
 
 O plano fixa os commits da origem e do destino e a configuração do catálogo. Uma mudança depois da verificação exige outro plano.
 A integração ocorre em worktree destacado. Um merge preserva os arquivos e commits exclusivos do cliente; conflitos bloqueiam a atualização e preservam o checkout original.
-A candidata passa pelo Dockerfile de build existente, incluindo lint e TypeScript, e pelos testes unitários. As tags publicadas permanecem intactas durante as verificações. Em imagens imutáveis, os testes usam uma camada descartável, sem rede, credenciais ou volumes do cliente, e com afinidade limitada a dois núcleos para reduzir a concorrência dos testes.
+A candidata é compilada no host em uma árvore de trabalho isolada, incluindo lint, TypeScript e testes unitários. O build não altera tags publicadas; segredos, dados e configurações do cliente ficam fora da árvore temporária.
 Antes da publicação, novas gravações e execuções na origem e no destino são bloqueadas brevemente por um marcador de manutenção. Execuções já existentes precisam estar concluídas; filas e perguntas pendentes bloqueiam a publicação.
-O banco ativo da aplicação precisa coincidir com o banco autorizado no catálogo; o banco padrão do contêiner PostgreSQL não é usado como suposição. O banco do destino é copiado para um backup próprio e verificado com pg_restore e SHA-256. Nenhum banco é copiado entre ambientes.
+O banco ativo da aplicação precisa coincidir com o banco autorizado no catálogo; o banco padrão do PostgreSQL não é usado como suposição. O banco do destino é copiado para um backup próprio e verificado com pg_restore e SHA-256. Nenhum banco é copiado entre ambientes.
 Somente depois dessas etapas as imagens são publicadas e os serviços do destino são recriados. A saúde precisa ser confirmada antes de registrar a versão instalada e avançar o checkout.
 Instâncias de cliente publicadas usam imagens imutáveis, sem carregar código de um bind mount de desenvolvimento. O projeto permanece disponível em sua pasta de trabalho para o Orbit que o desenvolve.
 Um lock por destino impede publicações simultâneas; o marcador da origem também impede duas publicações concorrentes na etapa final.

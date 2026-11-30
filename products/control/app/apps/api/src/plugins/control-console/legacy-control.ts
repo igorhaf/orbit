@@ -20,7 +20,7 @@ export const legacyControlCapabilities = Object.freeze({
   runtime: 'native', inventory: true, historyReadOnly: true,
   nativeProcessActions: '/api/applications/:id/actions',
   plans: true, validationJobs: true, publication: true, nativePromotion: true, cloning: false,
-  rollback: false, databaseRestore: false, dockerImages: false,
+  rollback: false, databaseRestore: false,
 });
 
 type Item = Record<string, unknown>;
@@ -72,7 +72,8 @@ export class LegacyControlService {
     try {
       const result = await execute('systemctl', ['--user', 'show', unit, '--property=ActiveState,SubState', '--no-pager'], { timeout: 3000, maxBuffer: 2048 });
       const values = Object.fromEntries(result.stdout.trim().split('\n').map(line => line.split('=')));
-      return { name: unit, state: values.ActiveState || 'unknown', health: 'unknown', runtime: 'native', subState: values.SubState || 'unknown' };
+      const state = values.ActiveState || 'unknown';
+      return { name: unit, state, health: state === 'active' ? 'healthy' : 'unhealthy', runtime: 'native', subState: values.SubState || 'unknown' };
     } catch { return { name: unit, state: 'unavailable', health: 'unknown', runtime: 'native' }; }
   }
 
@@ -84,10 +85,10 @@ export class LegacyControlService {
       protected: true, reason: 'Processos nativos disponíveis na plataforma. Publicação e recuperação legadas indisponíveis.',
       processControlAvailable: value.monitoringOnly !== true && value.nativeReady === true,
       branch: safeText(value.branch, 'unknown'), port: typeof value.port === 'number' ? value.port : undefined,
-      mode: 'development', executionMode: 'native', capabilities: this.capabilities, installed: null, containers: [],
+      mode: 'development', executionMode: 'native', capabilities: this.capabilities, installed: null, services: [],
     };
     if (value.monitoringOnly === true) {
-      return { ...result, processControlAvailable: false, monitoringOnly: true, containers: [] };
+      return { ...result, processControlAvailable: false, monitoringOnly: true, services: [] };
     }
     if (!path.startsWith(projectsRoot)) return { ...result, error: 'Diretório fora do catálogo autorizado.' };
     if (id === 'prod') {
@@ -128,7 +129,7 @@ export class LegacyControlService {
     const configured = Array.isArray(value.components) ? value.components.map(item => object(item).unit)
       : [value.apiUnit, value.webUnit].filter(Boolean);
     const units = configured.length ? configured : ['api', 'web'].map(kind => value.id === 'adope' ? `adope-${kind}.service` : `orbit-${value.id}-${kind}.service`);
-    result.containers = (await Promise.all(units.map(unit => this.component(unit)))).filter(Boolean);
+    result.services = (await Promise.all(units.map(unit => this.component(unit)))).filter(Boolean);
     if (id === 'prod') {
       try {
         const installed = object(await json(join(historyRoot, 'installed/prod.json')));

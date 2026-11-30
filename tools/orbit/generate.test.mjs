@@ -36,7 +36,6 @@ export const codeToolBundle: PluginDefinition = {id:'code-tool-bundle', name:'Co
   write('forge/app/.env.example', 'DATABASE_URL=old\nAPI_PORT=4001\nJWT_SECRET=\n');
   write('forge/app/.env', 'SECRET=do-not-copy');
   write('forge/app/data/secret.json', 'do-not-copy');
-  write('forge/app/tools/dev-runtime/runtime/suinda.compose.yml', 'do-not-copy');
   write('forge/app/docs/PLANO-SAFDOULAS.md', 'do-not-copy');
   write('forge/app/apps/web/components/shared.tsx', 'export const Original = true;');
   write('canonical/ui.tsx', 'export const Canonical = true;');

@@ -60,20 +60,12 @@
       "sha256": "3e1eb7a028e9086f6a2a2a031816cc5a3b6173d138174e18b20d4941f81d4f83"
     },
     {
-      "path": "app/.dockerignore",
-      "sha256": "4f4305b755233735e9bbaa49852f0c8771ccc7ab4d521f9451092ac75b6a9194"
-    },
-    {
       "path": "app/.env.example",
       "sha256": "b39dbb0a93602399639b8a70f789dba883bf3a576797407d52a9c0b4e99e636c"
     },
     {
       "path": "app/.gitignore",
       "sha256": "1f32eff11ac811f8faf1365750090eca839292353979b3203ce04cf9d32f1e02"
-    },
-    {
-      "path": "app/.orbit-container-entrypoint.sh",
-      "sha256": "85d6199de22fa0b324a9dd1c709d746d88838cbeccb89f35db811194d75ef25e"
     },
     {
       "path": "app/.orbit/agents/developer.md",
@@ -3309,22 +3301,6 @@
           "baselineSha256": "076541b3055b77eb51b5d5cfd7f216a57380c47fdda599b59199e78b6f5a4aa7",
           "sourceSha256": "076541b3055b77eb51b5d5cfd7f216a57380c47fdda599b59199e78b6f5a4aa7",
           "targetSha256": "26be0b920bccff46d9dd9389c46afb97cc02eb201cbb99a61ab8e08c2d1c638a"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "baseRuntime": "prod",
-      "sourceApp": "workspace/app",
-      "sourceSnapshotSha256": "b4c826a9e38644ec73d2e32d22928dc075a2cb78a673721d5a0b6994676f382f",
-      "reason": "Workspace release entrypoint is consumed by workspace/Dockerfile and implements ORBIT_RUNTIME_MODE=release; Rumo has no Dockerfile/runtime consumer and preserves the Forge development entrypoint.",
-      "recordedAt": "2026-11-21T20:51:35.367Z",
-      "files": [
-        {
-          "path": ".orbit-container-entrypoint.sh",
-          "baselineSha256": "85d6199de22fa0b324a9dd1c709d746d88838cbeccb89f35db811194d75ef25e",
-          "sourceSha256": "da9f223a6eb616b7cb5f165821f92778bb286a95d54875a085f3e275ec6cc692",
-          "targetSha256": "85d6199de22fa0b324a9dd1c709d746d88838cbeccb89f35db811194d75ef25e"
         }
       ]
     },

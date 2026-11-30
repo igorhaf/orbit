@@ -9,26 +9,11 @@ Este guia cobre uma instalação local do Orbit e a configuração do Codex CLI 
 - Git para obter o código-fonte.
 - Para executar cartões com o Codex: uma conta Codex autenticada para o mesmo usuário do sistema operacional que executa a API.
 
-O Orbit roda diretamente na máquina; Docker não é necessário.
+O Orbit roda diretamente na máquina por processos nativos e PostgreSQL local ou remoto. Docker/Compose não fazem parte desta instalação.
 
-### Projetos em diretórios do host quando a API roda em Docker
+### Acesso a diretórios do host
 
-A API só consegue abrir pastas que também estejam montadas dentro do contêiner. No `docker-compose.yml` que inicia o Orbit, adicione ao serviço da API o volume e as variáveis abaixo. Este exemplo expõe a pasta `meadadigital`:
-
-```dotenv
-ORBIT_HOST_PROJECTS_ROOT=/home/meada/projetos
-ORBIT_CONTAINER_PROJECTS_ROOT=/host-projects
-```
-
-```yaml
-volumes:
-  - /home/meada/projetos/meadadigital:/host-projects/meadadigital
-environment:
-  ORBIT_HOST_PROJECTS_ROOT: /home/meada/projetos
-  ORBIT_CONTAINER_PROJECTS_ROOT: /host-projects
-```
-
-Depois da alteração, recrie o contêiner da API com `docker compose up -d --build --force-recreate <serviço-da-api>`. Rebuild da aplicação sozinho não atualiza os volumes. O seletor lista caminhos do host dentro da raiz configurada, e o Orbit converte o caminho ao validar e usar o projeto. Sem o bind mount, o caminho do host não fica acessível.
+A API roda como processo nativo e acessa o filesystem do host. O usuário do sistema que executa o serviço precisa ter permissão para ler e gravar os diretórios de projeto autorizados. Não há mapeamento de filesystem: caminhos autorizados precisam estar acessíveis diretamente ao usuário do serviço.
 
 ## Obter o código e instalar dependências
 
@@ -59,7 +44,7 @@ cp .env.example apps/web/.env.local
 
 Edite `apps/api/.env` e configure pelo menos:
 
-- `DATABASE_URL`: conexão exclusiva deste runtime; exemplo local `postgresql://<user>:<password>@localhost:5435/orbit_rumo`. O Compose do produto também declara rede interna de banco e o alias `db`; não reutilize a base de outro runtime.
+- `DATABASE_URL`: conexão exclusiva deste runtime; exemplo local `postgresql://<user>:<password>@localhost:5435/orbit_rumo`. Não reutilize a base de outro runtime.
 - `JWT_SECRET`: segredo aleatório com pelo menos 32 caracteres. Gere com `openssl rand -hex 32`.
 - `ORBIT_BACKUP_KEY`: chave independente para criptografar backups. Gere outra chave com `openssl rand -hex 32` e guarde uma cópia fora deste servidor.
 - `ORBIT_SECRET_KEY` e `VAULT_ENCRYPTION_KEY`: chaves independentes para criptografia das credenciais de integrações e do cofre. Gere cada uma com `openssl rand -hex 32`.
@@ -131,7 +116,7 @@ npm run db:migrate
 npm run dev
 ```
 
-Ao aplicar migrations diretamente do host para a instância Docker de desenvolvimento, use `npm run db:migrate:dev-host`. O comando carrega `apps/api/.env`, resolve o endereço do container `orbit-db-dev` e usa a pasta privada `~/.local/share/orbit-dev-migration-backups` para o backup local. Se o Google Drive estiver indisponível, a migração interrompe antes do DDL; para uma exceção deliberada somente em DEV, informe `npm run db:migrate:dev-host -- --allow-dev-local-only-backup` e confirme o backup local verificado.
+Para aplicar migrations ao banco de desenvolvimento definido em `apps/api/.env`, use `npm run db:migrate:dev-host`. O comando opera diretamente no PostgreSQL configurado e usa a pasta privada `~/.local/share/orbit-dev-migration-backups` para o backup local. Se o Google Drive estiver indisponível, a migração interrompe antes do DDL; para uma exceção deliberada somente em DEV, informe `npm run db:migrate:dev-host -- --allow-dev-local-only-backup` e confirme o backup local verificado.
 
 Abra <http://localhost:3000>. A API estará em <http://localhost:4000>; `GET /health` verifica sua disponibilidade. Para executar cartões, inicie a API depois de instalar e configurar o Codex, e confira se o serviço está sob o usuário autenticado no Codex.
 

@@ -33,7 +33,7 @@ function validTarget(path: unknown, method: unknown): path is string {
     return parsed.search === '';
   }
   if (method !== 'POST' || parsed.search) return false;
-  return /^\/environment-management\/(?:plans|jobs|provision\/environments|provision\/workspace-project|applications\/[a-z][a-z0-9-]{0,79}\/actions|docker\/[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}\/stop)$/.test(route)
+   return /^\/environment-management\/(?:plans|jobs|provision\/environments|provision\/workspace-project|applications\/[a-z][a-z0-9-]{0,79}\/actions)$/.test(route)
     || /^\/spider-operations\/jobs\/[a-zA-Z0-9][a-zA-Z0-9._:-]{0,119}\/(?:demands\/[a-zA-Z0-9][a-zA-Z0-9._:-]{0,119}\/approve|actions)$/.test(route);
 }
 

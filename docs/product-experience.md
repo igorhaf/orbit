@@ -12,6 +12,10 @@ Cada produto deve parecer uma experiência Orbit contextualizada pelo seu domín
 
 Padronização não significa copiar literalmente a mesma tela para todo produto. Identidade própria também não significa criar uma aplicação paralela com navegação, componentes, permissões ou regras duplicadas.
 
+## Execução dos runtimes
+
+Os produtos Orbita executam como processos nativos do host, gerenciados pelos serviços locais e conectados a bancos PostgreSQL isolados. Docker e Compose não fazem parte da arquitetura operacional nem devem ser adicionados a scaffolds, guias de instalação ou pipelines de produto. Configuração, processos, dados e backups continuam separados por ambiente.
+
 ## O que vem do Orbit
 
 - O shell autenticado, os pontos globais de navegação e os controles persistentes devem reutilizar os componentes comuns do Orbit.

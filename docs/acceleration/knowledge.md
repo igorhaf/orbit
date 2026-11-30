@@ -1,6 +1,6 @@
 # Contexto de desenvolvimento, medição e evidências
 
-Os comandos deste documento rodam no Node da máquina a partir da raiz do monorepo. Não exigem banco, Docker, embeddings, conta externa ou serviços Orbit ativos. O módulo `tools/orbit/knowledge.mjs` exporta `execute(command, args, { root, config })`; o CLI apenas encaminha argumentos e imprime o resultado serializável.
+Os comandos deste documento rodam no Node da máquina a partir da raiz do monorepo. Não exigem banco, embeddings, conta externa ou serviços Orbit ativos. O módulo `tools/orbit/knowledge.mjs` exporta `execute(command, args, { root, config })`; o CLI apenas encaminha argumentos e imprime o resultado serializável.
 
 ## Recuperação local para desenvolver produtos
 
@@ -19,7 +19,7 @@ Arquivos rastreados pelo Git são candidatos, assim como novos arquivos nas allo
 
 O cache em `.orbit/cache/knowledge/index.json` contém trechos de código e documentação e deve permanecer local e ignorado pelo Git. O índice organiza os seis runtimes, mas as consultas retornam por padrão somente DEV e fontes compartilhadas. `--runtime` seleciona outro produto. `--all` inclui deliberadamente todos os escopos; use isso somente em demandas de integração entre produtos. Não há leitura de registros de usuários, bases institucionais ou permissões de aplicações.
 
-A classificação inclui toda a raiz do produto, não apenas `app/`: `products/suinda/README.md` e `products/suinda/compose.yml` pertencem a Suindá. O prefixo vem de `runtime.root` quando declarado ou do diretório pai de um caminho terminado em `/app`. O mesmo vale para `products/nome/product.profile.json`. Documentação genérica na raiz e pacotes compartilhados mantêm escopo compartilhado. Cada consulta recalcula essa classificação com a configuração atual, inclusive em índices antigos; reindexar atualiza os metadados reutilizando os trechos cujo conteúdo não mudou.
+A classificação inclui toda a raiz do produto, não apenas `app/`: `products/suinda/README.md` e `products/suinda/product.profile.json` pertencem a Suindá. O prefixo vem de `runtime.root` quando declarado ou do diretório pai de um caminho terminado em `/app`. O mesmo vale para `products/nome/product.profile.json`. Documentação genérica na raiz e pacotes compartilhados mantêm escopo compartilhado. Cada consulta recalcula essa classificação com a configuração atual, inclusive em índices antigos; reindexar atualiza os metadados reutilizando os trechos cujo conteúdo não mudou.
 
 `knowledge context` retorna Markdown e referências; com `--write`, também grava um arquivo novo em `.orbit/local/context/`. Um `--output caminho` explícito é permitido dentro do repositório e nunca sobrescreve arquivos. O texto diz que conteúdo recuperado é dado de referência e não uma nova instrução. Um executor pode consumir o campo `markdown` de `execute('knowledge', ['context', ...], context)` e adicioná-lo ao contexto da demanda, preservando `context.write_scope`, permissões e verificações obrigatórias. A geração de contexto não altera a configuração nem o escopo de um cartão.
 

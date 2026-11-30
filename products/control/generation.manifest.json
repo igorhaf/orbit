@@ -246,20 +246,12 @@
       "sha256": "3e1eb7a028e9086f6a2a2a031816cc5a3b6173d138174e18b20d4941f81d4f83"
     },
     {
-      "path": "app/.dockerignore",
-      "sha256": "4f4305b755233735e9bbaa49852f0c8771ccc7ab4d521f9451092ac75b6a9194"
-    },
-    {
       "path": "app/.env.example",
       "sha256": "bc7d8becb2b672af66b7d351ff828f9cc6e579dada4ebabeab6109e6cc37ff95"
     },
     {
       "path": "app/.gitignore",
       "sha256": "1f32eff11ac811f8faf1365750090eca839292353979b3203ce04cf9d32f1e02"
-    },
-    {
-      "path": "app/.orbit-container-entrypoint.sh",
-      "sha256": "da9f223a6eb616b7cb5f165821f92778bb286a95d54875a085f3e275ec6cc692"
     },
     {
       "path": "app/AGENTS.md",

@@ -16,18 +16,11 @@ Em **Plugins → Cloudflare Tunnel → Configurar**:
 
 O plugin usa o mesmo catálogo, ativação, autenticação, `integration_connections` e SecretVault usados pelo Orbit. O registro explícito no módulo da aplicação segue os plugins existentes. Não há contrato global novo de lifecycle ou healthcheck.
 
-## Instalação persistente dos ambientes
+## Instalação nos ambientes nativos
 
-Após autorização do administrador, a imagem do Forge (serviço Compose `dev`) inclui o binário oficial `cloudflare/cloudflared:2026.10.0`, fixado pelo digest `sha256:9b49eed8f62806d5d45ddf59ecefb5710429598ea6d3fcccd2af938f621b2b07`, por meio de `forge/Dockerfile`. A imagem API do Workspace (serviço Compose `api-prod`) instala o mesmo binário por meio de `workspace/Dockerfile`. Ele permanece em `/usr/local/bin/cloudflared` após recriar a imagem; não há container adicional nem instalação no startup do plugin. Os IDs Compose `dev` e `prod` continuam estáveis, embora os diretórios de código sejam Forge e Workspace. O destino para o frontend Workspace visto pelo connector na API é `http://web-prod:3000`. Ao trocar a rota, ative o connector no Workspace e desative-o no Forge; evite um tunnel atendendo ambos simultaneamente. Para publicar o frontend Forge a partir do mesmo contêiner API, configure a origem da rota na Cloudflare como `http://localhost:3001`; a API já é encaminhada pelo frontend. `http://localhost` sem porta usa a porta 80, onde esse ambiente não atende.
+Instale `cloudflared` no host que executa a API, seguindo a [documentação oficial](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/). O executável precisa estar no `PATH` do usuário do serviço ou ser selecionado por caminho absoluto. Arquivos YAML e credenciais devem estar em diretórios acessíveis somente aos usuários autorizados.
 
-Para reconstruir e aplicar a imagem do Forge (serviço Compose `dev`), quando autorizado:
-
-```sh
-cd /home/meada/projetos/orbit
-docker compose build dev
-docker compose up -d --no-deps --force-recreate dev
-docker exec orbit-dev cloudflared version
-```
+A API acessa os serviços locais pelos endereços reservados no perfil do produto. Para cada tunnel, escolha explicitamente a origem Web ou API, valide-a e só então ative o conector. A configuração e o lifecycle do tunnel permanecem no plugin; instalar o binário e configurar o serviço do sistema são tarefas administrativas explícitas.
 
 ## Remote Managed
 
@@ -85,7 +78,7 @@ O serviço usa os hooks Nest já usados pelos plugins. Na carga, lê configuraç
 
 A identidade persistida inclui PID, executável real, instante de criação do processo no `/proc` e marcador aleatório no ambiente. Nenhum PID é adotado sozinho. Um lock de sessão PostgreSQL impede dois workers Orbit de controlar a mesma configuração. Após reinício, um processo anterior só é recuperado com identidade completa correspondente. Perda do lock solicita encerramento do processo próprio.
 
-O gerenciamento seguro exige Linux e `/proc` acessível. Em Docker, o binário, YAML e credenciais precisam existir dentro do ambiente da API; processos do host em outro namespace não são observáveis. `127.0.0.1` é o contêiner da API, não o host. Nenhum Compose ou volume é alterado pelo plugin.
+O gerenciamento seguro exige Linux e `/proc` acessível. O binário, YAML e credenciais precisam estar acessíveis ao usuário nativo da API. `127.0.0.1` aponta para o próprio host onde a API executa. O plugin não instala pacotes, altera serviços do sistema nem muda volumes.
 
 ## Estados, health e recuperação
 

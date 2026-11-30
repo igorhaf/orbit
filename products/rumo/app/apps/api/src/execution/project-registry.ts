@@ -1,6 +1,6 @@
 import {HttpException,Inject,Injectable} from '@nestjs/common';
 import {mkdir,readdir,realpath,stat,writeFile,rename,unlink} from 'node:fs/promises';
-import {join,relative,resolve,isAbsolute,sep,parse as parsePath} from 'node:path';
+import {isAbsolute,join,relative,resolve,sep,parse as parsePath} from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
 import {parseDocument,stringify} from 'yaml';
 import {Db} from '../db';
@@ -27,21 +27,6 @@ export const stringList=(value:unknown,name:string):string[]=>{if(value===undefi
 export type Project={id:string;name:string;root:string;resourcesRoot:string;config:Record<string,unknown>;resources:Resource[];warnings:string[];contextWarnings?:string[];authorizationRoot?:string;configObservation?:{logicalPath:string;hash:string|null}};
 export type ContextSelectionScope={workspaceId?:string|null};
 
-function pathIsWithin(parent:string,target:string){
-  const child=relative(parent,target);
-  return child===''||(child!=='..'&&!child.startsWith(`..${sep}`)&&!isAbsolute(child));
-}
-
-/** Older project rows can contain a host path; resolve it through the configured mount. */
-function projectPathForRuntime(value:string){
-  const hostRoot=process.env.ORBIT_HOST_PROJECTS_ROOT,containerRoot=process.env.ORBIT_CONTAINER_PROJECTS_ROOT;
-  if(Boolean(hostRoot)!==Boolean(containerRoot))throw new Error('Configure ORBIT_HOST_PROJECTS_ROOT e ORBIT_CONTAINER_PROJECTS_ROOT juntos.');
-  if(!hostRoot||!containerRoot)return value;
-  const supplied=resolve(value),host=resolve(hostRoot),container=resolve(containerRoot);
-  if(pathIsWithin(container,supplied))return supplied;
-  return pathIsWithin(host,supplied)?resolve(container,relative(host,supplied)):value;
-}
-
 @Injectable()
 export class ProjectRegistry {
   constructor(@Inject(Db) private db:Db){}
@@ -49,7 +34,7 @@ export class ProjectRegistry {
   async get(id:string,user:string):Promise<Project>{
     const row=await this.db.one('SELECT id,name,local_path FROM ai_projects WHERE id=$1 AND owner_id=$2',[id,user]);
     if(!row)throw new Error('Projeto não encontrado ou sem acesso.');
-    const root=await realpath(projectPathForRuntime(row.local_path));
+    const root=await realpath(row.local_path);
     if(root===parsePath(root).root||!(await stat(root)).isDirectory())throw new Error('Pasta de projeto inválida.');
     let resourcesRoot=root;
     try{resourcesRoot=await safePath(root,'.orbit','directory')}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error}
@@ -127,7 +112,7 @@ export class ProjectRegistry {
   // Re-resolve only the selected resources. Historical hashes never grant access.
   async revalidateSelection(project:Project,user:string,sources:ContextSource[],scope:ContextSelectionScope={}):Promise<ContextSource[]>{
     const row=await this.db.one('SELECT id,name,local_path FROM ai_projects WHERE id=$1 AND owner_id=$2',[project.id,user]);
-    if(!row||await realpath(projectPathForRuntime(row.local_path))!==await realpath(project.authorizationRoot||project.root))throw new Error('Projeto não encontrado ou sem acesso ao contexto.');
+    if(!row||await realpath(row.local_path)!==await realpath(project.authorizationRoot||project.root))throw new Error('Projeto não encontrado ou sem acesso ao contexto.');
     const observed=await this.observeSelection(project,user,sources,scope);
     for(let index=0;index<observed.length;index++){
       const source=observed[index];

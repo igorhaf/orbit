@@ -742,7 +742,7 @@ export default function ProfilePage() {
                 </label>
                 {user?.is_root&&<label className="mt-3 flex items-start gap-2 text-xs font-semibold"><input type="checkbox" checked={projectInternalOrbit} onChange={event=>setProjectInternalOrbit(event.target.checked)} className="mt-0.5"/><span>Este projeto é uma instância interna da Orbita<span className="mt-0.5 block font-normal text-[#626f86]">Classifique repositórios de outras instalações da Orbita para usá-los como referência arquitetural.</span></span></label>}
                 <button type="button" onClick={() => { setDirectoryPickerOpen(true); void browseProjectDirectory(); }} className="mt-2 rounded border border-[#c1c7d0] px-3 py-2 text-xs font-semibold text-[#344563] hover:bg-[#f7f8fa]">Navegar pelas pastas</button>
-                    <p className="mt-2 text-xs text-[#626f86]">Informe ou selecione um caminho absoluto acessível pela API da Orbita. Em instalações Docker, pastas do host precisam estar montadas no contêiner.</p>
+                    <p className="mt-2 text-xs text-[#626f86]">Informe ou selecione um caminho absoluto acessível ao processo da API.</p>
                 <button disabled={savingProject || !projectName.trim() || !projectPath.trim()} className="mt-4 rounded bg-[#0c66e4] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
                   {savingProject ? "Salvando..." : "Adicionar"}
                 </button>

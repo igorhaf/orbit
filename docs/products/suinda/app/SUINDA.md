@@ -1,13 +1,14 @@
 # Suindá
 
+> As notas de validação datadas abaixo preservam evidências históricas; descrições de contêineres, serviços e configuração antigas não representam a execução atual. A operação atual do produto é nativa no host.
+
 Suindá é a plataforma de cursos construída sobre o Orbit. O produto usa os workspaces, a autenticação, o RBAC, os registros versionados, a auditoria, os documentos e os fluxos genéricos existentes no Orbit. O domínio acadêmico fica no plugin independente `suinda-learning`.
 
 ## Estado desta branch
 
 - Branch Git: `main` do monorepo em `/home/meada/projetos/orbit`; o código do produto permanece em `products/suinda/app/`.
 - Interface: extensão do Orbit em `/suinda`, integrada ao `AppHeader`, `WorkspaceSidebar`, navegação de plugins e tema escuro existente no Orbit (`NEXT_PUBLIC_ORBIT_THEME=dark`). As rotas acadêmicas não recriam o shell da aplicação.
-- Execução: o código da branch fica em `app/`; a raiz de execução Docker dedicada fica um nível acima (`../Dockerfile`, `../compose.yml`) e possui PostgreSQL/rede/volumes próprios. Web e API locais: `http://localhost:3003/suinda` e `http://localhost:4004/health`.
-- Docker Compose: serviços separados de PostgreSQL 16, ClamAV, API e Web; volume persistente e rede `orbit_suinda_*` exclusivos. O banco publica somente `127.0.0.1:5434`, a API `127.0.0.1:4004` e a Web `127.0.0.1:3003`. `docker compose -f ../compose.yml config --quiet` passou em 25/10/2026.
+- Execução: runtime nativo no host; Web/API usam processos e configuração isolados do Suindá. O PostgreSQL dedicado é configurado por `DATABASE_URL`; nenhuma topologia Docker/Compose é mantida.
 - Dados: cursos, matrículas, currículo e histórico acadêmico usam registros versionados do Orbit dentro dos workspaces. Tabelas próprias do plugin guardam somente estado operacional que precisa de restrições transacionais/imutáveis, como políticas e ledger de crédito prático, solicitações/eventos desse crédito, lembretes, assinaturas privadas de calendário e ledgers de honorários devidos e baixas externas.
 - Plugin: `suinda-learning`; pode ser suspenso preservando seus registros.
 - Compatibilidade de plugins: extensões de produto declaram `parentPlugin` e a dependência explícita do plugin Orbit reutilizável. O registro mantém a relação pai/filho no catálogo, e o ciclo de vida do filho acompanha a habilitação do pai. Eventos de registro enviados ao outbox exigem namespace válido, versão positiva, rótulo preenchido e função de snapshot; o contrato é compartilhado com os demais ambientes Orbit.
@@ -46,7 +47,7 @@ O scan de contraste ampliado também passou nas 39 rotas × dois viewports para 
 - Suíte de integração da API: **26/26 aprovados** (`npm run test:integration:suinda`). Inclui jornada PostgreSQL de curso, turma e currículo: criação/publicação do curso, vínculo da turma à revisão vigente, projeção pública e cálculo de vagas, publicação de módulo, unidade e aula com Markdown acessível, além da persistência das revisões. O comando lê `SUINDA_DATABASE_URL` de `.env.local`, exige `127.0.0.1:5434/suinda_dev` e confirma as credenciais com o container `suinda-db`; as credenciais de criptografia são aleatórias por processo. Os testes criam e removem schemas com prefixos próprios. Não usa o banco `orbit-db-dev`.
 - Build integral: **API e Web aprovados**, com lint, TypeScript, Next.js e geração das rotas do Suindá.
 - Verificação local: `http://127.0.0.1:3003/suinda` respondeu HTTP 200 e `http://127.0.0.1:4004/health` respondeu `{"status":"ok"}`. O serviço foi apenas consultado, sem reinicialização.
-- O comando de integração tem `--preflight` para validar o destino sem executar testes. A matriz funcional não fecha os 41 itens de provedores/configuração nem os dois requisitos ainda parciais; use a [auditoria reconciliada](docs/products/suinda/AUDITORIA-BULLETS-2026-10-25.md) para os limites atuais.
+- Registro histórico da validação do produto: o comando de integração tinha `--preflight` para validar o destino sem executar testes. A matriz funcional não fecha os 41 itens de provedores/configuração nem os dois requisitos ainda parciais; use a [auditoria reconciliada](docs/products/suinda/AUDITORIA-BULLETS-2026-10-25.md) para os limites atuais.
 
 Na jornada PostgreSQL de curso/turma, a primeira execução revelou chamadas concorrentes de validadores para a mesma conexão transacional. A composição de validação do plugin Suindá agora aguarda cada validador em sequência. A repetição da integração não emitiu o aviso de uso concorrente do `pg` e manteve os 26 cenários aprovados.
 
@@ -606,7 +607,7 @@ Artigos podem usar `![](url)` para marcar uma imagem puramente decorativa. O aud
 
 O campo Markdown da aula agora mostra essa orientação diretamente no editor dinâmico de registros, para docentes saberem como declarar imagens informativas e decorativas antes da publicação.
 
-Revalidei a configuração externa local sem imprimir valores: os containers ainda usam origens HTTP locais, sem `API_PUBLIC_URL` HTTPS público; SMTP, OAuth, VAPID, webhooks, pagamentos e mensageria não estão provisionados no ambiente Docker. O arquivo de configuração da API permanece com modo `0600`. A checagem e seus limites estão em [pré-requisitos externos](docs/products/suinda/PRE-REQUISITOS-EXTERNOS.md); os requisitos externos e `32.15` continuam pendentes de configuração e evidências autorizadas.
+Revalidei a configuração externa local sem imprimir valores: os processos locais ainda usam origens HTTP locais, sem `API_PUBLIC_URL` HTTPS público; SMTP, OAuth, VAPID, webhooks, pagamentos e mensageria não estão provisionados no ambiente Docker. O arquivo de configuração da API permanece com modo `0600`. A checagem e seus limites estão em [pré-requisitos externos](docs/products/suinda/PRE-REQUISITOS-EXTERNOS.md); os requisitos externos e `32.15` continuam pendentes de configuração e evidências autorizadas.
 
 ### Decisão de segurança para eliminação de dados pessoais
 

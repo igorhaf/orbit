@@ -10,20 +10,6 @@ dotenv.config({ path: resolve(root, "apps/api/.env"), quiet: true });
 if (!process.env.DATABASE_URL)
   throw new Error("Configure o banco DEV em apps/api/.env.");
 const target = new URL(process.env.DATABASE_URL);
-const address = execFileSync(
-  "docker",
-  [
-    "inspect",
-    "-f",
-    "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}",
-    "orbit-db-dev",
-  ],
-  { encoding: "utf8" },
-).trim();
-if (!address) throw new Error("PostgreSQL DEV indisponível.");
-target.hostname = address;
-process.env.DATABASE_URL = target.toString();
-process.env.ORBIT_TEST_DB_HOST = address;
 process.env.ORBIT_ENV = "development";
 const argumentsList = process.argv.slice(2);
 const isolated = argumentsList[0] === "--isolated";
@@ -35,18 +21,11 @@ let admin;
 let created = false;
 try {
   if (isolated) {
-    const adminTarget = new URL(target);
-    adminTarget.username = execFileSync(
-      "docker",
-      ["exec", "orbit-db-dev", "printenv", "POSTGRES_USER"],
-      { encoding: "utf8" },
-    ).trim();
-    adminTarget.password = execFileSync(
-      "docker",
-      ["exec", "orbit-db-dev", "printenv", "POSTGRES_PASSWORD"],
-      { encoding: "utf8" },
-    ).trim();
-    adminTarget.pathname = "/postgres";
+    if (!process.env.ORBIT_TEST_DB_ADMIN_URL)
+      throw new Error("Configure ORBIT_TEST_DB_ADMIN_URL com uma conexão administrativa do PostgreSQL local.");
+    const adminTarget = new URL(process.env.ORBIT_TEST_DB_ADMIN_URL);
+    if (adminTarget.hostname !== target.hostname || adminTarget.port !== target.port)
+      throw new Error("A conexão administrativa precisa usar o mesmo host e porta de DATABASE_URL.");
     admin = new pg.Pool({ connectionString: adminTarget.toString() });
     const owner =
       '"' + decodeURIComponent(target.username).replaceAll('"', '""') + '"';
@@ -55,6 +34,7 @@ try {
     target.pathname = "/" + databaseName;
     process.env.DATABASE_URL = target.toString();
     process.env.ORBIT_TEST_ISOLATED_DATABASE = databaseName;
+    process.env.ORBIT_TEST_DB_ADMIN_URL = adminTarget.toString();
     execFileSync(
       "npx",
       [

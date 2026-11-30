@@ -102,7 +102,7 @@ test('product-root docs and generated profiles remain scoped even with legacy ca
   context.config.runtimes.push({ id: 'bar', app: 'products/bar/server', root: 'products/bar' });
   context.put('README.md', 'isolationbridge shared platform architecture');
   context.put('products/suinda/README.md', 'isolationbridge private institution documentation');
-  context.put('products/suinda/compose.yml', 'name: isolationbridge-suinda');
+  context.put('products/suinda/product.profile.json', '{"name":"isolationbridge-suinda"}');
   context.put('products/foo/product.profile.json', '{"description":"isolationbridge foo profile"}');
   context.put('products/bar/README.md', 'isolationbridge bar product-root document');
   context.track();

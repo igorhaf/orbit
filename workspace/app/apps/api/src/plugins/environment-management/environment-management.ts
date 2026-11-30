@@ -46,7 +46,6 @@ export class EnvironmentManagementController{
  @Get('jobs/:id/log')log(@Req()req:AccessRequest,@Param('id')id:string){if(!/^[0-9a-f-]{36}$/.test(id))throw new HttpException('ID inválido.',400);return this.control.request(this.user(req),'/jobs/'+id+'/log')}
  @Get('jobs/:id')job(@Req()req:AccessRequest,@Param('id')id:string){if(!/^[0-9a-f-]{36}$/.test(id))throw new HttpException('ID inválido.',400);return this.control.request(this.user(req),'/jobs/'+id)}
  @Post('applications/:id/actions')applicationAction(@Req()req:AccessRequest,@Param('id')id:string,@Body()body:Record<string,unknown>){if(!/^[a-z][a-z0-9-]{0,79}$/.test(id)||!body||Object.keys(body).some(key=>key!=='action')||!['start','stop','restart'].includes(String(body.action)))throw new HttpException('Ação de ambiente inválida.',400);return this.control.request(this.user(req),`/applications/${encodeURIComponent(id)}/actions`,body)}
- @Post('docker/:id/stop')stopDocker(@Req()req:AccessRequest,@Param('id')id:string){if(!/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$/.test(id))throw new HttpException('Identificador de container inválido.',400);return this.control.request(this.user(req),`/docker/${encodeURIComponent(id)}/stop`,{})}
 }
 
 @Controller('spider-operations')

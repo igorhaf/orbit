@@ -1,6 +1,6 @@
 # Desenvolvimento de produtos Orbit
 
-O ponto de entrada é `npm run orbit -- <comando>` na raiz. As ferramentas usam Node.js e arquivos locais; não exigem Docker, serviços de IA ou banco para planejar e gerar código. Serviços de aplicação e bancos continuam isolados por ambiente.
+O ponto de entrada é `npm run orbit -- <comando>` na raiz. As ferramentas usam Node.js e arquivos locais; não exigem serviços de IA, banco ou aplicações em execução para planejar e gerar código. Serviços de aplicação e bancos continuam isolados por ambiente.
 
 ## O que está implementado
 
@@ -29,7 +29,7 @@ O ponto de entrada é `npm run orbit -- <comando>` na raiz. As ferramentas usam 
 
 ## Fontes compartilhadas e versões
 
-`orbit.workspace.json` registra os runtimes e os mapas de fontes. Os pacotes distribuem código-fonte projetado nas posições já usadas pelas aplicações. Assim, TypeScript, Next.js e os contextos de build isolados continuam resolvendo seus imports locais. As projeções são artefatos versionados; a edição comum acontece no pacote canônico. Esta distribuição não exige npm registry, links entre containers ou instalação de dependências fora do contexto de build.
+`orbit.workspace.json` registra os runtimes e os mapas de fontes. Os pacotes distribuem código-fonte projetado nas posições já usadas pelas aplicações. Assim, TypeScript, Next.js e os contextos de build independentes continuam resolvendo seus imports locais. As projeções são artefatos versionados; a edição comum acontece no pacote canônico. Esta distribuição não exige npm registry nem instalação de dependências fora do contexto de build.
 
 Cada `app/orbit.shared-lock.json` fixa versão, integridade do pacote e hashes por arquivo. `shared sync --write` faz preflight e recusa mudanças locais independentes, regressão de versão e publicação de conteúdo diferente sem atualizar a versão. `shared check` verifica os seis runtimes; `shared audit` lista oportunidades de promoção e diferenças preservadas. Exclusão de módulos exige migração explícita dos consumidores.
 

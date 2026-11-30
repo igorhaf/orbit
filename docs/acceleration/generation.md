@@ -32,7 +32,7 @@ Após revisar o resultado:
 5. Execute `npm run profile:plan` e depois `npm run profile:apply` na raiz do produto.
 6. Inicie explicitamente com `npm run dev`.
 
-O aplicador de perfil confere o nome do banco em `DATABASE_URL` e faz as alterações em transação. O runner nativo confere banco e segredos antes de iniciar API/Web com as portas próprias. Nenhum dos dois depende de Docker. O perfil gerado é uma configuração do produto; não concede permissões a usuários nem substitui o RBAC.
+O aplicador de perfil confere o nome do banco em `DATABASE_URL` e faz as alterações em transação. O runner nativo confere banco e segredos antes de iniciar API/Web com as portas próprias. Ambos executam diretamente no host. O perfil gerado é uma configuração do produto; não concede permissões a usuários nem substitui o RBAC.
 
 Todo produto gerado já recebe o mecanismo comum de simulação ROOT do Core compartilhado, mesmo usando Workspace (`prod`) como base padrão, e a documentação `docs/profile-simulation.md`. O host percorre os papéis globais vigentes em cada consulta, incluindo papéis criados por plugins ou posteriormente; plugins de domínio ativos acrescentam fixtures próprias e condicionadas às permissões efetivas. A revisão do produto deve confirmar que cada papel apresenta persona, workspace, exemplos e fluxos compatíveis com suas permissões. Fixtures não consultam dados reais. Rotas sem fixtures isoladas falham fechadas; a simulação permanece somente leitura até que operações de escrita estejam limitadas aos próprios exemplos.
 

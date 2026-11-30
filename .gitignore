@@ -13,9 +13,6 @@ products/suinda/data/config/*
 !products/suinda/data/config/.gitkeep
 !products/suinda/data/config/api.env.example
 !products/suinda/data/db.env.example
-!products/suinda/data/db-init/
-products/suinda/data/db-init/*
-!products/suinda/data/db-init/.gitkeep
 !products/suinda/data/backups/
 products/suinda/data/backups/*
 !products/suinda/data/backups/.gitkeep
@@ -29,7 +26,6 @@ products/rumo/data/*
 products/gastro-oceanica/data/*
 !products/gastro-oceanica/data/db.env.example
 
-products/control/snapshots/
 products/control/backups/
 products/control/state/
 **/backups/

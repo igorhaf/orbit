@@ -1,5 +1,7 @@
 # Auditoria de isolamento dos bancos Orbit
 
+> Registro histórico de outubro de 2026. Os containers e dumps citados descrevem a migração e retenção daquele momento; a operação passou a usar processos nativos e os caminhos temporários de backup foram removidos em 29 de novembro de 2026. Consulte [arquitetura atual](../../architecture/README-ARCHITECTURE.md) para o estado vigente.
+
 Data da auditoria: 6 de outubro de 2026, America/Recife. Não houve commit, push,
 upgrade de PostgreSQL nem exclusão do banco original.
 

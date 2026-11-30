@@ -2,7 +2,7 @@
 
 ## Arquitetura preservada
 
-Orbit continua usando Next.js/React/Tailwind, NestJS e PostgreSQL (`pg`, SQL explícito), com ambientes Docker separados. `Board → List → Card`, autenticação JWT, permissões de membros, componentes de cartão, sessões de IA anteriores e suas tabelas permanecem disponíveis. Um cartão comum não precisa de configuração nem cria um Run automaticamente.
+Orbit continua usando Next.js/React/Tailwind, NestJS e PostgreSQL (`pg`, SQL explícito), com processos nativos e bancos isolados por ambiente. `Board → List → Card`, autenticação JWT, permissões de membros, componentes de cartão, sessões de IA anteriores e suas tabelas permanecem disponíveis. Um cartão comum não precisa de configuração nem cria um Run automaticamente.
 
 A nova capacidade reutiliza o cadastro de projetos locais existente em **Perfil** (`ai_projects`, nome físico preservado), o worker de execuções e os avisos Socket.IO `board:changed`. Não há novo serviço de filas ou infraestrutura externa.
 

@@ -1,5 +1,7 @@
 # Relatório da migração Orbit
 
+> Registro histórico da migração de 6 de outubro de 2026. A topologia descrita abaixo usava Docker/Compose e os caminhos de snapshot citados eram arquivos operacionais temporários. Eles foram retirados na limpeza nativa de 29 de novembro de 2026. Para a operação atual, consulte [arquitetura atual](../../architecture/README-ARCHITECTURE.md); este relatório preserva evidências do estado anterior, não instruções atuais.
+
 Data: 2026-10-06. Inventário anterior a alterações estruturais:
 `/home/meada/projetos/orbit-migration-inventory.txt` (modo 600).
 
@@ -145,7 +147,7 @@ atualizada para apresentar uma mensagem explícita quando houver tentativa de
 autodesenvolvimento nela. A imagem foi reconstruída e somente a API PROD foi
 recriada após autorização; o healthcheck e a web PROD passaram.
 
-Veja o procedimento em `README-ARCHITECTURE.md`. Em resumo: primeiro crie
+Veja o procedimento em `docs/architecture/README-ARCHITECTURE.md`. Em resumo: primeiro crie
 snapshot e avalie escritas novas; pare DEV, PROD, CONTROL e os dois bancos sem
 remover volumes; retenha a nova árvore com outro nome; devolva `orbit-prod` ao
 caminho `/home/meada/projetos/orbit`; use o PostgreSQL nativo preservado e o

@@ -1,3 +1,5 @@
+> Registro histórico de verificações executadas em outubro de 2026. Os nomes de contêiner e caminhos de configuração descritos abaixo pertencem à topologia daquele período e não são instruções de operação atuais.
+
 # Pré-requisitos para fechar integrações e homologações
 
 Este checklist detalha os **41 requisitos da especificação** atualmente classificados como dependentes de configuração, credenciais, política institucional ou homologação. O código correspondente está localizado na auditoria estática, mas a existência de uma tela, uma credencial configurada ou um teste simulado, isoladamente, não prova integração operacional.

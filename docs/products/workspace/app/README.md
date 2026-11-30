@@ -1,6 +1,6 @@
 # Orbita Workspace
 
-Orbita é uma aplicação Kanban feita com Next.js, NestJS, PostgreSQL e Tailwind CSS. Roda diretamente na máquina, sem Docker.
+Orbita é uma aplicação Kanban feita com Next.js, NestJS, PostgreSQL e Tailwind CSS. Roda como processos nativos do host.
 
 ## Funcionalidades desta etapa
 

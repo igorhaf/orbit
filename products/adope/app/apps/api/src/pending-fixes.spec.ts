@@ -166,29 +166,3 @@ test('card prompt settings inherit the board default project',async()=>{
   const service=new PromptSessionsService(db as never,{cardBoard:async()=> 'board-1'} as never,{} as never,{} as never);
   assert.deepEqual(await service.settingsForCard('card-1','user-1'),{projectId:'project-1',model:'gpt-6-luna',effort:'high'});
 });
-
-test('mounted project paths remain executable without mapping the container prefix twice',async()=>{
-  const previousHostRoot=process.env.ORBIT_HOST_PROJECTS_ROOT;
-  const previousContainerRoot=process.env.ORBIT_CONTAINER_PROJECTS_ROOT;
-  const directory=await mkdtemp(join(process.cwd(),'.orbit-project-path-'));
-  const service=new PromptSessionsService({} as never,{} as never,{} as never,{} as never);
-  const paths=service as unknown as {projectPathToContainer:(value:string)=>string;localPath:(value:string)=>Promise<string>};
-  try{
-    process.env.ORBIT_HOST_PROJECTS_ROOT='/';
-    process.env.ORBIT_CONTAINER_PROJECTS_ROOT='/host-filesystem';
-    assert.equal(paths.projectPathToContainer('/home/projects/site'),'/host-filesystem/home/projects/site');
-    assert.equal(paths.projectPathToContainer('/host-filesystem/home/projects/site'),'/host-filesystem/home/projects/site');
-    assert.equal(paths.projectPathToContainer('/host-filesystem-other/site'),'/host-filesystem/host-filesystem-other/site');
-    process.env.ORBIT_CONTAINER_PROJECTS_ROOT=process.cwd();
-    assert.equal(await paths.localPath(directory),directory);
-    process.env.ORBIT_HOST_PROJECTS_ROOT='/home/projects';
-    process.env.ORBIT_CONTAINER_PROJECTS_ROOT='/mounted/projects';
-    assert.equal(paths.projectPathToContainer('/home/projects/site'),'/mounted/projects/site');
-    assert.equal(paths.projectPathToContainer('/mounted/projects/site'),'/mounted/projects/site');
-    assert.equal(paths.projectPathToContainer('/other/site'),'/other/site');
-  }finally{
-    if(previousHostRoot===undefined)delete process.env.ORBIT_HOST_PROJECTS_ROOT;else process.env.ORBIT_HOST_PROJECTS_ROOT=previousHostRoot;
-    if(previousContainerRoot===undefined)delete process.env.ORBIT_CONTAINER_PROJECTS_ROOT;else process.env.ORBIT_CONTAINER_PROJECTS_ROOT=previousContainerRoot;
-    await rm(directory,{recursive:true,force:true});
-  }
-});

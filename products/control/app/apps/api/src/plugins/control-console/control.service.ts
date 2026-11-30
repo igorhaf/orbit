@@ -4,7 +4,7 @@ import { promisify } from 'node:util';
 import { readFileSync, appendFileSync } from 'node:fs';
 import { cpus, uptime } from 'node:os';
 import { performance } from 'node:perf_hooks';
-import { Action, numeric, parseBytes, parseProperties, readRegistry } from './model';
+import { Action, numeric, parseProperties, readRegistry } from './model';
 
 const execute = promisify(execFile);
 const properties = ['Id', 'LoadState', 'ActiveState', 'SubState', 'MainPID', 'MemoryCurrent', 'CPUUsageNSec', 'ControlGroup', 'ActiveEnterTimestampMonotonic'];
@@ -40,21 +40,6 @@ export class ControlService {
 
   private async apiHealthy(url: string) {
     try { const response = await fetch(url, { signal: AbortSignal.timeout(1800) }); return response.status === 200; } catch { return false; }
-  }
-
-  private async docker() {
-    try {
-      const ids = (await this.command('docker', ['ps', '--quiet', '--no-trunc'], 5000)).trim().split(/\s+/).filter(Boolean);
-      if (!ids.length) return { available: true, containers: [] };
-      const raw = await this.command('docker', ['stats', '--no-stream', '--format', '{{json .}}', ...ids], 6000);
-      const containers = raw.trim().split('\n').filter(Boolean).map(line => {
-        const item = JSON.parse(line); const id = ids.find(x => x.startsWith(item.ID)) || item.ID;
-        return { id, name: item.Name, status: 'running', memoryBytes: parseBytes(String(item.MemUsage).split('/')[0]), cpuPercent: numeric(String(item.CPUPerc).replace('%', '')) };
-      });
-      return { available: true, containers };
-    } catch (error) {
-      return { available: false, reason: (error as NodeJS.ErrnoException).code === 'ENOENT' ? 'Docker não instalado' : 'Docker não está disponível', containers: [] };
-    }
   }
 
   async overview() {
@@ -99,7 +84,7 @@ export class ControlService {
           : healthyCount === 1 ? 'Frontend ou API parcialmente disponível' : active ? 'Serviços locais sem resposta HTTP' : 'Serviços parados';
       return { id: app.id, name: app.name, path: app.path, webUrl: app.webUrl, mode: 'development', status, health, controlsAvailable, memoryBytes: components.reduce((n, c) => n + c.memoryBytes, 0), cpuPercent: components.reduce((n, c) => n + c.cpuPercent, 0), components };
     }));
-    return { host: this.host(), applications, docker: await this.docker(), phase: registry.phase };
+    return { host: this.host(), applications, phase: registry.phase };
   }
 
   private log(entry: Record<string, unknown>) {
@@ -134,13 +119,4 @@ export class ControlService {
     } finally { this.locks.delete(id); this.cache = undefined; }
   }
 
-  async stopDocker(id: string) {
-    if (readRegistry().phase !== 'native') throw new ConflictException('Os containers estão protegidos durante a migração.');
-    if (!/^[a-f0-9]{12,64}$/.test(id)) throw new NotFoundException('Container inválido');
-    const current = await this.docker();
-    if (!current.available || !current.containers.some(c => c.id === id)) throw new NotFoundException('Container ativo não encontrado');
-    await this.command('docker', ['stop', '--time', '15', id], 25000); this.cache = undefined;
-    this.log({ docker: id, action: 'stop', ok: true });
-    return { ok: true, message: 'Container parado.' };
-  }
 }

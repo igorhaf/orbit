@@ -1,200 +1,47 @@
-# Orbita — arquitetura dos runtimes-base e produtos gerados
+# Arquitetura atual da Orbita
 
-O monorepo está na branch única `main`. Forge e Workspace são os nomes físicos
-dos seis runtimes-base cujos identificadores persistidos incluem `dev` e `prod`;
-esses IDs não devem ser renomeados sem migração explícita. Safdoulas, Suindá,
-Gastro Oceânica e Rumo mantêm diretórios, configuração e dados próprios. Control
-é um produto gerado adicional, com runtime e banco isolados.
+O monorepo usa uma única branch `main`. Forge e Workspace são os runtimes-base, identificados tecnicamente por `dev` e `prod`; Safdoulas, Suindá, Gastro Oceânica, Rumo, Adope e Control ficam em `products/`, cada um com aplicação e dados próprios. Core é uma faixa de validação sem runtime ou banco.
 
-| Produto | ID do runtime | Código | Portas Web/API reservadas | IA para desenvolvimento de código |
-| --- | --- | --- | --- | --- |
-| Forge | `dev` | `forge/app` | `3001` / `4001` | Sim; executor central |
-| Workspace | `prod` | `workspace/app` | `3000` / `4000` | Interface encaminha ao Forge |
-| Safdoulas | `safdoulas` | `products/safdoulas/app` | `3002` / `4003` | Não |
-| Suindá | `suinda` | `products/suinda/app` | `3003` / `4004` | Não |
-| Gastro Oceânica | `gastro-oceanica` | `products/gastro-oceanica/app` | `3011` / `4011` | Não |
-| Rumo | `rumo` | `products/rumo/app` | `3012` / `4012` | Não |
-| Orbita Control | `control` | `products/control/app` | `3013` / `4013` | Não no runtime; manutenção usa agente host |
-
-As portas são reservas de configuração; não provam que exista um processo
-ouvindo ou que o ambiente esteja operacional. A árvore mantém cópias de runtime
-separadas. Fontes comuns registradas em `packages/` são canônicas e suas
-projeções são sincronizadas e verificadas pelos comandos Orbita. Workspace é a
-superfície diária para demandas e, por APIs autenticadas, operações de ambiente;
-mantém quadros fixos para Core, Workspace e Control. A execução de desenvolvimento
-no Forge é a regra canônica, mas ainda não foi transferida: o worker de cartões
-e as sessões Codex do Workspace permanecem locais. O plugin visual Codex existe
-somente no Workspace. Forge é a bancada de execução pretendida e a fonte de
-verdade para plugins, subplugins e definições dos quadros técnicos. Control
-cria/cadastra ambientes e monitora todos (inclusive Forge). Ainda não foi
-comprovada uma Loja operacional de instalação/remoção de plugins por ambiente.
-Core é a base limpa sem plugins, derivada das conciliações Forge, e permanece
-sem runtime ou banco. O gerador atual ainda usa Workspace como scaffold técnico;
-isso diverge do alvo. Os manifestos de linhagem de Rumo e Gastro registram sua
-origem histórica Forge; não a reescreva sem reconciliação.
-
-Abra a raiz `orbit/` como projeto no VS Code. Os diretórios `*/app` são limites
-de runtime, não repositórios ou branches independentes. Compatibilidade de
-plugins, configurações e permissões precisa ser verificada nos seis runtimes;
-uma projeção de pacote comum não substitui revisão de diferenças intencionais.
-
-## Isolamento e composição local
-
-Os Compose versionados na raiz atendem somente os runtimes persistidos `dev` e
-`prod`. Orbita Control roda nos serviços nativos do produto `products/control`.
-Safdoulas, Suindá, Rumo e Gastro Oceânica têm Compose e
-Dockerfile próprios. Rumo e Gastro agora declaram bancos, volumes de dados,
-redes e portas distintas, com Web/API limitadas a loopback. As aplicações ficam
-no profile `application`; o Compose padrão não as inicia e migrations continuam
-explícitas. Não use o Compose raiz para operar produtos com pilha própria.
-
-Os exemplos de configuração reservam bancos distintos por produto. Isso não
-comprova existência, estado ou conectividade de bancos operacionais. Nenhum
-banco de produto deve ser compartilhado entre runtimes. Workers, schedulers e
-Socket.IO pertencem ao processo API de cada runtime; não há fila externa comum.
-Isso diverge do alvo de execução centralizada: o worker de cartões do Workspace
-e as sessões Codex ainda executam no próprio runtime e precisam de um gateway
-autenticado para um runner Forge independente antes de considerar a arquitetura
-concluída.
-
-Orbita Control é um produto Web/API administrativo em `products/control/app`,
-com banco isolado. Ele mantém inventário, saúde, monitoramento RAG
-somente-leitura, economia estimada, pipeline e operações de provisionamento. O
-Workspace já apresenta esses fluxos por uma fachada autenticada quando a URL,
-credencial e permissões do Control estão configuradas. A Loja ainda não tem
-fluxo comprovado de pacote, instalação e remoção por ambiente; não descreva essa
-capacidade como disponível. A criação de ambientes exige autorização Control;
-os scaffolds não migram bancos nem iniciam runtimes implicitamente. O helper CONTROL legado e seu diretório de raiz foram removidos. Para a análise detalhada do estado, consulte
-[`ARQUITETURA-DE-AUTODESENVOLVIMENTO.md`](ARQUITETURA-DE-AUTODESENVOLVIMENTO.md).
-
-## Portas e URLs
-
-| Ambiente | Web | API | Banco |
+| Produto | Runtime | Aplicação | Web / API reservadas |
 | --- | --- | --- | --- |
-| Forge (`dev`) | `3001` (loopback no Compose) | `4001` (loopback no Compose) | configuração própria |
-| Workspace (`prod`) | `3000` (loopback no Compose) | `4000` (loopback no Compose) | configuração própria |
-| Safdoulas | `3002` (loopback no Compose) | `4003` (loopback no Compose) | configuração própria |
-| Suindá | `3003` (loopback) | `4004` (loopback) | configuração própria; Compose reserva `127.0.0.1:5434` |
-| Gastro Oceânica | `3011` (loopback no Compose próprio) | `4011` (loopback no Compose próprio) | banco isolado; host reserva `5436` |
-| Rumo | `3012` (loopback no Compose próprio) | `4012` (loopback no Compose próprio) | banco isolado; host reserva `5435` |
-| Orbita Control | `3013` (loopback) | `4013` (loopback) | banco isolado do produto |
+| Forge | `dev` | `forge/app` | `3001` / `4001` |
+| Workspace | `prod` | `workspace/app` | `3000` / `4000` |
+| Safdoulas | `safdoulas` | `products/safdoulas/app` | `3002` / `4003` |
+| Suindá | `suinda` | `products/suinda/app` | `3003` / `4004` |
+| Gastro Oceânica | `gastro-oceanica` | `products/gastro-oceanica/app` | `3011` / `4011` |
+| Rumo | `rumo` | `products/rumo/app` | `3012` / `4012` |
+| Orbita Control | `control` | `products/control/app` | `3013` / `4013` |
+| Adope | `adope` | `products/adope/app` | conforme o perfil local |
 
-Forge e Safdoulas agora declaram bindings de Web e API em loopback nos arquivos
-Compose. Workspace e Suindá também usam bindings locais explícitos. Revise o
-binding de cada runtime antes de ativar a pilha. As URLs OAuth existentes que
-usam `localhost:4000` ou `localhost:4001` foram mantidas. Se for adicionado um
-domínio ou proxy, confira `WEB_ORIGIN`, `API_PUBLIC_URL`, URLs de callback do
-Google, Microsoft, GitHub, Dropbox e webhooks antes da troca. Uma integração
-externa que dependa de acesso público não funcionará sem um proxy ou publicação
-planejada.
+As portas são reservas de configuração, não prova de disponibilidade. A instalação atual executa aplicações diretamente no sistema operacional, com serviços nativos `systemd --user` e PostgreSQL local. Não há imagens, containers ou Compose como parte da operação do projeto. Os arquivos de ambiente e unidades de serviço são privados da máquina; segredos e bancos não entram no Git.
 
-## Operação diária
+## Execução e isolamento
 
-Orbita Control é servido pelo produto em `products/control`. O helper legado
-`control/bin/orbit-env` foi removido. Para inspecionar os serviços locais:
+Cada ambiente tem seu próprio processo Web/API, arquivo de ambiente, banco PostgreSQL e diretório de dados/backups. Use o runner nativo do monorepo e os serviços do sistema para operar runtimes. A aplicação deve receber apenas as permissões do usuário de sistema que a executa; caminhos de projeto escolhidos para execução precisam estar acessíveis a esse usuário.
 
-```bash
-systemctl --user status native-control-api.service native-control-web.service
-systemctl --user status native-orbit-api.service native-orbit-web.service
-systemctl --user status native-orbit-dev-api.service native-orbit-dev-web.service
-docker compose -f compose.yml ps
-docker compose -f products/suinda/compose.yml ps
-```
+Validações de integração que criam banco descartável usam `scripts/with-dev-database.mjs --isolated <comando>`. Configure `ORBIT_TEST_DB_ADMIN_URL` em `apps/api/.env` com um papel administrativo que possa criar e remover bancos no mesmo host e porta de `DATABASE_URL`; o runner cria o banco temporário com o papel da aplicação e o remove ao terminar.
 
-Backups, snapshots e estado operacional que estavam no diretório legado foram
-preservados em `products/control/backups/`, `products/control/snapshots/` e
-`products/control/state/`. Esses diretórios têm permissões restritas, contêm
-material sensível e não são versionados.
+Os serviços locais são configurados fora do repositório, em arquivos do usuário do sistema. A configuração do host não substitui os perfis/versionamento que descrevem os produtos. Para consultar ou operar um serviço, confira sua unidade systemd e o endpoint de saúde da API; uma resposta 404 em `/` não indica indisponibilidade se a API publica saúde em `/health`.
 
-## Dados, migrations e segredos
+| Camada | Local canônico |
+| --- | --- |
+| Fontes comuns | `packages/` |
+| Projeções dos runtimes | caminhos mapeados em `orbit.workspace.json` |
+| Aplicações de produto | `products/<produto>/app` |
+| Dados privados dos runtimes-base | `forge/data/` e `workspace/data/` |
+| Dados privados de produtos | `products/<produto>/data/` |
+| Documentação canônica | `docs/` |
 
-Migrations são de schema e rodam na API do próprio runtime. Cada produto precisa
-de banco e configuração isolados; não há replicação entre ambientes. A presença
-de exemplos de configuração não comprova existência, estado ou conectividade de
-bancos operacionais. Um snapshot é uma cópia pontual dos dados e do schema para
-recuperação, seguida das migrations do código Forge após uma restauração no
-runtime `dev`. Forge pode divergir de Workspace sem enviar dados de volta. Não
-use seeds para copiar dados de negócio.
+## Governança e responsabilidade
 
-Classificação inicial das entidades reais do Orbit:
+Workspace é a superfície gráfica e o registro das demandas. Toda alteração de código, inclusive em Workspace, Control e Forge, é encaminhada ao executor do Forge. Forge mantém a fonte de verdade e reconcilia plugins, contratos, dependências, permissões, eventos, schemas e definições dos quadros. A faixa Core valida a base limpa e os plugins reconciliados sem montar um runtime de produto.
 
-| Classe | Entidades ou arquivos | Regra inicial |
-| --- | --- | --- |
-| SYSTEM | `schema_migrations`, `users`, `workspaces` | Identidade e estrutura; revisar antes de sincronização seletiva. |
-| BUSINESS | `boards`, `lists`, `cards`, `comments`, `attachments`, `comment_attachments`, `notebooks`, `vault_items`, `vault_categories`, `labels`, `checklists`, `planner_rules`, `focus_events` | Dados do usuário; comparar em snapshots. |
-| ENVIRONMENT | Caminhos de `ai_projects`, `backup_cloud_settings`, endpoints e destinos de `delivery_*`, URLs públicas | Adaptar ao ambiente; nunca copiar cegamente em sincronização seletiva. |
-| RUNTIME | `card_ai_runs`, `card_runs`, `card_run_logs`, `delivery_runs`, `oauth_states`, sessões `.orbit` | Não replicar automaticamente entre ambientes. |
-| SECRET | `integration_connections`, `delivery_credentials`, `.env`, `db.env`, chaves de backup e OAuth | Proteger, criptografar e tratar por ambiente. |
+Somente Control cadastra ambientes e administra instalação/remoção de plugins por meio de operações autenticadas. Control monitora os ambientes, incluindo Forge, sem executar desenvolvimento nem acessar diretamente bancos de outros runtimes. Workspace pode apresentar fluxos administrativos por APIs autenticadas, sem assumir a autoridade do Control. A Loja não deve ser apresentada como operacional enquanto o ciclo completo de instalação e remoção não estiver disponível.
 
-Algumas tabelas misturam classes, como `ai_projects`, `plugin_settings` e
-`integration_connections`; uma sincronização futura precisará separar campos.
-As configurações ativas estão em `workspace/data/config/` e `forge/data/config/`. Os
-atalhos `workspace/.env` e `forge/.env` apontam para os respectivos arquivos de API.
-Credenciais dos bancos ficam em `workspace/db.env` e `forge/db.env`; CONTROL usa
-`products/control/.env`. Todos são ignorados pelo Git e têm modo restrito.
-Os diretórios de código são `workspace/` e `forge/`; os IDs persistidos/Compose
-`prod` e `dev` permanecem estáveis e não representam nomes de diretório ou branches.
-Os arquivos originais `apps/api/.env` permanecem nos diretórios de origem preservados. Nas
-cópias de código, esses arquivos agora contêm as configurações ativas de cada
-ambiente, sem credenciais do banco nativo. Em DEV, o backup
-criptografado de configuração lê os arquivos ativos de `forge/data/config/`.
-O Drive continua conectado à conta inicial, mas os novos backups DEV usam pastas
-com prefixo `Orbit DEV` (banco, cofre, configurações e anexos) para não misturar
-arquivos com PROD. As contas OAuth copiadas no snapshot devem ser revisadas antes
-de liberar integrações externas no DEV.
+A execução de plugins e as configurações de cada ambiente permanecem isoladas. Capacidades de IA assistiva, memória, RAG, embeddings e caches só são montadas em produtos explicitamente habilitados; Control apenas lê métricas autorizadas. Dados de saúde e outros dados sensíveis não podem ser compartilhados entre runtimes.
 
-## Database Isolation
+## Compatibilidade e fontes compartilhadas
 
-O PostgreSQL nativo 16.15 em `127.0.0.1:5432/orbit` é a fonte original e
-permanece intacto como fallback. Seu backup canônico está em
-`products/control/backups/database/original/2026-10-07_00-14-15/`, com `backup.dump`,
-`metadata.txt`, `checksums.txt` e `validation.txt`. O dump foi restaurado em
-banco temporário isolado e todas as 88 tabelas conferiram com a origem. O dump
-usado na migração anterior foi comparado com esse backup: as 88 tabelas também
-conferiram. PROD e DEV nasceram, portanto, do mesmo estado original. Não se
-reaplicou o backup nos bancos já ativos, para preservar tokens renovados e
-registros de backup criados depois da migração.
+`orbit.workspace.json` declara os seis runtimes-base e os mapas de fontes compartilhadas. Código comum é alterado em `packages/`, versionado e projetado por `shared sync`; projeções precisam passar por `shared check` e pela matriz de compatibilidade. Mudanças específicas de domínio ficam em plugins e subplugins, com dependências e `parentPlugin` reais.
 
-`orbit-db-prod` e `orbit-db-dev` têm volumes físicos, redes internas e senhas
-administrativas diferentes. As APIs usam `orbit_prod_app` e `orbit_dev_app`,
-respectivamente, sem superusuário. Cada papel de aplicação é dono apenas das
-tabelas e sequências do próprio banco, para executar as migrations existentes.
-As credenciais administrativas ficam no CONTROL e nos contêineres dos bancos;
-não são montadas em DEV. O CONTROL acessa ambos os bancos somente para backup,
-restore e administração explícita. DEV não resolve nem conecta ao banco PROD,
-e suas credenciais são rejeitadas por ele.
-
-```bash
-./scripts/database/db-verify original ./products/control/backups/database/original/2026-10-07_00-14-15
-./scripts/database/db-backup-prod prod
-./scripts/database/db-verify prod <snapshot-prod.dump>
-./scripts/database/db-restore-dev dev <snapshot-prod.dump>
-```
-
-Os utilitários de banco ficam em `scripts/database/`; eles não recriam volumes
-nem iniciam serviços. Restaurações e mudanças de dados precisam seguir o fluxo
-explícito e isolado do produto de destino. Esses snapshots
-integrais contêm hashes de senha, dados do cofre e credenciais OAuth
-criptografadas; proteja os arquivos e revise integrações antes de usá-los em
-outro ambiente. A futura sincronização seletiva deve separar schema, dados de
-negócio, estado de execução e segredos.
-
-O DEV não inicia automaticamente manutenção Google/Outlook, sincronização
-Trello nem retomada de deploys copiados. Backups DEV ao Drive continuam ativos
-em pastas próprias. Ações externas disparadas manualmente ainda são possíveis;
-use contas e destinos de teste ao validar integrações. Para habilitar a
-automação externa em DEV de forma deliberada, ajuste
-`ORBIT_ALLOW_EXTERNAL_AUTOMATION` no Compose e recrie somente DEV.
-
-## Histórico de recuperação da migração de outubro
-
-As instruções de rollback da migração de 2026-10-06 foram substituídas pela
-consolidação em monorepo descrita neste documento. Não renomeie esta árvore,
-não procure ou restaure `orbit-dev`/`orbit-prod` e não execute os comandos de
-parada/reversão daquele procedimento como forma de recuperar um runtime. Os
-seis códigos permanecem em `*/app` dentro deste repositório; os dados e bancos
-continuam isolados por produto.
-
-Uma recuperação futura precisa identificar o runtime e o dado afetado, usar um
-backup validado em destino isolado e comparar os resultados antes de qualquer
-substituição. Este documento não autoriza operações em serviços ou bancos.
+O diretório `docs/` guarda a documentação canônica. O `README.md` da raiz aponta para ela; relatórios e guias não devem ser duplicados na raiz do monorepo. Veja também [visão do monorepo](../project/overview.md), [desenvolvimento acelerado](../acceleration/README.md) e [documentação geral](../README.md).

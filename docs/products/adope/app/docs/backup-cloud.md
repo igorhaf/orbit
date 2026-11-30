@@ -1,6 +1,6 @@
 # Backup local e Google Drive
 
-Na instalação containerizada, `ORBIT_ENV=development` separa os novos envios em pastas com prefixo **Orbit DEV**: **Orbit DEV Backups**, **Orbit DEV Vault Backups**, **Orbit DEV Config Backups** e **Orbit DEV Card Attachments**. Os nomes abaixo sem o prefixo descrevem a instalação fora do contêiner ou PROD. A conta Google pode ser a mesma, mas os arquivos novos não se misturam entre ambientes.
+`ORBIT_ENV=development` separa os novos envios em pastas com prefixo **Orbit DEV**: **Orbit DEV Backups**, **Orbit DEV Vault Backups**, **Orbit DEV Config Backups** e **Orbit DEV Card Attachments**. Os nomes sem o prefixo correspondem ao ambiente PROD. A conta Google pode ser a mesma, mas os arquivos novos não se misturam entre ambientes.
 
 O Orbit cria e verifica backups criptografados separados do banco, do cofre, dos arquivos de configuração e dos anexos dos cartões. Em **Backups**, selecione a conta Google para o envio automático. Com uma única conta Drive conectada, ela é usada automaticamente; se houver várias, escolha uma na página. Com o envio automático ativo, cada geração de backup manual, pela CLI ou antes de uma migração envia os pacotes ao Drive. Se um envio falhar, os arquivos locais continuam disponíveis e podem ser reenviados.
 

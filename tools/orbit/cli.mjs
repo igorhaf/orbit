@@ -12,7 +12,7 @@ const modules = {
 };
 
 if (command === 'help' || command === '--help') {
-  console.log(`Orbit development tools (Node.js; no Docker or external AI service required)
+  console.log(`Orbit development tools (Node.js; no external AI service required)
 
   preflight [--runtime id] [--format json|text]  Read-only architecture readiness
   catalog [--runtime id]                 Discover real plugin definitions and contracts

@@ -8,7 +8,7 @@ Esta pasta é a fonte central da documentação do monorepo. Os documentos estã
 - [`architecture/ARQUITETURA-DE-AUTODESENVOLVIMENTO.md`](architecture/ARQUITETURA-DE-AUTODESENVOLVIMENTO.md) — Workspace como interface única, responsabilidades Forge/Control, estado verificado e gaps.
 - [`architecture/README-ARCHITECTURE.md`](architecture/README-ARCHITECTURE.md) — runtimes, isolamento e operação local.
 - [`implementacao-arquitetural/`](implementacao-arquitetural/) — contratos e etapas de implementação arquitetural.
-- [`sondagem-arquitetural/`](sondagem-arquitetural/) — levantamentos, fluxos, evidências e lacunas.
+- [`sondagem-arquitetural/`](sondagem-arquitetural/) — auditoria histórica de 13/11/2026; use a documentação de arquitetura para o estado atual.
 - [`product-experience.md`](product-experience.md) — contrato de experiência dos produtos Orbita.
 
 ## Desenvolvimento e operação

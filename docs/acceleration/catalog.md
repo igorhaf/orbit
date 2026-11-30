@@ -1,6 +1,6 @@
 # Catálogo e impacto de alterações
 
-O catálogo é reconstruído a partir dos fontes dos runtimes declarados em `orbit.workspace.json`. Ele usa o parser TypeScript já instalado no projeto, sem importar ou executar módulos da aplicação e sem exigir serviço, banco, Docker ou acesso externo.
+O catálogo é reconstruído a partir dos fontes dos runtimes declarados em `orbit.workspace.json`. Ele usa o parser TypeScript já instalado no projeto, sem importar ou executar módulos da aplicação e sem exigir serviço, banco ou acesso externo.
 
 ```sh
 node tools/orbit/cli.mjs catalog

@@ -9,25 +9,21 @@ Em 10/11/2026, o diretório `/home/meada/projetos/orbit` passou a ser o reposit�
 - `products/safdoulas/app` — runtime Safdoulas;
 - `products/suinda/app` — runtime Suindá.
 
-Os diretórios de aplicação foram mantidos para preservar caminhos usados pelos Compose, volumes e quadros. Portanto, o primeiro marco é uma consolidação de repositório, não uma extração completa do código compartilhado: versões de core ainda podem divergir entre esses caminhos. Mudanças comuns devem ser integradas e verificadas nos runtimes afetados até a extração dos módulos compartilhados.
+Os diretórios de aplicação foram mantidos para preservar os caminhos de runtime, configuração e quadros. Portanto, o primeiro marco é uma consolidação de repositório, não uma extração completa do código compartilhado: versões de core ainda podem divergir entre esses caminhos. Mudanças comuns devem ser integradas e verificadas nos runtimes afetados até a extração dos módulos compartilhados.
 
 Uma funcionalidade comum recentemente promovida é a identidade visual/domínio por workspace. Seu serviço, componente e testes são idênticos nos quatro runtimes; migrations permanecem locais a cada banco. Consulte a documentação de integração em `products/suinda/app/SUINDA.md`.
 
 ## Safdoulas canônico
 
-O runtime mais atualizado do Safdoulas é `products/safdoulas/app`, consolidado a partir do antigo caminho `safdoulas-v2/app`. Não há uma segunda pasta de aplicação `safdoulas-v2` na raiz atual. O histórico remoto anterior foi preservado pela tag `backup/remote-before-monorepo-2026-11-10`. Volumes, bancos, nomes de contêineres e imagens Docker com o sufixo histórico `v2` são mantidos para continuar usando os recursos persistentes existentes. Dados locais não fazem parte do snapshot Git; não se deve presumir a existência de uma pasta de backup apenas pela documentação antiga.
+O runtime mais atualizado do Safdoulas é `products/safdoulas/app`, consolidado a partir do antigo caminho `safdoulas-v2/app`. Não há uma segunda pasta de aplicação `safdoulas-v2` na raiz atual. O histórico remoto anterior foi preservado pela tag `backup/remote-before-monorepo-2026-11-10`. Nomes de contêineres e imagens Docker com o sufixo histórico `v2` foram descontinuados. A operação atual é nativa no host; bancos e dados locais continuam isolados e não fazem parte do snapshot Git.
 
 Compatibilidade entre todos os plugins é regra canônica. Plugins comuns e específicos devem respeitar contratos compatíveis de versões, dependências, permissões e integração nos quatro runtimes.
 
 ## Preservação dos repositórios anteriores
 
-Antes da consolidação, os quatro repositórios Git locais foram arquivados sob `products/control/backups/monorepo-migration-2026-11-10/`:
+Durante a consolidação, foram criados backups locais dos quatro repositórios Git anteriores:
 
-- `git-bundles/` preserva objetos e refs locais dos repositórios anteriores;
-- `nested-git-metadata/` guarda cópias dos metadados `.git` originais;
-- `working-diffs/` preserva as alterações rastreadas que ainda não tinham commit.
-
-Esse diretório está ignorado pelo Git e não entra no monorepo. Os arquivos de trabalho atuais continuam na árvore e foram selecionados para o snapshot inicial, exceto dados locais e artefatos gerados. Os bundles não criam branches antigas no novo repositório.
+Esses artefatos de transição foram removidos após a consolidação e a confirmação do monorepo como fonte ativa. O histórico de código relevante está no Git atual; não conte com cópias locais antigas como mecanismo de recuperação. Os arquivos de trabalho atuais estão na árvore, exceto dados locais e artefatos gerados.
 
 ## Exclusões do monorepo
 
@@ -43,4 +39,4 @@ O commit raiz do repositório registra a árvore consolidada na branch `main`. A
 
 A base reutilizável agora tem fontes canônicas em `packages/orbit-core` e `packages/orbit-ui`, consumidas como projeções versionadas nas posições locais dos runtimes. `orbit.workspace.json` declara os mapas; os locks de cada aplicação fixam versão e hashes. `shared check` e a verificação de compatibilidade detectam desvio. As cópias restantes que ainda têm variantes são preservadas e aparecem em `shared audit`; seu isolamento não equivale a comprovação de equivalência funcional.
 
-O CLI `node tools/orbit/cli.mjs` fornece catálogo, impacto, geradores de produto/plugin, stubs, codemod reversível, fontes compartilhadas, contexto local, planejamento de agentes, verificações com cache, métricas e marcos de entrega. Novos produtos usam `products/<id>` na mesma branch `main`, com perfil e banco isolados. Consulte `docs/acceleration/README.md` para comandos e regras. O fluxo não exige Docker para planejamento/geração e não altera automaticamente o ciclo de vida das instâncias existentes.
+O CLI `node tools/orbit/cli.mjs` fornece catálogo, impacto, geradores de produto/plugin, stubs, codemod reversível, fontes compartilhadas, contexto local, planejamento de agentes, verificações com cache, métricas e marcos de entrega. Novos produtos usam `products/<id>` na mesma branch `main`, com perfil e banco isolados. Consulte `docs/acceleration/README.md` para comandos e regras. A execução e os serviços são nativos; o fluxo não altera automaticamente o ciclo de vida das instâncias existentes.

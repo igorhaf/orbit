@@ -30,7 +30,6 @@ export class EnvironmentControl{
   throw new HttpException('Recurso do Control inexistente.',404);
  }
  async action(user:string,id:string,action:unknown){if(!this.plugins.isEnabled('environment-management'))throw new HttpException('A gestão de ambientes está desativada.',409);await this.access.require(user,'environments.manage');if(!['start','stop','restart'].includes(String(action)))throw new HttpException('Ação inválida.',400);return this.host.action(id,action as 'start'|'stop'|'restart')}
- async stopDocker(user:string,id:string){if(!this.plugins.isEnabled('environment-management'))throw new HttpException('A gestão de ambientes está desativada.',409);await this.access.require(user,'environments.manage');return this.host.stopDocker(id)}
 }
 @Controller('environment-management')
 export class EnvironmentManagementController{
@@ -46,7 +45,6 @@ export class EnvironmentManagementController{
  @Get('jobs/:id/log')log(@Req()req:AccessRequest,@Param('id')id:string){if(!/^[0-9a-f-]{36}$/.test(id))throw new HttpException('ID inválido.',400);return this.control.request(this.user(req),'/jobs/'+id+'/log')}
  @Get('jobs/:id')job(@Req()req:AccessRequest,@Param('id')id:string){if(!/^[0-9a-f-]{36}$/.test(id))throw new HttpException('ID inválido.',400);return this.control.request(this.user(req),'/jobs/'+id)}
  @Post('applications/:id/actions')action(@Req()req:AccessRequest,@Param('id')id:string,@Body()body:Record<string,unknown>){if(!/^[a-z][a-z0-9-]{0,79}$/.test(id)||Object.keys(body).some(k=>k!=='action'))throw new HttpException('Ação inválida.',400);return this.control.action(this.user(req),id,body.action)}
- @Post('docker/:id/stop')stopDocker(@Req()req:AccessRequest,@Param('id')id:string){return this.control.stopDocker(this.user(req),id)}
  @Post('provision/environments')async createEnvironment(@Req()req:AccessRequest,@Body()body:Record<string,unknown>){const user=this.user(req);await this.access.require(user,'environments.manage');if(!body||typeof body!=='object'||Array.isArray(body))throw new HttpException('Solicitação inválida.',400);return this.provisioning.createEnvironment(body)}
  @Get('provision/workspaces')async provisionWorkspaces(@Req()req:AccessRequest){const user=this.user(req);await this.access.require(user,'environments.read');return this.provisioning.workspaceGroups()}
  @Get('provision/options')async provisionOptions(@Req()req:AccessRequest){const user=this.user(req);await this.access.require(user,'environments.read');return this.provisioning.provisioningOptions()}
