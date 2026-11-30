@@ -5,6 +5,7 @@ Painel administrativo da plataforma Orbita, isolado dos runtimes de produto em a
 ## Escopo do produto
 
 - Inventário de ambientes e estado operacional de frontend e API.
+- Diagrama vivo da arquitetura Workspace → contexto autorizado → Forge → validação Core, com sinais e contadores dentro dos componentes.
 - Telemetria do host e monitoramento RAG em modo somente leitura, respeitando os recursos habilitados em cada produto.
 - Estimativa de economia de tokens a partir de métricas observadas; o Control não executa chamadas de IA.
 - Pipeline protegida de atualização Forge → Workspace, com validação, logs operacionais e bloqueio em falhas.
@@ -29,6 +30,8 @@ O namespace técnico deste produto é `control`. A configuração em `product.pr
 6. Após configurar credenciais e validar o banco, inicie explicitamente pela raiz do produto com `npm run dev` (Web `3013`, API `4013`).
 
 O Control usa os arquivos nativos protegidos dos ambientes para consultas RAG somente leitura; `ORBIT_CONTROL_RAG_ENV_*` permite apontar para outro arquivo de configuração sem copiar credenciais. O token para criação de quadros pertence a uma conta de serviço do Workspace limitada ao grupo selecionado. O token do spider é somente operacional e não pode habilitar execução de código. Consulte `../README.md` para detalhes de configuração.
+
+`/architecture` atualiza a saúde dos serviços a cada 5 segundos e a telemetria agregada de contexto/RAG a cada 10 segundos. O diagrama inclui apenas componentes de IA dos produtos com IA habilitada; fontes sem sinal permanecem desconhecidas. Core aparece como faixa de validação sob demanda, sem estado de runtime. O cache de contexto ainda não tem contadores operacionais e aparece como sem sinal. A página mostra contadores e estados agregados, nunca prompts, respostas ou corpos de documentos.
 
 ## Validação de compatibilidade
 

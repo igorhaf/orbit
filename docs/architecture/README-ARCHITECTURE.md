@@ -38,6 +38,8 @@ Workspace é a superfície gráfica e o registro das demandas. Toda alteração 
 
 Somente Control cadastra ambientes e administra instalação/remoção de plugins por meio de operações autenticadas. Control monitora os ambientes, incluindo Forge, sem executar desenvolvimento nem acessar diretamente bancos de outros runtimes. Workspace pode apresentar fluxos administrativos por APIs autenticadas, sem assumir a autoridade do Control. A Loja não deve ser apresentada como operacional enquanto o ciclo completo de instalação e remoção não estiver disponível.
 
+O painel `/architecture` do Control representa em tempo real o fluxo Workspace → contexto autorizado → Forge → validação Core e a saúde de cada produto. Ele atualiza o estado de Web/API em ciclos de 5 segundos e os agregados de RAG/contexto em 10 segundos. Componentes sem telemetria ficam como “sem sinal”; Core é exibido como validação sob demanda, nunca como runtime.
+
 A execução de plugins e as configurações de cada ambiente permanecem isoladas. Capacidades de IA assistiva, memória, RAG, embeddings e caches só são montadas em produtos explicitamente habilitados; Control apenas lê métricas autorizadas. Dados de saúde e outros dados sensíveis não podem ser compartilhados entre runtimes.
 
 ## Compatibilidade e fontes compartilhadas

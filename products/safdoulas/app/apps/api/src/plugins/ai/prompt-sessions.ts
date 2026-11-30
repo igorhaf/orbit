@@ -29,7 +29,7 @@ import { access, mkdir, realpath, stat, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { constants } from 'node:fs';
 import { randomUUID,createHash } from 'node:crypto';
-import { basename, dirname, isAbsolute, parse, relative, resolve } from 'node:path';
+import { basename, dirname, isAbsolute, parse, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { PoolClient } from 'pg';
 import { CodexAiService, CodexPromptImage } from '../../codex-ai';
