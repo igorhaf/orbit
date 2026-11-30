@@ -340,7 +340,7 @@ export function auditShared({ root, config }) {
     if (variants.some(variant => variant.sha256 === null)) { missing.push({ target, variants }); continue; }
     if (new Set(variants.map(variant => variant.sha256)).size > 1) { divergent.push({ target, variants, policy: 'runtime-owned; preserve until reviewed and extracted behind compatible adapters' }); continue; }
     if (owned.has(target)) continue;
-    if (/safdoulas|suinda/i.test(target) || /safdoulas|suinda/i.test(readFileSync(safePath(root, path), 'utf8'))) { productSpecific.push(target); continue; }
+    if (/(?:safdoulas|suinda)/i.test(target) || /(?:safdoulas|suinda)/i.test(readFileSync(safePath(root, path), 'utf8'))) { productSpecific.push(target); continue; }
     candidates.push(target);
   }
   return { ok: true, promotedFiles: owned.size, unpromotedIdenticalFiles: candidates, divergentFiles: divergent, productSpecificFiles: productSpecific, missingInSomeRuntime: missing, policy: 'Only proven identical generic sources can be promoted automatically. Differences are preserved explicitly; this audit does not prove behavioral equivalence.' };

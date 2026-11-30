@@ -77,7 +77,7 @@ Abra Safdoulas em **http://localhost:3002**. A API fica em **http://localhost:40
 
 ## Instâncias principal e desenvolvimento
 
-Os runtimes principal (`workspace/app`) e DEV (`forge/app`) estão no monorepo Orbit, branch única `main`, e mantêm bancos e volumes de arquivos isolados. A principal usa `http://localhost:3000` e API `4000`; desenvolvimento usa `http://localhost:3001` e API `4001`. O código Safdoulas fica em `safdoulas/app`, servido em `http://localhost:3002` com API em `http://localhost:4003` e banco dedicado.
+Os runtimes principal (`workspace/app`) e DEV (`forge/app`) estão no monorepo Orbit, branch única `main`, e mantêm bancos e volumes de arquivos isolados. A principal usa `http://localhost:3000` e API `4000`; desenvolvimento usa `http://localhost:3001` e API `4001`. O código Safdoulas fica em `products/safdoulas/app`, servido em `http://localhost:3002` com API em `http://localhost:4003` e banco dedicado.
 
 ### Operação essencial
 

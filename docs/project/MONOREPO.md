@@ -6,22 +6,22 @@ Em 10/11/2026, o diretório `/home/meada/projetos/orbit` passou a ser o reposit�
 
 - `forge/app` — runtime Orbita Forge;
 - `workspace/app` — runtime Orbita Workspace;
-- `safdoulas/app` — runtime Safdoulas;
-- `suinda/app` — runtime Suindá.
+- `products/safdoulas/app` — runtime Safdoulas;
+- `products/suinda/app` — runtime Suindá.
 
 Os diretórios de aplicação foram mantidos para preservar caminhos usados pelos Compose, volumes e quadros. Portanto, o primeiro marco é uma consolidação de repositório, não uma extração completa do código compartilhado: versões de core ainda podem divergir entre esses caminhos. Mudanças comuns devem ser integradas e verificadas nos runtimes afetados até a extração dos módulos compartilhados.
 
-Uma funcionalidade comum recentemente promovida é a identidade visual/domínio por workspace. Seu serviço, componente e testes são idênticos nos quatro runtimes; migrations permanecem locais a cada banco. Consulte a documentação de integração em `suinda/app/SUINDA.md`.
+Uma funcionalidade comum recentemente promovida é a identidade visual/domínio por workspace. Seu serviço, componente e testes são idênticos nos quatro runtimes; migrations permanecem locais a cada banco. Consulte a documentação de integração em `products/suinda/app/SUINDA.md`.
 
 ## Safdoulas canônico
 
-O runtime mais atualizado do Safdoulas é `safdoulas/app`, consolidado a partir do antigo caminho `safdoulas-v2/app`. Não há uma segunda pasta de aplicação `safdoulas-v2` na raiz atual. O histórico remoto anterior foi preservado pela tag `backup/remote-before-monorepo-2026-11-10`. Volumes, bancos, nomes de contêineres e imagens Docker com o sufixo histórico `v2` são mantidos para continuar usando os recursos persistentes existentes. Dados locais não fazem parte do snapshot Git; não se deve presumir a existência de uma pasta de backup apenas pela documentação antiga.
+O runtime mais atualizado do Safdoulas é `products/safdoulas/app`, consolidado a partir do antigo caminho `safdoulas-v2/app`. Não há uma segunda pasta de aplicação `safdoulas-v2` na raiz atual. O histórico remoto anterior foi preservado pela tag `backup/remote-before-monorepo-2026-11-10`. Volumes, bancos, nomes de contêineres e imagens Docker com o sufixo histórico `v2` são mantidos para continuar usando os recursos persistentes existentes. Dados locais não fazem parte do snapshot Git; não se deve presumir a existência de uma pasta de backup apenas pela documentação antiga.
 
 Compatibilidade entre todos os plugins é regra canônica. Plugins comuns e específicos devem respeitar contratos compatíveis de versões, dependências, permissões e integração nos quatro runtimes.
 
 ## Preservação dos repositórios anteriores
 
-Antes da consolidação, os quatro repositórios Git locais foram arquivados sob `control/backups/monorepo-migration-2026-11-10/`:
+Antes da consolidação, os quatro repositórios Git locais foram arquivados sob `products/control/backups/monorepo-migration-2026-11-10/`:
 
 - `git-bundles/` preserva objetos e refs locais dos repositórios anteriores;
 - `nested-git-metadata/` guarda cópias dos metadados `.git` originais;
@@ -33,7 +33,7 @@ Esse diretório está ignorado pelo Git e não entra no monorepo. Os arquivos de
 
 Não são versionados: `.env` reais, credenciais, bancos e arquivos sob `data/`, backups, sessões, `node_modules`, caches/builds do Next.js, caches de agentes e estado operacional do CONTROL. Modelos de configuração sem segredos e código de operação são mantidos. A lista de exceções de exemplos de Suindá está em `.gitignore`.
 
-O `control/environments.json` local foi atualizado para `main`, preservando os caminhos dos quatro projetos. Configurações de repositório/branch guardadas nos bancos das aplicações não foram migradas nesta operação. Antes de executar operações Git por cartões ou pipelines, confira que os projetos autorizam `main` e mantêm os caminhos de cada produto restritos.
+O `products/control/control-applications.json` local foi atualizado para `main`, preservando os caminhos dos quatro projetos. Configurações de repositório/branch guardadas nos bancos das aplicações não foram migradas nesta operação. Antes de executar operações Git por cartões ou pipelines, confira que os projetos autorizam `main` e mantêm os caminhos de cada produto restritos.
 
 ## Commit e tag de referência
 

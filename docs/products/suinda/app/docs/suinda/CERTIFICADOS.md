@@ -33,4 +33,4 @@ A implementação prepara o campo de assinatura PDF com `pdf-lib` e `@signpdf/pl
 
 ## Implementação do gerador
 
-`apps/api/src/plugins/suinda/certificate-pdf.ts` compõe os certificados de conclusão, participação e marco intermediário. Para participação, o servidor exige autorização de gestão e escopo não vazio; para marcos, o PDF exige o título configurado e a lista de aulas abrangidas. A validação pública identifica o tipo do certificado, mostra o escopo de participação ou o título/lista de aulas do marco, e usa a carga horária salva para ambos os tipos parciais. `completedAt` é opcional e independente de `issuedAt`.
+`apps/api/src/plugins/products/suinda/certificate-pdf.ts` compõe os certificados de conclusão, participação e marco intermediário. Para participação, o servidor exige autorização de gestão e escopo não vazio; para marcos, o PDF exige o título configurado e a lista de aulas abrangidas. A validação pública identifica o tipo do certificado, mostra o escopo de participação ou o título/lista de aulas do marco, e usa a carga horária salva para ambos os tipos parciais. `completedAt` é opcional e independente de `issuedAt`.

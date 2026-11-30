@@ -52,7 +52,7 @@ Se a infraestrutura pública encaminha diretamente à API, use o caminho sem `/a
 1. Abra <https://developer.amazon.com/alexa/console/ask> e escolha **Create Skill**.
 2. Nome: **Orbit**. Idioma: **Português (BR)**. Modelo: **Custom**. Hospedagem: serviço HTTPS próprio (**Provision your own**).
 3. Selecione **Start from Scratch**, quando solicitado.
-4. No painel do plugin no Orbit, clique em **Copiar modelo de voz**. Em **Interaction Model → JSON Editor**, cole o JSON completo ou importe [o interaction model pt-BR](../../../../../../gastro-oceanica/app/apps/api/src/alexa-orbit/alexa/pt-BR.json).
+4. No painel do plugin no Orbit, clique em **Copiar modelo de voz**. Em **Interaction Model → JSON Editor**, cole o JSON completo ou importe [o interaction model pt-BR](../../../../../../products/gastro-oceanica/app/apps/api/src/alexa-orbit/alexa/pt-BR.json).
 5. Salve e execute **Build Model**. O arquivo tem `invocationName: orbit`.
 6. Em **Endpoint**, selecione **HTTPS** e informe o endpoint público correspondente. Selecione o tipo de certificado que corresponde ao certificado HTTPS público instalado. Não use um endpoint HTTP local como endpoint Amazon.
 7. Copie o **Skill ID** para a configuração do plugin no Orbit.

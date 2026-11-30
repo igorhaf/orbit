@@ -23,7 +23,7 @@ function fixture(t) {
 test('index excludes secret paths and actual tokens, reuses unchanged chunks and isolates runtime queries', async (t) => {
   const context = fixture(t);
   context.put('forge/app/apps/api/src/plugins/contract.ts', 'export type PluginDefinition = { dependencies: string[] }; // moonstone shared contract');
-  context.put('suinda/app/apps/api/src/course.ts', 'moonstone exclusive academic course access');
+  context.put('products/suinda/app/apps/api/src/course.ts', 'moonstone exclusive academic course access');
   context.put('docs/architecture.md', 'moonstone architecture permissions');
   context.put('forge/app/.env', 'moonstone password=actual');
   context.put('forge/app/.env.example', 'moonstone PASSWORD=sample');
@@ -72,8 +72,8 @@ test('query deduplicates exact chunks after scope filters and prefers canonical 
   const source = 'export const plugin = { id: "orbit-demo", dependencies: ["permissions"] };';
   context.put('packages/orbit-core/src/plugin.ts', source);
   context.put('forge/app/apps/api/src/plugin.ts', source);
-  context.put('suinda/app/apps/api/src/plugin.ts', source);
-  context.put('suinda/app/apps/api/src/private-course.ts', 'exclusive academy plugin context');
+  context.put('products/suinda/app/apps/api/src/plugin.ts', source);
+  context.put('products/suinda/app/apps/api/src/private-course.ts', 'exclusive academy plugin context');
   context.track();
   await execute('knowledge', ['index'], context);
   const result = await execute('knowledge', ['query', '--runtime', 'dev', '--query', 'plugin dependencies'], context);
@@ -101,8 +101,8 @@ test('product-root docs and generated profiles remain scoped even with legacy ca
   context.config.runtimes.push({ id: 'foo', app: 'products/foo/app' });
   context.config.runtimes.push({ id: 'bar', app: 'products/bar/server', root: 'products/bar' });
   context.put('README.md', 'isolationbridge shared platform architecture');
-  context.put('suinda/README.md', 'isolationbridge private institution documentation');
-  context.put('suinda/compose.yml', 'name: isolationbridge-suinda');
+  context.put('products/suinda/README.md', 'isolationbridge private institution documentation');
+  context.put('products/suinda/compose.yml', 'name: isolationbridge-suinda');
   context.put('products/foo/product.profile.json', '{"description":"isolationbridge foo profile"}');
   context.put('products/bar/README.md', 'isolationbridge bar product-root document');
   context.track();
@@ -115,13 +115,13 @@ test('product-root docs and generated profiles remain scoped even with legacy ca
   assert.deepEqual(dev.results.map((item) => item.path), ['README.md']);
   const foo = await execute('knowledge', ['query', '--runtime', 'foo', '--query', 'isolationbridge'], context);
   assert(foo.results.some((item) => item.path === 'products/foo/product.profile.json' && item.runtime === 'foo'));
-  assert(foo.results.every((item) => !item.path.startsWith('suinda/') && !item.path.startsWith('products/bar/')));
+  assert(foo.results.every((item) => !item.path.startsWith('products/suinda/') && !item.path.startsWith('products/bar/')));
   const bar = await execute('knowledge', ['query', '--runtime', 'bar', '--query', 'isolationbridge'], context);
   assert(bar.results.some((item) => item.path === 'products/bar/README.md' && item.runtime === 'bar'));
   const updated = await execute('knowledge', ['index'], context);
   assert.equal(updated.reused, 5);
   const current = JSON.parse(readFileSync(join(context.root, cachedPath), 'utf8'));
-  assert.equal(current.documents.find((doc) => doc.path === 'suinda/README.md').runtime, 'suinda');
+  assert.equal(current.documents.find((doc) => doc.path === 'products/suinda/README.md').runtime, 'suinda');
   assert.equal(current.documents.find((doc) => doc.path === 'products/foo/product.profile.json').runtime, 'foo');
 });
 

@@ -26,7 +26,7 @@ function validTarget(path: unknown, method: unknown): path is string {
   if (parsed.origin !== 'http://control.invalid' || parsed.hash || parsed.pathname.includes('..') || /%2f|%5c/i.test(parsed.pathname)) return false;
   const route = parsed.pathname;
   if (method === 'GET') {
-    if (!/^\/environment-management(?:\/(?:overview|rag|runtime|environments|provision\/workspaces|jobs(?:\/[0-9a-f-]{36}(?:\/log)?)?|ai-metrics))?$/.test(route)
+    if (!/^\/environment-management(?:\/(?:overview|rag|runtime|environments|provision\/(?:workspaces|options)|jobs(?:\/[0-9a-f-]{36}(?:\/log)?)?|ai-metrics))?$/.test(route)
       && !/^\/spider-operations(?:\/jobs\/[a-zA-Z0-9][a-zA-Z0-9._:-]{0,119}\/(?:logs|demands))?$/.test(route)) return false;
     if (route.endsWith('/ai-metrics')) return [...parsed.searchParams.keys()].every(key => key === 'days') && ['7', '30', '90'].includes(parsed.searchParams.get('days') || '30');
     if (route.endsWith('/logs')) return [...parsed.searchParams.keys()].every(key => key === 'after') && (parsed.searchParams.get('after') || '').length <= 200;

@@ -9,6 +9,7 @@ import { usePluginAvailability } from '@/lib/plugin-availability';
 
 type Group = { id: string; name: string; board_count?: number };
 type Environment = { id: string; name: string; monitoringOnly?: boolean };
+type ProvisioningOptions = { groups: Group[]; environments: Environment[] };
 type ProvisionResult = { ok: boolean; environment?: { id: string; name: string; path: string; ports: { web: number; api: number }; status: string }; environmentId?: string; boardId?: string; title?: string; listCount?: number; cardCount?: number; workspaceUrl?: string };
 
 export default function ProvisioningPage() {
@@ -24,6 +25,8 @@ export default function ProvisioningPage() {
   const [boardTitle, setBoardTitle] = useState('');
   const [groupId, setGroupId] = useState('');
   const [busy, setBusy] = useState('');
+  const [optionsLoaded, setOptionsLoaded] = useState(false);
+  const loadingOptions = canRead && !optionsLoaded;
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [result, setResult] = useState<ProvisionResult | null>(null);
@@ -31,10 +34,10 @@ export default function ProvisioningPage() {
   useEffect(() => {
     let active = true;
     void api<User>('/auth/me').then(value => { if (active) setUser(value); }).catch(() => undefined);
-    if (canRead) void Promise.all([
-      api<Group[]>('/environment-management/provision/workspaces'),
-      api<{ applications: Environment[] }>('/environment-management/overview'),
-    ]).then(([workspaceGroups, overview]) => { if (active) { setGroups(workspaceGroups); setGroupId(current => current || workspaceGroups[0]?.id || ''); setEnvironments(overview.applications || []); } }).catch(cause => { if (active) setError((cause as Error).message); });
+    if (canRead) void api<ProvisioningOptions>('/environment-management/provision/options')
+      .then(options => { if (active) { setGroups(options.groups); setGroupId(current => current || options.groups[0]?.id || ''); setEnvironments(options.environments); } })
+      .catch(cause => { if (active) setError((cause as Error).message); })
+      .finally(() => { if (active) setOptionsLoaded(true); });
     return () => { active = false; };
   }, [canRead]);
 
@@ -58,13 +61,14 @@ export default function ProvisioningPage() {
 
   return <AccessShell user={user} title="Provisionamento">
     <header className="mb-6"><h1 className="text-2xl font-bold">Provisionamento Orbita</h1><p className="mt-2 max-w-3xl text-sm text-[#626f86]">Crie scaffolds isolados de ambientes e quadros de desenvolvimento no Workspace. A geração não instala dependências, aplica migrações nem inicia serviços.</p></header>
+    {loadingOptions && <p className={`${panel} mb-4 text-sm`} role="status"><LoaderCircle size={16} className="mr-2 inline animate-spin"/>Carregando Grupos e ambientes…</p>}
     {!canManage ? <p role="status" className={`${panel} text-sm`}>Seu perfil não pode provisionar ambientes ou quadros.</p> : <div className="grid gap-4 xl:grid-cols-2">
       <form onSubmit={createEnvironment} className={`${panel} space-y-4`}>
         <div className="flex items-start gap-3"><Boxes size={20} className="mt-1 text-[#0c66e4]"/><div><h2 className="text-lg font-bold">Novo ambiente</h2><p className="text-sm text-[#626f86]">Usa Workspace como base e validação via Core no catálogo do Orbit.</p></div></div>
         <label className="block text-sm font-semibold">Identificador<input required pattern="[a-z][a-z0-9]*(?:-[a-z0-9]+)*" maxLength={48} value={newEnvironmentId} onChange={event => setNewEnvironmentId(event.target.value.toLowerCase())} placeholder="ex.: produto-clinica" className="mt-1 min-h-11 w-full rounded-lg border border-[#c1c7d0] px-3 font-normal"/></label>
         <label className="block text-sm font-semibold">Nome do ambiente<input required maxLength={80} value={environmentName} onChange={event => setEnvironmentName(event.target.value)} placeholder="Nome para exibição" className="mt-1 min-h-11 w-full rounded-lg border border-[#c1c7d0] px-3 font-normal"/></label>
         <p className="text-xs text-[#626f86]">O produto novo permanece com IA de desenvolvimento desativada e precisa de banco e configuração próprios antes de ser iniciado.</p>
-        <button className={button} type="submit" disabled={Boolean(busy)}>{busy === 'environment' ? <LoaderCircle size={16} className="mr-2 inline animate-spin"/> : <CirclePlus size={16} className="mr-2 inline"/>}Criar ambiente</button>
+        <button className={button} type="submit" disabled={loadingOptions || Boolean(busy)}>{busy === 'environment' ? <LoaderCircle size={16} className="mr-2 inline animate-spin"/> : <CirclePlus size={16} className="mr-2 inline"/>}Criar ambiente</button>
       </form>
 
       <form onSubmit={createBoard} className={`${panel} space-y-4`}>
@@ -73,7 +77,7 @@ export default function ProvisioningPage() {
         <label className="block text-sm font-semibold">Grupo do Workspace<select required value={groupId} onChange={event => setGroupId(event.target.value)} className="mt-1 min-h-11 w-full rounded-lg border border-[#c1c7d0] px-3 font-normal"><option value="">Selecione um grupo</option>{groups.map(group => <option key={group.id} value={group.id}>{group.name}</option>)}</select></label>
         <label className="block text-sm font-semibold">Nome do quadro<input required maxLength={120} value={boardTitle} onChange={event => setBoardTitle(event.target.value)} placeholder="Demandas de desenvolvimento" className="mt-1 min-h-11 w-full rounded-lg border border-[#c1c7d0] px-3 font-normal"/></label>
         <p className="text-xs text-[#626f86]">O quadro começa com Descoberta, Em desenvolvimento, Validação e Concluído. Cartões importados pelo spider exigem revisão antes de serem criados.</p>
-        <button className={button} type="submit" disabled={Boolean(busy) || !groups.length || !boardEnvironmentId}>{busy === 'board' ? <LoaderCircle size={16} className="mr-2 inline animate-spin"/> : <CirclePlus size={16} className="mr-2 inline"/>}Criar quadro no Workspace</button>
+        <button className={button} type="submit" disabled={loadingOptions || Boolean(busy) || !groups.length || !boardEnvironmentId}>{busy === 'board' ? <LoaderCircle size={16} className="mr-2 inline animate-spin"/> : <CirclePlus size={16} className="mr-2 inline"/>}Criar quadro no Workspace</button>
       </form>
     </div>}
     {error && <p role="alert" className="mt-4 rounded-lg border border-[#ffbdad] bg-[#ffebe6] p-3 text-sm text-[#ae2a19]">{error}</p>}

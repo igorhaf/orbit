@@ -428,7 +428,7 @@ test('07D-B PostgreSQL disposable cluster: transactions, history and concurrency
    }
   });
   await t.test('07D-C4 actual Suinda extra scoped provider is detected',async()=>{
-   const runtime=join(process.cwd(),'suinda/app');
+   const runtime=join(process.cwd(),'products/suinda/app');
    execFileSync(process.execPath,['--import',join(runtime,'node_modules/tsx/dist/loader.mjs'),'--eval',"const assert=require('node:assert/strict');const {AccessService}=require('./apps/api/src/access/access.ts');const a=new AccessService({});a.registerScopedPermissionProvider(async()=>['discovery_review.approve']);assert.equal(a.editorialScopeProvidersPresent(),true);const b=new AccessService({});b.registerRequestPermissionProvider(async()=>true);assert.equal(b.editorialScopeProvidersPresent(),true)"],{cwd:runtime,env:{...process.env,TSX_TSCONFIG_PATH:join(runtime,'apps/api/tsconfig.json')},timeout:15000,stdio:'pipe'});
   });
   const lockSql=(await readFile('packages/orbit-core/src/execution/discovery-review-access-host.ts','utf8')).match(/LOCK TABLE [^']+ IN SHARE MODE/)![0];

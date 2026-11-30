@@ -2,7 +2,7 @@
 
 O quadro de execução e os cartões de requisitos técnicos do Gastro pertencem ao ambiente **Workspace**. Eles acompanham a construção do produto; não fazem parte dos dados nem da navegação operacional da aplicação Gastro.
 
-O Gastro é o produto resultante: deve expor os fluxos de clínica/gestão implementados para seus perfis, usando shell, permissões, componentes e contratos Orbit. Sua documentação de domínio e as evidências de origem permanecem em `gastro-oceanica/app/docs/features/` e no mapeamento iClinic. Cartões de implementação e decisões técnicas ficam no Workspace.
+O Gastro é o produto resultante: deve expor os fluxos de clínica/gestão implementados para seus perfis, usando shell, permissões, componentes e contratos Orbit. Sua documentação de domínio e as evidências de origem permanecem em `products/gastro-oceanica/app/docs/features/` e no mapeamento iClinic. Cartões de implementação e decisões técnicas ficam no Workspace.
 
 ## Fronteira dos dados
 
@@ -37,7 +37,7 @@ O quadro contém agora 24 listas e 268 cartões: 251 entradas do catálogo e os 
 
 No Workspace, **Ver por componente** é uma visão de organização do quadro Gastro; as listas originais continuam representando o fluxo de trabalho e não são renomeadas nem reordenadas para misturar status com domínio. Um cartão pode aparecer em mais de um componente. Cartões sem classificação aparecem em **A classificar**.
 
-O catálogo de componentes é: prontuário, agenda e consultas, pacientes e cadastros, unidades e grupos, profissionais e equipe, perfis e permissões, modelos e documentos, comunicação, gestão financeira, estoque e relatórios. São agrupamentos de trabalho derivados das áreas documentadas em `gastro-oceanica/app/docs/features/`; eles não afirmam que um comportamento observado no iClinic já esteja implementado no Orbit.
+O catálogo de componentes é: prontuário, agenda e consultas, pacientes e cadastros, unidades e grupos, profissionais e equipe, perfis e permissões, modelos e documentos, comunicação, gestão financeira, estoque e relatórios. São agrupamentos de trabalho derivados das áreas documentadas em `products/gastro-oceanica/app/docs/features/`; eles não afirmam que um comportamento observado no iClinic já esteja implementado no Orbit.
 
 Cada cartão pode registrar componentes e alvos técnicos afetados (Orbit Core e/ou plugins), com uma revisão de impacto append-only, as versões capturadas do Core e dos plugins reconhecidos pelo catálogo compatibilizado do Forge, origem da classificação e justificativa. Isso é separado de `card_revision`, que continua versionando título/descrição, e de `card_plugin_layouts.plugin_ids`, que significa plugins ativos/configurados no cartão. Classificação manual tem precedência; a IA classifica ou atualiza apenas registros de origem IA, e cada ID é validado no backend. O modelo recebe esse pedido dentro da execução existente, sem chamada adicional.
 

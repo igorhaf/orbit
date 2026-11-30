@@ -65,4 +65,4 @@ Os originais não foram reescritos; a interpretação fica neste documento e nas
 A preparação pode ser repetida sem duplicar os registros e preserva os documentos e decisões existentes.
 As migrations 128 e 129 acrescentam o papel interno de leitura das cópias cegadas e completam as permissões operacionais dos perfis; a migration 125 aplicada anteriormente permanece intacta.
 A jornada em banco descartável cobre importação, protocolo, triagem, cegamento, alinhamento, dupla sem root, bloqueio ao original/parecer alheio, consolidação, votação e concessão.
-As verificações finais e os comandos estão em `.orbit/validations/safdoulas/README.md`; a validação em navegador permanece pendente porque Selenium está desautorizado neste host.
+As verificações finais e os comandos estão em `.orbit/validations/products/safdoulas/README.md`; a validação em navegador permanece pendente porque Selenium está desautorizado neste host.

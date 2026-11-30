@@ -27,20 +27,20 @@ Na consulta de 10/11/2026, Web e API responderam HTTP 200. O utilitário Docker 
 
 ## Estado do produto
 
-A matriz reconciliada em `app/docs/suinda/REQUISITOS.md` e `app/SUINDA.md` registra 403 requisitos: 360 implementados, 2 parciais e 41 associados a configuração ou validação externa; essa classificação é inventário de implementação, não prova de homologação. O usuário pediu que o trabalho prossiga usando dados sintéticos enquanto as dependências externas ficam de fora.
+A matriz reconciliada em `app/docs/products/suinda/REQUISITOS.md` e `app/SUINDA.md` registra 403 requisitos: 360 implementados, 2 parciais e 41 associados a configuração ou validação externa; essa classificação é inventário de implementação, não prova de homologação. O usuário pediu que o trabalho prossiga usando dados sintéticos enquanto as dependências externas ficam de fora.
 
-O runner documentado em [`app/docs/suinda/INTEGRACOES-DEMO.md`](app/docs/suinda/INTEGRACOES-DEMO.md) mapeia 41 IDs e sua última execução registrada passou em 487/487 testes. Isso valida contratos com fixtures; não instala cursos demonstrativos no banco nem substitui configuração/prova de provedores. OIDC completo e DNS/TLS público ainda estavam fora da simulação documentada; `31.9` e `32.15` continuam parciais por motivos distintos.
+O runner documentado em [`app/docs/products/suinda/INTEGRACOES-DEMO.md`](app/docs/products/suinda/INTEGRACOES-DEMO.md) mapeia 41 IDs e sua última execução registrada passou em 487/487 testes. Isso valida contratos com fixtures; não instala cursos demonstrativos no banco nem substitui configuração/prova de provedores. OIDC completo e DNS/TLS público ainda estavam fora da simulação documentada; `31.9` e `32.15` continuam parciais por motivos distintos.
 
 ## Documentação fonte
 
 - [Visão geral, decisões recentes e histórico do Suindá](app/SUINDA.md)
-- [Arquitetura e decisões de plugins](app/docs/suinda/ARQUITETURA.md)
-- [Requisitos reconciliados](app/docs/suinda/REQUISITOS.md)
-- [Auditoria por requisito](app/docs/suinda/AUDITORIA-BULLETS-2026-10-25.md)
-- [Cenários com dados sintéticos e limites](app/docs/suinda/INTEGRACOES-DEMO.md)
-- [Simulação ROOT dos perfis](app/docs/suinda/SIMULACAO-PERFIS-ROOT.md)
-- [Acessibilidade e evidências](app/docs/suinda/VALIDACAO-ACESSIBILIDADE.md)
-- [Pré-requisitos externos restantes](app/docs/suinda/PRE-REQUISITOS-EXTERNOS.md)
+- [Arquitetura e decisões de plugins](app/docs/products/suinda/ARQUITETURA.md)
+- [Requisitos reconciliados](app/docs/products/suinda/REQUISITOS.md)
+- [Auditoria por requisito](app/docs/products/suinda/AUDITORIA-BULLETS-2026-10-25.md)
+- [Cenários com dados sintéticos e limites](app/docs/products/suinda/INTEGRACOES-DEMO.md)
+- [Simulação ROOT dos perfis](app/docs/products/suinda/SIMULACAO-PERFIS-ROOT.md)
+- [Acessibilidade e evidências](app/docs/products/suinda/VALIDACAO-ACESSIBILIDADE.md)
+- [Pré-requisitos externos restantes](app/docs/products/suinda/PRE-REQUISITOS-EXTERNOS.md)
 
 ## Operação
 

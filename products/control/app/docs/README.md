@@ -35,5 +35,5 @@ Os documentos foram centralizados em `docs/products/control/app/docs`. Esta past
 - [record-cards.md](<../../../../docs/products/control/app/docs/plugins/record-cards.md>)
 - [vault.md](<../../../../docs/products/control/app/docs/plugins/vault.md>)
 - [webhooks.md](<../../../../docs/products/control/app/docs/plugins/webhooks.md>)
-- [README.md](<../../../../docs/products/control/app/docs/projects/gastro-oceanica/README.md>)
+- [README.md](<../../../../docs/products/control/app/docs/projects/products/gastro-oceanica/README.md>)
 - [security-controls.md](<../../../../docs/products/control/app/docs/security-controls.md>)

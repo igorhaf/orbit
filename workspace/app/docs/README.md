@@ -36,5 +36,5 @@ Os documentos foram centralizados em `docs/products/workspace/app/docs`. Esta pa
 - [record-cards.md](<../../../docs/products/workspace/app/docs/plugins/record-cards.md>)
 - [vault.md](<../../../docs/products/workspace/app/docs/plugins/vault.md>)
 - [webhooks.md](<../../../docs/products/workspace/app/docs/plugins/webhooks.md>)
-- [README.md](<../../../docs/products/workspace/app/docs/projects/gastro-oceanica/README.md>)
+- [README.md](<../../../docs/products/workspace/app/docs/projects/products/gastro-oceanica/README.md>)
 - [security-controls.md](<../../../docs/products/workspace/app/docs/security-controls.md>)

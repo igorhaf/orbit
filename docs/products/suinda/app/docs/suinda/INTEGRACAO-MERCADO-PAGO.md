@@ -5,7 +5,7 @@ Suindá oferece checkout online para matrículas pagas em BRL usando Mercado Pag
 ## Configuração
 
 1. Use uma conta Mercado Pago da instituição e gere o Access Token apropriado ao ambiente de teste ou produção.
-2. Configure a notificação de pagamentos para `https://<API_PUBLIC_URL>/public/suinda/payments/mercado-pago/webhook?workspace=<UUID_DO_WORKSPACE>` e copie o segredo de assinatura de webhook emitido pelo Mercado Pago.
+2. Configure a notificação de pagamentos para `https://<API_PUBLIC_URL>/public/products/suinda/payments/mercado-pago/webhook?workspace=<UUID_DO_WORKSPACE>` e copie o segredo de assinatura de webhook emitido pelo Mercado Pago.
 3. Configure `API_PUBLIC_URL` e `WEB_ORIGIN` com origens públicas HTTPS. O provedor exige HTTPS para a notificação e para os retornos.
 4. Em **Suindá → Relatórios acadêmicos**, a gestão informa Access Token e segredo de webhook para cada workspace. Os valores são cifrados pelo cofre de integrações do Orbit e nunca retornam à interface depois de salvos.
 5. Aplique as migrações até `171_suinda_payment_review_provider_status.sql` antes de habilitar esta versão da API.

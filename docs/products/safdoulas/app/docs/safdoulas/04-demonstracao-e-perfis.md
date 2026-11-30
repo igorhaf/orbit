@@ -1,6 +1,6 @@
 # Demonstração de acreditação e perfis
 
-A instância SafDoulas utiliza o workspace **SafDoulas — Acreditação**, em `http://localhost:3002/safdoulas/processes`.
+A instância SafDoulas utiliza o workspace **SafDoulas — Acreditação**, em `http://localhost:3002/products/safdoulas/processes`.
 A demonstração trata exclusivamente de acreditação documental de cursos, sem aulas virtuais, matrículas ou reconhecimento pelo MEC.
 
 ## Registros de referência
@@ -48,9 +48,9 @@ A simulação ROOT também recebe exemplos estáticos de cadastro formativo, rev
 
 ## Credenciais e verificação
 
-O relatório completo de nomes, funções, logins e senhas está fora do Git, em `safdoulas/data/reports/safdoulas-demonstracao-acessos.md`, com acesso de arquivo restrito ao proprietário.
+O relatório completo de nomes, funções, logins e senhas está fora do Git, em `products/safdoulas/data/reports/safdoulas-demonstracao-acessos.md`, com acesso de arquivo restrito ao proprietário.
 O manifesto de retomada e as senhas não pertencem ao código-fonte nem ao cofre.
-A evidência de API, sem tokens ou senhas, fica em `safdoulas/data/reports/validacao-demo.json`.
-O procedimento reproduzível está em `.orbit/validations/safdoulas/README.md`.
+A evidência de API, sem tokens ou senhas, fica em `products/safdoulas/data/reports/validacao-demo.json`.
+O procedimento reproduzível está em `.orbit/validations/products/safdoulas/README.md`.
 
 Testes de navegador não foram executados por restrição explícita deste host; as verificações HTTP não comprovam a renderização visual ou os gestos móveis.

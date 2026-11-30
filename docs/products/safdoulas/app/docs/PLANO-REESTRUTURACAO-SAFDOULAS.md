@@ -63,8 +63,8 @@
 
 ## Retirar de `develop` por serem exclusivos do Safdoula
 
-- Retirar todas as rotas, páginas e componentes de domínio em `apps/web/app/safdoulas/` e `apps/web/plugins/safdoulas/`.
-- Retirar os serviços de instituições, acreditadoras, cursos, currículo, editais, parâmetros, matrizes, aplicações e processos específicos em `apps/api/src/safdoulas/`.
+- Retirar todas as rotas, páginas e componentes de domínio em `apps/web/app/products/safdoulas/` e `apps/web/plugins/products/safdoulas/`.
+- Retirar os serviços de instituições, acreditadoras, cursos, currículo, editais, parâmetros, matrizes, aplicações e processos específicos em `apps/api/src/products/safdoulas/`.
 - Retirar verificadores de migrations e testes que validem apenas o esquema Safdoula em `apps/api/src/safdoula/`.
 - Retirar o registro do plugin Safdoula, seus imports, providers, rotas e permissões de `main.ts`, `features.ts`, `privileges.ts` e `migrate.ts`.
 - Retirar papéis, permissões, textos e configurações `federation_governance`, `formation_directorate`, `accreditation_workgroup`, `accreditor`, `accreditor_candidate` e `institution_representative` do core do Orbit.

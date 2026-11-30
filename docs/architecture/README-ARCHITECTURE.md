@@ -10,10 +10,10 @@ Gastro Oceânica e Rumo mantêm diretórios, configuração e dados próprios. C
 | --- | --- | --- | --- | --- |
 | Forge | `dev` | `forge/app` | `3001` / `4001` | Sim; executor central |
 | Workspace | `prod` | `workspace/app` | `3000` / `4000` | Interface encaminha ao Forge |
-| Safdoulas | `safdoulas` | `safdoulas/app` | `3002` / `4003` | Não |
-| Suindá | `suinda` | `suinda/app` | `3003` / `4004` | Não |
-| Gastro Oceânica | `gastro-oceanica` | `gastro-oceanica/app` | `3011` / `4011` | Não |
-| Rumo | `rumo` | `rumo/app` | `3012` / `4012` | Não |
+| Safdoulas | `safdoulas` | `products/safdoulas/app` | `3002` / `4003` | Não |
+| Suindá | `suinda` | `products/suinda/app` | `3003` / `4004` | Não |
+| Gastro Oceânica | `gastro-oceanica` | `products/gastro-oceanica/app` | `3011` / `4011` | Não |
+| Rumo | `rumo` | `products/rumo/app` | `3012` / `4012` | Não |
 | Orbita Control | `control` | `products/control/app` | `3013` / `4013` | Não no runtime; manutenção usa agente host |
 
 As portas são reservas de configuração; não provam que exista um processo
@@ -40,8 +40,9 @@ uma projeção de pacote comum não substitui revisão de diferenças intenciona
 
 ## Isolamento e composição local
 
-Os Compose versionados na raiz atendem os runtimes persistidos `dev` e `prod` e
-o helper CONTROL. Safdoulas, Suindá, Rumo e Gastro Oceânica têm Compose e
+Os Compose versionados na raiz atendem somente os runtimes persistidos `dev` e
+`prod`. Orbita Control roda nos serviços nativos do produto `products/control`.
+Safdoulas, Suindá, Rumo e Gastro Oceânica têm Compose e
 Dockerfile próprios. Rumo e Gastro agora declaram bancos, volumes de dados,
 redes e portas distintas, com Web/API limitadas a loopback. As aplicações ficam
 no profile `application`; o Compose padrão não as inicia e migrations continuam
@@ -63,9 +64,7 @@ Workspace já apresenta esses fluxos por uma fachada autenticada quando a URL,
 credencial e permissões do Control estão configuradas. A Loja ainda não tem
 fluxo comprovado de pacote, instalação e remoção por ambiente; não descreva essa
 capacidade como disponível. A criação de ambientes exige autorização Control;
-os scaffolds não migram bancos nem iniciam runtimes implicitamente. O antigo
-helper CONTROL do Compose, quando ainda presente em arquivos operacionais, não
-substitui este produto. Para a análise detalhada do estado, consulte
+os scaffolds não migram bancos nem iniciam runtimes implicitamente. O helper CONTROL legado e seu diretório de raiz foram removidos. Para a análise detalhada do estado, consulte
 [`ARQUITETURA-DE-AUTODESENVOLVIMENTO.md`](ARQUITETURA-DE-AUTODESENVOLVIMENTO.md).
 
 ## Portas e URLs
@@ -78,7 +77,7 @@ substitui este produto. Para a análise detalhada do estado, consulte
 | Suindá | `3003` (loopback) | `4004` (loopback) | configuração própria; Compose reserva `127.0.0.1:5434` |
 | Gastro Oceânica | `3011` (loopback no Compose próprio) | `4011` (loopback no Compose próprio) | banco isolado; host reserva `5436` |
 | Rumo | `3012` (loopback no Compose próprio) | `4012` (loopback no Compose próprio) | banco isolado; host reserva `5435` |
-| CONTROL | sem porta pública neste repositório | CLI local | depende do Docker socket |
+| Orbita Control | `3013` (loopback) | `4013` (loopback) | banco isolado do produto |
 
 Forge e Safdoulas agora declaram bindings de Web e API em loopback nos arquivos
 Compose. Workspace e Suindá também usam bindings locais explícitos. Revise o
@@ -91,54 +90,21 @@ planejada.
 
 ## Operação diária
 
-Use `/home/meada/projetos/orbit/control/bin/orbit-env` (ou execute-o após `cd`). A ferramenta administra os ambientes Orbita/cliente cobertos pela configuração; Suindá tem Compose próprio em `suinda/compose.yml`:
+Orbita Control é servido pelo produto em `products/control`. O helper legado
+`control/bin/orbit-env` foi removido. Para inspecionar os serviços locais:
 
 ```bash
-./control/bin/orbit-env status
-./control/bin/orbit-env health dev
-./control/bin/orbit-env health prod
-./control/bin/orbit-env logs dev
-./control/bin/orbit-env logs prod
-./control/bin/orbit-env start dev
-./control/bin/orbit-env stop dev
-./control/bin/orbit-env restart dev
-./control/bin/orbit-env rebuild dev
-./control/bin/orbit-env restart prod
-./control/bin/orbit-env rebuild prod
-./control/bin/orbit-env migrate dev
-./control/bin/orbit-env snapshot prod
-./control/bin/orbit-env restore dev <nome-do-snapshot-prod.dump>
-./control/bin/orbit-env reset dev <nome-do-snapshot-prod.dump>
-./control/bin/orbit-env destroy dev
+systemctl --user status native-control-api.service native-control-web.service
+systemctl --user status native-orbit-api.service native-orbit-web.service
+systemctl --user status native-orbit-dev-api.service native-orbit-dev-web.service
+docker compose -f compose.yml ps
+docker compose -f products/suinda/compose.yml ps
 ```
 
-Para consultar a configuração Suindá sem alterar serviços:
-
-```bash
-docker compose -f suinda/compose.yml config --quiet
-docker compose -f suinda/compose.yml ps
-```
-
-Iniciar, parar, reconstruir ou reiniciar Suindá deve ser feito explicitamente
-com esse Compose, apontando apenas aos serviços Suindá. Não use o Compose da
-raiz para controlar a pilha Suindá.
-
-`restore dev` confirma o checksum, para DEV, limpa **somente o schema DEV**,
-restaura o snapshot, executa as migrations DEV e reinicia DEV. Se falhar, DEV fica
-parado para inspeção. `destroy dev` remove só o contêiner DEV; o volume do banco
-permanece. Para recriá-lo, use `start dev`. `reset dev <snapshot>` é a operação
-destrutiva explícita: remove somente o volume `orbit_db_dev_data`, recria o banco,
-restaura o snapshot, executa migrations DEV e inicia DEV. Os snapshots ficam em
-`control/snapshots/` com permissões restritas e incluem dados sensíveis. A cópia
-inicial do PostgreSQL nativo está em `orbit-migration-backups/` fora desta árvore.
-
-Para iniciar manualmente toda a plataforma após uma instalação nova, use
-`docker compose -f compose.yml up -d`. Para inspeção direta, `docker compose ps`
-e `docker compose logs <serviço>`. O Docker foi habilitado no boot e todos os
-serviços usam `restart: unless-stopped`. Dependências saudáveis controlam o
-primeiro start; em reboot, uma API que iniciar antes do banco será reiniciada até
-o banco estar disponível. **`docker compose down` derruba toda a plataforma** e
-não faz parte da operação normal; nunca use `down -v` para manutenção.
+Backups, snapshots e estado operacional que estavam no diretório legado foram
+preservados em `products/control/backups/`, `products/control/snapshots/` e
+`products/control/state/`. Esses diretórios têm permissões restritas, contêm
+material sensível e não são versionados.
 
 ## Dados, migrations e segredos
 
@@ -165,7 +131,7 @@ Algumas tabelas misturam classes, como `ai_projects`, `plugin_settings` e
 As configurações ativas estão em `workspace/data/config/` e `forge/data/config/`. Os
 atalhos `workspace/.env` e `forge/.env` apontam para os respectivos arquivos de API.
 Credenciais dos bancos ficam em `workspace/db.env` e `forge/db.env`; CONTROL usa
-`control/.env`. Todos são ignorados pelo Git e têm modo restrito.
+`products/control/.env`. Todos são ignorados pelo Git e têm modo restrito.
 Os diretórios de código são `workspace/` e `forge/`; os IDs persistidos/Compose
 `prod` e `dev` permanecem estáveis e não representam nomes de diretório ou branches.
 Os arquivos originais `apps/api/.env` permanecem nos diretórios de origem preservados. Nas
@@ -181,7 +147,7 @@ de liberar integrações externas no DEV.
 
 O PostgreSQL nativo 16.15 em `127.0.0.1:5432/orbit` é a fonte original e
 permanece intacto como fallback. Seu backup canônico está em
-`control/backups/database/original/2026-10-07_00-14-15/`, com `backup.dump`,
+`products/control/backups/database/original/2026-10-07_00-14-15/`, com `backup.dump`,
 `metadata.txt`, `checksums.txt` e `validation.txt`. O dump foi restaurado em
 banco temporário isolado e todas as 88 tabelas conferiram com a origem. O dump
 usado na migração anterior foi comparado com esse backup: as 88 tabelas também
@@ -199,18 +165,15 @@ restore e administração explícita. DEV não resolve nem conecta ao banco PROD
 e suas credenciais são rejeitadas por ele.
 
 ```bash
-./control/scripts/db-verify original ./control/backups/database/original/2026-10-07_00-14-15
-./control/scripts/db-backup-prod prod
-./control/scripts/db-verify prod <snapshot-prod.dump>
-./control/scripts/db-restore-dev dev <snapshot-prod.dump>
-./control/bin/orbit-env reset-data dev <snapshot-prod.dump>
-./control/bin/orbit-env sync-data dev --from prod
+./scripts/database/db-verify original ./products/control/backups/database/original/2026-10-07_00-14-15
+./scripts/database/db-backup-prod prod
+./scripts/database/db-verify prod <snapshot-prod.dump>
+./scripts/database/db-restore-dev dev <snapshot-prod.dump>
 ```
 
-`reset-data` exige `dev` e um snapshot PROD com checksum; recria somente o
-volume DEV, restaura os dados, restabelece `orbit_dev_app`, aplica migrations e
-inicia DEV. `sync-data` cria um snapshot de PROD e o restaura em DEV apenas por
-solicitação explícita. Não há reset PROD ou fluxo DEV → PROD. Esses snapshots
+Os utilitários de banco ficam em `scripts/database/`; eles não recriam volumes
+nem iniciam serviços. Restaurações e mudanças de dados precisam seguir o fluxo
+explícito e isolado do produto de destino. Esses snapshots
 integrais contêm hashes de senha, dados do cofre e credenciais OAuth
 criptografadas; proteja os arquivos e revise integrações antes de usá-los em
 outro ambiente. A futura sincronização seletiva deve separar schema, dados de

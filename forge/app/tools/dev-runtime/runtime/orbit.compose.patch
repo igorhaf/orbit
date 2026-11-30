@@ -48,7 +48,7 @@
      build:
 @@ -70,22 +76,25 @@
        - ./safdoulas:/host-projects/safdoulas:rw
-       - safdoulas_v2_node_modules:/host-projects/safdoulas/app/node_modules:ro
+       - safdoulas_v2_node_modules:/host-projects/products/safdoulas/app/node_modules:ro
        - /home/meada/.codex/auth.json:/home/meada/.codex/auth.json:ro
 -    ports: ['127.0.0.1:4000:4000']
 -    networks: [prod_db_net, prod_net, control_net]
@@ -135,7 +135,7 @@
        - /home/meada/.codex/auth.json:/home/meada/.local/share/orbit-codex/auth.json:ro
 -    ports: ['3001:3001', '127.0.0.1:4001:4001']
 -    networks: [dev_db_net, dev_net, control_net]
-+      - ./control/state/dev-locks:/run/orbit-dev-locks:rw
++      - ./products/control/state/dev-locks:/run/orbit-dev-locks:rw
 +    ports: [ '3001:3001', '127.0.0.1:4001:4001' ]
 +    networks: [ dev_db_net, dev_net, control_net ]
      depends_on:
@@ -169,9 +169,9 @@
    control:
      build:
 @@ -184,27 +205,30 @@
-       - ./safdoulas/data/config:/home/meada/projetos/orbit/safdoulas/data/config:rw
-       - ./control/backups:/control/backups:rw
-       - ./control/snapshots:/control/snapshots:rw
+       - ./products/safdoulas/data/config:/home/meada/projetos/orbit/products/safdoulas/data/config:rw
+       - ./products/control/backups:/products/control/backups:rw
+       - ./products/control/snapshots:/products/control/snapshots:rw
 -    networks: [control_net, prod_db_net, dev_db_net]
 +    networks: [ control_net, prod_db_net, dev_db_net ]
      restart: unless-stopped

@@ -28,6 +28,8 @@ const redactPublicText = (value: string) => value
 export class EnvironmentProvisioningService {
   private pending = new Set<string>();
   private workspaceImportActive = false;
+  private workspaceGroupsCache?: { expiresAt: number; groups: Array<{ id: string; name: string }> };
+  private workspaceGroupsPending?: Promise<Array<{ id: string; name: string }>>;
   private readonly root = resolve(process.env.ORBIT_ROOT_DIR || process.cwd());
   constructor(@Inject(SpiderOperationsService) private readonly spider: SpiderOperationsService) {}
 
@@ -103,7 +105,7 @@ export class EnvironmentProvisioningService {
         method,
         headers: { Authorization: `Bearer ${token}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
         body: body ? JSON.stringify(body) : undefined,
-        signal: AbortSignal.timeout(12_000),
+        signal: AbortSignal.timeout(5_000),
         redirect: 'error',
       });
     } catch { throw new ServiceUnavailableException('Não foi possível conectar à API do Workspace.'); }
@@ -122,7 +124,7 @@ export class EnvironmentProvisioningService {
     const title = requestedTitle && environment ? `${environment.name} · ${requestedTitle}`.slice(0, 160) : requestedTitle;
     const demandIds = input.demandIds ?? [];
     if (!title || !Array.isArray(demandIds) || demandIds.length > 500 || new Set(demandIds).size !== demandIds.length || demandIds.some(id => !/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,119}$/.test(id)) || Boolean(demandIds.length) !== Boolean(input.sourceJobId) || input.sourceJobId && !/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,119}$/.test(input.sourceJobId)) throw new HttpException('Título ou referências de demandas inválidos.', 400);
-    const requestFile = resolve(process.env.ORBIT_CONTROL_STATE_DIR || resolve(this.root, 'control/state/platform'), 'workspace-board-requests.json');
+    const requestFile = resolve(process.env.ORBIT_CONTROL_STATE_DIR || resolve(this.root, 'products/control/state/platform'), 'workspace-board-requests.json');
     if (this.pending.has(input.requestId)) throw new ConflictException('Esta criação de quadro já está em andamento.');
     if (this.workspaceImportActive) throw new ConflictException('Outra importação está em andamento no Workspace.');
     this.workspaceImportActive = true;
@@ -190,8 +192,27 @@ export class EnvironmentProvisioningService {
   }
 
   async workspaceGroups() {
+    const now = Date.now();
+    if (this.workspaceGroupsCache && this.workspaceGroupsCache.expiresAt > now) return this.workspaceGroupsCache.groups;
+    if (this.workspaceGroupsPending) return this.workspaceGroupsPending;
     const service = this.workspaceApi();
-    return this.workspaceRequest<Array<{ id: string; name: string }>>(service.base, service.token, '/workspaces', 'GET');
+    this.workspaceGroupsPending = this.workspaceRequest<Array<{ id: string; name: string }>>(service.base, service.token, '/workspaces', 'GET')
+      .then(groups => {
+        if (!Array.isArray(groups) || groups.length > 500 || groups.some(group => !group || typeof group.id !== 'string' || typeof group.name !== 'string')) {
+          throw new ServiceUnavailableException('Workspace retornou uma lista de Grupos inválida.');
+        }
+        this.workspaceGroupsCache = { expiresAt: Date.now() + 30_000, groups };
+        return groups;
+      })
+      .finally(() => { this.workspaceGroupsPending = undefined; });
+    return this.workspaceGroupsPending;
+  }
+
+  async provisioningOptions() {
+    const registry = readRegistry();
+    const environments = registry.applications.map(app => ({ id: app.id, name: app.name, monitoringOnly: app.monitoringOnly === true }));
+    const groups = await this.workspaceGroups();
+    return { groups, environments };
   }
 }
 

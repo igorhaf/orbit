@@ -59,14 +59,14 @@ test('monorepo scope skips designated operational data and every Next build whil
   try{
     const operational=[
       '.orbit/cache/checks/cache.json','.orbit/local/deliveries/result.json','.orbit/sessions/run.json',
-      'forge/app/.orbit/cache/compiler.json','workspace/app/.orbit/local/metrics.json','safdoulas/app/.orbit/sessions/run.json',
-      'suinda/app/.orbit/validations/artifacts/evidence.json','products/new-course/app/.orbit/cache/index.json',
-      'forge/data/large.bin','workspace/data/large.bin','safdoulas/data/large.bin','suinda/data/large.bin',
-      'products/new-course/data/large.bin','control/state/large.bin','control/backups/large.bin','control/snapshots/large.bin',
+      'forge/app/.orbit/cache/compiler.json','workspace/app/.orbit/local/metrics.json','products/safdoulas/app/.orbit/sessions/run.json',
+      'products/suinda/app/.orbit/validations/artifacts/evidence.json','products/new-course/app/.orbit/cache/index.json',
+      'forge/data/large.bin','workspace/data/large.bin','products/safdoulas/data/large.bin','products/suinda/data/large.bin',
+      'products/new-course/data/large.bin','products/control/state/large.bin','products/control/backups/large.bin','products/control/snapshots/large.bin',
       'forge/app/apps/web/.next-native-dev/large.bin','products/new-course/app/apps/web/.next-custom/large.bin',
     ];
     for(const path of operational){await mkdir(join(root,path,'..'),{recursive:true});await writeFile(join(root,path),'operational');if(path.endsWith('large.bin'))await truncate(join(root,path),110*1024*1024)}
-    const protectedFiles=['src/data/record.ts','forge/app/src/data/record.ts','control/src/data/config.ts','.orbit/orbit.yaml','.orbit/rules/coding.md','suinda/app/.orbit/orbit.yaml'];
+    const protectedFiles=['src/data/record.ts','forge/app/src/data/record.ts','products/control/app/src/data/config.ts','.orbit/orbit.yaml','.orbit/rules/coding.md','products/suinda/app/.orbit/orbit.yaml'];
     for(const path of protectedFiles){await mkdir(join(root,path,'..'),{recursive:true});await writeFile(join(root,path),'protected source')}
     const verify=await captureFileScope(root,[]);
     for(const path of operational.filter(path=>!path.endsWith('large.bin')))await writeFile(join(root,path),'new runtime state');
@@ -81,8 +81,8 @@ test('monorepo scope skips designated operational data and every Next build whil
 test('operational namespaces cannot expand write scope and unrelated data source paths stay available',()=>{
   for(const path of [
     '.orbit/cache/checks/evidence.json','.orbit/local/context.md','.orbit/sessions/session.json',
-    'forge/app/.orbit/cache/index.json','suinda/app/.orbit/local/metrics.json','products/new-course/app/.orbit/sessions/session.json',
-    'forge/data/config.ts','products/new-course/data/config.ts','control/state/config.ts','control/backups/copy.ts','control/snapshots/tree.ts',
+    'forge/app/.orbit/cache/index.json','products/suinda/app/.orbit/local/metrics.json','products/new-course/app/.orbit/sessions/session.json',
+    'forge/data/config.ts','products/new-course/data/config.ts','products/control/state/config.ts','products/control/backups/copy.ts','products/control/snapshots/tree.ts',
     'apps/web/.next-native-dev/server.js',
   ])assert.throws(()=>validateWriteScope([path]),/Escopo de escrita inválido/);
   assert.deepEqual(validateWriteScope(['src/data/record.ts','.orbit/orbit.yaml','.orbit/rules/coding.md','forge/app/.orbit/orbit.yaml']),['src/data/record.ts','.orbit/orbit.yaml','.orbit/rules/coding.md','forge/app/.orbit/orbit.yaml']);

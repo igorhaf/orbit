@@ -50,7 +50,7 @@
     {
       "id": "safdoulas",
       "name": "Safdoulas",
-      "path": "safdoulas/app",
+      "path": "products/safdoulas/app",
       "webUrl": "http://127.0.0.1:3002",
       "apiUrl": "http://127.0.0.1:4003/health",
       "webPort": 3002,
@@ -73,7 +73,7 @@
     {
       "id": "suinda",
       "name": "Suindá",
-      "path": "suinda/app",
+      "path": "products/suinda/app",
       "webUrl": "http://127.0.0.1:3003",
       "apiUrl": "http://127.0.0.1:4004/health",
       "webPort": 3003,
@@ -96,7 +96,7 @@
     {
       "id": "gastro-oceanica",
       "name": "Gastro Oceânica",
-      "path": "gastro-oceanica/app",
+      "path": "products/gastro-oceanica/app",
       "webUrl": "http://127.0.0.1:3011",
       "apiUrl": "http://127.0.0.1:4011/health",
       "webPort": 3011,
@@ -119,7 +119,7 @@
     {
       "id": "rumo",
       "name": "Rumo",
-      "path": "rumo/app",
+      "path": "products/rumo/app",
       "webUrl": "http://127.0.0.1:3012",
       "apiUrl": "http://127.0.0.1:4012/health",
       "webPort": 3012,

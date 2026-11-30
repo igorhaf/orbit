@@ -3,8 +3,8 @@ name: orbit
 services:
   db-prod:
     build:
-      context: ./control
-      dockerfile: postgres.Dockerfile
+      context: ./infra/postgres
+      dockerfile: Dockerfile
     container_name: orbit-db-prod
     env_file: ./workspace/db.env
     environment:
@@ -26,8 +26,8 @@ services:
 
   db-dev:
     build:
-      context: ./control
-      dockerfile: postgres.Dockerfile
+      context: ./infra/postgres
+      dockerfile: Dockerfile
     container_name: orbit-db-dev
     env_file: ./forge/db.env
     environment:
@@ -63,7 +63,7 @@ services:
       ORBIT_ENV: production
       ORBIT_APP_NAME: Orbit
       ORBIT_APP_ICON_KIND: orbit
-      ORBIT_HOST_PROJECTS_ROOT: /home/meada/projetos/orbit/safdoulas
+      ORBIT_HOST_PROJECTS_ROOT: /home/meada/projetos/orbit/products/safdoulas
       ORBIT_CONTAINER_PROJECTS_ROOT: /host-projects/safdoulas
       ORBIT_NEXT_DIST_DIR: .next-dev
       HOME: /tmp
@@ -73,11 +73,11 @@ services:
       - ./workspace/data/backups:/data/backups:rw
       - ./workspace/data/root-orbit-sessions:/home/meada/projetos/orbit/.orbit/sessions:rw
       - ./workspace/data/api-orbit-sessions:/home/meada/projetos/orbit/apps/api/.orbit/sessions:rw
-      - ./safdoulas:/host-projects/safdoulas:rw
+      - ./products/safdoulas:/host-projects/safdoulas:rw
       - safdoulas_node_modules:/host-projects/safdoulas/app/node_modules:ro
       - /home/meada/.codex/auth.json:/home/meada/.codex/auth.json:ro
     ports: [ '127.0.0.1:4000:4000' ]
-    networks: [ prod_db_net, prod_net, control_net ]
+    networks: [ prod_db_net, prod_net ]
     depends_on:
       db-prod: { condition: service_healthy }
     restart: unless-stopped
@@ -161,9 +161,9 @@ services:
       - ./forge/data/root-orbit-sessions:/home/meada/projetos/orbit/.orbit/sessions:rw
       - ./forge/data/api-orbit-sessions:/home/meada/projetos/orbit/apps/api/.orbit/sessions:rw
       - /home/meada/.codex/auth.json:/home/meada/.local/share/orbit-codex/auth.json:ro
-      - ./control/state/dev-locks:/run/orbit-dev-locks:rw
+      - ./products/control/state/dev-locks:/run/orbit-dev-locks:rw
     ports: [ '127.0.0.1:3001:3001', '127.0.0.1:4001:4001' ]
-    networks: [ dev_db_net, dev_net, control_net ]
+    networks: [ dev_db_net, dev_net ]
     depends_on:
       db-dev: { condition: service_healthy }
     restart: unless-stopped
@@ -186,41 +186,7 @@ services:
       - run
       - dev
 
-  control:
-    build:
-      context: ./workspace/app
-      dockerfile: tools/orbit-control/Dockerfile
-    image: orbit-control:local
-    container_name: orbit-control
-    env_file: ./control/.env
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:rw
-      - /home/meada/projetos/orbit:/home/meada/projetos/orbit:ro
-      - ./control/state:/control/state:rw
-      - ./control/state:/home/meada/projetos/orbit/control/state:rw
-      - ./workspace/app:/home/meada/projetos/orbit/workspace/app:rw
-      - ./safdoulas/app:/home/meada/projetos/orbit/safdoulas/app:rw
-      - ./forge/data/config:/home/meada/projetos/orbit/forge/data/config:rw
-      - ./workspace/data/config:/home/meada/projetos/orbit/workspace/data/config:rw
-      - ./safdoulas/data/config:/home/meada/projetos/orbit/safdoulas/data/config:rw
-      - ./control/backups:/control/backups:rw
-      - ./control/snapshots:/control/snapshots:rw
-    networks: [ control_net, prod_db_net, dev_db_net ]
-    restart: unless-stopped
-    read_only: true
-    tmpfs: [ /tmp ]
-    security_opt: [ no-new-privileges:true ]
-    healthcheck:
-      test: [ CMD, python3, -c, "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8787/health',timeout=5).status == 200" ]
-      interval: 20s
-      timeout: 5s
-      retries: 5
-    mem_limit: 512m
-    memswap_limit: 768m
-    mem_reservation: 32m
-
 networks:
-  control_net: { name: orbit_control_net }
   prod_net: { name: orbit_prod_net }
   dev_net: { name: orbit_dev_net }
   prod_db_net: { name: orbit_prod_db_net, internal: true }

@@ -31,7 +31,7 @@ alterar os projetos originais.
 ## Backup canônico e origem comum
 
 Antes de alterar papéis, foi criado o backup custom-format do banco original em
-`control/backups/database/original/2026-10-07_00-14-15/backup.dump` (465783
+`products/control/backups/database/original/2026-10-07_00-14-15/backup.dump` (465783
 bytes; SHA-256 `08bb0bfd2dca00943bedadebf4ccc159b852c84857dbe7fef4278f33fe12d582`).
 `metadata.txt`, `checksums.txt` e `validation.txt` ficam na mesma pasta. O dump
 passou por `pg_restore -l` e restauração em PostgreSQL 16.15 temporário, sem
@@ -46,7 +46,7 @@ DEV. Ambos os bancos ativos já foram restaurados desse estado na migração
 anterior. **Não foram apagados e restaurados de novo nesta auditoria:** isso
 descartaria renovações de tokens e históricos de backup surgidos depois do T0.
 Antes da troca de papéis, dumps atuais de PROD e DEV foram salvos em
-`control/backups/database/pre-role/2026-10-07_00-16-40/` com checksum próprio.
+`products/control/backups/database/pre-role/2026-10-07_00-16-40/` com checksum próprio.
 
 | Dados verificados agora | Original | PROD | DEV |
 | --- | ---: | ---: | ---: |
@@ -93,10 +93,10 @@ exige ambiente explícito. `reset-data dev <snapshot>` valida checksum e formato
 recria apenas o volume DEV, restaura o snapshot, recria/ajusta o papel de
 aplicação DEV, aplica migrations DEV e inicia DEV. `sync-data dev --from prod`
 executa snapshot PROD e restore DEV sob pedido; não existe fluxo DEV → PROD.
-Scripts em `control/scripts/` oferecem backup PROD, verificação e restore DEV.
+Scripts em `scripts/database/` oferecem backup PROD, verificação e restore DEV.
 Não foi criado agendamento novo.
 Após a correção da CLI, um novo snapshot PROD
-`control/snapshots/prod-20261007T002812Z-9985e028.dump` foi criado e validado
+`products/control/snapshots/prod-20261007T002812Z-9985e028.dump` foi criado e validado
 por checksum e `pg_restore -l`.
 
 Os snapshots integrais incluem `users.password_hash`, dados cifrados do cofre,

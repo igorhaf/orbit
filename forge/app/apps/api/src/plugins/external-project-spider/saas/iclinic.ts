@@ -12,8 +12,8 @@ export const ICLINIC_COMPONENTS = [
 export const ICLINIC_EVIDENCE_CLASSES = ['observed', 'inferred', 'gap'] as const;
 
 export const ICLINIC_REFERENCE = {
-  readme: 'workspace/app/docs/projects/gastro-oceanica/README.md',
-  featureDocs: 'gastro-oceanica/app/docs/features/',
+  readme: 'workspace/app/docs/projects/products/gastro-oceanica/README.md',
+  featureDocs: 'products/gastro-oceanica/app/docs/features/',
   catalog: '91_REGRAS_NEGOCIO/catalogo.md (mapeamento local iClinic citado no README; conteúdo não embutido no runtime)',
   rule: 'Classificações observadas, inferidas e lacunas permanecem distintas. Não atribuir certeza à UI nem criar regra clínica, financeira ou legal sem evidência.',
 } as const;

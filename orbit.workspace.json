@@ -39,20 +39,20 @@
     },
     {
       "id": "safdoulas",
-      "app": "safdoulas/app",
+      "app": "products/safdoulas/app",
       "webPort": 3002,
       "apiPort": 4003
     },
     {
       "id": "suinda",
-      "app": "suinda/app",
+      "app": "products/suinda/app",
       "webPort": 3003,
       "apiPort": 4004
     },
     {
       "id": "gastro-oceanica",
       "name": "Gastro Oceânica",
-      "app": "gastro-oceanica/app",
+      "app": "products/gastro-oceanica/app",
       "webPort": 3011,
       "apiPort": 4011,
       "product": "clinical-management",
@@ -61,7 +61,7 @@
     {
       "id": "rumo",
       "name": "Rumo",
-      "app": "rumo/app",
+      "app": "products/rumo/app",
       "webPort": 3012,
       "apiPort": 4012,
       "product": "visual-project-management",
@@ -91,7 +91,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.17.133",
+      "version": "1.17.134",
       "files": [
         {
           "source": "core-version.json",

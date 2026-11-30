@@ -8,7 +8,7 @@ Estas ferramentas medem os ambientes mantendo compilação sob demanda e observa
 
 ```sh
 python3 tools/dev-runtime/monitor.py \
-  --output /home/meada/projetos/orbit/control/state/ram-20261101/samples.jsonl \
+  --output /home/meada/projetos/orbit/products/control/state/ram-20261101/samples.jsonl \
   --interval 60 --duration 172800
 ```
 
@@ -23,8 +23,8 @@ python3 tools/dev-runtime/benchmark.py \
   --url http://127.0.0.1:3001 \
   --routes / /boards /calendar \
   --label dev-conserve \
-  --output /home/meada/projetos/orbit/control/state/ram-20261101/benchmarks.jsonl \
-  --samples-output /home/meada/projetos/orbit/control/state/ram-20261101/benchmark-samples.jsonl \
+  --output /home/meada/projetos/orbit/products/control/state/ram-20261101/benchmarks.jsonl \
+  --samples-output /home/meada/projetos/orbit/products/control/state/ram-20261101/benchmark-samples.jsonl \
   --probe-root /home/meada/projetos/orbit/forge/app/apps/web/app \
   --idle-seconds 20
 ```
@@ -37,7 +37,7 @@ Escolha rotas adequadas e autorizadas para cada aplicação. O benchmark faz GET
 
 ```sh
 python3 tools/dev-runtime/summarize.py \
-  --state-dir /home/meada/projetos/orbit/control/state/ram-20261101 \
+  --state-dir /home/meada/projetos/orbit/products/control/state/ram-20261101 \
   --output-prefix benchmark-summary
 ```
 
@@ -66,12 +66,12 @@ São fotografias preliminares. A diferença pequena entre as duas políticas Tur
 
 O watcher da API aceita `ORBIT_DEV_BUILD_LOCK`. Quando definida, envolve a compilação com `flock --exclusive`; quando ausente, mantém a execução original. As guardas que aguardam execuções de cartões ficarem livres antes de recompilar/reiniciar permanecem ativas.
 
-O arquivo do host é `/home/meada/projetos/orbit/control/state/dev-locks/build.lock`. O diretório deve ser montado nos contêineres como `/run/orbit-dev-locks`, e a variável deve apontar para `/run/orbit-dev-locks/build.lock`. Todos precisam acessar o **mesmo inode** pelo bind mount; nomes iguais em sistemas de arquivos diferentes não compartilham o lock. `flock` precisa estar instalado nas imagens. Não substitua o arquivo de lock enquanto houver processos esperando ou segurando seu inode.
+O arquivo do host é `/home/meada/projetos/orbit/products/control/state/dev-locks/build.lock`. O diretório deve ser montado nos contêineres como `/run/orbit-dev-locks`, e a variável deve apontar para `/run/orbit-dev-locks/build.lock`. Todos precisam acessar o **mesmo inode** pelo bind mount; nomes iguais em sistemas de arquivos diferentes não compartilham o lock. `flock` precisa estar instalado nas imagens. Não substitua o arquivo de lock enquanto houver processos esperando ou segurando seu inode.
 
 Verificações manuais também precisam usar esse lock, uma por vez, a partir da raiz do checkout:
 
 ```sh
-DEV_BUILD_LOCK_HOST=/home/meada/projetos/orbit/control/state/dev-locks/build.lock
+DEV_BUILD_LOCK_HOST=/home/meada/projetos/orbit/products/control/state/dev-locks/build.lock
 flock --exclusive "$DEV_BUILD_LOCK_HOST" npm run build
 flock --exclusive "$DEV_BUILD_LOCK_HOST" npm run test:unit
 ```
@@ -107,7 +107,7 @@ As configurações Compose aplicadas e suas diferenças estão em [runtime/READM
 Nos builds de validação, passe `ORBIT_NEXT_DIST_DIR=.next-validation` além da trava. Isso evita que variáveis herdadas de uma API executora direcionem `next build` para o diretório usado por um frontend de desenvolvimento. Exemplo no host:
 
 ```sh
-ORBIT_NEXT_DIST_DIR=.next-validation flock --exclusive /home/meada/projetos/orbit/control/state/dev-locks/build.lock npm run build
+ORBIT_NEXT_DIST_DIR=.next-validation flock --exclusive /home/meada/projetos/orbit/products/control/state/dev-locks/build.lock npm run build
 ```
 
 Depois dos testes, remova dos includes do TypeScript somente entradas temporárias geradas pela validação. Preserve os caminhos do diretório real do servidor dev. Não atualize dependências de um volume compartilhado enquanto processos consumidores estiverem usando-o; mantenha versões coerentes com o lockfile e recarregue o frontend de forma coordenada.
@@ -119,7 +119,7 @@ A partir de 09/11/2026 o prazo usa `CLOCK_BOOTTIME`, incluindo a suspensão do L
 O serviço instalado usa o código deste diretório e gera automaticamente `observation-followup.json` e `.md` quando termina. Para atualizar o resumo durante a execução:
 
 ```sh
-python3 tools/dev-runtime/observation-summary.py --input /home/meada/projetos/orbit/control/state/ram-20261101/samples.jsonl --output-prefix /home/meada/projetos/orbit/control/state/ram-20261101/observation-followup
+python3 tools/dev-runtime/observation-summary.py --input /home/meada/projetos/orbit/products/control/state/ram-20261101/samples.jsonl --output-prefix /home/meada/projetos/orbit/products/control/state/ram-20261101/observation-followup
 ```
 
 O resumo processa JSONL em fluxo, distingue lacunas de tempo acordado e apresenta contadores por identidade observada. Os números amostrados podem perder picos entre leituras; use a pressão de memória e os eventos de OOM para complementar a análise.

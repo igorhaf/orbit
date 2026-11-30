@@ -11,7 +11,7 @@ import { readRegistry } from './model';
 const execute = promisify(execFile);
 const orbitRoot = resolve(process.env.ORBIT_ROOT_DIR || process.cwd());
 const projectsRoot = `${resolve(orbitRoot, '..')}/`;
-const historyRoot = resolve(process.env.ORBIT_CONTROL_STATE_DIR || join(orbitRoot, 'control/state/platform'));
+const historyRoot = resolve(process.env.ORBIT_CONTROL_STATE_DIR || join(orbitRoot, 'products/control/state/platform'));
 const forgePath = resolve(orbitRoot, 'forge/app');
 const workspacePath = resolve(orbitRoot, 'workspace/app');
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

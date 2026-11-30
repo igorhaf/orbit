@@ -578,7 +578,7 @@ for (const environment of environments) {
 }
 
 try {
-  const learningPage = readFileSync(resolve(root, 'suinda/app/apps/web/app/suinda/learning/[id]/page.tsx'), 'utf8');
+  const learningPage = readFileSync(resolve(root, 'products/suinda/app/apps/web/app/suinda/learning/[id]/page.tsx'), 'utf8');
   if (!/import \{ Modal \} from ["']@\/components\/modal["']/.test(learningPage)) {
     errors.push('suinda: página de aprendizagem não importa o modal desacoplado');
   }
@@ -615,7 +615,7 @@ for (const environment of ['safdoulas', 'suinda', 'gastro-oceanica', 'rumo']) {
 }
 
 try {
-  const layout = readFileSync(resolve(root, 'suinda/app/apps/web/app/layout.tsx'), 'utf8');
+  const layout = readFileSync(resolve(root, 'products/suinda/app/apps/web/app/layout.tsx'), 'utf8');
   if (!/const initialTheme\s*=\s*forcedTheme\s*\|\|\s*'dark'/.test(layout) || !/data-theme=\{initialTheme\}/.test(layout) || !/data-theme-forced=\{forcedTheme\s*\?\s*'true'\s*:\s*undefined\}/.test(layout)) {
     errors.push('suinda: layout não aplica e fixa o tema definido pelo runtime');
   }

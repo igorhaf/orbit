@@ -51,8 +51,9 @@ See docs/acceleration/README.md. Generators and migrations preview changes by de
       if (!existsSync(path) || lstatSync(path).isSymbolicLink()) continue;
       const profile = JSON.parse(readFileSync(path, 'utf8'));
       const expectedApp = `${config.productsDirectory || 'products'}/${entry.name}/app`;
-      if (profile.id !== entry.name || profile.app !== expectedApp || config.runtimes.some(runtime => runtime.id === profile.id)) throw new Error(`Invalid or duplicate generated product profile: ${entry.name}`);
-      config.runtimes.push({ id: profile.id, app: profile.app, webPort: profile.ports.web, apiPort: profile.ports.api });
+      const declared = config.runtimes.find(runtime => runtime.id === profile.id);
+      if (profile.id !== entry.name || profile.app !== expectedApp || declared && declared.app !== profile.app) throw new Error(`Invalid or duplicate generated product profile: ${entry.name}`);
+      if (!declared) config.runtimes.push({ id: profile.id, app: profile.app, webPort: profile.ports.web, apiPort: profile.ports.api });
     }
     const { execute, formatText } = await import(modules[command]);
     const result = await execute(command, args, { root, config });

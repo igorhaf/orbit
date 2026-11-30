@@ -52,9 +52,9 @@ sequências e histórico de migrations presentes.
 | Sequências | 3 | 3 |
 
 Um snapshot posterior de PROD foi criado pelo CONTROL em
-`control/snapshots/prod-20261006T225217Z-9087bc58.dump`, com checksum em arquivo
+`products/control/snapshots/prod-20261006T225217Z-9087bc58.dump`, com checksum em arquivo
 adjacente. A restauração desse snapshot para DEV foi testada; uma cópia de DEV
-anterior ao teste fica em `control/backups/dev-pre-restore-20261006.dump`.
+anterior ao teste fica em `products/control/backups/dev-pre-restore-20261006.dump`.
 Esses arquivos contêm dados sensíveis e estão protegidos por permissões locais.
 Após o start, os ambientes podem divergir; não há replicação automática.
 

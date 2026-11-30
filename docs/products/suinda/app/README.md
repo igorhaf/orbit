@@ -77,7 +77,7 @@ Abra Suindá em **http://localhost:3003/suinda**. A API fica em **http://localho
 
 ## Instâncias principal e desenvolvimento
 
-Os runtimes principal (`workspace/app`) e DEV (`forge/app`) estão no monorepo Orbit, branch única `main`, mas mantêm bancos e volumes de arquivos isolados. A principal usa `http://localhost:3000` e API `4000`; desenvolvimento usa `http://localhost:3001` e API `4001`. A pasta atual é o runtime Suindá (`suinda/app`), servido em `http://localhost:3003/suinda` com API em `http://localhost:4004` e tema escuro Orbit.
+Os runtimes principal (`workspace/app`) e DEV (`forge/app`) estão no monorepo Orbit, branch única `main`, mas mantêm bancos e volumes de arquivos isolados. A principal usa `http://localhost:3000` e API `4000`; desenvolvimento usa `http://localhost:3001` e API `4001`. A pasta atual é o runtime Suindá (`products/suinda/app`), servido em `http://localhost:3003/suinda` com API em `http://localhost:4004` e tema escuro Orbit.
 
 ### Operação essencial
 
@@ -156,11 +156,11 @@ Consulte [arquitetura, OAuth, sync incremental, watch channels, ExternalResource
 
 ## Suindá
 
-Este runtime implementa o perfil de produto Suindá, uma plataforma de cursos sobre Orbit. O código está em `suinda/app` na branch única do monorepo. A visão geral, a arquitetura reutilizada, as configurações e a matriz do que está implementado ou pendente estão em [SUINDA.md](SUINDA.md) e [docs/suinda](docs/suinda/).
+Este runtime implementa o perfil de produto Suindá, uma plataforma de cursos sobre Orbit. O código está em `products/suinda/app` na branch única do monorepo. A visão geral, a arquitetura reutilizada, as configurações e a matriz do que está implementado ou pendente estão em [SUINDA.md](SUINDA.md) e [docs/suinda](docs/products/suinda/).
 
 O plugin filho `suinda-transcription` pode gerar rascunhos WebVTT temporizados para aulas publicadas a partir dos segmentos reconhecidos. Docentes revisam texto, tempos e idioma antes de salvar a nova revisão; o fluxo requer a configuração da chave do provedor na API.
 
-O Orbit core também ganhou nomes acessíveis nos controles de busca e Inbox e landmarks para a entrada e os estados iniciais de carregamento. A documentação registra a varredura estática de 26 rotas e seus limites em [docs/suinda/REQUISITOS.md](docs/suinda/REQUISITOS.md).
+O Orbit core também ganhou nomes acessíveis nos controles de busca e Inbox e landmarks para a entrada e os estados iniciais de carregamento. A documentação registra a varredura estática de 26 rotas e seus limites em [docs/products/suinda/REQUISITOS.md](docs/products/suinda/REQUISITOS.md).
 
 ## Comandos
 

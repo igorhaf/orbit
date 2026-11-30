@@ -28,7 +28,7 @@ Execução concluída em 20/10/2026 conforme o plano aprovado em `PLANO-REESTRUT
 - As verificações confirmaram preservação dos dez usuários, três workspaces, seis itens do cofre, quatro cadernos, integrações e dados genéricos fora do escopo autorizado.
 - A identidade ROOT, sua senha e privilégios permaneceram intactos, e as nove contas fictícias tiveram suas sessões anteriores revogadas ao serem normalizadas.
 - Os backups temporários de recuperação e bancos de ensaio foram removidos após a validação, conforme o plano aprovado.
-- O inventário de código e os relatórios privados permanecem em `/home/meada/projetos/orbit/control/snapshots/before-generic-extraction-20261020-003905/`.
+- O inventário de código e os relatórios privados permanecem em `/home/meada/projetos/orbit/products/control/snapshots/before-generic-extraction-20261020-003905/`.
 - A branch `safdoulas` continua em `0a8c39171b2e6174a6cc37e787988806a81582b0`, sem alterações nesta execução.
 - A publicação Git em `develop` foi solicitada após a conclusão desta reestruturação; outras branches e instâncias permanecem fora do escopo.
 

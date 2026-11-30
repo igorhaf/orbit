@@ -10,4 +10,4 @@ O simulador preserva a sessão e o ator de auditoria ROOT e aplica as permissõe
 
 Os exemplos não são matrículas, cursos, atividades, pagamentos nem documentos persistidos. Não consultam dados reais, não criam contas ou registros, não autorizam rotas e não disparam integrações. Rotas de domínio sem fixture isolada continuam falhando fechadas; a simulação permanece somente de leitura.
 
-Os testes em `apps/api/src/plugins/suinda/profile-simulation.spec.ts` verificam a inclusão por permissão e a ausência de exemplos docentes/administrativos para um perfil que possui somente `plugin.suinda-learning.read`.
+Os testes em `apps/api/src/plugins/products/suinda/profile-simulation.spec.ts` verificam a inclusão por permissão e a ausência de exemplos docentes/administrativos para um perfil que possui somente `plugin.suinda-learning.read`.

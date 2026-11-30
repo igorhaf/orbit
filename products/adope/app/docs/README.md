@@ -35,5 +35,5 @@ Os documentos foram centralizados em `docs/products/adope/app/docs`. Esta pasta 
 - [record-cards.md](<../../../../docs/products/adope/app/docs/plugins/record-cards.md>)
 - [vault.md](<../../../../docs/products/adope/app/docs/plugins/vault.md>)
 - [webhooks.md](<../../../../docs/products/adope/app/docs/plugins/webhooks.md>)
-- [README.md](<../../../../docs/products/adope/app/docs/projects/gastro-oceanica/README.md>)
+- [README.md](<../../../../docs/products/adope/app/docs/projects/products/gastro-oceanica/README.md>)
 - [security-controls.md](<../../../../docs/products/adope/app/docs/security-controls.md>)

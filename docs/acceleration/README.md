@@ -109,7 +109,7 @@ npm run orbit -- check --milestone --runtime dev --run
 Quando `--milestone` é combinado com `--files`, o marco conserva os testes direcionados retornados por `impact` e acrescenta TypeScript e lint dos runtimes afetados; não substitui os testes focados pela suíte inteira. Sem `--files`, mantém a suíte completa de API como gate do marco. Exemplo para uma alteração isolada de domínio:
 
 ```sh
-node tools/orbit/cli.mjs check --milestone --runtime gastro-oceanica --files gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts,gastro-oceanica/app/apps/api/sql/migrations/307_gastro_finance_entry_bank_accounts.sql --run
+node tools/orbit/cli.mjs check --milestone --runtime gastro-oceanica --files products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts,products/gastro-oceanica/app/apps/api/sql/migrations/307_gastro_finance_entry_bank_accounts.sql --run
 ```
 
 Para mudanças em `tools/orbit`, o impacto seleciona o teste irmão (`arquivo.test.mjs`) quando existe, inclui diretamente os testes alterados e amplia para a suíte completa se alguma fonte não tiver teste relacionado conhecido. Assim, mudanças com cobertura dirigida não disparam desnecessariamente todos os ensaios com PostgreSQL e processos isolados; a cobertura ampla continua conservadora quando a relação fonte/teste não é conhecida.

@@ -18,7 +18,7 @@ Assim, **73 requisitos não estão completos pelo critério estrito**: 31 parcia
 
 ## Classificação por área
 
-Os números I/P/D/N são contagens dos bullets na ordem da especificação. A revisão conferiu amostras de código, interfaces e testes e reavaliou a área de gamificação. As contagens de outras áreas permanecem preliminares; itens com suporte genérico do Orbit podem exigir uma revisão semântica específica para comprovar o requisito educacional. A classificação usa inspeção estática, com evidências distribuídas principalmente em `apps/api/src/plugins/suinda/suinda.service.ts`, `suinda.plugin.ts`, `suinda.controller.ts`, nos plugins genéricos do Orbit e nas páginas `/suinda`.
+Os números I/P/D/N são contagens dos bullets na ordem da especificação. A revisão conferiu amostras de código, interfaces e testes e reavaliou a área de gamificação. As contagens de outras áreas permanecem preliminares; itens com suporte genérico do Orbit podem exigir uma revisão semântica específica para comprovar o requisito educacional. A classificação usa inspeção estática, com evidências distribuídas principalmente em `apps/api/src/plugins/products/suinda/suinda.service.ts`, `suinda.plugin.ts`, `suinda.controller.ts`, nos plugins genéricos do Orbit e nas páginas `/suinda`.
 
 | # | Área | I | P | D | N | Total |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |

@@ -183,8 +183,8 @@ Os cartões abaixo descrevem critérios de produto derivados das regras e docume
 ## Fontes de negócio
 
 - `AGENTS.md` e `docs/product-experience.md` — contratos arquiteturais, segurança e relação entre ambientes.
-- `docs/products/safdoulas/app/docs/safdoulas/03-escopo-fechado.md` e `06-quadros-de-curso-e-grupos-de-trabalho.md`.
-- `docs/products/suinda/app/SUINDA.md`, `docs/products/suinda/app/docs/suinda/ARQUITETURA.md` e `REQUISITOS.md`.
+- `docs/products/safdoulas/app/docs/products/safdoulas/03-escopo-fechado.md` e `06-quadros-de-curso-e-grupos-de-trabalho.md`.
+- `docs/products/suinda/app/SUINDA.md`, `docs/products/suinda/app/docs/products/suinda/ARQUITETURA.md` e `REQUISITOS.md`.
 - `docs/products/rumo/README.md` e instruções canônicas de Rumo em `AGENTS.md`.
 - `products/control/app/README.md` e `docs/product-experience.md`.
-- `docs/products/adope/docs/site-cms.md` e `gastro-oceanica/app/docs/features/prontuario.md`.
+- `docs/products/adope/docs/site-cms.md` e `products/gastro-oceanica/app/docs/features/prontuario.md`.

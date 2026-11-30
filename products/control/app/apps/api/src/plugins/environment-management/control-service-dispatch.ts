@@ -33,6 +33,7 @@ export async function dispatchControlServiceRequest(request: ControlServiceReque
     const suffix = path.slice('/environment-management'.length);
     if (path === '/environment-management/runtime' && !write) return services.report.report();
     if (path === '/environment-management/provision/workspaces' && !write) return services.provisioning.workspaceGroups();
+    if (path === '/environment-management/provision/options' && !write) return services.provisioning.provisioningOptions();
     if (path === '/environment-management/provision/environments' && write) return services.provisioning.createEnvironment(object(body));
     if (path === '/environment-management/provision/workspace-project' && write) {
       const value = object(body);
