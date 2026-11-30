@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.4.86",
+  "version": "1.4.87",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -285,6 +285,10 @@
       {
         "source": "src/lib/inbox.ts",
         "target": "apps/web/lib/inbox.ts"
+      },
+      {
+        "source": "src/lib/plugin-availability.ts",
+        "target": "apps/web/lib/plugin-availability.ts"
       },
       {
         "source": "src/lib/plugin-navigation.spec.ts",

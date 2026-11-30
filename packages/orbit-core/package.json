@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.17.137",
+  "version": "1.17.138",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -805,6 +805,10 @@
         "target": "apps/api/src/inbox.integration.spec.ts"
       },
       {
+        "source": "src/integration-test-db.ts",
+        "target": "apps/api/src/integration-test-db.ts"
+      },
+      {
         "source": "src/keyring-crypto.spec.ts",
         "target": "apps/api/src/keyring-crypto.spec.ts"
       },
@@ -871,6 +875,10 @@
       {
         "source": "src/notebook-markdown.ts",
         "target": "apps/api/src/notebook-markdown.ts"
+      },
+      {
+        "source": "src/notebook-sanitizer.integration.spec.ts",
+        "target": "apps/api/src/notebook-sanitizer.integration.spec.ts"
       },
       {
         "source": "src/notebook-sanitizer.spec.ts",

@@ -20,6 +20,36 @@ for (const token of ['--orbit-accent', '--orbit-accent-soft', '--orbit-accent-de
 }
 const workspaceManifest = JSON.parse(readFileSync(resolve(root, 'orbit.workspace.json'), 'utf8'));
 const persistedRuntimeIds = { forge: 'dev', workspace: 'prod' };
+const productsDirectory = workspaceManifest.productsDirectory || 'products';
+const productsRoot = resolve(root, productsDirectory);
+if (existsSync(productsRoot)) {
+  for (const entry of readdirSync(productsRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const profilePath = resolve(productsRoot, entry.name, 'product.profile.json');
+    if (!existsSync(profilePath)) continue;
+    const profile = JSON.parse(readFileSync(profilePath, 'utf8'));
+    const expectedApp = `${productsDirectory}/${entry.name}/app`;
+    if (profile.id !== entry.name || profile.app !== expectedApp) {
+      errors.push(`${entry.name}: perfil de produto inválido ou caminho de aplicação divergente`);
+      continue;
+    }
+    if (!workspaceManifest.runtimes.some((runtime) => runtime.id === profile.id)) {
+      workspaceManifest.runtimes.push({
+        id: profile.id,
+        app: profile.app,
+        webPort: profile.ports?.web,
+        apiPort: profile.ports?.api,
+      });
+    }
+  }
+}
+const runtimeApp = (environment) => {
+  const runtimeId = persistedRuntimeIds[environment] || environment;
+  const runtime = workspaceManifest.runtimes?.find((item) => item.id === runtimeId);
+  if (!runtime?.app) throw new Error(`${environment}: runtime ${runtimeId} ausente de orbit.workspace.json`);
+  return resolve(root, runtime.app);
+};
+const productProfile = (environment) => resolve(root, productsDirectory, environment, 'product.profile.json');
 const seenRuntimePorts = new Map();
 const seenDatabases = new Map();
 for (const environment of environments) {
@@ -29,11 +59,14 @@ for (const environment of environments) {
     errors.push(`${environment}: runtime ${runtimeId} ausente de orbit.workspace.json`);
     continue;
   }
-  if (runtime.app !== `${environment}/app`) {
+  const expectedApp = ['forge', 'workspace'].includes(environment)
+    ? `${environment}/app`
+    : `${productsDirectory}/${environment}/app`;
+  if (runtime.app !== expectedApp) {
     errors.push(`${environment}: caminho físico ${runtime.app} não corresponde ao runtime do produto`);
   }
   try {
-    const architecture = readFileSync(resolve(root, environment, 'app/apps/api/src/orbit-architecture.ts'), 'utf8');
+    const architecture = readFileSync(resolve(runtimeApp(environment), 'apps/api/src/orbit-architecture.ts'), 'utf8');
     const declaredRuntime = architecture.match(/export\s+const\s+orbitContextRuntime\s*=\s*['"]([^'"]+)['"]/)?.[1];
     if (declaredRuntime !== runtimeId) {
       errors.push(`${environment}: orbitContextRuntime deve ser ${runtimeId}, encontrado ${declaredRuntime || 'ausente'}`);
@@ -42,7 +75,7 @@ for (const environment of environments) {
     errors.push(`${environment}: contrato API ausente para verificar orbitContextRuntime`);
   }
   try {
-    const exampleEnv = readFileSync(resolve(root, environment, 'app/.env.example'), 'utf8');
+    const exampleEnv = readFileSync(resolve(runtimeApp(environment), '.env.example'), 'utf8');
     const databaseUrlValue = exampleEnv.match(/^DATABASE_URL=(.*)$/m)?.[1]?.trim().replace(/^['"]|['"]$/g, '');
     if (!databaseUrlValue) throw new Error('DATABASE_URL ausente');
     const databaseName = decodeURIComponent(new URL(databaseUrlValue).pathname.replace(/^\//, ''));
@@ -52,7 +85,7 @@ for (const environment of environments) {
     if (previousDatabase) errors.push(`${environment}: banco de exemplo compartilhado com ${previousDatabase}`);
     else seenDatabases.set(databaseKey, environment);
     if (['rumo', 'gastro-oceanica'].includes(environment)) {
-      const profile = JSON.parse(readFileSync(resolve(root, environment, 'product.profile.json'), 'utf8'));
+      const profile = JSON.parse(readFileSync(productProfile(environment), 'utf8'));
       if (profile.database?.name !== databaseName) errors.push(`${environment}: database.name do perfil não corresponde ao DATABASE_URL de exemplo`);
     }
   } catch {
@@ -64,7 +97,7 @@ for (const environment of environments) {
     if (previous) errors.push(`${environment}: porta ${port} duplicada com ${previous}`);
     else seenRuntimePorts.set(port, `${environment}/${kind}`);
   }
-  const devManagerPath = resolve(root, environment, 'app/scripts/orbit-dev-manager.mjs');
+  const devManagerPath = resolve(runtimeApp(environment), 'scripts/orbit-dev-manager.mjs');
   if (existsSync(devManagerPath)) {
     const devManager = readFileSync(devManagerPath, 'utf8');
     if (!/loadRuntimeHostConfig\(root,/.test(devManager)
@@ -73,8 +106,8 @@ for (const environment of environments) {
     }
   }
   try {
-    const appPackage = JSON.parse(readFileSync(resolve(root, environment, 'app/package.json'), 'utf8'));
-    const webPackage = JSON.parse(readFileSync(resolve(root, environment, 'app/apps/web/package.json'), 'utf8'));
+    const appPackage = JSON.parse(readFileSync(resolve(runtimeApp(environment), 'package.json'), 'utf8'));
+    const webPackage = JSON.parse(readFileSync(resolve(runtimeApp(environment), 'apps/web/package.json'), 'utf8'));
     if (appPackage.scripts?.dev !== 'node ../../tools/orbit/native-dev.mjs') {
       errors.push(`${environment}: npm run dev deve usar o launcher isolado do runtime`);
     }
@@ -85,7 +118,7 @@ for (const environment of environments) {
     errors.push(`${environment}: scripts de desenvolvimento não puderam ser verificados`);
   }
   try {
-    const webConfig = readFileSync(resolve(root, environment, 'app/apps/web/next.config.ts'), 'utf8');
+    const webConfig = readFileSync(resolve(runtimeApp(environment), 'apps/web/next.config.ts'), 'utf8');
     const proxyFallbacks = [...webConfig.matchAll(/process\.env\.ORBIT_API_PROXY_URL\s*\|\|\s*['"](http:\/\/127\.0\.0\.1:\d+)['"]/g)];
     if (proxyFallbacks.length !== 1 || proxyFallbacks[0][1] !== `http://127.0.0.1:${runtime.apiPort}`) {
       errors.push(`${environment}: fallback do proxy Web deve apontar para a API isolada na porta ${runtime.apiPort}`);
@@ -94,7 +127,7 @@ for (const environment of environments) {
     errors.push(`${environment}: configuração Web ausente para verificar o proxy da API isolada`);
   }
   if (['rumo', 'gastro-oceanica'].includes(environment)) {
-    const profile = JSON.parse(readFileSync(resolve(root, environment, 'product.profile.json'), 'utf8'));
+    const profile = JSON.parse(readFileSync(productProfile(environment), 'utf8'));
     if (profile.id !== environment || profile.ports?.web !== runtime.webPort || profile.ports?.api !== runtime.apiPort) {
       errors.push(`${environment}: portas do perfil não correspondem ao runtime configurado`);
     }
@@ -168,7 +201,7 @@ const productIdentity = {
   },
 };
 for (const [environment, identity] of Object.entries(productIdentity)) {
-  const app = resolve(root, environment, 'app');
+  const app = runtimeApp(environment);
   try {
     const layout = readFileSync(resolve(app, 'apps/web/app/layout.tsx'), 'utf8');
     const styles = readFileSync(resolve(app, 'apps/web/app/globals.css'), 'utf8');
@@ -244,7 +277,7 @@ for (const [environment, identity] of Object.entries(productIdentity)) {
 }
 for (const environment of environments) {
   try {
-    const layout = readFileSync(resolve(root, environment, 'app/apps/web/app/layout.tsx'), 'utf8');
+    const layout = readFileSync(resolve(runtimeApp(environment), 'apps/web/app/layout.tsx'), 'utf8');
     const announcesNavigation = layout.includes('<NavigationAnnouncer') || layout.includes('<BrandAwareNavigationAnnouncer');
     if (!announcesNavigation) {
       errors.push(`${environment}: o shell não inclui o anúncio acessível de navegação`);
@@ -254,7 +287,7 @@ for (const environment of environments) {
       errors.push(`${environment}: o anúncio deve acompanhar o nome configurado do produto`);
     }
     if (brandingRuntimes.includes(environment)) {
-      const branding = readFileSync(resolve(root, environment, 'app/apps/web/components/branding.tsx'), 'utf8');
+      const branding = readFileSync(resolve(runtimeApp(environment), 'apps/web/components/branding.tsx'), 'utf8');
       if (!branding.includes('export function BrandAwareNavigationAnnouncer') || !branding.includes("from './navigation-announcer'") || !branding.includes('<NavigationAnnouncer productName={')) {
         errors.push(`${environment}: wrapper de anúncio não transmite o nome da marca configurada`);
       }
@@ -275,7 +308,7 @@ for (const environment of environments) {
   }
 }
 for (const environment of environments) {
-  const mainPath = resolve(root, environment, 'app/apps/api/src/main.ts');
+  const mainPath = resolve(runtimeApp(environment), 'apps/api/src/main.ts');
   try {
     const main = readFileSync(mainPath, 'utf8');
     const importsCodeDevelopment = main.includes("import {softwareDevelopmentPlugin} from './plugins/software-development/software-development.plugin';");
@@ -306,7 +339,7 @@ try {
   errors.push('Política canônica de IA ausente ou ilegível');
 }
 try {
-  const config = JSON.parse(readFileSync(resolve(root, 'orbit.workspace.json'), 'utf8'));
+  const config = workspaceManifest;
   const catalog = buildCatalog(root, config);
   for (const diagnostic of catalog.diagnostics) {
     const scope = diagnostic.runtime || diagnostic.runtimes?.join('/') || 'cross-runtime';
@@ -320,7 +353,7 @@ try {
       errors.push(`${runtimeId}: plugin de desenvolvimento de código registrado (${pluginId})`);
     }
     try {
-      const layout = readFileSync(resolve(root, runtimeId, 'app/apps/web/app/layout.tsx'), 'utf8');
+      const layout = readFileSync(resolve(runtimeApp(runtimeId), 'apps/web/app/layout.tsx'), 'utf8');
       if (layout.includes('OrbitCodexIdeSidebar') || layout.includes('codex-ide-sidebar')) {
         errors.push(`${runtimeId}: painel Codex de desenvolvimento está montado no shell assistivo`);
       }
@@ -328,7 +361,7 @@ try {
       errors.push(`${runtimeId}: layout raiz ausente para verificar a montagem do painel Codex`);
     }
     try {
-      const main = readFileSync(resolve(root, runtimeId, 'app/apps/api/src/main.ts'), 'utf8');
+      const main = readFileSync(resolve(runtimeApp(runtimeId), 'apps/api/src/main.ts'), 'utf8');
       if (main.includes('CodexIdeController') || main.includes('CodexIdeService')) {
         errors.push(`${runtimeId}: controller/service Codex está registrado no bootstrap assistivo`);
       }
@@ -394,7 +427,7 @@ const sharedFiles = [
 
 for (const relativePath of sharedFiles) {
   const contents = environments.map((environment) => {
-    const path = resolve(root, environment, 'app', relativePath);
+    const path = resolve(runtimeApp(environment), relativePath);
     try {
       return readFileSync(path, 'utf8');
     } catch {
@@ -414,7 +447,7 @@ try {
   }
   if (/\b(?:dueAt|workspaceId)\??:/.test(canonical)) errors.push('Contrato comum de notificações contém campos exclusivos de produto');
   for (const environment of environments) {
-    const api = resolve(root, environment, 'app/apps/api/src/plugins');
+    const api = resolve(runtimeApp(environment), 'apps/api/src/plugins');
     const projected = readFileSync(resolve(api, 'notification-contract.ts'), 'utf8');
     const plugin = readFileSync(resolve(api, 'notifications.ts'), 'utf8');
     const contract = readFileSync(resolve(api, 'contract.ts'), 'utf8');
@@ -434,8 +467,8 @@ try {
 }
 
 for (const environment of environments) {
-  const app = resolve(root, environment, 'app');
-  const base = resolve(root, environment, 'app/apps/api/src');
+  const app = runtimeApp(environment);
+  const base = resolve(app, 'apps/api/src');
   const checks = [
     ['plugins/contract.ts', /coreCompatibility\?: import\(["']\.\/core-compatibility["']\)\.CoreCompatibility/],
     ['plugins/sdk.ts', /assertCoreCompatibility\(definition\)/],
@@ -498,7 +531,7 @@ for (const environment of environments) {
     errors.push(`${environment}: cliente ou header ausente para simulação ROOT`);
   }
   for (const relativePath of ['apps/api/src/env-settings.ts', '.env.example']) {
-    const path = resolve(root, environment, 'app', relativePath);
+    const path = resolve(app, relativePath);
     try {
       const contents = readFileSync(path, 'utf8');
       if (!contents.includes('ORBIT_DATA_ENCRYPTION_KEY')) {
@@ -588,7 +621,7 @@ try {
 
 for (const environment of ['safdoulas', 'suinda', 'gastro-oceanica', 'rumo']) {
   try {
-    const app = resolve(root, environment, 'app');
+    const app = runtimeApp(environment);
     const projectConfig = readFileSync(resolve(app, '.orbit/orbit.yaml'), 'utf8');
     const filesystemPlugin = readFileSync(resolve(app, '.orbit/plugins/filesystem.yaml'), 'utf8');
     if (!/^permissions:\s*\[filesystem\.read\]\s*$/m.test(projectConfig)
@@ -617,5 +650,5 @@ if (errors.length) {
   console.error(errors.map((error) => `- ${error}`).join('\n'));
   process.exitCode = 1;
 } else {
-  console.log(`Compatibilidade de plugins alinhada em ${environments.length} runtimes.`);
+  console.log(`Contratos alinhados em ${workspaceManifest.runtimes.length} runtimes; verificações funcionais de produto em ${environments.length}.`);
 }

@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.17.137",
-      "integrity": "f967ac49c2495fc29a40199546e94329647a1c73f2601d9943db77bd6c8cef5c",
+      "version": "1.17.138",
+      "integrity": "cf1d0a154a77d001d6423a31996e2f3ac4d5de9dc974716dde27391a9523e668",
       "files": {
         "apps/api/core-version.json": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",
         "apps/api/sql/migrations/157_card_revisions.sql": "9b27fe92e7678e1e40cc7b1a0244ef26dfa0bc4ec24fbe886fe73093401cf6f5",
@@ -205,6 +205,7 @@
         "apps/api/src/google/backup.spec.ts": "e2b2a69e43e11a2cc6c9f8d76af21a4f05d8d2c4fc5e302ca9e1d1589c0d61f5",
         "apps/api/src/google/drive-backup.plugin.ts": "3d128c2deb9141b3c670e071db80f6fe6be0d7b0c5ebd2b4aa14945b12a110e3",
         "apps/api/src/inbox.integration.spec.ts": "a05d9c884495eb9ea968a6358ac5d3ef72ec9bbc01a410f43d91d9df239a5123",
+        "apps/api/src/integration-test-db.ts": "e6017f58fc5ef6e683eb7b0a7f6b1351e30ce6b5d90f3cfeb11f033dc5698cd1",
         "apps/api/src/keyring-crypto.spec.ts": "4840c2f41493b6bd899a4fd68043ef3c85b8443b265081aad5b8d31600b019ce",
         "apps/api/src/keyring-crypto.ts": "1efbad1752f9d89ef8c3c74fdde7efc2e2be441770d57c72502aff024be9b39f",
         "apps/api/src/mail/connection-client.ts": "e03486040e8e466e895e354a6266af13cc5e870eeedb96c848d53bd183849ad2",
@@ -222,6 +223,7 @@
         "apps/api/src/monitoring.spec.ts": "3f8f24ce3b521af571b4f94f93b9a27ac87cad527fb12dcdb870b41777a2d1f7",
         "apps/api/src/notebook-markdown.spec.ts": "460ba871ec586f052483a5466b4347a59f0d7352bffef9c2ff9093c48d552f86",
         "apps/api/src/notebook-markdown.ts": "629d71a0a2f6c3f5f572be16d229cbd9d99e97527debb01caec96df12936e3ad",
+        "apps/api/src/notebook-sanitizer.integration.spec.ts": "dcc26a9044cc6cc6ad5c911638fdf7fcff963eded35482934bda1c8e2bd538c1",
         "apps/api/src/notebook-sanitizer.spec.ts": "b3232a4e02f283fd208646926995e258f22e88ee6d08ddec71888aed0b99684b",
         "apps/api/src/notebook-sanitizer.ts": "8634ebdb3dfb31ac7e5ea5fec98963e5f2dc040649282725b352a626bdec1fe9",
         "apps/api/src/orbit-architecture.spec.ts": "030e63a1d7acbbe08d05c1c425cadfd041dde3eca18d9141820583c951a44831",
@@ -303,8 +305,8 @@
     },
     {
       "id": "@orbit/ui-source",
-      "version": "1.4.86",
-      "integrity": "aed0604a5a683a7f2571c1fcaeaa2b78c66ca37c4cd9c2301594d2f03d3489fa",
+      "version": "1.4.87",
+      "integrity": "59c6b5f485e11fae8c1af488c5f9ac28a8c3f885a979c582b01a7e649eaee3a3",
       "files": {
         "apps/web/app/board/[id]/print/page.tsx": "7803adacf4e63de3eb6b845ab419613ae4409e2be0d0f3494fd541f6d64359f9",
         "apps/web/app/card-types/page.tsx": "2bd0a6ceed95c93152723f2fe80c8f144e599bc4be4cb5c6952553bca5c127f7",
@@ -375,6 +377,7 @@
         "apps/web/lib/execution.ts": "eff1e52f796484fe67bc54b061386e75816800a12222bc3ab76c011f570a3f64",
         "apps/web/lib/history.ts": "fc0fcab502edba0dfcc615417d29f7bec0c75bc69f63b874580488376928fb4a",
         "apps/web/lib/inbox.ts": "2281588c10b285b675fc1c6b73bc2b799676243853125527b7fadb3cea5e9f70",
+        "apps/web/lib/plugin-availability.ts": "37a2066bcde40f8fa72af1dd95dd5597b93d981c5ec631bd91011532e15e0ef0",
         "apps/web/lib/plugin-navigation.spec.ts": "c4c6b1a4e9e43748ee678be70535e713a842ca742b2b7775d0a97f380911219e",
         "apps/web/lib/plugin-navigation.ts": "40f529518faa913c9542327c968c8babfa12e9b01894436e9382d38f38386650",
         "apps/web/lib/permissions.spec.ts": "d4f813019e2ac1a81708fd22f4643bd3b7efbdcaed1ed311ef16bc382a43fc20",

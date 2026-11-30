@@ -91,7 +91,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.17.137",
+      "version": "1.17.138",
       "files": [
         {
           "source": "core-version.json",
@@ -886,6 +886,10 @@
           "target": "apps/api/src/inbox.integration.spec.ts"
         },
         {
+          "source": "src/integration-test-db.ts",
+          "target": "apps/api/src/integration-test-db.ts"
+        },
+        {
           "source": "src/keyring-crypto.spec.ts",
           "target": "apps/api/src/keyring-crypto.spec.ts"
         },
@@ -952,6 +956,10 @@
         {
           "source": "src/notebook-markdown.ts",
           "target": "apps/api/src/notebook-markdown.ts"
+        },
+        {
+          "source": "src/notebook-sanitizer.integration.spec.ts",
+          "target": "apps/api/src/notebook-sanitizer.integration.spec.ts"
         },
         {
           "source": "src/notebook-sanitizer.spec.ts",
@@ -1266,7 +1274,7 @@
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.4.86",
+      "version": "1.4.87",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",
@@ -1543,6 +1551,10 @@
         {
           "source": "src/lib/inbox.ts",
           "target": "apps/web/lib/inbox.ts"
+        },
+        {
+          "source": "src/lib/plugin-availability.ts",
+          "target": "apps/web/lib/plugin-availability.ts"
         },
         {
           "source": "src/lib/plugin-navigation.spec.ts",
