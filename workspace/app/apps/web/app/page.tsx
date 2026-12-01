@@ -78,8 +78,8 @@ export default function Home() {
     const timer=window.setTimeout(()=>{setSearchLoading(true);api<SearchResults>(`/search?q=${encodeURIComponent(term)}`).then(result=>{if(active){setSearchResults(result);setSearchResultsTerm(term)}}).catch(()=>{if(active){setSearchResults(blankSearch);setSearchResultsTerm(term)}}).finally(()=>{if(active)setSearchLoading(false)});},220);
     return()=>{active=false;window.clearTimeout(timer)};
   },[query]);
-  async function createBoard(title:string,background:string,workspaceId?:string) {
-    const board=await send<Board>('/boards','POST',{title,background,workspace_id:workspaceId});
+  async function createBoard(title:string,background:string,workspaceId:string|undefined,projectEnvironmentId:string,projectEnvironmentName:string) {
+    const board=await send<Board>('/boards','POST',{title,background,workspace_id:workspaceId,project_environment_id:projectEnvironmentId,project_environment_name:projectEnvironmentName});
     remember({label:'criar quadro',undo:[{path:`/boards/${board.id}/close`,method:'PATCH'}],redo:[{path:`/boards/${board.id}/reopen`,method:'PATCH'}]});
     router.push(`/board/${board.id}`);
   }
@@ -90,7 +90,7 @@ export default function Home() {
   const boardTiles=activeBoards.length?activeBoards:visibleBoards.slice(0,8);
   const totalCards=visibleBoards.reduce((sum,board)=>sum+(board.card_count||0),0);
   const boardStats=(board:Board)=>({...board,...visibleBoards.find(item=>item.id===board.id)});
-  return <div className="flex min-h-screen flex-col bg-[#f7f8fa]"><AppHeader user={user} boards={boards} onCreate={()=>{setCreateFocusTarget(document.activeElement instanceof HTMLElement ? document.activeElement : null);setCreate(true)}}/><div className="flex min-h-0 flex-1"><WorkspaceSidebar boards={boards} onCreate={()=>{setCreateFocusTarget(document.activeElement instanceof HTMLElement ? document.activeElement : null);setCreate(true)}} onChoose={id=>router.push(id?`/board/${id}`:'/boards')}/><main className="mx-auto w-full max-w-[1400px] px-4 py-7 sm:px-7 lg:px-9">
+  return <div className="flex min-h-screen flex-col bg-[#f7f8fa]"><AppHeader user={user} boards={boards}/><div className="flex min-h-0 flex-1"><WorkspaceSidebar boards={boards} onChoose={id=>router.push(id?`/board/${id}`:'/boards')}/><main className="mx-auto w-full max-w-[1400px] px-4 py-7 sm:px-7 lg:px-9">
     <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div><p className="mb-1 text-xs font-bold uppercase tracking-[.12em] text-[#626f86]">PAINEL DE CONTROLE</p><h1 className="text-[27px] font-bold tracking-tight sm:text-[31px]">Visão geral</h1><p className="mt-1 text-sm text-[#626f86]">Acompanhe seus quadros e recursos em um só lugar.</p></div>{canCreateBoard&&<button onClick={(event)=>{setCreateFocusTarget(event.currentTarget);setCreate(true)}} className="flex items-center gap-2 rounded bg-[#0c66e4] px-3 py-2 text-sm font-semibold text-white hover:bg-[#0055cc]"><Plus size={16}/> Criar quadro</button>}</div>
     {error&&<p role="alert" className="mb-5 rounded bg-[#ffebe6] p-3 text-sm text-[#ae2a19]">{error}</p>}
 

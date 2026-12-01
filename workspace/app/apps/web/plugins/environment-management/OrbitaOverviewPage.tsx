@@ -23,6 +23,7 @@ export default function OrbitaOverviewPage(){
  if(!user)return <AuthScreen onDone={setUser}/>;
  const total=report?.host.totalBytes||0,available=report?.host.availableBytes||0;
  const operationLinks=[
+  ['/architecture','Arquitetura em tempo real','Diagrama ao vivo do Workspace → Forge → Core'],
   ['/environments','Ambientes','Saúde, versões e operações'],
   ['/rag-monitoring','Monitoramento RAG','Recuperação e contexto'],
   ['/ai-economy','Economia de IA','Consumo observado e estimativas'],

@@ -61,7 +61,6 @@ export function BoardTools({
   const [panel, setPanel] = useState<Panel>(null);
   const [panelRestoreFocusTo, setPanelRestoreFocusTo] = useState<HTMLElement | null>(null);
   const [description, setDescription] = useState(board.description || "");
-  const [copyTitle, setCopyTitle] = useState(`${board.title} (cópia)`);
   const [activities, setActivities] = useState<Activity[]>([]);
   const [commentsOnly, setCommentsOnly] = useState(false);
   const [models, setModels] = useState<AiModel[]>([]);
@@ -533,50 +532,11 @@ export function BoardTools({
               </div>
             )}
             {panel === "copy" && canCreateBoard && (
-              <form
-                onSubmit={async (event) => {
-                  event.preventDefault();
-                  if (!copyTitle.trim()) return;
-                  setBusy(true);
-                  try {
-                    const copied = await send<Board>(
-                      `/boards/${board.id}/copy`,
-                      "POST",
-                      { title: copyTitle },
-                    );
-                    router.push(`/board/${copied.id}`);
-                  } catch (err) {
-                    setError((err as Error).message);
-                  } finally {
-                    setBusy(false);
-                  }
-                }}
-              >
-                <p className="mb-3 text-sm text-[#626f86]">
-                  Copia listas, cartões, etiquetas, checklist, atribuições,
-                  descrição e fundo. Comentários e histórico não são copiados.
-                </p>
-                <label
-                  htmlFor="copy-board-title"
-                  className="mb-1 block text-sm font-semibold"
-                >
-                  Nome do novo quadro
-                </label>
-                <input
-                  id="copy-board-title"
-                  autoFocus
-                  maxLength={160}
-                  value={copyTitle}
-                  onChange={(e) => setCopyTitle(e.target.value)}
-                  className="mb-4 w-full rounded border border-[#8590a2] px-3 py-2 text-sm"
-                />
-                <button
-                  disabled={busy || !copyTitle.trim()}
-                  className="rounded bg-[#0c66e4] px-4 py-2 text-sm font-semibold text-white"
-                >
-                  Criar cópia
-                </button>
-              </form>
+              <div className="space-y-3 p-1">
+                <h3 className="text-base font-bold">Cópia de quadro</h3>
+                <p className="text-sm text-[#626f86]">Uma cópia herdaria o projeto <strong>{board.project_environment_name || board.project_environment_id}</strong>, que já tem seu quadro canônico. A criação foi bloqueada para manter um único quadro por projeto.</p>
+                <p className="text-sm text-[#626f86]">Para outro quadro de desenvolvimento, cadastre um novo ambiente no Workspace. As demandas do projeto atual permanecem neste quadro.</p>
+              </div>
             )}
           </div>
         </Modal>

@@ -45,7 +45,7 @@ export default function ProvisioningPage() {
     event.preventDefault(); setBusy('environment'); setError(''); setMessage(''); setResult(null);
     try {
       const value = await send<ProvisionResult>('/environment-management/provision/environments', 'POST', { id: newEnvironmentId, name: environmentName });
-      setResult(value); setMessage('Ambiente gerado e listado no Control. Ele permanece parado até instalação e configuração próprias.');
+      setResult(value); setMessage('Ambiente gerado e listado no Workspace. Ele permanece parado até instalação e configuração próprias.');
       if (value.environment) { setEnvironments(current => [...current.filter(item => item.id !== value.environment!.id), { id: value.environment!.id, name: value.environment!.name, monitoringOnly: true }]); setBoardEnvironmentId(value.environment.id); setBoardTitle('Desenvolvimento'); }
       setNewEnvironmentId(''); setEnvironmentName('');
     } catch (cause) { setError((cause as Error).message); } finally { setBusy(''); }
@@ -72,8 +72,8 @@ export default function ProvisioningPage() {
       </form>
 
       <form onSubmit={createBoard} className={`${panel} space-y-4`}>
-        <div className="flex items-start gap-3"><Layers3 size={20} className="mt-1 text-[#0c66e4]"/><div><h2 className="text-lg font-bold">Quadro de desenvolvimento</h2><p className="text-sm text-[#626f86]">Cria um quadro vinculado pelo nome a um ambiente do Control, sem copiar dados operacionais.</p></div></div>
-        <label className="block text-sm font-semibold">Ambiente do Control<select required value={boardEnvironmentId} onChange={event => setBoardEnvironmentId(event.target.value)} className="mt-1 min-h-11 w-full rounded-lg border border-[#c1c7d0] px-3 font-normal"><option value="">Selecione um ambiente</option>{environments.map(environment => <option key={environment.id} value={environment.id}>{environment.name}</option>)}</select></label>
+        <div className="flex items-start gap-3"><Layers3 size={20} className="mt-1 text-[#0c66e4]"/><div><h2 className="text-lg font-bold">Quadro de desenvolvimento</h2><p className="text-sm text-[#626f86]">Cria um quadro vinculado pelo nome a um ambiente do Workspace, sem copiar dados operacionais.</p></div></div>
+        <label className="block text-sm font-semibold">Ambiente do Workspace<select required value={boardEnvironmentId} onChange={event => setBoardEnvironmentId(event.target.value)} className="mt-1 min-h-11 w-full rounded-lg border border-[#c1c7d0] px-3 font-normal"><option value="">Selecione um ambiente</option>{environments.map(environment => <option key={environment.id} value={environment.id}>{environment.name}</option>)}</select></label>
         <label className="block text-sm font-semibold">Grupo do Workspace<select required value={groupId} onChange={event => setGroupId(event.target.value)} className="mt-1 min-h-11 w-full rounded-lg border border-[#c1c7d0] px-3 font-normal"><option value="">Selecione um grupo</option>{groups.map(group => <option key={group.id} value={group.id}>{group.name}</option>)}</select></label>
         <label className="block text-sm font-semibold">Nome do quadro<input required maxLength={120} value={boardTitle} onChange={event => setBoardTitle(event.target.value)} placeholder="Demandas de desenvolvimento" className="mt-1 min-h-11 w-full rounded-lg border border-[#c1c7d0] px-3 font-normal"/></label>
         <p className="text-xs text-[#626f86]">O quadro começa com Descoberta, Em desenvolvimento, Validação e Concluído. Cartões importados pelo spider exigem revisão antes de serem criados.</p>

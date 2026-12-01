@@ -1,2 +1,0 @@
--- CMS schema is product/plugin scoped. The base source projection is intentionally inert.
--- Forge and Adope provision the CMS schema from migration 325_cms_toolkit.sql.

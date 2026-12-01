@@ -8,5 +8,4 @@ Documentação central por produto. A árvore de cada produto preserva os caminh
 - [Suindá](products/suinda/README.md) — plataforma de cursos, arquitetura e requisitos.
 - [Rumo](products/rumo/README.md) — produto Rumo.
 - [Gastro Oceânica](products/gastro-oceanica/app/docs/features/prontuario.md) — prontuário e fluxos clínicos.
-- [Orbita Control](control/app/README.md) — administração dos ambientes e operações.
 - [Adope](adope/app/README.md) — ambiente Adope e toolkit CMS.

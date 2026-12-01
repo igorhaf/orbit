@@ -4,6 +4,10 @@
 body { margin: 0; }
 html, body { width: 100%; max-width: 100%; overflow-x: clip; }
 main, section, article, aside { min-width: 0; }
+/* Page content uses the available viewport; compact cards, forms and dialogs keep local widths. */
+main[class*="max-w-"]:not(.print-sheet) { width: 100%; max-width: none; margin-inline: 0; }
+main > :is(div, section)[class*="mx-auto"][class*="max-w-"] { width: 100%; max-width: none; margin-inline: 0; }
+
 img, video, canvas, iframe { max-width: 100%; }
 pre, code { overflow-wrap: anywhere; }
 button, input, textarea { font: inherit; }

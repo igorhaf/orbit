@@ -84,12 +84,16 @@ export default function BoardsPage() {
   async function createBoard(
     title: string,
     background: string,
-    workspaceId?: string,
+    workspaceId: string|undefined,
+    projectEnvironmentId: string,
+    projectEnvironmentName: string,
   ) {
     const board = await send<Board>("/boards", "POST", {
       title,
       background,
       workspace_id: workspaceId,
+      project_environment_id: projectEnvironmentId,
+      project_environment_name: projectEnvironmentName,
     });
     remember({label:'criar quadro',undo:[{path:`/boards/${board.id}/close`,method:'PATCH'}],redo:[{path:`/boards/${board.id}/reopen`,method:'PATCH'}]});
     router.push(`/board/${board.id}`);
@@ -191,11 +195,11 @@ export default function BoardsPage() {
     .slice(0, 4);
   return (
     <div className="flex min-h-screen flex-col bg-[#f7f8fa]">
-      <AppHeader user={user} boards={boards} onCreate={() => { setCreateFocusTarget(document.activeElement instanceof HTMLElement ? document.activeElement : null); setCreate(true); }} />
+      <AppHeader user={user} boards={boards} />
       <div className="flex min-h-0 flex-1">
         <WorkspaceSidebar
           boards={boards}
-          onCreate={() => { setCreateFocusTarget(document.activeElement instanceof HTMLElement ? document.activeElement : null); setCreate(true); }}
+         
           onChoose={(id) => router.push(id ? `/board/${id}` : "/boards")}
         />
         <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1200px] px-5 py-8 sm:px-8 md:py-10">

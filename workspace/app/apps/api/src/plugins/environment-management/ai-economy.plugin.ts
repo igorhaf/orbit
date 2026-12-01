@@ -1,9 +1,9 @@
 import type {PluginDefinition} from '../contract';
 
-/** Workspace surface for Control-owned operations and AI context economy. */
-export const controlConsolePlugin:PluginDefinition={
- id:'environment-control-client',name:'Conexão com Orbita Control',version:'1.0.0',parentPlugin:'environment-management',dependencies:['environment-management'],
- description:'Navegação unificada do Workspace para operações cuja autoridade permanece no Control.',
+/** Workspace-native operations and AI context economy. */
+export const platformOperationsPlugin:PluginDefinition={
+ id:'platform-operations',name:'Operações da plataforma',version:'1.1.0',parentPlugin:'environment-management',dependencies:['environment-management'],
+ description:'Painéis administrativos nativos do Workspace para saúde, ambientes, RAG, economia de IA e publicação.',
  contributions:{navigation:[
   {id:'platform-overview',label:'Visão da plataforma',href:'/overview',permission:'environments.read',group:{id:'platform',label:'Plataforma',order:89}},
   {id:'environments',label:'Ambientes',href:'/environments',permission:'environments.read',group:{id:'platform',label:'Plataforma',order:90}},
@@ -12,5 +12,6 @@ export const controlConsolePlugin:PluginDefinition={
   {id:'production-pipeline',label:'Pipeline Forge → Workspace',href:'/release-pipeline',permission:'environments.manage',group:{id:'platform',label:'Plataforma',order:93}},
   {id:'ai-economy',label:'Economia de IA',href:'/ai-economy',permission:'environments.read',group:{id:'platform',label:'Plataforma',order:94}},
   {id:'spider-operations',label:'Rastreios externos',href:'/spider-operations',permission:'environments.read',group:{id:'platform',label:'Plataforma',order:95}},
+  {id:'architecture',label:'Arquitetura em tempo real',href:'/architecture',permission:'environments.read',group:{id:'platform',label:'Plataforma',order:96}},
  ]},
 };

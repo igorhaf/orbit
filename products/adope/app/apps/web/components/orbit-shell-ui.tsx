@@ -96,8 +96,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
   const {canCreateBoard,canCreateProject,boardCreators}=useCreationAvailability();
   const router = useRouter();
   const pathname = usePathname();
-  const isControlSurface = pathname === '/environments' || pathname.startsWith('/environments/') || pathname === '/release-pipeline' || pathname.startsWith('/release-pipeline/') || pathname === '/ai-economy' || pathname.startsWith('/ai-economy/');
-  const productLabel = isControlSurface ? 'Orbita Control' : 'Orbita Workspace';
+  const productLabel = 'Orbita Adope';
   const accountSnapshot=useSyncExternalStore(subscribeAccountSnapshot,getAccountSnapshot,getServerAccountSnapshot);
   const [userState, updateUser] = useState<User | null>(initialUser);
   const user=useMemo(()=>userState??parseAccountSnapshot(accountSnapshot),[accountSnapshot,userState]);

@@ -1,6 +1,6 @@
 # Auditoria de isolamento dos bancos Orbit
 
-> Registro histórico de outubro de 2026. Os containers e dumps citados descrevem a migração e retenção daquele momento; a operação passou a usar processos nativos e os caminhos temporários de backup foram removidos em 29 de novembro de 2026. Consulte [arquitetura atual](../../architecture/README-ARCHITECTURE.md) para o estado vigente.
+> Registro histórico de outubro de 2026. Os containers e dumps citados descrevem a migração e retenção daquele momento; a operação passou a usar processos nativos e os caminhos temporários de backup foram removidos em 29 de novembro de 2026. A árvore do antigo Control foi arquivada fora do monorepo em 30/11/2026. Consulte [arquitetura atual](../../architecture/README-ARCHITECTURE.md) para o estado vigente.
 
 Data da auditoria: 6 de outubro de 2026, America/Recife. Não houve commit, push,
 upgrade de PostgreSQL nem exclusão do banco original.
@@ -33,7 +33,7 @@ alterar os projetos originais.
 ## Backup canônico e origem comum
 
 Antes de alterar papéis, foi criado o backup custom-format do banco original em
-`products/control/backups/database/original/2026-10-07_00-14-15/backup.dump` (465783
+`backup.dump`, na antiga pasta de backups do Control, subdiretório `database/original/2026-10-07_00-14-15` (465783
 bytes; SHA-256 `08bb0bfd2dca00943bedadebf4ccc159b852c84857dbe7fef4278f33fe12d582`).
 `metadata.txt`, `checksums.txt` e `validation.txt` ficam na mesma pasta. O dump
 passou por `pg_restore -l` e restauração em PostgreSQL 16.15 temporário, sem
@@ -48,7 +48,7 @@ DEV. Ambos os bancos ativos já foram restaurados desse estado na migração
 anterior. **Não foram apagados e restaurados de novo nesta auditoria:** isso
 descartaria renovações de tokens e históricos de backup surgidos depois do T0.
 Antes da troca de papéis, dumps atuais de PROD e DEV foram salvos em
-`products/control/backups/database/pre-role/2026-10-07_00-16-40/` com checksum próprio.
+na antiga pasta de backups do Control, subdiretório `database/pre-role/2026-10-07_00-16-40/`, com checksum próprio. Os artefatos foram arquivados fora do monorepo em 30/11/2026.
 
 | Dados verificados agora | Original | PROD | DEV |
 | --- | ---: | ---: | ---: |
@@ -98,7 +98,7 @@ executa snapshot PROD e restore DEV sob pedido; não existe fluxo DEV → PROD.
 Scripts em `scripts/database/` oferecem backup PROD, verificação e restore DEV.
 Não foi criado agendamento novo.
 Após a correção da CLI, um novo snapshot PROD
-`products/control/snapshots/prod-20261007T002812Z-9985e028.dump` foi criado e validado
+`prod-20261007T002812Z-9985e028.dump`, na antiga pasta de snapshots do Control, foi criado e validado
 por checksum e `pg_restore -l`.
 
 Os snapshots integrais incluem `users.password_hash`, dados cifrados do cofre,

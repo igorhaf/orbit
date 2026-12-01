@@ -9,7 +9,7 @@ O ponto de entrada é `npm run orbit -- <comando>` na raiz. As ferramentas usam 
 | Base comum reutilizável | `packages/orbit-core` e `packages/orbit-ui`, com fontes canônicas, versão e projeções determinísticas nos runtimes |
 | Dependências e compatibilidade | Contratos/SDK existentes, `catalog`, `shared check` e `scripts/verify-plugin-compatibility.mjs` |
 | Catálogo de capacidades | Descoberta estática dos plugins reais, capabilities, ações, permissões, eventos e dependências, sem iniciar a aplicação |
-| Novo produto por configuração | `generate product` cria perfil declarativo, portas/banco próprios e runner nativo; a autoridade de criação é Control |
+| Novo produto por configuração | `generate product` cria perfil declarativo, portas/banco próprios e runner nativo; a autoridade de criação é Workspace |
 | Simulação ROOT em produtos novos | Contexto genérico do Core é projetado no scaffold técnico atual; o host percorre os papéis do catálogo vigente e plugins de domínio ativos acrescentam fixtures próprias. A origem Workspace do scaffold é uma lacuna até o gerador usar uma base Core extraída |
 | Política de IA em produtos novos | Perfis declaram `assistive-only`; `generate product` recusa plugins de código inclusive por dependência e gera configuração `.orbit` somente com `filesystem.read` |
 | Plugins e extensões desacopladas | `generate plugin`, incluindo `--extends`, fixtures e stub opt-in |
@@ -25,7 +25,7 @@ O ponto de entrada é `npm run orbit -- <comando>` na raiz. As ferramentas usam 
 | Contexto para IA | `knowledge index/query/context`, recuperação lexical local com referências, hashes, filtro por produto e validade |
 | Medição de ganho real | `metrics start/stop/report`, fases e comparação de tempos observados |
 | Entrega rastreável | `delivery init/check/evidence/review/report`, requisitos e evidências separados de revisão funcional |
-| Orientação persistente | `AGENTS.md`, skills dos runtimes aplicáveis e `orbitArchitecturePrompt` injetado no painel Codex e nas execuções por cartão nos seis runtimes-base e em produtos gerados, incluindo Control |
+| Orientação persistente | `AGENTS.md`, skills dos runtimes aplicáveis e `orbitArchitecturePrompt` injetado no painel Codex e nas execuções por cartão nos seis runtimes-base e em produtos gerados, para os seis runtimes-base e os produtos ativos em `products/` |
 
 ## Fontes compartilhadas e versões
 
@@ -33,7 +33,7 @@ O ponto de entrada é `npm run orbit -- <comando>` na raiz. As ferramentas usam 
 
 Cada `app/orbit.shared-lock.json` fixa versão, integridade do pacote e hashes por arquivo. `shared sync --write` faz preflight e recusa mudanças locais independentes, regressão de versão e publicação de conteúdo diferente sem atualizar a versão. `shared check` verifica os seis runtimes; `shared audit` lista oportunidades de promoção e diferenças preservadas. Exclusão de módulos exige migração explícita dos consumidores.
 
-O mapa atual controla 394 arquivos fonte: 287 no pacote de core (`@orbit/core-source` 1.17.109) e 107 no pacote de interface (`@orbit/ui-source` 1.4.82), projetados e verificados nos seis runtimes e nos produtos gerados registrados. São fontes genéricas comprovadamente idênticas, além da orientação de desenvolvimento integrada. Igualdade de arquivos não prova equivalência comportamental; diferenças futuras continuam sob responsabilidade dos runtimes e não são substituídas automaticamente. Compatibilidade de contratos e integração continua obrigatória.
+O mapa atual controla 402 arquivos fonte: 294 no pacote de core (`@orbit/core-source` 1.17.144) e 108 no pacote de interface (`@orbit/ui-source` 1.4.87), projetados e verificados nos seis runtimes e nos produtos gerados registrados. São fontes genéricas comprovadamente idênticas, além da orientação de desenvolvimento integrada. Igualdade de arquivos não prova equivalência comportamental; diferenças futuras continuam sob responsabilidade dos runtimes e não são substituídas automaticamente. Compatibilidade de contratos e integração continua obrigatória.
 
 Para uma mudança comum:
 
@@ -66,7 +66,7 @@ npm run orbit -- shared check --runtime escola
 npm run orbit -- generate plugin escola-notifications --runtime escola --extends notifications
 ```
 
-O produto é criado em `products/escola`; a descoberta do perfil pelo CLI é automática. `--name` define o nome de exibição; sem ele, o gerador converte o slug em um nome legível. **A criação de ambientes pertence exclusivamente ao Control.** Core é a referência arquitetural mínima, sem runtime ou banco próprio. Há uma lacuna conhecida: o gerador atual ainda copia o Workspace (`prod`) como scaffold técnico e grava essa origem em `basedOn`; ele ainda não cria de uma fonte extraída do Core. Não declare um produto como derivado do Core nem considere o fluxo alinhado ao briefing até que o gerador e o provisionamento Control passem a usar um scaffold Core real. O gerador prepara perfil, exemplos de configuração, locks e scripts, declara `orbitContextRuntime` próprio e `orbitProductName` na identidade do host. Instalação e preparação de banco são passos explícitos; a geração não inicia serviços nem altera configurações dos produtos existentes. `orbit.workspace.json.portReservations` reserva portas locais fora das portas Web/API dos runtimes e evita colisões. Estão reservadas `5434` para Suindá, `5435` para Rumo e `5436` para Gastro Oceânica. Plugins de domínio só entram por dependências reais revisadas no Forge.
+O produto é criado em `products/escola`; a descoberta do perfil pelo CLI é automática. `--name` define o nome de exibição; sem ele, o gerador converte o slug em um nome legível. **A criação de ambientes pertence exclusivamente ao Workspace.** Core é a referência arquitetural mínima, sem runtime ou banco próprio. Há uma lacuna conhecida: o gerador atual ainda copia o Workspace (`prod`) como scaffold técnico e grava essa origem em `basedOn`; ele ainda não cria de uma fonte extraída do Core. Não declare um produto como derivado do Core nem considere o fluxo alinhado ao briefing até que o gerador e o provisionamento Workspace passem a usar um scaffold Core real. O gerador prepara perfil, exemplos de configuração, locks e scripts, declara `orbitContextRuntime` próprio e `orbitProductName` na identidade do host. Instalação e preparação de banco são passos explícitos; a geração não inicia serviços nem altera configurações dos produtos existentes. `orbit.workspace.json.portReservations` reserva portas locais fora das portas Web/API dos runtimes e evita colisões. Estão reservadas `5434` para Suindá, `5435` para Rumo e `5436` para Gastro Oceânica. Plugins de domínio só entram por dependências reais revisadas no Forge.
 
 Antes de reconciliar um produto existente, compare sua origem, o manifesto de geração, arquivos locais e a base pretendida:
 

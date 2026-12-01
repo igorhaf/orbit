@@ -104,6 +104,18 @@ export class CodexIdeService implements OnModuleDestroy{
 
  async gateway(payload:Payload){
   const {actorId, projectId, operation, sessionId, text}=payload;
+  if(operation==='plugin_catalog'){
+   if(Object.keys(payload).some(key=>!['actorId','operation'].includes(key)))fail('Operação inválida.');
+   const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+   if(typeof actorId!=='string'||!uuid.test(actorId))fail('Identidade inválida.');
+   if(orbitContextRuntime!=='dev')fail('Catálogo disponível apenas pelo Forge.',403);
+   await this.access.account(actorId);
+   await this.access.require(actorId,'plugins.read');
+   return {plugins:this.plugins.catalog().map(plugin=>({
+    id:plugin.id,name:plugin.name,version:plugin.version,description:plugin.description,
+    dependencies:plugin.dependencies||[],parentPlugin:plugin.parentPlugin||null,
+   }))};
+  }
   if(Object.keys(payload).some(key=>!['actorId','projectId','operation','sessionId','text','after','run','sourceRunId'].includes(key)))fail('Operação inválida.');
   const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
   if(typeof actorId!=='string'||!uuid.test(actorId)||typeof projectId!=='string'||!uuid.test(projectId))fail('Identidade inválida.');

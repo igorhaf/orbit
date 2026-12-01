@@ -5,7 +5,7 @@ Esta pasta é a fonte central da documentação do monorepo. Os documentos estã
 ## Arquitetura e experiência
 
 - [`arquitetura/`](arquitetura/) — inventários e visão dos componentes do sistema.
-- [`architecture/ARQUITETURA-DE-AUTODESENVOLVIMENTO.md`](architecture/ARQUITETURA-DE-AUTODESENVOLVIMENTO.md) — Workspace como interface única, responsabilidades Forge/Control, estado verificado e gaps.
+- [`architecture/ARQUITETURA-DE-AUTODESENVOLVIMENTO.md`](architecture/ARQUITETURA-DE-AUTODESENVOLVIMENTO.md) — Workspace como interface única e integração administrativa com Forge.
 - [`architecture/README-ARCHITECTURE.md`](architecture/README-ARCHITECTURE.md) — runtimes, isolamento e operação local.
 - [`implementacao-arquitetural/`](implementacao-arquitetural/) — contratos e etapas de implementação arquitetural.
 - [`sondagem-arquitetural/`](sondagem-arquitetural/) — auditoria histórica de 13/11/2026; use a documentação de arquitetura para o estado atual.
@@ -28,7 +28,6 @@ O [índice de produtos](products/README.md) leva às principais referências. Ca
 - [`Suindá`](products/suinda/) — produto Suindá e seus requisitos.
 - [`Rumo`](products/rumo/) — produto Rumo.
 - [`Gastro Oceânica`](products/gastro-oceanica/) — prontuário, agenda e domínio clínico.
-- [`Control`](products/control/) — administração Orbita Control.
 - [`Adope`](products/adope/) — ambiente Adope e toolkit CMS.
 
 ## Compatibilidade dos caminhos antigos

@@ -20,7 +20,6 @@ test('allows AI code development only for the persisted Forge and Workspace runt
   assert.equal(canExposeAiCodeDevelopmentPlugin('dev', 'software-development'), true);
   assert.equal(canExposeAiCodeDevelopmentPlugin('prod', 'codex-ide'), true);
   assert.equal(canExposeAssistiveAiPlugin('control', 'ai'), false);
-  assert.equal(canExposeAssistiveAiPlugin('control', 'control-console'), true);
   assert.equal(canExposeAssistiveAiPlugin('rumo', 'ai'), true);
 });
 

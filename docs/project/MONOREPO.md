@@ -29,7 +29,7 @@ Esses artefatos de transição foram removidos após a consolidação e a confir
 
 Não são versionados: `.env` reais, credenciais, bancos e arquivos sob `data/`, backups, sessões, `node_modules`, caches/builds do Next.js, caches de agentes e estado operacional do CONTROL. Modelos de configuração sem segredos e código de operação são mantidos. A lista de exceções de exemplos de Suindá está em `.gitignore`.
 
-O `products/control/control-applications.json` local foi atualizado para `main`, preservando os caminhos dos quatro projetos. Configurações de repositório/branch guardadas nos bancos das aplicações não foram migradas nesta operação. Antes de executar operações Git por cartões ou pipelines, confira que os projetos autorizam `main` e mantêm os caminhos de cada produto restritos.
+O catálogo operacional legado `products/control/control-applications.json` foi aposentado em 2026-11-30. O inventário atual fica em `workspace/app/apps/api/config/environment-catalog.json`; configurações de repositório e branch continuam independentes por produto e devem ser validadas antes de operações Git ou pipelines.
 
 ## Commit e tag de referência
 

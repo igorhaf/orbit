@@ -5,6 +5,7 @@ export function permissionForRoute(path:string,method:string){
  const read=['GET','HEAD'].includes(method),action=read?'read':'write';
  if(path.startsWith('/access'))return path==='/access/me'?null:path==='/access/audit'&&read?'access.audit.read':'access.manage';
  if(path==='/auth/me')return null;
+ if(path==='/project-environments'&&read)return 'workspaces.read';
  if(method==='POST'&&['/auth/email-change','/auth/email-change/complete'].includes(path))return null;
  // These endpoints are self-service: handlers always derive the account ID
  // from the authenticated session, so a global account privilege is unnecessary.

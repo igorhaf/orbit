@@ -6,7 +6,6 @@ default_executor: codex
 agents:
   - forge-reconciler
   - workspace-orchestrator
-  - control-maintainer
   - forge-reviewer
   - developer
   - qa

@@ -13,7 +13,7 @@ execution:
   context:
     knowledge: [architecture]
     rules: [coding, git]
-agents: [developer, qa, forge-reconciler, forge-reviewer, workspace-orchestrator, control-maintainer]
+agents: [developer, qa, forge-reconciler, forge-reviewer, workspace-orchestrator]
 plugins: [filesystem]
 permissions:
   - filesystem.read

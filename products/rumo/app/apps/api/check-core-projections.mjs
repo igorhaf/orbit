@@ -9,7 +9,7 @@ const files = [
 ];
 
 const here = new URL('.', import.meta.url);
-const source = new URL('../../../../packages/orbit-core/src/', here);
+const source = new URL('../../../../../packages/orbit-core/src/', here);
 for (const filename of files) {
   const canonical = new URL(filename, source);
   const projection = new URL('src/' + filename, here);

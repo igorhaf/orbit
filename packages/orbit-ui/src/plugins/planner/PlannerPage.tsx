@@ -112,7 +112,7 @@ export default function Planner() {
     <AppHeader user={user} boards={boards} />
     <div className="flex min-h-0 flex-1">
     <WorkspaceSidebar boards={boards} onCreate={() => router.push("/boards?create=1")} onChoose={(id) => router.push(id ? `/board/${id}` : "/boards")} />
-    <main className="mx-auto w-full min-w-0 max-w-[1400px] px-4 py-7 sm:px-7 lg:px-9">
+    <main className="w-full min-w-0 px-4 py-7 sm:px-7 lg:px-9">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div><p className="mb-1 text-xs font-bold uppercase tracking-[.12em] text-[#626f86]">PLANEJAMENTO</p>
           <h1 className="flex items-center gap-2.5 text-[27px] font-bold tracking-tight sm:text-[31px]"><CalendarClock size={25} className="text-[#0c66e4]" /> Planner</h1>

@@ -1,2 +1,1 @@
 # Restricted backups may not be readable; keep workspace searches away from them.
-products/control/backups/**

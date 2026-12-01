@@ -6,7 +6,7 @@ const CODE_DEVELOPMENT_PLUGIN_IDS = new Set(['software-development', 'codex-ide'
 const CENTRAL_INTEGRATION_PLUGIN_IDS = new Set([
   'alexa-orbit', 'cloudflare-tunnel', 'delivery', 'dropbox', 'git', 'github', 'gmail',
   'google_calendar', 'google_drive', 'microsoft_teams', 'outlook_calendar', 'outlook_mail',
-  'ssh', 'suinda-google-drive', 'suinda-whatsapp', 'webhooks',
+  'planner', 'ssh', 'suinda-google-drive', 'suinda-whatsapp', 'trello', 'webhooks',
 ]);
 const PROJECT_DEVELOPMENT_RESOURCE_KINDS = new Set(['agents', 'skills', 'rules', 'knowledge']);
 
@@ -18,7 +18,7 @@ export function canExposeAiCodeDevelopmentPlugin(runtimeId: string, pluginId: st
   return !isAiCodeDevelopmentPlugin(pluginId) || canUseAiCodeDevelopment(runtimeId);
 }
 
-/** Control observes AI activity but does not run AI requests itself. */
+/** The retired Control runtime remains denied as a fail-closed compatibility guard. */
 export function canExposeAssistiveAiPlugin(runtimeId: string, pluginId: string): boolean {
   return pluginId !== 'ai' || runtimeId !== 'control';
 }
@@ -46,7 +46,13 @@ export function isCentralIntegrationPlugin(pluginId: string): boolean {
 }
 
 export function canExposeCentralIntegrationPlugin(runtimeId: string, pluginId: string, installed = false): boolean {
-  return !isCentralIntegrationPlugin(pluginId) || runtimeId === 'dev' || installed;
+  if (!isCentralIntegrationPlugin(pluginId)) return true;
+  if (runtimeId === 'dev') return true;
+  // Personal and productivity connectors belong to Rumo. Engineering and
+  // operational runtimes must not expose them even if a stale installation
+  // row exists in their isolated database.
+  if (runtimeId !== 'rumo') return false;
+  return installed;
 }
 
 /** Assistive-only products do not expose project-local development prompts or skills. */

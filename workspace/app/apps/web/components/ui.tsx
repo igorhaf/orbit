@@ -35,7 +35,7 @@ export function BoardTile({ board, onClick }: { board: Board; onClick: () => voi
   </button>;
 }
 
-export const CreateBoardModal=dynamic(()=>import('@/plugins/project-boards/CreateBoardModal').then(module=>module.CreateBoardModal));
+export const CreateBoardModal=dynamic(()=>import('@/plugins/project-boards/WorkspaceCreateBoardModal').then(module=>module.WorkspaceCreateBoardModal));
 
 export function EmptyHint({children}:{children:React.ReactNode}) { return <div className="rounded-lg border border-dashed border-[#c1c7d0] bg-white p-8 text-center text-sm text-[#626f86]">{children}</div>; }
 

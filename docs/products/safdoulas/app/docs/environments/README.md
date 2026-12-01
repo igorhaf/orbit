@@ -24,8 +24,8 @@ O botão **Publicar atualização** autoriza a integração e seu registro Git l
 - O plugin desacoplado `environment-management` depende de `delivery`. Acrescenta a tela de Ambientes, privilégios `environments.read` e `environments.manage`, e configurações privadas do CONTROL em seu próprio botão de configuração.
 - O handler `environment.update` permite usar o mesmo coordenador em Delivery Pipelines. Recebe `target` e `planId`, exige as permissões do operador e acompanha a operação persistente. Verificações de compatibilidade, backup e destino continuam obrigatórias.
 - A execução de infraestrutura fica fora das aplicações, no CONTROL, com serviços nativos e Git. O navegador nunca recebe o token do CONTROL e não pode enviar comandos shell ou caminhos arbitrários.
-- O catálogo das instâncias fica em `products/control/control-applications.json`, fora dos repositórios de aplicação. Cada registro estabelece origem, branch, caminhos, serviços, imagens, banco e eventual proteção.
-- Orbita Control é um produto separado em `products/control/app`, com API e Web próprias. Os auxiliares e o diretório de execução legado do Control foram removidos.
+- O catálogo das instâncias fica em `workspace/app/apps/api/config/environment-catalog.json`, fora dos repositórios de aplicação. Cada registro estabelece origem, branch, caminhos, serviços, imagens, banco e eventual proteção.
+- O inventário e as operações administrativas são nativos do Workspace, sem serviço Control separado.
 
 ## Publicação e isolamento
 
@@ -46,7 +46,7 @@ Se o schema ou o histórico de migrations mudou, o estado passa a **Requer recup
 Na tela, o operador com privilégio de gestão pode digitar o identificador do destino e confirmar **Restaurar versão e banco anteriores**. Essa restauração substitui os dados atuais pelo backup; dados posteriores ao backup são perdidos.
 A restauração verifica o checksum, o checkout, o destino e o papel do banco antes de parar serviços. Aplica o backup ao banco exclusivo do destino, restaura a propriedade para o papel da aplicação, reativa as imagens anteriores e verifica a saúde.
 Um reinício inesperado do CONTROL marca operações interrompidas para revisão. Se a publicação já havia começado, não tenta adivinhar uma recuperação nem liberar automaticamente o destino.
-Os registros persistentes ficam em `products/control/state/platform`; backups e logs devem ser protegidos e incluídos na política de retenção da infraestrutura.
+Os registros persistentes ficam em `workspace/app/data/environment-management`; backups e logs devem ser protegidos e incluídos na política de retenção da infraestrutura.
 
 ## Inclusão de clientes
 

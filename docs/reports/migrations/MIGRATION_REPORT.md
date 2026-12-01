@@ -1,6 +1,6 @@
 # Relatório da migração Orbit
 
-> Registro histórico da migração de 6 de outubro de 2026. A topologia descrita abaixo usava Docker/Compose e os caminhos de snapshot citados eram arquivos operacionais temporários. Eles foram retirados na limpeza nativa de 29 de novembro de 2026. Para a operação atual, consulte [arquitetura atual](../../architecture/README-ARCHITECTURE.md); este relatório preserva evidências do estado anterior, não instruções atuais.
+> Registro histórico da migração de 6 de outubro de 2026. A topologia descrita abaixo usava Docker/Compose e os caminhos de snapshot citados eram arquivos operacionais temporários. Eles foram retirados na limpeza nativa de 29 de novembro de 2026; a árvore do antigo Control foi arquivada fora do monorepo em 30/11/2026. Para a operação atual, consulte [arquitetura atual](../../architecture/README-ARCHITECTURE.md); este relatório preserva evidências do estado anterior, não instruções atuais.
 
 Data: 2026-10-06. Inventário anterior a alterações estruturais:
 `/home/meada/projetos/orbit-migration-inventory.txt` (modo 600).
@@ -54,10 +54,9 @@ sequências e histórico de migrations presentes.
 | Sequências | 3 | 3 |
 
 Um snapshot posterior de PROD foi criado pelo CONTROL em
-`products/control/snapshots/prod-20261006T225217Z-9087bc58.dump`, com checksum em arquivo
+`prod-20261006T225217Z-9087bc58.dump` na antiga pasta de snapshots do Control, com checksum em arquivo
 adjacente. A restauração desse snapshot para DEV foi testada; uma cópia de DEV
-anterior ao teste fica em `products/control/backups/dev-pre-restore-20261006.dump`.
-Esses arquivos contêm dados sensíveis e estão protegidos por permissões locais.
+anterior ao teste ficava na antiga pasta de backups do Control. Esses artefatos contêm dados sensíveis e foram arquivados fora do monorepo em 30/11/2026.
 Após o start, os ambientes podem divergir; não há replicação automática.
 
 ## Topologia em operação

@@ -106,7 +106,7 @@ ou fontes autorizadas, especialmente para dados de saúde.
   manifests e limites de execução próprios. Sugestões de texto ou preenchimento
   são capacidades assistivas distintas e usam o perfil assistivo, sem herdar
   checkout, histórico de desenvolvimento ou contexto técnico irrelevante.
-- **Produtos sem IA ativa:** Gastro Oceânica, Safdoulas e Control continuam sem
+- **Produtos sem IA ativa:** Gastro Oceânica e Safdoulas continuam sem
   endpoints, indexadores, memória ou cache de IA até alteração explícita de
   capacidade e validação de domínio.
 
@@ -123,7 +123,7 @@ ou fontes autorizadas, especialmente para dados de saúde.
   contrato uniforme de fontes/revisões/budget/qualidade para todas essas ações.
 - A entrada `complete` retorna texto e registra atividade, mas não expõe no
   contrato compartilhado contagem confiável de tokens de entrada/saída do
-  provider. O painel Control mede estimativas de material compilado dos runs de
+  provider. O painel Workspace mede estimativas de material compilado dos runs de
   cards; isso não é economia medida para chamadas assistivas.
 - Não há avaliação versionada comum que compare qualidade antes/depois de
   reduzir contexto em cada feature.
@@ -134,6 +134,6 @@ Criar no Core contratos e primitivas neutras para contexto assistivo (perfil de
 fontes, autorização, orçamento, proveniência, cache key e telemetria), deixando
 seleção e política de domínio em plugins. Migrar primeiro o assistente Suindá e
 as ações de escrita de cards em Rumo, com fixtures sintéticas e avaliações
-focadas; depois integrar o metadado de consumo ao Control. Preservar o endpoint
+focadas; depois integrar o metadado de consumo ao Workspace. Preservar o endpoint
 atual por adapter compatível até cada feature ser migrada e não declarar savings
 reais antes de receber uso do provider comparável.

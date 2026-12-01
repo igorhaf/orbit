@@ -1,0 +1,143 @@
+{
+  "phase": "native",
+  "applications": [
+    {
+      "id": "orbit-dev",
+      "name": "Forge",
+      "path": "forge/app",
+      "webUrl": "http://127.0.0.1:3001",
+      "apiUrl": "http://127.0.0.1:4001/health",
+      "webPort": 3001,
+      "apiPort": 4001,
+      "family": "orbit",
+      "nativeReady": true,
+      "components": [
+        {
+          "kind": "web",
+          "unit": "native-orbit-dev-web.service",
+          "envFile": ""
+        },
+        {
+          "kind": "api",
+          "unit": "native-orbit-dev-api.service",
+          "envFile": ""
+        }
+      ]
+    },
+    {
+      "id": "orbit",
+      "name": "Workspace",
+      "path": "workspace/app",
+      "webUrl": "http://127.0.0.1:3000",
+      "apiUrl": "http://127.0.0.1:4000/health",
+      "webPort": 3000,
+      "apiPort": 4000,
+      "family": "orbit",
+      "nativeReady": true,
+      "components": [
+        {
+          "kind": "web",
+          "unit": "native-orbit-web.service",
+          "envFile": ""
+        },
+        {
+          "kind": "api",
+          "unit": "native-orbit-api.service",
+          "envFile": ""
+        }
+      ]
+    },
+    {
+      "id": "safdoulas",
+      "name": "Safdoulas",
+      "path": "products/safdoulas/app",
+      "webUrl": "http://127.0.0.1:3002",
+      "apiUrl": "http://127.0.0.1:4003/health",
+      "webPort": 3002,
+      "apiPort": 4003,
+      "family": "orbit",
+      "nativeReady": true,
+      "components": [
+        {
+          "kind": "web",
+          "unit": "native-safdoulas-web.service",
+          "envFile": ""
+        },
+        {
+          "kind": "api",
+          "unit": "native-safdoulas-api.service",
+          "envFile": ""
+        }
+      ]
+    },
+    {
+      "id": "suinda",
+      "name": "Suindá",
+      "path": "products/suinda/app",
+      "webUrl": "http://127.0.0.1:3003",
+      "apiUrl": "http://127.0.0.1:4004/health",
+      "webPort": 3003,
+      "apiPort": 4004,
+      "family": "orbit",
+      "nativeReady": true,
+      "components": [
+        {
+          "kind": "web",
+          "unit": "native-suinda-web.service",
+          "envFile": ""
+        },
+        {
+          "kind": "api",
+          "unit": "native-suinda-api.service",
+          "envFile": ""
+        }
+      ]
+    },
+    {
+      "id": "gastro-oceanica",
+      "name": "Gastro Oceânica",
+      "path": "products/gastro-oceanica/app",
+      "webUrl": "http://127.0.0.1:3011",
+      "apiUrl": "http://127.0.0.1:4011/health",
+      "webPort": 3011,
+      "apiPort": 4011,
+      "family": "orbit",
+      "nativeReady": true,
+      "components": [
+        {
+          "kind": "web",
+          "unit": "native-gastro-oceanica-web.service",
+          "envFile": ""
+        },
+        {
+          "kind": "api",
+          "unit": "native-gastro-oceanica-api.service",
+          "envFile": ""
+        }
+      ]
+    },
+    {
+      "id": "rumo",
+      "name": "Rumo",
+      "path": "products/rumo/app",
+      "webUrl": "http://127.0.0.1:3012",
+      "apiUrl": "http://127.0.0.1:4012/health",
+      "webPort": 3012,
+      "apiPort": 4012,
+      "family": "orbit",
+      "nativeReady": true,
+      "components": [
+        {
+          "kind": "web",
+          "unit": "native-rumo-web.service",
+          "envFile": ""
+        },
+        {
+          "kind": "api",
+          "unit": "native-rumo-api.service",
+          "envFile": ""
+        }
+      ]
+    }
+  ]
+}

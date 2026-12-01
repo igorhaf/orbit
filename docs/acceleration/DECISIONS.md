@@ -18,11 +18,11 @@ Marcos executam cobertura mais ampla em sequência. Resultados de comandos e rev
 
 ## Governança de ambientes e agentes específicos
 
-Workspace é a superfície gráfica e o registro de demandas, com quadros fixos de Core, Workspace e Control. Todo desenvolvimento, inclusive do próprio Workspace, Forge, Core e Control, é despachado e executado no Forge. O plugin visual Codex existe apenas em Workspace. Forge é a fonte de verdade e conciliação de plugins, subplugins e definições dos quadros técnicos; usa agentes específicos do alvo. Control é o único autorizado a criar/cadastrar ambientes, monitora todos (incluindo Forge) e administra instalação/remoção por ambiente sem conciliar fontes.
+Workspace é a superfície gráfica e o registro de demandas, com quadros fixos de Core e Workspace. Todo desenvolvimento, inclusive do próprio Workspace, Forge e Core, é despachado e executado no Forge. O plugin visual Codex existe apenas em Workspace. Forge é a fonte de verdade e conciliação de plugins, subplugins e definições dos quadros técnicos; usa agentes específicos do alvo. Workspace é o único autorizado a criar/cadastrar ambientes, monitora todos (incluindo Forge) e administra demandas de instalação/remoção por ambiente sem conciliar fontes. Orbita Control foi descontinuado e não possui produto, runtime ou quadro.
 
 Core é a base limpa sem plugins ou features de domínio, produzida das conciliações aprovadas no Forge; continua faixa/base sem runtime ou banco próprios. A pilha dedicada de memória/RAG/indexação/cache só é habilitada em produtos com IA, sempre com isolamento e reautorização. A cópia técnica atual do Workspace pelo gerador, o worker local de execução do Workspace e as sessões Codex locais ainda não correspondem ao alvo e permanecem lacunas que bloqueiam a conclusão da arquitetura.
 
-Deploy de Workspace ou Control disparado por card exige runner Forge independente do processo-alvo, checkout e artefato imutáveis, health checks, troca de tráfego com rollback e migrações compatíveis expand/contract. A interface não deve prometer zero downtime antes de implementar e validar essa cadeia.
+Deploy do Workspace disparado por card exige runner Forge independente do processo-alvo, checkout e artefato imutáveis, health checks, troca de tráfego com rollback e migrações compatíveis expand/contract. A interface não deve prometer zero downtime antes de implementar e validar essa cadeia.
 
 ## IA assistiva por feature
 

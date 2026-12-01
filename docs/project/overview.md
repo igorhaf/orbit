@@ -12,7 +12,6 @@ Esta é a raiz do monorepo Orbita e da instalação local. O código está na br
 | Suindá | [`products/suinda/app`](../../products/suinda/app/) | `main` | `3003` / `4004` | Plataforma de cursos |
 | Gastro Oceânica | [`products/gastro-oceanica/app`](../../products/gastro-oceanica/app/) | `main` | `3011` / `4011` | Gestão clínica |
 | Rumo | [`products/rumo/app`](../../products/rumo/app/) | `main` | `3012` / `4012` | Gestão de projetos e tarefas |
-| Orbita Control | [`products/control/app`](../../products/control/app/) | `main` | `3013` / `4013` | Cadastro, monitoramento e plugins |
 | Adope | [`products/adope/app`](../../products/adope/app/) | `main` | perfil local | CMS |
 | Core | validação | `main` | — | Referência limpa sem runtime ou banco |
 

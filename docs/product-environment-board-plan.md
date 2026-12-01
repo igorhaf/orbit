@@ -4,24 +4,26 @@ Inventário de referência para associar os quadros do Workspace ao produto cert
 
 ## Regra de composição
 
-Cada quadro de desenvolvimento tem `project_environment_id` obrigatório. Grupos continuam sendo o escopo de compartilhamento; `ai_projects` continua sendo contexto técnico de IA. As colunas representam componentes/áreas do produto, e cada cartão registra uma capacidade ou regra verificável. Não se cria um runtime ou quadro próprio para Core: Core é a etapa de validação posterior ao Forge.
+Cada quadro de desenvolvimento tem `project_environment_id` explícito e obrigatório. Há no máximo um quadro canônico por projeto de ambiente, garantido pela API e por índice único no banco; Inbox e Coleções são quadros internos. Grupos continuam sendo o escopo de compartilhamento; `ai_projects` continua sendo contexto técnico de IA. As colunas representam componentes/áreas do produto, e cada cartão registra uma capacidade ou regra verificável. Core não tem runtime nem banco, mas pode ter um quadro de desenvolvimento próprio quando houver demanda.
 
-## Inventário do Workspace
+## Inventário atual do Workspace
 
-Snapshot confirmado no banco Workspace após as migrations 226 e 227:
+Estado confirmado depois da migration 228 e da migração administrativa para o Workspace em 2026-11-30. Todos os projetos do catálogo têm exatamente um quadro; Inbox e Coleções são internos. Os cartões abaixo são demandas/regras estruturadas, não declaração de que cada requisito está implementado ou homologado.
 
 | Ambiente | ID | Quadro existente | Cartões | Ação |
 | --- | --- | --- | ---: | --- |
-| Forge | `orbit-dev` | Orbit legado, fechado | 6 | Criar quadro atual; preservar o legado vinculado ao Forge |
-| Workspace | `orbit` | Quadros de usuário e recursos do produto | — | Criar quadro próprio de desenvolvimento |
-| Safdoulas | `safdoulas` | SafDoulas | 0 | Popular o quadro existente |
-| Suindá | `suinda` | — | 0 | Criar quadro |
-| Gastro Oceânica | `gastro-oceanica` | Gastro Oceânica · Requisitos de desenvolvimento | 268 | Preservar; não criar duplicata |
-| Rumo | `rumo` | — | 0 | Criar quadro |
-| Orbita Control | `control` | — | 0 | Criar quadro |
-| Adopê | `adope` | Adopê | 14 | Preservar e manter vinculado; já está populado |
+| Forge | `orbit-dev` | Orbit legado, fechado | 6 | Preservado; continua vinculado ao Forge |
+| Workspace | `orbit` | Workspace | 15 | Quadro canônico; desenvolvimento, governança e operações administrativas |
+| Core | `core` | Core · Base limpa e validação | 3 | Quadro de desenvolvimento no Workspace; Core não ganhou runtime ou banco |
+| Safdoulas | `safdoulas` | SafDoulas | 8 | Quadro canônico; processo, dossiê, avaliação e governança |
+| Suindá | `suinda` | Suindá · Plataforma acadêmica | 7 | Quadro canônico; instituições, aprendizagem e integrações |
+| Gastro Oceânica | `gastro-oceanica` | Gastro Oceânica · Requisitos de desenvolvimento | 268 | Preservado; nenhuma duplicata criada |
+| Rumo | `rumo` | Rumo · Gestão organizacional | 5 | Quadro canônico; trabalho, integrações e IA assistiva |
+| Adopê | `adope` | Adopê | 14 | Preservado e vinculado |
+| Muda | `muda` | Muda | 6 ativos, 1 arquivado | Requisitos de comércio estruturados; cartão de teste `aaaa` arquivado |
+| Semente | `semente` | Semente | 59 ativos, 13 arquivados antes do encerramento | Quadro fechado; histórico preservado, sem exclusão de cartões |
 
-Inbox e Coleções são quadros internos do produto e permanecem vinculados ao Workspace. Quadros genéricos de usuário continuam no ambiente Workspace. Não há linhas com `project_environment_id` nulo após a migration; portanto, não existe quadro órfão a excluir neste snapshot. Quadros do usuário só devem ser removidos se perderem o vínculo e não puderem ser associados com segurança.
+Inbox e Coleções são quadros internos do produto e permanecem vinculados ao Workspace, fora da regra de unicidade. A consulta final encontrou zero vínculos nulos, zero quadros sem projeto, zero projetos duplicados e uma restrição única no banco. A migration 228 separou Muda e Semente pelos títulos existentes e os quadros foram vinculados aos ambientes correspondentes. Em 2026-11-30, os sete cards do antigo quadro Orbita Control foram movidos ao Backlog do quadro Workspace, preservando IDs, conteúdo, revisões, autoria e atividade; o quadro e o registro de ambiente `control` foram removidos. As operações administrativas agora são uma capacidade do runtime Workspace. O quadro de teste de Muda foi preservado no histórico por arquivamento, não apagado. Semente foi fechado pela API autenticada, preservando seus cartões e vínculo para auditoria; não permanece como quadro ativo. Core continua sendo somente uma faixa de validação e não recebeu runtime ou banco.
 
 ## Estrutura proposta dos cartões
 
@@ -46,14 +48,14 @@ Os cartões abaixo descrevem critérios de produto derivados das regras e docume
 
 **Integrações e release**
 
-- **Publicar integrações no catálogo da Loja:** implementações são versionadas e compatibilizadas no Forge; Control só anuncia instalar/remover quando o fluxo de pacote e operação real existir.
+- **Publicar integrações no catálogo da Loja:** implementações são versionadas e compatibilizadas no Forge; Workspace só anuncia instalar/remover quando o fluxo de pacote e operação real existir.
 - **Limitar descoberta externa:** spider usa allowlist de hosts, bloqueia rede privada, revalida redirecionamentos e limita páginas, profundidade, bytes e frequência; revisão humana antecede a criação de demandas.
 
 ### Workspace — `orbit`
 
 **Grupos, projetos e quadros**
 
-- **Exigir projeto de ambiente no quadro:** toda criação recebe `project_environment_id`; Control valida o ambiente e envia ID/nome por API. Cópias herdam o vínculo e o banco rejeita nulos.
+- **Exigir um quadro canônico por projeto:** toda criação recebe `project_environment_id`; Workspace valida o ambiente no catálogo e persiste ID/nome pela própria API autenticada. A interface só oferece projetos sem quadro, a API e o índice único rejeitam duplicatas, e cópias de quadros canônicos são bloqueadas porque herdariam o mesmo vínculo. O banco também rejeita vínculos nulos.
 - **Manter Grupo separado de produto:** `workspace_id` identifica o Grupo e suas permissões; ele não substitui o vínculo de ambiente nem `ai_projects`.
 
 **Cartões e revisões**
@@ -74,7 +76,7 @@ Os cartões abaixo descrevem critérios de produto derivados das regras e docume
 
 **Monitoramento**
 
-- **Concentrar telemetria de IA no Control:** Workspace fornece eventos/metadados autorizados; a barra de IA não aparece no rodapé ROOT do Workspace.
+- **Concentrar telemetria de IA no Workspace:** o painel administrativo consulta eventos/metadados autorizados; a barra de IA não aparece no rodapé ROOT.
 
 ### Safdoulas — `safdoulas` (popular o quadro existente)
 
@@ -157,28 +159,26 @@ Os cartões abaixo descrevem critérios de produto derivados das regras e docume
 - **Limitar IA a assistência organizacional:** geração/edição/execução de código fica bloqueada no backend.
 - **Usar contexto e cache conforme política:** consultas respeitam o ambiente, ator e permissões; dados recuperados mantêm proveniência e não se tornam instruções.
 
-### Orbita Control — `control`
+### Administração da plataforma — Workspace
 
-**Inventário e saúde**
+**Inventário, saúde e telemetria**
 
-- **Consolidar ambientes num inventário único:** frontend, API, telemetria e estado de processo mostram fontes e atualização operacional sem espalhar os mesmos dados em telas diferentes.
-- **Respeitar a disponibilidade real do produto:** estado não é inferido pelo catálogo; indisponível, desligado e sem capability são estados distintos.
+- **Consolidar saúde de frontend, API e Forge:** inventário único distingue disponibilidade real e origem do estado.
+- **Monitorar RAG somente em produtos habilitados:** leitura autorizada; ambientes sem IA não exibem métricas ou componentes RAG.
+- **Separar economia observada de estimativas:** não apresentar projeções como consumo faturado.
 
-**RAG e economia de IA**
+**Ambientes, plugins e entrega**
 
-- **Monitorar RAG em leitura apenas:** exibir estado, latência e métricas permitidas dos produtos com IA; ambientes sem IA não recebem componentes RAG.
-- **Medir economia de tokens como estimativa:** separar valores observados de projeções; Control não executa IA e não altera configurações de produto.
+- **Publicar a Loja a partir do catálogo conciliado do Forge:** listar versões e compatibilidade; instalação/remoção só se anuncia após execução física completa.
+- **Provisionar ambientes e quadros com vínculo obrigatório:** o Workspace gera scaffolds e cadastra `project_environment_id`; não instala dependências, migra bancos nem inicia serviços.
+- **Unificar operações administrativas no Workspace:** telas e APIs autenticadas vivem no runtime Workspace; não deve haver ponte para um runtime Control.
+- **Promover Forge para Workspace com gates e evidências:** falhas bloqueiam a promoção e preservam a versão em produção.
 
-**Loja e provisionamento**
+**Descoberta externa**
 
-- **Usar Forge como fonte da Loja:** listar plugins versionados e compatibilizados; instalação/remoção só aparece quando pacote, arquivos, configuração e recursos têm operação real.
-- **Criar produtos sem inicializá-los:** scaffold usa Workspace como base e permanece parado; Control não instala dependências, migra bancos ou inicia processos nessa etapa.
-- **Criar quadros pelo endpoint autenticado do Workspace:** ambiente escolhido vira `project_environment_id`; grupo e ambiente são validados e a criação exige as permissões necessárias.
+- **Acompanhar rastreios externos sem IA no Workspace:** intervenções são operacionais, usam evidências de fontes públicas e exigem revisão humana antes de criar demandas.
 
-**Pipeline e descoberta**
-
-- **Promover Forge para Workspace com gates:** mostrar versão atual, passos, logs e falhas; qualquer falha bloqueia a promoção e preserva a versão ativa.
-- **Acompanhar spider sem executar IA no Control:** intervenções são operacionais; fontes públicas, evidência e revisão humana continuam no Forge/Workspace.
+O runtime, produto, banco e quadro de Control foram descontinuados. Os sete cartões anteriores estão no Backlog do quadro Workspace.
 
 ## Fontes de negócio
 
@@ -186,5 +186,13 @@ Os cartões abaixo descrevem critérios de produto derivados das regras e docume
 - `docs/products/safdoulas/app/docs/products/safdoulas/03-escopo-fechado.md` e `06-quadros-de-curso-e-grupos-de-trabalho.md`.
 - `docs/products/suinda/app/SUINDA.md`, `docs/products/suinda/app/docs/products/suinda/ARQUITETURA.md` e `REQUISITOS.md`.
 - `docs/products/rumo/README.md` e instruções canônicas de Rumo em `AGENTS.md`.
-- `products/control/app/README.md` e `docs/product-experience.md`.
+- `docs/product-experience.md` e `docs/reports/migrations/control-retirement-2026-11-30.md`.
 - `docs/products/adope/docs/site-cms.md` e `products/gastro-oceanica/app/docs/features/prontuario.md`.
+
+### Escopo do Workspace e integrações pessoais
+
+Workspace é reservado ao desenvolvimento e à saúde operacional da plataforma. Conectores pessoais de produtividade, incluindo Trello, Gmail, Google Calendar/Drive, Outlook, Dropbox e Teams, pertencem ao Rumo. O backend impede a exposição desses plugins no Workspace, inclusive diante de registros legados de instalação. O perfil Rumo solicita os conectores que já têm implementação; sua exposição efetiva ainda exige instalação explícita por ambiente e configuração de credenciais.
+
+### Loja de plugins no Workspace
+
+A Loja consulta o catálogo do Forge por gateway autenticado e permite criar várias demandas no quadro de cada projeto selecionado. Cada cartão identifica plugin, ação, versão e ambiente; não há escrita do Workspace nos checkouts dos produtos. Ao executar o cartão, Forge deve copiar ou remover arquivos físicos versionados em `products/<id>/app/plugins`, instalar junto dependências base, atualizar configuração e metadados de exportação e passar pelas validações Forge → Core. Uma solicitação em cartão ainda não representa instalação concluída.

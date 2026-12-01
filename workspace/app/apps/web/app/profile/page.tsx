@@ -398,12 +398,16 @@ export default function ProfilePage() {
   async function createBoard(
     title: string,
     background: string,
-    workspaceId?: string,
+    workspaceId: string|undefined,
+    projectEnvironmentId: string,
+    projectEnvironmentName: string,
   ) {
     const board = await send<Board>("/boards", "POST", {
       title,
       background,
       workspace_id: workspaceId,
+      project_environment_id: projectEnvironmentId,
+      project_environment_name: projectEnvironmentName,
     });
     remember({label:'criar quadro',undo:[{path:`/boards/${board.id}/close`,method:'PATCH'}],redo:[{path:`/boards/${board.id}/reopen`,method:'PATCH'}]});
     router.push(`/board/${board.id}`);
@@ -420,11 +424,11 @@ export default function ProfilePage() {
   };
   return (
     <div className="flex min-h-screen flex-col bg-[#f7f8fa]">
-      <AppHeader user={user} boards={boards} onCreate={() => setCreate(true)} />
+      <AppHeader user={user} boards={boards} />
       <div className="flex min-h-0 flex-1">
         <WorkspaceSidebar
           boards={boards}
-          onCreate={() => setCreate(true)}
+         
           onChoose={(id) => router.push(id ? `/board/${id}` : "/boards")}
         />
         <main className="min-w-0 flex-1 px-4 py-8 sm:px-8">

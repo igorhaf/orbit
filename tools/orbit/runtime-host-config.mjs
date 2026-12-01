@@ -1,10 +1,24 @@
-import { readFileSync } from 'node:fs';
-import { relative, resolve, sep } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, relative, resolve, sep } from 'node:path';
 
 export function loadRuntimeHostConfig(appRoot, { theme = 'dark' } = {}) {
-  const workspaceRoot = resolve(appRoot, '../..');
-  const manifest = JSON.parse(readFileSync(resolve(workspaceRoot, 'orbit.workspace.json'), 'utf8'));
-  const appPath = relative(workspaceRoot, appRoot).split(sep).join('/');
+  const absoluteAppRoot = resolve(appRoot);
+  let workspaceRoot = dirname(absoluteAppRoot);
+  let manifest;
+  while (workspaceRoot !== dirname(workspaceRoot)) {
+    const manifestPath = resolve(workspaceRoot, 'orbit.workspace.json');
+    if (existsSync(manifestPath)) {
+      const candidate = JSON.parse(readFileSync(manifestPath, 'utf8'));
+      const appPath = relative(workspaceRoot, absoluteAppRoot).split(sep).join('/');
+      if (candidate.runtimes?.some(item => item.app === appPath)) {
+        manifest = candidate;
+        break;
+      }
+    }
+    workspaceRoot = dirname(workspaceRoot);
+  }
+  if (!manifest) throw new Error(`orbit.workspace.json ausente para ${absoluteAppRoot}`);
+  const appPath = relative(workspaceRoot, absoluteAppRoot).split(sep).join('/');
   const runtime = manifest.runtimes?.find(item => item.app === appPath);
 
   if (!runtime) throw new Error(`Runtime ausente em orbit.workspace.json para ${appPath}`);

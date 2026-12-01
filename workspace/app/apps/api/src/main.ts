@@ -1,8 +1,13 @@
 import {existsSync} from 'node:fs';
 import {environmentUpdateStep} from './plugins/environment-management/delivery-adapter';
 import {environmentManagementPlugin} from './plugins/environment-management/environment-management.plugin';
-import {controlConsolePlugin} from './plugins/environment-management/ai-economy.plugin';
-import {EnvironmentControl,EnvironmentManagementController,SpiderOperationsProxyController,CoreCompatibilityReport} from './plugins/environment-management/environment-management';
+import {platformOperationsPlugin} from './plugins/environment-management/ai-economy.plugin';
+import {EnvironmentOperations,EnvironmentManagementController,SpiderOperationsProxyController,CoreCompatibilityReport} from './plugins/environment-management/environment-management';
+import {PlatformHealthService} from './plugins/environment-management/runtime/host-monitor';
+import {ReleaseOperationsService} from './plugins/environment-management/runtime/release-operations';
+import {RagMonitoringService} from './plugins/environment-management/runtime/rag-monitoring';
+import {EnvironmentProvisioningService} from './plugins/environment-management/runtime/provisioning';
+import {SpiderOperationsService} from './plugins/environment-management/runtime/spider-operations';
 import {VaultService} from './plugins/vault/vault.service';
 import {VaultController} from './plugins/vault/vault.controller';
 import {vaultPlugin,installVaultAccess,vaultFeatureAccess} from './plugins/vault/vault.plugin';
@@ -38,6 +43,7 @@ import {WebhooksController,WebhooksService,webhooksPlugin} from './plugins/webho
 import {codexIdePlugin} from './plugins/codex-ide/codex-ide.plugin';
 import {CodexIdeService,CodexIdeController} from './plugins/codex-ide/codex-ide.controller';
 import {forgeRunGatewayHandler,forgeRunGatewayPath} from './plugins/codex-ide/forge-run-gateway';
+import {callForgeCodex} from './plugins/codex-ide/forge-gateway.client';
 import {softwareDevelopmentPlugin} from './plugins/software-development/software-development.plugin';
 import {CardLayoutsService,CardLayoutsController,CardImpactController} from './plugins/card-layouts';
 import {labelsPlugin} from './plugins/labels/labels.plugin';
@@ -287,14 +293,26 @@ class Service {
     const base=await this.features.access.availableBoards(rows,userId);const provided=await this.features.access.additionalBoards(userId,status);
     return [...base,...provided.filter(board=>!base.some(existing=>existing.id===board.id))];
   }
+  async projectEnvironments(userId: string) {
+    if (!this.features.access || !await this.features.access.has(userId,'projects.read') && !await this.features.access.has(userId,'projects.write')) fail('Acesso aos projetos não permitido.',403);
+    return this.db.query(`SELECT pe.id,pe.name,
+      (SELECT b.id FROM boards b WHERE b.project_environment_id=pe.id AND NOT b.is_inbox AND NOT b.is_collection LIMIT 1) AS board_id,
+      NOT EXISTS (SELECT 1 FROM boards b WHERE b.project_environment_id=pe.id AND NOT b.is_inbox AND NOT b.is_collection) AS available
+      FROM project_environments pe ORDER BY pe.name,pe.id`);
+  }
+  private async canManageEnvironmentCatalog(userId:string) {
+    return Boolean(this.features.access && await this.features.access.has(userId,'environments.manage'));
+  }
   async createBoard(userId: string, body: Payload) {
     assertOrbitFields(body,orbitArchitecture.boardCreate);
     const title = value(body.title, 'Título', 160);
     const background = typeof body.background === 'string' && /^[a-z0-9-]{1,32}$/.test(body.background) ? body.background : 'blue';
-    const projectEnvironmentId = body.project_environment_id === undefined ? 'orbit' : value(body.project_environment_id, 'Ambiente do projeto', 48);
+    if (body.project_environment_id === undefined) fail('Selecione o projeto deste quadro.');
+    const projectEnvironmentId = value(body.project_environment_id, 'Projeto do quadro', 48);
     if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(projectEnvironmentId)) fail('Ambiente do projeto inválido.');
-    const projectEnvironmentName = body.project_environment_name === undefined ? null : value(body.project_environment_name, 'Nome do ambiente', 100);
-    if (projectEnvironmentId !== 'orbit' && (!projectEnvironmentName || !this.features.access || !await this.features.access.has(userId,'projects.write'))) fail('Vincular este quadro a outro ambiente exige projects.write e o nome do ambiente.',403);
+    const projectEnvironmentName = value(body.project_environment_name, 'Nome do projeto', 100);
+    if (!this.features.access || !await this.features.access.has(userId,'projects.write')) fail('Criar um quadro de projeto exige projects.write.',403);
+    const canManageCatalog = await this.canManageEnvironmentCatalog(userId);
     let workspaceId: string;
     if (body.workspace_id) {
       workspaceId=uuid(value(body.workspace_id, 'Área de trabalho', 36));
@@ -307,7 +325,13 @@ class Service {
     const client = await this.db.pool.connect();
     try {
       await client.query('BEGIN');
-      if (projectEnvironmentId !== 'orbit') await client.query('INSERT INTO project_environments(id,name) VALUES($1,$2) ON CONFLICT(id) DO UPDATE SET name=EXCLUDED.name,updated_at=now()', [projectEnvironmentId,projectEnvironmentName]);
+      const occupied = await client.query('SELECT id FROM boards WHERE project_environment_id=$1 AND NOT is_inbox AND NOT is_collection LIMIT 1 FOR UPDATE',[projectEnvironmentId]);
+      if (occupied.rowCount) fail('Este projeto já possui um quadro. Abra o quadro existente em vez de criar outro.',409);
+      const existingProject = await client.query<{name:string}>('SELECT name FROM project_environments WHERE id=$1 FOR UPDATE',[projectEnvironmentId]);
+      if (!existingProject.rowCount && !canManageCatalog) fail('Somente o Workspace pode cadastrar um ambiente novo.',403);
+      if (existingProject.rowCount && existingProject.rows[0].name!==projectEnvironmentName && !canManageCatalog) fail('O nome do projeto deve corresponder ao catálogo do Workspace.',409);
+      if (!existingProject.rowCount) await client.query('INSERT INTO project_environments(id,name) VALUES($1,$2)',[projectEnvironmentId,projectEnvironmentName]);
+      else if (existingProject.rows[0].name!==projectEnvironmentName) await client.query('UPDATE project_environments SET name=$2,updated_at=now() WHERE id=$1',[projectEnvironmentId,projectEnvironmentName]);
       const { rows: [board] } = await client.query('INSERT INTO boards(title,background,owner_id,workspace_id,project_environment_id) VALUES($1,$2,$3,$4,$5) RETURNING *', [title,background,userId,workspaceId,projectEnvironmentId]);
       await client.query('INSERT INTO board_members(board_id,user_id,role) VALUES($1,$2,$3)', [board.id,userId,'owner']);
       await client.query(`INSERT INTO board_architecture_contracts(board_id,reference_board_id)
@@ -317,7 +341,11 @@ class Service {
       await client.query('COMMIT');
       await this.features.record(userId,board.id,null,'board_created',`criou o quadro ${title}`);
       return board;
-    } catch (e) { await client.query('ROLLBACK'); throw e; } finally { client.release(); }
+    } catch (e) {
+      await client.query('ROLLBACK');
+      if ((e as {code?:string;constraint?:string}).code==='23505' && (e as {constraint?:string}).constraint==='boards_project_environment_one_board_idx') fail('Este projeto já possui um quadro. Abra o quadro existente em vez de criar outro.',409);
+      throw e;
+    } finally { client.release(); }
   }
   async board(boardId: string, userId: string) {
     await this.member(boardId,userId,true);
@@ -467,44 +495,11 @@ class Service {
     await this.member(boardId,userId,true);
     const source=await this.db.one('SELECT * FROM boards WHERE id=$1',[boardId]);
     if (!source) return fail('Quadro não encontrado.',404);
-    const title=body.title===undefined ? `${source.title} (cópia)` : value(body.title,'Título',160);
-    const client=await this.db.pool.connect();
-    try {
-      await client.query('BEGIN');
-      const {rows:[copy]}=await client.query(`INSERT INTO boards(title,background,description,owner_id,workspace_id,project_environment_id)
-        VALUES($1,$2,$3,$4,$5,$6) RETURNING *`,[title,source.background,source.description,userId,source.workspace_id,source.project_environment_id]);
-      await client.query('INSERT INTO board_members(board_id,user_id,role) VALUES($1,$2,$3)',[copy.id,userId,'owner']);
-      await client.query('INSERT INTO board_media(board_id,mime_type,data) SELECT $1,mime_type,data FROM board_media WHERE board_id=$2',[copy.id,boardId]);
-      const labelMap=new Map<string,string>();
-      const labels=await client.query('SELECT id,name,color FROM labels WHERE board_id=$1',[boardId]);
-      for (const label of labels.rows) {
-        const {rows:[newLabel]}=await client.query('INSERT INTO labels(board_id,name,color) VALUES($1,$2,$3) RETURNING id',[copy.id,label.name,label.color]);
-        labelMap.set(label.id,newLabel.id);
-      }
-      const cardMap=new Map<string,string>();
-      const lists=await client.query('SELECT id,title,position,color,collapsed FROM lists WHERE board_id=$1 AND archived_at IS NULL ORDER BY position,created_at',[boardId]);
-      for (const list of lists.rows) {
-        const {rows:[newList]}=await client.query('INSERT INTO lists(board_id,title,position,color,collapsed) VALUES($1,$2,$3,$4,$5) RETURNING id',[copy.id,list.title,list.position,list.color,list.collapsed]);
-        const cards=await client.query('SELECT * FROM cards WHERE list_id=$1 AND archived_at IS NULL ORDER BY position,created_at',[list.id]);
-        for (const card of cards.rows) {
-          const {rows:[newCard]}=await client.query(`INSERT INTO cards(list_id,title,description,position,start_date,due_date,reminder_minutes,recurrence,completed,kind,target_board_id,link_url,mirror_source_id,mirror_expanded)
-            VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING id`,[newList.id,card.title,card.description,card.position,card.start_date,card.due_date,card.reminder_minutes,card.recurrence,false,card.kind,card.target_board_id,card.link_url,card.mirror_source_id,card.mirror_expanded]);
-          cardMap.set(card.id,newCard.id);
-          const cardLabels=await client.query('SELECT label_id FROM card_labels WHERE card_id=$1',[card.id]);
-          for (const item of cardLabels.rows) await client.query('INSERT INTO card_labels(card_id,label_id) VALUES($1,$2)',[newCard.id,labelMap.get(item.label_id)]);
-          await this.copyCardContent(client,card.id,newCard.id);
-          await client.query('INSERT INTO card_assignees(card_id,user_id) SELECT $1,user_id FROM card_assignees WHERE card_id=$2',[newCard.id,card.id]);
-        }
-      }
-      for(const [oldId,newId] of cardMap){
-        const source=(await client.query('SELECT mirror_source_id FROM cards WHERE id=$1',[oldId])).rows[0]?.mirror_source_id;
-        if(source&&cardMap.has(source))await client.query('UPDATE cards SET mirror_source_id=$2 WHERE id=$1',[newId,cardMap.get(source)]);
-      }
-      await client.query('COMMIT');
-      await this.features.record(userId,copy.id,null,'board_copied',`copiou o quadro ${source.title}`);
-      return copy;
-    } catch(error) { await client.query('ROLLBACK'); throw error; }
-    finally { client.release(); }
+    assertOrbitFields(body,orbitArchitecture.boardCreate);
+    if (!this.features.access || !await this.features.access.has(userId,'projects.write')) fail('Copiar um quadro de projeto exige projects.write.',403);
+    const projectEnvironmentId=source.project_environment_id;
+    if (!projectEnvironmentId) fail('O quadro precisa estar vinculado a um projeto antes da cópia.',409);
+    fail('Uma cópia herda o mesmo projeto, que já possui seu quadro canônico. A duplicação foi bloqueada para preservar um quadro por projeto.',409);
   }
   private boardMemberships() {
     return new BoardMembershipService({
@@ -863,13 +858,14 @@ class Service {
       return {ok:true};
     } catch(error) { await client.query('ROLLBACK'); throw error; } finally { client.release(); }
   }
-  async createCard(listId: string,userId: string,body: Payload) {
+  async createCard(listId: string,userId: string,body: Payload,initialDescription?:string) {
     assertOrbitFields(body,orbitArchitecture.cardCreate);
     const title=value(body.title,'Título',300);
+    if(initialDescription!==undefined){if(typeof initialDescription!=='string'||!initialDescription.trim()||initialDescription.length>20_000)fail('Descrição inicial inválida.',400);this.assertCardTextSafe(initialDescription)}
     const boardId=await this.listBoard(listId,userId);const kind=await this.classifyTitle(title,userId);const cardTypeId=kind.kind==='normal'?await this.cardTypes.resolveForCreate(boardId,userId,body.card_type_id):null;
-    return (await this.createCards(listId,userId,[title],body.position,cardTypeId||undefined))[0];
+    return (await this.createCards(listId,userId,[title],body.position,cardTypeId||undefined,initialDescription))[0];
   }
-  private async createCards(listId: string,userId: string,titles: string[],requestedPosition: unknown,cardTypeId?:string) {
+  private async createCards(listId: string,userId: string,titles: string[],requestedPosition: unknown,cardTypeId?:string,initialDescription?:string) {
     for(const title of titles)this.assertCardTextSafe(title);
     const boardId=await this.listBoard(listId,userId);
     const kinds=await Promise.all(titles.map(title=>this.classifyTitle(title,userId)));
@@ -889,7 +885,8 @@ class Service {
       for (let titleIndex=0;titleIndex<titles.length;titleIndex++) {
         const title=titles[titleIndex],kind=kinds[titleIndex];
         const dueDate=kind.kind==='normal'?dueDateFromTitle(title):null;
-        const card: {id:string;title:string;card_revision:number}=(await client.query('INSERT INTO cards(list_id,title,description,position,due_date,kind,target_board_id,link_url) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *',[listId,title,title,order.length+created.length,dueDate,kind.kind,kind.targetBoardId,kind.linkUrl])).rows[0];
+        const description=titleIndex===0&&initialDescription!==undefined?initialDescription:title;
+        const card: {id:string;title:string;card_revision:number}=(await client.query('INSERT INTO cards(list_id,title,description,position,due_date,kind,target_board_id,link_url) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *',[listId,title,description,order.length+created.length,dueDate,kind.kind,kind.targetBoardId,kind.linkUrl])).rows[0];
         if(cardTypeId&&kind.kind==='normal')await client.query('INSERT INTO card_plugin_layouts(card_id,card_type_id) VALUES($1,$2) ON CONFLICT(card_id) DO UPDATE SET card_type_id=EXCLUDED.card_type_id',[card.id,cardTypeId]);
         created.push(card);
       }
@@ -1145,7 +1142,7 @@ class Service {
 
 @Controller()
 class ApiController {
-  constructor(@Inject(Service) private service: Service,@Inject(PromptSessionsService) private prompts:PromptSessionsService,@Inject(PluginRegistry) private plugins:PluginRegistry,@Inject(Db) private db:Db,@Inject(BackupService) private backupService:BackupService,@Inject(QueueManagement) private queues:QueueManagement,@Inject(AuthLifecycle) private auth:AuthLifecycle,@Inject(MfaService) private mfa:MfaService,@Inject(SocialLoginService) private socialLogin:SocialLoginService,@Inject(RequestRateLimiter) private requestLimits:RequestRateLimiter) {}
+  constructor(@Inject(Service) private service: Service,@Inject(PromptSessionsService) private prompts:PromptSessionsService,@Inject(PluginRegistry) private plugins:PluginRegistry,@Inject(Db) private db:Db,@Inject(AccessService) private access:AccessService,@Inject(BackupService) private backupService:BackupService,@Inject(QueueManagement) private queues:QueueManagement,@Inject(AuthLifecycle) private auth:AuthLifecycle,@Inject(MfaService) private mfa:MfaService,@Inject(SocialLoginService) private socialLogin:SocialLoginService,@Inject(RequestRateLimiter) private requestLimits:RequestRateLimiter) {}
   private async checkRequestLimit(operation:string,req:Request,response:Response,identity:string,identityLimit:number,originLimit:number,windowMs:number){
     const origin=req.ip||req.socket.remoteAddress||'unknown';
     const result=await this.requestLimits.consume(operation,[{kind:'identity',value:identity,limit:identityLimit},{kind:'origin',value:origin,limit:originLimit}],windowMs);
@@ -1163,6 +1160,52 @@ class ApiController {
   @Get('health') health() { return { status: 'ok' }; }
   private hiddenPluginIds(){return new Set((process.env.ORBIT_HIDDEN_PLUGINS||'').split(',').map(id=>id.trim()).filter(Boolean))}
   @Get('plugins') pluginsCatalog(){const hidden=this.hiddenPluginIds();return {plugins:this.plugins.catalog().filter(plugin=>!hidden.has(plugin.id))}}
+  @Get('plugin-store/catalog') async pluginStoreCatalog(@Req() req:Request){const actorId=this.service.user(req);return callForgeCodex({actorId,operation:'plugin_catalog'})}
+  @Post('plugin-store/demands') async createPluginStoreDemands(@Req() req:Request,@Body() body:Payload){
+    const actorId=this.service.user(req);
+    if(!body||Object.keys(body).some(key=>key!=='changes')||!Array.isArray(body.changes)||body.changes.length<1||body.changes.length>30)fail('Selecione até 30 demandas e seus projetos de destino.',400);
+    const changes=body.changes as Payload[];
+    if(changes.some(change=>!change||Object.keys(change).some(key=>!['pluginId','action','boardId'].includes(key))||typeof change.pluginId!=='string'||typeof change.boardId!=='string'||!['install','remove'].includes(String(change.action)))||new Set(changes.map(change=>`${change.boardId}:${change.pluginId}`)).size!==changes.length)fail('Lista de plugins inválida.',400);
+    const catalog=await callForgeCodex({actorId,operation:'plugin_catalog'}) as {plugins?:Array<{id:string;name:string;version:string;description?:string;dependencies?:string[];parentPlugin?:string|null}>};
+    if(!Array.isArray(catalog?.plugins))return fail('O Forge retornou um catálogo inválido.',502);
+    const byId=new Map(catalog.plugins.map(plugin=>[plugin.id,plugin]));
+    for(const change of changes)if(!byId.has(change.pluginId as string))fail(`Plugin indisponível no catálogo conciliado do Forge: ${String(change.pluginId)}.`,409);
+    const targets=new Map<string,{board:{id:string;title:string;project_environment_id:string;project_environment_name:string|null};listId:string}>();
+    for(const change of changes){
+      const boardId=change.boardId as string;
+      if(targets.has(boardId))continue;
+      const board=await this.db.one<{id:string;title:string;project_environment_id:string;project_environment_name:string|null;closed_at:Date|null;is_inbox:boolean;is_collection:boolean}>("SELECT id,title,project_environment_id,project_environment_name,closed_at,is_inbox,is_collection FROM boards WHERE id=$1",[boardId]);
+      if(!board||board.closed_at||board.is_inbox||board.is_collection||!board.project_environment_id)return fail('Um dos projetos selecionados não tem um quadro de desenvolvimento ativo.',409);
+      if(!await this.access.boardPermission(board.id,actorId,'boards.write'))return fail('Você não pode criar demandas em um dos projetos selecionados.',403);
+      const list=await this.db.one<{id:string}>("SELECT id FROM lists WHERE board_id=$1 AND archived_at IS NULL ORDER BY CASE WHEN lower(title) IN ('backlog','a fazer','to do') THEN 0 ELSE 1 END,position,id LIMIT 1",[board.id]);
+      if(!list)return fail(`O quadro ${board.title} não tem uma lista ativa para receber demandas.`,409);
+      targets.set(boardId,{board,listId:list.id});
+    }
+    const created:Array<{id:string;title:string;pluginId:string;action:string}> = [];
+    for(const change of changes){
+      const plugin=byId.get(change.pluginId as string)!;
+      const target=targets.get(change.boardId as string)!;
+      const {board,listId}=target;
+      const action=change.action as 'install'|'remove';
+      const verb=action==='install'?'Instalar':'Remover';
+      const title=`${verb} plugin ${plugin.name} · ${plugin.id}`;
+      const dependencies=(plugin.dependencies||[]).join(', ')||'nenhuma declarada';
+      const description=[
+        '## Demanda da Loja de Plugins Orbita',
+        `- Ação solicitada: ${action==='install'?'instalação física':'remoção física'}`,
+        `- Projeto/ambiente: ${board.project_environment_name||board.project_environment_id} (${board.project_environment_id})`,
+        `- Plugin: ${plugin.id} · versão conciliada ${plugin.version}`,
+        `- Dependências declaradas: ${dependencies}`,
+        '',
+        'Executar exclusivamente pelo Forge, no projeto associado a este quadro. Resolver o diretório do produto pelo catálogo de ambientes do Forge; não aceitar caminho de filesystem enviado pela interface. Na instalação, copiar os arquivos físicos versionados do Forge para o diretório de plugins do produto, incluindo dependências base necessárias, sem symlink, submodule ou referência remota. Na remoção, retirar pacote, configuração e recursos do plugin juntos; bloquear se outro plugin instalado depender dele. Atualizar o manifesto físico do produto, a configuração de plugins daquele runtime e os metadados usados pela exportação do projeto. Preservar isolamento de banco e dados; não alterar outros produtos nem publicar/deployar automaticamente.',
+        '',
+        'Conciliar primeiro o conjunto completo de plugins no Forge e executar a validação Core antes de considerar a demanda concluída. Se ainda não existir manifesto do pacote, rastrear no Forge as fontes, imports, recursos e migrações necessários e criar o manifesto versionado antes da cópia; se a completude ou compatibilidade não puder ser provada, bloquear a execução e registrar a lacuna no cartão.'
+      ].join('\n');
+      const card=await this.service.createCard(listId,actorId,{title},description);
+      created.push({id:card.id,title:card.title,pluginId:plugin.id,action});
+    }
+    return {ok:true,demands:created};
+  }
   @Patch('plugins/:id') async setPluginEnabled(@Req() req:Request,@Param('id') id:string,@Body() body:Payload){this.service.user(req);if(!this.plugins.isInstalled(id))return fail('O plugin não está instalado nesta instância.',404);if(typeof body.enabled!=='boolean')fail('Estado do plugin inválido.');const enabled=body.enabled as boolean;assertAiCodeDevelopmentPluginCanBeEnabled(orbitContextRuntime,id,enabled);try{this.plugins.getById(id)}catch(error){return fail((error as Error).message,404)}if((REQUIRED_BOARD_VIEW_PLUGIN_IDS as readonly string[]).includes(id)&&!enabled){const client=await this.db.pool.connect();try{await client.query('BEGIN');await client.query("SELECT pg_advisory_xact_lock(hashtextextended('orbit.required-board-view',0))");const rows=await client.query<{plugin_id:string;enabled:boolean}>('SELECT plugin_id,enabled FROM plugin_settings WHERE plugin_id=ANY($1::text[])',[REQUIRED_BOARD_VIEW_PLUGIN_IDS]);const states=new Map(rows.rows.map(row=>[row.plugin_id,row.enabled]));if(!hasBoardViewAfterChange(states,id,enabled))fail('Mantenha ativo pelo menos um modo de quadro: Quadro visual ou Gestão estruturada.',409);await client.query('INSERT INTO plugin_settings(plugin_id,enabled) VALUES($1,$2) ON CONFLICT(plugin_id) DO UPDATE SET enabled=EXCLUDED.enabled,updated_at=now()',[id,enabled]);await client.query('COMMIT')}catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}}else await this.db.query('INSERT INTO plugin_settings(plugin_id,enabled) VALUES($1,$2) ON CONFLICT(plugin_id) DO UPDATE SET enabled=EXCLUDED.enabled,updated_at=now()',[id,enabled]);this.plugins.setEnabled(id,enabled);this.service.pluginsChanged(id);return {id,enabled}}
   @Get('backups') async backups(@Req() req:Request){try{return await this.backupService.list(this.service.user(req))}catch(error){return fail((error as Error).message,409)}}
   @Get('backups/options') async backupOptions(@Req() req:Request){return this.backupService.options(this.service.user(req))}
@@ -1294,6 +1337,7 @@ class ApiController {
   @Post('cards/:id/prompt-runs/:runId/answer') answerPrompt(@Req() req:Request,@Param('id') id:string,@Param('runId') runId:string,@Body() body:Payload){return this.prompts.answerRun(id,runId,this.service.user(req),body);}
   @Post('cards/:id/prompt-runs/:runId/cancel') cancelPrompt(@Req() req:Request,@Param('id') id:string,@Param('runId') runId:string){return this.prompts.cancelRun(id,runId,this.service.user(req));}
   @Get('boards') boards(@Req() req: Request,@Query('status') status='active') { return this.service.boards(this.service.user(req),status); }
+  @Get('project-environments') projectEnvironments(@Req() req: Request) { return this.service.projectEnvironments(this.service.user(req)); }
   @Post('boards') createBoard(@Req() req: Request,@Body() body: Payload) { return this.service.createBoard(this.service.user(req),body); }
   @Get('boards/:id') board(@Req() req: Request,@Param('id') id: string) { return this.service.board(id,this.service.user(req)); }
   @Patch('boards/:id') updateBoard(@Req() req: Request,@Param('id') id: string,@Body() body: Payload) { return this.service.updateBoard(id,this.service.user(req),body); }
@@ -1349,7 +1393,7 @@ class ApiController {
   @Delete('checklist/:id') deleteChecklist(@Req() req: Request,@Param('id') id: string) { return this.service.deleteChecklist(id,this.service.user(req)); }
 }
 
-@Module({ imports:[AiPluginModule], providers: [EnvironmentControl,CoreCompatibilityReport,VaultService,RecordCardsService,ExtensionRecords,DocumentScanner,MonitoringService,QueueManagement,...aiCardProviders,LabelsManagerService,CardLayoutsService,CardTypesService,BoardViewsService,AccessManagement,AccessService,AccessGuard,AuthLifecycle,MfaService,SocialLoginService,{provide:'AUTH_MAILER',useClass:SmtpAuthMailer},RequestRateLimiter,WorkspacesService,WorkspaceBrandingService,AlexaOrbitService,MetaWhatsAppAssistantService,AlexaSecurity,{provide:META_WHATSAPP_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),updateCard:(card:string,owner:string,patch:Record<string,unknown>)=>service.updateCard(card,owner,patch)}),inject:[Service]},{provide:ORBIT_VOICE_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),scheduleCard:(card:string,owner:string,schedule:unknown)=>service.updateCard(card,owner,{schedule})}),inject:[Service]},CloudflareTunnelPlugin, Db, OrbitKnowledgeRetentionService, FeaturesService, Service, CardExtensionsService, OrbitEvents, PromptSessionsService, ProjectRegistry, SecretVault, GoogleCredentials,GoogleDriveBackupPlugin,BackupService,PluginNotifications,WebhooksService, OrbitCardCalendarSource, GoogleCalendarPlugin, CalendarService, MailConnectionClient, GmailProvider, OutlookMailProvider, MailService, GitHubClient, GitPlugin, GitHubPlugin, DropboxClient, DropboxPlugin, MicrosoftGraphClient, MicrosoftGraphSubscriptionManager, OutlookCalendarPlugin, MicrosoftTeamsPlugin, PlannerPlugin,LocalCommandExecutor,SshCommandExecutor,DeliveryCredentialService,DeliveryGitService,DeliveryHandlers,DeliveryManagement,DeliveryRunner,
+@Module({ imports:[AiPluginModule], providers: [EnvironmentOperations,CoreCompatibilityReport,PlatformHealthService,ReleaseOperationsService,RagMonitoringService,EnvironmentProvisioningService,SpiderOperationsService,VaultService,RecordCardsService,ExtensionRecords,DocumentScanner,MonitoringService,QueueManagement,...aiCardProviders,LabelsManagerService,CardLayoutsService,CardTypesService,BoardViewsService,AccessManagement,AccessService,AccessGuard,AuthLifecycle,MfaService,SocialLoginService,{provide:'AUTH_MAILER',useClass:SmtpAuthMailer},RequestRateLimiter,WorkspacesService,WorkspaceBrandingService,AlexaOrbitService,MetaWhatsAppAssistantService,AlexaSecurity,{provide:META_WHATSAPP_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),updateCard:(card:string,owner:string,patch:Record<string,unknown>)=>service.updateCard(card,owner,patch)}),inject:[Service]},{provide:ORBIT_VOICE_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),scheduleCard:(card:string,owner:string,schedule:unknown)=>service.updateCard(card,owner,{schedule})}),inject:[Service]},CloudflareTunnelPlugin, Db, OrbitKnowledgeRetentionService, FeaturesService, Service, CardExtensionsService, OrbitEvents, PromptSessionsService, ProjectRegistry, SecretVault, GoogleCredentials,GoogleDriveBackupPlugin,BackupService,PluginNotifications,WebhooksService, OrbitCardCalendarSource, GoogleCalendarPlugin, CalendarService, MailConnectionClient, GmailProvider, OutlookMailProvider, MailService, GitHubClient, GitPlugin, GitHubPlugin, DropboxClient, DropboxPlugin, MicrosoftGraphClient, MicrosoftGraphSubscriptionManager, OutlookCalendarPlugin, MicrosoftTeamsPlugin, PlannerPlugin,LocalCommandExecutor,SshCommandExecutor,DeliveryCredentialService,DeliveryGitService,DeliveryHandlers,DeliveryManagement,DeliveryRunner,
   {provide:BackupDestinationRegistry,useFactory:(drive:GoogleDriveBackupPlugin)=>{const registry=new BackupDestinationRegistry();registry.register(drive);return registry},inject:[GoogleDriveBackupPlugin]},
   {provide:CommandExecutorRegistry,useFactory:(local:LocalCommandExecutor,ssh:SshCommandExecutor)=>{const registry=new CommandExecutorRegistry();registry.register(local);registry.register(ssh);return registry},inject:[LocalCommandExecutor,SshCommandExecutor]},
   {provide:DeploymentStrategyRegistry,useFactory:()=>new DeploymentStrategyRegistry()},
@@ -1357,7 +1401,7 @@ class ApiController {
   {provide:StepHandlerRegistry,useFactory:(handlers:DeliveryHandlers,deployments:DeploymentStrategyRegistry,promotions:PromotionStrategyRegistry)=>{const registry=new StepHandlerRegistry();handlers.register(registry,deployments,promotions);return registry},inject:[DeliveryHandlers,DeploymentStrategyRegistry,PromotionStrategyRegistry]},
   {provide:CalendarSourceRegistry,useFactory:(orbit:OrbitCardCalendarSource,google:GoogleCalendarPlugin,outlook:OutlookCalendarPlugin)=>{const registry=new CalendarSourceRegistry();registry.register(orbit);registry.register(google);registry.register(outlook);return registry;},inject:[OrbitCardCalendarSource,GoogleCalendarPlugin,OutlookCalendarPlugin]},
   {provide:MailProviderRegistry,useFactory:(gmail:GmailProvider,outlook:OutlookMailProvider)=>{const registry=new MailProviderRegistry();registry.register(gmail);registry.register(outlook);return registry;},inject:[GmailProvider,OutlookMailProvider]},
-  {provide:PluginRegistry,useFactory:async(db:Db,ai:CodexAiService,google:GoogleCalendarPlugin,mail:MailService,github:GitHubPlugin,git:GitPlugin,dropbox:DropboxPlugin,outlook:OutlookCalendarPlugin,teams:MicrosoftTeamsPlugin,planner:PlannerPlugin,ssh:SshCommandExecutor,delivery:DeliveryRunner,deliveryGit:DeliveryGitService,backups:BackupService,cloudflare:CloudflareTunnelPlugin)=>{const registry=new PluginRegistry(orbitContextRuntime);registry.register(labelsPlugin);registry.register(notebooksPlugin);registry.register(aiPluginDefinition(ai));registry.register(codexIdePlugin);registry.register(softwareDevelopmentPlugin);registry.register(environmentManagementPlugin);registry.register(controlConsolePlugin);registry.register(visualBoardPlugin);registry.register(structuredViewPlugin);registry.register(collectionsPlugin);registry.register(projectBoardsPlugin);registry.register(vaultPlugin);registry.register(processBoardPlugin);registry.register(recordCardsPlugin);registry.register(workspacesPlugin);registry.register(workspaceBrandingPlugin);registry.register(webhooksPlugin);for(const plugin of [...genericPlugins,auditHistoryPlugin])registry.register(plugin);registry.register(alexaOrbitPluginDefinition);registry.setEnabled('alexa-orbit',false);registry.register(metaWhatsAppAssistantPlugin);registry.setEnabled('meta-whatsapp-assistant',false);registry.setInstalled('meta-whatsapp-assistant',false);registry.register(cloudflareTunnelPluginDefinition(cloudflare));registry.setEnabled('cloudflare-tunnel',false);registry.register(cardNotificationPlugin);registry.register(googleCalendarPluginDefinition(google));registry.register(googleDriveBackupPluginDefinition(backups));registry.register(mailPluginDefinition('gmail','Gmail',mail));registry.register(mailPluginDefinition('outlook_mail','Outlook Mail',mail));registry.register(githubPluginDefinition(github));registry.register(gitPluginDefinition(git,deliveryGit));registry.register(sshPluginDefinition(ssh));registry.register(deliveryPluginDefinition(delivery));registry.register(dropboxPluginDefinition(dropbox));registry.register(outlookCalendarPluginDefinition(outlook));registry.register(microsoftTeamsPluginDefinition(teams));registry.register(plannerPluginDefinition(planner));for(const state of await db.query<{plugin_id:string;enabled:boolean}>('SELECT plugin_id,enabled FROM plugin_settings')){try{registry.setEnabled(state.plugin_id,state.enabled)}catch{continue}}for(const row of await db.query<{plugin_id:string;installed:boolean}>('SELECT plugin_id,installed FROM plugin_installations')){try{registry.setInstalled(row.plugin_id,row.installed)}catch{continue}}backups.setVaultAvailability(()=>registry.isEnabled('vault'));ai.setAvailability(()=>registry.isEnabled('ai'));return registry;},inject:[Db,CodexAiService,GoogleCalendarPlugin,MailService,GitHubPlugin,GitPlugin,DropboxPlugin,OutlookCalendarPlugin,MicrosoftTeamsPlugin,PlannerPlugin,SshCommandExecutor,DeliveryRunner,DeliveryGitService,BackupService,CloudflareTunnelPlugin]}, CardExecutionService,CodexIdeService], controllers: [LabelsManagerController,EnvironmentManagementController,SpiderOperationsProxyController,CodexIdeController,VaultController,RecordCardsController,ExtensionRecordsController,WebhooksController,AuditHistoryController,MonitoringController,CardLayoutsController,CardImpactController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,AlexaOrbitController,MetaWhatsAppAssistantController,CloudflareTunnelController, ApiController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CardExecutionController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController,WorkspaceBrandingController,PublicWorkspaceBrandingController] })
+  {provide:PluginRegistry,useFactory:async(db:Db,ai:CodexAiService,google:GoogleCalendarPlugin,mail:MailService,github:GitHubPlugin,git:GitPlugin,dropbox:DropboxPlugin,outlook:OutlookCalendarPlugin,teams:MicrosoftTeamsPlugin,planner:PlannerPlugin,ssh:SshCommandExecutor,delivery:DeliveryRunner,deliveryGit:DeliveryGitService,backups:BackupService,cloudflare:CloudflareTunnelPlugin)=>{const registry=new PluginRegistry(orbitContextRuntime);registry.register(labelsPlugin);registry.register(notebooksPlugin);registry.register(aiPluginDefinition(ai));registry.register(codexIdePlugin);registry.register(softwareDevelopmentPlugin);registry.register(environmentManagementPlugin);registry.register(platformOperationsPlugin);registry.register(visualBoardPlugin);registry.register(structuredViewPlugin);registry.register(collectionsPlugin);registry.register(projectBoardsPlugin);registry.register(vaultPlugin);registry.register(processBoardPlugin);registry.register(recordCardsPlugin);registry.register(workspacesPlugin);registry.register(workspaceBrandingPlugin);registry.register(webhooksPlugin);for(const plugin of [...genericPlugins,auditHistoryPlugin])registry.register(plugin);registry.register(alexaOrbitPluginDefinition);registry.setEnabled('alexa-orbit',false);registry.register(metaWhatsAppAssistantPlugin);registry.setEnabled('meta-whatsapp-assistant',false);registry.setInstalled('meta-whatsapp-assistant',false);registry.register(cloudflareTunnelPluginDefinition(cloudflare));registry.setEnabled('cloudflare-tunnel',false);registry.register(cardNotificationPlugin);registry.register(googleCalendarPluginDefinition(google));registry.register(googleDriveBackupPluginDefinition(backups));registry.register(mailPluginDefinition('gmail','Gmail',mail));registry.register(mailPluginDefinition('outlook_mail','Outlook Mail',mail));registry.register(githubPluginDefinition(github));registry.register(gitPluginDefinition(git,deliveryGit));registry.register(sshPluginDefinition(ssh));registry.register(deliveryPluginDefinition(delivery));registry.register(dropboxPluginDefinition(dropbox));registry.register(outlookCalendarPluginDefinition(outlook));registry.register(microsoftTeamsPluginDefinition(teams));registry.register(plannerPluginDefinition(planner));for(const state of await db.query<{plugin_id:string;enabled:boolean}>('SELECT plugin_id,enabled FROM plugin_settings')){try{registry.setEnabled(state.plugin_id,state.enabled)}catch{continue}}for(const row of await db.query<{plugin_id:string;installed:boolean}>('SELECT plugin_id,installed FROM plugin_installations')){try{registry.setInstalled(row.plugin_id,row.installed)}catch{continue}}backups.setVaultAvailability(()=>registry.isEnabled('vault'));ai.setAvailability(()=>registry.isEnabled('ai'));return registry;},inject:[Db,CodexAiService,GoogleCalendarPlugin,MailService,GitHubPlugin,GitPlugin,DropboxPlugin,OutlookCalendarPlugin,MicrosoftTeamsPlugin,PlannerPlugin,SshCommandExecutor,DeliveryRunner,DeliveryGitService,BackupService,CloudflareTunnelPlugin]}, CardExecutionService,CodexIdeService], controllers: [LabelsManagerController,EnvironmentManagementController,SpiderOperationsProxyController,CodexIdeController,VaultController,RecordCardsController,ExtensionRecordsController,WebhooksController,AuditHistoryController,MonitoringController,CardLayoutsController,CardImpactController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,AlexaOrbitController,MetaWhatsAppAssistantController,CloudflareTunnelController, ApiController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CardExecutionController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController,WorkspaceBrandingController,PublicWorkspaceBrandingController] })
 class AppModule {}
 
 async function bootstrap() {
@@ -1449,7 +1493,7 @@ async function bootstrap() {
   app.get(AccessService).onRevoke(user=>sockets.in(`user:${user}`).disconnectSockets(true));
   events.attach(sockets);
   await app.listen(Number(process.env.API_PORT || 4000), process.env.API_HOST || '0.0.0.0');
-  app.get(StepHandlerRegistry).register(environmentUpdateStep(app.get(EnvironmentControl)));
+  app.get(StepHandlerRegistry).register(environmentUpdateStep(app.get(EnvironmentOperations)));
   const deliveryRunner=app.get(DeliveryRunner);
   if(process.env.ORBIT_ENV!=='development'||process.env.ORBIT_ALLOW_EXTERNAL_AUTOMATION==='true'){
     if(plugins.isEnabled('delivery'))void deliveryRunner.recoverQueued();

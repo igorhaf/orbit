@@ -10,11 +10,11 @@ The plugins are registered in Forge and start disabled. Enable the base and a co
 - Maximum depth 3, 80 pages, 512 KB per page, 8 seconds per request, and three redirects. Forms and active content are removed; common email/phone/CPF/CNPJ/credential patterns are redacted.
 - Arbitrary public text can still contain names or other PII that a generic parser cannot reliably identify. Evidence remains pending human review and is never sent to Codex until explicitly approved for AI. Review is the privacy boundary for content that cannot be detected mechanically.
 - Codex gets excerpts as untrusted reference data through `completeUntrustedText`; shell, unified-exec, code-mode, and code-mode search tools are disabled. The output is a draft only. Every demand remains `review_required` until an explicit approval.
-- Approved demands are exposed to Control through a machine-token read API; Forge does not write to any Workspace database. The Control importer must use the authenticated Workspace API and preserve the evidence URL, excerpt, classification, and review status.
+- Approved demands are exposed to Workspace through an authenticated machine-token API; Forge does not write to any Workspace database. The Workspace importer must use the authenticated Workspace API and preserve the evidence URL, excerpt, classification, and review status.
 
-## Forge to Control API
+## Forge to Workspace API
 
-Configure `ORBIT_SPIDER_CONTROL_API_TOKEN` in Forge and the same value as `ORBIT_SPIDER_FORGE_API_TOKEN` in Control. Generate a random token with at least 32 characters.
+Configure `ORBIT_SPIDER_WORKSPACE_API_TOKEN` in Forge and the same value as `ORBIT_SPIDER_FORGE_API_TOKEN` in Workspace. Generate a random token with at least 32 characters.
 
 - `GET /spider-operations/jobs?limit=100&after=<cursor>` returns bounded operational summaries.
 - `GET /spider-operations/jobs/:id/logs?after=<cursor>` returns safe operational events without source bodies or URLs.

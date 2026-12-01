@@ -379,7 +379,7 @@ try {
     }
   };
   if (workspacePlugins) {
-    const excludedForProducts = new Set(['adope-site', 'codex-ide', 'control-console', 'environment-control-client', 'environment-management', 'software-development']);
+    const excludedForProducts = new Set(['adope-site', 'codex-ide', 'environment-management', 'platform-operations', 'software-development']);
     const rumoPlugins = new Set([...workspacePlugins].filter(plugin => !excludedForProducts.has(plugin)));
     // Meta's assistant and Trello are Rumo-only integrations; Gastro has no AI capabilities.
     const rumoOnlyPlugins = new Set(['meta-whatsapp-assistant', 'trello']);

@@ -112,6 +112,7 @@ export type Board = {
   ai_global_model?: string | null;
   ai_global_effort?: AiEffort | null;
 };
+export type ProjectEnvironment = { id: string; name: string; available: boolean };
 export type AiModel = {id:string;name:string;version:string};
 export type AiEffort = 'low'|'medium'|'high'|'xhigh';
 export type AiProject = {id:string;name:string;local_path:string;ai_default_model:string|null;ai_default_effort:AiEffort|null;created_at:string;updated_at:string;is_internal_orbit?:boolean};

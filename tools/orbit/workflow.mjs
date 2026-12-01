@@ -226,7 +226,7 @@ async function action(state, payload, context) {
     if (supplied && supplied!==state.runtime.id) throw failure('Generator runtime differs from the project runtime.', 'scope-denied');
     if (!supplied) args.push('--runtime',state.runtime.id);
   }
-  if (spec.command==='generate' && args[0]==='product' && state.runtime.id!=='control') throw failure('New product environments may only be created from Orbita Control.', 'scope-denied');
+  if (spec.command==='generate' && args[0]==='product' && state.runtime.id!=='prod') throw failure('New product environments may only be created from Orbita Workspace.', 'scope-denied');
   if (spec.command==='generate' && args[0]==='plugin' && state.runtime.id!=='dev') throw failure('Plugin source and versioning are owned by Forge.', 'scope-denied');
   const before=capture(context.root); scopeCheck(context.root,state,delta(state.baseline,before));
   const plan=await generate(spec.command,args,context);

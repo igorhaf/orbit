@@ -1,6 +1,6 @@
 # Arquitetura atual da Orbita
 
-O monorepo usa uma única branch `main`. Forge e Workspace são os runtimes-base, identificados tecnicamente por `dev` e `prod`; Safdoulas, Suindá, Gastro Oceânica, Rumo, Adope e Control ficam em `products/`, cada um com aplicação e dados próprios. Core é uma faixa de validação sem runtime ou banco.
+O monorepo usa uma única branch `main`. Forge e Workspace são os runtimes-base, identificados tecnicamente por `dev` e `prod`; Safdoulas, Suindá, Gastro Oceânica, Rumo e Adope ficam em `products/`, cada um com aplicação e dados próprios. Core é uma faixa de validação sem runtime ou banco.
 
 | Produto | Runtime | Aplicação | Web / API reservadas |
 | --- | --- | --- | --- |
@@ -10,7 +10,6 @@ O monorepo usa uma única branch `main`. Forge e Workspace são os runtimes-base
 | Suindá | `suinda` | `products/suinda/app` | `3003` / `4004` |
 | Gastro Oceânica | `gastro-oceanica` | `products/gastro-oceanica/app` | `3011` / `4011` |
 | Rumo | `rumo` | `products/rumo/app` | `3012` / `4012` |
-| Orbita Control | `control` | `products/control/app` | `3013` / `4013` |
 | Adope | `adope` | `products/adope/app` | conforme o perfil local |
 
 As portas são reservas de configuração, não prova de disponibilidade. A instalação atual executa aplicações diretamente no sistema operacional, com serviços nativos `systemd --user` e PostgreSQL local. Não há imagens, containers ou Compose como parte da operação do projeto. Os arquivos de ambiente e unidades de serviço são privados da máquina; segredos e bancos não entram no Git.
@@ -34,13 +33,13 @@ Os serviços locais são configurados fora do repositório, em arquivos do usuá
 
 ## Governança e responsabilidade
 
-Workspace é a superfície gráfica e o registro das demandas. Toda alteração de código, inclusive em Workspace, Control e Forge, é encaminhada ao executor do Forge. Forge mantém a fonte de verdade e reconcilia plugins, contratos, dependências, permissões, eventos, schemas e definições dos quadros. A faixa Core valida a base limpa e os plugins reconciliados sem montar um runtime de produto.
+Workspace é a superfície gráfica e o registro das demandas. Toda alteração de código, inclusive em Workspace e Forge, é encaminhada ao executor do Forge. Forge mantém a fonte de verdade e reconcilia plugins, contratos, dependências, permissões, eventos, schemas e definições dos quadros. A faixa Core valida a base limpa e os plugins reconciliados sem montar um runtime de produto.
 
-Somente Control cadastra ambientes e administra instalação/remoção de plugins por meio de operações autenticadas. Control monitora os ambientes, incluindo Forge, sem executar desenvolvimento nem acessar diretamente bancos de outros runtimes. Workspace pode apresentar fluxos administrativos por APIs autenticadas, sem assumir a autoridade do Control. A Loja não deve ser apresentada como operacional enquanto o ciclo completo de instalação e remoção não estiver disponível.
+Workspace cadastra ambientes, reúne as operações administrativas e monitora os runtimes, incluindo Forge, sem executar desenvolvimento nem acessar diretamente bancos dos outros produtos. O Control foi descontinuado e não possui runtime, banco ou quadro. A Loja não deve ser apresentada como operacional enquanto o ciclo completo de instalação e remoção não estiver disponível.
 
-O painel `/architecture` do Control representa em tempo real o fluxo Workspace → contexto autorizado → Forge → validação Core e a saúde de cada produto. Ele atualiza o estado de Web/API em ciclos de 5 segundos e os agregados de RAG/contexto em 10 segundos. Componentes sem telemetria ficam como “sem sinal”; Core é exibido como validação sob demanda, nunca como runtime.
+O painel `/architecture` do Workspace representa em tempo real o fluxo Workspace → contexto autorizado → Forge → validação Core e a saúde de cada produto. Ele atualiza o estado de Web/API em ciclos de 5 segundos e os agregados de RAG/contexto em 10 segundos. Componentes sem telemetria ficam como “sem sinal”; Core é exibido como validação sob demanda, nunca como runtime.
 
-A execução de plugins e as configurações de cada ambiente permanecem isoladas. Capacidades de IA assistiva, memória, RAG, embeddings e caches só são montadas em produtos explicitamente habilitados; Control apenas lê métricas autorizadas. Dados de saúde e outros dados sensíveis não podem ser compartilhados entre runtimes.
+A execução de plugins e as configurações de cada ambiente permanecem isoladas. Capacidades de IA assistiva, memória, RAG, embeddings e caches só são montadas em produtos explicitamente habilitados; Workspace apenas lê métricas autorizadas. Dados de saúde e outros dados sensíveis não podem ser compartilhados entre runtimes.
 
 ## Compatibilidade e fontes compartilhadas
 
