@@ -9,7 +9,7 @@
     "orbit": "node tools/orbit/cli.mjs",
     "check": "node tools/orbit/cli.mjs check",
     "check:milestone": "node tools/orbit/cli.mjs check --milestone --run",
-    "test": "node --test --test-concurrency=1 tools/orbit/*.test.mjs",
+    "test": "ORBIT_TEST_RUNTIME=dev node --test --test-concurrency=1 tools/orbit/*.test.mjs",
     "catalog": "node tools/orbit/cli.mjs catalog",
     "impact": "node tools/orbit/cli.mjs impact",
     "shared:check": "node tools/orbit/cli.mjs shared check",

@@ -151,6 +151,7 @@ test('plugin dependency edges include consumers without source imports and tooli
   const toolingCheck = tooling.checks.find(check => check.id === 'orbit-tooling');
   assert.ok(toolingCheck);
   assert.deepEqual(toolingCheck.command, ['node', '--test', '--test-concurrency=1', 'tools/orbit/feature.test.mjs']);
+  assert.deepEqual(toolingCheck.env, { ORBIT_TEST_RUNTIME: 'dev' });
   const conservative = analyzeImpact(root,{runtimes:[dev]},['tools/orbit/unpaired.mjs']);
   assert.ok(conservative.checks.find(check => check.id === 'orbit-tooling').command.includes('tools/orbit/other.test.mjs'));
   const workspaceChange = analyzeImpact(root,{runtimes:[dev]},['orbit.workspace.json']);

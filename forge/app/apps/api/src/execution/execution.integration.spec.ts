@@ -15,9 +15,10 @@ import {ProjectRegistry} from './project-registry';
 import {CardExecutionService} from './execution.service';
 import {emptyConfig} from './types';
 import {orbitContextRuntime} from '../orbit-architecture';
-import {canUseAiCodeDevelopment} from './runtime-code-policy';
+import {canExecuteCodeLocally} from './runtime-code-policy';
 import {PluginRegistry} from './registries';
 import {defineAction,defineCapability,definePlugin} from '../plugins/sdk';
+import {createBoardFixture} from '../test-support/board-fixture';
 
 async function cleanSyntheticProjectRoots(roots:string[]){
   const markerRoot=`/tmp/orbit-write-coordination-${process.getuid?.()}`;const marked:{dev:number;ino:number}[]=[];
@@ -26,7 +27,7 @@ async function cleanSyntheticProjectRoots(roots:string[]){
 }
 
 test('executable cards preserve normal cards and persist audited runs',async t=>{
-  if(!canUseAiCodeDevelopment(orbitContextRuntime)){t.skip(`Code execution is restricted in ${orbitContextRuntime}; policy is verified by runtime-code-policy integration tests.`);return;}
+  if(!canExecuteCodeLocally(orbitContextRuntime)){t.skip(`Local code execution is restricted in ${orbitContextRuntime}; Workspace dispatches development runs to Forge.`);return;}
   const db=new Db(),schema='execution_test_'+randomUUID().replaceAll('-',''),root=await mkdtemp(join('/dev/shm',`orbit-execution-test-${orbitContextRuntime}-${process.pid}-${randomUUID()}-`)),roots=[root];let projectRoot=root;
   await db.query(`CREATE SCHEMA ${schema}`);await db.pool.end();db.pool=new Pool({connectionString:process.env.DATABASE_URL,options:`-c search_path=${schema},public`});
   const features=new FeaturesService(db),projects=new ProjectRegistry(db),plugins=new PluginRegistry(),service=new CardExecutionService(db,features,projects,new OrbitEvents(),plugins);
@@ -34,7 +35,7 @@ test('executable cards preserve normal cards and persist audited runs',async t=>
     await db.query(await readFile(resolve(__dirname,'../../sql/schema.sql'),'utf8'));await db.query(await readFile(resolve(__dirname,'../../sql/pre-022-compat.sql'),'utf8'));
     await migrateVersions(db.pool);await migrateVersions(db.pool);assert.ok(((await db.one('SELECT count(*)::int n FROM schema_migrations'))?.n as number)>=2);
     const user=(await db.one("INSERT INTO users(name,email,password_hash) VALUES('Test',$1,'test') RETURNING id",[randomUUID()+'@example.invalid']))!.id;
-    const board=(await db.one("INSERT INTO boards(title,owner_id) VALUES('Test',$1) RETURNING id",[user]))!.id;
+    const board=await createBoardFixture(db,'Test',user);
     await db.query("INSERT INTO board_members(board_id,user_id,role) VALUES($1,$2,'owner')",[board,user]);
     const list=(await db.one("INSERT INTO lists(board_id,title,position) VALUES($1,'Ready',0) RETURNING id",[board]))!.id;
     const card=(await db.one("INSERT INTO cards(list_id,title,description) VALUES($1,'Card','Description') RETURNING id",[list]))!.id;

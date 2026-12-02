@@ -261,7 +261,7 @@ test('Gastro professional identifiers are encrypted and restored with the Orbita
 
 test('Gastro auxiliary contacts follow the observed required-name and optional-email contract', () => {
   const contact = gastroClinicPlugin.contributions!.recordKinds!.contact;
-  assert.ok(gastroClinicPlugin.contributions!.navigation!.some(item => item.href === '/extensions/gastro-clinic?kind=contact' && item.group?.id === 'gastro-people'));
+  assert.ok(gastroClinicPlugin.contributions!.navigation!.some(item => item.id === 'gastro-contacts' && item.href === '/extensions/gastro-clinic?kind=contact' && item.group?.id === 'gastro-catalogs'));
   assert.deepEqual(contact.schema.required, ['name']);
   assert.equal((contact.schema.properties as Record<string, Record<string, unknown>>).email.format, 'email');
   assert.deepEqual(contact.titlePolicy, { mode: 'fixed', value: 'Contato auxiliar', displayField: 'name' });

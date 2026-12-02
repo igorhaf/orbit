@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { api, send } from '@/lib/api';
 import { accessButton, accessInput, accessPanel } from '@/components/access-shell';
 import { useGastroUnits, type GastroUnit } from '@/components/gastro-units';
@@ -78,9 +79,10 @@ export function GastroUnitsAdmin() {
         <input name="name" aria-label={`Nome da unidade ${unit.name}`} defaultValue={unit.name} maxLength={160} required className={`${accessInput} flex-1`} />
         <button disabled={busy} className={`${accessButton} !bg-[#44546f]`}>Salvar</button>
       </form>
-      <div className="flex items-center gap-2 text-sm"><span className={`rounded-full px-3 py-1 ${unit.is_enabled ? 'bg-[#dcfff1] text-[#216e4e]' : 'bg-[#f1f2f4] text-[#44546f]'}`}>{unit.is_enabled ? 'Ativa' : 'Desativada'}</span>{unit.is_matrix && <span className="rounded-full bg-[#e9f2ff] px-3 py-1 text-[#0c66e4]">Matriz</span>}{typeof unit.board_count === 'number' && <span>{unit.board_count} quadro(s)</span>}</div>
+      <div className="flex flex-wrap items-center gap-2 text-sm"><span className={`rounded-full px-3 py-1 ${unit.is_enabled ? 'bg-[#dcfff1] text-[#216e4e]' : 'bg-[#f1f2f4] text-[#44546f]'}`}>{unit.is_enabled ? 'Ativa' : 'Desativada'}</span>{unit.is_matrix && <span className="rounded-full bg-[#e9f2ff] px-3 py-1 text-[#0c66e4]">Matriz</span>}{typeof unit.patient_count === 'number' && <span>{unit.patient_count} prontuário(s)</span>}{typeof unit.professional_count === 'number' && <span>{unit.professional_count} profissional(is) ativo(s)</span>}</div>
       {!unit.is_matrix && <button type="button" disabled={busy || (unit.is_enabled && activeCount <= 1)} onClick={() => void mutate(() => send(`/units/${encodeURIComponent(unit.id)}`, 'PATCH', { is_enabled: !unit.is_enabled }), unit.is_enabled ? 'Unidade desativada.' : 'Unidade ativada.')} className={`${accessButton} !bg-[#44546f]`} title={unit.is_enabled && activeCount <= 1 ? 'Mantenha ao menos uma unidade ativa.' : undefined}>{unit.is_enabled ? 'Desativar' : 'Ativar'}</button>}
       <button type="button" onClick={() => setMembersUnitId(current => current === unit.id ? '' : unit.id)} aria-expanded={membersUnitId === unit.id} className="min-h-11 rounded-lg border px-3 text-sm font-semibold">{membersUnitId === unit.id ? 'Fechar acessos' : 'Gerenciar acessos'}</button>
+      {unit.is_enabled && <div className="flex basis-full flex-wrap gap-x-4 gap-y-1 pl-1 text-sm font-semibold text-[#0c66e4]"><Link href={`/extensions/gastro-clinic?kind=patient&workspace=${encodeURIComponent(unit.id)}`} className="hover:underline">Abrir prontuários desta unidade</Link><Link href={`/extensions/gastro-clinic?kind=professional&workspace=${encodeURIComponent(unit.id)}`} className="hover:underline">Gerenciar profissionais</Link></div>}
       {membersUnitId === unit.id && <div className="basis-full"><UnitMembers unitId={unit.id}/></div>}
     </li>)}</ul>
   </section>;

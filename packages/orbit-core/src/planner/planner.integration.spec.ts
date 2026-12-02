@@ -12,6 +12,7 @@ import { CodexAiService } from "../codex-ai";
 import { PluginRegistry } from "../execution/registries";
 import { migrateVersions } from "../migrations";
 import { PlannerPlugin, plannerPluginDefinition } from "./planner.plugin";
+import { createBoardFixture } from "../test-support/board-fixture";
 
 test("Planner plugin owns focus blocks, preserves legacy blocks and isolates boards", async () => {
   const schema = "planner_test_" + randomUUID().replaceAll("-", "");
@@ -24,19 +25,20 @@ test("Planner plugin owns focus blocks, preserves legacy blocks and isolates boa
     await db.query(readFileSync(resolve(__dirname,"../../sql/pre-022-compat.sql"),"utf8"));
     const user = (await db.one<{id:string}>("INSERT INTO users(name,email,password_hash) VALUES('Planner owner',$1,'x') RETURNING id",[`planner-${randomUUID()}@example.invalid`]))!.id;
     const outsider = (await db.one<{id:string}>("INSERT INTO users(name,email,password_hash) VALUES('Planner outsider',$1,'x') RETURNING id",[`outsider-${randomUUID()}@example.invalid`]))!.id;
-    const board = (await db.one<{id:string}>("INSERT INTO boards(title,owner_id) VALUES('Planner board',$1) RETURNING id",[user]))!.id;
-    const privateBoard = (await db.one<{id:string}>("INSERT INTO boards(title,owner_id) VALUES('Private board',$1) RETURNING id",[outsider]))!.id;
-    await db.query("INSERT INTO board_members(board_id,user_id,role) VALUES($1,$2,'owner'),($3,$4,'owner')",[board,user,privateBoard,outsider]);
+    const board = await createBoardFixture(db,'Planner board',user);
     const list = (await db.one<{id:string}>("INSERT INTO lists(board_id,title) VALUES($1,'Tasks') RETURNING id",[board]))!.id;
-    const privateList = (await db.one<{id:string}>("INSERT INTO lists(board_id,title) VALUES($1,'Private tasks') RETURNING id",[privateBoard]))!.id;
     const card = (await db.one<{id:string}>("INSERT INTO cards(list_id,title,due_date) VALUES($1,'Review','2026-10-01T14:00:00Z') RETURNING id",[list]))!.id;
-    const privateCard = (await db.one<{id:string}>("INSERT INTO cards(list_id,title,due_date) VALUES($1,'Secret','2026-10-01T14:00:00Z') RETURNING id",[privateList]))!.id;
     const old = (await db.one<{id:string}>("INSERT INTO focus_blocks(user_id,title,starts_at,ends_at) VALUES($1,'Old focus','2026-10-01T09:00:00Z','2026-10-01T10:00:00Z') RETURNING id",[user]))!.id;
     await db.query("INSERT INTO focus_block_cards(focus_block_id,card_id) VALUES($1,$2)",[old,card]);
     await migrateVersions(db.pool);
+    const privateBoard = await createBoardFixture(db,'Private board',outsider);
+    await db.query("INSERT INTO board_members(board_id,user_id,role) VALUES($1,$2,'owner'),($3,$4,'owner')",[board,user,privateBoard,outsider]);
+    const privateList = (await db.one<{id:string}>("INSERT INTO lists(board_id,title) VALUES($1,'Private tasks') RETURNING id",[privateBoard]))!.id;
+    const privateCard = (await db.one<{id:string}>("INSERT INTO cards(list_id,title,due_date) VALUES($1,'Secret','2026-10-01T14:00:00Z') RETURNING id",[privateList]))!.id;
     const planner = new PlannerPlugin(db,new FeaturesService(db),new CodexAiService());
-    const registry = new PluginRegistry();
+    const registry = new PluginRegistry("rumo");
     registry.register(plannerPluginDefinition(planner));
+    registry.setInstalled("planner", true);
     assert.deepEqual(registry.catalog()[0].contributions.notifications,[{id:"due",label:"Alertas de prazo e agenda"}]);
     assert.equal(registry.getAction("planner","create_block").requiredCapabilities?.[0],"plan.write");
 

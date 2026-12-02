@@ -2,14 +2,18 @@
 
 import {useEffect,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {Activity,ArrowUp,Maximize2,Minimize2,Plus,Square,Terminal,X} from 'lucide-react';
+import {Activity,ArrowUp,Maximize2,Minimize2,Terminal,X} from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {api,getToken,send} from '@/lib/api';
 import {usePluginAvailability} from '@/lib/plugin-availability';
-import type {Session,Snapshot} from './types';
 import {ActivityFeed} from './ActivityFeed';
 import './sidebar.css';
+
+type ReconciliationTarget={id:string;name:string;boardId:string;boardTitle:string};
+type ReconciliationResult={environment:{id:string;name:string};boardId:string;boardTitle:string;summary:string;truncated:boolean;context?:{algorithm:string;candidateCount:number;indexedCount:number;expanded:boolean;reviewed:boolean;manifestHash:string};cards:Array<{id:string;title:string;state:'changed'|'created'|'reconciled'|'archived'|'kept'|'failed';reason:string;href:string;version?:{from:number|null;to:number|null};excerpt?:{before:string|null;after:string|null}}>};
+type ReconciliationMemory=Array<{role:'user';text:string}|{role:'assistant';summary:string;cards:Array<{id:string;title:string;state:string;version?:{from:number|null;to:number|null}}>} >;
+type Message={id:string;role:'user'|'assistant';text:string;environmentId:string;result?:ReconciliationResult};
 
 export function CodexIdeSidebar(){
   const availability=usePluginAvailability();
@@ -17,57 +21,28 @@ export function CodexIdeSidebar(){
   const write=availability.enabled('codex-ide','codex.ide.write');
   const [open,setOpen]=useState(false),[wide,setWide]=useState(false);
   const [view,setView]=useState<'activity'|'codex'>('activity');
-  const [sessions,setSessions]=useState<Session[]>([]),[session,setSession]=useState<Session|null>(null);
-  const [projects,setProjects]=useState<Array<{id:string;name:string}>>([]),[project,setProject]=useState('');
-  const [snapshot,setSnapshot]=useState<Snapshot|null>(null),[text,setText]=useState('');
-  const [busy,setBusy]=useState(false),[sending,setSending]=useState(false),[error,setError]=useState('');
+  const [targets,setTargets]=useState<ReconciliationTarget[]>([]),[environment,setEnvironment]=useState('');
+  const [messages,setMessages]=useState<Message[]>([]),[text,setText]=useState('');
+  const [busy,setBusy]=useState(false),[error,setError]=useState('');
 
   useEffect(()=>{
     if(!open||!allowed||view!=='codex')return;
     let mounted=true;
-    void Promise.all([api<{projects:Array<{id:string;name:string}>}>('/codex-ide/catalog'),api<Session[]>('/codex-ide/sessions')])
-      .then(([catalog,all])=>{if(mounted){setProjects(catalog.projects);setSessions(all);setProject(current=>current||catalog.projects[0]?.id||'');}})
+    void api<{environments:ReconciliationTarget[]}>('/codex-ide/catalog')
+      .then(catalog=>{if(mounted){setTargets(catalog.environments);setEnvironment(current=>catalog.environments.some(item=>item.id===current)?current:catalog.environments[0]?.id||'');}})
       .catch((failure:Error)=>{if(mounted)setError(failure.message);});
     return ()=>{mounted=false;};
   },[allowed,open,view]);
-
-  useEffect(()=>{
-    if(!allowed||!open||view!=='codex'||!session||sending)return;
-    let mounted=true,inFlight=false;
-    const refresh=async()=>{
-      if(inFlight)return;
-      inFlight=true;
-      try{
-        const result=await api<Snapshot>(`/codex-ide/sessions/${session.id}`);
-        if(mounted)setSnapshot(result);
-      }catch(failure){if(mounted)setError((failure as Error).message);}
-      finally{inFlight=false;}
-    };
-    void refresh();
-    const timer=window.setInterval(()=>void refresh(),1500);
-    return ()=>{mounted=false;window.clearInterval(timer);};
-  },[allowed,open,view,session,sending]);
-
-  const active=Boolean(snapshot?.activeTurnId);
   const submit=async()=>{
-    if(!text.trim()||busy||active||!write||(!session&&!project))return;
-    setBusy(true);setSending(true);setError('');
+    const prompt=text.trim();if(!prompt||busy||!write||!environment)return;
+    const history:ReconciliationMemory=messages.filter(message=>message.environmentId===environment).slice(-8).flatMap<ReconciliationMemory[number]>(message=>message.role==='user'?[{role:'user',text:message.text.slice(0,1200)}]:message.result?[{role:'assistant',summary:message.result.summary.slice(0,800),cards:message.result.cards.slice(0,8).map(card=>({id:card.id,title:card.title,state:card.state,...(card.version?{version:card.version}:{})}))}]:[]);
+    const messageId=crypto.randomUUID();
+    setMessages(items=>[...items,{id:messageId,role:'user',text:prompt,environmentId:environment}]);
+    setBusy(true);setError('');setText('');
     try{
-      let target=session;
-      if(!target){
-        target=await send<Session>('/codex-ide/sessions','POST',{projectId:project});
-        setSessions(items=>[target!,...items]);setSession(target);
-      }
-      await send(`/codex-ide/sessions/${target.id}/turn`,'POST',{text});
-      setText('');
+      const result=await send<ReconciliationResult>('/codex-ide/reconcile-cards','POST',{environmentId:environment,prompt,history});
+      setMessages(items=>[...items,{id:crypto.randomUUID(),role:'assistant',text:result.summary,result,environmentId:environment}]);
     }catch(failure){setError((failure as Error).message);}
-    finally{setBusy(false);setSending(false);}
-  };
-  const interrupt=async()=>{
-    if(!session||busy)return;
-    setBusy(true);setError('');
-    try{await send(`/codex-ide/sessions/${session.id}/action`,'POST',{action:'interrupt'});}
-    catch(failure){setError((failure as Error).message);}
     finally{setBusy(false);}
   };
   if(!allowed||!getToken())return null;
@@ -77,41 +52,44 @@ export function CodexIdeSidebar(){
     <aside className={`ci-panel ${wide?'ci-wide':''}`} aria-label="Assistente e atividade de IA">
       <header className="ci-header">
         <button className="ci-icon" aria-label="Atividade" onClick={()=>{setError('');setView('activity');}}><Activity size={18}/></button>
-        <button className="ci-icon" aria-label="Planejamento no Forge" onClick={()=>{setError('');setView('codex');}}><Terminal size={18}/></button>
-        <strong>{view==='codex'?'Planejamento no Forge':'Atividade de IA'}</strong>
+        <button className="ci-icon" aria-label="Reconciliar demandas com Codex" onClick={()=>{setError('');setView('codex');}}><Terminal size={18}/></button>
+        <strong>{view==='codex'?'Contexto das demandas':'Atividade de IA'}</strong>
         <button className="ci-icon" aria-label={wide?'Reduzir painel':'Ampliar painel'} onClick={()=>setWide(!wide)}>{wide?<Minimize2 size={16}/>:<Maximize2 size={16}/>}</button>
         <button className="ci-icon" aria-label="Fechar" onClick={()=>setOpen(false)}><X size={18}/></button>
       </header>
       {view==='codex'&&<div className="ci-context">
-        <select aria-label="Projeto do Codex" disabled={Boolean(session)||busy} value={session?.projectId||project} onChange={event=>setProject(event.target.value)}>
-          <option value="">Selecione um projeto</option>
-          {projects.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
+        <label className="ci-target-label" htmlFor="codex-context-environment">Ambiente e quadro</label>
+        <select id="codex-context-environment" aria-label="Ambiente das demandas" disabled={busy} value={environment} onChange={event=>setEnvironment(event.target.value)}>
+          <option value="">{targets.length?'Selecione um ambiente':'Nenhum quadro disponível'}</option>
+          {targets.map(item=><option key={item.id} value={item.id}>{item.name} · {item.boardTitle}</option>)}
         </select>
-        <select aria-label="Conversa do Forge" disabled={busy} value={session?.id||''} onChange={event=>{
-          setSession(sessions.find(item=>item.id===event.target.value)||null);setSnapshot(null);setError('');
-        }}>
-          <option value="">Nova conversa</option>
-          {sessions.map(item=><option key={item.id} value={item.id}>{item.title} · {new Date(item.createdAt).toLocaleString('pt-BR')}</option>)}
-        </select>
-        {write&&<button className="ci-icon" disabled={busy} aria-label="Nova conversa" onClick={()=>{setSession(null);setSnapshot(null);setError('');}}><Plus size={16}/></button>}
+        <button className="ci-icon" aria-label="Nova conversa de contexto" disabled={busy} onClick={()=>{setMessages([]);setError('');setText('');}}><span aria-hidden>↻</span></button>
       </div>}
       <div className="ci-conversation" aria-live="polite">
         {view==='activity'?<ActivityFeed/>:<>
           {error&&<p className="ci-activity-error" role="alert">{error}</p>}
-          {snapshot?.thread.turns.map(turn=><div key={turn.id}>
-            {turn.items.map(item=>item.type==='userMessage'
-              ? <div key={item.id} className="ci-user">{item.content?.map((part,index)=><span key={index}>{part.text}</span>)}</div>
-              : <div key={item.id} className="ci-markdown"><ReactMarkdown remarkPlugins={[remarkGfm]} allowedElements={['p','em','strong','pre','code','ul','ol','li','blockquote','h2','h3','hr','table','thead','tbody','tr','th','td']} unwrapDisallowed>{item.text||''}</ReactMarkdown></div>)}
-            {turn.status==='failed'&&<p role="status">A solicitação de planejamento falhou.</p>}
+          {messages.map(message=><div key={message.id} className={message.role==='user'?'ci-user':'ci-markdown'}>
+            {message.role==='user'?<p>{message.text}</p>:<>
+              <ReactMarkdown remarkPlugins={[remarkGfm]} allowedElements={['p','em','strong','ul','ol','li','h2','h3','hr']} unwrapDisallowed>{message.text}</ReactMarkdown>
+              {message.result&&<div className="ci-card-balloons" aria-label="Cards reconciliados">
+                <p className="ci-result-board">{message.result.environment.name} · {message.result.boardTitle}</p>
+                {message.result.context&&<p className="ci-result-board">Contexto: {message.result.context.candidateCount} cards · {message.result.context.reviewed?'revisão automática aprovada':'revisão por risco não acionada'} · manifesto {message.result.context.manifestHash.slice(0,12)}</p>}
+                {message.result.truncated&&<p className="ci-result-warning">A análise considerou os 40 cards mais relevantes. Revise o quadro para identificar outras demandas relacionadas.</p>}
+                {message.result.cards.map(card=><a key={`${message.id}-${card.id}`} href={card.href} className={`ci-card-balloon ci-card-${card.state}`}>
+                  <span className="ci-card-balloon-title">{card.title}</span><span className="ci-card-balloon-state">{card.state==='changed'?'Alterado':card.state==='created'?'Novo card':card.state==='reconciled'?'Reconciliado':card.state==='archived'?'Excluído · arquivado':card.state==='kept'?'Mantido':'Revisar'}</span>
+                  {card.version&&<span className="ci-card-balloon-version">{card.version.from===null?'Novo':`v${card.version.from}`} → {card.version.to===null?'—':`v${card.version.to}`}</span>}
+                  {(card.excerpt?.before||card.excerpt?.after)&&<span className="ci-card-balloon-excerpt">{card.excerpt.before&&<><b>Antes:</b> {card.excerpt.before}</>}{card.excerpt.before&&card.excerpt.after?' · ':null}{card.excerpt.after&&<><b>Depois:</b> {card.excerpt.after}</>}</span>}
+                  <span className="ci-card-balloon-reason">{card.reason}</span>
+                </a>)}
+              </div>}
+            </>}
           </div>)}
-          {snapshot?.partials?.map(item=><p key={item.id}>{item.text}</p>)}
-          {active&&<p role="status">Planejando…</p>}
+          {busy&&<p role="status">Analisando o quadro e reconciliando as demandas…</p>}
         </>}
       </div>
       {view==='codex'&&write&&<form className="ci-composer" onSubmit={event=>{event.preventDefault();void submit();}}>
-        <textarea aria-label="Solicitação de planejamento" placeholder="Descreva o que deseja planejar" value={text} maxLength={40_000} onChange={event=>setText(event.target.value)}/>
-        {active?<button className="ci-icon" type="button" disabled={busy} aria-label="Interromper" onClick={()=>void interrupt()}><Square size={16}/></button>:
-          <button className="ci-icon" type="submit" disabled={busy||!text.trim()||(!session&&!project)} aria-label="Enviar"><ArrowUp size={18}/></button>}
+        <textarea aria-label="Contexto para reconciliar nas demandas" placeholder="Descreva a mudança de contexto que deve refletir nos cards" value={text} maxLength={20_000} onChange={event=>setText(event.target.value)}/>
+        <button className="ci-icon" type="submit" disabled={busy||!text.trim()||!environment} aria-label="Reconciliar demandas"><ArrowUp size={18}/></button>
       </form>}
     </aside>}
   </div>,document.body);

@@ -124,7 +124,7 @@ function client(t, database, req, extra = {}) {
       if(existsSync(marker)){
         const value=JSON.parse(readFileSync(marker,'utf8'));
         assert.equal(value.runId,req.runId,'only fixture ownership may be removed by test cleanup');
-        assert.ok(value.roots.every(resource=>resource.path.startsWith('/tmp/orbit-workspace-coordinator-pg-')));
+        assert.ok(value.roots.every(resource=>resource.path.startsWith(join(tmpdir(),'orbit-workspace-coordinator-pg-'))));
         rmSync(marker);
       }
     }
@@ -293,7 +293,7 @@ if (process.argv[2] === '--workspace-client') {
       const ts=require('typescript'),path=join(root,'packages/orbit-core/src/execution/run-repository.ts'),loaded={exports:{}},calls=[];
       const compiled=ts.transpileModule(readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
       const local=createRequire(path);
-      vm.runInThisContext(`(function(require,module,exports,__filename,__dirname){${compiled}\n})`)(specifier=>specifier==='../codex-limits'?{enforceCodexQuota:async(_db,force=false)=>calls.push(force)}:local(specifier),loaded,loaded.exports,path,join(root,'forge/app/apps/api/src/execution'));
+      vm.runInThisContext(`(function(require,module,exports,__filename,__dirname){${compiled}\n})`)(specifier=>specifier==='../codex-limits'?{enforceCodexQuota:async(_db,force=false)=>calls.push(force)}:specifier==='./runtime-code-policy'?{assertLocalCodeExecutionAllowed:runtime=>assert.equal(runtime,'dev')}:specifier.startsWith('.')||specifier.startsWith('/')?local(specifier):require(specifier),loaded,loaded.exports,path,join(root,'forge/app/apps/api/src/execution'));
       const {RunRepository}=loaded.exports;
       const db={pool},repository=new RunRepository(db),foreign=new RunRepository(db),id=randomUUID(),user=randomUUID();
       await pool.query("INSERT INTO cards(id,title) VALUES($1,'Run repository fixture')",[id]);await pool.query("INSERT INTO users(id) VALUES($1)",[user]);
@@ -305,7 +305,7 @@ if (process.argv[2] === '--workspace-client') {
       await foreign.finish(claimed,'success',{summary:'must not finish',outputs:[]});
       assert.equal((await pool.query('SELECT status FROM card_runs WHERE id=$1',[run.id])).rows[0].status,'running');
       await repository.stage(run.id,'active_workspace','owned');await repository.finish(claimed,'success',{summary:'completed',outputs:[]});
-      const completed=(await pool.query('SELECT * FROM card_runs WHERE id=$1',[run.id])).rows[0];assert.equal(completed.status,'success');assert.equal(completed.card_revision,1);assert.equal(completed.finished_card_revision,1);assert.ok(calls.includes(true));
+      const completed=(await pool.query('SELECT * FROM card_runs WHERE id=$1',[run.id])).rows[0];assert.equal(completed.status,'success');assert.equal(completed.card_revision,1);assert.equal(completed.finished_card_revision,1);assert.deepEqual(calls,[false,false,false]);
       assert.ok((await pool.query('SELECT * FROM card_run_logs WHERE run_id=$1',[run.id])).rows.length>=3);
       await pool.query("UPDATE cards SET title='Edited after finish' WHERE id=$1",[id]);
       const replay=await pool.connect();try{await replay.query('BEGIN');const same=await repository.enqueue(replay,{id,title:'Edited after finish',description:'',board_id:randomUUID(),card_revision:2},user,config,'fixture-key');assert.equal(same.id,run.id);assert.equal(same.card_revision,1);await replay.query('COMMIT')}finally{replay.release()}

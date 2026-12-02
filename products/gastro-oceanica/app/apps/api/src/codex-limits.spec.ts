@@ -22,7 +22,7 @@ test('Codex service home is private and never links the global VS Code auth file
     assert.equal(directory.mode&0o077,0);
     await assert.rejects(()=>lstat(join(service,'auth.json')),{code:'ENOENT'});
     assert.equal(await readFile(join(global,'auth.json'),'utf8'),'not-a-real-token');
-    delete process.env.ORBIT_CODEX_HOME;delete process.env.ORBIT_CONTEXT_RUNTIME;process.env.XDG_STATE_HOME=join(root,'state');
+    delete process.env.ORBIT_CODEX_HOME;delete process.env.ORBIT_CONTEXT_RUNTIME;delete process.env.CODEX_HOME;process.env.XDG_STATE_HOME=join(root,'state');
     assert.equal(await prepareOrbitCodexHome(),join(root,'state','orbit','codex',orbitContextRuntime.replace(/[^a-zA-Z0-9._-]/g,'_')));
   }finally{
     if(previous.home===undefined)delete process.env.HOME;else process.env.HOME=previous.home;

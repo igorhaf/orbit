@@ -18,7 +18,7 @@ import { usePathname, useRouter } from 'next/navigation';
 
 import Image from 'next/image';
 
-import { Activity, Bell, CalendarDays, Check, ChevronDown, FolderKanban, Home, LayoutDashboard, LogOut, Wrench, Menu, DatabaseBackup, Archive, Moon, Search, Settings, Star, Sun, Undo2, Redo2, UserRound, X, Pin, PinOff, CreditCard, CheckSquare, Inbox, NotebookPen, Vault, FolderOpen, GripVertical, MoreHorizontal, Paintbrush, Radar, Workflow } from 'lucide-react';
+import { Activity, Bell, CalendarDays, Check, ChevronDown, FolderKanban, Home, LayoutDashboard, LogOut, Wrench, Menu, DatabaseBackup, Archive, Moon, Search, Settings, Star, Sun, Undo2, Redo2, UserRound, X, Pin, PinOff, CreditCard, CheckSquare, Inbox, Vault, FolderOpen, GripVertical, MoreHorizontal, Paintbrush, Radar } from 'lucide-react';
 
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useDroppable, useSensor, useSensors, DragEndEvent } from '@dnd-kit/core';
 
@@ -350,11 +350,9 @@ export function AppHeader({ user: initialUser, boards = [] }: { user: User | nul
     {label:'Home',href:'/',icon:Home},
     {label:'Quadros',href:'/boards',icon:LayoutDashboard},
     ...(pluginEnabled('environment-management','environments.read')&&canUse('environments.read')?[{label:'Operações Orbita',href:'/overview',icon:Activity}]:[]),
-    ...(canUse('calendar.read')?[{label:'Calendário',href:'/calendar',icon:CalendarDays}]:[]),
     ...(pluginEnabled('planner')?[{label:'Planner',href:'/planner',icon:CalendarDays}]:[]),
     {label:'Inbox',href:'/inbox',icon:Inbox},
     ...(collectionsAvailable?[{label:'Coleções',href:'/collections',icon:FolderOpen}]:[]),
-    ...(canUse('notebooks.read')?[{label:'Cadernos',href:'/notebooks',icon:NotebookPen}]:[]),
     ...(pluginEnabled('vault','vault.read')?[{label:'Cofre',href:'/vault',icon:Vault}]:[]),
     ...(canUse('backups.read')?[{label:'Backups',href:'/backups',icon:DatabaseBackup}]:[]),
     ...(user?.is_root||user?.permissions?.includes('access.manage')?[{label:'Acessos · RBAC',href:'/access',icon:Settings}]:[]),
@@ -430,7 +428,7 @@ export function AppHeader({ user: initialUser, boards = [] }: { user: User | nul
 
     <nav className="ml-1 hidden items-center gap-1 lg:flex">
       <button onClick={() => router.push('/')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]">Home</button>
-      {pluginEnabled('environment-management','environments.read')&&canUse('environments.read')&&<><button onClick={() => router.push('/overview')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><Activity size={15} className="mr-1 inline"/>Operações</button><button onClick={() => router.push('/spider-operations')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><Radar size={15} className="mr-1 inline"/>Rastreios</button><button onClick={() => router.push('/architecture')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><Workflow size={15} className="mr-1 inline"/>Arquitetura</button></>}
+      {pluginEnabled('environment-management','environments.read')&&canUse('environments.read')&&<><button onClick={() => router.push('/overview')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><Activity size={15} className="mr-1 inline"/>Operações</button><button onClick={() => router.push('/spider-operations')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><Radar size={15} className="mr-1 inline"/>Rastreios</button></>}
       <div ref={boardsMenuRef} className="relative" onMouseLeave={() => { if (panel === 'boards') setPanel(null); }}>
         <button ref={boardsTriggerRef} onClick={() => setPanel(panel === 'boards' ? null : 'boards')} aria-expanded={panel === 'boards'} aria-controls="orbit-boards-menu" className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]">Quadros <ChevronDown size={13} className="inline"/></button>
         {panel === 'boards' && <div id="orbit-boards-menu" role="region" aria-label="Alternar quadro" className="absolute left-0 top-full z-40 w-72 rounded-lg border border-[#dfe1e6] bg-white p-2 shadow-dialog">
@@ -440,9 +438,7 @@ export function AppHeader({ user: initialUser, boards = [] }: { user: User | nul
           <button onClick={() => { setPanel(null); router.push('/boards'); }} className="mt-2 w-full border-t border-[#dfe1e6] px-2 py-2 text-left text-sm font-semibold text-[#0c66e4]">Ver todos os quadros</button>
         </div>}
       </div>
-      {canUse('calendar.read')&&<button onClick={() => router.push('/calendar')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><CalendarDays size={15} className="mr-1 inline"/>Calendário</button>}
       <PluginNavigation menus={navigation.menus} standalone={navigation.standalone}/>
-      {canUse('notebooks.read')&&<button onClick={() => router.push('/notebooks')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><NotebookPen size={15} className="mr-1 inline"/>Cadernos</button>}
       {pluginEnabled('vault','vault.read')&&<button onClick={() => router.push('/vault')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><Vault size={15} className="mr-1 inline"/>Cofre</button>}
 
     </nav>

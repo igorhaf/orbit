@@ -3,6 +3,9 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+@media (min-width: 1024px) { html[data-orbit-product="gastro-oceanica"][data-gastro-authenticated="true"] body { padding-left: 260px; } }
+@media (max-width: 1023px) { html[data-orbit-product="gastro-oceanica"][data-gastro-authenticated="true"] body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); } }
+@media print { html[data-orbit-product="gastro-oceanica"] body { padding: 0; } }
 main, section, article, aside { min-width: 0; }
 /* Page content uses the available viewport; compact cards, forms and dialogs keep local widths. */
 main[class*="max-w-"]:not(.print-sheet) { width: 100%; max-width: none; margin-inline: 0; }

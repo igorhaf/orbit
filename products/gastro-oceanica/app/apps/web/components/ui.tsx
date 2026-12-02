@@ -45,6 +45,8 @@ export function AppHeader(props: ComponentProps<typeof OrbitAppHeader>) {
   return <OrbitAppHeader {...props} showBoards={false} />;
 }
 export function WorkspaceSidebar(props: ComponentProps<typeof OrbitWorkspaceSidebar>) {
-  return process.env.NEXT_PUBLIC_ORBIT_PRODUCT === 'gastro-oceanica' ? <OrbitWorkspaceSidebar {...props}/> : null;
+  // Gastro mounts its clinical quick access once from the product layout.
+  // Page-level shells may still render this compatibility wrapper.
+  return props.globalGastro ? <OrbitWorkspaceSidebar {...props}/> : null;
 }
 export { TransferCardModal } from './orbit-inbox-panel';

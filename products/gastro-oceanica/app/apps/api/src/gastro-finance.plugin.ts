@@ -78,7 +78,7 @@ export const gastroFinancePlugin: PluginDefinition = {
   handlesRoute: path => /^\/gastro-finance(?:\/|$)/.test(path),
   routePermission: () => null,
   contributions: {
-    navigation: [{ id: 'gastro-finance', label: 'Financeiro', href: '/gastro-finance', permission: 'plugin.gastro-finance.read', order: 28 }],
+    navigation: [{ id: 'gastro-finance', label: 'Financeiro', href: '/gastro-finance', permission: 'plugin.gastro-finance.read', order: 28, group: { id: 'gastro-operations', label: 'Operações', order: 3 }, section: { id: 'daily-operations', label: 'Rotina', order: 0 } }],
     profileSimulationExamples: context => context.permissions.includes('plugin.gastro-finance.read') ? [
       { id: 'receivable-demo', title: 'Serviços administrativos', type: 'A receber', state: 'parcial', description: 'R$ 280,00 fictícios · exercício de consulta somente leitura.', is_demo: true },
       { id: 'payable-demo', title: 'Suprimentos', type: 'A pagar', state: 'em aberto', description: 'R$ 145,00 fictícios · exercício de consulta somente leitura.', is_demo: true },

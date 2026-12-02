@@ -15,6 +15,7 @@
     "test:browser": "tsx --test --test-concurrency=1 src/execution/execution.browser.spec.ts src/calendar/calendar.browser.spec.ts src/pending-fixes.browser.spec.ts",
     "db:backup": "tsx src/backup.ts",
     "db:seed": "tsx src/seed.ts",
+    "db:seed:gastro-demo": "tsx scripts/seed-gastro-demo.ts",
     "lint": "eslint src --max-warnings 0",
     "lint:fix": "eslint src --fix --max-warnings 0",
     "start": "node dist/main.js",

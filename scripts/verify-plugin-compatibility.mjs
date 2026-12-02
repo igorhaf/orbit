@@ -348,7 +348,7 @@ try {
   const registered = new Map(catalog.runtimes.map(runtime => [runtime.id, new Set(runtime.plugins.filter(plugin => plugin.registered).map(plugin => plugin.id))]));
   const workspacePlugins = registered.get('prod');
   const codePlugins = new Set(['codex-ide', 'software-development']);
-  for (const runtimeId of ['safdoulas', 'suinda', 'gastro-oceanica', 'rumo']) {
+  for (const runtimeId of ['safdoulas', 'suinda', 'gastro-oceanica', 'rumo', 'adope']) {
     for (const pluginId of codePlugins) if (registered.get(runtimeId)?.has(pluginId)) {
       errors.push(`${runtimeId}: plugin de desenvolvimento de código registrado (${pluginId})`);
     }
@@ -382,7 +382,7 @@ try {
     const excludedForProducts = new Set(['adope-site', 'codex-ide', 'environment-management', 'platform-operations', 'software-development']);
     const rumoPlugins = new Set([...workspacePlugins].filter(plugin => !excludedForProducts.has(plugin)));
     // Meta's assistant and Trello are Rumo-only integrations; Gastro has no AI capabilities.
-    const rumoOnlyPlugins = new Set(['meta-whatsapp-assistant', 'trello']);
+    const rumoOnlyPlugins = new Set(['meta-whatsapp-assistant', 'trello', 'rumo-collections']);
     for (const plugin of rumoOnlyPlugins) rumoPlugins.add(plugin);
     for (const runtimeId of ['prod', 'safdoulas', 'suinda', 'gastro-oceanica']) {
       if (registered.get(runtimeId)?.has('trello')) errors.push(`${runtimeId}: o plugin Trello está registrado fora do Rumo`);

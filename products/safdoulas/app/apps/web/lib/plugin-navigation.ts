@@ -1,5 +1,6 @@
 export type NavigationGroup = {id:string;label:string;order?:number};
-export type PluginNavigationLink = {id:string;label:string;href:string;permission?:string;order?:number;group?:NavigationGroup;section?:NavigationGroup};
+export type PluginNavigationIcon = 'activity'|'book-open'|'boxes'|'calendar-check'|'calendar-clock'|'calendar-days'|'circle'|'clipboard-list'|'contact'|'file-text'|'files'|'folder-kanban'|'layout-dashboard'|'list-filter'|'mail'|'messages-square'|'panels-top-left'|'settings'|'shield-check'|'square-kanban'|'stethoscope'|'user-round'|'users-round'|'wallet'|'workflow';
+export type PluginNavigationLink = {id:string;label:string;href:string;permission?:string;order?:number;icon?:PluginNavigationIcon;group?:NavigationGroup;section?:NavigationGroup};
 export type NavigationCatalogPlugin = {enabled:boolean;contributions?:{navigation?:unknown[]}};
 export type NavigationSection = {id:string;label:string;order?:number;links:PluginNavigationLink[]};
 export type NavigationMenu = {id:string;label:string;order?:number;sections:NavigationSection[]};

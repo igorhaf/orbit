@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.17.144",
+  "version": "1.17.151",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -962,7 +962,15 @@
       },
       {
         "source": "src/plugins/card-layouts.ts",
-        "target": "apps/api/src/plugins/card-layouts.ts"
+        "target": "apps/api/src/plugins/card-layouts.ts",
+        "runtimes": [
+          "dev",
+          "safdoulas",
+          "suinda",
+          "gastro-oceanica",
+          "rumo",
+          "adope"
+        ]
       },
       {
         "source": "src/plugins/cms.plugin.ts",
@@ -1147,6 +1155,10 @@
       {
         "source": "src/security/secure-https-target.ts",
         "target": "apps/api/src/secure-https-target.ts"
+      },
+      {
+        "source": "src/test-support/board-fixture.ts",
+        "target": "apps/api/src/test-support/board-fixture.ts"
       },
       {
         "source": "src/tool-diagnostics.spec.ts",

@@ -25,6 +25,8 @@ test(
   "fresh migrations and independent plugin journeys preserve authorization, history and transactional idempotency",
   { timeout: 120000 },
   async () => {
+    const previousDataEncryptionKey = process.env.ORBIT_DATA_ENCRYPTION_KEY;
+    process.env.ORBIT_DATA_ENCRYPTION_KEY = "records-integration-test-key-with-sufficient-entropy";
     if (!process.env.DATABASE_URL)
       throw new Error(
         "Configure the DEV database URL before running integration tests.",
@@ -85,7 +87,13 @@ test(
       access.registerPlugins(registry.list());
       new WorkspacesService(db, access).onModuleInit();
       installCollectionsAccess(db,registry,access);
-      const collectionBoard = (await pool.query("INSERT INTO boards(title,owner_id,workspace_id,is_collection) VALUES('Preserved collection',$1,$2,true) RETURNING id", [owner,workspace])).rows[0].id;
+const hasProjectEnvironment = Boolean((await pool.query("SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='boards' AND column_name='project_environment_id') AS present")).rows[0].present);
+      const collectionBoard = (await pool.query(
+        hasProjectEnvironment
+          ? "INSERT INTO boards(title,owner_id,workspace_id,project_environment_id,is_collection) VALUES('Preserved collection',$1,$2,'orbit',true) RETURNING id"
+          : "INSERT INTO boards(title,owner_id,workspace_id,is_collection) VALUES('Preserved collection',$1,$2,true) RETURNING id",
+        [owner,workspace],
+      )).rows[0].id;
       await pool.query("INSERT INTO access_roles(id,name,permissions) VALUES('collections_fixture','Collection reader',ARRAY['plugin.collections.read','boards.read'])");
       await pool.query("INSERT INTO access_grants(user_id,role_id) VALUES($1,'collections_fixture')",[reviewer]);
       assert.equal((await pool.query('SELECT * FROM authorized_board_members WHERE board_id=$1 AND user_id=$2',[collectionBoard,reviewer])).rowCount,1);
@@ -194,8 +202,15 @@ test(
             expected_revision: submitted.revision,
             operation_key: randomUUID(),
           }),
-        /imutável/,
+        /não autorizado/,
       );
+      await assert.rejects(() => service.version("lifecycle-example", withdrawn.id, owner, {
+        title: "Changed withdrawn record",
+        payload: withdrawn.payload,
+        reason: "Forbidden edit",
+        expected_revision: withdrawn.revision,
+        operation_key: randomUUID(),
+      }), /imutável/);
       assert.deepEqual(await service.list("forms", workspace, outsider), []);
       await assert.rejects(() => service.detail("forms", form.id, outsider), /autorizado/);
       await assert.rejects(() => service.detail("forms", response.id, reviewer), /autorizado/);
@@ -474,12 +489,12 @@ test(
         ).data.toString(),
         "%PDF-1.7\nexample",
       );
-      await service.link("forms", response.id, owner, {
+      await assert.rejects(() => service.link("forms", response.id, owner, {
         target_id: term.id,
         target_revision: term.revision,
         relation: "terms",
         operation_key: randomUUID(),
-      });
+      }), /não autorizado/);
       const count = (
         await pool.query(
           "SELECT count(*)::integer AS count FROM extension_records",
@@ -544,6 +559,8 @@ test(
       await pool.end();
       await admin.query(`DROP SCHEMA IF EXISTS ${schema} CASCADE`);
       await admin.end();
+      if (previousDataEncryptionKey === undefined) delete process.env.ORBIT_DATA_ENCRYPTION_KEY;
+      else process.env.ORBIT_DATA_ENCRYPTION_KEY = previousDataEncryptionKey;
     }
   },
 );

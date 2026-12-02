@@ -11,6 +11,7 @@ import {FeaturesService} from './features';
 import {CardExtensionsService} from './card-extensions';
 import {cardContextsPrompt,linkedCardContexts} from './card-contexts';
 import {migrateVersions} from './migrations';
+import {createBoardFixture} from './test-support/board-fixture';
 
 test('checklist conversion links live context and manual references remain scoped to the board',async()=>{
   const db=new Db(),schema='contexts_test_'+randomUUID().replaceAll('-','');
@@ -24,8 +25,8 @@ test('checklist conversion links live context and manual references remain scope
     await migrateVersions(db.pool);
     const user=(await db.one("INSERT INTO users(name,email,password_hash) VALUES('Context owner',$1,'x') RETURNING id",[randomUUID()+'@example.invalid']))!.id;
     const outsider=(await db.one("INSERT INTO users(name,email,password_hash) VALUES('Outsider',$1,'x') RETURNING id",[randomUUID()+'@example.invalid']))!.id;
-    const board=(await db.one("INSERT INTO boards(title,owner_id) VALUES('Context board',$1) RETURNING id",[user]))!.id;
-    const otherBoard=(await db.one("INSERT INTO boards(title,owner_id) VALUES('Other board',$1) RETURNING id",[user]))!.id;
+    const board=await createBoardFixture(db,'Context board',user);
+    const otherBoard=await createBoardFixture(db,'Other board',user);
     await db.query("INSERT INTO board_members(board_id,user_id,role) VALUES($1,$3,'owner'),($2,$3,'owner')",[board,otherBoard,user]);
     const list=(await db.one("INSERT INTO lists(board_id,title) VALUES($1,'Tasks') RETURNING id",[board]))!.id;
     const otherList=(await db.one("INSERT INTO lists(board_id,title) VALUES($1,'Other tasks') RETURNING id",[otherBoard]))!.id;

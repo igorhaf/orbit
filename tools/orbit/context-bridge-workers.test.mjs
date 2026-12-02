@@ -14,7 +14,7 @@ test('06 opt-in Bridge uses the actual two-queue fixture with fake DB, quotas an
   t.after(()=>rmSync(directory,{recursive:true,force:true}));
   // Deliberate allowlist: never inherit product DB URLs, PG settings, host flags,
   // real credentials or Codex authentication into the worker harness process.
-  const env={PATH:'/usr/bin:/bin',HOME:home,LANG:'C.UTF-8',LC_ALL:'C.UTF-8',TZ:'UTC',TSX_DISABLE_CACHE:'1',ORBIT_CONTEXT_BRIDGE_TEST_MODE:'1',ORBIT_CONTEXT_BRIDGE_ENABLED:'1',ORBIT_CONTEXT_COMPILER_TEST_MODE:'1',ORBIT_CONTEXT_COMPILER_ENABLED:'1',CODEX_BIN:join(directory,'must-never-run')};
+  const env={PATH:'/usr/bin:/bin',HOME:home,TMPDIR:directory,LANG:'C.UTF-8',LC_ALL:'C.UTF-8',TZ:'UTC',TSX_DISABLE_CACHE:'1',ORBIT_CONTEXT_BRIDGE_TEST_MODE:'1',ORBIT_CONTEXT_BRIDGE_ENABLED:'1',ORBIT_CONTEXT_COMPILER_TEST_MODE:'1',ORBIT_CONTEXT_COMPILER_ENABLED:'1',CODEX_BIN:join(directory,'must-never-run')};
   const result=await new Promise((resolve,reject)=>{
     const child=spawn(process.execPath,['--test','--test-reporter=tap',join(root,'tools/orbit/context-workers.test.mjs')],{cwd:root,env,stdio:['ignore','pipe','pipe'],timeout:140000,killSignal:'SIGTERM'});
     let stdout='',stderr='';

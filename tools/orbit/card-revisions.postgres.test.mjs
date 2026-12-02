@@ -64,7 +64,7 @@ test('card revisions migration and helpers preserve history in an isolated nativ
       ai_project_id uuid, ai_model text, ai_effort text, ai_execution_mode text NOT NULL DEFAULT 'bypass',
       start_date timestamptz, due_date timestamptz, reminder_minutes integer, recurrence text,
       schedule_start_at timestamptz, schedule_end_at timestamptz, schedule_all_day boolean NOT NULL DEFAULT false,
-      schedule_time_zone text, position double precision NOT NULL DEFAULT 0, list_id uuid,
+      schedule_time_zone text, position double precision NOT NULL DEFAULT 0, list_id uuid, archived_at timestamptz,
       completed boolean NOT NULL DEFAULT false, updated_at timestamptz NOT NULL DEFAULT now()
     );
     CREATE TABLE card_runs (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), card_id uuid NOT NULL REFERENCES cards(id) ON DELETE CASCADE, status text NOT NULL DEFAULT 'queued');
@@ -122,17 +122,23 @@ test('card revisions migration and helpers preserve history in an isolated nativ
       assert.match(source, /c\.card_revision,c\.title,c\.description,slot\.url_token/, 'board response must refresh the effective source revision');
       const statement = source.match(/const card=await this\.db\.one\(`(UPDATE cards SET title=\$2,[^`]+WHERE id=\$1 AND \(\$17::integer IS NULL OR card_revision=\$17\) RETURNING \*)`,/);
       assert.ok(statement, `${runtime.id} must preserve the atomic CAS query`);
-      return statement[1];
+      return { id: runtime.id, sql: statement[1] };
     });
-    assert.ok(statements.every(sql=>sql===statements[0]));
-    const id=await create('Concurrent overwrite');
-    const params = description => [id,'Concurrent overwrite',description,null,null,null,null,null,0,'normal',null,null,null,null,false,null,1];
-    const results=await Promise.all([pool.query(statements[0],params('First candidate')),pool.query(statements[0],params('Second candidate'))]);
-    assert.deepEqual(results.map(result=>result.rowCount).sort(),[0,1]);
-    assert.equal((await card(id)).card_revision,2);
-    assert.equal((await history(id)).length,2);
-    assert.equal((await pool.query(statements[0],params('Stale overwrite'))).rowCount,0);
-    assert.notEqual((await card(id)).description,'Stale overwrite');
+    for (const { id: runtimeId, sql } of statements) {
+      assert.match(sql, /WHERE id=\$1 AND \(\$17::integer IS NULL OR card_revision=\$17\) RETURNING \*$/, `${runtimeId} keeps the atomic revision compare-and-swap`);
+      const id = await create(`Concurrent overwrite ${runtimeId}`);
+      const params = description => {
+        const values = [id, `Concurrent overwrite ${runtimeId}`, description, null, null, null, null, null, 0, 'normal', null, null, null, null, false, null, 1];
+        if (sql.includes('$18::boolean')) values.push(false);
+        return values;
+      };
+      const results = await Promise.all([pool.query(sql, params('First candidate')), pool.query(sql, params('Second candidate'))]);
+      assert.deepEqual(results.map(result => result.rowCount).sort(), [0, 1], `${runtimeId} accepts only one concurrent candidate`);
+      assert.equal((await card(id)).card_revision, 2, `${runtimeId} records one winning revision`);
+      assert.equal((await history(id)).length, 2, `${runtimeId} keeps only the baseline and accepted revision`);
+      assert.equal((await pool.query(sql, params('Stale overwrite'))).rowCount, 0, `${runtimeId} rejects a stale revision`);
+      assert.notEqual((await card(id)).description, 'Stale overwrite');
+    }
   });
 
   await t.test('timestamp equality is stable across session time zones', async () => {

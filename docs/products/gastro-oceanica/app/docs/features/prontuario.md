@@ -64,9 +64,13 @@ Prontuários, dados e regras são isolados por perfil e unidade/workspace. A UI 
 
 O ator que cria o prontuário é seu proprietário para as operações de registro. Permissões administrativas globais não concedem leitura ou escrita nos prontuários de outros perfis; a colaboração exige concessão explícita e limitada ao registro. A lista de profissionais atribuídos é informação administrativa e, por si só, não cria acesso ao prontuário. ROOT em simulação continua sujeito ao mesmo isolamento e só lê as fixtures demonstrativas autorizadas.
 
+Quando há mais de uma unidade ativa e autorizada, a tela explicita a unidade selecionada e limita a lista de prontuários e profissionais àquele escopo. O cadastro ROOT de Unidades / Filiais mostra a quantidade de prontuários e profissionais ativos e oferece acesso direto aos cadastros da unidade. No card e no detalhe do prontuário, os profissionais responsáveis aparecem como vínculo administrativo; nomes só são exibidos quando o ator também pode consultar o cadastro profissional. O vínculo é salvo no campo versionado `assigned_professional_ids`, validado contra profissionais ativos da mesma unidade, e nunca concede acesso ao prontuário.
+
 ## Navegação lateral clínica
 
 No Gastro, as áreas que ocupavam Inbox e Coleções são substituídas, respectivamente, por **Últimos prontuários** e **Próximas consultas**. São projeções somente de leitura, pertencentes aos plugins base `gastro-recent-records` e `gastro-upcoming-appointments`, dependentes de `gastro-clinic` e `gastro-units`. A primeira ordena prontuários acessíveis pela última alteração; a segunda lista agendamentos autorizados nos próximos 30 dias. A UI mostra apenas título fixo do prontuário, data, unidade e estado/hora da consulta. O backend continua usando as autorizações do serviço de registros e limita unidades pelo contexto do ator. Essas listas não criam cards, não duplicam conteúdo clínico e não concedem acesso por aparecerem na navegação.
+
+Quando o ator tem acesso a mais de uma unidade ativa, o sidebar mostra um seletor acima dos acessos clínicos, inicialmente em **Todas as unidades**; escolher uma unidade filtra as duas listas. A lateral mantém as duas projeções visíveis ao mesmo tempo e carrega até dez prontuários recentes, com link para a lista completa. Com apenas uma unidade autorizada, a consulta já fica limitada a ela e o seletor é omitido. Os endpoints revalidam a unidade solicitada contra o catálogo autorizado do ator.
 
 ## Fonte e precedência
 

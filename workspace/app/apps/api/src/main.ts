@@ -123,6 +123,13 @@ import {DeliveryRunner} from './delivery/runner';
 import {DeliveryController,deliveryPluginDefinition,sshPluginDefinition} from './delivery/controller';
 
 type Payload = Record<string, unknown>;
+function reconciliationExcerpt(before:string,after:string){
+  let prefix=0;while(prefix<before.length&&prefix<after.length&&before[prefix]===after[prefix])prefix++;
+  let suffix=0;while(suffix<before.length-prefix&&suffix<after.length-prefix&&before[before.length-1-suffix]===after[after.length-1-suffix])suffix++;
+  const excerpt=(value:string,end:number)=>{const start=Math.max(0,prefix-100);return `${start>0?'…':''}${value.slice(start,Math.min(end,prefix+260))}${end<value.length-suffix?'…':''}`};
+  return {before:excerpt(before,before.length-suffix),after:excerpt(after,after.length-suffix)};
+}
+function shortExcerpt(value:string){return value.trim().slice(0,360)}
 const fail = (message: string, code = 400): never => { throw new HttpException({ message }, code); };
 const value = (v: unknown, name: string, max = 300) => {
   if (typeof v !== 'string' || !v.trim() || v.trim().length > max) fail(`${name} inválido.`);
@@ -688,19 +695,21 @@ class Service {
     await this.listBoard(id,userId);
     return this.db.query('SELECT id,title,archived_at FROM cards WHERE list_id=$1 AND archived_at IS NOT NULL ORDER BY archived_at DESC',[id]);
   }
-  async restoreCard(id: string,userId: string) {
+  async restoreCard(id: string,userId: string,expectedRevision?:number) {
     uuid(id);
     const row=await this.db.one('SELECT l.board_id,l.archived_at AS list_archived,c.archived_at FROM cards c JOIN lists l ON l.id=c.list_id WHERE c.id=$1',[id]);
     if (!row) return fail('Cartão não encontrado.',404);
     await this.member(row.board_id,userId);
     if (row.list_archived) fail('Restaure a lista primeiro.',409);
     if (!row.archived_at) fail('O cartão não está arquivado.',409);
-    await this.db.query('UPDATE cards SET archived_at=NULL WHERE id=$1',[id]);
+    const restored=await this.db.query('UPDATE cards SET archived_at=NULL,updated_at=now() WHERE id=$1 AND archived_at IS NOT NULL AND ($2::integer IS NULL OR card_revision=$2)',[id,expectedRevision??null]);
+    if(!restored.length)fail('O cartão mudou durante a reconciliação. Atualize o contexto antes de reativá-lo.',409);
     return {ok:true};
   }
-  async archiveCard(id:string,userId:string){
+  async archiveCard(id:string,userId:string,expectedRevision?:number){
     const boardId=await this.cardBoard(id,userId);
-    await this.db.query('UPDATE cards SET archived_at=now(),updated_at=now() WHERE id=$1',[id]);
+    const result=await this.db.query('UPDATE cards SET archived_at=now(),updated_at=now() WHERE id=$1 AND ($2::integer IS NULL OR card_revision=$2)',[id,expectedRevision??null]);
+    if(!result.length)fail('O cartão mudou. Atualize o contexto antes de arquivá-lo.',409);
     await this.features.record(userId,boardId,id,'card_archived','arquivou um cartão');
     return {ok:true};
   }
@@ -858,14 +867,14 @@ class Service {
       return {ok:true};
     } catch(error) { await client.query('ROLLBACK'); throw error; } finally { client.release(); }
   }
-  async createCard(listId: string,userId: string,body: Payload,initialDescription?:string) {
+  async createCard(listId: string,userId: string,body: Payload,initialDescription?:string,options:{enqueueAutorun?:boolean}={}) {
     assertOrbitFields(body,orbitArchitecture.cardCreate);
     const title=value(body.title,'Título',300);
     if(initialDescription!==undefined){if(typeof initialDescription!=='string'||!initialDescription.trim()||initialDescription.length>20_000)fail('Descrição inicial inválida.',400);this.assertCardTextSafe(initialDescription)}
     const boardId=await this.listBoard(listId,userId);const kind=await this.classifyTitle(title,userId);const cardTypeId=kind.kind==='normal'?await this.cardTypes.resolveForCreate(boardId,userId,body.card_type_id):null;
-    return (await this.createCards(listId,userId,[title],body.position,cardTypeId||undefined,initialDescription))[0];
+    return (await this.createCards(listId,userId,[title],body.position,cardTypeId||undefined,initialDescription,options.enqueueAutorun!==false))[0];
   }
-  private async createCards(listId: string,userId: string,titles: string[],requestedPosition: unknown,cardTypeId?:string,initialDescription?:string) {
+  private async createCards(listId: string,userId: string,titles: string[],requestedPosition: unknown,cardTypeId?:string,initialDescription?:string,enqueueAutorun=true) {
     for(const title of titles)this.assertCardTextSafe(title);
     const boardId=await this.listBoard(listId,userId);
     const kinds=await Promise.all(titles.map(title=>this.classifyTitle(title,userId)));
@@ -901,7 +910,7 @@ class Service {
       await client.query('COMMIT');
     } catch(error) { await client.query('ROLLBACK'); throw error; } finally { client.release(); }
     await this.features.record(userId,boardId,null,'card_created',titles.length===1?`criou o cartão ${titles[0]}`:`criou ${titles.length} cartões na lista`);
-    if(String(orbitContextRuntime)==='prod')for(const card of created)await this.prompts.autorunCardRevision(card.id,userId,Number(card.card_revision)).catch(error=>console.error('Não foi possível registrar o autorun do cartão criado.',error));
+    if(enqueueAutorun&&String(orbitContextRuntime)==='prod')for(const card of created)await this.prompts.autorunCardRevision(card.id,userId,Number(card.card_revision)).catch(error=>console.error('Não foi possível registrar o autorun do cartão criado.',error));
     return created;
   }
   async cardRevisions(id:string,userId:string){
@@ -909,7 +918,7 @@ class Service {
     if(await this.db.one('SELECT 1 FROM vault_items WHERE card_id=$1',[id]))fail('Histórico indisponível para cartões no cofre.',409);
     return this.db.query('SELECT card_id,revision,snapshot,content_hash,created_at FROM card_revisions WHERE card_id=$1 ORDER BY revision DESC LIMIT 100',[id]);
   }
-  async updateCard(id: string,userId: string,body: Payload): Promise<Payload | null> {
+  async updateCard(id: string,userId: string,body: Payload,options:{enqueueAutorun?:boolean;restoreArchived?:boolean}={}): Promise<Payload | null> {
     assertOrbitFields(body,orbitArchitecture.cardUpdate);
     const boardId = await this.cardBoard(id,userId);
     const original=await this.db.one('SELECT * FROM cards WHERE id=$1',[id]);
@@ -985,8 +994,8 @@ class Service {
     if (!Number.isFinite(position) || position<0) fail('Posição inválida.');
     const card=await this.db.one(`UPDATE cards SET title=$2,description=$3,start_date=$4,due_date=$5,reminder_minutes=$6,
       recurrence=$7,completed=false,list_id=$8,position=$9,kind=$10,target_board_id=$11,link_url=$12,
-      schedule_start_at=$13,schedule_end_at=$14,schedule_all_day=$15,schedule_time_zone=$16,updated_at=now()
-      WHERE id=$1 AND ($17::integer IS NULL OR card_revision=$17) RETURNING *`,[id,title,description,startDate,dueDate,reminder,recurrence,listId,position,kind,special?special.targetBoardId:original.target_board_id,special?special.linkUrl:original.link_url,scheduleStart,scheduleEnd,scheduleAllDay,scheduleTimeZone,expectedRevision??null]);
+      schedule_start_at=$13,schedule_end_at=$14,schedule_all_day=$15,schedule_time_zone=$16,archived_at=CASE WHEN $18::boolean THEN NULL ELSE archived_at END,updated_at=now()
+      WHERE id=$1 AND ($17::integer IS NULL OR card_revision=$17) RETURNING *`,[id,title,description,startDate,dueDate,reminder,recurrence,listId,position,kind,special?special.targetBoardId:original.target_board_id,special?special.linkUrl:original.link_url,scheduleStart,scheduleEnd,scheduleAllDay,scheduleTimeZone,expectedRevision??null,options.restoreArchived===true]);
     if(!card)fail('O cartão mudou. Atualize antes de substituir a descrição.',409);
     const moved=listId!==original.list_id;
     if (body.title!==undefined || body.description!==undefined || body.due_date!==undefined || body.start_date!==undefined || body.schedule!==undefined || body.schedule_start_at!==undefined || body.schedule_end_at!==undefined || moved) {
@@ -995,7 +1004,7 @@ class Service {
       await this.features.notifyAssignees(userId,boardId,id,'card_updated','Cartão atualizado',action);
     }
     const changedRevision=Number(card?.card_revision);
-    if(card&&String(orbitContextRuntime)==='prod'&&(body.title!==undefined||body.description!==undefined)&&changedRevision!==Number(original.card_revision)){
+    if(options.enqueueAutorun!==false&&card&&String(orbitContextRuntime)==='prod'&&(body.title!==undefined||body.description!==undefined)&&changedRevision!==Number(original.card_revision)){
       await this.prompts.autorunCardRevision(id,userId,changedRevision).catch(error=>console.error('Não foi possível registrar o autorun do cartão.',error));
     }
     return card;
@@ -1034,6 +1043,15 @@ class Service {
       FROM external_resources WHERE owner_id=$2 AND orbit_entity_type='card' AND orbit_entity_id=$1 ORDER BY created_at`,[id,userId]);
     const attachments=await this.db.query('SELECT id,name,mime_type,size_bytes,created_at FROM attachments WHERE card_id=$1 AND kind=$2 ORDER BY position,created_at,id',[id,'file']);
     return { comments, checklist, externalResources, attachments };
+  }
+  async archivedCardReference(id:string,userId:string){
+    uuid(id);
+    const card=await this.db.one<{id:string;title:string;description:string;card_revision:number;archived_at:Date;list_id:string;list_title:string;board_id:string;board_title:string;labels:Array<{name:string;color:string}>}>(`SELECT c.id,c.title,c.description,c.card_revision,c.archived_at,l.id AS list_id,l.title AS list_title,b.id AS board_id,b.title AS board_title,
+      COALESCE((SELECT json_agg(json_build_object('name',label.name,'color',label.color) ORDER BY label.name) FROM card_labels cl JOIN labels label ON label.id=cl.label_id WHERE cl.card_id=c.id),'[]'::json) AS labels
+      FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id WHERE c.id=$1 AND c.archived_at IS NOT NULL`,[id]);
+    if(!card)return fail('Cartão arquivado não encontrado.',404);
+    await this.member(card.board_id,userId,true);
+    return card;
   }
   async comment(id: string,userId: string,body: Payload) {
     const boardId=await this.contentCard(id,userId);
@@ -1142,7 +1160,7 @@ class Service {
 
 @Controller()
 class ApiController {
-  constructor(@Inject(Service) private service: Service,@Inject(PromptSessionsService) private prompts:PromptSessionsService,@Inject(PluginRegistry) private plugins:PluginRegistry,@Inject(Db) private db:Db,@Inject(AccessService) private access:AccessService,@Inject(BackupService) private backupService:BackupService,@Inject(QueueManagement) private queues:QueueManagement,@Inject(AuthLifecycle) private auth:AuthLifecycle,@Inject(MfaService) private mfa:MfaService,@Inject(SocialLoginService) private socialLogin:SocialLoginService,@Inject(RequestRateLimiter) private requestLimits:RequestRateLimiter) {}
+  constructor(@Inject(Service) private service: Service,@Inject(PromptSessionsService) private prompts:PromptSessionsService,@Inject(PluginRegistry) private plugins:PluginRegistry,@Inject(Db) private db:Db,@Inject(AccessService) private access:AccessService,@Inject(BackupService) private backupService:BackupService,@Inject(QueueManagement) private queues:QueueManagement,@Inject(AuthLifecycle) private auth:AuthLifecycle,@Inject(MfaService) private mfa:MfaService,@Inject(SocialLoginService) private socialLogin:SocialLoginService,@Inject(RequestRateLimiter) private requestLimits:RequestRateLimiter,@Inject(CodexIdeService) private codexIde:CodexIdeService,@Inject(LabelsManagerService) private labels:LabelsManagerService) {}
   private async checkRequestLimit(operation:string,req:Request,response:Response,identity:string,identityLimit:number,originLimit:number,windowMs:number){
     const origin=req.ip||req.socket.remoteAddress||'unknown';
     const result=await this.requestLimits.consume(operation,[{kind:'identity',value:identity,limit:identityLimit},{kind:'origin',value:origin,limit:originLimit}],windowMs);
@@ -1153,6 +1171,73 @@ class ApiController {
     const userId=this.service.user(req);
     await enforceCodexQuota(this.db);
     return {...await this.queues.settings(userId),waitingAnswers:await this.prompts.waitingAnswers(userId)};
+  }
+  @Post('codex-ide/reconcile-cards') async reconcileCodexCards(@Req() req:Request,@Body() body:Payload){
+    if(req.headers['x-orbit-profile-simulation']!==undefined||req.headers['x-orbit-act-as']!==undefined)throw new HttpException('A reconciliação exige a identidade real do ator.',403);
+    const actor=this.service.user(req);
+    await this.codexIde.authorize(actor,true);
+    if(!this.plugins.isEnabled('labels'))throw new HttpException('Ative o plugin base de etiquetas para identificar cards reconciliados.',409);
+    const prepared=await this.codexIde.reconcileCards(actor,body);
+    const candidates=new Map(prepared.candidates.map(card=>[card.id,card]));
+    const plan=prepared.plan;
+    if(!plan||typeof plan.summary!=='string'||plan.summary.length>2000||!Array.isArray(plan.changes)||plan.changes.length>30)throw new HttpException('O Forge retornou uma reconciliação inválida.',502);
+    const results:Array<{id:string;title:string;state:'changed'|'created'|'reconciled'|'archived'|'kept'|'failed';reason:string;href:string;version?:{from:number|null;to:number|null};excerpt?:{before:string|null;after:string|null}}> = [];
+    const changed=new Set<string>();
+    for(const raw of plan.changes){
+      if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new HttpException('O Forge retornou uma mudança inválida.',502);
+      const change=raw as Payload;
+      if(change.type==='create'){
+        if(Object.keys(change).some(key=>!['type','title','description','reason'].includes(key))||typeof change.title!=='string'||!change.title.trim()||change.title.length>300||typeof change.description!=='string'||!change.description.trim()||change.description.length>20_000||typeof change.reason!=='string'||change.reason.length>1000)throw new HttpException('O Forge retornou um novo card inválido.',502);
+        try{
+          const card=await this.service.createCard(prepared.targetListId,actor,{title:change.title.trim()},change.description,{enqueueAutorun:false});
+          await this.labels.setCodexReconciliationState(prepared.boardId,String(card.id),actor,'created');
+          changed.add(String(card.id));
+          results.push({id:String(card.id),title:String(card.title),state:'created',reason:change.reason,href:`/board/${prepared.boardId}?card=${card.id}`,version:{from:null,to:Number(card.card_revision)||1},excerpt:{before:null,after:shortExcerpt(String(change.description))}});
+        }catch(error){results.push({id:`new-${results.length}`,title:change.title.trim(),state:'failed',reason:(error as Error).message,href:`/board/${prepared.boardId}`})}
+        continue;
+      }
+      const id=change.cardId;
+      if(typeof id!=='string'||!candidates.has(id)||changed.has(id))throw new HttpException('O Forge referenciou um card fora do contexto ou repetido.',502);
+      const card=candidates.get(id)!;
+      if(typeof change.reason!=='string'||change.reason.length>1000)throw new HttpException('O Forge retornou uma justificativa inválida.',502);
+      try{
+        if(change.type==='update'){
+          if(Object.keys(change).some(key=>!['type','cardId','title','description','reason'].includes(key))||change.title===undefined&&change.description===undefined||change.title!==undefined&&(typeof change.title!=='string'||!change.title.trim()||change.title.length>300)||change.description!==undefined&&(typeof change.description!=='string'||change.description.length>20_000))throw new HttpException('Atualização de card inválida.',502);
+          const update:Payload={expected_card_revision:card.revision};
+          if(change.title!==undefined)update.title=change.title;
+          if(change.description!==undefined)update.description=change.description;
+          const updated=await this.service.updateCard(id,actor,update,{enqueueAutorun:false,restoreArchived:card.archived===true});
+          await this.labels.setCodexReconciliationState(prepared.boardId,id,actor,card.archived?'reconciled':'changed');
+          changed.add(id);
+          const nextTitle=String(updated?.title||change.title||card.title),nextDescription=String(updated?.description??change.description??card.description??'');
+          const titleChanged=nextTitle!==card.title,descriptionChanged=nextDescription!==String(card.description||'');
+          const descriptionExcerpt=descriptionChanged?reconciliationExcerpt(String(card.description||''),nextDescription):null;
+          const excerpt=titleChanged?{before:`Título: ${card.title}${descriptionExcerpt?`\nDescrição: ${descriptionExcerpt.before}`:''}`,after:`Título: ${nextTitle}${descriptionExcerpt?`\nDescrição: ${descriptionExcerpt.after}`:''}`}:descriptionExcerpt||{before:null,after:null};
+          results.push({id,title:nextTitle,state:card.archived?'reconciled':'changed',reason:change.reason,href:`/board/${prepared.boardId}?card=${id}`,version:{from:card.revision,to:Number(updated?.card_revision)||card.revision},excerpt});
+        }else if(change.type==='restore'){
+          if(Object.keys(change).some(key=>!['type','cardId','reason'].includes(key))||card.archived!==true)throw new HttpException('Reativação de card inválida.',502);
+          await this.service.restoreCard(id,actor,card.revision);
+          await this.labels.setCodexReconciliationState(prepared.boardId,id,actor,'reconciled');
+          changed.add(id);
+          results.push({id,title:card.title,state:'reconciled',reason:change.reason,href:`/board/${prepared.boardId}?card=${id}`,version:{from:card.revision,to:card.revision},excerpt:{before:null,after:null}});
+        }else if(change.type==='archive'){
+          if(Object.keys(change).some(key=>!['type','cardId','reason'].includes(key)))throw new HttpException('Arquivamento de card inválido.',502);
+          await this.service.archiveCard(id,actor,card.revision);
+          await this.labels.setCodexReconciliationState(prepared.boardId,id,actor,'archived');
+          changed.add(id);
+          results.push({id,title:card.title,state:'archived',reason:change.reason,href:`/board/${prepared.boardId}?archivedCard=${id}`,version:{from:card.revision,to:card.revision},excerpt:{before:null,after:null}});
+        }else throw new HttpException('Tipo de mudança de card inválido.',502);
+      }catch(error){
+        results.push({id,title:card.title,state:'failed',reason:(error as Error).message,href:`/board/${prepared.boardId}?card=${id}`});
+        changed.add(id);
+      }
+    }
+    for(const card of prepared.candidates){
+      if(changed.has(card.id))continue;
+      try{const state=card.archived?'archived':'kept';await this.labels.setCodexReconciliationState(prepared.boardId,card.id,actor,state);results.push({id:card.id,title:card.title,state,reason:card.archived?'Permaneceu arquivado; não foi necessário reativar esta demanda.':'Mantido no contexto atual.',href:card.archived?`/board/${prepared.boardId}?archivedCard=${card.id}`:`/board/${prepared.boardId}?card=${card.id}`,version:{from:card.revision,to:card.revision},excerpt:{before:null,after:null}})}
+      catch(error){results.push({id:card.id,title:card.title,state:'failed',reason:(error as Error).message,href:`/board/${prepared.boardId}?card=${card.id}`})}
+    }
+    return {environment:prepared.environment,boardId:prepared.boardId,boardTitle:prepared.boardTitle,summary:plan.summary,truncated:prepared.truncated,context:prepared.context,cards:results};
   }
   @Patch('codex/queue') setCodexQueue(@Req() req:Request,@Body() body:Payload){return this.queues.update(this.service.user(req),body)}
   @Get('codex/queues') allQueues(@Req() req:Request){return this.queues.list(this.service.user(req)).then(result=>({...result,aiAvailable:this.plugins.isEnabled('ai')}))}
@@ -1375,6 +1460,7 @@ class ApiController {
   @Delete('cards/:id') deleteCard(@Req() req: Request,@Param('id') id: string) { return this.service.deleteCard(id,this.service.user(req)); }
   @Get('cards/:id/revisions') cardRevisions(@Req() req:Request,@Param('id') id:string){return this.service.cardRevisions(id,this.service.user(req));}
   @Get('cards/:id/details') cardDetails(@Req() req: Request,@Param('id') id: string) { return this.service.cardDetails(id,this.service.user(req)); }
+  @Get('cards/:id/archive-reference') archivedCardReference(@Req() req:Request,@Param('id') id:string){return this.service.archivedCardReference(id,this.service.user(req))}
   @Post('cards/:id/comments') async comment(@Req() req: Request,@Res({passthrough:true}) response:Response,@Param('id') id: string,@Body() body: Payload) {
     const actor=this.service.user(req);
     if(Array.isArray(body.attachments)&&body.attachments.length){const limit=await this.checkRequestLimit('attachment.comment-upload',req,response,actor,configuredRequestLimit('ORBIT_RATE_LIMIT_UPLOAD_IDENTITY',30),configuredRequestLimit('ORBIT_RATE_LIMIT_UPLOAD_ORIGIN',120),60_000);if(!limit.allowed)throw new HttpException('Limite de envio de anexos atingido. Tente novamente em instantes.',429);}

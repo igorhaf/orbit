@@ -84,6 +84,8 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
   if(sql.startsWith('INSERT INTO context_bridge_events')){const row={id:p[0],event_sequence:String(bridgeEvents.length+1),bridge_id:p[1],manifest_id:p[2],context_fingerprint:p[13],audit:JSON.parse(p[26]),knowledge_metadata:p[28]?JSON.parse(p[28]):null,recorded_at:new Date().toISOString()};bridgeEvents.push(row);return [clone(row)]}
   if(sql.startsWith('SELECT * FROM context_bridge_events'))return clone(bridgeEvents.filter(row=>row.manifest_id===p[0]).reverse().slice(0,p[1]));
   if(sql.startsWith('SELECT user_id,project_id,card_id,status,worker_id,card_revision')){const run=(sql.includes('FROM card_ai_runs')?aiRuns:genericRuns).get(p[0]);return run?[clone(run)]:[]}
+  if(sql.startsWith("SELECT cancel_requested FROM card_runs WHERE id=$1 AND worker_id=$2 AND status='running'")){const run=genericRuns.get(p[0]);return run?.status==='running'&&run.worker_id===p[1]?[{cancel_requested:Boolean(run.cancel_requested)}]:[]}
+  if(sql.startsWith("UPDATE card_runs SET heartbeat_at=now() WHERE id=$1 AND status='running' AND worker_id=$2")){const run=genericRuns.get(p[0]);return run?.status==='running'&&run.worker_id===p[1]?[{cancel_requested:Boolean(run.cancel_requested)}]:[]}
   if(sql.startsWith('INSERT INTO context_run_manifests')){
    const [id,queue,run_id,turn,parent_id,card_id,card_revision,project_id,workspace_id,actor_id,runtime_id,fingerprint,integrity_hash,manifest]=p;
    const row={id,queue,run_id,turn,parent_id,card_id,card_revision,project_id,workspace_id,actor_id,runtime_id,fingerprint,integrity_hash,manifest:JSON.parse(manifest),created_at:new Date().toISOString()};manifests.push(row);return [clone(row)];

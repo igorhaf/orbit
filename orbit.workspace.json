@@ -88,7 +88,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.17.144",
+      "version": "1.17.151",
       "files": [
         {
           "source": "core-version.json",
@@ -1040,7 +1040,15 @@
         },
         {
           "source": "src/plugins/card-layouts.ts",
-          "target": "apps/api/src/plugins/card-layouts.ts"
+          "target": "apps/api/src/plugins/card-layouts.ts",
+          "runtimes": [
+            "dev",
+            "safdoulas",
+            "suinda",
+            "gastro-oceanica",
+            "rumo",
+            "adope"
+          ]
         },
         {
           "source": "src/plugins/cms.plugin.ts",
@@ -1227,6 +1235,10 @@
           "target": "apps/api/src/secure-https-target.ts"
         },
         {
+          "source": "src/test-support/board-fixture.ts",
+          "target": "apps/api/src/test-support/board-fixture.ts"
+        },
+        {
           "source": "src/tool-diagnostics.spec.ts",
           "target": "apps/api/src/tool-diagnostics.spec.ts"
         },
@@ -1271,7 +1283,7 @@
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.4.90",
+      "version": "1.4.98",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",
@@ -1299,7 +1311,15 @@
         },
         {
           "source": "src/app/error.tsx",
-          "target": "apps/web/app/error.tsx"
+          "target": "apps/web/app/error.tsx",
+          "runtimes": [
+            "dev",
+            "prod",
+            "safdoulas",
+            "suinda",
+            "gastro-oceanica",
+            "rumo"
+          ]
         },
         {
           "source": "src/app/loading.tsx",
@@ -1311,7 +1331,15 @@
         },
         {
           "source": "src/app/not-found.tsx",
-          "target": "apps/web/app/not-found.tsx"
+          "target": "apps/web/app/not-found.tsx",
+          "runtimes": [
+            "dev",
+            "prod",
+            "safdoulas",
+            "suinda",
+            "gastro-oceanica",
+            "rumo"
+          ]
         },
         {
           "source": "src/app/notebooks/page.tsx",
@@ -1611,11 +1639,27 @@
         },
         {
           "source": "src/plugins/board-views/StructuredBoardView.tsx",
-          "target": "apps/web/plugins/board-views/StructuredBoardView.tsx"
+          "target": "apps/web/plugins/board-views/StructuredBoardView.tsx",
+          "runtimes": [
+            "dev",
+            "safdoulas",
+            "suinda",
+            "gastro-oceanica",
+            "rumo",
+            "adope"
+          ]
         },
         {
           "source": "src/plugins/card-layouts/CardBadges.tsx",
-          "target": "apps/web/plugins/card-layouts/CardBadges.tsx"
+          "target": "apps/web/plugins/card-layouts/CardBadges.tsx",
+          "runtimes": [
+            "dev",
+            "safdoulas",
+            "suinda",
+            "gastro-oceanica",
+            "rumo",
+            "adope"
+          ]
         },
         {
           "source": "src/plugins/card-layouts/CardPlugins.tsx",

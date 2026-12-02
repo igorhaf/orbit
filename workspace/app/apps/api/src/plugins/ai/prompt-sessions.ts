@@ -43,7 +43,7 @@ import { ProjectRegistry } from '../../execution/project-registry';
 
 type Payload = Record<string, unknown>;
 type Effort = 'low'|'medium'|'high'|'xhigh';
-type CardContext = { workspace_id?:string; card_revision:number; id:string; title:string; description:string; ai_project_id:string|null; ai_model:string|null; ai_effort:Effort|null; ai_execution_mode:'planning'|'bypass'|'question'; ai_default_project_id:string|null; ai_default_model:string|null; ai_default_effort:Effort|null; project_ai_default_model:string|null; project_ai_default_effort:Effort|null; user_ai_default_model:string|null; user_ai_default_effort:Effort|null };
+type CardContext = { workspace_id?:string; archived_at:Date|null; list_archived_at:Date|null; card_revision:number; id:string; title:string; description:string; ai_project_id:string|null; ai_model:string|null; ai_effort:Effort|null; ai_execution_mode:'planning'|'bypass'|'question'; ai_default_project_id:string|null; ai_default_model:string|null; ai_default_effort:Effort|null; project_ai_default_model:string|null; project_ai_default_effort:Effort|null; user_ai_default_model:string|null; user_ai_default_effort:Effort|null };
 type CommentSettings = {projectId:string;model:string;effort:Effort};
 type CommentJob = {comment_id:string;card_id:string;user_id:string;project_id:string;model:string;effort:Effort};
 type CommentReply = CommentJob & {authorLabel:string};
@@ -235,9 +235,10 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
   }
   private async card(cardId:string,userId:string):Promise<{boardId:string;card:CardContext}>{
     const boardId=await this.features.cardBoard(cardId,userId);
-    const card=await this.db.one<CardContext>('SELECT c.id,b.workspace_id,c.card_revision,c.title,c.description,c.ai_project_id,c.ai_model,c.ai_effort,c.ai_execution_mode,b.ai_default_project_id,b.ai_default_model,b.ai_default_effort,p.ai_default_model AS project_ai_default_model,p.ai_default_effort AS project_ai_default_effort,u.ai_default_model AS user_ai_default_model,u.ai_default_effort AS user_ai_default_effort FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN users u ON u.id=$2 LEFT JOIN ai_projects p ON p.id=COALESCE(c.ai_project_id,b.ai_default_project_id) WHERE c.id=$1',[cardId,userId]);
+    const card=await this.db.one<CardContext>('SELECT c.id,b.workspace_id,c.archived_at,l.archived_at AS list_archived_at,c.card_revision,c.title,c.description,c.ai_project_id,c.ai_model,c.ai_effort,c.ai_execution_mode,b.ai_default_project_id,b.ai_default_model,b.ai_default_effort,p.ai_default_model AS project_ai_default_model,p.ai_default_effort AS project_ai_default_effort,u.ai_default_model AS user_ai_default_model,u.ai_default_effort AS user_ai_default_effort FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN users u ON u.id=$2 LEFT JOIN ai_projects p ON p.id=COALESCE(c.ai_project_id,b.ai_default_project_id) WHERE c.id=$1',[cardId,userId]);
     if(!card)fail('Cartão não encontrado.',404);return {boardId,card:card as CardContext};
   }
+  private assertCardActive(card:CardContext){if(card.archived_at||card.list_archived_at)fail('Cartões arquivados não podem iniciar ou continuar execuções de IA. Reative e reconcilie a demanda antes de executar.',409)}
   async settingsForCard(cardId:string,userId:string){const {card}=await this.card(cardId,userId);return {projectId:card.ai_project_id||card.ai_default_project_id||null,model:card.ai_model||card.ai_default_model||card.project_ai_default_model||card.user_ai_default_model||null,effort:card.ai_effort||card.ai_default_effort||card.project_ai_default_effort||card.user_ai_default_effort||null};}
   async skillInstructions(projectId:string,userId:string,cardId?:string){
     if(!this.projectRegistry||!projectId)return '';
@@ -259,6 +260,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
   }
   async enqueueComment(commentId:string,cardId:string,userId:string,settings:CommentSettings,client?:PoolClient){
     if(String(orbitContextRuntime)==='prod')this.assertLocalCardAiUnavailable();
+    this.assertCardActive((await this.card(cardId,userId)).card);
     await this.layouts?.assertExecutionAllowed(cardId,userId);
     const sql='INSERT INTO card_ai_comment_jobs(comment_id,card_id,user_id,project_id,model,effort) VALUES($1,$2,$3,$4,$5,$6)';
     if(client)await client.query(sql,[commentId,cardId,userId,settings.projectId,settings.model,settings.effort]);
@@ -353,7 +355,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     return `[GPT] [${name}] [v${version}] [${efforts[effort]}]`;
   }
   async updateCard(cardId:string,userId:string,body:Payload){
-    const context=await this.card(cardId,userId);const card=context.card;
+    const context=await this.card(cardId,userId);const card=context.card;this.assertCardActive(card);
     const rawProject=body.ai_project_id;const projectId=rawProject===undefined?card.ai_project_id:rawProject===null||rawProject===''?null:uuid(rawProject,'Projeto');
     if(projectId&&!await this.db.one('SELECT id FROM ai_projects WHERE id=$1 AND owner_id=$2',[projectId,userId]))fail('Projeto não encontrado.',404);
     const rawModel=body.ai_model;const model=rawModel===undefined?card.ai_model:rawModel===null||rawModel===''?null:selectedModel(rawModel);
@@ -494,14 +496,14 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     }
     const imagePrompt=promptImages.length?`\n\nIMAGENS ANEXADAS AO CARTÃO: ${promptImages.length} arquivo(s) de imagem foram anexados ao cartão e estão disponíveis visualmente nesta solicitação. Analise seu conteúdo junto com o texto e identifique os elementos visuais solicitados.`:'';
     const summaryLineLimit=card.ai_execution_mode==='planning'?null:10;
-    let impactSchemaAvailable=true;let currentImpact:{classification_source:'manual'|'ai'}|null=null;if(context.boardId==='6f858652-d753-4819-88a6-f3165dc6e8ad'){try{currentImpact=await this.db.one('SELECT classification_source FROM card_change_impacts WHERE card_id=$1',[cardId])}catch(error){if(error&&typeof error==='object'&&'code'in error&&(error as {code?:unknown}).code==='42P01')impactSchemaAvailable=false;else throw error}}
-    const impactClassificationFields=impactSchemaAvailable&&context.boardId==='6f858652-d753-4819-88a6-f3165dc6e8ad'&&currentImpact?.classification_source!=='manual'?`\n[[ORBIT_COMPONENTS]]\n[IDs de componente da Gastro: prontuario, agenda, cadastros, unidades, equipe, acessos, modelos-documentais, comunicacao, gestao-financeira, estoque, relatorios; selecione apenas áreas realmente afetadas]
+    let impactSchemaAvailable=true;let currentImpact:{classification_source:'manual'|'ai'}|null=null;try{currentImpact=await this.db.one('SELECT classification_source FROM card_change_impacts WHERE card_id=$1',[cardId])}catch(error){if(error&&typeof error==='object'&&'code'in error&&(error as {code?:unknown}).code==='42P01')impactSchemaAvailable=false;else throw error}
+    const impactClassificationFields=impactSchemaAvailable&&currentImpact?.classification_source!=='manual'?`\n[[ORBIT_COMPONENTS]]\n[IDs de componente deste ambiente quando houver catálogo de domínio; em outros ambientes, deixe vazio]
 [[ORBIT_CORE_IMPACT]]
 [yes ou no]
 [[ORBIT_PLUGIN_IMPACTS]]
-[IDs de plugins registrados realmente afetados, separados por vírgula; catálogo: ${(this.pluginRegistry?.list()||[]).map(plugin=>plugin.id+': '+plugin.name).join(', ')}]
+[IDs de plugins e subplugins registrados realmente afetados, separados por vírgula; subplugin identificado pelo parentPlugin; catálogo disponível: ${(this.pluginRegistry?.list()||[]).map(plugin=>plugin.id+': '+plugin.name+(plugin.parentPlugin?' (subplugin de '+plugin.parentPlugin+')':'')).join(', ')}]
 [[ORBIT_IMPACT_RATIONALE]]
-[justificativa técnica curta]
+[justificativa técnica curta; classifique apenas alvos demonstravelmente afetados pelo trabalho desta execução]
 `:'';
     const summaryInstruction=`\n\nFORMATO FINAL OBRIGATÓRIO:\nDepois da implementação, responda em português com no máximo 5 tópicos curtos, sem repetir o prompt, o histórico, arquivos inteiros ou logs. Em seguida, encerre com um resumo objetivo e didático${summaryLineLimit===null?'':' em até 10 linhas físicas (use menos quando bastar)'}, exatamente neste bloco:\n${summaryStart}\n${summaryLineLimit===null?'[resumo objetivo e didático, sem limite de linhas]':'[resumo em até 10 linhas]'}\n[[ORBIT_COMMIT_TYPE]]\n[um tipo Conventional Commit em minúsculas, como feat, fix, chore, docs, refactor, test ou outro tipo apropriado]\n[[ORBIT_COMMIT_SUMMARY]]\n[descrição simples e objetiva do que foi feito, em uma única linha, sem prefixo de tipo]\n${impactClassificationFields}${summaryEnd}\nNão escreva nada depois do marcador final. Relate o que foi feito e o resultado das verificações; não invente resultados.`;
     const questionMode=Boolean(resume)||card.ai_execution_mode==='question';
@@ -662,7 +664,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         }
         let finalizeWriteOutcome:(()=>Promise<void>)|undefined;
         const executeProtected=async(lease:WorkspaceWriteLease)=>{
-        await coordinationWrites;await lease.assertActive();
+        await coordinationWrites;await lease.assertActive();this.assertCardActive((await this.card(cardId,userId)).card);
         if(checkoutRequest){const activeCard=await this.card(cardId,userId);if(activeCard.card.card_revision!==card.card_revision||activeCard.card.workspace_id!==card.workspace_id)throw new Error('A revisão ou workspace mudou durante a espera; reconciliação necessária antes de executar.');}
         await this.db.query('UPDATE card_ai_runs SET write_coordination=write_coordination||$2::jsonb WHERE id=$1 AND worker_id=$3',[run!.id,JSON.stringify({phase:'active_workspace',owner:lease.owner,resource:lease.resource}),this.workerId]);
 

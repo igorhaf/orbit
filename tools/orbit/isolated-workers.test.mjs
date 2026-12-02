@@ -51,6 +51,7 @@ test('actual queues route only to the pinned isolated checkout, preserving revis
   if(sql.includes('SELECT c.id')||sql.includes('SELECT c.*'))return [card()];
   if(sql.includes('FROM ai_projects'))return [{id:projectId,name:'Fixture',local_path:workspace,is_internal_orbit:false}];
   if(sql.includes('SELECT card_revision FROM cards'))return [{card_revision:currentRevision}];
+  if(sql.startsWith("SELECT cancel_requested FROM card_runs WHERE id=$1 AND worker_id=$2 AND status='running'"))return [{cancel_requested:false}];
   if(sql.includes('request_key=$2'))return [...aiRuns.values()].filter(x=>x.request_key===args[1]);
   if(sql.startsWith('INSERT INTO card_ai_runs')){latestRun=randomUUID();aiRuns.set(latestRun,{id:latestRun,project_id:projectId,model:'fake',effort:'high',status:'queued',checkout_request:args[10]?JSON.parse(args[10]):undefined,request_key:args[11]});return [{id:latestRun}]}
   const row=aiRuns.get(args[0]);

@@ -88,6 +88,24 @@ async function initialized(t) {
   return context;
 }
 
+test('runtime-scoped projections are written and locked only for their declared hosts', async t => {
+  const context = await initialized(t);
+  const mapping = { source: 'src/workspace-only.ts', target: 'src/workspace-only.ts', runtimes: ['prod'] };
+  write(context, `packages/core/${mapping.source}`, 'export const workspaceOnly = true;\n');
+  context.pkg.files.push(mapping);
+  context.pkg.version = '1.0.1';
+  context.metadata();
+  await execute('shared', ['sync', '--write'], context);
+
+  assert.equal(read(context, 'workspace/app/src/workspace-only.ts'), 'export const workspaceOnly = true;\n');
+  assert.throws(() => read(context, 'forge/app/src/workspace-only.ts'), { code: 'ENOENT' });
+  const devLock = JSON.parse(read(context, 'forge/app/orbit.shared-lock.json'));
+  const prodLock = JSON.parse(read(context, 'workspace/app/orbit.shared-lock.json'));
+  assert.equal(devLock.packages[0].files['src/workspace-only.ts'], undefined);
+  assert.ok(prodLock.packages[0].files['src/workspace-only.ts']);
+  assert.equal((await execute('shared', ['check'], context)).ok, true);
+});
+
 test('automatic reconciliation bumps once and publishes every runtime projection and lock', async t => {
   const context = await initialized(t);
   write(context, sourcePath, 'export const value = 2;\n');

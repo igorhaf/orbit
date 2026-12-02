@@ -2,7 +2,7 @@ import { Body, Controller, Delete, Get, HttpException, Inject, Injectable, OnMod
 import { Db } from '../../db';
 import { AccessRequest, AccessService, id, text } from '../../access/access';
 
-type Unit = { id: string; name: string; owner_id: string; is_matrix: boolean; is_enabled: boolean; archived_at: Date | null; created_at: Date; board_count: number };
+type Unit = { id: string; name: string; owner_id: string; is_matrix: boolean; is_enabled: boolean; archived_at: Date | null; created_at: Date; board_count: number; patient_count?: number; professional_count?: number };
 
 @Injectable()
 export class GastroUnitsService implements OnModuleInit {
@@ -26,15 +26,16 @@ export class GastroUnitsService implements OnModuleInit {
     const visibleUnits = units;
     if (!root && visibleUnits.length === 0) throw new HttpException('Nenhuma unidade autorizada para este usuário.', 403);
     const activeUnitCount = Number(counts?.active_unit_count ?? 0);
-    const soleUnit = activeUnitCount === 1 ? await this.db.one<{ id: string }>('SELECT id FROM workspaces WHERE is_enabled AND archived_at IS NULL LIMIT 1') : null;
-    const soleActiveUnitId = soleUnit && visibleUnits.some(unit => unit.id === soleUnit.id) ? soleUnit.id : null;
-    return { units: visibleUnits, activeUnitCount, showUnitSelector: activeUnitCount > 1, soleActiveUnitId };
+    const soleActiveUnitId = visibleUnits.length === 1 ? visibleUnits[0].id : null;
+    return { units: visibleUnits, activeUnitCount, showUnitSelector: visibleUnits.length > 1, soleActiveUnitId };
   }
 
   async list(actor: string) {
     await this.requireRoot(actor);
     return this.db.query<Unit>(`SELECT w.id,w.name,w.owner_id,w.is_matrix,w.is_enabled,w.archived_at,w.created_at,
-      (SELECT count(*)::int FROM boards WHERE workspace_id=w.id) AS board_count
+      (SELECT count(*)::int FROM boards WHERE workspace_id=w.id) AS board_count,
+      (SELECT count(*)::int FROM extension_records r WHERE r.workspace_id=w.id AND r.plugin_id='gastro-clinic' AND r.kind='patient') AS patient_count,
+      (SELECT count(*)::int FROM extension_records r WHERE r.workspace_id=w.id AND r.plugin_id='gastro-clinic' AND r.kind='professional' AND r.state='active') AS professional_count
       FROM workspaces w ORDER BY w.is_matrix DESC,w.created_at,w.id`);
   }
 

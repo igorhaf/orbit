@@ -2,6 +2,7 @@ import {Body,Controller,Delete,Inject,Injectable,Param,Patch,Post,Req,HttpExcept
 import type {Request} from 'express';
 import {Db} from '../../db';
 import {labelColorOptions} from '../../card-rules';
+import {AccessService} from '../../access/access';
 
 type Payload=Record<string,unknown>;
 type ActorRequest=Request&{orbitActor?:string};
@@ -13,7 +14,7 @@ const routeId=(value:string|undefined)=>{if(!value)return fail('ID inválido.');
 
 @Injectable()
 export class LabelsManagerService{
- constructor(@Inject(Db)private db:Db){}
+ constructor(@Inject(Db)private db:Db,@Inject(AccessService)private access:AccessService){}
  private async member(boardId:string,userId:string,allowClosed=false){
   uuid(boardId);
   let row=await this.db.one<{closed_at:Date|null}>('SELECT b.closed_at FROM authorized_board_members bm JOIN boards b ON b.id=bm.board_id WHERE bm.board_id=$1 AND bm.user_id=$2',[boardId,userId]);
@@ -68,6 +69,24 @@ export class LabelsManagerService{
    await client.query('COMMIT');
    return {selected:!existing};
   }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
+ }
+ async setCodexReconciliationState(boardId:string,cardId:string,userId:string,state:'changed'|'created'|'reconciled'|'archived'|'kept'){
+  const allowed={changed:{name:'Codex · Alterado',color:'blue'},created:{name:'Codex · Novo card',color:'blue'},reconciled:{name:'Codex · Reconciliado',color:'blue'},archived:{name:'Codex · Arquivado',color:'red'},kept:{name:'Codex · Mantido',color:'green'}} as const;
+  const selected=allowed[state];if(!selected)return fail('Estado de reconciliação inválido.');
+  if(!await this.access.boardPermission(boardId,userId,'boards.write'))return fail('Você não pode alterar este quadro.',403);
+  const client=await this.db.pool.connect();
+  try{
+   await client.query('BEGIN');
+   const card=(await client.query('SELECT c.id FROM cards c JOIN lists l ON l.id=c.list_id WHERE c.id=$1 AND l.board_id=$2 FOR UPDATE OF c',[cardId,boardId])).rows[0];
+   if(!card)return fail('Cartão fora do quadro selecionado.',404);
+   const names=Object.values(allowed).map(item=>item.name);
+   await client.query('DELETE FROM card_labels cl USING labels label WHERE cl.label_id=label.id AND cl.card_id=$1 AND label.board_id=$2 AND label.name=ANY($3::text[])',[cardId,boardId,names]);
+   let label=(await client.query('SELECT id FROM labels WHERE board_id=$1 AND name=$2 AND color=$3 LIMIT 1',[boardId,selected.name,selected.color])).rows[0];
+   if(!label)label=(await client.query('INSERT INTO labels(board_id,name,color) VALUES($1,$2,$3) RETURNING id',[boardId,selected.name,selected.color])).rows[0];
+   await client.query('INSERT INTO card_labels(card_id,label_id) VALUES($1,$2) ON CONFLICT DO NOTHING',[cardId,label.id]);
+   await client.query('COMMIT');
+   return {name:selected.name,color:selected.color};
+  }catch(error){await client.query('ROLLBACK').catch(()=>undefined);throw error}finally{client.release()}
  }
 }
 

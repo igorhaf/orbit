@@ -73,12 +73,17 @@ export function packageSnapshot(root, pkg) {
   const metadata = JSON.parse(readFileSync(safePath(root, `${pkg.path}/package.json`), 'utf8'));
   if (metadata.name !== pkg.id || metadata.version !== pkg.version || !/^\d+\.\d+\.\d+$/.test(pkg.version)) throw new Error(`Package identity/version differs from workspace: ${pkg.id}`);
   if (JSON.stringify(metadata.orbit?.files) !== JSON.stringify(pkg.files)) throw new Error(`Package projection manifest differs from workspace: ${pkg.id}`);
+  for (const file of pkg.files) {
+    if (file.runtimes !== undefined && (!Array.isArray(file.runtimes) || !file.runtimes.length || file.runtimes.some(runtime => typeof runtime !== 'string' || !runtime) || new Set(file.runtimes).size !== file.runtimes.length)) {
+      throw new Error(`Invalid runtime scope for ${pkg.id}:${file.target}`);
+    }
+  }
   const files = pkg.files.map(file => {
     safePath(root, file.target);
     const contents = readFileSync(safePath(root, `${pkg.path}/${file.source}`));
     return { ...file, sha256: digest(contents), contents };
   });
-  const integrity = digest(json(files.map(({ source, target, sha256 }) => ({ source, target, sha256 }))));
+  const integrity = digest(json(files.map(({ source, target, runtimes, sha256 }) => ({ source, target, runtimes: runtimes || null, sha256 }))));
   return { id: pkg.id, version: pkg.version, integrity, files };
 }
 
@@ -103,7 +108,7 @@ export function inspectShared({ root, config }, selected) {
       if (previous && previous.integrity !== pkg.integrity && previous.version === pkg.version) diagnostics.push({ code: 'version-not-bumped', runtime: runtime.id, package: pkg.id, message: `Bump ${pkg.id} version before publishing changed sources.` });
       for (const target of Object.keys(previous?.files || {})) if (!pkg.files.some(file => file.target === target)) diagnostics.push({ code: 'removed-projection', runtime: runtime.id, package: pkg.id, path: `${runtime.app}/${target}`, message: 'Removing a projection requires an explicit migration of its imports and ownership.' });
       const entry = { id: pkg.id, version: pkg.version, integrity: pkg.integrity, files: {} };
-      for (const file of pkg.files) {
+      for (const file of pkg.files.filter(item => !item.runtimes || item.runtimes.includes(runtime.id))) {
         const target = `${runtime.app}/${file.target}`;
         const targetPath = safePath(root, target);
         const actual = existsSync(targetPath) ? digest(readFileSync(targetPath)) : null;
@@ -229,7 +234,8 @@ export async function reconcileShared(context, options = {}) {
     const sourceChanged = !baseline || baseline.integrity !== snapshot.integrity;
     const metadataAttributed = changedFiles.has(metadataPath) || changedFiles.has('orbit.workspace.json');
     if (sourceChanged) {
-      const differences = snapshot.files.filter(file => baseline?.files[file.target] !== file.sha256);
+      const baselineFiles = new Map(latest.flatMap(item => Object.entries(item.files)));
+      const differences = snapshot.files.filter(file => baselineFiles.get(file.target) !== file.sha256);
       for (const file of differences) {
         const source = `${pkg.path}/${file.source}`;
         const newMapping = baseline && baseline.files[file.target] === undefined;
@@ -249,7 +255,7 @@ export async function reconcileShared(context, options = {}) {
     }
     for (const runtime of runtimes.values()) {
       const before = locks.get(runtime.id)?.value?.packages.find(item => item.id === pkg.id);
-      for (const file of snapshot.files) {
+      for (const file of snapshot.files.filter(item => !item.runtimes || item.runtimes.includes(runtime.id))) {
         const path = `${runtime.app}/${file.target}`;
         try {
           const absolute = safePath(root, path);
@@ -274,7 +280,7 @@ export async function reconcileShared(context, options = {}) {
       if (workspaceChanged) add('orbit.workspace.json', json(raw), 'workspace');
       for (const runtime of runtimes.values()) {
         const lock = locks.get(runtime.id);
-        const published = snapshots.map(({ snapshot }) => ({ id: snapshot.id, version: snapshot.version, integrity: snapshot.integrity, files: Object.fromEntries(snapshot.files.map(file => [file.target, file.sha256])) }));
+        const published = snapshots.map(({ snapshot }) => ({ id: snapshot.id, version: snapshot.version, integrity: snapshot.integrity, files: Object.fromEntries(snapshot.files.filter(file => !file.runtimes || file.runtimes.includes(runtime.id)).map(file => [file.target, file.sha256])) }));
         let next;
         if (selectedPackages) {
           const remaining = new Map(published.map(pkg => [pkg.id, pkg]));

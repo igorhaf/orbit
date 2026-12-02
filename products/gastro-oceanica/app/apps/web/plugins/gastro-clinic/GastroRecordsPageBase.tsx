@@ -109,6 +109,34 @@ function RecordDetailSurface({modal,title,onClose,children}:{modal:boolean;title
   const content=<section className={`${panel} min-w-0`}>{children}</section>;
   return modal?<Modal extraWide title={title} onClose={onClose}>{content}</Modal>:content;
 }
+function PatientActivity({workspace,patientId}:{workspace:string;patientId:string}){
+  const [loaded,setLoaded]=useState<{key:string;appointments:RecordRow[];encounters:RecordRow[];unavailable:boolean}|null>(null);
+  const requestKey=JSON.stringify([workspace,patientId]);
+  useEffect(()=>{
+    let active=true;
+    void Promise.all([
+      api<RecordRow[]>(recordsUrl('gastro-clinic',workspace,'','appointment')),
+      api<RecordRow[]>(recordsUrl('gastro-clinic',workspace,'','encounter')),
+    ]).then(([appointmentRows,encounterRows])=>{
+      if(!active)return;
+      setLoaded({key:requestKey,appointments:appointmentRows.filter(row=>row.payload.patient_id===patientId),encounters:encounterRows.filter(row=>row.payload.patient_id===patientId),unavailable:false});
+    }).catch(()=>{if(active)setLoaded({key:requestKey,appointments:[],encounters:[],unavailable:true})});
+    return()=>{active=false};
+  },[workspace,patientId,requestKey]);
+  const loading=loaded?.key!==requestKey;
+  const unavailable=!loading&&loaded?.unavailable===true;
+  const appointments=loaded?.key===requestKey?loaded.appointments:[];
+  const encounters=loaded?.key===requestKey?loaded.encounters:[];
+  const stateLabels:Record<string,string>={scheduled:'Agendada',confirmed:'Confirmada',waiting:'Aguardando',no_show:'Não compareceu',completed:'Concluída',cancelled:'Cancelada',in_progress:'Em andamento'};
+  const recordHref=(row:RecordRow)=>`/extensions/gastro-clinic?${new URLSearchParams({workspace,kind:row.kind,record:row.id}).toString()}`;
+  return <section aria-label="Histórico de atendimentos e agenda" className="space-y-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+    <div><h3 className="font-semibold text-white">Atendimentos e agenda</h3><p className="mt-1 text-sm text-[#b6c2cf]">Registros vinculados a esta pessoa que seu perfil pode consultar.</p></div>
+    {loading?<p className="text-sm text-[#b6c2cf]">Carregando histórico…</p>:unavailable?<p role="status" className="text-sm text-[#b6c2cf]">Não foi possível consultar o histórico com as permissões deste perfil.</p>:<div className="grid gap-4 md:grid-cols-2">
+      <div><h4 className="mb-2 text-sm font-semibold text-[#dfe1e6]">Atendimentos</h4>{encounters.length?<ul className="space-y-2">{encounters.map(row=><li key={row.id}><Link href={recordHref(row)} className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-white/10 px-3 py-2 text-sm hover:bg-white/[0.06]"><span>{row.title || 'Atendimento'}</span><span className="shrink-0 text-[#b6c2cf]">{stateLabels[row.state]||row.state} · v{row.revision}</span></Link></li>)}</ul>:<p className="rounded-lg border border-dashed border-white/15 px-3 py-3 text-sm text-[#b6c2cf]">Nenhum atendimento registrado.</p>}</div>
+      <div><h4 className="mb-2 text-sm font-semibold text-[#dfe1e6]">Consultas</h4>{appointments.length?<ul className="space-y-2">{appointments.map(row=>{const startsAt=typeof row.payload.starts_at==='string'?row.payload.starts_at:'';return <li key={row.id}><Link href={recordHref(row)} className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-white/10 px-3 py-2 text-sm hover:bg-white/[0.06]"><span>{startsAt?new Date(startsAt).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'Consulta'}</span><span className="shrink-0 text-[#b6c2cf]">{stateLabels[row.state]||row.state}</span></Link></li>})}</ul>:<p className="rounded-lg border border-dashed border-white/15 px-3 py-3 text-sm text-[#b6c2cf]">Nenhuma consulta registrada.</p>}</div>
+    </div>}
+  </section>;
+}
 type RelatedRecordRow = RecordRow & { pluginId: string; targetLabel: string };
 type RecordCount = { kind: string; state: string; count: number };
 type Detail = RecordRow & {
@@ -261,6 +289,19 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
     const policy = plugin?.kinds.find((item) => item.id === row.kind)?.titlePolicy;
     const display = policy?.displayField ? row.payload[policy.displayField] : undefined;
     return typeof display === "string" && display.trim() ? display : row.title;
+  };
+  const assignedProfessionals = (row: RecordRow) => {
+    const ids = row.kind === "patient" && Array.isArray(row.payload.assigned_professional_ids)
+      ? row.payload.assigned_professional_ids.filter((id): id is string => typeof id === "string")
+      : [];
+    return {
+      assigned: ids.length > 0,
+      names: ids.flatMap(id => {
+        const professional = referenceRows.find(item => item.kind === "professional" && item.id === id);
+        return professional ? [displayRecordTitle(professional)] : [];
+      }),
+      unavailableCount: Math.max(0, ids.length - ids.filter(id => referenceRows.some(item => item.kind === "professional" && item.id === id)).length),
+    };
   };
   const renderDetailValue = (key: string, value: unknown) => {
     const schema = definition?.schema.properties?.[key];
@@ -660,7 +701,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
             </p>
           )}
           {unitContext.showUnitSelector && <label className="block max-w-xl">
-            Unidade/Filial
+            Unidade/Filial ativa
             <select
               className={input}
               aria-label="Selecionar unidade/filial"
@@ -676,6 +717,10 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
               ))}
             </select>
           </label>}
+          {pluginId === "gastro-clinic" && unitContext.showUnitSelector && workspace && <aside className="max-w-3xl rounded-lg border border-cyan-400/30 bg-cyan-400/5 p-3 text-sm" aria-live="polite">
+            <strong>Contexto da unidade: {spaces.find(space => space.id === workspace)?.name || "Unidade selecionada"}</strong>
+            <p className="mt-1 text-[#9aa7b5]">Prontuários, profissionais e agenda exibidos nesta área pertencem a esta unidade. Os vínculos entre prontuário e profissional são administrativos e não concedem acesso ao registro.</p>
+          </aside>}
           {workspace && plugin?.enabled && (
             <>
             {summaryCards.length > 0 && !kindFilter && <section aria-label="Resumo da extensão" className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -734,11 +779,14 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                 </form>
                 <p className="mb-3 text-xs">Até 100 resultados mais recentes.</p>
                 <div className={recordCardMode?"grid gap-3 sm:grid-cols-2 xl:grid-cols-3":"space-y-2"}>
-                  {visibleRows.map((row) => recordCardMode ? (
+                  {visibleRows.map((row) => {
+                    const professionals = assignedProfessionals(row);
+                    return recordCardMode ? (
                     <article key={row.id} className="flex min-w-0 flex-col rounded-xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-cyan-400/40 hover:bg-white/[0.06]">
                       <button type="button" onClick={() => void open(row.id)} aria-pressed={detail?.id === row.id} className="min-h-24 flex-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">
                         <span className="block text-xs font-semibold uppercase tracking-wide text-[#9aa7b5]">{recordCardLabel} · {plugin?.kinds.find(item=>item.id===row.kind)?.label||row.kind}</span>
                         <strong className="mt-2 block break-words text-lg text-white">{displayRecordTitle(row)}</strong>
+                        {row.kind === "patient" && <span className="mt-2 block text-sm text-[#b6c2cf]">{professionals.assigned ? professionals.names.length ? <>Profissional(is): {professionals.names.join(", ")}{professionals.unavailableCount > 0 ? " · outros vínculos sem nome disponível para este perfil" : ""}</> : "Vínculo profissional cadastrado" : "Nenhum profissional vinculado"}</span>}
                         <span className="mt-2 inline-flex rounded-full border border-white/10 px-2.5 py-1 text-xs">{stateLabel(row.state,plugin?.kinds.find(item=>item.id===row.kind)?.stateLabels)} · versão {row.revision}</span>
                       </button>
                       <button type="button" onClick={() => void open(row.id)} className="mt-3 min-h-10 border-t border-white/10 pt-2 text-left text-sm font-semibold text-cyan-300">Abrir {recordCardLabel.toLocaleLowerCase('pt-BR')} →</button>
@@ -747,9 +795,10 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                     <button type="button" key={row.id} onClick={() => void open(row.id)} aria-pressed={detail?.id === row.id} className="block min-h-11 w-full min-w-0 rounded border p-3 text-left">
                       <strong className="break-words">{displayRecordTitle(row)}</strong>
                       <span className="block text-xs text-[#8d99a8]">{plugin?.kinds.find((item) => item.id === row.kind)?.label || row.kind}</span>
+                      {row.kind === "patient" && <span className="block text-xs text-[#8d99a8]">{professionals.assigned ? professionals.names.length ? `Profissional(is): ${professionals.names.join(", ")}` : "Vínculo profissional cadastrado" : "Nenhum profissional vinculado"}</span>}
                       <span className="block text-sm">{stateLabel(row.state, plugin?.kinds.find((item) => item.id === row.kind)?.stateLabels)} · v{row.revision}</span>
                     </button>
-                  ))}
+                  );})}
                 </div>
                 {!visibleRows.length && <p>{kindFilter ? "Nenhum registro desta área nesta unidade/filial." : "Nenhum registro nesta unidade/filial."}</p>}
               </section>
@@ -1007,13 +1056,15 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                         </ul>
                       </section>
                     )}
+                    {pluginId === 'gastro-clinic' && detail.kind === 'patient' && <PatientActivity workspace={workspace} patientId={detail.id}/>}
                     <dl className="space-y-3">
                       {Object.entries(detail.payload).map(([key, value]) => (
                         <div key={key} className="min-w-0">
                           <dt className="text-sm font-semibold">
-                            {fieldLabel(key)}
+                            {definition?.schema.properties?.[key]?.title || fieldLabel(key)}
                           </dt>
                           <dd className="whitespace-pre-wrap break-words text-sm">
+                            {definition?.schema.properties?.[key]?.description && <p className="mb-1 text-xs text-[#9aa7b5]">{definition.schema.properties[key].description}</p>}
                             {renderDetailValue(key, value)}
                           </dd>
                         </div>

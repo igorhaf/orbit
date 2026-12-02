@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.4.90",
+  "version": "1.4.98",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -36,7 +36,15 @@
       },
       {
         "source": "src/app/error.tsx",
-        "target": "apps/web/app/error.tsx"
+        "target": "apps/web/app/error.tsx",
+        "runtimes": [
+          "dev",
+          "prod",
+          "safdoulas",
+          "suinda",
+          "gastro-oceanica",
+          "rumo"
+        ]
       },
       {
         "source": "src/app/loading.tsx",
@@ -48,7 +56,15 @@
       },
       {
         "source": "src/app/not-found.tsx",
-        "target": "apps/web/app/not-found.tsx"
+        "target": "apps/web/app/not-found.tsx",
+        "runtimes": [
+          "dev",
+          "prod",
+          "safdoulas",
+          "suinda",
+          "gastro-oceanica",
+          "rumo"
+        ]
       },
       {
         "source": "src/app/notebooks/page.tsx",
@@ -348,11 +364,27 @@
       },
       {
         "source": "src/plugins/board-views/StructuredBoardView.tsx",
-        "target": "apps/web/plugins/board-views/StructuredBoardView.tsx"
+        "target": "apps/web/plugins/board-views/StructuredBoardView.tsx",
+        "runtimes": [
+          "dev",
+          "safdoulas",
+          "suinda",
+          "gastro-oceanica",
+          "rumo",
+          "adope"
+        ]
       },
       {
         "source": "src/plugins/card-layouts/CardBadges.tsx",
-        "target": "apps/web/plugins/card-layouts/CardBadges.tsx"
+        "target": "apps/web/plugins/card-layouts/CardBadges.tsx",
+        "runtimes": [
+          "dev",
+          "safdoulas",
+          "suinda",
+          "gastro-oceanica",
+          "rumo",
+          "adope"
+        ]
       },
       {
         "source": "src/plugins/card-layouts/CardPlugins.tsx",

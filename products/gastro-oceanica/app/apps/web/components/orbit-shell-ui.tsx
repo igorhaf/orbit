@@ -36,6 +36,7 @@ import { ProfileSimulationContextLauncher } from './profile-simulation-context';
 import { io } from 'socket.io-client';
 
 import { BrandMark, useBranding } from '@/components/branding';
+import { useGastroUnits } from '@/components/gastro-units';
 
 const InboxPanel = dynamic(() => import('./orbit-inbox-panel').then((module) => module.InboxPanel));
 
@@ -442,12 +443,12 @@ export function AppHeader({ user: initialUser, boards = [], onCreate, showBoards
 <div className="relative lg:hidden"><button ref={mobileNavigationTriggerRef} onClick={() => setPanel(panel==='mobile'?null:'mobile')} aria-label="Abrir navegação" aria-expanded={panel==='mobile'} aria-controls="orbit-mobile-navigation" className="min-h-11 min-w-11 rounded p-2 text-[#44546f] hover:bg-[#f1f2f4]"><Menu size={19}/></button>{panel==='mobile'&&<nav id="orbit-mobile-navigation" aria-label="Navegação principal" className="fixed left-2 right-2 top-[calc(3.5rem+env(safe-area-inset-top))] z-[60] grid max-h-[min(70dvh,560px)] w-auto translate-x-0 grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-[#dfe1e6] bg-white p-2 shadow-dialog sm:grid-cols-3">{mobileLinks.map(item=><button key={`${item.href}:${item.label}`} onClick={()=>{setPanel(null);router.push(item.href)}} className="flex min-h-12 min-w-0 items-center gap-2 rounded-lg px-2 py-2 text-left text-xs font-semibold hover:bg-[#f1f2f4]"><item.icon size={17} className="shrink-0 text-[#6554c0]"/><span className="min-w-0 break-words">{item.label}</span></button>)}<PluginNavigation menus={headerMenus} standalone={headerStandalone} mobile onNavigate={()=>setPanel(null)}/></nav>}</div>
     {isGastro ? canCreatePatient && <div className="relative ml-1">
       <button onClick={() => router.push('/extensions/gastro-clinic?kind=patient&create=1')} className="rounded bg-[#0c66e4] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#0055cc]">Criar</button>
-    </div> : (showBoards&&(canCreateBoard||boardCreators.length>0)||canCreateProject)&&<div ref={createMenuRef} className="relative ml-1">
+    </div> : (showBoards&&(canCreateBoard||boardCreators.length>0)||(!isGastro&&canCreateProject))&&<div ref={createMenuRef} className="relative ml-1">
       <button ref={createTriggerRef} onClick={() => setPanel(panel === 'create' ? null : 'create')} aria-expanded={panel === 'create'} aria-controls="orbit-create-menu" className="rounded bg-[#0c66e4] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#0055cc]">Criar</button>
       {panel === 'create' && <div id="orbit-create-menu" role="region" aria-label="Ações de criação" className="absolute left-0 top-full z-40 mt-1 w-56 rounded-lg border border-[#dfe1e6] bg-white p-2 shadow-dialog">
         {showBoards&&boardCreators.map(item=><button key={item.id} onClick={()=>{setPanel(null);router.push(item.href)}} className="flex min-h-11 w-full items-center gap-2 rounded px-2 text-left text-sm hover:bg-[#f1f2f4]"><FolderKanban size={16}/>{item.name}</button>)}
         {showBoards&&canCreateBoard&&<button onClick={() => { const restoreFocusTo = createTriggerRef.current || undefined; setPanel(null); if (onCreate) { onCreate(restoreFocusTo); } else { router.push('/boards?create=1'); } }} className="flex w-full items-center gap-2 rounded px-2 py-2 text-left text-sm hover:bg-[#f1f2f4]"><LayoutDashboard size={16}/> Criar quadro</button>}
-        {canCreateProject&&<button onClick={() => { setPanel(null); router.push('/profile?tab=projects'); }} className="flex w-full items-center gap-2 rounded px-2 py-2 text-left text-sm hover:bg-[#f1f2f4]"><FolderKanban size={16}/> Criar projeto</button>}
+        {!isGastro&&canCreateProject&&<button onClick={() => { setPanel(null); router.push('/profile?tab=projects'); }} className="flex w-full items-center gap-2 rounded px-2 py-2 text-left text-sm hover:bg-[#f1f2f4]"><FolderKanban size={16}/> Criar projeto</button>}
       </div>}
     </div>}
     <div className="flex-1"/>
@@ -477,8 +478,9 @@ export function AppHeader({ user: initialUser, boards = [], onCreate, showBoards
     {panel === 'account' && <div id="orbit-account-menu" role="region" aria-label="Menu da conta" className="absolute right-0 top-full z-40 w-64 rounded-lg border border-[#dfe1e6] bg-white p-2 shadow-dialog">
       <div className="border-b border-[#dfe1e6] px-3 py-2"><p className="text-[11px] font-bold uppercase tracking-wide text-[#626f86]">Conta</p><div className="mt-2 flex items-center gap-2"><Avatar name={user?.name || 'Igor'} url={user?.avatar_url}/><div className="min-w-0"><p className="truncate text-sm font-semibold">{user?.name}</p><p className="truncate text-xs text-[#626f86]">{user?.email}</p></div></div></div>
       {(user?.is_root||user?.permissions?.includes('access.manage'))&&<button onClick={()=>{setPanel(null);router.push('/access')}} className="min-h-11 w-full rounded px-3 py-2 text-left text-sm hover:bg-[#f1f2f4]">Acessos e perfis {user?.is_root?'· ROOT':''}</button>}
+      {isGastro&&user?.is_root&&<button onClick={()=>{setPanel(null);router.push('/profile?tab=units')}} className="min-h-11 w-full rounded px-3 py-2 text-left text-sm hover:bg-[#f1f2f4]">Unidades / Filiais · ROOT</button>}
       <button onClick={() => {setPanel(null);router.push('/profile')}} className="mt-1 flex w-full items-center gap-2 rounded px-3 py-2 text-left text-sm hover:bg-[#f1f2f4]"><UserRound size={16}/> Perfil e atividade</button>
-      <button onClick={() => {setPanel(null);router.push('/profile?tab=cards')}} className="flex w-full items-center gap-2 rounded px-3 py-2 text-left text-sm hover:bg-[#f1f2f4]"><CheckSquare size={16}/> Cartões atribuídos</button>
+      {!isGastro&&<button onClick={() => {setPanel(null);router.push('/profile?tab=cards')}} className="flex w-full items-center gap-2 rounded px-3 py-2 text-left text-sm hover:bg-[#f1f2f4]"><CheckSquare size={16}/> Cartões atribuídos</button>}
       <button onClick={() => {setPanel(null);router.push('/profile?tab=settings')}} className="flex w-full items-center gap-2 rounded px-3 py-2 text-left text-sm hover:bg-[#f1f2f4]"><Settings size={16}/> Configurações</button>
       <button onClick={toggleTheme} className="theme-preference-control flex w-full items-center gap-2 rounded px-3 py-2 text-left text-sm hover:bg-[#f1f2f4]">{user?.preferences?.theme === 'dark' ? <Sun size={16}/> : <Moon size={16}/>} {user?.preferences?.theme === 'dark' ? 'Tema claro' : 'Tema escuro'}</button>
       <button onClick={() => {clearSession();setPanel(null);router.push('/');router.refresh();}} className="mt-1 flex w-full items-center gap-2 border-t border-[#dfe1e6] px-3 py-2 text-left text-sm hover:bg-[#f1f2f4]"><LogOut size={16}/> Sair</button>
@@ -527,8 +529,9 @@ function BoardBackgroundPopup({ board, onClose, onChanged }: { board: Board; onC
   return <Modal onClose={onClose}><div className="w-[min(92vw,400px)] p-6"><h2 className="mb-1 pr-8 text-lg font-bold">Plano de fundo</h2><p className="mb-4 text-sm text-[#626f86]">Escolha uma cor para “{board.title}”.</p>{error&&<p role="alert" className="mb-3 rounded bg-[#ffebe6] p-2 text-sm text-[#ae2a19]">{error}</p>}<div className="grid grid-cols-4 gap-2">{Object.entries(boardColors).map(([name,color])=>{const selected=board.background===name&&!board.background_image;return <button key={name} type="button" title={boardColorLabels[name]||name} aria-label={`Cor ${boardColorLabels[name]||name}`} aria-pressed={selected} disabled={busy} onClick={()=>void choose(name)} className={`h-14 rounded disabled:opacity-60 ${selected?'ring-2 ring-[#0c66e4] ring-offset-2':''}`} style={{background:color}}/>})}</div></div></Modal>;
 }
 
-export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeId?: string; onCreate: ()=>void; onChoose: (id:string)=>void }) {
+export function WorkspaceSidebar({ boards,activeId,globalGastro=false }: { boards: Board[]; activeId?: string; onCreate: ()=>void; onChoose: (id:string)=>void; globalGastro?: boolean }) {
   const isGastro = process.env.NEXT_PUBLIC_ORBIT_PRODUCT === 'gastro-oceanica';
+  const unitContext = useGastroUnits();
   const accountSnapshot = useSyncExternalStore(subscribeAccountSnapshot, getAccountSnapshot, getServerAccountSnapshot);
   const account = parseAccountSnapshot(accountSnapshot);
   const router = useRouter();
@@ -546,7 +549,7 @@ export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeI
   const sensors = useSensors(useSensor(PointerSensor,{activationConstraint:{distance:5}}),useSensor(KeyboardSensor,{coordinateGetter:sortableKeyboardCoordinates}));
   const scope=useRecordBoardScope(activeId||pathname.match(/^\/board\/([a-f0-9-]{36})/)?.[1]);
   const [tab, setTab] = useState<'inbox'|'collections'|'models'>(pathname === '/collections' ? 'collections' : pathname.startsWith('/board/')?'models':'inbox');
-  const {enabled:pluginEnabled,processBoards} = usePluginAvailability();
+  const {ready:pluginsReady,enabled:pluginEnabled,processBoards} = usePluginAvailability();
   const recentSidebarEnabled=pluginEnabled('gastro-recent-records','plugin.gastro-clinic.read');
   const upcomingSidebarEnabled=pluginEnabled('gastro-upcoming-appointments','plugin.gastro-clinic.read');
   const activeGastroTab=pathname==='/gastro-upcoming-appointments'&&upcomingSidebarEnabled?'upcoming':pathname==='/gastro-recent-records'&&recentSidebarEnabled?'recent':gastroTab==='recent'&&!recentSidebarEnabled?'upcoming':'recent';
@@ -566,14 +569,30 @@ export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeI
   const favorites = savedFavoriteIds.length ? [...createdFavorites].sort((a,b)=>(favoriteRanks.get(a.id)??savedFavoriteIds.length)-(favoriteRanks.get(b.id)??savedFavoriteIds.length)) : createdFavorites;
   const favoriteDragAccessibility = createFavoriteBoardDragAccessibility(id => favorites.find(board => board.id === id)?.title ?? '');
   const otherBoards = regularBoards.filter(board => !board.starred);
-  if (isGastro) return <aside aria-label="Menu lateral" className="scrollbar-thin hidden w-[64px] shrink-0 overflow-y-auto border-r border-[#dfe1e6] bg-white px-2 py-4 lg:block lg:w-[260px] lg:px-3">
+  if (isGastro || globalGastro) return <>
+    <aside aria-label="Menu lateral" className={globalGastro ? 'scrollbar-thin fixed left-0 top-0 z-40 hidden h-dvh w-[260px] overflow-y-auto border-r border-[#dfe1e6] bg-white px-3 py-4 print:hidden lg:block' : 'scrollbar-thin hidden w-[64px] shrink-0 overflow-y-auto border-r border-[#dfe1e6] bg-white px-2 py-4 lg:block lg:w-[260px] lg:px-3'}>
+    {globalGastro&&unitContext.showUnitSelector&&<label className="mb-3 block text-xs font-semibold text-[#626f86]">Unidade/Filial
+      <select aria-label="Selecionar unidade para os acessos rápidos" value={unitContext.selectedUnitId||''} onChange={event=>unitContext.selectUnit(event.target.value||null)} className="mt-1 block min-h-10 w-full rounded-lg border border-[#c1c7d0] bg-white px-2 text-sm font-medium text-[#172b4d] focus:border-[#0c66e4] focus:outline-none focus:ring-2 focus:ring-[#0c66e4]/20">
+        <option value="">Todas as unidades</option>
+        {unitContext.units.filter(unit=>unit.is_enabled).map(unit=><option key={unit.id} value={unit.id}>{unit.name}</option>)}
+      </select>
+    </label>}
+    {globalGastro&&!pluginsReady&&<p role="status" className="mb-3 rounded-lg bg-[#f1f2f4] px-3 py-2 text-xs text-[#626f86]">Carregando acessos clínicos…</p>}
+    {globalGastro&&pluginsReady&&!recentSidebarEnabled&&!upcomingSidebarEnabled&&<p role="status" className="mb-3 rounded-lg bg-[#f1f2f4] px-3 py-2 text-xs text-[#626f86]">As listas clínicas exigem os plugins ativos e permissão de leitura do Gastro para este perfil.</p>}
     <nav aria-label="Navegação clínica" className="space-y-1">
       {(account?.is_root || account?.permissions?.includes('plugin.gastro-clinic.read')) && <button onClick={()=>router.push('/extensions/gastro-clinic?kind=patient')} aria-current={pathname.startsWith('/extensions/gastro-clinic')&&new URLSearchParams(typeof window==='undefined'?'':window.location.search).get('kind')!=='appointment'?'page':undefined} className={`flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-sm font-semibold ${pathname.startsWith('/extensions/gastro-clinic')&&new URLSearchParams(typeof window==='undefined'?'':window.location.search).get('kind')!=='appointment'?'bg-[#e9f2ff] text-[#0c66e4]':'text-[#44546f] hover:bg-[#f1f2f4]'}`}><UsersRound size={18} className="shrink-0"/><span className="truncate">Prontuários</span></button>}
       {recentSidebarEnabled&&<button type="button" onClick={()=>setGastroTab('recent')} aria-pressed={activeGastroTab==='recent'} className={`flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-sm font-semibold ${activeGastroTab==='recent'?'bg-[#e9f2ff] text-[#0c66e4]':'text-[#44546f] hover:bg-[#f1f2f4]'}`}><FileClock size={18} className="shrink-0"/><span className="truncate">Últimos prontuários</span></button>}
       {upcomingSidebarEnabled&&<button type="button" onClick={()=>setGastroTab('upcoming')} aria-pressed={activeGastroTab==='upcoming'} className={`flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-sm font-semibold ${activeGastroTab==='upcoming'?'bg-[#e9f2ff] text-[#0c66e4]':'text-[#44546f] hover:bg-[#f1f2f4]'}`}><CalendarClock size={18} className="shrink-0"/><span className="truncate">Próximas consultas</span></button>}
     </nav>
     {(recentSidebarEnabled||upcomingSidebarEnabled)&&<div className="mt-3 border-t border-[#dfe1e6] pt-2">{activeGastroTab==='recent'?<GastroRecentRecordsPanel compact/>:<GastroUpcomingAppointmentsPanel compact/>}</div>}
-  </aside>;
+    </aside>
+    {globalGastro&&<nav aria-label="Acesso clínico rápido" className="fixed inset-x-0 bottom-0 z-50 flex justify-around border-t border-[#dfe1e6] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_#091e4214] print:hidden lg:hidden">
+      {unitContext.showUnitSelector&&<select aria-label="Selecionar unidade para os acessos rápidos" value={unitContext.selectedUnitId||''} onChange={event=>unitContext.selectUnit(event.target.value||null)} className="max-w-[28vw] bg-transparent px-1 text-center text-[10px] font-semibold text-[#44546f] focus:outline focus:outline-2 focus:outline-[#0c66e4]"><option value="">Todas</option>{unitContext.units.filter(unit=>unit.is_enabled).map(unit=><option key={unit.id} value={unit.id}>{unit.name}</option>)}</select>}
+      {(account?.is_root || account?.permissions?.includes('plugin.gastro-clinic.read'))&&<button type="button" onClick={()=>router.push('/extensions/gastro-clinic?kind=patient')} aria-current={pathname.startsWith('/extensions/gastro-clinic')?'page':undefined} className="flex min-h-14 flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[#44546f] hover:bg-[#f1f2f4]"><UsersRound size={18}/><span>Prontuários</span></button>}
+      {recentSidebarEnabled&&<button type="button" onClick={()=>router.push('/gastro-recent-records')} aria-current={pathname==='/gastro-recent-records'?'page':undefined} className="flex min-h-14 flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[#44546f] hover:bg-[#f1f2f4]"><FileClock size={18}/><span>Recentes</span></button>}
+      {upcomingSidebarEnabled&&<button type="button" onClick={()=>router.push('/gastro-upcoming-appointments')} aria-current={pathname==='/gastro-upcoming-appointments'?'page':undefined} className="flex min-h-14 flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[#44546f] hover:bg-[#f1f2f4]"><CalendarClock size={18}/><span>Consultas</span></button>}
+    </nav>}
+  </>;
   const renderBoard = (board: Board) => <div key={board.id} className={`group relative flex h-9 w-full items-center rounded-lg text-sm text-[#44546f] hover:bg-[#f1f2f4] ${pinned?'justify-center lg:justify-start lg:px-2':'justify-center'}`}>
     <button onClick={() => router.push(`/board/${board.id}`)} title={board.title} aria-label={`${board.title}${board.starred ? ', favorito' : ''}`} className={`flex h-full min-w-0 flex-1 items-center gap-2 text-left ${pinned?'justify-center lg:justify-start':'justify-center'}`}>
       <span className="relative h-5 w-6 shrink-0 rounded" style={{background:board.background_image&&!backgroundOverrides[board.id]?`url("${board.background_image}") center/cover`:boardColors[backgroundOverrides[board.id]||board.background]||boardColors.blue}}/>

@@ -30,6 +30,9 @@ const nextConfig: NextConfig = {
       headers: [{ key: 'Cache-Control', value: 'no-store, max-age=0, must-revalidate' }],
     }];
   },
+  async redirects() {
+    return [{ source: '/collections', destination: '/rumo/collections', permanent: true }];
+  },
   async rewrites() {
     return [
       {

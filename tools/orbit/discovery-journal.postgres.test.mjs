@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {randomInt,randomUUID} from 'node:crypto';
-import {existsSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,realpathSync,rmSync,statSync,writeFileSync} from 'node:fs';
+import {existsSync,lstatSync,mkdirSync,mkdtempSync,readFileSync,readlinkSync,readdirSync,realpathSync,rmSync,statSync,writeFileSync} from 'node:fs';
 import {join,relative,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
@@ -20,7 +20,14 @@ const scrubbed=key=>key==='HOME'||key.includes('DATABASE_URL')||/^(PG|CODEX|OPEN
 
 function markerBaseline() {
   const directory = `/tmp/orbit-write-coordination-${process.getuid()}`;
-  return existsSync(directory) ? readdirSync(directory).sort().map(name => [name, readFileSync(join(directory, name), 'utf8')]) : [];
+  const snapshot = path => {
+    const entry = lstatSync(path);
+    if (entry.isSymbolicLink()) return { type: 'symlink', target: readlinkSync(path) };
+    if (entry.isDirectory()) return { type: 'directory', entries: readdirSync(path).sort().map(name => [name, snapshot(join(path, name))]) };
+    if (entry.isFile()) return { type: 'file', mode: entry.mode & 0o777, content: readFileSync(path, 'base64') };
+    return { type: 'other', mode: entry.mode & 0o777 };
+  };
+  return existsSync(directory) ? snapshot(directory) : null;
 }
 
 function assertOwnedPath(directory, path) {

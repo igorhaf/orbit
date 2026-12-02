@@ -47,6 +47,7 @@ import {
 import { useHydrated } from "@/lib/use-hydrated";
 import { CalendarIntegrations } from "@/components/calendar-integrations";
 import { AiEffortField, AiModelFields } from "@/components/ai-model-fields";
+import { GastroUnitsAdmin } from "@/components/gastro-units-admin";
 
 import {VaultConstantSelect} from '@/components/vault-constant-select';
 import { AppBrand } from '@/components/branding';
@@ -56,7 +57,7 @@ type EnvironmentSettings = { groups: Array<{ id:string; label:string; fields:Arr
 type LoginHistoryItem = { id:string; logged_at:string; device_label:string };
 type SecurityActivityItem = { id:string; label:string; created_at:string };
 type PushConfig = { enabled: boolean; public_key: string | null; subscribed: boolean };
-type Tab = "profile" | "activity" | "cards" | "projects" | "integrations" | "settings" | "branding";
+type Tab = "profile" | "activity" | "cards" | "projects" | "integrations" | "settings" | "branding" | "units";
 const tabs: { id: Tab; label: string; icon: React.ElementType }[] = [
   { id: "profile", label: "Perfil", icon: UserRound },
   { id: "activity", label: "Atividade", icon: ActivityIcon },
@@ -65,8 +66,10 @@ const tabs: { id: Tab; label: string; icon: React.ElementType }[] = [
   { id: "integrations", label: "Integrações", icon: Link2 },
   { id: "settings", label: "Configurações", icon: Palette },
   { id: "branding", label: "Identidade da aplicação", icon: ImagePlus },
+  { id: "units", label: "Unidades / Filiais", icon: Folder },
 ];
 export default function ProfilePage() {
+  const isGastro = process.env.NEXT_PUBLIC_ORBIT_PRODUCT === "gastro-oceanica";
   const {canCreateBoard,canCreateProject}=useCreationAvailability();
   const router = useRouter();
   const { confirm, confirmationModal } = useConfirmModal();
@@ -120,12 +123,12 @@ export default function ProfilePage() {
           api<Activity[]>("/account/activity"),
           api<LoginHistoryItem[]>("/account/login-history"),
           api<SecurityActivityItem[]>("/account/security-activity"),
-          api<HomeCard[]>("/account/cards"),
-          api<AiProject[]>("/ai/projects"),
+          isGastro ? Promise.resolve([] as HomeCard[]) : api<HomeCard[]>("/account/cards"),
+          isGastro ? Promise.resolve([] as AiProject[]) : api<AiProject[]>("/ai/projects"),
           api<{plugins:Array<{id:string;enabled:boolean}>}>("/plugins"),
           api<{enabled:boolean}>("/account/mfa"),
         ]);
-      const pluginEnabled = pluginCatalog.plugins.some(plugin => plugin.id === "ai" && plugin.enabled);
+      const pluginEnabled = !isGastro && pluginCatalog.plugins.some(plugin => plugin.id === "ai" && plugin.enabled);
       const availableModels = pluginEnabled ? await api<AiModel[]>("/ai/models") : [];
       setCurrentUser(account);
       setUser(account);
@@ -143,7 +146,7 @@ export default function ProfilePage() {
     } catch (err) {
       setError((err as Error).message);
     }
-  }, []);
+  }, [isGastro]);
   useEffect(() => {
     if (!getToken()) {
       router.push("/");
@@ -151,8 +154,11 @@ export default function ProfilePage() {
     }
     const requested = new URLSearchParams(window.location.search).get("tab");
     api<User>("/auth/me")
-      .then(() => {
-        if (tabs.some((item) => item.id === requested))
+      .then(me => {
+        if (tabs.some((item) => item.id === requested)
+          && !(isGastro && requested === "projects")
+          && !(isGastro && requested === "cards")
+          && !(requested === "units" && !me.is_root))
           setTab(requested as Tab);
         load();
       })
@@ -160,7 +166,7 @@ export default function ProfilePage() {
         clearSession();
         router.push("/");
       });
-  }, [load, router]);
+  }, [isGastro, load, router]);
   useEffect(() => {
     if (tab !== "integrations") return;
     api<EnvironmentSettings>("/settings/environment").then((settings) => {
@@ -474,7 +480,10 @@ export default function ProfilePage() {
             </div>
           </div>
           <div className="mb-6 flex gap-1 overflow-x-auto border-b border-[#dfe1e6]">
-            {tabs.filter(item=>item.id!=='branding'||user.is_root).map((item) => (
+            {tabs.filter(item=>(item.id!=='branding'||user.is_root)
+              && !(isGastro&&item.id==='projects')
+              && !(isGastro&&item.id==='cards')
+              && (item.id!=='units'||(isGastro&&user.is_root))).map((item) => (
               <button
                 key={item.id}
                 onClick={() => changeTab(item.id)}
@@ -575,14 +584,14 @@ export default function ProfilePage() {
               <section className="rounded-xl border border-[#dfe1e6] bg-white p-6 shadow-sm">
                 <h2 className="mb-4 text-lg font-bold">Seu trabalho</h2>
                 <div className="space-y-3">
-                  <div className="flex justify-between rounded bg-[#f1f2f4] p-3 text-sm">
+                  {!isGastro&&<div className="flex justify-between rounded bg-[#f1f2f4] p-3 text-sm">
                     <span>Quadros acessíveis</span>
                     <strong>{boards.length}</strong>
-                  </div>
-                  <div className="flex justify-between rounded bg-[#f1f2f4] p-3 text-sm">
+                  </div>}
+                  {!isGastro&&<div className="flex justify-between rounded bg-[#f1f2f4] p-3 text-sm">
                     <span>Cartões atribuídos</span>
                     <strong>{cards.length}</strong>
-                  </div>
+                  </div>}
                   <div className="flex justify-between rounded bg-[#f1f2f4] p-3 text-sm">
                     <span>Atividades recentes</span>
                     <strong>{activities.length}</strong>
@@ -703,6 +712,7 @@ export default function ProfilePage() {
               )}
             </section>
           )}
+          {tab === "units" && isGastro && user.is_root && <GastroUnitsAdmin />}
           {tab === "projects" && (
             <div className="grid gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(320px,1fr)]">
               <section className="overflow-hidden rounded-xl border border-[#dfe1e6] bg-white shadow-sm">

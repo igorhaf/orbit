@@ -2,7 +2,7 @@ import {createHash, createHmac, timingSafeEqual} from 'node:crypto';
 
 export const forgeGatewayPath = '/internal/workspace/codex';
 export const forgeGatewayAudience = 'orbit-forge-codex';
-const maxAgeMs = 30_000;
+const maxAgeMs = 120_000;
 const token = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
 export function authenticateForgeGateway(input: {

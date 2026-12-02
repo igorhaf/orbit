@@ -35,6 +35,8 @@ for(const first of ['generic','prompt'])test(`actual worker boundaries coordinat
  const card={id:promptId,title:'Fixture',description:'Fixture demand',board_id:'board',card_revision:1,ai_execution_mode:'bypass',ai_project_id:'project',ai_model:'fake',ai_effort:'high'};
  const query=async(sql,args=[])=>{
   if(sql.includes('pg_try_advisory_lock'))return [{locked:true}];
+  if(sql.startsWith("SELECT cancel_requested FROM card_runs WHERE id=$1 AND worker_id=$2 AND status='running'"))return args[0]==='generic-run'?[{cancel_requested:false}]:[];
+  if(sql.startsWith("UPDATE card_runs SET heartbeat_at=now() WHERE id=$1 AND status='running' AND worker_id=$2"))return args[0]==='generic-run'?[{cancel_requested:false}]:[];
   if(sql.includes('SELECT c.id')||sql.includes('SELECT c.*'))return [{...card,id:sql.includes('SELECT c.*')?genericId:promptId}];
   if(sql.includes('SELECT id,name,local_path'))return [{id:'project',name:'Fixture',local_path:workspace,is_internal_orbit:false}];
   if(sql.includes('SELECT card_revision FROM cards'))return [{card_revision:1}];

@@ -53,7 +53,7 @@ test('generic enqueue pins captured revision, rejects preparation drift and pres
   `);
   assert.doesNotThrow(() => execFileSync(process.execPath, ['--import', resolve(root, 'forge/app/node_modules/tsx/dist/loader.mjs'), path], {
     cwd: temporary,
-    env: { ...process.env, TSX_DISABLE_CACHE: '1', TSX_TSCONFIG_PATH: resolve(root, 'forge/app/apps/api/tsconfig.json') },
+    env: { ...process.env, NODE_PATH: resolve(root, 'forge/app/node_modules'), TSX_DISABLE_CACHE: '1', TSX_TSCONFIG_PATH: resolve(root, 'forge/app/apps/api/tsconfig.json') },
     stdio: 'pipe', timeout: 30_000,
   }));
 });

@@ -18,6 +18,7 @@
   "plugins": {
     "requested": [
       "cms-toolkit",
+      "crm-toolkit",
       "adope-site"
     ],
     "enabled": [
@@ -27,6 +28,8 @@
       "cms-taxonomy",
       "cms-navigation",
       "cms-templates",
+      "crm-toolkit",
+      "crm-leads",
       "adope-site"
     ],
     "disabled": [

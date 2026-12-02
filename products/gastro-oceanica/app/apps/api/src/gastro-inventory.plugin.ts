@@ -40,7 +40,7 @@ export const gastroInventoryPlugin: PluginDefinition = {
   handlesRoute: path => /^\/gastro-inventory(?:\/|$)/.test(path),
   routePermission: () => null,
   contributions: {
-    navigation: [{ id: 'gastro-inventory', label: 'Estoque', href: '/gastro-inventory', permission: 'plugin.gastro-inventory.read', order: 26 }],
+    navigation: [{ id: 'gastro-inventory', label: 'Estoque', href: '/gastro-inventory', permission: 'plugin.gastro-inventory.read', order: 26, group: { id: 'gastro-operations', label: 'Operações', order: 3 }, section: { id: 'daily-operations', label: 'Rotina', order: 0 } }],
     profileSimulationExamples: context => context.permissions.includes('plugin.gastro-inventory.read') ? [
       {
         id: 'stock-overview', title: 'Visão demonstrativa do estoque', type: 'inventory_overview', state: 'in_stock',

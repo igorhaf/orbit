@@ -1,4 +1,4 @@
-import { Controller, Get, Inject, Injectable, Query, Req } from '@nestjs/common';
+import { Controller, Get, HttpException, Inject, Injectable, Query, Req } from '@nestjs/common';
 import type { PluginDefinition } from './contract';
 import type { AccessRequest } from '../access/access';
 import { ExtensionRecords } from './records/records.service';
@@ -11,6 +11,7 @@ type SidebarRecord = {
   state: string;
   created_at?: string;
   updated_at?: string;
+  payload?: Record<string, unknown>;
 };
 
 @Injectable()
@@ -20,8 +21,15 @@ export class GastroClinicSidebarService {
     @Inject(GastroUnitsService) private readonly units: GastroUnitsService,
   ) {}
 
-  async recentRecords(actor: string, requestedLimit: number) {
+  private async visibleUnits(actor: string, requestedUnitId?: string) {
     const { units } = await this.units.context(actor);
+    if (requestedUnitId && !units.some(unit => unit.id === requestedUnitId))
+      throw new HttpException('Unidade não encontrada ou sem acesso.', 403);
+    return requestedUnitId ? units.filter(unit => unit.id === requestedUnitId) : units;
+  }
+
+  async recentRecords(actor: string, requestedLimit: number, requestedUnitId?: string) {
+    const units = await this.visibleUnits(actor, requestedUnitId);
     const results: Array<{ id: string; workspaceId: string; title: string; state: string; updatedAt: string; unitName: string }> = [];
     for (const unit of units) {
       const records = await this.records.list('gastro-clinic', unit.id, actor, '', 'patient');
@@ -29,7 +37,9 @@ export class GastroClinicSidebarService {
         results.push({
           id: record.id,
           workspaceId: record.workspace_id,
-          title: record.title,
+          title: typeof record.payload?.display_name === 'string' && record.payload.display_name.trim()
+            ? record.payload.display_name
+            : record.title,
           state: record.state,
           updatedAt: record.updated_at || record.created_at || '',
           unitName: unit.name,
@@ -41,8 +51,8 @@ export class GastroClinicSidebarService {
       .slice(0, requestedLimit);
   }
 
-  async upcomingAppointments(actor: string, requestedLimit: number) {
-    const { units } = await this.units.context(actor);
+  async upcomingAppointments(actor: string, requestedLimit: number, requestedUnitId?: string) {
+    const units = await this.visibleUnits(actor, requestedUnitId);
     const allowedUnits = new Map(units.map(unit => [unit.id, unit.name]));
     const start = new Date();
     const end = new Date(start.getTime() + 30 * 24 * 60 * 60 * 1000);
@@ -71,12 +81,12 @@ export class GastroClinicSidebarController {
     return Math.min(100, Math.max(1, parsed));
   }
 
-  @Get('recent-records') recent(@Req() req: AccessRequest, @Query('limit') limit?: string) {
-    return this.service.recentRecords(req.orbitActor!, this.limit(limit));
+  @Get('recent-records') recent(@Req() req: AccessRequest, @Query('limit') limit?: string, @Query('unit') unitId?: string) {
+    return this.service.recentRecords(req.orbitActor!, this.limit(limit), unitId);
   }
 
-  @Get('upcoming-appointments') upcoming(@Req() req: AccessRequest, @Query('limit') limit?: string) {
-    return this.service.upcomingAppointments(req.orbitActor!, this.limit(limit));
+  @Get('upcoming-appointments') upcoming(@Req() req: AccessRequest, @Query('limit') limit?: string, @Query('unit') unitId?: string) {
+    return this.service.upcomingAppointments(req.orbitActor!, this.limit(limit), unitId);
   }
 }
 

@@ -69,7 +69,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     this.timer=setInterval(()=>void this.tick(),2000);this.timer.unref();
   }
   onModuleDestroy(){this.stopping=true;if(this.timer)clearInterval(this.timer);for(const controller of this.controllers.values())controller.abort();for(const controller of this.workspaceRunControllers.values())controller.abort()}
-  async card(id:string,user:string){await this.features.cardBoard(id,user);const row=await this.db.one('SELECT c.*,l.board_id,b.workspace_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id WHERE c.id=$1 AND NOT EXISTS(SELECT 1 FROM vault_items WHERE card_id=c.id)',[id]);if(!row)throw new HttpException('Cartões no cofre não possuem execução.',409);return row as {id:string;title:string;description:string;board_id:string;workspace_id?:string;card_revision:number}}
+  async card(id:string,user:string,requireActive=false){await this.features.cardBoard(id,user);const row=await this.db.one<{archived_at:Date|null;list_archived_at:Date|null;id:string;title:string;description:string;board_id:string;workspace_id?:string;card_revision:number}>('SELECT c.*,l.board_id,l.archived_at AS list_archived_at,b.workspace_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id WHERE c.id=$1 AND NOT EXISTS(SELECT 1 FROM vault_items WHERE card_id=c.id)',[id]);if(!row)throw new HttpException('Cartões no cofre não possuem execução.',409);if(requireActive&&(row.archived_at||row.list_archived_at))throw new HttpException('Cartões arquivados não podem ser executados. Reative e reconcilie a demanda antes de executar.',409);return row}
   async config(id:string):Promise<ExecutionConfig>{const row=await this.db.one('SELECT * FROM card_execution_configs WHERE card_id=$1',[id]);return row?validateConfig(Object.fromEntries(Object.keys(emptyConfig()).map(key=>[key,row[key]]))):emptyConfig()}
   async catalog(user:string,id?:string){
     if(id&&!isId(id))throw new HttpException('Projeto inválido.',400);
@@ -147,7 +147,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(!run||!['queued','running'].includes(run.status)||run.card_revision!==payload.cardRevision)throw new HttpException('A execução não está mais autorizada no Workspace.',409);
     const remote=run.metadata?.forge_remote;
     if(!remote||remote.dispatch_digest!==dispatchDigest||remote.context_manifest_id!==contextManifestId||remote.context_manifest_hash!==contextManifestHash||remote.prompt_hash!==promptHash||run.input?.context_manifest_id!==contextManifestId)throw new HttpException('O snapshot remoto diverge do registro local.',403);
-    const card=await this.card(sourceCardId,actorId);
+    const card=await this.card(sourceCardId,actorId,true);
     if(card.card_revision!==payload.cardRevision)throw new HttpException('O cartão mudou desde a captura da execução.',409);
     const snapshot=run.input?.card;
     if(!snapshot||snapshot.id!==sourceCardId||snapshot.title!==card.title||snapshot.description!==card.description||snapshot.card_revision!==payload.cardRevision)throw new HttpException('O conteúdo do cartão diverge do snapshot autorizado.',409);
@@ -236,7 +236,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const remote=String(orbitContextRuntime)==='prod';
     if(!remote)assertLocalCodeExecutionAllowed(orbitContextRuntime);
     await this.layouts?.assertExecutionAllowed(id,user);
-    const card=await this.card(id,user),config=await this.config(id);
+    const card=await this.card(id,user,true),config=await this.config(id);
     if(body.workspace_mode!==undefined&&body.workspace_mode!=='isolated')throw new HttpException('Modo de workspace inválido.',400);
     if(remote&&body.workspace_mode==='isolated')throw new HttpException({code:'forge_isolated_checkout_unavailable',message:'Esta execução requer workspace compartilhado; checkout isolado remoto ainda não está habilitado.'},409);
     // A repeated request retains the original run even if HEAD or the card changed.
@@ -322,7 +322,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if(!claim)throw new Error('A execução deixou de pertencer ao worker.');
       if(claim.cancel_requested){controller.abort();await this.runs.finish(run,'cancelled');return;}
       await this.layouts?.assertExecutionAllowed(run.card_id,run.user_id);
-      const card=await this.card(run.card_id,run.user_id);
+      const card=await this.card(run.card_id,run.user_id,true);
       await this.runs.stage(run.id,'context',`Agente: ${run.agent||'nenhum'}; executor: ${run.executor}; skills: ${run.input.config.skills.join(', ')||'nenhuma'}.`);
       const capturedCard={...run.input.card,card_revision:run.card_revision??undefined,workspace_id:card.workspace_id};
       const contextRecord=run.input.context_manifest_id?await this.contextManifests.get(run.input.context_manifest_id):null;
@@ -347,7 +347,8 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       const executeProtected=async(lease:WorkspaceWriteLease)=>{
       await coordinationWrites;
       await lease.assertActive();
-      if(checkoutRequest){const activeCard=await this.card(run.card_id,run.user_id);if(activeCard.card_revision!==run.card_revision||activeCard.workspace_id!==card.workspace_id)throw new Error('A revisão ou workspace mudou durante a espera; reconciliação necessária antes de executar.');}
+      const activeCard=await this.card(run.card_id,run.user_id,true);
+      if(checkoutRequest&&(activeCard.card_revision!==run.card_revision||activeCard.workspace_id!==card.workspace_id))throw new Error('A revisão ou workspace mudou durante a espera; reconciliação necessária antes de executar.');
       await this.db.query("UPDATE card_runs SET metadata=jsonb_set(metadata,'{write_coordination}',$2::jsonb) WHERE id=$1 AND worker_id=$3",[run.id,JSON.stringify({phase:'active_workspace',owner:lease.owner,resource:lease.resource}),this.runs.workerId]);
       if(contextRecord){
         const authorized=await this.projects.get(project.id,run.user_id);

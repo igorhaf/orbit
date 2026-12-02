@@ -9,6 +9,7 @@ import {Db} from './db';
 import {FeaturesService} from './features';
 import {AccessService} from './access/access';
 import {migrateVersions} from './migrations';
+import {createBoardFixture} from './test-support/board-fixture';
 
 test('Inbox assignment preserves the original board, hierarchy and other assignees and respects revocation',async()=>{
  const db=new Db(),schema='inbox_test_'+randomUUID().replaceAll('-','');
@@ -19,7 +20,7 @@ test('Inbox assignment preserves the original board, hierarchy and other assigne
   await db.query(await readFile(resolve(__dirname,'../sql/pre-022-compat.sql'),'utf8'));await migrateVersions(db.pool);
   const user=(await db.one("INSERT INTO users(name,email,password_hash,is_root) VALUES('Inbox user',$1,'x',true) RETURNING id",[randomUUID()+'@example.invalid']))!.id;
   const other=(await db.one("INSERT INTO users(name,email,password_hash) VALUES('Other assignee',$1,'x') RETURNING id",[randomUUID()+'@example.invalid']))!.id;
-  const board=(await db.one("INSERT INTO boards(title,owner_id) VALUES('Source board',$1) RETURNING id",[user]))!.id;
+  const board=await createBoardFixture(db,'Source board',user);
   const list=(await db.one("INSERT INTO lists(board_id,title) VALUES($1,'Review') RETURNING id",[board]))!.id;
   const parent=(await db.one("INSERT INTO cards(list_id,title) VALUES($1,'Context') RETURNING id",[list]))!.id;
   const card=(await db.one("INSERT INTO cards(list_id,title,position,description) VALUES($1,'Review task',7,'Keep source data') RETURNING id",[list]))!.id;

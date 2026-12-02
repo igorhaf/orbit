@@ -14,6 +14,7 @@ import {WorkspacesService,workspacesPlugin} from '../../workspaces/workspaces.pl
 import {vaultConstants,vaultReference,resolveVaultReference} from '../../credential-store';
 import {VaultService} from './vault.service';
 import {vaultPlugin,installVaultAccess} from './vault.plugin';
+import {createBoardFixture} from '../../test-support/board-fixture';
 
 test('Cofre CRUD, Markdown copies and workspace sharing survive optional removal without exposing or deleting credentials',async()=>{
  const previous=process.env.VAULT_ENCRYPTION_KEY;process.env.VAULT_ENCRYPTION_KEY='isolated-optional-vault-test-key';
@@ -25,7 +26,7 @@ test('Cofre CRUD, Markdown copies and workspace sharing survive optional removal
   await db.query(await readFile(resolve(__dirname,'../../../sql/pre-022-compat.sql'),'utf8'));await migrateVersions(db.pool);
   const owner=(await db.one("INSERT INTO users(name,email,password_hash,is_root) VALUES('Credential owner',$1,'x',true) RETURNING id",[randomUUID()+'@example.invalid']))!.id;
   const member=(await db.one("INSERT INTO users(name,email,password_hash) VALUES('Workspace member',$1,'x') RETURNING id",[randomUUID()+'@example.invalid']))!.id;
-  const board=(await db.one("INSERT INTO boards(title,owner_id) VALUES('Notes board',$1) RETURNING id",[owner]))!.id;
+  const board=await createBoardFixture(db,'Notes board',owner);
   const list=(await db.one("INSERT INTO lists(board_id,title) VALUES($1,'Notes') RETURNING id",[board]))!.id;
   await db.query("INSERT INTO board_members(board_id,user_id,role) VALUES($1,$2,'owner')",[board,owner]);
   const registry=new PluginRegistry();registry.register(vaultPlugin);registry.register(workspacesPlugin);

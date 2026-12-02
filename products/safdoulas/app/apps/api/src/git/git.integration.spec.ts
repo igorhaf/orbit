@@ -14,6 +14,8 @@ import {FeaturesService} from '../features';
 import {SecretVault} from '../secrets';
 import {PluginRegistry} from '../execution/registries';
 import {GitPlugin,gitPluginDefinition} from './git.plugin';
+import {migrateVersions} from '../migrations';
+import {createBoardFixture} from '../test-support/board-fixture';
 
 const execute=promisify(execFile);
 const fixtureGit=async(dir:string,...args:string[])=>(await execute('git',args,{cwd:dir})).stdout.trim();
@@ -24,24 +26,20 @@ test('Git plugin versions without deploy, uses configured branches and tracks a 
   await db.query(`CREATE SCHEMA ${schema}`);await db.pool.end();db.pool=new Pool({connectionString:process.env.DATABASE_URL,options:`-c search_path=${schema},public`});
   try{
     await db.query(await readFile(resolve(__dirname,'../../sql/schema.sql'),'utf8'));
-    // schema.sql is the bootstrap snapshot; the production membership view is migration-owned.
-    // Keep this isolated fixture's authority projection explicit so the test exercises the
-    // same board-member authorization boundary without requiring the whole migration chain.
-    await db.query(`CREATE VIEW authorized_board_members AS
-      SELECT bm.board_id,bm.user_id,bm.role FROM board_members bm
-      JOIN boards b ON b.id=bm.board_id WHERE b.closed_at IS NULL`);
+    await db.query(await readFile(resolve(__dirname,'../../sql/pre-022-compat.sql'),'utf8'));
+    await migrateVersions(db.pool);
     await fixtureGit(root,'init','-b','main');await fixtureGit(root,'config','user.email','orbit-test@example.invalid');await fixtureGit(root,'config','user.name','Orbit Test');
     await writeFile(join(root,'README.md'),'initial\n');await fixtureGit(root,'add','README.md');await fixtureGit(root,'commit','-m','chore: initial');
     await fixtureGit(remote,'init','--bare');await fixtureGit(root,'remote','add','origin',remote);
     const owner=(await db.one<{id:string}>('INSERT INTO users(name,email,password_hash) VALUES($1,$2,$3) RETURNING id',['Git Owner',`${randomUUID()}@example.invalid`,'test']))!.id;
     const reader=(await db.one<{id:string}>('INSERT INTO users(name,email,password_hash) VALUES($1,$2,$3) RETURNING id',['Git Reader',`${randomUUID()}@example.invalid`,'test']))!.id;
     const project=(await db.one<{id:string}>('INSERT INTO ai_projects(owner_id,name,local_path) VALUES($1,$2,$3) RETURNING id',[owner,'Git project',root]))!.id;
-    const board=(await db.one<{id:string}>('INSERT INTO boards(title,owner_id,ai_default_project_id) VALUES($1,$2,$3) RETURNING id',['Git board',owner,project]))!.id;
+    const board=await createBoardFixture(db,'Git board',owner,{aiDefaultProjectId:project});
     await db.query("INSERT INTO board_members(board_id,user_id,role) VALUES($1,$2,'owner'),($1,$3,'member')",[board,owner,reader]);
     const list=(await db.one<{id:string}>('INSERT INTO lists(board_id,title,position) VALUES($1,$2,0) RETURNING id',[board,'Ready']))!.id;
     const card=(await db.one<{id:string}>('INSERT INTO cards(list_id,title,description) VALUES($1,$2,$3) RETURNING id',[list,'Build feature','']))!.id;
     const plugin=new GitPlugin(db,new FeaturesService(db),new SecretVault());
-    const registry=new PluginRegistry();registry.register(gitPluginDefinition(plugin));
+    const registry=new PluginRegistry('dev');registry.register(gitPluginDefinition(plugin));
     const gitIsHidden=(process.env.ORBIT_HIDDEN_PLUGINS||'').split(',').map(value=>value.trim()).includes('git');
     if(gitIsHidden)assert.equal(registry.catalog().find(item=>item.id==='git'),undefined);
     else assert.deepEqual(registry.catalog().find(item=>item.id==='git')?.actions.map(action=>action.id),['history','commit','operation','repository_operation','deploy']);

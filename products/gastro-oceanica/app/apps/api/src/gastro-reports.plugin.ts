@@ -73,7 +73,7 @@ export const gastroReportsPlugin: PluginDefinition = {
   handlesRoute: path => /^\/gastro-reports(?:\/|$)/.test(path),
   routePermission: () => null,
   contributions: {
-    navigation: [{ id: 'gastro-reports', label: 'Relatórios', href: '/gastro-reports', permission: 'plugin.gastro-reports.read', order: 27 }],
+    navigation: [{ id: 'gastro-reports', label: 'Relatórios', href: '/gastro-reports', permission: 'plugin.gastro-reports.read', order: 27, group: { id: 'gastro-operations', label: 'Operações', order: 3 }, section: { id: 'insights', label: 'Indicadores', order: 1 } }],
     profileSimulationExamples: (context): readonly ProfileSimulationExample[] => {
       if (!context.permissions.includes('plugin.gastro-reports.read')) return [];
       const examples: ProfileSimulationExample[] = [

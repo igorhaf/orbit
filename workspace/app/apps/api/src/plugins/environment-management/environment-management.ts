@@ -13,7 +13,7 @@ import {SpiderOperationsService} from './runtime/spider-operations';
 @Injectable()
 export class CoreCompatibilityReport implements OnModuleInit{
  constructor(@Inject(PluginRegistry)private registry:PluginRegistry){}
- report(){return {core:coreVersion,generatedAt:new Date().toISOString(),plugins:this.registry.list().map(p=>({id:p.id,version:p.version,dependencies:p.dependencies||[],coreCompatibility:p.coreCompatibility||inheritedCoreCompatibility}))}}
+ report(){return {core:coreVersion,generatedAt:new Date().toISOString(),plugins:this.registry.list().map(p=>({id:p.id,name:p.name,parentPlugin:p.parentPlugin||null,version:p.version,enabled:this.registry.isEnabled(p.id),dependencies:p.dependencies||[],coreCompatibility:p.coreCompatibility||inheritedCoreCompatibility}))}}
  async onModuleInit(){const path=process.env.ORBIT_COMPATIBILITY_REPORT||'/data/config/runtime-compatibility.json';try{await mkdir(dirname(path),{recursive:true});await writeFile(path+'.tmp',JSON.stringify(this.report(),null,2),{mode:0o600});await rename(path+'.tmp',path)}catch(error){if(process.env.ORBIT_ENV)throw error;console.warn('Relatório de compatibilidade não persistido neste processo local.',String(error))}}
 }
 
@@ -27,7 +27,7 @@ export class EnvironmentOperations{
   if(route==='/overview'&&!body)return this.host.overview();
   if(route==='/rag'&&!body)return this.rag.overview();
   if(route==='/ai-metrics'&&!body){const days=Number(new URLSearchParams(query).get('days')||30);if(![7,30,90].includes(days))throw new HttpException('Período inválido; use 7, 30 ou 90 dias.',400);return this.rag.aiEconomy(days)}
-  if(route==='/environments'&&!body||route==='/jobs'&&!body||route==='/plans'&&body||route==='/jobs'&&body||/^\/jobs\/[0-9a-f-]{36}(?:\/log|\/recover)?$/i.test(route))return this.legacy.handle(path,body?'POST':'GET',user,body);
+  if(route==='/environments'&&!body||route==='/jobs'&&!body||route==='/plans'&&body||route==='/jobs'&&body||/^\/jobs\/[0-9a-f-]{36}(?:\/log|\/recover)?$/i.test(route))return this.legacy.handle(path,body?'POST':'GET',user,body,authorization);
   const action=/^\/applications\/([a-z][a-z0-9-]{0,79})\/actions$/.exec(route);
   if(action&&body&&Object.keys(body).every(key=>key==='action'))return this.host.action(action[1],body.action as 'start'|'stop'|'restart');
   if(route==='/provision/environments'&&body)return this.provisioning.createEnvironment(body);
@@ -54,7 +54,7 @@ export class EnvironmentManagementController{
  constructor(@Inject(EnvironmentOperations)private operations:EnvironmentOperations,@Inject(CoreCompatibilityReport)private report:CoreCompatibilityReport,@Inject(AccessService)private access:AccessService){}
  private user(req:AccessRequest){if(!req.orbitActor)throw new HttpException('Autenticação necessária.',401);return req.orbitActor}
  private authorization(req:AccessRequest){const value=req.headers?.authorization;return typeof value==='string'?value:''}
- @Get()list(@Req()req:AccessRequest){return this.operations.request(this.user(req),'/environments')}
+ @Get()list(@Req()req:AccessRequest){return this.operations.request(this.user(req),'/environments',undefined,this.authorization(req))}
  @Get('overview')overview(@Req()req:AccessRequest){return this.operations.request(this.user(req),'/overview')}
  @Get('rag')rag(@Req()req:AccessRequest){return this.operations.request(this.user(req),'/rag')}
  @Get('ai-metrics')aiMetrics(@Req()req:AccessRequest,@Query('days')days='30'){if(!['7','30','90'].includes(days))throw new HttpException('Período inválido; use 7, 30 ou 90 dias.',400);return this.operations.request(this.user(req),`/ai-metrics?days=${days}`)}

@@ -13,8 +13,10 @@ function fixture(overrides: {
   lesson?: { revision: number; state: string; content_type: string };
   listLessonMaterials?: () => Promise<unknown>;
   uploadLessonMaterial?: (_id: string, _user: string, body: Record<string, unknown>) => Promise<unknown>;
-} = {}) {
-  const registry = new PluginRegistry("suinda");
+} = {}, runtimeId = "dev") {
+  // The connector is centrally sourced, so its behavior tests run in Forge's
+  // integration-capable registry. Product runtimes must remain fail-closed.
+  const registry = new PluginRegistry(runtimeId);
   registry.register({ id: "suinda-learning", name: "Suindá", version: "1.0.0" });
   registry.register(suindaGoogleDrivePlugin);
   registry.setInstalled(SUINDA_GOOGLE_DRIVE_PLUGIN_ID, true);
@@ -48,6 +50,11 @@ test("Google Drive educacional é plugin filho do domínio de aprendizagem e usa
   assert.equal(suindaGoogleDrivePlugin.id, SUINDA_GOOGLE_DRIVE_PLUGIN_ID);
   assert.equal(suindaGoogleDrivePlugin.routePermission?.("/suinda-google-drive/oauth/callback", "GET"), null);
   assert.equal(suindaGoogleDrivePlugin.routePermission?.("/suinda-google-drive/picker-token", "POST"), "plugin.suinda-learning.write");
+});
+
+test("runtime Suindá mantém o conector Google central indisponível mesmo se uma instalação antiga persistir", async () => {
+  const { service } = fixture({}, "suinda");
+  await assert.rejects(service.settings("teacher"), /integração educacional com Google Drive está desativada/);
 });
 
 test("configuração só devolve conexões Google próprias com a permissão drive.file", async () => {
