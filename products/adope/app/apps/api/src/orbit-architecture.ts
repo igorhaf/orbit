@@ -1,5 +1,5 @@
 export const orbitContextRuntime: string="adope";
-export const orbitProductName="Adopê";
+export const orbitProductName="Adope";
 import { HttpException } from '@nestjs/common';
 
 // This is the public mutation contract, not the database row shape.

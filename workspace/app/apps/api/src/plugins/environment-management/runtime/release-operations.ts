@@ -6,7 +6,7 @@ import { basename, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { randomUUID } from 'node:crypto';
 import { createInterface } from 'node:readline';
-import { readRegistry } from './model';
+import { APPLICATION_IDS, readRegistry } from './model';
 
 const execute = promisify(execFile);
 const orbitRoot = resolve(process.env.ORBIT_ROOT_DIR || resolve(process.cwd(), '../../../..'));
@@ -31,6 +31,7 @@ const revision = (value: unknown): string | undefined => typeof value === 'strin
 const safeText = (value: unknown, fallback: string): string => typeof value === 'string' && /^[\p{L}\p{N} ._/-]{1,100}$/u.test(value) ? value : fallback;
 const releaseName = (id: string, fallback: string): string => ({ orbit: 'Workspace', 'orbit-dev': 'Forge' }[id] || fallback);
 const releaseId = (id: string): string => ({ orbit: 'prod', 'orbit-dev': 'dev' }[id] || id);
+const nativeServiceUnits = new Set(APPLICATION_IDS.flatMap(id => ['api', 'web'].map(kind => `native-${id}-${kind}.service`)));
 
 async function json(path: string): Promise<unknown> {
   const info = await stat(path);
@@ -68,7 +69,7 @@ export class ReleaseOperationsService {
 
   private async component(unit: unknown, endpoint?: unknown) {
     // Registry content cannot inject arbitrary unit names or systemctl operations.
-    if (typeof unit !== 'string' || !/^native-(?:orbit|orbit-dev|suinda|safdoulas|gastro-oceanica|rumo)-(?:api|web)\.service$/.test(unit)) return null;
+    if (typeof unit !== 'string' || !nativeServiceUnits.has(unit)) return null;
     let health: 'healthy' | 'unhealthy' | 'unknown' = 'unknown';
     if (typeof endpoint === 'string') {
       try {
@@ -85,20 +86,21 @@ export class ReleaseOperationsService {
     } catch { return { name: unit, state: 'unavailable', health: health === 'healthy' ? health : 'unknown', runtime: 'native' }; }
   }
 
-  private async livePluginInventory(apiUrl: unknown, authorization: string) {
-    if (typeof apiUrl !== 'string' || !authorization) return null;
+  private async livePluginInventory(apiUrl: unknown, authorization: string): Promise<{ plugins: Item[] } | { error: string } | null> {
+    if (typeof apiUrl !== 'string') return { error: 'Endpoint da API não cadastrado.' };
+    if (!authorization) return { error: 'Atualize com uma sessão autenticada no Workspace.' };
     try {
       const healthUrl = new URL(apiUrl);
-      if (!['127.0.0.1', 'localhost', '::1'].includes(healthUrl.hostname)) return null;
+      if (!['127.0.0.1', 'localhost', '::1'].includes(healthUrl.hostname)) return { error: 'A API não está em um endereço local permitido.' };
       healthUrl.pathname = '/plugins';
       healthUrl.search = '';
       const response = await fetch(healthUrl, { headers: { Accept: 'application/json', Authorization: authorization }, signal: AbortSignal.timeout(2200) });
-      if (!response.ok) return null;
+      if (!response.ok) return { error: response.status === 401 || response.status === 403 ? 'A API recusou a sessão do Workspace.' : `A API respondeu HTTP ${response.status}.` };
       const raw = await response.text();
-      if (raw.length > 2_000_000) return null;
+      if (raw.length > 2_000_000) return { error: 'A resposta da API excedeu o limite permitido.' };
       const catalog = object(JSON.parse(raw));
-      if (!Array.isArray(catalog.plugins)) return null;
-      return catalog.plugins.flatMap(value => {
+      if (!Array.isArray(catalog.plugins)) return { error: 'A API respondeu sem um catálogo de plugins válido.' };
+      return { plugins: catalog.plugins.flatMap(value => {
         const plugin = object(value);
         if (typeof plugin.id !== 'string' || !/^[a-z][a-z0-9-]{0,79}$/.test(plugin.id) || typeof plugin.version !== 'string') return [];
         return [{
@@ -110,8 +112,8 @@ export class ReleaseOperationsService {
           status: ['active', 'disabled', 'blocked'].includes(String(plugin.status)) ? plugin.status : 'unknown',
           dependencies: Array.isArray(plugin.dependencies) ? plugin.dependencies.filter((dependency): dependency is string => typeof dependency === 'string' && /^[a-z][a-z0-9-]{0,79}$/.test(dependency)) : [],
         }];
-      });
-    } catch { return null; }
+      }) };
+    } catch { return { error: 'Não foi possível consultar a API do ambiente.' }; }
   }
 
   private async environment(value: Item & { id: string }, authorization = ''): Promise<Item> {
@@ -125,8 +127,8 @@ export class ReleaseOperationsService {
       mode: 'development', executionMode: 'native', capabilities: this.capabilities, installed: null, services: [],
     };
     if (value.monitoringOnly === true) {
-      const livePlugins = await this.livePluginInventory(value.apiUrl, authorization);
-      return { ...result, processManagementAvailable: false, monitoringOnly: true, services: [], runtime: livePlugins ? { core: null, plugins: livePlugins, pluginInventorySource: 'live', pluginInventoryObservedAt: new Date().toISOString() } : undefined };
+      const inventory = await this.livePluginInventory(value.apiUrl, authorization);
+      return { ...result, processManagementAvailable: false, monitoringOnly: true, services: [], runtime: inventory && 'plugins' in inventory ? { core: null, plugins: inventory.plugins, pluginInventorySource: 'live', pluginInventoryObservedAt: new Date().toISOString() } : inventory ? { core: null, pluginInventoryError: inventory.error } : undefined };
     }
     if (!path.startsWith(projectsRoot)) return { ...result, error: 'Diretório fora do catálogo autorizado.' };
     if (id === 'prod') {
@@ -161,8 +163,9 @@ export class ReleaseOperationsService {
         }, plugins: snapshotPlugins, compatibilityGeneratedAt: stamp(report.generatedAt), pluginInventorySource: 'snapshot', pendingBootstrap: false };
       } catch { result.runtime = { core: null, pendingBootstrap: true }; }
     }
-    const livePlugins = await this.livePluginInventory(value.apiUrl, authorization);
-    if (livePlugins) result.runtime = { ...object(result.runtime), plugins: livePlugins, pluginInventorySource: 'live', pluginInventoryObservedAt: new Date().toISOString() };
+    const inventory = await this.livePluginInventory(value.apiUrl, authorization);
+    if (inventory && 'plugins' in inventory) result.runtime = { ...object(result.runtime), plugins: inventory.plugins, pluginInventorySource: 'live', pluginInventoryObservedAt: new Date().toISOString(), pluginInventoryError: undefined };
+    else if (inventory) result.runtime = { ...object(result.runtime), pluginInventoryError: inventory.error };
     if (!object(result.runtime).core) {
       try {
         const manifest = object(await json(join(path, 'apps/api/core-version.json')));
@@ -173,7 +176,7 @@ export class ReleaseOperationsService {
     }
     const configured = Array.isArray(value.components) ? value.components.map(item => object(item)) : [];
     const components = configured.length ? configured : ['api', 'web'].map(kind => ({
-      kind, unit: value.id === 'adope' ? `adope-${kind}.service` : `orbit-${value.id}-${kind}.service`,
+      kind, unit: `native-${value.id}-${kind}.service`,
     }));
     result.services = (await Promise.all(components.map(component => this.component(
       component.unit,

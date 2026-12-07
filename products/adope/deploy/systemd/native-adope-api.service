@@ -1,0 +1,30 @@
+[Unit]
+Description=Adope API native development
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/meada/projetos/orbit/products/adope/app/apps/api
+EnvironmentFile=/home/meada/projetos/orbit/products/adope/.env
+Environment=PATH=/home/meada/.nvm/versions/node/v24.20.0/bin:/home/meada/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=ORBIT_ENV=development
+Environment=ORBIT_PRODUCT=adope
+Environment=API_HOST=127.0.0.1
+Environment=API_PORT=4014
+Environment=WEB_ORIGIN=http://localhost:3014
+Environment=ORBIT_API_PROXY_URL=http://127.0.0.1:4014
+Environment=NODE_OPTIONS=--max-old-space-size=1024
+ExecStart=/home/meada/.nvm/versions/node/v24.20.0/bin/node /home/meada/projetos/orbit/products/adope/app/apps/api/dev-watch.mjs
+Restart=on-failure
+RestartSec=5
+MemoryHigh=768M
+MemoryMax=1536M
+MemorySwapMax=512M
+TasksMax=128
+NoNewPrivileges=true
+UMask=0077
+KillMode=control-group
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target

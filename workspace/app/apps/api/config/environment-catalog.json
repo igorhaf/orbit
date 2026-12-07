@@ -138,6 +138,29 @@
           "envFile": ""
         }
       ]
+    },
+    {
+      "id": "adope",
+      "name": "Adope",
+      "path": "products/adope/app",
+      "webUrl": "http://127.0.0.1:3014",
+      "apiUrl": "http://127.0.0.1:4014/health",
+      "webPort": 3014,
+      "apiPort": 4014,
+      "family": "adope",
+      "nativeReady": true,
+      "components": [
+        {
+          "kind": "web",
+          "unit": "native-adope-web.service",
+          "envFile": ""
+        },
+        {
+          "kind": "api",
+          "unit": "native-adope-api.service",
+          "envFile": ""
+        }
+      ]
     }
   ]
 }

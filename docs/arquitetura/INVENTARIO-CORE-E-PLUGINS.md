@@ -109,13 +109,13 @@ O Core de runtime declara compatibilidade `1.0.0`, API de plugins `1` e formato 
 | `workspaces` — Grupos | Áreas de trabalho, membros e configurações de workspace/grupo. | **Base:** `gastro-units`, `versioned-records`, `safdoulas-public-portal`, `safdoulas-reporting`, `suinda-learning`, `gastro-clinic`. | — | Pai explícito de Gastro Unidades. | F, W, S, U, G, R |
 | `zoom` — Zoom Meetings | Integração de reuniões Zoom no fluxo educacional do Suindá. | Não. | — | — | U |
 
-### Composição do produto Adopê
+### Composição do produto Adope
 
 | Plugin | Resumo e efeito | Base e dependentes diretos | Dependências | Herdado de | Runtimes registrados |
 | --- | --- | --- | --- | --- | --- |
-| `adope-site` — Site Adopê | Composição editorial do Adopê sobre o toolkit CMS; ativa a superfície nativa **Site** e seus defaults. | Não. | `cms-toolkit`, `cms-content`, `cms-media`, `cms-taxonomy`, `cms-navigation`, `cms-templates` | `cms-toolkit` | F, W; produto Adopê |
+| `adope-site` — Site Adope | Composição editorial do Adope sobre o toolkit CMS; ativa a superfície nativa **Site** e seus defaults. | Não. | `cms-toolkit`, `cms-content`, `cms-media`, `cms-taxonomy`, `cms-navigation`, `cms-templates` | `cms-toolkit` | F, W; produto Adope |
 
-Os plugins `cms-*` ficam desativados por padrão nos runtimes existentes. O perfil isolado do Adopê ativa a composição completa; `adope-site` permanece como plugin filho próprio do produto e não habilita IA.
+Os plugins `cms-*` ficam desativados por padrão nos runtimes existentes. O perfil isolado do Adope ativa a composição completa; `adope-site` permanece como plugin filho próprio do produto e não habilita IA.
 
 ### Plugins de engenharia e operação
 

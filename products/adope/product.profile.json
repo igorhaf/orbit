@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "adope",
-  "name": "Adopê",
+  "name": "Adope",
   "app": "products/adope/app",
   "basedOn": "prod",
   "coreValidationEnvironment": "core",
@@ -19,7 +19,13 @@
     "requested": [
       "cms-toolkit",
       "crm-toolkit",
-      "adope-site"
+      "adope-site",
+      "adope-events",
+      "adope-homepage",
+      "adope-courses",
+      "adope-membership",
+      "adope-faq",
+      "adope-site-assets"
     ],
     "enabled": [
       "cms-toolkit",
@@ -30,7 +36,13 @@
       "cms-templates",
       "crm-toolkit",
       "crm-leads",
-      "adope-site"
+      "adope-site",
+      "adope-events",
+      "adope-homepage",
+      "adope-courses",
+      "adope-membership",
+      "adope-faq",
+      "adope-site-assets"
     ],
     "disabled": [
       "ai",

@@ -1,7 +1,7 @@
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-export const APPLICATION_IDS = ['orbit', 'orbit-dev', 'suinda', 'safdoulas', 'gastro-oceanica', 'rumo'] as const;
+export const APPLICATION_IDS = ['orbit', 'orbit-dev', 'suinda', 'safdoulas', 'gastro-oceanica', 'rumo', 'adope'] as const;
 export type Action = 'start' | 'stop' | 'restart';
 export type Application = {
   id: string; name: string; path: string; webUrl: string; apiUrl: string;

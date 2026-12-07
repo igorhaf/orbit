@@ -2,10 +2,10 @@ import type {PluginDefinition} from '../contract';
 import {BadRequestException,Controller,Get,Inject,NotFoundException,Param,Query} from '@nestjs/common';
 import {Db} from '../../db';
 
-/** Adopê's product-owned defaults for the reusable Orbit CMS toolkit. */
+/** Adope's product-owned defaults for the reusable Orbit CMS toolkit. */
 export const adopeSitePlugin:PluginDefinition={
- id:'adope-site',name:'Site Adopê',version:'1.1.0',parentPlugin:'cms-toolkit',dependencies:['cms-toolkit','cms-content','cms-media','cms-taxonomy','cms-navigation','cms-templates','crm-toolkit','crm-leads'],
- description:'Composição e identidade editorial do site Adopê sobre os plugins CMS base.',
+ id:'adope-site',name:'Site Adope',version:'1.1.0',parentPlugin:'cms-toolkit',dependencies:['cms-toolkit','cms-content','cms-media','cms-taxonomy','cms-navigation','cms-templates','crm-toolkit','crm-leads'],
+ description:'Composição e identidade editorial do site Adope sobre os plugins CMS base.',
  configuration:[
   {key:'ADOPE_SITE_TITLE',label:'Título do site',secret:false},
   {key:'ADOPE_SITE_DESCRIPTION',label:'Descrição do site',secret:false},

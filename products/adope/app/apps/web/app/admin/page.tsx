@@ -65,7 +65,7 @@ export default function Home() {
   return <main className="min-h-screen bg-[#f7f8fa] text-[#172b4d]"><AppHeader user={user}/>
     <header className="border-b border-[#dfe1e6] bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <div><p className="text-xs font-bold uppercase tracking-[.12em] text-[#626f86]">ADOPÊ · PUBLICAÇÃO</p><h1 className="mt-1 text-2xl font-bold">Seu site</h1><p className="mt-1 text-sm text-[#626f86]">Gerencie páginas, artigos, mídia e navegação em um só lugar.</p></div>
+        <div><p className="text-xs font-bold uppercase tracking-[.12em] text-[#626f86]">ADOPE · PUBLICAÇÃO</p><h1 className="mt-1 text-2xl font-bold">Seu site</h1><p className="mt-1 text-sm text-[#626f86]">Gerencie páginas, artigos, mídia e navegação em um só lugar.</p></div>
         <Link href="/site" className="inline-flex items-center gap-2 rounded-lg bg-[#0c66e4] px-4 py-2.5 text-sm font-bold text-white"><Plus size={16}/> Abrir editor</Link>
       </div>
     </header>

@@ -16,7 +16,7 @@ A disponibilidade do cliente é atualizada por eventos autenticados de plugins, 
 
 No Rumo, `rumo-collections` é um subplugin de `collections` e é dono da página `/rumo/collections` e de sua entrada declarativa de navegação. O endereço legado `/collections` redireciona para a página do subplugin. O shell compartilhado não renderiza a coleção como aba do Inbox nem inclui Coleções nos atalhos fixos do sidebar. A capability, os dados, o seed, as permissões e a proteção dos quadros continuam no plugin base compartilhado.
 
-O plugin filho de apresentação é exclusivo do Rumo. Forge, Workspace, Safdoulas, Suindá e Gastro Oceânica continuam usando o plugin base e a composição compartilhada existente; o produto legado Adopê também registra o base. Alterações ao contrato de quadros internos ou ao acesso do plugin base continuam sendo mudanças comuns e precisam preservar todos esses runtimes.
+O plugin filho de apresentação é exclusivo do Rumo. Forge, Workspace, Safdoulas, Suindá e Gastro Oceânica continuam usando o plugin base e a composição compartilhada existente; o produto legado Adope também registra o base. Alterações ao contrato de quadros internos ou ao acesso do plugin base continuam sendo mudanças comuns e precisam preservar todos esses runtimes.
 
 Valide sem navegador: testes `collections.spec.ts`, integração de registros em banco descartável e builds de API/web.
 

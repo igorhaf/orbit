@@ -15,6 +15,7 @@ import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 
 import { usePathname, useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 import Image from 'next/image';
 
@@ -89,14 +90,51 @@ function NotificationPanel({ items, onRead, onReadAll, onClearAll, onChoose }: {
   </div>;
 }
 
-export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: User | null; boards?: Board[]; onCreate?: () => void; onSearch?: (s:string)=>void }) {
+function AdopeAppHeader({ user: initialUser }: { user: User | null }) {
+  const router = useRouter();
+  const accountSnapshot=useSyncExternalStore(subscribeAccountSnapshot,getAccountSnapshot,getServerAccountSnapshot);
+  const cachedUser=parseAccountSnapshot(accountSnapshot);
+  const [resolvedUser,setResolvedUser]=useState<User|null>(null);
+  useEffect(()=>{
+    if(initialUser)return;
+    let active=true;
+    void api<User>('/auth/me').then(account=>{if(active){setResolvedUser(account);setUser(account)}}).catch(()=>undefined);
+    return()=>{active=false};
+  },[initialUser]);
+  const user=initialUser||resolvedUser||cachedUser;
+  const canReadSite = Boolean(user?.is_root || user?.permissions?.includes('cms.content.read'));
+  const canReadEvents = Boolean(user?.is_root || user?.permissions?.includes('adope.events.read'));
+  const canReadLeads = Boolean(user?.is_root || user?.permissions?.includes('crm.leads.read'));
+  return <header className="sticky top-0 z-30 border-b border-[#eadfd4] bg-[#fffdfa]/95 text-[#3a302b] backdrop-blur">
+    <div className="mx-auto flex min-h-16 w-full max-w-screen-2xl items-center gap-5 px-4 sm:px-6">
+      <Link href="/" className="shrink-0 text-lg font-bold tracking-wide text-[#a8432b]">Adope</Link>
+      <nav aria-label="Navegação da Adope" className="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium">
+        {canReadSite && <Link className="hover:text-[#a8432b]" href="/site">Site</Link>}
+        {canReadEvents && <Link className="hover:text-[#a8432b]" href="/site/events">Agenda</Link>}
+        {canReadLeads && <Link className="hover:text-[#a8432b]" href="/crm/leads">Contatos</Link>}
+        {user?.is_root && <Link className="hover:text-[#a8432b]" href="/admin">Administração</Link>}
+      </nav>
+      {user && <div className="flex shrink-0 items-center gap-2">
+        <span className="max-w-36 truncate text-xs font-semibold">{user.name}</span>
+        <button type="button" onClick={() => { clearSession(); router.replace('/'); }} className="rounded-lg px-3 py-2 text-sm font-semibold text-[#6c5d53] hover:bg-[#f8f1e9]">Sair</button>
+      </div>}
+    </div>
+  </header>;
+}
+
+export function AppHeader(props: { user: User | null; boards?: Board[]; onCreate?: () => void; onSearch?: (s:string)=>void }) {
+  if (process.env.NEXT_PUBLIC_ORBIT_PRODUCT_ID === 'adope') return <AdopeAppHeader user={props.user}/>;
+  return <OrbitAppHeader {...props}/>;
+}
+
+function OrbitAppHeader({ user: initialUser, boards = [], onCreate }: { user: User | null; boards?: Board[]; onCreate?: () => void; onSearch?: (s:string)=>void }) {
   const [developmentAiAvailable,setDevelopmentAiAvailable]=useState(false);
   const {enabled:pluginEnabled,processBoards:pluginBoards,navigation} = usePluginAvailability();
   const collectionsAvailable=pluginEnabled('collections');
   const {canCreateBoard,canCreateProject,boardCreators}=useCreationAvailability();
   const router = useRouter();
   const pathname = usePathname();
-  const productLabel = 'Orbita Adope';
+  const productLabel = 'Adope';
   const accountSnapshot=useSyncExternalStore(subscribeAccountSnapshot,getAccountSnapshot,getServerAccountSnapshot);
   const [userState, updateUser] = useState<User | null>(initialUser);
   const user=useMemo(()=>userState??parseAccountSnapshot(accountSnapshot),[accountSnapshot,userState]);
@@ -544,7 +582,12 @@ function BoardBackgroundPopup({ board, onClose, onChanged }: { board: Board; onC
   return <Modal onClose={onClose}><div className="w-[min(92vw,400px)] p-6"><h2 className="mb-1 pr-8 text-lg font-bold">Plano de fundo</h2><p className="mb-4 text-sm text-[#626f86]">Escolha uma cor para “{board.title}”.</p>{error&&<p role="alert" className="mb-3 rounded bg-[#ffebe6] p-2 text-sm text-[#ae2a19]">{error}</p>}<div className="grid grid-cols-4 gap-2">{Object.entries(boardColors).map(([name,color])=>{const selected=board.background===name&&!board.background_image;return <button key={name} type="button" title={boardColorLabels[name]||name} aria-label={`Cor ${boardColorLabels[name]||name}`} aria-pressed={selected} disabled={busy} onClick={()=>void choose(name)} className={`h-14 rounded disabled:opacity-60 ${selected?'ring-2 ring-[#0c66e4] ring-offset-2':''}`} style={{background:color}}/>})}</div></div></Modal>;
 }
 
-export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeId?: string; onCreate: ()=>void; onChoose: (id:string)=>void }) {
+export function WorkspaceSidebar(props: { boards: Board[]; activeId?: string; onCreate: ()=>void; onChoose: (id:string)=>void }) {
+  if (process.env.NEXT_PUBLIC_ORBIT_PRODUCT_ID === 'adope') return null;
+  return <OrbitWorkspaceSidebar {...props}/>;
+}
+
+function OrbitWorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeId?: string; onCreate: ()=>void; onChoose: (id:string)=>void }) {
   const router = useRouter();
   const pathname = usePathname();
   const {setNodeRef: setInboxTabDropRef,isOver: isInboxTabOver}=useDroppable({id:'inbox:tab',data:{type:'inbox'}});

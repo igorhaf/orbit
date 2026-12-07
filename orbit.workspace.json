@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "portReservations": [
     {
-      "port": 3010,
+      "port": 3014,
       "owner": "adope-web"
     },
     {
-      "port": 4010,
+      "port": 4014,
       "owner": "adope-api"
     },
     {

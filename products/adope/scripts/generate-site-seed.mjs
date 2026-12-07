@@ -12,13 +12,13 @@ function collectMedia(value) {
 
 const quote = value => value.replaceAll("'", "''");
 collectMedia(bundle.content);
-let sql = `-- Initial editorial composition for the Adopê public site. Existing CMS content is preserved.
+let sql = `-- Initial editorial composition for the Adope public site. Existing CMS content is preserved.
 INSERT INTO plugin_settings(plugin_id,enabled) VALUES
  ('cms-toolkit',true),('cms-content',true),('cms-media',true),('cms-taxonomy',true),('cms-navigation',true),('cms-templates',true),
  ('crm-toolkit',true),('crm-leads',true),('adope-site',true)
 ON CONFLICT(plugin_id) DO UPDATE SET enabled=EXCLUDED.enabled,updated_at=now();
 INSERT INTO cms_templates(name,slug,layout) VALUES
- ('Página inicial Adopê','adope-home','{"type":"adope-home","regions":["hero","about","formation","agenda","membership","knowledge","faq","footer"]}'::jsonb)
+ ('Página inicial Adope','adope-home','{"type":"adope-home","regions":["hero","about","formation","agenda","membership","knowledge","faq","footer"]}'::jsonb)
 ON CONFLICT(slug) DO NOTHING;
 `;
 
@@ -30,7 +30,7 @@ WHERE NOT EXISTS (SELECT 1 FROM cms_media WHERE url='${quote(asset.src)}');
 }
 
 sql += `INSERT INTO cms_entries(kind,title,slug,excerpt,content,status,template_slug)
-VALUES ('page','Página inicial Adopê','home','Site institucional da Associação de Doulas de Pernambuco',
+VALUES ('page','Página inicial Adope','home','Site institucional da Associação de Doulas de Pernambuco',
  $adope_site$${JSON.stringify(bundle)}$adope_site$,'published','adope-home')
 ON CONFLICT(slug) DO NOTHING;
 INSERT INTO cms_terms(name,slug,type) VALUES ('Institucional','institucional','category')

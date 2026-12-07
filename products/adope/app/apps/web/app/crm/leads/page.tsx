@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Check, Inbox, Mail, MapPin, RefreshCw } from 'lucide-react';
 import { api, send } from '@/lib/api';
+import { AppHeader } from '@/components/ui';
 
 type Lead = { id: string; name: string; email: string; city: string; subject: string; message: string; status: 'new' | 'reviewed'; created_at: string; reviewed_at: string | null };
 const subjectLabels: Record<string, string> = { 'encontrar-doula': 'Encontrar uma doula', associacao: 'Associação', formacao: 'Formação', contato: 'Contato' };
@@ -26,13 +27,13 @@ export default function CrmLeadsPage() {
     finally { setBusy(''); }
   }
 
-  return <main className="min-h-screen bg-[#f7f8fa] text-[#172b4d]">
+  return <main className="min-h-screen bg-[#f7f8fa] text-[#172b4d]"><AppHeader user={null}/>
     <header className="border-b border-[#dfe1e6] bg-white"><div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 py-4">
       <div><Link href="/" className="mb-1 inline-flex items-center gap-1 text-xs font-semibold text-[#626f86]"><ArrowLeft size={14}/>Voltar ao site</Link><h1 className="text-2xl font-bold">Contatos da ADOPE</h1><p className="text-sm text-[#626f86]">Pedidos enviados pelos formulários do site público.</p></div>
       <button onClick={() => void load()} className="inline-flex items-center gap-2 rounded-lg border border-[#dfe1e6] bg-white px-3 py-2 text-sm font-semibold"><RefreshCw size={15}/>Atualizar</button>
     </div></header>
     <section className="mx-auto max-w-5xl space-y-3 px-5 py-6">
-      <p className="rounded-lg border border-[#dfe1e6] bg-white p-3 text-xs text-[#626f86]">Os registros ficam no banco isolado do Adopê e não disparam mensagens para a associação. Evite compartilhar dados pessoais fora dos fluxos autorizados.</p>
+      <p className="rounded-lg border border-[#dfe1e6] bg-white p-3 text-xs text-[#626f86]">Os registros ficam no banco isolado do Adope e não disparam mensagens para a associação. Evite compartilhar dados pessoais fora dos fluxos autorizados.</p>
       {error && <p role="alert" className="rounded-lg bg-[#ffebe6] p-3 text-sm text-[#ae2a19]">{error}</p>}
       {!error && leads.length === 0 && <div className="rounded-xl border border-dashed border-[#c1c7d0] bg-white px-6 py-12 text-center"><Inbox className="mx-auto mb-3 text-[#626f86]"/><h2 className="font-bold">Nenhum contato recebido</h2><p className="mt-1 text-sm text-[#626f86]">Novos pedidos enviados pelo site aparecerão aqui.</p></div>}
       {leads.map(item => <article key={item.id} className="rounded-xl border border-[#dfe1e6] bg-white p-5">

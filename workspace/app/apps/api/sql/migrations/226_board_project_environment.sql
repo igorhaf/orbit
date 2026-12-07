@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS project_environments (
 INSERT INTO project_environments(id,name) VALUES
   ('orbit','Workspace'),('orbit-dev','Forge'),('safdoulas','Safdoulas'),
   ('suinda','Suindá'),('rumo','Rumo'),('gastro-oceanica','Gastro Oceânica'),
-  ('control','Orbita Control'),('adope','Adopê')
+  ('control','Orbita Control'),('adope','Adope')
 ON CONFLICT(id) DO NOTHING;
 
 ALTER TABLE boards ADD COLUMN IF NOT EXISTS project_environment_id text;

@@ -54,7 +54,7 @@ export class EnvironmentProvisioningService {
     const id = safeText(input.id, 48).toLowerCase();
     const name = safeText(input.name, 80);
     if (!slugPattern.test(id) || !name) throw new HttpException('Identificador ou nome inválido.', 400);
-    if (['core', 'control', 'forge', 'workspace', 'dev', 'prod', 'safdoulas', 'suinda', 'gastro-oceanica', 'rumo'].includes(id)) throw new ConflictException('Este identificador pertence a um ambiente existente ou reservado.');
+    if (['core', 'control', 'forge', 'workspace', 'dev', 'prod', 'safdoulas', 'suinda', 'gastro-oceanica', 'rumo', 'adope'].includes(id)) throw new ConflictException('Este identificador pertence a um ambiente existente ou reservado.');
     if (this.pending.has(id)) throw new ConflictException('Já existe uma criação deste ambiente em andamento.');
     this.pending.add(id);
     try {

@@ -19,7 +19,7 @@ Estado confirmado depois da migration 228 e da migração administrativa para o 
 | Suindá | `suinda` | Suindá · Plataforma acadêmica | 7 | Quadro canônico; instituições, aprendizagem e integrações |
 | Gastro Oceânica | `gastro-oceanica` | Gastro Oceânica · Requisitos de desenvolvimento | 268 | Preservado; nenhuma duplicata criada |
 | Rumo | `rumo` | Rumo · Gestão organizacional | 5 | Quadro canônico; trabalho, integrações e IA assistiva |
-| Adopê | `adope` | Adopê | 14 | Preservado e vinculado |
+| Adope | `adope` | Adope | 14 | Preservado e vinculado |
 | Muda | `muda` | Muda | 6 ativos, 1 arquivado | Requisitos de comércio estruturados; cartão de teste `aaaa` arquivado |
 | Semente | `semente` | Semente | 59 ativos, 13 arquivados antes do encerramento | Quadro fechado; histórico preservado, sem exclusão de cartões |
 

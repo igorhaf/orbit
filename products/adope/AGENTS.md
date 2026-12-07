@@ -1,4 +1,4 @@
-# Produto Orbit: Adopê
+# Produto Orbit: Adope
 
 Este diretório pertence ao monorepo Orbit. A branch ativa é unicamente main; não inicialize um repositório dentro deste produto nem crie branches por ambiente. Siga também as instruções da raiz do monorepo.
 

@@ -1,5 +1,5 @@
 project:
-  name: "Adopê"
+  name: "Adope"
   type: product
 plugins: [filesystem]
 permissions: [filesystem.read]

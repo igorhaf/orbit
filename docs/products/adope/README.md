@@ -1,6 +1,6 @@
-# Adopê CMS
+# Adope
 
-Produto Orbita da ADOPE: a implementação de referência fica em `adope/`; o produto mantém o site público em `/` e o CMS do Orbit administra sua publicação por subplugins de conteúdo, mídia, taxonomias, navegação e templates. A equipe acessa o CMS em `/site` e acompanha solicitações de contato pelo CRM em `/crm/leads`.
+Produto Orbita da ADOPE: a implementação de referência fica em `adope/`; o produto mantém o site público em `/`, administra conteúdo em `/site`, eventos da agenda em `/site/events` e solicitações de contato em `/crm/leads`. Este produto não inclui Grupos, sidebar de quadros, criação de quadros, Cadernos ou Cofre.
 
 Execute os comandos abaixo na raiz deste produto.
 
@@ -21,6 +21,6 @@ Este produto usa IA assistiva. Seu perfil define aiPolicy=assistive-only e aiCod
 
 O gerador não inicia serviços. Não copie .env, dados ou credenciais de outros produtos. Plugins filhos devem declarar parentPlugin e dependencies; regras específicas deste produto ficam em plugins próprios. As capacidades não selecionadas continuam no código reutilizável e são desativadas pelo perfil no banco isolado.
 
-## CMS do site
+## Site e agenda
 
-O perfil ativa os subplugins CMS e `crm-leads` sob as bases `cms-toolkit` e `crm-toolkit`, além do plugin de composição `adope-site`; desativa `board-view` e `workspaces`. O site público mantém a home, os artigos em `/conteudos/<slug>` e os formulários de contato. `/site` administra a home, páginas, artigos, mídia, classificações, menus e templates; a lista de conteúdo mostra as categorias e aponta itens sem classificação. `/crm/leads` administra os contatos recebidos. Consulte [site-cms.md](docs/site-cms.md) para a arquitetura. As migrations `325_cms_toolkit.sql`, `326_adope_public_site_seed.sql`, `327_adope_crm_leads.sql` e `328_adope_content_classification.sql` preparam a publicação, as classificações e o CRM no banco isolado do Adopê. A migration compartilhada 225 é um marcador sem DDL.
+O perfil ativa os subplugins CMS e `crm-leads` sob as bases `cms-toolkit` e `crm-toolkit`, além dos plugins de composição `adope-site`, `adope-events`, `adope-homepage`, `adope-courses`, `adope-membership`, `adope-faq` e `adope-site-assets`. O site público mantém a home, artigos em `/conteudos/<slug>`, a agenda e os formulários de contato. `/site` administra as áreas estruturadas da home, páginas, artigos, mídia, classificações, menus e templates; `/site/events` é o CRUD da agenda. `/crm/leads` administra os contatos recebidos. Consulte [site-cms.md](docs/site-cms.md) para a arquitetura. As migrations `325_cms_toolkit.sql`, `326_adope_public_site_seed.sql`, `327_adope_crm_leads.sql`, `328_adope_content_classification.sql`, `330_adope_events.sql` e `331_adope_home_subplugins.sql` preparam a publicação, as classificações, o CRM, a agenda e as áreas editoriais da home no banco isolado do Adope. A migration compartilhada 225 é um marcador sem DDL.
