@@ -20,6 +20,19 @@ test('Codex IDE authorization fails before access or registry calls in product r
  await assert.rejects(()=>service.authorize('user-1'),error=>error instanceof ForbiddenException&&error.getStatus()===403);assert.deepEqual(calls,[])
 });
 test('ownership rejects another users thread before contacting a runtime',async()=>{const db={one:async()=>({sessions:{}})};const service=new CodexIdeService(db as never,{} as never,{isEnabled:()=>true} as never,{} as never);await assert.rejects(()=>service.owner('user-b','thread-user-a'),/Conversa não encontrada/)});
+test('autorun preference is per actor, validates input and rejects simulation',async()=>{
+ const values=new Map<string,boolean>();
+ const db={one:async(_sql:string,[user]:[string])=>values.has(user)?{enabled:values.get(user)}:null,query:async(_sql:string,[user,enabled]:[string,boolean])=>{values.set(user,enabled)}};
+ const service=new CodexIdeService(db as never,{} as never,{} as never,{} as never);
+ assert.deepEqual(await service.autorunPreference('a'),{available:false,enabled:false});
+ await service.setAutorunPreference('a',{enabled:true});
+ assert.equal((await service.autorunPreference('a')).enabled,true);
+ assert.equal((await service.autorunPreference('b')).enabled,false);
+ await assert.rejects(()=>service.setAutorunPreference('a',{enabled:'true'}),/preferência/);
+ await assert.rejects(()=>service.setAutorunPreference('a',{enabled:true,extra:true}),/preferência/);
+ const controller=new CodexIdeController({authorize:async()=>undefined,autorunPreference:async()=>{throw new Error('unexpected access')}} as never);
+ await assert.rejects(()=>controller.autorun({orbitActor:'a',headers:{'x-orbit-profile-simulation':'observer'}} as unknown as AccessRequest),{status:403});
+});
 test('undo preserves unrelated changes and refuses a conflicting later edit',async()=>{const root=await mkdtemp(join(tmpdir(),'orbit-ide-undo-'));try{execFileSync('git',['init','-q',root]);await writeFile(join(root,'a.txt'),'before\n');execFileSync('git',['add','.'],{cwd:root});await writeFile(join(root,'a.txt'),'after\n');const diff=execFileSync('git',['diff'],{cwd:root,encoding:'utf8'});await writeFile(join(root,'unrelated.txt'),'keep me\n');await applyReversePatch(root,diff,true);await applyReversePatch(root,diff);assert.equal(execFileSync('cat',['a.txt'],{cwd:root,encoding:'utf8'}),'before\n');assert.equal(execFileSync('cat',['unrelated.txt'],{cwd:root,encoding:'utf8'}),'keep me\n');await writeFile(join(root,'a.txt'),'later\n');await assert.rejects(()=>applyReversePatch(root,diff,true),/conflito/);assert.equal(execFileSync('cat',['a.txt'],{cwd:root,encoding:'utf8'}),'later\n')}finally{await rm(root,{recursive:true,force:true})}});
 
 test('planning endpoints deny simulation, write options and approval before dispatch',async()=>{

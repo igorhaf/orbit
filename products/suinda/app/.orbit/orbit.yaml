@@ -1,5 +1,0 @@
-project:
-  name: Suindá
-  type: product
-plugins: [filesystem]
-permissions: [filesystem.read]

@@ -7,10 +7,10 @@ import { numeric } from './model';
 
 const orbitRoot = process.env.ORBIT_ROOT_DIR || resolve(process.cwd(), '../../../..');
 const runtimeSources = {
-  dev: { name: 'Forge', envFile: process.env.ORBIT_WORKSPACE_RAG_ENV_DEV || `${process.env.HOME || ''}/.config/app-control/environments/orbit-dev/api.env`, database: 'orbit_native_dev', aiMode: 'development' },
-  prod: { name: 'Workspace', envFile: process.env.ORBIT_WORKSPACE_RAG_ENV_PROD || `${process.env.HOME || ''}/.config/app-control/environments/orbit/api.env`, database: 'orbit_native_prod', aiMode: 'development' },
-  safdoulas: { name: 'Safdoulas', envFile: process.env.ORBIT_WORKSPACE_RAG_ENV_SAFDOULAS || `${process.env.HOME || ''}/.config/app-control/environments/safdoulas/api.env`, database: 'safdoulas_native', aiMode: 'none' },
-  suinda: { name: 'Suindá', envFile: process.env.ORBIT_WORKSPACE_RAG_ENV_SUINDA || `${process.env.HOME || ''}/.config/app-control/environments/suinda/api.env`, database: 'suinda_native', aiMode: 'none' },
+  dev: { name: 'Forge', envFile: process.env.ORBIT_WORKSPACE_RAG_ENV_DEV || `${process.env.HOME || ''}/.config/orbit/environments/orbit-dev/api.env`, database: 'orbit_native_dev', aiMode: 'development' },
+  prod: { name: 'Workspace', envFile: process.env.ORBIT_WORKSPACE_RAG_ENV_PROD || `${process.env.HOME || ''}/.config/orbit/environments/orbit/api.env`, database: 'orbit_native_prod', aiMode: 'development' },
+  safdoulas: { name: 'Safdoulas', envFile: process.env.ORBIT_WORKSPACE_RAG_ENV_SAFDOULAS || `${process.env.HOME || ''}/.config/orbit/environments/safdoulas/api.env`, database: 'safdoulas_native', aiMode: 'none' },
+  suinda: { name: 'Suindá', envFile: process.env.ORBIT_WORKSPACE_RAG_ENV_SUINDA || `${process.env.HOME || ''}/.config/orbit/environments/suinda/api.env`, database: 'suinda_native', aiMode: 'none' },
   'gastro-oceanica': { name: 'Gastro Oceânica', envFile: process.env.ORBIT_WORKSPACE_RAG_ENV_GASTRO || `${orbitRoot}/products/gastro-oceanica/.env`, database: 'orbit_gastro_oceanica', aiMode: 'none' },
   rumo: { name: 'Rumo', envFile: process.env.ORBIT_WORKSPACE_RAG_ENV_RUMO || `${orbitRoot}/products/rumo/.env`, database: 'orbit_rumo', aiMode: 'assistive' },
 } as const;

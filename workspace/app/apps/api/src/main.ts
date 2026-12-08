@@ -1,4 +1,5 @@
 import {existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {environmentUpdateStep} from './plugins/environment-management/delivery-adapter';
 import {environmentManagementPlugin} from './plugins/environment-management/environment-management.plugin';
 import {platformOperationsPlugin} from './plugins/environment-management/ai-economy.plugin';
@@ -263,7 +264,7 @@ class Service {
     const subject=value(body.subject||body.title,'Assunto',300); const text=optionalText(body.body||'',10000);
     const user=await this.db.one('SELECT id FROM users WHERE email=$1',[SINGLE_EMAIL]);
     const inbox=await this.db.one('SELECT l.id FROM lists l JOIN boards b ON b.id=l.board_id WHERE b.owner_id=$1 AND b.is_inbox AND l.archived_at IS NULL LIMIT 1',[user!.id]);
-    return this.createCard(inbox!.id,user!.id,{title:subject,description:text});
+    return this.createCard(inbox!.id,user!.id,{title:subject,description:text,card_type_id:'business-management'});
   }
   async me(userId: string) { return this.features.account(userId); }
   private aiOperations(){if(!this.ai)fail('O plugin de IA não está instalado.',409);return this.ai!;}
@@ -275,7 +276,7 @@ class Service {
     const email=redact(optionalText(body.email,20_000));const sender=body.sender===undefined?null:redact(optionalText(body.sender,255));const subject=body.subject===undefined?null:redact(optionalText(body.subject,500));let listId:string|undefined;
     if(body.list_id!==undefined)listId=uuid(value(body.list_id,'Lista',36));else {const inbox=await this.db.one(`SELECT l.id FROM lists l JOIN boards b ON b.id=l.board_id WHERE b.owner_id=$1 AND b.is_inbox AND l.archived_at IS NULL ORDER BY l.position LIMIT 1`,[userId]);listId=typeof inbox?.id==='string'?inbox.id:undefined}if(!listId)fail('Inbox não encontrada.',404);const targetListId=listId as string;await this.listBoard(targetListId,userId);
     const target=await this.db.one<{ai_default_project_id:string|null}>(`SELECT b.ai_default_project_id FROM lists l JOIN boards b ON b.id=l.board_id WHERE l.id=$1 AND b.owner_id=$2`,[targetListId,userId]);
-    const proposal=await this.aiEmailSummary(userId,{email},target?.ai_default_project_id||null);this.assertCardTextSafe(proposal.title);this.assertCardTextSafe(proposal.summary);for(const item of proposal.items)this.assertCardTextSafe(item);const created=await this.createCards(targetListId,userId,[proposal.title],undefined);const cardId=created[0].id;await this.db.query('UPDATE cards SET description=$2,due_date=$3,updated_at=now() WHERE id=$1',[cardId,proposal.summary,proposal.due_date]);const group=await this.db.one(`INSERT INTO checklists(card_id,title,position) VALUES($1,'Checklist do e-mail',0) RETURNING id`,[cardId]);for(let index=0;index<proposal.items.length;index++)await this.db.query('INSERT INTO checklist_items(card_id,checklist_id,text,position) VALUES($1,$2,$3,$4)',[cardId,group!.id,proposal.items[index],index]);await this.db.query('INSERT INTO email_sources(card_id,sender,subject,body) VALUES($1,$2,$3,$4)',[cardId,sender,subject,email]);return {card_id:cardId,...proposal};
+    const proposal=await this.aiEmailSummary(userId,{email},target?.ai_default_project_id||null);this.assertCardTextSafe(proposal.title);this.assertCardTextSafe(proposal.summary);for(const item of proposal.items)this.assertCardTextSafe(item);const created=await this.createCards(targetListId,userId,[proposal.title],undefined,'business-management');const cardId=created[0].id;await this.db.query('UPDATE cards SET description=$2,due_date=$3,updated_at=now() WHERE id=$1',[cardId,proposal.summary,proposal.due_date]);const group=await this.db.one(`INSERT INTO checklists(card_id,title,position) VALUES($1,'Checklist do e-mail',0) RETURNING id`,[cardId]);for(let index=0;index<proposal.items.length;index++)await this.db.query('INSERT INTO checklist_items(card_id,checklist_id,text,position) VALUES($1,$2,$3,$4)',[cardId,group!.id,proposal.items[index],index]);await this.db.query('INSERT INTO email_sources(card_id,sender,subject,body) VALUES($1,$2,$3,$4)',[cardId,sender,subject,email]);return {card_id:cardId,...proposal};
   }
   async inboundEmailCard(body:Payload,token:string|undefined){if(!process.env.EMAIL_INGEST_TOKEN||token!==process.env.EMAIL_INGEST_TOKEN)fail('Canal de e-mail não autorizado.',401);const account=await this.db.one('SELECT id FROM users WHERE email=$1',[SINGLE_EMAIL]);if(!account)fail('Conta não encontrada.',404);return this.createEmailCard(String((account as Payload).id),{email:body.body,sender:body.sender,subject:body.subject,list_id:body.list_id})}
   async boards(userId: string, status: string) {
@@ -1177,23 +1178,54 @@ class ApiController {
     const actor=this.service.user(req);
     await this.codexIde.authorize(actor,true);
     if(!this.plugins.isEnabled('labels'))throw new HttpException('Ative o plugin base de etiquetas para identificar cards reconciliados.',409);
-    const prepared=await this.codexIde.reconcileCards(actor,body);
+    if(typeof body.requestKey!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(body.requestKey))throw new HttpException('Identificador da reconciliação inválido.',400);
+    if(typeof body.prompt!=='string'||!body.prompt.trim()||body.prompt.length>20_000||body.execute!==undefined&&typeof body.execute!=='boolean')throw new HttpException('Informe uma solicitação válida de até 20 mil caracteres.',400);
+    const {requestKey,execute,...reconciliationBody}=body;
+    const promptText=redact(body.prompt).trim(),executeRequested=execute===true;
+    const promptHash=createHash('sha256').update(body.prompt).digest('hex');
+    const target=(await this.codexIde.reconciliationTargets(actor)).find(item=>item.id===body.environmentId);
+    if(!target)throw new HttpException('Você não tem acesso de escrita ao quadro deste ambiente.',403);
+    const existing=await this.db.one<{environment_id:string;board_id:string;prompt_hash:string;execute_requested:boolean;status:string;result:Record<string,unknown>}>(
+      'SELECT environment_id,board_id,prompt_hash,execute_requested,status,result FROM codex_reconciliation_runs WHERE actor_id=$1 AND request_key=$2',[actor,requestKey]);
+    const replay=()=>{
+      if(!existing||existing.prompt_hash!==promptHash||existing.execute_requested!==executeRequested||existing.environment_id!==target.id||existing.board_id!==target.board_id)throw new HttpException('A chave desta reconciliação já foi usada com outra solicitação.',409);
+      if(existing.status==='completed')return {...existing.result,replayed:true};
+      throw new HttpException(existing.status==='partial'?'Esta reconciliação teve alterações parciais e exige revisão manual antes de continuar.':'Esta reconciliação já foi iniciada e não será repetida automaticamente; consulte seu histórico e revise o quadro.',409);
+    };
+    if(existing)return replay();
+    const reservation=await this.db.one<{id:string}>(`INSERT INTO codex_reconciliation_runs(actor_id,environment_id,board_id,request_key,prompt_hash,prompt_text,execute_requested,status,result)
+      VALUES($1,$2,$3,$4,$5,$6,$7,'applying',$8::jsonb) ON CONFLICT(actor_id,request_key) DO NOTHING RETURNING id`,
+      [actor,target.id,target.board_id,requestKey,promptHash,promptText,executeRequested,JSON.stringify({environment:{id:target.id,name:target.name},boardId:target.board_id,boardTitle:target.board_title,summary:'Reconciliação em andamento.',cards:[]})]);
+    if(!reservation){
+      const raced=await this.db.one<{environment_id:string;board_id:string;prompt_hash:string;execute_requested:boolean;status:string;result:Record<string,unknown>}>('SELECT environment_id,board_id,prompt_hash,execute_requested,status,result FROM codex_reconciliation_runs WHERE actor_id=$1 AND request_key=$2',[actor,requestKey]);
+      if(!raced||raced.prompt_hash!==promptHash||raced.execute_requested!==executeRequested||raced.environment_id!==target.id||raced.board_id!==target.board_id)throw new HttpException('A chave desta reconciliação já foi usada com outra solicitação.',409);
+      if(raced.status==='completed')return {...raced.result,replayed:true};
+      throw new HttpException('Esta reconciliação já foi iniciada e não será repetida automaticamente; consulte seu histórico e revise o quadro.',409);
+    }
+    let prepared;
+    try{prepared=await this.codexIde.reconcileCards(actor,reconciliationBody)}
+    catch(error){await this.db.query("UPDATE codex_reconciliation_runs SET status='failed',updated_at=now() WHERE id=$1 AND actor_id=$2",[reservation.id,actor]);throw error}
     const candidates=new Map(prepared.candidates.map(card=>[card.id,card]));
     const plan=prepared.plan;
-    if(!plan||typeof plan.summary!=='string'||plan.summary.length>2000||!Array.isArray(plan.changes)||plan.changes.length>30)throw new HttpException('O Forge retornou uma reconciliação inválida.',502);
+    if(!plan||typeof plan.summary!=='string'||plan.summary.length>2000||!Array.isArray(plan.changes)||plan.changes.length>30){await this.db.query("UPDATE codex_reconciliation_runs SET status='failed',updated_at=now() WHERE id=$1 AND actor_id=$2",[reservation.id,actor]);throw new HttpException('O Forge retornou uma reconciliação inválida.',502)}
     const results:Array<{id:string;title:string;state:'changed'|'created'|'reconciled'|'archived'|'kept'|'failed';reason:string;href:string;version?:{from:number|null;to:number|null};excerpt?:{before:string|null;after:string|null}}> = [];
     const changed=new Set<string>();
+    const persistProgress=async(status:'applying'|'completed'|'partial'|'failed')=>{
+      const result={environment:prepared.environment,boardId:prepared.boardId,boardTitle:prepared.boardTitle,summary:plan.summary,truncated:prepared.truncated,context:prepared.context,cards:results,reconciliationStatus:status,reconciliationId:reservation.id};
+      await this.db.query('UPDATE codex_reconciliation_runs SET status=$3,result=$4::jsonb,updated_at=now() WHERE id=$1 AND actor_id=$2',[reservation.id,actor,status,JSON.stringify(result)]);
+    };
     for(const raw of plan.changes){
       if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new HttpException('O Forge retornou uma mudança inválida.',502);
       const change=raw as Payload;
       if(change.type==='create'){
         if(Object.keys(change).some(key=>!['type','title','description','reason'].includes(key))||typeof change.title!=='string'||!change.title.trim()||change.title.length>300||typeof change.description!=='string'||!change.description.trim()||change.description.length>20_000||typeof change.reason!=='string'||change.reason.length>1000)throw new HttpException('O Forge retornou um novo card inválido.',502);
         try{
-          const card=await this.service.createCard(prepared.targetListId,actor,{title:change.title.trim()},change.description,{enqueueAutorun:false});
+          const card=await this.service.createCard(prepared.targetListId,actor,{title:change.title.trim(),card_type_id:'software-development'},change.description,{enqueueAutorun:false});
           await this.labels.setCodexReconciliationState(prepared.boardId,String(card.id),actor,'created');
           changed.add(String(card.id));
           results.push({id:String(card.id),title:String(card.title),state:'created',reason:change.reason,href:`/board/${prepared.boardId}?card=${card.id}`,version:{from:null,to:Number(card.card_revision)||1},excerpt:{before:null,after:shortExcerpt(String(change.description))}});
         }catch(error){results.push({id:`new-${results.length}`,title:change.title.trim(),state:'failed',reason:(error as Error).message,href:`/board/${prepared.boardId}`})}
+        await persistProgress('applying');
         continue;
       }
       const id=change.cardId;
@@ -1231,13 +1263,28 @@ class ApiController {
         results.push({id,title:card.title,state:'failed',reason:(error as Error).message,href:`/board/${prepared.boardId}?card=${id}`});
         changed.add(id);
       }
+      await persistProgress('applying');
     }
     for(const card of prepared.candidates){
       if(changed.has(card.id))continue;
       try{const state=card.archived?'archived':'kept';await this.labels.setCodexReconciliationState(prepared.boardId,card.id,actor,state);results.push({id:card.id,title:card.title,state,reason:card.archived?'Permaneceu arquivado; não foi necessário reativar esta demanda.':'Mantido no contexto atual.',href:card.archived?`/board/${prepared.boardId}?archivedCard=${card.id}`:`/board/${prepared.boardId}?card=${card.id}`,version:{from:card.revision,to:card.revision},excerpt:{before:null,after:null}})}
       catch(error){results.push({id:card.id,title:card.title,state:'failed',reason:(error as Error).message,href:`/board/${prepared.boardId}?card=${card.id}`})}
+      await persistProgress('applying');
     }
-    return {environment:prepared.environment,boardId:prepared.boardId,boardTitle:prepared.boardTitle,summary:plan.summary,truncated:prepared.truncated,context:prepared.context,cards:results};
+    const status=results.some(card=>card.state==='failed')?'partial':'completed';
+    await persistProgress(status);
+    return {environment:prepared.environment,boardId:prepared.boardId,boardTitle:prepared.boardTitle,summary:plan.summary,truncated:prepared.truncated,context:prepared.context,cards:results,reconciliationStatus:status,reconciliationId:reservation.id};
+  }
+  @Get('codex-ide/reconciliations') async codexReconciliations(@Req() req:Request,@Query('environmentId') environmentId:string|undefined){
+    if(req.headers['x-orbit-profile-simulation']!==undefined||req.headers['x-orbit-act-as']!==undefined)throw new HttpException('O histórico exige a identidade real do ator.',403);
+    const actor=this.service.user(req);await this.codexIde.authorize(actor,false);await this.access.require(actor,'projects.read');
+    if(typeof environmentId!=='string'||!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(environmentId))throw new HttpException('Ambiente inválido.',400);
+    const rows=await this.db.query<{id:string;request_key:string;board_id:string;status:string;result:Record<string,unknown>;prompt_text:string|null;execute_requested:boolean;updated_at:string}>(`SELECT r.id,r.request_key,r.board_id,r.status,r.result,r.prompt_text,r.execute_requested,r.updated_at
+      FROM (SELECT * FROM codex_reconciliation_runs WHERE actor_id=$1 AND environment_id=$2 ORDER BY updated_at DESC LIMIT 20) r JOIN boards b ON b.id=r.board_id
+      WHERE NOT b.is_inbox AND NOT b.is_collection ORDER BY r.updated_at ASC`,[actor,environmentId]);
+    const authorized=[];
+    for(const row of rows)if(await this.access.boardPermission(row.board_id,actor,'boards.read'))authorized.push({id:row.id,requestKey:row.request_key,prompt:row.prompt_text,status:row.status,executeRequested:row.execute_requested,updatedAt:row.updated_at,...row.result});
+    return {reconciliations:authorized};
   }
   @Patch('codex/queue') setCodexQueue(@Req() req:Request,@Body() body:Payload){return this.queues.update(this.service.user(req),body)}
   @Get('codex/queues') allQueues(@Req() req:Request){return this.queues.list(this.service.user(req)).then(result=>({...result,aiAvailable:this.plugins.isEnabled('ai')}))}
@@ -1286,7 +1333,7 @@ class ApiController {
         '',
         'Conciliar primeiro o conjunto completo de plugins no Forge e executar a validação Core antes de considerar a demanda concluída. Se ainda não existir manifesto do pacote, rastrear no Forge as fontes, imports, recursos e migrações necessários e criar o manifesto versionado antes da cópia; se a completude ou compatibilidade não puder ser provada, bloquear a execução e registrar a lacuna no cartão.'
       ].join('\n');
-      const card=await this.service.createCard(listId,actorId,{title},description);
+      const card=await this.service.createCard(listId,actorId,{title,card_type_id:'software-development'},description);
       created.push({id:card.id,title:card.title,pluginId:plugin.id,action});
     }
     return {ok:true,demands:created};

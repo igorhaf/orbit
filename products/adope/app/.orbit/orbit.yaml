@@ -1,5 +1,0 @@
-project:
-  name: "Adope"
-  type: product
-plugins: [filesystem]
-permissions: [filesystem.read]

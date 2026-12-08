@@ -1,5 +1,0 @@
-project:
-  name: Safdoulas
-  type: product
-plugins: [filesystem]
-permissions: [filesystem.read]

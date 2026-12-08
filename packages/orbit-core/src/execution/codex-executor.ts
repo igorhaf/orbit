@@ -2,7 +2,7 @@ import {currentIsolatedExecution,assertIsolatedExecutionRoot,isolatedCodexPolicy
 import {spawnWorkspaceProcess} from './workspace-process';
 import {currentWorkspaceWriteLease,assertWorkspaceWriteCoverage} from './workspace-coordinator';
 import {mkdtemp,readFile,rm} from 'node:fs/promises';
-import {join} from 'node:path';
+import {basename,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {Executor,ExecutionInput} from './types';
 import {redact} from './security';
@@ -35,18 +35,38 @@ export class CodexExecutor implements Executor {
       const childEnvironment=currentIsolatedExecution()?isolatedProcessEnvironment(env.CODEX_HOME):env;
       const envelope=`Action: ${input.action}\nConfigured action permissions: ${input.permissions.join(', ')}\nWork only inside the selected checkout. Never modify Git refs, the index, worktree metadata, or the original checkout. Never read credentials or contact external services.\n\n${input.prompt}`;
       if(input.contextDelivery){const receipt=prepareContextDelivery(input.prompt,envelope,input.contextDelivery);await input.contextDelivery.onDelivery?.(receipt);}
+      let stdout='',assistantDelta='',progressFailure:unknown,progressTail=Promise.resolve();
+      const report=(message:string)=>{const safe=redact(message.trim()).slice(0,1200);if(safe)progressTail=progressTail.then(()=>input.onProgress?.(safe)).then(()=>undefined).catch(error=>{progressFailure=error})};
+      const consumeLine=(line:string)=>{
+        try{
+          const event=JSON.parse(line) as {type?:string;delta?:string;item?:{type?:string;command?:string;status?:string;exit_code?:number;text?:string;changes?:Array<{path?:string;kind?:string}>}};
+          const item=event.item;
+          if(event.type==='thread.started')report('Sessão Codex iniciada no Forge.');
+          else if(event.type==='turn.started')report('Codex começou a processar a demanda.');
+          else if((event.type==='item/agent_message/delta'||event.type==='item/agentMessage/delta'||event.type==='message.delta')&&typeof(event.delta)==='string'){
+            assistantDelta+=event.delta;
+            if(assistantDelta.length>=500||assistantDelta.includes('\n')){report(`Codex: ${assistantDelta.slice(0,1000)}`);assistantDelta='';}
+          }else if(item?.type==='command_execution'&&(event.type==='item.started'||event.type==='item/started'))report(`Comando iniciado: ${(item.command||'comando').slice(0,500)}`);
+          else if(item?.type==='command_execution'&&(event.type==='item.completed'||event.type==='item/completed'))report(`Comando ${item.status==='failed'?'falhou':'concluído'}${typeof item.exit_code==='number'?` (código ${item.exit_code})`:''}: ${(item.command||'comando').slice(0,500)}`);
+          else if(item?.type==='file_change'&&Array.isArray(item.changes))for(const change of item.changes){if(typeof change.path==='string'&&['add','delete','update'].includes(change.kind||''))report(`Arquivo ${change.kind==='add'?'criado':change.kind==='delete'?'removido':'alterado'}: ${basename(change.path).slice(0,180)}`)}
+          else if(item?.type==='agent_message'&&typeof item.text==='string'&&(event.type==='item.completed'||event.type==='item/completed'))report(`Codex: ${item.text.slice(0,1000)}`);
+          else if(event.type==='turn.completed')report('Codex concluiu a geração da resposta.');
+          else if(event.type==='error')report('Codex reportou uma falha durante a execução.');
+        }catch{/* Ignora linhas parciais ou diagnósticos que não sejam eventos Codex. */}
+      };
       await new Promise<void>((resolve,reject)=>{
-        const child=spawnWorkspaceProcess(process.env.CODEX_BIN||'codex',['exec',...(currentIsolatedExecution()?isolatedCodexPolicy(input.action==='implement-feature'&&input.permissions.includes('filesystem.write')):['--ignore-user-config','--dangerously-bypass-approvals-and-sandbox']),'--skip-git-repo-check','-c','mcp_servers={}','-C',input.workingDirectory,'--output-last-message',output,'-'],{env:childEnvironment,stdio:['pipe','ignore','pipe'],detached:process.platform!=='win32'});
+        const child=spawnWorkspaceProcess(process.env.CODEX_BIN||'codex',['exec',...(currentIsolatedExecution()?isolatedCodexPolicy(input.action==='implement-feature'&&input.permissions.includes('filesystem.write')):['--ignore-user-config','--dangerously-bypass-approvals-and-sandbox']),'--skip-git-repo-check','-c','mcp_servers={}','-C',input.workingDirectory,'--json','--output-last-message',output,'-'],{env:childEnvironment,stdio:['pipe','pipe','pipe'],detached:process.platform!=='win32'});
         let reason:string|undefined,stderr='';let hardStop:ReturnType<typeof setTimeout>|undefined;
         const stop=()=>{reason=input.signal.aborted?'Execução cancelada.':'Tempo limite excedido.';try{process.kill(-child.pid!,'SIGTERM')}catch{child.kill('SIGTERM')}hardStop=setTimeout(()=>{try{process.kill(-child.pid!,'SIGKILL')}catch{child.kill('SIGKILL')}},2000);hardStop.unref()};
         input.signal.addEventListener('abort',stop,{once:true});
         const timer=setTimeout(stop,Math.min(Number(process.env.ORBIT_EXECUTION_TIMEOUT_MS)||300000,900000));
         child.stderr?.on('data',(chunk:Buffer)=>{stderr=(stderr+chunk.toString()).slice(-2000)});
+        child.stdout?.on('data',(chunk:Buffer)=>{stdout+=chunk.toString();const lines=stdout.split(/\r?\n/);stdout=lines.pop()||'';for(const line of lines)consumeLine(line)});
         child.stdin?.on('error',()=>{});
         child.stdin?.end(envelope);
         const cleanup=()=>{clearTimeout(timer);if(hardStop)clearTimeout(hardStop);input.signal.removeEventListener('abort',stop)};
         child.on('error',error=>{cleanup();reject(new Error((error as NodeJS.ErrnoException).code==='ENOENT'?'Codex não encontrado no servidor.':'Não foi possível iniciar o executor.'))});
-        child.on('close',code=>{cleanup();if(reason)reject(new Error(reason));else if(code!==0)reject(new Error(`Codex terminou com código ${code}: ${redact(stderr)}`));else resolve()});
+        child.on('close',code=>{cleanup();if(stdout.trim())consumeLine(stdout);if(assistantDelta.trim())report(`Codex: ${assistantDelta.slice(0,1000)}`);void progressTail.then(()=>{if(reason)reject(new Error(reason));else if(progressFailure)reject(new Error('Não foi possível registrar o progresso real da execução no Workspace.'));else if(code!==0)reject(new Error(`Codex terminou com código ${code}: ${redact(stderr)}`));else resolve()})});
         if(input.signal.aborted)stop();
       });
       const text=redact((await readFile(output,'utf8')).trim());

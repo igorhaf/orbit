@@ -66,9 +66,23 @@ test('executable cards preserve normal cards and persist audited runs',async t=>
       const results=await Promise.allSettled([service.enqueue(card,user,{request_key:'one'}),service.enqueue(card,user,{request_key:'two'})]);assert.equal(results.filter(x=>x.status==='fulfilled').length,1);
       const run=(await db.one("SELECT id,request_key FROM card_runs WHERE status='queued'"))!;
       assert.equal((await service.enqueue(card,user,{request_key:run.request_key})).id,run.id);
-      await service.tick();const data=await service.runDetail(run.id,user);assert.equal(data.status,'success');assert.ok(data.logs.some(x=>x.stage==='resources'));
+      await service.tick();await db.query("INSERT INTO card_run_logs(run_id,stage,message) SELECT $1,'executor','fixture event '||n FROM generate_series(1,501) n",[run.id]);const firstPage=await service.runDetail(run.id,user,'0');assert.equal(firstPage.status,'success');assert.equal(firstPage.logs.length,500);assert.equal(firstPage.logsHasMore,true);assert.ok(firstPage.logs.some(x=>x.stage==='resources'));assert.ok(firstPage.logsCursor&&/^\d+$/.test(firstPage.logsCursor));const secondPage=await service.runDetail(run.id,user,firstPage.logsCursor);assert.ok(secondPage.logs.length>0&&secondPage.logs.length<500);assert.equal(secondPage.logsHasMore,false);const expected=await db.one<{count:string}>('SELECT count(*)::text AS count FROM card_run_logs WHERE run_id=$1',[run.id]);assert.equal(firstPage.logs.length+secondPage.logs.length,Number(expected!.count));const tail=await service.runDetail(run.id,user,secondPage.logsCursor);assert.deepEqual(tail.logs,[]);assert.equal(tail.logsCursor,secondPage.logsCursor);
       const result=(await service.details(card,user)).result;assert.ok(result.outputs.some((x:{type:string})=>x.type==='text'));assert.ok(!JSON.stringify(result).includes('do-not-expose'));
       const outputs=await db.query('SELECT type,value FROM card_outputs WHERE run_id=$1 ORDER BY position',[run.id]);assert.equal(outputs.length,2);assert.ok(!JSON.stringify(outputs).includes('do-not-expose'));
+    });
+    await t.test('Forge gateway run logs replay every page after reconnect',async()=>{
+      const sourceRunId=randomUUID(),forgeProjectId=randomUUID(),contextManifestId=randomUUID();
+      await db.query("INSERT INTO workspace_codex_runs(source_run_id,source_runtime,source_card_id,source_project_id,actor_id,forge_project_id,card_revision,context_manifest_id,context_manifest_hash,prompt_hash,dispatch_digest,input,status,stage) VALUES($1,'prod',$2,$3,$4,$5,1,$6,$7,$7,$7,'{}'::jsonb,'success','complete')",[sourceRunId,card,project,user,forgeProjectId,contextManifestId,'a'.repeat(64)]);
+      await db.query("INSERT INTO workspace_codex_run_logs(source_run_id,stage,message) SELECT $1,'executor','Forge event '||n FROM generate_series(1,1001) n",[sourceRunId]);
+      const first=await service.workspaceRunDetail(user,sourceRunId,forgeProjectId);
+      assert.equal(first!.logs.length,500);assert.equal(first!.logsHasMore,true);assert.ok(first!.logsCursor&&/^\d+$/.test(first!.logsCursor));
+      const second=await service.workspaceRunDetail(user,sourceRunId,forgeProjectId,first!.logsCursor);
+      assert.equal(second!.logs.length,500);assert.equal(second!.logsHasMore,true);
+      const third=await service.workspaceRunDetail(user,sourceRunId,forgeProjectId,second!.logsCursor);
+      assert.equal(third!.logs.length,1);assert.equal(third!.logsHasMore,false);
+      assert.equal(first!.logs.length+second!.logs.length+third!.logs.length,1001);
+      const tail=await service.workspaceRunDetail(user,sourceRunId,forgeProjectId,third!.logsCursor);assert.deepEqual(tail!.logs,[]);assert.equal(tail!.logsCursor,third!.logsCursor);
+      assert.equal(await service.workspaceRunDetail(randomUUID(),sourceRunId,forgeProjectId),null);
     });
     await t.test('legacy cards remain valid and generic scheduling and links stay provider-neutral',async()=>{
       const legacy=await db.one('SELECT schedule_start_at FROM cards WHERE id=$1',[card]);assert.equal(legacy?.schedule_start_at,null);

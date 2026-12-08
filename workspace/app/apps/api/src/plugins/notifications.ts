@@ -27,8 +27,10 @@ function webOrigin() {
 }
 
 export const cardNotificationPlugin: PluginDefinition = {
-  id: "cards", name: "Cartões", version: "1.0.0",
-  contributions: { notifications: [
+  id: "cards", name: "Cartões", version: "1.0.1",
+  contributions: { cardTypes: [
+    { id: "business-management", name: "Gestão de negócio", description: "Demanda operacional ou de negócio; não pode iniciar execução de código.", slots: [] },
+  ], notifications: [
     { id: "assignment", label: "Atribuições" },
     { id: "comment", label: "Comentários" },
     { id: "mention", label: "Menções" },

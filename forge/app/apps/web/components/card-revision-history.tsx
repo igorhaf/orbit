@@ -4,11 +4,13 @@ import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronUp, History, RefreshCw } from 'lucide-react';
 import { api } from '@/lib/api';
 import { compareCardRevisionSnapshots, type CardRevisionSnapshot } from '@/lib/card-revision-history';
+import { Modal } from './modal';
 
 type CardRevision = { revision: number; snapshot: CardRevisionSnapshot; created_at: string };
 
 export function CardRevisionHistory({ cardId, currentRevision }: { cardId: string; currentRevision?: number }) {
   const [open, setOpen] = useState(false);
+  const [selectedDiff, setSelectedDiff] = useState<{ current: CardRevision; previous: CardRevision } | null>(null);
   const [requestRevision, setRequestRevision] = useState(0);
   const [result, setResult] = useState<{ key: string; items?: CardRevision[]; error?: string } | null>(null);
   const requestKey = `${cardId}:${requestRevision}`;
@@ -47,10 +49,11 @@ export function CardRevisionHistory({ cardId, currentRevision }: { cardId: strin
           const date = new Date(item.created_at);
           return <li key={`${item.revision}:${item.created_at}`} className="border-l-2 border-[var(--orbit-accent)] pl-3 dark:border-[var(--orbit-accent-dark)]">
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1"><strong className="text-sm">Revisão r{item.revision}</strong>{item.revision === currentRevision && <span className="rounded bg-[var(--orbit-accent-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--orbit-accent-deep)] dark:bg-[#2c333a] dark:text-[var(--orbit-accent-dark)]">Atual</span>}<time className="text-xs text-[#626f86] dark:text-[#b6c2cf]" dateTime={item.created_at}>{Number.isNaN(date.getTime()) ? item.created_at : date.toLocaleString('pt-BR')}</time></div>
-            {previous ? changes.length > 0 ? <ul className="mt-2 space-y-2">{changes.map(change => <li key={change.key} className="text-xs"><span className="font-semibold">{change.label}</span><div className="mt-1 grid gap-1 sm:grid-cols-2"><p className="min-w-0 whitespace-pre-wrap break-words rounded bg-[#f1f2f4] p-2 dark:bg-[#2c333a]"><span className="font-semibold">Antes: </span>{change.before}</p><p className="min-w-0 whitespace-pre-wrap break-words rounded bg-[var(--orbit-accent-soft)] p-2 dark:bg-[#2c333a]"><span className="font-semibold">Depois: </span>{change.after}</p></div></li>)}</ul> : <p className="mt-1 text-xs text-[#626f86] dark:text-[#b6c2cf]">Sem diferença nos campos exibidos.</p> : <p className="mt-1 text-xs text-[#626f86] dark:text-[#b6c2cf]">Revisão-base ou anterior ao limite das 100 versões exibidas; não há snapshot anterior para comparação.</p>}
+            {previous ? changes.length > 0 ? <div className="mt-2 flex flex-wrap items-center gap-2"><span className="text-xs text-[#626f86] dark:text-[#b6c2cf]">{changes.length} campo(s) alterado(s)</span><button type="button" onClick={() => setSelectedDiff({ current: item, previous: items[index + 1]! })} className="min-h-9 rounded border border-[var(--orbit-accent)] px-2.5 text-xs font-semibold text-[var(--orbit-accent-deep)] dark:text-[var(--orbit-accent-dark)]">Ver diff completo</button></div> : <p className="mt-1 text-xs text-[#626f86] dark:text-[#b6c2cf]">Sem diferença nos campos exibidos.</p> : <p className="mt-1 text-xs text-[#626f86] dark:text-[#b6c2cf]">Revisão-base ou anterior ao limite das 100 versões exibidas; não há snapshot anterior para comparação.</p>}
           </li>;
         })}
       </ol>}
     </div>}
+    {selectedDiff && <Modal wide title={`Diff · r${selectedDiff.previous.revision} → r${selectedDiff.current.revision}`} onClose={() => setSelectedDiff(null)}><div className="max-h-[75vh] overflow-y-auto p-4 sm:p-6"><p className="mb-4 text-sm text-[#626f86] dark:text-[#b6c2cf]">Comparação dos campos-base registrados para estas revisões.</p><div className="space-y-4">{compareCardRevisionSnapshots(selectedDiff.current.snapshot, selectedDiff.previous.snapshot).map(change => <section key={change.key} className="overflow-hidden rounded-lg border border-[#dfe1e6] dark:border-[#46515c]"><h3 className="bg-[#f1f2f4] px-3 py-2 text-sm font-semibold dark:bg-[#2c333a]">{change.label}</h3><div className="grid gap-px bg-[#dfe1e6] dark:bg-[#46515c] sm:grid-cols-2"><div className="min-w-0 bg-white p-3 dark:bg-[#1d2125]"><strong className="text-xs text-[#626f86] dark:text-[#b6c2cf]">Anterior · r{selectedDiff.previous.revision}</strong><p className="mt-2 whitespace-pre-wrap break-words text-sm">{change.before}</p></div><div className="min-w-0 bg-white p-3 dark:bg-[#1d2125]"><strong className="text-xs text-[#626f86] dark:text-[#b6c2cf]">Atual · r{selectedDiff.current.revision}</strong><p className="mt-2 whitespace-pre-wrap break-words text-sm">{change.after}</p></div></div></section>)}</div></div></Modal>}
   </section>;
 }

@@ -173,13 +173,13 @@ export class CodexIdeService implements OnModuleDestroy{
    if(Object.keys(result).some(key=>!['approved','missingCardIds','reason'].includes(key))||typeof result.approved!=='boolean'||!Array.isArray(result.missingCardIds)||result.missingCardIds.length>40||result.missingCardIds.some(id=>typeof id!=='string'||!uuid.test(id))||typeof result.reason!=='string'||result.reason.length>1000)fail('Resposta de revisão inválida.',502);
    return result;
   }
-  if(Object.keys(payload).some(key=>!['actorId','projectId','operation','sessionId','text','after','run','sourceRunId'].includes(key)))fail('Operação inválida.');
+  if(Object.keys(payload).some(key=>!['actorId','projectId','operation','sessionId','text','after','run','sourceRunId',...(operation==='run_read'?['afterLogId']:[])].includes(key)))fail('Operação inválida.');
   const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
   if(typeof actorId!=='string'||!uuid.test(actorId)||typeof projectId!=='string'||!uuid.test(projectId))fail('Identidade inválida.');
   if(orbitContextRuntime!=='dev'||!this.plugins.isEnabled('ai'))fail('Planejamento indisponível.',503);
   await this.access.account(actorId);
   if(operation==='run_enqueue'||operation==='run_read'||operation==='run_cancel'){
-   const expected=operation==='run_enqueue'?['actorId','projectId','operation','run']:['actorId','projectId','operation','sourceRunId'];
+   const expected=operation==='run_enqueue'?['actorId','projectId','operation','run']:['actorId','projectId','operation','sourceRunId',...(operation==='run_read'?['afterLogId']:[])];
    if(Object.keys(payload).some(key=>!expected.includes(key)))fail('Operação de execução inválida.');
    if(operation==='run_read')await this.access.require(actorId,'ai.read');else await this.access.require(actorId,'ai.write');
    await this.access.require(actorId,'projects.read');
@@ -192,7 +192,8 @@ export class CodexIdeService implements OnModuleDestroy{
     return this.executions.acceptWorkspaceRun(input!,target);
    }
    if(typeof payload.sourceRunId!=='string'||!uuid.test(payload.sourceRunId))fail('Execução inválida.');
-   const remote=operation==='run_read'?await this.executions.workspaceRunDetail(actorId,payload.sourceRunId,target):await this.executions.cancelWorkspaceRun(actorId,payload.sourceRunId,target);
+   if(operation==='run_read'&&payload.afterLogId!==undefined&&(typeof payload.afterLogId!=='string'||!/^\d{1,20}$/.test(payload.afterLogId)))fail('Cursor de eventos inválido.');
+   const remote=operation==='run_read'?await this.executions.workspaceRunDetail(actorId,payload.sourceRunId,target,typeof payload.afterLogId==='string'?payload.afterLogId:'0'):await this.executions.cancelWorkspaceRun(actorId,payload.sourceRunId,target);
    if(!remote)fail('Execução não encontrada.',404);
    return remote;
   }

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-  <title id="title">Suindá</title>
-  <rect width="64" height="64" rx="16" fill="#201b4b"/>
-  <path d="M12 19c8-3 15-1 20 4v27c-5-5-12-7-20-4V19Zm40 0c-8-3-15-1-20 4v27c5-5 12-7 20-4V19Z" fill="#f8f7ff" stroke="#a69af4" stroke-linejoin="round" stroke-width="2.5"/>
-  <path d="M19 27c4-1 7 0 10 2m16-2c-4-1-7 0-10 2M19 34c4-1 7 0 10 2m16-2c-4-1-7 0-10 2" fill="none" stroke="#6355bd" stroke-linecap="round" stroke-width="2.5"/>
-  <circle cx="32" cy="13" r="4" fill="#f2c96d"/>
-</svg>

@@ -78,6 +78,29 @@ test('monorepo scope skips designated operational data and every Next build whil
   }finally{await rm(root,{recursive:true,force:true})}
 });
 
+test('large prompt question browser caches are excluded while neighboring evidence remains protected',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'orbit-scope-browser-cache-'));
+  try{
+    for(const prefix of ['', 'forge/app/', 'products/rumo/app/']){
+      const base=prefix+'.orbit/validations/prompt-questions/';
+      await mkdir(join(root,base,'browser-cache/nested'),{recursive:true});
+      await writeFile(join(root,base,'browser-cache/nested/large.bin'),'');
+      await truncate(join(root,base,'browser-cache/nested/large.bin'),101*1024*1024);
+      await writeFile(join(root,base,'evidence.json'),'original');
+      await writeFile(join(root,base,'browser-cache-neighbor.json'),'original');
+      assert.throws(()=>validateWriteScope([base+'browser-cache/nested/large.bin']),/Escopo de escrita inválido/);
+    }
+    const verify=await captureFileScope(root,[]);
+    await writeFile(join(root,'.orbit/validations/prompt-questions/browser-cache/nested/large.bin'),'cache changed');
+    await writeFile(join(root,'forge/app/.orbit/validations/prompt-questions/evidence.json'),'changed');
+    await writeFile(join(root,'products/rumo/app/.orbit/validations/prompt-questions/browser-cache-neighbor.json'),'changed');
+    await assert.rejects(verify,/fora do escopo.*revertidas/);
+    assert.equal(await readFile(join(root,'forge/app/.orbit/validations/prompt-questions/evidence.json'),'utf8'),'original');
+    assert.equal(await readFile(join(root,'products/rumo/app/.orbit/validations/prompt-questions/browser-cache-neighbor.json'),'utf8'),'original');
+    assert.equal(await readFile(join(root,'.orbit/validations/prompt-questions/browser-cache/nested/large.bin'),'utf8'),'cache changed');
+  }finally{await rm(root,{recursive:true,force:true})}
+});
+
 test('operational namespaces cannot expand write scope and unrelated data source paths stay available',()=>{
   for(const path of [
     '.orbit/cache/checks/evidence.json','.orbit/local/context.md','.orbit/sessions/session.json',

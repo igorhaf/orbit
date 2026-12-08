@@ -2,6 +2,11 @@ import {spawn,type ChildProcessWithoutNullStreams} from 'node:child_process';
 import {isolatedProcessEnvironment} from '../../execution/isolated-execution-policy';
 import {createInterface} from 'node:readline';
 export type RpcMessage={id?:number|string;method?:string;params?:Record<string,unknown>;result?:unknown;error?:{message:string}};
+/** Keep app-server flags after the subcommand; recent Codex CLIs removed the legacy global flag. */
+export const codexAppServerArgs=()=>[
+  'app-server',
+  '-c','approval_policy="never"','-c','sandbox_mode="read-only"','-c','mcp_servers={}',
+];
 /** One stdio connection, bounded requests, explicit rejection on process loss. */
 export class CodexTransport{
  private sequence=0;
@@ -10,12 +15,7 @@ export class CodexTransport{
  private closed=false;
  get isClosed(){return this.closed}
  constructor(home:string,onEvent:(event:RpcMessage)=>void,executable=process.env.CODEX_BIN||'codex'){
-  this.child=spawn(executable,[
-    '--ignore-user-config',
-    '-c','approval_policy="never"','-c','sandbox_mode="read-only"','-c','mcp_servers={}',
-    '--disable','shell_tool','--disable','unified_exec','--disable','code_mode',
-    '--disable','code_mode_tool_search','--disable','code_mode_host','app-server',
-  ],{env:isolatedProcessEnvironment(home),stdio:'pipe'});
+  this.child=spawn(executable,codexAppServerArgs(),{env:isolatedProcessEnvironment(home),stdio:'pipe'});
   this.child.stderr.resume();
   createInterface({input:this.child.stdout}).on('line',line=>{let event:RpcMessage;try{event=JSON.parse(line)}catch{return}if(event.method){onEvent(event);return}const pending=this.pending.get(Number(event.id));if(!pending)return;clearTimeout(pending.timer);this.pending.delete(Number(event.id));if(event.error)pending.reject(new Error(event.error.message));else pending.resolve(event.result)});
   this.child.on('error',()=>this.fail('Não foi possível iniciar o Codex. Confira o executável configurado.'));

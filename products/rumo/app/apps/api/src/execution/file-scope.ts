@@ -6,7 +6,7 @@ type Entry={kind:'file';body:Buffer;mode:number}|{kind:'link';target:string};
 const generated=new Set(['node_modules','.git','dist','build']);
 const generatedPart=(part:string)=>generated.has(part)||part.startsWith('.next');
 const runtimeRoot='(?:(?:dev|prod|forge|workspace)/app/|products/[a-z0-9][a-z0-9_-]*/app/)?';
-const operationalOrbit=new RegExp(`^${runtimeRoot}\\.orbit/(?:cache|local|sessions|validations/artifacts)(?:/|$)`);
+const operationalOrbit=new RegExp(`^${runtimeRoot}\\.orbit/(?:cache|local|sessions|validations/artifacts|validations/prompt-questions/browser-cache)(?:/|$)`);
 const operationalData=new RegExp(`^(?:${runtimeRoot})?(?:data|backups)(?:/|$)|^(?:(?:dev|prod|forge|workspace)/data|products/[a-z0-9][a-z0-9_-]*/data)(?:/|$)`);
 const operationalPath=(path:string)=>operationalOrbit.test(path)||operationalData.test(path);
 export function validateWriteScope(value:unknown):string[]{

@@ -28,6 +28,26 @@ export const migrationEquivalenceGroups = [
  */
 export const migrationChecksumReplacements = [
   {
+    version: '330_adope_events.sql',
+    previousChecksum: '0dbbc3a8280eee46969f75785ddff5112ec3022eae1853867c427a7d6389944b',
+    currentChecksum: 'e5c10ba65b47db4ed72500a1ad6d8e7b712fa190341efcba19eb1a162f5f38c8',
+  },
+  {
+    version: '326_adope_public_site_seed.sql',
+    previousChecksum: '3955c90837b167316c3fab34ce9991ffeb7f0730682ac5d8aa096c2e65ea3c5b',
+    currentChecksum: 'a10f867f1ea533acf6439a08c37a5a7bec832546fa8968efb634b7202d2c6cb1',
+  },
+  {
+    version: '226_board_project_environment.sql',
+    previousChecksum: '9645e864cdd393e30d8b9f493811aeacd00454d749b3678ca91d6f5bf67bd249',
+    currentChecksum: '8e98fea9f28ef9c661b43fdce2e7ab97931f5ffcfd299429151ae01131aeccef',
+  },
+  {
+    version: '226_board_project_environment.sql',
+    previousChecksum: '438496fc6cc09ccc159f82fe68ca28891a59bbc4835fed5a294776d900154c5f',
+    currentChecksum: 'd3c3c4488eb7437e2b998372ac4b0aba00c9666073e14d8f35676d6373c21331',
+  },
+  {
     version: '225_cms_toolkit.sql',
     previousChecksum: 'a894c83641b7ddc226d8c084891238a1256dbe3adac1580ff14cd094e103e023',
     currentChecksum: 'e959fe7f4298ccf4df3347d78a8f760d37aeeb5582325523e9b72b8ba35eae47',

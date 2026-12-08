@@ -44,9 +44,9 @@ import {authorizeWorkspaceRun,callForgeRunGateway} from './forge-run-service-cli
 
 function assertIsolatedChecksForEnqueue(value:unknown){if(validateProjectChecks(value).length)throw new Error('Verificações requerem provisionamento seguro antes de executar em worktree isolada.');}
 
-type ForgeRemoteMetadata={dispatch_digest?:string;synced_log_count?:number;[key:string]:unknown};
+type ForgeRemoteMetadata={dispatch_digest?:string;synced_log_count?:number;synced_log_id?:string;[key:string]:unknown};
 type RunMetadata={forge_remote?:ForgeRemoteMetadata;[key:string]:unknown};
-type ForgeRunStatus={id?:unknown;status?:unknown;stage?:unknown;logs?:unknown;output?:unknown;error?:unknown;started_at?:unknown;finished_at?:unknown};
+type ForgeRunStatus={id?:unknown;status?:unknown;stage?:unknown;logs?:unknown;logsCursor?:unknown;logsHasMore?:unknown;output?:unknown;error?:unknown;started_at?:unknown;finished_at?:unknown};
 type AuthorizedCardRun={id:string;card_id:string;project_id:string;user_id:string;status:string;card_revision:number;metadata:RunMetadata;input:{context_manifest_id?:string;card?:{id?:string;title?:string;description?:string;card_revision?:number}}};
 
 @Injectable()
@@ -82,7 +82,14 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const outputs=await this.db.query('SELECT id,run_id,position,type,label,value,created_at FROM card_outputs WHERE card_id=$1 ORDER BY created_at DESC,position',[id]);
     return {execution:config,result:runs[0]?{status:runs[0].status,...runs[0].output,error:runs[0].error,card_revision:runs[0].card_revision,current_card_revision:runs[0].current_card_revision,freshness:runs[0].freshness}:{status:'idle'},runs,outputs};
   }
-  async runDetail(id:string,user:string){if(!isId(id))throw new HttpException('Run inválido.',400);const owner=await this.db.one<{card_id:string}>('SELECT card_id FROM card_runs WHERE id=$1',[id]);if(!owner)throw new HttpException('Run não encontrado.',404);await this.card(owner.card_id,user);await this.syncForgeRun(id,user);const run=await this.db.one<Run>(`SELECT r.*,c.card_revision AS current_card_revision,${cardRevisionFreshnessSql('r','c')} AS freshness FROM card_runs r JOIN cards c ON c.id=r.card_id WHERE r.id=$1`,[id]);if(!run)throw new HttpException('Run não encontrado.',404);return {...run,logs:await this.db.query('SELECT stage,message,created_at FROM card_run_logs WHERE run_id=$1 ORDER BY id',[id]),outputs:await this.db.query('SELECT id,position,type,label,value,created_at FROM card_outputs WHERE run_id=$1 ORDER BY position',[id])}}
+  async runDetail(id:string,user:string,afterLogId='0'){
+    if(!isId(id))throw new HttpException('Run inválido.',400);
+    if(!/^\d{1,20}$/.test(afterLogId))throw new HttpException('Cursor de eventos inválido.',400);
+    const owner=await this.db.one<{card_id:string}>('SELECT card_id FROM card_runs WHERE id=$1',[id]);if(!owner)throw new HttpException('Run não encontrado.',404);await this.card(owner.card_id,user);await this.syncForgeRun(id,user);
+    const run=await this.db.one<Run>(`SELECT r.*,c.card_revision AS current_card_revision,${cardRevisionFreshnessSql('r','c')} AS freshness FROM card_runs r JOIN cards c ON c.id=r.card_id WHERE r.id=$1`,[id]);if(!run)throw new HttpException('Run não encontrado.',404);
+    const logs=await this.db.query<{id:string|number;stage:string;message:string;created_at:string}>('SELECT id,stage,message,created_at FROM card_run_logs WHERE run_id=$1 AND id>$2::bigint ORDER BY id LIMIT 500',[id,afterLogId]);
+    return {...run,logs,logsCursor:logs.length?String(logs[logs.length-1]!.id):afterLogId,logsHasMore:logs.length===500,outputs:await this.db.query('SELECT id,position,type,label,value,created_at FROM card_outputs WHERE run_id=$1 ORDER BY position',[id])}
+  }
   private async syncForgeRuns(cardId:string,user:string){
     if(String(orbitContextRuntime)!=='prod')return;
     const rows=await this.db.query<{id:string}>('SELECT id FROM card_runs WHERE card_id=$1 AND metadata ? \'forge_remote\' ORDER BY created_at DESC LIMIT 10',[cardId]);
@@ -92,22 +99,28 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(String(orbitContextRuntime)!=='prod')return;
     const local=await this.db.one<{id:string;project_id:string;status:string;stage:string;metadata:RunMetadata;card_id:string}>('SELECT id,project_id,status,stage,metadata,card_id FROM card_runs WHERE id=$1',[id]);
     const remote=local?.metadata?.forge_remote;if(!local||typeof remote?.dispatch_digest!=='string'||!local.project_id)return;
-    const result=await callForgeRunGateway({actorId:user,projectId:local.project_id,operation:'run_read',sourceRunId:id}) as ForgeRunStatus;
+    const cursor=/^\d{1,20}$/.test(String(remote.synced_log_id||'0'))?String(remote.synced_log_id||'0'):'0';
+    const result=await callForgeRunGateway({actorId:user,projectId:local.project_id,operation:'run_read',sourceRunId:id,afterLogId:cursor}) as ForgeRunStatus;
     if(result.id!==id||typeof result.status!=='string'||!['queued','running','success','failed','cancelled'].includes(result.status)||typeof result.stage!=='string')return;
     const logs:unknown[]=Array.isArray(result.logs)?result.logs.slice(0,500) as unknown[]:[];
     const client=await this.db.pool.connect();let changed=false;
     try{
-      await client.query('BEGIN');await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[id]);
+      await client.query('SELECT pg_advisory_lock(hashtext($1))',[id]);
       const current=(await client.query<{status:string;stage:string;metadata:RunMetadata}>('SELECT status,stage,metadata FROM card_runs WHERE id=$1 FOR UPDATE',[id])).rows[0];
-      if(!current){await client.query('COMMIT');return;}
-      const offset=Number(current.metadata?.forge_remote?.synced_log_count)||0;
-      for(const item of logs.slice(offset)){
+      if(!current)return;
+      const currentCursor=String(current.metadata?.forge_remote?.synced_log_id||'0');
+      if(currentCursor!==cursor)return;
+      await client.query('BEGIN');
+      let nextCursor=cursor;
+      for(const item of logs){
         const entry=item&&typeof item==='object'&&!Array.isArray(item)?item as Record<string,unknown>:null;
-        if(!entry||typeof entry.stage!=='string'||typeof entry.message!=='string')continue;
+        if(!entry||typeof entry.id!=='string'&&typeof entry.id!=='number'||typeof entry.stage!=='string'||typeof entry.message!=='string')continue;
+        const eventId=String(entry.id);if(!/^\d{1,20}$/.test(eventId)||BigInt(eventId)<=BigInt(nextCursor))continue;
         await client.query('INSERT INTO card_run_logs(run_id,stage,message,created_at) VALUES($1,$2,$3,COALESCE($4::timestamptz,now()))',[id,entry.stage,redact(entry.message),typeof entry.created_at==='string'?entry.created_at:null]);
+        nextCursor=eventId;
       }
       const output=result.output&&typeof result.output==='object'&&!Array.isArray(result.output)?result.output as Record<string,unknown>:null;
-      await client.query(`UPDATE card_runs SET status=$2,stage=$3,output=$4::jsonb,error=$5,started_at=COALESCE(started_at,$6::timestamptz),finished_at=$7::timestamptz,heartbeat_at=now(),metadata=jsonb_set(COALESCE(metadata,'{}'::jsonb),'{forge_remote}',COALESCE(metadata->'forge_remote','{}'::jsonb)||$8::jsonb,true) WHERE id=$1`,[id,result.status,result.stage,output?JSON.stringify(output):null,typeof result.error==='string'?redact(result.error):null,typeof result.started_at==='string'?result.started_at:null,typeof result.finished_at==='string'?result.finished_at:null,JSON.stringify({state:result.status,synced_log_count:logs.length})]);
+      await client.query(`UPDATE card_runs SET status=$2,stage=$3,output=$4::jsonb,error=$5,started_at=COALESCE(started_at,$6::timestamptz),finished_at=$7::timestamptz,heartbeat_at=now(),metadata=jsonb_set(COALESCE(metadata,'{}'::jsonb),'{forge_remote}',COALESCE(metadata->'forge_remote','{}'::jsonb)||$8::jsonb,true) WHERE id=$1`,[id,result.status,result.stage,output?JSON.stringify(output):null,typeof result.error==='string'?redact(result.error):null,typeof result.started_at==='string'?result.started_at:null,typeof result.finished_at==='string'?result.finished_at:null,JSON.stringify({state:result.status,synced_log_count:Number(current.metadata?.forge_remote?.synced_log_count||0)+logs.length,synced_log_id:nextCursor})]);
       if(result.status==='success'&&Array.isArray(output?.outputs)){
         await client.query('DELETE FROM card_outputs WHERE run_id=$1',[id]);
         for(let position=0;position<output.outputs.length&&position<30;position++){
@@ -117,7 +130,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       }
       changed=current.status!==result.status||current.stage!==result.stage;
       await client.query('COMMIT');
-    }catch(error){await client.query('ROLLBACK').catch(()=>undefined);throw error}finally{client.release()}
+    }catch(error){await client.query('ROLLBACK').catch(()=>undefined);throw error}finally{await client.query('SELECT pg_advisory_unlock(hashtext($1))',[id]).catch(()=>undefined);client.release()}
     if(changed){const board=await this.db.one<{board_id:string}>('SELECT board_id FROM lists WHERE id=(SELECT list_id FROM cards WHERE id=$1)',[local.card_id]);if(board)this.events.boardChanged(board.board_id,'orbit')}
   }
   private async resolved(config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,compilerPolicy?:ContextCompilerPolicy|null,knowledgePolicy?:KnowledgeRetrievalPolicy|null){
@@ -434,7 +447,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const existing=await this.workspaceRuns.enqueue(input,forgeProjectId);
     return {id:existing.source_run_id,status:existing.status};
   }
-  async workspaceRunDetail(actorId:string,sourceRunId:string,forgeProjectId:string){return this.workspaceRuns.detail(actorId,sourceRunId,forgeProjectId)}
+  async workspaceRunDetail(actorId:string,sourceRunId:string,forgeProjectId:string,afterLogId='0'){return this.workspaceRuns.detail(actorId,sourceRunId,forgeProjectId,afterLogId)}
   async cancelWorkspaceRun(actorId:string,sourceRunId:string,forgeProjectId:string){
     const cancelled=await this.workspaceRuns.cancel(actorId,sourceRunId,forgeProjectId);if(!cancelled)return null;
     this.workspaceRunControllers.get(sourceRunId)?.abort(new Error('Execução cancelada pelo Workspace.'));
@@ -471,7 +484,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         await lease.assertActive();await authorizeWorkspaceRun(authorization);await lease.assertActive();
         await this.workspaceRuns.stage(id,'executor','Executando Codex na raiz validada do Forge.');
         const verifyScope=input.writeScope?.length?await captureFileScope(project.root,input.writeScope):null;
-        output=await executor.execute({runId:id,cardId:input.sourceCardId,userId:input.actorId,projectId:project.id,title:input.title,prompt:input.prompt,workingDirectory,projectRoot:project.root,permissions:input.permissions,action:input.action,integrations:[],signal:AbortSignal.any([controller.signal,lease.signal]),writeScope:input.writeScope});
+        output=await executor.execute({runId:id,cardId:input.sourceCardId,userId:input.actorId,projectId:project.id,title:input.title,prompt:input.prompt,workingDirectory,projectRoot:project.root,permissions:input.permissions,action:input.action,integrations:[],signal:AbortSignal.any([controller.signal,lease.signal]),writeScope:input.writeScope,onProgress:message=>this.workspaceRuns.stage(id,'executor',message)});
         if(!output||typeof output.summary!=='string'||!Array.isArray(output.outputs)||output.outputs.length>30||JSON.stringify(output).length>200000)throw new Error('Resultado do executor inválido.');
         if(verifyScope)await verifyScope();await lease.assertActive();
       });

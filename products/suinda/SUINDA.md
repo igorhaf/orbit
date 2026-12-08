@@ -1,1 +1,0 @@
-app/SUINDA.md

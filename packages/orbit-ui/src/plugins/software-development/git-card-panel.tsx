@@ -32,8 +32,8 @@ function CommitDetail({ cardId, commit }: { cardId:string; commit:Commit }) {
     <p className="mt-1 text-[#626f86]">{commit.repository} · {commit.branch} · {new Date(commit.created_at).toLocaleString('pt-BR')}</p>
     {commit.comments && <p className="mt-2 whitespace-pre-wrap break-words">{commit.comments}</p>}
     {commit.files.length > 0 && <details className="mt-2"><summary className="cursor-pointer font-semibold">{commit.files.length} arquivo(s) modificado(s)</summary><ul className="mt-1 list-inside list-disc break-all">{commit.files.map(file => <li key={file}>{file}</li>)}</ul></details>}
-    <button type="button" onClick={() => void toggleDiff()} className="mt-2 font-semibold text-[#0c66e4] hover:underline">{open?'Ocultar diff':'Ver diff'}</button>
-    {open && <div className="mt-2">{loading && <p>Carregando diff…</p>}{error && <p role="alert" className="text-[#ae2a19]">{error}</p>}{diff && <><pre className="max-h-96 overflow-auto rounded-lg bg-[#172b4d] p-3 font-mono text-[11px] leading-5 text-white">{diff.patch||'Este commit não alterou arquivos de texto.'}</pre>{diff.truncated && <p className="mt-1 text-[#626f86]">Diff limitado aos primeiros 120 mil caracteres.</p>}</>}</div>}
+    <button type="button" onClick={() => void toggleDiff()} className="mt-2 font-semibold text-[#0c66e4] hover:underline">Abrir diff</button>
+    {open && <Modal wide title={`Diff · ${commit.sha.slice(0,8)}`} onClose={() => setOpen(false)}><div className="space-y-3 p-4 sm:p-6"><p className="break-words text-sm text-[#626f86]">{commit.repository} · {commit.branch} · {commit.title}</p>{loading && <p role="status">Carregando diff…</p>}{error && <p role="alert" className="text-[#ae2a19]">{error}</p>}{diff && <><pre className="max-h-[70vh] overflow-auto rounded-lg bg-[#172b4d] p-4 font-mono text-xs leading-5 text-white">{diff.patch||'Este commit não alterou arquivos de texto.'}</pre>{diff.truncated && <p className="text-sm text-[#626f86]">Diff limitado aos primeiros 120 mil caracteres.</p>}</>}</div></Modal>}
   </article>;
 }
 

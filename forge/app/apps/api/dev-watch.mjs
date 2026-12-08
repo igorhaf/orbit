@@ -74,6 +74,10 @@ async function hasActiveCardWork() {
         SELECT 1 FROM card_ai_runs WHERE status IN ('queued', 'running')
         UNION ALL
         SELECT 1 FROM card_runs WHERE status IN ('queued', 'running')
+        UNION ALL
+        -- Remote workers heartbeat every two seconds; two minutes allows transient delays.
+        SELECT 1 FROM workspace_codex_runs
+        WHERE status = 'queued' OR (status = 'running' AND heartbeat_at >= now() - interval '2 minutes')
       ) AS active
     `);
     return Boolean(result.rows[0]?.active);

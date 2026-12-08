@@ -1,6 +1,6 @@
 # Adope
 
-Produto Orbita da ADOPE: a implementação de referência fica em `adope/`; o produto mantém o site público em `/`, administra conteúdo em `/site`, eventos da agenda em `/site/events` e solicitações de contato em `/crm/leads`. Este produto não inclui Grupos, sidebar de quadros, criação de quadros, Cadernos ou Cofre.
+Produto Orbita da ADOPE: a implementação de referência fica em `products/adope/app/`; o produto mantém o site público em `/`, administra conteúdo em `/site`, eventos da agenda em `/site/events` e solicitações de contato em `/crm/leads`. Este produto não inclui Grupos, sidebar de quadros, criação de quadros, Cadernos ou Cofre.
 
 Execute os comandos abaixo na raiz deste produto.
 
@@ -18,6 +18,11 @@ Os comandos db:migrate e db:seed também podem ser usados separadamente. O runne
 A simulação preserva a sessão e o ator de auditoria ROOT e apresenta contexto fictício para todos os papéis do catálogo, incluindo papéis de plugins. Mantenha personas e fixtures isoladas por produto. Rotas ainda ligadas aos dados normais devem falhar fechadas; o modo permanece somente leitura até que as escritas estejam restritas às fixtures. Siga `docs/profile-simulation.md` ao acrescentar fluxos de domínio.
 
 Este produto usa IA assistiva. Seu perfil define aiPolicy=assistive-only e aiCodeDevelopment=false; não habilite os plugins codex-ide ou software-development. Use Forge ou Workspace para desenvolvimento de software com IA.
+
+## Referências editoriais
+
+- [Pesquisa e direção da proposta](PESQUISA-DIRECAO.md)
+- [Voz editorial](VOZ-EDITORIAL.md)
 
 O gerador não inicia serviços. Não copie .env, dados ou credenciais de outros produtos. Plugins filhos devem declarar parentPlugin e dependencies; regras específicas deste produto ficam em plugins próprios. As capacidades não selecionadas continuam no código reutilizável e são desativadas pelo perfil no banco isolado.
 

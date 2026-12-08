@@ -15,7 +15,7 @@ test('environment-management stays available without Delivery and is hidden when
   assert.equal(registry.isEnabled('delivery'), true);
   assert.equal(registry.isInstalled(id), true);
   assert.equal(registry.isEnabled(id), true);
-  assert.equal(registry.catalog().find(plugin => plugin.id === id)?.version, '1.0.0');
+  assert.equal(registry.catalog().find(plugin => plugin.id === id)?.version, '1.1.0');
   assert.deepEqual(registry.dependencyChain(id), [id]);
 
   registry.setEnabled('delivery', false);

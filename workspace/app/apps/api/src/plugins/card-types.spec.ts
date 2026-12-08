@@ -79,3 +79,70 @@ test('disabled plugins and disabled global types are absent from available type 
  assert.equal(result.requiresSelection,false);
  assert.equal(result.configuredCount,0);
 });
+
+test('legacy card migration previews classify deterministic cards and leave mixed or uncertain cards untouched',async()=>{
+ const migrationCards=[
+  {id:'00000000-0000-0000-0000-000000000011',title:'Atualizar integração da API',description:'',revision:1,card_type_id:null,board_id:board,board_title:'Projeto A',environment_id:'env-1',environment_name:'Adope',is_inbox:false,is_collection:false},
+  {id:'00000000-0000-0000-0000-000000000012',title:'Consulta do paciente',description:'',revision:1,card_type_id:null,board_id:'00000000-0000-0000-0000-000000000003',board_title:'Inbox',environment_id:null,environment_name:null,is_inbox:true,is_collection:false},
+  {id:'00000000-0000-0000-0000-000000000013',title:'Plugin para prontuário do paciente',description:'',revision:1,card_type_id:null,board_id:'00000000-0000-0000-0000-000000000004',board_title:'Quadro misto',environment_id:'env-2',environment_name:'Gastro',is_inbox:false,is_collection:false},
+  {id:'00000000-0000-0000-0000-000000000014',title:'Demanda sem descrição útil',description:'',revision:1,card_type_id:null,board_id:'00000000-0000-0000-0000-000000000005',board_title:'Sem vínculo',environment_id:null,environment_name:null,is_inbox:false,is_collection:false},
+  {id:'00000000-0000-0000-0000-000000000015',title:'Já classificado',description:'',revision:2,card_type_id:'software-development',board_id:board,board_title:'Projeto A',environment_id:'env-1',environment_name:'Adope',is_inbox:false,is_collection:false}
+ ];
+ let queryText='';
+ const db={async query(sql:string){queryText=sql;return migrationCards},async one(){return{id:board}}};
+ const access={async isRootForAuthorization(){return true}};
+ const service=new CardTypesService(db as never,{} as never,{} as never,access as never);
+ const preview=await service.migrationPreview('root');
+ assert.match(queryText,/NOT EXISTS\(SELECT 1 FROM vault_items/);
+ assert.equal(preview.total,5);
+ assert.equal(preview.toClassify,2);
+ assert.equal(preview.unresolved,2);
+ assert.equal(preview.alreadyClassified,1);
+ assert.equal(preview.byType.development,1);
+ assert.equal(preview.byType.business,1);
+ assert.deepEqual(preview.sample.map(row=>row.state),['classified','classified','mixed','uncertain','preserved']);
+});
+
+test('legacy card migration preview can be scoped to one board and is ROOT-only',async()=>{
+ const queries:string[]=[];
+ const db={async query(sql:string){queries.push(sql);return []},async one(){return{id:board}}};
+ const regular=new CardTypesService(db as never,{} as never,{} as never,{async isRootForAuthorization(){return false}} as never);
+ await assert.rejects(regular.migrationPreview('member'),forbidden(403));
+ const root=new CardTypesService(db as never,{} as never,{} as never,{async isRootForAuthorization(){return true}} as never);
+ const preview=await root.migrationPreview('root',board);
+ assert.equal(preview.scope,'board');
+ assert.equal(preview.boardId,board);
+ assert.equal(preview.total,0);
+});
+
+test('ROOT can explicitly classify an ambiguous or archived card without changing its content revision',async()=>{
+ const id='00000000-0000-0000-0000-000000000021';let type:string|null=null;const writes:string[]=[];
+ const row={id,title:'aaaa',description:'',revision:4,card_type_id:null,board_id:board,board_title:'Muda',environment_id:'environment',environment_name:'Muda',is_inbox:false,is_collection:false};
+ const db={
+  async query(sql:string){if(sql.includes('FROM cards c JOIN lists'))return[{...row,card_type_id:type}];return[]},
+  pool:{async connect(){return{async query(sql:string,args:unknown[]=[]){writes.push(sql);if(sql.startsWith('SELECT c.id,c.title'))return{rows:[{...row,card_type_id:type}]};if(sql.startsWith('INSERT INTO card_plugin_layouts')){type=String(args[1]);return{rows:[],rowCount:1}}return{rows:[],rowCount:0}},release(){}}}}
+ };
+ const registry={list(){return[{id:'software',contributions:{cardTypes:[{id:'software-development',name:'Desenvolvimento'}]}},{id:'business',contributions:{cardTypes:[{id:'business-management',name:'Negócio'}]}}]},isEnabled(){return true}};
+ const access={async isRootForAuthorization(){return true},async audit(){}};
+ const service=new CardTypesService(db as never,{} as never,registry as never,access as never);
+ const preview=await service.migrationPreview('root');assert.equal(preview.unresolved,1);
+ const result=await service.applyMigration('root',preview.previewHash,undefined,{[id]:'software-development'});
+ assert.equal(result.updated,1);assert.equal(type,'software-development');assert.equal(result.unresolved,0);
+ assert.ok(writes.every(sql=>!sql.includes('UPDATE cards')));
+});
+
+test('legacy card migration preview pages through every card without changing the whole-acervo fingerprint',async()=>{
+ const cards=Array.from({length:405},(_,index)=>({id:`00000000-0000-0000-0000-${String(index+1).padStart(12,'0')}`,title:`Implementar demanda ${index+1}`,description:'',revision:1,card_type_id:null,board_id:board,board_title:'Projeto',environment_id:'env-1',environment_name:'Projeto',is_inbox:false,is_collection:false}));
+ const db={async query(){return cards},async one(){return{id:board}}};
+ const access={async isRootForAuthorization(){return true}};
+ const service=new CardTypesService(db as never,{} as never,{} as never,access as never);
+ const first=await service.migrationPreview('root');
+ const second=await service.migrationPreview('root',undefined,'200');
+ const third=await service.migrationPreview('root',undefined,'400');
+ assert.equal(first.sample.length,200);assert.equal(second.sample.length,200);assert.equal(third.sample.length,5);
+ assert.equal(first.sampleOffset,0);assert.equal(second.sampleOffset,200);assert.equal(third.sampleOffset,400);
+ assert.equal(first.sampleTruncated,true);assert.equal(second.sampleTruncated,true);assert.equal(third.sampleTruncated,false);
+ assert.equal(first.previewHash,second.previewHash);assert.equal(second.previewHash,third.previewHash);
+ assert.equal(new Set([...first.sample,...second.sample,...third.sample].map(item=>item.id)).size,405);
+ await assert.rejects(service.migrationPreview('root',undefined,['200']));
+});

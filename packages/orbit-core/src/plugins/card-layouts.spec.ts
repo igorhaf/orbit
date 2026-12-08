@@ -98,7 +98,7 @@ test('catalogue explains transitive suspension and leaves explicitly disabled de
 test('development classification labels context, denies execution and retains the classification',async()=>{
  const registry=new PluginRegistry('dev');registry.register(aiPlugin);registry.register(softwareDevelopmentPlugin);
  let data={ 'software-development':{role:'context'} };
- const db={one:async(sql:string)=>sql.includes('vault_items')||sql.includes('SELECT 1 FROM card_ai_runs')?null:{plugin_ids:['software-development','ai'],data},query:async(sql:string,args:unknown[])=>{if(sql.startsWith('UPDATE'))data={'software-development':{...data['software-development'],...JSON.parse(String(args[2]))}};return []}};
+ const db={one:async(sql:string)=>sql.includes('vault_items')||sql.includes('SELECT 1 FROM card_ai_runs')?null:{card_type_id:'software-development',plugin_ids:['software-development','ai'],data},query:async(sql:string,args:unknown[])=>{if(sql.startsWith('UPDATE'))data={'software-development':{...data['software-development'],...JSON.parse(String(args[2]))}};return []}};
  const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board'} as never,registry);
  const context=await layouts.get('card','user');assert.equal(context.badges[0].label,'Contexto');assert.equal(context.executionBlocked,true);assert.equal(context.slots.includes('ai.execution'),false);
  const child=layouts.childData(data);assert.equal(child['software-development'].role,'executable');assert.equal(data['software-development'].role,'context');
@@ -106,4 +106,21 @@ test('development classification labels context, denies execution and retains th
  await assert.rejects(()=>layouts.fields('card','user','software-development',{role:'invented'}));
  await layouts.fields('card','user','software-development',{role:'executable'});
  assert.equal((await layouts.get('card','user')).badges[0].label,'Executável');await layouts.assertExecutionAllowed('card','user');
+});
+
+test('explicit business card type cannot enter code execution',async()=>{
+ const registry=new PluginRegistry('dev');registry.register(aiPlugin);registry.register(softwareDevelopmentPlugin);
+ const db={one:async(sql:string)=>sql.includes('card_plugin_layouts')?{card_type_id:'business-management'}:null,query:async()=>[]};
+ const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board'} as never,registry);
+ await assert.rejects(()=>layouts.assertExecutionAllowed('business-card','user'),/Cartões de gestão de negócio não executam código/);
+});
+
+test('unclassified legacy cards and non-development types cannot enter code execution',async()=>{
+ const registry=new PluginRegistry('dev');registry.register(aiPlugin);registry.register(softwareDevelopmentPlugin);
+ let type:string|null=null;
+ const db={one:async(sql:string)=>sql.includes('card_plugin_layouts')?{card_type_id:type}:null,query:async()=>[]};
+ const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board'} as never,registry);
+ await assert.rejects(()=>layouts.assertExecutionAllowed('legacy-card','user'),/sem classificação de desenvolvimento/);
+ type='unknown-type';
+ await assert.rejects(()=>layouts.assertExecutionAllowed('unknown-card','user'),/sem classificação de desenvolvimento/);
 });

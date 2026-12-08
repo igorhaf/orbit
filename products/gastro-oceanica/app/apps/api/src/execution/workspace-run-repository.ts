@@ -57,6 +57,15 @@ export class WorkspaceRunRepository{
   async claim(){
     const client=await this.db.pool.connect();try{
       await client.query('BEGIN');
+      // Heartbeats run every two seconds. Expired workers are failed, never resumed;
+      // physical ownership markers remain for the coordinator to quarantine.
+      await client.query(`WITH interrupted AS (
+        UPDATE workspace_codex_runs SET status='failed',stage='failed',
+          error='Worker remoto interrompido ou heartbeat expirado. Revise o checkout; marcadores de ownership exigem quarentena.',finished_at=now()
+        WHERE status='running' AND (heartbeat_at IS NULL OR heartbeat_at < now()-interval '2 minutes')
+        RETURNING source_run_id
+      ) INSERT INTO workspace_codex_run_logs(source_run_id,stage,message)
+        SELECT source_run_id,'failed','Worker remoto interrompido ou heartbeat expirado. Revise o checkout; marcadores de ownership exigem quarentena.' FROM interrupted`);
       const run=(await client.query<WorkspaceRun>(`UPDATE workspace_codex_runs SET status='running',stage='authorization',worker_id=$1,started_at=now(),heartbeat_at=now()
         WHERE source_run_id=(SELECT source_run_id FROM workspace_codex_runs WHERE status='queued' ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING *`,[this.workerId])).rows[0];
       if(run)await client.query("INSERT INTO workspace_codex_run_logs(source_run_id,stage,message) VALUES($1,'started','Execução remota iniciada no Forge.')",[run.source_run_id]);
@@ -83,10 +92,13 @@ export class WorkspaceRunRepository{
   async cancel(actorId:string,sourceRunId:string,forgeProjectId:string){
     const client=await this.db.pool.connect();try{await client.query('BEGIN');const row=(await client.query("UPDATE workspace_codex_runs SET cancel_requested=true,status=CASE WHEN status='queued' THEN 'cancelled' ELSE status END,stage=CASE WHEN status='queued' THEN 'cancelled' ELSE stage END,finished_at=CASE WHEN status='queued' THEN now() ELSE finished_at END WHERE source_run_id=$1 AND actor_id=$2 AND forge_project_id=$3 RETURNING source_run_id,status",[sourceRunId,actorId,forgeProjectId])).rows[0];if(row?.status==='cancelled')await client.query("INSERT INTO workspace_codex_run_logs(source_run_id,stage,message) VALUES($1,'cancelled','Cancelada pelo Workspace antes de iniciar.')",[sourceRunId]);await client.query('COMMIT');return row||null}catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
   }
-  async detail(actorId:string,sourceRunId:string,forgeProjectId:string){
+  async detail(actorId:string,sourceRunId:string,forgeProjectId:string,afterLogId='0'){
     const run=await this.db.one<WorkspaceRun&{output:unknown;error:string|null;created_at:string;started_at:string|null;finished_at:string|null}>('SELECT * FROM workspace_codex_runs WHERE source_run_id=$1 AND actor_id=$2 AND forge_project_id=$3',[sourceRunId,actorId,forgeProjectId]);
     if(!run)return null;
-    return {id:run.source_run_id,status:run.status,stage:run.stage,output:run.output,error:run.error,created_at:run.created_at,started_at:run.started_at,finished_at:run.finished_at,logs:await this.db.query('SELECT stage,message,created_at FROM workspace_codex_run_logs WHERE source_run_id=$1 ORDER BY id LIMIT 500',[sourceRunId])};
+    if(!/^\d{1,20}$/.test(afterLogId))throw new Error('Cursor de eventos inválido.');
+    const logs=await this.db.query<{id:string|number;stage:string;message:string;created_at:string}>('SELECT id,stage,message,created_at FROM workspace_codex_run_logs WHERE source_run_id=$1 AND id>$2::bigint ORDER BY id LIMIT 500',[sourceRunId,afterLogId]);
+    const cursor=logs.length?String(logs[logs.length-1]!.id):afterLogId;
+    return {id:run.source_run_id,status:run.status,stage:run.stage,output:run.output,error:run.error,created_at:run.created_at,started_at:run.started_at,finished_at:run.finished_at,logs,logsCursor:cursor,logsHasMore:logs.length===500};
   }
   private async log(id:string,stage:string,message:string){await this.db.query('INSERT INTO workspace_codex_run_logs(source_run_id,stage,message) VALUES($1,$2,$3)',[id,stage,redact(message)])}
 }

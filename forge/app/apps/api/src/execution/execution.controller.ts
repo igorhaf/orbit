@@ -15,6 +15,6 @@ export class CardExecutionController {
   @Post('cards/:id/runs') run(@Req() r:Request,@Param('id') id:string,@Body() body:{request_key?:string}){this.assertAvailable();return this.service.enqueue(id,this.features.user(r),body)}
   @Get('execution/context/:queue/:id') context(@Req() r:Request,@Param('queue') queue:string,@Param('id') id:string){this.assertAvailable();return this.service.contextDetail(queue,id,this.features.user(r))}
   @Get('execution/discoveries/:queue/:id') discoveries(@Req() r:Request,@Param('queue') queue:string,@Param('id') id:string,@Query() filters:Record<string,string>){this.assertAvailable();return this.service.discoveryDetail(queue,id,this.features.user(r),filters)}
-  @Get('execution/runs/:id') history(@Req() r:Request,@Param('id') id:string){this.assertAvailable();return this.service.runDetail(id,this.features.user(r))}
+  @Get('execution/runs/:id') history(@Req() r:Request,@Param('id') id:string,@Query('after') after='0'){this.assertAvailable();return this.service.runDetail(id,this.features.user(r),after)}
   @Post('execution/runs/:id/cancel') cancel(@Req() r:Request,@Param('id') id:string){this.assertAvailable();return this.service.cancel(id,this.features.user(r))}
 }

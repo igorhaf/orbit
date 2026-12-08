@@ -28,7 +28,7 @@ O [índice de produtos](products/README.md) leva às principais referências. Ca
 - [`Suindá`](products/suinda/) — produto Suindá e seus requisitos.
 - [`Rumo`](products/rumo/) — produto Rumo.
 - [`Gastro Oceânica`](products/gastro-oceanica/) — prontuário, agenda e domínio clínico.
-- [`Adope`](products/adope/) — ambiente Adope e toolkit CMS.
+- [`Adope`](products/adope/) — produto Adope, CMS, conteúdo editorial e agenda pública.
 
 ## Compatibilidade dos caminhos antigos
 
