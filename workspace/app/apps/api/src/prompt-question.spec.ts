@@ -100,11 +100,27 @@ test('Workspace reads an owned saved comment but refuses local dispatch before a
   assert.deepEqual(calls, []);
 });
 
-test('Workspace skips local autorun without queue or provider activity', async () => {
-  const {service, calls} = localExecutionFixture();
-  assert.deepEqual(await service.autorunCardRevision('card', 'user', 2), {
-    queued: false, reason: 'unavailable',
+test('Workspace autorun queues eligible revisions once without local provider activity', async t => {
+  const {service, calls, db} = localExecutionFixture();
+  let eligible = false;
+  let inserted = false;
+  const query = t.mock.method(db, 'query', async (sql: string, args: unknown[]) => {
+    assert.match(sql, /pref\.enabled/);
+    assert.match(sql, /card_type_id='software-development'/);
+    assert.match(sql, /c\.card_revision=\$3/);
+    assert.match(sql, /c\.archived_at IS NULL/);
+    assert.match(sql, /ON CONFLICT\(user_id,card_id,card_revision\) DO NOTHING/);
+    assert.deepEqual(args, ['card', 'user', 2]);
+    if (!eligible || inserted) return [];
+    inserted = true;
+    return [{id: 'entry'}];
   });
+  assert.deepEqual(await service.autorunCardRevision('card', 'user', 0), {queued: false, reason: 'invalid_revision'});
+  assert.deepEqual(await service.autorunCardRevision('card', 'user', 2), {queued: false, reason: 'ineligible_or_existing'});
+  eligible = true;
+  assert.deepEqual(await service.autorunCardRevision('card', 'user', 2), {queued: true, reason: 'queued'});
+  assert.deepEqual(await service.autorunCardRevision('card', 'user', 2), {queued: false, reason: 'ineligible_or_existing'});
+  assert.equal(query.mock.callCount(), 3);
   assert.deepEqual(calls, []);
 });
 

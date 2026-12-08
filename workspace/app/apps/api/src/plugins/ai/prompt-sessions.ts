@@ -800,10 +800,19 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     })().catch(error=>console.error('Não foi possível finalizar a execução de prompt.',error));
     return {id:run!.id,project_id:currentProject.id,model,effort,multiple_agents:multipleAgents,status:'queued' as const};
   }
-  async autorunCardRevision(_cardId:string,_userId:string,_revision:number){
-    void _cardId;
-    void _userId;
-    void _revision;
-    return {queued:false,reason:'unavailable'};
+  async autorunCardRevision(cardId:string,userId:string,revision:number){
+    if(!Number.isSafeInteger(revision)||revision<1)return {queued:false,reason:'invalid_revision'};
+    const rows=await this.db.query<{id:string}>(`WITH eligible AS MATERIALIZED (
+      SELECT c.id,c.card_revision FROM cards c
+      JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
+      JOIN codex_autorun_preferences pref ON pref.user_id=$2 AND pref.enabled
+      JOIN card_plugin_layouts layout ON layout.card_id=c.id AND layout.card_type_id='software-development'
+      WHERE c.id=$1 AND c.card_revision=$3 AND c.archived_at IS NULL AND l.archived_at IS NULL
+        AND b.closed_at IS NULL AND b.project_environment_id IS NOT NULL AND c.kind IN ('normal','template')
+        AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)
+      FOR UPDATE OF c
+    ) INSERT INTO codex_autorun_queue(user_id,card_id,card_revision)
+      SELECT $2,id,card_revision FROM eligible ON CONFLICT(user_id,card_id,card_revision) DO NOTHING RETURNING id`,[cardId,userId,revision]);
+    return {queued:rows.length>0,reason:rows.length?'queued':'ineligible_or_existing'};
   }
 }

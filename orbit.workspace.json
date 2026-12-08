@@ -2,18 +2,6 @@
   "schemaVersion": 1,
   "portReservations": [
     {
-      "port": 3014,
-      "owner": "adope-web"
-    },
-    {
-      "port": 4014,
-      "owner": "adope-api"
-    },
-    {
-      "port": 5434,
-      "owner": "suinda-postgresql"
-    },
-    {
       "port": 5435,
       "owner": "rumo-postgresql"
     },
@@ -36,18 +24,6 @@
       "webPort": 3000,
       "apiPort": 4000,
       "name": "Workspace"
-    },
-    {
-      "id": "safdoulas",
-      "app": "products/safdoulas/app",
-      "webPort": 3002,
-      "apiPort": 4003
-    },
-    {
-      "id": "suinda",
-      "app": "products/suinda/app",
-      "webPort": 3003,
-      "apiPort": 4004
     },
     {
       "id": "gastro-oceanica",
@@ -88,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.17.161",
+      "version": "1.17.173",
       "files": [
         {
           "source": "core-version.json",
@@ -1043,11 +1019,8 @@
           "target": "apps/api/src/plugins/card-layouts.ts",
           "runtimes": [
             "dev",
-            "safdoulas",
-            "suinda",
             "gastro-oceanica",
-            "rumo",
-            "adope"
+            "rumo"
           ]
         },
         {
@@ -1283,7 +1256,7 @@
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.4.105",
+      "version": "1.4.106",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",
@@ -1315,8 +1288,6 @@
           "runtimes": [
             "dev",
             "prod",
-            "safdoulas",
-            "suinda",
             "gastro-oceanica",
             "rumo"
           ]
@@ -1335,8 +1306,6 @@
           "runtimes": [
             "dev",
             "prod",
-            "safdoulas",
-            "suinda",
             "gastro-oceanica",
             "rumo"
           ]
@@ -1642,11 +1611,8 @@
           "target": "apps/web/plugins/board-views/StructuredBoardView.tsx",
           "runtimes": [
             "dev",
-            "safdoulas",
-            "suinda",
             "gastro-oceanica",
-            "rumo",
-            "adope"
+            "rumo"
           ]
         },
         {
@@ -1654,11 +1620,8 @@
           "target": "apps/web/plugins/card-layouts/CardBadges.tsx",
           "runtimes": [
             "dev",
-            "safdoulas",
-            "suinda",
             "gastro-oceanica",
-            "rumo",
-            "adope"
+            "rumo"
           ]
         },
         {

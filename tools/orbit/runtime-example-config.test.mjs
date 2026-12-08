@@ -22,7 +22,8 @@ function parseExample(runtime) {
   return values;
 }
 
-test('six runtimes declare isolated database examples, matching endpoints and host identities', () => {
+test('four runtimes declare isolated database examples, matching endpoints and host identities', () => {
+  assert.deepEqual(new Set(workspace.runtimes.map(runtime => runtime.id)), new Set(['dev', 'prod', 'rumo', 'gastro-oceanica']));
   const databaseNames = new Set();
   const ports = new Set();
 
@@ -64,8 +65,8 @@ test('six runtimes declare isolated database examples, matching endpoints and ho
     }
   }
 
-  assert.equal(databaseNames.size, 6);
-  assert.equal(ports.size, 12);
+  assert.equal(databaseNames.size, 4);
+  assert.equal(ports.size, 8);
 });
 
 test('native web proxy fallbacks target each runtime API instead of another product', () => {
@@ -78,9 +79,8 @@ test('native web proxy fallbacks target each runtime API instead of another prod
   }
 });
 
-test('native runtime managers derive host ports from the owning runtime manifest', () => {
-  const managedRuntimeIds = new Set(['dev', 'prod', 'safdoulas', 'suinda']);
-  for (const runtime of workspace.runtimes.filter(item => managedRuntimeIds.has(item.id))) {
+test('native runtime managers use their owning runtime configuration', () => {
+  for (const runtime of workspace.runtimes) {
     const appRoot = resolve(root, runtime.app);
     const host = loadRuntimeHostConfig(appRoot);
     assert.equal(host.id, runtime.id);
@@ -90,13 +90,27 @@ test('native runtime managers derive host ports from the owning runtime manifest
     assert.equal(host.environment.PORT, String(runtime.webPort));
     assert.equal(host.environment.ORBIT_API_PROXY_URL, `http://127.0.0.1:${runtime.apiPort}`);
 
-    const manager = readFileSync(resolve(appRoot, 'scripts/orbit-dev-manager.mjs'), 'utf8');
-    assert.match(manager, /loadRuntimeHostConfig\(root,/, `${runtime.id} manager must load its own runtime config`);
-    assert.doesNotMatch(manager, /API_PORT:'4001'|PORT:'3001'/, `${runtime.id} manager must not hardcode Forge ports`);
+    if (['dev', 'prod'].includes(runtime.id)) {
+      const manager = readFileSync(resolve(appRoot, 'scripts/orbit-dev-manager.mjs'), 'utf8');
+      assert.match(manager, /loadRuntimeHostConfig\(root,/, `${runtime.id} manager must load its own runtime config`);
+      assert.doesNotMatch(manager, /API_PORT:'4001'|PORT:'3001'/, `${runtime.id} manager must not hardcode Forge ports`);
+    } else {
+      const profile = JSON.parse(readFileSync(resolve(appRoot, '../product.profile.json'), 'utf8'));
+      const manager = readFileSync(resolve(appRoot, '../runtime.mjs'), 'utf8');
+      const appPackage = JSON.parse(readFileSync(resolve(appRoot, 'package.json'), 'utf8'));
+      assert.equal(profile.id, runtime.id);
+      assert.equal(profile.ports.api, runtime.apiPort);
+      assert.equal(profile.ports.web, runtime.webPort);
+      assert.match(appPackage.scripts['orbit:serve'], /\.\.\/runtime\.mjs/);
+      assert.match(manager, /product\.profile\.json/);
+      assert.match(manager, /API_PORT:\s*String\(profile\.ports\.api\)/);
+      assert.match(manager, /PORT:\s*String\(profile\.ports\.web\)/);
+      assert.match(manager, /ORBIT_API_PROXY_URL:.*profile\.ports\.api/);
+    }
   }
 });
 
-test('npm run dev plans isolated API and loopback Web processes for all six products', () => {
+test('npm run dev plans isolated API and loopback Web processes for all four runtimes', () => {
   for (const runtime of workspace.runtimes) {
     const appRoot = resolve(root, runtime.app);
     const plan = createNativeDevPlan(appRoot, {});
@@ -110,7 +124,7 @@ test('npm run dev plans isolated API and loopback Web processes for all six prod
     assert.equal(plan.environment.API_PORT, String(runtime.apiPort));
     assert.equal(plan.environment.PORT, String(runtime.webPort));
     assert.equal(plan.environment.ORBIT_API_PROXY_URL, `http://127.0.0.1:${runtime.apiPort}`);
-    if (['safdoulas', 'suinda', 'rumo', 'gastro-oceanica'].includes(runtime.id)) {
+    if (['rumo', 'gastro-oceanica'].includes(runtime.id)) {
       assert.equal(plan.environment.ORBIT_PRODUCT, runtime.id);
     }
   }

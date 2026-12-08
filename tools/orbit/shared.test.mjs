@@ -379,3 +379,20 @@ test('lock object key order does not create false stale-lock diagnostics', async
   writeFileSync(path, JSON.stringify(reverse(lock)));
   assert.equal((await execute('shared', ['check'], context)).ok, true);
 });
+
+
+test('active manifest excludes archived runtimes from explicit projections', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../../orbit.workspace.json', import.meta.url), 'utf8'));
+  assert.deepEqual(manifest.runtimes.map(runtime => runtime.id).sort(), ['dev', 'gastro-oceanica', 'prod', 'rumo']);
+  assert.ok(manifest.portReservations.every(({ owner }) => !/adope|safdoulas|suinda/i.test(owner)));
+  for (const pkg of manifest.sharedPackages) {
+    const metadata = JSON.parse(readFileSync(new URL(`../../${pkg.path}/package.json`, import.meta.url), 'utf8'));
+    assert.deepEqual(metadata.orbit.files, pkg.files, `${pkg.id}: projection maps differ`);
+    for (const file of pkg.files) {
+      if (file.runtimes) for (const id of file.runtimes) assert.ok(manifest.runtimes.some(runtime => runtime.id === id), `${pkg.id}: ${id}`);
+    }
+  }
+  const verifier = readFileSync(new URL('../../scripts/verify-plugin-compatibility.mjs', import.meta.url), 'utf8');
+  assert.match(verifier, /workspaceManifest\.runtimes\.map/);
+  assert.doesNotMatch(verifier, /products\/(?:adope|safdoulas|suinda)\//);
+});

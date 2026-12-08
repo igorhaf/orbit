@@ -12,15 +12,71 @@ import {CardExecutionService} from '../../execution/execution.service';
 type Payload = Record<string,unknown>;
 type Session = {id:string;projectId:string;title:string;createdAt:string;environmentId:string;boardId:string};
 type ReconciliationHistoryEntry={role:'user';text:string}|{role:'assistant';summary:string;cards:Array<{id:string;title:string;state:string;version?:{from:number|null;to:number|null}}>};
-const reconciliationStopWords=new Set(['para','por','com','sem','uma','umas','uns','dos','das','que','como','mais','menos','sobre','entre','pela','pelo','pelas','pelos','esta','esse','essa','isso','aqui','ali','onde','quando','deve','devem','deveria','ser','ter','tem','têm','fazer','feito','fazer','inclua','incluindo','usar','usando','quero','precisa','precisam','sistema','ambiente','projeto','demanda','card','cards']);
+// The planning view renders text from thread items. Only project fields that are
+// needed by that view; never forward arbitrary app-server payloads.
+function planningText(value:unknown,limit=4000){
+  if(typeof value!=='string')return '';
+  return value.replace(/-----BEGIN [^-]*PRIVATE KEY-----[\s\S]*?-----END [^-]*PRIVATE KEY-----/gi,'[REDACTED]')
+    .replace(/\bBearer\s+[^\s,;"']+/gi,'Bearer [REDACTED]')
+    .replace(/\b(?:sk-|ghp_|glpat-|xox[baprs]-)[A-Za-z0-9_-]{12,}/gi,'[REDACTED]')
+    .replace(/((?:[\w.-]*(?:password|secret|token|credential|api[_-]?key|authorization|private[_-]?key))["']?\s*[:=]\s*["']?)[^\s,"';]+/gi,'$1[REDACTED]')
+    .slice(0,limit);
+}
+function planningRead(value:unknown){
+  const response=value as Payload;
+  const thread=response?.thread as Payload;
+  if(!thread||typeof thread.id!=='string'||!Array.isArray(thread.turns))throw new HttpException('Resposta inválida do Forge.',502);
+  const turns=thread.turns.slice(-100).flatMap((raw:unknown)=>{
+    if(!raw||typeof raw!=='object'||Array.isArray(raw))return [];
+    const turn=raw as Payload;
+    if(typeof turn.id!=='string'||!Array.isArray(turn.items))return [];
+    const items=turn.items.slice(-200).flatMap((rawItem:unknown)=>{
+      if(!rawItem||typeof rawItem!=='object'||Array.isArray(rawItem))return [];
+      const item=rawItem as Payload;
+      if(typeof item.id!=='string'||typeof item.type!=='string')return [];
+      const type=planningText(item.type,80);
+      let text=planningText(item.text);
+      if(!text&&Array.isArray(item.content))text=planningText(item.content.slice(0,50).map((part:unknown)=>part&&typeof part==='object'?(part as Payload).text:'').filter(part=>typeof part==='string').join(''));
+      if(['commandExecution','command_execution','mcpToolCall','mcp_tool_call','toolCall','tool_call'].includes(type)){
+        const result=item.result&&typeof item.result==='object'&&!Array.isArray(item.result)?item.result as Payload:null;
+        const resultContent=Array.isArray(result?.content)?result.content.slice(0,50).map((part:unknown)=>part&&typeof part==='object'?(part as Payload).text:'').filter(part=>typeof part==='string').join('\n'):'';
+        const parts=[planningText(item.command,1000),planningText(item.server,200),planningText(item.tool,200),planningText(item.status,100),planningText(item.aggregatedOutput??item.aggregated_output??item.output??resultContent,2000),text].filter(Boolean);
+        text=parts.join('\n');
+      }
+      return text?[{id:planningText(item.id,200),type,text}]:[];
+    });
+    return [{id:planningText(turn.id,200),status:planningText(turn.status,100),items}];
+  });
+  const partials=Array.isArray(response.partials)?response.partials.slice(-200).flatMap((raw:unknown)=>{
+    if(!raw||typeof raw!=='object'||Array.isArray(raw))return [];
+    const part=raw as Payload;
+    return typeof part.id==='string'&&typeof part.text==='string'?[{id:planningText(part.id,200),text:planningText(part.text)}]:[];
+  }):[];
+  return {thread:{id:planningText(thread.id,200),turns},activeTurnId:typeof response.activeTurnId==='string'?planningText(response.activeTurnId,200):null,partials};
+}
+const reconciliationStopWords=new Set(['para','por','com','sem','uma','umas','uns','dos','das','que','como','mais','menos','sobre','entre','pela','pelo','pelas','pelos','esta','esse','essa','isso','aqui','ali','onde','quando','deve','devem','deveria','ser','ter','tem','têm','fazer','feito','fazer','inclua','incluindo','usar','usando','quero','precisa','precisam','atualizar','reconciliar','sistema','ambiente','projeto','demanda','card','cards']);
 
 function reconciliationSearchQuery(prompt:string){
   const terms=[...new Set(prompt.normalize('NFC').toLocaleLowerCase('pt-BR').match(/[\p{L}\p{N}]{3,}/gu)||[])].filter(term=>!reconciliationStopWords.has(term)).slice(0,20);
   return terms.length?terms.join(' | '):null;
 }
 
+function reconciliationExplicitTitles(prompt:string){
+  const titles=new Set<string>();
+  for(const match of prompt.matchAll(/["“”«»](.{3,300}?)["“”«»]/gu)){
+    const title=match[1].normalize('NFC').trim();
+    if(title)titles.add(title);
+  }
+  return [...titles].slice(0,8);
+}
+
 @Injectable()
 export class CodexIdeService {
+  private autorunActive=false;
+  private autorunReady=false;
+  private autorunStopped=false;
+  private autorunTimer?:ReturnType<typeof setTimeout>;
+  private autorunWork?:Promise<void>;
   constructor(
     @Inject(Db) private db:Db,
     @Inject(AccessService) private access:AccessService,
@@ -28,6 +84,91 @@ export class CodexIdeService {
     @Inject(ProjectRegistry) private projects:ProjectRegistry,
     @Optional() @Inject(CardExecutionService) private executions?:CardExecutionService,
   ){}
+
+  onModuleInit(){this.scheduleAutorun(0);}
+  async onModuleDestroy(){
+    this.autorunStopped=true;
+    this.autorunReady=false;
+    if(this.autorunTimer)clearTimeout(this.autorunTimer);
+    await this.autorunWork;
+  }
+  private scheduleAutorun(delay:number){
+    if(this.autorunStopped)return;
+    this.autorunTimer=setTimeout(()=>{
+      this.autorunWork=(async()=>{
+        try{
+          const origin=process.env.ORBIT_FORGE_CODEX_ORIGIN||'';
+          const url=new URL(origin);
+          const loopback=process.env.ORBIT_ENV==='development'&&process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP==='1'&&/^http:\/\/(?:127\.0\.0\.1|\[::1\])(?::[0-9]+)?\/?$/.test(origin);
+          if(!this.executions||String(orbitContextRuntime)!=='prod'||!this.plugins.isEnabled('codex-ide')||(!loopback&&url.protocol!=='https:')||url.username||url.password||url.pathname!=='/'||url.search||url.hash||(process.env.ORBIT_FORGE_CODEX_SECRET||'').length<32)throw new Error('Gateway de execução indisponível.');
+          await this.db.query('SELECT q.run_id,q.error_stage,q.error,q.updated_at,p.enabled FROM codex_autorun_queue q CROSS JOIN codex_autorun_preferences p LIMIT 0');
+          if(this.autorunStopped)return;
+          this.autorunReady=true;
+          await this.processAutorun();
+        }catch{this.autorunReady=false;}
+      })().finally(()=>{this.autorunWork=undefined;this.scheduleAutorun(2000);});
+    },delay);
+    this.autorunTimer.unref();
+  }
+
+  async processAutorun(){
+    if(this.autorunActive||!this.executions)return;
+    this.autorunActive=true;
+    const client=await this.db.pool.connect().catch(error=>{this.autorunActive=false;throw error});
+    let locked=false;
+    try{
+      locked=(await client.query<{locked:boolean}>("SELECT pg_try_advisory_lock(hashtext('orbit:codex-autorun-worker')) AS locked")).rows[0]?.locked===true;
+      if(!locked)return;
+      // The session lock survives the transaction and covers dispatch. A crash releases it;
+      // the stable request key then recovers any run committed before the crash.
+      await client.query('BEGIN');
+      const row=(await client.query<{id:string;user_id:string;card_id:string;card_revision:number;run_id:string|null}>(`WITH RECURSIVE hierarchy AS (
+        SELECT c.id,ARRAY[c.position] AS path,ARRAY[c.id] AS visited FROM cards c
+        WHERE NOT EXISTS (SELECT 1 FROM structured_view_parents p WHERE p.card_id=c.id)
+        UNION ALL SELECT c.id,h.path||c.position,h.visited||c.id FROM hierarchy h
+        JOIN structured_view_parents p ON p.parent_card_id=h.id JOIN cards c ON c.id=p.card_id
+        WHERE NOT c.id=ANY(h.visited)
+      ) SELECT q.id,q.user_id,q.card_id,q.card_revision,q.run_id FROM codex_autorun_queue q
+        JOIN cards c ON c.id=q.card_id JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
+        LEFT JOIN LATERAL (SELECT path FROM hierarchy WHERE id=c.id ORDER BY path LIMIT 1) h ON true
+        WHERE q.status IN ('queued','running')
+        ORDER BY CASE WHEN q.run_id IS NULL THEN 0 ELSE 1 END,CASE WHEN q.run_id IS NOT NULL THEN q.updated_at END,b.title,b.id,l.position,l.id,COALESCE(h.path,ARRAY[c.position]),c.id,q.card_revision
+        LIMIT 1 FOR UPDATE OF q SKIP LOCKED`)).rows[0];
+      if(row)await client.query("UPDATE codex_autorun_queue SET status='running',updated_at=now() WHERE id=$1",[row.id]);
+      await client.query('COMMIT');
+      if(!row)return;
+      const key=`autorun:${row.user_id}:${row.card_id}:${row.card_revision}`;
+      let run=await this.db.one<{id:string;status:string;stage:string;error:string|null}>('SELECT id,status,stage,error FROM card_runs WHERE card_id=$1 AND user_id=$2 AND card_revision=$3 AND request_key=$4',[row.card_id,row.user_id,row.card_revision,key]);
+      try{
+        if(!run){
+          const eligible=await this.db.one(`SELECT c.id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
+            JOIN codex_autorun_preferences p ON p.user_id=$2 AND p.enabled
+            JOIN card_plugin_layouts layout ON layout.card_id=c.id AND layout.card_type_id='software-development'
+            WHERE c.id=$1 AND c.card_revision=$3 AND c.archived_at IS NULL AND l.archived_at IS NULL AND b.closed_at IS NULL
+            AND b.project_environment_id IS NOT NULL AND c.kind IN ('normal','template')
+            AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[row.card_id,row.user_id,row.card_revision]);
+          if(!eligible)throw new HttpException('Autorun cancelado: preferência, cartão ou revisão não são mais elegíveis.',409);
+          await this.authorize(row.user_id,true);
+          await this.access.account(row.user_id);
+          await this.access.require(row.user_id,'projects.read');
+          const dispatched=await this.executions.enqueue(row.card_id,row.user_id,{request_key:key,expected_card_revision:row.card_revision});
+          run=await this.db.one('SELECT id,status,stage,error FROM card_runs WHERE id=$1',[dispatched.id]);
+          if(!run)throw new Error('Execução registrada não encontrada.');
+        }
+        if(run.status==='queued'||run.status==='running'){
+          try{await this.executions.runDetail(run.id,row.user_id);}
+          catch(error){console.error('Não foi possível atualizar o autorun.',error);}
+          run=await this.db.one('SELECT id,status,stage,error FROM card_runs WHERE id=$1',[run.id])||run;
+        }
+        await this.db.query('UPDATE codex_autorun_queue SET run_id=$2,status=$3,error_stage=$4,error=$5,updated_at=now() WHERE id=$1',[row.id,run.id,run.status,run.stage,run.error]);
+      }catch(error){
+        // enqueue may have committed the run before reporting a dispatch error.
+        const existing=await this.db.one<{id:string;status:string;stage:string;error:string|null}>('SELECT id,status,stage,error FROM card_runs WHERE card_id=$1 AND user_id=$2 AND card_revision=$3 AND request_key=$4',[row.card_id,row.user_id,row.card_revision,key]);
+        await this.db.query("UPDATE codex_autorun_queue SET run_id=$2,status=$3,error_stage=$4,error=$5,updated_at=now() WHERE id=$1",[row.id,existing?.id||null,existing?.status||'failed',existing?.stage||'validation',existing?.error||((error instanceof Error?error.message:'Falha no autorun').slice(0,500))]);
+      }
+    }catch(error){await client.query('ROLLBACK').catch(()=>undefined);this.autorunReady=false;throw error;}
+    finally{if(locked)await client.query("SELECT pg_advisory_unlock(hashtext('orbit:codex-autorun-worker'))").catch(()=>undefined);client.release();this.autorunActive=false;}
+  }
 
   async authorize(user:string,write=false){
     assertAiCodeDevelopmentAllowed(orbitContextRuntime);
@@ -39,13 +180,38 @@ export class CodexIdeService {
 
   async autorunPreference(user:string){
     const row=await this.db.one<{enabled:boolean}>('SELECT enabled FROM codex_autorun_preferences WHERE user_id=$1',[user]);
-    return {available:false,enabled:row?.enabled===true};
+    return {available:this.autorunReady,enabled:row?.enabled===true};
   }
 
   async setAutorunPreference(user:string,body:Payload){
     if(!body||Object.keys(body).length!==1||typeof body.enabled!=='boolean')throw new HttpException('Informe apenas a preferência de autorun.',400);
+    if(body.enabled&&!this.autorunReady)throw new HttpException('O worker de autorun está indisponível.',503);
     await this.db.query('INSERT INTO codex_autorun_preferences(user_id,enabled) VALUES($1,$2) ON CONFLICT(user_id) DO UPDATE SET enabled=EXCLUDED.enabled,updated_at=now()',[user,body.enabled]);
-    return {available:false,enabled:body.enabled};
+    return {available:this.autorunReady,enabled:body.enabled};
+  }
+
+  async cardAutorunQueue(user:string){
+    const rows=await this.db.query<{board_id:string}>(`WITH RECURSIVE hierarchy AS (
+      SELECT c.id,ARRAY[c.position] AS path,ARRAY[c.id] AS visited
+      FROM cards c WHERE NOT EXISTS (SELECT 1 FROM structured_view_parents p WHERE p.card_id=c.id)
+      UNION ALL
+      SELECT c.id,h.path||c.position,h.visited||c.id FROM hierarchy h
+      JOIN structured_view_parents p ON p.parent_card_id=h.id JOIN cards c ON c.id=p.card_id
+      WHERE NOT c.id=ANY(h.visited)
+    ) SELECT q.id,q.card_id,q.card_revision,q.status,q.created_at,
+      c.card_revision AS current_card_revision,c.title,l.id AS list_id,l.title AS list_title,
+      b.id AS board_id,b.title AS board_title
+      FROM codex_autorun_queue q JOIN cards c ON c.id=q.card_id
+      JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
+      LEFT JOIN hierarchy h ON h.id=c.id WHERE q.user_id=$1
+      ORDER BY b.title,b.id,l.position,l.id,COALESCE(h.path,ARRAY[c.position]),c.id,q.card_revision`,[user]);
+    const permissions=new Map<string,boolean>();
+    const items=[];
+    for(const row of rows){
+      if(!permissions.has(row.board_id))permissions.set(row.board_id,await this.access.boardPermission(row.board_id,user,'boards.read'));
+      if(permissions.get(row.board_id))items.push(row);
+    }
+    return {available:this.autorunReady,items};
   }
 
   async authorizeWorkspaceRun(payload:Payload){
@@ -117,8 +283,9 @@ export class CodexIdeService {
     if(board.closed_at)throw new HttpException('O quadro deste ambiente está fechado.',409);
     if(!await this.access.boardPermission(board.id,user,'boards.write'))throw new HttpException('Você não pode alterar as demandas deste quadro.',403);
     const searchQuery=reconciliationSearchQuery(body.prompt);
+    const explicitTitles=reconciliationExplicitTitles(body.prompt);
     const historyCardIds=[...new Set(history.flatMap(turn=>turn.role==='assistant'?turn.cards.map(card=>card.id):[]))].slice(-32);
-    if(!searchQuery&&historyCardIds.length===0)throw new HttpException('A solicitação não contém termos suficientes para localizar demandas relacionadas. Detalhe os componentes ou funcionalidades envolvidos.',409);
+    if(!searchQuery&&historyCardIds.length===0&&explicitTitles.length===0)throw new HttpException('A solicitação não contém termos suficientes para localizar demandas relacionadas. Detalhe os componentes ou funcionalidades envolvidos.',409);
     const rows=await this.db.query<{id:string;revision:number;title:string;description:string;list:string;archived:boolean;has_successful_run:boolean;rank:number}>(`WITH RECURSIVE eligible AS MATERIALIZED (
       SELECT c.id FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development'
       WHERE l.board_id=$1 AND l.archived_at IS NULL AND c.kind IN ('normal','template')
@@ -130,7 +297,7 @@ export class CodexIdeService {
       UNION SELECT context_card_id,card_id FROM card_contexts
     ), related(id) AS (
       SELECT c.id FROM cards c JOIN eligible e ON e.id=c.id
-      WHERE (SELECT count(*) FROM eligible)<=40 OR ($2::text IS NOT NULL AND to_tsvector('simple',concat_ws(' ',c.title,c.description)) @@ to_tsquery('simple',$2)) OR c.id=ANY($3::uuid[])
+      WHERE ($2::text IS NOT NULL AND (SELECT count(*) FROM unnest(string_to_array($2,' | ')) AS term WHERE to_tsvector('simple',concat_ws(' ',c.title,c.description)) @@ plainto_tsquery('simple',term)) >= GREATEST(LEAST(2,array_length(string_to_array($2,' | '),1)),ceil(array_length(string_to_array($2,' | '),1)*0.5))) OR c.id=ANY($3::uuid[]) OR EXISTS(SELECT 1 FROM unnest($4::text[]) AS explicit_title WHERE lower(trim(c.title))=lower(trim(explicit_title)))
       UNION SELECT edges.target FROM related JOIN edges ON edges.source=related.id JOIN eligible e ON e.id=edges.target
     ) SELECT c.id,c.card_revision AS revision,c.title,c.description,l.title AS list,
         (c.archived_at IS NOT NULL) AS archived,
@@ -138,14 +305,13 @@ export class CodexIdeService {
         COALESCE(ts_rank_cd(to_tsvector('simple',concat_ws(' ',c.title,c.description)),to_tsquery('simple',$2)),0) AS rank
       FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development'
       JOIN related ON related.id=c.id
-      ORDER BY (c.id=ANY($3::uuid[])) DESC,rank DESC,c.updated_at DESC,c.id LIMIT 41`,[board.id,searchQuery,historyCardIds]);
+      ORDER BY (c.id=ANY($3::uuid[])) DESC,EXISTS(SELECT 1 FROM unnest($4::text[]) AS explicit_title WHERE lower(trim(c.title))=lower(trim(explicit_title))) DESC,rank DESC,c.updated_at DESC,c.id LIMIT 41`,[board.id,searchQuery,historyCardIds,explicitTitles]);
     if(rows.length===0){
       const existing=await this.db.one<{present:boolean}>(`SELECT EXISTS(SELECT 1 FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' WHERE l.board_id=$1 AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)) AS present`,[board.id]);
       if(existing?.present)throw new HttpException('A busca não encontrou cards relacionados neste quadro. Reformule a solicitação para que as demandas existentes possam ser verificadas antes de criar outras.',409);
     }
     const candidateOverflow=rows.length>40;
-    if(rows.some(row=>String(row.description||'').length>4000))throw new HttpException('Um card relacionado excede o limite de contexto da reconciliação. Nenhuma alteração foi aplicada; revise o card antes de continuar.',409);
-    let candidates=rows.slice(0,40).map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||''),list:String(row.list).slice(0,160),archived:row.archived,executionState:row.has_successful_run?'executed':'not_executed'}));
+    let candidates=rows.slice(0,40).map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||'').slice(0,4000),descriptionTruncated:String(row.description||'').length>4000,list:String(row.list).slice(0,160),archived:row.archived,executionState:row.has_successful_run?'executed':'not_executed'}));
     const targetList=await this.db.one<{id:string}>('SELECT id FROM lists WHERE board_id=$1 AND archived_at IS NULL ORDER BY CASE WHEN lower(trim(title))=\'backlog\' THEN 0 ELSE 1 END,position,created_at LIMIT 1',[board.id]);
     if(!targetList)throw new HttpException('O quadro precisa ter uma lista ativa para criar novos cards.',409);
     const relevantHistory=history.map(turn=>turn.role==='user'?turn:{...turn,cards:turn.cards.filter(card=>candidates.some(candidate=>candidate.id===card.id))}).filter(turn=>turn.role==='user'||turn.cards.length>0);
@@ -153,7 +319,7 @@ export class CodexIdeService {
     const risky=()=>Array.isArray(plan.changes)&&((plan.changes as Payload[]).some(change=>['create','archive'].includes(String(change.type)))||(plan.changes as Payload[]).length>=8||candidateOverflow);
     let reviewed=false,reviewedCandidates=0,reviewIndexFingerprint='';
     if(risky()){
-      const indexRows=await this.db.query<{id:string;revision:number;title:string;description:string;list:string;archived:boolean}>(`WITH eligible AS MATERIALIZED (
+      const indexRows=await this.db.query<{id:string;revision:number;title:string;description:string;description_truncated:boolean;list:string;archived:boolean}>(`WITH eligible AS MATERIALIZED (
         SELECT c.id,c.list_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' WHERE l.board_id=$1 AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)
       ), edges AS (
         SELECT card_id AS source,parent_card_id AS target FROM structured_view_parents UNION SELECT parent_card_id,card_id FROM structured_view_parents
@@ -161,10 +327,10 @@ export class CodexIdeService {
       ), seed_lists AS (SELECT DISTINCT e.list_id FROM eligible e WHERE e.id=ANY($3::uuid[])), review_ids AS (
         SELECT e.id FROM eligible e JOIN cards c ON c.id=e.id JOIN lists l ON l.id=c.list_id
         WHERE ($2::text IS NOT NULL AND to_tsvector('simple',c.title) @@ to_tsquery('simple',$2)) OR e.list_id IN (SELECT list_id FROM seed_lists) OR e.id IN (SELECT target FROM edges WHERE source=ANY($3::uuid[]))
-      ) SELECT c.id,c.card_revision AS revision,c.title,left(coalesce(c.description,''),800) AS description,l.title AS list,(c.archived_at IS NOT NULL) AS archived
+      ) SELECT c.id,c.card_revision AS revision,c.title,left(coalesce(c.description,''),800) AS description,(length(coalesce(c.description,''))>800) AS description_truncated,l.title AS list,(c.archived_at IS NOT NULL) AS archived
         FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' JOIN review_ids r ON r.id=c.id ORDER BY (c.id=ANY($3::uuid[])) DESC,c.updated_at DESC,c.id LIMIT 121`,[board.id,searchQuery,candidates.map(card=>card.id)]);
       if(indexRows.length>120)throw new HttpException('A revisão encontrou um conjunto amplo demais para verificar com segurança. Nenhuma alteração foi aplicada; divida a demanda em partes menores.',409);
-      const candidateIndex=indexRows.map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||''),list:String(row.list).slice(0,160),archived:row.archived}));
+      const candidateIndex=indexRows.map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||''),descriptionTruncated:row.description_truncated,list:String(row.list).slice(0,160),archived:row.archived}));
       reviewedCandidates=candidateIndex.length;
       reviewIndexFingerprint=createHash('sha256').update(JSON.stringify(candidateIndex.map(card=>[card.id,card.revision]))).digest('hex');
       let review=await callForgeCodex({actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates,candidateIndex,proposal:plan},150_000) as Payload;
@@ -172,7 +338,7 @@ export class CodexIdeService {
       if(missing.length){
         const additions=await this.db.query<{id:string;revision:number;title:string;description:string;list:string;archived:boolean;has_successful_run:boolean}>(`SELECT c.id,c.card_revision AS revision,c.title,c.description,l.title AS list,(c.archived_at IS NOT NULL) AS archived,EXISTS(SELECT 1 FROM card_runs r WHERE r.card_id=c.id AND r.status='success') AS has_successful_run FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' WHERE c.id=ANY($1::uuid[]) AND l.board_id=$2 AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[missing,board.id]);
         if(additions.length!==missing.length||candidates.length+additions.length>80)throw new HttpException('A revisão apontou cards adicionais que não puderam ser carregados integralmente. Nenhuma alteração foi aplicada.',409);
-        candidates=[...candidates,...additions.map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||''),list:String(row.list).slice(0,160),archived:row.archived,executionState:row.has_successful_run?'executed' as const:'not_executed' as const}))];
+        candidates=[...candidates,...additions.map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||'').slice(0,4000),descriptionTruncated:String(row.description||'').length>4000,list:String(row.list).slice(0,160),archived:row.archived,executionState:row.has_successful_run?'executed' as const:'not_executed' as const}))];
         plan=await callForgeCodex({actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates},220_000) as Record<string,unknown>;
         review=await callForgeCodex({actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates,candidateIndex,proposal:plan},150_000) as Payload;
       }
@@ -180,7 +346,7 @@ export class CodexIdeService {
       reviewed=true;
     }
     const context={algorithm:'lexical-relational-review/1',candidateCount:candidates.length,indexedCount:reviewedCandidates,expanded:candidates.length>Math.min(rows.length,40),reviewed,manifestHash:createHash('sha256').update(JSON.stringify({policy:'lexical-relational-review/1',actor:user,environmentId:board.project_environment_id,boardId:board.id,requestHash:createHash('sha256').update(body.prompt).digest('hex'),cards:candidates.map(card=>[card.id,card.revision]),reviewIndexFingerprint,candidateOverflow})).digest('hex')};
-    return {environment:{id:board.project_environment_id,name:board.project_environment_name},boardId:board.id,boardTitle:board.title,targetListId:targetList.id,candidates,truncated:false,context,plan};
+    return {environment:{id:board.project_environment_id,name:board.project_environment_name},boardId:board.id,boardTitle:board.title,targetListId:targetList.id,candidates,truncated:candidates.some(card=>card.descriptionTruncated),context,plan};
   }
 
   private async planningTarget(user:string,environmentId:string){
@@ -235,7 +401,8 @@ export class CodexIdeService {
   async conversation(user:string,id:string,operation:'read'|'turn'|'interrupt',parameters:Payload={}){
     await this.access.require(user,'projects.read');
     const {projectId}=await this.owner(user,id);
-    return callForgeCodex({...parameters,actorId:user,projectId,sessionId:id,operation});
+    const result=await callForgeCodex({...parameters,actorId:user,projectId,sessionId:id,operation});
+    return operation==='read'?planningRead(result):result;
   }
 
   async activity(user:string){
@@ -283,7 +450,7 @@ export class CodexIdeController {
   @Patch('autorun') async setAutorun(@Req() req:AccessRequest,@Body() body:Payload){
     return this.service.setAutorunPreference(await this.user(req,true),body);
   }
-  @Get('card-autorun-queue') async cardAutorunQueue(@Req() req:AccessRequest){await this.user(req);return {available:false,items:[]};}
+  @Get('card-autorun-queue') async cardAutorunQueue(@Req() req:AccessRequest){return this.service.cardAutorunQueue(await this.user(req));}
   @Get('sessions') async sessions(@Req() req:AccessRequest,@Query('environmentId') environmentId?:string){
     if(!environmentId||!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(environmentId))throw new HttpException('Informe o ambiente da conversa.',400);
     return this.service.sessions(await this.user(req),environmentId);

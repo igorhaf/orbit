@@ -6,8 +6,6 @@ import { buildCoreValidationPlan } from './core-environment.mjs';
 
 const root = resolve(import.meta.dirname, '../..');
 const config = JSON.parse(readFileSync(resolve(root, 'orbit.workspace.json'), 'utf8'));
-const adopeProfile = JSON.parse(readFileSync(resolve(root, 'products/adope/product.profile.json'), 'utf8'));
-config.runtimes.push({ id: adopeProfile.id, app: adopeProfile.app, webPort: adopeProfile.ports.web, apiPort: adopeProfile.ports.api });
 
 test('Core validation is a two-stage lane and is not registered as a product runtime', () => {
   const plan = buildCoreValidationPlan(root, config);
@@ -16,8 +14,8 @@ test('Core validation is a two-stage lane and is not registered as a product run
   assert.deepEqual(plan.stages.map(stage => stage.id), ['forge-plugin-reconciliation', 'latest-core-compatibility']);
   assert.equal(config.runtimes.some(runtime => runtime.id === 'core'), false);
   assert.ok(plan.forge.registeredPlugins > 0);
-  assert.deepEqual(plan.targets.map(target => target.runtime), ['adope']);
+  assert.deepEqual(plan.targets.map(target => target.runtime), []);
   assert.ok(plan.stages[1].coreOnlyTestCount > 0);
-  assert.equal(plan.stages[1].commands[1].id, 'adope-api-build');
+  assert.deepEqual(plan.stages[1].commands.map(command => command.id), ['core-only-tests']);
   assert.ok(plan.stages[1].commands[0].args.every(argument => !argument.includes('/plugins/')));
 });

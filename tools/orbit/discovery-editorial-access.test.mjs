@@ -7,16 +7,11 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const runtimes = new Map(JSON.parse(readFileSync(join(root, 'orbit.workspace.json'), 'utf8')).runtimes.map(runtime => [runtime.id, runtime]));
-const simulation = {
-  dev: `access.runRequest(async () => { await access.activateProfileSimulation(root, 'administrator'); await fn(); })`,
-  prod: `access.runRequest(async () => { await access.activateProfileSimulation(root, 'administrator'); await fn(); })`,
-  safdoulas: `new Promise((resolve, reject) => access.runRequestContext(() => { access.setProfileSimulation(root, {actorId: root, roleId: 'administrator', name: 'Fixture', permissions: [permission]}); fn().then(resolve, reject); }))`,
-  suinda: `access.runWithRequestContext({path: '/fixture', method: 'GET'}, async () => { access.setProfileSimulation(root, 'administrator', 'Fixture', [permission]); await fn(); })`,
-};
+assert.deepEqual(new Set(runtimes.keys()), new Set(['dev', 'prod', 'rumo', 'gastro-oceanica']));
 
-for (const [runtime, runSimulation] of Object.entries(simulation)) {
+for (const [runtime, config] of runtimes) {
   test(`${runtime}: editorial grants are explicit and simulation cannot authorize editorial access`, () => {
-    const cwd = join(root, runtimes.get(runtime).app);
+    const cwd = join(root, config.app);
     execFileSync(process.execPath, ['--import', join(cwd, 'node_modules/tsx/dist/loader.mjs'), '--eval', `
       const assert = require('node:assert/strict');
       const { AccessService } = require('./apps/api/src/access/access.ts');
@@ -47,7 +42,7 @@ for (const [runtime, runSimulation] of Object.entries(simulation)) {
           assert.equal(await access.has(root, permission), false);
           await assert.rejects(access.editorialPermissions(transaction, root), error => error.getStatus() === 403);
         };
-        await (${runSimulation});
+        await access.runRequest(async () => { await access.activateProfileSimulation(root, 'administrator'); await fn(); });
         assert.deepEqual(await access.effective(root), ['*']);
       })().catch(error => { console.error(error); process.exitCode = 1; });
     `], { cwd, env: { ...process.env, TSX_TSCONFIG_PATH: join(cwd, 'apps/api/tsconfig.json'), TSX_DISABLE_CACHE: '1' }, timeout: 15000, stdio: 'pipe' });

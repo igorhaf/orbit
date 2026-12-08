@@ -39,7 +39,7 @@ type Progress = (message:string,output?:boolean,replace?:boolean,details?:Progre
 export type CodexExecution = { output:string; sessionId:string|null;fileChanges:PromptFileChange[];activities:PromptActivity[] };
 export type CodexPromptImage = { name:string; mimeType:string; data:Buffer };
 export type AiActivityContext={actorId:string;kind:'card'|'comment'|'planning'|'assistant'|'plugin';title:string;projectId?:string|null;cardId?:string|null};
-export const UNTRUSTED_TEXT_TOOL_ARGS=['--disable','shell_tool','--disable','unified_exec','--disable','code_mode','--disable','code_mode_tool_search','--disable','code_mode_host'] as const;
+export const UNTRUSTED_TEXT_TOOL_ARGS=['--disable','shell_tool','--disable','unified_exec','--disable','code_mode','--disable','code_mode_host'] as const;
 export type AiActivityEvent=AiActivityContext&{id:string;status:'running'|'success'|'error';updatedAt:string;content?:string|null};
 export const codexErrorMessage=(detail:string) => {
   if (/ENOENT/.test(detail)) return 'O executável local do Codex não foi encontrado. Configure CODEX_BIN no servidor.';

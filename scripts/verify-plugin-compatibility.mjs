@@ -4,7 +4,6 @@ import {buildCatalog} from '../tools/orbit/catalog.mjs';
 import {inspectShared} from '../tools/orbit/shared.mjs';
 
 const root = resolve(import.meta.dirname, '..');
-const environments = ['forge', 'workspace', 'safdoulas', 'suinda', 'gastro-oceanica', 'rumo'];
 const errors = [];
 try {
   const announcer = readFileSync(resolve(root, 'packages/orbit-ui/src/components/navigation-announcer.tsx'), 'utf8');
@@ -21,28 +20,7 @@ for (const token of ['--orbit-accent', '--orbit-accent-soft', '--orbit-accent-de
 const workspaceManifest = JSON.parse(readFileSync(resolve(root, 'orbit.workspace.json'), 'utf8'));
 const persistedRuntimeIds = { forge: 'dev', workspace: 'prod' };
 const productsDirectory = workspaceManifest.productsDirectory || 'products';
-const productsRoot = resolve(root, productsDirectory);
-if (existsSync(productsRoot)) {
-  for (const entry of readdirSync(productsRoot, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const profilePath = resolve(productsRoot, entry.name, 'product.profile.json');
-    if (!existsSync(profilePath)) continue;
-    const profile = JSON.parse(readFileSync(profilePath, 'utf8'));
-    const expectedApp = `${productsDirectory}/${entry.name}/app`;
-    if (profile.id !== entry.name || profile.app !== expectedApp) {
-      errors.push(`${entry.name}: perfil de produto inválido ou caminho de aplicação divergente`);
-      continue;
-    }
-    if (!workspaceManifest.runtimes.some((runtime) => runtime.id === profile.id)) {
-      workspaceManifest.runtimes.push({
-        id: profile.id,
-        app: profile.app,
-        webPort: profile.ports?.web,
-        apiPort: profile.ports?.api,
-      });
-    }
-  }
-}
+const environments = workspaceManifest.runtimes.map(({id}) => id === 'dev' ? 'forge' : id === 'prod' ? 'workspace' : id);
 const runtimeApp = (environment) => {
   const runtimeId = persistedRuntimeIds[environment] || environment;
   const runtime = workspaceManifest.runtimes?.find((item) => item.id === runtimeId);
@@ -162,8 +140,6 @@ const contrastRatio = (foreground, background) => {
 const productIdentity = {
   forge: { name: 'Orbita Forge', accent: '#b54708' },
   workspace: { name: 'Orbita Workspace', accent: '#0c66e4' },
-  safdoulas: { name: 'Safdoulas', accent: '#8a2945' },
-  suinda: { name: 'Suindá', accent: '#6355bd', icon: '/brand-suinda.svg' },
   'gastro-oceanica': {
     name: 'Gastro Oceânica', accent: '#087f8c', icon: '/brand-gastro-oceanica.svg', defaultBranding: 'defaultGastroBranding', seedResolver: 'resolveGastroBrandingSeed',
     semanticTokens: {
@@ -200,7 +176,7 @@ const productIdentity = {
     ],
   },
 };
-for (const [environment, identity] of Object.entries(productIdentity)) {
+for (const [environment, identity] of Object.entries(productIdentity).filter(([id]) => environments.includes(id))) {
   const app = runtimeApp(environment);
   try {
     const layout = readFileSync(resolve(app, 'apps/web/app/layout.tsx'), 'utf8');
@@ -348,7 +324,7 @@ try {
   const registered = new Map(catalog.runtimes.map(runtime => [runtime.id, new Set(runtime.plugins.filter(plugin => plugin.registered).map(plugin => plugin.id))]));
   const workspacePlugins = registered.get('prod');
   const codePlugins = new Set(['codex-ide', 'software-development']);
-  for (const runtimeId of ['safdoulas', 'suinda', 'gastro-oceanica', 'rumo', 'adope']) {
+  for (const runtimeId of workspaceManifest.runtimes.map(runtime => runtime.id).filter(id => !['dev', 'prod'].includes(id))) {
     for (const pluginId of codePlugins) if (registered.get(runtimeId)?.has(pluginId)) {
       errors.push(`${runtimeId}: plugin de desenvolvimento de código registrado (${pluginId})`);
     }
@@ -384,13 +360,13 @@ try {
     // Meta's assistant and Trello are Rumo-only integrations; Gastro has no AI capabilities.
     const rumoOnlyPlugins = new Set(['meta-whatsapp-assistant', 'trello', 'rumo-collections']);
     for (const plugin of rumoOnlyPlugins) rumoPlugins.add(plugin);
-    for (const runtimeId of ['prod', 'safdoulas', 'suinda', 'gastro-oceanica']) {
+    for (const runtimeId of workspaceManifest.runtimes.map(runtime => runtime.id).filter(id => !['dev', 'rumo'].includes(id))) {
       if (registered.get(runtimeId)?.has('trello')) errors.push(`${runtimeId}: o plugin Trello está registrado fora do Rumo`);
     }
     const gastroPlugins = new Set([...rumoPlugins].filter(plugin => !rumoOnlyPlugins.has(plugin) && plugin !== 'vault'));
     for (const plugin of ['annotations', 'gastro-clinic', 'gastro-finance', 'gastro-inventory', 'gastro-reports', 'gastro-recent-records', 'gastro-units', 'gastro-upcoming-appointments']) gastroPlugins.add(plugin);
-    comparePluginSet('rumo', rumoPlugins, 'Workspace menos capacidades de engenharia');
-    comparePluginSet('gastro-oceanica', gastroPlugins, 'Workspace menos capacidades de engenharia e plugins de domínio Gastro');
+    if (registered.has('rumo')) comparePluginSet('rumo', rumoPlugins, 'Workspace menos capacidades de engenharia');
+    if (registered.has('gastro-oceanica')) comparePluginSet('gastro-oceanica', gastroPlugins, 'Workspace menos capacidades de engenharia e plugins de domínio Gastro');
   } else errors.push('Workspace: catálogo registrado ausente para derivar as composições dos produtos');
   const shared = inspectShared({root, config});
   for (const diagnostic of shared.diagnostics) errors.push(`${diagnostic.path || diagnostic.package}: ${diagnostic.message}`);
@@ -610,16 +586,7 @@ for (const environment of environments) {
   }
 }
 
-try {
-  const learningPage = readFileSync(resolve(root, 'products/suinda/app/apps/web/app/suinda/learning/[id]/page.tsx'), 'utf8');
-  if (!/import \{ Modal \} from ["']@\/components\/modal["']/.test(learningPage)) {
-    errors.push('suinda: página de aprendizagem não importa o modal desacoplado');
-  }
-} catch {
-  errors.push('suinda: página de aprendizagem ausente');
-}
-
-for (const environment of ['safdoulas', 'suinda', 'gastro-oceanica', 'rumo']) {
+for (const environment of environments.filter(id => !['forge', 'workspace'].includes(id))) {
   try {
     const app = runtimeApp(environment);
     const projectConfig = readFileSync(resolve(app, '.orbit/orbit.yaml'), 'utf8');
@@ -635,15 +602,6 @@ for (const environment of ['safdoulas', 'suinda', 'gastro-oceanica', 'rumo']) {
   } catch {
     errors.push(`${environment}: configuração assistiva do projeto ausente`);
   }
-}
-
-try {
-  const layout = readFileSync(resolve(root, 'products/suinda/app/apps/web/app/layout.tsx'), 'utf8');
-  if (!/const initialTheme\s*=\s*forcedTheme\s*\|\|\s*'dark'/.test(layout) || !/data-theme=\{initialTheme\}/.test(layout) || !/data-theme-forced=\{forcedTheme\s*\?\s*'true'\s*:\s*undefined\}/.test(layout)) {
-    errors.push('suinda: layout não aplica e fixa o tema definido pelo runtime');
-  }
-} catch {
-  errors.push('suinda: layout raiz ausente para aplicar o tema do runtime');
 }
 
 if (errors.length) {

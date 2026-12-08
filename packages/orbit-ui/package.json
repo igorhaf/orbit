@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.4.105",
+  "version": "1.4.106",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -40,8 +40,6 @@
         "runtimes": [
           "dev",
           "prod",
-          "safdoulas",
-          "suinda",
           "gastro-oceanica",
           "rumo"
         ]
@@ -60,8 +58,6 @@
         "runtimes": [
           "dev",
           "prod",
-          "safdoulas",
-          "suinda",
           "gastro-oceanica",
           "rumo"
         ]
@@ -367,11 +363,8 @@
         "target": "apps/web/plugins/board-views/StructuredBoardView.tsx",
         "runtimes": [
           "dev",
-          "safdoulas",
-          "suinda",
           "gastro-oceanica",
-          "rumo",
-          "adope"
+          "rumo"
         ]
       },
       {
@@ -379,11 +372,8 @@
         "target": "apps/web/plugins/card-layouts/CardBadges.tsx",
         "runtimes": [
           "dev",
-          "safdoulas",
-          "suinda",
           "gastro-oceanica",
-          "rumo",
-          "adope"
+          "rumo"
         ]
       },
       {

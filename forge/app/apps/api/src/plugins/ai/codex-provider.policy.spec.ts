@@ -3,7 +3,15 @@ import test from 'node:test';
 import { HttpException } from '@nestjs/common';
 import { orbitContextRuntime } from '../../orbit-architecture';
 import { aiCodeAssistanceUnavailableMessage, canUseAiCodeDevelopment } from '../../execution/runtime-code-policy';
-import { CodexAiService } from './codex-provider';
+import { CodexAiService, UNTRUSTED_TEXT_TOOL_ARGS } from './codex-provider';
+
+test('untrusted text disables supported Codex 0.160.0 execution features', () => {
+  assert.deepEqual([...UNTRUSTED_TEXT_TOOL_ARGS], [
+    '--disable', 'shell_tool', '--disable', 'unified_exec',
+    '--disable', 'code_mode', '--disable', 'code_mode_host',
+  ]);
+  assert.ok(!([...UNTRUSTED_TEXT_TOOL_ARGS] as string[]).includes('code_mode_tool_search'));
+});
 
 test('Codex text and prompt boundaries preserve product restrictions without invoking a provider', async t => {
   if (canUseAiCodeDevelopment(orbitContextRuntime)) return t.skip('Engineering runtimes retain code development capability.');

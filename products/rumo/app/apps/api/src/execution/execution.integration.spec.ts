@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import 'dotenv/config';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {randomUUID} from 'node:crypto';
+import {createHash,createHmac,randomUUID} from 'node:crypto';
 import {mkdtemp,mkdir,writeFile,readFile,rm,readdir,stat} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {Pool} from 'pg';
@@ -19,6 +19,26 @@ import {canExecuteCodeLocally} from './runtime-code-policy';
 import {PluginRegistry} from './registries';
 import {defineAction,defineCapability,definePlugin} from '../plugins/sdk';
 import {createBoardFixture} from '../test-support/board-fixture';
+import {callForgeRunGateway} from './forge-run-service-client';
+
+test('gateway assina as operações remotas mesmo com transporte simulado',async()=>{
+  const keys=['ORBIT_FORGE_CODEX_SECRET','ORBIT_FORGE_CODEX_ORIGIN','ORBIT_ENV','ORBIT_FORGE_CODEX_LOOPBACK_HTTP'] as const;
+  const previous=Object.fromEntries(keys.map(key=>[key,process.env[key]]));const originalFetch=globalThis.fetch;
+  const secret='synthetic-gateway-secret-for-testing-only';const operations:string[]=[];
+  try{
+    process.env.ORBIT_FORGE_CODEX_SECRET=secret;process.env.ORBIT_FORGE_CODEX_ORIGIN='http://127.0.0.1:12345';process.env.ORBIT_ENV='development';process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP='1';
+    globalThis.fetch=async input=>{
+      assert.ok(input instanceof Request);const body=await input.text(),headers=input.headers,url=new URL(input.url);
+      const digest=createHash('sha256').update(body).digest('hex');
+      const signature=createHmac('sha256',secret).update(['orbit-service-v1','POST',url.pathname,headers.get('x-orbit-audience'),headers.get('x-orbit-expires'),headers.get('x-orbit-nonce'),headers.get('x-orbit-request-id'),digest].join('\n')).digest('hex');
+      assert.equal(headers.get('x-orbit-signature'),signature);assert.equal(headers.get('x-orbit-audience'),'orbit-forge-codex');
+      operations.push((JSON.parse(body) as {operation:string}).operation);
+      return new Response(JSON.stringify({id:'synthetic',status:'cancelled'}),{status:200,headers:{'content-type':'application/json'}});
+    };
+    await callForgeRunGateway({operation:'run_enqueue',actorId:'synthetic'});await callForgeRunGateway({operation:'run_cancel',sourceRunId:'synthetic'});
+    assert.deepEqual(operations,['run_enqueue','run_cancel']);
+  }finally{globalThis.fetch=originalFetch;for(const key of keys){if(previous[key]===undefined)delete process.env[key];else process.env[key]=previous[key]}}
+});
 
 async function cleanSyntheticProjectRoots(roots:string[]){
   const markerRoot=`/tmp/orbit-write-coordination-${process.getuid?.()}`;const marked:{dev:number;ino:number}[]=[];
@@ -123,4 +143,60 @@ test('executable cards preserve normal cards and persist audited runs',async t=>
     });
     await t.test('invalid project YAML is visible but does not crash the catalog',async()=>{await writeFile(join(projectRoot,'orbit.yaml'),'permissions: [');const catalog=await service.catalog(user,project);assert.ok(catalog.project!.warnings.length);await assert.rejects(()=>service.save(card,user,config))});
   }finally{service.onModuleDestroy();await db.query(`DROP SCHEMA ${schema} CASCADE`);await db.onModuleDestroy();await cleanSyntheticProjectRoots(roots)}
+});
+
+test('gateway rejeita falha HTTP sem repetir ou executar localmente',async()=>{
+  const keys=['ORBIT_FORGE_CODEX_SECRET','ORBIT_FORGE_CODEX_ORIGIN','ORBIT_ENV','ORBIT_FORGE_CODEX_LOOPBACK_HTTP'] as const;
+  const previous=Object.fromEntries(keys.map(key=>[key,process.env[key]])),originalFetch=globalThis.fetch;
+  let calls=0;
+  try{
+    process.env.ORBIT_FORGE_CODEX_SECRET='synthetic-gateway-secret-for-testing-only';
+    process.env.ORBIT_FORGE_CODEX_ORIGIN='http://127.0.0.1:12345';process.env.ORBIT_ENV='development';process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP='1';
+    globalThis.fetch=async input=>{assert.ok(input instanceof Request);calls++;assert.ok(input.headers.get('x-orbit-signature'));return new Response('{}',{status:503,headers:{'content-type':'application/json'}})};
+    await assert.rejects(callForgeRunGateway({operation:'run_enqueue',actorId:'synthetic'}));
+    assert.equal(calls,1);
+  }finally{globalThis.fetch=originalFetch;for(const key of keys){if(previous[key]===undefined)delete process.env[key];else process.env[key]=previous[key]}}
+});
+
+test('Workspace persiste despacho, falha, sincronização e cancelamento remoto',async t=>{
+  if(String(orbitContextRuntime)!=='prod'){t.skip('Exclusivo do runtime Workspace');return}
+  if(!process.env.DATABASE_URL){t.skip('DATABASE_URL necessário para schema temporário');return}
+  const keys=['ORBIT_FORGE_CODEX_SECRET','ORBIT_FORGE_CODEX_ORIGIN','ORBIT_ENV','ORBIT_FORGE_CODEX_LOOPBACK_HTTP'] as const;
+  const previous=Object.fromEntries(keys.map(key=>[key,process.env[key]])),originalFetch=globalThis.fetch;
+  const secret='synthetic-gateway-secret-for-testing-only';const schema='execution_remote_test_'+randomUUID().replaceAll('-','');
+  const root=await mkdtemp(join('/dev/shm','orbit-remote-fixture-'));const db=new Db();let created=false;
+  const plugins=new PluginRegistry();plugins.register(definePlugin({id:'ai',name:'Synthetic AI',version:'1.0.0',capabilities:[],actions:[]}));
+  const service=new CardExecutionService(db,new FeaturesService(db),new ProjectRegistry(db),new OrbitEvents(),plugins);
+  let remoteStatus='running',failure=false,enqueueCalls=0;const operations:string[]=[];let localCalls=0;
+  try{
+    await db.query(`CREATE SCHEMA ${schema}`);created=true;await db.pool.end();db.pool=new Pool({connectionString:process.env.DATABASE_URL,options:`-c search_path=${schema},public`});
+    await db.query(await readFile(resolve(__dirname,'../../sql/schema.sql'),'utf8'));await db.query(await readFile(resolve(__dirname,'../../sql/pre-022-compat.sql'),'utf8'));await migrateVersions(db.pool);
+    const user=(await db.one("INSERT INTO users(name,email,password_hash) VALUES('Test',$1,'test') RETURNING id",[randomUUID()+'@example.invalid']))!.id;
+    const board=await createBoardFixture(db,'Test',user);await db.query("INSERT INTO board_members(board_id,user_id,role) VALUES($1,$2,'owner')",[board,user]);
+    const list=(await db.one("INSERT INTO lists(board_id,title,position) VALUES($1,'Ready',0) RETURNING id",[board]))!.id;
+    const card=(await db.one("INSERT INTO cards(list_id,title,description) VALUES($1,'Card','Description') RETURNING id",[list]))!.id;
+    const project=(await db.one("INSERT INTO ai_projects(owner_id,name,local_path) VALUES($1,'Project',$2) RETURNING id",[user,root]))!.id;
+    await writeFile(join(root,'orbit.yaml'),'default_executor: codex\npermissions: [filesystem.read, process.execute]\n');
+    process.env.ORBIT_FORGE_CODEX_SECRET=secret;process.env.ORBIT_FORGE_CODEX_ORIGIN='http://127.0.0.1:12345';process.env.ORBIT_ENV='development';process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP='1';
+    globalThis.fetch=async input=>{
+      assert.ok(input instanceof Request);const body=await input.text(),headers=input.headers,url=new URL(input.url);
+      const signature=createHmac('sha256',secret).update(['orbit-service-v1','POST',url.pathname,headers.get('x-orbit-audience'),headers.get('x-orbit-expires'),headers.get('x-orbit-nonce'),headers.get('x-orbit-request-id'),createHash('sha256').update(body).digest('hex')].join('\n')).digest('hex');
+      assert.equal(headers.get('x-orbit-signature'),signature);const payload=JSON.parse(body);operations.push(payload.operation);
+      if(payload.operation==='run_enqueue'){enqueueCalls++;if(failure)return new Response('{}',{status:503});return Response.json({id:payload.run.sourceRunId,status:'queued'})}
+      if(payload.operation==='run_cancel'){remoteStatus='cancelled';return Response.json({id:payload.sourceRunId})}
+      return Response.json({id:payload.sourceRunId,status:remoteStatus,stage:remoteStatus,logs:Number(payload.afterLogId)===0?[{id:'1',stage:'executor',message:'synthetic event'}]:[]});
+    };
+    const executor=service.executors.get('codex');executor.execute=async()=>{localCalls++;throw new Error('executor local não deve ser chamado')};
+    await service.save(card,user,{...emptyConfig(),enabled:true,project_id:project,executor:'codex',action:'analyze',permissions:['filesystem.read','process.execute']});
+    const run=await service.enqueue(card,user,{request_key:'accepted'});assert.equal((await service.enqueue(card,user,{request_key:'accepted'})).id,run.id);assert.equal(enqueueCalls,1);
+    await service.tick();assert.equal(localCalls,0);
+    const detail=await service.runDetail(run.id,user);assert.equal(detail.status,'running');assert.equal(detail.logs.filter(log=>log.message==='synthetic event').length,1);
+    await service.runDetail(run.id,user);assert.equal((await db.one('SELECT count(*)::int n FROM card_run_logs WHERE run_id=$1 AND message=$2',[run.id,'synthetic event']))?.n,1);
+    await service.cancel(run.id,user);assert.equal((await service.runDetail(run.id,user)).status,'cancelled');assert.ok(operations.includes('run_cancel'));
+    failure=true;await assert.rejects(service.enqueue(card,user,{request_key:'failed'}));
+    const failed=await db.one("SELECT status,stage FROM card_runs WHERE card_id=$1 AND request_key='failed'",[card]);assert.equal(failed?.status,'failed');assert.equal(failed?.stage,'dispatch');assert.equal(localCalls,0);
+  }finally{
+    globalThis.fetch=originalFetch;for(const key of keys){if(previous[key]===undefined)delete process.env[key];else process.env[key]=previous[key]}
+    service.onModuleDestroy();try{if(created)await db.query(`DROP SCHEMA ${schema} CASCADE`)}finally{await db.onModuleDestroy();await rm(root,{recursive:true,force:true})}
+  }
 });

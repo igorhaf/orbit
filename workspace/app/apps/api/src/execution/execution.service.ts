@@ -244,7 +244,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(!Number.isSafeInteger(limit)||limit<1||limit>100||!Number.isSafeInteger(offset)||offset<0||offset>10000||filters.category!==undefined&&!discoveryCategories.includes(filters.category as typeof discoveryCategories[number]))throw new HttpException('Filtro inválido.',400);
     try{return await readExecutionDiscoveries(this.db,record,user,{limit,offset,...(filters.category?{category:filters.category as typeof discoveryCategories[number]}:{})})}catch{throw new HttpException('Journal indisponível para consulta autorizada.',503)}
   }
-  async enqueue(id:string,user:string,body:{request_key?:string;workspace_mode?:'isolated'}){
+  async enqueue(id:string,user:string,body:{request_key?:string;workspace_mode?:'isolated';expected_card_revision?:number}){
     assertAiCodeDevelopmentAllowed(orbitContextRuntime);
     const remote=String(orbitContextRuntime)==='prod';
     if(!remote)assertLocalCodeExecutionAllowed(orbitContextRuntime);
@@ -252,8 +252,10 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const card=await this.card(id,user,true),config=await this.config(id);
     if(body.workspace_mode!==undefined&&body.workspace_mode!=='isolated')throw new HttpException('Modo de workspace inválido.',400);
     if(remote&&body.workspace_mode==='isolated')throw new HttpException({code:'forge_isolated_checkout_unavailable',message:'Esta execução requer workspace compartilhado; checkout isolado remoto ainda não está habilitado.'},409);
+    if(body.expected_card_revision!==undefined&&(!Number.isSafeInteger(body.expected_card_revision)||body.expected_card_revision<1))throw new HttpException('Revisão esperada inválida.',400);
     // A repeated request retains the original run even if HEAD or the card changed.
-    if(body.request_key){const previous=await this.db.one('SELECT id,status FROM card_runs WHERE card_id=$1 AND request_key=$2',[id,body.request_key]);if(previous)return {id:previous.id,status:previous.status};}
+    if(body.request_key){const previous=await this.db.one('SELECT id,status,user_id,card_revision FROM card_runs WHERE card_id=$1 AND request_key=$2',[id,body.request_key]);if(previous){if(body.expected_card_revision!==undefined&&(previous.user_id!==user||previous.card_revision!==body.expected_card_revision))throw new HttpException('A chave de execução pertence a outra revisão ou ator.',409);return {id:previous.id,status:previous.status};}}
+    if(body.expected_card_revision!==undefined&&card.card_revision!==body.expected_card_revision)throw new HttpException('O cartão mudou desde a revisão solicitada.',409);
     if(!config.enabled)throw new HttpException('Habilite a execução neste cartão.',409);
     if(remote&&config.executor!=='codex')throw new HttpException({code:'forge_executor_required',message:'No Workspace, a execução de desenvolvimento precisa usar o executor Codex do Forge.'},409);
     if(remote&&config.integrations.length)throw new HttpException({code:'forge_integrations_unavailable',message:'A execução com integrações ainda não está ligada ao catálogo e às conexões do Forge.'},409);
@@ -290,6 +292,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
           await client.query("UPDATE card_runs SET metadata=jsonb_set(COALESCE(metadata,'{}'::jsonb),'{forge_remote}',$2::jsonb,true) WHERE id=$1",[inserted.id,JSON.stringify({dispatch_digest:remoteDispatch.dispatchDigest,context_manifest_id:record.id,context_manifest_hash:record.manifest.integrityHash,prompt_hash:remoteDispatch.promptHash,state:'queued'})]);
         }
       });
+      if(body.expected_card_revision!==undefined&&(run.user_id!==user||run.card_revision!==body.expected_card_revision))throw new HttpException('A chave de execução pertence a outra revisão ou ator.',409);
       await client.query('COMMIT');committed=true;this.events.boardChanged(card.board_id,'orbit');
       if(remoteDispatch){
         try{

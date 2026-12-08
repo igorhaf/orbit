@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.17.161",
+  "version": "1.17.173",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -965,11 +965,8 @@
         "target": "apps/api/src/plugins/card-layouts.ts",
         "runtimes": [
           "dev",
-          "safdoulas",
-          "suinda",
           "gastro-oceanica",
-          "rumo",
-          "adope"
+          "rumo"
         ]
       },
       {

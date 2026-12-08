@@ -62,3 +62,78 @@ test('detail pagina eventos por cursor e preserva autorização',async()=>{
   await assert.rejects(repository.detail('actor','run','project','-1'),/Cursor de eventos inválido/);
   authorized=false;assert.equal(await repository.detail('other','run','project','0'),null);
 });
+
+test('cancelamento remoto exige ator e projeto e solicita interrupção ao worker',async()=>{
+  const calls:{sql:string;params:unknown[]}[]=[];
+  const client={query:async(sql:string,params:unknown[]=[])=>{
+    calls.push({sql,params});
+    if(sql.startsWith('UPDATE workspace_codex_runs'))return {rows:params[1]===base.actorId&&params[2]==='forge-project'?[{source_run_id:base.sourceRunId,status:'running'}]:[]};
+    return {rows:[]};
+  },release:()=>{}};
+  const repository=new WorkspaceRunRepository({pool:{connect:async()=>client},one:async()=>({cancel_requested:true})} as unknown as Db);
+  assert.equal(await repository.cancel('other',base.sourceRunId,'forge-project'),null);
+  assert.equal(await repository.cancel(base.actorId,base.sourceRunId,'other'),null);
+  assert.equal((await repository.cancel(base.actorId,base.sourceRunId,'forge-project'))?.status,'running');
+  const updates=calls.filter(call=>call.sql.startsWith('UPDATE workspace_codex_runs'));
+  assert.equal(updates.length,3);
+  for(const update of updates){assert.match(update.sql,/source_run_id=\$1 AND actor_id=\$2 AND forge_project_id=\$3/);assert.match(update.sql,/cancel_requested=true/)}
+  const controller=new AbortController();await repository.heartbeat(base.sourceRunId,controller);assert.equal(controller.signal.aborted,true);
+  assert.equal(calls.filter(call=>call.sql==='COMMIT').length,3);
+});
+
+test('cancelamento concorrente mantém autoridade e não reivindica trabalho local',async()=>{
+  const calls:{sql:string;params:unknown[]}[]=[];
+  const client={query:async(sql:string,params:unknown[]=[])=>{
+    calls.push({sql,params});
+    if(sql.startsWith('UPDATE workspace_codex_runs'))return {rows:params[1]===base.actorId&&params[2]==='forge-project'?[{source_run_id:base.sourceRunId,status:'running'}]:[]};
+    return {rows:[]};
+  },release:()=>{}};
+  const repository=new WorkspaceRunRepository({pool:{connect:async()=>client}} as unknown as Db);
+  const results=await Promise.all([
+    repository.cancel(base.actorId,base.sourceRunId,'forge-project'),
+    repository.cancel('another-actor',base.sourceRunId,'forge-project'),
+    repository.cancel(base.actorId,base.sourceRunId,'another-project'),
+  ]);
+  assert.equal(results[0]?.status,'running');assert.equal(results[1],null);assert.equal(results[2],null);
+  assert.equal(calls.filter(({sql})=>sql==='COMMIT').length,3);
+  assert.ok(calls.every(({sql})=>!sql.includes('card_runs')&&!sql.includes("SET status='running'")));
+  const update=calls.find(({sql})=>sql.startsWith('UPDATE workspace_codex_runs'))!.sql;
+  assert.match(update,/status=CASE WHEN status='queued' THEN 'cancelled' ELSE status END/);
+  assert.match(update,/source_run_id=\$1 AND actor_id=\$2 AND forge_project_id=\$3/);
+});
+
+test('cancelamento e conclusão concorrentes preservam autoridade e estados terminais no PostgreSQL',async t=>{
+  if(!process.env.DATABASE_URL){t.skip('DATABASE_URL necessário para schema temporário');return}
+  const {Pool}=await import('pg');const {randomUUID}=await import('node:crypto');
+  const schema='remote_run_test_'+randomUUID().replaceAll('-','');
+  const admin=new Pool({connectionString:process.env.DATABASE_URL});let pool:InstanceType<typeof Pool>|undefined;
+  try{
+    await admin.query(`CREATE SCHEMA ${schema}`);
+    pool=new Pool({connectionString:process.env.DATABASE_URL,options:`-c search_path=${schema}`});
+    await pool.query(`CREATE TABLE workspace_codex_runs(source_run_id uuid PRIMARY KEY, actor_id uuid NOT NULL, forge_project_id uuid NOT NULL, source_card_id uuid NOT NULL, card_revision integer NOT NULL, status text NOT NULL, stage text NOT NULL, worker_id text, cancel_requested boolean NOT NULL DEFAULT false, heartbeat_at timestamptz, started_at timestamptz, finished_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(), output jsonb, error text)`);
+    await pool.query('CREATE TABLE workspace_codex_run_logs(source_run_id uuid,stage text,message text)');
+    const db={pool,one:async(sql:string,params:unknown[])=>{const result=await pool!.query(sql,params);return result.rows[0]}} as unknown as Db;
+    const repository=new WorkspaceRunRepository(db);const project=randomUUID(),otherProject=randomUUID();
+    const insert=async(id:string,status:string,worker:string|null)=>pool!.query('INSERT INTO workspace_codex_runs(source_run_id,actor_id,forge_project_id,source_card_id,card_revision,status,stage,worker_id,heartbeat_at) VALUES($1,$2,$3,$4,$5,$6,$6,$7,now())',[id,base.actorId,project,base.sourceCardId,base.cardRevision,status,worker]);
+    const running=randomUUID();await insert(running,'running',repository.workerId);
+    assert.equal(await repository.cancel(randomUUID(),running,project),null);
+    assert.equal(await repository.cancel(base.actorId,running,otherProject),null);
+    await repository.cancel(base.actorId,running,project);
+    await repository.finish(running,'success',{summary:'synthetic',outputs:[]});
+    const row=(await pool.query('SELECT status,source_card_id,card_revision FROM workspace_codex_runs WHERE source_run_id=$1',[running])).rows[0];
+    assert.equal(row.status,'cancelled');assert.equal(row.source_card_id,base.sourceCardId);assert.equal(row.card_revision,base.cardRevision);
+    await repository.finish(running,'success');assert.equal((await pool.query('SELECT status FROM workspace_codex_runs WHERE source_run_id=$1',[running])).rows[0].status,'cancelled');
+    const completed=randomUUID();await insert(completed,'running',repository.workerId);
+    await repository.finish(completed,'success');
+    await repository.cancel(base.actorId,completed,project);
+    assert.equal((await pool.query('SELECT status FROM workspace_codex_runs WHERE source_run_id=$1',[completed])).rows[0].status,'success');
+    const queued=randomUUID();await insert(queued,'queued',null);
+    const [cancelled,claimed]=await Promise.all([repository.cancel(base.actorId,queued,project),repository.claim()]);
+    assert.ok(cancelled);const final=(await pool.query('SELECT status,cancel_requested,worker_id FROM workspace_codex_runs WHERE source_run_id=$1',[queued])).rows[0];
+    assert.equal(final.cancel_requested,true);
+    if(claimed){assert.equal(claimed.source_run_id,queued);assert.equal(final.status,'running');await repository.finish(queued,'success');assert.equal((await pool.query('SELECT status FROM workspace_codex_runs WHERE source_run_id=$1',[queued])).rows[0].status,'cancelled')}
+    else assert.equal(final.status,'cancelled');
+    assert.equal(await repository.claim(),undefined);
+    assert.equal((await pool.query("SELECT count(*)::int n FROM workspace_codex_runs WHERE status='running'")).rows[0].n,0);
+  }finally{await pool?.end();try{await admin.query(`DROP SCHEMA IF EXISTS ${schema} CASCADE`)}finally{await admin.end()}}
+});
