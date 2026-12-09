@@ -2,6 +2,7 @@ import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { buildCatalog } from './catalog.mjs';
+import { validateScaffoldManifest, coreApprovalSnapshot, clearCoreApproval, writeCoreApproval } from './core-scaffold.mjs';
 
 const forbiddenTestSegments = new Set(['plugins']);
 const forbiddenTestMarkers = ['.postgres.', '.integration.', '.browser.'];
@@ -101,6 +102,17 @@ export function buildCoreValidationPlan(root, config) {
   const versionErrors = [];
   if (metadata.name !== corePackage.id || metadata.version !== corePackage.version) versionErrors.push('package.json e orbit.workspace.json divergem na versão da fonte Core.');
   if (JSON.stringify(sourceApi) !== JSON.stringify(forgeApi)) versionErrors.push('A versão de API projetada no Forge não corresponde à versão canônica mais recente.');
+  let scaffold;
+  try {
+    const ui = config.sharedPackages.filter(pkg => pkg.id === '@orbit/ui-source');
+    if (ui.length !== 1) throw new Error('Fonte canônica UI ausente ou duplicada.');
+    const uiMetadata = JSON.parse(readFileSync(resolve(root, ui[0].path, 'package.json'), 'utf8'));
+    if (uiMetadata.name !== ui[0].id || uiMetadata.version !== ui[0].version) throw new Error('Versão da fonte UI divergente.');
+    const directory = resolve(root, corePackage.path, 'scaffold');
+    const manifest = JSON.parse(readFileSync(resolve(directory, 'product-manifest.json'), 'utf8'));
+    if (!manifest.sourceFiles) throw new Error('Inventário dos módulos Core ausente.');
+    scaffold = validateScaffoldManifest(directory, manifest, { coreVersion: metadata.version, uiVersion: uiMetadata.version, coreApiVersion: sourceApi });
+  } catch (error) { versionErrors.push(`Scaffold Core inválido: ${error.message}`); }
 
   const catalog = buildCatalog(root, config, integrationRuntime.id, { cache: false });
   const targetCatalogs = (environment.targets || []).map(id => ({ id, result: buildCatalog(root, config, id, { cache: false }) }));
@@ -115,6 +127,7 @@ export function buildCoreValidationPlan(root, config) {
     command('forge-canonical-projection', '.', ['tools/orbit/cli.mjs', 'shared', 'check'], 'Confirma as projeções canônicas nos runtimes de produto antes da segunda etapa.'),
   ];
   const coreCommands = [
+    command('core-host-registry-contract', integrationRuntime.app, ['--import', 'tsx', '--test', '../../tools/orbit/core-scaffold.test.mjs'], 'Verifica o manifesto e o registry do host de produto.'),
     command('core-only-tests', integrationRuntime.app, ['--import', 'tsx', '--test', '--test-concurrency=1', ...coreTestFiles.map(path => `./${path}`)], 'Executa testes unitários da projeção Forge sem suítes de plugins, banco ou navegador.'),
     ...targetCatalogs.map(({ id }) => ({ id: `${id}-api-build`, cwd: `${runtimeFor(root, config, id).app}`, executable: 'npm', args: ['run', 'build', '-w', 'apps/api'], reason: `Compila o runtime ${id} contra a projeção do Core atual.` })),
   ];
@@ -128,6 +141,7 @@ export function buildCoreValidationPlan(root, config) {
     name: environment.name,
     mode: 'two-stage-validation',
     source: { package: metadata.name, packageVersion: metadata.version, coreApiVersion: sourceApi.version, pluginApiVersion: sourceApi.pluginApiVersion, releaseFormat: sourceApi.releaseFormat },
+    scaffold: scaffold ? { fingerprint: scaffold.fingerprint, status: 'planned' } : { status: 'blocked' },
     forge: { runtime: integrationRuntime.id, registeredPlugins: registeredPlugins.length, pluginIds: registeredPlugins.map(plugin => plugin.id).sort(), catalogDiagnostics: catalog.diagnostics.length },
     targets: targetCatalogs.map(({ id, result }) => ({ runtime: id, registeredPlugins: result.runtimes[0]?.plugins.filter(plugin => plugin.registered).map(plugin => plugin.id).sort() || [], catalogDiagnostics: result.diagnostics.length })),
     stages: [
@@ -155,13 +169,16 @@ function run(commandPlan, root) {
 
 export async function execute(_command, args, { root, config }) {
   if (args[0] !== 'verify') throw new Error('Use: npm run orbit -- core verify [--run].');
-  const unsupported = args.filter(arg => !['verify', '--run'].includes(arg));
+  const unsupported = args.filter(arg => !['verify', '--run', '--no-receipt'].includes(arg));
   if (unsupported.length) throw new Error(`Argumentos não suportados: ${unsupported.join(', ')}.`);
+  const shouldRun = args.includes('--run');
+  const noReceipt = args.includes('--no-receipt');
+  if (shouldRun && !noReceipt) clearCoreApproval(root);
   const plan = buildCoreValidationPlan(root, config);
   if (!plan.ok) return { ...plan, verificationStatus: 'blocked' };
-  const shouldRun = args.includes('--run');
   if (!shouldRun) return plan;
 
+  const before = coreApprovalSnapshot(root, config);
   const results = [];
   for (const stage of plan.stages) {
     stage.status = 'running';
@@ -170,11 +187,19 @@ export async function execute(_command, args, { root, config }) {
       results.push(result);
       if (result.status !== 'passed') {
         stage.status = 'failed';
+        plan.scaffold.status = 'blocked';
         for (const pending of plan.stages.filter(item => item.status === 'planned')) pending.status = 'blocked';
         return { ...plan, ok: false, verificationStatus: 'failed', commandResults: results };
       }
     }
     stage.status = 'passed';
   }
+  const after = coreApprovalSnapshot(root, config);
+  if (JSON.stringify(before) !== JSON.stringify(after)) {
+    plan.scaffold.status = 'blocked';
+    return { ...plan, ok: false, verificationStatus: 'failed', commandResults: results, blockers: [...plan.blockers, { code: 'core-input-changed', message: 'Fontes de aprovação mudaram durante a validação.' }] };
+  }
+  if (!noReceipt) writeCoreApproval(root, after);
+  plan.scaffold.status = 'passed';
   return { ...plan, verificationStatus: 'passed', commandResults: results, approvedCoreApiVersion: plan.source.coreApiVersion };
 }

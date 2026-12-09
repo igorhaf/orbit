@@ -1,0 +1,14 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: var(--orbit-text, #1c2936); background: var(--orbit-background, #f5f7f9); }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { padding: 1rem clamp(1rem, 3vw, 2.5rem); background: var(--orbit-surface, white); border-bottom: 1px solid var(--orbit-border, #dce2e7); }
+main { width: 100%; padding: clamp(1rem, 3vw, 2.5rem); }
+.login { max-width: 28rem; margin: 3rem auto; }
+form, label { display: grid; gap: .5rem; }
+form { gap: 1rem; }
+input, select, button { font: inherit; padding: .65rem; border: 1px solid var(--orbit-border, #b8c3cc); border-radius: .4rem; }
+button { cursor: pointer; }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.profile { max-width: 24rem; margin-bottom: 1rem; }
+details { padding: 1rem; background: var(--orbit-surface, white); border: 1px solid var(--orbit-border, #dce2e7); border-radius: .4rem; }
+summary { cursor: pointer; }

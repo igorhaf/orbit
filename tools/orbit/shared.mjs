@@ -168,7 +168,7 @@ export async function reconcileShared(context, options = {}) {
     else runtimes.set(runtime.id, runtime);
   }
   if (!runtimes.size) diagnostic('missing-runtimes', 'Shared reconciliation requires at least one configured runtime.');
-  const locks = new Map(), snapshots = [], targets = new Set(), ownedPackages = new Set();
+  const locks = new Map(), snapshots = [], targets = new Set(), ownedPackages = new Set(), acceptedProjections = new Map();
   for (const runtime of runtimes.values()) {
     try {
       safePath(root, runtime.app);
@@ -253,6 +253,16 @@ export async function reconcileShared(context, options = {}) {
     } else if (latestVersion && compareVersion(pkg.version, latestVersion) > 0 && !diagnostics.some(item => item.package === pkg.id)) {
       releases.push({ id: pkg.id, previous: latestVersion, next: pkg.version, automatic: false });
     }
+    for (const file of snapshot.files) {
+      const hosts = [...runtimes.values()].filter(runtime => !file.runtimes || file.runtimes.includes(runtime.id));
+      const copies = hosts.map(runtime => {
+        const path = `${runtime.app}/${file.target}`, absolute = safePath(root, path);
+        return { path, hash: existsSync(absolute) && lstatSync(absolute).isFile() ? digest(readFileSync(absolute)) : null };
+      });
+      if (options.acceptIdenticalProjections === true && copies.length && copies.every(copy => copy.hash !== null && copy.hash === copies[0].hash)) {
+        for (const copy of copies) acceptedProjections.set(copy.path, copy.hash);
+      }
+    }
     for (const runtime of runtimes.values()) {
       const before = locks.get(runtime.id)?.value?.packages.find(item => item.id === pkg.id);
       for (const file of snapshot.files.filter(item => !item.runtimes || item.runtimes.includes(runtime.id))) {
@@ -263,7 +273,8 @@ export async function reconcileShared(context, options = {}) {
           const actual = existsSync(absolute) ? digest(readFileSync(absolute)) : null;
           const oldHash = before?.files[file.target];
           if (actual !== file.sha256 && ((actual !== null && actual !== oldHash) || (actual === null && oldHash !== undefined))) {
-            diagnostic('local-drift', 'Projection has an independent edit or deletion; reconcile it explicitly before releasing.', { runtime: runtime.id, package: pkg.id, path });
+            if (actual !== null && acceptedProjections.get(path) === actual) add(path, file.contents, pkg.id);
+            else diagnostic('local-drift', 'Projection has an independent edit or deletion; reconcile it explicitly before releasing.', { runtime: runtime.id, package: pkg.id, path });
           } else if (actual !== file.sha256) add(path, file.contents, pkg.id);
         } catch (error) { diagnostic('invalid-destination', error.message, { runtime: runtime.id, package: pkg.id, path }); }
       }
@@ -304,6 +315,7 @@ export async function reconcileShared(context, options = {}) {
       if (!Array.isArray(options.writeScope)) throw new Error('writeScope must be an array of exact workspace-relative file paths.');
       scope = new Set(options.writeScope.map(path => relative(realpathSync(root), safePath(root, path)).split(sep).join('/')));
     }
+    if (options.allowWrite === true && options.acceptIdenticalProjections === true && !scope) throw new Error('An explicit writeScope is required when accepting identical projections.');
     for (const entry of entries) {
       const outside = relative(projectRoot, safePath(root, entry.path));
       if (outside === '..' || outside.startsWith(`..${sep}`) || isAbsolute(outside) || scope && !scope.has(entry.path)) requiredScope.push(entry.path);
@@ -320,6 +332,10 @@ export async function reconcileShared(context, options = {}) {
     for (const lock of locks.values()) {
       const path = safePath(root, lock.path), current = existsSync(path) ? digest(readFileSync(path)) : null;
       if (current !== lock.before) throw new Error(`Shared lock changed while planning: ${lock.path}`);
+    }
+    for (const [path, expected] of acceptedProjections) {
+      const absolute = safePath(root, path);
+      if (!existsSync(absolute) || !lstatSync(absolute).isFile() || digest(readFileSync(absolute)) !== expected) throw new Error(`Projection changed while planning: ${path}`);
     }
     persistSharedPlan(root, entries);
     context.config.sharedPackages = structuredClone(raw.sharedPackages);
@@ -360,6 +376,7 @@ export async function execute(command, args, context) {
       { name: 'audit', usage: 'shared audit', purpose: 'List generic identical promotion candidates and preserved differences.' },
       { name: 'check', usage: 'shared check [--runtime id]', purpose: 'Verify package mappings, projections and locks without writing.' },
       { name: 'sync', usage: 'shared sync [--write] [--runtime id]', purpose: 'Plan or write deterministic projections and locks.' },
+      { name: 'reconcile', usage: 'shared reconcile [--files paths] [--packages ids] [--scope paths] [--project-root path] [--release patch|minor|major] [--accept-identical-projections] [--write]', purpose: 'Plan or release canonical sources; accepting identical projection drift requires explicit full write scope.' },
       { name: 'bump', usage: 'shared bump <package-id> patch|minor|major [--write]', purpose: 'Plan or apply a package source version increment before sync.' },
     ],
     notes: ['A release requires an explicit version bump.', 'Review the sync plan before using --write.'],
@@ -370,12 +387,13 @@ export async function execute(command, args, context) {
     for (let index = 1; index < args.length; index++) {
       const flag = args[index];
       if (flag === '--write') { flags.write = true; continue; }
+      if (flag === '--accept-identical-projections') { flags.acceptIdenticalProjections = true; continue; }
       if (!['--files', '--scope', '--project-root', '--release', '--packages'].includes(flag)) throw new Error(`Unknown reconcile argument: ${flag}`);
       const value = args[++index];
       if (!value || value.startsWith('--')) throw new Error(`${flag} requires a value.`);
       flags[flag.slice(2)] = value;
     }
-    return reconcileShared(context, { changedFiles: flags.files?.split(',').filter(Boolean), writeScope: flags.scope?.split(',').filter(Boolean), projectRoot: flags['project-root'], allowWrite: flags.write === true, release: flags.release, packageIds: flags.packages?.split(',') });
+    return reconcileShared(context, { acceptIdenticalProjections: flags.acceptIdenticalProjections === true, changedFiles: flags.files?.split(',').filter(Boolean), writeScope: flags.scope?.split(',').filter(Boolean), projectRoot: flags['project-root'], allowWrite: flags.write === true, release: flags.release, packageIds: flags.packages?.split(',') });
   }
   if (operation === 'bump') {
     const [ , id, increment] = args;

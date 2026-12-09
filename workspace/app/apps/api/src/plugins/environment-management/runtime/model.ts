@@ -1,7 +1,8 @@
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-export const APPLICATION_IDS = ['orbit', 'orbit-dev', 'suinda', 'safdoulas', 'gastro-oceanica', 'rumo', 'adope'] as const;
+export const APPLICATION_IDS = ['orbit', 'orbit-dev', 'gastro-oceanica', 'rumo'] as const;
+const RESERVED_ARCHIVED_IDS = new Set(['safdoulas', 'suinda', 'adope']);
 export type Action = 'start' | 'stop' | 'restart';
 export type Application = {
   id: string; name: string; path: string; webUrl: string; apiUrl: string;
@@ -20,7 +21,7 @@ export function readRegistry(): Registry {
   const ids = new Set<string>();
   for (const app of result.applications) {
     const known = (APPLICATION_IDS as readonly string[]).includes(app.id);
-    if (ids.has(app.id) || !known && !isGeneratedProduct(root, app)) throw new Error('Aplicação inválida no registro');
+    if (RESERVED_ARCHIVED_IDS.has(app.id) || ids.has(app.id) || !known && !isGeneratedProduct(root, app)) throw new Error('Aplicação inválida no registro');
     ids.add(app.id);
     if (app.monitoringOnly === true && app.nativeReady !== false) throw new Error('Aplicações somente de monitoramento não podem habilitar ações nativas');
     if (!Array.isArray(app.components) || app.components.length !== 2 || new Set(app.components.map(c => c.kind)).size !== 2) throw new Error('Componentes de aplicação inválidos');
@@ -39,7 +40,7 @@ function generatedProducts(root: string, registered: Set<string>): Application[]
     if (!lstatSync(products).isDirectory() || lstatSync(products).isSymbolicLink()) return [];
     return readdirSync(products, { withFileTypes: true }).flatMap(entry => {
       const id = entry.name;
-      if (!entry.isDirectory() || entry.isSymbolicLink() || registered.has(id) || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id)) return [];
+      if (!entry.isDirectory() || entry.isSymbolicLink() || registered.has(id) || RESERVED_ARCHIVED_IDS.has(id) || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id)) return [];
       const directory = resolve(products, id), profilePath = resolve(directory, 'product.profile.json');
       try {
         const directoryStat = lstatSync(directory), profileStat = lstatSync(profilePath);

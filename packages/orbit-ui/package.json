@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.4.106",
+  "version": "1.4.120",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -387,6 +387,14 @@
       {
         "source": "src/plugins/card-layouts/CardTypeSelector.tsx",
         "target": "apps/web/plugins/card-layouts/CardTypeSelector.tsx"
+      },
+      {
+        "source": "src/plugins/card-layouts/FacetBackfillPanel.tsx",
+        "target": "apps/web/plugins/card-layouts/FacetBackfillPanel.tsx"
+      },
+      {
+        "source": "src/plugins/card-layouts/facet-backfill.logic.ts",
+        "target": "apps/web/plugins/card-layouts/facet-backfill.logic.ts"
       },
       {
         "source": "src/plugins/card-layouts/CardTypesPage.tsx",

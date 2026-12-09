@@ -1,0 +1,7 @@
+# Host inicial Orbita
+
+O scaffold é candidato e não constitui aprovação do gate Forge → Core. Cada produto usa seu próprio banco isolado; aplique nele a migration do host antes de iniciar a API. Configure `DATABASE_URL` e, para provisionar explicitamente o primeiro ROOT, `ORBIT_ROOT_NAME`, `ORBIT_ROOT_EMAIL` e `ORBIT_ROOT_PASSWORD` no ambiente da API. Não há credenciais padrão. O bootstrap é idempotente, não promove contas existentes e falha se o email já pertencer a outra conta. Remova as variáveis de bootstrap após o provisionamento e mantenha-as fora de logs e arquivos versionados.
+
+A web encaminha `/api` à API definida em `ORBIT_API_URL`. A sessão permanece somente em memória e expira após oito horas; sair revoga a sessão. O seletor de perfis consulta o catálogo atual e a simulação ROOT usa dados genéricos sintéticos, somente leitura. Rotas sem fixture não são disponibilizadas. O registry apresenta apenas metadados; não executa ações de plugins. Nenhum domínio é ativado pelo host.
+
+No diretório `app` do produto, instale as dependências e aplique a migration uma única vez ao banco isolado: `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f apps/api/sql/migrations/001_core_host.sql`. Execute `npm run build`, seguido de `npm run start:api` e `npm run start:web` em processos separados. Configure `ORBIT_API_URL` para o endereço da API antes de compilar a web. A migration inicial não é reaplicável; o provisionamento ROOT ocorre ao iniciar a API.

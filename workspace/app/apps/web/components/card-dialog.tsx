@@ -32,6 +32,7 @@ import { remember } from "@/lib/history";
 import { cardDescriptionText } from "@/lib/card-description";
 import { Modal, useConfirmModal } from "./ui";
 import { RichText } from "./rich-text";
+import { CardFacetsPanel } from "./card-facets";
 import { CardDescriptionEditor } from "./card-description-editor";
 import { CardAttachments } from "./card-attachments";
 import { CardDatesPanel, CardLabelsPanel } from "./card-extras";
@@ -500,6 +501,7 @@ export function CardDialog({
             <div className="pl-0 sm:pl-8">
               {['normal','template'].includes(card.kind||'normal')&&<CardTypeSelector cardId={card.id} onChanged={onChanged}/>}
               {recordContent}
+              {!managedRecord && <CardFacetsPanel key={card.id} cardId={card.id} />}
               {!managedRecord&&<CardPlugins model={cardPlugins}/>}
               <CardArchitectureImpact cardId={card.id} boardId={board.id}/>
               <CardPluginFields key={card.id+cardPlugins.state.selected.join()} cardId={card.id} model={cardPlugins}/>

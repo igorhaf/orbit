@@ -9,6 +9,27 @@ import {runProjectChecks} from './project-checks';
 import {PluginRegistry,filesystemPlugin} from './registries';
 import {LocalCommandExecutor,SshCommandExecutor} from '../delivery/executors';
 import {ExecutionInput} from './types';
+import {codexExecutionArgs,codexExecutionEnvelope} from './codex-executor';
+
+test('Codex envelope permits the validated leased root and preserves execution boundaries',()=>{
+  const envelope=codexExecutionEnvelope('implement-feature',['filesystem.read','filesystem.write'],'Demand');
+  assert.match(envelope,/project root validated for this run while its Orbit Core write lease is active/);
+  assert.match(envelope,/restrict changes to the authorized write scope/);
+  assert.match(envelope,/Never modify Git refs, the index, or worktree metadata/);
+  assert.match(envelope,/Never read credentials or contact external services/);
+  assert.doesNotMatch(envelope,/original checkout/);
+  assert.ok(envelope.endsWith('\n\nDemand'));
+});
+
+test('Codex argv disables plugins in isolated and shared execution',()=>{
+  for(const writable of [true,false]){
+    const args=codexExecutionArgs(true,writable,'/checkout','/output');
+    assert.deepEqual(args,['exec','--disable','plugins','--ignore-user-config','--sandbox',writable?'workspace-write':'read-only','-c','approval_policy="never"','-c','mcp_servers={}','-c','sandbox_workspace_write.network_access=false','-c','sandbox_workspace_write.exclude_tmpdir_env_var=true','-c','sandbox_workspace_write.exclude_slash_tmp=true','--skip-git-repo-check','-c','mcp_servers={}','-C','/checkout','--json','--output-last-message','/output','-']);
+  }
+  for(const writable of [true,false]){
+    assert.deepEqual(codexExecutionArgs(false,writable,'/checkout','/output'),['exec','--disable','plugins','--ignore-user-config','--dangerously-bypass-approvals-and-sandbox','--skip-git-repo-check','-c','mcp_servers={}','-C','/checkout','--json','--output-last-message','/output','-']);
+  }
+});
 
 test('isolated host authority blocks external actions, checks and delivery before side effects',async()=>{
   const root=await mkdtemp(join(tmpdir(),'orbit-isolated-policy-'));

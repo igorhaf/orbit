@@ -1,0 +1,34 @@
+{
+  "format": 1,
+  "status": "candidate",
+  "coreApiVersion": {
+    "version": "1.0.1",
+    "pluginApiVersion": 1,
+    "releaseFormat": 1
+  },
+  "files": {
+    "README.md": "2a895541be8566f54e141d0312a8b793ff3e98cd840bb20e83273d480b5b0139",
+    "api/package.json": "568e9d81f9bb4e35e3ea3649b3ac6bc15946c06a3580c7b3d592dffab539746f",
+    "api/sql/migrations/001_core_host.sql": "522b568d2c12d9df5fee80d7dbf0efe3257540b24b45b6af12e74d40f50e58c6",
+    "api/src/access.ts": "483ec4259d650220389da234ef7f649d77055a371db4142b6811b170776c8e30",
+    "api/src/main.ts": "dd1183c965ea93b65c8b0748b5061ea9cb17c47288d635ce779313283d8dd19f",
+    "api/src/plugin-registry.ts": "b22ac1026d05fbeed4d625e2066d7ef7f823f38097456b0c4e2cadd5f08c80d3",
+    "api/tsconfig.json": "7b3754392a229612ec292c0a43ac34d1718df64888c26aa27864d37061f808ca",
+    "package.json": "14689e6ef1cc2b54749d50185a1baae474cb50ab74e0128174e80b11e3ead0ef",
+    "web/app/globals.css": "44c6ca9a644cf2defeb98c2e1b850d0c65555bbcc516cdaf9b4e2d6234a45c16",
+    "web/app/layout.tsx": "42d23278e9ace518f475ae8f24f14a237999e7a295274b17027e71124d38edff",
+    "web/app/page.tsx": "01907d586acf9ce5faed6cfc5f7e0b0cdb52bce8cd26a9ac81bbccb451f84a5f",
+    "web/next.config.ts": "790aba8a6c55926aa8047460e88c2217cf7798cb1057718d7a1a5160d044655a",
+    "web/package.json": "af9da7dcc5dd732cd16cde6c65bb7ced6641a412f8056e4eba01b65c7226f0bf",
+    "web/tsconfig.json": "84012265f711da93b0cd6a866029f42f27358eb31f5a32a2d88334585ea2bd01"
+  },
+  "source": "@orbit/core-source",
+  "coreVersion": "1.18.11",
+  "uiVersion": "1.4.120",
+  "sourceFiles": {
+    "src/access/privileges.ts": "8d5a46b6c7edb88664526bc66cf374710296a0ffd3f35f1fb1630a4845ebb064",
+    "src/access/profile-simulation-core.ts": "15d63709ad4150ef3b9f9517822fb42e4e13e7f34dbe4aec79ae5fa232452820",
+    "src/plugins/contract.ts": "c1db64eacf659661c972360bf96d0108b0b5e4cefffe14db20775467a5c144b3",
+    "src/execution/types.ts": "1a56b0e8080b547aec9b7762dccdc6e40de0afb984de2bd2cffe6e3c636611bc"
+  }
+}

@@ -20,6 +20,23 @@ function canonical(value:unknown):string{
   return JSON.stringify(value);
 }
 export function workspaceRunDigest(input:WorkspaceRunInput){const body:Partial<WorkspaceRunInput>={...input};delete body.dispatchDigest;return createHash('sha256').update(canonical(body)).digest('hex')}
+function evidenceHash(value:unknown){return createHash('sha256').update(canonical(value)).digest('hex')}
+export function sealRunOutput(value:unknown){
+  const output=scrub(value) as Record<string,unknown>;
+  if(output&&typeof output==='object'&&output.fileScopeEvidence)output.fileScopeEvidenceHash=evidenceHash(output.fileScopeEvidence);
+  return output;
+}
+export function verifiedRunOutput(value:unknown){
+  if(!value||typeof value!=='object'||Array.isArray(value))return value;
+  const output={...value as Record<string,unknown>};
+  if(output.fileScopeEvidence){
+    if(typeof output.fileScopeEvidenceHash!=='string'||output.fileScopeEvidenceHash!==evidenceHash(output.fileScopeEvidence)){
+      output.fileScopeEvidence={version:1,status:'unavailable',reason:'integrity_unverified'};
+      delete output.fileScopeEvidenceHash;
+    }
+  }
+  return output;
+}
 export function validateWorkspaceRunInput(value:unknown):WorkspaceRunInput{
   if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Snapshot de execução inválido.');
   const input=value as Record<string,unknown>;
@@ -79,12 +96,13 @@ export class WorkspaceRunRepository{
     const row=await this.db.one<{cancel_requested:boolean}>("UPDATE workspace_codex_runs SET heartbeat_at=now() WHERE source_run_id=$1 AND status='running' AND worker_id=$2 RETURNING cancel_requested",[id,this.workerId]);
     if(!row)signal.abort(new Error('A execução remota deixou de pertencer ao worker.'));else if(row.cancel_requested)signal.abort(new Error('Execução cancelada pelo Workspace.'));
   }
-  async finish(id:string,status:'success'|'failed'|'cancelled',output?:{summary:string;outputs:{type:string;label?:string;value:unknown}[]},error?:string){
+  async finish(id:string,status:'success'|'failed'|'cancelled',output?:{summary:string;outputs:{type:string;label?:string;value:unknown}[];fileScopeEvidence?:unknown},error?:string){
     const client=await this.db.pool.connect();try{
       await client.query('BEGIN');const lock=(await client.query('SELECT status,cancel_requested,worker_id FROM workspace_codex_runs WHERE source_run_id=$1 FOR UPDATE',[id])).rows[0];
       if(!lock||lock.worker_id!==this.workerId||lock.status!=='running'){await client.query('COMMIT');return}
       if(lock.cancel_requested)status='cancelled';
-      await client.query('UPDATE workspace_codex_runs SET status=$2,stage=$2,output=$3::jsonb,error=$4,finished_at=now(),heartbeat_at=now() WHERE source_run_id=$1',[id,status,output?JSON.stringify(scrub(output)):null,error?redact(error):null]);
+      if(status!=='success'&&output&&'fileScopeEvidence' in output)output={...output,fileScopeEvidence:{version:1,status:'unavailable',reason:'execution_or_lease_failed'}};
+      await client.query('UPDATE workspace_codex_runs SET status=$2,stage=$2,output=$3::jsonb,error=$4,finished_at=now(),heartbeat_at=now() WHERE source_run_id=$1',[id,status,output?JSON.stringify(sealRunOutput(output)):null,error?redact(error):null]);
       await client.query('INSERT INTO workspace_codex_run_logs(source_run_id,stage,message) VALUES($1,$2,$3)',[id,status,error?redact(error):`Execução ${status}.`]);
       await client.query('COMMIT');
     }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
@@ -98,7 +116,7 @@ export class WorkspaceRunRepository{
     if(!/^\d{1,20}$/.test(afterLogId))throw new Error('Cursor de eventos inválido.');
     const logs=await this.db.query<{id:string|number;stage:string;message:string;created_at:string}>('SELECT id,stage,message,created_at FROM workspace_codex_run_logs WHERE source_run_id=$1 AND id>$2::bigint ORDER BY id LIMIT 500',[sourceRunId,afterLogId]);
     const cursor=logs.length?String(logs[logs.length-1]!.id):afterLogId;
-    return {id:run.source_run_id,status:run.status,stage:run.stage,output:run.output,error:run.error,created_at:run.created_at,started_at:run.started_at,finished_at:run.finished_at,logs,logsCursor:cursor,logsHasMore:logs.length===500};
+    return {id:run.source_run_id,status:run.status,stage:run.stage,output:verifiedRunOutput(run.output),error:run.error,created_at:run.created_at,started_at:run.started_at,finished_at:run.finished_at,logs,logsCursor:cursor,logsHasMore:logs.length===500};
   }
   private async log(id:string,stage:string,message:string){await this.db.query('INSERT INTO workspace_codex_run_logs(source_run_id,stage,message) VALUES($1,$2,$3)',[id,stage,redact(message)])}
 }

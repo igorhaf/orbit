@@ -15,7 +15,7 @@ export async function assertIsolatedExecutionRoot(root:string){
   if(context&&await realpath(root)!==context.root)throw new Error('O executor não recebeu a worktree autorizada deste run.');
 }
 /** This requests the provider's sandbox; it is not an OS sandbox for arbitrary plugins. */
-export const isolatedCodexPolicy=(writable=true)=>['--ignore-user-config','--sandbox',writable?'workspace-write':'read-only','-c','approval_policy="never"','-c','mcp_servers={}','-c','sandbox_workspace_write.network_access=false','-c','sandbox_workspace_write.exclude_tmpdir_env_var=true','-c','sandbox_workspace_write.exclude_slash_tmp=true'];
+export const isolatedCodexPolicy=(writable=true)=>['--disable','plugins','--ignore-user-config','--sandbox',writable?'workspace-write':'read-only','-c','approval_policy="never"','-c','mcp_servers={}','-c','sandbox_workspace_write.network_access=false','-c','sandbox_workspace_write.exclude_tmpdir_env_var=true','-c','sandbox_workspace_write.exclude_slash_tmp=true'];
 export function assertIsolatedChecks(checks:readonly unknown[]){
   if(execution.getStore()&&checks.length)throw new Error('Verificações deste projeto exigem provisionamento e autoridade de efeitos externos ainda não homologados para worktree isolada.');
 }

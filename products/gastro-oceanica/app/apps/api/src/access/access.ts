@@ -1,3 +1,5 @@
+import {verifyInventoryRequest} from './environment-inventory-auth';
+import {orbitContextRuntime} from '../orbit-architecture';
 import {discoveryEditorialPermissions} from './editorial-permissions';
 import {boardMembershipAllowsPermission} from './board-membership';
 import type {PluginDefinition} from '../plugins/contract';
@@ -218,7 +220,7 @@ export class AccessService {
 @Injectable()
 export class AccessGuard implements CanActivate {
  constructor(@Inject(AccessService) private access:AccessService,@Inject(Db) private db:Db){}
- async canActivate(context:ExecutionContext){const req=context.switchToHttp().getRequest<AccessRequest>();const path=req.path;if(this.access.integrationRouteUnavailable(path))deny('Esta integração não está instalada neste ambiente.',404);
+ async canActivate(context:ExecutionContext){const req=context.switchToHttp().getRequest<AccessRequest>();const path=req.path;if(req.headers['x-orbit-inventory-signature']!==undefined){if(verifyInventoryRequest({method:req.method,path:req.originalUrl,remoteAddress:req.socket.remoteAddress,headers:req.headers,runtime:orbitContextRuntime,secret:process.env.ORBIT_RUNTIME_INVENTORY_SECRET}))return true;deny('Credencial de inventário inválida ou indisponível.',401);}if(this.access.integrationRouteUnavailable(path))deny('Esta integração não está instalada neste ambiente.',404);
   if(req.headers['x-orbit-profile-simulation']!==undefined&&!((req.method==='GET'&&['/auth/me','/plugins','/access/me','/access/profile-simulation','/access/profile-simulation-roles','/access/profile-simulation/context'].includes(path))||(req.method==='POST'&&path==='/access/profile-simulation')))deny('A simulação de perfil não pode acessar esta rota.',409);
   if(path==='/health'||(path==='/branding'&&req.method==='GET')||(path==='/auth/social/providers'&&req.method==='GET')||(req.method==='POST'&&['/auth/login','/auth/register','/auth/recovery','/auth/complete','/auth/email-change/complete','/auth/social/providers','/email/comments','/email/inbox','/integrations/alexa/orbit'].includes(path))||(path.startsWith('/auth/social/')&&((req.method==='POST'&&path.endsWith('/start'))||((req.method==='GET'||req.method==='POST')&&path.endsWith('/callback'))))||(/^\/(calendar\/(google|microsoft)|google\/drive|dropbox|mail\/(gmail|outlook_mail))\/oauth\/callback$/.test(path)&&req.method==='GET'))return true;
   if((path.startsWith('/public/')||path.startsWith('/.well-known/'))&&this.access.pluginRoute(path)&&this.access.pluginPermission(path,req.method)===null)return true;

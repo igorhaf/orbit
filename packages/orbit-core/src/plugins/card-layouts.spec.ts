@@ -1,3 +1,4 @@
+import {HttpException} from '@nestjs/common';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {PluginRegistry} from '../execution/registries';
@@ -123,4 +124,26 @@ test('unclassified legacy cards and non-development types cannot enter code exec
  await assert.rejects(()=>layouts.assertExecutionAllowed('legacy-card','user'),/sem classificação de desenvolvimento/);
  type='unknown-type';
  await assert.rejects(()=>layouts.assertExecutionAllowed('unknown-card','user'),/sem classificação de desenvolvimento/);
+});
+
+test('facet writes reauthorize board access and fail closed without write permission',async()=>{
+ const features={cardBoard:async()=> 'board',access:{boardPermission:async()=>false}};
+ const service=new CardLayoutsService({} as never,features as never,{} as never);
+ await assert.rejects(()=>service.setFacet('card','user','management',{content:{},expected_revision:0,request_key:'key'}),(error:unknown)=>error instanceof HttpException && error.getStatus()===403);
+});
+
+test('facet reads allow archived history while writes remain blocked for archived cards and lists',async()=>{
+ for(const archived of ['card','list']){
+  const calls:unknown[][]=[];
+  const features={cardBoard:async(...args:unknown[])=>{calls.push(args);if(!args[2])throw new HttpException(`Archived ${archived}`,409);return 'board'},access:{boardPermission:async()=>true}};
+  const queries:unknown[][]=[];
+  const db={query:async(_sql:string,args:unknown[])=>{queries.push(args);return []}};
+  const service=new CardLayoutsService(db as never,features as never,{} as never);
+  const result=await service.facets('card','user');
+  assert.equal(result.management.empty,true);assert.equal(result.development.empty,true);
+  assert.deepEqual(queries,[['card']]);
+  await assert.rejects(()=>service.setFacet('card','user','management',{content:{},expected_revision:0,request_key:'key'}),(error:unknown)=>error instanceof HttpException && error.getStatus()===409);
+  assert.deepEqual(calls,[['card','user',{allowArchivedHistory:true}],['card','user']]);
+  assert.equal(queries.length,1);
+ }
 });

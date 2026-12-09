@@ -1333,6 +1333,7 @@ async function bootstrap() {
   if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) throw new Error('JWT_SECRET must contain at least 32 characters');
   if(Object.values(process.env).some(value=>value?.startsWith('orbit-vault://'))){const db=new Db();try{await loadVaultEnvironment(db)}finally{await db.pool.end()}}
   const app = await NestFactory.create(AppModule,{rawBody:true});
+  app.get(CodexAiService).setActivitySink(async event=>{const db=app.get(Db);const u=event.providerUsage;await db.query('INSERT INTO ai_activity_events(id,actor_id,kind,title,project_id,card_id,status,content,provider_input_tokens,provider_cached_input_tokens,provider_output_tokens,provider_total_tokens) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT(id) DO UPDATE SET status=EXCLUDED.status,content=COALESCE(EXCLUDED.content,ai_activity_events.content),provider_input_tokens=EXCLUDED.provider_input_tokens,provider_cached_input_tokens=EXCLUDED.provider_cached_input_tokens,provider_output_tokens=EXCLUDED.provider_output_tokens,provider_total_tokens=EXCLUDED.provider_total_tokens,updated_at=now()',[event.id,event.actorId,event.kind,event.title,event.projectId||null,event.cardId||null,event.status,event.content||null,u?.inputTokens??null,u?.cachedInputTokens??null,u?.outputTokens??null,u?.totalTokens??null]);});
   app.use((req:Request,_res:Response,next:NextFunction)=>app.get(AccessService).runRequest(next));
   app.enableShutdownHooks();
   app.useGlobalGuards(app.get(AccessGuard));

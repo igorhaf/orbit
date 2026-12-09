@@ -113,3 +113,88 @@ test('plugin and executor registries enforce schemas, capabilities and permissio
   assert.throws(()=>executors.get('missing'));
   assert.equal((await executors.get('test').execute({} as ExecutionInput)).summary,'ok');
 });
+
+ test('snapshot authorization compares redacted content and retains revision guard', async()=>{
+  const {matchesAuthorizedCardSnapshot}=await import('./execution.service');
+  const card={id:'card',title:'Credenciais',description:'Configurar password: exemplo e preservar segurança.'};
+  const snapshot={...card,description:redact(card.description),card_revision:7};
+  assert.notEqual(snapshot.description,card.description);
+  assert.equal(matchesAuthorizedCardSnapshot(snapshot,card,7),true);
+  assert.equal(matchesAuthorizedCardSnapshot({...snapshot, description:card.description},card,7),true);
+  assert.equal(matchesAuthorizedCardSnapshot({...snapshot, description:card.description},card,8),false);
+  assert.equal(matchesAuthorizedCardSnapshot(snapshot,card,8),false);
+  assert.equal(matchesAuthorizedCardSnapshot(snapshot,{...card,title:'Outro'},7),false);
+  assert.equal(snapshot.description.includes('exemplo'),false);
+ });
+
+test('archived run history enforces board membership, kind and vault without allowing mutations', async()=>{
+  const {CardExecutionService}=await import('./execution.service');
+  const {FeaturesService}=await import('../features');
+  const {HttpException}=await import('@nestjs/common');
+  const hasStatus=(status:number)=>(error:unknown)=>error instanceof HttpException && error.getStatus()===status;
+  const id='11111111-1111-4111-8111-111111111111', cardId='22222222-2222-4222-8222-222222222222', boardId='33333333-3333-4333-8333-333333333333';
+  for(const status of ['success','failed','cancelled'])for(const archived of ['card','list']){
+    const stored={id,card_id:cardId,status,stage:'done',output:{summary:'stored',fileScopeEvidence:{status:'captured'}},freshness:'stale'};
+    const logs=[{id:'1',stage:'done',message:'stored log',created_at:'2026-01-01'}], outputs=[{id:'output',value:{diff:'stored diff'}}];
+    let vault=false, closed=false, kind='normal', syncReads=0;
+    const db={one:async(sql:string, args?:unknown[])=>{
+      if(sql.startsWith('SELECT card_id'))return {card_id:cardId};
+      if(sql.startsWith('SELECT l.board_id'))return {board_id:boardId,card_archived:archived==='card'?new Date():null,list_archived:archived==='list'?new Date():null,kind};
+      if(sql.startsWith('SELECT bm.role'))return args?.[1]==='member'?{role:'member',closed_at:closed?new Date():null}:null;
+      if(sql.startsWith('SELECT id FROM vault_items'))return vault?{id:'vault'}:null;
+      if(sql.startsWith('SELECT id,project_id')){syncReads++;return {...stored,project_id:'project',metadata:{forge_remote:{dispatch_digest:'digest'}}};}
+      if(sql.startsWith('SELECT r.*'))return stored;
+      if(sql.startsWith('SELECT * FROM card_execution_configs'))return null;
+      throw new Error(sql);
+    },query:async(sql:string)=>sql.includes('card_run_logs')?logs:sql.includes('SELECT r.id,r.agent')?[stored]:sql.includes('forge_remote')?[]:outputs};
+    const service=Object.create(CardExecutionService.prototype) as InstanceType<typeof CardExecutionService>;
+    Object.assign(service,{features:new FeaturesService(db as unknown as Db),db});
+    const result=await service.runDetail(id,'member') as Awaited<ReturnType<typeof service.runDetail>> & {output:unknown;freshness:unknown};
+    assert.equal(result.status,status);assert.deepEqual(result.output,stored.output);assert.equal(result.freshness,'stale');assert.deepEqual(result.logs,logs);assert.deepEqual(result.outputs,outputs);
+    const details=await service.details(cardId,'member');
+    assert.deepEqual(details.runs,[stored]);assert.deepEqual(details.outputs,outputs);assert.equal(details.result.freshness,'stale');assert.equal(details.result.summary,'stored');
+    await assert.rejects(()=>service.details(cardId,'outsider'),hasStatus(404));
+    closed=true;await assert.rejects(()=>service.details(cardId,'member'));closed=false;
+    await assert.rejects(()=>service.runDetail(id,'outsider'),hasStatus(404));
+    await assert.rejects(()=>service.enqueue(cardId,'member',{}),hasStatus(409));
+    await assert.rejects(()=>service.cancel(id,'member'),hasStatus(409));
+    vault=true;await assert.rejects(()=>service.details(cardId,'member'),hasStatus(409));await assert.rejects(()=>service.runDetail(id,'member'),hasStatus(409));vault=false;
+    kind='other';await assert.rejects(()=>service.details(cardId,'member'),hasStatus(409));await assert.rejects(()=>service.runDetail(id,'member'),hasStatus(409));
+    assert.ok(syncReads<=1);
+  }
+});
+
+test('enqueue requires an explicit software-development card type even without layouts service', {skip: !codeDevelopmentEnabled}, async()=>{
+  const {CardExecutionService}=await import('./execution.service');
+  const {HttpException}=await import('@nestjs/common');
+  for(const type of ['business-management',null,undefined,'unknown','software-development']){
+    const service=Object.create(CardExecutionService.prototype) as InstanceType<typeof CardExecutionService>;
+    Object.assign(service,{db:{one:async(sql:string)=>sql.includes('card_type_audit_events')?{event:null,status:null,audit_revision:null}:type===undefined?null:{card_type_id:type}},card:async()=>({card_revision:1}),config:async()=>({enabled:false})});
+    await assert.rejects(()=>service.enqueue('card','user',{}),(error:unknown)=>{
+      assert.ok(error instanceof HttpException);
+      assert.equal(error.getStatus(),409);
+      assert.match(String(error.message),type==='software-development'?/Habilite a execução/:/classificação de desenvolvimento/);
+      return true;
+    });
+  }
+});
+
+ test('semantic audit accepts only current consistent or resolved decisions and legacy cards',async()=>{
+  const {assertSemanticExecutionAudit}=await import('./execution.service');
+  const {createHash}=await import('node:crypto');
+  const context_hash=createHash('sha256').update(JSON.stringify(['env','Board','Description'])).digest('hex');
+  const row={card_revision:4,card_type_id:'software-development',board_id:'board',environment_id:'env',board_title:'Board',board_description:'Description',event:'audited',status:'consistent',audit_revision:'4',current_type_id:'software-development',context_hash};
+  assert.doesNotThrow(()=>assertSemanticExecutionAudit(row));
+  assert.doesNotThrow(()=>assertSemanticExecutionAudit({...row,event:'resolved',status:'resolved'}));
+  assert.doesNotThrow(()=>assertSemanticExecutionAudit({...row,event:null,status:null,audit_revision:null}));
+  for(const change of [{status:'mismatch'},{status:'mixed'},{status:'uncertain'},{status:'unknown'},{event:'unknown'},{card_revision:5},{card_type_id:'business-management'},{board_title:'Changed'},{board_description:'Changed'},{environment_id:'other'}])assert.throws(()=>assertSemanticExecutionAudit({...row,...change}),/triagem semântica/);
+ });
+
+test('enqueue replays an existing request before consulting the semantic audit', {skip: !codeDevelopmentEnabled}, async()=>{
+  const {CardExecutionService}=await import('./execution.service');
+  const service=Object.create(CardExecutionService.prototype) as InstanceType<typeof CardExecutionService>;
+  let auditReads=0;
+  Object.assign(service,{db:{one:async(sql:string)=>{if(sql.includes('card_type_audit_events'))auditReads++;return {id:'original',status:'success',user_id:'user',card_revision:3}}},card:async()=>({card_revision:4}),config:async()=>({enabled:false})});
+  assert.deepEqual(await service.enqueue('card','user',{request_key:'same',expected_card_revision:3}),{id:'original',status:'success'});
+  assert.equal(auditReads,0);
+});

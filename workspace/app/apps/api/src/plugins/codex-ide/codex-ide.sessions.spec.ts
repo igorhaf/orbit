@@ -40,8 +40,8 @@ test('authorized conversation reads expose bounded redacted real items on reconn
   const service=new CodexIdeService(db as never,{require:async()=>undefined,boardPermission:async()=>allowed} as never,{isEnabled:()=>true} as never,{get:async()=>({id:'project-1'})} as never);
   const oldFetch=globalThis.fetch,oldEnv={origin:process.env.ORBIT_FORGE_CODEX_ORIGIN,secret:process.env.ORBIT_FORGE_CODEX_SECRET,runtime:process.env.ORBIT_ENV,loopback:process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP};
   process.env.ORBIT_FORGE_CODEX_ORIGIN='http://127.0.0.1:4311';process.env.ORBIT_FORGE_CODEX_SECRET='x'.repeat(48);process.env.ORBIT_ENV='development';process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP='1';
-  let calls=0;
-  globalThis.fetch=async()=>{calls++;return new Response(JSON.stringify({thread:{id:'thread-1',turns:[{id:'turn-1',status:'completed',items:[{id:'m',type:'agentMessage',text:'Olá token=secret-value'},{id:'t',type:'commandExecution',command:'listar',status:'completed',aggregatedOutput:'ok '+ 'a'.repeat(5000),privateData:'never-forward'},{id:'started',type:'commandExecution',status:'inProgress'},{id:'tool',type:'mcpToolCall',server:'catalog',tool:'lookup',status:'completed',result:{content:[{text:'Bearer hidden-secret'}],privateData:'never-forward'}},{id:'empty',type:'unknown'}]}]},activeTurnId:null,partials:[]}));};
+  let calls=0,wrongThread=false;
+  globalThis.fetch=async()=>{calls++;return new Response(JSON.stringify({thread:{id:wrongThread?'other-thread':'thread-1',turns:[{id:'turn-1',status:'completed',items:[{id:'m',type:'agentMessage',text:'Olá token=secret-value'},{id:'t',type:'commandExecution',command:'listar',status:'completed',aggregatedOutput:'ok '+ 'a'.repeat(5000),privateData:'never-forward'},{id:'started',type:'commandExecution',status:'inProgress'},{id:'tool',type:'mcpToolCall',server:'catalog',tool:'lookup',status:'completed',result:{content:[{text:'Bearer hidden-secret'}],privateData:'never-forward'}},{id:'empty',type:'unknown'}]}]},activeTurnId:null,partials:[]}));};
   try{
     const first=await service.conversation('actor-1','thread-1','read');
     const second=await service.conversation('actor-1','thread-1','read');
@@ -51,9 +51,11 @@ test('authorized conversation reads expose bounded redacted real items on reconn
     assert.match(serialized,/"id":"started","type":"commandExecution","text":"inProgress"/);
     assert.match(serialized,/catalog\\nlookup\\ncompleted\\nBearer \[REDACTED\]/);
     assert.ok(!serialized.includes('secret-value'));assert.ok(!serialized.includes('hidden-secret'));assert.ok(!serialized.includes('never-forward'));assert.ok(!serialized.includes('"id":"empty"'));assert.ok(serialized.length<3000);
+    wrongThread=true;
+    await assert.rejects(service.conversation('actor-1','thread-1','read'),/Resposta inválida/);
     allowed=false;
     await assert.rejects(service.conversation('actor-1','thread-1','read'),/não tem acesso/);
-    assert.equal(calls,2);
+    assert.equal(calls,3);
   }finally{
     globalThis.fetch=oldFetch;
     for(const [key,value] of Object.entries({ORBIT_FORGE_CODEX_ORIGIN:oldEnv.origin,ORBIT_FORGE_CODEX_SECRET:oldEnv.secret,ORBIT_ENV:oldEnv.runtime,ORBIT_FORGE_CODEX_LOOPBACK_HTTP:oldEnv.loopback}))if(value===undefined)delete process.env[key];else process.env[key]=value;

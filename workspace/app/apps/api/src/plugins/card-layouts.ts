@@ -1,3 +1,4 @@
+import {readCardFacets,writeCardFacet} from './card-facet-store';
 import {Body,Controller,Get,Patch,Param,Req,Inject,Injectable,HttpException,Optional} from '@nestjs/common';
 import type {Request} from 'express';
 import {Db} from '../db';
@@ -26,6 +27,8 @@ const missingImpactSchema=(error:unknown)=>Boolean(error&&typeof error==='object
 @Injectable()
 export class CardLayoutsService {
  constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(PluginRegistry) private registry:PluginRegistry,@Optional() @Inject(OrbitEvents) private events?:OrbitEvents){}
+ async facets(card:string,user:string){await this.features.cardBoard(card,user);return readCardFacets(this.db,card)}
+ async setFacet(card:string,user:string,facet:string,body:Record<string,unknown>){const board=await this.features.cardBoard(card,user);if(!this.features.access||!await this.features.access.boardPermission(board,user,'boards.write'))throw new HttpException('Sem permissão para editar este cartão.',403);if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(key=>!['content','expected_revision','request_key'].includes(key)))throw new HttpException('Campos de faceta inválidos.',400);return writeCardFacet(this.db,card,user,facet,body)}
  private async forgeCatalog(user:string){const result=await callForgeCodex({actorId:user,operation:'plugin_catalog'}) as {plugins?:Array<{id:string;name:string;version:string;parentPlugin?:string|null}>};if(!Array.isArray(result?.plugins))throw new HttpException('O catálogo conciliado do Forge está indisponível.',503);return result.plugins.filter(plugin=>typeof plugin.id==='string'&&typeof plugin.name==='string'&&typeof plugin.version==='string').map(plugin=>({...plugin,parentPlugin:plugin.parentPlugin||null}));}
  async get(card:string,user:string){await this.features.cardBoard(card,user);if(await this.db.one('SELECT card_id FROM vault_items WHERE card_id=$1',[card]))throw new HttpException('Itens do cofre não possuem plugins de IA.',409);const stored=await this.db.one<{plugin_ids:string[];data:Record<string,Record<string,string>>;card_type_id:string|null}>('SELECT plugin_ids,data,card_type_id FROM card_plugin_layouts WHERE card_id=$1',[card]);const typeOwner=this.registry.list().find(plugin=>plugin.contributions?.cardTypes?.some(type=>type.id===stored?.card_type_id));const typeContribution=typeOwner?.contributions?.cardTypes?.find(type=>type.id===stored?.card_type_id);let typePlugins:string[]=[];if(typeOwner){try{typePlugins=this.registry.isEnabled(typeOwner.id)?this.registry.selection([typeOwner.id]):[typeOwner.id]}catch{typePlugins=[typeOwner.id]}}const typePlugin=typeOwner?.id||null;const selected=[...new Set([...(stored?.plugin_ids||[]),...typePlugins])];
  const available=this.registry.catalog().filter(plugin=>plugin.contributions.cardLayouts?.length);
@@ -57,12 +60,14 @@ export class CardLayoutsService {
   return cards.map(card=>{const stored=rows.find(row=>row.card_id===card.id),owner=this.registry.list().find(plugin=>plugin.contributions?.cardTypes?.some(type=>type.id===stored?.card_type_id)),type=owner?.contributions?.cardTypes?.find(item=>item.id===stored?.card_type_id),impact=impacts.find(item=>item.card_id===card.id)||null;const values=cardLayoutValues(this.registry.list(),[...(stored?.plugin_ids||[]),...(owner?[owner.id]:[])],stored?.data);const pluginMap=new Map(this.registry.list().map(plugin=>[plugin.id,plugin]));const architectureBadges=[...(impact?.core_affected?[{id:'core',label:'Core',kind:'core' as const}]:[]),...(impact?.plugin_ids||[]).flatMap(id=>{const plugin=pluginMap.get(id),metadata=impact?.plugin_metadata?.[id],parent=metadata?.parentPlugin??plugin?.parentPlugin,name=metadata?.name??plugin?.name;return name?[{id,label:`${parent?'Subplugin':'Plugin'} · ${name}`,kind:parent?'subplugin' as const:'plugin' as const}]:[]})];return {...card,card_type_id:stored?.card_type_id||null,card_type_name:type?.name||null,plugin_badges:values.badges,execution_blocked:values.executionBlocked,change_impact:impact,architecture_badges:architectureBadges}});
  }
 }
-@Controller('cards/:id/plugins')
+@Controller('cards/:id')
 export class CardLayoutsController{
  constructor(@Inject(CardLayoutsService) private layouts:CardLayoutsService,@Inject(AccessService) private access:AccessService){}
- @Get() async get(@Req() req:Request,@Param('id') id:string){const user=await this.access.authenticate(String(req.headers.authorization||'').replace(/^Bearer /,''));return this.layouts.get(id,user.id)}
- @Patch(':pluginId/fields') async fields(@Req() req:Request,@Param('id') id:string,@Param('pluginId') pluginId:string,@Body() body:Record<string,unknown>){const user=await this.access.authenticate(String(req.headers.authorization||'').replace(/^Bearer /,''));return this.layouts.fields(id,user.id,pluginId,body)}
- @Patch() async set(@Req() req:Request,@Param('id') id:string,@Body() body:Record<string,unknown>){const user=await this.access.authenticate(String(req.headers.authorization||'').replace(/^Bearer /,''));return this.layouts.set(id,user.id,body)}
+ @Get('plugins') async get(@Req() req:Request,@Param('id') id:string){const user=await this.access.authenticate(String(req.headers.authorization||'').replace(/^Bearer /,''));return this.layouts.get(id,user.id)}
+ @Get('facets') async facets(@Req() req:Request,@Param('id') id:string){const user=await this.access.authenticate(String(req.headers.authorization||'').replace(/^Bearer /,''));return this.layouts.facets(id,user.id)}
+ @Patch('facets/:facet') async setFacet(@Req() req:Request,@Param('id') id:string,@Param('facet') facet:string,@Body() body:Record<string,unknown>){const user=await this.access.authenticate(String(req.headers.authorization||'').replace(/^Bearer /,''));return this.layouts.setFacet(id,user.id,facet,body)}
+ @Patch('plugins/:pluginId/fields') async fields(@Req() req:Request,@Param('id') id:string,@Param('pluginId') pluginId:string,@Body() body:Record<string,unknown>){const user=await this.access.authenticate(String(req.headers.authorization||'').replace(/^Bearer /,''));return this.layouts.fields(id,user.id,pluginId,body)}
+ @Patch('plugins') async set(@Req() req:Request,@Param('id') id:string,@Body() body:Record<string,unknown>){const user=await this.access.authenticate(String(req.headers.authorization||'').replace(/^Bearer /,''));return this.layouts.set(id,user.id,body)}
 }
 @Controller('cards/:id/impact')
 export class CardImpactController{

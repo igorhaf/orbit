@@ -12,3 +12,14 @@
 .ci-direct-execution{display:flex;align-items:center;gap:8px;padding:8px 12px;color:#d3d6dc;font-size:11px}.ci-direct-execution input{accent-color:#4d8eff}.ci-console-execution{display:grid;gap:8px;margin-top:10px;padding:10px;border:1px solid #3a3d43;border-radius:9px;background:#17191d;color:#d9dde4}.ci-console-execution strong{font-size:11px}.ci-console-execution p{margin:0;color:#adb4c0;font-size:11px;line-height:1.45}.ci-console-run-choice{display:flex;gap:8px}.ci-console-run-choice select{min-width:0;flex:1;border:1px solid #4a4e57;border-radius:6px;background:#22252a;color:#e4e7ec;padding:7px;font-size:11px}.ci-console-run-choice button{border:1px solid #3972ca;border-radius:6px;background:#174a91;color:#fff;padding:7px 10px;font-size:11px;font-weight:600}.ci-console-run-choice button:disabled{opacity:.5}.ci-console-run-log{max-height:220px;overflow:auto;margin:0;padding:9px;border-radius:6px;background:#0d0e10;color:#b5d6bc;font:10px/1.5 ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .ci-console-cancel{justify-self:start;border:1px solid #7a3737;border-radius:6px;background:#321d1d;color:#ffb8b8;padding:6px 9px;font-size:10px;font-weight:600}.ci-console-cancel:hover{background:#452222}
 .codex-ide-root .ci-resume-execution{justify-self:start;margin:8px 0;padding:8px 11px;border:1px solid #3972ca;border-radius:7px;background:#174a91;color:#fff;font-size:11px;font-weight:600}.codex-ide-root .ci-resume-execution:hover{background:#205aaa}
+
+.ci-evidence { padding: 1.5rem; overflow-wrap: anywhere; }
+.ci-evidence h2 { font-size: 1.15rem; font-weight: 700; padding-right: 2.5rem; }
+.ci-evidence p { margin: .75rem 0; }
+.ci-evidence details { border: 1px solid var(--orbit-border, #dfe1e6); border-radius: var(--orbit-radius, .5rem); margin: .5rem 0; }
+.ci-evidence summary { cursor: pointer; padding: .75rem; font-weight: 600; }
+.ci-evidence-file { padding: 0 .75rem .75rem; }
+.ci-evidence-file h3 { font-weight: 600; margin-top: .75rem; }
+.ci-evidence-file pre { max-height: 18rem; overflow: auto; white-space: pre; padding: .75rem; background: var(--orbit-surface-subtle, #f1f2f4); color: var(--orbit-text, #172b4d); }
+.ci-evidence-status { margin: .5rem 0; }
+.ci-evidence-status button { text-decoration: underline; font-weight: 600; }

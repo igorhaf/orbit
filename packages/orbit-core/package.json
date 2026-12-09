@@ -1,12 +1,13 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.17.173",
+  "version": "1.18.11",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
     "core-version.json",
     "src",
-    "sql"
+    "sql",
+    "scaffold"
   ],
   "orbit": {
     "format": 1,
@@ -79,6 +80,14 @@
       {
         "source": "sql/migrations/225_cms_toolkit.sql",
         "target": "apps/api/sql/migrations/225_cms_toolkit.sql"
+      },
+      {
+        "source": "sql/migrations/226_ai_activity_provider_usage.sql",
+        "target": "apps/api/sql/migrations/226_ai_activity_provider_usage.sql"
+      },
+      {
+        "source": "sql/migrations/239_card_type_audit_events.sql",
+        "target": "apps/api/sql/migrations/239_card_type_audit_events.sql"
       },
       {
         "source": "src/access/auth-email-change.postgres.spec.ts",
@@ -1196,6 +1205,46 @@
       {
         "source": "src/workspaces/workspace-branding.ts",
         "target": "apps/api/src/workspaces/workspace-branding.ts"
+      },
+      {
+        "source": "src/access/environment-inventory-auth.ts",
+        "target": "apps/api/src/access/environment-inventory-auth.ts"
+      },
+      {
+        "source": "src/access/environment-inventory-auth.spec.ts",
+        "target": "apps/api/src/access/environment-inventory-auth.spec.ts"
+      },
+      {
+        "source": "src/orbit-architecture-prompt.ts",
+        "target": "apps/api/src/orbit-architecture-prompt.ts"
+      },
+      {
+        "source": "sql/migrations/240_card_facets.sql",
+        "target": "apps/api/sql/migrations/240_card_facets.sql"
+      },
+      {
+        "source": "src/plugins/card-facet-store.ts",
+        "target": "apps/api/src/plugins/card-facet-store.ts"
+      },
+      {
+        "source": "src/plugins/card-facet-store.spec.ts",
+        "target": "apps/api/src/plugins/card-facet-store.spec.ts"
+      },
+      {
+        "source": "sql/migrations/241_card_facet_reconciliation_proposals.sql",
+        "target": "apps/api/sql/migrations/241_card_facet_reconciliation_proposals.sql"
+      },
+      {
+        "source": "sql/migrations/242_card_facet_proposal_requests.sql",
+        "target": "apps/api/sql/migrations/242_card_facet_proposal_requests.sql"
+      },
+      {
+        "source": "src/plugins/card-facet-proposals.ts",
+        "target": "apps/api/src/plugins/card-facet-proposals.ts"
+      },
+      {
+        "source": "src/plugins/card-facet-proposals.spec.ts",
+        "target": "apps/api/src/plugins/card-facet-proposals.spec.ts"
       }
     ]
   }

@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type {Db} from '../db';
-import {WorkspaceRunRepository,validateWorkspaceRunInput,workspaceRunDigest,type WorkspaceRunInput} from './workspace-run-repository';
+import {WorkspaceRunRepository,validateWorkspaceRunInput,workspaceRunDigest,sealRunOutput,verifiedRunOutput,type WorkspaceRunInput} from './workspace-run-repository';
+
+test('evidência é selada após sanitização e alteração ou ausência de hash falha fechada',()=>{
+  const sealed=sealRunOutput({summary:'ok',outputs:[],fileScopeEvidence:{version:1,status:'available',files:[{path:'src/a',content:'exemplo'}]}});
+  assert.match(String(sealed.fileScopeEvidenceHash),/^[a-f0-9]{64}$/);
+  assert.deepEqual(verifiedRunOutput(JSON.parse(JSON.stringify(sealed))),sealed);
+  const corrupted={...sealed,fileScopeEvidence:{version:1,status:'available',files:[{path:'src/b'}]}};
+  assert.deepEqual((verifiedRunOutput(corrupted) as Record<string,unknown>).fileScopeEvidence,{version:1,status:'unavailable',reason:'integrity_unverified'});
+  assert.deepEqual((verifiedRunOutput({fileScopeEvidence:{version:1}}) as Record<string,unknown>).fileScopeEvidence,{version:1,status:'unavailable',reason:'integrity_unverified'});
+});
 
 const base:Omit<WorkspaceRunInput,'dispatchDigest'>={
   sourceRuntime:'prod',sourceRunId:'10000000-0000-4000-8000-000000000001',sourceCardId:'10000000-0000-4000-8000-000000000002',

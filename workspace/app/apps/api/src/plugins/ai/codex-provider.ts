@@ -39,8 +39,23 @@ type Progress = (message:string,output?:boolean,replace?:boolean,details?:Progre
 export type CodexExecution = { output:string; sessionId:string|null;fileChanges:PromptFileChange[];activities:PromptActivity[] };
 export type CodexPromptImage = { name:string; mimeType:string; data:Buffer };
 export type AiActivityContext={actorId:string;kind:'card'|'comment'|'planning'|'assistant'|'plugin';title:string;projectId?:string|null;cardId?:string|null};
+export type CodexProviderUsage={inputTokens:number;cachedInputTokens:number;outputTokens:number;totalTokens:number};
+/** Only a complete, internally consistent provider measurement is observable usage. */
+export function parseCodexProviderUsage(line:string):CodexProviderUsage|null {
+  try {
+    const event:unknown=JSON.parse(line);
+    if(!event||typeof event!=='object'||(event as {type?:unknown}).type!=='turn.completed')return null;
+    const usage=(event as {usage?:unknown}).usage;
+    if(!usage||typeof usage!=='object')return null;
+    const {input_tokens:input,cached_input_tokens:cached,output_tokens:output}=usage as Record<string,unknown>;
+    if(![input,cached,output].every(value=>typeof value==='number'&&Number.isSafeInteger(value)&&value>=0))return null;
+    const inputTokens=input as number,cachedInputTokens=cached as number,outputTokens=output as number;
+    if(cachedInputTokens>inputTokens||!Number.isSafeInteger(inputTokens+outputTokens))return null;
+    return {inputTokens,cachedInputTokens,outputTokens,totalTokens:inputTokens+outputTokens};
+  } catch {return null}
+}
 export const UNTRUSTED_TEXT_TOOL_ARGS=['--disable','shell_tool','--disable','unified_exec','--disable','code_mode','--disable','code_mode_host'] as const;
-export type AiActivityEvent=AiActivityContext&{id:string;status:'running'|'success'|'error';updatedAt:string;content?:string|null};
+export type AiActivityEvent=AiActivityContext&{id:string;status:'running'|'success'|'error';updatedAt:string;content?:string|null;providerUsage?:CodexProviderUsage|null};
 export const codexErrorMessage=(detail:string) => {
   if (/ENOENT/.test(detail)) return 'O executável local do Codex não foi encontrado. Configure CODEX_BIN no servidor.';
   if (/mountinfo path is not absolute/i.test(detail)) return 'O Codex CLI instalado tem uma falha no sandbox Linux (mountinfo path is not absolute). Atualize o CODEX_BIN para uma versão estável posterior à correção e reinicie a API.';
@@ -68,10 +83,12 @@ export class CodexAiService {
     // Text generation is not authorization to edit the application's source.
     assertAiTextAssistanceOnly(orbitContextRuntime,instruction);
     const id=activity&&this.activitySink?randomUUID():null;
-    const record=async(status:AiActivityEvent['status'],content?:string)=>{if(!id||!activity||!this.activitySink)return;try{await this.activitySink({...activity,id,status,updatedAt:new Date().toISOString(),...(content===undefined?{}:{content:redact(content).slice(0,100000)})})}catch{/* Activity visibility must never interrupt an authorized AI request. */}};
+    let providerUsage:CodexProviderUsage|null=null;
+    const capture=(usage:CodexProviderUsage)=>{providerUsage=usage};
+    const record=async(status:AiActivityEvent['status'],content?:string)=>{if(!id||!activity||!this.activitySink)return;try{await this.activitySink({...activity,id,status,updatedAt:new Date().toISOString(),...(status==='running'?{}:{providerUsage}),...(content===undefined?{}:{content:redact(content).slice(0,100000)})})}catch{/* Activity visibility must never interrupt an authorized AI request. */}};
     await record('running');
     try{
-      const result=await this.run(instruction, process.cwd(), model, effort, undefined, undefined, undefined, undefined, 'planning');
+      const result=await this.run(instruction, process.cwd(), model, effort, undefined, undefined, undefined, undefined, 'planning', [], false, undefined, instruction, false, capture);
       const output=filterAiTextAssistanceOutput(orbitContextRuntime,typeof result==='string'?result:result.output);
       await record('success',output);return output;
     }catch(error){await record('error');throw error}
@@ -80,10 +97,12 @@ export class CodexAiService {
   async completeUntrustedText(instruction: string, model?: string, effort?: string, activity?:AiActivityContext): Promise<string> {
     assertAiTextAssistanceOnly(orbitContextRuntime,instruction);
     const id=activity&&this.activitySink?randomUUID():null;
-    const record=async(status:AiActivityEvent['status'],content?:string)=>{if(!id||!activity||!this.activitySink)return;try{await this.activitySink({...activity,id,status,updatedAt:new Date().toISOString(),...(content===undefined?{}:{content:redact(content).slice(0,100000)})})}catch{/* Activity visibility must never interrupt an authorized AI request. */}};
+    let providerUsage:CodexProviderUsage|null=null;
+    const capture=(usage:CodexProviderUsage)=>{providerUsage=usage};
+    const record=async(status:AiActivityEvent['status'],content?:string)=>{if(!id||!activity||!this.activitySink)return;try{await this.activitySink({...activity,id,status,updatedAt:new Date().toISOString(),...(status==='running'?{}:{providerUsage}),...(content===undefined?{}:{content:redact(content).slice(0,100000)})})}catch{/* Activity visibility must never interrupt an authorized AI request. */}};
     await record('running');
     try{
-      const result=await this.run(instruction, process.cwd(), model, effort, undefined, undefined, undefined, undefined, 'planning', [], false, undefined, instruction, true);
+      const result=await this.run(instruction, process.cwd(), model, effort, undefined, undefined, undefined, undefined, 'planning', [], false, undefined, instruction, true, capture);
       const output=filterAiTextAssistanceOutput(orbitContextRuntime,typeof result==='string'?result:result.output);
       await record('success',output);return output;
     }catch(error){await record('error');throw error}
@@ -155,7 +174,7 @@ export class CodexAiService {
     } catch { return null; }
     return null;
   }
-  private async run(instruction: string, workingDirectory: string, model?: string, effort?: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[], multiAgents=false,contextDelivery?:ContextDeliveryContract,compiledInstruction=instruction,disableExecutionTools=false): Promise<string|CodexExecution> {
+  private async run(instruction: string, workingDirectory: string, model?: string, effort?: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[], multiAgents=false,contextDelivery?:ContextDeliveryContract,compiledInstruction=instruction,disableExecutionTools=false,onUsage?:(usage:CodexProviderUsage)=>void): Promise<string|CodexExecution> {
     if(!this.available())throw new HttpException('O plugin de IA está desativado.',409);
     await assertIsolatedExecutionRoot(workingDirectory);
     const codexHome = await this.codexHome();
@@ -191,9 +210,9 @@ export class CodexAiService {
         const child = spawnWorkspaceProcess(executable, [
           ...command,
           ...imageFiles.flatMap(image=>['--image',image]),
-          ...(progress ? ['--json'] : []),
+          ...((progress||onUsage) ? ['--json'] : []),
           '--output-last-message', output, '-',
-        ], { env: currentIsolatedExecution()?isolatedProcessEnvironment(codexHome):{ ...process.env, CODEX_HOME: codexHome }, stdio: ['pipe', progress?'pipe':'ignore', 'pipe'], detached:process.platform!=='win32' });
+        ], { env: currentIsolatedExecution()?isolatedProcessEnvironment(codexHome):{ ...process.env, CODEX_HOME: codexHome }, stdio: ['pipe', (progress||onUsage)?'pipe':'ignore', 'pipe'], detached:process.platform!=='win32' });
         child.stdin?.on('error', () => { /* The Codex process may exit before consuming the prompt. */ });
         child.stdin?.end(envelope);
         let stderr = '';
@@ -245,6 +264,7 @@ export class CodexAiService {
           armIdleTimeout();
           stdout+=chunk.toString();const lines=stdout.split(/\r?\n/);stdout=lines.pop()||'';
           for(const line of lines){
+            const usage=onUsage&&parseCodexProviderUsage(line);if(usage)onUsage?.(usage);
             try {
               const event=JSON.parse(line) as {type?:string;thread_id?:string};
               if(event.type==='thread.started'&&typeof event.thread_id==='string'){
@@ -291,6 +311,7 @@ export class CodexAiService {
         child.stderr?.on('data', (chunk: Buffer) => { armIdleTimeout();stderr = (stderr + chunk.toString()).slice(-2000); });
         child.on('error', error => {console.error('[CodexAi] Falha ao iniciar o processo.',redact(error.message));finish(error)});
         child.on('close', code => {
+          if(stdout){const usage=onUsage&&parseCodexProviderUsage(stdout);if(usage)onUsage?.(usage)}
           if(timedOut)finish(new Error(timeoutMessage));
           else if (code === 0) finish();
           else finish(new Error(stderr || 'O Codex não conseguiu concluir a solicitação.'));
@@ -307,7 +328,7 @@ export class CodexAiService {
       const detail = error instanceof Error ? error.message : '';
       if (sessionId && /(?:no (?:saved )?(?:session|conversation|thread|rollout)|(?:session|conversation|thread|rollout).*(?:not found|does not exist|could not be found)|could not find (?:the )?(?:session|conversation|thread|rollout))/i.test(detail)) {
         progress?.('A sessão anterior não está disponível neste armazenamento; iniciando uma nova sessão.');
-        return await this.run(instruction, workingDirectory, model, effort, progress, null, onSessionId, onHeartbeat, executionMode, images, multiAgents, contextDelivery, compiledInstruction, disableExecutionTools);
+        return await this.run(instruction, workingDirectory, model, effort, progress, null, onSessionId, onHeartbeat, executionMode, images, multiAgents, contextDelivery, compiledInstruction, disableExecutionTools, onUsage);
       }
       console.error('[CodexAi] Execução falhou.',redact(detail));
       await sessionPersistence;

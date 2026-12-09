@@ -396,3 +396,35 @@ test('active manifest excludes archived runtimes from explicit projections', () 
   assert.match(verifier, /workspaceManifest\.runtimes\.map/);
   assert.doesNotMatch(verifier, /products\/(?:adope|safdoulas|suinda)\//);
 });
+
+test('identical projection drift requires explicit acceptance and complete scope', async t => {
+  const context = await initialized(t);
+  const paths = context.config.runtimes.map(runtime => `${runtime.app}/src/example.ts`);
+  for (const path of paths) write(context, path, 'identical independent edit');
+  write(context, sourcePath, 'canonical update');
+  const args = ['reconcile', '--files', sourcePath, '--packages', context.pkg.id];
+  const blocked = await execute('shared', args, context);
+  assert.ok(blocked.diagnostics.some(item => item.code === 'local-drift'));
+  const plan = await execute('shared', [...args, '--accept-identical-projections'], context);
+  assert.equal(plan.ok, true);
+  const noScope = await execute('shared', [...args, '--accept-identical-projections', '--write'], context);
+  assert.equal(noScope.ok, false);
+  const narrow = await execute('shared', [...args, '--accept-identical-projections', '--scope', plan.changedPaths.filter(path => path !== paths[1]).join(','), '--write'], context);
+  assert.ok(narrow.requiredScope.includes(paths[1]));
+  assert.equal(read(context, paths[0]), 'identical independent edit');
+  const applied = await execute('shared', [...args, '--accept-identical-projections', '--scope', plan.changedPaths.join(','), '--write'], context);
+  assert.equal(applied.written, true);
+  assert.equal((await execute('shared', ['check'], context)).ok, true);
+  for (const path of paths) assert.equal(read(context, path), 'canonical update');
+});
+
+test('identical projection acceptance rejects divergent or missing copies', async t => {
+  const context = await initialized(t);
+  write(context, sourcePath, 'canonical update');
+  write(context, 'forge/app/src/example.ts', 'independent edit');
+  let result = await reconcileShared(context, { changedFiles: [sourcePath], acceptIdenticalProjections: true });
+  assert.ok(result.diagnostics.some(item => item.code === 'local-drift'));
+  rmSync(resolve(context.root, 'workspace/app/src/example.ts'));
+  result = await reconcileShared(context, { changedFiles: [sourcePath], acceptIdenticalProjections: true });
+  assert.ok(result.diagnostics.some(item => item.code === 'local-drift'));
+});

@@ -4,6 +4,7 @@ import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSy
 import { dirname, extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { createRequire } from 'node:module';
 import { packageSnapshot } from './shared.mjs';
+import { requireCoreApproval, validateScaffoldManifest } from './core-scaffold.mjs';
 
 const identifier = /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/;
 const slugPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
@@ -47,7 +48,7 @@ export function safePath(root, path) {
 
 async function runtimeCatalog(context, runtime) {
   const { catalogRuntime } = await import('./catalog.mjs');
-  const entry = await catalogRuntime(context.root, runtime);
+  const entry = await catalogRuntime(context.root, runtime, undefined, { cache: false });
   if (!Array.isArray(entry.plugins) || !entry.plugins.length) throw new Error(`Catálogo de plugins vazio em ${runtime.id}.`);
   const fatal = (entry.diagnostics || []).filter(item => item.severity === 'error');
   if (fatal.length) throw new Error(`Catálogo inválido em ${runtime.id}: ${fatal.map(item => item.message || item.code).join('; ')}`);
@@ -285,131 +286,96 @@ async function product(args, context) {
   const { positionals, flags } = options(args);
   assertFlags(flags, ['target', 'name', 'plugins', 'web-port', 'api-port', 'theme', 'base']);
   const [id] = positionals;
-  if (positionals.length !== 1 || !slugPattern.test(id || '')) throw new Error('Use generate product <slug> [--name "Nome do produto"] [--base runtime] [--plugins id,id] [--write].');
-  const productName = (flags.name === undefined ? defaultProductName(id) : flags.name.trim());
+  if (positionals.length !== 1 || !slugPattern.test(id || '')) throw new Error('Use generate product <slug> [--base core] [--plugins id,id] [--write].');
+  if (flags.base && flags.base !== 'core') throw new Error('A base de produto autorizada é core.');
+  const productName = flags.name === undefined ? defaultProductName(id) : flags.name.trim();
   if (!productName || Array.from(productName).length > 80 || /[\u0000-\u001f\u007f]/u.test(productName)) throw new Error('--name precisa conter de 1 a 80 caracteres sem controles.');
-  const configuredProducts = [...(context.config.runtimes || []), ...(context.config.products || [])];
-  if (configuredProducts.some(item => item.id === id)) throw new Error(`ID de produto já configurado no workspace: ${id}.`);
-  const defaultBase = context.config.runtimes?.some(item => item.id === 'prod') ? 'prod' : 'dev';
-  const baseId = flags.base || defaultBase;
-  const runtime = context.config.runtimes?.find(item => item.id === baseId);
-  if (!runtime) throw new Error(`Runtime base não configurado: ${baseId}.`);
-  const sourceProductName = runtime.name || ({ dev: 'Forge', prod: 'Workspace' }[runtime.id] ?? runtime.id);
+  const configured = [...(context.config.runtimes || []), ...(context.config.products || [])];
+  if (configured.some(item => item.id === id)) throw new Error(`ID de produto já configurado no workspace: ${id}.`);
   const destinationPath = flags.target || `products/${id}`;
   const destination = safePath(context.root, destinationPath);
-  const normalizedDestination = relative(realpathSync(context.root), destination).split(sep).join('/');
-  const reservedPaths = ['.orbit', 'control', 'tools', ...configuredProducts.map(item => item.app).filter(Boolean), ...(context.config.sharedPackages || []).map(item => item.path)];
-  for (const path of reservedPaths) {
+  const normalized = relative(realpathSync(context.root), destination).split(sep).join('/');
+  for (const path of ['.orbit', 'control', 'tools', ...configured.map(item => item.app).filter(Boolean), ...(context.config.sharedPackages || []).map(item => item.path)]) {
     const reserved = relative(realpathSync(context.root), safePath(context.root, path)).split(sep).join('/');
-    if (normalizedDestination === reserved || normalizedDestination.startsWith(reserved + '/')) throw new Error(`Destino reservado para runtime, pacote ou ferramentas do workspace: ${destinationPath}.`);
+    if (normalized === reserved || normalized.startsWith(reserved + '/') || reserved.startsWith(normalized + '/')) throw new Error(`Destino reservado para runtime, pacote ou ferramentas do workspace: ${destinationPath}.`);
   }
   if (existsSync(destination)) throw new Error(`Destino já existe: ${destinationPath}.`);
-  const catalog = await runtimeCatalog(context, runtime);
-  const selected = flags.plugins ? flags.plugins.split(',').filter(Boolean) : ['board-view', 'workspaces'];
-  const enabled = dependencyClosure(selected, catalog.plugins);
-  const restrictedCodePlugins = enabled.filter(plugin => codeDevelopmentPluginIds.has(plugin));
-  if (restrictedCodePlugins.length) throw new Error(`Produtos gerados permitem IA assistiva, sem desenvolvimento de código. Plugins não permitidos: ${restrictedCodePlugins.join(', ')}. Use Forge ou Workspace para desenvolvimento por IA.`);
-  if (!enabled.some(plugin => ['board-view', 'structured-view'].includes(plugin))) throw new Error('Selecione pelo menos board-view ou structured-view.');
   const ports = reservePorts(context.root, context.config, flags);
   const theme = flags.theme || 'dark';
   if (!['dark', 'light'].includes(theme)) throw new Error('--theme precisa ser dark ou light.');
-  const appFiles = trackedSource(context.root, runtime.app);
-  const sharedPackages = [], sharedLocks = [];
-  for (const pkg of context.config.sharedPackages || []) {
-    const snapshot = packageSnapshot(context.root, pkg), projections = [];
-    for (const file of snapshot.files) {
-      safePath(context.root, `${destinationPath}/app/${file.target}`);
-      appFiles.set(file.target, file.contents);
-      projections.push({ path: file.target, sha256: file.sha256 });
-    }
-    sharedPackages.push({ id: snapshot.id, version: snapshot.version, integrity: snapshot.integrity, files: projections });
-    sharedLocks.push({ id: snapshot.id, version: snapshot.version, integrity: snapshot.integrity, files: Object.fromEntries(snapshot.files.map(file => [file.target, file.sha256])) });
+  const approval = requireCoreApproval(context.root, context.config);
+  const core = context.config.sharedPackages.find(item => item.id === '@orbit/core-source');
+  const ui = context.config.sharedPackages.find(item => item.id === '@orbit/ui-source');
+  const forge = context.config.runtimes.find(item => item.id === 'dev');
+  if (!core || !ui || !forge) throw new Error('Core, UI ou Forge não configurado.');
+  const scaffold = safePath(context.root, `${core.path}/scaffold`);
+  const definition = JSON.parse(readFileSync(safePath(context.root, `${core.path}/scaffold/product-manifest.json`), 'utf8'));
+  const inventory = validateScaffoldManifest(scaffold, definition, { coreVersion: core.version, uiVersion: ui.version, coreApiVersion: approval.versions.coreApi });
+  if (!definition.sourceFiles || !Object.keys(inventory.sourceFiles).length) throw new Error('Inventário de módulos Core ausente.');
+  const catalog = await runtimeCatalog(context, forge);
+  const selected = flags.plugins === undefined || flags.plugins === 'none' ? [] : flags.plugins.split(',');
+  if (selected.some(item => !identifier.test(item))) throw new Error('Lista de plugins inválida.');
+  const enabled = dependencyClosure(selected, catalog.plugins);
+  const restricted = enabled.filter(plugin => codeDevelopmentPluginIds.has(plugin));
+  if (restricted.length) throw new Error(`Produtos gerados permitem IA assistiva, sem desenvolvimento de código. Plugins não permitidos: ${restricted.join(', ')}.`);
+  const files = new Map();
+  for (const path of Object.keys(inventory.files)) {
+    const target = path.startsWith('api/') ? `app/apps/api/${path.slice(4)}` : path.startsWith('web/') ? `app/apps/web/${path.slice(4)}` : `app/${path}`;
+    files.set(target, readFileSync(safePath(context.root, `${core.path}/scaffold/${path}`)));
   }
-  const transformations = [...adaptBootstrapMigration(appFiles, runtime.app), ...adaptContextRuntime(appFiles, runtime.app, id, productName, context.config.sharedPackages || []), ...adaptAssistiveProjectConfig(appFiles, runtime.app, productName)];
-  const profile = { schemaVersion: 1, id, name: productName, app: `${destinationPath}/app`, basedOn: runtime.id, coreValidationEnvironment: 'core', theme, aiPolicy: 'assistive-only', aiCodeDevelopment: false, ports,
-    database: { name: `orbit_${id.replaceAll('-', '_')}` },
-    plugins: { requested: selected, enabled, disabled: catalog.plugins.map(plugin => plugin.id).filter(plugin => !enabled.includes(plugin)).sort() }, sharedPackages };
-  const sourceHead = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: context.root, encoding: 'utf8' }).trim();
-  const sourceDirty = Boolean(execFileSync('git', ['status', '--porcelain', '--untracked-files=all', '--', runtime.app, 'orbit.workspace.json', ...(context.config.sharedPackages || []).map(pkg => pkg.path)], { cwd: context.root, encoding: 'utf8' }).trim());
-  const files = new Map([...appFiles].map(([path, value]) => ['app/' + path, value]));
+  for (const path of Object.keys(inventory.sourceFiles)) files.set(`app/${path}`, readFileSync(safePath(context.root, `${core.path}/${path}`)));
+  // Copy only physical catalog sources, never a runtime tree or symlinks.
+  function copyPlugin(path, target) {
+    const absolute = safePath(context.root, path);
+    const stat = lstatSync(absolute);
+    if (stat.isSymbolicLink()) throw new Error(`Link simbólico em plugin: ${path}`);
+    if (stat.isDirectory()) {
+      for (const name of readdirSync(absolute).sort()) {
+        if (['node_modules', '.git', 'dist', '.next'].includes(name) || name.startsWith('.env')) throw new Error(`Arquivo não autorizado em plugin: ${path}/${name}`);
+        copyPlugin(`${path}/${name}`, `${target}/${name}`);
+      }
+    } else if (stat.isFile()) files.set(target, readFileSync(absolute));
+    else throw new Error(`Fonte de plugin inválida: ${path}`);
+  }
+  const hostPlugins = [];
+  for (const pluginId of enabled) {
+    const plugin = catalog.plugins.find(item => item.id === pluginId);
+    const adapterPath = `${forge.app}/apps/api/src/plugins/${pluginId}/core-host.json`;
+    if (!existsSync(safePath(context.root, adapterPath))) throw new Error(`Plugin ${pluginId} incompatível com o host Core: adapter de metadados ausente.`);
+    const adapter = JSON.parse(readFileSync(safePath(context.root, adapterPath), 'utf8'));
+    if (adapter.format !== 1 || adapter.kind !== 'metadata' || adapter.id !== pluginId || adapter.version !== plugin.version || (plugin.actions || []).length || (plugin.services || []).length || (plugin.capabilities || []).length || (adapter.actions || []).length || (adapter.services || []).length || (adapter.capabilities || []).length) throw new Error(`Plugin ${pluginId} incompatível com o host Core: serviços, ações ou capacidades não são suportados.`);
+    const compatibility = plugin.coreCompatibility;
+    const version = approval.versions.coreApi.version;
+    const cmp = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); return x[0]-y[0] || x[1]-y[1] || x[2]-y[2]; };
+    if (!compatibility || !/^\d+\.\d+\.\d+$/.test(compatibility.minVersion || '') || !/^\d+\.\d+\.\d+$/.test(compatibility.maxExclusive || '') || compatibility.pluginApiVersion !== approval.versions.coreApi.pluginApiVersion || cmp(version, compatibility.minVersion) < 0 || cmp(version, compatibility.maxExclusive) >= 0) throw new Error(`Plugin ${pluginId} incompatível com a versão Core.`);
+    const prefix = `${forge.app}/apps/api/src/`;
+    if (!plugin.path?.startsWith(prefix)) throw new Error(`Fonte física do plugin inválida: ${pluginId}.`);
+    const relativeSource = plugin.path.slice(prefix.length);
+    const parts = relativeSource.split('/');
+    const directory = parts[0] === 'plugins' && parts.length > 2 ? parts.slice(0, 2).join('/') : parts.length > 1 && parts[0] !== 'plugins' ? parts[0] : null;
+    const source = directory ? `${prefix}${directory}` : plugin.path;
+    copyPlugin(source, `app/plugins/${pluginId}/api/${directory || relativeSource}`);
+    copyPlugin(adapterPath, `app/plugins/${pluginId}/core-host.json`);
+    const web = `${forge.app}/apps/web/plugins/${pluginId}`;
+    if (existsSync(safePath(context.root, web))) copyPlugin(web, `app/plugins/${pluginId}/web`);
+    const physical = Object.fromEntries([...files].filter(([path]) => path.startsWith(`app/plugins/${pluginId}/`)).map(([path, bytes]) => [path.slice(4), sha(bytes)]));
+    if (!Object.keys(physical).length) throw new Error(`Plugin ${pluginId} sem fonte física.`);
+    hostPlugins.push({ id: plugin.id, version: plugin.version, dependencies: (plugin.dependencies || []).map(d => typeof d === 'string' ? d : d.id), coreCompatibility: compatibility, capabilities: plugin.capabilities || [], permissions: plugin.permissions || [], actions: plugin.actions || [], contributions: plugin.contributions || {}, kind: 'metadata', files: physical });
+  }
+  files.set('app/plugins/manifest.json', json({ format: 1, coreVersion: core.version, coreApiVersion: approval.versions.coreApi, plugins: hostPlugins }));
+  files.set('app/apps/api/core-host-version.json', json({ coreVersion: core.version, coreApiVersion: approval.versions.coreApi }));
+  const profile = { schemaVersion: 1, id, name: productName, app: `${destinationPath}/app`, basedOn: 'core', coreValidationEnvironment: 'core', theme, aiPolicy: 'assistive-only', aiCodeDevelopment: false, ports, database: { name: `orbit_${id.replaceAll('-', '_')}` }, plugins: { requested: selected, enabled, disabled: catalog.plugins.map(plugin => plugin.id).filter(plugin => !enabled.includes(plugin)).sort() } };
   files.set('product.profile.json', json(profile));
-  const appPackage = JSON.parse(appFiles.get('package.json').toString());
-  appPackage.name = `orbit-${id}`;
-  appPackage.scripts ||= {};
-  appPackage.scripts['orbit:dev'] = 'node --env-file=../.env ../runtime.mjs';
-  appPackage.scripts['orbit:serve'] = 'node --env-file=../.env ../runtime.mjs';
-  delete appPackage.scripts['orbit:rebuild-dev']; delete appPackage.scripts['db:migrate:dev-host'];
-  files.set('app/package.json', json(appPackage));
-  const lock = appFiles.get('package-lock.json');
-  if (lock) { const value = JSON.parse(lock.toString()); value.name = appPackage.name; if (value.packages?.['']) value.packages[''].name = appPackage.name; files.set('app/package-lock.json', json(value)); }
-  const environment = productEnvironment(appFiles.get('.env.example')?.toString(), profile, destination);
-  files.set('app/.env.example', environment); files.set('.env.example', environment);
-  files.set('app/orbit.shared-lock.json', json({ schemaVersion: 1, runtime: id, packages: sharedLocks }));
-  const runtimeMetadata = { environment: id, host: { repository: resolve(destination, 'app'), web: `http://127.0.0.1:${ports.web}`, api: `http://127.0.0.1:${ports.api}` }, executor: { repository: context.root, web: `http://127.0.0.1:${ports.web}`, api: `http://127.0.0.1:${ports.api}` }, portMappings: { [ports.web]: `${id} web`, [ports.api]: `${id} API` }, rules: ['Use somente os endpoints e o banco deste produto.', 'Operações de ciclo de vida e deploy exigem pedido explícito.', 'Compatibilidade entre plugins e isolamento dos ambientes são obrigatórios.'] };
-  files.set('app/.orbit/runtime.json', json(runtimeMetadata));
-  const orbitYaml = appFiles.get('.orbit/orbit.yaml')?.toString();
-  if (orbitYaml) files.set('app/.orbit/orbit.yaml', orbitYaml.replace(/^(\s{2}name:)\s*Orbit\s*$/m, (_match, key) => `${key} ${JSON.stringify(productName)}`));
-  files.set('docs/profile-simulation.md', [
-    '# Simulação ROOT de perfis',
-    '',
-    'Todo papel global registrado em `access_roles` recebe persona e contexto demonstrativo; não mantenha uma lista fixa de papéis. Inclua papéis genéricos e papéis definidos pelos plugins do produto.',
-    '',
-    '## Regras',
-    '',
-    '- O nome exibido pelo contexto demonstrativo vem da configuração `orbitProductName` do host, independente do namespace técnico `orbitContextRuntime`.',
-    '- Preserve o token/sessão e o ator ROOT para auditoria; aplique as permissões do papel selecionado à persona demonstrativa.',
-    '- Mantenha exemplos sintéticos no banco/workspace deste produto e nunca reutilize cadastros reais ou dados de outro ambiente.',
-    '- Cada perfil deve ver tarefas, registros e fluxos coerentes com suas permissões; plugins de domínio contribuem fixtures compatíveis sem duplicar o core.',
-    '- O perfil de produto gerado declara IA assistiva (`aiPolicy: assistive-only`, `aiCodeDevelopment: false`); plugins `codex-ide` e `software-development` não podem ser habilitados neste produto.',
-    '- Faça rotas sem fixtures isoladas falharem fechadas. Mantenha a simulação somente leitura até que qualquer escrita esteja limitada às próprias fixtures.',
-    '- Não dispare integrações, notificações, envios ou efeitos externos. Personas de demonstração não autenticam nem aparecem como usuários reais.',
-    '',
-    '## Critério de revisão',
-    '',
-    'Percorra todos os papéis do catálogo, confirme que cada um recebe contexto e que fluxos indisponíveis seguem as permissões efetivas. Registre fixtures e limitações específicas do produto aqui. Atualize os contratos de plugins e o `orbitArchitecturePrompt` quando uma regra persistente mudar.',
-    '',
-  ].join('\n'));
-  files.set('AGENTS.md', `# Produto Orbit: ${productName}
-
-Este diretório pertence ao monorepo Orbit. A branch ativa é unicamente main; não inicialize um repositório dentro deste produto nem crie branches por ambiente. Siga também as instruções da raiz do monorepo.
-
-Edite capacidades comuns nas fontes canônicas em packages e sincronize as projeções pelo comando shared. Regras exclusivas deste produto pertencem a plugins próprios ou filhos com dependências explícitas. Preserve compatibilidade entre plugins e o isolamento de banco, dados, portas e configuração.
-
-A simulação ROOT precisa oferecer contexto demonstrativo para cada papel global do catálogo, inclusive papéis novos e papéis de plugins. Use fixtures de domínio próprias, mantenha sessão e auditoria do ROOT, não consulte dados reais e faça rotas sem fixtures falharem fechadas; até a escrita segura existir, a simulação é somente leitura. Consulte docs/profile-simulation.md e inclua essa cobertura na revisão do produto.
-
-Produtos gerados permitem apenas IA assistiva. Não reintroduza agentes, skills, permissões de escrita ou execução de código na configuração .orbit; mantenha somente filesystem.read.
-
-Não inicie, pare ou reinicie serviços automaticamente; operações de ciclo de vida e deploy dependem de pedido explícito. Use o perfil e app/.orbit/runtime.json deste produto para selecionar endpoints de validação.
-`);
-  files.set('runtime.mjs', nativeRunner()); files.set('apply-profile.mjs', applyProfileScript()); files.set('database.mjs', databaseScript());
-  files.set('package.json', json({ name: `orbit-product-${id}`, private: true, scripts: { dev: 'node --env-file=.env runtime.mjs', build: 'npm --prefix app run build', check: 'npm --prefix app run lint', 'db:migrate': 'node --env-file=.env database.mjs migrate', 'db:seed': 'node --env-file=.env database.mjs seed', 'db:prepare': 'node --env-file=.env database.mjs prepare', 'profile:plan': 'node apply-profile.mjs', 'profile:apply': 'node --env-file=.env apply-profile.mjs --write' } }));
-  files.set('README.md', `# ${productName}
-
-Gerado da base Orbit ${sourceProductName} no commit ${sourceHead}. Interface, permissões e lógica vêm da base existente.
-
-Execute os comandos abaixo na raiz deste produto.
-
-1. Revise product.profile.json, copie .env.example para .env e configure os segredos próprios. JWT_SECRET precisa de pelo menos 32 caracteres. Em banco novo, configure ORBIT_BOOTSTRAP_ROOT_NAME, ORBIT_BOOTSTRAP_ROOT_EMAIL e ORBIT_BOOTSTRAP_ROOT_PASSWORD (mínimo 12 caracteres; máximo 72 bytes UTF-8). Contas ROOT existentes são preservadas.
-2. Provisione o banco PostgreSQL isolado ${profile.database.name}; nenhum banco foi criado pelo gerador.
-3. Instale dependências com npm --prefix app ci.
-4. Execute npm run db:prepare para aplicar migrations e seed somente no banco declarado no perfil.
-5. Execute npm run profile:plan e npm run profile:apply para configurar os plugins.
-6. Revise o resultado e inicie explicitamente com npm run dev. Web: ${ports.web}; API: ${ports.api}.
-
-Os comandos db:migrate e db:seed também podem ser usados separadamente. O runner carrega .env e encaminha ORBIT_NATIVE_ROOT para a aplicação; o exemplo já aponta para app deste produto.
-
-## Simulação de perfis ROOT
-
-A simulação preserva a sessão e o ator de auditoria ROOT e apresenta contexto fictício para todos os papéis do catálogo, incluindo papéis de plugins. Mantenha personas e fixtures isoladas por produto. Rotas ainda ligadas aos dados normais devem falhar fechadas; o modo permanece somente leitura até que as escritas estejam restritas às fixtures. Siga \`docs/profile-simulation.md\` ao acrescentar fluxos de domínio.
-
-Este produto usa IA assistiva. Seu perfil define aiPolicy=assistive-only e aiCodeDevelopment=false; não habilite os plugins codex-ide ou software-development. Use Forge ou Workspace para desenvolvimento de software com IA.
-
-O gerador não inicia serviços. Não copie .env, dados ou credenciais de outros produtos. Plugins filhos devem declarar parentPlugin e dependencies; regras específicas deste produto ficam em plugins próprios. As capacidades não selecionadas continuam no código reutilizável e são desativadas pelo perfil no banco isolado.
-`);
-  const manifest = { schemaVersion: 1, generator: 'orbit.generate.product', source: { app: runtime.app, commit: sourceHead, mode: 'working-tree', dirty: sourceDirty, sharedPackages: sharedPackages.map(({ id, version, integrity }) => ({ id, version, integrity })) }, transformations, reconciliations: [], intentionalDivergences: [], profile: 'product.profile.json', files: [...files].map(([path, value]) => ({ path, sha256: sha(value) })) };
+  const environment = productEnvironment('', profile, destination);
+  files.set('.env.example', environment);
+  files.set('app/.env.example', environment);
+  files.set('app/.orbit/orbit.yaml', `project:\n  name: ${JSON.stringify(productName)}\n  type: product\nplugins: [filesystem]\npermissions: [filesystem.read]\n`);
+  files.set('app/.orbit/plugins/filesystem.yaml', 'id: filesystem\nname: Project files\nactions: [read]\n');
+  files.set('README.md', `# ${productName}\n\nGerado do scaffold validado de @orbit/core-source. Configure banco, portas e credenciais próprios antes de iniciar o produto; o gerador não instala dependências, executa migrations ou inicia serviços.\n\nA simulação ROOT usa personas e dados sintéticos isolados para todos os papéis, inclusive papéis de plugins; rotas sem fixtures falham fechadas e a simulação permanece somente leitura. Revise a cobertura ao habilitar plugins.\n`);
+  const manifest = { schemaVersion: 1, generator: 'orbit.generate.product', source: { package: core.id, version: core.version, commit: approval.commitBase, approvalFingerprint: approval.fingerprint, scaffoldFingerprint: inventory.fingerprint }, plugins: enabled, profile: 'product.profile.json', files: [...files].map(([path, value]) => ({ path, sha256: sha(value) })) };
   files.set('generation.manifest.json', json(manifest));
   if (flags.write) writeNewTree(destination, files);
-  return { command: 'generate product', mode: flags.write ? 'written' : 'plan', destination: destinationPath, profile, writePaths: [...files.keys()].map(path => `${destinationPath}/${path}`), files: files.size, manifest: `${destinationPath}/generation.manifest.json`, next: ['Revisar perfil e configuração', 'Provisionar banco isolado', 'Instalar dependências, migrar e aplicar perfil explicitamente', 'Verificar contexto demonstrativo de todos os papéis', 'Executar verificação por impacto antes da entrega'] };
+  return { command: 'generate product', mode: flags.write ? 'written' : 'plan', destination: destinationPath, profile, writePaths: [...files.keys()].map(path => `${destinationPath}/${path}`), files: files.size, manifest: `${destinationPath}/generation.manifest.json` };
 }
 
 function pluginFiles(id, dependencies, parent, core) {

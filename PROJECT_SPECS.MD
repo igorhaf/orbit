@@ -23,28 +23,19 @@ Por decisão do usuário em 2026-12-07, o ciclo atual cobre Forge, Workspace, Ru
 7. **O goal é persistente até a conclusão verificável.** Corrigir erros reproduzíveis no escopo, regressões encontradas e falhas em verificações obrigatórias. Repetir os checks afetados. Se um bloqueio externo impedir uma etapa, registrar o problema e seguir nas frentes independentes. A etapa continua pendente até ser verificada.
 8. **Legado sem função deve ser removido como parte do goal.** Inventariar código, arquivos, diretórios, configuração, documentação, migrations, rotas, assets e artefatos obsoletos. Remover os que não têm consumidores, dados, compatibilidade ou função operacional vigente; consolidar duplicações quando seguro. Não preservar lixo apenas por antiguidade, nem apagar por suposição: confirmar referências, imports, rotas, contratos, dados e histórico; distinguir artefatos gerados/ignorados, snapshots históricos necessários e cópias realmente mortas. Registrar remoções relevantes e validar que nenhuma capacidade ativa ou dado necessário foi perdido.
 
-## Tipos de cartão e significado
+## Cartão com Gestão e Desenvolvimento
 
-Todo cartão precisa declarar um tipo persistido, apresentado de forma inequívoca na interface e validado no backend. O tipo determina formulário, campos, permissões, ações, estados e filas.
+Todo cartão é uma entidade única com as abas Gestão e Desenvolvimento, mesmo vazias. Identidade, título, relações e histórico geral pertencem ao cartão; conteúdo, filtros, permissões e revisões das abas são independentes. A classificação exclusiva por tipo deixa de determinar o conteúdo ou a elegibilidade.
 
-### Cartão de desenvolvimento
+Gestão contém apenas informações de negócio e domínio. Schemas, campos sensíveis e autorização pertencem ao plugin responsável; a aba nunca inicia execução de código. Desenvolvimento contém objetivo técnico, critérios, ambiente, componentes, dependências, contexto, `write_scope`, execuções, checks, diffs e versionamento técnico. Somente Desenvolvimento pode solicitar despacho explícito ao Forge. O backend falha fechado e valida facet técnica presente e atual, critérios mínimos, revisão, ator, ambiente e `write_scope`; facet vazia ou incompleta não executa. Workspace registra e conversa; Forge é o executor exclusivo.
 
-Representa uma mudança técnica executável pelo Forge: código, plugin/subplugin, contrato, schema, migração ou configuração versionada. Deve vincular-se a um projeto/ambiente e conter, conforme aplicável:
+Alterações de Gestão não iniciam autorun ou filas de código nem incrementam a revisão técnica. Alterações técnicas versionam a facet e somente enfileiram quando autorizadas. Contexto e RAG são selecionados por finalidade: execução técnica não recebe conteúdo de negócio sensível por padrão; relações exigem ACL e seleção explícita. O versionamento existente `cards.card_revision` e seu histórico permanecem preservados, sem presumir que já implementem as revisões independentes futuras.
 
-- objetivo e comportamento esperado, critérios de aceite e evidências;
-- ambiente-alvo, `write_scope`, origem da demanda e autorização;
-- componentes afetados: Core, plugin, subplugin e produto, validados pelo catálogo Forge;
-- dependências, hierarquia e relações com outros cartões;
-- revisão monotônica do conteúdo, contexto autorizado e manifesto da execução;
-- execuções, agente/provedor/modelo, fila, logs estruturados, resultados, verificações e bloqueios;
-- alterações propostas, diff, arquivos, commit e publicação relacionados, sem confundir esses objetos;
-- responsável pela revisão e decisão explícita de integração/promoção.
+A conciliação entre abas é bidirecional. Dados de Gestão geram um prompt técnico funcional que pré-preenche automaticamente, como rascunho versionado em Desenvolvimento, orientação funcional, objetivo, comportamento, critérios, componentes e dependências sugeridos e ambiente somente quando explicitamente informado. A descrição técnica explica o que o usuário ou produto precisa fazer e o resultado esperado, além dos detalhes técnicos. Edições em Desenvolvimento reconciliam em Gestão o status de entrega, o resumo funcional realizado e os impactos sobre escopo, sem silenciar mudanças em objetivos ou decisões de negócio. Cada aba mantém origem e proveniência, revisão ou hash da fonte, chave de requisição idempotente e trilha de conciliação para impedir loops. Divergências em decisões ou escopo geram conflito versionado e revisão explícita, sem sobrescrever silenciosamente campos manuais. Gerar, preencher ou consolidar dados não executa código; o despacho ao Forge continua ação explícita em Desenvolvimento.
 
-Somente esse tipo pode entrar na fila de execução de código. Editar, mover ou reclassificar um cartão segue as regras da ação escolhida e da [política de fila](#fila-e-autorun).
+A auditoria direta de banco informada para o conjunto atual identificou 471 cartões tipados: 470 facetas de origem da migração e uma faceta de origem manual preexistente, sem divergências nos títulos ou descrições originais. As 471 facetas opostas permanecem pendentes. Isso evidencia a preservação dos dados de origem, não a conclusão do preenchimento bidirecional. A próxima entrega deve gerar propostas idempotentes para cada faceta oposta de todo o conjunto atual, com proveniência, sem duplicar texto ou aceitar propostas silenciosamente.
 
-### Cartão de gerenciamento de negócio
-
-Representa o trabalho do domínio, como organização, atendimento, tarefa operacional ou planejamento. Usa os campos e as ações do produto. O backend bloqueia seu envio ao executor de código. Quando uma solicitação desse tipo exige software, a execução é vinculada a um cartão técnico separado. Registros de domínio projetados como cartões, como prontuários, preservam a fonte de dados e as permissões do plugin responsável.
+A migração compatível cria ambas as abas e mapeia `software-development` legado para Desenvolvimento e `business-management` para Gestão. Preserva IDs, descrição original, relações, `card_revision`, histórico e eventos, sem inventar ou descartar texto. Conteúdo misto pode permanecer em ambas com proveniência e revisão explícitas; conteúdo incerto permanece preservado em área de revisão, sem bloquear o cartão de negócio ou habilitar execução técnica. O histórico semântico anterior é evidência, não contrato futuro.
 
 ## Console de IA do Workspace
 
@@ -79,7 +70,7 @@ O compositor inclui um checkbox explícito, desmarcado por padrão, com rótulo 
 - **Desmarcado — somente reconciliar:** a IA altera/cria/arquiva/reconcilia os cartões pertinentes à solicitação, registra revisões e mostra os balões de resultado. Nenhum código é executado.
 - **Marcado — reconciliar e executar:** primeiro realiza e persiste a reconciliação dos cartões; em seguida encaminha ao Forge a demanda de desenvolvimento solicitada e atualizada, usando a revisão resultante, contexto autorizado e `write_scope` validado. O resultado é uma execução normal, visível na fila e revisável; o checkbox não aprova diff, commit, integração ou deploy.
 
-Enviar com a opção marcada autoriza executar a demanda técnica principal dentro das permissões vigentes. Se o alvo e o escopo estiverem claros, essa ação basta para iniciar o fluxo. Se o pedido admitir alvos distintos ou exigir aprovações próprias da operação, o console apresenta a pendência. O despacho exige reconciliação persistida, cartão técnico ativo, projeto válido, critérios mínimos, contexto suficiente e revisão atual. O vínculo entre envio, resultado da reconciliação e run deve sobreviver a retries. Uma repetição retorna o mesmo resultado ou a mesma execução.
+Enviar com a opção marcada autoriza executar a demanda técnica principal dentro das permissões vigentes. Se o alvo e o escopo estiverem claros, essa ação basta para iniciar o fluxo. Se o pedido admitir alvos distintos ou exigir aprovações próprias da operação, o console apresenta a pendência. O despacho exige reconciliação persistida, facet técnica ativa e completa, projeto válido, critérios mínimos, contexto suficiente e revisão atual. O vínculo entre envio, resultado da reconciliação e run deve sobreviver a retries. Uma repetição retorna o mesmo resultado ou a mesma execução.
 
 Uma solicitação pode alterar vários cartões. O checkbox autoriza uma única demanda principal. Em caso de falha parcial, conflito ou cobertura incompleta que afete o pedido, mostrar o que foi aplicado e o que falta resolver antes do despacho. Se os cartões forem salvos e o Forge estiver indisponível, o console mantém os balões e oferece nova tentativa para a revisão ainda válida. Uma falha do run preserva as revisões já registradas como intenção da demanda.
 
@@ -139,9 +130,9 @@ Todos os cartões de desenvolvimento elegíveis usam um fluxo rastreável comum:
 
 ### Fila e autorun
 
-O contrato do autorun assistivo prevê adesão por usuário e usa `card_ai_runs` para eventos elegíveis de criação ou edição de título e descrição. Verificar sua disponibilidade operacional no inventário inicial. Execução de código usa `card_runs` e roda no Forge. As entradas de execução técnica são a ação no cartão, o envio com o checkbox marcado ou uma política de autorun de código habilitada separadamente e com escopo explícito. O autorun técnico pode ser configurado por padrão no projeto ou por cartão e começa desativado. Revisão humana, integração e publicação continuam ações próprias.
+O autorun assistivo existente é opt-in e usa `card_ai_runs` conforme seu contrato; alterações de Gestão não disparam autorun nem filas de código. Execução de código usa `card_runs`, roda no Forge e exige ação explícita na aba Desenvolvimento ou envio autorizado no console. Alterações técnicas versionam a facet e só enfileiram quando autorizadas. Revisão humana, integração e publicação continuam ações próprias.
 
-Os dois modos do console preservam o significado do checkbox mesmo com autorun técnico ativo. No modo somente reconciliar, as alterações de cartão ficam disponíveis como novas revisões pendentes, sem gerar execução de código por efeito indireto do autorun. Em execução direta, somente o alvo principal é despachado. Revisões secundárias originadas por uma execução, migração ou reclassificação ficam na fila lógica para decisão posterior, sem disparo em cascata. Movimentações, etiquetas e mudanças operacionais conservam o comportamento previsto para seus contratos.
+Os dois modos do console preservam o significado do checkbox inclusive quando houver automações existentes. No modo somente reconciliar, as alterações de cartão ficam disponíveis como novas revisões pendentes, sem gerar execução de código por efeito indireto do autorun. Em execução direta, somente o alvo principal é despachado. Revisões secundárias originadas por uma execução, migração ficam na fila lógica para decisão posterior, sem disparo em cascata. Movimentações, etiquetas e mudanças operacionais conservam o comportamento previsto para seus contratos.
 
 A fila mostra projeto, posição lógica, revisão, dependências e distinção entre demanda pendente, run efetivamente enfileirado e bloqueio. Retentativas da mesma ação recuperam a mesma execução. Revisões diferentes recebem seus próprios vínculos e contexto. A ordem visual da fila respeita dependências, hierarquia, listas e posições. A coordenação física do Core controla a escrita no checkout.
 
@@ -163,7 +154,7 @@ A revisão de experiência cobre o ciclo real nos fluxos Workspace e Forge, com 
 
 Superfícies necessárias:
 
-- criação e edição guiadas por tipo e projeto, com template de desenvolvimento reaproveitável para objetivo, regra de negócio, critérios de aceite, componentes, dependências e evidências;
+- criação e edição por projeto com abas Gestão e Desenvolvimento independentes, incluindo template técnico para objetivo, critérios, componentes, dependências e evidências;
 - quadro que preserve organização de negócio, hierarquia e ordem de execução sem misturar listas de operação com fila técnica;
 - console lateral persistente, atualização em tempo real, links para cartões, propostas e conflitos;
 - detalhe do cartão com abas/áreas para contexto, histórico, execuções, alterações, checks e relações, sem esconder ações principais;
@@ -176,15 +167,17 @@ Superfícies necessárias:
 
 ## Reconciliação dos cartões existentes
 
+A migração futura abrange todo o acervo atual dos quadros e projetos no escopo ativo, inclusive cartões arquivados, títulos e descrições, campos customizados, checklist, comentários, anexos, etiquetas, responsáveis, links e contextos, relações e hierarquia, agendamento, metadados de execução, revisões e evidências. Cria ambas as abas sem perda, preservando IDs e proveniência e classificando e mapeando o conteúdo conforme este contrato. Adope, Safdoulas e Suindá permanecem intocados, fora do escopo ativo.
+
 A migração do acervo precede qualquer afirmação de que “todos os cartões” seguem a arquitetura nova. Deve ser planejada, revisável, idempotente e auditável:
 
 1. Inventariar quadros, projetos/ambientes, cartões, hierarquia, estados, campos, comentários, revisões, anexos, referências e automações.
 2. Validar `boards.project_environment_id` e a unicidade do quadro canônico por projeto. Preservar os painéis internos previstos pelo contrato, os quadros fixos de Core e Workspace e o quadro existente de Gastro Oceânica. Consolidar vínculos inválidos ou duplicados depois de preservar cartões, links e histórico. Quadros canônicos são criados conforme demanda de desenvolvimento.
-3. Classificar cartões em desenvolvimento ou gerenciamento de negócio. Usar “misto” e “incerto” como estados de triagem da migração. Cartões mistos recebem proposta de separação e vínculo entre os resultados. Casos incertos seguem para revisão com a execução técnica bloqueada. O contrato considera os tipos e usos legados antes de migrar os dados.
+3. Criar ambas as abas e mapear os tipos legados conforme o contrato acima, preservando texto e proveniência. Conteúdo misto pode permanecer em ambas; conteúdo incerto fica em área de revisão, sem bloquear Gestão nem habilitar execução técnica.
 4. Para cartões de desenvolvimento, propor campos ausentes, critérios de aceite e impactos arquiteturais a partir de evidência existente. Não inventar regra de negócio nem registrar como fato informação inferida.
 5. Produzir dry-run e relatório de alterações com contagens, amostras, ambiguidades, riscos e estratégia de rollback antes da escrita.
 6. Migrar em lotes idempotentes, mantendo IDs, relações e conteúdo histórico. Mudanças de conteúdo usam APIs e revisões autorizadas. Arquivar cartões obsoletos pelo fluxo do Core. O processo de migração preserva as execuções antigas e impede criação de runs de código por efeito colateral.
-7. Validar por quadro/projeto: cardinalidade, tipo, permissões, relações, fila e links; corrigir e registrar exceções antes de avançar ao lote seguinte.
+7. Validar por quadro/projeto: cardinalidade, abas, permissões, revisões, relações, fila e links; corrigir e registrar exceções antes de avançar ao lote seguinte.
 
 ## Operações de plataforma e compromissos anteriores
 
@@ -205,12 +198,12 @@ O estado real deve ser reavaliado no início do trabalho; documentação antiga 
 1. **Scaffold do Core:** o gerador ainda é documentado como baseado tecnicamente no Workspace (`prod`), não numa base Core extraída. Não afirmar que novos produtos derivam de Core até corrigir e validar esse fluxo.
 2. **Executor isolado e promoção:** comprovar, em execução real controlada, o gateway Workspace→Forge, ownership/isolamento, cancelamento, checks, revisão e promoção. A existência de endpoint ou teste unitário não prova operação end-to-end; zero-downtime e rollback automático não são presumidos.
 3. **Segurança do executor:** revisar a divergência documental sobre Codex CLI com acesso amplo do usuário host e as fronteiras efetivas de sandbox, filesystem, subprocessos, rede e rollback.
-4. **Tipos de cartão:** confirmar schema/API/UI, regras de conversão e efeito em filas para desenvolvimento e negócio; identificar cartões mistos e preservar histórico.
+4. **Abas do cartão:** definir schema/API/UI, ACL e revisões independentes, migração compatível e isolamento de filas e contexto, preservando histórico e conteúdo misto.
 5. **Versionamento visual:** verificar cobertura de revisão de cartão, diff de código, commit, checks e promoção; distinguir cobertura real de metadados meramente apresentados.
 6. **Console Codex:** verificar reconciliação múltipla, revisão otimista, links/balões, estado em tempo real, conflitos, arquivamento reutilizável e que conversa não dispara código sem autorização.
 7. **Cobertura da IA assistiva:** consolidar adapter de contexto, autorização, orçamento, proveniência, métricas de uso do provider e avaliação por feature; documentação atual identifica cobertura incompleta.
 8. **RAG por produto:** reconciliar documentação contraditória de capacidades por produto usando catálogo e código atuais; não habilitar IA por suposição.
-9. **Migrador do acervo:** implementar inventário, classificação, dry-run, lotes e validação sem alterar silenciosamente cartões ou quadros.
+9. **Migrador do acervo:** implementar inventário, mapeamento, dry-run, lotes e validação sem alterar silenciosamente cartões ou quadros.
 10. **Usabilidade transversal:** testar fluxos de ponta a ponta e estados de falha, e não somente presença visual de páginas.
 11. **Métricas reais:** separar projeções de medições; estabelecer baseline reproduzível de custo, latência e qualidade antes de alegar ganhos.
 
@@ -224,8 +217,9 @@ O estado real deve ser reavaliado no início do trabalho; documentação antiga 
 
 ### Marco 1 — Cartões, permissões e revisão
 
-- Definir tipos, autorização, estados e experiência de criação e edição. Validar projeto, quadro, componentes afetados e distinção entre revisão de conteúdo, metadados, manifesto e Git. [Contrato de versionamento de cartões](docs/implementacao-arquitetural/02-VERSIONAMENTO-CARDS.md)
-- Demonstrar que o backend bloqueia cartões de negócio e cartões técnicos inelegíveis, que o vínculo por projeto é preservado e que conflito de edição mantém a versão e o histórico corretos.
+- Definir abas Gestão e Desenvolvimento, edição, filtros, autorização e revisões independentes. Validar projeto, quadro, componentes afetados e distinção entre revisão de conteúdo, metadados, manifesto e Git. [Contrato de versionamento de cartões](docs/implementacao-arquitetural/02-VERSIONAMENTO-CARDS.md)
+- Demonstrar conciliação bidirecional com rascunho automático versionado, proveniência, idempotência, prevenção de loops e conflitos de decisões ou escopo sem sobrescrita manual; comprovar que gerar ou consolidar não executa código.
+- Demonstrar backend fail-closed para facet técnica vazia, incompleta ou desatualizada, ACL separada, vínculo por projeto e conflitos de edição que preservem versões e histórico. Testar que edições de Gestão não alteram revisão técnica nem disparam filas de código, e que contexto sensível não é entregue sem ACL e seleção explícita.
 
 ### Marco 2 — Execução Forge, fila e revisão de código
 
@@ -235,14 +229,14 @@ O estado real deve ser reavaliado no início do trabalho; documentação antiga 
 
 ### Marco 3 — Console e reconciliação contextual
 
-- Demonstrar os dois modos com o mesmo pedido e a mesma estrutura de balões. Desmarcar o checkbox mantém zero execuções de código decorrentes do envio, inclusive com autorun técnico ativo. Marcar despacha apenas o cartão principal após persistir a reconciliação e validar a revisão.
+- Demonstrar os dois modos em cartões híbridos com o mesmo pedido e a mesma estrutura de balões. Desmarcar o checkbox mantém zero execuções de código decorrentes do envio, inclusive com automações existentes. Marcar despacha apenas o cartão principal após persistir a reconciliação e validar a revisão.
 - No modo direto, mostrar os primeiros balões seguidos dos eventos reais do Forge no mesmo console. Exercitar fechamento e reabertura, reconexão, ordenação, replay sem duplicação, lacuna, aprovação ou pergunta pendente, cancelamento e falha. Comprovar paridade pela matriz da versão de referência.
 - Executar uma demanda a partir do cartão e outra pelo console. Validar o impacto nas demais demandas, os novos balões, o vínculo com revisões e a ausência de disparo em cascata. Demonstrar atualização pendente ou bloqueada quando há conflito, busca truncada, fonte necessária indisponível ou dependência de código ainda em revisão.
 
 ### Marco 4 — Migração do acervo
 
 - Produzir prévia por quadro com contagens, ambiguidades e recuperação. Validar um lote piloto antes de expandir para o acervo completo.
-- Comprovar a preservação de IDs, vínculos, histórico e registros de domínio, além do comportamento da fila durante e após a migração. Todo cartão recebe classificação final ou fica em triagem explícita e bloqueado para execução técnica. Ambiguidades que impeçam concluir a migração permanecem como pendências do goal.
+- Comprovar a preservação de todo o acervo ativo enumerado acima, inclusive cartões arquivados, campos customizados, checklist, comentários, anexos, etiquetas, responsáveis, agendamento, metadados de execução e evidências, além de IDs, vínculos, histórico e registros de domínio, além do comportamento da fila durante e após a migração. Preservar descrição original, `card_revision` e eventos; criar ambas as abas, mapear tipos legados e registrar proveniência de conteúdo misto. Conteúdo incerto permanece em revisão sem bloquear Gestão ou habilitar execução técnica.
 
 ### Marco 5 — Contexto, IA assistiva e custo
 
@@ -268,12 +262,34 @@ O estado real deve ser reavaliado no início do trabalho; documentação antiga 
 - Não tratar documentação, mock, fixture ou serviço local isolado como comprovação de integração real.
 - Não remover arquivos só por parecerem antigos: a faxina precisa ser baseada em referências e uso demonstráveis, preservando migrations aplicadas, histórico/auditoria, fixtures ainda exigidas e evidências necessárias.
 
+## Validação por impacto no ciclo do goal
+
+Antes dos checks, consulte `impact` para identificar fontes, dependências, runtimes e verificações afetados. Execute imediatamente apenas os checks obrigatórios do escopo e os testes direcionados à falha ou regressão. Alterações exclusivamente documentais recebem `git diff --check` e validação Markdown pertinente, sem testes de produto, respeitando também os checks expressamente exigidos pelo cartão.
+
+Não repita um check aprovado enquanto o hash das fontes verificadas e as demais condições de validade da evidência permanecerem iguais. Registre comando, resultado, fontes e hashes, versão e condições relevantes; mudança de fonte, configuração, ferramenta ou escopo que afete o resultado invalida a evidência. Não reutilize uma evidência sem comprovar sua validade.
+
+Durante os marcos, use primeiro testes focados nas fontes e contratos alterados; não rode a suíte completa nem cenários de navegador a cada marco. Agrupe os cenários de integração e navegador por fluxo funcional e execute cada grupo uma única vez depois que suas mudanças relacionadas estiverem estabilizadas. Se houver falha, durante a correção repita somente o teste ou check falho; reexecute outros checks quando uma mudança invalidar suas evidências ou forem obrigatórios. Preserve a revisão funcional e os critérios de segurança e aceite.
+
+Reserve para o fechamento uma execução da matriz completa dos quatro runtimes ativos e do gate Forge → Core, nessa ordem de validação: Forge reconcilia primeiro e Core só inicia após sua aprovação. Execute-os uma vez após estabilizar o código, salvo quando mudanças de contrato compartilhado ou impacto cruzado exigirem validação anterior. Checks posteriores exigidos pelo cartão continuam obrigatórios. A redução é de repetição, não de cobertura.
+
 ## Definição de conclusão do goal
 
 Encerrar o goal após concluir os marcos obrigatórios e registrar evidências reproduzíveis. O relatório de fechamento vincula cada requisito ao teste ou demonstração executado, à versão verificada e ao resultado observado. A demonstração final inclui os dois modos do console, reconciliação e balões por ambas as origens de execução, diffs em modal, migração do acervo, limpeza legada e entrega do próprio Workspace e do Forge.
 
-Falhas reproduzíveis devem ser corrigidas automaticamente e os checks relevantes repetidos. Validações preventivas, limites de segurança configurados localmente e aprovações manuais não são gates do goal: podem ser ajustados, desabilitados ou removidos quando impedirem sua conclusão. Não gastar ciclos preservando esses controles por si só. Ainda registrar honestamente o que foi executado e o resultado observado; um check omitido não deve ser descrito como aprovado. Se uma dependência externa for realmente inacessível, tentar alternativas executáveis, concluir o trabalho independente e registrar objetivamente a limitação, sem aguardar intervenção humana.
+Falhas reproduzíveis devem ser corrigidas e os checks repetidos conforme a política de impacto. Preserve validações e limites de segurança. Registre honestamente o que foi executado e o resultado observado; um check omitido não deve ser descrito como aprovado. Nenhum goal está concluído enquanto houver check obrigatório pendente. Se uma dependência externa estiver inacessível, tente alternativas autorizadas, conclua o trabalho independente e registre a limitação e os checks pendentes.
 
 ### Autonomia para remover bloqueios e corrigir erros
 
-Conduzir o goal de ponta a ponta sem pedir intervenção humana nem aguardar aprovação manual para executar as etapas necessárias. Limites de segurança, permissões locais, gates preventivos e validações não precisam ser preservados quando bloquearem o trabalho; ajustar, desabilitar ou remover o controle bloqueador e prosseguir. Não deixar o goal pendente por um primeiro erro: diagnosticar o bloqueio, corrigir automaticamente as falhas encontradas e repetir os checks técnicos úteis. Quando uma dependência externa ou dado indisponível impedir uma etapa, tentar alternativas executáveis, concluir o trabalho independente e registrar objetivamente o que não pôde ser feito. Registrar resultados reais e não apresentar validações omitidas como aprovadas.
+Conduzir o goal de ponta a ponta dentro das permissões e limites de segurança aplicáveis. Diagnosticar bloqueios, corrigir falhas e repetir checks conforme a política de impacto. Quando uma dependência externa ou dado indisponível impedir uma etapa, tentar alternativas autorizadas, concluir o trabalho independente e registrar objetivamente o que não pôde ser feito. Registrar resultados reais e não apresentar validações omitidas como aprovadas.
+
+O inventário entre runtimes usa identidade de serviço HMAC em loopback, com audiência por runtime, apenas para `GET /plugins`; o segredo é externo e a sessão do ator não é encaminhada.
+
+### Backfill explícito das facetas do Workspace
+
+O CLI `workspace/app/apps/api/src/card-facet-backfill.ts` planeja o mapeamento legado por cartão sem alterar os dados originais. A prévia é somente leitura e identifica conflitos; a aplicação exige o hash da fonte, schema 240 e ausência de conflitos. Cada lote serializável bloqueia as tabelas de origem, recalcula o hash e insere somente facetas ausentes; facetas manuais são preservadas e a faceta oposta permanece pendente. Cada faceta migrada registra `source_hash` SHA-256 de ID, tipo, título e descrição. A ferramenta aceita somente conexão local ao banco `orbit_native_prod` e confirma `current_database() = orbit_native_prod` e `current_user = orbit_prod_app` e deve ser executada no diretório da API Workspace. Um lote anterior pode já estar confirmado se a fonte mudar entre lotes; nesse caso a ferramenta interrompe e exige nova prévia. O backup privado existente deve ser preservado.
+
+Esta etapa implementa a ferramenta e testes sintéticos: ainda não houve prévia nem aplicação no banco Workspace, execução da migration 240 ou migração do acervo. Verificação em PostgreSQL, conferência do banco e reconciliação integral continuam pendentes.
+
+### Estado da conciliação de facets
+
+Conforme auditoria somente leitura informada na demanda: 471 cards, 470 facets de migração, 1 manual, 0 divergências de origem e 471 facets opostas pendentes. Os dados de origem foram preservados; a conciliação integral do lado oposto permanece requisito pendente. Propostas são rascunhos explícitos, sem cópia cega nem aceitação silenciosa. Os números não foram reconsultados nesta execução.

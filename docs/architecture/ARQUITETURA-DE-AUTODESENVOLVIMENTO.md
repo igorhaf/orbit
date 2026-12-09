@@ -52,3 +52,5 @@ A remoção do Control não reiniciou nem alterou os outros produtos. As unidade
 - Catálogo do Workspace contém Forge, Workspace e os quatro produtos ativos observados; Control não consta nele.
 - Configuração privada da API Workspace contém catálogo, estado, telemetria RAG e conexão operacional com Forge; os valores não são expostos neste relatório.
 - A validação final de builds, referências a caminhos legados, processos e respostas HTTP está registrada no relatório de migração associado.
+
+O scaffold Core é uma proposta versionada em estado `candidate`, não uma aprovação. O gate Forge → Core valida o manifesto, a cópia física e o registry, e compila a estrutura entregue ao produto; somente um recibo externo atual registra aprovação. O gerador exige o recibo para prévia e escrita. O host registra contribuições de metadados e não executa ações ou serviços de plugins.

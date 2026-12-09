@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Files, LoaderCircle, Terminal, XCircle } from 'lucide-react';
+import { Modal } from './modal';
 import { io } from 'socket.io-client';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -57,6 +58,24 @@ function FileChangeReview({files}:{files:PromptFileChange[]}) {
       <div className="mb-2 truncate font-mono text-xs text-[#a9b8ca]">{selected.path}</div>
       {selected.diff?<pre className="max-h-72 overflow-auto rounded-md bg-[#0b1220] p-2 font-mono text-[11px] leading-5"><code>{selected.diff.split('\n').map((line,index)=><span key={index} className={`block whitespace-pre ${line.startsWith('+')&&!line.startsWith('+++')?'text-[#4fd49a]':line.startsWith('-')&&!line.startsWith('---')?'text-[#ff776f]':line.startsWith('@@')?'text-[#79c0ff]':'text-[#c4cbd4]'}`}><span className="mr-3 inline-block w-8 select-none text-right text-[#718096]">{index+1}</span>{line||' '}</span>)}</code></pre>:<p className="text-xs text-[#a9b8ca]">O Codex informou o arquivo alterado, mas não há diff Git disponível para prévia.</p>}
     </div>}
+  </section>;
+}
+
+type EvidenceFile={path:string;status:string;before?:{sha256?:string;binary?:boolean}|null;after?:{sha256?:string;binary?:boolean}|null;content_status?:string;content?:{before:string|null;after:string|null;redacted?:boolean}};
+type DevelopmentRun={id:string;status:string;card_revision:number|null;created_at:string};
+type Evidence={version:number;status:string;reason?:string;truncated?:boolean;files?:EvidenceFile[]};
+export function DevelopmentHistory({cardId}:{cardId:string}){
+  const [runs,setRuns]=useState<DevelopmentRun[]>([]);
+  const [review,setReview]=useState<{run:DevelopmentRun;evidence:Evidence;hash?:string}|null>(null);
+  const [error,setError]=useState('');
+  useEffect(()=>{let active=true;api<{runs:DevelopmentRun[]}>(`/cards/${cardId}/execution`).then(result=>{if(active)setRuns(result.runs||[])}).catch(()=>undefined);return()=>{active=false}},[cardId]);
+  const open=async(run:DevelopmentRun)=>{setError('');try{
+    const result=await api<{output?:{fileScopeEvidence?:Evidence;fileScopeEvidenceHash?:string}}>(`/execution/runs/${run.id}`);
+    setReview({run,evidence:result.output?.fileScopeEvidenceHash&&result.output.fileScopeEvidence?result.output.fileScopeEvidence:{version:1,status:'unavailable',reason:result.output?.fileScopeEvidence?'integrity_unverified':'legacy'},hash:result.output?.fileScopeEvidenceHash});
+  }catch{setError('Não foi possível obter a evidência autorizada desta execução.')}};
+  if(!runs.length&&!error)return null;
+  return <section className="mt-4"><h4 className="mb-2 text-sm font-semibold">Histórico de desenvolvimento</h4>{error&&<p role="alert">{error}</p>}{runs.map(run=><div key={run.id} className="flex flex-wrap items-center gap-2 border-b py-2 text-xs"><span>{new Date(run.created_at).toLocaleString('pt-BR')} · {run.status} · {run.card_revision?`r${run.card_revision}`:'revisão não versionada'}</span><button type="button" className="rounded border px-2 py-1" onClick={()=>void open(run)}>Revisar diff</button></div>)}
+    {review&&<Modal title="Revisar diff da execução" wide onClose={()=>setReview(null)}><div className="space-y-3 text-sm"><p>Run {review.run.id} · revisão {review.run.card_revision??'não versionada'} · evidência v{review.evidence.version}</p><p>Captura observada em checkout compartilhado; alterações externas não são excluídas e a autoria exclusiva não é garantida. A revisão não integra nem publica mudanças.</p><p>Limites da captura: até 50 arquivos e 32.000 bytes, sujeitos ao espaço disponível no resultado.</p><p>Hash SHA-256 da evidência: {review.hash||'não disponível'}</p>{review.evidence.status!=='available'?<p>Diff indisponível: {review.evidence.reason==='legacy'?'execução legada ou sem captura':review.evidence.reason==='integrity_unverified'?'integridade não verificada':review.evidence.reason||'captura indisponível'}.</p>:<>{review.evidence.truncated&&<p>Captura truncada por limites ou proteção.</p>}{!review.evidence.files?.length&&<p>Nenhum arquivo alterado disponível.</p>}{review.evidence.files?.map((file,index)=><details key={`${file.path}-${index}`}><summary>{file.path} · {file.before?.binary||file.after?.binary?'binário':file.status}</summary><p>Hash antes: {file.before?.sha256||'—'}<br/>Hash depois: {file.after?.sha256||'—'}</p>{file.content?.redacted&&<p>Trechos sensíveis redigidos.</p>}{file.content_status==='available'&&file.content?(['before','after'] as const).map(side=><section key={side}><h5>{side==='before'?'Antes':'Depois'}</h5><pre tabIndex={0} className="max-h-72 overflow-auto whitespace-pre-wrap">{file.content![side]??'Sem conteúdo nesta versão.'}</pre></section>):<p>{file.content_status==='truncated'?'Conteúdo truncado por limite.':'Conteúdo indisponível.'}</p>}</details>)}</>}</div></Modal>}
   </section>;
 }
 
@@ -157,6 +176,7 @@ export function PromptExecution({card,board,active}:{card:Card;board:Board;activ
       <button disabled={answerBusy||!answer.trim()} type="submit" className="rounded bg-[#0c66e4] px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">{answerBusy?'Enviando…':'Responder e voltar à fila'}</button>
     </form>}
     {runs.some(run=>run.status==='waiting_answer')&&<div className="mt-3"><h4 className="text-sm font-semibold">Fila de perguntas</h4>{runs.filter(run=>run.status==='waiting_answer').map(run=><button key={run.id} type="button" onClick={()=>setHistoryRunId(run.id)} className="block w-full truncate rounded border px-3 py-2 text-left text-sm">{run.output}</button>)}</div>}
+    <DevelopmentHistory cardId={card.id}/>
     {runs.length>0&&<div className="mt-4"><h4 className="mb-2 text-sm font-semibold">Histórico de execuções</h4><div className="space-y-1">{runs.map(run=><button key={run.id} type="button" onClick={()=>setHistoryRunId(run.id)} className={`flex w-full items-center justify-between rounded border px-3 py-2 text-left text-xs ${displayedRunId===run.id?'border-[#0c66e4] bg-[#e9f2ff]':'border-[#dfe1e6] bg-white'}`}><span className="min-w-0 truncate"><span className={`mr-2 inline-block rounded px-1.5 py-0.5 text-[10px] font-semibold ${run.source==='comment'?'bg-[#e9ddff] text-[#403294]':'bg-[#dfeeff] text-[#0747a6]'}`}>{run.source==='comment'?'Comentário':'Descrição'}</span>{new Date(run.started_at).toLocaleString('pt-BR')} · {run.model} · {run.effort} · {run.multiple_agents?'Múltiplos agentes':'Agente único'} · {run.card_revision?`r${run.card_revision}`:'sem revisão'}{runRevisionFreshness(run,card.card_revision)==='stale'?' · revisão anterior':''}</span><span className={run.status==='error'?'text-[#ae2a19]':run.status==='success'?'text-[#0c66e4]':'text-[#626f86]'}>{run.write_coordination?.phase==='waiting_workspace'&&run.status==='queued'?'Aguardando workspace':run.status==='waiting_answer'?'Aguardando resposta':run.status==='success'?'Concluída':run.status==='error'?'Falhou':run.status==='cancelled'?'Cancelada':run.status==='queued'?'Na fila':'Executando'}</span></button>)}</div></div>}
   </section>;
 }

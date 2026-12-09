@@ -4,6 +4,100 @@ import {chmod,mkdir,mkdtemp,readFile,rm,stat,symlink,truncate,writeFile} from 'n
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {captureFileScope,validateWriteScope} from './file-scope';
+import {createHash} from 'node:crypto';
+
+test('text evidence redacts credentials and preserves hashes of original snapshots',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'orbit-text-evidence-'));
+  try{
+    const original='password="old value"\n';const updated='token: "new value"\nBearer abcdefghijklmnop\n';
+    await writeFile(join(root,'file.txt'),original);const verify=await captureFileScope(root,['file.txt','added','removed','large','binary']);
+    await writeFile(join(root,'file.txt'),updated);await writeFile(join(root,'added'),'new text');await writeFile(join(root,'large'),'x'.repeat(8193));await writeFile(join(root,'binary'),Buffer.from([255,254,1]));
+    const evidence=await verify.evidence();const files=evidence.files as {path:string;content_status:string;content:{before:string|null;after:string|null;redacted:boolean};before:{sha256:string};after:{sha256:string}}[];const file=files.find(item=>item.path==='file.txt')!;
+    assert.equal(file.content_status,'available');assert.equal(file.content.redacted,true);
+    assert.ok(!JSON.stringify(evidence).includes('old value'));assert.ok(!JSON.stringify(evidence).includes('new value'));assert.ok(!JSON.stringify(evidence).includes('abcdefghijklmnop'));
+    assert.equal(file.before.sha256,createHash('sha256').update(original).digest('hex'));assert.equal(file.after.sha256,createHash('sha256').update(updated).digest('hex'));
+    assert.match(JSON.stringify(files.find(item=>item.path==='added')!.content),/\+new text/);
+    assert.equal(files.find(item=>item.path==='large')!.content_status,'available');assert.equal(files.find(item=>item.path==='binary')!.content_status,'unavailable');
+    const limited=await verify.evidence(1000);assert.ok(Buffer.byteLength(JSON.stringify(limited))<=1000);assert.equal(limited.truncated,true);
+  }finally{await rm(root,{recursive:true,force:true})}
+});
+
+test('complete hunks cover separated changes in a large file without including the whole file',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'orbit-hunks-'));
+  try{
+    const lines=Array.from({length:2000},(_,i)=>`line ${i} padding padding\n`);
+    await writeFile(join(root,'large'),lines.join(''));const verify=await captureFileScope(root,['large']);
+    lines[10]='first change\n';lines[1900]='second change\n';await writeFile(join(root,'large'),lines.join(''));
+    const evidence=await verify.evidence();const file=evidence.files[0] as {content:{patch:string}};
+    assert.equal(evidence.truncated,false);assert.match(file.content.patch,/\+first change/);assert.match(file.content.patch,/\+second change/);
+    assert.equal((file.content.patch.match(/@@ -/g)||[]).length,2);assert.ok(file.content.patch.length<2000);
+  }finally{await rm(root,{recursive:true,force:true})}
+});
+
+test('redaction outside the hunks does not mark a complete patch as redacted',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'orbit-hunks-redaction-'));
+  try{
+    const sensitiveName=['ORBIT','FORGE','CODEX','SECRET'].join('_');
+    const lines=[`${sensitiveName}="fixture-secret-value"\n`,...Array.from({length:20},(_,i)=>`line ${i}\n`)];
+    lines[14]='literal [REDACTED] placeholder\n';
+    await writeFile(join(root,'file.txt'),lines.join(''));const verify=await captureFileScope(root,['file.txt']);
+    lines[15]='changed line\n';await writeFile(join(root,'file.txt'),lines.join(''));
+    const evidence=await verify.evidence();const file=evidence.files[0] as {content_status:string;content:{patch:string;redacted:boolean}};
+    assert.equal(evidence.truncated,false);assert.equal(file.content_status,'available');assert.equal(file.content.redacted,false);
+    assert.match(file.content.patch,/\+changed line/);assert.match(file.content.patch,/literal \[REDACTED\]/);assert.doesNotMatch(file.content.patch,/fixture-secret-value/);
+  }finally{await rm(root,{recursive:true,force:true})}
+});
+
+test('credentials in hunk context are redacted and marked',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'orbit-hunks-context-'));
+  try{
+    await writeFile(join(root,'file.txt'),'token="fixture-secret-value"\nbefore\n');const verify=await captureFileScope(root,['file.txt']);
+    await writeFile(join(root,'file.txt'),'token="fixture-secret-value"\nafter\n');
+    const evidence=await verify.evidence();const file=evidence.files[0] as {content:{patch:string;redacted:boolean}};
+    assert.equal(evidence.truncated,false);assert.equal(file.content.redacted,true);
+    assert.match(file.content.patch,/\[REDACTED\]/);assert.doesNotMatch(file.content.patch,/fixture-secret-value/);
+  }finally{await rm(root,{recursive:true,force:true})}
+});
+
+test('evidence records scoped before and after hashes, removals, additions and binary metadata',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'orbit-evidence-'));
+  try{
+    await writeFile(join(root,'changed'),'before');await writeFile(join(root,'removed'),'old');await writeFile(join(root,'outside'),'private');
+    const verify=await captureFileScope(root,['changed','removed','new']);
+    await writeFile(join(root,'changed'),'after');await rm(join(root,'removed'));await writeFile(join(root,'new'),Buffer.from([0,1,2]));
+    const evidence=await verify.evidence();
+    const files=evidence.files as {path:string;status:string;before:{sha256:string}|null;after:{sha256:string;binary:boolean}|null}[];
+    assert.deepEqual(files.map(file=>[file.path,file.status]),[['changed','modified'],['new','new'],['removed','removed']]);
+    assert.equal(files[0]!.before!.sha256,createHash('sha256').update('before').digest('hex'));
+    assert.equal(files[0]!.after!.sha256,createHash('sha256').update('after').digest('hex'));
+    assert.equal(files[1]!.after!.binary,true);assert.equal(files[2]!.after,null);
+    assert.ok(!JSON.stringify(evidence).includes('private'));assert.ok(!JSON.stringify(evidence).includes(root));
+  }finally{await rm(root,{recursive:true,force:true})}
+});
+
+test('evidence explicitly truncates and never includes symbolic link targets',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'orbit-evidence-'));
+  try{
+    const paths=Array.from({length:55},(_,i)=>`file${i}`);const verify=await captureFileScope(root,[...paths,'link']);
+    for(const path of paths)await writeFile(join(root,path),'value');
+    await symlink('/outside/target',join(root,'link'));
+    const limited=await verify.evidence();assert.equal(limited.truncated,true);assert.equal(limited.files.length,50);
+    const tiny=await verify.evidence(512);assert.equal(tiny.truncated,true);assert.ok(Buffer.byteLength(JSON.stringify(tiny))<=512);
+    const linkOnly=await captureFileScope(root,[]);assert.equal((await linkOnly.evidence()).files.length,0);
+    assert.ok(!JSON.stringify(limited).includes('/outside/target'));
+  }finally{await rm(root,{recursive:true,force:true})}
+});
+
+test('evidence marks a scoped path replaced by a symbolic link unavailable',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'orbit-evidence-link-'));
+  try{
+    await writeFile(join(root,'target'),'original');const verify=await captureFileScope(root,['target']);
+    await rm(join(root,'target'));await symlink('/outside/secret',join(root,'target'));
+    const evidence=await verify.evidence();
+    assert.deepEqual(evidence.files,[{path:'target',status:'unavailable',before:null,after:null}]);
+    assert.ok(!JSON.stringify(evidence).includes('/outside/secret'));
+  }finally{await rm(root,{recursive:true,force:true})}
+});
 
 test('file scope catches shell writes, restores unauthorized code and preserves authorized work',async()=>{
   const root=await mkdtemp(join(tmpdir(),'orbit-scope-'));

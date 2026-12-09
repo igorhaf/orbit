@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect,useState} from 'react';
+import {useCallback,useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {Activity,ArrowUp,Maximize2,Minimize2,Terminal,X} from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
@@ -8,6 +8,8 @@ import remarkGfm from 'remark-gfm';
 import {api,getToken,send} from '@/lib/api';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 import {ActivityFeed} from './ActivityFeed';
+import {createPostRunReconciler,reconciliationExecutionKey,type PostRunResult} from './reconciliation-execution';
+import {Modal} from '@/components/ui';
 import './sidebar.css';
 
 type ReconciliationTarget={id:string;name:string;boardId:string;boardTitle:string;planningAvailable:boolean;projectName?:string};
@@ -15,8 +17,20 @@ type PlanningSession={id:string;projectId:string;title:string;createdAt:string;e
 type PlanningRead={thread:{id:string;turns:Array<{id:string;status:string;items:Array<{id:string;type:string;text?:string;content?:Array<{text?:string}>}>}>};activeTurnId:string|null;partials:Array<{id:string;text:string}>};
 type ReconciliationResult={environment:{id:string;name:string};boardId:string;boardTitle:string;summary:string;truncated:boolean;reconciliationStatus?:'applying'|'completed'|'partial'|'failed';reconciliationId?:string;context?:{algorithm:string;candidateCount:number;indexedCount:number;expanded:boolean;reviewed:boolean;manifestHash:string};cards:Array<{id:string;title:string;state:'changed'|'created'|'reconciled'|'archived'|'kept'|'failed';reason:string;href:string;version?:{from:number|null;to:number|null};excerpt?:{before:string|null;after:string|null}}>};
 type ReconciliationMemory=Array<{role:'user';text:string}|{role:'assistant';summary:string;cards:Array<{id:string;title:string;state:string;version?:{from:number|null;to:number|null}}>} >;
-type ConsoleExecution={status:'preparing'|'choose'|'queued'|'running'|'success'|'failed'|'blocked';candidates?:Array<{id:string;title:string}>;cardId?:string;runId?:string;detail?:string;logsCursor?:string;logs?:Array<{stage:string;message:string;created_at?:string}>};
+type EvidenceFile={path:string;status:string;before:{sha256?:string;binary?:boolean}|null;after:{sha256?:string;binary?:boolean}|null;content_status?:string;content?:{before:string|null;after:string|null;redacted:boolean}};
+type FileScopeEvidence={version:number;status:string;reason?:string;observation?:string;truncated?:boolean;files?:EvidenceFile[]};
+type ConsoleExecution={status:'preparing'|'choose'|'queued'|'running'|'success'|'failed'|'blocked';candidates?:Array<{id:string;title:string}>;cardId?:string;runId?:string;detail?:string;evidence?:FileScopeEvidence|null;postRun?:PostRunResult;postRunError?:string;logsCursor?:string;logs?:Array<{stage:string;message:string;created_at?:string}>};
 type Message={id:string;role:'user'|'assistant';text:string;environmentId:string;result?:ReconciliationResult;execute?:boolean;execution?:ConsoleExecution};
+
+function EvidenceEntry({file}:{file:EvidenceFile}){
+  const [expanded,setExpanded]=useState(false);
+  return <details onToggle={event=>setExpanded(event.currentTarget.open)}><summary><span>{file.path}</span> · {file.before?.binary||file.after?.binary?'Binário':({new:'Novo',modified:'Alterado',removed:'Removido',unavailable:'Indisponível'} as Record<string,string>)[file.status]||'Indisponível'}</summary>{expanded&&<div className="ci-evidence-file"><p>Hash antes: {file.before?.sha256||'—'}<br/>Hash depois: {file.after?.sha256||'—'}</p>{file.content?.redacted&&<p>Trechos sensíveis foram redigidos.</p>}{file.content_status==='truncated'&&<p>Conteúdo omitido por limite de tamanho.</p>}{file.content_status!=='available'&&file.content_status!=='truncated'&&<p>Conteúdo indisponível.</p>}{file.content_status==='available'&&file.content&&(['before','after'] as const).map(side=><section key={side}><h3>{side==='before'?'Antes':'Depois'}</h3>{file.content![side]===null?<p>Sem conteúdo nesta versão.</p>:<pre tabIndex={0}>{file.content![side]}</pre>}</section>)}</div>}</details>;
+}
+function EvidenceReview({evidence,onClose}:{evidence:FileScopeEvidence;onClose:()=>void}){
+  const [count,setCount]=useState(50);
+  const files=evidence.files||[];
+  return <Modal title="Revisar diff da execução" wide onClose={onClose}><div className="ci-evidence"><p>Captura observada em checkout compartilhado; alterações externas não são excluídas. A evidência não comprova autoria exclusiva nem integração.</p>{evidence.truncated&&<p>Captura truncada: arquivos ou conteúdos foram omitidos por limites ou proteção.</p>}{files.length===0&&<p>Nenhum arquivo alterado disponível na captura.</p>}{files.slice(0,count).map((file,index)=><EvidenceEntry key={`${file.path}-${index}`} file={file}/>)}{count<files.length&&<button type="button" onClick={()=>setCount(value=>value+50)}>Mostrar mais arquivos ({files.length-count} restantes)</button>}</div></Modal>;
+}
 
 export function CodexIdeSidebar(){
   const availability=usePluginAvailability();
@@ -29,25 +43,50 @@ export function CodexIdeSidebar(){
   const [planningSessions,setPlanningSessions]=useState<PlanningSession[]>([]),[planningSession,setPlanningSession]=useState(''),[planningRefresh,setPlanningRefresh]=useState(0);
   const [planningRead,setPlanningRead]=useState<PlanningRead|null>(null),[planningText,setPlanningText]=useState(''),[planningBusy,setPlanningBusy]=useState(false);
   const [executeAfterReconcile,setExecuteAfterReconcile]=useState(false),[executionTargets,setExecutionTargets]=useState<Record<string,string>>({});
+  const [review,setReview]=useState<FileScopeEvidence|null>(null);
   const [busy,setBusy]=useState(false),[error,setError]=useState('');
 
-  const updateExecution=(messageId:string,execution:ConsoleExecution)=>setMessages(items=>items.map(message=>message.id===messageId?{...message,execution}:message));
-  const startExecution=async(messageId:string,cardId:string)=>{
+  const reconcileRun=useRef(createPostRunReconciler(runId=>api<PostRunResult>(`/codex-ide/reconcile-run/${encodeURIComponent(runId)}`),runId=>send<PostRunResult>('/codex-ide/reconcile-run','POST',{runId}))).current;
+  const updateExecution=useCallback((messageId:string,execution:ConsoleExecution)=>setMessages(items=>items.map(message=>message.id===messageId?{...message,execution}:message)),[]);
+  const followExecution=useCallback(async(messageId:string,cardId:string,queued:{id:string;status:string},isActive:()=>boolean=()=>true)=>{
     try{
-      const message=messages.find(item=>item.id===messageId);
-      const stableRequestId=message?.result?.reconciliationId||messageId;
-      const queued=await send<{id:string;status:string}>(`/cards/${cardId}/runs`,'POST',{request_key:`codex-console:${stableRequestId}:${cardId}`});
+      let evidence:FileScopeEvidence|null=null;
       let logCursor='0';const logs:Array<{stage:string;message:string;created_at?:string}>=[];
       updateExecution(messageId,{status:queued.status==='success'?'success':'queued',cardId,runId:queued.id,logs,logsCursor:logCursor});
       for(let attempt=0;attempt<600;attempt++){
-        await new Promise(resolve=>window.setTimeout(resolve,1500));
-        const detail=await api<{status:string;stage:string;error?:string|null;logs:Array<{stage:string;message:string;created_at?:string}>;logsCursor?:string;logsHasMore?:boolean}>(`/execution/runs/${queued.id}?after=${encodeURIComponent(logCursor)}`);
+        if(attempt)await new Promise(resolve=>window.setTimeout(resolve,1500));
+        if(!isActive())return;
+        const detail=await api<{status:string;stage:string;error?:string|null;logs:Array<{stage:string;message:string;created_at?:string}>;logsCursor?:string;logsHasMore?:boolean;output?:{fileScopeEvidence?:FileScopeEvidence|null}|null}>(`/execution/runs/${queued.id}?after=${encodeURIComponent(logCursor)}`);
+        if(!isActive())return;
+        if(detail.output?.fileScopeEvidence)evidence=detail.output.fileScopeEvidence;
         logs.push(...(detail.logs||[]));logCursor=detail.logsCursor||logCursor;
         const status=detail.status==='success'?'success':detail.status==='failed'||detail.status==='cancelled'?'failed':detail.status==='running'?'running':'queued';
-        updateExecution(messageId,{status,cardId,runId:queued.id,detail:detail.error||undefined,logs:[...logs],logsCursor:logCursor});
-        if((status==='success'||status==='failed')&&!detail.logsHasMore)return;
+        updateExecution(messageId,{status,cardId,runId:queued.id,detail:detail.error||undefined,evidence,logs:[...logs],logsCursor:logCursor});
+        if((status==='success'||status==='failed')&&!detail.logsHasMore){
+          if(status==='success'){
+            const base:ConsoleExecution={status,cardId,runId:queued.id,detail:detail.error||undefined,evidence,logs:[...logs],logsCursor:logCursor};
+            try{
+              let postRun=await reconcileRun(queued.id,isActive);
+              for(let poll=0;postRun?.state==='pending'&&poll<40&&isActive();poll++){
+                updateExecution(messageId,{...base,postRun});
+                await new Promise(resolve=>window.setTimeout(resolve,1500));
+                if(!isActive())return;
+                postRun=await api<PostRunResult>(`/codex-ide/reconcile-run/${encodeURIComponent(queued.id)}`);
+              }
+              if(isActive()&&postRun)updateExecution(messageId,{...base,postRun});
+            }catch(failure){if(isActive())updateExecution(messageId,{...base,postRunError:(failure as Error).message});}
+          }
+          return;
+        }
       }
       updateExecution(messageId,{status:'failed',cardId,runId:queued.id,logs:[...logs],logsCursor:logCursor,detail:'A execução continua ativa após 15 minutos; consulte a atividade do cartão.'});
+    }catch(failure){if(isActive())updateExecution(messageId,{status:'failed',cardId,runId:queued.id,detail:(failure as Error).message});}
+  },[updateExecution,reconcileRun]);
+  const startExecution=async(messageId:string,cardId:string,reconciliationId:string|undefined)=>{
+    try{
+      const requestKey=reconciliationExecutionKey(reconciliationId,cardId);
+      const queued=await send<{id:string;status:string}>(`/cards/${cardId}/runs`,'POST',{request_key:requestKey});
+      await followExecution(messageId,cardId,queued);
     }catch(failure){updateExecution(messageId,{status:'failed',cardId,detail:(failure as Error).message});}
   };
   const prepareDirectExecution=async(messageId:string,result:ReconciliationResult)=>{
@@ -66,7 +105,7 @@ export function CodexIdeSidebar(){
         eligible.push({id:card.id,title:card.title});
       }catch(failure){blocked.push(`${card.title}: ${(failure as Error).message}`);}
     }
-    if(eligible.length===1){await startExecution(messageId,eligible[0]!.id);return;}
+    if(eligible.length===1){await startExecution(messageId,eligible[0]!.id,result.reconciliationId);return;}
     if(eligible.length>1){setExecutionTargets(current=>({...current,[messageId]:eligible[0]!.id}));updateExecution(messageId,{status:'choose',candidates:eligible,detail:'Mais de um cartão executável foi alterado. Escolha qual representa a demanda principal.'});return;}
     updateExecution(messageId,{status:'blocked',detail:blocked[0]||'A reconciliação não produziu um cartão de desenvolvimento executável.'});
   };
@@ -126,19 +165,21 @@ export function CodexIdeSidebar(){
   useEffect(()=>{
     if(!open||!allowed||view!=='codex'||!environment)return;
     let mounted=true;
-    void api<{reconciliations:Array<ReconciliationResult&{id:string;requestKey:string;prompt:string|null;executeRequested:boolean;status:'applying'|'completed'|'partial'|'failed';updatedAt:string}>}>(`/codex-ide/reconciliations?environmentId=${encodeURIComponent(environment)}`)
-      .then(({reconciliations})=>{if(mounted)setMessages(current=>{
-        const live=current.filter(message=>message.environmentId===environment&&message.role==='user');
+    void api<{reconciliations:Array<ReconciliationResult&{id:string;requestKey:string;prompt:string|null;executeRequested:boolean;status:'applying'|'completed'|'partial'|'failed';updatedAt:string;runs?:Array<{runId:string;cardId:string;status:string;stage:string}>}>}>(`/codex-ide/reconciliations?environmentId=${encodeURIComponent(environment)}`)
+      .then(({reconciliations})=>{if(!mounted)return;setMessages(current=>{
+        const live=current.filter(message=>message.environmentId===environment);
         const restored:Message[]=reconciliations.flatMap(item=>[
           ...(item.prompt?[{id:item.requestKey,role:'user' as const,text:item.prompt,environmentId:environment,execute:item.executeRequested}]:[]),
-          {id:item.id,role:'assistant' as const,text:item.summary,environmentId:environment,execute:item.executeRequested,result:{...item,reconciliationStatus:item.status,reconciliationId:item.id}},
+          {id:item.id,role:'assistant' as const,text:item.summary,environmentId:environment,execute:item.executeRequested,result:{...item,reconciliationStatus:item.status,reconciliationId:item.id},...(item.runs?.length?{execution:{status:'queued' as const,cardId:item.runs[0]!.cardId,runId:item.runs[0]!.runId}}:{})},
         ]);
-        const liveAssistant=current.filter(message=>message.environmentId===environment&&message.role==='assistant'&&message.execution);
-        return [...live,...restored.filter(item=>!current.some(message=>message.id===item.id)),...liveAssistant].slice(-80);
-      });})
+        const restoredIds=new Set(restored.map(item=>item.id));
+        return [...restored.map(item=>live.find(message=>message.id===item.id&&message.execution)||item),...live.filter(message=>!restoredIds.has(message.id))].slice(-80);
+      });
+      for(const item of reconciliations){const run=item.runs?.[0];if(run)void followExecution(item.id,run.cardId,{id:run.runId,status:run.status},()=>mounted);}
+      })
       .catch((failure:Error)=>{if(mounted)setError(failure.message);});
     return()=>{mounted=false};
-  },[allowed,open,view,environment]);
+  },[allowed,open,view,environment,followExecution]);
   const submit=async()=>{
     const prompt=text.trim(),execute=executeAfterReconcile;if(!prompt||busy||!write||!environment)return;
     const history:ReconciliationMemory=messages.filter(message=>message.environmentId===environment).slice(-8).flatMap<ReconciliationMemory[number]>(message=>message.role==='user'?[{role:'user',text:message.text.slice(0,1200)}]:message.result?[{role:'assistant',summary:message.result.summary.slice(0,800),cards:message.result.cards.slice(0,8).map(card=>({id:card.id,title:card.title,state:card.state,...(card.version?{version:card.version}:{})}))}]:[]);
@@ -147,7 +188,7 @@ export function CodexIdeSidebar(){
     setBusy(true);setError('');setText('');
     try{
       const result=await send<ReconciliationResult>('/codex-ide/reconcile-cards','POST',{environmentId:environment,prompt,history,requestKey:messageId,execute});
-      const responseId=crypto.randomUUID();
+      const responseId=result.reconciliationId||crypto.randomUUID();
       setMessages(items=>[...items,{id:responseId,role:'assistant',text:result.summary,result,environmentId:environment,execute}]);
       if(execute&&result.reconciliationStatus==='completed')void prepareDirectExecution(responseId,result);
       else if(execute)updateExecution(responseId,{status:'blocked',detail:'A reconciliação não foi concluída por inteiro. Revise os cartões antes de executar qualquer demanda.'});
@@ -211,9 +252,23 @@ export function CodexIdeSidebar(){
                 {message.execute&&message.execution&&<section className="ci-console-execution" aria-label="Execução no Forge">
                   <strong>{message.execution.status==='preparing'?'Preparando execução no Forge…':message.execution.status==='choose'?'Escolha a demanda principal':message.execution.status==='queued'?'Na fila do Forge':message.execution.status==='running'?'Executando no Forge':message.execution.status==='success'?'Execução concluída no Forge':message.execution.status==='blocked'?'Execução não iniciada':'Falha na execução'}</strong>
                   {message.execution.detail&&<p>{message.execution.detail}</p>}
-                  {message.execution.status==='choose'&&message.execution.candidates&&<div className="ci-console-run-choice"><select aria-label="Cartão de desenvolvimento para executar" value={executionTargets[message.id]||''} onChange={event=>setExecutionTargets(current=>({...current,[message.id]:event.target.value}))}>{message.execution.candidates.map(card=><option key={card.id} value={card.id}>{card.title}</option>)}</select><button type="button" disabled={!executionTargets[message.id]} onClick={()=>void startExecution(message.id,executionTargets[message.id]!)}>Executar no Forge</button></div>}
+                  {message.execution.status==='choose'&&message.execution.candidates&&<div className="ci-console-run-choice"><select aria-label="Cartão de desenvolvimento para executar" value={executionTargets[message.id]||''} onChange={event=>setExecutionTargets(current=>({...current,[message.id]:event.target.value}))}>{message.execution.candidates.map(card=><option key={card.id} value={card.id}>{card.title}</option>)}</select><button type="button" disabled={!executionTargets[message.id]} onClick={()=>void startExecution(message.id,executionTargets[message.id]!,message.result?.reconciliationId)}>Executar no Forge</button></div>}
                   {(message.execution.status==='queued'||message.execution.status==='running')&&message.execution.runId&&<button type="button" className="ci-console-cancel" onClick={()=>void send(`/execution/runs/${message.execution!.runId}/cancel`,'POST',{}).then(()=>updateExecution(message.id,{...message.execution!,detail:'Cancelamento solicitado ao Forge.'})).catch(failure=>updateExecution(message.id,{...message.execution!,detail:(failure as Error).message}))}>Cancelar execução</button>}
+                  {(message.execution.status==='success'||message.execution.status==='failed')&&message.execution.runId&&<div className="ci-evidence-status">{message.execution.evidence?.status==='available'?<><span>Diff disponível{message.execution.evidence.truncated?' · truncado':''}</span> <button type="button" onClick={()=>setReview(message.execution!.evidence!)}>Revisar diff</button></>:<span>{message.execution.evidence?.status==='unavailable'?`Diff indisponível: ${({result_limit:'limite do resultado',write_scope_missing:'escopo de escrita ausente',capture_failed:'falha na captura'} as Record<string,string>)[message.execution.evidence.reason||'']||'motivo não informado'}.`:'Diff indisponível: execução legada ou sem artefato de captura.'}</span>}</div>}
                   {(message.execution.status==='queued'||message.execution.status==='running'||message.execution.status==='success'||message.execution.status==='failed')&&<pre className="ci-console-run-log">{(message.execution.logs||[]).map(log=>`[${log.stage}] ${log.message}`).join('\n')}{message.execution.detail?`\n${message.execution.detail}`:''}</pre>}
+                  {message.execution.postRunError&&<p role="alert">Reconciliação pós-run indisponível: {message.execution.postRunError}</p>}
+                  {message.execution.postRun&&<div className="ci-card-balloons" aria-label="Reconciliação pós-run">
+                    <p>Reconciliação pós-run: {message.execution.postRun.state==='pending'?'em andamento':message.execution.postRun.state==='blocked'||(message.execution.postRun.reconciliationStatus&&message.execution.postRun.reconciliationStatus!=='completed')?'bloqueada':message.execution.postRun.impact==='no-impact'?'sem impacto':'concluída'}</p>
+                    {message.execution.postRun.reason&&<p>{message.execution.postRun.reason}</p>}
+                    {message.execution.postRun.summary&&<p>{message.execution.postRun.summary}</p>}
+                    {(message.execution.postRun.cards||[]).map(card=><a key={card.id} href={card.href} className={`ci-card-balloon ci-card-${card.state}`}>
+                      <span className="ci-card-balloon-title">{card.title}</span><span className="ci-card-balloon-state">{card.state==='changed'?'Alterado':card.state==='created'?'Novo card':card.state==='reconciled'?'Reconciliado':card.state==='archived'?'Excluído · arquivado':card.state==='kept'?'Mantido':'Revisar'}</span>
+                      {card.version&&<span className="ci-card-balloon-version">{card.version.from===null?'Novo':`v${card.version.from}`} → {card.version.to===null?'—':`v${card.version.to}`}</span>}
+                      {(card.excerpt?.before||card.excerpt?.after)&&<span className="ci-card-balloon-excerpt">{card.excerpt.before&&<><b>Antes:</b> {card.excerpt.before}</>}{card.excerpt.before&&card.excerpt.after?' · ':null}{card.excerpt.after&&<><b>Depois:</b> {card.excerpt.after}</>}</span>}
+                      <span className="ci-card-balloon-reason">{card.reason}</span>
+                    </a>)}
+                  </div>}
+
                 </section>}
               </div>}
             </>}
@@ -232,5 +287,6 @@ export function CodexIdeSidebar(){
         <button className="ci-icon" type="submit" disabled={busy||!text.trim()||!environment} aria-label="Reconciliar demandas"><ArrowUp size={18}/></button>
       </form>}
     </aside>}
+    {review&&<EvidenceReview evidence={review} onClose={()=>setReview(null)}/>}
   </div>,document.body);
 }

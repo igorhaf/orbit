@@ -43,11 +43,15 @@ type RagEnvironment = {
   };
 };
 
-const empty = (keys: Record<string, number>): Metric => ({ status: 'unavailable', ...keys });
+const empty = (keys: Record<string, number | boolean>): Metric => ({ status: 'unavailable', ...keys });
 const count = (row: Record<string, unknown> | undefined, key: string) => numeric(row?.[key]);
 const timestamp = (value: unknown) => value instanceof Date ? value.toISOString() : typeof value === 'string' ? value : null;
 
-async function safeAggregate(client: PoolClient, sql: string, defaults: Record<string, number>): Promise<Metric> {
+export function monitoringAiEnabled(metric: Metric): boolean | null {
+  return metric.status === 'available' && typeof metric.enabled === 'boolean' ? metric.enabled : null;
+}
+
+async function safeAggregate(client: PoolClient, sql: string, defaults: Record<string, number | boolean>): Promise<Metric> {
   try {
     await client.query('SAVEPOINT rag_metric');
     const result = await client.query<Record<string, unknown>>(sql);
@@ -59,7 +63,17 @@ async function safeAggregate(client: PoolClient, sql: string, defaults: Record<s
   }
 }
 
-async function inspectRuntime(id: keyof typeof runtimeSources): Promise<RagEnvironment> {
+export function normalizeProviderUsage(row: Record<string, unknown> | null) {
+  if (!row) return null;
+  const measuredActions = numeric(row.measured);
+  return { measuredActions, unmeasuredActions: numeric(row.unmeasured),
+    inputTokens: measuredActions ? numeric(row.input) : null,
+    cachedInputTokens: measuredActions ? numeric(row.cached) : null,
+    outputTokens: measuredActions ? numeric(row.output) : null,
+    totalTokens: measuredActions ? numeric(row.total) : null };
+}
+
+export async function inspectRuntime(id: keyof typeof runtimeSources, dependencies = { readFile, createPool: (options: ConstructorParameters<typeof Pool>[0]) => new Pool(options) }): Promise<RagEnvironment> {
   const source = runtimeSources[id];
   const unavailable: RagEnvironment = {
     id, name: source.name, status: 'unavailable', databaseConnected: false, embeddingsEnabled: false,
@@ -84,10 +98,12 @@ async function inspectRuntime(id: keyof typeof runtimeSources): Promise<RagEnvir
     },
   };
 
+  if (source.aiMode === 'none') return unavailable;
+
   let pool: Pool | undefined;
   let client: PoolClient | undefined;
   try {
-    const environment = parseEnv(await readFile(source.envFile, 'utf8'));
+    const environment = parseEnv(await dependencies.readFile(source.envFile, 'utf8'));
     const rawUrl = environment.DATABASE_URL;
     if (!rawUrl) return unavailable;
     const databaseUrl = new URL(rawUrl);
@@ -97,10 +113,16 @@ async function inspectRuntime(id: keyof typeof runtimeSources): Promise<RagEnvir
       || databaseUrl.pathname.slice(1) !== source.database
       || !databaseUrl.username || !databaseUrl.password) return unavailable;
 
-    pool = new Pool({ connectionString: databaseUrl.href, max: 1, connectionTimeoutMillis: 1500, idleTimeoutMillis: 500, statement_timeout: 2500 });
+    pool = dependencies.createPool({ connectionString: databaseUrl.href, max: 1, connectionTimeoutMillis: 1500, idleTimeoutMillis: 500, statement_timeout: 2500 });
     client = await pool.connect();
     await client.query('BEGIN READ ONLY');
     await client.query("SET LOCAL statement_timeout = '2500ms'");
+
+    const aiPlugin = await safeAggregate(client, `SELECT enabled FROM plugin_settings WHERE plugin_id='ai'`, { enabled: true });
+    if (monitoringAiEnabled(aiPlugin) !== true) {
+      await client.query('COMMIT');
+      return { ...unavailable, databaseConnected: true, ai: { mode: source.aiMode, enabled: monitoringAiEnabled(aiPlugin) } };
+    }
 
     const projectRetrieval = await safeAggregate(client, `SELECT count(*)::int AS retrievals,
           count(*) FILTER(WHERE created_at>=now()-interval '5 minutes')::int AS recent,
@@ -151,7 +173,6 @@ async function inspectRuntime(id: keyof typeof runtimeSources): Promise<RagEnvir
           count(*) FILTER(WHERE enabled)::int AS enabled,
           count(*) FILTER(WHERE NOT enabled)::int AS disabled
         FROM plugin_settings`, { configured: 0, enabled: 0, disabled: 0 });
-    const aiPlugin = await safeAggregate(client, `SELECT COALESCE((SELECT enabled FROM plugin_settings WHERE plugin_id='ai'), true) AS enabled`, { enabled: 0 });
     const audit = await safeAggregate(client, `SELECT count(*)::int AS events_5m,
           count(*) FILTER(WHERE action='access.denied')::int AS denied_5m
         FROM access_audit WHERE created_at>=now()-interval '5 minutes'`, { events_5m: 0, denied_5m: 0 });
@@ -194,7 +215,7 @@ async function inspectRuntime(id: keyof typeof runtimeSources): Promise<RagEnvir
       && Boolean(environment.ORBIT_OPENAI_EMBEDDINGS_API_KEY?.trim());
     return {
       id, name: source.name, status: available === 7 ? 'available' : available === 0 ? 'unavailable' : 'partial', databaseConnected: true, embeddingsEnabled,
-      ai: { mode: source.aiMode, enabled: source.aiMode !== 'none' && aiPlugin.status === 'available' && aiPlugin.enabled === true },
+      ai: { mode: source.aiMode, enabled: true },
       projectRetrieval: { ...projectRetrieval, retrievals: count(projectRetrieval, 'retrievals'), recent: count(projectRetrieval, 'recent'), matched: count(projectRetrieval, 'matched'), no_match: count(projectRetrieval, 'no_match'), insufficient_corpus: count(projectRetrieval, 'insufficient_corpus'), selected_chunks: count(projectRetrieval, 'selected_chunks') },
       dynamicSearch: { ...dynamicSearch, searches: count(dynamicSearch, 'searches'), recent: count(dynamicSearch, 'recent'), failures: count(dynamicSearch, 'failures'), found: count(dynamicSearch, 'found'), returned: count(dynamicSearch, 'returned'), omitted: count(dynamicSearch, 'omitted') },
       domainAssistant: { ...domainAssistant, searches: count(domainAssistant, 'searches'), recent: count(domainAssistant, 'recent'), matched: count(domainAssistant, 'matched'), no_match: count(domainAssistant, 'no_match'), candidates: count(domainAssistant, 'candidates'), selected: count(domainAssistant, 'selected'), lexical_searches: count(domainAssistant, 'lexical_searches'), vector_searches: count(domainAssistant, 'vector_searches'), vector_fallbacks: count(domainAssistant, 'vector_fallbacks') },
@@ -255,15 +276,14 @@ export class RagMonitoringService {
           to_regclass('context_manifest_verifications') IS NOT NULL AS context_manifest_verifications`)).rows[0] || {};
       const actionSources = [
         schema.card_ai_runs && "SELECT status FROM card_ai_runs WHERE created_at>=now()-($1::int*interval '1 day') AND status IN ('success','error')",
-        schema.card_runs && "SELECT status FROM card_runs WHERE created_at>=now()-($1::int*interval '1 day') AND status IN ('success','failed')",
-        schema.ai_activity_events && "SELECT status FROM ai_activity_events WHERE created_at>=now()-($1::int*interval '1 day') AND kind IN ('assistant','planning','plugin','codex') AND status IN ('success','error')",
+        schema.ai_activity_events && "SELECT status FROM ai_activity_events WHERE created_at>=now()-($1::int*interval '1 day') AND kind IN ('assistant','planning','plugin') AND status IN ('success','error')",
       ].filter((query): query is string => typeof query === 'string');
       if (!actionSources.length) throw new Error('Nenhuma fonte de ações de IA disponível.');
       const actions = await client.query<Record<string, unknown>>(`WITH actions(status) AS (
           ${actionSources.join('\n          UNION ALL ')}
         ) SELECT count(*) FILTER(WHERE status='success')::int AS successful,
             count(*) FILTER(WHERE status IN ('error','failed'))::int AS failed FROM actions`, [days]);
-      const measured = schema.context_run_manifests && schema.context_manifest_verifications && (schema.card_ai_runs || schema.card_runs)
+      const measured = schema.context_run_manifests && schema.context_manifest_verifications && schema.card_ai_runs
         ? await client.query<Record<string, unknown>>(`WITH delivered AS (
           SELECT DISTINCT ON (m.queue,m.run_id) m.queue,m.run_id,
             CASE WHEN (m.manifest->'configuration'->'contextCompilation'->'metrics'->>'originalEligibleEstimatedTokens') ~ '^[0-9]+$'
@@ -281,16 +301,22 @@ export class RagMonitoringService {
         ), successful AS (
           ${[
             schema.card_ai_runs && "SELECT 'card_ai_runs'::text AS queue,id AS run_id FROM card_ai_runs WHERE status='success' AND created_at>=now()-($1::int*interval '1 day')",
-            schema.card_runs && "SELECT 'card_runs'::text AS queue,id AS run_id FROM card_runs WHERE status='success' AND created_at>=now()-($1::int*interval '1 day')",
           ].filter((query): query is string => typeof query === 'string').join('\n          UNION ALL ')}
         ) SELECT count(*)::int AS measured,COALESCE(sum(delivered.saved),0)::numeric AS saved
           FROM delivered JOIN successful USING(queue,run_id)`, [days])
         : { rows: [{ measured: 0, saved: 0 }] };
+      const hasUsage = schema.ai_activity_events && (await client.query<{present:boolean}>(`SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='ai_activity_events' AND column_name='provider_total_tokens') AS present`)).rows[0]?.present;
+      const observed = hasUsage ? (await client.query<Record<string, unknown>>(`SELECT count(*) FILTER (WHERE provider_total_tokens IS NOT NULL)::int AS measured,
+        count(*) FILTER (WHERE provider_total_tokens IS NULL)::int AS unmeasured,
+        sum(provider_input_tokens) AS input, sum(provider_cached_input_tokens) AS cached,
+        sum(provider_output_tokens) AS output, sum(provider_total_tokens) AS total
+        FROM ai_activity_events WHERE created_at>=now()-($1::int*interval '1 day') AND kind IN ('card','comment','planning','assistant','plugin') AND status IN ('success','error')`, [days])).rows[0] : null;
       await client.query('COMMIT');
+      const providerUsage = normalizeProviderUsage(observed);
       const successfulActions = numeric(actions.rows[0]?.successful), failedActions = numeric(actions.rows[0]?.failed);
       const measuredActions = Math.min(successfulActions, numeric(measured.rows[0]?.measured));
       const estimatedTokensSaved = Math.max(0, numeric(measured.rows[0]?.saved));
-      return { id, name: source.name, status: 'available', successfulActions, failedActions, measuredActions,
+      return { id, name: source.name, status: 'available', providerUsage, successfulActions, failedActions, measuredActions,
         unmeasuredActions: Math.max(0, successfulActions - measuredActions), estimatedTokensSaved,
         averageEstimatedTokensSaved: measuredActions ? estimatedTokensSaved / measuredActions : null };
     } catch {
@@ -318,9 +344,10 @@ export class RagMonitoringService {
         availableEnvironments: available.length, environmentCount: environments.length },
       environments,
       limitations: [
+        'Consumo observado cobre somente eventos assistivos com usage completo; execuções de código, embeddings, latência e hits/misses permanecem sem captura comprovada.',
         'A economia estimada vem apenas de contextos compilados e entregues com sucesso pelo Context Compiler; ações sem essa evidência não entram na média.',
         'O estimador usa bytes UTF-8 como limite superior aproximado. Isso não mede tokens faturados, cache do provedor, imagens nem o contexto interno do modelo.',
-        'A contagem reúne execuções de cards e eventos de atividade de IA registrados no banco; ela não equivale ao número de chamadas do provedor.'
+        'A contagem reúne execuções assistivas de cards e eventos de atividade de IA; ela não equivale ao número de chamadas do provedor.'
       ],
     };
   }
@@ -336,7 +363,7 @@ export class RagMonitoringService {
   async overview() {
     if (this.cache && Date.now() - this.cache.at < 5000) return this.cache.value;
     if (this.pending) return this.pending;
-    this.pending = Promise.all([Promise.all((Object.keys(runtimeSources) as Array<keyof typeof runtimeSources>).map(inspectRuntime)), this.sharedPackages()])
+    this.pending = Promise.all([Promise.all((Object.keys(runtimeSources) as Array<keyof typeof runtimeSources>).filter(id => runtimeSources[id].aiMode !== 'none').map(id => inspectRuntime(id))), this.sharedPackages()])
       .then(([environments, sharedPackages]) => {
         const value = { window: '30 dias', observedAt: new Date().toISOString(), sharedPackages, environments };
         this.cache = { at: Date.now(), value };

@@ -1,3 +1,4 @@
+import {inventoryHeaders} from '../../../access/environment-inventory-auth';
 import { HttpException, Injectable } from '@nestjs/common';
 import { execFile, spawn } from 'node:child_process';
 import { appendFileSync, statSync } from 'node:fs';
@@ -86,16 +87,16 @@ export class ReleaseOperationsService {
     } catch { return { name: unit, state: 'unavailable', health: health === 'healthy' ? health : 'unknown', runtime: 'native' }; }
   }
 
-  private async livePluginInventory(apiUrl: unknown, authorization: string): Promise<{ plugins: Item[] } | { error: string } | null> {
+  private async livePluginInventory(apiUrl: unknown, runtime: string): Promise<{ plugins: Item[] } | { error: string } | null> {
     if (typeof apiUrl !== 'string') return { error: 'Endpoint da API não cadastrado.' };
-    if (!authorization) return { error: 'Atualize com uma sessão autenticada no Workspace.' };
+    if (!process.env.ORBIT_RUNTIME_INVENTORY_SECRET || process.env.ORBIT_RUNTIME_INVENTORY_SECRET.trim().length < 32) return { error: 'Segredo de inventário ORBIT_RUNTIME_INVENTORY_SECRET ausente ou inválido.' };
     try {
       const healthUrl = new URL(apiUrl);
-      if (!['127.0.0.1', 'localhost', '::1'].includes(healthUrl.hostname)) return { error: 'A API não está em um endereço local permitido.' };
+      if (!['http:', 'https:'].includes(healthUrl.protocol) || healthUrl.username || healthUrl.password || !['127.0.0.1', 'localhost', '[::1]'].includes(healthUrl.hostname)) return { error: 'A API não está em um endereço local permitido.' };
       healthUrl.pathname = '/plugins';
       healthUrl.search = '';
-      const response = await fetch(healthUrl, { headers: { Accept: 'application/json', Authorization: authorization }, signal: AbortSignal.timeout(2200) });
-      if (!response.ok) return { error: response.status === 401 || response.status === 403 ? 'A API recusou a sessão do Workspace.' : `A API respondeu HTTP ${response.status}.` };
+      const response = await fetch(healthUrl, { redirect: 'error', headers: { Accept: 'application/json', ...inventoryHeaders(runtime, process.env.ORBIT_RUNTIME_INVENTORY_SECRET) }, signal: AbortSignal.timeout(2200) });
+      if (!response.ok) return { error: response.status === 401 || response.status === 403 ? 'A API recusou a identidade de inventário.' : `A API respondeu HTTP ${response.status}.` };
       const raw = await response.text();
       if (raw.length > 2_000_000) return { error: 'A resposta da API excedeu o limite permitido.' };
       const catalog = object(JSON.parse(raw));
@@ -116,7 +117,7 @@ export class ReleaseOperationsService {
     } catch { return { error: 'Não foi possível consultar a API do ambiente.' }; }
   }
 
-  private async environment(value: Item & { id: string }, authorization = ''): Promise<Item> {
+  private async environment(value: Item & { id: string }): Promise<Item> {
     const path = typeof value.path === 'string' ? resolve(value.path) : '';
     const id = releaseId(value.id);
     const result: Item = {
@@ -127,7 +128,7 @@ export class ReleaseOperationsService {
       mode: 'development', executionMode: 'native', capabilities: this.capabilities, installed: null, services: [],
     };
     if (value.monitoringOnly === true) {
-      const inventory = await this.livePluginInventory(value.apiUrl, authorization);
+      const inventory = await this.livePluginInventory(value.apiUrl, id);
       return { ...result, processManagementAvailable: false, monitoringOnly: true, services: [], runtime: inventory && 'plugins' in inventory ? { core: null, plugins: inventory.plugins, pluginInventorySource: 'live', pluginInventoryObservedAt: new Date().toISOString() } : inventory ? { core: null, pluginInventoryError: inventory.error } : undefined };
     }
     if (!path.startsWith(projectsRoot)) return { ...result, error: 'Diretório fora do catálogo autorizado.' };
@@ -163,7 +164,7 @@ export class ReleaseOperationsService {
         }, plugins: snapshotPlugins, compatibilityGeneratedAt: stamp(report.generatedAt), pluginInventorySource: 'snapshot', pendingBootstrap: false };
       } catch { result.runtime = { core: null, pendingBootstrap: true }; }
     }
-    const inventory = await this.livePluginInventory(value.apiUrl, authorization);
+    const inventory = await this.livePluginInventory(value.apiUrl, id);
     if (inventory && 'plugins' in inventory) result.runtime = { ...object(result.runtime), plugins: inventory.plugins, pluginInventorySource: 'live', pluginInventoryObservedAt: new Date().toISOString(), pluginInventoryError: undefined };
     else if (inventory) result.runtime = { ...object(result.runtime), pluginInventoryError: inventory.error };
     if (!object(result.runtime).core) {
@@ -505,13 +506,14 @@ export class ReleaseOperationsService {
     return jobs.filter((job): job is Item => job !== null).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, 100);
   }
 
-  async handle(path: string, method: string, actor?: string, body?: Record<string, unknown>, authorization = ''): Promise<unknown> {
+  async handle(path: string, method: string, actor?: string, body?: Record<string, unknown>, _authorization = ''): Promise<unknown> {
+    void _authorization;
     const route = path.split('?')[0];
     if (method === 'GET' && route === '/health') return { status: 'ok', runtime: 'native', capabilities: this.capabilities };
     if (method === 'GET' && route === '/capabilities') return this.capabilities;
     if (method === 'GET' && route === '/environments') {
       let environments: Item[];
-      try { environments = await Promise.all((await this.catalog()).map(item => this.environment(item, authorization))); }
+      try { environments = await Promise.all((await this.catalog()).map(item => this.environment(item))); }
       catch { throw new HttpException('Catálogo de ambientes indisponível.', 503); }
       return { environments, jobs: await this.jobs(), capabilities: this.capabilities };
     }

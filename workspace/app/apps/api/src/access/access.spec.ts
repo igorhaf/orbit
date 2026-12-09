@@ -125,3 +125,13 @@ test('administrator can rename non-ROOT users with transactional audit and sessi
  assert.ok(transaction.some(call=>call.sql.includes('account.access.admin_changed')));assert.ok(audit.some(call=>call.args?.[0]===actor&&call.args?.[1]==='user.updated'&&call.args?.[2]===userId));assert.equal(revoked,userId);
  await assert.rejects(()=>access.updateUser(actor,userId,{name:'   '}),/Valor inválido/);await assert.rejects(()=>access.updateUser(actor,userId,{name:'Maria',unexpected:true}),/Campo de usuário inválido/);targetRoot=true;await assert.rejects(()=>access.updateUser(actor,userId,{name:'Maria'}),/ROOT é protegida/);
 });
+
+
+test('inventory service guard accepts only signed loopback catalog requests',async()=>{
+ const {inventoryHeaders}=await import('./environment-inventory-auth');
+ const old=process.env.ORBIT_RUNTIME_INVENTORY_SECRET;process.env.ORBIT_RUNTIME_INVENTORY_SECRET='z'.repeat(32);
+ try{const {access,db}=fixture(),guard=new AccessGuard(access,db);
+ const invoke=async(path:string,extra:Record<string,string>={})=>{const req={path,originalUrl:path,method:'GET',socket:{remoteAddress:'127.0.0.1'},headers:{...inventoryHeaders('prod',process.env.ORBIT_RUNTIME_INVENTORY_SECRET),...extra}};return guard.canActivate({switchToHttp:()=>({getRequest:()=>req})} as never)};
+ assert.equal(await invoke('/plugins'),true);await assert.rejects(()=>invoke('/plugins/other'));await assert.rejects(()=>invoke('/plugins',{cookie:'session=x'}));
+ }finally{if(old===undefined)delete process.env.ORBIT_RUNTIME_INVENTORY_SECRET;else process.env.ORBIT_RUNTIME_INVENTORY_SECRET=old}
+});

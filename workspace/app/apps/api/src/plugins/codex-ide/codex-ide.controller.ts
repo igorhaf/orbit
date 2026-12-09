@@ -8,8 +8,325 @@ import {assertAiCodeDevelopmentAllowed} from '../../execution/runtime-code-polic
 import {orbitContextRuntime} from '../../orbit-architecture';
 import {callForgeCodex} from './forge-gateway.client';
 import {CardExecutionService} from '../../execution/execution.service';
+import {verifiedRunOutput} from '../../execution/workspace-run-repository';
+import {redactContext} from '../../execution/security';
+import {createCardFacetProposal,transitionCardFacetProposal,validateProposal,validateFacetProposalContent} from '../card-facet-proposals';
+import {writeCardFacetInTransaction} from '../card-facet-store';
 
 type Payload = Record<string,unknown>;
+export async function proposeCardFacets(actor:string,cardId:string,body:Payload,db:Pick<Db,'one'|'pool'>,access:Pick<AccessService,'boardPermission'>,forge:typeof callForgeCodex=callForgeCodex){
+  if(!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(cardId)||!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(key=>!['source','sourceRevision','targetRevision','request_key'].includes(key))||!['management','development'].includes(String(body.source))||!Number.isSafeInteger(body.sourceRevision)||Number(body.sourceRevision)<1||!Number.isSafeInteger(body.targetRevision)||Number(body.targetRevision)<0||typeof body.request_key!=='string'||!body.request_key.trim()||body.request_key.length>200||body.request_key.includes('\0'))throw new HttpException('Solicitação de facetas inválida.',400);
+  const source=body.source as 'management'|'development',target=source==='management'?'development':'management';
+  const load=(reader:Pick<Db,'one'>=db)=>reader.one<{board_id:string;environment_id:string;revision:string|number;content:Payload;content_hash:string;target_revision:string|number;target_hash:string}>(`SELECT b.id AS board_id,pe.id AS environment_id,f.revision,f.content,r.content_hash,coalesce((SELECT revision FROM card_facets WHERE card_id=c.id AND facet=$3),0) AS target_revision, coalesce((SELECT r2.content_hash FROM card_facets f2 JOIN card_facet_revisions r2 ON r2.card_id=f2.card_id AND r2.facet=f2.facet AND r2.revision=f2.revision WHERE f2.card_id=c.id AND f2.facet=$3),$4) AS target_hash
+    FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN project_environments pe ON pe.id=b.project_environment_id
+    JOIN card_facets f ON f.card_id=c.id AND f.facet=$2 JOIN card_facet_revisions r ON r.card_id=f.card_id AND r.facet=f.facet AND r.revision=f.revision
+    WHERE c.id=$1 AND b.closed_at IS NULL AND l.archived_at IS NULL AND c.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[cardId,source,target,createHash('sha256').update('{}').digest('hex')]);
+  const check=async(reader:Pick<Db,'one'>=db, revisions=true)=>{
+    const row=await load(reader);
+    if(!row)throw new HttpException('Cartão ou faceta de origem indisponível.',404);
+    if(!await access.boardPermission(row.board_id,actor,'boards.read'))throw new HttpException('Acesso ao quadro negado.',403);
+    if(revisions&&(Number(row.revision)!==body.sourceRevision||Number(row.target_revision)!==body.targetRevision))throw new HttpException('A revisão da faceta mudou.',409);
+    if(!row.content||typeof row.content!=='object'||Array.isArray(row.content)||!Object.keys(row.content).length||Buffer.byteLength(JSON.stringify(row.content),'utf8')>60000||typeof row.content_hash!=='string'||!/^[a-f0-9]{64}$/.test(row.content_hash))throw new HttpException('Faceta de origem inválida.',409);
+    return row;
+  };
+  const key=body.request_key as string;
+  const fingerprint=createHash('sha256').update(JSON.stringify([cardId,source,body.sourceRevision,body.targetRevision])).digest('hex');
+  await check(db,false);
+  const client=await db.pool.connect();
+  let row:Awaited<ReturnType<typeof check>>;
+  try {
+    await client.query('BEGIN');
+    await client.query('SELECT id FROM cards WHERE id=$1 FOR UPDATE',[cardId]);
+    const inserted=await client.query(`INSERT INTO card_facet_proposal_requests(card_id,actor_id,request_key,fingerprint,status) VALUES($1,$2,$3,$4,'generating') ON CONFLICT DO NOTHING RETURNING *`,[cardId,actor,key,fingerprint]);
+    if(!inserted.rows.length){
+      const existing=await client.query(`SELECT r.status,r.fingerprint,r.error,p.proposal FROM card_facet_proposal_requests r LEFT JOIN card_facet_proposals p ON p.id=r.proposal_id AND p.card_id=r.card_id AND p.actor_id=r.actor_id WHERE r.card_id=$1 AND r.actor_id=$2 AND r.request_key=$3`,[cardId,actor,key]);
+      const saved=existing.rows[0];
+      if(!saved||saved.fingerprint!==fingerprint)throw new HttpException('Chave de requisição já utilizada.',409);
+      await client.query('COMMIT');
+      return {status:saved.status,proposal:saved.proposal??null,error:saved.error??null};
+    }
+    const reader={one:async <T extends Record<string,unknown>>(sql:string,params:unknown[]=[])=>((await client.query(sql,params)).rows[0]??null) as T|null};
+    row=await check(reader);
+    await client.query('COMMIT');
+  } catch(error){await client.query('ROLLBACK');throw error} finally {client.release()}
+  try {
+  const result=await forge({actorId:actor,operation:'reconcile_facets',environmentId:row.environment_id,cardId,source,sourceRevision:Number(row.revision),content:row.content},220_000) as Payload;
+  const fields=source==='management'?['functional_guidance','objective','expected_result','acceptance_criteria']:['functional_summary','delivered_result','scope_impact'];
+  const proposal=result?.proposal as Payload;
+  if(!result||typeof result!=='object'||Array.isArray(result)||Object.keys(result).some(key=>!['proposal','source','sourceRevision'].includes(key))||result.source!==source||result.sourceRevision!==Number(row.revision)||!proposal||typeof proposal!=='object'||Array.isArray(proposal)||Object.keys(proposal).length!==fields.length||Object.keys(proposal).some(key=>!fields.includes(key))||fields.some(key=>typeof proposal[key]!=='string'||(proposal[key] as string).length>12000||(proposal[key] as string).includes('\0'))||Buffer.byteLength(JSON.stringify(proposal),'utf8')>60000)throw new HttpException('Resposta de facetas inválida do Forge.',502);
+  try{validateFacetProposalContent(source,proposal)}catch{throw new HttpException('Resposta de facetas inválida do Forge.',502)}
+    const finalClient=await db.pool.connect();
+    try {
+      await finalClient.query('BEGIN');
+      await finalClient.query('SELECT id FROM cards WHERE id=$1 FOR UPDATE',[cardId]);
+      const reader={one:async <T extends Record<string,unknown>>(sql:string,params:unknown[]=[])=>((await finalClient.query(sql,params)).rows[0]??null) as T|null};
+      const current=await check(reader);
+      if(current.board_id!==row.board_id||current.environment_id!==row.environment_id||current.content_hash!==row.content_hash||current.target_hash!==row.target_hash)throw new HttpException('As facetas mudaram durante a proposta.',409);
+      const saved=await createCardFacetProposal(finalClient,cardId,actor,{sourceFacet:source,destinationFacet:target,sourceRevision:Number(row.revision),destinationRevision:Number(row.target_revision),sourceHash:row.content_hash,destinationHash:row.target_hash,proposal,requestKey:key});
+      const completed=await finalClient.query(`UPDATE card_facet_proposal_requests SET status='completed',proposal_id=$4,updated_at=now() WHERE card_id=$1 AND actor_id=$2 AND request_key=$3 AND status='generating' RETURNING status`,[cardId,actor,key,saved.id]);
+      if(!completed.rows.length)throw new HttpException('Estado da requisição alterado.',409);
+      await finalClient.query('COMMIT');
+      return {status:'completed',proposal,error:null};
+    } catch(error){await finalClient.query('ROLLBACK');throw error} finally {finalClient.release()}
+  } catch(error){
+    await db.pool.query(`UPDATE card_facet_proposal_requests SET status='failed',error=$4,updated_at=now() WHERE card_id=$1 AND actor_id=$2 AND request_key=$3 AND status='generating'`,[cardId,actor,key,'Não foi possível gerar a proposta.']);
+    throw error;
+  }
+}
+const facetIdPattern=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+// Stored in the existing failed state so idempotent replay retains the Forge outcome.
+const backfillInsufficientError='facet_backfill_insufficient';
+const emptyFacetHash=createHash('sha256').update('{}').digest('hex');
+export async function facetBackfillInventory(actor:string,environmentId:string,boardId:string,db:Pick<Db,'one'|'query'>,access:Pick<AccessService,'isRoot'|'boardPermission'>){
+ if(!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(environmentId)||environmentId.length>100||!facetIdPattern.test(boardId))throw new HttpException('Ambiente ou quadro inválido.',400);
+ if(!await access.isRoot(actor))throw new HttpException('Operação restrita ao ROOT.',403);
+ const board=await db.one('SELECT id FROM boards WHERE id=$1 AND project_environment_id=$2 AND closed_at IS NULL',[boardId,environmentId]);
+ if(!board)throw new HttpException('Quadro não pertence ao ambiente.',404);
+ if(!await access.boardPermission(boardId,actor,'boards.read'))throw new HttpException('Acesso ao quadro negado.',403);
+ const rows=await db.query<{id:string;card_type_id:string;archived:boolean;source:string}>(`SELECT c.id,layout.card_type_id,(c.archived_at IS NOT NULL) AS archived, f.revision,
+  CASE layout.card_type_id WHEN 'business-management' THEN 'management' ELSE 'development' END AS source
+  FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
+  JOIN card_plugin_layouts layout ON layout.card_id=c.id
+  JOIN card_facets f ON f.card_id=c.id AND f.facet=CASE layout.card_type_id WHEN 'business-management' THEN 'management' ELSE 'development' END
+  WHERE b.id=$1 AND b.project_environment_id=$2 AND b.closed_at IS NULL AND c.kind IN ('normal','template')
+  AND layout.card_type_id IN ('business-management','software-development')
+  AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)
+  AND EXISTS(SELECT 1 FROM card_facets f WHERE f.card_id=c.id AND f.facet=CASE layout.card_type_id WHEN 'business-management' THEN 'management' ELSE 'development' END)
+  AND NOT EXISTS(SELECT 1 FROM card_facets f WHERE f.card_id=c.id AND f.facet=CASE layout.card_type_id WHEN 'business-management' THEN 'development' ELSE 'management' END)
+  ORDER BY c.id`,[boardId,environmentId]);
+ if(!await access.boardPermission(boardId,actor,'boards.read'))throw new HttpException('Acesso ao quadro negado.',403);
+ return {environmentId,boardId,counts:{total:rows.length,archived:rows.filter(row=>row.archived).length},cards:rows};
+}
+export async function generateFacetBackfillBatch(actor:string,body:Payload,db:Pick<Db,'one'|'pool'>,access:Pick<AccessService,'isRoot'|'boardPermission'>,forge:typeof callForgeCodex=callForgeCodex){
+ if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).length!==4||Object.keys(body).some(k=>!['environmentId','boardId','cardIds','requestKey'].includes(k))||typeof body.environmentId!=='string'||body.environmentId.length>100||!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(body.environmentId)||typeof body.boardId!=='string'||!facetIdPattern.test(body.boardId)||!Array.isArray(body.cardIds)||body.cardIds.length<1||body.cardIds.length>8||body.cardIds.some(id=>typeof id!=='string'||!facetIdPattern.test(id))||new Set(body.cardIds.map(id=>id.toLowerCase())).size!==body.cardIds.length||typeof body.requestKey!=='string'||!body.requestKey.trim()||body.requestKey.length>163||body.requestKey.includes('\0'))throw new HttpException('Solicitação de lote inválida.',400);
+ const environmentId=body.environmentId,boardId=body.boardId,ids=body.cardIds as string[],baseKey=body.requestKey;
+ const authorize=async()=>{if(!await access.isRoot(actor)||!await access.boardPermission(boardId,actor,'boards.write'))throw new HttpException('Acesso ao quadro negado.',403)};
+ await authorize();
+ type Snapshot={id:string;source:'management'|'development';revision:string|number;content:Payload;content_hash:string;archived:boolean};
+ const load=async(reader:Pick<Db,'one'>,id:string)=>{
+  const row=await reader.one<Snapshot>(`SELECT c.id,CASE layout.card_type_id WHEN 'business-management' THEN 'management' ELSE 'development' END AS source,f.revision,f.content,r.content_hash,(c.archived_at IS NOT NULL) AS archived FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN card_plugin_layouts layout ON layout.card_id=c.id JOIN card_facets f ON f.card_id=c.id AND f.facet=CASE layout.card_type_id WHEN 'business-management' THEN 'management' ELSE 'development' END JOIN card_facet_revisions r ON r.card_id=f.card_id AND r.facet=f.facet AND r.revision=f.revision WHERE c.id=$1 AND b.id=$2 AND b.project_environment_id=$3 AND b.closed_at IS NULL AND c.kind='normal' AND layout.card_type_id IN ('business-management','software-development') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id) AND NOT EXISTS(SELECT 1 FROM card_facets d WHERE d.card_id=c.id AND d.facet=CASE layout.card_type_id WHEN 'business-management' THEN 'development' ELSE 'management' END)`,[id,boardId,environmentId]);
+  if(!row||!row.content||typeof row.content!=='object'||Array.isArray(row.content)||!Object.keys(row.content).length||!Number.isSafeInteger(Number(row.revision))||Number(row.revision)<1||!/^[a-f0-9]{64}$/.test(row.content_hash))throw new HttpException('Cartão ou faceta indisponível.',409);
+  return row;
+ };
+ const snapshots=await Promise.all(ids.map(id=>load(db,id)));
+ const cards=snapshots.map(row=>({id:row.id,source:row.source,sourceRevision:Number(row.revision),content:row.content}));
+ if(Buffer.byteLength(JSON.stringify(cards),'utf8')>60000)throw new HttpException('Conteúdo do lote excede o limite.',400);
+ const client=await db.pool.connect();const pending:Snapshot[]=[],results=new Map<string,Payload>();
+ try{
+  await client.query('BEGIN');
+  for(const row of snapshots){
+   await client.query('SELECT id FROM cards WHERE id=$1 FOR UPDATE',[row.id]);
+   const key=baseKey+':'+row.id,fingerprint=createHash('sha256').update(JSON.stringify([actor,environmentId,boardId,row.id,row.source,Number(row.revision),row.content_hash,0,emptyFacetHash,row.archived])).digest('hex');
+   const inserted=await client.query(`INSERT INTO card_facet_proposal_requests(card_id,actor_id,request_key,fingerprint,status) VALUES($1,$2,$3,$4,'generating') ON CONFLICT DO NOTHING RETURNING *`,[row.id,actor,key,fingerprint]);
+   if(inserted.rows.length){
+    const reader={one:async <T extends Record<string,unknown>>(sql:string,params:unknown[]=[])=>((await client.query(sql,params)).rows[0]??null) as T|null};
+    const current=await load(reader,row.id);if(JSON.stringify(current)!==JSON.stringify(row))throw new HttpException('O cartão mudou.',409);pending.push(row);
+   }else{
+    const existing=await client.query(`SELECT r.status,r.fingerprint,r.error,p.proposal FROM card_facet_proposal_requests r LEFT JOIN card_facet_proposals p ON p.id=r.proposal_id AND p.card_id=r.card_id AND p.actor_id=r.actor_id WHERE r.card_id=$1 AND r.actor_id=$2 AND r.request_key=$3`,[row.id,actor,key]);
+    const saved=existing.rows[0];if(!saved||saved.fingerprint!==fingerprint)throw new HttpException('Chave de requisição já utilizada.',409);const insufficient=saved.status==='failed'&&saved.error===backfillInsufficientError;results.set(row.id,{id:row.id,status:insufficient?'insufficient':saved.status,proposal:saved.proposal??null,error:insufficient?null:saved.error??null});
+   }
+  }
+  await authorize();await client.query('COMMIT');
+ }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
+ const fail=async(row:Snapshot,insufficient=false)=>{const error=insufficient?backfillInsufficientError:'Não foi possível gerar a proposta.';await db.pool.query(`UPDATE card_facet_proposal_requests SET status='failed',error=$4,updated_at=now() WHERE card_id=$1 AND actor_id=$2 AND request_key=$3 AND status='generating'`,[row.id,actor,baseKey+':'+row.id,error]);results.set(row.id,{id:row.id,status:insufficient?'insufficient':'failed',proposal:null,error:insufficient?null:error})};
+ if(pending.length){
+  let items:Payload[];
+  try{
+   const response=await forge({actorId:actor,operation:'reconcile_facets_batch',environmentId,cards:cards.filter(card=>pending.some(row=>row.id===card.id))},220_000) as Payload;
+   if(!response||typeof response!=='object'||Array.isArray(response)||Object.keys(response).length!==1||!Array.isArray(response.items)||response.items.length!==pending.length)throw new Error('envelope');
+   items=response.items as Payload[];const seen=new Set<string>();
+   for(const item of items){if(!item||typeof item!=='object'||Array.isArray(item)||Object.keys(item).length!==3||typeof item.id!=='string'||!pending.some(row=>row.id===item.id)||seen.has(item.id)||!['proposed','insufficient'].includes(String(item.status))||(item.status==='insufficient'&&item.proposal!==null))throw new Error('envelope');seen.add(item.id)}
+  }catch{for(const row of pending)await fail(row);return {items:ids.map(id=>results.get(id))}}
+  for(const row of pending){
+   const item=items.find(value=>value.id===row.id)!;
+   try{
+    if(item.status==='insufficient'){await fail(row,true);continue}
+    const proposal=item.proposal as Payload;validateFacetProposalContent(row.source,proposal);
+    const finalClient=await db.pool.connect();
+    try{
+     await finalClient.query('BEGIN');await finalClient.query('SELECT id FROM cards WHERE id=$1 FOR UPDATE',[row.id]);await authorize();
+     const reader={one:async <T extends Record<string,unknown>>(sql:string,params:unknown[]=[])=>((await finalClient.query(sql,params)).rows[0]??null) as T|null};
+     const current=await load(reader,row.id);if(JSON.stringify(current)!==JSON.stringify(row))throw new Error('changed');
+     const saved=await createCardFacetProposal(finalClient,row.id,actor,{sourceFacet:row.source,destinationFacet:row.source==='management'?'development':'management',sourceRevision:Number(row.revision),destinationRevision:0,sourceHash:row.content_hash,destinationHash:emptyFacetHash,proposal,requestKey:baseKey+':'+row.id});
+     const updated=await finalClient.query(`UPDATE card_facet_proposal_requests SET status='completed',proposal_id=$4,updated_at=now() WHERE card_id=$1 AND actor_id=$2 AND request_key=$3 AND status='generating' RETURNING status`,[row.id,actor,baseKey+':'+row.id,saved.id]);
+     if(!updated.rows.length)throw new Error('state');await finalClient.query('COMMIT');results.set(row.id,{id:row.id,status:'completed',proposal,error:null});
+    }catch(error){await finalClient.query('ROLLBACK');throw error}finally{finalClient.release()}
+   }catch{await fail(row)}
+  }
+ }
+ return {items:ids.map(id=>results.get(id))};
+}
+export async function applyFacetBackfillBatch(actor:string,body:Payload,db:Pick<Db,'pool'>,access:Pick<AccessService,'isRoot'|'boardPermission'>){
+ if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).length!==3||Object.keys(body).some(k=>!['environmentId','boardId','proposalIds'].includes(k))||typeof body.environmentId!=='string'||body.environmentId.length>100||!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(body.environmentId)||typeof body.boardId!=='string'||!facetIdPattern.test(body.boardId)||!Array.isArray(body.proposalIds)||body.proposalIds.length<1||body.proposalIds.length>8||body.proposalIds.some(id=>typeof id!=='string'||!facetIdPattern.test(id))||new Set(body.proposalIds.map(id=>id.toLowerCase())).size!==body.proposalIds.length)throw new HttpException('Solicitação de lote inválida.',400);
+ const environmentId=body.environmentId,boardId=body.boardId,ids=body.proposalIds as string[];
+ const authorize=async()=>{if(!await access.isRoot(actor)||!await access.boardPermission(boardId,actor,'boards.write'))throw new HttpException('Acesso ao quadro negado.',403)};
+ await authorize();const items:Payload[]=[];
+ for(const id of ids){
+  const client=await db.pool.connect();
+  try{
+   await client.query('BEGIN');
+   const found=await client.query(`SELECT p.*,c.kind,layout.card_type_id FROM card_facet_proposals p JOIN cards c ON c.id=p.card_id JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id LEFT JOIN card_plugin_layouts layout ON layout.card_id=c.id WHERE p.id=$1 AND p.actor_id=$2 AND b.id=$3 AND b.project_environment_id=$4 AND b.closed_at IS NULL AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id) FOR UPDATE OF c,p`,[id,actor,boardId,environmentId]);
+   const p=found.rows[0];if(!p)throw new HttpException('Proposta indisponível.',404);await authorize();const key=`facet-proposal:${id}`;
+   if(p.state==='accepted'){
+    const prior=await client.query('SELECT facet,revision,content FROM card_facet_revisions WHERE card_id=$1 AND facet=$2 AND request_key=$3 AND actor_id=$4',[p.card_id,p.destination_facet,key,actor]);
+    if(!prior.rows.length)throw new HttpException('Revisão aceita indisponível.',409);
+    await client.query('COMMIT');items.push({id:p.card_id,proposalId:id,status:'accepted',revision:Number(prior.rows[0].revision)});continue;
+   }
+   if(p.state!=='proposed')throw new HttpException('Estado da proposta alterado.',409);
+   validateProposal({sourceFacet:p.source_facet,destinationFacet:p.destination_facet,sourceRevision:Number(p.source_revision),destinationRevision:Number(p.destination_revision),sourceHash:p.source_hash,destinationHash:p.destination_hash,proposal:p.proposal,requestKey:p.request_key});
+   const current=await client.query(`SELECT f.facet,f.revision,r.content_hash FROM card_facets f JOIN card_facet_revisions r ON r.card_id=f.card_id AND r.facet=f.facet AND r.revision=f.revision WHERE f.card_id=$1 AND f.facet IN ($2,$3)`,[p.card_id,p.source_facet,p.destination_facet]);
+   const source=current.rows.find(row=>row.facet===p.source_facet),target=current.rows.find(row=>row.facet===p.destination_facet);
+   if(p.kind!=='normal'||p.card_type_id!==(p.source_facet==='management'?'business-management':'software-development')||Number(p.destination_revision)!==0||p.destination_hash!==emptyFacetHash||!source||Number(source.revision)!==Number(p.source_revision)||source.content_hash!==p.source_hash||target){
+    await transitionCardFacetProposal(client,p.card_id,actor,id,'proposed','obsolete');await client.query('COMMIT');items.push({id:p.card_id,proposalId:id,status:'obsolete'});continue;
+   }
+   const result=await writeCardFacetInTransaction(client,p.card_id,actor,p.destination_facet,{content:p.proposal,expected_revision:0,request_key:key,reconciliation:{source_facet:p.source_facet,source_revision:Number(p.source_revision),source_hash:p.source_hash,provenance:{summary:`Proposta ${id}`}}});
+   await transitionCardFacetProposal(client,p.card_id,actor,id,'proposed','accepted');await client.query('COMMIT');items.push({id:p.card_id,proposalId:id,status:'accepted',revision:result.revision});
+  }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
+ }
+ return {items};
+}
+export async function manageFacetProposals(actor:string,cardId:string,proposalId:string|null,body:Payload|null,db:Pick<Db,'pool'>,access:Pick<AccessService,'boardPermission'> & Partial<Pick<AccessService,'isRoot'>>,decision?:'accepted'|'rejected'){
+ if(!facetIdPattern.test(cardId)||(proposalId!==null&&!facetIdPattern.test(proposalId)))throw new HttpException('Identificador inválido.',400);
+ if(decision && (!body || typeof body!=='object' || Array.isArray(body) || Object.keys(body).some(k=>!['expected_source_revision','expected_destination_revision'].includes(k)) || !Number.isSafeInteger(body.expected_source_revision) || Number(body.expected_source_revision)<1 || !Number.isSafeInteger(body.expected_destination_revision) || Number(body.expected_destination_revision)<0))throw new HttpException('Revisões esperadas inválidas.',400);
+ const client=await db.pool.connect();
+ try {
+  await client.query('BEGIN');
+  const allowArchived=!decision;
+  const card=await client.query(`SELECT b.id AS board_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id WHERE c.id=$1 AND b.closed_at IS NULL AND ($2::boolean OR (l.archived_at IS NULL AND c.archived_at IS NULL)) AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id) FOR UPDATE OF c`,[cardId,allowArchived]);
+  if(!card.rows.length)throw new HttpException('Cartão indisponível.',404);
+  if(!await access.boardPermission(card.rows[0].board_id,actor,decision?'boards.write':'boards.read'))throw new HttpException('Acesso ao quadro negado.',403);
+  if(!decision){const rows=await client.query('SELECT * FROM card_facet_proposals WHERE card_id=$1 AND actor_id=$2 ORDER BY created_at DESC,id DESC',[cardId,actor]);await client.query('COMMIT');return rows.rows;}
+  const found=await client.query('SELECT * FROM card_facet_proposals WHERE id=$1 AND card_id=$2 AND actor_id=$3 FOR UPDATE',[proposalId,cardId,actor]);
+  const p=found.rows[0];
+  if(!p)throw new HttpException('Proposta indisponível.',404);
+  if(Number(p.source_revision)!==body!.expected_source_revision || Number(p.destination_revision)!==body!.expected_destination_revision)throw new HttpException('Revisões da proposta divergentes.',409);
+  if(decision==='rejected'){
+   const result=await transitionCardFacetProposal(client,cardId,actor,proposalId!,'proposed','rejected');
+   await client.query('COMMIT');return result;
+  }
+  const key=`facet-proposal:${proposalId}`;
+  if(p.state==='accepted'){
+   const prior=await client.query('SELECT facet,revision,content FROM card_facet_revisions WHERE card_id=$1 AND facet=$2 AND request_key=$3 AND actor_id=$4',[cardId,p.destination_facet,key,actor]);
+   if(!prior.rows.length)throw new HttpException('Revisão aceita indisponível.',409);
+   await client.query('COMMIT');return {...prior.rows[0],revision:Number(prior.rows[0].revision)};
+  }
+  if(p.state!=='proposed')throw new HttpException('Estado da proposta alterado.',409);
+  validateProposal({sourceFacet:p.source_facet,destinationFacet:p.destination_facet,sourceRevision:Number(p.source_revision),destinationRevision:Number(p.destination_revision),sourceHash:p.source_hash,destinationHash:p.destination_hash,proposal:p.proposal,requestKey:p.request_key});
+  const fields=p.source_facet==='management'?['functional_guidance','objective','expected_result','acceptance_criteria']:['functional_summary','delivered_result','scope_impact'];
+  if(Object.keys(p.proposal).length!==fields.length || fields.some(k=>typeof p.proposal[k]!=='string'||p.proposal[k].length>12000||p.proposal[k].includes('\0')) || Object.keys(p.proposal).some(k=>!fields.includes(k)))throw new HttpException('Conteúdo da proposta inválido.',409);
+  const current=await client.query(`SELECT f.facet,f.revision,f.content,r.content_hash FROM card_facets f JOIN card_facet_revisions r ON r.card_id=f.card_id AND r.facet=f.facet AND r.revision=f.revision WHERE f.card_id=$1 AND f.facet IN ($2,$3)`,[cardId,p.source_facet,p.destination_facet]);
+  const source=current.rows.find(row=>row.facet===p.source_facet),target=current.rows.find(row=>row.facet===p.destination_facet);
+  if(!source || Number(source.revision)!==Number(p.source_revision) || source.content_hash!==p.source_hash || Number(target?.revision||0)!==Number(p.destination_revision) || (target?.content_hash||emptyFacetHash)!==p.destination_hash)throw new HttpException('As facetas mudaram.',409);
+  const result=await writeCardFacetInTransaction(client,cardId,actor,p.destination_facet,{content:{...(target?.content||{}),...p.proposal},expected_revision:Number(p.destination_revision),request_key:key,reconciliation:{source_facet:p.source_facet,source_revision:Number(p.source_revision),source_hash:p.source_hash,provenance:{summary:`Proposta ${proposalId}`}}},{allowReplacement:true});
+  await transitionCardFacetProposal(client,cardId,actor,proposalId!,'proposed','accepted');
+  await client.query('COMMIT');return result;
+ }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
+}
+export interface ReconciliationRunEvidence {
+  status:string;
+  action:string;
+  freshness:string;
+  integrityVerified?:boolean;
+  fileScopeEvidence?:{
+    status:string;
+    version?:number;
+    truncated?:boolean;
+    files?:Array<{
+      status:string;
+      before?:{mode?:number;bytes?:number}|null;
+      after?:{mode?:number;bytes?:number}|null;
+      content_status?:string;
+      content?:{before?:string|null;after?:string|null;format?:string;patch?:string;redacted:boolean};
+    }>;
+  } | null;
+}
+
+// integrityVerified must come from the existing evidence verification boundary.
+export function classifyReconciliationEvidence(run:ReconciliationRunEvidence):'eligible'|'blocked' {
+  const evidence=run.fileScopeEvidence;
+  if(run.action!=='implement-feature'||run.status!=='success'||run.freshness!=='current'||run.integrityVerified!==true||
+    !evidence||evidence.status!=='available'||evidence.truncated!==false||!Array.isArray(evidence.files))return 'blocked';
+  for(const file of evidence.files){
+    const content=file?.content;
+    if(file?.content_status!=='available'||!content||content.redacted!==false)return 'blocked';
+    if(evidence.version===2){
+      if(!['new','removed','modified'].includes(file.status)||content.format!=='complete_hunks'||typeof content.patch!=='string')return 'blocked';
+      continue;
+    }
+    if(evidence.version!==undefined&&evidence.version!==1)return 'blocked';
+    if(file.status==='new'){
+      if(content.before!==null||typeof content.after!=='string')return 'blocked';
+    }else if(file.status==='removed'){
+      if(typeof content.before!=='string'||content.after!==null)return 'blocked';
+    }else if(file.status==='modified'){
+      if(typeof content.before!=='string'||typeof content.after!=='string')return 'blocked';
+    }else return 'blocked';
+  }
+  return 'eligible';
+}
+export function assertRealReconciliationActor(headers:Record<string,unknown>){
+  if(headers['x-orbit-profile-simulation']!==undefined||headers['x-orbit-act-as']!==undefined)throw new HttpException('A reconciliação exige a identidade real do ator.',403);
+}
+export function postRunCoverageComplete(truncated:boolean,context:{reviewed:boolean;indexedCount:number}){
+  return !truncated&&context.reviewed&&context.indexedCount>0;
+}
+// The caller supplies the authenticated actor and the existing reconciliation boundary.
+export async function reconcileCompletedRun(actor:string,runId:unknown,executions:Pick<CardExecutionService,'runDetail'>,db:Pick<Db,'one'>,reconcile:(body:Payload)=>Promise<unknown>){
+  if(typeof runId!=='string')throw new HttpException('Run inválido.',400);
+  const run=await executions.runDetail(runId,actor);
+  const blocked=(reason:string)=>({state:'blocked' as const,reason});
+  if(run.user_id!==actor)return blocked('A execução pertence a outro ator.');
+  const metadata=(run as unknown as Payload).metadata as Payload|undefined;
+  if(!metadata?.forge_remote||typeof metadata.forge_remote!=='object')return blocked('A execução não está vinculada ao Forge.');
+  if(run.action!=='implement-feature'||run.status!=='success'||(run as unknown as Payload).freshness!=='current')return blocked('A execução não está concluída e atual.');
+  const source=await db.one<{title:string;description:string;environment_id:string;board_id:string}>(`SELECT c.title,coalesce(c.description,'') AS description,b.project_environment_id AS environment_id,b.id AS board_id
+    FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
+    JOIN project_environments pe ON pe.id=b.project_environment_id
+    JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development'
+    WHERE c.id=$1 AND b.closed_at IS NULL AND NOT b.is_inbox AND NOT b.is_collection AND l.archived_at IS NULL
+      AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[run.card_id]);
+  if(!source)return blocked('O card de origem não pertence a um quadro de desenvolvimento válido.');
+  const output=verifiedRunOutput((run as unknown as Payload).output) as Payload|null;
+  const evidence=output?.fileScopeEvidence as ReconciliationRunEvidence['fileScopeEvidence'];
+  if(classifyReconciliationEvidence({action:run.action,status:run.status,freshness:String((run as unknown as Payload).freshness),integrityVerified:typeof output?.fileScopeEvidenceHash==='string',fileScopeEvidence:evidence})!=='eligible')return blocked('A evidência da execução é inválida ou incompleta.');
+  const files=evidence!.files!;
+  if(files.length===0){
+    const promptHash=createHash('sha256').update(`reconcile-run:no-impact:${runId}:${run.card_id}`).digest('hex');
+    const result={state:'complete',impact:'no-impact',boardId:source.board_id,cards:[]};
+    const inserted=await db.one<{id:string}>(`INSERT INTO codex_reconciliation_runs(actor_id,environment_id,board_id,request_key,prompt_hash,prompt_text,execute_requested,status,result)
+      VALUES($1,$2,$3,$4,$5,$6,false,'completed',$7::jsonb) ON CONFLICT(actor_id,request_key) DO NOTHING RETURNING id`,
+      [actor,source.environment_id,source.board_id,runId,promptHash,'Reconciliação pós-execução sem alterações.',JSON.stringify(result)]);
+    if(inserted)return result;
+    const existing=await db.one<{environment_id:string;board_id:string;prompt_hash:string;execute_requested:boolean;status:string;result:Payload}>('SELECT environment_id,board_id,prompt_hash,execute_requested,status,result FROM codex_reconciliation_runs WHERE actor_id=$1 AND request_key=$2',[actor,runId]);
+    if(!existing||existing.environment_id!==source.environment_id||existing.board_id!==source.board_id||existing.prompt_hash!==promptHash||existing.execute_requested||existing.status!=='completed')throw new HttpException('A chave desta reconciliação já foi usada com outra solicitação.',409);
+    return {...existing.result,replayed:true};
+  }
+  const prompt=redactContext(`Reconcilie as demandas técnicas afetadas pela execução.\nCard fonte: ${source.title}\nDescrição: ${source.description}\nAlterações: ${JSON.stringify(files.map(file=>({path:(file as unknown as Payload).path,status:file.status,...(evidence!.version===2?{before:file.before?{mode:file.before.mode,bytes:file.before.bytes}:null,after:file.after?{mode:file.after.mode,bytes:file.after.bytes}:null}:{}),content:file.content})))}\nHunks completos representam trechos de todas as alterações, com contexto limitado; não representam arquivos inteiros. Evidências históricas before/after representam arquivos inteiros.`);
+  if(prompt.length>20_000)return blocked('A evidência excede o limite de contexto da reconciliação.');
+  return reconcile({environmentId:source.environment_id,requestKey:runId,excludeCardIds:[run.card_id],execute:false,prompt});
+}
+export async function readReconciliationRun(actor:string,runId:string,db:Pick<Db,'one'>,access:Pick<AccessService,'boardPermission'>,executions:Pick<CardExecutionService,'card'>){
+  const row=await db.one<{board_id:string;status:string;result:Payload;updated_at:Date|string}>('SELECT board_id,status,result,updated_at FROM codex_reconciliation_runs WHERE actor_id=$1 AND request_key=$2',[actor,runId]);
+  if(!row)throw new HttpException('Reconciliação não encontrada.',404);
+  if(!await access.boardPermission(row.board_id,actor,'boards.read'))throw new HttpException('Acesso ao quadro negado.',403);
+  const cards=Array.isArray(row.result?.cards)?row.result.cards:[];
+  for(const item of cards){
+    if(!item||typeof item!=='object'||typeof item.id!=='string')throw new HttpException('Resultado de reconciliação inválido.',409);
+    if(item.state==='failed'&&/^new-\d+$/.test(item.id))continue;
+    const card=await executions.card(item.id,actor);
+    if(card.board_id!==row.board_id)throw new HttpException('Acesso ao card negado.',403);
+  }
+  if(row.status==='applying'){
+    const updatedAt=new Date(row.updated_at).getTime();
+    if(!Number.isFinite(updatedAt)||Date.now()-updatedAt>=180_000)return {...row.result,state:'blocked',persistedStatus:'applying',reason:'A reconciliação está sem progresso há pelo menos 3 minutos ou sua atualização é inválida. Revise o quadro antes de repetir.'};
+    return {...row.result,state:'pending'};
+  }
+  return {...row.result,state:row.status==='completed'?'complete':row.result?.reviewRequired===true?'review_required':'blocked'};
+}
+export async function authorizeReconciliationRun(actor:string,service:Pick<CodexIdeService,'authorize'>,work:()=>Promise<unknown>){
+  await service.authorize(actor,true);
+  return work();
+}
 type Session = {id:string;projectId:string;title:string;createdAt:string;environmentId:string;boardId:string};
 type ReconciliationHistoryEntry={role:'user';text:string}|{role:'assistant';summary:string;cards:Array<{id:string;title:string;state:string;version?:{from:number|null;to:number|null}}>};
 // The planning view renders text from thread items. Only project fields that are
@@ -22,15 +339,18 @@ function planningText(value:unknown,limit=4000){
     .replace(/((?:[\w.-]*(?:password|secret|token|credential|api[_-]?key|authorization|private[_-]?key))["']?\s*[:=]\s*["']?)[^\s,"';]+/gi,'$1[REDACTED]')
     .slice(0,limit);
 }
-function planningRead(value:unknown){
+function planningRead(value:unknown,sessionId:string){
   const response=value as Payload;
   const thread=response?.thread as Payload;
-  if(!thread||typeof thread.id!=='string'||!Array.isArray(thread.turns))throw new HttpException('Resposta inválida do Forge.',502);
-  const turns=thread.turns.slice(-100).flatMap((raw:unknown)=>{
+  if(!thread||thread.id!==sessionId||!Array.isArray(thread.turns))throw new HttpException('Resposta inválida do Forge.',502);
+  let remainingItems=200;
+  const turns=thread.turns.slice(-100).reverse().flatMap((raw:unknown)=>{
     if(!raw||typeof raw!=='object'||Array.isArray(raw))return [];
     const turn=raw as Payload;
     if(typeof turn.id!=='string'||!Array.isArray(turn.items))return [];
-    const items=turn.items.slice(-200).flatMap((rawItem:unknown)=>{
+    const selected=remainingItems?turn.items.slice(-remainingItems):[];
+    remainingItems-=selected.length;
+    const items=selected.flatMap((rawItem:unknown)=>{
       if(!rawItem||typeof rawItem!=='object'||Array.isArray(rawItem))return [];
       const item=rawItem as Payload;
       if(typeof item.id!=='string'||typeof item.type!=='string')return [];
@@ -46,7 +366,7 @@ function planningRead(value:unknown){
       return text?[{id:planningText(item.id,200),type,text}]:[];
     });
     return [{id:planningText(turn.id,200),status:planningText(turn.status,100),items}];
-  });
+  }).reverse();
   const partials=Array.isArray(response.partials)?response.partials.slice(-200).flatMap((raw:unknown)=>{
     if(!raw||typeof raw!=='object'||Array.isArray(raw))return [];
     const part=raw as Payload;
@@ -54,6 +374,30 @@ function planningRead(value:unknown){
   }):[];
   return {thread:{id:planningText(thread.id,200),turns},activeTurnId:typeof response.activeTurnId==='string'?planningText(response.activeTurnId,200):null,partials};
 }
+export function validateReconciliationChanges(changes:unknown[],candidates:Map<string,{id:string;archived:boolean;descriptionTruncated:boolean}>) {
+  const ids=new Set<string>();
+  for(const raw of changes){
+    if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new HttpException('O Forge retornou uma mudança inválida.',502);
+    const change=raw as Payload;
+    if(typeof change.reason!=='string'||change.reason.length>1000)throw new HttpException('O Forge retornou uma justificativa inválida.',502);
+    if(change.type==='create'){
+      if(Object.keys(change).some(key=>!['type','title','description','reason'].includes(key))||typeof change.title!=='string'||!change.title.trim()||change.title.length>300||typeof change.description!=='string'||!change.description.trim()||change.description.length>20_000)throw new HttpException('O Forge retornou um novo card inválido.',502);
+      continue;
+    }
+    if(typeof change.cardId!=='string'||!candidates.has(change.cardId)||ids.has(change.cardId))throw new HttpException('O Forge referenciou um card fora do contexto ou repetido.',502);
+    const card=candidates.get(change.cardId)!;ids.add(change.cardId);
+    if(change.type==='update'){
+      if(Object.keys(change).some(key=>!['type','cardId','title','description','reason'].includes(key))||change.title===undefined&&change.description===undefined||change.title!==undefined&&(typeof change.title!=='string'||!change.title.trim()||change.title.length>300)||change.description!==undefined&&(typeof change.description!=='string'||change.description.length>20_000))throw new HttpException('Atualização de card inválida.',502);
+    }else if(change.type==='restore'){
+      if(Object.keys(change).some(key=>!['type','cardId','reason'].includes(key))||!card.archived)throw new HttpException('Reativação de card inválida.',502);
+    }else if(change.type==='archive'){
+      if(Object.keys(change).some(key=>!['type','cardId','reason'].includes(key)))throw new HttpException('Arquivamento de card inválido.',502);
+    }else throw new HttpException('Tipo de mudança de card inválido.',502);
+    if(card.descriptionTruncated&&['update','archive'].includes(String(change.type)))throw new HttpException(`Reconciliação bloqueada para o card ${card.id}: descrição integral não verificada. Nenhuma alteração foi aplicada.`,409);
+  }
+  return ids;
+}
+
 const reconciliationStopWords=new Set(['para','por','com','sem','uma','umas','uns','dos','das','que','como','mais','menos','sobre','entre','pela','pelo','pelas','pelos','esta','esse','essa','isso','aqui','ali','onde','quando','deve','devem','deveria','ser','ter','tem','têm','fazer','feito','fazer','inclua','incluindo','usar','usando','quero','precisa','precisam','atualizar','reconciliar','sistema','ambiente','projeto','demanda','card','cards']);
 
 function reconciliationSearchQuery(prompt:string){
@@ -178,6 +522,16 @@ export class CodexIdeService {
     if(write)await this.access.require(user,'ai.write');
   }
 
+  async facetProposal(user:string,id:string,body:Payload){
+    return proposeCardFacets(user,id,body,this.db,this.access);
+  }
+
+  async listFacetProposals(user:string,id:string){return manageFacetProposals(user,id,null,null,this.db,this.access);}
+  async generateFacetBackfillBatch(user:string,body:Payload){return generateFacetBackfillBatch(user,body,this.db,this.access);}
+  async applyFacetBackfillBatch(user:string,body:Payload){return applyFacetBackfillBatch(user,body,this.db,this.access);}
+  async facetBackfillInventory(user:string,environmentId:string,boardId:string){return facetBackfillInventory(user,environmentId,boardId,this.db,this.access);}
+  async decideFacetProposal(user:string,id:string,proposalId:string,body:Payload,decision:'accepted'|'rejected'){return manageFacetProposals(user,id,proposalId,body,this.db,this.access,decision);}
+
   async autorunPreference(user:string){
     const row=await this.db.one<{enabled:boolean}>('SELECT enabled FROM codex_autorun_preferences WHERE user_id=$1',[user]);
     return {available:this.autorunReady,enabled:row?.enabled===true};
@@ -254,9 +608,12 @@ export class CodexIdeService {
 
   async reconcileCards(user:string,body:Payload){
     await this.authorize(user,true);await this.access.require(user,'projects.read');
-    if(!body||Object.keys(body).some(key=>!['environmentId','prompt','history'].includes(key))||
+    if(!body||Object.keys(body).some(key=>!['environmentId','prompt','history','excludeCardIds'].includes(key))||
       typeof body.environmentId!=='string'||!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(body.environmentId)||
       typeof body.prompt!=='string'||!body.prompt.trim()||body.prompt.length>20_000)throw new HttpException('Informe um ambiente e uma solicitação de até 20 mil caracteres.',400);
+    const rawExcluded=body.excludeCardIds===undefined?[]:body.excludeCardIds;
+    if(!Array.isArray(rawExcluded)||rawExcluded.length>8||rawExcluded.some(id=>typeof id!=='string'||!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id))||new Set(rawExcluded.map(id=>id.toLowerCase())).size!==rawExcluded.length)throw new HttpException('IDs de exclusão inválidos ou repetidos.',400);
+    const excludedIds:string[]=rawExcluded.map(id=>id.toLowerCase());
     const rawHistory=body.history===undefined?[]:body.history;
     if(!Array.isArray(rawHistory)||rawHistory.length>8)throw new HttpException('Memória recente da conversa inválida.',400);
     const history:ReconciliationHistoryEntry[]=rawHistory.map((item:unknown)=>{
@@ -282,13 +639,17 @@ export class CodexIdeService {
     if(!board)throw new HttpException('Este ambiente ainda não possui quadro de desenvolvimento.',404);
     if(board.closed_at)throw new HttpException('O quadro deste ambiente está fechado.',409);
     if(!await this.access.boardPermission(board.id,user,'boards.write'))throw new HttpException('Você não pode alterar as demandas deste quadro.',403);
+    if(excludedIds.length){
+      const excluded=await this.db.query<{id:string}>(`SELECT c.id FROM cards c JOIN lists l ON l.id=c.list_id WHERE l.board_id=$1 AND c.id=ANY($2::uuid[])`,[board.id,excludedIds]);
+      if(excluded.length!==excludedIds.length)throw new HttpException('Cartão excluído não pertence ao quadro autorizado.',409);
+    }
     const searchQuery=reconciliationSearchQuery(body.prompt);
     const explicitTitles=reconciliationExplicitTitles(body.prompt);
     const historyCardIds=[...new Set(history.flatMap(turn=>turn.role==='assistant'?turn.cards.map(card=>card.id):[]))].slice(-32);
     if(!searchQuery&&historyCardIds.length===0&&explicitTitles.length===0)throw new HttpException('A solicitação não contém termos suficientes para localizar demandas relacionadas. Detalhe os componentes ou funcionalidades envolvidos.',409);
     const rows=await this.db.query<{id:string;revision:number;title:string;description:string;list:string;archived:boolean;has_successful_run:boolean;rank:number}>(`WITH RECURSIVE eligible AS MATERIALIZED (
       SELECT c.id FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development'
-      WHERE l.board_id=$1 AND l.archived_at IS NULL AND c.kind IN ('normal','template')
+      WHERE l.board_id=$1 AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT (c.id=ANY($5::uuid[]))
         AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)
     ), edges AS (
       SELECT card_id AS source,parent_card_id AS target FROM structured_view_parents
@@ -305,48 +666,90 @@ export class CodexIdeService {
         COALESCE(ts_rank_cd(to_tsvector('simple',concat_ws(' ',c.title,c.description)),to_tsquery('simple',$2)),0) AS rank
       FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development'
       JOIN related ON related.id=c.id
-      ORDER BY (c.id=ANY($3::uuid[])) DESC,EXISTS(SELECT 1 FROM unnest($4::text[]) AS explicit_title WHERE lower(trim(c.title))=lower(trim(explicit_title))) DESC,rank DESC,c.updated_at DESC,c.id LIMIT 41`,[board.id,searchQuery,historyCardIds,explicitTitles]);
-    if(rows.length===0){
+      ORDER BY (c.id=ANY($3::uuid[])) DESC,EXISTS(SELECT 1 FROM unnest($4::text[]) AS explicit_title WHERE lower(trim(c.title))=lower(trim(explicit_title))) DESC,rank DESC,c.updated_at DESC,c.id LIMIT 41`,[board.id,searchQuery,historyCardIds,explicitTitles,excludedIds]);
+    if(rows.length===0&&body.excludeCardIds===undefined){
       const existing=await this.db.one<{present:boolean}>(`SELECT EXISTS(SELECT 1 FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' WHERE l.board_id=$1 AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)) AS present`,[board.id]);
       if(existing?.present)throw new HttpException('A busca não encontrou cards relacionados neste quadro. Reformule a solicitação para que as demandas existentes possam ser verificadas antes de criar outras.',409);
     }
     const candidateOverflow=rows.length>40;
+    const algorithm='lexical-relational-review/2';
+    const indexMode=body.excludeCardIds!==undefined&&rows.length===0?'board-wide-fallback':'lexical-relational';
     let candidates=rows.slice(0,40).map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||'').slice(0,4000),descriptionTruncated:String(row.description||'').length>4000,list:String(row.list).slice(0,160),archived:row.archived,executionState:row.has_successful_run?'executed':'not_executed'}));
     const targetList=await this.db.one<{id:string}>('SELECT id FROM lists WHERE board_id=$1 AND archived_at IS NULL ORDER BY CASE WHEN lower(trim(title))=\'backlog\' THEN 0 ELSE 1 END,position,created_at LIMIT 1',[board.id]);
     if(!targetList)throw new HttpException('O quadro precisa ter uma lista ativa para criar novos cards.',409);
     const relevantHistory=history.map(turn=>turn.role==='user'?turn:{...turn,cards:turn.cards.filter(card=>candidates.some(candidate=>candidate.id===card.id))}).filter(turn=>turn.role==='user'||turn.cards.length>0);
     let plan=await callForgeCodex({actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates},220_000) as Record<string,unknown>;
+    const validatePlan=()=>{if(excludedIds.length&&JSON.stringify(plan).toLowerCase().match(new RegExp(excludedIds.join('|'))))throw new HttpException('O plano referenciou cartão excluído. Nenhuma alteração foi aplicada.',409)};
+    validatePlan();
     const risky=()=>Array.isArray(plan.changes)&&((plan.changes as Payload[]).some(change=>['create','archive'].includes(String(change.type)))||(plan.changes as Payload[]).length>=8||candidateOverflow);
     let reviewed=false,reviewedCandidates=0,reviewIndexFingerprint='';
-    if(risky()){
+    let candidateIndex:Array<{id:string;revision:number;title:string;description:string;descriptionTruncated:boolean;list:string;archived:boolean}>=[];
+    if(risky()||body.excludeCardIds!==undefined){
       const indexRows=await this.db.query<{id:string;revision:number;title:string;description:string;description_truncated:boolean;list:string;archived:boolean}>(`WITH eligible AS MATERIALIZED (
-        SELECT c.id,c.list_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' WHERE l.board_id=$1 AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)
+        SELECT c.id,c.list_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' WHERE l.board_id=$1 AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT (c.id=ANY($4::uuid[])) AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)
       ), edges AS (
         SELECT card_id AS source,parent_card_id AS target FROM structured_view_parents UNION SELECT parent_card_id,card_id FROM structured_view_parents
         UNION SELECT card_id,context_card_id FROM card_contexts UNION SELECT context_card_id,card_id FROM card_contexts
       ), seed_lists AS (SELECT DISTINCT e.list_id FROM eligible e WHERE e.id=ANY($3::uuid[])), review_ids AS (
         SELECT e.id FROM eligible e JOIN cards c ON c.id=e.id JOIN lists l ON l.id=c.list_id
-        WHERE ($2::text IS NOT NULL AND to_tsvector('simple',c.title) @@ to_tsquery('simple',$2)) OR e.list_id IN (SELECT list_id FROM seed_lists) OR e.id IN (SELECT target FROM edges WHERE source=ANY($3::uuid[]))
+        WHERE CASE WHEN $5::boolean THEN c.archived_at IS NULL ELSE
+          ($2::text IS NOT NULL AND to_tsvector('simple',c.title) @@ to_tsquery('simple',$2)) OR e.list_id IN (SELECT list_id FROM seed_lists) OR e.id IN (SELECT target FROM edges WHERE source=ANY($3::uuid[])) END
       ) SELECT c.id,c.card_revision AS revision,c.title,left(coalesce(c.description,''),800) AS description,(length(coalesce(c.description,''))>800) AS description_truncated,l.title AS list,(c.archived_at IS NOT NULL) AS archived
-        FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' JOIN review_ids r ON r.id=c.id ORDER BY (c.id=ANY($3::uuid[])) DESC,c.updated_at DESC,c.id LIMIT 121`,[board.id,searchQuery,candidates.map(card=>card.id)]);
-      if(indexRows.length>120)throw new HttpException('A revisão encontrou um conjunto amplo demais para verificar com segurança. Nenhuma alteração foi aplicada; divida a demanda em partes menores.',409);
-      const candidateIndex=indexRows.map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||''),descriptionTruncated:row.description_truncated,list:String(row.list).slice(0,160),archived:row.archived}));
+        FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' JOIN review_ids r ON r.id=c.id ORDER BY (c.id=ANY($3::uuid[])) DESC,c.updated_at DESC,c.id LIMIT 121`,[board.id,searchQuery,candidates.map(card=>card.id),excludedIds,indexMode==='board-wide-fallback']);
+      if(indexRows.length>120&&body.excludeCardIds===undefined)throw new HttpException('A revisão encontrou um conjunto amplo demais para verificar com segurança. Nenhuma alteração foi aplicada; divida a demanda em partes menores.',409);
+      if(indexRows.length>120)return {environment:{id:board.project_environment_id,name:board.project_environment_name},boardId:board.id,boardTitle:board.title,targetListId:targetList.id,excludedCardIds:excludedIds,candidates,truncated:true,context:{algorithm,indexMode,candidateCount:candidates.length,indexedCount:0,expanded:false,reviewed:false,manifestHash:''},plan};
+      candidateIndex=indexRows.map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||''),descriptionTruncated:row.description_truncated,list:String(row.list).slice(0,160),archived:row.archived}));
       reviewedCandidates=candidateIndex.length;
       reviewIndexFingerprint=createHash('sha256').update(JSON.stringify(candidateIndex.map(card=>[card.id,card.revision]))).digest('hex');
       let review=await callForgeCodex({actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates,candidateIndex,proposal:plan},150_000) as Payload;
       const missing=Array.isArray(review.missingCardIds)?[...new Set(review.missingCardIds.filter((id):id is string=>typeof id==='string'))]:[];
+      if(missing.some(id=>excludedIds.includes(id.toLowerCase())))throw new HttpException('A revisão solicitou cartão excluído. Nenhuma alteração foi aplicada.',409);
+      if(missing.some(id=>!candidateIndex.some(card=>card.id===id)))throw new HttpException('A revisão solicitou cartão fora do índice autorizado. Nenhuma alteração foi aplicada.',409);
       if(missing.length){
-        const additions=await this.db.query<{id:string;revision:number;title:string;description:string;list:string;archived:boolean;has_successful_run:boolean}>(`SELECT c.id,c.card_revision AS revision,c.title,c.description,l.title AS list,(c.archived_at IS NOT NULL) AS archived,EXISTS(SELECT 1 FROM card_runs r WHERE r.card_id=c.id AND r.status='success') AS has_successful_run FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' WHERE c.id=ANY($1::uuid[]) AND l.board_id=$2 AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[missing,board.id]);
+        const additions=await this.db.query<{id:string;revision:number;title:string;description:string;list:string;archived:boolean;has_successful_run:boolean}>(`SELECT c.id,c.card_revision AS revision,c.title,c.description,l.title AS list,(c.archived_at IS NOT NULL) AS archived,EXISTS(SELECT 1 FROM card_runs r WHERE r.card_id=c.id AND r.status='success') AS has_successful_run FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' WHERE c.id=ANY($1::uuid[]) AND l.board_id=$2 AND NOT (c.id=ANY($3::uuid[])) AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[missing,board.id,excludedIds]);
         if(additions.length!==missing.length||candidates.length+additions.length>80)throw new HttpException('A revisão apontou cards adicionais que não puderam ser carregados integralmente. Nenhuma alteração foi aplicada.',409);
         candidates=[...candidates,...additions.map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||'').slice(0,4000),descriptionTruncated:String(row.description||'').length>4000,list:String(row.list).slice(0,160),archived:row.archived,executionState:row.has_successful_run?'executed' as const:'not_executed' as const}))];
         plan=await callForgeCodex({actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates},220_000) as Record<string,unknown>;
+        validatePlan();
         review=await callForgeCodex({actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates,candidateIndex,proposal:plan},150_000) as Payload;
       }
-      if(review.approved!==true||Array.isArray(review.missingCardIds)&&review.missingCardIds.length)throw new HttpException('A revisão automática não confirmou cobertura suficiente. Nenhuma alteração foi aplicada.',409);
-      reviewed=true;
+      if(review.approved!==true||!Array.isArray(review.missingCardIds)||review.missingCardIds.length){
+        if(body.excludeCardIds===undefined)throw new HttpException('A revisão automática não confirmou cobertura suficiente. Nenhuma alteração foi aplicada.',409);
+      }else reviewed=true;
     }
-    const context={algorithm:'lexical-relational-review/1',candidateCount:candidates.length,indexedCount:reviewedCandidates,expanded:candidates.length>Math.min(rows.length,40),reviewed,manifestHash:createHash('sha256').update(JSON.stringify({policy:'lexical-relational-review/1',actor:user,environmentId:board.project_environment_id,boardId:board.id,requestHash:createHash('sha256').update(body.prompt).digest('hex'),cards:candidates.map(card=>[card.id,card.revision]),reviewIndexFingerprint,candidateOverflow})).digest('hex')};
-    return {environment:{id:board.project_environment_id,name:board.project_environment_name},boardId:board.id,boardTitle:board.title,targetListId:targetList.id,candidates,truncated:candidates.some(card=>card.descriptionTruncated),context,plan};
+    const affectedTruncated=Array.isArray(plan.changes)?candidates.filter(card=>card.descriptionTruncated&&(plan.changes as Payload[]).some(change=>change&&change.cardId===card.id&&['update','archive'].includes(String(change.type)))):[];
+    if(affectedTruncated.length){
+      await this.authorize(user,true);await this.access.require(user,'projects.read');
+      if(!await this.access.boardPermission(board.id,user,'boards.write'))throw new HttpException('Autorização do quadro alterada. Nenhuma alteração foi aplicada.',403);
+      const expanded=await this.db.query<{id:string;revision:number;description:string;archived:boolean}>(`SELECT c.id,c.card_revision AS revision,coalesce(c.description,'') AS description,(c.archived_at IS NOT NULL) AS archived
+        FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN project_environments pe ON pe.id=b.project_environment_id
+        JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development'
+        WHERE c.id=ANY($1::uuid[]) AND b.id=$2 AND pe.id=$3 AND b.closed_at IS NULL AND NOT b.is_inbox AND NOT b.is_collection
+          AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[affectedTruncated.map(card=>card.id),board.id,board.project_environment_id]);
+      if(expanded.length!==affectedTruncated.length||affectedTruncated.some(card=>!expanded.some(row=>row.id===card.id&&Number(row.revision)===card.revision&&row.archived===card.archived)))throw new HttpException('O quadro, autorização ou revisão mudou durante a expansão. Nenhuma alteração foi aplicada.',409);
+      if(expanded.some(row=>row.description.length>20_000))throw new HttpException('Descrição excede 20 mil caracteres. Nenhuma alteração foi aplicada.',409);
+      candidates=candidates.map(card=>{const full=expanded.find(row=>row.id===card.id);return full?{...card,description:full.description,descriptionTruncated:false}:card});
+      candidateIndex=candidateIndex.map(card=>{const full=expanded.find(row=>row.id===card.id);return full?{...card,description:full.description,descriptionTruncated:false}:card});
+      for(const card of candidates.filter(card=>expanded.some(row=>row.id===card.id)))if(!candidateIndex.some(item=>item.id===card.id))candidateIndex.push({id:card.id,revision:card.revision,title:card.title,description:card.description,descriptionTruncated:false,list:card.list,archived:card.archived});
+      plan=await callForgeCodex({actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates},220_000) as Record<string,unknown>;
+      validatePlan();
+      const expandedCardIds=expanded.map(card=>card.id);
+      const review=await callForgeCodex({actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates,candidateIndex,proposal:plan,expandedCardIds},150_000) as Payload;
+      const preservedIds=Array.isArray(plan.changes)?(plan.changes as Payload[]).filter(change=>change.type==='update'&&typeof change.description==='string'&&expandedCardIds.includes(String(change.cardId))).map(change=>String(change.cardId)):[];
+      const exact=(value:unknown,expected:string[])=>Array.isArray(value)&&value.length===expected.length&&new Set(value).size===expected.length&&expected.every(id=>value.includes(id));
+      if(!exact(review.expandedCardIds,expandedCardIds)||!exact(review.preservedCardIds,preservedIds)||review.approved!==true||!Array.isArray(review.missingCardIds)||review.missingCardIds.length)throw new HttpException('A revisão da expansão não confirmou cobertura suficiente. Nenhuma alteração foi aplicada.',409);
+      reviewed=true;reviewedCandidates=candidateIndex.length;
+      reviewIndexFingerprint=createHash('sha256').update(JSON.stringify(candidateIndex.map(card=>[card.id,card.revision]))).digest('hex');
+    }
+    // A second proposal may introduce another truncated candidate: never expand it implicitly.
+    if(Array.isArray(plan.changes))for(const raw of plan.changes){
+      if(!raw||typeof raw!=='object'||Array.isArray(raw))continue;
+      const change=raw as Payload;
+      const card=candidates.find(candidate=>candidate.id===change.cardId);
+      if(card?.descriptionTruncated&&['update','archive'].includes(String(change.type)))throw new HttpException(`Reconciliação bloqueada para o card ${card.id}: descrição integral não verificada. Nenhuma alteração foi aplicada.`,409);
+    }
+    const context={algorithm,indexMode,candidateCount:candidates.length,indexedCount:reviewedCandidates,expanded:candidates.length>Math.min(rows.length,40),reviewed,manifestHash:createHash('sha256').update(JSON.stringify({policy:algorithm,indexMode,actor:user,environmentId:board.project_environment_id,boardId:board.id,requestHash:createHash('sha256').update(body.prompt).digest('hex'),cards:candidates.map(card=>[card.id,card.revision]),reviewIndexFingerprint,candidateOverflow})).digest('hex')};
+    return {environment:{id:board.project_environment_id,name:board.project_environment_name},boardId:board.id,boardTitle:board.title,targetListId:targetList.id,...(body.excludeCardIds!==undefined?{excludedCardIds:excludedIds}:{}),candidates,truncated:candidateOverflow||candidates.some(card=>card.descriptionTruncated),context,plan};
   }
 
   private async planningTarget(user:string,environmentId:string){
@@ -402,7 +805,7 @@ export class CodexIdeService {
     await this.access.require(user,'projects.read');
     const {projectId}=await this.owner(user,id);
     const result=await callForgeCodex({...parameters,actorId:user,projectId,sessionId:id,operation});
-    return operation==='read'?planningRead(result):result;
+    return operation==='read'?planningRead(result,id):result;
   }
 
   async activity(user:string){
@@ -445,6 +848,13 @@ export class CodexIdeController {
   }
 
   @Get('catalog') async catalog(@Req() req:AccessRequest){return this.service.catalog(await this.user(req));}
+  @Post('facet-backfill/apply') async applyFacetBackfillBatch(@Req() req:AccessRequest,@Body() body:Payload){return this.service.applyFacetBackfillBatch(await this.user(req,true),body);}
+  @Post('facet-backfill/generate') async generateFacetBackfillBatch(@Req() req:AccessRequest,@Body() body:Payload){return this.service.generateFacetBackfillBatch(await this.user(req,true),body);}
+  @Get('facet-backfill') async facetBackfillInventory(@Req() req:AccessRequest,@Query('environmentId') environmentId:string,@Query('boardId') boardId:string){return this.service.facetBackfillInventory(await this.user(req),environmentId||'',boardId||'');}
+  @Post('cards/:id/facet-proposal') async facetProposal(@Req() req:AccessRequest,@Param('id') id:string,@Body() body:Payload){return this.service.facetProposal(await this.user(req,true),id,body);}
+  @Get('cards/:id/facet-proposals') async facetProposals(@Req() req:AccessRequest,@Param('id') id:string){return this.service.listFacetProposals(await this.user(req),id);}
+  @Post('cards/:id/facet-proposals/:proposalId/accept') async acceptFacetProposal(@Req() req:AccessRequest,@Param('id') id:string,@Param('proposalId') proposalId:string,@Body() body:Payload){return this.service.decideFacetProposal(await this.user(req,true),id,proposalId,body,'accepted');}
+  @Post('cards/:id/facet-proposals/:proposalId/reject') async rejectFacetProposal(@Req() req:AccessRequest,@Param('id') id:string,@Param('proposalId') proposalId:string,@Body() body:Payload){return this.service.decideFacetProposal(await this.user(req,true),id,proposalId,body,'rejected');}
   @Get('activity') async activity(@Req() req:AccessRequest){return this.service.activity(await this.user(req));}
   @Get('autorun') async autorun(@Req() req:AccessRequest){return this.service.autorunPreference(await this.user(req));}
   @Patch('autorun') async setAutorun(@Req() req:AccessRequest,@Body() body:Payload){

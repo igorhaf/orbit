@@ -15,6 +15,7 @@ import {vaultPlugin,installVaultAccess,vaultFeatureAccess} from './plugins/vault
 import {recordCardsPlugin,RecordCardsService,RecordCardsController} from './plugins/record-cards/record-cards.plugin';
 import { projectBoardsPlugin, projectBoardCreationAccess } from './plugins/project-boards/project-boards.plugin';
 import { BoardMembershipService } from './boards/board-membership';
+import { setCardArchived } from './cards/card-archive';
 import { collectionsPlugin, installCollectionsAccess } from './plugins/collections/collections.plugin';
 import { processBoardPlugin } from './plugins/process-board/process-board.plugin';
 import {genericPlugins} from './plugins/records/catalog';
@@ -42,7 +43,7 @@ import {AiPluginModule,aiPluginDefinition} from './plugins/ai/ai.plugin';
 import {OrbitKnowledgeRetentionService} from './plugins/ai/knowledge-retention';
 import {WebhooksController,WebhooksService,webhooksPlugin} from './plugins/webhooks';
 import {codexIdePlugin} from './plugins/codex-ide/codex-ide.plugin';
-import {CodexIdeService,CodexIdeController} from './plugins/codex-ide/codex-ide.controller';
+import {CodexIdeService,CodexIdeController,validateReconciliationChanges,reconcileCompletedRun,assertRealReconciliationActor,readReconciliationRun,authorizeReconciliationRun} from './plugins/codex-ide/codex-ide.controller';
 import {forgeRunGatewayHandler,forgeRunGatewayPath} from './plugins/codex-ide/forge-run-gateway';
 import {callForgeCodex} from './plugins/codex-ide/forge-gateway.client';
 import {softwareDevelopmentPlugin} from './plugins/software-development/software-development.plugin';
@@ -703,14 +704,14 @@ class Service {
     await this.member(row.board_id,userId);
     if (row.list_archived) fail('Restaure a lista primeiro.',409);
     if (!row.archived_at) fail('O cartão não está arquivado.',409);
-    const restored=await this.db.query('UPDATE cards SET archived_at=NULL,updated_at=now() WHERE id=$1 AND archived_at IS NOT NULL AND ($2::integer IS NULL OR card_revision=$2)',[id,expectedRevision??null]);
-    if(!restored.length)fail('O cartão mudou durante a reconciliação. Atualize o contexto antes de reativá-lo.',409);
+    const restored=await setCardArchived(this.db,id,false,expectedRevision);
+    if(!restored)fail('O cartão mudou durante a reconciliação. Atualize o contexto antes de reativá-lo.',409);
     return {ok:true};
   }
   async archiveCard(id:string,userId:string,expectedRevision?:number){
     const boardId=await this.cardBoard(id,userId);
-    const result=await this.db.query('UPDATE cards SET archived_at=now(),updated_at=now() WHERE id=$1 AND ($2::integer IS NULL OR card_revision=$2)',[id,expectedRevision??null]);
-    if(!result.length)fail('O cartão mudou. Atualize o contexto antes de arquivá-lo.',409);
+    const result=await setCardArchived(this.db,id,true,expectedRevision);
+    if(!result)fail('O cartão mudou. Atualize o contexto antes de arquivá-lo.',409);
     await this.features.record(userId,boardId,id,'card_archived','arquivou um cartão');
     return {ok:true};
   }
@@ -1161,7 +1162,7 @@ class Service {
 
 @Controller()
 class ApiController {
-  constructor(@Inject(Service) private service: Service,@Inject(PromptSessionsService) private prompts:PromptSessionsService,@Inject(PluginRegistry) private plugins:PluginRegistry,@Inject(Db) private db:Db,@Inject(AccessService) private access:AccessService,@Inject(BackupService) private backupService:BackupService,@Inject(QueueManagement) private queues:QueueManagement,@Inject(AuthLifecycle) private auth:AuthLifecycle,@Inject(MfaService) private mfa:MfaService,@Inject(SocialLoginService) private socialLogin:SocialLoginService,@Inject(RequestRateLimiter) private requestLimits:RequestRateLimiter,@Inject(CodexIdeService) private codexIde:CodexIdeService,@Inject(LabelsManagerService) private labels:LabelsManagerService) {}
+  constructor(@Inject(Service) private service: Service,@Inject(PromptSessionsService) private prompts:PromptSessionsService,@Inject(PluginRegistry) private plugins:PluginRegistry,@Inject(Db) private db:Db,@Inject(AccessService) private access:AccessService,@Inject(BackupService) private backupService:BackupService,@Inject(QueueManagement) private queues:QueueManagement,@Inject(AuthLifecycle) private auth:AuthLifecycle,@Inject(MfaService) private mfa:MfaService,@Inject(SocialLoginService) private socialLogin:SocialLoginService,@Inject(RequestRateLimiter) private requestLimits:RequestRateLimiter,@Inject(CodexIdeService) private codexIde:CodexIdeService,@Inject(LabelsManagerService) private labels:LabelsManagerService,@Inject(CardExecutionService) private executions:CardExecutionService) {}
   private async checkRequestLimit(operation:string,req:Request,response:Response,identity:string,identityLimit:number,originLimit:number,windowMs:number){
     const origin=req.ip||req.socket.remoteAddress||'unknown';
     const result=await this.requestLimits.consume(operation,[{kind:'identity',value:identity,limit:identityLimit},{kind:'origin',value:origin,limit:originLimit}],windowMs);
@@ -1173,23 +1174,37 @@ class ApiController {
     await enforceCodexQuota(this.db);
     return {...await this.queues.settings(userId),waitingAnswers:await this.prompts.waitingAnswers(userId)};
   }
-  @Post('codex-ide/reconcile-cards') async reconcileCodexCards(@Req() req:Request,@Body() body:Payload){
-    if(req.headers['x-orbit-profile-simulation']!==undefined||req.headers['x-orbit-act-as']!==undefined)throw new HttpException('A reconciliação exige a identidade real do ator.',403);
+  @Post('codex-ide/reconcile-run') async reconcileRun(@Req() req:Request,@Body() body:Payload){
+    assertRealReconciliationActor(req.headers);
     const actor=this.service.user(req);
+    return authorizeReconciliationRun(actor,this.codexIde,()=>reconcileCompletedRun(actor,body.runId,this.executions,this.db,(request)=>this.reconcileCodexCardsForActor(actor,request)));
+  }
+  @Get('codex-ide/reconcile-run/:runId') async reconciliationRun(@Req() req:Request,@Param('runId') runId:string){
+    assertRealReconciliationActor(req.headers);
+    const actor=this.service.user(req);
+    await this.codexIde.authorize(actor,false);
+    return readReconciliationRun(actor,runId,this.db,this.access,this.executions);
+  }
+  @Post('codex-ide/reconcile-cards') async reconcileCodexCards(@Req() req:Request,@Body() body:Payload){
+    assertRealReconciliationActor(req.headers);
+    const actor=this.service.user(req);
+    return this.reconcileCodexCardsForActor(actor,body);
+  }
+  private async reconcileCodexCardsForActor(actor:string,body:Payload){
     await this.codexIde.authorize(actor,true);
     if(!this.plugins.isEnabled('labels'))throw new HttpException('Ative o plugin base de etiquetas para identificar cards reconciliados.',409);
     if(typeof body.requestKey!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(body.requestKey))throw new HttpException('Identificador da reconciliação inválido.',400);
     if(typeof body.prompt!=='string'||!body.prompt.trim()||body.prompt.length>20_000||body.execute!==undefined&&typeof body.execute!=='boolean')throw new HttpException('Informe uma solicitação válida de até 20 mil caracteres.',400);
     const {requestKey,execute,...reconciliationBody}=body;
     const promptText=redact(body.prompt).trim(),executeRequested=execute===true;
-    const promptHash=createHash('sha256').update(body.prompt).digest('hex');
+    const promptHash=createHash('sha256').update(body.excludeCardIds===undefined?body.prompt:JSON.stringify({prompt:body.prompt,excludeCardIds:body.excludeCardIds})).digest('hex');
     const target=(await this.codexIde.reconciliationTargets(actor)).find(item=>item.id===body.environmentId);
     if(!target)throw new HttpException('Você não tem acesso de escrita ao quadro deste ambiente.',403);
     const existing=await this.db.one<{environment_id:string;board_id:string;prompt_hash:string;execute_requested:boolean;status:string;result:Record<string,unknown>}>(
       'SELECT environment_id,board_id,prompt_hash,execute_requested,status,result FROM codex_reconciliation_runs WHERE actor_id=$1 AND request_key=$2',[actor,requestKey]);
     const replay=()=>{
       if(!existing||existing.prompt_hash!==promptHash||existing.execute_requested!==executeRequested||existing.environment_id!==target.id||existing.board_id!==target.board_id)throw new HttpException('A chave desta reconciliação já foi usada com outra solicitação.',409);
-      if(existing.status==='completed')return {...existing.result,replayed:true};
+      if(existing.status==='completed'||existing.status==='partial'&&existing.result.reviewRequired===true)return {...existing.result,replayed:true};
       throw new HttpException(existing.status==='partial'?'Esta reconciliação teve alterações parciais e exige revisão manual antes de continuar.':'Esta reconciliação já foi iniciada e não será repetida automaticamente; consulte seu histórico e revise o quadro.',409);
     };
     if(existing)return replay();
@@ -1199,7 +1214,7 @@ class ApiController {
     if(!reservation){
       const raced=await this.db.one<{environment_id:string;board_id:string;prompt_hash:string;execute_requested:boolean;status:string;result:Record<string,unknown>}>('SELECT environment_id,board_id,prompt_hash,execute_requested,status,result FROM codex_reconciliation_runs WHERE actor_id=$1 AND request_key=$2',[actor,requestKey]);
       if(!raced||raced.prompt_hash!==promptHash||raced.execute_requested!==executeRequested||raced.environment_id!==target.id||raced.board_id!==target.board_id)throw new HttpException('A chave desta reconciliação já foi usada com outra solicitação.',409);
-      if(raced.status==='completed')return {...raced.result,replayed:true};
+      if(raced.status==='completed'||raced.status==='partial'&&raced.result.reviewRequired===true)return {...raced.result,replayed:true};
       throw new HttpException('Esta reconciliação já foi iniciada e não será repetida automaticamente; consulte seu histórico e revise o quadro.',409);
     }
     let prepared;
@@ -1208,6 +1223,21 @@ class ApiController {
     const candidates=new Map(prepared.candidates.map(card=>[card.id,card]));
     const plan=prepared.plan;
     if(!plan||typeof plan.summary!=='string'||plan.summary.length>2000||!Array.isArray(plan.changes)||plan.changes.length>30){await this.db.query("UPDATE codex_reconciliation_runs SET status='failed',updated_at=now() WHERE id=$1 AND actor_id=$2",[reservation.id,actor]);throw new HttpException('O Forge retornou uma reconciliação inválida.',502)}
+    if(body.excludeCardIds!==undefined&&(prepared.truncated||!prepared.context.reviewed||prepared.context.indexedCount===0)){
+      const reason='A cobertura ou revisão da reconciliação permanece inconclusiva. Nenhuma alteração foi aplicada.';
+      const cards=prepared.candidates.map(card=>({id:card.id,title:card.title,state:'kept',reason,href:`/board/${prepared.boardId}?${card.archived?'archivedCard':'card'}=${card.id}`,version:{from:card.revision,to:card.revision}}));
+      const result={environment:prepared.environment,boardId:prepared.boardId,boardTitle:prepared.boardTitle,summary:plan.summary,truncated:prepared.truncated,context:prepared.context,cards,reason,state:'review_required',reviewRequired:true,reconciliationStatus:'partial',reconciliationId:reservation.id};
+      await this.db.query("UPDATE codex_reconciliation_runs SET status='partial',result=$3::jsonb,updated_at=now() WHERE id=$1 AND actor_id=$2",[reservation.id,actor,JSON.stringify(result)]);
+      return result;
+    }
+    // Validate the complete plan before the first operation. Per-operation revision
+    // checks remain necessary because this snapshot does not lock subsequent writes.
+    try{
+      const ids=validateReconciliationChanges(plan.changes,candidates);
+      if(!await this.access.boardPermission(prepared.boardId,actor,'boards.write'))throw new HttpException('Você não pode alterar as demandas deste quadro.',403);
+      const current=await this.db.query<{id:string;revision:number;description:string;archived:boolean}>(`SELECT c.id,c.card_revision AS revision,coalesce(c.description,'') AS description,(c.archived_at IS NOT NULL) AS archived FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' WHERE c.id=ANY($1::uuid[]) AND b.id=$2 AND b.project_environment_id=$3 AND b.closed_at IS NULL AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[[...ids],prepared.boardId,prepared.environment.id]);
+      if(current.length!==ids.size||current.some(row=>{const card=candidates.get(row.id);return !card||Number(row.revision)!==card.revision||row.archived!==card.archived||(!card.descriptionTruncated&&row.description!==card.description)}))throw new HttpException('O quadro ou uma revisão mudou durante a reconciliação. Nenhuma alteração foi aplicada.',409);
+    }catch(error){await this.db.query("UPDATE codex_reconciliation_runs SET status='failed',updated_at=now() WHERE id=$1 AND actor_id=$2",[reservation.id,actor]);throw error}
     const results:Array<{id:string;title:string;state:'changed'|'created'|'reconciled'|'archived'|'kept'|'failed';reason:string;href:string;version?:{from:number|null;to:number|null};excerpt?:{before:string|null;after:string|null}}> = [];
     const changed=new Set<string>();
     const persistProgress=async(status:'applying'|'completed'|'partial'|'failed')=>{
@@ -1226,6 +1256,7 @@ class ApiController {
           results.push({id:String(card.id),title:String(card.title),state:'created',reason:change.reason,href:`/board/${prepared.boardId}?card=${card.id}`,version:{from:null,to:Number(card.card_revision)||1},excerpt:{before:null,after:shortExcerpt(String(change.description))}});
         }catch(error){results.push({id:`new-${results.length}`,title:change.title.trim(),state:'failed',reason:(error as Error).message,href:`/board/${prepared.boardId}`})}
         await persistProgress('applying');
+        if(results.some(result=>result.state==='failed'))break;
         continue;
       }
       const id=change.cardId;
@@ -1264,8 +1295,9 @@ class ApiController {
         changed.add(id);
       }
       await persistProgress('applying');
+      if(results.some(result=>result.state==='failed'))break;
     }
-    for(const card of prepared.candidates){
+    for(const card of results.some(result=>result.state==='failed')?[]:prepared.candidates){
       if(changed.has(card.id))continue;
       try{const state=card.archived?'archived':'kept';await this.labels.setCodexReconciliationState(prepared.boardId,card.id,actor,state);results.push({id:card.id,title:card.title,state,reason:card.archived?'Permaneceu arquivado; não foi necessário reativar esta demanda.':'Mantido no contexto atual.',href:card.archived?`/board/${prepared.boardId}?archivedCard=${card.id}`:`/board/${prepared.boardId}?card=${card.id}`,version:{from:card.revision,to:card.revision},excerpt:{before:null,after:null}})}
       catch(error){results.push({id:card.id,title:card.title,state:'failed',reason:(error as Error).message,href:`/board/${prepared.boardId}?card=${card.id}`})}
@@ -1283,7 +1315,14 @@ class ApiController {
       FROM (SELECT * FROM codex_reconciliation_runs WHERE actor_id=$1 AND environment_id=$2 ORDER BY updated_at DESC LIMIT 20) r JOIN boards b ON b.id=r.board_id
       WHERE NOT b.is_inbox AND NOT b.is_collection ORDER BY r.updated_at ASC`,[actor,environmentId]);
     const authorized=[];
-    for(const row of rows)if(await this.access.boardPermission(row.board_id,actor,'boards.read'))authorized.push({id:row.id,requestKey:row.request_key,prompt:row.prompt_text,status:row.status,executeRequested:row.execute_requested,updatedAt:row.updated_at,...row.result});
+    for(const row of rows){
+      if(!await this.access.boardPermission(row.board_id,actor,'boards.read'))continue;
+      const cards=Array.isArray(row.result?.cards)?row.result.cards:[];
+      const cardIds=cards.flatMap((card:unknown)=>card&&typeof card==='object'&&typeof (card as {id?:unknown}).id==='string'?[(card as {id:string}).id]:[]);
+      const runs=row.execute_requested&&cardIds.length?await this.db.query<{runId:string;cardId:string;status:string;stage:string}>(`SELECT id AS "runId",card_id AS "cardId",status,stage FROM card_runs
+        WHERE user_id=$1 AND card_id::text=ANY($2::text[]) AND request_key=('codex-console:' || $3::text || ':' || card_id::text) ORDER BY created_at,id`,[actor,cardIds,row.id]):[];
+      authorized.push({...row.result,id:row.id,requestKey:row.request_key,prompt:row.prompt_text,status:row.status,executeRequested:row.execute_requested,updatedAt:row.updated_at,runs});
+    }
     return {reconciliations:authorized};
   }
   @Patch('codex/queue') setCodexQueue(@Req() req:Request,@Body() body:Payload){return this.queues.update(this.service.user(req),body)}
@@ -1578,7 +1617,7 @@ async function bootstrap() {
   app.use(app.get(MonitoringService).requestMiddleware);
   const plugins=app.get(PluginRegistry);
   app.get(CodexAiService).setAvailability(()=>plugins.isEnabled('ai'));
-  app.get(CodexAiService).setActivitySink(async event=>{const db=app.get(Db);await db.query('INSERT INTO ai_activity_events(id,actor_id,kind,title,project_id,card_id,status,content) VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT(id) DO UPDATE SET status=EXCLUDED.status,content=COALESCE(EXCLUDED.content,ai_activity_events.content),updated_at=now()',[event.id,event.actorId,event.kind,event.title,event.projectId||null,event.cardId||null,event.status,event.content||null]);});
+  app.get(CodexAiService).setActivitySink(async event=>{const db=app.get(Db);const u=event.providerUsage;await db.query('INSERT INTO ai_activity_events(id,actor_id,kind,title,project_id,card_id,status,content,provider_input_tokens,provider_cached_input_tokens,provider_output_tokens,provider_total_tokens) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT(id) DO UPDATE SET status=EXCLUDED.status,content=COALESCE(EXCLUDED.content,ai_activity_events.content),provider_input_tokens=EXCLUDED.provider_input_tokens,provider_cached_input_tokens=EXCLUDED.provider_cached_input_tokens,provider_output_tokens=EXCLUDED.provider_output_tokens,provider_total_tokens=EXCLUDED.provider_total_tokens,updated_at=now()',[event.id,event.actorId,event.kind,event.title,event.projectId||null,event.cardId||null,event.status,event.content||null,u?.inputTokens??null,u?.cachedInputTokens??null,u?.outputTokens??null,u?.totalTokens??null]);});
   app.get(AccessService).registerPlugins(plugins.catalog());
   app.get(AccessService).bindPlugins(plugins.list(),pluginId=>plugins.isEnabled(pluginId));
   installVaultAccess(plugins,app.get(AccessService));

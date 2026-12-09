@@ -10,6 +10,9 @@ import {prepareOrbitCodexHome} from '../codex-home';
 import {prepareContextDelivery} from './context-delivery';
 
 // Adapter-specific process details never enter the Card domain or UI.
+export const codexExecutionArgs=(isolated:boolean,writable:boolean,workingDirectory:string,output:string)=>['exec',...(isolated?isolatedCodexPolicy(writable):['--disable','plugins','--ignore-user-config','--dangerously-bypass-approvals-and-sandbox']),'--skip-git-repo-check','-c','mcp_servers={}','-C',workingDirectory,'--json','--output-last-message',output,'-'];
+export const codexExecutionEnvelope=(action:string,permissions:string[],prompt:string)=>`Action: ${action}\nConfigured action permissions: ${permissions.join(', ')}\nWork only inside the project root validated for this run while its Orbit Core write lease is active, and restrict changes to the authorized write scope. Never modify Git refs, the index, or worktree metadata. Never read credentials or contact external services.\n\n${prompt}`;
+
 export class CodexExecutor implements Executor {
   id='codex';name='Codex local';
   actions=[
@@ -33,7 +36,7 @@ export class CodexExecutor implements Executor {
       for(const key of ['PATH','HOME','CODEX_HOME','TMPDIR','LANG','LC_ALL'])if(process.env[key])env[key]=process.env[key];
       env.CODEX_HOME=await prepareOrbitCodexHome();
       const childEnvironment=currentIsolatedExecution()?isolatedProcessEnvironment(env.CODEX_HOME):env;
-      const envelope=`Action: ${input.action}\nConfigured action permissions: ${input.permissions.join(', ')}\nWork only inside the selected checkout. Never modify Git refs, the index, worktree metadata, or the original checkout. Never read credentials or contact external services.\n\n${input.prompt}`;
+      const envelope=codexExecutionEnvelope(input.action,input.permissions,input.prompt);
       if(input.contextDelivery){const receipt=prepareContextDelivery(input.prompt,envelope,input.contextDelivery);await input.contextDelivery.onDelivery?.(receipt);}
       let stdout='',assistantDelta='',progressFailure:unknown,progressTail=Promise.resolve();
       const report=(message:string)=>{const safe=redact(message.trim()).slice(0,1200);if(safe)progressTail=progressTail.then(()=>input.onProgress?.(safe)).then(()=>undefined).catch(error=>{progressFailure=error})};
@@ -55,7 +58,7 @@ export class CodexExecutor implements Executor {
         }catch{/* Ignora linhas parciais ou diagnósticos que não sejam eventos Codex. */}
       };
       await new Promise<void>((resolve,reject)=>{
-        const child=spawnWorkspaceProcess(process.env.CODEX_BIN||'codex',['exec',...(currentIsolatedExecution()?isolatedCodexPolicy(input.action==='implement-feature'&&input.permissions.includes('filesystem.write')):['--ignore-user-config','--dangerously-bypass-approvals-and-sandbox']),'--skip-git-repo-check','-c','mcp_servers={}','-C',input.workingDirectory,'--json','--output-last-message',output,'-'],{env:childEnvironment,stdio:['pipe','pipe','pipe'],detached:process.platform!=='win32'});
+        const child=spawnWorkspaceProcess(process.env.CODEX_BIN||'codex',codexExecutionArgs(!!currentIsolatedExecution(),input.action==='implement-feature'&&input.permissions.includes('filesystem.write'),input.workingDirectory,output),{env:childEnvironment,stdio:['pipe','pipe','pipe'],detached:process.platform!=='win32'});
         let reason:string|undefined,stderr='';let hardStop:ReturnType<typeof setTimeout>|undefined;
         const stop=()=>{reason=input.signal.aborted?'Execução cancelada.':'Tempo limite excedido.';try{process.kill(-child.pid!,'SIGTERM')}catch{child.kill('SIGTERM')}hardStop=setTimeout(()=>{try{process.kill(-child.pid!,'SIGKILL')}catch{child.kill('SIGKILL')}},2000);hardStop.unref()};
         input.signal.addEventListener('abort',stop,{once:true});

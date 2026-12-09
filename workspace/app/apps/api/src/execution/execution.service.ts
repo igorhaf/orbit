@@ -20,7 +20,7 @@ import {CardLayoutsService} from '../plugins/card-layouts';
 import {runProjectChecks,validateProjectChecks} from './project-checks';
 import {captureFileScope} from './file-scope';
 import {HttpException,Inject,Injectable,OnModuleInit,OnModuleDestroy,Optional} from '@nestjs/common';
-import {randomUUID} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import {Db} from '../db';
 import {FeaturesService} from '../features';
 import {OrbitEvents} from '../orbit-events';
@@ -44,9 +44,21 @@ import {authorizeWorkspaceRun,callForgeRunGateway} from './forge-run-service-cli
 
 function assertIsolatedChecksForEnqueue(value:unknown){if(validateProjectChecks(value).length)throw new Error('Verificações requerem provisionamento seguro antes de executar em worktree isolada.');}
 
+type SemanticAuditState={card_revision:number|string;card_type_id:string|null;board_id:string;environment_id:string|null;board_title:string;board_description:string;event:string|null;status:string|null;audit_revision:number|string|null;current_type_id:string|null;context_hash:string|null};
+export function assertSemanticExecutionAudit(row:SemanticAuditState|null|undefined){
+  if(!row)throw new HttpException('Cartão ou quadro não encontrado.',409);
+  if(row.event===null && row.status===null && row.audit_revision===null)return;
+  const hash=createHash('sha256').update(JSON.stringify([row.environment_id,row.board_title,row.board_description])).digest('hex');
+  if(!((row.event==='audited'&&row.status==='consistent')||(row.event==='resolved'&&row.status==='resolved'))||Number(row.audit_revision)!==Number(row.card_revision)||row.current_type_id!==row.card_type_id||row.context_hash!==hash)throw new HttpException('A triagem semântica está pendente, divergente ou desatualizada. Revise o cartão antes de executar.',409);
+}
+const semanticAuditSql=`SELECT c.card_revision,cpl.card_type_id,b.id AS board_id,pe.id AS environment_id,b.title AS board_title,COALESCE(b.description,'') AS board_description,a.event,a.status,a.card_revision AS audit_revision,a.current_type_id,a.context_hash FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id LEFT JOIN project_environments pe ON pe.id=b.project_environment_id LEFT JOIN card_plugin_layouts cpl ON cpl.card_id=c.id LEFT JOIN LATERAL (SELECT event,status,card_revision,current_type_id,context_hash FROM card_type_audit_events WHERE card_id=c.id ORDER BY id DESC LIMIT 1) a ON true WHERE c.id=$1`;
+
 type ForgeRemoteMetadata={dispatch_digest?:string;synced_log_count?:number;synced_log_id?:string;[key:string]:unknown};
 type RunMetadata={forge_remote?:ForgeRemoteMetadata;[key:string]:unknown};
 type ForgeRunStatus={id?:unknown;status?:unknown;stage?:unknown;logs?:unknown;logsCursor?:unknown;logsHasMore?:unknown;output?:unknown;error?:unknown;started_at?:unknown;finished_at?:unknown};
+export function matchesAuthorizedCardSnapshot(snapshot:{id?:string;title?:string;description?:string;card_revision?:number}|undefined, card:{id:string;title:string;description:string}, revision:unknown){
+  return !!snapshot && snapshot.id===card.id && snapshot.card_revision===revision && typeof snapshot.title==='string' && typeof snapshot.description==='string' && redact(snapshot.title)===redact(card.title) && redact(snapshot.description)===redact(card.description);
+}
 type AuthorizedCardRun={id:string;card_id:string;project_id:string;user_id:string;status:string;card_revision:number;metadata:RunMetadata;input:{context_manifest_id?:string;card?:{id?:string;title?:string;description?:string;card_revision?:number}}};
 
 @Injectable()
@@ -77,7 +89,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     return {projects:await this.projects.list(user),project:project?{id:project.id,name:project.name,config:project.config,resources:project.resources,warnings:project.warnings}:null,executors:this.executors.catalog(),plugins:this.plugins.catalog(),permissions};
   }
   async details(id:string,user:string){
-    await this.card(id,user);await this.syncForgeRuns(id,user);
+    await this.features.cardBoard(id,user,{allowArchivedHistory:true});await this.syncForgeRuns(id,user);
     const config=await this.config(id),runs=await this.db.query(`SELECT r.id,r.agent,r.executor,r.action,r.status,r.stage,r.output,r.error,r.created_at,r.started_at,r.finished_at,r.cancel_requested,r.metadata->'write_coordination' AS write_coordination,r.card_revision,r.finished_card_revision,c.card_revision AS current_card_revision,${cardRevisionFreshnessSql('r','c')} AS freshness FROM card_runs r JOIN cards c ON c.id=r.card_id WHERE r.card_id=$1 ORDER BY r.created_at DESC LIMIT 50`,[id]);
     const outputs=await this.db.query('SELECT id,run_id,position,type,label,value,created_at FROM card_outputs WHERE card_id=$1 ORDER BY created_at DESC,position',[id]);
     return {execution:config,result:runs[0]?{status:runs[0].status,...runs[0].output,error:runs[0].error,card_revision:runs[0].card_revision,current_card_revision:runs[0].current_card_revision,freshness:runs[0].freshness}:{status:'idle'},runs,outputs};
@@ -85,7 +97,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
   async runDetail(id:string,user:string,afterLogId='0'){
     if(!isId(id))throw new HttpException('Run inválido.',400);
     if(!/^\d{1,20}$/.test(afterLogId))throw new HttpException('Cursor de eventos inválido.',400);
-    const owner=await this.db.one<{card_id:string}>('SELECT card_id FROM card_runs WHERE id=$1',[id]);if(!owner)throw new HttpException('Run não encontrado.',404);await this.card(owner.card_id,user);await this.syncForgeRun(id,user);
+    const owner=await this.db.one<{card_id:string}>('SELECT card_id FROM card_runs WHERE id=$1',[id]);if(!owner)throw new HttpException('Run não encontrado.',404);await this.features.cardBoard(owner.card_id,user,{allowArchivedHistory:true});await this.syncForgeRun(id,user);
     const run=await this.db.one<Run>(`SELECT r.*,c.card_revision AS current_card_revision,${cardRevisionFreshnessSql('r','c')} AS freshness FROM card_runs r JOIN cards c ON c.id=r.card_id WHERE r.id=$1`,[id]);if(!run)throw new HttpException('Run não encontrado.',404);
     const logs=await this.db.query<{id:string|number;stage:string;message:string;created_at:string}>('SELECT id,stage,message,created_at FROM card_run_logs WHERE run_id=$1 AND id>$2::bigint ORDER BY id LIMIT 500',[id,afterLogId]);
     return {...run,logs,logsCursor:logs.length?String(logs[logs.length-1]!.id):afterLogId,logsHasMore:logs.length===500,outputs:await this.db.query('SELECT id,position,type,label,value,created_at FROM card_outputs WHERE run_id=$1 ORDER BY position',[id])}
@@ -98,7 +110,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
   private async syncForgeRun(id:string,user:string){
     if(String(orbitContextRuntime)!=='prod')return;
     const local=await this.db.one<{id:string;project_id:string;status:string;stage:string;metadata:RunMetadata;card_id:string}>('SELECT id,project_id,status,stage,metadata,card_id FROM card_runs WHERE id=$1',[id]);
-    const remote=local?.metadata?.forge_remote;if(!local||typeof remote?.dispatch_digest!=='string'||!local.project_id)return;
+    const remote=local?.metadata?.forge_remote;if(!local||!['queued','running'].includes(local.status)||typeof remote?.dispatch_digest!=='string'||!local.project_id)return;
     const cursor=/^\d{1,20}$/.test(String(remote.synced_log_id||'0'))?String(remote.synced_log_id||'0'):'0';
     const result=await callForgeRunGateway({actorId:user,projectId:local.project_id,operation:'run_read',sourceRunId:id,afterLogId:cursor}) as ForgeRunStatus;
     if(result.id!==id||typeof result.status!=='string'||!['queued','running','success','failed','cancelled'].includes(result.status)||typeof result.stage!=='string')return;
@@ -107,7 +119,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     try{
       await client.query('SELECT pg_advisory_lock(hashtext($1))',[id]);
       const current=(await client.query<{status:string;stage:string;metadata:RunMetadata}>('SELECT status,stage,metadata FROM card_runs WHERE id=$1 FOR UPDATE',[id])).rows[0];
-      if(!current)return;
+      if(!current||!['queued','running'].includes(current.status))return;
       const currentCursor=String(current.metadata?.forge_remote?.synced_log_id||'0');
       if(currentCursor!==cursor)return;
       await client.query('BEGIN');
@@ -163,7 +175,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const card=await this.card(sourceCardId,actorId,true);
     if(card.card_revision!==payload.cardRevision)throw new HttpException('O cartão mudou desde a captura da execução.',409);
     const snapshot=run.input?.card;
-    if(!snapshot||snapshot.id!==sourceCardId||snapshot.title!==card.title||snapshot.description!==card.description||snapshot.card_revision!==payload.cardRevision)throw new HttpException('O conteúdo do cartão diverge do snapshot autorizado.',409);
+    if(!matchesAuthorizedCardSnapshot(snapshot,card,payload.cardRevision))throw new HttpException('O conteúdo do cartão diverge do snapshot autorizado.',409);
     const config=await this.config(sourceCardId);
     if(!config.enabled||config.project_id!==sourceProjectId||config.executor!=='codex'||!config.action)throw new HttpException('A configuração de execução mudou ou não usa o executor Forge.',409);
     const record=await this.contextManifests.get(contextManifestId);
@@ -255,6 +267,9 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(body.expected_card_revision!==undefined&&(!Number.isSafeInteger(body.expected_card_revision)||body.expected_card_revision<1))throw new HttpException('Revisão esperada inválida.',400);
     // A repeated request retains the original run even if HEAD or the card changed.
     if(body.request_key){const previous=await this.db.one('SELECT id,status,user_id,card_revision FROM card_runs WHERE card_id=$1 AND request_key=$2',[id,body.request_key]);if(previous){if(body.expected_card_revision!==undefined&&(previous.user_id!==user||previous.card_revision!==body.expected_card_revision))throw new HttpException('A chave de execução pertence a outra revisão ou ator.',409);return {id:previous.id,status:previous.status};}}
+    const layout=await this.db.one<{card_type_id:string|null}>('SELECT card_type_id FROM card_plugin_layouts WHERE card_id=$1',[id]);
+    if(layout?.card_type_id!=='software-development')throw new HttpException('Cartão sem classificação de desenvolvimento. Revise o tipo antes de iniciar uma execução de código.',409);
+    assertSemanticExecutionAudit(await this.db.one<SemanticAuditState>(semanticAuditSql,[id]));
     if(body.expected_card_revision!==undefined&&card.card_revision!==body.expected_card_revision)throw new HttpException('O cartão mudou desde a revisão solicitada.',409);
     if(!config.enabled)throw new HttpException('Habilite a execução neste cartão.',409);
     if(remote&&config.executor!=='codex')throw new HttpException({code:'forge_executor_required',message:'No Workspace, a execução de desenvolvimento precisa usar o executor Codex do Forge.'},409);
@@ -281,6 +296,17 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const key=body.request_key||randomUUID();if(typeof key!=='string'||key.length>150)throw new HttpException('Chave de execução inválida.',400);
     const client=await this.db.pool.connect();let remoteDispatch:ForgeRunDispatch|undefined,committed=false;try{
       await client.query('BEGIN');
+      // Serialize duplicate requests before checking the current audit state.
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[id]);
+      const previous=(await client.query('SELECT id,status,user_id,card_revision FROM card_runs WHERE card_id=$1 AND request_key=$2',[id,key])).rows[0];
+      if(previous){if(body.expected_card_revision!==undefined&&(previous.user_id!==user||previous.card_revision!==body.expected_card_revision))throw new HttpException('A chave de execução pertence a outra revisão ou ator.',409);await client.query('COMMIT');committed=true;return {id:previous.id,status:previous.status};}
+      await client.query('SELECT id FROM boards WHERE id=$1 FOR UPDATE',[card.board_id]);
+      await client.query('SELECT id FROM cards WHERE id=$1 FOR UPDATE',[id]);
+      const layout=(await client.query<{card_type_id:string|null}>('SELECT card_type_id FROM card_plugin_layouts WHERE card_id=$1 FOR SHARE',[id])).rows[0];
+      if(layout?.card_type_id!=='software-development')throw new HttpException('Cartão sem classificação de desenvolvimento. Revise o tipo antes de iniciar uma execução de código.',409);
+      const audit=(await client.query<SemanticAuditState>(semanticAuditSql,[id])).rows[0];
+      if(audit?.board_id!==card.board_id)throw new HttpException('O cartão mudou de quadro.',409);
+      assertSemanticExecutionAudit(audit);
       const run=await this.runs.enqueue(client,card,user,config,key,checkoutRequest,async(client,inserted)=>{
         const manifest=createContextManifest({identity:{...preparedManifest.identity,runId:inserted.id},sources:preparedManifest.sources,configuration:preparedManifest.configuration,git:preparedManifest.git,checkout:preparedManifest.checkout,assemblyPolicy:preparedManifest.assemblyPolicy,material:preparedManifest.material,capturedAt:preparedManifest.capturedAt});
         const record=await this.contextManifests.store(client,manifest);
@@ -309,7 +335,9 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     }catch(error){if(!committed)await client.query('ROLLBACK').catch(()=>undefined);if(error instanceof HttpException)throw error;throw new HttpException({message:redact((error as Error).message)},409)}finally{client.release()}
   }
   async cancel(id:string,user:string){
-    await this.runDetail(id,user);
+    if(!isId(id))throw new HttpException('Run inválido.',400);
+    const owner=await this.db.one<{card_id:string}>('SELECT card_id FROM card_runs WHERE id=$1',[id]);if(!owner)throw new HttpException('Run não encontrado.',404);
+    await this.card(owner.card_id,user,true);await this.runDetail(id,user);
     if(String(orbitContextRuntime)==='prod'){
       const remote=await this.db.one<{project_id:string;metadata:RunMetadata}>('SELECT project_id,metadata FROM card_runs WHERE id=$1',[id]);
       if(remote?.metadata?.forge_remote?.dispatch_digest){
@@ -468,7 +496,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const controller=new AbortController(),id=run.source_run_id;
     this.workspaceRunControllers.set(id,controller);
     const heartbeat=setInterval(()=>void this.workspaceRuns.heartbeat(id,controller).catch(()=>controller.abort(new Error('A comunicação de ownership da execução remota foi interrompida.'))),2000);heartbeat.unref();
-    let output:ExecutionResult|undefined;
+    let output:(ExecutionResult&{fileScopeEvidence?:unknown})|undefined;
     try{
       const input=validateWorkspaceRunInput(run.input);
       if(input.sourceRunId!==id||input.actorId!==run.actor_id||input.sourceCardId!==run.source_card_id||input.sourceProjectId!==run.source_project_id||input.cardRevision!==run.card_revision||input.contextManifestId!==run.context_manifest_id||input.contextManifestHash!==run.context_manifest_hash||input.promptHash!==run.prompt_hash||input.dispatchDigest!==run.dispatch_digest)throw new Error('Snapshot persistido diverge do contrato da execução.');
@@ -488,11 +516,15 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         await this.workspaceRuns.stage(id,'executor','Executando Codex na raiz validada do Forge.');
         const verifyScope=input.writeScope?.length?await captureFileScope(project.root,input.writeScope):null;
         output=await executor.execute({runId:id,cardId:input.sourceCardId,userId:input.actorId,projectId:project.id,title:input.title,prompt:input.prompt,workingDirectory,projectRoot:project.root,permissions:input.permissions,action:input.action,integrations:[],signal:AbortSignal.any([controller.signal,lease.signal]),writeScope:input.writeScope,onProgress:message=>this.workspaceRuns.stage(id,'executor',message)});
-        if(!output||typeof output.summary!=='string'||!Array.isArray(output.outputs)||output.outputs.length>30||JSON.stringify(output).length>200000)throw new Error('Resultado do executor inválido.');
+        if(!output||typeof output.summary!=='string'||!Array.isArray(output.outputs)||output.outputs.length>30||Buffer.byteLength(JSON.stringify(output))>199744)throw new Error('Resultado do executor inválido.');
+        try{
+          const budget=Math.min(64000,199744-Buffer.byteLength(JSON.stringify(output))-128);
+          output.fileScopeEvidence=verifyScope&&budget>=512?await verifyScope.evidence(budget):{version:1,status:'unavailable',reason:verifyScope?'result_limit':'write_scope_missing'};
+        }catch{output.fileScopeEvidence={version:1,status:'unavailable',reason:'capture_failed'}}
         if(verifyScope)await verifyScope();await lease.assertActive();
       });
       await this.workspaceRuns.finish(id,'success',output);
-    }catch(error){await this.workspaceRuns.finish(id,controller.signal.aborted?'cancelled':'failed',undefined,redact((error as Error).message));}
+    }catch(error){await this.workspaceRuns.finish(id,controller.signal.aborted?'cancelled':'failed',output,redact((error as Error).message));}
     finally{clearInterval(heartbeat);this.workspaceRunControllers.delete(id)}
   }
 }

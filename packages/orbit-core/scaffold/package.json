@@ -1,0 +1,1 @@
+{"name":"orbit-core-scaffold","private":true,"workspaces":["apps/api","apps/web"],"scripts":{"build":"npm run build --workspaces","start:api":"npm run start --workspace @orbit/scaffold-api","start:web":"npm run start --workspace @orbit/scaffold-web"}}
