@@ -103,6 +103,7 @@ function NotificationPanel({ items, onRead, onReadAll, onClearAll, onChoose }: {
 
 export function AppHeader({ user: initialUser, boards = [], onCreate, showBoards = true }: { user: User | null; boards?: Board[]; onCreate?: (restoreFocusTo?: HTMLElement) => void; onSearch?: (s:string)=>void; showBoards?: boolean }) {
   const isGastro = process.env.NEXT_PUBLIC_ORBIT_PRODUCT === 'gastro-oceanica';
+  const gastroUnits = useGastroUnits();
   const brand=useBranding();
   const [developmentAiAvailable,setDevelopmentAiAvailable]=useState(false);
   const {enabled:pluginEnabled,processBoards:pluginBoards,navigation} = usePluginAvailability();
@@ -333,7 +334,13 @@ export function AppHeader({ user: initialUser, boards = [], onCreate, showBoards
   function openList(boardId:string,listId:string) { setPanel(null); router.push(`/board/${boardId}?list=${encodeURIComponent(listId)}`); }
   const unread = notifications.filter(item => !item.read_at).length;
   const canUse=(permission:string)=>Boolean(user?.is_root||user?.permissions?.includes(permission));
-  const canCreatePatient = Boolean(user?.is_root || user?.permissions?.includes('plugin.gastro-clinic.patient.write'));
+  const gastroCreateTargets = [
+    { kind: 'patient', view: 'people', label: 'Pacientes', permission: 'patient', icon: UsersRound },
+    { kind: 'patient', label: 'Prontuários', permission: 'patient', icon: UsersRound },
+    { kind: 'encounter', label: 'Históricos', permission: 'encounter', icon: FileClock },
+    { kind: 'schedule_block', label: 'Bloqueios de horários', permission: 'schedule_block', icon: CalendarClock },
+    { kind: 'appointment', label: 'Agendamentos', permission: 'appointment', icon: CalendarDays },
+  ].filter(item => canUse(`plugin.gastro-clinic.${item.permission}.write`) || canUse('plugin.gastro-clinic.write'));
   const mobileLinks = [
     {label:'Home',href:'/',icon:Home},
     ...(isGastro&&canUse('plugin.gastro-clinic.read')?[{label:'Prontuários',href:'/extensions/gastro-clinic?kind=patient',icon:UsersRound}]:[]),
@@ -441,8 +448,17 @@ export function AppHeader({ user: initialUser, boards = [], onCreate, showBoards
 </button>}
 <button onClick={() => router.push('/')} className="min-h-11 min-w-11 rounded p-2 text-[#44546f] hover:bg-[#f1f2f4] lg:hidden" title="Home"><Home size={19}/></button>
 <div className="relative lg:hidden"><button ref={mobileNavigationTriggerRef} onClick={() => setPanel(panel==='mobile'?null:'mobile')} aria-label="Abrir navegação" aria-expanded={panel==='mobile'} aria-controls="orbit-mobile-navigation" className="min-h-11 min-w-11 rounded p-2 text-[#44546f] hover:bg-[#f1f2f4]"><Menu size={19}/></button>{panel==='mobile'&&<nav id="orbit-mobile-navigation" aria-label="Navegação principal" className="fixed left-2 right-2 top-[calc(3.5rem+env(safe-area-inset-top))] z-[60] grid max-h-[min(70dvh,560px)] w-auto translate-x-0 grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-[#dfe1e6] bg-white p-2 shadow-dialog sm:grid-cols-3">{mobileLinks.map(item=><button key={`${item.href}:${item.label}`} onClick={()=>{setPanel(null);router.push(item.href)}} className="flex min-h-12 min-w-0 items-center gap-2 rounded-lg px-2 py-2 text-left text-xs font-semibold hover:bg-[#f1f2f4]"><item.icon size={17} className="shrink-0 text-[#6554c0]"/><span className="min-w-0 break-words">{item.label}</span></button>)}<PluginNavigation menus={headerMenus} standalone={headerStandalone} mobile onNavigate={()=>setPanel(null)}/></nav>}</div>
-    {isGastro ? canCreatePatient && <div className="relative ml-1">
-      <button onClick={() => router.push('/extensions/gastro-clinic?kind=patient&create=1')} className="rounded bg-[#0c66e4] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#0055cc]">Criar</button>
+    {isGastro ? gastroCreateTargets.length > 0 && <div ref={createMenuRef} className="relative ml-1">
+      <button ref={createTriggerRef} onClick={() => setPanel(panel === 'create' ? null : 'create')} aria-expanded={panel === 'create'} aria-controls="orbit-create-menu" className="rounded bg-[#0c66e4] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#0055cc]">Criar</button>
+      {panel === 'create' && <div id="orbit-create-menu" role="region" aria-label="Ações de criação" className="absolute left-0 top-full z-40 mt-1 w-60 rounded-lg border border-[#dfe1e6] bg-white p-2 shadow-dialog">
+        {gastroCreateTargets.map(item => <button key={`${item.kind}:${item.view || 'record'}`} onClick={() => {
+          const query = new URLSearchParams({ kind: item.kind, create: '1' });
+          if (item.view) query.set('view', item.view);
+          if (gastroUnits.selectedUnitId) query.set('workspace', gastroUnits.selectedUnitId);
+          setPanel(null);
+          router.push(`/extensions/gastro-clinic?${query.toString()}`);
+        }} className="flex min-h-11 w-full items-center gap-2 rounded px-2 py-2 text-left text-sm hover:bg-[#f1f2f4]"><item.icon size={16}/>{item.label}</button>)}
+      </div>}
     </div> : (showBoards&&(canCreateBoard||boardCreators.length>0)||(!isGastro&&canCreateProject))&&<div ref={createMenuRef} className="relative ml-1">
       <button ref={createTriggerRef} onClick={() => setPanel(panel === 'create' ? null : 'create')} aria-expanded={panel === 'create'} aria-controls="orbit-create-menu" className="rounded bg-[#0c66e4] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#0055cc]">Criar</button>
       {panel === 'create' && <div id="orbit-create-menu" role="region" aria-label="Ações de criação" className="absolute left-0 top-full z-40 mt-1 w-56 rounded-lg border border-[#dfe1e6] bg-white p-2 shadow-dialog">

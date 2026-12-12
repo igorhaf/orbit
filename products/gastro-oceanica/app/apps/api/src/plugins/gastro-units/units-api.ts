@@ -122,6 +122,63 @@ export class GastroUnitsService implements OnModuleInit {
     return row;
   }
 
+  async replaceMatrix(actor: string, targetId: string) {
+    await this.requireRoot(actor);
+    id(targetId);
+    const client = await this.db.pool.connect();
+    let previousId: string;
+    let movedBoards = 0;
+    try {
+      await client.query('BEGIN');
+      await client.query("SELECT pg_advisory_xact_lock(hashtextextended('gastro-units',0))");
+      const target = (await client.query<Unit>(
+        'SELECT id,name,owner_id,is_matrix,is_enabled,archived_at,created_at,0::int AS board_count FROM workspaces WHERE id=$1 FOR UPDATE',
+        [targetId],
+      )).rows[0];
+      if (!target || !target.is_enabled || target.archived_at) throw new HttpException('Ative uma unidade válida antes de substituir a matriz.', 409);
+      const current = (await client.query<Unit>(
+        'SELECT id,name,owner_id,is_matrix,is_enabled,archived_at,created_at,0::int AS board_count FROM workspaces WHERE is_matrix FOR UPDATE',
+      )).rows[0];
+      if (!current) throw new HttpException('A unidade matriz atual não foi encontrada.', 409);
+      if (current.id === target.id) throw new HttpException('Esta unidade já é a matriz.', 409);
+
+      const scopedGrants = (await client.query<{ count: number }>(
+        "SELECT count(*)::int AS count FROM access_grants WHERE scope_type='workspace' AND scope_id=$1",
+        [current.id],
+      )).rows[0].count;
+      if (scopedGrants > 0) throw new HttpException('A matriz atual tem papéis de acesso vinculados. Revise esses acessos antes de substituí-la.', 409);
+
+      const linkedTables = (await client.query<{ table_name: string }>(
+        "SELECT table_name FROM information_schema.columns WHERE table_schema='public' AND column_name='workspace_id' AND table_name NOT IN ('workspaces','boards') GROUP BY table_name ORDER BY table_name",
+      )).rows;
+      for (const { table_name: table } of linkedTables) {
+        if (!/^[a-z_][a-z0-9_]*$/.test(table)) throw new HttpException('Não foi possível validar os vínculos da matriz atual.', 500);
+        const count = (await client.query<{ count: number }>(
+          `SELECT count(*)::int AS count FROM public."${table}" WHERE workspace_id=$1`,
+          [current.id],
+        )).rows[0].count;
+        if (count > 0) throw new HttpException('A matriz atual contém dados ou acessos vinculados. Transfira-os antes de substituí-la.', 409);
+      }
+
+      const moved = await client.query('UPDATE boards SET workspace_id=$2 WHERE workspace_id=$1', [current.id, target.id]);
+      movedBoards = moved.rowCount ?? 0;
+      await client.query('UPDATE workspaces SET is_matrix=false,is_enabled=false WHERE id=$1', [current.id]);
+      await client.query('UPDATE workspaces SET is_matrix=true WHERE id=$1', [target.id]);
+      await client.query(
+        'INSERT INTO access_audit(actor_id,action,target,scope_type,scope_id) VALUES($1,$2,$3,$4,$5)',
+        [actor, 'gastro.unit.matrix.replaced', `${current.id}:${target.id}`, 'workspace', target.id],
+      );
+      await client.query('COMMIT');
+      previousId = current.id;
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
+    return { ok: true, matrix_unit_id: targetId, retired_unit_id: previousId, moved_boards: movedBoards };
+  }
+
   async update(actor: string, unitId: string, body: Record<string, unknown>) {
     await this.requireRoot(actor);
     id(unitId);
@@ -177,5 +234,6 @@ export class GastroUnitsController {
   @Put(':id/members/:userId') addMember(@Req() req: AccessRequest, @Param('id') unitId: string, @Param('userId') targetId: string, @Body() body: Record<string, unknown>) { return this.service.addMember(req.orbitActor!, unitId, targetId, body); }
   @Delete(':id/members/:userId') removeMember(@Req() req: AccessRequest, @Param('id') unitId: string, @Param('userId') targetId: string) { return this.service.removeMember(req.orbitActor!, unitId, targetId); }
   @Post() create(@Req() req: AccessRequest, @Body() body: Record<string, unknown>) { return this.service.create(req.orbitActor!, body); }
+  @Post(':id/replace-matrix') replaceMatrix(@Req() req: AccessRequest, @Param('id') unitId: string) { return this.service.replaceMatrix(req.orbitActor!, unitId); }
   @Patch(':id') update(@Req() req: AccessRequest, @Param('id') unitId: string, @Body() body: Record<string, unknown>) { return this.service.update(req.orbitActor!, unitId, body); }
 }

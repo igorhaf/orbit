@@ -8,9 +8,9 @@ type Client = Pick<PoolClient, 'query'>;
 type State = 'proposed' | 'accepted' | 'rejected' | 'obsolete';
 type Input = {sourceFacet:CardFacet; destinationFacet:CardFacet; sourceRevision:number; destinationRevision:number; sourceHash:string; destinationHash:string; proposal:Record<string,unknown>; requestKey:string};
 
-export function validateFacetProposalContent(source:CardFacet, proposal:unknown): asserts proposal is Record<string,string> {
- const fields=source==='management'?['functional_guidance','objective','expected_result','acceptance_criteria']:source==='development'?['functional_summary','delivered_result','scope_impact']:[];
- const required=source==='management'?['functional_guidance','objective']:['functional_summary','scope_impact'];
+export function validateFacetProposalContent(destination:CardFacet, proposal:unknown): asserts proposal is Record<string,string> {
+ const fields=destination==='management'?['functional_guidance','objective','expected_result','acceptance_criteria']:destination==='development'?['functional_summary','delivered_result','scope_impact']:[];
+ const required=destination==='management'?['functional_guidance','objective']:['functional_summary','scope_impact'];
  if(!fields.length || !proposal || typeof proposal!=='object' || Array.isArray(proposal) || Object.getPrototypeOf(proposal)!==Object.prototype || Object.entries(proposal).some(([key,value])=>!fields.includes(key)||typeof value!=='string'||value.length>12000||value.includes('\0')) || required.some(key=>typeof (proposal as Record<string,unknown>)[key]!=='string'||!(proposal as Record<string,string>)[key].trim())) throw new HttpException('Conteúdo da proposta inválido.',400);
 }
 
@@ -27,7 +27,7 @@ function jsonValue(value:unknown, seen = new Set<object>()):boolean {
 }
 export function validateProposal(input:Input):string {
  if (!input || !['management','development'].includes(input.sourceFacet) || !['management','development'].includes(input.destinationFacet) || input.sourceFacet === input.destinationFacet || !Number.isSafeInteger(input.sourceRevision) || input.sourceRevision < 0 || !Number.isSafeInteger(input.destinationRevision) || input.destinationRevision < 0 || !/^[a-f0-9]{64}$/.test(input.sourceHash) || !/^[a-f0-9]{64}$/.test(input.destinationHash) || typeof input.requestKey !== 'string' || !input.requestKey.trim() || input.requestKey.length > 200 || input.requestKey.includes('\0') || !input.proposal || Array.isArray(input.proposal) || typeof input.proposal !== 'object' || !jsonValue(input.proposal)) throw new HttpException('Proposta inválida.',400);
- validateFacetProposalContent(input.sourceFacet,input.proposal);
+ validateFacetProposalContent(input.destinationFacet,input.proposal);
  const payload=JSON.stringify(input.proposal);
  // Leave room for PostgreSQL jsonb's textual formatting overhead.
  if (Buffer.byteLength(payload,'utf8') > 60000) throw new HttpException('Proposta excede o limite.',400);

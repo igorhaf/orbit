@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {PoolClient} from 'pg';
 import {createCardFacetProposal,readCardFacetProposal,transitionCardFacetProposal,validateProposal,reserveFacetProposalRequest,finishFacetProposalRequest} from './card-facet-proposals';
 
-const input={sourceFacet:'management' as const,destinationFacet:'development' as const,sourceRevision:1,destinationRevision:0,sourceHash:'a'.repeat(64),destinationHash:'b'.repeat(64),proposal:{functional_guidance:'Guia',objective:'Teste'},requestKey:'key'};
+const input={sourceFacet:'development' as const,destinationFacet:'management' as const,sourceRevision:1,destinationRevision:0,sourceHash:'a'.repeat(64),destinationHash:'b'.repeat(64),proposal:{functional_guidance:'Guia',objective:'Teste'},requestKey:'key'};
 function store() {
  let row:{id:string;card_id:unknown;actor_id:unknown;values:unknown[];state:unknown} | undefined; const events:unknown[]=[];
  const client={query:async(sql:string,args:unknown[])=>{
@@ -29,14 +29,16 @@ test('idempotent creation, divergent key, actor scope and CAS',async()=>{
  assert.deepEqual(events,['proposed','accepted']);
 });
 test('requires meaningful direction-specific fields and validates all fields',()=>{
- const development={...input,sourceFacet:'development' as const,destinationFacet:'management' as const,proposal:{functional_summary:'Resumo',scope_impact:'Impacto',delivered_result:''}};
+ const development={...input,sourceFacet:'management' as const,destinationFacet:'development' as const,proposal:{functional_summary:'Resumo',scope_impact:'Impacto',delivered_result:''}};
  assert.doesNotThrow(()=>validateProposal(input));
  assert.doesNotThrow(()=>validateProposal(development));
+ assert.throws(()=>validateProposal({...input,proposal:development.proposal}));
+ assert.throws(()=>validateProposal({...development,proposal:input.proposal}));
  for(const proposal of [{objective:'Objetivo'}, {functional_guidance:' ',objective:'Objetivo'}, {functional_guidance:'Guia',objective:'Objetivo',extra:'x'}, {functional_guidance:'Guia',objective:1}, {functional_guidance:'Guia',objective:'x'.repeat(12001)}]) assert.throws(()=>validateProposal({...input,proposal}));
  for(const proposal of [{functional_summary:'Resumo'}, {functional_summary:' ',scope_impact:'Impacto'}, {functional_summary:'Resumo',scope_impact:'\t'}]) assert.throws(()=>validateProposal({...development,proposal}));
 });
 test('rejects invalid direction, payload, size and revisions',()=>{
- for(const invalid of [{...input,destinationFacet:'management'}, {...input,proposal:[]}, {...input,proposal:{x:'x'.repeat(60001)}}, {...input,proposal:{x:NaN}}, {...input,sourceRevision:-1}, {...input,sourceHash:'bad'}, {...input,requestKey:' '}]) assert.throws(()=>validateProposal(invalid as Parameters<typeof validateProposal>[0]));
+ for(const invalid of [{...input,destinationFacet:'development'}, {...input,proposal:[]}, {...input,proposal:{x:'x'.repeat(60001)}}, {...input,proposal:{x:NaN}}, {...input,sourceRevision:-1}, {...input,sourceHash:'bad'}, {...input,requestKey:' '}]) assert.throws(()=>validateProposal(invalid as Parameters<typeof validateProposal>[0]));
 });
 test('migration constrains payload, direction, state and protects events',()=>{
  const sql=readFileSync(join(__dirname,'../../sql/migrations/241_card_facet_reconciliation_proposals.sql'),'utf8');
@@ -65,4 +67,9 @@ test('request reservation is actor scoped, idempotent and transitions with CAS',
  await finishFacetProposalRequest(client,'card','actor','key','proposal',null);
  await assert.rejects(()=>finishFacetProposalRequest(client,'card','actor','key',null,'erro'),{status:409});
  await finishFacetProposalRequest(client,'card','other','key',null,'erro');
+});
+
+test('rejects the source facet schema in both directions',()=>{
+ assert.throws(()=>validateProposal({...input,proposal:{functional_summary:'Resumo',scope_impact:'Impacto'}}));
+ assert.throws(()=>validateProposal({...input,sourceFacet:'management',destinationFacet:'development',proposal:{functional_guidance:'Guia',objective:'Objetivo'}}));
 });

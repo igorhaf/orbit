@@ -116,6 +116,20 @@ Em ciclos intermediários, quando um spec compartilhado e suas projeções tiver
 
 No fechamento, após estabilizar o código, execute uma vez a matriz completa dos quatro runtimes ativos e o gate Forge → Core. Forge reconcilia primeiro; Core só inicia após aprovação do Forge. Mudanças de contrato compartilhado ou impacto cruzado podem exigir essas validações antes. Checks posteriores exigidos pelo cartão permanecem obrigatórios, e um goal com check obrigatório pendente não está concluído. O objetivo é reduzir repetição, sem reduzir cobertura.
 
+### Eficiência computacional como filosofia interna da Orbita
+
+Esta política orienta todo o desenvolvimento, manutenção e validação do próprio sistema Orbita, não apenas um goal específico. A métrica é o menor tempo real até a entrega integral com todos os critérios de aceite; escopo, cobertura, qualidade e segurança permanecem intactos.
+
+- Instrumente primeiro os gargalos de maior custo e registre duração, CPU, memória, swap e disco quando relevantes. Diferencie medições observadas de estimativas.
+- Agrupe alterações relacionadas e priorize trabalho que desbloqueie dependências. Evite replanejamentos, leituras integrais, compilações ou verificações repetidas sem mudança que invalide a evidência.
+- Use `impact` e checks focados no ciclo local. Reaproveite apenas resultados ligados aos hashes, versões de ferramentas, configurações e ambiente ainda vigentes. Preserve validação completa nos marcos de integração, mudanças de alto risco e fechamento final.
+- Prefira builds incrementais, caches válidos, dependências já instaladas e serviços nativos em execução. Não reinstale pacotes nem reconstrua ou reinicie serviços sem causa observável; não introduza Docker/Compose.
+- Observe pressão de recursos antes de operações pesadas e ajuste concorrência de forma conservadora. Paralelize apenas tarefas independentes quando as medições indicarem ganho no tempo total sem saturação ou contenção.
+- Automatize operações repetitivas e previsíveis em scripts determinísticos reutilizáveis. Use raciocínio não determinístico para decisões arquiteturais, implementação, problemas inéditos e análise de risco.
+- Preserve checkpoints compactos, buscas direcionadas e resumos de logs que mantenham erros e evidências necessárias. Não repita análise concluída sem mudança relevante.
+
+As ferramentas e o host podem não expor todas essas métricas automaticamente. Registre somente dados que tenham sido efetivamente observados; não declare que automação, telemetria ou economia está implementada enquanto não houver evidência.
+
 `check` sem `--run` faz verificações estáticas e retorna comandos planejados, sem afirmar que eles passaram. `--run` executa em sequência, grava evidência local e reaproveita apenas resultados aprovados para as mesmas fontes. `--no-cache` força reexecução. O marco executa as suítes unitárias, TypeScript e lint dos runtimes selecionados, sem usar cache. Navegador, integrações externas e cenários que exigem banco continuam sendo revisão funcional à parte, conforme as autorizações e o ambiente disponíveis.
 
 Quando `--milestone` é combinado com `--files`, o marco conserva os testes direcionados retornados por `impact` e acrescenta TypeScript e lint dos runtimes afetados; não substitui os testes focados pela suíte inteira. Sem `--files`, mantém a suíte completa de API como gate do marco. Exemplo para uma alteração isolada de domínio:

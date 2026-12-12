@@ -23,6 +23,24 @@ test('prompt-run contract accepts only the instruction and per-run multi-agent o
   assert.throws(() => assertOrbitFields({ instruction: 'Implementar', model: 'inventado' }, orbitArchitecture.promptRunExecute), /Campos fora da arquitetura/);
 });
 
+test('persistent internal efficiency guidance preserves mandatory validation', () => {
+  const policy = orbitArchitecturePrompt.split('\n').find(line => line.startsWith('Eficiência computacional no desenvolvimento interno da Orbita'));
+  assert.ok(policy);
+  assert.match(policy, /preservando escopo, cobertura, segurança, qualidade e critérios de aceite/);
+  assert.match(policy, /Reduza desperdício de CPU, memória, swap, disco, tokens e chamadas externas/);
+  assert.match(policy, /Use impact e checks focados/);
+  assert.match(policy, /mesmos hashes de fontes, versões de ferramentas, configuração, escopo e ambiente/);
+  assert.match(policy, /Evite repetir checks e builds já aprovados enquanto a evidência continuar válida/);
+  assert.match(policy, /verificações obrigatórias nos marcos de integração, em mudanças transversais ou de alto risco e no fechamento/);
+  assert.match(policy, /builds incrementais, caches válidos, dependências instaladas e serviços nativos íntegros/);
+  assert.match(policy, /execução nativa, sem Docker\/Compose/);
+  assert.match(policy, /CPU, memória, swap, pressão de memória e disco/);
+  assert.match(policy, /concorrência conforme as medições e paralelize apenas tarefas independentes quando houver redução observada do tempo total/);
+  assert.match(policy, /duração e consumo efetivamente observados, distinguindo medições de estimativas/);
+  assert.match(policy, /Declare telemetria e economia somente com evidência/);
+  assert.match(policy, /scripts determinísticos reutilizáveis/);
+});
+
 test('persistent product guidance routes Workspace development through the authenticated Forge queue', () => {
   assert.match(orbitArchitecturePrompt, /Workspace \(orbitContextRuntime=prod\) como base de código e catálogo por padrão exclusivamente para o scaffold técnico/);
   assert.match(orbitArchitecturePrompt, /Forge \(orbitContextRuntime=dev\) é a bancada central de integração/);

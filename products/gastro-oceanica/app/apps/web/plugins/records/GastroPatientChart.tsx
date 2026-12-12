@@ -65,9 +65,8 @@ export default function GastroPatientChart({
   useEffect(() => {
     let active = true;
     const root = `/extensions/gastro-clinic/workspaces/${encodeURIComponent(workspaceId)}`;
-    const query = new URLSearchParams({ kind: "encounter", link_field: "patient_id", link_id: detail.id });
     Promise.all([
-      api<EncounterRow[]>(`${root}/records?${query}`),
+      api<EncounterRow[]>(`${root}/records?kind=encounter`),
       api<ProfessionalRow[]>(`${root}/records?kind=professional`),
       api<WorkspaceAccess>(`/extensions/gastro-clinic/workspaces/${encodeURIComponent(workspaceId)}/access`),
       api<{ is_root?: boolean; permissions?: string[] }>("/auth/me"),
@@ -76,7 +75,7 @@ export default function GastroPatientChart({
         if (!active) return;
         setError("");
         const activeStaff = staff.filter((row) => row.kind === "professional" && row.state === "active");
-        setEncounters(rows.filter((row) => row.kind === "encounter"));
+        setEncounters(rows.filter((row) => row.kind === "encounter" && row.payload.patient_id === detail.id));
         setProfessionals(activeStaff);
         setProfessionalId((current) => activeStaff.some((row) => row.id === current) ? current : activeStaff[0]?.id || "");
         const mayWrite = access.writeKinds?.includes("encounter") || account.is_root

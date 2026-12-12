@@ -155,6 +155,15 @@ export default function GastroFinancePage() {
     </section>
 
     {workspace && <>
+      <section className={`${accessPanel} space-y-3`} aria-label="Demonstração do financeiro">
+        <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-bold">Exemplo de lançamentos financeiros</h2><span className="rounded-full bg-[#f1f2f4] px-2.5 py-1 text-xs font-semibold">Demonstração · não salvo</span></div>
+        <p className="text-sm text-[#626f86]">Valores sintéticos para ilustrar contas a receber, contas a pagar e liquidação. Não representam dados ou saldo desta unidade.</p>
+        <div className="overflow-x-auto"><table className="w-full min-w-[640px] border-collapse text-left text-sm"><thead><tr className="border-b"><th className="p-2">Tipo</th><th className="p-2">Categoria demonstrativa</th><th className="p-2">Valor</th><th className="p-2">Liquidado</th><th className="p-2">Saldo</th><th className="p-2">Situação</th></tr></thead><tbody>
+          <tr className="border-b"><td className="p-2">A receber</td><td className="p-2">Serviços demonstrativos</td><td className="p-2 tabular-nums">R$ 300,00</td><td className="p-2 tabular-nums">R$ 100,00</td><td className="p-2 tabular-nums">R$ 200,00</td><td className="p-2">Parcial</td></tr>
+          <tr><td className="p-2">A pagar</td><td className="p-2">Suprimentos demonstrativos</td><td className="p-2 tabular-nums">R$ 180,00</td><td className="p-2 tabular-nums">R$ 0,00</td><td className="p-2 tabular-nums">R$ 180,00</td><td className="p-2">Em aberto</td></tr>
+        </tbody></table></div>
+        <p className="text-xs text-[#626f86]">A liquidação parcial de R$ 100,00 é apenas ilustrativa; nenhum pagamento ou evento foi registrado.</p>
+      </section>
       {summary && <section className={`${accessPanel} space-y-4`}>
         <div><h2 className="text-lg font-bold">Resumo administrativo do livro auxiliar</h2><p className="text-sm text-[#626f86]">Todo o histórico da unidade/filial. Exclui lançamentos anulados; liquidações consideram estornos registrados. Não representa saldo bancário, fluxo de caixa ou escrituração contábil.</p></div>
         <div className="grid gap-3 md:grid-cols-2">

@@ -109,21 +109,13 @@ test('development classification labels context, denies execution and retains th
  assert.equal((await layouts.get('card','user')).badges[0].label,'Executável');await layouts.assertExecutionAllowed('card','user');
 });
 
-test('explicit business card type cannot enter code execution',async()=>{
+test('layout execution guard is independent of the legacy card type',async()=>{
  const registry=new PluginRegistry('dev');registry.register(aiPlugin);registry.register(softwareDevelopmentPlugin);
- const db={one:async(sql:string)=>sql.includes('card_plugin_layouts')?{card_type_id:'business-management'}:null,query:async()=>[]};
- const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board'} as never,registry);
- await assert.rejects(()=>layouts.assertExecutionAllowed('business-card','user'),/Cartões de gestão de negócio não executam código/);
-});
-
-test('unclassified legacy cards and non-development types cannot enter code execution',async()=>{
- const registry=new PluginRegistry('dev');registry.register(aiPlugin);registry.register(softwareDevelopmentPlugin);
- let type:string|null=null;
- const db={one:async(sql:string)=>sql.includes('card_plugin_layouts')?{card_type_id:type}:null,query:async()=>[]};
- const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board'} as never,registry);
- await assert.rejects(()=>layouts.assertExecutionAllowed('legacy-card','user'),/sem classificação de desenvolvimento/);
- type='unknown-type';
- await assert.rejects(()=>layouts.assertExecutionAllowed('unknown-card','user'),/sem classificação de desenvolvimento/);
+ for(const card_type_id of ['business-management','software-development',null,'unknown-type']){
+  const db={one:async(sql:string)=>sql.includes('card_plugin_layouts')?{card_type_id}:null,query:async()=>[]};
+  const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board'} as never,registry);
+  await layouts.assertExecutionAllowed('card','user');
+ }
 });
 
 test('facet writes reauthorize board access and fail closed without write permission',async()=>{

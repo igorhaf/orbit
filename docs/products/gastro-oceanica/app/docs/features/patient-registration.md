@@ -16,6 +16,8 @@ Nome, identificadores, meios de contato, endereço, data de nascimento, dados de
 
 A data precisa ser uma data de calendário real e não pode estar no futuro. Não há uma regra nova de unicidade para e-mail/CPF/RG. A inativação usa o estado versionado do registro; não apaga histórico nem modifica agendamentos.
 
+Ao informar um CPF válido no formulário, a página pode avisar quando encontra uma correspondência exata em cadastros autorizados da unidade selecionada. A busca é somente um alerta, não bloqueia gravação e não mescla registros. Ela verifica até 100 resultados do mecanismo de registros; resultados truncados são identificados e a ausência de aviso não prova ausência de duplicatas. CPF inválido ou sintético não inicia a busca.
+
 ## Convênios e planos
 
 Convênios, planos e vínculos de cobertura são registros administrativos separados do payload da pessoa atendida. Um vínculo aponta para uma pessoa ativa e um convênio ativo do mesmo workspace; o plano é opcional, mas, quando informado, precisa pertencer ao convênio selecionado. O código do beneficiário é protegido como campo sensível.

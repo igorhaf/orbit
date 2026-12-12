@@ -23,3 +23,7 @@
 .ci-evidence-file pre { max-height: 18rem; overflow: auto; white-space: pre; padding: .75rem; background: var(--orbit-surface-subtle, #f1f2f4); color: var(--orbit-text, #172b4d); }
 .ci-evidence-status { margin: .5rem 0; }
 .ci-evidence-status button { text-decoration: underline; font-weight: 600; }
+
+.ci-reconciliation-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:12px}
+.ci-reconciliation-options label{display:grid;gap:4px;min-width:0}
+.ci-reconciliation-options button{grid-column:1/-1;justify-self:start;min-height:32px;text-decoration:underline}

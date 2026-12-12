@@ -22,6 +22,7 @@ export default function GastroInventoryPage() {
   const [productId, setProductId] = useState('');
   const [editingProduct, setEditingProduct] = useState(false);
   const [direction, setDirection] = useState<'entry' | 'exit'>('entry');
+  const [movementQuantity, setMovementQuantity] = useState('');
   const [availability, setAvailability] = useState('all');
   const [expiry, setExpiry] = useState('all');
   const [search, setSearch] = useState('');
@@ -86,6 +87,10 @@ export default function GastroInventoryPage() {
     </section>
 
     {workspace && <>
+      <section className={`${accessPanel} space-y-2`} aria-label="Dados sintéticos de estoque">
+        <h2 className="text-lg font-bold">Dados demonstrativos</h2>
+        <p className="text-sm text-[#626f86]">Produtos com código GO-DEMO-EST e movimentos correspondentes são registros sintéticos salvos nesta unidade. Eles demonstram saldos, entradas, saídas e controle por lote; não representam estoque real.</p>
+      </section>
       <section className={`${accessPanel} space-y-4`}>
         <h2 className="text-lg font-bold">Cadastrar produto</h2>
         <form className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6" onSubmit={event => {
@@ -109,7 +114,7 @@ export default function GastroInventoryPage() {
             <label className="text-sm">Validade<select className={field} value={expiry} onChange={event => setExpiry(event.target.value)}><option value="all">Todas</option><option value="30days">Vencem em 30 dias</option><option value="expired">Vencidas</option></select></label></div>
         </div>
         <div className="overflow-x-auto"><table className="w-full min-w-[760px] border-collapse text-left text-sm"><thead><tr className="border-b"><th className="p-2">Produto</th><th className="p-2">Código</th><th className="p-2">Saldo</th><th className="p-2">Mínimo</th><th className="p-2">Lotes</th><th className="p-2">Validade</th><th className="p-2">Ação</th></tr></thead>
-          <tbody>{products.map(product => <tr key={product.id} className="border-b"><td className="p-2 font-medium">{product.name}</td><td className="p-2">{product.code || '—'}</td><td className="p-2">{product.current_balance} {product.unit}</td><td className="p-2">{product.minimum} {product.unit}</td><td className="p-2">{product.tracks_lots ? `${product.lot_balance} · ${product.expired_lots} vencido(s)` : 'Não controlado'}</td><td className="p-2">{product.next_expiry ? new Date(`${product.next_expiry}T12:00:00`).toLocaleDateString('pt-BR') : '—'}</td><td className="p-2"><div className="flex flex-wrap gap-2"><button className="min-h-11 rounded-lg border px-3" onClick={() => { setProductId(product.id); setEditingProduct(true); }}>Editar</button><button className="min-h-11 rounded-lg border px-3" onClick={() => { setProductId(product.id); setEditingProduct(false); }}>Movimentar</button></div></td></tr>)}</tbody>
+          <tbody>{products.map(product => <tr key={product.id} className="border-b"><td className="p-2 font-medium">{product.name}{product.code?.startsWith('GO-DEMO-EST-') && <span className="ml-2 inline-flex rounded-full bg-[#e3f2ef] px-2 py-0.5 text-xs font-semibold text-[#124e50]">Demonstração</span>}</td><td className="p-2">{product.code || '—'}</td><td className="p-2">{product.current_balance} {product.unit}</td><td className="p-2">{product.minimum} {product.unit}</td><td className="p-2">{product.tracks_lots ? `${product.lot_balance} · ${product.expired_lots} vencido(s)` : 'Não controlado'}</td><td className="p-2">{product.next_expiry ? new Date(`${product.next_expiry}T12:00:00`).toLocaleDateString('pt-BR') : '—'}</td><td className="p-2"><div className="flex flex-wrap gap-2"><button className="min-h-11 rounded-lg border px-3" onClick={() => { setProductId(product.id); setEditingProduct(true); }}>Editar</button><button className="min-h-11 rounded-lg border px-3" onClick={() => { setProductId(product.id); setEditingProduct(false); }}>Movimentar</button></div></td></tr>)}</tbody>
         </table></div>
         {products.length === 0 && <p className="text-sm text-[#626f86]">Nenhum produto para estes filtros.</p>}
         {selectedProduct && editingProduct && <form key={selectedProduct.id} className="grid gap-3 rounded-lg border p-3 sm:grid-cols-2 lg:grid-cols-5" onSubmit={event => {
@@ -123,17 +128,17 @@ export default function GastroInventoryPage() {
       </section>
 
       <section className={`${accessPanel} space-y-4`}>
-        <h2 className="text-lg font-bold">Registrar movimento</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-lg font-bold">Registrar movimento</h2><p className="text-sm text-[#626f86]">Experimente os produtos sintéticos já cadastrados ou registre um novo movimento.</p></div><button type="button" disabled={!products.some(product => product.code === 'GO-DEMO-EST-001')} className="min-h-11 rounded-lg border px-3 text-sm font-semibold disabled:opacity-50" onClick={() => { const demoProduct = products.find(product => product.code === 'GO-DEMO-EST-001'); if (!demoProduct) return; setProductId(demoProduct.id); setDirection('entry'); setMovementQuantity('1'); }}>Preencher exemplo</button></div>
         <form className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6" onSubmit={event => {
           event.preventDefault(); const form = event.currentTarget; const data = new FormData(form);
           void action(async () => {
             await send(`/gastro-inventory/workspaces/${workspace}/movements`, 'POST', { product_id: data.get('product_id'), direction, quantity: Number(data.get('quantity')), operation_key: crypto.randomUUID(), ...(direction === 'entry' && selectedProduct?.tracks_lots ? { lot_code: data.get('lot_code'), expires_on: data.get('expires_on') || undefined } : {}), ...(direction === 'exit' && selectedProduct?.tracks_lots ? { lot_id: data.get('lot_id') } : {}) });
-            form.reset(); setProductId('');
+            form.reset(); setProductId(''); setMovementQuantity('');
           }, direction === 'entry' ? 'Entrada registrada.' : 'Saída registrada.');
         }}>
           <label className="text-sm">Produto<select required name="product_id" className={field} value={productId} onChange={event => setProductId(event.target.value)}><option value="">Selecione</option>{products.map(product => <option key={product.id} value={product.id}>{product.name} · saldo {product.current_balance}</option>)}</select></label>
           <label className="text-sm">Movimento<select name="direction" className={field} value={direction} onChange={event => setDirection(event.target.value as 'entry' | 'exit')}><option value="entry">Entrada</option><option value="exit">Saída</option></select></label>
-          <label className="text-sm">Quantidade<input required name="quantity" type="number" min="1" step="1" className={field}/></label>
+          <label className="text-sm">Quantidade<input required name="quantity" type="number" min="1" step="1" value={movementQuantity} onChange={event => setMovementQuantity(event.target.value)} className={field}/></label>
           {selectedProduct?.tracks_lots && direction === 'entry' && <>
             <label className="text-sm">Código do lote<input required name="lot_code" maxLength={80} className={field}/></label>
             <label className="text-sm">Validade<input name="expires_on" type="date" className={field}/></label>
@@ -147,7 +152,7 @@ export default function GastroInventoryPage() {
         <div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-lg font-bold">Histórico</h2><p className="text-sm">Os movimentos registrados não são editáveis nem removidos.</p></div>
           <label className="text-sm">Tipo<select className={field} value={directionFilter} onChange={event => setDirectionFilter(event.target.value)}><option value="all">Todos</option><option value="entry">Entradas</option><option value="exit">Saídas</option></select></label></div>
         <div className="overflow-x-auto"><table className="w-full min-w-[680px] border-collapse text-left text-sm"><thead><tr className="border-b"><th className="p-2">Data</th><th className="p-2">Movimento</th><th className="p-2">Produto</th><th className="p-2">Lote</th><th className="p-2">Quantidade</th><th className="p-2">Responsável</th></tr></thead><tbody>
-          {movements.map(item => <tr key={item.id} className="border-b"><td className="p-2">{new Date(item.created_at).toLocaleString('pt-BR')}</td><td className="p-2">{item.direction === 'entry' ? 'Entrada' : 'Saída'}</td><td className="p-2">{item.product_name}</td><td className="p-2">{item.lot_code || '—'}</td><td className="p-2">{item.quantity} {item.unit}</td><td className="p-2">{item.actor_name}</td></tr>)}
+          {movements.map(item => <tr key={item.id} className="border-b"><td className="p-2">{new Date(item.created_at).toLocaleString('pt-BR')}</td><td className="p-2">{item.direction === 'entry' ? 'Entrada' : 'Saída'}</td><td className="p-2">{item.product_name}<span className="block text-xs text-[#626f86]">{item.product_code || 'Sem código'}{item.product_code?.startsWith('GO-DEMO-EST-') && <span className="ml-2 rounded-full bg-[#e3f2ef] px-2 py-0.5 font-semibold text-[#124e50]">Demonstração</span>}</span></td><td className="p-2">{item.lot_code || '—'}</td><td className="p-2">{item.quantity} {item.unit}</td><td className="p-2">{item.actor_name}</td></tr>)}
         </tbody></table></div>{movements.length === 0 && <p className="text-sm text-[#626f86]">Ainda não há movimentos.</p>}
       </section>
     </>}

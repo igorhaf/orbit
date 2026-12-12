@@ -1144,3 +1144,137 @@ ORBIT_TEST_DB_ADMIN_URL="$DATABASE_URL" ORBIT_TEST_RUNTIME=dev ../../node_module
 Em auditoria posterior somente leitura do banco ativo Workspace local, `current_database=orbit_native_prod` e `current_user=orbit_prod_app`; as migrations 240, 241 e 242 estavam presentes. Havia 81 cartões `business-management` e 390 `software-development` (471 no total), todos com faceta de origem e nenhum com faceta complementar. Havia duas propostas rejeitadas e nenhuma faceta de origem ausente. O backfill inicial das facetas de origem está concluído; o preenchimento dual do acervo permanece pendente. A auditoria não realizou escrita real.
 
 O `shared check` e o typecheck/lint reportados anteriormente passaram. O gate Forge → Core não foi reexecutado neste run. O teste em schema temporário comprova os cenários acima, não o preenchimento dual dos cartões reais nem a aprovação do gate. Não houve aplicação de migration em banco de produto, reinício ou deploy neste run; o marco e o goal permanecem abertos.
+
+## Despacho pela faceta Desenvolvimento — revisão 2
+
+O Workspace passou a usar a elegibilidade técnica sem exigir o tipo legado. A leitura de facetas permite cartão ou lista arquivados após a autorização existente do quadro. A escrita continua sujeita ao acesso ativo e à permissão do quadro, com validação pelo armazenamento compartilhado. O despacho confere novamente revisão e hash da faceta após gravar a execução e antes de enviar ao Forge. A autorização imediatamente anterior ao executor também revalida esse snapshot.
+
+- `impact` identificou os quatro consumidores. `shared sync --write` atualizou as projeções autorizadas e os quatro locks de `@orbit/core-source` 1.19.2. `shared check` passou sem diagnósticos.
+- As cinco suítes focalizadas de execução, controller, fila remota, layouts e armazenamento de facetas rodaram sequencialmente. Forge teve 44 aprovados e 4 ignorados. Workspace teve 45 aprovados e 3 ignorados. Rumo e Gastro Oceânica tiveram, cada um, 41 aprovados e 7 ignorados. Nenhum teste falhou.
+- Os quatro testes locais do gateway Workspace passaram, cobrindo assinatura, rejeição HTTP, replay de nonce e resposta à recusa de autorização. A matriz TypeScript sem emissão passou na API e na web dos quatro runtimes.
+- A conciliação Forge passou em `verify-plugin-compatibility.mjs` e `shared check`. Depois, `core verify` planejou o gate sem bloqueios e seis testes selecionados do scaffold Core passaram. O gate Core integral ficou pendente porque inclui criação de refs Git em fixture e o escopo não autoriza essa operação. As suítes integrais e o despacho ponta a ponta com banco e executor reais permanecem sem validação nesta execução.
+
+## Marco Core e auditoria de facetas — atualização da revisão 3
+
+O run de implementação do despacho pela faceta Desenvolvimento teve status `success`, conforme informado no cartão. A validação focalizada da revisão 2 cobriu execução, controller, fila remota, layouts e armazenamento de facetas. Foram 44 testes aprovados e 4 ignorados no Forge, 45 aprovados e 3 ignorados no Workspace, e 41 aprovados e 7 ignorados em cada um de Rumo e Gastro Oceânica, com zero falhas. Os quatro testes locais do gateway Workspace e os typechecks de API e web dos quatro runtimes passaram.
+
+O resultado informado de `core verify --run` fecha o **Marco Core** para `@orbit/core-source` 1.19.2. A conciliação do Forge passou primeiro, o `shared check` ficou sem drift, o scaffold passou 9/9 e a suíte Core teve 408 aprovados, 4 ignorados e zero falhas. O recibo local `.orbit/validations/core-latest.json`, de 2026-12-10 às 01:12:20 UTC, confirma `status=passed` para essa versão. Nesta atualização documental, a compatibilidade de plugins e o `shared check` passaram, e o planejamento de `core verify --no-receipt` retornou sem bloqueios. A execução integral do gate é evidência anterior.
+
+### Distribuição de facetas no Workspace — revisão 4
+
+A auditoria somente leitura do banco Workspace, fornecida no cartão, registrou **474 cartões e 837 facetas**. Dos cartões auditados, **363 têm ambas as facetas** (Gestão e Desenvolvimento) e **111 têm uma única faceta**. As contagens anteriores neste relatório descrevem snapshots históricos.
+
+| Quadro | Cartões com ambas as facetas / total | Cartões com uma faceta |
+| --- | ---: | ---: |
+| Core | 4/4 | 0 |
+| Forge | 10/10 | 0 |
+| Gastro Oceânica | 269/269 | 0 |
+| Rumo | 5/5 | 0 |
+| Workspace | 75/75 | 0 |
+| Inbox (interno) | 0/2 | 2 |
+| Coleções (interno) | 0/1 | 1 |
+
+Inbox e Coleções ficam fora do acervo canônico de desenvolvimento. A auditoria agregada não detalha por quadro os outros 108 cartões com uma faceta. Semente permanece no histórico como quadro fechado.
+
+Por origem, as 837 facetas somam 471 registros `migration`, 346 `reconciliation` e 20 `manual`. A prévia de backfill registrou `schema240=true`, `toCreate=0` e zero conflitos. A prévia verifica as facetas de origem previstas pelo backfill. A atualização documental usa os números fornecidos, sem nova consulta ao banco ou alteração de dados.
+
+O **goal permanece ativo**. Seguem abertas a revisão semântica e a avaliação dos cartões restantes com uma faceta, com preservação do acervo e histórico. Também permanecem pendentes as demonstrações funcionais do despacho e de falhas no Forge, dos modos do console e da reconciliação pós-run, além dos demais marcos de paridade do IDE, versionamento Git/UI, IA assistiva, operações administrativas, autodesenvolvimento e limpeza legada listados neste relatório.
+
+## Redução de escopo para estabilização — 2026-12-09
+
+Por decisão do usuário, o goal amplo foi dividido: esta entrega prioriza estabilizar os fluxos existentes em Forge, Workspace, Rumo e Gastro Oceânica; requisitos mais amplos permanecem preservados em `docs/project/PROJECT-SPECS-NEXT-PHASE.md`. `PROJECT_SPECS.MD` agora define critérios de aceitação reduzidos e uma única rodada final dirigida por impacto. Os produtos Adope, Safdoulas e Suindá seguem suspensos.
+
+A revisão separou expansões opcionais de lacunas já acordadas. Permanecem no escopo de estabilidade a conciliação bidirecional das facetas e a cobertura do acervo ativo, reconciliação dos cartões impactados por execuções, histórico/versionamento, balões, execução Forge e diffs em modal, além dos fluxos centrais de operação, Rumo e Gastro. O custo será reduzido agrupando checks e evitando repetir verificações idênticas para mudanças locais pequenas; as verificações de mudanças compartilhadas e a rodada final permanecem.
+
+O run Forge `1a1c1ae8-6b15-4f46-8887-0ff8801b5d87`, sobre modelo/esforço, foi cancelado a pedido durante a mudança de prioridade. O status terminal `failed` corresponde ao cancelamento, sem evidência de execução concluída. A alteração permanece sem homologação. O seletor só poderá aparecer como funcional depois de validação; não é motivo para remover os demais fechamentos do goal.
+
+No estado observado nesta revisão, `node tools/orbit/cli.mjs shared check` passou sem drift para `@orbit/core-source` 1.19.2 e `@orbit/ui-source` 1.4.120. O recibo `.orbit/validations/core-latest.json` registra aprovação anterior para Core 1.19.2; isso não substitui o gate final depois da integração.
+
+Como validação proporcional inicial, os typechecks da API e Web Workspace passaram. A suíte dirigida `codex-ide.spec.ts` executou 31 testes: 29 passaram, 1 foi ignorado e 1 falhou em `manual facet edits reject forged reconciliation metadata before writing`. A falha mostra que uma requisição manual alcançou a conexão/escrita quando o contrato esperado é rejeitá-la antes da transação. O cartão de correção foi registrado no quadro Workspace como `035db57e-98c6-45d3-b3b1-d20eca5ebddd`, revisão 1, com fonte compartilhada e quatro runtimes ativos no escopo.
+
+O primeiro despacho do cartão foi recusado por um marcador deixado pelo run anterior. A recuperação foi feita manualmente sob `flock` exclusivo, após confirmar run terminal, PID proprietário inexistente, zero locks PostgreSQL para a raiz, zero execuções ativas e identidade física estável. O run `7cf483a8-e29b-4bc6-8b3d-a565a014a05f` não alterou arquivos.
+
+Um segundo despacho, `93070533-f449-4bd4-953d-0124999d9c4c`, iniciou a sessão Codex, mas falhou com `Supervisor terminou sem comprovação de drenagem.` Após o término, não havia processo Codex descendente ativo; o único filho do processo API era `cloudflared`, não havia advisory lock nem runs ativos, e o run estava terminal. O marcador específico também foi recuperado manualmente sob lock exclusivo, com essas verificações. A causa da falha do supervisor ainda não foi identificada e a correção da faceta não foi executada.
+
+Diagnóstico local de baixo custo: o executável e o `CODEX_HOME` configurados para Forge existem; `codex login status` respondeu `Logged in using ChatGPT`. O mesmo supervisor encerrou esse comando read-only com código 0. Isso confirma que o binário, a sessão local declarada e o supervisor básico iniciam; não confirma qual conta está ativa, refresh do token nem `codex exec` real. Não foi gerada chamada de IA neste diagnóstico.
+
+Não houve alteração do banco de produto, reinício ou deploy. O marcador de quarentena foi removido somente depois de comprovado que não havia escritor, lock ou execução ativa. A versão estável permanece pendente da correção e reteste do defeito e da recuperação confiável do executor Forge.
+
+## Correção de escopo — 2026-12-10
+
+O parágrafo acima intitulado “Redução de escopo para estabilização” descreve uma proposta de sequenciamento e não representa uma alteração aprovada do objetivo. O goal integral de `PROJECT_SPECS.MD` continua ativo; nenhum requisito foi removido ou considerado concluído por ter sido copiado para outro arquivo. `docs/project/PROJECT-SPECS-STABILITY-PLAN.md` é apenas apoio para reduzir repetição durante a execução. Adope, Safdoulas e Suindá permanecem fora do escopo ativo conforme a decisão anterior do usuário; os requisitos pendentes dos produtos ativos continuam sujeitos ao aceite completo.
+
+O pedido para reduzir processamento determinístico foi registrado como política de execução: mudanças pequenas recebem verificações focadas e evidências reaproveitadas por hash; mudanças em fonte compartilhada, contratos, migrações, permissões, fluxos críticos ou marco final mantêm as matrizes e gates correspondentes. Não repetir checks aprovados cujas fontes e condições não mudaram reduz processamento sem diminuir a cobertura exigida pelo goal.
+
+O complemento de eficiência também foi incorporado à filosofia permanente de desenvolvimento interno da Orbita em `AGENTS.md` e `docs/acceleration/README.md`. A especificação ativa do goal mantém a versão específica do fluxo de conclusão. A política reduz repetição e desperdício computacional, sem remover requisitos, critérios de aceite ou verificações finais.
+
+## Diagnóstico adicional do executor
+
+A leitura dos registros do run `93070533-f449-4bd4-953d-0124999d9c4c` confirma que o erro foi registrado no banco Forge e propagado ao cartão Workspace. O transcript local correspondente terminou com `turn_aborted`/`interrupted`; isso confirma interrupção da sessão, mas não identifica qual sinal ou condição a iniciou. Uma medição read-only de 60 consultas `SELECT 1` em cada banco deu p50/p95 de 0,12/0,25 ms no ambiente de desenvolvimento e 0,13/0,17 ms em produção (máximos 11,83/5,01 ms). Não há evidência nessa amostra de que a latência normal do PostgreSQL explique o aborto; ainda é necessário instrumentar o motivo exato da interrupção sem registrar prompts ou segredos.
+
+### Correção do diagnóstico do executor — 2026-12-10
+
+Evidência posterior de kernel e cgroup identificou a causa do run `fc5aa4a5-9f16-4fb6-8081-7dd51eb8a280`: OOM no cgroup de `native-orbit-dev-api.service` às 23:00:57 -03 de 2026-12-09 matou o processo `MainThread` (PID 1951211). O worker Forge ficou sem heartbeat e terminou como interrompido/expirado. A compilação API durante a recuperação terminou com status 137, compatível com o evento, e apontou também um erro TypeScript preexistente em `codex-ide.controller.ts`; esse erro precisa de correção e reteste, mas não é a causa do OOM. O PostgreSQL não é apontado como causa.
+
+Antes do ajuste, o serviço Forge tinha `MemoryHigh=1.25 GiB`, `MemoryMax=1.5 GiB` e `MemorySwapMax=1 GiB`. Foi aplicado somente para a sessão local `MemoryHigh=2 GiB`, `MemoryMax=2.5 GiB`, mantendo `MemorySwapMax=1 GiB`; a leitura posterior confirmou o serviço ativo e uso de cerca de 178 MiB, com pressão instantânea de memória baixa. O ajuste não é configuração versionada e precisa ser avaliado sob carga real; não comprova que toda execução agora passe. O marcador do run terminal foi removido sob `flock` exclusivo depois da confirmação de PID encerrado, ausência de runs e locks ativos e identidade física estável. O intervalo observado do run foi aproximadamente 3m19s entre início e falha; não se atribui toda essa duração à execução do modelo. A correção de faceta permanece pendente.
+
+## Bloqueio de metadados de conciliação em edição manual de facetas
+
+A edição manual aceita apenas `content`, `expected_revision` e `request_key`. A regressão de armazenamento confirma HTTP 400 e zero conexões ou consultas para metadados de conciliação enviados às duas facetas. Os testes do caminho interno preservam a cobertura de revisão de origem, idempotência e conflito. Os testes do Codex IDE cobrem rejeição manual e aceitação autorizada de propostas.
+
+A versão `@orbit/core-source` 1.19.5 foi projetada em Forge, Workspace, Gastro Oceânica e Rumo com os quatro locks atualizados. `shared check` passou sem divergências e `verify-plugin-compatibility.mjs` confirmou os contratos nos quatro runtimes. Passaram 30 testes focados de armazenamento, layouts e propostas por runtime e quatro testes focados do Codex IDE no Workspace.
+
+O TypeScript da API com `--noEmit` passou em Workspace, Gastro Oceânica e Rumo. Forge retornou TS7022 em `apps/api/src/plugins/codex-ide/codex-ide.controller.ts:113`, erro preexistente fora do escopo do cartão. A matriz completa e a segunda etapa do gate Forge → Core ficaram pendentes. O gate padrão inclui builds que escrevem fora dos arquivos autorizados, e a suíte do scaffold cria repositórios temporários e altera seus índices Git.
+
+### Verificação da revisão 3
+
+A anotação explícita da resposta paginada de `model/list` resolveu o TS7022 no Forge. O teste da seleção de modelo passou com RPC simulado. O typecheck completo da API com `--noEmit` passou nos quatro runtimes, com tempos observados de 5,51 s a 5,94 s e pico de RSS de 628536 KiB.
+
+A regressão de armazenamento cobre também metadados de conciliação herdados, com HTTP 400 e zero conexões ou consultas. A versão `@orbit/core-source` 1.19.6 foi sincronizada nos quatro runtimes. Passaram `shared check`, a verificação de compatibilidade do Forge, 30 testes de facetas por runtime e cinco testes de rejeição, autorização e aceitação no Workspace.
+
+A matriz de suítes completas e a segunda etapa do gate Forge → Core continuam pendentes. O plano Core retornou sem bloqueios de catálogo. A execução integral do gate exige builds que escrevem fora do escopo e fixtures que alteram índices e refs Git.
+
+### Gate final após TS7022 — 2026-12-10
+
+Depois da revisão 3, os testes dirigidos de execução, armazenamento e conciliação de facetas passaram nos quatro runtimes: Forge 62 aprovados/4 ignorados; Workspace 82/4; Gastro Oceânica 48/7; Rumo 48/7. O typecheck completo da API também passou nos quatro runtimes. `shared check` confirmou `@orbit/core-source` 1.19.6 e `@orbit/ui-source` 1.4.120 sem divergências; `verify-plugin-compatibility.mjs` passou nos quatro runtimes.
+
+`node tools/orbit/cli.mjs core verify --run` passou sequencialmente: Forge conciliou os 65 plugins registrados sem diagnósticos e confirmou as projeções; a suíte do scaffold passou 9/9 e a suíte Core passou 409/413 (4 ignorados, zero falhas). O recibo `.orbit/validations/core-latest.json` registra aprovação para `@orbit/core-source` 1.19.6, API Core 1.0.1, fingerprint `058be36794f6043c19f34a00041ed024f9c4cda4699049295e22ca971ffac8d1`.
+
+`git diff --check` passou. Este gate fecha a validação Forge → Core desta revisão e substitui a anotação de gate pendente acima. Não é a matriz completa de suítes de todos os runtimes nem uma prova ponta a ponta de todos os critérios do goal; esses fechamentos permanecem pendentes.
+
+## Modelo e esforço na reconciliação Codex — revisão 2
+
+A limpeza do catálogo no Sidebar passou para os eventos de navegação e atualização para corrigir a atualização síncrona de estado dentro do efeito React. O Sidebar foi testado em Chromium em larguras de 360 px e 1280 px, com as APIs interceptadas por fixtures e sem iniciar os runtimes. O teste carregou o catálogo pelo endpoint do Workspace, selecionou modelo e esforço, verificou a preferência ao alternar ambiente e ator e restaurou o padrão do Forge. A requisição enviou a combinação selecionada. A caixa de execução permaneceu desmarcada após selecionar modelo e esforço. Somente depois de marcá-la, o fluxo pediu um despacho para o cartão elegível, após receber a reconciliação concluída. O balão apresentou a transição v2 → v3.
+
+O teste também confirmou que o formulário preserva o pedido após erro acionável, repete a chave para os mesmos parâmetros e gera outra chave ao trocar o esforço. Após atualizar um catálogo sem o esforço salvo, o Sidebar bloqueou o envio até a escolha de uma combinação válida ou do padrão. Essa evidência cobre o componente real e suas requisições simuladas. A seleção se aplica à reconciliação de cartões. A sessão geral de planejamento permanece sem seletor.
+
+Os testes direcionados do gateway Forge passaram (11 de 11). Eles verificaram autorização, catálogo paginado, exclusão de modelos ocultos, encaminhamento dos valores ao adapter e rejeição de um modelo removido mesmo com outro modelo disponível. Os testes direcionados de serviço e sessões no Workspace passaram (34, com 1 caso reservado para runtimes de produto ignorado). O novo caso verificou que seleção incompleta, modelo removido e esforço removido não chegam à operação de reconciliação. As chamadas ao provider foram simuladas.
+
+**Aceite pendente de idempotência no servidor.** O hash do manifesto produzido pelo serviço de reconciliação inclui a seleção. A rota `POST /codex-ide/reconcile-cards` calcula separadamente o hash usado na reserva e no replay e omite modelo e esforço. Pelo fluxo observado, a mesma chave pode retornar um resultado anterior mesmo com outra combinação. A rota também reserva a chave antes de validar a combinação, o que pode impedir uma nova tentativa com a mesma chave após falha de validação. A correção e o teste do replay persistido precisam abranger a rota em `workspace/app/apps/api/src/main.ts`, fora do escopo de escrita desta execução.
+
+| Runtime | Testes da API aprovados | Ignorados pela suíte | TypeScript API e Web | Lint |
+| --- | ---: | ---: | --- | --- |
+| Forge | 456 | 2 | Passou | Passou |
+| Workspace | 461 | 2 | Passou | Passou após corrigir o efeito do Sidebar |
+| Gastro Oceânica | 459 | 5 | Passou | Passou |
+| Rumo | 419 | 5 | Passou | Passou |
+
+As contagens acima correspondem aos comandos executados, com zero falhas no resultado final. O ensaio PostgreSQL de Gastro foi retirado do comando por aplicar migrações em um banco de teste. Nenhum teste com provider real foi executado nesta rodada.
+
+A verificação Forge → Core foi executada por etapas, sem gravar recibo. A compatibilidade de plugins e a integridade das projeções passaram no Forge. Em seguida, a suíte Core passou com 409 testes aprovados e 4 ignorados. O filtro inicial do scaffold não excluiu a fixture que cria um commit em repositório temporário. A rodada com seleção explícita dos demais casos passou com 8 testes aprovados. Os comandos Git da fixture atuaram no repositório temporário, removido pelo próprio teste.
+
+O teste do Sidebar passou com Node 24.20.0 e Chrome 152 em 4,27 s de duração total na rodada final. `git diff --check` passou nos arquivos versionados do escopo. A reprovação do replay com parâmetros divergentes continua pendente para o aceite do cartão.
+
+## Gastro Oceânica · Pessoas atendidas, revisão 3
+
+A lista de pacientes e o detalhe administrativo foram atualizados na UI Gastro. A revisão estática comparou os dois GETs de registros com o controller, o filtro por unidade, a autorização por registro e os schemas de atendimento e agenda. O detalhe usa a leitura autenticada existente. As novas seções filtram o vínculo com o cadastro aberto e mostram somente metadados dos registros retornados.
+
+O TypeScript Web da Gastro passou com `--noEmit --incremental false` em 8,20 s, com pico de RSS de 612.428 KiB. O `git diff --check` passou nos três arquivos autorizados. As instruções finais do cartão restringiram a validação a esses checks. O smoke autenticado com dados sintéticos permanece pendente e não houve execução de browser, lint amplo ou matriz de runtimes.
+
+Dois limites ficaram fora do escopo de escrita. Os atalhos da navegação global ainda usam **Prontuários**. A API de listagem tem limite de 100 registros por tipo antes do filtro por paciente e pode retornar uma resposta vazia quando a autorização por registro excluir todas as linhas. A UI sinaliza o limite quando atingido e distingue erros HTTP de respostas vazias.
+
+## Gastro Oceânica · Contraste em Pacientes, revisão 4
+
+Os cards de paciente e as seções Histórico de consultas e Agendamentos agora usam os tokens de superfície, texto e borda do shell. No tema claro, os valores padrão são branco, #172b4d e #626f86 para texto, e #dfe1e6 para bordas. Os cards e links respondem ao passar o mouse, e os controles usam o contorno de foco do shell. A revisão estática conferiu as classes aplicadas e a regra de foco em `globals.css`.
+
+O TypeScript Web da Gastro passou com `--noEmit --incremental false` em 8,23 s, com pico de RSS de 615.520 KiB. O `git diff --check` passou nos dois arquivos autorizados. A validação visual em navegador e o smoke autenticado da API ficaram fora do escopo desta revisão, que se limitou ao contraste.

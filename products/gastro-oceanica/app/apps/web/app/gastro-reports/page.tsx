@@ -15,6 +15,16 @@ type Report = AggregateReport | PatientIndicationReport;
 const groupLabels: Record<GroupBy, string> = { patient: 'Pessoa atendida', insurance: 'Convênio', service: 'Procedimento/serviço', professional: 'Profissional' };
 const initialRange = reportDateRange('month')!;
 
+function csvCell(value: string | number) {
+  const raw = String(value);
+  const spreadsheetSafe = /^[\s\u0000-\u001f]*[=+\-@]/.test(raw) || /^[\t\r]/.test(raw) ? `'${raw}` : raw;
+  return `"${spreadsheetSafe.replaceAll('"', '""')}"`;
+}
+
+function formatUtcDate(value: string | null) {
+  return value ? new Date(`${value}T00:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : 'Não informado';
+}
+
 export default function GastroReportsPage() {
   const unitContext = useGastroUnits();
   const [user, setUser] = useState<User | null>(null);
@@ -96,10 +106,38 @@ export default function GastroReportsPage() {
   const aggregatePageSize = 25;
   const aggregatePageCount = Math.max(1, Math.ceil(rows.length / aggregatePageSize));
   const visibleAggregateRows = rows.slice((aggregatePage - 1) * aggregatePageSize, aggregatePage * aggregatePageSize);
+  const hasExportRows = report?.report_type === 'patient_indications' ? report.rows.length > 0 : rows.length > 0;
+
+  function downloadCsv() {
+    if (!report || !hasExportRows) return;
+    let headers: string[];
+    let records: Array<Array<string | number>>;
+    if (report.report_type === 'patient_indications') {
+      headers = ['Data de cadastro (UTC)', 'Nome', 'Data de nascimento', 'Convênios vinculados', 'Tipo de indicação', 'Detalhes'];
+      records = report.rows.map(row => [
+        formatUtcDate(row.registered_on), row.name, formatUtcDate(row.birth_date),
+        row.coverages.length ? row.coverages.join(', ') : 'Sem vínculo autorizado', row.indication, row.details || '—',
+      ]);
+    } else {
+      headers = [groupLabels[report.group_by], ...(report.subgroup_by ? [groupLabels[report.subgroup_by]] : []), 'Quantidade'];
+      records = rows.map(row => [row.primary, ...(report.subgroup_by ? [row.secondary] : []), row.count]);
+      records.push(['Total', ...(report.subgroup_by ? [''] : []), report.total]);
+    }
+    const csv = [headers, ...records].map(record => record.map(csvCell).join(',')).join('\r\n');
+    const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `relatorio-gastro-${report.report_type}-${/^\d{4}-\d{2}-\d{2}/.exec(report.generated_at)?.[0] || 'data'}.csv`;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 
   return <AccessShell user={user} title="Relatórios administrativos">
     <p className="text-sm text-[#44546f]">{reportKind === 'patient_indications' ? 'Consulte cadastros por data de registro e origem informada. A consulta é somente leitura.' : 'Consulte totais administrativos derivados do estado atual dos agendamentos. Os relatórios não alteram registros.'}</p>
-    <p className="rounded-lg border border-[#9aaeb1] bg-[#f1f6f5] p-3 text-sm text-[#193b3b]">{reportKind === 'patient_indications' ? 'O critério local usa a data de cadastro e o campo “Como conheceu?” atual. São exibidos apenas registros autorizados individualmente, com dados visíveis ao seu perfil. Convênios mostram vínculos ativos atualmente cadastrados, não elegibilidade nem cobertura. Limite de 500 cadastros; sem exportação ou alteração.' : 'Período interpretado em UTC, incluindo o dia inicial e o dia final. O relatório completo é limitado a 5.000 atendimentos e falha se exceder esse limite. O agrupamento respeita o acesso a cada agendamento e cadastro relacionado; ao agrupar por pessoa, só aparece o título do cadastro autorizado. Relatórios não representam faturamento nem critérios clínicos.'}</p>
+    <p className="rounded-lg border border-[#9aaeb1] bg-[#f1f6f5] p-3 text-sm text-[#193b3b]">{reportKind === 'patient_indications' ? 'O critério local usa a data de cadastro e o campo “Como conheceu?” atual. São exibidos apenas registros autorizados individualmente, com dados visíveis ao seu perfil. Convênios mostram vínculos ativos atualmente cadastrados, não elegibilidade nem cobertura. Limite de 500 cadastros; a exportação contém apenas as colunas visíveis deste resultado autorizado.' : 'Período interpretado em UTC, incluindo o dia inicial e o dia final. O relatório completo é limitado a 5.000 atendimentos e falha se exceder esse limite. O agrupamento respeita o acesso a cada agendamento e cadastro relacionado; ao agrupar por pessoa, só aparece o título do cadastro autorizado. Relatórios não representam faturamento nem critérios clínicos.'}</p>
     {error && <p role="alert" className="rounded-lg bg-[#ffebe6] p-3 text-sm text-[#ae2a19]">{error}</p>}
     <form onSubmit={generate} className={`${accessPanel} grid gap-3 sm:grid-cols-2 lg:grid-cols-3`}>
       {unitContext.showUnitSelector && <label className="text-sm font-semibold">Unidade/Filial
@@ -137,16 +175,24 @@ export default function GastroReportsPage() {
       <button className={`${accessButton} self-end`} disabled={busy || !workspace}>{busy ? 'Consultando…' : 'Gerar relatório'}</button>
     </form>
 
+    {workspace && !report && <section className={`${accessPanel} space-y-3`} aria-label="Exemplo demonstrativo de relatório">
+      <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-bold">Exemplo de resultado de relatório</h2><span className="rounded-full bg-[#f1f2f4] px-2.5 py-1 text-xs font-semibold">Demonstração · sem vínculo com a unidade</span></div>
+      <p className="text-sm text-[#626f86]">Valores sintéticos para ilustrar a apresentação dos totais agrupados. Para consultar dados autorizados, gere o relatório acima.</p>
+      <div className="overflow-x-auto"><table className="w-full min-w-[420px] border-collapse text-left text-sm"><thead><tr className="border-b"><th className="p-2">Serviço demonstrativo</th><th className="p-2 text-right">Quantidade</th></tr></thead><tbody><tr className="border-b"><td className="p-2">Serviço A · exemplo</td><td className="p-2 text-right tabular-nums">8</td></tr><tr className="border-b"><td className="p-2">Serviço B · exemplo</td><td className="p-2 text-right tabular-nums">5</td></tr></tbody><tfoot><tr><th scope="row" className="p-2">Total de exemplo</th><td className="p-2 text-right font-semibold tabular-nums">13</td></tr></tfoot></table></div>
+      <p className="text-xs text-[#626f86]">Este exemplo não contém dados de pessoas atendidas e não representa atividade real.</p>
+    </section>}
+
     {report && <section className={`${accessPanel} space-y-4`} aria-live="polite">
-      <div><h2 className="text-lg font-bold">{report.report_type === 'completed' ? 'Atendimentos realizados' : report.report_type === 'patient_absences' ? 'Faltas por pessoa atendida' : 'Pessoas por indicação'}</h2><p className="text-sm text-[#626f86]">{report.period_mode === 'all' ? `Todo o histórico até ${new Date(`${report.through}T00:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}` : `${new Date(`${report.from}T00:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC' })} a ${new Date(`${report.through}T00:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}`} · {report.report_type === 'patient_indications' ? `${report.total} cadastros autorizados` : `${report.total} registros autorizados · agrupado por ${groupLabels[report.group_by]}${report.subgroup_by ? ` e ${groupLabels[report.subgroup_by]}` : ''}`}.</p></div>
+      <div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-lg font-bold">{report.report_type === 'completed' ? 'Atendimentos realizados' : report.report_type === 'patient_absences' ? 'Faltas por pessoa atendida' : 'Pessoas por indicação'}</h2><p className="text-sm text-[#626f86]">{report.period_mode === 'all' ? `Todo o histórico até ${new Date(`${report.through}T00:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}` : `${new Date(`${report.from}T00:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC' })} a ${new Date(`${report.through}T00:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}`} · {report.report_type === 'patient_indications' ? `${report.total} cadastros autorizados` : `${report.total} registros autorizados · agrupado por ${groupLabels[report.group_by]}${report.subgroup_by ? ` e ${groupLabels[report.subgroup_by]}` : ''}`}.</p></div><button type="button" className={accessButton} disabled={!hasExportRows} onClick={downloadCsv}>Baixar CSV</button></div>
+      <p className="text-xs text-[#626f86]">O arquivo inclui todas as linhas deste resultado autorizado, não apenas a página atual, e somente as colunas exibidas na tela.</p>
       {report.report_type === 'patient_indications' ? report.rows.length ? <>
-        <div className="hidden overflow-x-auto md:block"><table className="w-full min-w-[760px] border-collapse text-left text-sm"><thead><tr className="border-b"><th scope="col" className="p-2">Data de cadastro (UTC)</th><th scope="col" className="p-2">Nome</th><th scope="col" className="p-2">Data de nascimento</th><th scope="col" className="p-2">Convênios vinculados</th><th scope="col" className="p-2">Tipo de indicação</th><th scope="col" className="p-2">Detalhes</th></tr></thead><tbody>{visibleIndicationRows.map((row, index) => <tr key={`${row.registered_on}:${(indicationPage - 1) * indicationPageSize + index}`} className="border-b"><td className="p-2">{new Date(`${row.registered_on}T00:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</td><th scope="row" className="p-2 font-medium">{row.name}</th><td className="p-2">{row.birth_date ? new Date(`${row.birth_date}T00:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : 'Não informado'}</td><td className="p-2">{row.coverages.length ? row.coverages.join(', ') : 'Sem vínculo autorizado'}</td><td className="p-2">{row.indication}</td><td className="p-2">{row.details || '—'}</td></tr>)}</tbody></table></div>
+        <div className="hidden overflow-x-auto md:block"><table className="w-full min-w-[760px] border-collapse text-left text-sm"><thead><tr className="border-b"><th scope="col" className="p-2">Data de cadastro (UTC)</th><th scope="col" className="p-2">Nome</th><th scope="col" className="p-2">Data de nascimento</th><th scope="col" className="p-2">Convênios vinculados</th><th scope="col" className="p-2">Tipo de indicação</th><th scope="col" className="p-2">Detalhes</th></tr></thead><tbody>{visibleIndicationRows.map((row, index) => <tr key={`${row.registered_on}:${(indicationPage - 1) * indicationPageSize + index}`} className="border-b"><td className="p-2">{formatUtcDate(row.registered_on)}</td><th scope="row" className="p-2 font-medium">{row.name}</th><td className="p-2">{formatUtcDate(row.birth_date)}</td><td className="p-2">{row.coverages.length ? row.coverages.join(', ') : 'Sem vínculo autorizado'}</td><td className="p-2">{row.indication}</td><td className="p-2">{row.details || '—'}</td></tr>)}</tbody></table></div>
         <ul aria-label="Pessoas por indicação" className="space-y-3 md:hidden">
           {visibleIndicationRows.map((row, index) => <li key={`${row.registered_on}:${(indicationPage - 1) * indicationPageSize + index}`}><article className={`${accessPanel} space-y-3`}>
             <h3 className="font-semibold">{row.name}</h3>
             <dl className="grid gap-2 text-sm">
-              <div><dt className="font-medium text-[#626f86]">Data de cadastro (UTC)</dt><dd>{new Date(`${row.registered_on}T00:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</dd></div>
-              <div><dt className="font-medium text-[#626f86]">Data de nascimento</dt><dd>{row.birth_date ? new Date(`${row.birth_date}T00:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : 'Não informado'}</dd></div>
+              <div><dt className="font-medium text-[#626f86]">Data de cadastro (UTC)</dt><dd>{formatUtcDate(row.registered_on)}</dd></div>
+              <div><dt className="font-medium text-[#626f86]">Data de nascimento</dt><dd>{formatUtcDate(row.birth_date)}</dd></div>
               <div><dt className="font-medium text-[#626f86]">Convênios vinculados</dt><dd>{row.coverages.length ? row.coverages.join(', ') : 'Sem vínculo autorizado'}</dd></div>
               <div><dt className="font-medium text-[#626f86]">Tipo de indicação</dt><dd>{row.indication}</dd></div>
               <div><dt className="font-medium text-[#626f86]">Detalhes</dt><dd className="whitespace-pre-wrap break-words">{row.details || '—'}</dd></div>

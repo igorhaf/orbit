@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.18.11",
+  "version": "1.19.6",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [

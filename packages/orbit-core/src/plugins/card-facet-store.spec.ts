@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {readCardFacets,validateFacetPatch,writeCardFacet,writeCardFacetInTransaction} from './card-facet-store';
+import {assertDevelopmentSnapshot,developmentDemand,readCardFacets,validateFacetPatch,writeCardFacet,writeCardFacetInTransaction} from './card-facet-store';
 import {Db} from '../db';
 import {HttpException} from '@nestjs/common';
 
@@ -42,6 +42,34 @@ test('CAS and idempotent retry commit once and reject conflicting requests',asyn
 });
 
 
+test('manual facet writes reject reconciliation metadata before acquiring a connection',async()=>{
+ const queries:string[]=[];
+ let connections=0;
+ const db={pool:{connect:async()=>{
+  connections++;
+  return {query:async(sql:string)=>{queries.push(sql);return {rows:[]}},release:()=>{}};
+ }}} as unknown as Db;
+ const base={content:{},expected_revision:0,request_key:'key'};
+ for(const facet of ['management','development']){
+  const source=facet==='management'?'development':'management';
+  for(const fields of [
+   {reconciliation:{source_facet:source,source_revision:1,source_hash:'a'.repeat(64)}},
+   {reconciliation:null},
+   {reconciliation:undefined},
+   {origin:'reconciliation'},
+   {provenance:{proposal_id:'fake'}},
+  ]){
+   await assert.rejects(()=>writeCardFacet(db,'card','actor',facet,{...base,...fields}),hasStatus(400));
+  }
+  const inherited=Object.assign(Object.create({
+   reconciliation:{source_facet:source,source_revision:1,source_hash:'a'.repeat(64)},
+  }),base);
+  await assert.rejects(()=>writeCardFacet(db,'card','actor',facet,inherited),hasStatus(400));
+ }
+ assert.equal(connections,0);
+ assert.deepEqual(queries,[]);
+});
+
 test('reconciliation checks source and destination, records direction, and retries in both directions',async()=>{
  for(const target of ['management','development']){
   const source=target==='management'?'development':'management', hash='a'.repeat(64);
@@ -55,33 +83,30 @@ test('reconciliation checks source and destination, records direction, and retri
    if(sql.startsWith('INSERT INTO card_facets')){writes++;destinationRevision++;saved={revision:destinationRevision,content:JSON.parse(args[2]),actor_id:args[3],key:args[4],origin:args[5],provenance:JSON.parse(args[6])};return {rows:[{facet:target,revision:destinationRevision,content:saved.content}]}}
    return {rows:[]};
   },release:()=>{}};
-  const db={pool:{connect:async()=>client}} as unknown as Db;
   const body={content:{result:'draft'},expected_revision:0,request_key:'reconcile',reconciliation:{source_facet:source,source_revision:2,source_hash:hash,provenance:{summary:'draft'}}};
-  await assert.rejects(()=>writeCardFacet(db,'card','actor',target,{...body,reconciliation:{...body.reconciliation,source_revision:1}}),hasStatus(409));
-  await assert.rejects(()=>writeCardFacet(db,'card','actor',target,{...body,reconciliation:{...body.reconciliation,source_hash:'b'.repeat(64)}}),hasStatus(409));
-  assert.equal((await writeCardFacet(db,'card','actor',target,body)).revision,1);
+  await assert.rejects(()=>writeCardFacetInTransaction(client as never,'card','actor',target,{...body,reconciliation:{...body.reconciliation,source_revision:1}}),hasStatus(409));
+  await assert.rejects(()=>writeCardFacetInTransaction(client as never,'card','actor',target,{...body,reconciliation:{...body.reconciliation,source_hash:'b'.repeat(64)}}),hasStatus(409));
+  assert.equal((await writeCardFacetInTransaction(client as never,'card','actor',target,body)).revision,1);
   assert.equal((saved as Snapshot|null)?.provenance.direction,`${source}_to_${target}`);
   sourceRevision=3;
-  assert.equal((await writeCardFacet(db,'card','actor',target,body)).revision,1);
-  await assert.rejects(()=>writeCardFacet(db,'card','actor',target,{...body,reconciliation:{...body.reconciliation,source_revision:3}}),hasStatus(409));
-  await assert.rejects(()=>writeCardFacet(db,'card','actor',target,{...body,request_key:'new'}),hasStatus(409));
+  assert.equal((await writeCardFacetInTransaction(client as never,'card','actor',target,body)).revision,1);
+  await assert.rejects(()=>writeCardFacetInTransaction(client as never,'card','actor',target,{...body,reconciliation:{...body.reconciliation,source_revision:3}}),hasStatus(409));
+  await assert.rejects(()=>writeCardFacetInTransaction(client as never,'card','actor',target,{...body,request_key:'new'}),hasStatus(409));
   assert.equal(writes,1);
  }
 });
 
 test('reconciliation does not overwrite existing manual or migrated content',async()=>{
  for(const origin of ['manual','migration']){
-  let writes=0,rolledBack=false;
+  let writes=0;
   const client={query:async(sql:string)=>{
    if(sql.startsWith('SELECT id FROM cards'))return {rows:[{id:'card'}]};
    if(sql.startsWith('SELECT revision,origin,content FROM card_facets'))return {rows:[{revision:1,origin,content:{objective:'Decisão preservada'}}]};
    if(sql.startsWith('INSERT INTO card_facets'))writes++;
-   if(sql==='ROLLBACK')rolledBack=true;
    return {rows:[]};
   },release:()=>{}};
-  const db={pool:{connect:async()=>client}} as unknown as Db;
-  await assert.rejects(()=>writeCardFacet(db,'card','actor','development',{content:{objective:'proposta'},expected_revision:1,request_key:'key',reconciliation:{source_facet:'management',source_revision:1,source_hash:'a'.repeat(64)}}),hasStatus(409));
-  assert.equal(writes,0);assert.equal(rolledBack,true);
+  await assert.rejects(()=>writeCardFacetInTransaction(client as never,'card','actor','development',{content:{objective:'proposta'},expected_revision:1,request_key:'key',reconciliation:{source_facet:'management',source_revision:1,source_hash:'a'.repeat(64)}}),hasStatus(409));
+  assert.equal(writes,0);
  }
 });
 
@@ -125,4 +150,17 @@ test('confirmed reconciliation uses the caller transaction and permits reviewed 
  assert.equal(saved.revision,2);
  assert.deepEqual(saved.content,{objective:'new',other:'preserved'});
  assert.ok(!commands.some(sql=>['BEGIN','COMMIT','ROLLBACK'].includes(sql)));
+});
+
+
+test('technical demand uses only the executable facet fields and keeps independent revisions',()=>{
+ const facet={revision:4,content_hash:'c'.repeat(64),origin:'reconciliation',provenance:{source_revision:1},content:{
+  objective:'Implementar a mudança',expected_result:'API atualizada',acceptance_criteria:'Retorna sucesso',internal_notes:'Conteúdo sem seleção técnica',
+ }};
+ assertDevelopmentSnapshot(facet,4);
+ assert.match(developmentDemand(facet),/revisão 4/);
+ assert.match(developmentDemand(facet),/Implementar a mudança/);
+ assert.doesNotMatch(developmentDemand(facet),/Conteúdo sem seleção técnica/);
+ assert.throws(()=>assertDevelopmentSnapshot(facet,3),hasStatus(409));
+ assert.throws(()=>assertDevelopmentSnapshot({...facet,content:{objective:'Só o objetivo'}},4),hasStatus(409));
 });

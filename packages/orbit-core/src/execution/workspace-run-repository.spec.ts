@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {createHash} from 'node:crypto';
 import type {Db} from '../db';
 import {WorkspaceRunRepository,validateWorkspaceRunInput,workspaceRunDigest,sealRunOutput,verifiedRunOutput,type WorkspaceRunInput} from './workspace-run-repository';
 
@@ -14,19 +15,24 @@ test('evidência é selada após sanitização e alteração ou ausência de has
 
 const base:Omit<WorkspaceRunInput,'dispatchDigest'>={
   sourceRuntime:'prod',sourceRunId:'10000000-0000-4000-8000-000000000001',sourceCardId:'10000000-0000-4000-8000-000000000002',
-  sourceProjectId:'10000000-0000-4000-8000-000000000003',actorId:'10000000-0000-4000-8000-000000000004',cardRevision:7,
+  sourceProjectId:'10000000-0000-4000-8000-000000000003',actorId:'10000000-0000-4000-8000-000000000004',cardRevision:7,developmentFacetRevision:2,developmentFacetHash:'e'.repeat(64),
   contextManifestId:'10000000-0000-4000-8000-000000000005',contextManifestHash:'a'.repeat(64),promptHash:'b'.repeat(64),
   title:'Atualizar o cartão',prompt:'Implemente a demanda com o contexto validado.',workingDirectory:'apps/api',action:'implement-feature',
   permissions:['filesystem.read','filesystem.write','process.execute'],writeScope:['apps/api/src/example.ts'],
 };
 function snapshot(overrides:Partial<WorkspaceRunInput>={}):WorkspaceRunInput{
   const value={...base,...overrides,dispatchDigest:''} as WorkspaceRunInput;
+  value.promptHash=createHash('sha256').update(value.prompt).digest('hex');
   value.dispatchDigest=workspaceRunDigest(value);return value;
 }
 
 test('aceita somente snapshot com fingerprint íntegro',()=>{
   const input=snapshot();assert.equal(validateWorkspaceRunInput(input).dispatchDigest,input.dispatchDigest);
   assert.throws(()=>validateWorkspaceRunInput({...input,prompt:'prompt alterado'}),/Fingerprint/);
+  assert.throws(()=>validateWorkspaceRunInput({...input,developmentFacetRevision:3}),/Fingerprint/);
+  assert.throws(()=>validateWorkspaceRunInput({...input,developmentFacetHash:'f'.repeat(64)}),/Fingerprint/);
+  assert.throws(()=>validateWorkspaceRunInput(snapshot({developmentFacetRevision:undefined})),/contrato/);
+  assert.throws(()=>validateWorkspaceRunInput(snapshot({writeScope:[]})),/contrato/);
 });
 
 test('rejeita diretório absoluto e escopo de escrita reservado',()=>{

@@ -1,3 +1,4 @@
+import {assertDevelopmentSnapshot,readDevelopmentSnapshot,type DevelopmentFacetSnapshot} from '../plugins/card-facet-store';
 import type {IsolatedCheckoutRequest} from './isolated-checkout';
 import {orbitContextRuntime} from '../orbit-architecture';
 import {assertLocalCodeExecutionAllowed} from './runtime-code-policy';
@@ -8,18 +9,19 @@ import {PoolClient} from 'pg';
 import {Db} from '../db';
 import {ExecutionConfig,ExecutionResult,Output} from './types';
 import {redact,scrub} from './security';
-export type Run={worker_id?:string|null;card_revision?:number|null;id:string;card_id:string;project_id:string;user_id:string;agent:string|null;executor:string;action:string;status:string;stage:string;input:{config:ExecutionConfig;card:{id:string;title:string;description:string};resources?:unknown;checkout_request?:IsolatedCheckoutRequest;context_manifest_id?:string};cancel_requested:boolean};
+export type Run={worker_id?:string|null;card_revision?:number|null;id:string;card_id:string;project_id:string;user_id:string;agent:string|null;executor:string;action:string;status:string;stage:string;input:{config:ExecutionConfig;card:{id:string;title:string;description?:string;card_revision?:number};development_facet?:DevelopmentFacetSnapshot;resources?:unknown;checkout_request?:IsolatedCheckoutRequest;context_manifest_id?:string};cancel_requested:boolean};
 
 export class RunRepository {
   readonly workerId=`orbit-core:${process.pid}:${randomUUID()}`;
   constructor(private db:Db){}
-  async enqueue(client:PoolClient,card:{id:string;title:string;description:string;board_id:string;card_revision:number},user:string,config:ExecutionConfig,key:string,checkoutRequest?:IsolatedCheckoutRequest,onInserted?:(client:PoolClient,run:Run)=>Promise<void>){
+  async enqueue(client:PoolClient,card:{id:string;title:string;card_revision:number},user:string,config:ExecutionConfig,key:string,facet:DevelopmentFacetSnapshot,checkoutRequest?:IsolatedCheckoutRequest,onInserted?:(client:PoolClient,run:Run)=>Promise<void>){
     await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[card.id]);
     const previous=(await client.query('SELECT * FROM card_runs WHERE card_id=$1 AND request_key=$2',[card.id,key])).rows[0];if(previous)return previous;
-    const current=(await client.query<{card_revision:number}>('SELECT card_revision FROM cards WHERE id=$1 FOR SHARE',[card.id])).rows[0];
+    const current=(await client.query<{card_revision:number}>('SELECT card_revision FROM cards WHERE id=$1 FOR UPDATE',[card.id])).rows[0];
     assertCardRevision(card.card_revision,current?.card_revision);
+    assertDevelopmentSnapshot(await readDevelopmentSnapshot(client,card.id),facet.revision,facet);
     if((await client.query("SELECT id FROM card_runs WHERE card_id=$1 AND status IN ('queued','running') UNION ALL SELECT id FROM card_ai_runs WHERE card_id=$1 AND status='running'",[card.id])).rowCount)throw new Error('Este cartão já possui uma execução ativa.');
-    const run=(await client.query(`INSERT INTO card_runs(card_id,project_id,user_id,agent,executor,action,input,request_key,card_revision) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,[card.id,config.project_id,user,config.agent,config.executor,config.action,JSON.stringify({config,...(checkoutRequest?{checkout_request:checkoutRequest}:{}),card:{id:card.id,title:redact(card.title),description:redact(card.description),card_revision:card.card_revision}}),key,card.card_revision])).rows[0];
+    const run=(await client.query(`INSERT INTO card_runs(card_id,project_id,user_id,agent,executor,action,input,request_key,card_revision) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,[card.id,config.project_id,user,config.agent,config.executor,config.action,JSON.stringify({config,development_facet:facet,...(checkoutRequest?{checkout_request:checkoutRequest}:{}),card:{id:card.id,title:redact(card.title),card_revision:card.card_revision}}),key,card.card_revision])).rows[0];
     if(onInserted)await onInserted(client,run);
     await this.log(client,run.id,'queued','Execução criada.');return run;
   }

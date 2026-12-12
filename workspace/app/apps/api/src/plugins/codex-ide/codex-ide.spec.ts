@@ -14,14 +14,16 @@ import {codexIdePlugin} from './codex-ide.plugin';
 import {PluginRegistry} from '../../execution/registries';
 import {PromptSessionsService} from '../ai/prompt-sessions';
 import {CardLayoutsService} from '../card-layouts';
-test('archived proposal listing requires board read and does not grant writes',async()=>{
+test('proposal listing authorizes before reading and rechecks the authorized board',async()=>{
  const id='00000000-0000-0000-0000-000000000001',queries:string[]=[];
- const query=async(sql:string,args:unknown[]=[])=>{queries.push(sql);if(sql.includes('FROM cards c JOIN lists')){assert.equal(args[1],true);return {rows:[{board_id:'board'}]}}if(sql.startsWith('SELECT * FROM card_facet_proposals')){assert.deepEqual(args,[id,'actor']);return {rows:[{id:'proposal'}]}}return {rows:[]}};
- const db={pool:{connect:async()=>({query,release:()=>{}})}};
+ let present=true,board='board';
+ const query=async(sql:string,args:unknown[]=[])=>{queries.push(sql);assert.doesNotMatch(sql,/BEGIN|FOR UPDATE/);assert.doesNotMatch(sql,/[cl]\.archived_at IS NULL/);if(sql.startsWith('SELECT b.id'))return {rows:present?[{board_id:board}]:[]};assert.match(sql,/b.closed_at IS NULL/);assert.match(sql,/b.id=\$3/);return {rows:args[2]===board?[{id:'proposal'}]:[]}};
+ const db={pool:{query,connect:async()=>{throw Error('unexpected transaction')}}};
  const access={boardPermission:async(_board:string,_actor:string,permission:string)=>permission==='boards.read'};
  assert.deepEqual(await manageFacetProposals('actor',id,null,null,db as never,access as never),[{id:'proposal'}]);
- assert.ok(!queries.some(sql=>/^(INSERT|UPDATE|DELETE)/.test(sql)));
  await assert.rejects(manageFacetProposals('actor',id,null,null,db as never,{boardPermission:async()=>false} as never),(error:HttpException)=>error.getStatus()===403);
+ present=false;await assert.rejects(manageFacetProposals('actor',id,null,null,db as never,access as never),(error:HttpException)=>error.getStatus()===404);
+ present=true;assert.deepEqual(await manageFacetProposals('actor',id,null,null,db as never,{boardPermission:async()=>{board='changed';return true}} as never),[]);
 });
 test('facet backfill inventory requires ROOT and board read and includes archived metadata only',async()=>{
  const board='00000000-0000-0000-0000-000000000001';
@@ -38,8 +40,14 @@ test('manual facet edits reject forged reconciliation metadata before writing',a
  let connected=false;
  const db={pool:{connect:async()=>{connected=true;throw new Error('unexpected write')}}};
  const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board',access:{boardPermission:async()=>true}} as never,new PluginRegistry());
- for(const forged of [{reconciliation:{source_facet:'management',source_revision:1,source_hash:'a'.repeat(64)}},{origin:'reconciliation'},{provenance:{proposal_id:'fake'}}]){
-  await assert.rejects(()=>layouts.setFacet('card','user','development',{content:{},expected_revision:0,request_key:'key',...forged}),(error:unknown)=>error instanceof HttpException&&error.getStatus()===400);
+ const invalidFields=[
+  {reconciliation:{source_facet:'management',source_revision:1,source_hash:'a'.repeat(64)}},
+  {reconciliation:null},
+  {origin:'reconciliation'},
+  {provenance:{proposal_id:'fake'}},
+ ];
+ for(const fields of invalidFields){
+  await assert.rejects(()=>layouts.setFacet('card','user','development',{content:{},expected_revision:0,request_key:'key',...fields}),(error:unknown)=>error instanceof HttpException&&error.getStatus()===400,Object.keys(fields).join(', '));
  }
  assert.equal(connected,false);
 });
@@ -56,12 +64,12 @@ test('facet proposal retries reserve before provider and never call it twice',as
   if(sql.startsWith('SELECT r.status'))return {rows:rows.has(String(args[2]))?[rows.get(String(args[2]))]:[]};
   if(sql.includes('FROM cards c JOIN lists'))return {rows:[facet()]};
   if(sql.startsWith('WITH created'))return {rows:[{id:'proposal'}]};
-  if(sql.startsWith('UPDATE card_facet_proposal_requests')){const row=rows.get(String(args[2]))!;row.status=sql.includes("status='completed'")?'completed':'failed';row.proposal=row.status==='completed'?{functional_guidance:'a',objective:'b',expected_result:'c',acceptance_criteria:'d'}:null;row.error=row.status==='failed'?String(args[3]):null;return {rows:[row]}}
+  if(sql.startsWith('UPDATE card_facet_proposal_requests')){const row=rows.get(String(args[2]))!;row.status=sql.includes("status='completed'")?'completed':'failed';row.proposal=row.status==='completed'?{functional_summary:'a',scope_impact:'b',delivered_result:'c'}:null;row.error=row.status==='failed'?String(args[3]):null;return {rows:[row]}}
   throw Error(sql);
  };
  const db={one:async()=>facet(),pool:{connect:async()=>({query,release:()=>{}}),query}};
  const access={boardPermission:async()=>allowed};
- const forge=async()=>{assert.equal(committed,true);calls++;return {source:'management',sourceRevision:2,proposal:{functional_guidance:'a',objective:'b',expected_result:'c',acceptance_criteria:'d'}}};
+ const forge=async()=>{assert.equal(committed,true);calls++;return {source:'management',sourceRevision:2,proposal:{functional_summary:'a',scope_impact:'b',delivered_result:'c'}}};
  const run=(body:Record<string,unknown>={source:'management',sourceRevision:2,targetRevision:0,request_key:'key'})=>proposeCardFacets('actor',id,body,db as never,access as never,forge);
  assert.equal((await run()).status,'completed');
  assert.equal((await run()).status,'completed');assert.equal(calls,1);
@@ -74,7 +82,7 @@ test('facet proposal retries reserve before provider and never call it twice',as
  await assert.rejects(()=>proposeCardFacets('actor',id,failedBody,db as never,access as never,async()=>{calls++;throw Error('secret')}));
  const failed=await run(failedBody);assert.equal(failed.status,'failed');assert.equal(failed.error,'Não foi possível gerar a proposta.');assert.equal(calls,2);
  const incomplete={source:'management',sourceRevision:2,targetRevision:0,request_key:'incomplete'};
- await assert.rejects(()=>proposeCardFacets('actor',id,incomplete,db as never,access as never,async()=>{calls++;return {source:'management',sourceRevision:2,proposal:{functional_guidance:' ',objective:'b',expected_result:'',acceptance_criteria:''}}}));
+ await assert.rejects(()=>proposeCardFacets('actor',id,incomplete,db as never,access as never,async()=>{calls++;return {source:'management',sourceRevision:2,proposal:{functional_summary:' ',scope_impact:'b',delivered_result:''}}}));
  const replay=await run(incomplete);assert.equal(replay.status,'failed');assert.equal(replay.proposal,null);assert.equal(calls,3);
 });
 test('facet proposal route requires write authorization',async()=>{
@@ -86,17 +94,17 @@ test('facet proposal route requires write authorization',async()=>{
 test('proposal decisions enforce actor, ACL, revisions and rollback on conflict',async()=>{
  const card='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',id='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
  const calls:string[]=[];let allowed=true,state='proposed';
- const p={id,state,source_facet:'management',destination_facet:'development',source_revision:1,destination_revision:1,source_hash:'a'.repeat(64),destination_hash:'b'.repeat(64),request_key:'generation',proposal:{functional_guidance:'a',objective:'b',expected_result:'c',acceptance_criteria:'d'}};
+ const p={id,state,source_facet:'management',destination_facet:'development',source_revision:1,destination_revision:1,source_hash:'a'.repeat(64),destination_hash:'b'.repeat(64),request_key:'generation',proposal:{functional_summary:'a',scope_impact:'b',delivered_result:'c'}};
  const query=async(sql:string,args:unknown[]=[])=>{calls.push(sql);
   if(['BEGIN','COMMIT','ROLLBACK'].includes(sql))return {rows:[]};
-  if(sql.includes('FROM cards c JOIN lists'))return {rows:[{board_id:'board'}]};
+  if(sql.startsWith('SELECT b.id AS board_id'))return {rows:[{board_id:'board'}]};
   if(sql.startsWith('SELECT * FROM card_facet_proposals WHERE id='))return {rows:args[2]==='actor'?[{...p,state}]:[]};
-  if(sql.startsWith('SELECT * FROM card_facet_proposals WHERE card_id='))return {rows:args[1]==='actor'?[p]:[]};
+  if(sql.startsWith('SELECT p.* FROM card_facet_proposals'))return {rows:args[1]==='actor'?[p]:[]};
   if(sql.startsWith('SELECT f.facet'))return {rows:[{facet:'management',revision:1,content_hash:'a'.repeat(64)},{facet:'development',revision:1,content_hash:'changed',content:{preserved:true}}]};
   if(sql.startsWith('WITH changed')){state='rejected';return {rows:[{...p,state}]};}
   throw Error(sql);
  };
- const db={pool:{connect:async()=>({query,release:()=>{}})}};const access={boardPermission:async()=>allowed};
+ const db={pool:{query,connect:async()=>({query,release:()=>{}})}};const access={boardPermission:async()=>allowed};
  const run=(actor='actor',decision:'accepted'|'rejected'='accepted',body={expected_source_revision:1,expected_destination_revision:1})=>manageFacetProposals(actor,card,id,body,db as never,access as never,decision);
  assert.equal((await manageFacetProposals('other',card,null,null,db as never,access as never) as unknown[]).length,0);
  await assert.rejects(()=>run('other'),(e:HttpException)=>e.getStatus()===404);
@@ -107,28 +115,30 @@ test('proposal decisions enforce actor, ACL, revisions and rollback on conflict'
  await assert.rejects(()=>run(),(e:HttpException)=>e.getStatus()===409);
  await assert.rejects(()=>manageFacetProposals('actor',card,id,{expected_source_revision:1,expected_destination_revision:1,origin:'manual'},db as never,access as never,'accepted'),(e:HttpException)=>e.getStatus()===400);
 });
-test('acceptance merges proposed fields atomically and retries the saved revision',async()=>{
+for(const [source,emptyDelivered] of [['management',false],['management',true],['development',false]] as const) test(`acceptance merges ${source} proposals (empty delivered: ${emptyDelivered}) atomically and retries the saved revision`,async()=>{
  const card='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',id='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb',a='a'.repeat(64),b='b'.repeat(64);
- const proposal={functional_guidance:'a',objective:'new',expected_result:'c',acceptance_criteria:'d'};
- const p={id,state:'proposed',source_facet:'management',destination_facet:'development',source_revision:1,destination_revision:1,source_hash:a,destination_hash:b,request_key:'generation',proposal};
+ const destination=source==='management'?'development':'management';
+ const proposal:Record<string,string>=source==='management'?{functional_summary:'a',scope_impact:'new',...(emptyDelivered?{delivered_result:''}:{})}:{functional_guidance:'a',objective:'new'};
+ const p={id,state:'proposed',source_facet:source,destination_facet:destination,source_revision:1,destination_revision:1,source_hash:a,destination_hash:b,request_key:'generation',proposal};
  let saved:Record<string,unknown>|null=null;const calls:string[]=[];
  const query=async(sql:string,args:unknown[]=[])=>{calls.push(sql);
   if(['BEGIN','COMMIT','ROLLBACK'].includes(sql))return {rows:[]};
-  if(sql.includes('FROM cards c JOIN lists'))return {rows:[{board_id:'board'}]};
+  if(sql.startsWith('SELECT b.id AS board_id'))return {rows:[{board_id:'board'}]};
   if(sql.startsWith('SELECT * FROM card_facet_proposals WHERE id='))return {rows:[p]};
-  if(sql.startsWith('SELECT f.facet'))return {rows:[{facet:'management',revision:1,content_hash:a},{facet:'development',revision:1,content_hash:b,content:{keep:'value',objective:'old'}}]};
+  if(sql.startsWith('SELECT f.facet'))return {rows:[{facet:source,revision:1,content_hash:a},{facet:destination,revision:1,content_hash:b,content:{keep:'value',objective:'old'}}]};
   if(sql.startsWith('SELECT id FROM cards'))return {rows:[{id:card}]};
   if(sql.startsWith('SELECT revision,content,actor_id'))return {rows:[]};
   if(sql.startsWith('SELECT revision,origin,content'))return {rows:[{revision:1,origin:'manual',content:{keep:'value'}}]};
   if(sql.startsWith('SELECT f.revision,r.content_hash'))return {rows:[{revision:1,content_hash:a}]};
-  if(sql.startsWith('INSERT INTO card_facets')){saved=JSON.parse(String(args[2]));return {rows:[{facet:'development',revision:2,content:saved}]};}
+  if(sql.startsWith('INSERT INTO card_facets')){saved=JSON.parse(String(args[2]));return {rows:[{facet:destination,revision:2,content:saved}]};}
   if(sql.startsWith('WITH changed')){p.state='accepted';return {rows:[p]};}
-  if(sql.startsWith('SELECT facet,revision,content FROM card_facet_revisions'))return {rows:[{facet:'development',revision:2,content:saved}]};
+  if(sql.startsWith('SELECT facet,revision,content FROM card_facet_revisions'))return {rows:[{facet:destination,revision:2,content:saved}]};
   throw Error(sql);
  };
- const db={pool:{connect:async()=>({query,release:()=>{}})}};const access={boardPermission:async()=>true};
+ const db={pool:{query,connect:async()=>({query,release:()=>{}})}};const access={boardPermission:async()=>true};
  const run=()=>manageFacetProposals('actor',card,id,{expected_source_revision:1,expected_destination_revision:1},db as never,access as never,'accepted');
- const result=await run() as {revision:number;content:Record<string,unknown>};assert.equal(result.revision,2);assert.deepEqual(result.content,{keep:'value',...proposal});assert.equal(calls.at(-1),'COMMIT');
+ p.proposal={...proposal,unknown:'invalid'};await assert.rejects(run);assert.equal(calls.at(-1),'ROLLBACK');assert.equal(calls.filter(sql=>sql.startsWith('INSERT INTO card_facets')).length,0);p.proposal=proposal;
+ const result=await run() as {revision:number;content:Record<string,unknown>};assert.equal(result.revision,2);assert.deepEqual(result.content,{keep:'value',objective:'old',...proposal});assert.equal(calls.at(-1),'COMMIT');
  assert.deepEqual(await run(),result);assert.equal(calls.filter(sql=>sql.startsWith('INSERT INTO card_facets')).length,1);
 });
 test('post-run coverage fails closed when truncated or semantic review is inconclusive',()=>{
@@ -462,7 +472,7 @@ test('facet backfill keeps valid and insufficient results separate in a mixed ba
  const ids=['12345678-1234-1234-1234-123456789012','12345678-1234-1234-1234-123456789013'],board='12345678-1234-1234-1234-123456789014';
  const rows=ids.map(id=>({id,source:'management',revision:1,content:{objective:'x'},content_hash:'a'.repeat(64),archived:false}));
  const requests=new Map<string,{fingerprint:string;status:string;error:string|null;proposal:unknown}>();let proposals=0,facetWrites=0;
- const proposal={functional_guidance:'a',objective:'b',expected_result:'c',acceptance_criteria:'d'};
+ const proposal={functional_summary:'a',scope_impact:'b',delivered_result:'c'};
  const query=async(sql:string,args:unknown[]=[])=>{
   if(sql.startsWith('INSERT INTO card_facet_proposal_requests')){const key=String(args[2]);if(requests.has(key))return {rows:[]};const entry={fingerprint:String(args[3]),status:'generating',error:null,proposal:null};requests.set(key,entry);return {rows:[entry]}}
   if(sql.startsWith('SELECT r.status'))return {rows:[requests.get(String(args[2]))]};
@@ -477,6 +487,8 @@ test('facet backfill keeps valid and insufficient results separate in a mixed ba
  const run=()=>generateFacetBackfillBatch('actor',body,db as never,access as never,forge);
  const result=await run();assert.deepEqual(result.items.map(item=>item?.status),['completed','insufficient']);assert.equal(proposals,1);assert.equal(facetWrites,0);
  assert.deepEqual(await run(),result);assert.equal(calls,1);assert.equal(proposals,1);
+ const retry=await generateFacetBackfillBatch('actor',{...body,cardIds:[ids[1]],requestKey:'retry'},db as never,access as never,async()=>({items:[{id:ids[1],status:'proposed',proposal}]}));
+ assert.equal(retry.items[0]?.status,'completed');assert.equal(proposals,2);assert.equal(facetWrites,0);
 });
 
 test('backfill apply rejects invalid batches and unauthorized actors before transaction',async()=>{
@@ -495,7 +507,7 @@ test('backfill apply rejects invalid batches and unauthorized actors before tran
 test('backfill apply commits once, replays, obsoletes stale sources and rolls back failures',async()=>{
  const card='00000000-0000-0000-0000-000000000001',board='00000000-0000-0000-0000-000000000002',id='00000000-0000-0000-0000-000000000003';
  const hash='a'.repeat(64),empty='44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a';
- const proposal={functional_guidance:'Orientação',objective:'Objetivo',expected_result:'Resultado',acceptance_criteria:'Critério'};
+ const proposal={functional_summary:'Orientação',scope_impact:'Objetivo',delivered_result:'Resultado'};
  let state='proposed',revision=0,events:string[]=[],stale=false,fail=false;
  let snapshot={state,revision,events:[...events]};
  const query=async(sql:string,args:unknown[]=[])=>{
@@ -519,4 +531,32 @@ test('backfill apply commits once, replays, obsoletes stale sources and rolls ba
  assert.equal((await run()).items[0].status,'accepted');assert.equal(revision,1);assert.deepEqual(events,['accepted']);
  state='proposed';revision=0;events=[];stale=true;assert.equal((await run()).items[0].status,'obsolete');assert.equal(revision,0);assert.deepEqual(events,['obsolete']);
  state='proposed';events=[];stale=false;fail=true;await assert.rejects(run(),/transition failed/);assert.equal(revision,0);assert.equal(state,'proposed');assert.deepEqual(events,[]);
+});
+
+test('Workspace rejects removed or incomplete Forge selections before planning reconciliation', async () => {
+ const user='actor';
+ let catalogReads=0;
+ const db={
+  one:async(sql:string)=>{assert.match(sql,/FROM boards b JOIN project_environments/);return {id:'board',title:'Quadro',project_environment_id:'forge',closed_at:null};},
+  query:async()=>assert.fail('A seleção recusada não deve consultar candidatos nem gravar preferências.'),
+ };
+ const service=new CodexIdeService(db as never,{
+  require:async()=>undefined,
+  boardPermission:async()=>true,
+ } as never,{isEnabled:()=>true} as never,{} as never);
+ Object.assign(service,{
+  forgeReconciliationModels:async(actor:string)=>{
+   assert.equal(actor,user);
+   catalogReads++;
+   return {models:[{id:'available',efforts:['medium']}]};
+  },
+  requestReconciliation:async()=>assert.fail('A seleção recusada não deve chegar à reconciliação no Forge.'),
+ });
+ const request={environmentId:'forge',prompt:'Atualize a agenda'};
+ for(const selection of [{model:'removed',effort:'medium'},{model:'available',effort:'high'}]){
+  await assert.rejects(()=>service.reconcileCards(user,{...request,...selection}),
+   (error:HttpException)=>error.getStatus()===409&&/Atualize as opções do Forge/.test(error.message));
+ }
+ await assert.rejects(()=>service.reconcileCards(user,{...request,model:'available'}),{status:400});
+ assert.equal(catalogReads,2);
 });

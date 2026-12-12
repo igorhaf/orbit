@@ -3,12 +3,9 @@ import {Db} from '../db';
 import {redact,scrub} from './security';
 import {validateWriteScope} from './file-scope';
 
-export type WorkspaceRunInput={
-  sourceRuntime:'prod';sourceRunId:string;sourceCardId:string;sourceProjectId:string;actorId:string;
-  cardRevision:number;contextManifestId:string;contextManifestHash:string;promptHash:string;dispatchDigest:string;
-  title:string;prompt:string;workingDirectory:string;action:'analyze'|'implement-feature'|'review-code';
-  permissions:string[];writeScope?:string[];
-};
+import {forgeRunDispatchDigest,type ForgeRunDispatch} from './forge-run-contract';
+
+export type WorkspaceRunInput=ForgeRunDispatch;
 export type WorkspaceRun={source_run_id:string;source_card_id:string;source_project_id:string;actor_id:string;forge_project_id:string;card_revision:number;context_manifest_id:string;context_manifest_hash:string;prompt_hash:string;dispatch_digest:string;input:WorkspaceRunInput;status:string;stage:string;worker_id:string|null;cancel_requested:boolean};
 
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -19,7 +16,7 @@ function canonical(value:unknown):string{
   if(value&&typeof value==='object')return `{${Object.entries(value).sort(([a],[b])=>a.localeCompare(b)).map(([key,item])=>`${JSON.stringify(key)}:${canonical(item)}`).join(',')}}`;
   return JSON.stringify(value);
 }
-export function workspaceRunDigest(input:WorkspaceRunInput){const body:Partial<WorkspaceRunInput>={...input};delete body.dispatchDigest;return createHash('sha256').update(canonical(body)).digest('hex')}
+export const workspaceRunDigest=forgeRunDispatchDigest;
 function evidenceHash(value:unknown){return createHash('sha256').update(canonical(value)).digest('hex')}
 export function sealRunOutput(value:unknown){
   const output=scrub(value) as Record<string,unknown>;
@@ -40,20 +37,21 @@ export function verifiedRunOutput(value:unknown){
 export function validateWorkspaceRunInput(value:unknown):WorkspaceRunInput{
   if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Snapshot de execução inválido.');
   const input=value as Record<string,unknown>;
-  const keys=['sourceRuntime','sourceRunId','sourceCardId','sourceProjectId','actorId','cardRevision','contextManifestId','contextManifestHash','promptHash','dispatchDigest','title','prompt','workingDirectory','action','permissions','writeScope'];
+  const keys=['sourceRuntime','sourceRunId','sourceCardId','sourceProjectId','actorId','cardRevision','developmentFacetRevision','developmentFacetHash','contextManifestId','contextManifestHash','promptHash','dispatchDigest','title','prompt','workingDirectory','action','permissions','writeScope'];
   if(Object.keys(input).some(key=>!keys.includes(key))||input.sourceRuntime!=='prod'||
     ![input.sourceRunId,input.sourceCardId,input.sourceProjectId,input.actorId,input.contextManifestId].every(item=>typeof item==='string'&&uuid.test(item))||
     !Number.isSafeInteger(input.cardRevision)||Number(input.cardRevision)<1||
-    ![input.contextManifestHash,input.promptHash,input.dispatchDigest].every(item=>typeof item==='string'&&sha256.test(item))||
+    !Number.isSafeInteger(input.developmentFacetRevision)||Number(input.developmentFacetRevision)<1||
+    ![input.developmentFacetHash,input.contextManifestHash,input.promptHash,input.dispatchDigest].every(item=>typeof item==='string'&&sha256.test(item))||
     typeof input.title!=='string'||!input.title.trim()||input.title.length>500||typeof input.prompt!=='string'||!input.prompt.trim()||Buffer.byteLength(input.prompt,'utf8')>750_000||
     typeof input.workingDirectory!=='string'||input.workingDirectory.length>1000||input.workingDirectory.includes('\0')||input.workingDirectory.includes('\\')||input.workingDirectory.startsWith('/')||
     !['analyze','implement-feature','review-code'].includes(String(input.action))||!Array.isArray(input.permissions)||input.permissions.length>10||input.permissions.some(permission=>typeof permission!=='string'||!permissions.has(permission))||
-    input.writeScope!==undefined&&(!Array.isArray(input.writeScope)||input.writeScope.length>200||input.writeScope.some(path=>typeof path!=='string'||!path||path.length>1000))){
+    (!Array.isArray(input.writeScope)||!input.writeScope.length||input.writeScope.length>100||input.writeScope.some(path=>typeof path!=='string'||!path||path.length>1000))){
     throw new Error('Snapshot de execução fora do contrato.');
   }
   const parsed=input as unknown as WorkspaceRunInput;
   if(parsed.writeScope!==undefined)parsed.writeScope=validateWriteScope(parsed.writeScope);
-  if(workspaceRunDigest(parsed)!==parsed.dispatchDigest)throw new Error('Fingerprint da execução inválido.');
+  if(workspaceRunDigest(parsed)!==parsed.dispatchDigest || createHash('sha256').update(parsed.prompt).digest('hex')!==parsed.promptHash)throw new Error('Fingerprint da execução inválido.');
   return parsed;
 }
 
@@ -61,13 +59,14 @@ export class WorkspaceRunRepository{
   readonly workerId=`forge-workspace-run:${process.pid}:${randomUUID()}`;
   constructor(private db:Db){}
   async enqueue(input:WorkspaceRunInput,forgeProjectId:string){
+    input=validateWorkspaceRunInput(input);
     const previous=await this.db.one<WorkspaceRun>('SELECT * FROM workspace_codex_runs WHERE source_run_id=$1',[input.sourceRunId]);
     if(previous){if(previous.dispatch_digest!==input.dispatchDigest||previous.forge_project_id!==forgeProjectId||previous.actor_id!==input.actorId)throw new Error('ID de execução já associado a outro snapshot.');return previous}
     const run=await this.db.one<WorkspaceRun>(`INSERT INTO workspace_codex_runs(source_run_id,source_runtime,source_card_id,source_project_id,actor_id,forge_project_id,card_revision,context_manifest_id,context_manifest_hash,prompt_hash,dispatch_digest,input)
       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb) ON CONFLICT(source_run_id) DO NOTHING RETURNING *`,
       [input.sourceRunId,input.sourceRuntime,input.sourceCardId,input.sourceProjectId,input.actorId,forgeProjectId,input.cardRevision,input.contextManifestId,input.contextManifestHash,input.promptHash,input.dispatchDigest,JSON.stringify(input)]);
     const stored=run||await this.db.one<WorkspaceRun>('SELECT * FROM workspace_codex_runs WHERE source_run_id=$1',[input.sourceRunId]);
-    if(!stored||stored.dispatch_digest!==input.dispatchDigest)throw new Error('Execução concorrente incompatível.');
+    if(!stored||stored.dispatch_digest!==input.dispatchDigest||stored.forge_project_id!==forgeProjectId||stored.actor_id!==input.actorId)throw new Error('Execução concorrente incompatível.');
     if(run)await this.log(input.sourceRunId,'queued','Execução recebida do Workspace.');
     return stored;
   }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { HttpException } from '@nestjs/common';
 import { orbitContextRuntime } from '../../orbit-architecture';
@@ -86,6 +86,7 @@ test('simulated Codex stream records usage, preserves missing usage and tolerate
 const fs = require('node:fs');
 const args = process.argv.slice(2);
 fs.writeFileSync(args[args.indexOf('--output-last-message') + 1], 'Resumo gerado.');
+fs.writeFileSync(require('path').join(__dirname, 'args.json'), JSON.stringify(args));
 if (process.env.ORBIT_TEST_USAGE === 'yes') process.stdout.write(JSON.stringify({type:'turn.completed',usage:{input_tokens:100,cached_input_tokens:40,output_tokens:20}}));
 else process.stdout.write(JSON.stringify({type:'turn.completed'}));
 `, {mode: 0o700});
@@ -101,6 +102,8 @@ else process.stdout.write(JSON.stringify({type:'turn.completed'}));
     process.env.ORBIT_TEST_USAGE = 'no';
     assert.equal(await service.completeUntrustedText('Resuma este conteúdo.', undefined, undefined, activity), 'Resumo gerado.');
     assert.equal(events.at(-1)?.providerUsage, null);
+    const args=JSON.parse(await readFile(join(directory,'args.json'),'utf8')) as string[];
+    for(const feature of ['shell_tool','unified_exec','code_mode','code_mode_host'])assert.ok(args.some((arg,index)=>arg==='--disable'&&args[index+1]===feature),feature);
   } finally {
     if (previous === undefined) delete process.env.CODEX_BIN; else process.env.CODEX_BIN = previous;
     delete process.env.ORBIT_TEST_USAGE;

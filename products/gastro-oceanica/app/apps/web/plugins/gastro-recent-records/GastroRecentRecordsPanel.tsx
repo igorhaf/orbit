@@ -9,7 +9,7 @@ import { useGastroUnits } from '@/components/gastro-units';
 type RecentRecord = { id: string; workspaceId: string; title: string; state: string; updatedAt: string; unitName: string };
 const recordStateLabels: Record<string, string> = { active: 'Ativo', inactive: 'Inativo' };
 
-export function GastroRecentRecordsPanel({ compact = false }: { compact?: boolean }) {
+export function GastroRecentRecordsPanel({ compact = false, limit = 5 }: { compact?: boolean; limit?: number }) {
   const router = useRouter();
   const unitContext = useGastroUnits();
   const unitLabel = unitContext.selectedUnitId ? unitContext.units.find(unit => unit.id === unitContext.selectedUnitId)?.name || 'unidade selecionada' : 'unidades autorizadas';
@@ -17,31 +17,30 @@ export function GastroRecentRecordsPanel({ compact = false }: { compact?: boolea
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [loadedScope, setLoadedScope] = useState('');
-  const dataScope = `recent:${compact ? 'sidebar' : 'page'}:${unitContext.selectedUnitId || 'all-authorized'}`;
+  const dataScope = `recent:${compact ? `sidebar-${limit}` : 'page'}:${unitContext.selectedUnitId || 'all-authorized'}`;
   useEffect(() => {
     if (!unitContext.ready || unitContext.accessDenied) return;
     let active = true;
-    const query = new URLSearchParams({ limit: String(compact ? 5 : 100) });
+    const query = new URLSearchParams({ limit: String(compact ? limit : 100) });
     if (unitContext.selectedUnitId) query.set('unit', unitContext.selectedUnitId);
     const refresh = () => void api<RecentRecord[]>(`/gastro/sidebar/recent-records?${query}`)
-      .then(value => { if (active) { setItems(value.slice(0, compact ? 5 : 100)); setError(''); setLoading(false); setLoadedScope(dataScope); } })
+      .then(value => { if (active) { setItems(value.slice(0, compact ? limit : 100)); setError(''); setLoading(false); setLoadedScope(dataScope); } })
       .catch(reason => { if (active) { setError((reason as Error).message || 'Não foi possível carregar os prontuários.'); setLoading(false); setLoadedScope(dataScope); } });
     refresh();
     const interval = window.setInterval(refresh, 30_000);
     window.addEventListener('data:changed', refresh);
     window.addEventListener('account:changed', refresh);
     return () => { active = false; window.clearInterval(interval); window.removeEventListener('data:changed', refresh); window.removeEventListener('account:changed', refresh); };
-  }, [compact, dataScope, unitContext.accessDenied, unitContext.ready, unitContext.selectedUnitId]);
+  }, [compact, dataScope, limit, unitContext.accessDenied, unitContext.ready, unitContext.selectedUnitId]);
   const openRecord = (item: RecentRecord) => router.push(`/extensions/gastro-clinic?kind=patient&workspace=${encodeURIComponent(item.workspaceId)}&record=${encodeURIComponent(item.id)}`);
   const updatedAt = (value: string) => value ? new Date(value).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Data não informada';
   const visibleLoading = !unitContext.ready || (!unitContext.accessDenied && (loading || loadedScope !== dataScope));
   const visibleError = unitContext.accessDenied ? unitContext.errorMessage || 'Unidade indisponível para este perfil.' : error;
 
-  if (compact) return <section aria-label="Últimos prontuários">
+  if (compact) return <section aria-label={`Últimos ${limit} prontuários`}>
     {visibleLoading ? <p className="px-2 py-5 text-sm text-[#626f86]">Carregando prontuários…</p> : visibleError ? <p role="alert" className="rounded-lg bg-[#ffebe6] px-3 py-2 text-sm text-[#ae2a19]">{visibleError}</p> : items.length === 0 ? <p className="px-2 py-3 text-sm text-[#626f86]">Nenhum prontuário acessível em {unitLabel}.</p> : <ul className="space-y-1">{items.slice(0, 5).map(item => <li key={`${item.workspaceId}:${item.id}`}><button type="button" onClick={() => openRecord(item)} className="flex min-h-14 w-full items-start gap-3 rounded-lg px-2 py-2 text-left hover:bg-[#f1f2f4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0c66e4]">
       <FileText size={17} className="mt-0.5 shrink-0 text-[#0c66e4]"/><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-[#172b4d]">{item.title || 'Prontuário'}</span><span className="mt-0.5 block truncate text-xs text-[#626f86]">{item.unitName} · {updatedAt(item.updatedAt)}</span></span><Clock3 size={14} className="mt-1 shrink-0 text-[#8590a2]"/>
     </button></li>)}</ul>}
-    <button type="button" onClick={() => router.push('/gastro-recent-records')} className="mt-2 flex min-h-10 w-full items-center justify-center gap-2 rounded-lg text-xs font-semibold text-[#0c66e4] hover:bg-[#f1f2f4]"><ArrowUpRight size={14}/> Ver todos os prontuários</button>
   </section>;
 
   return <main className="min-h-full w-full bg-[#f5f8f6] p-4 sm:p-6 lg:p-8">

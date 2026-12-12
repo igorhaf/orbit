@@ -189,6 +189,14 @@ function JsonField({
   );
 }
 
+function dateTimeLocalValue(value: unknown) {
+  if (typeof value !== "string" || !value) return "";
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return value.slice(0, 16);
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
+  return local.toISOString().slice(0, 16);
+}
+
 function Field({
   schema,
   value,
@@ -204,10 +212,38 @@ function Field({
   records?: RecordOption[];
   readOnly?: boolean;
 }) {
+  if (readOnly && Array.isArray(value) && schema.items?.enum) return (
+    <div aria-label={label} className="flex flex-wrap gap-2">
+      {value.map((item, index) => {
+        const key = String(item);
+        return <span key={`${key}:${index}`} className="rounded-full border border-[var(--orbit-border,#dfe1e6)] px-3 py-1 text-sm">{schema.items?.enumLabels?.[key] || key}</span>;
+      })}
+    </div>
+  );
   if (readOnly) return <textarea aria-label={label} aria-readonly="true" readOnly className={input} value={typeof value === "string" ? value : JSON.stringify(value ?? "")} />;
   const type = Array.isArray(schema.type)
     ? schema.type.find((item) => item !== "null")
     : schema.type;
+  if (type === "array" && schema.items?.enum) {
+    const selected = Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
+    return (
+      <fieldset aria-label={label} className="grid min-w-0 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <legend className="sr-only">{label}</legend>
+        {schema.items.enum.map((item) => (
+          <label key={item} className="flex min-h-11 items-center gap-3 rounded-lg border border-[var(--orbit-border,#dfe1e6)] px-3 py-2">
+            <input
+              type="checkbox"
+              checked={selected.includes(item)}
+              onChange={(event) => onChange(event.target.checked
+                ? schema.items!.enum!.filter((option) => option === item || selected.includes(option))
+                : selected.filter((option) => option !== item))}
+            />
+            <span>{schema.items?.enumLabels?.[item] || item}</span>
+          </label>
+        ))}
+      </fieldset>
+    );
+  }
   if (type === "array" && schema.items?.recordKind)
     return (
       <select
@@ -348,7 +384,7 @@ function Field({
         aria-label={label}
         className={input}
         type={schema.format === "date" ? "date" : "datetime-local"}
-        value={String(value ?? "").replace(/Z$/, "")}
+        value={schema.format === "date" ? String(value ?? "").slice(0, 10) : dateTimeLocalValue(value)}
         onChange={(event) =>
           onChange(
             event.target.value

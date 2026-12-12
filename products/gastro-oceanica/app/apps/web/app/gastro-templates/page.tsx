@@ -9,8 +9,9 @@ import { useGastroUnits } from '@/components/gastro-units';
 
 type TemplateField = { id: string; label: string; type: 'text' | 'long_text' | 'number' | 'bmi_calculation' | 'boolean' | 'single_choice' | 'multiple_choice' | 'date' | 'table_lookup' | 'budget' | 'dpp_ig' | 'growth_curve' | 'optical_prescription' | 'odontogram'; required: boolean; unit?: string; decimal_places?: number; options?: string[]; source_label?: 'CID-10'; price_table_label?: 'TUSS' };
 type TemplateSection = { id: string; title: string; fields: TemplateField[] };
-type TemplatePayload = { code: string; name: string; description?: string; sections: TemplateSection[] };
+type TemplatePayload = { code: string; name: string; description?: string; specialty_id?: string; sections: TemplateSection[] };
 type TemplateRecord = { id: string; title: string; state: string; revision: number; payload: TemplatePayload };
+type SpecialtyRecord = { id: string; title: string; state: string; payload: { code?: string; name?: string } };
 type PageUser = User & { is_demo?: boolean };
 
 const blankTemplate = (): TemplatePayload => ({ code: 'GO-MOD-', name: '', description: '', sections: [{ id: 'secao_1', title: '', fields: [{ id: 'campo_1', label: '', type: 'text', required: false }] }] });
@@ -30,9 +31,9 @@ export default function GastroTemplatesPage() {
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [workspace, setWorkspace] = useState('');
   const [rows, setRows] = useState<TemplateRecord[]>([]);
+  const [specialties, setSpecialties] = useState<SpecialtyRecord[]>([]);
   const rowsRequest = useRef(0);
-  const [search, setSearch] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedTemplateId, setSelectedTemplateId] = useState('');
   const [editing, setEditing] = useState<TemplateRecord | null>(null);
   const [draft, setDraft] = useState<TemplatePayload>(blankTemplate);
   const [busy, setBusy] = useState(false);
@@ -45,21 +46,24 @@ export default function GastroTemplatesPage() {
   const previewValidation = checkRequiredPreviewFields(draft.sections, previewValues);
 
   const canRead = Boolean(user?.is_root || user?.permissions?.includes('*') || user?.permissions?.includes('plugin.gastro-clinic.read'));
-  const canWrite = Boolean(!user?.is_demo && (user?.is_root || user?.permissions?.includes('*') || user?.permissions?.includes('plugin.gastro-clinic.write')));
+  const canWrite = Boolean(!user?.is_demo && (user?.is_root || user?.permissions?.includes('*') || user?.permissions?.includes('plugin.gastro-clinic.write') || user?.permissions?.includes('plugin.gastro-clinic.clinical_template.write')));
 
   const loadRows = useCallback(async (isCurrent?: () => boolean) => {
     const request = ++rowsRequest.current;
-    if (!workspace || !canRead || user?.is_demo) { setRows([]); setLoading(false); return; }
+    if (!workspace || !canRead || user?.is_demo) { setRows([]); setSpecialties([]); setLoading(false); return; }
     const query = new URLSearchParams({ kind: 'clinical_template' });
-    if (searchQuery) query.set('q', searchQuery);
+    const specialtyQuery = new URLSearchParams({ kind: 'specialty' });
     setLoading(true);
     try {
-      const result = await api<TemplateRecord[]>(`/extensions/gastro-clinic/workspaces/${encodeURIComponent(workspace)}/records?${query}`);
-      if (request === rowsRequest.current && (!isCurrent || isCurrent())) setRows(result);
+      const [result, specialtyRows] = await Promise.all([
+        api<TemplateRecord[]>(`/extensions/gastro-clinic/workspaces/${encodeURIComponent(workspace)}/records?${query}`),
+        api<SpecialtyRecord[]>(`/extensions/gastro-clinic/workspaces/${encodeURIComponent(workspace)}/records?${specialtyQuery}`),
+      ]);
+      if (request === rowsRequest.current && (!isCurrent || isCurrent())) { setRows(result); setSpecialties(specialtyRows); }
     } finally {
       if (request === rowsRequest.current && (!isCurrent || isCurrent())) setLoading(false);
     }
-  }, [workspace, canRead, user?.is_demo, searchQuery]);
+  }, [workspace, canRead, user?.is_demo]);
 
   useEffect(() => {
     if (!unitContext.ready) return;
@@ -73,6 +77,7 @@ export default function GastroTemplatesPage() {
       setUser(account);
       if (account.is_demo) {
         setRows(account.permissions?.includes('*') || account.permissions?.includes('plugin.gastro-clinic.read') ? demoTemplates : []);
+        setSpecialties([]);
         setLoading(false);
         return;
       }
@@ -101,8 +106,8 @@ export default function GastroTemplatesPage() {
     return () => { active = false; window.clearTimeout(timer); };
   }, [loadRows, workspace, canRead, user]);
 
-  function beginCreate() { setEditing(null); setDraft(blankTemplate()); setPreview(false); setPreviewChecked(false); setPreviewValues({}); setError(''); setMessage(''); }
-  function beginEdit(row: TemplateRecord) { setEditing(row); setDraft(structuredClone(row.payload)); setPreview(false); setPreviewChecked(false); setPreviewValues({}); setError(''); setMessage(''); }
+  function beginCreate() { setEditing(null); setSelectedTemplateId(''); setDraft(blankTemplate()); setPreview(false); setPreviewChecked(false); setPreviewValues({}); setError(''); setMessage(''); }
+  function beginEdit(row: TemplateRecord) { setEditing(row); setSelectedTemplateId(row.id); setDraft(structuredClone(row.payload)); setPreview(false); setPreviewChecked(false); setPreviewValues({}); setError(''); setMessage(''); }
   function updateSection(index: number, patch: Partial<TemplateSection>) {
     setDraft(current => ({ ...current, sections: current.sections.map((section, i) => i === index ? { ...section, ...patch } : section) }));
   }
@@ -138,28 +143,30 @@ export default function GastroTemplatesPage() {
     finally { setBusy(false); }
   }
 
+  const filteredRows = selectedTemplateId ? rows.filter(row => row.id === selectedTemplateId) : rows;
+  const selectedTemplate = rows.find(row => row.id === selectedTemplateId) || null;
+  const selectedSpecialty = selectedTemplate?.payload.specialty_id
+    ? specialties.find(specialty => specialty.id === selectedTemplate.payload.specialty_id)
+    : null;
+
   return <AccessShell user={user} title="Modelos de formulário">
     <p className="text-sm text-[#44546f]">Configure seções e campos genéricos em rascunhos versionados. A prévia é local e não coleta respostas.</p>
     <p className="rounded-lg border border-[#9aaeb1] bg-[#f1f6f5] p-3 text-sm text-[#193b3b]">Os modelos não são ativáveis nem vinculados a atendimentos. Antes de uso clínico, a instituição precisa revisar conteúdo, semântica, permissões e proteção dos dados.</p>
     {error && <p role="alert" className="rounded-lg bg-[#ffebe6] p-3 text-sm text-[#ae2a19]">{error}</p>}
     {message && <p role="status" className="rounded-lg bg-[#e3fcef] p-3 text-sm text-[#216e4e]">{message}</p>}
     {!canRead && !loading && <section className={accessPanel}><h2 className="font-semibold">Acesso não disponível</h2><p className="mt-2 text-sm">Este perfil não tem permissão para consultar modelos de formulário.</p></section>}
-    {user?.is_demo && canRead && <section className={accessPanel}><h2 className="font-semibold">Exemplos deste perfil</h2><p className="mb-4 mt-1 text-sm text-[#626f86]">Ficção somente de leitura; nenhuma unidade operacional ou cadastro real foi consultado.</p>{demoTemplates.map(row => <article key={row.id} className="rounded-lg border p-4"><h3 className="font-semibold">{row.title}</h3><p className="mt-1 text-sm">Rascunho · revisão {row.revision}</p><p className="mt-2 text-sm">{row.payload.sections[0].title}: {row.payload.sections[0].fields[0].label}</p></article>)}</section>}
+    {user?.is_demo && canRead && <section className={accessPanel}><h2 className="font-semibold">Exemplos deste perfil</h2><p className="mb-4 mt-1 text-sm text-[#626f86]">Ficção somente de leitura; nenhuma unidade operacional ou cadastro real foi consultado.</p><label className="block max-w-2xl text-sm font-semibold">Buscar código ou nome do modelo<select className={accessInput} value={selectedTemplateId} onChange={event => setSelectedTemplateId(event.target.value)}><option value="">Todos os modelos demonstrativos</option>{demoTemplates.map(row => <option key={row.id} value={row.id}>{row.payload.code} · {row.payload.name}</option>)}</select></label>{demoTemplates.filter(row => !selectedTemplateId || row.id === selectedTemplateId).map(row => <article key={row.id} className="mt-4 rounded-lg border p-4"><h3 className="font-semibold">{row.payload.name}</h3><p className="mt-1 text-sm">{row.payload.code} · Rascunho · revisão {row.revision}</p><p className="mt-2 text-sm">{row.payload.description}</p><h4 className="mt-3 font-semibold">Visualização do conteúdo</h4>{row.payload.sections.map(section => <div key={section.id} className="mt-2"><strong>{section.title}</strong><ul className="list-inside list-disc text-sm">{section.fields.map(field => <li key={field.id}>{field.label} · {fieldTypeLabels[field.type]}{field.required ? ' · obrigatório' : ''}</li>)}</ul></div>)}</article>)}</section>}
     {!user?.is_demo && canRead && <>
       <section className={accessPanel}>
-        <div className="flex flex-wrap items-end gap-3">{unitContext.showUnitSelector && <label className="min-w-56 flex-1 text-sm font-semibold">Unidade/Filial<select aria-label="Unidade/Filial dos modelos" className={accessInput} value={workspace} onChange={event => { setWorkspace(event.target.value); setEditing(null); }}><option value="">Selecione</option>{workspaces.map(space => <option key={space.id} value={space.id}>{space.name}</option>)}</select></label>}{canWrite && <button type="button" className={accessButton} onClick={beginCreate}>Novo modelo</button>}</div>
-        <form className="mt-4 flex flex-wrap items-end gap-2" onSubmit={event => { event.preventDefault(); const value = search.trim(); if (value && value.replace(/\s/g, '').length < 2) { setError('Informe ao menos dois caracteres para buscar.'); return; } setError(''); setSearchQuery(value); }}>
-          <label className="min-w-56 flex-1 text-sm font-semibold">Buscar código ou nome<input className={accessInput} maxLength={120} value={search} onChange={event => setSearch(event.target.value)} placeholder="Ex.: GO-MOD ou cadastro" /></label>
-          <button className={accessButton}>Buscar</button>
-          {searchQuery && <button type="button" className="min-h-11 rounded-lg border px-3" onClick={() => { setSearch(''); setSearchQuery(''); }}>Limpar busca</button>}
-        </form>
-        {loading ? <p className="mt-4">Carregando modelos…</p> : !rows.length ? <p className="mt-4 text-sm">{searchQuery ? 'Nenhum rascunho corresponde à busca.' : 'Nenhum rascunho de modelo nesta unidade/filial.'}</p> : <ul className="mt-4 divide-y">{rows.map(row => <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><div><h2 className="font-semibold">{row.title}</h2><p className="text-sm text-[#626f86]">{row.payload.code} · Rascunho · versão {row.revision} · {row.payload.sections.length} seção(ões)</p></div>{canWrite && <button type="button" className={`${accessButton} !bg-[#44546f]`} onClick={() => beginEdit(row)}>Editar rascunho</button>}</li>)}</ul>}
+        <div className="flex flex-wrap items-end gap-3">{unitContext.showUnitSelector && <label className="min-w-56 flex-1 text-sm font-semibold">Unidade/Filial<select aria-label="Unidade/Filial dos modelos" className={accessInput} value={workspace} onChange={event => { setWorkspace(event.target.value); setSelectedTemplateId(''); setEditing(null); }}><option value="">Selecione</option>{workspaces.map(space => <option key={space.id} value={space.id}>{space.name}</option>)}</select></label>}{canWrite && <button type="button" className={accessButton} onClick={beginCreate}>Novo modelo</button>}</div>
+        <label className="mt-4 block max-w-3xl text-sm font-semibold">Buscar código ou nome do modelo<select className={accessInput} value={selectedTemplateId} onChange={event => { setSelectedTemplateId(event.target.value); setEditing(null); }}><option value="">Todos os modelos de todas as especialidades</option>{rows.map(row => { const specialty = specialties.find(item => item.id === row.payload.specialty_id); const specialtyLabel = specialty ? `${specialty.payload.code || ''} ${specialty.payload.name || specialty.title}`.trim() : 'Sem especialidade vinculada'; return <option key={row.id} value={row.id}>{row.payload.code} · {row.payload.name} · {specialtyLabel}</option>; })}</select></label>
+        {loading ? <p className="mt-4">Carregando modelos…</p> : !rows.length ? <p className="mt-4 text-sm">Nenhum modelo de formulário nesta unidade/filial. Use “Novo modelo” para cadastrar o primeiro.</p> : <><h2 className="mt-5 font-semibold">Modelos cadastrados</h2><ul className="mt-2 divide-y">{filteredRows.map(row => { const specialty = specialties.find(item => item.id === row.payload.specialty_id); return <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><div><h3 className="font-semibold">{row.payload.name || row.title}</h3><p className="text-sm text-[#626f86]">{row.payload.code} · {specialty ? `${specialty.payload.code || ''} ${specialty.payload.name || specialty.title}`.trim() : 'Sem especialidade vinculada'} · Rascunho · versão {row.revision} · {row.payload.sections.length} seção(ões)</p></div><div className="flex flex-wrap gap-2"><button type="button" aria-pressed={selectedTemplateId === row.id} className={`${accessButton} !bg-[#44546f]`} onClick={() => setSelectedTemplateId(row.id)}>Visualizar</button>{canWrite && <button type="button" className={accessButton} onClick={() => beginEdit(row)}>Editar</button>}</div></li>; })}</ul>{selectedTemplate ? <article className="mt-4 rounded-lg border border-[#9aaeb1] bg-[#f7faf9] p-4" aria-label="Visualização do modelo selecionado"><div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-semibold">{selectedTemplate.payload.name}</h2><p className="text-sm text-[#626f86]">{selectedTemplate.payload.code} · {selectedSpecialty ? `${selectedSpecialty.payload.code || ''} ${selectedSpecialty.payload.name || selectedSpecialty.title}`.trim() : 'Sem especialidade vinculada'} · versão {selectedTemplate.revision} · Rascunho</p></div>{canWrite && <button type="button" className={accessButton} onClick={() => beginEdit(selectedTemplate)}>Administrar modelo</button>}</div>{selectedTemplate.payload.description && <p className="mt-3 text-sm">{selectedTemplate.payload.description}</p>}<div className="mt-4 grid gap-3 sm:grid-cols-2">{selectedTemplate.payload.sections.map((section, index) => <section key={section.id} className="rounded-lg border bg-white p-3"><h3 className="font-semibold">{index + 1}. {section.title}</h3><ul className="mt-2 space-y-1 text-sm">{section.fields.map(field => <li key={`${section.id}:${field.id}`} className="flex flex-wrap justify-between gap-2"><span>{field.label}</span><span className="text-[#626f86]">{fieldTypeLabels[field.type]}{field.required ? ' · obrigatório' : ''}</span></li>)}</ul></section>)}</div></article> : rows.length > 0 && <p className="mt-3 text-sm text-[#626f86]">Selecione um modelo para visualizar suas seções e campos.</p>}</>}
       </section>
       {canWrite && (editing || draft.name || message === '') && <section className={accessPanel}>
         <h2 className="mb-1 text-lg font-semibold">{editing ? 'Editar rascunho' : 'Novo rascunho'}</h2>
         <p className="mb-4 text-sm text-[#626f86]">A gravação cria uma revisão imutável no histórico Orbita. Não existe ação para publicar ou aplicar o modelo.</p>
         <form onSubmit={save} className="space-y-5">
-          <div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold">Código<input required pattern="GO-MOD-[A-Z0-9-]+" maxLength={32} className={accessInput} value={draft.code} onChange={event => setDraft(current => ({ ...current, code: event.target.value.toUpperCase() }))}/></label><label className="text-sm font-semibold">Nome do modelo<input required maxLength={120} className={accessInput} value={draft.name} onChange={event => setDraft(current => ({ ...current, name: event.target.value }))}/></label></div>
+          <div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold">Código<input required pattern="GO-MOD-[A-Z0-9-]+" maxLength={32} className={accessInput} value={draft.code} onChange={event => setDraft(current => ({ ...current, code: event.target.value.toUpperCase() }))}/></label><label className="text-sm font-semibold">Nome do modelo<input required maxLength={120} className={accessInput} value={draft.name} onChange={event => setDraft(current => ({ ...current, name: event.target.value }))}/></label><label className="text-sm font-semibold sm:col-span-2">Especialidade/código profissional<select className={accessInput} value={draft.specialty_id || ''} onChange={event => setDraft(current => ({ ...current, specialty_id: event.target.value || undefined }))}><option value="">Modelo geral · sem especialidade</option>{specialties.filter(specialty => specialty.state === 'active').map(specialty => <option key={specialty.id} value={specialty.id}>{specialty.payload.code || 'Sem código'} · {specialty.payload.name || specialty.title}</option>)}</select><span className="mt-1 block text-xs font-normal text-[#626f86]">O modelo fica associado ao código da especialidade selecionada e aparece assim no seletor.</span></label></div>
           <label className="block text-sm font-semibold">Descrição administrativa<textarea maxLength={500} className={accessInput} value={draft.description || ''} onChange={event => setDraft(current => ({ ...current, description: event.target.value }))}/></label>
           {draft.sections.map((section, sectionIndex) => <fieldset key={section.id} className="space-y-4 rounded-lg border p-4"><legend className="px-2 font-semibold">Seção {sectionIndex + 1}</legend><div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto]"><label className="text-sm font-semibold">Nome da seção<input required maxLength={120} className={accessInput} value={section.title} onChange={event => updateSection(sectionIndex, { title: event.target.value })}/></label>{draft.sections.length > 1 && <button type="button" className="min-h-11 rounded-lg border px-3" onClick={() => setDraft(current => ({ ...current, sections: current.sections.filter((_, i) => i !== sectionIndex) }))}>Remover seção</button>}</div>
             {section.fields.map((field, fieldIndex) => <div key={`${section.id}-${fieldIndex}`} className="grid gap-3 rounded-lg bg-[#f7f8fa] p-3 sm:grid-cols-2 lg:grid-cols-4"><label className="text-sm">Rótulo<input required maxLength={120} className={accessInput} value={field.label} onChange={event => updateField(sectionIndex, fieldIndex, { label: event.target.value })}/></label><label className="text-sm">Tipo<select className={accessInput} value={field.type} onChange={event => { const type = event.target.value as TemplateField['type']; const choice = type === 'single_choice' || type === 'multiple_choice'; updateField(sectionIndex, fieldIndex, { type, unit: type === 'number' ? field.unit : undefined, decimal_places: type === 'number' ? field.decimal_places : undefined, options: choice ? field.options || (type === 'multiple_choice' ? ['', ''] : ['']) : undefined, source_label: type === 'table_lookup' ? 'CID-10' : undefined, price_table_label: type === 'budget' ? 'TUSS' : undefined }); }}>{Object.entries(fieldTypeLabels).map(([type, label]) => <option key={type} value={type}>{label}</option>)}</select></label>{field.type === 'number' && <><label className="text-sm">Unidade<input maxLength={24} className={accessInput} value={field.unit || ''} onChange={event => updateField(sectionIndex, fieldIndex, { unit: event.target.value || undefined })}/></label><label className="text-sm">Casas decimais<input type="number" min={0} max={6} className={accessInput} value={field.decimal_places ?? 0} onChange={event => updateField(sectionIndex, fieldIndex, { decimal_places: Number(event.target.value) })}/></label></>}{(field.type === 'single_choice' || field.type === 'multiple_choice') && <label className="text-sm sm:col-span-2">Alternativas (uma por linha)<textarea required className={accessInput} value={(field.options || []).join('\n')} onChange={event => updateField(sectionIndex, fieldIndex, { options: event.target.value.split('\n').slice(0, 20) })}/></label>}{field.type === 'table_lookup' && <label className="text-sm">Tabela de referência<select className={accessInput} disabled value={field.source_label || 'CID-10'}><option value="CID-10">CID-10 · apenas rótulo, sem consulta</option></select></label>}{field.type === 'budget' && <label className="text-sm">Tabela de preços<select className={accessInput} disabled value={field.price_table_label || 'TUSS'}><option value="TUSS">TUSS · apenas rótulo, sem orçamento</option></select></label>}<label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={field.required} onChange={event => updateField(sectionIndex, fieldIndex, { required: event.target.checked })}/>Obrigatório no modelo</label>{section.fields.length > 1 && <button type="button" className="min-h-11 justify-self-start rounded-lg border px-3 text-sm" onClick={() => updateSection(sectionIndex, { fields: section.fields.filter((_, i) => i !== fieldIndex) })}>Remover campo</button>}</div>)}

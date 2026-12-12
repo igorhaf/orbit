@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { CalendarClock, FileClock, UsersRound } from 'lucide-react';
 import { GastroRecentRecordsPanel } from '@/plugins/gastro-recent-records/GastroRecentRecordsPanel';
 import { GastroUpcomingAppointmentsPanel } from '@/plugins/gastro-upcoming-appointments/GastroUpcomingAppointmentsPanel';
@@ -11,7 +11,6 @@ import { getToken } from '@/lib/api';
 
 export function GastroGlobalSidebar() {
   const [authenticated, setAuthenticated] = useState(false);
-  const pathname = usePathname();
   const router = useRouter();
   const units = useGastroUnits();
   const plugins = usePluginAvailability();
@@ -46,19 +45,14 @@ export function GastroGlobalSidebar() {
   return <>
     <aside aria-label="Acesso rápido clínico" className="scrollbar-thin fixed left-0 top-0 z-40 hidden h-dvh w-[260px] overflow-y-auto border-r border-[#dfe1e6] bg-white px-3 py-4 print:hidden lg:block">
       {unitSelector}
-      <nav aria-label="Navegação clínica" className="space-y-1">
-        {canReadClinic && <button type="button" onClick={() => router.push('/extensions/gastro-clinic?kind=patient')} aria-current={pathname.startsWith('/extensions/gastro-clinic') && !pathname.includes('appointment') ? 'page' : undefined} className="flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left text-sm font-semibold text-[#44546f] hover:bg-[#f1f2f4]"><UsersRound size={18}/><span>Prontuários</span></button>}
-        {canReadRecent && <button type="button" onClick={() => router.push('/gastro-recent-records')} aria-current={pathname === '/gastro-recent-records' ? 'page' : undefined} className="flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left text-sm font-semibold text-[#44546f] hover:bg-[#f1f2f4]"><FileClock size={18}/><span>Últimos prontuários</span></button>}
-        {canReadUpcoming && <button type="button" onClick={() => router.push('/gastro-upcoming-appointments')} aria-current={pathname === '/gastro-upcoming-appointments' ? 'page' : undefined} className="flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left text-sm font-semibold text-[#44546f] hover:bg-[#f1f2f4]"><CalendarClock size={18}/><span>Próximas consultas</span></button>}
-      </nav>
       <div className="mt-3 border-t border-[#dfe1e6] pt-2">
         {!units.ready && <p role="status" className="px-2 py-3 text-xs text-[#626f86]">Carregando unidades…</p>}
         {units.ready && units.accessDenied && <p role="status" className="px-2 py-3 text-xs text-[#ae2a19]">{units.errorMessage}</p>}
         {!plugins.ready && <p role="status" className="px-2 py-3 text-xs text-[#626f86]">Verificando acessos clínicos…</p>}
         {plugins.ready && !canReadClinic && <p role="status" className="px-2 py-3 text-xs text-[#626f86]">Este perfil não tem permissão de leitura clínica.</p>}
         {plugins.ready && canReadClinic && !canReadRecent && !canReadUpcoming && <p role="status" className="px-2 py-3 text-xs text-[#626f86]">As listas clínicas estão desativadas ou indisponíveis para este perfil.</p>}
-        {units.ready && !units.accessDenied && canReadRecent && <section className="mb-4"><h2 className="mb-1 px-2 text-xs font-bold uppercase tracking-wide text-[#626f86]">Últimos 5 prontuários</h2><GastroRecentRecordsPanel compact/></section>}
-        {units.ready && !units.accessDenied && canReadUpcoming && <section><h2 className="mb-1 px-2 text-xs font-bold uppercase tracking-wide text-[#626f86]">Próximas consultas</h2><GastroUpcomingAppointmentsPanel compact/></section>}
+        {units.ready && !units.accessDenied && canReadRecent && <section className="mb-4"><h2 className="mb-1 px-2 text-xs font-bold uppercase tracking-wide text-[#626f86]">Últimos 3 prontuários</h2><GastroRecentRecordsPanel compact limit={3}/></section>}
+        {units.ready && !units.accessDenied && canReadUpcoming && <section><h2 className="mb-1 px-2 text-xs font-bold uppercase tracking-wide text-[#626f86]">3 próximos agendamentos</h2><GastroUpcomingAppointmentsPanel compact limit={3}/></section>}
       </div>
     </aside>
     <nav aria-label="Acesso clínico rápido" className="fixed inset-x-0 bottom-0 z-50 flex min-h-14 items-stretch justify-around border-t border-[#dfe1e6] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_#091e4214] print:hidden lg:hidden">

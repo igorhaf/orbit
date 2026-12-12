@@ -1,4 +1,4 @@
-import {Body,Controller,Get,HttpException,Inject,Injectable,Optional,Param,Patch,Post,Query,Req} from '@nestjs/common';
+import {Body,Controller,Get,HttpException,Put,Inject,Injectable,Optional,Param,Patch,Post,Query,Req} from '@nestjs/common';
 import {createHash} from 'node:crypto';
 import {Db} from '../../db';
 import {AccessService,type AccessRequest} from '../../access/access';
@@ -13,6 +13,8 @@ import {redactContext} from '../../execution/security';
 import {createCardFacetProposal,transitionCardFacetProposal,validateProposal,validateFacetProposalContent} from '../card-facet-proposals';
 import {writeCardFacetInTransaction} from '../card-facet-store';
 
+type ReconciliationSelection={model:string;effort:string};
+type ReconciliationModel={id:string;label:string;efforts:string[];defaultEffort:string;isDefault:boolean};
 type Payload = Record<string,unknown>;
 export async function proposeCardFacets(actor:string,cardId:string,body:Payload,db:Pick<Db,'one'|'pool'>,access:Pick<AccessService,'boardPermission'>,forge:typeof callForgeCodex=callForgeCodex){
   if(!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(cardId)||!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(key=>!['source','sourceRevision','targetRevision','request_key'].includes(key))||!['management','development'].includes(String(body.source))||!Number.isSafeInteger(body.sourceRevision)||Number(body.sourceRevision)<1||!Number.isSafeInteger(body.targetRevision)||Number(body.targetRevision)<0||typeof body.request_key!=='string'||!body.request_key.trim()||body.request_key.length>200||body.request_key.includes('\0'))throw new HttpException('Solicitação de facetas inválida.',400);
@@ -20,7 +22,7 @@ export async function proposeCardFacets(actor:string,cardId:string,body:Payload,
   const load=(reader:Pick<Db,'one'>=db)=>reader.one<{board_id:string;environment_id:string;revision:string|number;content:Payload;content_hash:string;target_revision:string|number;target_hash:string}>(`SELECT b.id AS board_id,pe.id AS environment_id,f.revision,f.content,r.content_hash,coalesce((SELECT revision FROM card_facets WHERE card_id=c.id AND facet=$3),0) AS target_revision, coalesce((SELECT r2.content_hash FROM card_facets f2 JOIN card_facet_revisions r2 ON r2.card_id=f2.card_id AND r2.facet=f2.facet AND r2.revision=f2.revision WHERE f2.card_id=c.id AND f2.facet=$3),$4) AS target_hash
     FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN project_environments pe ON pe.id=b.project_environment_id
     JOIN card_facets f ON f.card_id=c.id AND f.facet=$2 JOIN card_facet_revisions r ON r.card_id=f.card_id AND r.facet=f.facet AND r.revision=f.revision
-    WHERE c.id=$1 AND b.closed_at IS NULL AND l.archived_at IS NULL AND c.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[cardId,source,target,createHash('sha256').update('{}').digest('hex')]);
+    WHERE c.id=$1 AND b.closed_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[cardId,source,target,createHash('sha256').update('{}').digest('hex')]);
   const check=async(reader:Pick<Db,'one'>=db, revisions=true)=>{
     const row=await load(reader);
     if(!row)throw new HttpException('Cartão ou faceta de origem indisponível.',404);
@@ -51,10 +53,10 @@ export async function proposeCardFacets(actor:string,cardId:string,body:Payload,
   } catch(error){await client.query('ROLLBACK');throw error} finally {client.release()}
   try {
   const result=await forge({actorId:actor,operation:'reconcile_facets',environmentId:row.environment_id,cardId,source,sourceRevision:Number(row.revision),content:row.content},220_000) as Payload;
-  const fields=source==='management'?['functional_guidance','objective','expected_result','acceptance_criteria']:['functional_summary','delivered_result','scope_impact'];
+  const fields=source==='development'?['functional_guidance','objective','expected_result','acceptance_criteria']:['functional_summary','delivered_result','scope_impact'];
   const proposal=result?.proposal as Payload;
   if(!result||typeof result!=='object'||Array.isArray(result)||Object.keys(result).some(key=>!['proposal','source','sourceRevision'].includes(key))||result.source!==source||result.sourceRevision!==Number(row.revision)||!proposal||typeof proposal!=='object'||Array.isArray(proposal)||Object.keys(proposal).length!==fields.length||Object.keys(proposal).some(key=>!fields.includes(key))||fields.some(key=>typeof proposal[key]!=='string'||(proposal[key] as string).length>12000||(proposal[key] as string).includes('\0'))||Buffer.byteLength(JSON.stringify(proposal),'utf8')>60000)throw new HttpException('Resposta de facetas inválida do Forge.',502);
-  try{validateFacetProposalContent(source,proposal)}catch{throw new HttpException('Resposta de facetas inválida do Forge.',502)}
+  try{validateFacetProposalContent(target,proposal)}catch{throw new HttpException('Resposta de facetas inválida do Forge.',502)}
     const finalClient=await db.pool.connect();
     try {
       await finalClient.query('BEGIN');
@@ -141,7 +143,7 @@ export async function generateFacetBackfillBatch(actor:string,body:Payload,db:Pi
    const item=items.find(value=>value.id===row.id)!;
    try{
     if(item.status==='insufficient'){await fail(row,true);continue}
-    const proposal=item.proposal as Payload;validateFacetProposalContent(row.source,proposal);
+    const proposal=item.proposal as Payload;validateFacetProposalContent(row.source==='development'?'management':'development',proposal);
     const finalClient=await db.pool.connect();
     try{
      await finalClient.query('BEGIN');await finalClient.query('SELECT id FROM cards WHERE id=$1 FOR UPDATE',[row.id]);await authorize();
@@ -188,14 +190,21 @@ export async function applyFacetBackfillBatch(actor:string,body:Payload,db:Pick<
 export async function manageFacetProposals(actor:string,cardId:string,proposalId:string|null,body:Payload|null,db:Pick<Db,'pool'>,access:Pick<AccessService,'boardPermission'> & Partial<Pick<AccessService,'isRoot'>>,decision?:'accepted'|'rejected'){
  if(!facetIdPattern.test(cardId)||(proposalId!==null&&!facetIdPattern.test(proposalId)))throw new HttpException('Identificador inválido.',400);
  if(decision && (!body || typeof body!=='object' || Array.isArray(body) || Object.keys(body).some(k=>!['expected_source_revision','expected_destination_revision'].includes(k)) || !Number.isSafeInteger(body.expected_source_revision) || Number(body.expected_source_revision)<1 || !Number.isSafeInteger(body.expected_destination_revision) || Number(body.expected_destination_revision)<0))throw new HttpException('Revisões esperadas inválidas.',400);
+ const eligible=`FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id WHERE c.id=$1 AND b.closed_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`;
+ const active=decision?' AND l.archived_at IS NULL AND c.archived_at IS NULL':'';
+ const initial=await db.pool.query(`SELECT b.id AS board_id ${eligible}${active}`,[cardId]);
+ if(!initial.rows.length)throw new HttpException('Cartão indisponível.',404);
+ const boardId=initial.rows[0].board_id;
+ if(!await access.boardPermission(boardId,actor,decision?'boards.write':'boards.read'))throw new HttpException('Acesso ao quadro negado.',403);
+ if(!decision){
+  const result=await db.pool.query(`SELECT p.* FROM card_facet_proposals p JOIN (SELECT c.id ${eligible} AND b.id=$3) authorized ON authorized.id=p.card_id WHERE p.actor_id=$2 ORDER BY p.created_at DESC,p.id DESC`,[cardId,actor,boardId]);
+  return result.rows;
+ }
  const client=await db.pool.connect();
  try {
   await client.query('BEGIN');
-  const allowArchived=!decision;
-  const card=await client.query(`SELECT b.id AS board_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id WHERE c.id=$1 AND b.closed_at IS NULL AND ($2::boolean OR (l.archived_at IS NULL AND c.archived_at IS NULL)) AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id) FOR UPDATE OF c`,[cardId,allowArchived]);
+  const card=await client.query(`SELECT b.id AS board_id ${eligible}${active} AND b.id=$2 FOR UPDATE OF c`,[cardId,boardId]);
   if(!card.rows.length)throw new HttpException('Cartão indisponível.',404);
-  if(!await access.boardPermission(card.rows[0].board_id,actor,decision?'boards.write':'boards.read'))throw new HttpException('Acesso ao quadro negado.',403);
-  if(!decision){const rows=await client.query('SELECT * FROM card_facet_proposals WHERE card_id=$1 AND actor_id=$2 ORDER BY created_at DESC,id DESC',[cardId,actor]);await client.query('COMMIT');return rows.rows;}
   const found=await client.query('SELECT * FROM card_facet_proposals WHERE id=$1 AND card_id=$2 AND actor_id=$3 FOR UPDATE',[proposalId,cardId,actor]);
   const p=found.rows[0];
   if(!p)throw new HttpException('Proposta indisponível.',404);
@@ -212,8 +221,6 @@ export async function manageFacetProposals(actor:string,cardId:string,proposalId
   }
   if(p.state!=='proposed')throw new HttpException('Estado da proposta alterado.',409);
   validateProposal({sourceFacet:p.source_facet,destinationFacet:p.destination_facet,sourceRevision:Number(p.source_revision),destinationRevision:Number(p.destination_revision),sourceHash:p.source_hash,destinationHash:p.destination_hash,proposal:p.proposal,requestKey:p.request_key});
-  const fields=p.source_facet==='management'?['functional_guidance','objective','expected_result','acceptance_criteria']:['functional_summary','delivered_result','scope_impact'];
-  if(Object.keys(p.proposal).length!==fields.length || fields.some(k=>typeof p.proposal[k]!=='string'||p.proposal[k].length>12000||p.proposal[k].includes('\0')) || Object.keys(p.proposal).some(k=>!fields.includes(k)))throw new HttpException('Conteúdo da proposta inválido.',409);
   const current=await client.query(`SELECT f.facet,f.revision,f.content,r.content_hash FROM card_facets f JOIN card_facet_revisions r ON r.card_id=f.card_id AND r.facet=f.facet AND r.revision=f.revision WHERE f.card_id=$1 AND f.facet IN ($2,$3)`,[cardId,p.source_facet,p.destination_facet]);
   const source=current.rows.find(row=>row.facet===p.source_facet),target=current.rows.find(row=>row.facet===p.destination_facet);
   if(!source || Number(source.revision)!==Number(p.source_revision) || source.content_hash!==p.source_hash || Number(target?.revision||0)!==Number(p.destination_revision) || (target?.content_hash||emptyFacetHash)!==p.destination_hash)throw new HttpException('As facetas mudaram.',409);
@@ -606,9 +613,52 @@ export class CodexIdeService {
     return targets;
   }
 
+  private async forgeReconciliationModels(user:string){
+    return await callForgeCodex({actorId:user,operation:'reconciliation_models'},70_000) as {models:ReconciliationModel[]};
+  }
+
+  private async validateReconciliationSelection(user:string,body:Payload):Promise<ReconciliationSelection|undefined>{
+    const {model,effort}=body;
+    if(model===undefined&&effort===undefined)return undefined;
+    if(typeof model!=='string'||typeof effort!=='string'||!model||!effort||model.length>160||effort.length>32)throw new HttpException('Informe um modelo e esforço do catálogo do Forge.',400);
+    const {models}=await this.forgeReconciliationModels(user);
+    if(!models.find(option=>option.id===model)?.efforts.includes(effort))throw new HttpException('Modelo ou esforço indisponível. Atualize as opções do Forge e selecione outra combinação.',409);
+    return {model,effort};
+  }
+
+  private async authorizeReconciliationPreference(user:string,environmentId:string){
+    if(!(await this.reconciliationTargets(user)).some(target=>target.id===environmentId))throw new HttpException('Você não pode reconciliar demandas neste ambiente.',403);
+  }
+
+  async reconciliationOptions(user:string,environmentId:string){
+    await this.authorizeReconciliationPreference(user,environmentId);
+    const catalog=await this.forgeReconciliationModels(user);
+    const row=await this.db.one<{selection:ReconciliationSelection|null}>(
+      "SELECT preferences->'codexReconciliation'->$2::text AS selection FROM users WHERE id=$1",[user,environmentId]);
+    return {...catalog,selection:row?.selection??null};
+  }
+
+  async saveReconciliationPreference(user:string,environmentId:string,body:Payload){
+    await this.authorizeReconciliationPreference(user,environmentId);
+    if(!body||Object.keys(body).some(key=>!['model','effort'].includes(key)))throw new HttpException('Preferência inválida.',400);
+    const selection=await this.validateReconciliationSelection(user,body)??null;
+    await this.db.query(`UPDATE users SET preferences=jsonb_set(COALESCE(preferences,'{}'::jsonb),'{codexReconciliation}',
+      (COALESCE(preferences->'codexReconciliation','{}'::jsonb)-$2::text)||$3::jsonb) WHERE id=$1`,
+      [user,environmentId,JSON.stringify(selection?{[environmentId]:selection}:{})]);
+    return {selection};
+  }
+
+  private async requestReconciliation(payload:Payload,selected:boolean,timeout:number){
+    try{return await callForgeCodex(payload,timeout) as Payload;}
+    catch(error){
+      if(selected&&error instanceof HttpException&&error.getStatus()===409)throw new HttpException('O Forge recusou a combinação de modelo e esforço. Atualize as opções e escolha outra combinação ou restaure o padrão.',409);
+      throw error;
+    }
+  }
+
   async reconcileCards(user:string,body:Payload){
     await this.authorize(user,true);await this.access.require(user,'projects.read');
-    if(!body||Object.keys(body).some(key=>!['environmentId','prompt','history','excludeCardIds'].includes(key))||
+    if(!body||Object.keys(body).some(key=>!['environmentId','prompt','history','excludeCardIds','model','effort'].includes(key))||
       typeof body.environmentId!=='string'||!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(body.environmentId)||
       typeof body.prompt!=='string'||!body.prompt.trim()||body.prompt.length>20_000)throw new HttpException('Informe um ambiente e uma solicitação de até 20 mil caracteres.',400);
     const rawExcluded=body.excludeCardIds===undefined?[]:body.excludeCardIds;
@@ -643,6 +693,7 @@ export class CodexIdeService {
       const excluded=await this.db.query<{id:string}>(`SELECT c.id FROM cards c JOIN lists l ON l.id=c.list_id WHERE l.board_id=$1 AND c.id=ANY($2::uuid[])`,[board.id,excludedIds]);
       if(excluded.length!==excludedIds.length)throw new HttpException('Cartão excluído não pertence ao quadro autorizado.',409);
     }
+    const selection=await this.validateReconciliationSelection(user,body);
     const searchQuery=reconciliationSearchQuery(body.prompt);
     const explicitTitles=reconciliationExplicitTitles(body.prompt);
     const historyCardIds=[...new Set(history.flatMap(turn=>turn.role==='assistant'?turn.cards.map(card=>card.id):[]))].slice(-32);
@@ -678,7 +729,7 @@ export class CodexIdeService {
     const targetList=await this.db.one<{id:string}>('SELECT id FROM lists WHERE board_id=$1 AND archived_at IS NULL ORDER BY CASE WHEN lower(trim(title))=\'backlog\' THEN 0 ELSE 1 END,position,created_at LIMIT 1',[board.id]);
     if(!targetList)throw new HttpException('O quadro precisa ter uma lista ativa para criar novos cards.',409);
     const relevantHistory=history.map(turn=>turn.role==='user'?turn:{...turn,cards:turn.cards.filter(card=>candidates.some(candidate=>candidate.id===card.id))}).filter(turn=>turn.role==='user'||turn.cards.length>0);
-    let plan=await callForgeCodex({actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates},220_000) as Record<string,unknown>;
+    let plan=await this.requestReconciliation({...selection,actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates},Boolean(selection),220_000);
     const validatePlan=()=>{if(excludedIds.length&&JSON.stringify(plan).toLowerCase().match(new RegExp(excludedIds.join('|'))))throw new HttpException('O plano referenciou cartão excluído. Nenhuma alteração foi aplicada.',409)};
     validatePlan();
     const risky=()=>Array.isArray(plan.changes)&&((plan.changes as Payload[]).some(change=>['create','archive'].includes(String(change.type)))||(plan.changes as Payload[]).length>=8||candidateOverflow);
@@ -701,7 +752,7 @@ export class CodexIdeService {
       candidateIndex=indexRows.map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||''),descriptionTruncated:row.description_truncated,list:String(row.list).slice(0,160),archived:row.archived}));
       reviewedCandidates=candidateIndex.length;
       reviewIndexFingerprint=createHash('sha256').update(JSON.stringify(candidateIndex.map(card=>[card.id,card.revision]))).digest('hex');
-      let review=await callForgeCodex({actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates,candidateIndex,proposal:plan},150_000) as Payload;
+      let review=await this.requestReconciliation({...selection,actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates,candidateIndex,proposal:plan},Boolean(selection),150_000);
       const missing=Array.isArray(review.missingCardIds)?[...new Set(review.missingCardIds.filter((id):id is string=>typeof id==='string'))]:[];
       if(missing.some(id=>excludedIds.includes(id.toLowerCase())))throw new HttpException('A revisão solicitou cartão excluído. Nenhuma alteração foi aplicada.',409);
       if(missing.some(id=>!candidateIndex.some(card=>card.id===id)))throw new HttpException('A revisão solicitou cartão fora do índice autorizado. Nenhuma alteração foi aplicada.',409);
@@ -709,9 +760,9 @@ export class CodexIdeService {
         const additions=await this.db.query<{id:string;revision:number;title:string;description:string;list:string;archived:boolean;has_successful_run:boolean}>(`SELECT c.id,c.card_revision AS revision,c.title,c.description,l.title AS list,(c.archived_at IS NOT NULL) AS archived,EXISTS(SELECT 1 FROM card_runs r WHERE r.card_id=c.id AND r.status='success') AS has_successful_run FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' WHERE c.id=ANY($1::uuid[]) AND l.board_id=$2 AND NOT (c.id=ANY($3::uuid[])) AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[missing,board.id,excludedIds]);
         if(additions.length!==missing.length||candidates.length+additions.length>80)throw new HttpException('A revisão apontou cards adicionais que não puderam ser carregados integralmente. Nenhuma alteração foi aplicada.',409);
         candidates=[...candidates,...additions.map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||'').slice(0,4000),descriptionTruncated:String(row.description||'').length>4000,list:String(row.list).slice(0,160),archived:row.archived,executionState:row.has_successful_run?'executed' as const:'not_executed' as const}))];
-        plan=await callForgeCodex({actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates},220_000) as Record<string,unknown>;
+        plan=await this.requestReconciliation({...selection,actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates},Boolean(selection),220_000);
         validatePlan();
-        review=await callForgeCodex({actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates,candidateIndex,proposal:plan},150_000) as Payload;
+        review=await this.requestReconciliation({...selection,actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates,candidateIndex,proposal:plan},Boolean(selection),150_000);
       }
       if(review.approved!==true||!Array.isArray(review.missingCardIds)||review.missingCardIds.length){
         if(body.excludeCardIds===undefined)throw new HttpException('A revisão automática não confirmou cobertura suficiente. Nenhuma alteração foi aplicada.',409);
@@ -731,10 +782,10 @@ export class CodexIdeService {
       candidates=candidates.map(card=>{const full=expanded.find(row=>row.id===card.id);return full?{...card,description:full.description,descriptionTruncated:false}:card});
       candidateIndex=candidateIndex.map(card=>{const full=expanded.find(row=>row.id===card.id);return full?{...card,description:full.description,descriptionTruncated:false}:card});
       for(const card of candidates.filter(card=>expanded.some(row=>row.id===card.id)))if(!candidateIndex.some(item=>item.id===card.id))candidateIndex.push({id:card.id,revision:card.revision,title:card.title,description:card.description,descriptionTruncated:false,list:card.list,archived:card.archived});
-      plan=await callForgeCodex({actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates},220_000) as Record<string,unknown>;
+      plan=await this.requestReconciliation({...selection,actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates},Boolean(selection),220_000);
       validatePlan();
       const expandedCardIds=expanded.map(card=>card.id);
-      const review=await callForgeCodex({actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates,candidateIndex,proposal:plan,expandedCardIds},150_000) as Payload;
+      const review=await this.requestReconciliation({...selection,actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates,candidateIndex,proposal:plan,expandedCardIds},Boolean(selection),150_000);
       const preservedIds=Array.isArray(plan.changes)?(plan.changes as Payload[]).filter(change=>change.type==='update'&&typeof change.description==='string'&&expandedCardIds.includes(String(change.cardId))).map(change=>String(change.cardId)):[];
       const exact=(value:unknown,expected:string[])=>Array.isArray(value)&&value.length===expected.length&&new Set(value).size===expected.length&&expected.every(id=>value.includes(id));
       if(!exact(review.expandedCardIds,expandedCardIds)||!exact(review.preservedCardIds,preservedIds)||review.approved!==true||!Array.isArray(review.missingCardIds)||review.missingCardIds.length)throw new HttpException('A revisão da expansão não confirmou cobertura suficiente. Nenhuma alteração foi aplicada.',409);
@@ -748,7 +799,7 @@ export class CodexIdeService {
       const card=candidates.find(candidate=>candidate.id===change.cardId);
       if(card?.descriptionTruncated&&['update','archive'].includes(String(change.type)))throw new HttpException(`Reconciliação bloqueada para o card ${card.id}: descrição integral não verificada. Nenhuma alteração foi aplicada.`,409);
     }
-    const context={algorithm,indexMode,candidateCount:candidates.length,indexedCount:reviewedCandidates,expanded:candidates.length>Math.min(rows.length,40),reviewed,manifestHash:createHash('sha256').update(JSON.stringify({policy:algorithm,indexMode,actor:user,environmentId:board.project_environment_id,boardId:board.id,requestHash:createHash('sha256').update(body.prompt).digest('hex'),cards:candidates.map(card=>[card.id,card.revision]),reviewIndexFingerprint,candidateOverflow})).digest('hex')};
+    const context={algorithm,indexMode,candidateCount:candidates.length,indexedCount:reviewedCandidates,expanded:candidates.length>Math.min(rows.length,40),reviewed,manifestHash:createHash('sha256').update(JSON.stringify({policy:algorithm,indexMode,actor:user,environmentId:board.project_environment_id,boardId:board.id,requestHash:createHash('sha256').update(body.prompt).digest('hex'),cards:candidates.map(card=>[card.id,card.revision]),...(selection?{selection}:{}),reviewIndexFingerprint,candidateOverflow})).digest('hex')};
     return {environment:{id:board.project_environment_id,name:board.project_environment_name},boardId:board.id,boardTitle:board.title,targetListId:targetList.id,...(body.excludeCardIds!==undefined?{excludedCardIds:excludedIds}:{}),candidates,truncated:candidateOverflow||candidates.some(card=>card.descriptionTruncated),context,plan};
   }
 
@@ -847,6 +898,12 @@ export class CodexIdeController {
     return user;
   }
 
+  @Get('reconciliation-models') async reconciliationOptions(@Req() req:AccessRequest,@Query('environmentId') environmentId:string){
+    return this.service.reconciliationOptions(await this.user(req,true),environmentId);
+  }
+  @Put('reconciliation-models') async saveReconciliationPreference(@Req() req:AccessRequest,@Query('environmentId') environmentId:string,@Body() body:Payload){
+    return this.service.saveReconciliationPreference(await this.user(req,true),environmentId,body);
+  }
   @Get('catalog') async catalog(@Req() req:AccessRequest){return this.service.catalog(await this.user(req));}
   @Post('facet-backfill/apply') async applyFacetBackfillBatch(@Req() req:AccessRequest,@Body() body:Payload){return this.service.applyFacetBackfillBatch(await this.user(req,true),body);}
   @Post('facet-backfill/generate') async generateFacetBackfillBatch(@Req() req:AccessRequest,@Body() body:Payload){return this.service.generateFacetBackfillBatch(await this.user(req,true),body);}

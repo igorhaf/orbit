@@ -75,3 +75,11 @@ Quando o ator tem acesso a mais de uma unidade ativa, o sidebar mostra um seleto
 ## Fonte e precedência
 
 Fonte de referência local: `/home/meada/projetos/iclinic/mapeamento_iclinic/07_PRONTUARIO/` e `91_REGRAS_NEGOCIO/catalogo.md`. Preserve IDs e classificação original em futuras atualizações. Evidência nova substitui hipótese apenas no escopo demonstrado, conforme a regra de precedência do catálogo; nunca amplie uma observação visual para uma regra geral do servidor sem a evidência correspondente.
+
+## Cadastro do paciente, histórico e agenda
+
+Na lista **Pacientes**, a ação **Cadastrar paciente** abre o formulário administrativo existente. Cada cartão identifica o paciente e seu prontuário. **Cadastro do paciente** reúne os dados administrativos, enquanto **Histórico de consultas** e **Agendamentos** apresentam registros vinculados em seções próprias. O formulário está descrito em [Cadastro administrativo de pessoas atendidas](patient-registration.md).
+
+O histórico inclui somente atendimentos `encounter` concluídos, com estado, versão e data de criação do registro (`created_at`). Essa data identifica o registro e pode diferir do dia da consulta. Agendamentos vêm de `appointment` e mostram data e hora de início (`starts_at`) e estado da agenda. Um agendamento marcado como atendido continua na agenda e não entra no histórico por si só. As duas seções usam os rótulos de estado do catálogo e exibem apenas metadados.
+
+As leituras autenticadas são feitas na unidade selecionada. O serviço verifica a permissão por registro e a tela confere o tipo, a unidade e o vínculo com o cadastro aberto. Cada seção informa falhas de leitura separadamente. A API limita a resposta a 100 registros autorizados recentes por tipo antes do filtro local por paciente. A tela informa quando esse limite é alcançado. Uma contagem vazia descreve os registros disponíveis para o perfil na resposta, pois a API omite linhas sem permissão.

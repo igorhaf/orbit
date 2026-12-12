@@ -335,6 +335,16 @@ export function validateClinicalTemplate(payload: Record<string, unknown>) {
   return issues;
 }
 
+async function validateClinicalTemplateReferences(payload: Record<string, unknown>, context: RecordValidationContext) {
+  const issues = validateClinicalTemplate(payload);
+  if (payload.specialty_id !== undefined && payload.specialty_id !== '') {
+    const specialty = await linked(context, payload.specialty_id, 'specialty');
+    if (!specialty || specialty.state !== 'active')
+      issues.push(issue('clinical_template_specialty_reference', '/specialty_id', 'Selecione uma especialidade ativa desta mesma unidade.'));
+  }
+  return issues;
+}
+
 export const gastroClinicPlugin: PluginDefinition = {
   id: 'gastro-clinic',
   name: 'Gestão clínica administrativa',
@@ -347,6 +357,8 @@ export const gastroClinicPlugin: PluginDefinition = {
     { id: 'write', name: 'Administrar cadastros e agenda', permissions: ['plugin.gastro-clinic.write'] },
     { id: 'clinical-read', name: 'Consultar antecedentes de saúde', permissions: ['plugin.gastro-clinic.clinical.read'] },
     { id: 'clinical-write', name: 'Editar antecedentes de saúde', permissions: ['plugin.gastro-clinic.clinical.write'] },
+    { id: 'encounter-content-read', name: 'Consultar texto do atendimento', permissions: ['plugin.gastro-clinic.encounter_content.read'] },
+    { id: 'encounter-content-write', name: 'Registrar texto no atendimento', permissions: ['plugin.gastro-clinic.encounter_content.write'] },
     { id: 'manage-patient-records', name: 'Administrar prontuários e cadastros vinculados', permissions: ['plugin.gastro-clinic.patient.write'] },
     { id: 'manage-appointments', name: 'Administrar agendamentos', permissions: ['plugin.gastro-clinic.appointment.write'] },
     { id: 'manage-encounters', name: 'Administrar ciclo administrativo de atendimentos', permissions: ['plugin.gastro-clinic.encounter.write'] },
@@ -386,7 +398,8 @@ export const gastroClinicPlugin: PluginDefinition = {
       },
     }],
     navigation: [
-      { id: 'gastro-patients', label: 'Prontuários', href: '/extensions/gastro-clinic?kind=patient', permission: 'plugin.gastro-clinic.read', order: 10, group: { id: 'gastro-care', label: 'Atendimento', order: 1 }, section: { id: 'records', label: 'Prontuário', order: 0 } },
+      { id: 'gastro-patient-directory', label: 'Pacientes', href: '/extensions/gastro-clinic?kind=patient&view=people', permission: 'plugin.gastro-clinic.read', order: 9, group: { id: 'gastro-care', label: 'Atendimento', order: 1 }, section: { id: 'records', label: 'Pessoas e prontuários', order: 0 } },
+      { id: 'gastro-patients', label: 'Prontuários', href: '/extensions/gastro-clinic?kind=patient', permission: 'plugin.gastro-clinic.read', order: 10, group: { id: 'gastro-care', label: 'Atendimento', order: 1 }, section: { id: 'records', label: 'Pessoas e prontuários', order: 0 } },
       { id: 'gastro-agenda', label: 'Calendário', href: '/calendar', permission: 'plugin.gastro-clinic.read', order: 18, group: { id: 'gastro-care', label: 'Atendimento', order: 1 }, section: { id: 'appointments', label: 'Agenda e consultas', order: 1 } },
       { id: 'gastro-appointments', label: 'Agendamentos', href: '/extensions/gastro-clinic?kind=appointment', permission: 'plugin.gastro-clinic.read', order: 19, group: { id: 'gastro-care', label: 'Atendimento', order: 1 }, section: { id: 'appointments', label: 'Agenda e consultas', order: 1 } },
       { id: 'gastro-schedule-blocks', label: 'Bloqueios de horário', href: '/extensions/gastro-clinic?kind=schedule_block', permission: 'plugin.gastro-clinic.read', order: 20, group: { id: 'gastro-care', label: 'Atendimento', order: 1 }, section: { id: 'appointments', label: 'Agenda e consultas', order: 1 } },
@@ -457,7 +470,7 @@ export const gastroClinicPlugin: PluginDefinition = {
           'administrative_note', 'status_note', 'clinical_background', 'surgical_background', 'family_background', 'habits', 'tags', 'assigned_professional_ids',
         ],
         schema: { type: 'object', additionalProperties: false, required: ['code', 'display_name', 'birth_date'], properties: {
-          code: { ...string(32), pattern: '^GO-[A-Z0-9-]+$' }, display_name: string(120),
+          code: { ...string(32), pattern: '^GO-[A-Z0-9-]+$' }, display_name: { ...string(120), title: 'Nome completo' },
           assigned_professional_ids: { type: 'array', uniqueItems: true, maxItems: 100, items: { type: 'string', format: 'uuid', recordKind: 'professional' }, title: 'Profissionais responsáveis pelo prontuário', description: 'Selecione profissionais cadastrados nesta unidade. O vínculo organiza o acompanhamento e não concede acesso ao prontuário.' },
           civil_name: { type: 'string', maxLength: 120 },
           gender: { type: 'string', enum: ['Masculino', 'Feminino'], title: 'Sexo' },
@@ -648,6 +661,7 @@ export const gastroClinicPlugin: PluginDefinition = {
           code: { type: 'string', minLength: 1, maxLength: 32, pattern: '^GO-MOD-[A-Z0-9-]+$' },
           name: { type: 'string', minLength: 1, maxLength: 120 },
           description: { type: 'string', maxLength: 500 },
+          specialty_id: { type: 'string', format: 'uuid', title: 'Especialidade', recordKind: 'specialty' },
           sections: { type: 'array', minItems: 1, maxItems: 20, items: { type: 'object', additionalProperties: false, required: ['id', 'title', 'fields'], properties: {
             id: { type: 'string', minLength: 1, maxLength: 40, pattern: '^[a-z][a-z0-9_-]*$' },
             title: { type: 'string', minLength: 1, maxLength: 120 },
@@ -663,7 +677,7 @@ export const gastroClinicPlugin: PluginDefinition = {
           } } },
         } },
         example: { code: 'GO-MOD-DEMO', name: 'Modelo fictício em rascunho', description: 'Não contém conduta nem protocolo clínico.', sections: [{ id: 'section_1', title: 'Dados demonstrativos', fields: [{ id: 'field_1', label: 'Campo de exemplo', type: 'text', required: false }] }] },
-        validate: async payload => validateClinicalTemplate(payload),
+        validate: validateClinicalTemplateReferences,
       },
       insurance_provider: {
         label: 'Convênio', initial: 'active', transitions: { active: ['inactive'], inactive: ['active'] },
@@ -787,6 +801,10 @@ export const gastroClinicPlugin: PluginDefinition = {
         stateLabels: { scheduled: 'Agendado', confirmed: 'Confirmado', waiting: 'Aguardando atendimento', no_show: 'Não compareceu', completed: 'Paciente atendido', cancelled: 'Cancelado' },
         hiddenTransitions: ['cancelled'], immutable: ['no_show', 'completed', 'cancelled'], resourceScoped: true, managePermission: 'plugin.gastro-clinic.write', managePermissions: ['plugin.gastro-clinic.appointment.write'],
         detailActions: [{
+          id: 'register-arrival', label: 'Registrar chegada', description: 'Marca administrativamente a chegada e altera a situação para Aguardando atendimento. Não registra horário nem posição na fila.',
+          states: ['scheduled', 'confirmed'], permission: 'write',
+          transition: { state: 'waiting', reason: 'Chegada registrada na recepção.', confirmation: 'Registrar a chegada desta pessoa?' },
+        }, {
           id: 'cancel-appointment', label: 'Cancelar agendamento', description: 'O cancelamento mantém o registro e seu histórico; não exclui o agendamento.',
           states: ['scheduled', 'confirmed', 'waiting'], permission: 'write',
           transition: {
@@ -855,17 +873,25 @@ export const gastroClinicPlugin: PluginDefinition = {
       encounter: {
         label: 'Atendimento', initial: 'in_progress', transitions: { in_progress: ['completed'], completed: [] },
         stateLabels: { in_progress: 'Em andamento', completed: 'Finalizado sem assinatura' }, immutable: ['completed'], resourceScoped: true, managePermission: 'plugin.gastro-clinic.write', managePermissions: ['plugin.gastro-clinic.encounter.write'],
+        fieldAccess: { note: { read: 'plugin.gastro-clinic.encounter_content.read', write: 'plugin.gastro-clinic.encounter_content.write' } },
+        sensitiveFields: ['note'],
         schema: { type: 'object', additionalProperties: false, required: ['patient_id', 'professional_id'], properties: {
           patient_id: { type: 'string', format: 'uuid', title: 'Pessoa atendida', recordKind: 'patient' },
           professional_id: { type: 'string', format: 'uuid', title: 'Profissional', recordKind: 'professional' },
+          appointment_id: { type: 'string', format: 'uuid', title: 'Agendamento relacionado · opcional', description: 'Selecione um agendamento da mesma pessoa atendida e do mesmo profissional.', recordKind: 'appointment' },
+          note: { type: 'string', maxLength: 20000, title: 'Evolução / nota do profissional · texto livre', description: 'Rascunho de texto escrito pelo profissional. Sem campos, protocolos, recomendações automáticas ou assinatura.' },
         } },
         example: { patient_id: '00000000-0000-4000-8000-000000000001', professional_id: '00000000-0000-4000-8000-000000000002' },
         validate: async (payload, context) => {
           const issues = [];
           const patient = await linked(context, payload.patient_id, 'patient');
           const professional = await linked(context, payload.professional_id, 'professional');
+          const appointment = payload.appointment_id === undefined ? null : await linked(context, payload.appointment_id, 'appointment');
           if (!patient || patient.state !== 'active') issues.push(issue('encounter_patient_reference', '/patient_id', 'Selecione um cadastro ativo deste mesmo espaço.'));
           if (!professional || professional.state !== 'active' || professional.payload.active_for_agenda === false) issues.push(issue('encounter_professional_reference', '/professional_id', 'Selecione um profissional ativo neste mesmo espaço.'));
+          if (payload.appointment_id !== undefined && !appointment) issues.push(issue('encounter_appointment_reference', '/appointment_id', 'Selecione um agendamento disponível nesta unidade.'));
+          else if (appointment && (appointment.payload.patient_id !== payload.patient_id || appointment.payload.professional_id !== payload.professional_id))
+            issues.push(issue('encounter_appointment_party_mismatch', '/appointment_id', 'O agendamento precisa pertencer à mesma pessoa atendida e ao mesmo profissional.'));
           return issues;
         },
       },

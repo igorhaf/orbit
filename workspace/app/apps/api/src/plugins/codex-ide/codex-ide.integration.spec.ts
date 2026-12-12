@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {test} from 'node:test';
 import {Pool} from 'pg';
-import {CodexIdeService,applyFacetBackfillBatch} from './codex-ide.controller';
+import {CodexIdeService,applyFacetBackfillBatch,manageFacetProposals} from './codex-ide.controller';
 import {migrateVersions} from '../../migrations';
 import {integrationAdminUrl} from '../../integration-test-db';
 import {writeCardFacetInTransaction} from '../card-facet-store';
@@ -137,7 +137,7 @@ test('facet backfill applies and rolls back atomically in PostgreSQL', {timeout:
         await client.query("INSERT INTO card_plugin_layouts(card_id,card_type_id) VALUES($1,'business-management')",[card]);
         await writeCardFacetInTransaction(client,card,actor,'management',{content:{objective:'Objetivo'},expected_revision:0,request_key:randomUUID()});
         const source=(await client.query("SELECT content_hash FROM card_facet_revisions WHERE card_id=$1 AND facet='management' AND revision=1",[card])).rows[0];
-        const proposal=await createCardFacetProposal(client,card,actor,{sourceFacet:'management',destinationFacet:'development',sourceRevision:1,destinationRevision:0,sourceHash:source.content_hash,destinationHash:emptyHash,proposal:{functional_guidance:'Orientação',objective:'Objetivo',expected_result:'Resultado',acceptance_criteria:'Critério'},requestKey:randomUUID()});
+        const proposal=await createCardFacetProposal(client,card,actor,{sourceFacet:'management',destinationFacet:'development',sourceRevision:1,destinationRevision:0,sourceHash:source.content_hash,destinationHash:emptyHash,proposal:{functional_summary:'Orientação',scope_impact:'Objetivo'},requestKey:randomUUID()});
         await client.query('COMMIT');return {card,proposal:proposal.id as string};
       }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
     };
@@ -152,6 +152,53 @@ test('facet backfill applies and rolls back atomically in PostgreSQL', {timeout:
     try{await client.query('BEGIN');await writeCardFacetInTransaction(client,stale.card,actor,'management',{content:{objective:'Alterado'},expected_revision:1,request_key:randomUUID()});await client.query('COMMIT')}catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
     assert.equal((await apply(stale.proposal)).items[0].status,'obsolete');
     assert.equal((await pool.query("SELECT count(*)::int AS n FROM card_facets WHERE card_id=$1 AND facet='development'",[stale.card])).rows[0].n,0);
+    // Manual acceptance uses the destination contract, including omitted optional fields.
+    await pool.query('UPDATE lists SET archived_at=NULL WHERE id=$1',[list]);
+    for(const sourceFacet of ['management','development'] as const){
+      const destinationFacet=sourceFacet==='management'?'development':'management';
+      const content=destinationFacet==='development'?{functional_summary:'Resumo',scope_impact:'Impacto'}:{functional_guidance:'Orientação',objective:'Objetivo'};
+      const card=randomUUID(),client=await pool.connect();
+      let proposalId='',sourceHash='';
+      try{
+        await client.query('BEGIN');
+        await client.query("INSERT INTO cards(id,list_id,title,description,position,kind) VALUES($1,$2,'Manual','',0,'normal')",[card,list]);
+        await writeCardFacetInTransaction(client,card,actor,sourceFacet,{content:{fact:'Fonte'},expected_revision:0,request_key:randomUUID()});
+        await writeCardFacetInTransaction(client,card,actor,destinationFacet,{content:{retained:'Manual'},expected_revision:0,request_key:randomUUID()});
+        const hashes=await client.query('SELECT facet,content_hash FROM card_facet_revisions WHERE card_id=$1 AND revision=1',[card]);
+        sourceHash=hashes.rows.find(row=>row.facet===sourceFacet).content_hash;
+        const destinationHash=hashes.rows.find(row=>row.facet===destinationFacet).content_hash;
+        const proposal=await createCardFacetProposal(client,card,actor,{sourceFacet,destinationFacet,sourceRevision:1,destinationRevision:1,sourceHash,destinationHash,proposal:content,requestKey:randomUUID()});
+        proposalId=proposal.id;
+        await client.query('COMMIT');
+      }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
+      const accept=()=>manageFacetProposals(actor,card,proposalId,{expected_source_revision:1,expected_destination_revision:1},{pool},access as never,'accepted');
+      const result=await accept();
+      assert.deepEqual(await accept(),result);
+      const revisions=await pool.query('SELECT revision,content,origin,provenance,request_key FROM card_facet_revisions WHERE card_id=$1 AND facet=$2 ORDER BY revision',[card,destinationFacet]);
+      assert.equal(revisions.rowCount,2);
+      assert.deepEqual(revisions.rows[0].content,{retained:'Manual'});
+      assert.deepEqual(revisions.rows[1].content,{retained:'Manual',...content});
+      assert.equal(revisions.rows[1].origin,'reconciliation');
+      assert.deepEqual(revisions.rows[1].provenance,{source_facet:sourceFacet,source_revision:1,source_hash:sourceHash,direction:`${sourceFacet}_to_${destinationFacet}`,details:{summary:`Proposta ${proposalId}`}});
+      assert.equal(revisions.rows[1].request_key,`facet-proposal:${proposalId}`);
+      assert.equal((await pool.query("SELECT count(*)::int AS n FROM card_facet_proposal_events WHERE proposal_id=$1 AND to_state='accepted'",[proposalId])).rows[0].n,1);
+    }
+    const manualStale=await fixture();
+    await pool.query('UPDATE cards SET archived_at=NULL WHERE id=$1',[manualStale.card]);
+    const staleClient=await pool.connect();
+    try{await staleClient.query('BEGIN');await writeCardFacetInTransaction(staleClient,manualStale.card,actor,'management',{content:{objective:'Mudou'},expected_revision:1,request_key:randomUUID()});await staleClient.query('COMMIT')}catch(error){await staleClient.query('ROLLBACK');throw error}finally{staleClient.release()}
+    const acceptManual=(item:{card:string;proposal:string})=>manageFacetProposals(actor,item.card,item.proposal,{expected_source_revision:1,expected_destination_revision:0},{pool},access as never,'accepted');
+    await assert.rejects(()=>acceptManual(manualStale),(error:{getStatus?:()=>number})=>error.getStatus?.()===409);
+    assert.equal((await pool.query("SELECT count(*)::int AS n FROM card_facet_revisions WHERE card_id=$1 AND facet='development'",[manualStale.card])).rows[0].n,0);
+    const manualFailed=await fixture();
+    await pool.query('UPDATE cards SET archived_at=NULL WHERE id=$1',[manualFailed.card]);
+    await pool.query(`CREATE FUNCTION reject_manual_acceptance() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.state='accepted' THEN RAISE EXCEPTION 'injected manual failure'; END IF; RETURN NEW; END $$`);
+    await pool.query('CREATE TRIGGER reject_manual_acceptance BEFORE UPDATE ON card_facet_proposals FOR EACH ROW EXECUTE FUNCTION reject_manual_acceptance()');
+    await assert.rejects(()=>acceptManual(manualFailed),/injected manual failure/);
+    const manualRollback=await pool.query("SELECT (SELECT state FROM card_facet_proposals WHERE id=$1) AS state,(SELECT count(*)::int FROM card_facet_revisions WHERE card_id=$2 AND facet='development') AS revisions,(SELECT count(*)::int FROM card_facet_proposal_events WHERE proposal_id=$1) AS events",[manualFailed.proposal,manualFailed.card]);
+    assert.deepEqual(manualRollback.rows[0],{state:'proposed',revisions:0,events:1});
+    await pool.query('DROP TRIGGER reject_manual_acceptance ON card_facet_proposals');
+    await pool.query('UPDATE lists SET archived_at=now() WHERE id=$1',[list]);
     const failed=await fixture();
     await pool.query(`CREATE FUNCTION reject_acceptance() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.state='accepted' THEN RAISE EXCEPTION 'injected acceptance failure'; END IF; RETURN NEW; END $$`);
     await pool.query('CREATE TRIGGER reject_acceptance BEFORE UPDATE ON card_facet_proposals FOR EACH ROW EXECUTE FUNCTION reject_acceptance()');
@@ -162,4 +209,50 @@ test('facet backfill applies and rolls back atomically in PostgreSQL', {timeout:
     await pool.end();
     try{await admin.query(`DROP SCHEMA IF EXISTS ${schema} CASCADE`)}finally{await admin.end()}
   }
+});
+
+test('concurrent proposal reads do not exhaust a small pool and enforce actor and card boundaries',async()=>{
+  if(!process.env.DATABASE_URL)throw new Error('Configure DATABASE_URL para a integração PostgreSQL.');
+  const target=new URL(process.env.DATABASE_URL),schema=`facet_reads_${randomUUID().replaceAll('-','')}`;
+  const admin=new Pool({connectionString:integrationAdminUrl(target).toString()});
+  const pool=new Pool({connectionString:target.toString(),options:`-c search_path=${schema}`,max:2,connectionTimeoutMillis:3000});
+  try{
+    await admin.query(`CREATE SCHEMA ${schema} AUTHORIZATION "${decodeURIComponent(target.username).replaceAll('"','""')}"`);
+    await pool.query(`CREATE TABLE boards(id uuid PRIMARY KEY,closed_at timestamptz); CREATE TABLE lists(id uuid PRIMARY KEY,board_id uuid,archived_at timestamptz); CREATE TABLE cards(id uuid PRIMARY KEY,list_id uuid,archived_at timestamptz,kind text); CREATE TABLE vault_items(card_id uuid); CREATE TABLE card_facet_proposals(id uuid PRIMARY KEY,card_id uuid,actor_id uuid,created_at timestamptz)`);
+    const actor=randomUUID(),other=randomUUID(),board=randomUUID(),list=randomUUID(),card=randomUUID(),proposal=randomUUID();
+    await pool.query('INSERT INTO boards VALUES($1,NULL)',[board]);
+    await pool.query('INSERT INTO lists VALUES($1,$2,NULL)',[list,board]);
+    await pool.query("INSERT INTO cards VALUES($1,$2,NULL,'normal')",[card,list]);
+    await pool.query('INSERT INTO card_facet_proposals VALUES($1,$2,$3,now())',[proposal,card,actor]);
+    const access={boardPermission:async(id:string,user:string,permission:string)=>{await pool.query('SELECT pg_sleep(0.01)');return id===board&&permission==='boards.read'&&(user===actor||user===other)}};
+    const read=(user=actor,id=card)=>manageFacetProposals(user,id,null,null,{pool},access as never) as Promise<Array<{id:string}>>;
+    const results=await Promise.all(Array.from({length:12},()=>read()));
+    for(const result of results)assert.equal(result[0].id,proposal);
+    assert.deepEqual(await read(other),[]);
+    await assert.rejects(()=>read(randomUUID()),(error:{getStatus?:()=>number})=>error.getStatus?.()===403);
+    await assert.rejects(()=>read(actor,randomUUID()),(error:{getStatus?:()=>number})=>error.getStatus?.()===404);
+    const decide=()=>manageFacetProposals(actor,card,proposal,{expected_source_revision:1,expected_destination_revision:0},{pool},access as never,'rejected');
+    await pool.query('UPDATE cards SET archived_at=now() WHERE id=$1',[card]);
+    assert.equal((await read())[0].id,proposal);
+    await assert.rejects(decide,(error:{getStatus?:()=>number})=>error.getStatus?.()===404);
+    await pool.query('UPDATE cards SET archived_at=NULL WHERE id=$1',[card]);
+    await pool.query('UPDATE lists SET archived_at=now() WHERE id=$1',[list]);
+    assert.equal((await read())[0].id,proposal);
+    await assert.rejects(decide,(error:{getStatus?:()=>number})=>error.getStatus?.()===404);
+    await pool.query('UPDATE boards SET closed_at=now() WHERE id=$1',[board]);
+    await assert.rejects(()=>read(),(error:{getStatus?:()=>number})=>error.getStatus?.()===404);
+    await pool.query('UPDATE boards SET closed_at=NULL WHERE id=$1',[board]);
+    await pool.query("UPDATE cards SET kind='invalid' WHERE id=$1",[card]);
+    await assert.rejects(()=>read(),(error:{getStatus?:()=>number})=>error.getStatus?.()===404);
+    await pool.query("UPDATE cards SET kind='normal' WHERE id=$1",[card]);
+    await pool.query('INSERT INTO vault_items VALUES($1)',[card]);
+    await assert.rejects(()=>read(),(error:{getStatus?:()=>number})=>error.getStatus?.()===404);
+    await pool.query('DELETE FROM vault_items WHERE card_id=$1',[card]);
+    const movedBoard=randomUUID();
+    await pool.query('INSERT INTO boards VALUES($1,NULL)',[movedBoard]);
+    const movedAccess={boardPermission:async()=>{await pool.query('UPDATE lists SET board_id=$1 WHERE id=$2',[movedBoard,list]);return true}};
+    assert.deepEqual(await manageFacetProposals(actor,card,null,null,{pool},movedAccess as never),[]);
+    const idle=await pool.query("SELECT count(*)::int AS n FROM pg_stat_activity WHERE datname=current_database() AND state='idle in transaction' AND query LIKE '%card_facet_proposals%'");
+    assert.equal(idle.rows[0].n,0);
+  }finally{await pool.end();await admin.query(`DROP SCHEMA IF EXISTS ${schema} CASCADE`);await admin.end()}
 });

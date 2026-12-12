@@ -4,7 +4,7 @@ import { ForbiddenException } from '@nestjs/common';
 import { orbitContextRuntime } from '../orbit-architecture';
 import { CardExecutionController } from './execution.controller';
 import { CardExecutionService } from './execution.service';
-import { canUseAiCodeDevelopment } from './runtime-code-policy';
+import { canExecuteCodeLocally, canUseAiCodeDevelopment } from './runtime-code-policy';
 
 test('code execution HTTP routes reject product runtimes before actor or service access', t => {
   if (canUseAiCodeDevelopment(orbitContextRuntime)) {
@@ -34,25 +34,27 @@ test('code execution HTTP routes reject product runtimes before actor or service
   assert.deepEqual(calls, []);
 });
 
-test('queued code runs are stopped at the worker boundary in product runtimes', async t => {
-  if (canUseAiCodeDevelopment(orbitContextRuntime)) {
-    t.skip(`The ${orbitContextRuntime} runtime is allowed to develop code.`);
-    return;
+test('worker rejects local code execution outside Forge before accessing dependencies', {
+  skip: canExecuteCodeLocally(orbitContextRuntime),
+}, async () => {
+  const worker = Object.create(CardExecutionService.prototype) as CardExecutionService;
+  for (const dependency of ['controllers', 'db', 'runs', 'layouts', 'executors']) {
+    Object.defineProperty(worker, dependency, {
+      get: () => assert.fail(`Worker accessed ${dependency} before rejecting local execution`),
+    });
   }
 
-  const finishes: unknown[][] = [];
-  const worker = Object.create(CardExecutionService.prototype) as CardExecutionService;
-  Object.assign(worker, {
-    controllers: new Map(),
-    db: { one: async () => null },
-    runs: { workerId: 'fixture', finish: async (...args: unknown[]) => { finishes.push(args); } },
-    events: { boardChanged: () => {} },
-    layouts: { assertExecutionAllowed: () => { assert.fail('restricted worker must stop before layout or executor access'); } },
-  });
+  await assert.rejects(
+    () => worker.processRun({ id: 'queued-run', card_id: 'card', user_id: 'actor' } as never),
+    error => error instanceof ForbiddenException && error.getStatus() === 403,
+  );
+});
 
-  await worker.processRun({ id: 'queued-run', card_id: 'card', user_id: 'actor' } as never);
-
-  assert.equal(finishes.length, 1);
-  assert.equal(finishes[0][1], 'failed');
-  assert.match(String(finishes[0][3]), /somente no Forge e no Workspace/);
+test('POST forwards the expected technical revision independently from the base revision',{
+  skip:!canUseAiCodeDevelopment(orbitContextRuntime),
+},async()=>{
+  const request={expected_card_revision:12,expected_development_facet_revision:2,request_key:'technical'};
+  const service={enqueue:async (...args:unknown[])=>{assert.deepEqual(args,['card','actor',request]);return {id:'run',status:'queued'}}};
+  const controller=new CardExecutionController(service as never,{user:()=> 'actor'} as never,{} as never);
+  assert.deepEqual(await controller.run({} as never,'card',request),{id:'run',status:'queued'});
 });

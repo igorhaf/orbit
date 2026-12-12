@@ -272,6 +272,16 @@ Durante os marcos, use primeiro testes focados nas fontes e contratos alterados;
 
 Reserve para o fechamento uma execução da matriz completa dos quatro runtimes ativos e do gate Forge → Core, nessa ordem de validação: Forge reconcilia primeiro e Core só inicia após sua aprovação. Execute-os uma vez após estabilizar o código, salvo quando mudanças de contrato compartilhado ou impacto cruzado exigirem validação anterior. Checks posteriores exigidos pelo cartão continuam obrigatórios. A redução é de repetição, não de cobertura.
 
+### Eficiência computacional sem redução de escopo
+
+Minimize o tempo total até a entrega integral neste host de recursos limitados. Use `impact` para selecionar os componentes realmente afetados e priorize checks focados em mudanças locais. Reaproveite somente resultados cuja validade por hash, ambiente, ferramenta e configuração ainda possa ser comprovada. Não repita suítes ou compilações aprovadas sem mudança relevante; não remova cobertura para mascarar falhas. Preserve as suítes completas nos marcos de integração, mudanças transversais ou de alto risco e na validação final obrigatória.
+
+Agrupe alterações tecnicamente relacionadas e priorize tarefas que desbloqueiem outras. Evite ciclos de execução fragmentados e análises repetidas. Use compilação incremental e caches existentes quando compatíveis com a configuração; não reinstale dependências, reconstrua imagens ou reinicie serviços sem necessidade demonstrável. O projeto usa execução nativa, sem Docker/Compose. Preserve isolamento entre produtos, bancos e testes mesmo ao reutilizar processos já iniciados.
+
+Antes e durante operações pesadas, observe CPU, memória, swap, pressão de memória e disco; escolha concorrência conservadora e aumente-a somente quando a medição indicar benefício sem contenção. Limite subprocessos e encerre apenas processos comprovadamente travados, mantendo execução legítima e ownership intactos. Paralelize somente trabalhos independentes quando a redução medida de tempo total superar contenção e coordenação.
+
+Registre tempos observados das operações mais relevantes — compilação, checks, testes, gates e fluxos end-to-end — e, quando útil, CPU/memória/swap/duração. Use `tools/orbit` metrics e evidências `.orbit/local` sem publicar conteúdo sensível. Identifique os maiores custos antes de otimizar. Mantenha scripts determinísticos reutilizáveis para verificações previsíveis; reserve raciocínio do agente para decisões arquiteturais, implementação, falhas inéditas e análise de risco. Use buscas direcionadas, evite releituras de fontes inalteradas e mantenha checkpoints compactos. Não reporte estimativas como medições nem declare otimização sem evidência observada.
+
 ## Definição de conclusão do goal
 
 Encerrar o goal após concluir os marcos obrigatórios e registrar evidências reproduzíveis. O relatório de fechamento vincula cada requisito ao teste ou demonstração executado, à versão verificada e ao resultado observado. A demonstração final inclui os dois modos do console, reconciliação e balões por ambas as origens de execução, diffs em modal, migração do acervo, limpeza legada e entrega do próprio Workspace e do Forge.

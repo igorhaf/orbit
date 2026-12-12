@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 
 export type ForgeRunDispatch={
   sourceRuntime:'prod';sourceRunId:string;sourceCardId:string;sourceProjectId:string;actorId:string;
-  cardRevision:number;contextManifestId:string;contextManifestHash:string;promptHash:string;dispatchDigest:string;
+  cardRevision:number;developmentFacetRevision:number;developmentFacetHash:string;contextManifestId:string;contextManifestHash:string;promptHash:string;dispatchDigest:string;
   title:string;prompt:string;workingDirectory:string;action:'analyze'|'implement-feature'|'review-code';
   permissions:string[];writeScope?:string[];
 };

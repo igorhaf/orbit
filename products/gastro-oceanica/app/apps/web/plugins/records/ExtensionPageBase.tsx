@@ -162,7 +162,7 @@ const stateLabel = (state: string, labels?: Record<string, string>) =>
     running: "Em contagem",
     paused: "Pausado",
   })[state] || state;
-export default function ExtensionPage({ pluginId, workspaceId, recordId, embedded=false, onChanged, summaryCards=[], detailAdornment }: { pluginId: string; workspaceId?:string;recordId?:string;embedded?:boolean;onChanged?:()=>Promise<void>;summaryCards?:ExtensionSummaryCard[];detailAdornment?:(detail:Detail)=>ReactNode }) {
+export default function ExtensionPage({ pluginId, workspaceId, recordId, embedded=false, onChanged, summaryCards=[], detailAdornment }: { pluginId: string; workspaceId?:string;recordId?:string;embedded?:boolean;onChanged?:()=>Promise<void>;summaryCards?:ExtensionSummaryCard[];detailAdornment?:(detail:Detail, workspaceId?:string)=>ReactNode }) {
   const searchParams = useSearchParams();
   const [user, setUser] = useState<User | null>(null),
     [plugin, setPlugin] = useState<Plugin | null>(null),
@@ -201,10 +201,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
     [message, setMessage] = useState(""),
     [busy, setBusy] = useState(false),
     [integrity, setIntegrity] = useState<Integrity | null>(null);
-  const [target, setTarget] = useState(""),
-    [targetRevision, setTargetRevision] = useState(1),
-    [relation, setRelation] = useState("reference"),
-    [extensionDays, setExtensionDays] = useState(1);
+  const [extensionDays, setExtensionDays] = useState(1);
   const [file, setFile] = useState<File | null>(null),
     [variant, setVariant] = useState("original"),
     [source, setSource] = useState(""),
@@ -243,6 +240,11 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
   const definition = plugin?.kinds.find(
     (item) => item.id === (editing ? kind : detail?.kind || kind || kindFilter),
   );
+  const titleInstruction = definition?.titlePolicy
+    ? definition.titlePolicy.displayField
+      ? `Na lista, o título será o valor informado em “${definition.schema.properties?.[definition.titlePolicy.displayField]?.title || fieldLabel(definition.titlePolicy.displayField)}”.`
+      : `Na lista, este registro aparecerá com o título “${definition.titlePolicy.value}”.`
+    : null;
   const fieldPermissions = fieldAccessState(definition?.fieldAccess, user?.permissions || [], Boolean(user?.is_root));
   const displayRecordTitle = (row: RecordRow) => {
     const policy = plugin?.kinds.find((item) => item.id === row.kind)?.titlePolicy;
@@ -252,6 +254,12 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
   const renderDetailValue = (key: string, value: unknown) => {
     const schema = definition?.schema.properties?.[key];
     const relationKind = Array.isArray(value) ? schema?.items?.recordKind : typeof value === "string" ? schema?.recordKind : undefined;
+    if (typeof value === "string" && schema?.format === "uuid" && !relationKind) {
+      const related = referenceRows.find((row) => row.id === value);
+      if (!related) return <span className="text-[#626f86]">Registro relacionado indisponível</span>;
+      const query = new URLSearchParams({ workspace, kind: related.kind, record: related.id });
+      return <Link href={`/extensions/${encodeURIComponent(pluginId)}?${query.toString()}`} className="font-medium text-[#0c66e4] hover:underline">{displayRecordTitle(related)}</Link>;
+    }
     const relationIds = Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === "string")
       : typeof value === "string" && relationKind ? [value] : [];
     if (!relationKind || relationIds.length === 0) return typeof value === "object"
@@ -751,8 +759,8 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                         {detail && !rows.some((row) => row.id === payload.form_id) && <option value={String(payload.form_id)}>{String(payload.form_id)} · v{String(payload.form_revision)}</option>}
                       </select>
                     </label>}
-                    {definition?.titlePolicy ? (
-                      <p className="rounded border p-3 text-sm">Título gerido pelo sistema: {definition.titlePolicy.value}</p>
+                    {titleInstruction ? (
+                      <p className="rounded border p-3 text-sm">{titleInstruction}</p>
                     ) : (
                       <label className="block">
                         Título
@@ -814,15 +822,19 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                         {variant === "anonymized" && (
                           <div className="grid gap-3 sm:grid-cols-2">
                             <label>
-                              ID do original
-                              <input
+                              Documento original
+                              <select
                                 required
                                 className={input}
                                 value={source}
                                 onChange={(event) =>
                                   setSource(event.target.value)
                                 }
-                              />
+                              >
+                                <option value="">Selecione o documento original</option>
+                                {source && !rows.some(row => row.id === source) && <option value={source}>Original já vinculado</option>}
+                                {rows.filter(row => row.kind === "document" && row.id !== detail?.id).map(row => <option key={row.id} value={row.id}>{row.title} · v{row.revision}</option>)}
+                              </select>
                             </label>
                             <label>
                               Versão original
@@ -931,7 +943,6 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                         <p>
                           {stateLabel(detail.state, definition?.stateLabels)} · versão {detail.revision}
                         </p>
-                        <p className="break-all text-xs">ID: {detail.id}</p>
                       </div>
                       {detailCanWrite &&
                         (!definition?.immutable?.includes(detail.state) ||
@@ -946,7 +957,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                           </button>
                         )}
                     </div>
-                    {detailAdornment?.(detail)}
+                    {detailAdornment?.(detail, workspace)}
                     {detail.validation_issues !== undefined && detail.validation_issues.length > 0 && (
                       <section
                         aria-label="Validação do registro"
@@ -965,7 +976,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                       </section>
                     )}
                     <dl className="space-y-3">
-                      {Object.entries(detail.payload).map(([key, value]) => (
+                      {Object.entries(detail.payload).filter(([key]) => definition?.schema.properties?.[key]?.["x-orbit-system-managed"] !== true).map(([key, value]) => (
                         <div key={key} className="min-w-0">
                           <dt className="text-sm font-semibold">
                             {fieldLabel(key)}
@@ -1175,71 +1186,15 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                       <summary className="min-h-11 cursor-pointer py-3 font-semibold">
                         Referências a versões · {detail.links.length}
                       </summary>
-                      {detail.links.map((link, index) => (
-                        <p key={index} className="break-all text-sm">
-                          {link.relation} · {link.target_record_id} · v
-                          {link.target_revision}
-                        </p>
-                      ))}
-                      {detailCanWrite && (
-                        <form
-                          className="mt-3 grid gap-3"
-                          onSubmit={(event) => {
-                            event.preventDefault();
-                            void action(() =>
-                              send(
-                                `/extensions/${pluginId}/records/${detail.id}/links`,
-                                "POST",
-                                {
-                                  target_id: target,
-                                  target_revision: targetRevision,
-                                  relation,
-                                  operation_key: operationKey(),
-                                },
-                              ),
-                            );
-                          }}
-                        >
-                          <label>
-                            ID da referência
-                            <input
-                              required
-                              className={input}
-                              value={target}
-                              onChange={(event) =>
-                                setTarget(event.target.value)
-                              }
-                            />
-                          </label>
-                          <label>
-                            Versão
-                            <input
-                              required
-                              type="number"
-                              min={1}
-                              className={input}
-                              value={targetRevision}
-                              onChange={(event) =>
-                                setTargetRevision(Number(event.target.value))
-                              }
-                            />
-                          </label>
-                          <label>
-                            Relação
-                            <input
-                              required
-                              className={input}
-                              value={relation}
-                              onChange={(event) =>
-                                setRelation(event.target.value)
-                              }
-                            />
-                          </label>
-                          <button disabled={busy || (pluginId === "forms" && kind === "submission" && !formSchema)} className={button}>
-                            Fixar referência
-                          </button>
-                        </form>
-                      )}
+                      {detail.links.length ? detail.links.map((link, index) => (
+                        <div key={`${link.target_record_id}:${link.target_revision}:${index}`} className="mt-3 space-y-2 rounded-lg border border-[var(--orbit-border,#dfe1e6)] p-3">
+                          <p className="text-sm font-medium">{(() => {
+                            const referencedRecord = referenceRows.find(row => row.id === link.target_record_id);
+                            return referencedRecord ? displayRecordTitle(referencedRecord) : "Registro relacionado";
+                          })()}</p>
+                          <p className="text-sm text-[var(--orbit-muted,#626f86)]">{link.relation} · versão {link.target_revision}</p>
+                        </div>
+                      )) : <p className="mt-2 text-sm text-[var(--orbit-muted,#626f86)]">Nenhuma referência registrada.</p>}
                     </details>
                     <details>
                       <summary className="min-h-11 cursor-pointer py-3 font-semibold">
@@ -1261,9 +1216,14 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                               <summary className="min-h-11 cursor-pointer py-2">
                                 Ver conteúdo desta versão
                               </summary>
-                              <pre className="whitespace-pre-wrap break-all text-xs">
-                                {JSON.stringify(version.payload, null, 2)}
-                              </pre>
+                              <dl className="space-y-3 py-2">
+                                {Object.entries(version.payload).filter(([key]) => definition?.schema.properties?.[key]?.["x-orbit-system-managed"] !== true).map(([key, value]) => (
+                                  <div key={key} className="min-w-0 border-t pt-2">
+                                    <dt className="text-sm font-semibold">{definition?.schema.properties?.[key]?.title || fieldLabel(key)}</dt>
+                                    <dd className="mt-1 whitespace-pre-wrap break-words text-sm">{typeof value === "boolean" ? value ? "Sim" : "Não" : value === null ? "—" : renderDetailValue(key, value)}</dd>
+                                  </div>
+                                ))}
+                              </dl>
                             </details>
                           </article>
                         ))}

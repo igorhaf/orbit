@@ -1,8 +1,49 @@
 import {HttpException} from '@nestjs/common';
 import {Db} from '../db';
 import {PoolClient} from 'pg';
+import {isDeepStrictEqual} from 'node:util';
+import {scrub} from '../execution/security';
 
 export type CardFacet = 'management' | 'development';
+export type DevelopmentFacetSnapshot = {
+ revision:number;
+ content_hash:string;
+ content:Record<string,unknown>;
+ origin:string;
+ provenance:Record<string,unknown>;
+};
+
+const developmentSnapshotSql = `
+ SELECT f.revision,r.content_hash,f.content,f.origin,f.provenance
+ FROM card_facets f
+ JOIN card_facet_revisions r ON r.card_id=f.card_id AND r.facet=f.facet AND r.revision=f.revision
+ WHERE f.card_id=$1 AND f.facet='development'
+ AND f.content=r.content AND f.origin=r.origin AND f.provenance=r.provenance
+ AND r.content_hash=encode(sha256(convert_to(f.content::text,'UTF8')),'hex')`;
+
+export async function readDevelopmentSnapshot(db:Db|PoolClient,card:string):Promise<DevelopmentFacetSnapshot|null> {
+ const row='one' in db ? await db.one(developmentSnapshotSql,[card]) : (await db.query(developmentSnapshotSql,[card])).rows[0];
+ if(!row) return null;
+ return {revision:Number(row.revision),content_hash:row.content_hash,content:scrub(row.content) as Record<string,unknown>,origin:row.origin,provenance:scrub(row.provenance) as Record<string,unknown>};
+}
+
+export function assertDevelopmentSnapshot(snapshot:DevelopmentFacetSnapshot|null,expectedRevision:number,expectedSnapshot?:DevelopmentFacetSnapshot):asserts snapshot is DevelopmentFacetSnapshot {
+ if(!snapshot || !Number.isSafeInteger(snapshot.revision) || snapshot.revision<1 || snapshot.revision!==expectedRevision || !/^[a-f0-9]{64}$/.test(snapshot.content_hash) || expectedSnapshot && !isDeepStrictEqual(snapshot,expectedSnapshot)) {
+  throw new HttpException('A faceta Desenvolvimento está ausente, inválida ou mudou desde a revisão solicitada.',409);
+ }
+ const {objective,expected_result,acceptance_criteria}=snapshot.content;
+ const nonempty=(value:unknown)=>typeof value==='string' && Boolean(value.trim());
+ if(!nonempty(objective) || !nonempty(expected_result) || !(nonempty(acceptance_criteria) || Array.isArray(acceptance_criteria) && acceptance_criteria.length>0 && acceptance_criteria.every(nonempty))) {
+  throw new HttpException('A faceta Desenvolvimento exige objetivo, resultado esperado e critérios de aceitação.',409);
+ }
+}
+
+export function developmentDemand(snapshot:DevelopmentFacetSnapshot):string {
+ const fields=['description','functional_guidance','objective','expected_result','acceptance_criteria','components','dependencies'];
+ const content=Object.fromEntries(fields.filter(field=>Object.hasOwn(snapshot.content,field)).map(field=>[field,snapshot.content[field]]));
+ return `## Desenvolvimento (revisão ${snapshot.revision})\n${JSON.stringify(content,null,2)}`;
+}
+
 function validJson(value:unknown):boolean {
  if(value===null || typeof value==='boolean') return true;
  if(typeof value==='string') return !value.includes('\0');
@@ -32,11 +73,12 @@ export async function readCardFacets(db:Db,card:string) {
  return Object.fromEntries((['management','development'] as const).map(facet=>{const row=rows.find(item=>item.facet===facet);return [facet,row?{...row,revision:Number(row.revision),empty:false,legacy_pending:false}:{facet,revision:0,content:{},empty:true,legacy_pending:true}]}));
 }
 export async function writeCardFacet(db:Db,card:string,actor:string,facet:string,body:Record<string,unknown>) {
- validateFacetPatch(facet,body);
+ if(!body || typeof body!=='object' || Array.isArray(body) || Reflect.ownKeys(body).some(key=>key!=='content' && key!=='expected_revision' && key!=='request_key') || 'reconciliation' in body) throw new HttpException('Campos de faceta inválidos.',400);
+ const input=validateFacetPatch(facet,body);
  const client=await db.pool.connect();
  try {
   await client.query('BEGIN');
-  const result=await writeCardFacetInTransaction(client,card,actor,facet,body);
+  const result=await persistCardFacet(client,card,actor,input);
   await client.query('COMMIT');
   return result;
  } catch(error){await client.query('ROLLBACK');throw error} finally{client.release()}
@@ -44,7 +86,10 @@ export async function writeCardFacet(db:Db,card:string,actor:string,facet:string
 
 // Only a confirmed, authorized acceptance may permit replacing existing content.
 export async function writeCardFacetInTransaction(client:PoolClient,card:string,actor:string,facet:string,body:Record<string,unknown>,options:{allowReplacement?:boolean}={}) {
-  const input=validateFacetPatch(facet,body);
+ return persistCardFacet(client,card,actor,validateFacetPatch(facet,body),options);
+}
+
+async function persistCardFacet(client:PoolClient,card:string,actor:string,input:ReturnType<typeof validateFacetPatch>,options:{allowReplacement?:boolean}={}) {
   // The card lock serializes first writes as well as retries for either facet.
   const locked=await client.query('SELECT id FROM cards WHERE id=$1 FOR UPDATE',[card]);
   if(!locked.rows.length) throw new HttpException('Cartão não encontrado.',404);

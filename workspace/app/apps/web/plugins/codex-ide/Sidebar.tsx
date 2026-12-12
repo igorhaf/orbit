@@ -12,6 +12,11 @@ import {createPostRunReconciler,reconciliationExecutionKey,type PostRunResult} f
 import {Modal} from '@/components/ui';
 import './sidebar.css';
 
+type Selection={model:string;effort:string};
+type ReconciliationOptions={models:Array<{id:string;label:string;efforts:string[];defaultEffort:string;isDefault:boolean}>;selection:Selection|null};
+function reconciliationOptionsPath(environment:string){
+  return `/codex-ide/reconciliation-models?environmentId=${encodeURIComponent(environment)}`;
+}
 type ReconciliationTarget={id:string;name:string;boardId:string;boardTitle:string;planningAvailable:boolean;projectName?:string};
 type PlanningSession={id:string;projectId:string;title:string;createdAt:string;environmentId:string;boardId:string};
 type PlanningRead={thread:{id:string;turns:Array<{id:string;status:string;items:Array<{id:string;type:string;text?:string;content?:Array<{text?:string}>}>}>};activeTurnId:string|null;partials:Array<{id:string;text:string}>};
@@ -45,6 +50,39 @@ export function CodexIdeSidebar(){
   const [executeAfterReconcile,setExecuteAfterReconcile]=useState(false),[executionTargets,setExecutionTargets]=useState<Record<string,string>>({});
   const [review,setReview]=useState<FileScopeEvidence|null>(null);
   const [busy,setBusy]=useState(false),[error,setError]=useState('');
+
+  const [options,setOptions]=useState<(ReconciliationOptions&{environment:string})|null>(null);
+  const [optionsError,setOptionsError]=useState(''),[optionsReload,setOptionsReload]=useState(0);
+  const [savingSelection,setSavingSelection]=useState(false);
+  const pendingRequest=useRef<{signature:string;key:string;history:ReconciliationMemory}|null>(null);
+  const currentOptions=options?.environment===environment?options:null;
+  const selection=currentOptions?.selection;
+  const selectedModel=currentOptions?.models.find(model=>model.id===selection?.model);
+  const validSelection=!selection||Boolean(selectedModel?.efforts.includes(selection.effort));
+
+  const clearReconciliationOptions=()=>{
+    setOptions(null);
+    setOptionsError('');
+  };
+
+  useEffect(()=>{
+    if(!open||!write||view!=='codex'||!environment)return;
+    let active=true;
+    void api<ReconciliationOptions>(reconciliationOptionsPath(environment))
+      .then(result=>{if(active){setOptions({...result,environment});setOptionsError('');}})
+      .catch(()=>{if(active)setOptionsError('Não foi possível carregar as opções do Forge.');});
+    return()=>{active=false;};
+  },[open,write,view,environment,optionsReload]);
+
+  const saveSelection=async(value:Selection|null)=>{
+    if(!currentOptions||savingSelection)return;
+    setSavingSelection(true);setOptionsError('');
+    try{
+      const saved=await send<{selection:Selection|null}>(reconciliationOptionsPath(environment),'PUT',value??{});
+      setOptions(current=>current===currentOptions?{...current,selection:saved.selection}:current);
+    }catch(failure){setOptionsError((failure as Error).message);}
+    finally{setSavingSelection(false);}
+  };
 
   const reconcileRun=useRef(createPostRunReconciler(runId=>api<PostRunResult>(`/codex-ide/reconcile-run/${encodeURIComponent(runId)}`),runId=>send<PostRunResult>('/codex-ide/reconcile-run','POST',{runId}))).current;
   const updateExecution=useCallback((messageId:string,execution:ConsoleExecution)=>setMessages(items=>items.map(message=>message.id===messageId?{...message,execution}:message)),[]);
@@ -181,13 +219,17 @@ export function CodexIdeSidebar(){
     return()=>{mounted=false};
   },[allowed,open,view,environment,followExecution]);
   const submit=async()=>{
-    const prompt=text.trim(),execute=executeAfterReconcile;if(!prompt||busy||!write||!environment)return;
+    const prompt=text.trim(),execute=executeAfterReconcile;if(!prompt||busy||!write||!environment||!currentOptions||!validSelection||savingSelection)return;
     const history:ReconciliationMemory=messages.filter(message=>message.environmentId===environment).slice(-8).flatMap<ReconciliationMemory[number]>(message=>message.role==='user'?[{role:'user',text:message.text.slice(0,1200)}]:message.result?[{role:'assistant',summary:message.result.summary.slice(0,800),cards:message.result.cards.slice(0,8).map(card=>({id:card.id,title:card.title,state:card.state,...(card.version?{version:card.version}:{})}))}]:[]);
-    const messageId=crypto.randomUUID();
-    setMessages(items=>[...items,{id:messageId,role:'user',text:prompt,environmentId:environment,execute}]);
-    setBusy(true);setError('');setText('');
+    const signature=JSON.stringify([environment,prompt,execute,selection]);
+    if(pendingRequest.current?.signature!==signature)pendingRequest.current={signature,key:crypto.randomUUID(),history};
+    const attempt=pendingRequest.current;
+    setBusy(true);setError('');
     try{
-      const result=await send<ReconciliationResult>('/codex-ide/reconcile-cards','POST',{environmentId:environment,prompt,history,requestKey:messageId,execute});
+      const result=await send<ReconciliationResult>('/codex-ide/reconcile-cards','POST',{environmentId:environment,prompt,history:attempt.history,requestKey:attempt.key,execute,...selection});
+      pendingRequest.current=null;
+      setText('');
+      setMessages(items=>items.some(item=>item.id===attempt.key)?items:[...items,{id:attempt.key,role:'user',text:prompt,environmentId:environment,execute}]);
       const responseId=result.reconciliationId||crypto.randomUUID();
       setMessages(items=>[...items,{id:responseId,role:'assistant',text:result.summary,result,environmentId:environment,execute}]);
       if(execute&&result.reconciliationStatus==='completed')void prepareDirectExecution(responseId,result);
@@ -201,16 +243,16 @@ export function CodexIdeSidebar(){
     {!open?<button className="ci-ear" onClick={()=>setOpen(true)} aria-label="Abrir atividade de IA"><Terminal size={18}/><span>IA</span></button>:
     <aside className={`ci-panel ${wide?'ci-wide':''}`} aria-label="Assistente e atividade de IA">
       <header className="ci-header">
-        <button className="ci-icon" aria-label="Atividade" onClick={()=>{setError('');setView('activity');}}><Activity size={18}/></button>
+        <button className="ci-icon" aria-label="Atividade" onClick={()=>{setError('');clearReconciliationOptions();setView('activity');}}><Activity size={18}/></button>
         <button className="ci-icon" aria-label="Reconciliar demandas com Codex" onClick={()=>{setError('');setView('codex');}}><Terminal size={18}/></button>
-        <button className="ci-icon" aria-label="Conversar com Codex no Forge" onClick={()=>{setError('');setView('planning');}}><span aria-hidden>◌</span></button>
+        <button className="ci-icon" aria-label="Conversar com Codex no Forge" onClick={()=>{setError('');clearReconciliationOptions();setView('planning');}}><span aria-hidden>◌</span></button>
         <strong>{view==='codex'?'Contexto das demandas':view==='planning'?'Conversa Codex no Forge':'Atividade de IA'}</strong>
         <button className="ci-icon" aria-label={wide?'Reduzir painel':'Ampliar painel'} onClick={()=>setWide(!wide)}>{wide?<Minimize2 size={16}/>:<Maximize2 size={16}/>}</button>
-        <button className="ci-icon" aria-label="Fechar" onClick={()=>setOpen(false)}><X size={18}/></button>
+        <button className="ci-icon" aria-label="Fechar" onClick={()=>{clearReconciliationOptions();setOpen(false);}}><X size={18}/></button>
       </header>
       {(view==='codex'||view==='planning')&&<div className="ci-context">
         <label className="ci-target-label" htmlFor="codex-context-environment">Ambiente e quadro</label>
-        <select id="codex-context-environment" aria-label="Ambiente das demandas" disabled={busy||planningBusy} value={environment} onChange={event=>{setPlanningRead(null);setPlanningSession('');setEnvironment(event.target.value);}}>
+        <select id="codex-context-environment" aria-label="Ambiente das demandas" disabled={busy||planningBusy||savingSelection} value={environment} onChange={event=>{clearReconciliationOptions();setPlanningRead(null);setPlanningSession('');setEnvironment(event.target.value);}}>
           <option value="">{targets.length?'Selecione um ambiente':'Nenhum quadro disponível'}</option>
           {targets.map(item=><option key={item.id} value={item.id}>{item.name} · {item.boardTitle}{view==='planning'&&!item.planningAvailable?' · projeto de IA não configurado':''}</option>)}
         </select>
@@ -282,9 +324,34 @@ export function CodexIdeSidebar(){
         <button className="ci-icon" type="submit" disabled={planningBusy||!planningSession||!planningText.trim()} aria-label="Enviar mensagem ao Forge"><ArrowUp size={18}/></button>
       </form>}
       {view==='codex'&&write&&<form className="ci-composer" onSubmit={event=>{event.preventDefault();void submit();}}>
+        <div className="ci-reconciliation-options">
+          <label>Modelo
+            <select value={selection?.model??''} disabled={!currentOptions||busy||savingSelection} onChange={event=>{
+              const model=currentOptions?.models.find(option=>option.id===event.target.value);
+              void saveSelection(model?{model:model.id,effort:model.defaultEffort}:null);
+            }}>
+              <option value="">Padrão do Forge</option>
+              {selection&&!selectedModel&&<option disabled value={selection.model}>Modelo indisponível</option>}
+              {currentOptions?.models.map(model=><option key={model.id} value={model.id}>{model.label}</option>)}
+            </select>
+          </label>
+          <label>Esforço
+            <select value={selection?.effort??''} disabled={!selectedModel||busy||savingSelection} onChange={event=>{
+              if(selection)void saveSelection({...selection,effort:event.target.value});
+            }}>
+              {!selection&&<option value="">Padrão do Forge</option>}
+              {selection&&!validSelection&&<option disabled value={selection.effort}>Esforço indisponível</option>}
+              {selectedModel?.efforts.map(effort=><option key={effort} value={effort}>{effort}</option>)}
+            </select>
+          </label>
+          <button type="button" disabled={busy||savingSelection||!environment} onClick={()=>{clearReconciliationOptions();setOptionsReload(count=>count+1);}}>Atualizar opções</button>
+        </div>
+        {optionsError&&<p role="alert">{optionsError}</p>}
+        {!optionsError&&!currentOptions&&environment&&<p role="status">Carregando opções do Forge…</p>}
+        {!validSelection&&<p role="alert">A preferência salva está indisponível. Escolha outra combinação ou selecione Padrão do Forge.</p>}
         <label className="ci-direct-execution"><input type="checkbox" checked={executeAfterReconcile} disabled={busy} onChange={event=>setExecuteAfterReconcile(event.target.checked)}/> Atualizar cartões e executar a demanda no Forge</label>
-        <textarea aria-label="Contexto para reconciliar nas demandas" placeholder="Descreva a mudança de contexto que deve refletir nos cards" value={text} maxLength={20_000} onChange={event=>setText(event.target.value)}/>
-        <button className="ci-icon" type="submit" disabled={busy||!text.trim()||!environment} aria-label="Reconciliar demandas"><ArrowUp size={18}/></button>
+        <textarea aria-label="Contexto para reconciliar nas demandas" placeholder="Descreva a mudança de contexto que deve refletir nos cards" value={text} disabled={busy} maxLength={20_000} onChange={event=>setText(event.target.value)}/>
+        <button className="ci-icon" type="submit" disabled={busy||savingSelection||!text.trim()||!currentOptions||!validSelection} aria-label="Reconciliar demandas"><ArrowUp size={18}/></button>
       </form>}
     </aside>}
     {review&&<EvidenceReview evidence={review} onClose={()=>setReview(null)}/>}

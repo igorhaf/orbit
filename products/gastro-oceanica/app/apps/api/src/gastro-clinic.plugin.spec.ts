@@ -44,10 +44,11 @@ test('Gastro clinic contribution declares patient, professional and appointment 
     scheduled: 'Agendado', confirmed: 'Confirmado', waiting: 'Aguardando atendimento', no_show: 'Não compareceu', completed: 'Paciente atendido', cancelled: 'Cancelado',
   });
   assert.deepEqual(appointment.hiddenTransitions, ['cancelled']);
-  assert.deepEqual(appointment.detailActions?.[0].transition?.reasonChoices?.map(option => option.label), [
+  const cancelAppointment = appointment.detailActions?.find(action => action.id === 'cancel-appointment');
+  assert.deepEqual(cancelAppointment?.transition?.reasonChoices?.map(option => option.label), [
     'Desmarcado pela clínica', 'Desmarcado pelo paciente', 'Paciente não compareceu', 'Outro motivo', 'Não excluir',
   ]);
-  assert.equal(appointment.detailActions?.[0].transition?.noOpValue, 'Não excluir');
+  assert.equal(cancelAppointment?.transition?.noOpValue, 'Não excluir');
   assert.doesNotThrow(() => new PluginRegistry().register({
     id: 'gastro-appointment-contract', name: 'Gastro appointment contract', version: '1.0.0',
     capabilities: [{ id: 'manage', name: 'Manage appointments', permissions: ['plugin.gastro-clinic.appointment.write'] }],
@@ -57,7 +58,7 @@ test('Gastro clinic contribution declares patient, professional and appointment 
   assert.equal(encounter.initial, 'in_progress');
   assert.deepEqual(encounter.transitions, { in_progress: ['completed'], completed: [] });
   assert.deepEqual(encounter.immutable, ['completed']);
-  assert.deepEqual(Object.keys(encounter.schema.properties || {}).sort(), ['patient_id', 'professional_id']);
+  assert.deepEqual(Object.keys(encounter.schema.properties || {}).sort(), ['appointment_id', 'note', 'patient_id', 'professional_id']);
   assert.ok(gastroClinicPlugin.contributions?.recordKinds?.patient.sensitiveFields?.includes('display_name'));
   assert.ok(gastroClinicPlugin.contributions?.recordKinds?.patient.sensitiveFields?.includes('birth_date'));
   assert.ok(gastroClinicPlugin.contributions?.recordKinds?.patient.sensitiveFields?.includes('mobile_phone'));
