@@ -113,7 +113,7 @@ function loadCore(){
   const before=new Set(Object.keys(require.cache));require('tsx/cjs/api').register();
   const manifest=require(paths[0]),compiler=require(paths[1]),repository=require(paths[2]);
   const added=Object.keys(require.cache).filter(path=>!before.has(path));
-  assert.deepEqual(added.filter(path=>path.startsWith(join(root,'packages/orbit-core/src/'))).sort(),[...paths].sort());
+  assert.deepEqual(added.filter(path=>path.startsWith(join(root,'packages/orbit-core/src/'))).sort(),[...paths,join(root,'packages/orbit-core/src/execution/discovery-journal-contract.ts')].sort());
   assert.ok(!added.some(path=>/\/apps\/api\/src\//.test(path)),'no product Db/bootstrap/quotas/provider imported');
   return {...manifest,...compiler,...repository};
 }

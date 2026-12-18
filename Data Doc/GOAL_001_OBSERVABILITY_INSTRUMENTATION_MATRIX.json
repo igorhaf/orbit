@@ -880,11 +880,12 @@
       ],
       "reason": null,
       "responsibility": "Executar ferramentas locais conforme autorização.",
-      "source": "forge/app/apps/api/src/execution",
-      "implementationStatus": "partial",
+      "source": "packages/orbit-core/src/execution/local-tool-executor.ts",
+      "implementationStatus": "implemented",
       "sourceFamilies": [
         "tools"
-      ]
+      ],
+      "latestCheckpoint": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json"
     },
     {
       "id": "diff",
@@ -3715,10 +3716,11 @@
     },
     "tools": {
       "tables": [
+        "card_runs",
         "workspace_codex_run_logs",
         "workspace_codex_runs"
       ],
-      "availableMetrics": "Execução de ferramenta determinística registrada.",
+      "availableMetrics": "Recibos reais de execução local e remota: duração, bytes estruturados de entrada e saída, falha e código de subprocesso quando observado.",
       "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
       "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
     },
@@ -3884,5 +3886,82 @@
     24,
     168,
     720
-  ]
+  ],
+  "latestLocalToolCheckpoint": {
+    "evidence": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+    "liveRuns": [
+      {
+        "runId": "b10a4685-977d-47e0-9e3e-6159e5ad1021",
+        "status": "success",
+        "metrics": [
+          {
+            "events": 2,
+            "failures": 0,
+            "operationCounters": {
+              "toolFailures": {
+                "sum": 0,
+                "known": 2,
+                "latest": 0,
+                "latestAt": "2026-12-18T20:38:44.451059-03:00"
+              },
+              "toolsExecuted": {
+                "sum": 2,
+                "known": 2,
+                "latest": 1,
+                "latestAt": "2026-12-18T20:38:44.451059-03:00"
+              },
+              "toolInputBytes": {
+                "sum": 87,
+                "known": 2,
+                "latest": 67,
+                "latestAt": "2026-12-18T20:38:44.451059-03:00"
+              },
+              "toolResultBytes": {
+                "sum": 2691,
+                "known": 2,
+                "latest": 2583,
+                "latestAt": "2026-12-18T20:38:44.451059-03:00"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "runId": "0367b290-a6c3-4045-905a-56bdeb52df36",
+        "status": "failed",
+        "metrics": [
+          {
+            "events": 1,
+            "failures": 1,
+            "operationCounters": {
+              "toolFailures": {
+                "sum": 1,
+                "known": 1,
+                "latest": 1,
+                "latestAt": "2026-12-18T20:38:54.087865-03:00"
+              },
+              "toolsExecuted": {
+                "sum": 1,
+                "known": 1,
+                "latest": 1,
+                "latestAt": "2026-12-18T20:38:54.087865-03:00"
+              },
+              "toolInputBytes": {
+                "sum": 50,
+                "known": 1,
+                "latest": 50,
+                "latestAt": "2026-12-18T20:38:54.087865-03:00"
+              },
+              "toolResultBytes": {
+                "sum": 0,
+                "known": 1,
+                "latest": 0,
+                "latestAt": "2026-12-18T20:38:54.087865-03:00"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "architecture-operations",
+  "revision": 6,
+  "previousDigest": "8577ab0755b69be98f7fdbb47bf84d00afabdd1d5c0aede63120ba12d5b41aaa",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T23:46:36.641Z",
+  "contentHash": "2c560691970acdc2754077cd9e728869a24e5a799a63ebdb0041b0546eef7e74",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-local-tools-v2-review-shared-architecture-operations",
+    "mode": "implementation",
+    "reviewFingerprint": "b80f2718eddc62d1bf8b9aecc595eaac34a2caa03785064e8db2c70247bd56ee",
+    "reviewedAt": "2026-12-18T23:46:36.512Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "b5bce5843b24c522429289d2229ac484efe874bf5aea903bbb5255beb2d29940",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "666987ebb9512215398ba7560edb5c6b3c322f45528d4dcee64f2b9ec9090923",
+    "checks": [
+      {
+        "id": "be81aa89-39cd-4fb7-9bdd-61f75ea3b449",
+        "evidenceHash": "8dda56b0cb7ef52f3b6f71fd9e012beaf61492fcbbf1bcf4ec185281fc94684d",
+        "executedAt": "2026-12-18T23:46:36.506Z",
+        "sourceFingerprint": "071a15691cb0ad85779af0859a94a441cffb753af79643bc34c54d69473733c4",
+        "status": "passed"
+      }
+    ],
+    "commit": "1753016409c63fa495b5a7717be0274ee52d7556",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture-observation.mjs",
+      "hash": "86e0256a49d07ff56f6f0e03218769323d192811859e8bc59f1e1f5ce78efafc",
+      "previousHash": "86e0256a49d07ff56f6f0e03218769323d192811859e8bc59f1e1f5ce78efafc",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture-observation.test.mjs",
+      "hash": "d20c75d478005c4d47f1df8d5aded2d21bbd6c73c406dd7e6d783466edae9d1e",
+      "previousHash": "d20c75d478005c4d47f1df8d5aded2d21bbd6c73c406dd7e6d783466edae9d1e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "hash": "24fb4b05f6bdd86ab3661cec240851935256e94aeb024546afb79a2e6f772c9f",
+      "previousHash": "8e931ae51c4dd042c67d50800b871d77074639d9c5a4d68f6f606fc4be67ff2d",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "hash": "8dfbb8d4cb55d777f91aa97a94a7517806b11ae4b9fe750d04b5ce76334b058e",
+      "previousHash": "c2e77e8f3b3eb54d35561c398ad2295a990fe502b411d5ed12c922dbe284d8a7",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "hash": "9f3d4610638046714bf884b156fed719d43289a134adbfd76eaac6546e3704b5",
+      "previousHash": "9f3d4610638046714bf884b156fed719d43289a134adbfd76eaac6546e3704b5",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "hash": "111e21e2d27a5eb053a6fbb1ed257700fc818d432bddb43fe60098cea0706687",
+      "previousHash": "111e21e2d27a5eb053a6fbb1ed257700fc818d432bddb43fe60098cea0706687",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/dependency-cycles.mjs",
+      "hash": "b4eb933f85ed91889b8f904fcb325a9ff9e7d58bc96843417ce3df0f6379bd16",
+      "previousHash": "f16058f5077df53eb06912b9e12e60afc72fba1771a90e47f3f739bfadeaed9d",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/dsr-telemetry.mjs",
+      "hash": "455b3bc3564c3a31d6b30fefca103ace4ebfc740762546e635c915222286cd75",
+      "previousHash": "455b3bc3564c3a31d6b30fefca103ace4ebfc740762546e635c915222286cd75",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge.mjs",
+      "hash": "7fc6c0cef50bd85c716917956dba906ce4062f5f730338a35ffee6c553b07647",
+      "previousHash": "81b7628d371ca85e52f925b1361cbe8fc3c5b6780b3df31b31674da445d168fa",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/preflight.mjs",
+      "hash": "8b7ce74c326329f513c0920792d705f4873c7c6a6d725208612577648095218e",
+      "previousHash": "8b7ce74c326329f513c0920792d705f4873c7c6a6d725208612577648095218e",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json",
+      "hash": "7f9b672fc3659319cc76927fac3284ac048822bd79c68e13330afd0eba5ed1f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "PSR, DSR, KR, OKE e DA possuem recibos de observação, reconciliação, recuperação ou impacto, conforme a fonte. O Registry atual tem 124 componentes, 246 relações e 25 fluxos, com referências de contratos, versões e histórico; a leitura autenticada verificou as quatro origens operacionais. Relações estruturais e observações de execução possuem evidências distintas.",
+    "O inventário físico acrescenta análise determinística de componentes fortemente conexos e classificação de imports. O grafo observado passou de 23 grupos de ciclos a zero; a revisão explícita de responsabilidades ainda tem 14 dependências canônicas pendentes.",
+    "Foram extraídas as portas de persistência, arquivos de backup, revisão editorial e operações de host. A auditoria atual registra zero ciclos e zero violações nos 260 caminhos de responsabilidade explicitamente classificados; o Core bloqueia ambos. Os módulos ainda não classificados são uma limitação registrada.",
+    "O Architecture Registry registra o LTE implementado e associa seus contratos, recibos e métricas observadas. O gate de dependências conserva zero ciclos e violações nas fronteiras classificadas.",
+    "A revisão 5 (8577ab0755b69be98f7fdbb47bf84d00afabdd1d5c0aede63120ba12d5b41aaa) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "fa1e247c4f46c9437f3608d2b6d25f17b3673aa78699c97801e31d877c5a605e"
+}

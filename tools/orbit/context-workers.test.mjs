@@ -24,6 +24,7 @@ process.env.TSX_TSCONFIG_PATH=join(root,'forge/app/apps/api/tsconfig.json');
 require('tsx/cjs/api').register();
 const api=join(root,'forge/app/apps/api/src');
 const {CardExecutionService}=require(join(api,'execution/execution.service.ts'));
+const {composeExecutionHostOperations}=require(join(api,'execution/host-adapters.ts'));
 const {ProjectRegistry}=require(join(api,'execution/project-registry.ts'));
 const {PluginRegistry}=require(join(api,'execution/registries.ts'));
 const {emptyConfig}=require(join(api,'execution/types.ts'));
@@ -146,7 +147,7 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
  const bus={boardChanged(){},commentChanged(){},promptProgress(_b,_c,event){events.push(event)}};
  const projects=new ProjectRegistry(db),knowledgeReadRoots=[],documentRead=projects.document.bind(projects);projects.document=async(project,...args)=>{if(dynamicKnowledge&&args[0]==='knowledge')knowledgeReadRoots.push(project.root);return documentRead(project,...args)};const plugins=new PluginRegistry();plugins.register({id:'ai',name:'Fixture AI contract',version:'1.0.0',actions:[],capabilities:[]});plugins.register({id:'prompts',name:'Fixture Prompts contract',version:'1.0.0',actions:[],capabilities:[]});
  const selectionRead=projects.revalidateSelection.bind(projects);projects.revalidateSelection=async(project,user,sources,...args)=>{if(journalEnabled&&sources.some(source=>source.id==='document:skills/selected'))journalReadRoots.push(project.root);return selectionRead(project,user,sources,...args)};
- const generic=new CardExecutionService(db,features,projects,bus,plugins,{});
+ const generic=new CardExecutionService(db,features,projects,bus,plugins,composeExecutionHostOperations(db));
  const enqueueGeneric=(cardId,userId,body={})=>generic.enqueue(cardId,userId,{expected_development_facet_revision:1,...body});
  const assertCompiled=(queue,id,prompt)=>{
   const record=manifests.filter(row=>row.queue===queue&&row.run_id===id).sort((a,b)=>b.turn-a.turn)[0];assert.ok(record,'executor must have an immutable manifest');

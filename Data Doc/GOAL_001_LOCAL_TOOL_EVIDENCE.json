@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T23:42:43.944801+00:00",
+  "coreVersion": "1.19.166",
+  "liveRunEvidence": {
+    "cardId": "a623607b-1acc-4a85-8240-e8b308cfbf18",
+    "facetRevision": 2,
+    "cardRevision": 1,
+    "runs": {
+      "success": {
+        "runId": "b10a4685-977d-47e0-9e3e-6159e5ad1021",
+        "status": "success",
+        "valid": true,
+        "tools": [
+          {
+            "tool": "inspect-file",
+            "status": "completed",
+            "durationMs": 3,
+            "inputBytes": 20,
+            "resultBytes": 108,
+            "exitCode": null,
+            "data": {
+              "path": "README.md",
+              "bytes": 207,
+              "sha256": "9140229529d1cc50509da206929809fad71c848e81849fb515129c5e91f3b039"
+            }
+          },
+          {
+            "tool": "dependency-inventory",
+            "status": "completed",
+            "durationMs": 4100,
+            "inputBytes": 67,
+            "resultBytes": 2583,
+            "exitCode": 0,
+            "data": {
+              "sourceFingerprint": "431849f63f59479d01dfc3efa7645505e64ce210ddae115bdaced3075db2ec39",
+              "node": {
+                "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+                "layer": "execution",
+                "owner": "@orbit/core-source"
+              },
+              "outgoingCount": 2,
+              "incomingCount": 8
+            }
+          }
+        ],
+        "verification": {
+          "kind": "local_tool_receipts",
+          "receipts": [
+            {
+              "tool": "inspect-file",
+              "inputBytes": 20,
+              "validation": "independent_file_hash",
+              "resultBytes": 108
+            },
+            {
+              "tool": "dependency-inventory",
+              "inputBytes": 67,
+              "validation": "receipt_contract",
+              "resultBytes": 2583
+            }
+          ]
+        },
+        "telemetry": {
+          "status": "available",
+          "events": [
+            {
+              "phase": "local_tool_dependency-inventory",
+              "status": "success",
+              "durationMs": 4100,
+              "exitCode": 0,
+              "product": "workspace"
+            },
+            {
+              "phase": "local_tool_inspect-file",
+              "status": "success",
+              "durationMs": 3,
+              "exitCode": null,
+              "product": "workspace"
+            }
+          ],
+          "metrics": [
+            {
+              "events": 2,
+              "failures": 0,
+              "operationCounters": {
+                "toolFailures": {
+                  "sum": 0,
+                  "known": 2,
+                  "latest": 0,
+                  "latestAt": "2026-12-18T20:38:44.451059-03:00"
+                },
+                "toolsExecuted": {
+                  "sum": 2,
+                  "known": 2,
+                  "latest": 1,
+                  "latestAt": "2026-12-18T20:38:44.451059-03:00"
+                },
+                "toolInputBytes": {
+                  "sum": 87,
+                  "known": 2,
+                  "latest": 67,
+                  "latestAt": "2026-12-18T20:38:44.451059-03:00"
+                },
+                "toolResultBytes": {
+                  "sum": 2691,
+                  "known": 2,
+                  "latest": 2583,
+                  "latestAt": "2026-12-18T20:38:44.451059-03:00"
+                }
+              }
+            }
+          ]
+        },
+        "model": null,
+        "aiUsage": null
+      },
+      "failure": {
+        "runId": "0367b290-a6c3-4045-905a-56bdeb52df36",
+        "status": "failed",
+        "valid": true,
+        "tools": [
+          {
+            "tool": "inspect-file",
+            "status": "failed",
+            "durationMs": 0,
+            "inputBytes": 50,
+            "resultBytes": 0,
+            "exitCode": null,
+            "data": null
+          }
+        ],
+        "telemetry": {
+          "status": "available",
+          "events": [
+            {
+              "phase": "local_tool_inspect-file",
+              "status": "failed",
+              "durationMs": 0,
+              "exitCode": null,
+              "product": "workspace"
+            }
+          ],
+          "metrics": [
+            {
+              "events": 1,
+              "failures": 1,
+              "operationCounters": {
+                "toolFailures": {
+                  "sum": 1,
+                  "known": 1,
+                  "latest": 1,
+                  "latestAt": "2026-12-18T20:38:54.087865-03:00"
+                },
+                "toolsExecuted": {
+                  "sum": 1,
+                  "known": 1,
+                  "latest": 1,
+                  "latestAt": "2026-12-18T20:38:54.087865-03:00"
+                },
+                "toolInputBytes": {
+                  "sum": 50,
+                  "known": 1,
+                  "latest": 50,
+                  "latestAt": "2026-12-18T20:38:54.087865-03:00"
+                },
+                "toolResultBytes": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-18T20:38:54.087865-03:00"
+                }
+              }
+            }
+          ]
+        },
+        "model": null,
+        "aiUsage": null
+      }
+    }
+  },
+  "remoteCategories": {
+    "cardId": "a623607b-1acc-4a85-8240-e8b308cfbf18",
+    "facetRevision": 2,
+    "cardRevision": 1,
+    "runId": "fac5ada6-d26c-4891-abf5-f79a2fc9ae93",
+    "result": {
+      "status": "success",
+      "error": null,
+      "tools": [
+        {
+          "tool": "git-status",
+          "status": "completed",
+          "durationMs": 140,
+          "exitCode": 0,
+          "inputBytes": 2,
+          "resultBytes": 4715,
+          "keys": [
+            "clean",
+            "changes",
+            "entries",
+            "omitted"
+          ]
+        },
+        {
+          "tool": "git-diff-summary",
+          "status": "completed",
+          "durationMs": 149,
+          "exitCode": 0,
+          "inputBytes": 16,
+          "resultBytes": 4476,
+          "keys": [
+            "lines",
+            "staged",
+            "omitted"
+          ]
+        },
+        {
+          "tool": "coverage-plan",
+          "status": "completed",
+          "durationMs": 153,
+          "exitCode": 0,
+          "inputBytes": 115,
+          "resultBytes": 848,
+          "keys": [
+            "total",
+            "batches",
+            "pending",
+            "complete",
+            "remaining",
+            "reviewQueue",
+            "classifications",
+            "validatedPercent",
+            "conditionalCoveragePercent",
+            "deterministicPendingPercent"
+          ]
+        },
+        {
+          "tool": "efficiency",
+          "status": "completed",
+          "durationMs": 185,
+          "exitCode": 0,
+          "inputBytes": 58,
+          "resultBytes": 13520,
+          "keys": [
+            "note",
+            "measurements",
+            "measurementCount",
+            "observedTokenComparisons"
+          ]
+        },
+        {
+          "tool": "validation-plan",
+          "status": "completed",
+          "durationMs": 3141,
+          "exitCode": 0,
+          "inputBytes": 67,
+          "resultBytes": 729,
+          "keys": [
+            "ok",
+            "checks",
+            "checkCount",
+            "verificationStatus"
+          ]
+        },
+        {
+          "tool": "template-plan",
+          "status": "completed",
+          "durationMs": 918,
+          "exitCode": 0,
+          "inputBytes": 47,
+          "resultBytes": 1297,
+          "keys": [
+            "mode",
+            "files",
+            "knowledge",
+            "writeCount",
+            "writePaths",
+            "destination"
+          ]
+        }
+      ],
+      "verification": {
+        "kind": "local_tool_receipts",
+        "receipts": [
+          {
+            "tool": "git-status",
+            "inputBytes": 2,
+            "validation": "receipt_contract",
+            "resultBytes": 4715
+          },
+          {
+            "tool": "git-diff-summary",
+            "inputBytes": 16,
+            "validation": "receipt_contract",
+            "resultBytes": 4476
+          },
+          {
+            "tool": "coverage-plan",
+            "inputBytes": 115,
+            "validation": "receipt_contract",
+            "resultBytes": 848
+          },
+          {
+            "tool": "efficiency",
+            "inputBytes": 58,
+            "validation": "receipt_contract",
+            "resultBytes": 13520
+          },
+          {
+            "tool": "validation-plan",
+            "inputBytes": 67,
+            "validation": "receipt_contract",
+            "resultBytes": 729
+          },
+          {
+            "tool": "template-plan",
+            "inputBytes": 47,
+            "validation": "receipt_contract",
+            "resultBytes": 1297
+          }
+        ]
+      },
+      "model": null,
+      "aiUsage": null
+    }
+  },
+  "forgeValidationAction": {
+    "schemaVersion": 1,
+    "tool": "validation-run",
+    "status": "completed",
+    "durationMs": 2761,
+    "inputBytes": 42,
+    "resultBytes": 652,
+    "exitCode": 0,
+    "data": {
+      "ok": true,
+      "verificationStatus": "passed",
+      "checks": [
+        {
+          "id": "plugin-compatibility",
+          "cwd": ".",
+          "status": "passed",
+          "evidenceHash": "612a1e75238e1e3a910cb9659dbec6626136bd2fa859d65e6f829d7e9b634bc2",
+          "elapsedMs": 440
+        },
+        {
+          "id": "orbit-tooling",
+          "cwd": ".",
+          "status": "passed",
+          "evidenceHash": "fbd3e712810ba381a44371da94b35d325345c91f5b417dbeeca4edefb6a8965b",
+          "elapsedMs": 142
+        }
+      ],
+      "checkCount": 2
+    }
+  },
+  "developerRuntimeOnly": true,
+  "architectureGate": {
+    "cycleGate": "passed",
+    "boundaryGate": "passed"
+  },
+  "tests": {
+    "focal": {
+      "pass": 26,
+      "fail": 0,
+      "skip": 7
+    },
+    "typecheckForge": "passed",
+    "compatibility": "passed"
+  },
+  "efficiency": {
+    "basis": "observed-count",
+    "unit": "bytes",
+    "before": 11653,
+    "after": 2583,
+    "reductionPercent": 77.83,
+    "sourceFingerprint": "431849f63f59479d01dfc3efa7645505e64ce210ddae115bdaced3075db2ec39",
+    "incoming": 8,
+    "outgoing": 2,
+    "publicDeclarations": 9,
+    "qualification": "Comparação da representação JSON compacta integral com o resultado focal do mesmo inventário e fingerprint. A resposta focal seleciona metadados, relações completas do arquivo e declarações públicas deste caso. Não mede tokens de uma chamada hipotética."
+  },
+  "limits": [
+    "A leitura de hash é conferida independentemente. Os demais recibos remotos têm validação estrutural, identidade de ferramenta e reautorização.",
+    "A geração é planejada no plugin; execução de templates e scripts autorizados usa o workflow determinístico já implantado.",
+    "O run de falha foi intencional, com arquivo inexistente; o código de processo é nulo quando não houve subprocesso.",
+    "O recibo do último checkpoint registra testes com skips por ambiente. A suíte completa do CI ainda precisa concluir."
+  ]
+}

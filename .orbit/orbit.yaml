@@ -52,6 +52,7 @@ knowledge_retrieval:
     - shared/deterministic-efficiency
 plugins:
   - filesystem
+  - local-tools
 permissions:
   - filesystem.read
   - filesystem.write

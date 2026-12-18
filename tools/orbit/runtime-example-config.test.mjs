@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname, isAbsolute, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createNativeDevPlan } from './native-dev.mjs';
 import { loadRuntimeHostConfig } from './runtime-host-config.mjs';
@@ -53,8 +53,9 @@ test('four runtimes declare isolated database examples, matching endpoints and h
     assert.equal(one('WEB_ORIGIN'), `http://localhost:${webPort}`);
     assert.equal(one('API_PUBLIC_URL'), `http://localhost:${apiPort}`);
     assert.equal(one('ORBIT_API_PROXY_URL'), `http://127.0.0.1:${apiPort}`);
-    assert.equal(one('ORBIT_NATIVE_ROOT'), resolve(root, runtime.app));
-    assert.equal(one('ORBIT_DEVELOPMENT_ROOT'), resolve(root, runtime.app));
+    const exampleRoot=one('ORBIT_NATIVE_ROOT');
+    assert.ok(isAbsolute(exampleRoot)&&exampleRoot.endsWith('/'+runtime.app), `${runtime.id} example must identify its owning app`);
+    assert.equal(one('ORBIT_DEVELOPMENT_ROOT'), exampleRoot);
 
     for (const key of ['DROPBOX_REDIRECT_URI', 'GOOGLE_CALENDAR_REDIRECT_URI', 'MICROSOFT_REDIRECT_URI']) {
       const callback = values.get(key)?.[0];

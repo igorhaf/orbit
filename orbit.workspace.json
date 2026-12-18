@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.163",
+      "version": "1.19.166",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -1843,6 +1843,22 @@
         {
           "source": "src/execution/host-operations.ts",
           "target": "apps/api/src/execution/host-operations.ts"
+        },
+        {
+          "source": "src/execution/local-tool-contract.ts",
+          "target": "apps/api/src/execution/local-tool-contract.ts"
+        },
+        {
+          "source": "src/execution/local-tool-executor.ts",
+          "target": "apps/api/src/execution/local-tool-executor.ts"
+        },
+        {
+          "source": "src/plugins/local-tools.plugin.ts",
+          "target": "apps/api/src/plugins/local-tools.plugin.ts"
+        },
+        {
+          "source": "src/execution/local-tool-executor.spec.ts",
+          "target": "apps/api/src/execution/local-tool-executor.spec.ts"
         }
       ]
     },

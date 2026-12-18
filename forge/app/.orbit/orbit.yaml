@@ -14,7 +14,7 @@ execution:
     knowledge: [architecture]
     rules: [coding, git]
 agents: [developer, qa, forge-reconciler, forge-reviewer, workspace-orchestrator]
-plugins: [filesystem]
+plugins: [filesystem, local-tools]
 permissions:
   - filesystem.read
   - filesystem.write

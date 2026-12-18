@@ -16,6 +16,7 @@ require('tsx/cjs/api').register();
 const ts=require('typescript');
 const {ProjectRegistry}=require(join(root,'forge/app/apps/api/src/execution/project-registry.ts'));
 const {CardExecutionService}=require(join(root,'forge/app/apps/api/src/execution/execution.service.ts'));
+const {composeExecutionHostOperations}=require(join(root,'forge/app/apps/api/src/execution/host-adapters.ts'));
 const {PluginRegistry}=require(join(root,'forge/app/apps/api/src/execution/registries.ts'));
 const {emptyConfig}=require(join(root,'forge/app/apps/api/src/execution/types.ts'));
 // Evaluate the actual prompt service with only its quota function replaced. Never create
@@ -76,7 +77,7 @@ test('actual queues route only to the pinned isolated checkout, preserving revis
  const bus={boardChanged(){},promptProgress(_b,_c,event){events.push(event)}};
  const project={id:projectId,name:'Fixture',root:workspace,resourcesRoot:workspace,config:{},warnings:[],resources:[]};
  const projects=Object.assign(new ProjectRegistry(db),{get:async()=>project});
- const generic=new CardExecutionService(db,features,projects,bus,new PluginRegistry(),{});
+ const generic=new CardExecutionService(db,features,projects,bus,new PluginRegistry(),composeExecutionHostOperations(db));
  let terminal;
  Object.assign(generic.runs,{stage:async()=>{},finish:async(run,status,result,error)=>{terminal={status,result,error}}});
  const config={...emptyConfig(),enabled:true,project_id:projectId,executor:'plugin',action:'fixture',permissions:[],context:{write_scope:['shared.txt']}};

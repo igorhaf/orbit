@@ -1,6 +1,6 @@
 import {contextTransferEventsSql,connectionMeasurements,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,normalizeConnectionWindow,budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,normalizeModelCostReceipt,type ModelCostReceipt,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 import type { Db } from './db';
-import {architectureOperationEventsSql,operationWindowCtes,type OperationCounters} from './architecture-operations';
+import {architectureOperationEventsSql,operationWindowCtes,localToolReceiptsCte,localToolEventsSql,type OperationCounters} from './architecture-operations';
 import {dsrEventsSql,dsrWindowCtes,type ReconciliationWindow} from './dsr-observability';
 
 export type ArchitectureProduct='forge'|'workspace'|'rumo'|'gastro-oceanica';
@@ -65,6 +65,9 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
           r.input->>'agent',NULL::text,NULL::text,l.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
         FROM workspace_codex_run_logs l JOIN workspace_codex_runs r ON r.source_run_id=l.source_run_id
         WHERE l.created_at>=${since} AND l.stage='executor' AND r.input->>'executor'='plugin' AND r.input->>'action'='execute'
+          AND r.input @> '{"integrations":[{"plugin":"filesystem","action":"read"}]}'::jsonb
+        UNION ALL
+        ${localToolEventsSql}
         UNION ALL
         SELECT ('workspace_validation:'||source_run_id)::text,'independent_validation','filesystem_read_verified','success',source_card_id,source_run_id,source_project_id,card_revision,
           input->>'agent',NULL::text,NULL::text,finished_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
@@ -108,7 +111,7 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
         AND ($7::text IS NULL OR product=$7::text)
     `;
     const rows=await db.query<{events:SourceEvent[];metrics:SourceMetric[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[]}>(`
-      WITH filtered AS MATERIALIZED (${observedSql}),
+      WITH ${localToolReceiptsCte}, filtered AS MATERIALIZED (${observedSql}),
       ${modelCostReceiptsCtes('forge')},
       ${connectionWindowCtes()},
       ${budgetWindowCtes(true)},

@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {isAbsolute} from 'node:path';
+import {isRemoteReadPath,remoteLocalToolPermissions} from './local-tool-contract';
 import type {Integration} from './types';
 
 export type ForgeRunDispatch={
@@ -16,11 +16,18 @@ export function assertForgeExecutor(config:{executor?:string|null;action?:string
     if(!['analyze','implement-feature','review-code'].includes(String(config.action))||config.integrations?.length)throw new Error('Contrato de execução Codex inválido no Forge.');
     return;
   }
-  if(config.executor!=='plugin'||config.action!=='execute'||config.model||config.permissions.length!==1||config.permissions[0]!=='filesystem.read'||!Array.isArray(config.integrations)||!config.integrations.length||config.integrations.length>10)throw new Error('Contrato de execução de plugin inválido no Forge.');
+  if(config.executor!=='plugin'||config.action!=='execute'||config.model||!Array.isArray(config.integrations)||!config.integrations.length||config.integrations.length>10)throw new Error('Contrato de execução de plugin inválido no Forge.');
+  const required=new Set<string>();
   for(const integration of config.integrations){
-    const path=integration?.config?.path;
-    if(!integration||Object.keys(integration).some(key=>!['plugin','action','config'].includes(key))||integration.plugin!=='filesystem'||integration.action!=='read'||!integration.config||Object.keys(integration.config).length!==1||typeof path!=='string'||!path.trim()||path.length>1000||isAbsolute(path)||path.includes('\\')||path.includes('\0')||path.split('/').some(part=>part==='..'||part==='.'))throw new Error('Action sem autorização remota de leitura do Forge.');
+    if(!integration||Object.keys(integration).some(key=>!['plugin','action','config'].includes(key)))throw new Error('Action sem autorização remota de leitura do Forge.');
+    if(integration.plugin==='filesystem'&&integration.action==='read'&&integration.config&&Object.keys(integration.config).length===1&&isRemoteReadPath(integration.config.path))required.add('filesystem.read');
+    else{
+      const permissions=remoteLocalToolPermissions(integration);
+      if(!permissions)throw new Error('Action sem autorização remota de leitura do Forge.');
+      for(const permission of permissions)required.add(permission);
+    }
   }
+  if(config.permissions.length!==required.size||!config.permissions.every(permission=>required.has(permission))||new Set(config.permissions).size!==required.size)throw new Error('Contrato de permissões de plugin inválido no Forge.');
 }
 
 function canonical(value:unknown):string{

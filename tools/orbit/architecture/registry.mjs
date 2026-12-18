@@ -54,7 +54,7 @@ const entries = [
   ['prompt_engine','Prompt Engine','partial','forge/app/apps/api/src/plugins/ai/prompt-sessions.ts'],
   ['delivery','Delivery Pipeline','partial','forge/app/apps/api/src/delivery/runner.ts'],
   ['codex','Codex Bridge','implemented','forge/app/apps/api/src/plugins/codex-ide'],
-  ['tools','Local Tool Executor','partial','packages/orbit-core/src/execution/plugin-action-executor.ts'],
+  ['tools','Local Tool Executor','implemented','packages/orbit-core/src/execution/local-tool-executor.ts'],
   ['diff','Diff Analyzer','partial','tools/orbit/diff-analysis.mjs'],
   ['gate','Integration Gate','partial','packages/orbit-core/src/git/integration-gate.ts'],
   ['git','Git / Releases','partial','packages/orbit-core/src/git/git.plugin.ts'],

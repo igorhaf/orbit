@@ -367,6 +367,17 @@
       "evidence": [
         "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "local-tool-dependency-result-bytes",
+      "scope": "Inventário focal da mesma fonte com fingerprint idêntico e mesmas relações de entrada/saída, representação JSON compacta integral e resultado estruturado do LTE",
+      "unit": "bytes",
+      "basis": "observed-count",
+      "before": 11653,
+      "after": 2583,
+      "evidence": [
+        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json"
+      ]
     }
   ]
 }

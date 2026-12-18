@@ -1,0 +1,3 @@
+id: local-tools
+name: Ferramentas locais
+actions: [inspect-file, git-status, git-diff-summary, dependency-inventory, coverage-plan, efficiency, validation-plan, validation-run, template-plan]

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "prod",
   "directory": "Data Doc/Functional Catalog/prod",
-  "sourceCommit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
-  "coreSourceVersion": "1.19.163",
+  "sourceCommit": "1753016409c63fa495b5a7717be0274ee52d7556",
+  "coreSourceVersion": "1.19.166",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -2601,7 +2601,9 @@
       "configuredEnabled": true,
       "dependencies": [],
       "children": [],
-      "dependents": [],
+      "dependents": [
+        "local-tools"
+      ],
       "blockedBy": [],
       "configurable": false,
       "capabilities": [
@@ -2642,10 +2644,10 @@
       "contributions": {},
       "source": {
         "path": "workspace/app/apps/api/src/execution/registries.ts",
-        "line": 337,
-        "sha256": "5cd59eedc69dd98bf21aa975a97a7d4f960ddd3af15275c247321cb4937dac75"
+        "line": 338,
+        "sha256": "ff8d69551e2cdc57722b3e8172f73733377ad4a07b98b5e97f88abdebb840c63"
       },
-      "sourceKind": "registered-factory",
+      "sourceKind": "static-declaration",
       "routePolicies": []
     },
     {
@@ -2840,6 +2842,282 @@
           "admission": "session-and-permission"
         }
       ]
+    },
+    {
+      "id": "local-tools",
+      "name": "Ferramentas locais",
+      "version": "1.0.0",
+      "description": "Operações determinísticas autorizadas de engenharia e inspeção.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "filesystem"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "inspect",
+          "name": "Inspeção de fontes",
+          "permissions": [
+            "filesystem.read"
+          ]
+        },
+        {
+          "id": "analyze",
+          "name": "Análise determinística",
+          "permissions": [
+            "filesystem.read",
+            "process.execute"
+          ]
+        },
+        {
+          "id": "validate",
+          "name": "Executar validação",
+          "permissions": [
+            "filesystem.read",
+            "filesystem.write",
+            "process.execute"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "inspect-file",
+          "name": "Inspecionar arquivo",
+          "permissions": [
+            "filesystem.read"
+          ],
+          "requiredCapabilities": [
+            "inspect"
+          ],
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "id": "git-status",
+          "name": "Estado Git",
+          "permissions": [
+            "filesystem.read",
+            "process.execute"
+          ],
+          "requiredCapabilities": [
+            "analyze"
+          ],
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false
+          }
+        },
+        {
+          "id": "git-diff-summary",
+          "name": "Resumo do diff Git",
+          "permissions": [
+            "filesystem.read",
+            "process.execute"
+          ],
+          "requiredCapabilities": [
+            "analyze"
+          ],
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "staged": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "id": "dependency-inventory",
+          "name": "Inventário de dependências",
+          "permissions": [
+            "filesystem.read",
+            "process.execute"
+          ],
+          "requiredCapabilities": [
+            "analyze"
+          ],
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "id": "coverage-plan",
+          "name": "Planejar cobertura",
+          "permissions": [
+            "filesystem.read",
+            "process.execute"
+          ],
+          "requiredCapabilities": [
+            "analyze"
+          ],
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "matrix": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "classification": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "matrix",
+              "classification"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "id": "efficiency",
+          "name": "Comparar eficiência",
+          "permissions": [
+            "filesystem.read",
+            "process.execute"
+          ],
+          "requiredCapabilities": [
+            "analyze"
+          ],
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "id": "validation-plan",
+          "name": "Planejar validação",
+          "permissions": [
+            "filesystem.read",
+            "process.execute"
+          ],
+          "requiredCapabilities": [
+            "analyze"
+          ],
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "id": "validation-run",
+          "name": "Executar validação selecionada",
+          "permissions": [
+            "filesystem.read",
+            "filesystem.write",
+            "process.execute"
+          ],
+          "requiredCapabilities": [
+            "validate"
+          ],
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "id": "template-plan",
+          "name": "Planejar geração por template",
+          "permissions": [
+            "filesystem.read",
+            "process.execute"
+          ],
+          "requiredCapabilities": [
+            "analyze"
+          ],
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "product",
+                  "plugin"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/local-tools.plugin.ts",
+        "line": 4,
+        "sha256": "c2d487d1c15d40faef32eb61584b12557e0bf268f95094b52af4fac3b459b4fb"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
     },
     {
       "id": "notebooks",
@@ -5310,26 +5588,39 @@
       "pluginIds": [
         "software-development",
         "codex-ide",
-        "workspace-cards"
+        "workspace-cards",
+        "local-tools"
       ],
-      "statement": "Workspace coordena demandas de engenharia. A política permite o contexto de desenvolvimento ao Forge e Workspace, reservando a execução local de código ao Forge. A fila remota conserva a identidade da execução recebida.",
+      "statement": "Workspace coordena demandas de engenharia. A política permite o contexto de desenvolvimento ao Forge e Workspace, reservando a execução local de código ao Forge. A fila remota conserva a identidade da execução recebida. As ferramentas locais de leitura autorizadas têm contrato de argumentos e permissões exato e são executadas no Forge. O catálogo de execução do Workspace apresenta somente as ações remotas permitidas.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
           "line": 4,
-          "sha256": "8430237123911581273c1097a8fd61004b7b86546a8642572a93a51a5300441d",
+          "sha256": "2b3706e1fede5d9986bb3a5ba76f4631670f659e25e74b1be3d7263338d42ee8",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
           "line": 30,
-          "sha256": "8430237123911581273c1097a8fd61004b7b86546a8642572a93a51a5300441d",
+          "sha256": "2b3706e1fede5d9986bb3a5ba76f4631670f659e25e74b1be3d7263338d42ee8",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/workspace-run-repository.ts",
           "line": 70,
           "sha256": "6f663906ce726258d4d795485e2a704bb3c88af7e806597682c6fa83677039c4",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+          "line": 15,
+          "sha256": "e32dcf01347f2d0d3d9abe795efeb9ccb65c7ae2ace0cca1067a4bce8199df97",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/forge-run-contract.ts",
+          "line": 14,
+          "sha256": "e0df82f913bb8f6aae7e3a43ccbfee6c60b92d546f8abb1cff7d8bbe4ef4d9e8",
           "status": "current"
         }
       ],
@@ -5510,7 +5801,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 185,
-          "sha256": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31",
+          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b",
           "status": "current"
         },
         {
@@ -5637,7 +5928,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 894,
-          "sha256": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31",
+          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b",
           "status": "current"
         },
         {
@@ -5672,7 +5963,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 156,
-          "sha256": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31",
+          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b",
           "status": "current"
         },
         {
@@ -5695,8 +5986,49 @@
         }
       ],
       "status": "current"
+    },
+    {
+      "id": "ferramentas-locais-deterministicas",
+      "pluginIds": [
+        "local-tools",
+        "filesystem"
+      ],
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
+          "line": 4,
+          "sha256": "c2d487d1c15d40faef32eb61584b12557e0bf268f95094b52af4fac3b459b4fb",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+          "line": 15,
+          "sha256": "e32dcf01347f2d0d3d9abe795efeb9ccb65c7ae2ace0cca1067a4bce8199df97",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
+          "line": 33,
+          "sha256": "1003cc32bf4b6e75923e13d4fc2ff32a429b889790a93c65eedba0fecfbaf969",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/execution.service.ts",
+          "line": 1048,
+          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b",
+          "status": "current"
+        },
+        {
+          "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+          "line": 92,
+          "sha256": "b05a0a1611bf3507e3e02dbc4f6ad83da26da5d4b8d3f09f4f5e4b6caf286b2e",
+          "status": "current"
+        }
+      ],
+      "status": "current"
     }
   ],
-  "fingerprint": "957e78aeae9b26ec23d2398e3badf0d6a199f37a3efa814ae98ced36252f8657",
-  "capturedAt": "2026-12-18T23:08:19.237Z"
+  "fingerprint": "836e9272cd02b48889bc0ec75e0ccfab2f52bbfe450694a00ca1273585850c0d",
+  "capturedAt": "2026-12-18T23:46:21.716Z"
 }

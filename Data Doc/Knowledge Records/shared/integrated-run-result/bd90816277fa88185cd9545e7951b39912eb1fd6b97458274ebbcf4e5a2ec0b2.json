@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "integrated-run-result",
+  "revision": 6,
+  "previousDigest": "71417063a4f9d13a421a46c42e6da3792f05c04b07d455719e0f66f795e4e82e",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T23:46:39.973Z",
+  "contentHash": "7e48784621340ff23d9f3e0d94814ee50d046ace386d8b1f17699acc7d05e315",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-local-tools-v2-review-shared-integrated-run-result",
+    "mode": "implementation",
+    "reviewFingerprint": "4ef2bd7f05a013ff897b15a75a3166e336f4b93cb55ca275e4cfbbbb61eabfd0",
+    "reviewedAt": "2026-12-18T23:46:39.812Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "a0f08a846dc2ac2c720923cb70243fc474f718dcef9413b5fcc6763006e6f835",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "666987ebb9512215398ba7560edb5c6b3c322f45528d4dcee64f2b9ec9090923",
+    "checks": [
+      {
+        "id": "b3a24ab5-b842-4bb3-9e36-cc07b5e7c0f2",
+        "evidenceHash": "4e4670d95de7d453ee7c47a8842cca4c774dfb70922a59a3fa9dbf8aa2c99a27",
+        "executedAt": "2026-12-18T23:46:39.807Z",
+        "sourceFingerprint": "f896be57593ea7cccbb37d3a390ec0f74218c3d8783ae690aefc6a4fc1d5429d",
+        "status": "passed"
+      }
+    ],
+    "commit": "1753016409c63fa495b5a7717be0274ee52d7556",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-cards/src/cards-dependencies.ts",
+      "hash": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b",
+      "previousHash": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b",
+      "previousHash": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "e32dcf01347f2d0d3d9abe795efeb9ccb65c7ae2ace0cca1067a4bce8199df97",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture-run.mjs",
+      "hash": "9d57f8ccdf3abf25ec2e7e243f260a05f0fccb6612dfe39b8faaf5929936dfa5",
+      "previousHash": "9d57f8ccdf3abf25ec2e7e243f260a05f0fccb6612dfe39b8faaf5929936dfa5",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json",
+      "hash": "7f9b672fc3659319cc76927fac3284ac048822bd79c68e13330afd0eba5ed1f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+      "hash": "a56ad0f34f17530b1b4fb5a03517040dff34a82b1c16ea08fffeedb03ada1579"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "O resultado histórico do run integrado Workspace → Forge comprova leitura determinística, autorização e vínculo de dependências, revisão e manifesto; o recibo preserva tempos e identidade da observação. O contrato atual conserva esse caminho e acrescenta recuperação para engenharia assistida sob política explícita. O run histórico não é uma nova execução.",
+    "O serviço passou a receber catálogo de modelos e composição de executores por portas, mantendo a composição compatível como padrão. Os resultados de runs anteriores preservam a evidência por digest.",
+    "A execução utiliza o contrato de operações de host e o catálogo de referências do PCR sem alterar a semântica do resultado ou da autorização. Os resultados anteriores continuam vinculados aos seus manifests.",
+    "O novo Card de validação produziu recibos remotos de sucesso e falha, sem mudar o run integrado anterior. O OAM correlacionou os resultados ao run e ao Card.",
+    "A revisão 5 (71417063a4f9d13a421a46c42e6da3792f05c04b07d455719e0f66f795e4e82e) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "bd90816277fa88185cd9545e7951b39912eb1fd6b97458274ebbcf4e5a2ec0b2"
+}

@@ -21,6 +21,9 @@ import type {IsolatedCheckoutRequest} from './isolated-checkout';
 import type {Project} from './project-registry';
 import {orbitContextRuntime} from '../orbit-architecture';
 import {relative,resolve} from 'node:path';
+import {createReadStream} from 'node:fs';
+import {realpath} from 'node:fs/promises';
+import {isIsolatedLocalTool,isRemoteLocalToolAction,verifyLocalToolReceipt,localToolFailureOutput} from './local-tool-contract';
 import {isDeepStrictEqual} from 'node:util';
 import type {PoolClient} from 'pg';
 import {captureIsolationRequest,validateIsolationRequest,withIsolatedCheckout} from './isolated-checkout';
@@ -33,7 +36,7 @@ import {CardLayoutsService} from '../plugins/card-layouts';
 import {runProjectChecks,validateProjectChecks} from './project-checks';
 import {captureFileScope,validateWriteScope} from './file-scope';
 import {HttpException,Inject,Injectable,OnModuleInit,OnModuleDestroy,Optional} from '@nestjs/common';
-import {randomUUID} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import {DATABASE_PORT,type DatabasePort} from '../database-port';
 import {FeaturesService} from '../features';
 import {OrbitEvents} from '../orbit-events';
@@ -101,6 +104,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     this.runs=new RunRepository(db);this.workspaceRuns=new WorkspaceRunRepository(db);this.context=new ContextBuilder(db,projects);
     this.executors=(executorComposition??this.hostOperations.composeExecutors)(this.plugins,this.notifications);
     this.plugins.register(filesystemPlugin());
+    this.hostOperations.registerLocalTools(this.plugins);
   }
   private async captureExecutionSnapshots(client:PoolClient,runId:string,cardId:string){
     if(!this.snapshotContributors?.length)return;
@@ -136,7 +140,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const validProject=!project||!(project.contextWarnings??project.warnings).length;
     const ceiling=project&&validProject?stringList(project.config.permissions,'permissions'):[];
     const allowed=new Set<string>(validProject?permissions.filter(permission=>(granted.has('*')||granted.has(permission))&&(!project||(ceiling.length?ceiling:['filesystem.read','process.execute']).includes(permission))):[]);
-    const availablePlugins=validProject?this.plugins.discover([...allowed],project?stringList(project.config.plugins,'plugins'):undefined):[];
+    const availablePlugins=validProject?this.plugins.discover([...allowed],project?stringList(project.config.plugins,'plugins'):undefined).map(plugin=>String(orbitContextRuntime)==='prod'&&plugin.id==='local-tools'?{...plugin,actions:plugin.actions.filter(action=>isRemoteLocalToolAction(action.id))}:plugin):[];
     const executors=this.executors.catalog()
       .filter(executor=>(executor.id!=='codex'||this.plugins.isEnabled('ai'))&&(executor.id!=='plugin'||availablePlugins.some(plugin=>plugin.actions.length)))
       .map(executor=>({...executor,actions:validProject?executor.actions.filter(action=>action.permissions.every(permission=>allowed.has(permission))):[]}))
@@ -777,7 +781,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         if(executor.id!==run.executor)throw new Error('Executor atual não corresponde ao snapshot do run.');
         if(!['codex','plugin'].includes(run.executor))throw new Error('Executor sem contrato de checkout isolado homologado pelo host.');
         assertIsolatedChecksForEnqueue(project.config.post_execution_checks);
-        for(const integration of run.input.config.integrations)if(integration.plugin!=='filesystem'||integration.action!=='read')throw new Error('Action sem autoridade de isolamento homologada.');
+        for(const integration of run.input.config.integrations)if(!(integration.plugin==='filesystem'&&integration.action==='read')&&!isIsolatedLocalTool(integration.plugin,integration.action))throw new Error('Action sem autoridade de isolamento homologada.');
       }
       let completedResult:ExecutionResult|undefined;
       let coordinationWrites:Promise<unknown>=Promise.resolve();
@@ -872,7 +876,8 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     }catch(error){
       const cancelled=userCancelled();
       const diagnostic=diagnoseRecoveryFailure(error,aiUsage,recoveryWorkspaceState);
-      const failureOutput=aiUsage?{summary:'Consumo observado na execução encerrada.',outputs:[],aiUsage}:undefined;
+      const toolFailure=localToolFailureOutput(error);
+      const failureOutput=toolFailure?{...toolFailure,...(aiUsage?{aiUsage}:{})}:aiUsage?{summary:'Consumo observado na execução encerrada.',outputs:[],aiUsage}:undefined;
       await this.runs.finish(run,cancelled?'cancelled':'failed',!cancelled&&run.input.recovery_policy?{...(failureOutput??{summary:'Falha diagnosticada pelo host de execução.',outputs:[]}),recoveryDiagnostic:diagnostic}:failureOutput,redact((error as Error).message));
       if(!controller.signal.aborted){const card=await this.card(run.card_id,run.user_id).catch(()=>null);if(card)await this.features.notify(run.user_id,card.board_id,run.card_id,'card_execution','Falha na execução',`A execução do cartão “${run.input.card.title}” falhou: ${redact((error as Error).message)}`)}
     }finally{clearInterval(heartbeat);this.controllers.delete(run.id);const row=await this.db.one('SELECT board_id FROM lists WHERE id=(SELECT list_id FROM cards WHERE id=$1)',[run.card_id]);if(row)this.events.boardChanged(row.board_id,'orbit')}
@@ -1006,13 +1011,17 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if(deterministic){
         const allowed=stringList(project.config.permissions,'permissions');
         if(allowed.length&&!allowed.includes('filesystem.read')||!stringList(project.config.plugins,'plugins').includes('filesystem')||validateProjectChecks(project.config.post_execution_checks).length)throw new Error('O projeto Forge não autoriza esta leitura determinística.');
-        for(const integration of input.integrations!)this.plugins.validate(integration,input.permissions);
+        const selectedPlugins=stringList(project.config.plugins,'plugins');
+        for(const integration of input.integrations!){
+          if(!selectedPlugins.includes(integration.plugin))throw new Error('Ferramenta indisponível para este projeto Forge.');
+          this.plugins.validate(integration,input.permissions);
+        }
       }
       const action=executor.actions.find(item=>item.id===input.action);
       if(!action||action.permissions.some(permission=>!input.permissions.includes(permission)))throw new Error('A ação do executor exige permissões que não foram autorizadas.');
       await this.workspaceRuns.stage(id,'context','Manifesto e contexto autorizados pelo Workspace.');
       await withWorkspaceWriteLease(this.db,{queue:'workspace_remote_runs',runId:id,cardId:input.sourceCardId,projectId:project.id,projectRoot:project.root,workingDirectory,signal:controller.signal},async lease=>{
-        await this.workspaceRuns.stage(id,'executor',deterministic?'Executando leitura determinística na raiz validada do Forge.':'Executando Codex na raiz validada do Forge.');
+        await this.workspaceRuns.stage(id,'executor',deterministic?'Executando ferramentas determinísticas na raiz validada do Forge.':'Executando Codex na raiz validada do Forge.');
         const verifyScope=!deterministic&&input.writeScope?.length?await captureFileScope(project.root,input.writeScope):null;
         try{
         await lease.assertActive();await reauthorize();await lease.assertActive();
@@ -1032,17 +1041,34 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         }finally{if(closeRemoteBridge)await closeRemoteBridge();}
         if(!output||typeof output.summary!=='string'||!Array.isArray(output.outputs)||output.outputs.length>30||Buffer.byteLength(JSON.stringify(output))>199744)throw new Error('Resultado do executor inválido.');
         if(deterministic){
-          await this.workspaceRuns.stage(id,'verification','Verificando as leituras por comparação direta com os arquivos autorizados.');
-          if(output.outputs.length!==input.integrations!.length)throw new Error('Quantidade de leituras divergente.');
+          await this.workspaceRuns.stage(id,'verification','Verificando leituras e recibos das ferramentas autorizadas.');
+          if(output.outputs.length!==input.integrations!.length)throw new Error('Quantidade de resultados divergente.');
           const reads:{path:string;sha256:string;bytes:number}[]=[];
+          const receipts:{tool:string;validation:'independent_file_hash'|'receipt_contract';inputBytes:number;resultBytes:number}[]=[];
           for(const [index,integration] of input.integrations!.entries()){
             controller.signal.throwIfAborted();
-            const path=String(integration.config!.path),item=output.outputs[index],current=await readResource(project.root,path);
-            if(item.type!=='text'||item.label!==path||item.value!==current||containsSecretText(current))throw new Error('Leitura não verificada ou contém material reservado.');
-            reads.push({path,sha256:hashContextText(current),bytes:Buffer.byteLength(current)});
+            const item=output.outputs[index];
+            if(integration.plugin==='filesystem'){
+              const path=String(integration.config!.path),current=await readResource(project.root,path);
+              if(item.type!=='text'||item.label!==path||item.value!==current||containsSecretText(current))throw new Error('Leitura não verificada ou contém material reservado.');
+              reads.push({path,sha256:hashContextText(current),bytes:Buffer.byteLength(current)});
+              continue;
+            }
+            const receipt=verifyLocalToolReceipt(item,integration.action);
+            let validation:'independent_file_hash'|'receipt_contract'='receipt_contract';
+            if(integration.action==='inspect-file'){
+              const file=await safePath(project.root,String(integration.config!.path),'file',10_000_000);
+              const hash=createHash('sha256');let bytes=0;
+              for await(const chunk of createReadStream(file,{signal:controller.signal})){bytes+=chunk.length;if(bytes>10_000_000)throw new Error('Arquivo alterado durante a verificação.');hash.update(chunk);}
+              const current={path:relative(await realpath(project.root),file).replaceAll('\\','/'),bytes,sha256:hash.digest('hex')};
+              if(!isDeepStrictEqual(receipt.data,current))throw new Error('Fingerprint de arquivo divergente da inspeção.');
+              validation='independent_file_hash';
+            }
+            receipts.push({tool:receipt.tool,validation,inputBytes:receipt.inputBytes,resultBytes:receipt.resultBytes});
           }
           await reauthorize();
-          output.outputs.push({type:'verification',label:'Verificação independente das leituras',value:{kind:'read_only_filesystem',reads}});
+          if(reads.length)output.outputs.push({type:'verification',label:'Verificação independente das leituras',value:{kind:'read_only_filesystem',reads}});
+          if(receipts.length)output.outputs.push({type:'verification',label:'Recibos de ferramentas verificados',value:{kind:'local_tool_receipts',receipts}});
           if(Buffer.byteLength(JSON.stringify(output))>199744)throw new Error('Resultado verificado excede o limite.');
         }
         if(!deterministic&&targetChecks.length){if(verifyScope)await verifyScope();await this.workspaceRuns.stage(id,'verification','Executando verificações obrigatórias do projeto no Forge.');await runProjectChecks(project.root,targetChecks,90000,AbortSignal.any([controller.signal,lease.signal]));if(verifyScope)await verifyScope();}
@@ -1060,8 +1086,9 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       await this.workspaceRuns.finish(id,'success',output);
     }catch(error){
       const diagnostic=diagnoseRecoveryFailure(error,aiUsage,recoveryWorkspaceState);
-      const existingOutput=output??(aiUsage?{summary:'Consumo observado na execução encerrada.',outputs:[],aiUsage}:undefined);
-      const failureOutput=deterministic?undefined:!recoveryEnabled||controller.signal.aborted?existingOutput:{...(existingOutput??{summary:'Falha diagnosticada pelo host de execução.',outputs:[]}),...(aiUsage?{aiUsage}:{}),recoveryDiagnostic:diagnostic};
+      const toolFailure=localToolFailureOutput(error);
+      const existingOutput=output??toolFailure??(aiUsage?{summary:'Consumo observado na execução encerrada.',outputs:[],aiUsage}:undefined);
+      const failureOutput=deterministic?toolFailure:!recoveryEnabled||controller.signal.aborted?existingOutput:{...(existingOutput??{summary:'Falha diagnosticada pelo host de execução.',outputs:[]}),...(aiUsage?{aiUsage}:{}),recoveryDiagnostic:diagnostic};
       await this.workspaceRuns.finish(id,controller.signal.aborted?'cancelled':'failed',failureOutput,redact((error as Error).message));
     }
     finally{clearInterval(heartbeat);this.workspaceRunControllers.delete(id)}

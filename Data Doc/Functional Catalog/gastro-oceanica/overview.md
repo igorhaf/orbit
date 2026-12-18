@@ -1,6 +1,6 @@
 # Catálogo funcional · gastro-oceanica
 
-Identidade gastro-oceanica, contrato Core 1.0.1, fonte compartilhada 1.19.163. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade gastro-oceanica, contrato Core 1.0.1, fonte compartilhada 1.19.166. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/gastro-oceanica/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -75,7 +75,7 @@ Registro documents/review. review (Revisão independente): estado inicial draft.
 ## filesystem · Arquivos do projeto
 
 Versão 1.0.0 · active. Descrição não declarada.
-Dependências nenhuma declarada.  Fonte products/gastro-oceanica/app/apps/api/src/execution/registries.ts:337.
+Dependências nenhuma declarada.  Fonte products/gastro-oceanica/app/apps/api/src/execution/registries.ts:338.
 Capacidades Ler arquivos (filesystem.read) [filesystem.read].
 Ações Ler arquivo (read) [filesystem.read].
 

@@ -1,3 +1,4 @@
+import {isIsolatedLocalTool} from './local-tool-contract';
 import {currentIsolatedExecution,assertIsolatedExecutionRoot} from './isolated-execution-policy';
 import {currentWorkspaceWriteLease} from './workspace-coordinator';
 import {assertCoreCompatibility} from '../plugins/core-compatibility';
@@ -250,7 +251,7 @@ export class PluginRegistry {
     const lease=currentWorkspaceWriteLease();await lease?.assertActive();
     if(currentIsolatedExecution()){
       await assertIsolatedExecutionRoot(input.projectRoot);
-      if(integration.plugin!=='filesystem'||integration.action!=='read')throw new Error('Esta action não possui autoridade de efeitos isolados homologada pelo host.');
+      if(!(integration.plugin==='filesystem'&&integration.action==='read')&&!isIsolatedLocalTool(integration.plugin,integration.action))throw new Error('Esta action não possui autoridade de efeitos isolados homologada pelo host.');
     }
     // Preserve the public execution contract and isolate the host-owned delivery handles.
     const execution={...Object.fromEntries(Object.entries(input).filter(([key])=>!['contextDelivery','contextBridge'].includes(key))),permissions:[...input.permissions],...(input.writeScope?{writeScope:[...input.writeScope]}:{})} as NonNullable<PluginActionContext['execution']>;
@@ -334,4 +335,5 @@ export function resolveHostPluginRoute(registry:Pick<PluginRegistry,'routePlugin
   return {pluginId:owners[0],enabled:[...new Set(owners)].every(owner=>registry.isEnabled(owner)),message:undefined};
 }
 
-export function filesystemPlugin():PluginDefinition{return {id:'filesystem',name:'Arquivos do projeto',version:'1.0.0',capabilities:[{id:'filesystem.read',name:'Ler arquivos',permissions:['filesystem.read']}],actions:[{id:'read',name:'Ler arquivo',permissions:['filesystem.read'],requiredCapabilities:['filesystem.read'],inputSchema:{type:'object',properties:{path:{type:'string',minLength:1,maxLength:1000}},required:['path'],additionalProperties:false},async execute(config,context){const input=context.execution;if(!input)throw new Error('Contexto de execução ausente.');return {type:'text',label:String(config.path),value:await readResource(input.projectRoot,String(config.path))}}}]}}
+export const filesystemPluginDefinition:PluginDefinition={id:'filesystem',name:'Arquivos do projeto',version:'1.0.0',capabilities:[{id:'filesystem.read',name:'Ler arquivos',permissions:['filesystem.read']}],actions:[{id:'read',name:'Ler arquivo',permissions:['filesystem.read'],requiredCapabilities:['filesystem.read'],inputSchema:{type:'object',properties:{path:{type:'string',minLength:1,maxLength:1000}},required:['path'],additionalProperties:false},async execute(config,context){const input=context.execution;if(!input)throw new Error('Contexto de execução ausente.');return {type:'text',label:String(config.path),value:await readResource(input.projectRoot,String(config.path))}}}]};
+export function filesystemPlugin():PluginDefinition{return filesystemPluginDefinition}

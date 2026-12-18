@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-18T23:12:21.703492+00:00",
+  "capturedAt": "2026-12-18T23:44:28.296531+00:00",
   "baselineCommit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
-  "currentHead": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+  "currentHead": "1753016409c63fa495b5a7717be0274ee52d7556",
   "scope": "Comparação de blobs versionados do commit inicial com arquivos relevantes atuais, incluindo itens não rastreados no checkout. A working tree inicial já continha 696 entradas, logo a diferença de blobs não permite atribuir toda alteração exclusivamente ao Goal. Estados operacionais anteriores são documentados no relatório inicial e nos recibos históricos. A classificação IMPLEMENTADO indica código identificado, não uma certificação de todas as operações.",
   "classificationSummary": {
-    "IMPLEMENTADO": 53,
-    "PARCIAL": 71
+    "IMPLEMENTADO": 54,
+    "PARCIAL": 70
   },
   "components": [
     {
@@ -19,13 +19,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 306,
       "baselineProjectionFiles": 1309,
-      "currentFiles": 416,
+      "currentFiles": 420,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 113,
-        "modified": 103,
+        "added": 117,
+        "modified": 105,
         "removed": 3,
-        "unchanged": 200
+        "unchanged": 198
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -160,6 +160,7 @@
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
       ]
@@ -208,6 +209,7 @@
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
         "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
       ]
@@ -478,13 +480,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 783,
       "baselineProjectionFiles": 0,
-      "currentFiles": 945,
+      "currentFiles": 950,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 174,
-        "modified": 194,
+        "added": 179,
+        "modified": 196,
         "removed": 12,
-        "unchanged": 577
+        "unchanged": 575
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -512,13 +514,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 792,
       "baselineProjectionFiles": 0,
-      "currentFiles": 955,
+      "currentFiles": 960,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 171,
-        "modified": 216,
+        "added": 176,
+        "modified": 218,
         "removed": 8,
-        "unchanged": 568
+        "unchanged": 566
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -546,10 +548,10 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 57,
       "baselineProjectionFiles": 266,
-      "currentFiles": 82,
+      "currentFiles": 83,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 28,
+        "added": 29,
         "modified": 22,
         "removed": 3,
         "unchanged": 32
@@ -585,13 +587,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 463,
       "baselineProjectionFiles": 1859,
-      "currentFiles": 672,
+      "currentFiles": 676,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 214,
-        "modified": 145,
+        "added": 218,
+        "modified": 147,
         "removed": 5,
-        "unchanged": 313
+        "unchanged": 311
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -2075,21 +2077,23 @@
       "acronym": "LTE",
       "owner": "@orbit/core-source",
       "responsibility": "Executar ferramentas locais conforme autorização.",
-      "source": "packages/orbit-core/src/execution/plugin-action-executor.ts",
-      "baselineSource": "Fonte no commit inicial",
-      "baselineFiles": 1,
-      "baselineProjectionFiles": 4,
+      "source": "packages/orbit-core/src/execution/local-tool-executor.ts",
+      "baselineSource": "Fonte atual ausente no commit inicial",
+      "baselineFiles": 0,
+      "baselineProjectionFiles": 0,
       "currentFiles": 1,
-      "change": "Fonte idêntica ao commit inicial",
+      "change": "Fonte canônica introduzida desde o commit inicial",
       "diff": {
-        "added": 0,
+        "added": 1,
         "modified": 0,
         "removed": 0,
-        "unchanged": 1
+        "unchanged": 0
       },
-      "status": "PARCIAL",
+      "status": "IMPLEMENTADO",
       "contracts": [
-        "packages/orbit-core/src/execution/plugin-action-executor.ts",
+        "packages/orbit-core/src/execution/local-tool-contract.ts",
+        "packages/orbit-core/src/execution/local-tool-executor.ts",
+        "packages/orbit-core/src/plugins/local-tools.plugin.ts",
         "packages/orbit-core/src/execution/registries.ts"
       ],
       "observedContracts": {
@@ -2105,6 +2109,7 @@
         "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
         "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json"
       ]
     },
@@ -2455,6 +2460,7 @@
         "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
         "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
         "Data Doc/GOAL_001_DSR_TELEMETRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json"
       ]
     },
@@ -2635,6 +2641,7 @@
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
         "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
         "Data Doc/GOAL_001_DSR_TELEMETRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json"
       ]
@@ -2686,13 +2693,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 749,
       "baselineProjectionFiles": 0,
-      "currentFiles": 880,
+      "currentFiles": 884,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 137,
-        "modified": 189,
+        "added": 141,
+        "modified": 191,
         "removed": 6,
-        "unchanged": 554
+        "unchanged": 552
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -2726,13 +2733,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 689,
       "baselineProjectionFiles": 0,
-      "currentFiles": 948,
+      "currentFiles": 952,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 268,
-        "modified": 186,
+        "added": 272,
+        "modified": 188,
         "removed": 9,
-        "unchanged": 494
+        "unchanged": 492
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -2835,10 +2842,10 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 112,
       "baselineProjectionFiles": 0,
-      "currentFiles": 162,
+      "currentFiles": 163,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 58,
+        "added": 59,
         "modified": 41,
         "removed": 8,
         "unchanged": 63
@@ -2938,13 +2945,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 376,
       "baselineProjectionFiles": 0,
-      "currentFiles": 491,
+      "currentFiles": 495,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 119,
-        "modified": 137,
+        "added": 123,
+        "modified": 139,
         "removed": 4,
-        "unchanged": 235
+        "unchanged": 233
       },
       "status": "PARCIAL",
       "contracts": [
@@ -2972,13 +2979,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 383,
       "baselineProjectionFiles": 0,
-      "currentFiles": 487,
+      "currentFiles": 491,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 107,
-        "modified": 127,
+        "added": 111,
+        "modified": 129,
         "removed": 3,
-        "unchanged": 253
+        "unchanged": 251
       },
       "status": "PARCIAL",
       "contracts": [
@@ -3039,18 +3046,20 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 389,
       "baselineProjectionFiles": 0,
-      "currentFiles": 511,
+      "currentFiles": 515,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 130,
-        "modified": 127,
+        "added": 134,
+        "modified": 129,
         "removed": 8,
-        "unchanged": 254
+        "unchanged": 252
       },
       "status": "PARCIAL",
       "contracts": [
         "packages/orbit-core/src/execution/plugin-action-executor.ts",
-        "packages/orbit-core/src/execution/codex-executor.ts"
+        "packages/orbit-core/src/execution/codex-executor.ts",
+        "packages/orbit-core/src/execution/host-adapters.ts",
+        "packages/orbit-core/src/plugins/local-tools.plugin.ts"
       ],
       "observedContracts": {
         "declarations": 1991,
@@ -3060,6 +3069,7 @@
         "plugins": 68
       },
       "evidence": [
+        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
       ]
     },
@@ -3540,13 +3550,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 389,
       "baselineProjectionFiles": 0,
-      "currentFiles": 511,
+      "currentFiles": 515,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 130,
-        "modified": 127,
+        "added": 134,
+        "modified": 129,
         "removed": 8,
-        "unchanged": 254
+        "unchanged": 252
       },
       "status": "PARCIAL",
       "contracts": [
@@ -3600,6 +3610,7 @@
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json",
         "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
         "Data Doc/GOAL_001_DSR_TELEMETRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json"
       ]
     },

@@ -13,6 +13,7 @@ process.env.TSX_TSCONFIG_PATH=join(root,'forge/app/apps/api/tsconfig.json');
 require('tsx/cjs/api').register();
 const ts=require('typescript');
 const {CardExecutionService}=require(join(root,'forge/app/apps/api/src/execution/execution.service.ts'));
+const {composeExecutionHostOperations}=require(join(root,'forge/app/apps/api/src/execution/host-adapters.ts'));
 const {PluginRegistry}=require(join(root,'forge/app/apps/api/src/execution/registries.ts'));
 const {emptyConfig}=require(join(root,'forge/app/apps/api/src/execution/types.ts'));
 // Evaluate the actual prompt service with only its quota function replaced. Never create
@@ -60,7 +61,7 @@ for(const first of ['generic','prompt'])test(`actual worker boundaries coordinat
  const eventBus={boardChanged(){},promptProgress(_board,_card,event){events.push(event);if(event.status==='success'||event.status==='error')promptDone.resolve(event)}};
  const write=async name=>{writers++;maximum=Math.max(maximum,writers);entered[name].resolve();try{await release[name].promise;writeFileSync(join(workspace,name+'.txt'),name)}finally{writers--}};
  const registry=new PluginRegistry();
- const generic=new CardExecutionService(db,features,{},eventBus,registry,{});
+ const generic=new CardExecutionService(db,features,{},eventBus,registry,composeExecutionHostOperations(db));
  Object.assign(generic.runs,{stage:async()=>{},finish:async(_run,status,_result,error)=>{assert.equal(status,'success',error);completed=true}});
  Object.assign(generic,{resolved:async()=>({project:{id:projectId,root:workspace,config:{}},context:{workingDirectory:workspace,prompt:'Fixture',resources:[]},executor:{execute:async()=>{await write('generic');return {summary:'done',outputs:[]}}}})});
  promptService=new PromptSessionsService(db,features,{isAvailable:()=>true,execute:async()=>{await write('prompt');return {output:'Done',sessionId:null,fileChanges:[],activities:[]}}},eventBus);

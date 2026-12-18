@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "operational-memory",
+  "revision": 6,
+  "previousDigest": "fcdc4322a093a6da424e295be578fad39efa8a61ff987f7c7a3e3d26b3073f76",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T23:46:40.959Z",
+  "contentHash": "18a5d658abf4015e99a9779bd87282aeaab1f44006d3d46d8079eb0a0599b742",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-local-tools-v2-review-shared-operational-memory",
+    "mode": "implementation",
+    "reviewFingerprint": "0950155cbf41933a8729212c4dd07788a64e0ef08b9d8940f1d1453579e0e945",
+    "reviewedAt": "2026-12-18T23:46:40.777Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "c25c7ceb4e5dd2238d729eb2636d4fcc2b87f924885f4a09d3b34e3f95f46400",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "666987ebb9512215398ba7560edb5c6b3c322f45528d4dcee64f2b9ec9090923",
+    "checks": [
+      {
+        "id": "f8c167aa-5258-49d6-b8df-a5cb64f39cb6",
+        "evidenceHash": "372b06ccc0a8624877ed7a4b90a1f7fb149519b2974a3e3faf9658244b0b7ae4",
+        "executedAt": "2026-12-18T23:46:40.772Z",
+        "sourceFingerprint": "3801655950a377d9b2ca385ebdbbc9851544622d50f71fc48ef513915894cc10",
+        "status": "passed"
+      }
+    ],
+    "commit": "1753016409c63fa495b5a7717be0274ee52d7556",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/context-builder.ts",
+      "hash": "5decca90fc5444e2457ee048f71eac4d00d013de3a0660b92bba279e2a2eaf77",
+      "previousHash": "5decca90fc5444e2457ee048f71eac4d00d013de3a0660b92bba279e2a2eaf77",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-retention.ts",
+      "hash": "3083af82527ebbe16909643c6dc7d4ff92c733a3ae620737e2541af9114507ae",
+      "previousHash": "3083af82527ebbe16909643c6dc7d4ff92c733a3ae620737e2541af9114507ae",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b",
+      "previousHash": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/host-operations.ts",
+      "hash": "ab6c5c83987cdb8a9f436d658807314302c7378973f7712947c9428bd83cb10b",
+      "previousHash": "14f80c91e93939ff5b63927dbf4fd50dd4014ef9b323fe7a5da9fe6d5a1662eb",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "e32dcf01347f2d0d3d9abe795efeb9ccb65c7ae2ace0cca1067a4bce8199df97",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/operational-memory.spec.ts",
+      "hash": "b28e0f5ee35e2d22bbe0f6e6c6f59e70883fb0ce72f95c03fae5a3d2de3d0ecf",
+      "previousHash": "b28e0f5ee35e2d22bbe0f6e6c6f59e70883fb0ce72f95c03fae5a3d2de3d0ecf",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/operational-memory.ts",
+      "hash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+      "previousHash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/product-native-observability.ts",
+      "hash": "696077f3854e6d908e28a3f841341aa55b0ab0b3d47da6e3750ce5c15ebf6852",
+      "previousHash": "696077f3854e6d908e28a3f841341aa55b0ab0b3d47da6e3750ce5c15ebf6852",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "hash": "8dfbb8d4cb55d777f91aa97a94a7517806b11ae4b9fe750d04b5ce76334b058e",
+      "previousHash": "c2e77e8f3b3eb54d35561c398ad2295a990fe502b411d5ed12c922dbe284d8a7",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/operational-memory-postgres.mjs",
+      "hash": "935abd14cdfd800afeeedc31394c7f814b09fe5633f38313a4c8d1059bfa15b8",
+      "previousHash": "935abd14cdfd800afeeedc31394c7f814b09fe5633f38313a4c8d1059bfa15b8",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json",
+      "hash": "7f9b672fc3659319cc76927fac3284ac048822bd79c68e13330afd0eba5ed1f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "A memória operacional usa referências limitadas das execuções autorizadas anteriores, dentro das identidades capturadas, e conserva manifestos e proveniência. A política de retenção e as observações OAM permanecem separadas de conteúdo livre. A prova histórica em PostgreSQL demonstra os limites e o caso atual mantém as referências sem exigir um novo provedor.",
+    "As alterações de composição do executor e tipos do Bridge mantêm os contratos de contexto e memória. O Registry atual incorpora auditoria de dependências; resultados operacionais anteriores continuam rastreáveis.",
+    "As operações de host foram desacopladas do serviço de execução junto com o observador técnico Git. A consulta e os vínculos de memória anteriores preservam seus contratos.",
+    "Os recibos do LTE são resultados estruturados do run, com falhas e I/O de metadados. A política de memória e de retenção previamente revisada permanece aplicável.",
+    "A revisão 5 (fcdc4322a093a6da424e295be578fad39efa8a61ff987f7c7a3e3d26b3073f76) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "8d4114fda569676e71748ab7eb6c76e0d39cde597e2026b7b48298982f7f16db"
+}

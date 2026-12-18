@@ -490,7 +490,7 @@ async function metrics(options, { root, config, authorizeEfficiencyPath }) {
     if(ledger?.schemaVersion!==1||!Array.isArray(ledger.measurements)||ledger.measurements.length>1000)throw new Error('Efficiency register requires a versioned measurements array.');
     const ids=new Set();
     const measurements=ledger.measurements.map(item=>{
-      const units=['seconds','tokens','operations','queries','embedding inputs','source observations','environment-caused test failures','additional database round trips','record lookup calls'];
+      const units=['seconds','bytes','tokens','operations','queries','embedding inputs','source observations','environment-caused test failures','additional database round trips','record lookup calls'];
       if(!item||typeof item.id!=='string'||!item.id||ids.has(item.id)||typeof item.scope!=='string'||!item.scope.trim()||!units.includes(item.unit)||!['observed','observed-count','deterministic-count','scenario'].includes(item.basis)||!Number.isFinite(item.before)||item.before<0||!Number.isFinite(item.after)||item.after<0||!Array.isArray(item.evidence)||!item.evidence.length)throw new Error('Invalid or duplicate efficiency measurement.');
       ids.add(item.id);
       for(const evidence of item.evidence){

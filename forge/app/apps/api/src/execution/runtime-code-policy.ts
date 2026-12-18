@@ -2,7 +2,7 @@ import { ForbiddenException } from '@nestjs/common';
 
 /** Only the persisted host runtime IDs for Forge and Workspace may use code AI. */
 const CODE_DEVELOPMENT_RUNTIME_IDS = new Set(['dev', 'prod']);
-const CODE_DEVELOPMENT_PLUGIN_IDS = new Set(['software-development', 'codex-ide']);
+const CODE_DEVELOPMENT_PLUGIN_IDS = new Set(['software-development', 'codex-ide', 'local-tools']);
 const CENTRAL_INTEGRATION_PLUGIN_IDS = new Set([
   'alexa-orbit', 'cloudflare-tunnel', 'delivery', 'dropbox', 'git', 'github', 'gmail',
   'google_calendar', 'google_drive', 'microsoft_teams', 'outlook_calendar', 'outlook_mail',

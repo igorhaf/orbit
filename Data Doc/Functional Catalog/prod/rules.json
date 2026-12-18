@@ -69,24 +69,35 @@
       "pluginIds": [
         "software-development",
         "codex-ide",
-        "workspace-cards"
+        "workspace-cards",
+        "local-tools"
       ],
-      "statement": "Workspace coordena demandas de engenharia. A política permite o contexto de desenvolvimento ao Forge e Workspace, reservando a execução local de código ao Forge. A fila remota conserva a identidade da execução recebida.",
+      "statement": "Workspace coordena demandas de engenharia. A política permite o contexto de desenvolvimento ao Forge e Workspace, reservando a execução local de código ao Forge. A fila remota conserva a identidade da execução recebida. As ferramentas locais de leitura autorizadas têm contrato de argumentos e permissões exato e são executadas no Forge. O catálogo de execução do Workspace apresenta somente as ações remotas permitidas.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
           "line": 4,
-          "sha256": "8430237123911581273c1097a8fd61004b7b86546a8642572a93a51a5300441d"
+          "sha256": "2b3706e1fede5d9986bb3a5ba76f4631670f659e25e74b1be3d7263338d42ee8"
         },
         {
           "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
           "line": 30,
-          "sha256": "8430237123911581273c1097a8fd61004b7b86546a8642572a93a51a5300441d"
+          "sha256": "2b3706e1fede5d9986bb3a5ba76f4631670f659e25e74b1be3d7263338d42ee8"
         },
         {
           "path": "packages/orbit-core/src/execution/workspace-run-repository.ts",
           "line": 70,
           "sha256": "6f663906ce726258d4d795485e2a704bb3c88af7e806597682c6fa83677039c4"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+          "line": 15,
+          "sha256": "e32dcf01347f2d0d3d9abe795efeb9ccb65c7ae2ace0cca1067a4bce8199df97"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/forge-run-contract.ts",
+          "line": 14,
+          "sha256": "e0df82f913bb8f6aae7e3a43ccbfee6c60b92d546f8abb1cff7d8bbe4ef4d9e8"
         }
       ]
     },
@@ -242,7 +253,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 185,
-          "sha256": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31"
+          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.controller.ts",
@@ -351,7 +362,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 894,
-          "sha256": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31"
+          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b"
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
@@ -381,7 +392,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 156,
-          "sha256": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31"
+          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b"
         },
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
@@ -397,6 +408,41 @@
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 144,
           "sha256": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da"
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-locais-deterministicas",
+      "pluginIds": [
+        "local-tools",
+        "filesystem"
+      ],
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
+          "line": 4,
+          "sha256": "c2d487d1c15d40faef32eb61584b12557e0bf268f95094b52af4fac3b459b4fb"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+          "line": 15,
+          "sha256": "e32dcf01347f2d0d3d9abe795efeb9ccb65c7ae2ace0cca1067a4bce8199df97"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
+          "line": 33,
+          "sha256": "1003cc32bf4b6e75923e13d4fc2ff32a429b889790a93c65eedba0fecfbaf969"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/execution.service.ts",
+          "line": 1048,
+          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b"
+        },
+        {
+          "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+          "line": 92,
+          "sha256": "b05a0a1611bf3507e3e02dbc4f6ad83da26da5d4b8d3f09f4f5e4b6caf286b2e"
         }
       ]
     }

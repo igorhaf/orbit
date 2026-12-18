@@ -315,12 +315,12 @@ try {
   const pluginSet = policy.match(/const CODE_DEVELOPMENT_PLUGIN_IDS\s*=\s*new Set\(\[([^\]]*)\]\)/);
   const values = (match) => match?.[1].match(/['"]([^'"]+)['"]/g)?.map(value => value.slice(1, -1)).sort() || null;
   const allowedRuntimeIds = ['dev', 'prod'];
-  const codePluginIds = ['codex-ide', 'software-development'];
+  const codePluginIds = ['codex-ide', 'local-tools', 'software-development'];
   if (!runtimeSet || JSON.stringify(values(runtimeSet)) !== JSON.stringify(allowedRuntimeIds)) {
     errors.push('Política canônica de IA deve permitir código somente nos IDs persistidos dev/prod');
   }
   if (!pluginSet || JSON.stringify(values(pluginSet)) !== JSON.stringify(codePluginIds)) {
-    errors.push('Política canônica de IA deve limitar o bloqueio de programação aos plugins codex-ide e software-development');
+    errors.push('Política canônica de IA deve limitar o bloqueio de programação aos plugins codex-ide, local-tools e software-development');
   }
 } catch {
   errors.push('Política canônica de IA ausente ou ilegível');
@@ -346,7 +346,7 @@ try {
     if(registered.get('dev')?.has(contract.id))errors.push(`Forge: plugin Gastro não pode ser instalado como runtime de domínio (${contract.id})`);
   }
   const workspacePlugins = registered.get('prod');
-  const codePlugins = new Set(['codex-ide', 'software-development']);
+  const codePlugins = new Set(['codex-ide', 'local-tools', 'software-development']);
   for (const runtimeId of workspaceManifest.runtimes.map(runtime => runtime.id).filter(id => !['dev', 'prod'].includes(id))) {
     for (const pluginId of codePlugins) if (registered.get(runtimeId)?.has(pluginId)) {
       errors.push(`${runtimeId}: plugin de desenvolvimento de código registrado (${pluginId})`);
@@ -379,7 +379,7 @@ try {
   };
   if (workspacePlugins) {
     const excludedForProducts = new Set([
-      'adope-site', 'codex-ide', 'environment-management', 'platform-operations', 'software-development',
+      'adope-site', 'codex-ide', 'environment-management', 'local-tools', 'platform-operations', 'software-development',
       'workspace-cards', 'workspace-prompt', 'workspace-settings', 'workspace-vault',
     ]);
     const rumoPlugins = new Set([...workspacePlugins].filter(plugin => !excludedForProducts.has(plugin)));

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "prod",
+  "key": "budget-window-observability",
+  "revision": 4,
+  "previousDigest": "a7a53d3610d3ddfed9915ad163b3277d9559de3d92cdcdcbb894e315f0b6fa73",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T23:46:35.901Z",
+  "contentHash": "442c86a7c95207222e80b81fbb2459c12eca924cb7d512d01405590c77ced69f",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-local-tools-v2-review-prod-budget-window-observability",
+    "mode": "implementation",
+    "reviewFingerprint": "41b966ca31ca893e4085adcebaa83cd7263907dfd43eb0ca4012de3bf9b43674",
+    "reviewedAt": "2026-12-18T23:46:35.855Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "c79a68d66ba7eb85bf2ee87aa9db208ce743ab807f3003acd47af7f0c3cdb186",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "666987ebb9512215398ba7560edb5c6b3c322f45528d4dcee64f2b9ec9090923",
+    "checks": [
+      {
+        "id": "6d3564f5-262e-42c0-ada6-0adfe83014a4",
+        "evidenceHash": "50bbccf8c34d6167309a1db4cd2cfce6baf83b4ca77f4d710748bfc24a7ec0d9",
+        "executedAt": "2026-12-18T23:46:35.851Z",
+        "sourceFingerprint": "b5a197512f798fdf139a3d98abfa7d9d8485d17a56dce73ae3249a46869ae09c",
+        "status": "passed"
+      }
+    ],
+    "commit": "1753016409c63fa495b5a7717be0274ee52d7556",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "e32dcf01347f2d0d3d9abe795efeb9ccb65c7ae2ace0cca1067a4bce8199df97",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/model-router.ts",
+      "hash": "aeb36ea2c02617346525159dbdc41e25416f1a798f0b92812e2f6600db5f6c7c",
+      "previousHash": "aeb36ea2c02617346525159dbdc41e25416f1a798f0b92812e2f6600db5f6c7c",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "hash": "598cc8ea9d7b9380697df26744acf96d77ff540f760ea133f637ba2067b31efc",
+      "previousHash": "598cc8ea9d7b9380697df26744acf96d77ff540f760ea133f637ba2067b31efc",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "hash": "a65469c0fc2eb0ce3013fbaa628671d4024a882429ff235657fa8c76ec1cb7b2",
+      "previousHash": "a65469c0fc2eb0ce3013fbaa628671d4024a882429ff235657fa8c76ec1cb7b2",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "hash": "b05a0a1611bf3507e3e02dbc4f6ad83da26da5d4b8d3f09f4f5e4b6caf286b2e",
+      "previousHash": "d1c159ca6e1989cd2aa7480025ba15c01c90050f74099eb7dff7ab7ce7f97a13",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "Workspace consulta agregados de orçamento, estimativas, medições conhecidas, ausências e bloqueios através da fronteira assinada. As métricas e os eventos de recuperação conservam filtros de Card, execução, produto e janela. A projeção atual foi recompilada e as quatro origens responderam; valores monetários desconhecidos continuam desconhecidos.",
+    "O catálogo de opções de modelo dispõe de uma porta pública independente de provedor; OAM apresenta também contadores arquiteturais de ciclos e responsabilidades. As medições históricas de janela permanecem vinculadas aos seus recibos.",
+    "A telemetria registra as operações locais sem modelo, com duração, bytes e códigos de saída observados. Os contadores LTE são separados dos tokens e custos efetivos.",
+    "A revisão 3 (a7a53d3610d3ddfed9915ad163b3277d9559de3d92cdcdcbb894e315f0b6fa73) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "681dbf593ea9144dac0fcdeb737c043ec00b7e89a14d1b1ffcd3b6db7519c8c7"
+}

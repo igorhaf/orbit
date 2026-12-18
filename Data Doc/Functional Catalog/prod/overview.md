@@ -1,6 +1,6 @@
 # Catálogo funcional · prod
 
-Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.163. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.166. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/prod/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -93,7 +93,7 @@ Rotas de propriedade declarada observadas 31; exemplos GET /environment-manageme
 ## filesystem · Arquivos do projeto
 
 Versão 1.0.0 · active. Descrição não declarada.
-Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/execution/registries.ts:337.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/execution/registries.ts:338.
 Capacidades Ler arquivos (filesystem.read) [filesystem.read].
 Ações Ler arquivo (read) [filesystem.read].
 
@@ -114,6 +114,13 @@ Versão 1.0.0 · active. CRUD base de etiquetas reutilizável para identificar a
 Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/labels/labels.plugin.ts:3.
 Capacidades Consultar etiquetas de cartões (labels.read) [boards.read]; Gerenciar etiquetas de cartões (labels.manage) [boards.write].
 Rotas de propriedade declarada observadas 4; exemplos DELETE /boards/:id/labels/:labelId; PATCH /boards/:id/labels/:labelId; POST /boards/:id/labels; POST /cards/:cardId/labels/:labelId/toggle. As decisões detalhadas pertencem ao inventário de rota.
+
+## local-tools · Ferramentas locais
+
+Versão 1.0.0 · active. Operações determinísticas autorizadas de engenharia e inspeção.
+Dependências filesystem.  Fonte workspace/app/apps/api/src/plugins/local-tools.plugin.ts:4.
+Capacidades Inspeção de fontes (inspect) [filesystem.read]; Análise determinística (analyze) [filesystem.read, process.execute]; Executar validação (validate) [filesystem.read, filesystem.write, process.execute].
+Ações Inspecionar arquivo (inspect-file) [filesystem.read]; Estado Git (git-status) [filesystem.read, process.execute]; Resumo do diff Git (git-diff-summary) [filesystem.read, process.execute]; Inventário de dependências (dependency-inventory) [filesystem.read, process.execute]; Planejar cobertura (coverage-plan) [filesystem.read, process.execute]; Comparar eficiência (efficiency) [filesystem.read, process.execute]; Planejar validação (validation-plan) [filesystem.read, process.execute]; Executar validação selecionada (validation-run) [filesystem.read, filesystem.write, process.execute]; Planejar geração por template (template-plan) [filesystem.read, process.execute].
 
 ## notebooks · Cadernos
 
@@ -297,7 +304,7 @@ Gestão e desenvolvimento são facetas independentes do mesmo cartão. A escrita
 
 ### execucao-delegada-ao-forge
 
-Workspace coordena demandas de engenharia. A política permite o contexto de desenvolvimento ao Forge e Workspace, reservando a execução local de código ao Forge. A fila remota conserva a identidade da execução recebida. Fontes packages/orbit-core/src/execution/runtime-code-policy.ts:4; packages/orbit-core/src/execution/runtime-code-policy.ts:30; packages/orbit-core/src/execution/workspace-run-repository.ts:70.
+Workspace coordena demandas de engenharia. A política permite o contexto de desenvolvimento ao Forge e Workspace, reservando a execução local de código ao Forge. A fila remota conserva a identidade da execução recebida. As ferramentas locais de leitura autorizadas têm contrato de argumentos e permissões exato e são executadas no Forge. O catálogo de execução do Workspace apresenta somente as ações remotas permitidas. Fontes packages/orbit-core/src/execution/runtime-code-policy.ts:4; packages/orbit-core/src/execution/runtime-code-policy.ts:30; packages/orbit-core/src/execution/workspace-run-repository.ts:70; packages/orbit-core/src/execution/local-tool-contract.ts:15; packages/orbit-core/src/execution/forge-run-contract.ts:14.
 
 ### provisionamento-com-quadro
 
@@ -342,4 +349,8 @@ A recuperação de engenharia usa política explícita do projeto, diagnóstico 
 ### catalogo-agentes-desenvolvimento
 
 O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões. As referências categorizadas do projeto são selecionadas pelo contexto autorizado com versões e proveniência, sem concatenar todo o catálogo. Fontes packages/orbit-core/src/execution/project-registry.ts:141; packages/orbit-core/src/execution/execution.service.ts:156; packages/orbit-core/src/execution/agent-resolution.ts:60; packages/orbit-core/src/execution/project-registry.ts:34; packages/orbit-core/src/execution/knowledge-host.ts:144.
+
+### ferramentas-locais-deterministicas
+
+O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. Fontes packages/orbit-core/src/plugins/local-tools.plugin.ts:4; packages/orbit-core/src/execution/local-tool-contract.ts:15; packages/orbit-core/src/execution/local-tool-executor.ts:33; packages/orbit-core/src/execution/execution.service.ts:1048; workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts:92.
 

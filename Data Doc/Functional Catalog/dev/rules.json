@@ -14,7 +14,7 @@
         {
           "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
           "line": 30,
-          "sha256": "8430237123911581273c1097a8fd61004b7b86546a8642572a93a51a5300441d"
+          "sha256": "2b3706e1fede5d9986bb3a5ba76f4631670f659e25e74b1be3d7263338d42ee8"
         }
       ]
     },
@@ -75,7 +75,7 @@
         {
           "path": "packages/orbit-core/src/execution/registries.ts",
           "line": 187,
-          "sha256": "5cd59eedc69dd98bf21aa975a97a7d4f960ddd3af15275c247321cb4937dac75"
+          "sha256": "ff8d69551e2cdc57722b3e8172f73733377ad4a07b98b5e97f88abdebb840c63"
         }
       ]
     },
@@ -91,7 +91,7 @@
         {
           "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
           "line": 48,
-          "sha256": "8430237123911581273c1097a8fd61004b7b86546a8642572a93a51a5300441d"
+          "sha256": "2b3706e1fede5d9986bb3a5ba76f4631670f659e25e74b1be3d7263338d42ee8"
         }
       ]
     },
@@ -146,7 +146,7 @@
         {
           "path": "forge/app/apps/api/src/architecture-observability.ts",
           "line": 167,
-          "sha256": "5d425458271e9e3efc5e879a9b5b13b404b78017a4f607354088f24b4647cbb8"
+          "sha256": "ec6258cb40959ea413999edbe7a25a315b0d135dbb0aa54c2c6d0bdab12e8477"
         }
       ]
     },
@@ -196,7 +196,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 185,
-          "sha256": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31"
+          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.controller.ts",
@@ -305,7 +305,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 894,
-          "sha256": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31"
+          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b"
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
@@ -335,7 +335,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 156,
-          "sha256": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31"
+          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b"
         },
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
@@ -351,6 +351,41 @@
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 144,
           "sha256": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da"
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-locais-deterministicas",
+      "pluginIds": [
+        "local-tools",
+        "filesystem"
+      ],
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
+          "line": 4,
+          "sha256": "c2d487d1c15d40faef32eb61584b12557e0bf268f95094b52af4fac3b459b4fb"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+          "line": 15,
+          "sha256": "e32dcf01347f2d0d3d9abe795efeb9ccb65c7ae2ace0cca1067a4bce8199df97"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
+          "line": 33,
+          "sha256": "1003cc32bf4b6e75923e13d4fc2ff32a429b889790a93c65eedba0fecfbaf969"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/execution.service.ts",
+          "line": 1048,
+          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b"
+        },
+        {
+          "path": "forge/app/apps/api/src/architecture-operations.ts",
+          "line": 61,
+          "sha256": "edf988bb8279f92e69eb75fbd9eb1b8c562c76d4a837903bada9ce646f7f5af6"
         }
       ]
     }

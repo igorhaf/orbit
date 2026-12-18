@@ -70,6 +70,18 @@ test('envio determinístico preserva o fingerprint e limita as capacidades a lei
   ])assert.throws(()=>validateWorkspaceRunInput(snapshot({...input,...overrides})),/Forge/);
 });
 
+test('permite ferramentas estruturadas remotas de leitura e rejeita execução de comandos ou permissões excedentes',()=>{
+  const input=snapshot({executor:'plugin',action:'execute',permissions:['filesystem.read','process.execute'],integrations:[{plugin:'local-tools',action:'dependency-inventory',config:{path:'README.md'}}]});
+  assert.deepEqual(validateWorkspaceRunInput(input),input);
+  for(const overrides of [
+    {permissions:['filesystem.read']},
+    {permissions:['filesystem.read','process.execute','filesystem.write']},
+    {integrations:[{plugin:'local-tools',action:'validation-run',config:{path:'README.md'}}]},
+    {integrations:[{plugin:'local-tools',action:'git-status',config:{args:['--help']}}]},
+    {integrations:[{plugin:'local-tools',action:'coverage-plan',config:{matrix:'../a',classification:'b'}}]},
+  ])assert.throws(()=>validateWorkspaceRunInput(snapshot({...input,...overrides})),/Forge/);
+});
+
 test('correlaciona contas verificadas sem trocar a identidade persistida de origem',async()=>{
   const source=base.actorId,target=base.sourceProjectId;
   const calls:{sql:string;args:unknown[]}[]=[];

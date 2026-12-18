@@ -57,7 +57,23 @@ export function architectureOperationEventsSql(){return `SELECT ('forge_architec
   UNION ALL
   SELECT ('workspace_diff:'||source_run_id)::text,'da','diff_captured',CASE WHEN output #>> '{fileScopeEvidence,truncated}'='true' THEN 'partial' ELSE 'recorded' END,source_card_id,source_run_id,source_project_id,card_revision,input->>'agent',input->>'model',NULL::text,finished_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
   FROM workspace_codex_runs WHERE ${capturedDiff} AND finished_at>=${since}`;}
-const counterNames=[...new Set(Object.values(contracts).flatMap(phases=>Object.values(phases).flat())),'filesObserved','completeCaptures','truncatedCaptures'];
+/** Derive bounded tool telemetry from persisted outputs, without exposing result bodies. */
+export const localToolReceiptsCte=`local_tool_receipts AS MATERIALIZED (
+  SELECT (r.product||'_local_tool:'||r.run_id||':'||o.ordinality)::text AS id,r.product,r.run_id,r.card_id,r.project_id,r.card_revision,r.agent,r.finished_at,
+    o.item #>> '{value,tool}' AS tool,o.item #>> '{value,status}' AS status,(o.item #>> '{value,durationMs}')::int AS duration_ms,
+    CASE WHEN o.item #>> '{value,exitCode}' ~ '^[0-9]{1,3}$' THEN (o.item #>> '{value,exitCode}')::int END AS exit_code,
+    (o.item #>> '{value,inputBytes}')::int AS input_bytes,(o.item #>> '{value,resultBytes}')::int AS result_bytes
+  FROM (
+    SELECT 'forge'::text AS product,id AS run_id,card_id,project_id,card_revision,agent,finished_at,output FROM card_runs WHERE finished_at>=${since}
+    UNION ALL
+    SELECT 'workspace'::text,source_run_id,source_card_id,source_project_id,card_revision,input->>'agent',finished_at,output FROM workspace_codex_runs WHERE finished_at>=${since}
+  ) r CROSS JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(r.output->'outputs')='array' THEN r.output->'outputs' ELSE '[]'::jsonb END) WITH ORDINALITY o(item,ordinality)
+  WHERE o.item->>'type'='local-tool' AND o.item #>> '{value,schemaVersion}'='1' AND o.item #>> '{value,status}' IN ('completed','failed')
+    AND o.item #>> '{value,tool}' IN ('inspect-file','git-status','git-diff-summary','dependency-inventory','coverage-plan','efficiency','validation-plan','validation-run','template-plan')
+    AND o.item #>> '{value,durationMs}' ~ '^[0-9]{1,9}$' AND o.item #>> '{value,inputBytes}' ~ '^[0-9]{1,5}$' AND o.item #>> '{value,resultBytes}' ~ '^[0-9]{1,5}$'
+)`;
+export const localToolEventsSql=`SELECT id,'tools','local_tool_'||tool,CASE WHEN status='completed' THEN 'success' ELSE 'failed' END,card_id,run_id,project_id,card_revision,agent,NULL::text,NULL::text,finished_at,duration_ms,NULL::int,exit_code,NULL::uuid,product FROM local_tool_receipts`;
+const counterNames=[...new Set(Object.values(contracts).flatMap(phases=>Object.values(phases).flat())),'filesObserved','completeCaptures','truncatedCaptures','toolsExecuted','toolInputBytes','toolResultBytes','toolFailures'];
 const counterSqlNames=counterNames.map(name=>`'${name}'`).join(',');
 export type OperationCounters=Record<string,{sum:number|null;known:number;latest:number|null;latestAt:string}>;
 /** Aggregate exact recorded counters per component and bucket; absent measurements remain null. */
@@ -67,6 +83,9 @@ export const operationWindowCtes=`operation_receipts AS (
   UNION ALL
   SELECT f.product,f.component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at),f.observed_at,f.id,jsonb_build_object('filesObserved',jsonb_array_length(r.output #> '{fileScopeEvidence,files}'),'completeCaptures',CASE WHEN r.output #>> '{fileScopeEvidence,truncated}'='false' THEN 1 WHEN r.output #>> '{fileScopeEvidence,truncated}'='true' THEN 0 END,'truncatedCaptures',CASE WHEN r.output #>> '{fileScopeEvidence,truncated}'='true' THEN 1 WHEN r.output #>> '{fileScopeEvidence,truncated}'='false' THEN 0 END)
   FROM filtered f JOIN workspace_codex_runs r ON f.id=('workspace_diff:'||r.source_run_id)::text WHERE f.component='da' AND f.phase='diff_captured' AND jsonb_typeof(r.output #> '{fileScopeEvidence,files}')='array'
+  UNION ALL
+  SELECT f.product,f.component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at),f.observed_at,f.id,jsonb_build_object('toolsExecuted',1,'toolFailures',CASE WHEN r.status='failed' THEN 1 ELSE 0 END,'toolInputBytes',r.input_bytes,'toolResultBytes',r.result_bytes)
+  FROM filtered f JOIN local_tool_receipts r ON r.id=f.id WHERE f.component='tools'
 ), operation_counter_values AS (
   SELECT product,component,bucket,observed_at,id,entry.key,CASE WHEN entry.value::text ~ '^[0-9]{1,10}$' THEN CASE WHEN (entry.value::text)::numeric<=1000000000 THEN (entry.value::text)::bigint END END AS value
   FROM operation_receipts CROSS JOIN LATERAL jsonb_each(CASE WHEN jsonb_typeof(counters)='object' THEN counters ELSE '{}'::jsonb END) entry WHERE entry.key IN (${counterSqlNames})
