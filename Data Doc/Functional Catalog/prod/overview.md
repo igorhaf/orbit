@@ -1,6 +1,6 @@
 # Catálogo funcional · prod
 
-Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.158. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.163. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/prod/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -285,11 +285,11 @@ As regras abaixo são incluídas quando os hashes de suas fontes permanecem vige
 
 ### quadros-vinculados
 
-A criação de quadro exige project_environment_id de ambiente cadastrado e a permissão projects.write, além da autorização de quadro e do Grupo aplicável. A associação pertence ao projeto de ambiente. Fontes workspace/app/apps/api/src/main.ts:283; workspace/app/apps/api/src/main.ts:288.
+A criação de quadro exige project_environment_id de ambiente cadastrado e a permissão projects.write, além da autorização de quadro e do Grupo aplicável. A associação pertence ao projeto de ambiente. Fontes workspace/app/apps/api/src/main.ts:288; workspace/app/apps/api/src/main.ts:293.
 
 ### ultimo-quadro-do-projeto
 
-A exclusão de quadro exige o proprietário. A linha do projeto é bloqueada durante a contagem de quadros restantes, e o último quadro não pode ser excluído. Fontes workspace/app/apps/api/src/main.ts:362; workspace/app/apps/api/src/main.ts:371.
+A exclusão de quadro exige o proprietário. A linha do projeto é bloqueada durante a contagem de quadros restantes, e o último quadro não pode ser excluído. Fontes workspace/app/apps/api/src/main.ts:367; workspace/app/apps/api/src/main.ts:376.
 
 ### facetas-card-versionadas
 
@@ -305,11 +305,11 @@ A operação de provisionamento consulta a API de Workspace e recebe o identific
 
 ### conhecimento-de-dependencias
 
-A captura de conhecimento da demanda usa as dependências persistidas e a revisão atual. O grafo alcança dependências transitivas autorizadas do mesmo produto e Grupo, conserva a revisão capturada e observa critérios técnicos e a última execução do próprio ator no projeto. Vínculos informativos constituem folhas. Vínculos explícitos de outro produto no mesmo Grupo entregam referências de identidade e revisão. O Context Engine e o Bridge revalidam a captura antes de liberar o material recuperado. Fontes packages/orbit-cards/src/cards-dependencies.ts:73; packages/orbit-cards/src/cards-dependencies.ts:192; packages/orbit-core/src/execution/project-registry.ts:162; packages/orbit-core/src/execution/knowledge-host.ts:180.
+A captura de conhecimento da demanda usa as dependências persistidas e a revisão atual. O grafo alcança dependências transitivas autorizadas do mesmo produto e Grupo, conserva a revisão capturada e observa critérios técnicos e a última execução do próprio ator no projeto. Vínculos informativos constituem folhas. Vínculos explícitos de outro produto no mesmo Grupo entregam referências de identidade e revisão. O Context Engine e o Bridge revalidam a captura antes de liberar o material recuperado. Fontes packages/orbit-cards/src/cards-dependencies.ts:73; packages/orbit-cards/src/cards-dependencies.ts:192; packages/orbit-core/src/execution/project-registry.ts:185; packages/orbit-core/src/execution/knowledge-host.ts:184.
 
 ### revisao-editorial-descobertas
 
-A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado. Fontes packages/orbit-core/src/execution/discovery-review-access-host.ts:46; packages/orbit-core/src/execution/discovery-review-access-host.ts:61; packages/orbit-core/src/execution/discovery-review-runtime.ts:72; packages/orbit-core/src/execution/discovery-review-runtime.ts:91; packages/orbit-core/src/execution/discovery-review-repository.ts:106.
+A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado. Fontes packages/orbit-core/src/execution/discovery-review-access-host.ts:46; packages/orbit-core/src/execution/discovery-review-access-host.ts:61; packages/orbit-core/src/execution/discovery-review-runtime.ts:73; packages/orbit-core/src/execution/discovery-review-runtime.ts:92; packages/orbit-core/src/execution/discovery-review-repository.ts:88.
 
 ### observabilidade-trafego-conexoes
 
@@ -317,19 +317,19 @@ O OAM associa medições a relações arquiteturais por recibos persistidos de f
 
 ### recuperacao-semantica-autorizada
 
-A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo. Fontes packages/orbit-core/src/plugins/ai/embeddings.ts:10; packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts:100; packages/orbit-core/src/execution/knowledge-host.ts:261; packages/orbit-core/src/execution/knowledge-bridge.ts:67.
+A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo. Fontes packages/orbit-core/src/plugins/ai/embeddings.ts:10; packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts:100; packages/orbit-core/src/execution/knowledge-host.ts:265; packages/orbit-core/src/execution/knowledge-bridge.ts:67.
 
 ### historico-conhecimento-versionado
 
-O histórico de conhecimento técnico exige referência autorizada e revisão ou digest exato. A API do Card admite recuperar a versão capturada por execução do próprio ator, incluindo Cards arquivados, com associação ao projeto e revisão. O Bridge exige concessão histórica capturada, reautorização e limites de resposta. As declarações revisadas mantêm proveniência e validade atual não reavaliada; a recuperação vigente conserva seus próprios critérios. Fontes packages/orbit-core/src/execution/knowledge-host.ts:219; packages/orbit-core/src/execution/execution.service.ts:188; packages/orbit-core/src/execution/execution.controller.ts:15; packages/orbit-core/src/execution/context-bridge-mcp.ts:21.
+O histórico de conhecimento técnico exige referência autorizada e revisão ou digest exato. A API do Card admite recuperar a versão capturada por execução do próprio ator, incluindo Cards arquivados, com associação ao projeto e revisão. O Bridge exige concessão histórica capturada, reautorização e limites de resposta. As declarações revisadas mantêm proveniência e validade atual não reavaliada; a recuperação vigente conserva seus próprios critérios. Fontes packages/orbit-core/src/execution/knowledge-host.ts:223; packages/orbit-core/src/execution/execution.service.ts:185; packages/orbit-core/src/execution/execution.controller.ts:15; packages/orbit-core/src/execution/context-bridge-mcp.ts:21.
 
 ### resolucao-agente-conhecimento-revisado
 
-Uma regra determinística de seleção de agente pode exigir registro OKE vigente, expressamente autorizado pelo projeto, e termos das declarações revisadas. Seleção manual e agente já vinculado à revisão mantêm precedência. O registro não concede permissões nem seleciona agentes não registrados. A escolha captura identidade, revisão, hashes e fonte obrigatória; mudanças durante a preparação ou execução exigem reconciliação. Fontes packages/orbit-core/src/execution/agent-resolution-policy.ts:22; packages/orbit-core/src/execution/agent-resolution.ts:97; packages/orbit-core/src/execution/knowledge-host.ts:89; packages/orbit-core/src/execution/execution-decision.ts:27.
+Uma regra determinística de seleção de agente pode exigir registro OKE vigente, expressamente autorizado pelo projeto, e termos das declarações revisadas. Seleção manual e agente já vinculado à revisão mantêm precedência. O registro não concede permissões nem seleciona agentes não registrados. A escolha captura identidade, revisão, hashes e fonte obrigatória; mudanças durante a preparação ou execução exigem reconciliação. Fontes packages/orbit-core/src/execution/agent-resolution-policy.ts:22; packages/orbit-core/src/execution/agent-resolution.ts:97; packages/orbit-core/src/execution/knowledge-host.ts:90; packages/orbit-core/src/execution/execution-decision.ts:27.
 
 ### grafo-funcional-revisado
 
-O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:207; packages/orbit-core/src/execution/knowledge-retrieval.ts:132.
+O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:211; packages/orbit-core/src/execution/knowledge-retrieval.ts:132.
 
 ### monitoramento-agregados-ia
 
@@ -337,9 +337,9 @@ O monitoramento de produto apresenta contagens de filas por rota de execução c
 
 ### recuperacao-progressiva-controlada
 
-A recuperação de engenharia usa política explícita do projeto, diagnóstico tipado, limites de tentativas e um run filho idempotente. O agente principal da versão é preservado; o orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada. Efeitos de checkout não verificados, divergências e ações externas encaminham intervenção. A observabilidade correlaciona tentativa e decisão sem corpo do diagnóstico. Fontes packages/orbit-core/src/execution/execution-recovery.ts:59; packages/orbit-core/src/execution/execution.service.ts:897; packages/orbit-core/src/execution/execution-decision.ts:43; packages/orbit-observability/src/contract.ts:103.
+A recuperação de engenharia usa política explícita do projeto, diagnóstico tipado, limites de tentativas e um run filho idempotente. O agente principal da versão é preservado; o orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada. Efeitos de checkout não verificados, divergências e ações externas encaminham intervenção. A observabilidade correlaciona tentativa e decisão sem corpo do diagnóstico. Fontes packages/orbit-core/src/execution/execution-recovery.ts:59; packages/orbit-core/src/execution/execution.service.ts:894; packages/orbit-core/src/execution/execution-decision.ts:43; packages/orbit-observability/src/contract.ts:103.
 
 ### catalogo-agentes-desenvolvimento
 
-O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões. Fontes packages/orbit-core/src/execution/project-registry.ts:118; packages/orbit-core/src/execution/execution.service.ts:159; packages/orbit-core/src/execution/agent-resolution.ts:60.
+O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões. As referências categorizadas do projeto são selecionadas pelo contexto autorizado com versões e proveniência, sem concatenar todo o catálogo. Fontes packages/orbit-core/src/execution/project-registry.ts:141; packages/orbit-core/src/execution/execution.service.ts:156; packages/orbit-core/src/execution/agent-resolution.ts:60; packages/orbit-core/src/execution/project-registry.ts:34; packages/orbit-core/src/execution/knowledge-host.ts:144.
 

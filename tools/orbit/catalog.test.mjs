@@ -318,3 +318,15 @@ test('cycle audit distinguishes eager imports from erased types and deferred mod
     ['application','adapters','eager'],['domain','infrastructure','type-only'],
   ]);
 });
+
+test('boundary gate rejects a noncyclic implementation dependency and accepts a public port',t=>{
+  const {root,write,runtime}=fixture(t),dev=runtime(),base=dev.app+'/apps/api/src/';
+  write(base+'infrastructure/adapter.ts','export const value=1;');
+  write(base+'ports/contract.ts','export interface Port { value:number }');
+  write(base+'application/use.ts',"import {value} from '../infrastructure/adapter'; export const result=value;");
+  const rejected=dependencyInventory(root,{runtimes:[dev]},{verifyCycles:true,verifyBoundaries:true});
+  assert.equal(rejected.cycleGate,'passed');assert.equal(rejected.boundaryGate,'failed');assert.equal(rejected.ok,false);
+  write(base+'application/use.ts',"import type {Port} from '../ports/contract'; export function read(input:Port){return input.value;}");
+  const accepted=dependencyInventory(root,{runtimes:[dev]},{verifyCycles:true,verifyBoundaries:true});
+  assert.equal(accepted.boundaryGate,'passed');assert.equal(accepted.ok,true);
+});

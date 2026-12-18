@@ -19,3 +19,27 @@ permissions:
   - filesystem.read
   - filesystem.write
   - process.execute
+
+project_context:
+  architecture_decisions:
+    - .orbit/knowledge/architecture.md
+  business_rules:
+    - apps/api/src/execution/agent-resolution-policy.ts
+  contracts:
+    - apps/api/src/plugins/contract.ts
+    - apps/api/src/execution/forge-run-contract.ts
+  dependencies:
+    - apps/api/package.json
+    - apps/web/package.json
+  documentation:
+    - README.md
+    - docs/README.md
+  features:
+    - apps/api/src/plugins/workspace-cards.plugin.ts
+  technology:
+    - apps/api/package.json
+    - apps/web/package.json
+  versions:
+    - package.json
+    - apps/api/package.json
+    - apps/web/package.json

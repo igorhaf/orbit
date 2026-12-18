@@ -3,3 +3,32 @@ project:
   type: product
 plugins: [filesystem]
 permissions: [filesystem.read]
+
+project_context:
+  architecture_decisions:
+    - .orbit/knowledge/architecture.md
+  business_rules:
+    - apps/api/src/plugins/rumo-task-cards.ts
+    - apps/api/src/plugins/rumo-marketplace-cards.ts
+    - apps/api/src/plugins/rumo-finance.ts
+  contracts:
+    - apps/api/src/plugins/contract.ts
+    - apps/api/src/plugins/rumo-olx/operation-ledger.ts
+  dependencies:
+    - apps/api/package.json
+    - apps/web/package.json
+  documentation:
+    - README.md
+    - docs/README.md
+  features:
+    - apps/api/src/plugins/rumo-task-cards.ts
+    - apps/api/src/plugins/rumo-marketplace-cards.ts
+    - apps/api/src/plugins/rumo-nutrition.plugin.ts
+    - apps/api/src/plugins/rumo-finance.ts
+  technology:
+    - apps/api/package.json
+    - apps/web/package.json
+  versions:
+    - package.json
+    - apps/api/package.json
+    - apps/web/package.json

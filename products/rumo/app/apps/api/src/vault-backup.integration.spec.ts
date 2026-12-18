@@ -1,3 +1,4 @@
+import {localBackupArchives} from './backup-archive-adapter';
 import 'reflect-metadata';
 import 'dotenv/config';
 import assert from 'node:assert/strict';
@@ -72,7 +73,7 @@ test('a generated backup sends the database and vault archives to the selected D
     const destinations=new BackupDestinationRegistry();
     const provider={id:'google_drive',name:'Google Drive',upload:async()=>{calls.push('database');return {archiveFileId:'database-file',manifestFileId:'database-manifest',folderId:'database-folder'}},uploadVault:async()=>{calls.push('vault');return {archiveFileId:'vault-file',manifestFileId:'vault-manifest',folderId:'vault-folder'}},download:async()=>undefined};
     destinations.register(provider);
-    const service=new BackupService(db,destinations,new GoogleCredentials(db,new SecretVault()),'dev');
+    const service=new BackupService(db,destinations,new GoogleCredentials(db,new SecretVault()),'dev',localBackupArchives);
     const config=(await service.options(userId)).automatic;
     assert.equal(config.connectionId,connection!.id);
     assert.equal(config.enabled,true);

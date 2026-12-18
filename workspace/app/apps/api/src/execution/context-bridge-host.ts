@@ -8,7 +8,8 @@ import {ContextManifestRepository,assertContextManifestIntegrity,canonicalContex
 import {compilerPolicyForManifest} from './context-compiler-host';
 import type {ContextCompilerPolicy} from './context-compiler';
 import type {ProjectRegistry,Project} from './project-registry';
-import {relevantPluginSources,contextTechnicalState} from './context-runtime';
+import {relevantPluginSources} from './context-runtime';
+import {contextTechnicalState} from './context-technical-state';
 import type {PluginRegistry} from './registries';
 import {currentWorkspaceWriteLease,assertWorkspaceWriteCoverage,type WorkspaceWriteLease} from './workspace-coordinator';
 import {bindActiveIsolatedCheckout} from './isolated-checkout';

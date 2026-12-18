@@ -1,32 +1,14 @@
 import type {DiscoveryReviewOrigin} from './discovery-review';
-import {EditorialSourceError,editorialApprovalStillApplicable,type ResolvedEditorialConditions,type EditorialSourceReference} from './discovery-review-sources';
+import {EditorialSourceError,editorialApprovalStillApplicable,type ResolvedEditorialConditions} from './discovery-review-sources';
 import {canonicalContextJson,hashContextValue,contextQueryRows,type ContextQueryResultClient,type ContextQueryRow} from './context-manifest';
 import {DiscoveryReviewError,initialDiscoveryReview,resolveDiscoveryReviewRetry,discoveryPublicationEligibility,type DiscoveryReviewCommand,type DiscoveryReviewDecision,type DiscoveryReviewSnapshot,type DiscoveryReviewPolicy,type DiscoveryEvidenceCompatibility} from './discovery-review';
 
-export type DiscoveryReviewConnection=ContextQueryResultClient&{release:()=>void};
-export type DiscoveryReviewPool={connect:()=>Promise<DiscoveryReviewConnection>};
-export type {DiscoveryReviewOrigin} from './discovery-review';
-/** Host-supplied assessment only. Historical Journal evidence is not a positive assessment.
- * This callback and all repository methods confer no authentication/authorization. */
-export type DiscoveryReviewEvidenceResolver=(origin:DiscoveryReviewOrigin,db:ContextQueryResultClient)=>Promise<DiscoveryEvidenceCompatibility>;
-/** Must lock/version-check the actual authorization records through this transaction.
- * A preflight-only callback does not satisfy this contract. Errors must be safe store errors. */
-export type DiscoveryReviewTransactionGuard=(db:ContextQueryResultClient,origin:DiscoveryReviewOrigin,operation:'read'|'decide'|'publish',command?:DiscoveryReviewCommand)=>Promise<void>;
-export type PersistedDiscoveryReview={decision:DiscoveryReviewDecision;state:DiscoveryReviewSnapshot['state'];evidenceCompatibility:DiscoveryEvidenceCompatibility;policy:DiscoveryReviewPolicy}
-export type DiscoveryPublicationRecord={
- schemaVersion:1;discoveryId:string;reviewRevision:number;decisionHash:string;proposalHash:string;
- runtimeId:string;projectId:string;workspaceId:string|null;actorId:string;cardId:string;cardRevision:number;
- queue:DiscoveryReviewOrigin['queue'];runId:string;turn:number;manifestId:string;artifactHash:string;
- category:string;statement:string;policyReference:EditorialSourceReference;evidenceReference:EditorialSourceReference;
- publishedBy:string;publishedAt:string;
-};
-export type DiscoveryPublication={record:DiscoveryPublicationRecord;contentHash:string};
-export type DiscoveryPublicationGuard=(db:ContextQueryResultClient,origin:DiscoveryReviewOrigin)=>Promise<void>;
-;
+import {DiscoveryReviewStoreError,type DiscoveryReviewPool,type DiscoveryReviewEvidenceResolver,type DiscoveryReviewTransactionGuard,type DiscoveryPublicationGuard,type DiscoveryReviewStore,type DiscoveryReviewStoreFactory,type PersistedDiscoveryReview,type DiscoveryPublicationRecord,type DiscoveryPublication} from './discovery-review-store';
+export type {DiscoveryReviewConnection,DiscoveryReviewPool,DiscoveryReviewOrigin,DiscoveryReviewEvidenceResolver,DiscoveryReviewTransactionGuard,PersistedDiscoveryReview,DiscoveryPublicationRecord,DiscoveryPublication,DiscoveryPublicationGuard} from './discovery-review-store';
+export {DiscoveryReviewStoreError} from './discovery-review-store';
 const rows=async(db:ContextQueryResultClient,sql:string,p:unknown[]=[]):Promise<ContextQueryRow[]>=>contextQueryRows(await db.query(sql,p));
-export class DiscoveryReviewStoreError extends Error{constructor(readonly code:string){super(code);this.name='DiscoveryReviewStoreError'}}
 /** Uses a dedicated connection, never BEGIN/COMMIT through a multiplexed query client. */
-export class DiscoveryReviewRepository{
+export class DiscoveryReviewRepository implements DiscoveryReviewStore{
  constructor(private readonly pool:DiscoveryReviewPool,private readonly resolveEvidence?:DiscoveryReviewEvidenceResolver,private readonly authorize?:DiscoveryReviewTransactionGuard,private readonly conditions?:(db:ContextQueryResultClient,origin:DiscoveryReviewOrigin)=>Promise<ResolvedEditorialConditions>,private readonly assertLocalScopeBeforeCommit?:()=>undefined,private readonly publicationGuard?:DiscoveryPublicationGuard){}
  private async transaction<T>(fn:(db:ContextQueryResultClient)=>Promise<T>):Promise<T>{
   const db=await this.pool.connect();
@@ -161,4 +143,8 @@ export class DiscoveryReviewRepository{
   });
  }
  async history(origin:DiscoveryReviewOrigin){return this.transaction(async db=>{await this.lock(db,origin);await this.authorize?.(db,origin,'read');return this.historyIn(db,origin)})}
+}
+
+export function createDiscoveryReviewStore(pool:DiscoveryReviewPool):DiscoveryReviewStoreFactory{
+ return (evidence,authorize,conditions,assertLocalScopeBeforeCommit,publicationGuard)=>new DiscoveryReviewRepository(pool,evidence,authorize,conditions,assertLocalScopeBeforeCommit,publicationGuard);
 }

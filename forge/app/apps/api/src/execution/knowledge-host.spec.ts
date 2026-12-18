@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,rm,unlink,symlink} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {ProjectRegistry,type ProjectKnowledgeProvider} from './project-registry';
+import {ProjectRegistry,projectReferenceDeclarations,type ProjectKnowledgeProvider} from './project-registry';
 import {inspectKnowledgeGraph,prepareKnowledgeCandidates,revalidateKnowledgeCandidates,knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge,searchAuthorizedHistoricalKnowledge,reviewedAgentKnowledge,withAgentKnowledgeSource} from './knowledge-host';
 import {defaultKnowledgeRetrievalPolicy} from './knowledge-retrieval';
 import {defaultContextCompilerPolicy,compileContext} from './context-compiler';
@@ -36,6 +36,33 @@ async function fixture(config=configured,provider?:ProjectKnowledgeProvider){
 test('R11 explicit catalog excludes unselected and unauthorized resources and redacts full bodies',async()=>{
  const f=await fixture();try{const catalog=await prepareKnowledgeCandidates(f.options);assert.equal(catalog.candidates.length,2);assert.ok(catalog.candidates.every(c=>c.source.scope.actorId==='actor'&&c.source.scope.workspaceId==='workspace'&&c.source.version?.startsWith('sha256:')));assert.ok(!JSON.stringify(catalog).includes('fixturesecret'));assert.ok(!JSON.stringify(catalog).includes('Documento privado'));assert.ok(catalog.candidates.some(c=>c.text.includes('[REDACTED]')));await revalidateKnowledgeCandidates(f.options,catalog)}finally{await f.cleanup()}
 });
+test('project registry categorizes unique authorized references and the compiler receives their versioned evidence',async()=>{
+ const f=await fixture('project:\n  type: software\nproject_context:\n  technology: [docs/reference.md]\n  contracts: [docs/reference.md]\n  documentation: [docs/search.md]\nknowledge_retrieval:\n  files: [docs/reference.md]\n  graph: true\n');
+ const previousRetrieval=process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED;process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED='1';
+ try{
+  const registered=f.projects.contextCatalog(f.project,'actor',['filesystem.read'],{workspaceId:'workspace'},{status:'observed',baseCommit:'a'.repeat(40)});
+  assert.equal(registered.identity?.name,'Fixture');assert.equal(registered.references?.length,2);
+  assert.deepEqual(registered.references?.find(reference=>reference.logicalPath==='docs/reference.md')?.categories,['technology','contracts']);
+  assert.equal(registered.references?.[0].scope.actorId,'actor');assert.equal(registered.git?.baseCommit,'a'.repeat(40));
+  assert.ok(!JSON.stringify(registered).includes('Calendário das turmas'));
+  const denied=f.projects.contextCatalog(f.project,'actor',[],{workspaceId:'workspace'},{status:'observed',baseCommit:'a'.repeat(40)});
+  assert.equal(denied.references,undefined);assert.equal(denied.git,undefined);
+  const catalog=await prepareKnowledgeCandidates(f.options);assert.equal(catalog.candidates.length,2);
+  const reference=catalog.candidates.find(candidate=>candidate.source.logicalPath==='docs/reference.md');
+  assert.deepEqual(reference?.source.provenance?.projectReferenceKinds,['technology','contracts']);assert.match(reference?.source.version??'',/^sha256:[a-f0-9]{64}$/);
+  assert.equal((await prepareKnowledgeCandidates({...f.options,permissions:[]})).candidates.length,0);
+  const graph=await inspectKnowledgeGraph(f.options);const observed=graph.sources.find(source=>source.id==='file:docs/reference.md');assert.ok(observed&&'projectReferenceKinds' in observed);assert.deepEqual(observed.projectReferenceKinds,['technology','contracts']);
+  const compilerPolicy=defaultContextCompilerPolicy();const prepared=await prepareProjectKnowledge({...f.options,scope:f.identity,compilerPolicy,policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',title:'Calendário',description:'Calendário das turmas e encontros',card_revision:1}});
+  assert.ok(prepared.sources.some(source=>Array.isArray(source.provenance?.projectReferenceKinds)));assert.equal(compileContext({identity:f.identity,sources:prepared.sources,blocks:prepared.blocks,policy:compilerPolicy}).status,'ready');
+  await writeFile(join(f.root,'.orbit/orbit.yaml'),'permissions: [filesystem.read]\n');
+  await assert.rejects(()=>revalidateKnowledgeCandidates(f.options,catalog),/configuração do projeto mudou/);
+ }finally{if(previousRetrieval===undefined)delete process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED;else process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED=previousRetrieval;await f.cleanup()}
+});
+
+test('project reference declarations reject reserved paths, unknown categories and excess sources',()=>{
+ for(const project_context of [{contracts:['.env']},{contracts:['../outside.md']},{bad:['docs/a.md']},{documentation:Array.from({length:30},(_,index)=>`docs/doc-${index}.md`),contracts:['extra.ts']}])assert.throws(()=>projectReferenceDeclarations({project_context}),/inválid|reservada|excede/);
+});
+
 test('R9/R10 full catalog modification and removal invalidate prior snapshot',async()=>{
  for(const mode of ['change','remove']){const f=await fixture();try{const catalog=await prepareKnowledgeCandidates(f.options);const path=join(f.root,'docs/reference.md');if(mode==='change')await writeFile(path,'Outra versão do documento');else await unlink(path);await assert.rejects(()=>revalidateKnowledgeCandidates(f.options,catalog),/mudou|indisponível|preparação/)}finally{await f.cleanup()}}
 });

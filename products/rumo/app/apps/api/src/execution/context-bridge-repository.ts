@@ -1,16 +1,13 @@
 import {randomUUID} from 'node:crypto';
 import {canonicalContextJson,contextQueryRows,type ContextQueryClient,type ContextQueryRow,type ContextQueue} from './context-manifest';
-import type {ContextBridgeAuditEvent} from './context-bridge';
+import type {ContextBridgeAuditEvent,StoredBridgeAuditEvent} from './context-bridge-contract';
+export type {StoredBridgeAuditEvent} from './context-bridge-contract';
 
 /** Host-only binding. Neither the agent envelope nor a possession of an ID authorizes it. */
 export type BridgeAuditBinding={
   bridgeId:string;manifestId:string;queue:ContextQueue;runId:string;turn:number;
   runtimeId:string;projectId:string;workspaceId:string|null;cardId:string;
   cardRevision:number|null;actorId:string;ownerId:string;contextFingerprint:string;
-};
-export type StoredBridgeAuditEvent={
-  id:string;sequence:string;bridgeId:string;manifestId:string;
-  contextFingerprint:string;event:ContextBridgeAuditEvent;recordedAt:string;
 };
 export class ContextBridgeAuditError extends Error{
   constructor(message:string){super(message);this.name='ContextBridgeAuditError'}

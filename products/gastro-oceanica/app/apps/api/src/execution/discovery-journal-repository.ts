@@ -1,7 +1,8 @@
 import {canonicalContextJson,contextQueryRows,hashContextValue,type ContextQueryClient,type ContextQueryRow,type ContextQueue} from './context-manifest';
 
-export const discoveryCategories=['technical_observation','dependency_candidate','risk_candidate','hypothesis','incompatibility_report','decision_proposal','documentation_reference'] as const;
-export type DiscoveryCategory=typeof discoveryCategories[number];
+import {discoveryCategories,type DiscoveryCategory} from './discovery-journal-contract';
+export {discoveryCategories} from './discovery-journal-contract';
+export type {DiscoveryCategory} from './discovery-journal-contract';
 export type DiscoveryBinding={runtimeId:string;projectId:string;workspaceId:string|null;actorId:string;cardId:string;cardRevision:number;queue:ContextQueue;runId:string;turn:number;manifestId:string;contextFingerprint:string;workerId:string};
 export type DiscoveryCapturePolicy={schemaVersion:1;id:'orbit-discovery-capture/1';retention:'explicit_admin_policy';textHandling:'review_required';maxProposals:8;maxStatementBytes:2048};
 export type DiscoveryEvidenceRecord={kind:'manifest_source'|'artifact'|'declared_reference';reference:string;hash:string|null;version:string|null;state:'historical_reference'|'verified'|'unverified'|'unavailable'|'changed';location?:{startLine:number;endLine:number}};

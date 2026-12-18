@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {regressionPlan,reportedTestCounts,supplementalApiTests} from './regression.mjs';
+import {regressionPlan,reportedTestCounts,reportedFailureNames,supplementalApiTests} from './regression.mjs';
 
 const config={runtimes:[{id:'dev',app:'forge/app'},{id:'prod',app:'workspace/app'}]};
 
@@ -23,6 +23,12 @@ test('regression collects distinct Node TAP and spec summaries',()=>{
     {tests:10,pass:8,fail:1,cancelled:0,skipped:1},
     {tests:2,pass:2,fail:0,cancelled:0,skipped:0},
   ]);
+});
+
+test('regression exposes bounded failure identifiers without diagnostics or credentials',()=>{
+  const output=['✖ generated plugin check (405.3ms)','  Error: transient database message','✖ failing tests:','✖ generated plugin check (405.3ms)','not ok 7 - invalid token=private-value owner@example.com'].join('\n');
+  assert.deepEqual(reportedFailureNames(output),['generated plugin check','invalid [REDACTED] [REDACTED]']);
+  assert.equal(reportedFailureNames(Array.from({length:30},(_,index)=>`✖ case ${index}`).join('\n')).length,20);
 });
 
 test('supplemental selection excludes canonical, declared, and separately executed fixtures',()=>{

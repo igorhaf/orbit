@@ -391,7 +391,16 @@ async function product(args, context) {
   const environment = productEnvironment('', profile, destination);
   files.set('.env.example', environment);
   files.set('app/.env.example', environment);
-  files.set('app/.orbit/orbit.yaml', `project:\n  name: ${JSON.stringify(productName)}\n  type: product\nplugins: [filesystem]\npermissions: [filesystem.read]\n`);
+  const productReferences = {
+    technology: ['apps/api/package.json', 'apps/web/package.json'],
+    documentation: ['README.md', 'docs/README.md'],
+    dependencies: ['apps/api/package.json', 'apps/web/package.json'],
+    contracts: ['apps/api/src/plugins/contract.ts'],
+    versions: ['package.json', 'apps/api/package.json', 'apps/web/package.json'],
+  };
+  const projectReferences = Object.fromEntries(Object.entries(productReferences).map(([kind, paths]) => [kind, paths.filter(path => files.has('app/' + path))]).filter(([, paths]) => paths.length));
+  const referenceYaml = Object.keys(projectReferences).length ? `project_context:\n${Object.entries(projectReferences).map(([kind, paths]) => `  ${kind}: ${JSON.stringify(paths)}\n`).join('')}` : '';
+  files.set('app/.orbit/orbit.yaml', `project:\n  name: ${JSON.stringify(productName)}\n  type: product\nplugins: [filesystem]\npermissions: [filesystem.read]\n${referenceYaml}`);
   files.set('app/.orbit/plugins/filesystem.yaml', 'id: filesystem\nname: Project files\nactions: [read]\n');
   files.set('README.md', `# ${productName}\n\nGerado do scaffold validado de @orbit/core-source. Configure banco, portas e credenciais próprios antes de iniciar o produto; o gerador não instala dependências, executa migrations ou inicia serviços.\n\nA simulação ROOT usa personas e dados sintéticos isolados para todos os papéis, inclusive papéis de plugins; rotas sem fixtures falham fechadas e a simulação permanece somente leitura. Revise a cobertura ao habilitar plugins.\n`);
   const manifest = { schemaVersion: 1, generator: 'orbit.generate.product', source: { package: core.id, version: core.version, commit: approval.commitBase, approvalFingerprint: approval.fingerprint, scaffoldFingerprint: inventory.fingerprint, knowledge }, plugins: enabled, profile: 'product.profile.json', files: [...files].map(([path, value]) => ({ path, sha256: sha(value) })) };

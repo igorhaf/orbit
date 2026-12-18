@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "objective": "GOAL - 001 — Implementação, refatoração e conciliação arquitetural integral do Órbita",
   "originalSpecificationSha256": "e3f119cf59c194f82b0339bb6a40392f723f6d8e7fc0065b5b5bf836280f47",
-  "capturedAt": "2026-12-18T22:34:45.742281+00:00",
+  "capturedAt": "2026-12-18T23:12:20.959101+00:00",
   "git": {
     "branch": "main",
     "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
@@ -225,14 +225,15 @@
       "id": "4",
       "title": "Arquitetura em camadas",
       "status": "PARCIAL",
-      "scope": "Contratos canônicos e diferenças runtime-owned revisadas; mapa de camadas disponível. Grafo determinístico de importações, dependências de plugins e projeções com rastreabilidade causal; resolução de módulos removidos. Grafo de imports físicos com zero ciclos estruturais, eager ou potenciais, comparado a 23 grupos e 212 arquivos na baseline. Gate obrigatório do Core. Portas de modelos, execução e backup e responsabilidades da interface reconciliadas.",
+      "scope": "Contratos canônicos e diferenças runtime-owned revisadas; mapa de camadas disponível. Grafo determinístico de importações, dependências de plugins e projeções com rastreabilidade causal; resolução de módulos removidos. Grafo de imports físicos com zero ciclos estruturais, eager ou potenciais, comparado a 23 grupos e 212 arquivos na baseline. Gate obrigatório do Core. Portas de modelos, execução e backup e responsabilidades da interface reconciliadas. Portas de banco, arquivo de backup, revisão editorial e host de execução isolam as implementações concretas. Auditoria atual com zero ciclos e zero violações entre 260 caminhos explicitamente classificados; o gate do Core exige ambos.",
       "evidence": [
         "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
-        "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json"
+        "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json"
       ],
-      "remaining": "Eliminar as 14 dependências canônicas de aplicação para infraestrutura/adaptadores e ampliar a revisão explícita das responsabilidades além dos 210 arquivos físicos classificados.",
+      "remaining": "Ampliar a revisão explícita dos 3.804 nós não classificados (incluindo módulos mistos e inventário de declarações) conforme responsabilidade; fronteiras declaradas ou revisadas já são obrigatórias.",
       "components": [
         "presentation",
         "api_layer",
@@ -367,15 +368,17 @@
     {
       "id": "11",
       "title": "PCR",
-      "status": "PARCIAL",
-      "scope": "Catálogo de fontes autorizadas e referências capturadas em manifesto. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo.",
+      "status": "VALIDADO",
+      "scope": "Catálogo de fontes autorizadas e referências capturadas em manifesto. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo. Catálogo estruturado por identidade, oito categorias, escopo, configuração, versões de arquivo e Git. 55 referências reais autorizadas em cinco escopos, compilação seletiva testada, preservando vínculos de Cards e revisões nos manifestos existentes. Scaffold inclui as referências disponíveis. Consultas autenticadas Forge e Workspace observaram as 11 referências do monorepo, identidade Git e registros vigentes, sem fontes indisponíveis.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
-        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCR_KR_REVIEW_RECEIPT.json"
       ],
-      "remaining": "Completar catálogo de dependências, funcionalidades e regras por projeto.",
+      "remaining": "",
       "components": [
         "pcr",
         "manifest"
@@ -384,16 +387,18 @@
     {
       "id": "12",
       "title": "Context Engine",
-      "status": "PARCIAL",
-      "scope": "Seleção, revalidação e entrega por manifesto exercitadas no fluxo real; memória versionada. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo.",
+      "status": "VALIDADO",
+      "scope": "Seleção, revalidação e entrega por manifesto exercitadas no fluxo real; memória versionada. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo. A seleção e revalidação do PCR preservam identidade de fonte, escopo e categoria; a consulta autenticada dos hosts de engenharia Forge e Workspace devolveu 11 referências vigentes cada. Os testes de compilação, mudança de configuração, Bridge e regressão de execução preservam autorização e continuidade. A prova de memória operacional viva permanece avaliada no requisito 14.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
-        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCR_KR_REVIEW_RECEIPT.json"
       ],
-      "remaining": "Validar atualização e continuidade contextual de ponta a ponta em todos os hosts autorizados.",
+      "remaining": "",
       "components": [
         "ce"
       ]
@@ -856,12 +861,13 @@
       "id": "36",
       "title": "Conciliação compartilhada",
       "status": "PARCIAL",
-      "scope": "Projeções íntegras, 51 caminhos de ownership revisados, contratos e DSR determinísticos. Ciclos de composição compartilhada eliminados, DTOs e primitivas UI extraídos, portas de catálogo de modelos e ações reutilizadas nos quatro hosts.",
+      "scope": "Projeções íntegras, 51 caminhos de ownership revisados, contratos e DSR determinísticos. Ciclos de composição compartilhada eliminados, DTOs e primitivas UI extraídos, portas de catálogo de modelos e ações reutilizadas nos quatro hosts. Portas de persistência e composição dos quatro hosts foram conciliadas com a projeção canônica.",
       "evidence": [
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
-        "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json"
+        "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json"
       ],
       "remaining": "Reduzir wrappers e duplicações remanescentes e completar responsabilidades das camadas.",
       "components": [
@@ -872,13 +878,14 @@
       "id": "37",
       "title": "Git e CI/CD",
       "status": "PARCIAL",
-      "scope": "Vínculo de evidências ao Git, gate e integração gerenciada, sem promoção. Pipeline GitHub versionado para PR, push main e tags, com regressão isolada e entrega de arquivo Git, recibo e checksums após aprovação. YAML analisado localmente.",
+      "scope": "Vínculo de evidências ao Git, gate e integração gerenciada, sem promoção. Pipeline GitHub versionado para PR, push main e tags, com regressão isolada e entrega de arquivo Git, recibo e checksums após aprovação. YAML analisado localmente. Primeira execução GitHub comprovou 38 etapas aprovadas, incluindo Core, testes e linters dos quatro produtos; uma falha isolada em tooling impediu a entrega. Diagnóstico foi aprimorado com identificadores limitados de falhas e histórico Git completo.",
       "evidence": [
         "Data Doc/GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATION_GATE_EVIDENCE.json",
-        "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json"
+        "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CI_PIPELINE_EVIDENCE.json"
       ],
-      "remaining": "Observar a execução remota do pipeline e a entrega de artefatos no GitHub; homologar integração e release conforme disponibilidade.",
+      "remaining": "Observar uma execução remota integral aprovada e o artefato de entrega efetivamente disponibilizado.",
       "components": [
         "git"
       ]

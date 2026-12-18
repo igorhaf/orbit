@@ -11,7 +11,7 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {DiscoveryReviewApplication,DiscoveryReviewApplicationError,discoveryReviewHttpError,type DiscoveryReviewHost} from './discovery-review-application';
-import {DiscoveryReviewRepository,type DiscoveryReviewOrigin} from './discovery-review-repository';
+import {DiscoveryReviewRepository,createDiscoveryReviewStore,type DiscoveryReviewOrigin} from './discovery-review-repository';
 import {DiscoveryJournalRepository,discoveryProposalHash,type DiscoveryBinding,type DiscoverySubmission} from './discovery-journal-repository';
 import {type DiscoveryReviewCommand,type DiscoveryReviewPolicy} from './discovery-review';
 const require=createRequire(join(process.cwd(),'forge/app/package.json'));
@@ -279,7 +279,7 @@ test('07D-B PostgreSQL disposable cluster: transactions, history and concurrency
    }
   };
   const session:Session={actorId:editor,subjectId:editor,simulated:false};
-  const app=new DiscoveryReviewApplication(pool,host),o=await seed();
+  const app=new DiscoveryReviewApplication(createDiscoveryReviewStore(pool),host),o=await seed();
   await pool.query('INSERT INTO review_test_acl VALUES($1,$2,true,true)',[o.discoveryId,editor]);
   const body=(action:DiscoveryReviewCommand['action'],rev:number)=>{const {reviewerId,...rest}=command(action,rev);return rest};
   await t.test('07D-C authorized read and ordered history',async()=>{assert.equal((await app.current(session,o)).state,'proposed');assert.deepEqual(await app.history(session,o),[])});
@@ -323,13 +323,13 @@ test('07D-B PostgreSQL disposable cluster: transactions, history and concurrency
   });
   await t.test('07D-C authorization is repeated immediately before persistence',async()=>{
    const x=await seed();let checks=0;
-   const twice=new DiscoveryReviewApplication(pool,{...host,authorize:async()=>{if(++checks===2)throw new DiscoveryReviewApplicationError('review_forbidden',403)}});
+   const twice=new DiscoveryReviewApplication(createDiscoveryReviewStore(pool),{...host,authorize:async()=>{if(++checks===2)throw new DiscoveryReviewApplicationError('review_forbidden',403)}});
    await assert.rejects(twice.decide(session,x,body('start_review',0)),{code:'review_forbidden'});assert.equal(checks,2);assert.deepEqual(await new DiscoveryReviewRepository(pool).history(x),[]);
   });
   await t.test('07D-C missing policy or evidence and unconfigured host stay unavailable',async()=>{
-   await assert.rejects(new DiscoveryReviewApplication(pool,{...host,policy:async()=>null}).decide(session,o,start),{code:'review_conditions_unavailable'});
-   await assert.rejects(new DiscoveryReviewApplication(pool,{...host,evidence:undefined}).decide(session,o,start),{code:'review_conditions_unavailable'});
-   await assert.rejects(new DiscoveryReviewApplication(pool).history(session,o),{code:'review_host_unavailable'});
+   await assert.rejects(new DiscoveryReviewApplication(createDiscoveryReviewStore(pool),{...host,policy:async()=>null}).decide(session,o,start),{code:'review_conditions_unavailable'});
+   await assert.rejects(new DiscoveryReviewApplication(createDiscoveryReviewStore(pool),{...host,evidence:undefined}).decide(session,o,start),{code:'review_conditions_unavailable'});
+   await assert.rejects(new DiscoveryReviewApplication(createDiscoveryReviewStore(pool)).history(session,o),{code:'review_host_unavailable'});
    await assert.rejects(app.history({...session!,simulated:true},o),{code:'review_forbidden'});
    assert.deepEqual(discoveryReviewHttpError(new Error('private SQL detail')),{status:503,code:'review_unavailable'});
   });
@@ -727,7 +727,7 @@ test('07D-B PostgreSQL disposable cluster: transactions, history and concurrency
      release:()=>client.release(),
     };
    }};
-   const app=new DiscoveryReviewApplication(delayedPool,{...h,policy:async()=>policy,evidence:async()=>'compatible'});
+   const app=new DiscoveryReviewApplication(createDiscoveryReviewStore(delayedPool),{...h,policy:async()=>policy,evidence:async()=>'compatible'});
    await assert.rejects(app.decide(undefined,realOrigin,body('approve',1)),{code:'review_scope_adapter_unavailable'});
    assert.equal(insertApplied,true);
    assert.equal(commitDispatched,false);
@@ -749,7 +749,7 @@ test('07D-B PostgreSQL disposable cluster: transactions, history and concurrency
    await pool.query('UPDATE users SET session_version=1 WHERE id=$1',[realActor]);await assert.rejects(realRepo.history(realOrigin),{code:'review_unauthenticated'});
    await pool.query('UPDATE users SET session_version=0 WHERE id=$1',[realActor]);realAccess.registerBoardPolicy(async()=>true);
    await assert.rejects(realRepo.history(realOrigin),{code:'review_scope_adapter_unavailable'});
-   await assert.rejects(new DiscoveryReviewApplication(pool,realHost).decide(undefined,realOrigin,body('approve',1)),{code:'review_conditions_unavailable'});
+   await assert.rejects(new DiscoveryReviewApplication(createDiscoveryReviewStore(pool),realHost).decide(undefined,realOrigin,body('approve',1)),{code:'review_conditions_unavailable'});
   });
   await t.test('SQL guard rejects direct invalid revisions independently of repository',async()=>{
    const row=(await pool.query('SELECT * FROM discovery_review_decisions WHERE discovery_id=$1 ORDER BY review_revision LIMIT 1',[origin.discoveryId])).rows[0];

@@ -57,3 +57,29 @@ permissions:
   - filesystem.write
   - process.execute
 require_write_scope: true
+
+project_context:
+  architecture_decisions:
+    - docs/project/MONOREPO.md
+    - docs/acceleration/DECISIONS.md
+  business_rules:
+    - docs/product-environment-board-plan.md
+  contracts:
+    - packages/orbit-core/src/plugins/contract.ts
+    - packages/orbit-core/src/execution/types.ts
+  dependencies:
+    - forge/app/apps/api/package.json
+    - forge/app/apps/web/package.json
+    - packages/orbit-core/package.json
+    - packages/orbit-ui/package.json
+  documentation:
+    - README.md
+    - docs/project/overview.md
+  features:
+    - docs/product-environment-board-plan.md
+  technology:
+    - forge/app/apps/api/package.json
+    - forge/app/apps/web/package.json
+  versions:
+    - packages/orbit-core/package.json
+    - packages/orbit-ui/package.json

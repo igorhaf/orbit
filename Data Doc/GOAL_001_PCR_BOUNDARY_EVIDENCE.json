@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T23:09:28.020342+00:00",
+  "baseline": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+  "coreVersion": "1.19.163",
+  "sourceFingerprint": "2d102663b2723ea553f8960858189d1e271cd64616252ce9f291bed816952f82",
+  "architecture": {
+    "beforeCanonicalViolations": 14,
+    "beforePhysicalViolations": 70,
+    "currentViolations": 0,
+    "sourceCycles": 0,
+    "eagerCycles": 0,
+    "responsibilityCoverage": {
+      "classified": 260,
+      "unclassified": 3804,
+      "roles": {
+        "infrastructure": 55,
+        "ports": 70,
+        "application": 55,
+        "adapters": 50,
+        "domain": 30
+      }
+    },
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "limitations": [
+      "Source cycles include literal imports and reexports, including erased type references. Projection and plugin edges are excluded from the physical runtime graph.",
+      "Eager edges are observed in isolated TypeScript emission using API decorator metadata or Web type erasure. This is conservative static evidence, not a bundle or runtime trace.",
+      "Dynamic/computed imports and dependency injection need separate runtime evidence. Only source roles explicitly reviewed or declared by a layer directory are checked for forbidden implementation dependencies. Unclassified and mixed modules are accounted for separately."
+    ]
+  },
+  "pcr": {
+    "scopeCounts": [
+      {
+        "root": "forge/app",
+        "declaredReferences": 10,
+        "categoryLinks": 14,
+        "observedReferences": 10,
+        "catalogHash": "e1cda83c65e56c4b08d88253f163f376815c596326ffef9fb8d88ea8373b1e4d",
+        "git": {
+          "status": "observed",
+          "baseCommit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+          "reference": "refs/heads/main"
+        },
+        "knowledgeCatalogHash": "1bbc03fb6252a239342d8cce3875a8b26cd6f32d07917123881cca0e28dbb4c4",
+        "sourceTypes": [
+          "architecture_decisions",
+          "business_rules",
+          "contracts",
+          "dependencies",
+          "documentation",
+          "features",
+          "technology",
+          "versions"
+        ],
+        "unavailableReviewedRecords": [],
+        "scope": "dev"
+      },
+      {
+        "root": "workspace/app",
+        "declaredReferences": 10,
+        "categoryLinks": 14,
+        "observedReferences": 10,
+        "catalogHash": "d2570f3a5c3040a406067886cf81ada43a15362e2186571cc6f40726cfc5bfbc",
+        "git": {
+          "status": "observed",
+          "baseCommit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+          "reference": "refs/heads/main"
+        },
+        "knowledgeCatalogHash": "106d3f28fe9d261b44273b251ccecb9ccecd2090ede0ab44722ae7e7bc072dd4",
+        "sourceTypes": [
+          "architecture_decisions",
+          "business_rules",
+          "contracts",
+          "dependencies",
+          "documentation",
+          "features",
+          "technology",
+          "versions"
+        ],
+        "unavailableReviewedRecords": [],
+        "scope": "prod"
+      },
+      {
+        "root": "products/rumo/app",
+        "declaredReferences": 12,
+        "categoryLinks": 19,
+        "observedReferences": 12,
+        "catalogHash": "23bf55d2f751c35157043d4e49b4d19e92b16d5a831fdbea9f9cb69c37d3d250",
+        "git": {
+          "status": "observed",
+          "baseCommit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+          "reference": "refs/heads/main"
+        },
+        "knowledgeCatalogHash": "cd5313f7891fda7f71fb0f09fa4254718ba3723ed2bb4abb255c668d832cb2c8",
+        "sourceTypes": [
+          "architecture_decisions",
+          "business_rules",
+          "contracts",
+          "dependencies",
+          "documentation",
+          "features",
+          "technology",
+          "versions"
+        ],
+        "unavailableReviewedRecords": [],
+        "scope": "rumo"
+      },
+      {
+        "root": "products/gastro-oceanica/app",
+        "declaredReferences": 12,
+        "categoryLinks": 19,
+        "observedReferences": 12,
+        "catalogHash": "0da6af1a4b0e5acd6e35bbcbdae05bab5166546cbea0ad8a93a8e8c7b4ae2f9d",
+        "git": {
+          "status": "observed",
+          "baseCommit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+          "reference": "refs/heads/main"
+        },
+        "knowledgeCatalogHash": "42e61456c78db05600750cfe52c7b485071e4c6a510df7ce43e8c5269a9ae8b5",
+        "sourceTypes": [
+          "architecture_decisions",
+          "business_rules",
+          "contracts",
+          "dependencies",
+          "documentation",
+          "features",
+          "technology",
+          "versions"
+        ],
+        "unavailableReviewedRecords": [],
+        "scope": "gastro-oceanica"
+      },
+      {
+        "root": ".",
+        "declaredReferences": 11,
+        "categoryLinks": 16,
+        "observedReferences": 11,
+        "catalogHash": "ba52d876e66d055c4a5b2f4705ef4190cda40bef9a79e35feceb4caabc348314",
+        "git": {
+          "status": "observed",
+          "baseCommit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+          "reference": "refs/heads/main"
+        },
+        "knowledgeCatalogHash": "4656eb2b42eb5013398acf98167ac50b0b4ad5d21f54cad829b4fbb0dbd2ca7c",
+        "sourceTypes": [
+          "architecture_decisions",
+          "business_rules",
+          "contracts",
+          "dependencies",
+          "documentation",
+          "features",
+          "technology",
+          "versions"
+        ],
+        "unavailableReviewedRecords": [
+          "dev/functional-catalog",
+          "shared/context-governance",
+          "shared/deterministic-efficiency",
+          "shared/integrated-execution-read",
+          "shared/knowledge-reconciliation"
+        ],
+        "scope": "shared-monorepo"
+      }
+    ],
+    "declaredCategoryLinks": 82,
+    "uniqueObservedReferences": 55,
+    "basis": "Cinco capturas de código com banco de autorização substituído por fixture; Git e arquivos são reais. Cada arquivo associado a várias categorias entra uma vez no catálogo e na recuperação.",
+    "limitations": "A captura inicial observou registros OKE anteriores indisponíveis no monorepo devido a alterações em curso; a revisão OKE deve anteceder a observação final."
+  },
+  "validation": {
+    "pcrFocused": {
+      "passed": 41,
+      "failed": 0
+    },
+    "generator": {
+      "passed": 12,
+      "failed": 0
+    },
+    "databaseFocused": {
+      "passed": 60,
+      "failed": 0,
+      "skipped": 1
+    },
+    "archiveFocused": {
+      "passed": 24,
+      "failed": 0
+    },
+    "editorialPostgres": {
+      "passed": 58,
+      "failed": 0
+    },
+    "hostFocused": {
+      "passed": 65,
+      "failed": 0,
+      "skipped": 1
+    },
+    "toolingFocused": {
+      "passed": 22,
+      "failed": 0
+    },
+    "ciNamesParser": {
+      "passed": 4,
+      "failed": 0
+    },
+    "core": {
+      "schemaVersion": 1,
+      "operation": "regression",
+      "groups": [
+        "core"
+      ],
+      "runtimes": [
+        {
+          "id": "dev",
+          "app": "forge/app"
+        },
+        {
+          "id": "prod",
+          "app": "workspace/app"
+        },
+        {
+          "id": "gastro-oceanica",
+          "app": "products/gastro-oceanica/app"
+        },
+        {
+          "id": "rumo",
+          "app": "products/rumo/app"
+        }
+      ],
+      "database": "ephemeral-postgresql-unix-socket",
+      "concurrency": 1,
+      "sourceBefore": "2b93d3497d183bd959efd64bc2fc57ebf24f3a499187b55395197d27e677034c",
+      "sourceAfter": "2b93d3497d183bd959efd64bc2fc57ebf24f3a499187b55395197d27e677034c",
+      "sourcesStable": true,
+      "steps": [
+        {
+          "id": "core",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 82625,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 9,
+              "pass": 9,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            },
+            {
+              "tests": 561,
+              "pass": 557,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 4
+            }
+          ],
+          "log": ".orbit/cache/regression/ccebe188-338c-4752-9b5d-50bffc087ed7/core.log",
+          "outputHash": "4f5291281f3ab86908cdf660be433b1a0d1e08975022a747c79fbf4604effe12"
+        }
+      ],
+      "ok": true,
+      "finishedAt": "2026-12-18T23:04:51.467Z",
+      "receipt": ".orbit/cache/regression/ccebe188-338c-4752-9b5d-50bffc087ed7/receipt.json"
+    },
+    "devProduct": {
+      "schemaVersion": 1,
+      "operation": "regression",
+      "groups": [
+        "products"
+      ],
+      "runtimes": [
+        {
+          "id": "dev",
+          "app": "forge/app"
+        }
+      ],
+      "database": "ephemeral-postgresql-unix-socket",
+      "concurrency": 1,
+      "sourceBefore": "90a9e64b6a659c65ae97582b2e44033714d7c38798abc0f85a891a3caadf2068",
+      "sourceAfter": "90a9e64b6a659c65ae97582b2e44033714d7c38798abc0f85a891a3caadf2068",
+      "sourcesStable": true,
+      "steps": [
+        {
+          "id": "dev-unit-migrations",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 771,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/cd71f026-4d7a-4c4a-b49f-7d2ae2a07a07/dev-unit-migrations.log",
+          "outputHash": "684fd727865040213a070181a338360d94abfbff56475274cd086c28cc945155"
+        },
+        {
+          "id": "dev-unit",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 54675,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 482,
+              "pass": 481,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 1
+            }
+          ],
+          "log": ".orbit/cache/regression/cd71f026-4d7a-4c4a-b49f-7d2ae2a07a07/dev-unit.log",
+          "outputHash": "93a058f4912969ba629cca258e4c87c1320d6cf345f903627d1e23d6d16d7510"
+        },
+        {
+          "id": "forge-oam",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 1029,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 16,
+              "pass": 16,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/cd71f026-4d7a-4c4a-b49f-7d2ae2a07a07/forge-oam.log",
+          "outputHash": "e93f863d3f81d576711df920b0abfe5e2acf4d0b8a8db783fe7e854689ccfea2"
+        },
+        {
+          "id": "dev-api-supplemental",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 3965,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 25,
+              "pass": 25,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/cd71f026-4d7a-4c4a-b49f-7d2ae2a07a07/dev-api-supplemental.log",
+          "outputHash": "d9e407f944f5ae2f2d439d3cff345051d94f5080573a138bc78f25793d01a294"
+        },
+        {
+          "id": "dev-integration-migrations",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 749,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/cd71f026-4d7a-4c4a-b49f-7d2ae2a07a07/dev-integration-migrations.log",
+          "outputHash": "684fd727865040213a070181a338360d94abfbff56475274cd086c28cc945155"
+        },
+        {
+          "id": "dev-integration",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 37961,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 34,
+              "pass": 33,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 1
+            }
+          ],
+          "log": ".orbit/cache/regression/cd71f026-4d7a-4c4a-b49f-7d2ae2a07a07/dev-integration.log",
+          "outputHash": "8039650f0576d99c82f1eed4c5f5c2f8d2fe66107c87d11ab4b42f7b2f4bb736"
+        },
+        {
+          "id": "dev-web-unit",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 3521,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 33,
+              "pass": 33,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/cd71f026-4d7a-4c4a-b49f-7d2ae2a07a07/dev-web-unit.log",
+          "outputHash": "91eb95e102b90342e9241882fbaa0d5b56484c8b6e3b0d5e996db3165489eb43"
+        },
+        {
+          "id": "dev-api-typecheck",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 10265,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/cd71f026-4d7a-4c4a-b49f-7d2ae2a07a07/dev-api-typecheck.log",
+          "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "dev-web-typecheck",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 13333,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/cd71f026-4d7a-4c4a-b49f-7d2ae2a07a07/dev-web-typecheck.log",
+          "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "dev-lint",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 34494,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/cd71f026-4d7a-4c4a-b49f-7d2ae2a07a07/dev-lint.log",
+          "outputHash": "6cf1b81907d4225c6f661a5288b916b022fbea4d594f67db5ec0880f41700306"
+        }
+      ],
+      "ok": true,
+      "finishedAt": "2026-12-18T23:07:33.583Z",
+      "receipt": ".orbit/cache/regression/cd71f026-4d7a-4c4a-b49f-7d2ae2a07a07/receipt.json"
+    },
+    "workspaceApiTypecheck": "passed",
+    "rumoApiTypecheck": "passed",
+    "workspaceKnowledgePanelLint": "passed",
+    "workspaceWebTypecheck": "passed",
+    "signedFunctionalCatalogs": {
+      "observations": [
+        {
+          "runtime": "dev",
+          "observedAt": "2026-12-18T23:08:19.182Z",
+          "fingerprint": "80f16766d6af62cd161e938f5393a2bea5bc80df4ca0380299679934576cc2bd",
+          "plugins": 62,
+          "active": 44,
+          "recordKinds": 18,
+          "actions": 63,
+          "reviewedRules": 14,
+          "staleRules": 0,
+          "overviewBytes": 46594,
+          "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+          "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+          "reused": false
+        },
+        {
+          "runtime": "prod",
+          "observedAt": "2026-12-18T23:08:19.240Z",
+          "fingerprint": "957e78aeae9b26ec23d2398e3badf0d6a199f37a3efa814ae98ced36252f8657",
+          "plugins": 35,
+          "active": 35,
+          "recordKinds": 18,
+          "actions": 2,
+          "reviewedRules": 15,
+          "staleRules": 0,
+          "overviewBytes": 31858,
+          "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+          "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+          "reused": false
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "observedAt": "2026-12-18T23:08:19.289Z",
+          "fingerprint": "3879f46527269ec2b081ed23dd207c9739ab20fc503c7a7aa221dbffcfe5e243",
+          "plugins": 31,
+          "active": 31,
+          "recordKinds": 35,
+          "actions": 1,
+          "reviewedRules": 7,
+          "staleRules": 0,
+          "overviewBytes": 36161,
+          "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+          "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+          "reused": false
+        },
+        {
+          "runtime": "rumo",
+          "observedAt": "2026-12-18T23:08:19.326Z",
+          "fingerprint": "1d4c84eb2df1b0e96e0796fb5c4d3401b3765addf85f53d8f3391c0314c9f262",
+          "plugins": 37,
+          "active": 37,
+          "recordKinds": 18,
+          "actions": 2,
+          "reviewedRules": 10,
+          "staleRules": 0,
+          "overviewBytes": 29798,
+          "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+          "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+          "reused": false
+        }
+      ]
+    }
+  },
+  "artifacts": [
+    "packages/orbit-core/src/database-port.ts",
+    "packages/orbit-core/src/backup-archives.ts",
+    "packages/orbit-core/src/backup-archive-adapter.ts",
+    "packages/orbit-core/src/execution/discovery-review-store.ts",
+    "packages/orbit-core/src/execution/host-operations.ts",
+    "packages/orbit-core/src/execution/host-adapters.ts",
+    "packages/orbit-core/src/execution/context-technical-state.ts",
+    "packages/orbit-core/src/execution/context-bridge-contract.ts",
+    "packages/orbit-core/src/execution/discovery-journal-contract.ts",
+    "tools/orbit/catalog.mjs",
+    "tools/orbit/core-environment.mjs",
+    "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx"
+  ]
+}

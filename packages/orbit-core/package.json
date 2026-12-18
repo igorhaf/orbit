@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.158",
+  "version": "1.19.163",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -298,6 +298,14 @@
         "target": "apps/api/src/attachment-backup.ts"
       },
       {
+        "source": "src/backup-archive-adapter.ts",
+        "target": "apps/api/src/backup-archive-adapter.ts"
+      },
+      {
+        "source": "src/backup-archives.ts",
+        "target": "apps/api/src/backup-archives.ts"
+      },
+      {
         "source": "src/backup-destinations.ts",
         "target": "apps/api/src/backup-destinations.ts"
       },
@@ -448,6 +456,10 @@
       {
         "source": "src/database-backup.spec.ts",
         "target": "apps/api/src/database-backup.spec.ts"
+      },
+      {
+        "source": "src/database-port.ts",
+        "target": "apps/api/src/database-port.ts"
       },
       {
         "source": "src/db.ts",
@@ -676,6 +688,10 @@
       {
         "source": "src/execution/discovery-review-repository.ts",
         "target": "apps/api/src/execution/discovery-review-repository.ts"
+      },
+      {
+        "source": "src/execution/discovery-review-store.ts",
+        "target": "apps/api/src/execution/discovery-review-store.ts"
       },
       {
         "source": "src/execution/discovery-review-sources.ts",
@@ -1754,6 +1770,26 @@
       {
         "source": "src/execution/executor-composition.ts",
         "target": "apps/api/src/execution/executor-composition.ts"
+      },
+      {
+        "source": "src/execution/context-bridge-contract.ts",
+        "target": "apps/api/src/execution/context-bridge-contract.ts"
+      },
+      {
+        "source": "src/execution/context-technical-state.ts",
+        "target": "apps/api/src/execution/context-technical-state.ts"
+      },
+      {
+        "source": "src/execution/discovery-journal-contract.ts",
+        "target": "apps/api/src/execution/discovery-journal-contract.ts"
+      },
+      {
+        "source": "src/execution/host-adapters.ts",
+        "target": "apps/api/src/execution/host-adapters.ts"
+      },
+      {
+        "source": "src/execution/host-operations.ts",
+        "target": "apps/api/src/execution/host-operations.ts"
       }
     ]
   }

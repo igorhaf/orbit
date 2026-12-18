@@ -1,10 +1,10 @@
-import {ExecutorRegistry,type PluginRegistry} from './registries';
+import {ExecutorRegistry} from './registries';
 import {CodexExecutor} from './codex-executor';
 import {PluginActionExecutor} from './plugin-action-executor';
-import type {PluginNotifications} from '../plugins/notifications';
 
-export const EXECUTOR_COMPOSITION=Symbol('ORBIT_EXECUTOR_COMPOSITION');
-export type ExecutorComposition=(plugins:PluginRegistry,notifications:PluginNotifications)=>ExecutorRegistry;
+import type {ExecutorComposition} from './host-operations';
+export {EXECUTOR_COMPOSITION} from './host-operations';
+export type {ExecutorComposition} from './host-operations';
 
 /** Default host composition. Product hosts can inject an alternative registered set. */
 export const composeExecutionAdapters:ExecutorComposition=(plugins,notifications)=>{

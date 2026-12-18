@@ -1,8 +1,9 @@
+import {localBackupArchives} from './backup-archive-adapter';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {BackupService,canUseGoogleDriveBackup} from './backup-service';
 import type {Db} from './db';
-import type {BackupDestinationRegistry} from './backup-destinations';
+import {BackupDestinationRegistry} from './backup-destinations';
 import type {GoogleCredentials} from './google/credentials';
 
 test('Google Drive backup follows the central-integration runtime policy',()=>{
@@ -21,7 +22,7 @@ test('Workspace backup service keeps local backups and never polls Google Drive'
   const db={one:forbidden,query:forbidden} as unknown as Db;
   const destinations={catalog:()=>{calls.push('catalog');return [{id:'google_drive',name:'Google Drive'}]}} as unknown as BackupDestinationRegistry;
   const google={configured:()=>{calls.push('configured');return true;},available:forbidden,token:forbidden} as unknown as GoogleCredentials;
-  const service=new BackupService(db,destinations,google,'workspace');
+  const service=new BackupService(db,destinations,google,'workspace',localBackupArchives);
   service.onModuleInit();
   assert.equal(service['configTimer'],undefined);
   const options=await service.options('owner');
@@ -31,4 +32,14 @@ test('Workspace backup service keeps local backups and never polls Google Drive'
   assert.deepEqual(options.automatic,{connectionId:null,enabled:false,needsSelection:false});
   await assert.rejects(service.create('owner',{destination:'google_drive',connectionId:'connection'}),error=>(error as {status?:number}).status===404);
   assert.deepEqual(calls,[]);
+});
+
+test('local backup uses the injected archive implementation without a concrete filesystem write',async()=>{
+ const calls:string[]=[];
+ const manifest={format:'orbit-aes-256-gcm-v1' as const,key_fingerprint:'fixture',created_at:'2026-12-18T00:00:00Z',reason:'manual',database:'fixture',server:{host:'fixture',port:'5432'},postgres_server:'16',postgres_client:'16',application_revision:null,archive:'fixture.backup.enc',archive_bytes:42,sha256:'a'.repeat(64)};
+ const archives={...localBackupArchives,createDatabaseBackup:async(reason?:string)=>{calls.push(reason??'');return manifest},createConfigBackup:async()=>null};
+ const service=new BackupService({} as Db,new BackupDestinationRegistry(),{} as GoogleCredentials,'workspace',archives);
+ service.setVaultAvailability(()=>false);
+ const result=await service.create('owner',{destination:'local'});
+ assert.equal(result.archive,manifest.archive);assert.deepEqual(calls,['manual']);
 });

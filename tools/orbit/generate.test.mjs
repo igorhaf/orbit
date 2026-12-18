@@ -110,6 +110,8 @@ test('approved Core scaffold produces a plan and a physical product without runt
     assert.equal(existsSync(resolve(context.root, plan.destination)), false);
     const result = await execute('generate', ['product', 'academy', '--write'], context);
     const base = resolve(context.root, result.destination);
+    const projectConfig=readFileSync(resolve(base,'app/.orbit/orbit.yaml'),'utf8');
+    assert.match(projectConfig,/project_context:/);assert.match(projectConfig,/versions: \[.*package\.json/);
     for (const path of ['app/apps/api/src/access.ts', 'app/apps/web/app/page.tsx', 'app/src/access/privileges.ts', 'app/src/access/environment-inventory-auth.ts', 'app/plugins/manifest.json', 'generation.manifest.json']) assert.ok(existsSync(resolve(base, path)), path);
     assert.equal(existsSync(resolve(base, 'app/apps/api/src/orbit-architecture.ts')), false);
     assert.equal(existsSync(resolve(base, 'app/.env')), false);

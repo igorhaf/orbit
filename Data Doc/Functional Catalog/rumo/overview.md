@@ -1,6 +1,6 @@
 # Catálogo funcional · rumo
 
-Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.158. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.163. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/rumo/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -332,7 +332,7 @@ As conversas nutricionais e financeiras usam envelopes protegidos por campo. A s
 
 ### revisao-editorial-descobertas
 
-A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado. Fontes packages/orbit-core/src/execution/discovery-review-access-host.ts:46; packages/orbit-core/src/execution/discovery-review-access-host.ts:61; packages/orbit-core/src/execution/discovery-review-runtime.ts:72; packages/orbit-core/src/execution/discovery-review-runtime.ts:91; packages/orbit-core/src/execution/discovery-review-repository.ts:106.
+A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado. Fontes packages/orbit-core/src/execution/discovery-review-access-host.ts:46; packages/orbit-core/src/execution/discovery-review-access-host.ts:61; packages/orbit-core/src/execution/discovery-review-runtime.ts:73; packages/orbit-core/src/execution/discovery-review-runtime.ts:92; packages/orbit-core/src/execution/discovery-review-repository.ts:88.
 
 ### embeddings-locais-assistivos
 
@@ -340,7 +340,7 @@ O provedor semântico configurado como local aceita apenas endpoint loopback aut
 
 ### grafo-funcional-revisado
 
-O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:207; packages/orbit-core/src/execution/knowledge-retrieval.ts:132.
+O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:211; packages/orbit-core/src/execution/knowledge-retrieval.ts:132.
 
 ### monitoramento-agregados-ia
 

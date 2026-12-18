@@ -1,6 +1,6 @@
 import {EditorialSourceError,type ResolvedEditorialConditions} from './discovery-review-sources';
 import {type ContextQueryClient} from './context-manifest';
-import {DiscoveryReviewRepository,DiscoveryReviewStoreError,type DiscoveryReviewPool,type DiscoveryReviewOrigin,type DiscoveryReviewEvidenceResolver,type DiscoveryReviewTransactionGuard,type DiscoveryPublicationGuard} from './discovery-review-repository';
+import {DiscoveryReviewStoreError,type DiscoveryReviewStoreFactory,type DiscoveryReviewOrigin,type DiscoveryReviewEvidenceResolver,type DiscoveryReviewTransactionGuard,type DiscoveryPublicationGuard} from './discovery-review-store';
 import {type DiscoveryReviewPolicy,type DiscoveryReviewCommand,DiscoveryReviewError} from './discovery-review';
 
 export class DiscoveryReviewApplicationError extends DiscoveryReviewStoreError{
@@ -38,7 +38,7 @@ export function discoveryReviewHttpError(error:unknown):{status:number;code:stri
 /** Safe internal application facade. Not registered as controller/service in runtimes.
  * Production cannot create an enabled facade until it supplies the host contract. */
 export class DiscoveryReviewApplication<Context>{
- constructor(private readonly pool:DiscoveryReviewPool,private readonly host?:DiscoveryReviewHost<Context>){}
+ constructor(private readonly createStore:DiscoveryReviewStoreFactory,private readonly host?:DiscoveryReviewHost<Context>){}
  private async bound(context:Context,readKind:'current'|'history'='current'){
   if(!this.host)throw new DiscoveryReviewApplicationError('review_host_unavailable',503);
   const host=this.host,principal=await host.session(context);
@@ -53,7 +53,7 @@ export class DiscoveryReviewApplication<Context>{
     if(!rows.length||rows[0].actor_id===principal.actorId)throw new DiscoveryReviewApplicationError('review_separation_required',403);
    }
   };
-  return {host,principal,repository:new DiscoveryReviewRepository(this.pool,host.evidence,guard,host.conditions,host.assertLocalScopeBeforeCommit?.bind(host),host.publication?.bind(host))};
+  return {host,principal,repository:this.createStore(host.evidence,guard,host.conditions,host.assertLocalScopeBeforeCommit?.bind(host),host.publication?.bind(host))};
  }
  private origin(value:DiscoveryReviewOrigin){
   if(!value||Object.keys(value).some(k=>!['discoveryId','queue'].includes(k))||typeof value.discoveryId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value.discoveryId)||!['card_runs','card_ai_runs'].includes(value.queue))invalid();

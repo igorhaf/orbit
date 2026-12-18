@@ -3,13 +3,13 @@ import {mkdir,readdir,realpath,stat,writeFile,rename,unlink} from 'node:fs/promi
 import {isAbsolute,join,relative,resolve,sep,parse as parsePath} from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
 import {parseDocument,stringify} from 'yaml';
-import {Db} from '../db';
+import {DATABASE_PORT,type DatabasePort} from '../database-port';
 import {AgentProfile,DocumentResource,Resource,ResourceKind,permissions} from './types';
 import {identifier,readResource,safePath,redact,noSecrets} from './security';
 import {ContextSource,hashContextText,hashContextValue} from './context-manifest';
 import {orbitContextRuntime,orbitArchitecturePrompt} from '../orbit-architecture';
 import {canExposeProjectResourceKind} from './runtime-code-policy';
-import {assertCurrentKnowledgeRecordSource,readScopedKnowledgeResource} from './knowledge-record-host';
+import {assertCurrentKnowledgeRecordSource,readScopedKnowledgeResource,isKnowledgeReferencePath,assertFunctionalCatalogScope} from './knowledge-record-host';
 import {agentResolutionPolicy} from './agent-resolution-policy';
 import {projectRecoveryPolicy} from './execution-recovery';
 import type {KnowledgeRelation} from './knowledge-graph';
@@ -28,6 +28,22 @@ export function parseMarkdown(text:string){
   return {metadata:match?parseYaml(match[1]):{},body:match?text.slice(match[0].length):text};
 }
 export const stringList=(value:unknown,name:string):string[]=>{if(value===undefined)return [];if(!Array.isArray(value)||value.length>30||value.some(x=>typeof x!=='string'||x.length>1000))throw new Error(`${name}: lista inválida.`);return [...new Set(value)] as string[]};
+const projectReferenceKinds=['technology','business_rules','architecture_decisions','documentation','dependencies','features','contracts','versions'] as const;
+export type ProjectReferenceKind=typeof projectReferenceKinds[number];
+/** Explicit, bounded catalogue of project-owned paths. Bodies are retrieved by the Context Engine. */
+export function projectReferenceDeclarations(config:Record<string,unknown>){
+  const raw=config.project_context;
+  if(raw===undefined)return [] as {path:string;categories:ProjectReferenceKind[]}[];
+  if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(key=>!projectReferenceKinds.includes(key as ProjectReferenceKind)))throw new Error('Referências de contexto do projeto inválidas.');
+  const byPath=new Map<string,ProjectReferenceKind[]>();
+  for(const kind of projectReferenceKinds)for(const path of stringList((raw as Record<string,unknown>)[kind],`project_context.${kind}`)){
+    if(!isKnowledgeReferencePath(path))throw new Error('Referência de contexto reservada ou inválida.');
+    assertFunctionalCatalogScope(path,orbitContextRuntime);
+    const categories=byPath.get(path)??[];categories.push(kind);byPath.set(path,categories);
+  }
+  if(byPath.size>30)throw new Error('Catálogo de referências do projeto excede 30 arquivos.');
+  return [...byPath].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([path,categories])=>({path,categories}));
+}
 type ResourceObservation={resource:Resource;rawHash:string;logicalPath:string;permissions:string[];dependencies:string[]};
 export type Project={id:string;name:string;root:string;resourcesRoot:string;config:Record<string,unknown>;resources:Resource[];resourceObservations?:ResourceObservation[];resourceObservationOwner?:string;warnings:string[];contextWarnings?:string[];authorizationRoot?:string;configObservation?:{logicalPath:string;hash:string|null}};
 export type ContextSelectionScope={workspaceId?:string|null};
@@ -47,7 +63,7 @@ export type ProjectKnowledgeProvider={
 
 @Injectable()
 export class ProjectRegistry {
-  constructor(@Inject(Db) private db:Db,@Optional() @Inject(PROJECT_KNOWLEDGE_PROVIDER) private knowledgeProvider?:ProjectKnowledgeProvider){}
+  constructor(@Inject(DATABASE_PORT) private db:DatabasePort,@Optional() @Inject(PROJECT_KNOWLEDGE_PROVIDER) private knowledgeProvider?:ProjectKnowledgeProvider){}
   async list(user:string){return this.db.query('SELECT id,name,local_path FROM ai_projects WHERE owner_id=$1 ORDER BY name',[user])}
   async get(id:string,user:string):Promise<Project>{
     const row=await this.db.one('SELECT id,name,local_path FROM ai_projects WHERE id=$1 AND owner_id=$2',[id,user]);
@@ -64,6 +80,7 @@ export class ProjectRegistry {
       if(config.default_executor!==undefined&&!identifier(config.default_executor))throw new Error('Executor padrão inválido.');
       agentResolutionPolicy(config);
       projectRecoveryPolicy(config);
+      projectReferenceDeclarations(config);
       if(config.permissions&&stringList(config.permissions,'permissions').some(x=>!permissions.includes(x as typeof permissions[number])))throw new Error('Permissão de projeto desconhecida.');
     }catch(error){warnings.push((error as Error).message);config={}}
     const contextWarnings=[...warnings];
@@ -105,15 +122,21 @@ export class ProjectRegistry {
   }
   /** Describe metadata from the same bounded discovery pass. Selected material
    * is still read and revalidated by the execution path. */
-  contextCatalog(project:Project,user:string,granted:readonly string[],scope:ContextSelectionScope={}){
+  contextCatalog(project:Project,user:string,granted:readonly string[],scope:ContextSelectionScope={},git?:import('./context-manifest').ContextObject|null){
     if(project.resourceObservationOwner!==user)throw new Error('Catálogo de contexto fora do escopo autorizado.');
     const allowed=new Set(granted);
     const visible=allowed.has('filesystem.read')?(project.resourceObservations??[]).filter(item=>item.resource.kind==='agents'||item.permissions.every(permission=>allowed.has(permission))):[];
     const ids=new Set(visible.map(({resource})=>`document:${resource.kind}/${resource.id}`));
     const resources=visible.map(({resource,rawHash,logicalPath,permissions,dependencies})=>({resource,reference:{id:`document:${resource.kind}/${resource.id}`,origin:'project_document',logicalPath,version:'sha256:'+rawHash,rawHash,scope:{runtimeId:orbitContextRuntime,projectId:project.id,actorId:user,workspaceId:scope.workspaceId??null},dependencies:dependencies.filter(id=>ids.has(id))},permissions}));
-    const configurationVersion=allowed.has('filesystem.read')?project.configObservation?.hash??null:null;
-    const catalogHash=hashContextValue({projectId:project.id,actorId:user,workspaceId:scope.workspaceId??null,configurationVersion,resources});
-    return {schemaVersion:1,projectId:project.id,resources,configurationVersion,catalogHash};
+    const readable=allowed.has('filesystem.read');
+    const configurationVersion=readable?project.configObservation?.hash??null:null;
+    const references=readable?projectReferenceDeclarations(project.config):[];
+    const referenceScope={runtimeId:orbitContextRuntime,projectId:project.id,actorId:user,workspaceId:scope.workspaceId??null};
+    const projectIdentity=project.config.project as {type?:unknown}|undefined;
+    const context=readable&&references.length?{identity:{id:project.id,name:project.name,type:typeof projectIdentity?.type==='string'?projectIdentity.type:null,scope:referenceScope},references:references.map(({path,categories})=>({id:`file:${path}`,logicalPath:path,categories,availability:'declared' as const,configurationVersion,scope:referenceScope}))}:{};
+    const gitReference=readable&&git!==undefined?{git}:{};
+    const catalogHash=hashContextValue({projectId:project.id,actorId:user,workspaceId:scope.workspaceId??null,configurationVersion,resources,...context,...gitReference});
+    return {schemaVersion:1,projectId:project.id,resources,configurationVersion,...context,...gitReference,catalogHash};
   }
   async document(project:Project,kind:ResourceKind,id:string):Promise<DocumentResource>{
     if(!identifier(id)||!project.resources.some(x=>x.id===id&&x.kind===kind))throw new Error(`${kind}: recurso ${id} não encontrado.`);

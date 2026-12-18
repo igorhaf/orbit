@@ -9,7 +9,8 @@ import {DiscoveryEditorialPolicyStore,editorialPolicySourceId} from './discovery
 import {DiscoveryEditorialEvidenceStore,createEditorialConditions} from './discovery-editorial-authority';
 import {observeDiscoveryEvidence} from './discovery-editorial-observation';
 import {EditorialSourceError,type EditorialSourceScope,type EditorialSourceReference} from './discovery-review-sources';
-import type {DiscoveryReviewOrigin} from './discovery-review-repository';
+import type {DiscoveryReviewOrigin} from './discovery-review-store';
+import {createDiscoveryReviewStore} from './discovery-review-repository';
 import type {DiscoveryReviewPolicy} from './discovery-review';
 import type {ContextQueryClient} from './context-manifest';
 import {publishedDiscoveryKnowledge} from './discovery-publication-knowledge';
@@ -66,7 +67,7 @@ export class DiscoveryReviewRuntime {
    }),
   });
   const bound=discoveryReviewAccessHost(this.access,orbitContextRuntime,identity,createEditorialConditions(policies,evidence),'native');
-  return {policies,evidence,application:new DiscoveryReviewApplication(this.db.pool,bound)};
+  return {policies,evidence,application:new DiscoveryReviewApplication(createDiscoveryReviewStore(this.db.pool),bound)};
  }
  application(identity:EditorialAuthenticatedIdentity){return this.composition(identity).application}
  async registerPolicy(identity:EditorialAuthenticatedIdentity,requested:DiscoveryReviewOrigin,value:unknown){

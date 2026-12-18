@@ -37,6 +37,18 @@ export function reportedTestCounts(output){
   return counts;
 }
 
+/** Capture bounded test identifiers for remote diagnosis without publishing process output. */
+export function reportedFailureNames(output){
+  const failures=new Set();
+  for(const line of output.split('\n')){
+    const match=/^(?:✖\s+|not ok \d+ - )(.+)$/.exec(line.trim());
+    if(!match||/^(?:failing tests:|test failed)$/.test(match[1]))continue;
+    const title=match[1].replace(/\s+\(\d+(?:\.\d+)?ms\)$/,'').replace(/(?:password|secret|token|api[_-]?key|authorization)\s*[:=]\s*\S+/gi,'[REDACTED]').replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,'[REDACTED]').replace(/[A-Za-z0-9_-]{40,}/g,'[REDACTED]').slice(0,180);
+    failures.add(title);if(failures.size===20)break;
+  }
+  return [...failures];
+}
+
 /** Product-owned units not already covered by npm scripts or the canonical Core gate. */
 export function supplementalApiTests(config,runtime,files,scripts){
   const prefix=`${runtime.app}/apps/api/`;
@@ -69,8 +81,11 @@ export async function execute(_command,args,{root,config}){
     process.stderr.write(`Orbit regression: ${id}\n`);
     const result=await run(command,cwd,timeout,{...env,...overrides});
     const log=join(logDirectory,`${id}.log`);writeFileSync(log,result.output,{mode:0o600});
-    steps.push({id,status:result.exitCode===0&&!result.timedOut?'passed':'failed',exitCode:result.exitCode,elapsedMs:result.elapsedMs,timedOut:result.timedOut,counts:reportedTestCounts(result.output),log:relative(root,log),outputHash:digest(result.output)});
-    return result.exitCode===0&&!result.timedOut;
+    const passed=result.exitCode===0&&!result.timedOut;
+    const failureNames=passed?[]:reportedFailureNames(result.output);
+    steps.push({id,status:passed?'passed':'failed',exitCode:result.exitCode,elapsedMs:result.elapsedMs,timedOut:result.timedOut,counts:reportedTestCounts(result.output),...(passed?{}:{failureNames}),log:relative(root,log),outputHash:digest(result.output)});
+    if(!passed)process.stderr.write(`Orbit regression failure: ${id} ${JSON.stringify(failureNames)}\n`);
+    return passed;
   };
   const webUnit=async runtime=>{
     const app=join(root,runtime.app);

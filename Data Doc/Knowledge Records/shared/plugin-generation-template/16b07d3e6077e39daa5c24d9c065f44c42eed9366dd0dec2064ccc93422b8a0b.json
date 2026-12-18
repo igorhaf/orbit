@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "plugin-generation-template",
+  "revision": 3,
+  "previousDigest": "eee3367150168817eb455dec04f6013c338582ff4f77e1824c70916cd26d8e2c",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T23:10:31.904Z",
+  "contentHash": "db044c5bc12a158153ed2582db0f4a0095da0478bcd5480c25c98c3a0590d68c",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-pcr-review-shared-plugin-generation-template",
+    "mode": "implementation",
+    "reviewFingerprint": "9032e8e826d55116543a8383345a5110b0c500b90782e132a57bbcfa1d7bbc47",
+    "reviewedAt": "2026-12-18T23:10:31.767Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "b5ab3ac415d8170ca1f58fbc6e090f736689a7a7e0d1ab09aa691a90c4e76773",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "666987ebb9512215398ba7560edb5c6b3c322f45528d4dcee64f2b9ec9090923",
+    "checks": [
+      {
+        "id": "cddc3271-dbcb-472c-80e1-1905af2aac12",
+        "evidenceHash": "922c6f4a41ce94c0d0f0df68ea83ba2e8ccab64a3fefdfc75a6e322f967c1a9c",
+        "executedAt": "2026-12-18T23:10:31.764Z",
+        "sourceFingerprint": "e54018c286156eaad2c2e03f6d97ae65f72a4e6021460eb0dd76f56720754616",
+        "status": "passed"
+      }
+    ],
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "38c2e5f3cbfde3a64be436c43599d7ca3d0abf80a79cbb53612522d3afb421aa",
+    "runtime": "all-explicit",
+    "commit": "2ffc374d84c4e27ac27de55e27e3df3685ff85fd",
+    "capturedAt": "2026-12-18T22:39:40.130Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/core-version.json",
+      "hash": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",
+      "previousHash": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/contract.ts",
+      "hash": "fb88e43ff863f742ee38045690542aeafad475caf62f5db0bc3a55439bf6e4fa",
+      "previousHash": "fb88e43ff863f742ee38045690542aeafad475caf62f5db0bc3a55439bf6e4fa",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/generate.mjs",
+      "hash": "abe6a1451ed3cabc49e1388b9a9c3d6e2ea56f6491c9820591253fd31dc43e45",
+      "previousHash": "dfdf7d9e3b2b93bb42356480d1437d56aafc21b1f5edf1ff5494d0bb56d59e28",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge-reconciliation.mjs",
+      "hash": "b001c55f5308dfc87b3442e9c0d811e67fd45860b3448a495c0148c2fbb426eb",
+      "previousHash": "b001c55f5308dfc87b3442e9c0d811e67fd45860b3448a495c0148c2fbb426eb",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
+      "hash": "d5f971288c7092dbe197e90e62976a7cb460d1cfc9c7f32cc4d7784bab41616e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_GATE_RECEIPT.json",
+      "hash": "168186aeb49e321f3b459c43dc9e6e6c84b0cb8c58bcd03dc17e1232d2f1f9ee"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    }
+  ],
+  "statements": [
+    "O gerador de plugin valida o registro OKE compartilhado contra o código de geração, a versão e o contrato canônico de plugin. O manifesto conserva revisão, digest, autoridade e hashes da fonte. O modelo de exemplo conserva as limitações e o contrato; declarações do OKE não são interpoladas. Registro explicitamente solicitado e obsoleto, ausente ou estrangeiro bloqueia a geração; a ausência de registro opcional é declarada.",
+    "O SDK passou a definir o contrato genérico de saída de plugin, validado pelo registro. O template anterior compila contra o SDK real; o teste focal da geração valida o diretório de resolução TypeScript e as condições de exemplo e produção.",
+    "O scaffold do produto gerado inclui referências categorizadas de tecnologias, documentação, contratos e versões quando os arquivos estão presentes. A geração de plugin mantém o contrato anterior e o teste da estrutura gerada passou.",
+    "A revisão 2 (eee3367150168817eb455dec04f6013c338582ff4f77e1824c70916cd26d8e2c) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "16b07d3e6077e39daa5c24d9c065f44c42eed9366dd0dec2064ccc93422b8a0b"
+}

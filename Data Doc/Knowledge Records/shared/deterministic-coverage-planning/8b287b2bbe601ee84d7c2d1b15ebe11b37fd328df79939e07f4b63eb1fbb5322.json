@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "deterministic-coverage-planning",
+  "revision": 5,
+  "previousDigest": "a891b62d37134466dd2492fc6ee159ad52a243c9fb4efeab4b4c85ac7d960d5e",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T23:10:29.446Z",
+  "contentHash": "3e59bff0ea892db381c0126b2c524e71b28704b45d16598ad7848376b7d5fa94",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-pcr-review-shared-deterministic-coverage-planning",
+    "mode": "implementation",
+    "reviewFingerprint": "2bb9b8293b5fa22796c498ba6f66b5d9f4ecc5e6533a073da0fca1d925876c55",
+    "reviewedAt": "2026-12-18T23:10:29.307Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "84cb4965709103dde3c27885a85dfc9634c0d9e74961e563f94aad581f685532",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "666987ebb9512215398ba7560edb5c6b3c322f45528d4dcee64f2b9ec9090923",
+    "checks": [
+      {
+        "id": "b362bf6b-bba9-4dba-9bf2-20ed6443985b",
+        "evidenceHash": "3a095cf9381fcd6d0e3e59f0719bca06699e32614c7bff9e1247eb91b58b6b4b",
+        "executedAt": "2026-12-18T23:10:29.302Z",
+        "sourceFingerprint": "4a43dd7452bd8c5e2a869e43fb5f216b594e339fba3cfdec9ed97fe4fa8bdc69",
+        "status": "passed"
+      }
+    ],
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "38c2e5f3cbfde3a64be436c43599d7ca3d0abf80a79cbb53612522d3afb421aa",
+    "runtime": "all-explicit",
+    "commit": "2ffc374d84c4e27ac27de55e27e3df3685ff85fd",
+    "capturedAt": "2026-12-18T22:39:40.130Z"
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/cli.mjs",
+      "hash": "111e21e2d27a5eb053a6fbb1ed257700fc818d432bddb43fe60098cea0706687",
+      "previousHash": "9e87e13e8302b24d05e0f0721c15dc1b939fad33b9aeb2aa2c8039d3a6703d70",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/dependency-cycles.mjs",
+      "hash": "f16058f5077df53eb06912b9e12e60afc72fba1771a90e47f3f739bfadeaed9d",
+      "previousHash": "94a2ddf30c4a33fb2f9fc3490b72c9db186953a46fe0b1c23732d8927230cb04",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/plan.mjs",
+      "hash": "04dffcbfdffa88bcce8991996974e90f96169b4aa711a4ffb3d3fff87150d513",
+      "previousHash": "04dffcbfdffa88bcce8991996974e90f96169b4aa711a4ffb3d3fff87150d513",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/regression.mjs",
+      "hash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "previousHash": "8b5465f33fd8d990ab0e55e1aa645fd06267952895957aa81d37ca7be64f1090",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/workflow.mjs",
+      "hash": "c3768a1b46e5c3437c6f2ec5cdb978c99f94cf453676b19f6c20dd2b93605d84",
+      "previousHash": "c3768a1b46e5c3437c6f2ec5cdb978c99f94cf453676b19f6c20dd2b93605d84",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json",
+      "hash": "7f9b672fc3659319cc76927fac3284ac048822bd79c68e13330afd0eba5ed1f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
+      "hash": "865f7f1d421b7e7dabb18f21f6d5b29c50c3a6ea7548e239e079cfad7717c42d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "O CLI agrupa requisitos por classificação revisada, preserva os identificadores, recalcula a cobertura e separa revisão humana de ações determinísticas. O workflow pode executar planejamento e eficiência somente leitura respeitando escopo. A regressão permanente fornece plano e recibos de testes sequenciais em ambiente PostgreSQL descartável.",
+    "A descoberta estrutural agora inclui o gate de ciclos e a classificação das arestas por fonte, reutilizando análises de projeções byte a byte. A seleção focal dos retestes conserva a evidência da regressão original.",
+    "A regressão preserva recibos por etapa e expõe somente identificadores limitados e saneados de testes falhos. O gate identifica dependências proibidas mesmo sem ciclo. O primeiro pipeline remoto executou 38 etapas aprovadas e uma falha de tooling, permitindo diagnóstico rastreável.",
+    "A revisão 4 (a891b62d37134466dd2492fc6ee159ad52a243c9fb4efeab4b4c85ac7d960d5e) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "8b287b2bbe601ee84d7c2d1b15ebe11b37fd328df79939e07f4b63eb1fbb5322"
+}

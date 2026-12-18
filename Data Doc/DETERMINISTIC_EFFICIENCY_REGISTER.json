@@ -356,6 +356,17 @@
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "pcr-categorized-reference-dedup",
+      "scope": "Catálogo de referências com múltiplas categorias nos quatro produtos e raiz do monorepo; comparação de uma leitura por vínculo com uma leitura por arquivo único",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 82,
+      "after": 55,
+      "evidence": [
+        "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json"
+      ]
     }
   ]
 }

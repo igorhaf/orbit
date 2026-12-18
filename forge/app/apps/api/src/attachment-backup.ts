@@ -1,3 +1,4 @@
+import type {AttachmentBackupManifest} from './backup-archives';
 import { createCipheriv, createDecipheriv, createHash, createHmac, hkdfSync, randomBytes } from 'node:crypto';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
@@ -10,7 +11,7 @@ const MAX_FILE_BYTES=10_000_000;
 type Kind='card'|'comment';
 type Source={id:string;card_id:string;comment_id:string|null;name:string;mime_type:string|null;created_at:string;data:Buffer};
 type Snapshot={format:'orbit-attachment-v1';owner_id:string;source_kind:Kind;source_id:string;card_id:string;comment_id:string|null;name:string;mime_type:string|null;created_at:string;data:string};
-export type AttachmentBackupManifest={format:'orbit-attachment-aes-256-gcm-v1';archive:string;created_at:string;owner_id:string;source_kind:Kind;source_id:string;card_id:string;file_bytes:number;archive_bytes:number;sha256:string;content_fingerprint:string;key_fingerprint:string};
+export type {AttachmentBackupManifest} from './backup-archives';
 const hash=(data:Buffer)=>createHash('sha256').update(data).digest('hex');
 function key(){const root=process.env.ORBIT_BACKUP_KEY||'';if(!/^[0-9a-f]{64}$/i.test(root))throw new Error('Configure ORBIT_BACKUP_KEY para proteger os anexos.');return Buffer.from(hkdfSync('sha256',Buffer.from(root,'hex'),Buffer.alloc(0),'orbit-attachment-backup-v1',32))}
 export const attachmentBackupDirectory=()=>join(backupDirectory(),'attachments');

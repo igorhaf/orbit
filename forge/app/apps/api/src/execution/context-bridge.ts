@@ -1,3 +1,6 @@
+import {contextBridgeCapabilities,type ContextBridgeCapability,type ContextBridgeKnowledgeAudit,type ContextBridgeAuditEvent} from './context-bridge-contract';
+export {contextBridgeCapabilities} from './context-bridge-contract';
+export type {ContextBridgeCapability,ContextBridgeKnowledgeAudit,ContextBridgeAuditEvent} from './context-bridge-contract';
 import {validKnowledgeGraphPath} from './knowledge-graph';
 import type {KnowledgeResult} from './knowledge-retrieval';
 import {createHmac,randomBytes,randomUUID} from 'node:crypto';
@@ -9,14 +12,10 @@ export type {ContextBridgeExecutorHandle} from './types';
 export const contextBridgeProtocol='orbit-context-bridge/1' as const;
 /** Reserved above each serialized broker response for the bounded local adapter envelope. */
 export const contextBridgeTransportReserveBytes=256;
-export const contextBridgeCapabilities=['context.describe','sources.list','sources.read','context.compatibility','sources.dependencies'] as const;
-export type ContextBridgeCapability=typeof contextBridgeCapabilities[number]|'knowledge.search'|'knowledge.history';
 export type ContextBridgeKnowledgePolicy={schemaVersion:1;maxQueryBytes:number;maxResults:number;semanticModel?:string;history?:true};
-export type ContextBridgeKnowledgeAudit={schemaVersion:1;queryHash:string;corpusHash:string;policy:string;found:number;returned:number;omitted:number;remainingBytes?:number;sources:Array<{sourceId:string;sourceIdentityHash:string;sourceHash:string|null;sourceVersion:string|null}>};
 export type ContextBridgeRequest={schemaVersion:1;id:string;capability:ContextBridgeCapability;parameters?:{sourceId?:string;maxBytes?:number;offset?:number;limit?:number;query?:string;reference?:string;revision?:number;digest?:string}};
 export type ContextBridgeLimits={maxRequests:number;maxResponseBytes:number;maxTotalBytes:number;requestTimeoutMs:number;maxConcurrent:number;maxSources:number;maxDependencyDepth:number;maxRequestBytes?:number};
 export type ContextBridgeBinding={schemaVersion:1;protocol:typeof contextBridgeProtocol;bridgeId:string;manifestId:string;queue:'card_runs'|'card_ai_runs';runId:string;turn:number;runtimeId:string;projectId:string;workspaceId:string|null;cardId:string;cardRevision:number|null;actorId:string;ownerId:string;executor:string;contextFingerprint:string;compiledHash:string;checkoutHash:string;gitBase:string|null};
-export type ContextBridgeAuditEvent={phase:'bridge_created'|'request_received'|'authorized'|'response_prepared'|'response_emitted'|'delivery_unverified'|'denied'|'closed'|'revoked';requestId?:string;capability?:ContextBridgeCapability;sourceId?:string;sourceIdentityHash?:string;sourceHash?:string|null;sourceVersion?:string|null;status?:string;reason?:string;responseHash?:string;returnedBytes?:number;chargedBytes?:number;observedAt:string;knowledge?:ContextBridgeKnowledgeAudit};
 export type ContextBridgeResponse={schemaVersion:1;protocol:typeof contextBridgeProtocol;bridgeId:string;requestId:string;capability:ContextBridgeCapability;status:'ok'|'refused';observedAt:string;data:ContextObject;contentHash:string;returnedBytes:number;limitations:string[];error?:{code:string}};
 export type ContextBridgeOptions={record:StoredContextManifest;ownerId:string;limits:ContextBridgeLimits;knowledge?:{policy:ContextBridgeKnowledgePolicy;candidates:ContextSource[];search:(query:string,limit:number,signal:AbortSignal)=>Promise<KnowledgeResult>;history?:(request:HistoricalKnowledgeRequest,signal:AbortSignal)=>Promise<HistoricalKnowledgeContextResult>};readableSourceIds?:string[];signal?:AbortSignal;authorize:(signal:AbortSignal)=>Promise<void>;observe:(sources:ContextSource[],signal:AbortSignal)=>Promise<CurrentContextObservation>;read:(source:ContextSource,signal:AbortSignal)=>Promise<{source:ContextSource;text:string}>;audit:(event:ContextBridgeAuditEvent)=>Promise<void>;now?:()=>string};
 export class ContextBridgeError extends Error {

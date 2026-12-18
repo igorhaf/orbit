@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {relative,join} from 'node:path';
-import {Db} from '../db';
+import type {DatabasePort} from '../database-port';
 import {CardContextReference,cardContextsPrompt,linkedCardContexts} from '../card-contexts';
 import {AgentRegistry,Project,ProjectRegistry,SkillRegistry,stringList,ContextSelectionScope} from './project-registry';
 import {ExecutionConfig} from './types';
@@ -14,7 +14,7 @@ import {orbitArchitecturePrompt} from '../orbit-architecture';
 import {operationalMemorySelection,retrieveOperationalMemory} from './operational-memory';
 
 export class ContextBuilder {
-  constructor(private db:Db,private projects:ProjectRegistry){}
+  constructor(private db:DatabasePort,private projects:ProjectRegistry){}
   async build(project:Project,config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,scope:ContextSelectionScope&{compilerPolicy?:ContextCompilerPolicy|null;knowledgePolicy?:KnowledgeRetrievalPolicy|null;memorySelection?:ReturnType<typeof operationalMemorySelection>;semanticSelection?:ReturnType<typeof semanticSelectionForManifest>}={workspaceId:card.workspace_id}){
     const compilerPolicy=scope.compilerPolicy===undefined?contextCompilerPolicyFromHost():scope.compilerPolicy;
     const knowledgePolicy=scope.knowledgePolicy===undefined?knowledgePolicyFromHost(compilerPolicy):scope.knowledgePolicy;

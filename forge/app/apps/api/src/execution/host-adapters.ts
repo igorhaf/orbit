@@ -1,0 +1,18 @@
+import type {DatabasePort} from '../database-port';
+import type {ExecutionHostOperations} from './host-operations';
+import {composeExecutionAdapters} from './executor-composition';
+import {contextTechnicalState} from './context-technical-state';
+import {ContextBridgeRepository} from './context-bridge-repository';
+import {authorizeWorkspaceRun,callForgeRunGateway,callWorkspaceGateway,resolveForgeRunActor,verifiedRunActorEmail} from './forge-run-service-client';
+
+export function composeExecutionHostOperations(db:DatabasePort):ExecutionHostOperations{
+  const bridge=new ContextBridgeRepository(db);
+  return {
+    composeExecutors:composeExecutionAdapters,
+    contextTechnicalState,
+    bridgeHistory:(manifestId,limit)=>bridge.history(manifestId,limit),
+    authorizeWorkspaceRun,callForgeRunGateway,callWorkspaceGateway,
+    verifiedRunActorEmail:actorId=>verifiedRunActorEmail(db,actorId),
+    resolveForgeRunActor:(actorId,email)=>resolveForgeRunActor(db,actorId,email),
+  };
+}

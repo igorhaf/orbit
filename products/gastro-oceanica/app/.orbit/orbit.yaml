@@ -3,3 +3,32 @@ project:
   type: product
 plugins: [filesystem]
 permissions: [filesystem.read]
+
+project_context:
+  architecture_decisions:
+    - .orbit/knowledge/architecture.md
+  business_rules:
+    - apps/api/src/gastro-clinic-scheduling.ts
+    - apps/api/src/gastro-inventory.plugin.ts
+    - apps/api/src/gastro-finance.plugin.ts
+  contracts:
+    - apps/api/src/plugins/contract.ts
+    - apps/api/src/plugins/cards-host.contract.ts
+  dependencies:
+    - apps/api/package.json
+    - apps/web/package.json
+  documentation:
+    - README.md
+    - docs/README.md
+  features:
+    - apps/api/src/gastro-clinic-scheduling.ts
+    - apps/api/src/gastro-inventory.plugin.ts
+    - apps/api/src/gastro-finance.plugin.ts
+    - apps/api/src/gastro-reports.plugin.ts
+  technology:
+    - apps/api/package.json
+    - apps/web/package.json
+  versions:
+    - package.json
+    - apps/api/package.json
+    - apps/web/package.json

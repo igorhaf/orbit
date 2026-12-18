@@ -17,7 +17,8 @@ import {contextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfigu
 import {compileContext,compilationMetadata,type ContextCompilationDecision,type ContextCompileBlock,type ContextCompilerPolicy} from '../../execution/context-compiler';
 import {contextCompilerPolicyFromHost,compilerPolicyForManifest} from '../../execution/context-compiler-host';
 import {ContextManifestRepository,ContextSource,StoredContextManifest,compareContextManifest,hashContextValue,hashContextText} from '../../execution/context-manifest';
-import {contextTechnicalState,executionContextIdentity,manifestForExecution,observedContextSource,relevantPluginSources,currentContext,verifyRunContext,finalRunContext,contextJson} from '../../execution/context-runtime';
+import {contextTechnicalState} from '../../execution/context-technical-state';
+import {executionContextIdentity,manifestForExecution,observedContextSource,relevantPluginSources,currentContext,verifyRunContext,finalRunContext,contextJson} from '../../execution/context-runtime';
 import {PluginRegistry} from '../../execution/registries';
 import {promptRunMultipleAgents} from '../../execution/prompt-run-mode';
 export {promptRunMultipleAgents} from '../../execution/prompt-run-mode';

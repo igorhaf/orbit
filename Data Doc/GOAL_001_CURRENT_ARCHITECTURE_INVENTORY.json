@@ -4,16 +4,16 @@
   "readOnly": true,
   "runtime": "all",
   "scan": {
-    "files": 2482,
-    "parsed": 764,
-    "reused": 1718
+    "files": 2527,
+    "parsed": 773,
+    "reused": 1754
   },
-  "sourceFingerprint": "3f916d170458a6c552016ced1c324bcdd2a5f5cd7ee69078c8541b48406a8f3b",
-  "nodes": 4019,
-  "edges": 9642,
+  "sourceFingerprint": "2d102663b2723ea553f8960858189d1e271cd64616252ce9f291bed816952f82",
+  "nodes": 4064,
+  "edges": 9832,
   "edgeCounts": {
-    "import": 6690,
-    "projection": 2404,
+    "import": 6844,
+    "projection": 2440,
     "projected-import": 372,
     "plugin-dependency": 176
   },
@@ -22,19 +22,19 @@
       "from": "api",
       "to": "api",
       "kind": "import",
-      "count": 858
+      "count": 906
     },
     {
       "from": "api",
       "to": "execution",
       "kind": "import",
-      "count": 107
+      "count": 115
     },
     {
       "from": "api",
       "to": "infrastructure",
       "kind": "import",
-      "count": 196
+      "count": 192
     },
     {
       "from": "api",
@@ -46,7 +46,7 @@
       "from": "api",
       "to": "shared",
       "kind": "projection",
-      "count": 877
+      "count": 889
     },
     {
       "from": "engineering",
@@ -70,25 +70,25 @@
       "from": "execution",
       "to": "api",
       "kind": "import",
-      "count": 88
+      "count": 108
     },
     {
       "from": "execution",
       "to": "execution",
       "kind": "import",
-      "count": 1361
+      "count": 1441
     },
     {
       "from": "execution",
       "to": "execution",
       "kind": "projection",
-      "count": 448
+      "count": 472
     },
     {
       "from": "execution",
       "to": "infrastructure",
       "kind": "import",
-      "count": 55
+      "count": 35
     },
     {
       "from": "execution",
@@ -100,13 +100,13 @@
       "from": "execution",
       "to": "shared",
       "kind": "import",
-      "count": 23
+      "count": 28
     },
     {
       "from": "infrastructure",
       "to": "api",
       "kind": "import",
-      "count": 20
+      "count": 24
     },
     {
       "from": "infrastructure",
@@ -118,7 +118,7 @@
       "from": "infrastructure",
       "to": "shared",
       "kind": "import",
-      "count": 5
+      "count": 6
     },
     {
       "from": "plugins",
@@ -136,7 +136,7 @@
       "from": "plugins",
       "to": "execution",
       "kind": "import",
-      "count": 347
+      "count": 351
     },
     {
       "from": "plugins",
@@ -238,7 +238,7 @@
       "from": "shared",
       "to": "infrastructure",
       "kind": "import",
-      "count": 43
+      "count": 42
     },
     {
       "from": "shared",
@@ -262,7 +262,7 @@
       "from": "shared",
       "to": "shared",
       "kind": "import",
-      "count": 149
+      "count": 158
     },
     {
       "from": "shared",
@@ -318,7 +318,7 @@
       "from": "@orbit/core-source",
       "to": "@orbit/core-source",
       "kind": "import",
-      "count": 752
+      "count": 778
     },
     {
       "from": "@orbit/core-source",
@@ -426,7 +426,7 @@
       "from": "dev",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 421
+      "count": 430
     },
     {
       "from": "dev",
@@ -450,7 +450,7 @@
       "from": "dev",
       "to": "dev",
       "kind": "import",
-      "count": 1456
+      "count": 1488
     },
     {
       "from": "dev",
@@ -468,7 +468,7 @@
       "from": "gastro-oceanica",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 412
+      "count": 421
     },
     {
       "from": "gastro-oceanica",
@@ -492,7 +492,7 @@
       "from": "gastro-oceanica",
       "to": "gastro-oceanica",
       "kind": "import",
-      "count": 1379
+      "count": 1411
     },
     {
       "from": "gastro-oceanica",
@@ -528,7 +528,7 @@
       "from": "prod",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 414
+      "count": 423
     },
     {
       "from": "prod",
@@ -552,7 +552,7 @@
       "from": "prod",
       "to": "prod",
       "kind": "import",
-      "count": 1438
+      "count": 1470
     },
     {
       "from": "prod",
@@ -570,7 +570,7 @@
       "from": "rumo",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 417
+      "count": 426
     },
     {
       "from": "rumo",
@@ -594,7 +594,7 @@
       "from": "rumo",
       "to": "rumo",
       "kind": "import",
-      "count": 1505
+      "count": 1537
     },
     {
       "from": "rumo",
@@ -660,7 +660,7 @@
     "node:url": 16,
     "node:util": 56,
     "nodemailer": 5,
-    "pg": 142,
+    "pg": 147,
     "playwright": 3,
     "react": 502,
     "react-dom": 7,
@@ -685,10 +685,10 @@
   ],
   "contractInventory": {
     "declarationScan": {
-      "files": 2482,
-      "parsed": 764
+      "files": 2527,
+      "parsed": 773
     },
-    "declarations": 11774,
+    "declarations": 11965,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3336,
@@ -703,10 +703,10 @@
   "components": {
     "core": {
       "source": "packages/orbit-core/src",
-      "files": 398,
+      "files": 407,
       "outgoing": 123,
-      "incoming": 1589,
-      "internal": 751,
+      "incoming": 1625,
+      "internal": 777,
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/access/access-engine.ts",
@@ -1009,8 +1009,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1486,
-        "types": 368,
+        "declarations": 1524,
+        "types": 377,
         "routes": 300,
         "schemaDeclarations": 0,
         "plugins": 192,
@@ -1501,7 +1501,7 @@
     "forge": {
       "source": "forge/app/apps/api/src/main.ts",
       "files": 1,
-      "outgoing": 160,
+      "outgoing": 165,
       "incoming": 0,
       "internal": 0,
       "outgoingSample": [
@@ -1543,7 +1543,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 63,
+          "count": 68,
           "sample": [
             {
               "from": "forge/app/apps/api/src/main.ts",
@@ -1974,7 +1974,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "codexQueue",
-            "line": 936,
+            "line": 941,
             "method": "GET",
             "path": "/codex/queue"
           },
@@ -1982,7 +1982,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "setCodexQueue",
-            "line": 941,
+            "line": 946,
             "method": "PATCH",
             "path": "/codex/queue"
           },
@@ -1990,7 +1990,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "allQueues",
-            "line": 942,
+            "line": 947,
             "method": "GET",
             "path": "/codex/queues"
           },
@@ -1998,7 +1998,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "architecture",
-            "line": 943,
+            "line": 948,
             "method": "GET",
             "path": "/architecture"
           },
@@ -2006,7 +2006,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "health",
-            "line": 944,
+            "line": 949,
             "method": "GET",
             "path": "/health"
           }
@@ -2018,7 +2018,7 @@
     "workspace": {
       "source": "workspace/app/apps/api/src/main.ts",
       "files": 1,
-      "outgoing": 152,
+      "outgoing": 157,
       "incoming": 0,
       "internal": 0,
       "outgoingSample": [
@@ -2060,7 +2060,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 61,
+          "count": 66,
           "sample": [
             {
               "from": "workspace/app/apps/api/src/main.ts",
@@ -2463,7 +2463,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "codexQueue",
-            "line": 978,
+            "line": 983,
             "method": "GET",
             "path": "/codex/queue"
           },
@@ -2471,7 +2471,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "reconcileRun",
-            "line": 983,
+            "line": 988,
             "method": "POST",
             "path": "/codex-ide/reconcile-run"
           },
@@ -2479,7 +2479,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "reconciliationRun",
-            "line": 988,
+            "line": 993,
             "method": "GET",
             "path": "/codex-ide/reconcile-run/:runId"
           },
@@ -2487,7 +2487,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "reconcileCodexCards",
-            "line": 994,
+            "line": 999,
             "method": "POST",
             "path": "/codex-ide/reconcile-cards"
           },
@@ -2495,7 +2495,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "codexReconciliations",
-            "line": 1088,
+            "line": 1093,
             "method": "GET",
             "path": "/codex-ide/reconciliations"
           }
@@ -3457,10 +3457,10 @@
     },
     "dev": {
       "source": "forge/app",
-      "files": 824,
-      "outgoing": 610,
+      "files": 833,
+      "outgoing": 619,
       "incoming": 58,
-      "internal": 1514,
+      "internal": 1546,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/core-version.json",
@@ -3538,8 +3538,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2362,
-        "types": 557,
+        "declarations": 2400,
+        "types": 566,
         "routes": 485,
         "schemaDeclarations": 771,
         "plugins": 68,
@@ -3723,10 +3723,10 @@
     },
     "prod": {
       "source": "workspace/app",
-      "files": 836,
-      "outgoing": 603,
+      "files": 845,
+      "outgoing": 612,
       "incoming": 49,
-      "internal": 1473,
+      "internal": 1505,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/core-version.json",
@@ -3804,8 +3804,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2392,
-        "types": 567,
+        "declarations": 2430,
+        "types": 576,
         "routes": 500,
         "schemaDeclarations": 770,
         "plugins": 56,
@@ -4635,10 +4635,10 @@
     },
     "plugins": {
       "source": "packages",
-      "files": 633,
+      "files": 642,
       "outgoing": 210,
-      "incoming": 2411,
-      "internal": 981,
+      "incoming": 2447,
+      "internal": 1007,
       "outgoingSample": [
         {
           "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -4980,8 +4980,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2081,
-        "types": 557,
+        "declarations": 2119,
+        "types": 566,
         "routes": 316,
         "schemaDeclarations": 182,
         "plugins": 204,
@@ -7355,9 +7355,9 @@
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/execution/project-registry.ts",
-          "to": "packages/orbit-core/src/db.ts",
+          "to": "packages/orbit-core/src/database-port.ts",
           "kind": "import",
-          "specifier": "../db"
+          "specifier": "../database-port"
         },
         {
           "from": "packages/orbit-core/src/execution/project-registry.ts",
@@ -7427,19 +7427,19 @@
           "componentIds": [
             "core"
           ],
-          "count": 4,
+          "count": 5,
           "sample": [
+            {
+              "from": "packages/orbit-core/src/execution/project-registry.ts",
+              "to": "packages/orbit-core/src/database-port.ts",
+              "kind": "import",
+              "specifier": "../database-port"
+            },
             {
               "from": "packages/orbit-core/src/execution/project-registry.ts",
               "to": "packages/orbit-core/src/execution/runtime-code-policy.ts",
               "kind": "import",
               "specifier": "./runtime-code-policy"
-            },
-            {
-              "from": "packages/orbit-core/src/execution/project-registry.ts",
-              "to": "packages/orbit-core/src/execution/security.ts",
-              "kind": "import",
-              "specifier": "./security"
             }
           ]
         },
@@ -7494,21 +7494,6 @@
         {
           "kind": "import",
           "componentIds": [
-            "infrastructure"
-          ],
-          "count": 1,
-          "sample": [
-            {
-              "from": "packages/orbit-core/src/execution/project-registry.ts",
-              "to": "packages/orbit-core/src/db.ts",
-              "kind": "import",
-              "specifier": "../db"
-            }
-          ]
-        },
-        {
-          "kind": "import",
-          "componentIds": [
             "knowledge_record_host",
             "versioned"
           ],
@@ -7540,8 +7525,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 56,
-        "types": 27,
+        "declarations": 58,
+        "types": 28,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -7597,9 +7582,9 @@
         },
         {
           "from": "packages/orbit-core/src/execution/context-builder.ts",
-          "to": "packages/orbit-core/src/db.ts",
+          "to": "packages/orbit-core/src/database-port.ts",
           "kind": "import",
-          "specifier": "../db"
+          "specifier": "../database-port"
         },
         {
           "from": "packages/orbit-core/src/execution/context-builder.ts",
@@ -7654,7 +7639,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 5,
+          "count": 6,
           "sample": [
             {
               "from": "packages/orbit-core/src/execution/context-builder.ts",
@@ -7664,9 +7649,9 @@
             },
             {
               "from": "packages/orbit-core/src/execution/context-builder.ts",
-              "to": "packages/orbit-core/src/execution/context-compiler-host.ts",
+              "to": "packages/orbit-core/src/database-port.ts",
               "kind": "import",
-              "specifier": "./context-compiler-host"
+              "specifier": "../database-port"
             }
           ]
         },
@@ -7731,21 +7716,6 @@
               "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
               "kind": "import",
               "specifier": "./knowledge-retrieval"
-            }
-          ]
-        },
-        {
-          "kind": "import",
-          "componentIds": [
-            "infrastructure"
-          ],
-          "count": 1,
-          "sample": [
-            {
-              "from": "packages/orbit-core/src/execution/context-builder.ts",
-              "to": "packages/orbit-core/src/db.ts",
-              "kind": "import",
-              "specifier": "../db"
             }
           ]
         },
@@ -8344,7 +8314,7 @@
       "unmappedDependencies": 0,
       "publicContracts": {
         "declarations": 28,
-        "types": 13,
+        "types": 12,
         "routes": 0,
         "schemaDeclarations": 18,
         "plugins": 0,
@@ -8363,21 +8333,21 @@
           },
           {
             "file": "packages/orbit-core/src/execution/discovery-journal-repository.ts",
-            "kind": "variable",
+            "kind": "reexport",
             "name": "discoveryCategories",
-            "line": 3
+            "line": 4
           },
           {
             "file": "packages/orbit-core/src/execution/discovery-journal-repository.ts",
-            "kind": "type",
+            "kind": "reexport",
             "name": "DiscoveryCategory",
-            "line": 4
+            "line": 5
           },
           {
             "file": "packages/orbit-core/src/execution/discovery-journal-repository.ts",
             "kind": "type",
             "name": "DiscoveryBinding",
-            "line": 5
+            "line": 6
           }
         ],
         "routeSample": [],
@@ -8419,7 +8389,7 @@
     "discovery_review": {
       "source": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
       "files": 1,
-      "outgoing": 14,
+      "outgoing": 15,
       "incoming": 4,
       "internal": 0,
       "outgoingSample": [
@@ -8482,7 +8452,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 11,
+          "count": 12,
           "sample": [
             {
               "from": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
@@ -8589,7 +8559,7 @@
             "file": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
             "kind": "route",
             "name": "current",
-            "line": 122,
+            "line": 123,
             "method": "GET",
             "path": "/execution/discovery-review/:queue/:id"
           },
@@ -8597,7 +8567,7 @@
             "file": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
             "kind": "route",
             "name": "history",
-            "line": 123,
+            "line": 124,
             "method": "GET",
             "path": "/execution/discovery-review/:queue/:id/history"
           },
@@ -8605,7 +8575,7 @@
             "file": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
             "kind": "route",
             "name": "decide",
-            "line": 124,
+            "line": 125,
             "method": "POST",
             "path": "/execution/discovery-review/:queue/:id/decisions"
           },
@@ -8613,7 +8583,7 @@
             "file": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
             "kind": "route",
             "name": "register",
-            "line": 125,
+            "line": 126,
             "method": "POST",
             "path": "/execution/discovery-review/:queue/:id/policy"
           },
@@ -8621,7 +8591,7 @@
             "file": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
             "kind": "route",
             "name": "event",
-            "line": 126,
+            "line": 127,
             "method": "POST",
             "path": "/execution/discovery-review/:queue/:id/policy/events"
           }
@@ -9011,19 +8981,19 @@
             "file": "packages/orbit-core/src/execution/knowledge-host.ts",
             "kind": "function",
             "name": "reviewedAgentKnowledge",
-            "line": 89
+            "line": 90
           },
           {
             "file": "packages/orbit-core/src/execution/knowledge-host.ts",
             "kind": "function",
             "name": "withAgentKnowledgeSource",
-            "line": 98
+            "line": 99
           },
           {
             "file": "packages/orbit-core/src/execution/knowledge-host.ts",
             "kind": "function",
             "name": "knowledgePolicyFromHost",
-            "line": 109
+            "line": 110
           }
         ],
         "routeSample": [],
@@ -9174,7 +9144,7 @@
       "unmappedDependencies": 0,
       "publicContracts": {
         "declarations": 51,
-        "types": 20,
+        "types": 17,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -9182,32 +9152,32 @@
           {
             "file": "packages/orbit-core/src/execution/context-bridge.ts",
             "kind": "reexport",
-            "name": "ContextBridgeExecutorHandle",
-            "line": 8
-          },
-          {
-            "file": "packages/orbit-core/src/execution/context-bridge.ts",
-            "kind": "variable",
-            "name": "contextBridgeProtocol",
-            "line": 9
-          },
-          {
-            "file": "packages/orbit-core/src/execution/context-bridge.ts",
-            "kind": "variable",
-            "name": "contextBridgeTransportReserveBytes",
-            "line": 11
-          },
-          {
-            "file": "packages/orbit-core/src/execution/context-bridge.ts",
-            "kind": "variable",
             "name": "contextBridgeCapabilities",
-            "line": 12
+            "line": 2
           },
           {
             "file": "packages/orbit-core/src/execution/context-bridge.ts",
-            "kind": "type",
+            "kind": "reexport",
             "name": "ContextBridgeCapability",
-            "line": 13
+            "line": 3
+          },
+          {
+            "file": "packages/orbit-core/src/execution/context-bridge.ts",
+            "kind": "reexport",
+            "name": "ContextBridgeKnowledgeAudit",
+            "line": 3
+          },
+          {
+            "file": "packages/orbit-core/src/execution/context-bridge.ts",
+            "kind": "reexport",
+            "name": "ContextBridgeAuditEvent",
+            "line": 3
+          },
+          {
+            "file": "packages/orbit-core/src/execution/context-bridge.ts",
+            "kind": "reexport",
+            "name": "ContextBridgeExecutorHandle",
+            "line": 11
           }
         ],
         "routeSample": [],
@@ -9339,25 +9309,25 @@
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "function",
             "name": "matchesAuthorizedCardSnapshot",
-            "line": 83
+            "line": 81
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "variable",
             "name": "EXECUTION_SNAPSHOT_CONTRIBUTORS",
-            "line": 89
+            "line": 87
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "type",
             "name": "ExecutionSnapshotContributor",
-            "line": 90
+            "line": 88
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "class",
             "name": "CardExecutionService",
-            "line": 92
+            "line": 90
           }
         ],
         "routeSample": [
@@ -9521,9 +9491,9 @@
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "to": "packages/orbit-core/src/db.ts",
+          "to": "packages/orbit-core/src/database-port.ts",
           "kind": "import",
-          "specifier": "../db"
+          "specifier": "../database-port"
         },
         {
           "from": "packages/orbit-core/src/execution/knowledge-host.ts",
@@ -9587,19 +9557,19 @@
           "componentIds": [
             "core"
           ],
-          "count": 4,
+          "count": 5,
           "sample": [
+            {
+              "from": "packages/orbit-core/src/execution/knowledge-host.ts",
+              "to": "packages/orbit-core/src/database-port.ts",
+              "kind": "import",
+              "specifier": "../database-port"
+            },
             {
               "from": "packages/orbit-core/src/execution/knowledge-host.ts",
               "to": "packages/orbit-core/src/execution/context-compiler-host.ts",
               "kind": "import",
               "specifier": "./context-compiler-host"
-            },
-            {
-              "from": "packages/orbit-core/src/execution/knowledge-host.ts",
-              "to": "packages/orbit-core/src/execution/knowledge-history-contract.ts",
-              "kind": "import",
-              "specifier": "./knowledge-history-contract"
             }
           ]
         },
@@ -9698,21 +9668,6 @@
               "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
               "kind": "import",
               "specifier": "./knowledge-retrieval"
-            }
-          ]
-        },
-        {
-          "kind": "import",
-          "componentIds": [
-            "infrastructure"
-          ],
-          "count": 1,
-          "sample": [
-            {
-              "from": "packages/orbit-core/src/execution/knowledge-host.ts",
-              "to": "packages/orbit-core/src/db.ts",
-              "kind": "import",
-              "specifier": "../db"
             }
           ]
         },
@@ -10103,7 +10058,7 @@
       "source": "packages/orbit-core/src/execution/context-manifest.ts",
       "files": 1,
       "outgoing": 0,
-      "incoming": 48,
+      "incoming": 50,
       "internal": 0,
       "outgoingSample": [],
       "incomingSample": [
@@ -10191,10 +10146,16 @@
     "bridge": {
       "source": "packages/orbit-core/src/execution/context-bridge.ts",
       "files": 1,
-      "outgoing": 6,
-      "incoming": 10,
+      "outgoing": 7,
+      "incoming": 9,
       "internal": 0,
       "outgoingSample": [
+        {
+          "from": "packages/orbit-core/src/execution/context-bridge.ts",
+          "to": "packages/orbit-core/src/execution/context-bridge-contract.ts",
+          "kind": "import",
+          "specifier": "./context-bridge-contract"
+        },
         {
           "from": "packages/orbit-core/src/execution/context-bridge.ts",
           "to": "packages/orbit-core/src/execution/context-compiler.ts",
@@ -10218,12 +10179,6 @@
           "to": "packages/orbit-core/src/execution/knowledge-history-contract.ts",
           "kind": "import",
           "specifier": "./knowledge-history-contract"
-        },
-        {
-          "from": "packages/orbit-core/src/execution/context-bridge.ts",
-          "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-          "kind": "import",
-          "specifier": "./knowledge-retrieval"
         }
       ],
       "incomingSample": [
@@ -10263,19 +10218,19 @@
           "componentIds": [
             "core"
           ],
-          "count": 2,
+          "count": 3,
           "sample": [
+            {
+              "from": "packages/orbit-core/src/execution/context-bridge.ts",
+              "to": "packages/orbit-core/src/execution/context-bridge-contract.ts",
+              "kind": "import",
+              "specifier": "./context-bridge-contract"
+            },
             {
               "from": "packages/orbit-core/src/execution/context-bridge.ts",
               "to": "packages/orbit-core/src/execution/knowledge-history-contract.ts",
               "kind": "import",
               "specifier": "./knowledge-history-contract"
-            },
-            {
-              "from": "packages/orbit-core/src/execution/context-bridge.ts",
-              "to": "packages/orbit-core/src/execution/types.ts",
-              "kind": "import",
-              "specifier": "./types"
             }
           ]
         },
@@ -10347,7 +10302,7 @@
       "unmappedDependencies": 0,
       "publicContracts": {
         "declarations": 34,
-        "types": 13,
+        "types": 10,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -10356,31 +10311,31 @@
             "file": "packages/orbit-core/src/execution/context-bridge-host.ts",
             "kind": "type",
             "name": "ContextBridgeHostPolicy",
-            "line": 26
+            "line": 27
           },
           {
             "file": "packages/orbit-core/src/execution/context-bridge-host.ts",
             "kind": "reexport",
             "name": "ContextBridgeExecutorHandle",
-            "line": 27
+            "line": 28
           },
           {
             "file": "packages/orbit-core/src/execution/context-bridge-host.ts",
             "kind": "function",
             "name": "contextBridgePolicyFromHost",
-            "line": 30
+            "line": 31
           },
           {
             "file": "packages/orbit-core/src/execution/context-bridge-host.ts",
             "kind": "function",
             "name": "cardContextBridgePolicyFromHost",
-            "line": 66
+            "line": 67
           },
           {
             "file": "packages/orbit-core/src/execution/context-bridge-host.ts",
             "kind": "function",
             "name": "contextBridgePolicyForManifest",
-            "line": 69
+            "line": 70
           }
         ],
         "routeSample": [],
@@ -10522,9 +10477,9 @@
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/execution/project-registry.ts",
-          "to": "packages/orbit-core/src/db.ts",
+          "to": "packages/orbit-core/src/database-port.ts",
           "kind": "import",
-          "specifier": "../db"
+          "specifier": "../database-port"
         },
         {
           "from": "packages/orbit-core/src/execution/project-registry.ts",
@@ -10594,19 +10549,19 @@
           "componentIds": [
             "core"
           ],
-          "count": 4,
+          "count": 5,
           "sample": [
+            {
+              "from": "packages/orbit-core/src/execution/project-registry.ts",
+              "to": "packages/orbit-core/src/database-port.ts",
+              "kind": "import",
+              "specifier": "../database-port"
+            },
             {
               "from": "packages/orbit-core/src/execution/project-registry.ts",
               "to": "packages/orbit-core/src/execution/runtime-code-policy.ts",
               "kind": "import",
               "specifier": "./runtime-code-policy"
-            },
-            {
-              "from": "packages/orbit-core/src/execution/project-registry.ts",
-              "to": "packages/orbit-core/src/execution/security.ts",
-              "kind": "import",
-              "specifier": "./security"
             }
           ]
         },
@@ -10661,21 +10616,6 @@
         {
           "kind": "import",
           "componentIds": [
-            "infrastructure"
-          ],
-          "count": 1,
-          "sample": [
-            {
-              "from": "packages/orbit-core/src/execution/project-registry.ts",
-              "to": "packages/orbit-core/src/db.ts",
-              "kind": "import",
-              "specifier": "../db"
-            }
-          ]
-        },
-        {
-          "kind": "import",
-          "componentIds": [
             "knowledge_record_host",
             "versioned"
           ],
@@ -10707,8 +10647,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 12,
-        "types": 5,
+        "declarations": 14,
+        "types": 6,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -10734,14 +10674,14 @@
           {
             "file": "packages/orbit-core/src/execution/project-registry.ts",
             "kind": "type",
-            "name": "Project",
+            "name": "ProjectReferenceKind",
             "line": 32
           },
           {
             "file": "packages/orbit-core/src/execution/project-registry.ts",
-            "kind": "type",
-            "name": "ContextSelectionScope",
-            "line": 33
+            "kind": "function",
+            "name": "projectReferenceDeclarations",
+            "line": 34
           }
         ],
         "routeSample": [],
@@ -11295,7 +11235,7 @@
     "orchestrator": {
       "source": "packages/orbit-core/src/execution/execution.service.ts",
       "files": 1,
-      "outgoing": 48,
+      "outgoing": 46,
       "incoming": 5,
       "internal": 0,
       "outgoingSample": [
@@ -11307,9 +11247,9 @@
         },
         {
           "from": "packages/orbit-core/src/execution/execution.service.ts",
-          "to": "packages/orbit-core/src/db.ts",
+          "to": "packages/orbit-core/src/database-port.ts",
           "kind": "import",
-          "specifier": "../db"
+          "specifier": "../database-port"
         },
         {
           "from": "packages/orbit-core/src/execution/execution.service.ts",
@@ -11364,19 +11304,19 @@
           "componentIds": [
             "core"
           ],
-          "count": 27,
+          "count": 26,
           "sample": [
+            {
+              "from": "packages/orbit-core/src/execution/execution.service.ts",
+              "to": "packages/orbit-core/src/database-port.ts",
+              "kind": "import",
+              "specifier": "../database-port"
+            },
             {
               "from": "packages/orbit-core/src/execution/execution.service.ts",
               "to": "packages/orbit-core/src/execution/config.ts",
               "kind": "import",
               "specifier": "./config"
-            },
-            {
-              "from": "packages/orbit-core/src/execution/execution.service.ts",
-              "to": "packages/orbit-core/src/execution/context-bridge-host.ts",
-              "kind": "import",
-              "specifier": "./context-bridge-host"
             }
           ]
         },
@@ -11593,21 +11533,6 @@
         {
           "kind": "import",
           "componentIds": [
-            "infrastructure"
-          ],
-          "count": 1,
-          "sample": [
-            {
-              "from": "packages/orbit-core/src/execution/execution.service.ts",
-              "to": "packages/orbit-core/src/db.ts",
-              "kind": "import",
-              "specifier": "../db"
-            }
-          ]
-        },
-        {
-          "kind": "import",
-          "componentIds": [
             "knowledge_record_host",
             "versioned"
           ],
@@ -11709,25 +11634,25 @@
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "function",
             "name": "matchesAuthorizedCardSnapshot",
-            "line": 83
+            "line": 81
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "variable",
             "name": "EXECUTION_SNAPSHOT_CONTRIBUTORS",
-            "line": 89
+            "line": 87
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "type",
             "name": "ExecutionSnapshotContributor",
-            "line": 90
+            "line": 88
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "class",
             "name": "CardExecutionService",
-            "line": 92
+            "line": 90
           },
           {
             "file": "packages/orbit-core/src/execution/run-repository.ts",
@@ -11744,7 +11669,7 @@
     "prompt_engine": {
       "source": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
       "files": 1,
-      "outgoing": 39,
+      "outgoing": 40,
       "incoming": 4,
       "internal": 0,
       "outgoingSample": [
@@ -11817,7 +11742,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 22,
+          "count": 23,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -12084,13 +12009,13 @@
             "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
             "kind": "reexport",
             "name": "promptRunMultipleAgents",
-            "line": 23
+            "line": 24
           },
           {
             "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
             "kind": "class",
             "name": "PromptSessionsService",
-            "line": 74
+            "line": 75
           },
           {
             "file": "packages/orbit-prompts/src/operational-agents.ts",
@@ -14697,10 +14622,10 @@
     },
     "gastro": {
       "source": "products/gastro-oceanica/app",
-      "files": 805,
-      "outgoing": 583,
+      "files": 814,
+      "outgoing": 592,
       "incoming": 53,
-      "internal": 1418,
+      "internal": 1450,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/core-version.json",
@@ -14778,8 +14703,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2306,
-        "types": 544,
+        "declarations": 2344,
+        "types": 553,
         "routes": 490,
         "schemaDeclarations": 763,
         "plugins": 56,
@@ -14951,10 +14876,10 @@
     },
     "rumo": {
       "source": "products/rumo/app",
-      "files": 850,
-      "outgoing": 608,
+      "files": 859,
+      "outgoing": 617,
       "incoming": 53,
-      "internal": 1549,
+      "internal": 1581,
       "outgoingSample": [
         {
           "from": "products/rumo/app/apps/api/core-version.json",
@@ -15032,8 +14957,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2473,
-        "types": 586,
+        "declarations": 2511,
+        "types": 595,
         "routes": 544,
         "schemaDeclarations": 847,
         "plugins": 60,
@@ -15581,7 +15506,7 @@
             "file": "packages/orbit-core/src/db.ts",
             "kind": "class",
             "name": "Db",
-            "line": 4
+            "line": 5
           }
         ],
         "routeSample": [],
@@ -15623,7 +15548,7 @@
     "external": {
       "source": "forge/app/apps/api/src/plugins",
       "files": 146,
-      "outgoing": 301,
+      "outgoing": 302,
       "incoming": 127,
       "internal": 161,
       "outgoingSample": [
@@ -15694,7 +15619,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 93,
+          "count": 94,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/card-service.ts",
@@ -16397,7 +16322,7 @@
     "api_layer": {
       "source": "workspace/app/apps/api/src/main.ts",
       "files": 1,
-      "outgoing": 152,
+      "outgoing": 157,
       "incoming": 0,
       "internal": 0,
       "outgoingSample": [
@@ -16439,7 +16364,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 61,
+          "count": 66,
           "sample": [
             {
               "from": "workspace/app/apps/api/src/main.ts",
@@ -16842,7 +16767,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "codexQueue",
-            "line": 978,
+            "line": 983,
             "method": "GET",
             "path": "/codex/queue"
           },
@@ -16850,7 +16775,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "reconcileRun",
-            "line": 983,
+            "line": 988,
             "method": "POST",
             "path": "/codex-ide/reconcile-run"
           },
@@ -16858,7 +16783,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "reconciliationRun",
-            "line": 988,
+            "line": 993,
             "method": "GET",
             "path": "/codex-ide/reconcile-run/:runId"
           },
@@ -16866,7 +16791,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "reconcileCodexCards",
-            "line": 994,
+            "line": 999,
             "method": "POST",
             "path": "/codex-ide/reconcile-cards"
           },
@@ -16874,7 +16799,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "codexReconciliations",
-            "line": 1088,
+            "line": 1093,
             "method": "GET",
             "path": "/codex-ide/reconciliations"
           }
@@ -16885,10 +16810,10 @@
     },
     "use_cases": {
       "source": "workspace/app/apps/api/src",
-      "files": 457,
-      "outgoing": 425,
+      "files": 466,
+      "outgoing": 434,
       "incoming": 31,
-      "internal": 1067,
+      "internal": 1099,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/src/access/access-contract.spec.ts",
@@ -16966,8 +16891,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1936,
-        "types": 444,
+        "declarations": 1974,
+        "types": 453,
         "routes": 500,
         "schemaDeclarations": 0,
         "plugins": 56,
@@ -16976,25 +16901,25 @@
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "function",
             "name": "matchesAuthorizedCardSnapshot",
-            "line": 83
+            "line": 81
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "variable",
             "name": "EXECUTION_SNAPSHOT_CONTRIBUTORS",
-            "line": 89
+            "line": 87
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "type",
             "name": "ExecutionSnapshotContributor",
-            "line": 90
+            "line": 88
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "class",
             "name": "CardExecutionService",
-            "line": 92
+            "line": 90
           },
           {
             "file": "workspace/app/apps/api/src/access/access-engine.ts",
@@ -17130,10 +17055,10 @@
     },
     "domain": {
       "source": "products/gastro-oceanica/app/apps/api/src",
-      "files": 449,
-      "outgoing": 420,
+      "files": 458,
+      "outgoing": 429,
       "incoming": 47,
-      "internal": 1049,
+      "internal": 1081,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/src/access/access-contract.spec.ts",
@@ -17211,8 +17136,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1886,
-        "types": 427,
+        "declarations": 1924,
+        "types": 436,
         "routes": 490,
         "schemaDeclarations": 0,
         "plugins": 56,
@@ -17492,10 +17417,10 @@
     },
     "adapters": {
       "source": "forge/app/apps/api/src",
-      "files": 475,
-      "outgoing": 429,
+      "files": 484,
+      "outgoing": 438,
       "incoming": 39,
-      "internal": 1160,
+      "internal": 1192,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -17573,8 +17498,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1953,
-        "types": 441,
+        "declarations": 1991,
+        "types": 450,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 68,
@@ -17728,10 +17653,17 @@
     "infrastructure": {
       "source": "packages/orbit-core/src/db.ts",
       "files": 1,
-      "outgoing": 0,
-      "incoming": 93,
+      "outgoing": 1,
+      "incoming": 88,
       "internal": 0,
-      "outgoingSample": [],
+      "outgoingSample": [
+        {
+          "from": "packages/orbit-core/src/db.ts",
+          "to": "packages/orbit-core/src/database-port.ts",
+          "kind": "import",
+          "specifier": "./database-port"
+        }
+      ],
       "incomingSample": [
         {
           "from": "forge/app/apps/api/src/db.ts",
@@ -17787,7 +17719,23 @@
           ]
         }
       ],
-      "componentDependencies": [],
+      "componentDependencies": [
+        {
+          "kind": "import",
+          "componentIds": [
+            "core"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/db.ts",
+              "to": "packages/orbit-core/src/database-port.ts",
+              "kind": "import",
+              "specifier": "./database-port"
+            }
+          ]
+        }
+      ],
       "unmappedDependencies": 0,
       "publicContracts": {
         "declarations": 1,
@@ -17800,7 +17748,7 @@
             "file": "packages/orbit-core/src/db.ts",
             "kind": "class",
             "name": "Db",
-            "line": 4
+            "line": 5
           }
         ],
         "routeSample": [],
@@ -18214,7 +18162,7 @@
     "prior_agent": {
       "source": "packages/orbit-core/src/execution/execution.service.ts",
       "files": 1,
-      "outgoing": 48,
+      "outgoing": 46,
       "incoming": 5,
       "internal": 0,
       "outgoingSample": [
@@ -18226,9 +18174,9 @@
         },
         {
           "from": "packages/orbit-core/src/execution/execution.service.ts",
-          "to": "packages/orbit-core/src/db.ts",
+          "to": "packages/orbit-core/src/database-port.ts",
           "kind": "import",
-          "specifier": "../db"
+          "specifier": "../database-port"
         },
         {
           "from": "packages/orbit-core/src/execution/execution.service.ts",
@@ -18283,19 +18231,19 @@
           "componentIds": [
             "core"
           ],
-          "count": 27,
+          "count": 26,
           "sample": [
+            {
+              "from": "packages/orbit-core/src/execution/execution.service.ts",
+              "to": "packages/orbit-core/src/database-port.ts",
+              "kind": "import",
+              "specifier": "../database-port"
+            },
             {
               "from": "packages/orbit-core/src/execution/execution.service.ts",
               "to": "packages/orbit-core/src/execution/config.ts",
               "kind": "import",
               "specifier": "./config"
-            },
-            {
-              "from": "packages/orbit-core/src/execution/execution.service.ts",
-              "to": "packages/orbit-core/src/execution/context-bridge-host.ts",
-              "kind": "import",
-              "specifier": "./context-bridge-host"
             }
           ]
         },
@@ -18512,21 +18460,6 @@
         {
           "kind": "import",
           "componentIds": [
-            "infrastructure"
-          ],
-          "count": 1,
-          "sample": [
-            {
-              "from": "packages/orbit-core/src/execution/execution.service.ts",
-              "to": "packages/orbit-core/src/db.ts",
-              "kind": "import",
-              "specifier": "../db"
-            }
-          ]
-        },
-        {
-          "kind": "import",
-          "componentIds": [
             "knowledge_record_host",
             "versioned"
           ],
@@ -18628,25 +18561,25 @@
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "function",
             "name": "matchesAuthorizedCardSnapshot",
-            "line": 83
+            "line": 81
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "variable",
             "name": "EXECUTION_SNAPSHOT_CONTRIBUTORS",
-            "line": 89
+            "line": 87
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "type",
             "name": "ExecutionSnapshotContributor",
-            "line": 90
+            "line": 88
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "class",
             "name": "CardExecutionService",
-            "line": 92
+            "line": 90
           }
         ],
         "routeSample": [],
@@ -19812,10 +19745,10 @@
     },
     "monitored_components": {
       "source": "forge/app/apps/api/src",
-      "files": 475,
-      "outgoing": 429,
+      "files": 484,
+      "outgoing": 438,
       "incoming": 39,
-      "internal": 1160,
+      "internal": 1192,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -19893,8 +19826,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1984,
-        "types": 447,
+        "declarations": 2022,
+        "types": 456,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 68,
@@ -20878,7 +20811,7 @@
           "specifier": "../plugins/notifications"
         },
         {
-          "from": "packages/orbit-core/src/execution/executor-composition.ts",
+          "from": "packages/orbit-core/src/execution/host-operations.ts",
           "to": "packages/orbit-core/src/plugins/notifications.ts",
           "kind": "import",
           "specifier": "../plugins/notifications"
@@ -24196,651 +24129,20 @@
     "potentialEagerCycles": 0,
     "internalModes": {},
     "internalEdges": [],
-    "layerViolations": [
-      {
-        "from": "forge/app/apps/api/src/backup-service.ts",
-        "to": "forge/app/apps/api/src/attachment-backup.ts",
-        "kind": "import",
-        "specifier": "./attachment-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "forge/app/apps/api/src/backup-service.ts",
-        "to": "forge/app/apps/api/src/config-backup.ts",
-        "kind": "import",
-        "specifier": "./config-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "forge/app/apps/api/src/backup-service.ts",
-        "to": "forge/app/apps/api/src/database-backup.ts",
-        "kind": "import",
-        "specifier": "./database-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "forge/app/apps/api/src/backup-service.ts",
-        "to": "forge/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "./db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "forge/app/apps/api/src/backup-service.ts",
-        "to": "forge/app/apps/api/src/vault-backup.ts",
-        "kind": "import",
-        "specifier": "./vault-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "forge/app/apps/api/src/execution/context-builder.ts",
-        "to": "forge/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "erased"
-      },
-      {
-        "from": "forge/app/apps/api/src/execution/context-runtime.ts",
-        "to": "forge/app/apps/api/src/execution/managed-process.ts",
-        "kind": "import",
-        "specifier": "./managed-process",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "forge/app/apps/api/src/execution/discovery-review-application.ts",
-        "to": "forge/app/apps/api/src/execution/discovery-review-repository.ts",
-        "kind": "import",
-        "specifier": "./discovery-review-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "forge/app/apps/api/src/execution/execution.service.ts",
-        "to": "forge/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "forge/app/apps/api/src/execution/execution.service.ts",
-        "to": "forge/app/apps/api/src/execution/context-bridge-repository.ts",
-        "kind": "import",
-        "specifier": "./context-bridge-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "forge/app/apps/api/src/execution/execution.service.ts",
-        "to": "forge/app/apps/api/src/execution/discovery-journal-repository.ts",
-        "kind": "import",
-        "specifier": "./discovery-journal-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "forge/app/apps/api/src/execution/execution.service.ts",
-        "to": "forge/app/apps/api/src/execution/forge-run-service-client.ts",
-        "kind": "import",
-        "specifier": "./forge-run-service-client",
-        "fromLayer": "application",
-        "toLayer": "adapters",
-        "mode": "eager"
-      },
-      {
-        "from": "forge/app/apps/api/src/execution/knowledge-host.ts",
-        "to": "forge/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "type-only"
-      },
-      {
-        "from": "forge/app/apps/api/src/execution/project-registry.ts",
-        "to": "forge/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "packages/orbit-core/src/backup-service.ts",
-        "to": "packages/orbit-core/src/attachment-backup.ts",
-        "kind": "import",
-        "specifier": "./attachment-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "packages/orbit-core/src/backup-service.ts",
-        "to": "packages/orbit-core/src/config-backup.ts",
-        "kind": "import",
-        "specifier": "./config-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "packages/orbit-core/src/backup-service.ts",
-        "to": "packages/orbit-core/src/database-backup.ts",
-        "kind": "import",
-        "specifier": "./database-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "packages/orbit-core/src/backup-service.ts",
-        "to": "packages/orbit-core/src/db.ts",
-        "kind": "import",
-        "specifier": "./db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "packages/orbit-core/src/backup-service.ts",
-        "to": "packages/orbit-core/src/vault-backup.ts",
-        "kind": "import",
-        "specifier": "./vault-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "packages/orbit-core/src/execution/context-builder.ts",
-        "to": "packages/orbit-core/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "erased"
-      },
-      {
-        "from": "packages/orbit-core/src/execution/context-runtime.ts",
-        "to": "packages/orbit-core/src/execution/managed-process.ts",
-        "kind": "import",
-        "specifier": "./managed-process",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "packages/orbit-core/src/execution/discovery-review-application.ts",
-        "to": "packages/orbit-core/src/execution/discovery-review-repository.ts",
-        "kind": "import",
-        "specifier": "./discovery-review-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "packages/orbit-core/src/execution/execution.service.ts",
-        "to": "packages/orbit-core/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "packages/orbit-core/src/execution/execution.service.ts",
-        "to": "packages/orbit-core/src/execution/context-bridge-repository.ts",
-        "kind": "import",
-        "specifier": "./context-bridge-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "packages/orbit-core/src/execution/execution.service.ts",
-        "to": "packages/orbit-core/src/execution/discovery-journal-repository.ts",
-        "kind": "import",
-        "specifier": "./discovery-journal-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "packages/orbit-core/src/execution/execution.service.ts",
-        "to": "packages/orbit-core/src/execution/forge-run-service-client.ts",
-        "kind": "import",
-        "specifier": "./forge-run-service-client",
-        "fromLayer": "application",
-        "toLayer": "adapters",
-        "mode": "eager"
-      },
-      {
-        "from": "packages/orbit-core/src/execution/knowledge-host.ts",
-        "to": "packages/orbit-core/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "type-only"
-      },
-      {
-        "from": "packages/orbit-core/src/execution/project-registry.ts",
-        "to": "packages/orbit-core/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/gastro-oceanica/app/apps/api/src/backup-service.ts",
-        "to": "products/gastro-oceanica/app/apps/api/src/attachment-backup.ts",
-        "kind": "import",
-        "specifier": "./attachment-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/gastro-oceanica/app/apps/api/src/backup-service.ts",
-        "to": "products/gastro-oceanica/app/apps/api/src/config-backup.ts",
-        "kind": "import",
-        "specifier": "./config-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/gastro-oceanica/app/apps/api/src/backup-service.ts",
-        "to": "products/gastro-oceanica/app/apps/api/src/database-backup.ts",
-        "kind": "import",
-        "specifier": "./database-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/gastro-oceanica/app/apps/api/src/backup-service.ts",
-        "to": "products/gastro-oceanica/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "./db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/gastro-oceanica/app/apps/api/src/backup-service.ts",
-        "to": "products/gastro-oceanica/app/apps/api/src/vault-backup.ts",
-        "kind": "import",
-        "specifier": "./vault-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/gastro-oceanica/app/apps/api/src/execution/context-builder.ts",
-        "to": "products/gastro-oceanica/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "erased"
-      },
-      {
-        "from": "products/gastro-oceanica/app/apps/api/src/execution/context-runtime.ts",
-        "to": "products/gastro-oceanica/app/apps/api/src/execution/managed-process.ts",
-        "kind": "import",
-        "specifier": "./managed-process",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/gastro-oceanica/app/apps/api/src/execution/discovery-review-application.ts",
-        "to": "products/gastro-oceanica/app/apps/api/src/execution/discovery-review-repository.ts",
-        "kind": "import",
-        "specifier": "./discovery-review-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
-        "to": "products/gastro-oceanica/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
-        "to": "products/gastro-oceanica/app/apps/api/src/execution/context-bridge-repository.ts",
-        "kind": "import",
-        "specifier": "./context-bridge-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
-        "to": "products/gastro-oceanica/app/apps/api/src/execution/discovery-journal-repository.ts",
-        "kind": "import",
-        "specifier": "./discovery-journal-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
-        "to": "products/gastro-oceanica/app/apps/api/src/execution/forge-run-service-client.ts",
-        "kind": "import",
-        "specifier": "./forge-run-service-client",
-        "fromLayer": "application",
-        "toLayer": "adapters",
-        "mode": "eager"
-      },
-      {
-        "from": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
-        "to": "products/gastro-oceanica/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "type-only"
-      },
-      {
-        "from": "products/gastro-oceanica/app/apps/api/src/execution/project-registry.ts",
-        "to": "products/gastro-oceanica/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/rumo/app/apps/api/src/backup-service.ts",
-        "to": "products/rumo/app/apps/api/src/attachment-backup.ts",
-        "kind": "import",
-        "specifier": "./attachment-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/rumo/app/apps/api/src/backup-service.ts",
-        "to": "products/rumo/app/apps/api/src/config-backup.ts",
-        "kind": "import",
-        "specifier": "./config-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/rumo/app/apps/api/src/backup-service.ts",
-        "to": "products/rumo/app/apps/api/src/database-backup.ts",
-        "kind": "import",
-        "specifier": "./database-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/rumo/app/apps/api/src/backup-service.ts",
-        "to": "products/rumo/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "./db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/rumo/app/apps/api/src/backup-service.ts",
-        "to": "products/rumo/app/apps/api/src/vault-backup.ts",
-        "kind": "import",
-        "specifier": "./vault-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/rumo/app/apps/api/src/execution/context-builder.ts",
-        "to": "products/rumo/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "erased"
-      },
-      {
-        "from": "products/rumo/app/apps/api/src/execution/context-runtime.ts",
-        "to": "products/rumo/app/apps/api/src/execution/managed-process.ts",
-        "kind": "import",
-        "specifier": "./managed-process",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/rumo/app/apps/api/src/execution/discovery-review-application.ts",
-        "to": "products/rumo/app/apps/api/src/execution/discovery-review-repository.ts",
-        "kind": "import",
-        "specifier": "./discovery-review-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/rumo/app/apps/api/src/execution/execution.service.ts",
-        "to": "products/rumo/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/rumo/app/apps/api/src/execution/execution.service.ts",
-        "to": "products/rumo/app/apps/api/src/execution/context-bridge-repository.ts",
-        "kind": "import",
-        "specifier": "./context-bridge-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/rumo/app/apps/api/src/execution/execution.service.ts",
-        "to": "products/rumo/app/apps/api/src/execution/discovery-journal-repository.ts",
-        "kind": "import",
-        "specifier": "./discovery-journal-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "products/rumo/app/apps/api/src/execution/execution.service.ts",
-        "to": "products/rumo/app/apps/api/src/execution/forge-run-service-client.ts",
-        "kind": "import",
-        "specifier": "./forge-run-service-client",
-        "fromLayer": "application",
-        "toLayer": "adapters",
-        "mode": "eager"
-      },
-      {
-        "from": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
-        "to": "products/rumo/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "type-only"
-      },
-      {
-        "from": "products/rumo/app/apps/api/src/execution/project-registry.ts",
-        "to": "products/rumo/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "workspace/app/apps/api/src/backup-service.ts",
-        "to": "workspace/app/apps/api/src/attachment-backup.ts",
-        "kind": "import",
-        "specifier": "./attachment-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "workspace/app/apps/api/src/backup-service.ts",
-        "to": "workspace/app/apps/api/src/config-backup.ts",
-        "kind": "import",
-        "specifier": "./config-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "workspace/app/apps/api/src/backup-service.ts",
-        "to": "workspace/app/apps/api/src/database-backup.ts",
-        "kind": "import",
-        "specifier": "./database-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "workspace/app/apps/api/src/backup-service.ts",
-        "to": "workspace/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "./db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "workspace/app/apps/api/src/backup-service.ts",
-        "to": "workspace/app/apps/api/src/vault-backup.ts",
-        "kind": "import",
-        "specifier": "./vault-backup",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "workspace/app/apps/api/src/execution/context-builder.ts",
-        "to": "workspace/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "erased"
-      },
-      {
-        "from": "workspace/app/apps/api/src/execution/context-runtime.ts",
-        "to": "workspace/app/apps/api/src/execution/managed-process.ts",
-        "kind": "import",
-        "specifier": "./managed-process",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "workspace/app/apps/api/src/execution/discovery-review-application.ts",
-        "to": "workspace/app/apps/api/src/execution/discovery-review-repository.ts",
-        "kind": "import",
-        "specifier": "./discovery-review-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "workspace/app/apps/api/src/execution/execution.service.ts",
-        "to": "workspace/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "workspace/app/apps/api/src/execution/execution.service.ts",
-        "to": "workspace/app/apps/api/src/execution/context-bridge-repository.ts",
-        "kind": "import",
-        "specifier": "./context-bridge-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "workspace/app/apps/api/src/execution/execution.service.ts",
-        "to": "workspace/app/apps/api/src/execution/discovery-journal-repository.ts",
-        "kind": "import",
-        "specifier": "./discovery-journal-repository",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      },
-      {
-        "from": "workspace/app/apps/api/src/execution/execution.service.ts",
-        "to": "workspace/app/apps/api/src/execution/forge-run-service-client.ts",
-        "kind": "import",
-        "specifier": "./forge-run-service-client",
-        "fromLayer": "application",
-        "toLayer": "adapters",
-        "mode": "eager"
-      },
-      {
-        "from": "workspace/app/apps/api/src/execution/knowledge-host.ts",
-        "to": "workspace/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "type-only"
-      },
-      {
-        "from": "workspace/app/apps/api/src/execution/project-registry.ts",
-        "to": "workspace/app/apps/api/src/db.ts",
-        "kind": "import",
-        "specifier": "../db",
-        "fromLayer": "application",
-        "toLayer": "infrastructure",
-        "mode": "eager"
-      }
-    ],
+    "layerViolations": [],
     "analysis": {
-      "observedFiles": 35,
-      "uniqueSourceAnalyses": 7,
-      "reusedAnalyses": 28
+      "observedFiles": 0,
+      "uniqueSourceAnalyses": 0,
+      "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 210,
-      "unclassified": 3809,
+      "classified": 260,
+      "unclassified": 3804,
       "roles": {
-        "infrastructure": 50,
-        "ports": 40,
+        "infrastructure": 55,
+        "ports": 70,
         "application": 55,
-        "adapters": 35,
+        "adapters": 50,
         "domain": 30
       }
     },
@@ -24850,10 +24152,13 @@
       "Dynamic/computed imports and dependency injection need separate runtime evidence. Only source roles explicitly reviewed or declared by a layer directory are checked for forbidden implementation dependencies. Unclassified and mixed modules are accounted for separately."
     ]
   },
-  "capturedAt": "2026-12-18T22:38:47.585194+00:00",
+  "cycleGate": "passed",
+  "boundaryGate": "passed",
+  "ok": true,
+  "capturedAt": "2026-12-18T23:03:12.201351+00:00",
   "git": {
     "branch": "main",
-    "commit": "2ffc374d84c4e27ac27de55e27e3df3685ff85fd",
-    "sourceFingerprint": "3f916d170458a6c552016ced1c324bcdd2a5f5cd7ee69078c8541b48406a8f3b"
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "sourceFingerprint": "2d102663b2723ea553f8960858189d1e271cd64616252ce9f291bed816952f82"
   }
 }

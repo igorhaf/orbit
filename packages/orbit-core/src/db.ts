@@ -1,8 +1,9 @@
 import { Injectable, OnModuleDestroy } from '@nestjs/common';
 import { Pool, QueryResultRow } from 'pg';
+import type {DatabasePort} from './database-port';
 
 @Injectable()
-export class Db implements OnModuleDestroy {
+export class Db implements OnModuleDestroy,DatabasePort {
   pool = new Pool({
     connectionString: process.env.DATABASE_URL,
     ...(process.env.ORBIT_PLUGIN_SETTINGS_MODE === 'participant' ? { connectionTimeoutMillis: 3000 } : {}),

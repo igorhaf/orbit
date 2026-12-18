@@ -1,3 +1,4 @@
+import {localBackupArchives} from './backup-archive-adapter';
 import { BackupDestinationRegistry } from './backup-destinations';
 import { BackupService } from './backup-service';
 import { Db } from './db';
@@ -13,7 +14,7 @@ export async function processGeneratedBackup(manifest: BackupManifest) {
     const google = new GoogleCredentials(db, new SecretVault());
     const destinations = new BackupDestinationRegistry();
     destinations.register(new GoogleDriveBackupPlugin(google));
-    return await new BackupService(db, destinations, google, orbitContextRuntime).processGenerated(manifest);
+    return await new BackupService(db, destinations, google, orbitContextRuntime,localBackupArchives).processGenerated(manifest);
   } finally {
     await db.pool.end();
   }

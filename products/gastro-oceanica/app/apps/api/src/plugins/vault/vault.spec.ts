@@ -1,3 +1,4 @@
+import {localBackupArchives} from '../../backup-archive-adapter';
 import 'reflect-metadata';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -45,7 +46,7 @@ test('Vault privileges belong to the optional plugin and never to the core',asyn
  const catalog=await access.privilegeCatalog();assert.deepEqual(catalog.filter(item=>item.id.startsWith('vault.')).map(item=>item.source),['vault','vault']);
 });
 test('Cofre backup endpoints stop independently of database/configuration backup settings',async()=>{
- const service=new BackupService({one:async()=>null} as unknown as Db,{catalog:()=>[]} as unknown as BackupDestinationRegistry,{configured:()=>false,available:async()=>[]} as unknown as GoogleCredentials,'dev');
+ const service=new BackupService({one:async()=>null} as unknown as Db,{catalog:()=>[]} as unknown as BackupDestinationRegistry,{configured:()=>false,available:async()=>[]} as unknown as GoogleCredentials,'dev',localBackupArchives);
  service.setVaultAvailability(()=>false);
  for(const action of [()=>service.listVault('user'),()=>service.createVault('user'),()=>service.downloadVault('user','copy'),()=>service.restoreVault('user','archive'),()=>service.uploadExistingVault('user','archive','connection')])await assert.rejects(action,/não está disponível/);
  const options=await service.options('user');assert.equal(options.destinations[0].id,'local');assert.equal(options.automatic.enabled,false);

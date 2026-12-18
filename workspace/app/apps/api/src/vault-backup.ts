@@ -1,3 +1,4 @@
+import type {VaultBackupManifest} from './backup-archives';
 import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes } from 'node:crypto';
 import { chmod, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
@@ -13,7 +14,7 @@ const MAX_ARCHIVE_BYTES = 100 * 1024 * 1024;
 type Category = { id: string; name: string; icon: string; position: number };
 type Item = { id: string; title: string; category: string; content_html: string; credentials?:VaultCredential[]; created_at: string; updated_at: string };
 type Snapshot = { format: 'orbit-vault-v1'; created_at: string; owner_id: string; categories: Category[]; items: Item[] };
-export type VaultBackupManifest = { format: 'orbit-vault-aes-256-gcm-v1'; archive: string; owner_id: string; created_at: string; item_count: number; archive_bytes: number; sha256: string; key_fingerprint: string };
+export type {VaultBackupManifest} from './backup-archives';
 
 function key() {
   const root = process.env.ORBIT_BACKUP_KEY || '';

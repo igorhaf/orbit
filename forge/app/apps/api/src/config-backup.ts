@@ -1,3 +1,4 @@
+import type {ConfigBackupManifest} from './backup-archives';
 import { createCipheriv, createDecipheriv, createHash, createHmac, hkdfSync, randomBytes } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { chmod, lstat, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -14,7 +15,7 @@ const ENV_NAMES = new Set(['.env', '.env.local', '.env.development.local', '.env
 const execFileAsync=promisify(execFile);
 type ConfigFile = { path: string; mode: number; data: string };
 type Snapshot = { format: 'orbit-config-v1'; files: ConfigFile[] };
-export type ConfigBackupManifest = { format: 'orbit-config-aes-256-gcm-v1'; archive: string; created_at: string; file_count: number; archive_bytes: number; sha256: string; fingerprint: string; key_fingerprint: string };
+export type {ConfigBackupManifest} from './backup-archives';
 
 const hash = (value: Buffer) => createHash('sha256').update(value).digest('hex');
 function key() {

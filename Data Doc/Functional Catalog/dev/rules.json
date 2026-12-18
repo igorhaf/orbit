@@ -116,18 +116,18 @@
         },
         {
           "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
-          "line": 72,
-          "sha256": "45e9fbbf470a74fd6375ba13919f1d7b7fba4eb00855d3be7aea92f251609b6c"
+          "line": 73,
+          "sha256": "b3364834dcd71f919b59320787a7f37ae96e4bb6b946563330672dc4ce35a450"
         },
         {
           "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
-          "line": 91,
-          "sha256": "45e9fbbf470a74fd6375ba13919f1d7b7fba4eb00855d3be7aea92f251609b6c"
+          "line": 92,
+          "sha256": "b3364834dcd71f919b59320787a7f37ae96e4bb6b946563330672dc4ce35a450"
         },
         {
           "path": "packages/orbit-core/src/execution/discovery-review-repository.ts",
-          "line": 106,
-          "sha256": "9cf277a0aa8569cd3ca2b693bf699296d4b361b183692138c0c2d862510ba5a8"
+          "line": 88,
+          "sha256": "f2b9b72902c3bcf59dfbc55163c7d532a267c8b75b0ca99d187559b16610f82e"
         }
       ]
     },
@@ -170,8 +170,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 261,
-          "sha256": "231eaa16fb330c93cfdbaa6301fa403a37c7bc815dfff86b618c6e9a44722405"
+          "line": 265,
+          "sha256": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-bridge.ts",
@@ -190,13 +190,13 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 219,
-          "sha256": "231eaa16fb330c93cfdbaa6301fa403a37c7bc815dfff86b618c6e9a44722405"
+          "line": 223,
+          "sha256": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 188,
-          "sha256": "c63123e88d5729c8fe326d7a7f08560531de4687a7d610a2e2a63f3a56ec61a0"
+          "line": 185,
+          "sha256": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.controller.ts",
@@ -230,8 +230,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 89,
-          "sha256": "231eaa16fb330c93cfdbaa6301fa403a37c7bc815dfff86b618c6e9a44722405"
+          "line": 90,
+          "sha256": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da"
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
@@ -255,8 +255,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 207,
-          "sha256": "231eaa16fb330c93cfdbaa6301fa403a37c7bc815dfff86b618c6e9a44722405"
+          "line": 211,
+          "sha256": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
@@ -304,8 +304,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 897,
-          "sha256": "c63123e88d5729c8fe326d7a7f08560531de4687a7d610a2e2a63f3a56ec61a0"
+          "line": 894,
+          "sha256": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31"
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
@@ -325,22 +325,32 @@
         "ai",
         "software-development"
       ],
-      "statement": "O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões.",
+      "statement": "O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões. As referências categorizadas do projeto são selecionadas pelo contexto autorizado com versões e proveniência, sem concatenar todo o catálogo.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 118,
-          "sha256": "67632d30dc5eaff99ed6c8c052ac4cd7f5f4429c9722cfedd71998548137b102"
+          "line": 141,
+          "sha256": "a39140ccf0f77d1c4e1c6b8cbf77dd64191a49d33f72476bdba69cf67f05b7f8"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 159,
-          "sha256": "c63123e88d5729c8fe326d7a7f08560531de4687a7d610a2e2a63f3a56ec61a0"
+          "line": 156,
+          "sha256": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31"
         },
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
           "line": 60,
           "sha256": "2a320bbb011af909b9a6a8e96328495ef76b0d6c6e05d34943ea04a5f0736446"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/project-registry.ts",
+          "line": 34,
+          "sha256": "a39140ccf0f77d1c4e1c6b8cbf77dd64191a49d33f72476bdba69cf67f05b7f8"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "line": 144,
+          "sha256": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da"
         }
       ]
     }
