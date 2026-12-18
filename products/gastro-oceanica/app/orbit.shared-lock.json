@@ -595,10 +595,10 @@
     },
     {
       "id": "@orbit/observability-source",
-      "version": "1.0.28",
-      "integrity": "e7269d2f1505ac5be9898c1c26c31c98e490c37740faf132bc37e9df2dd7c0b8",
+      "version": "1.0.30",
+      "integrity": "3a5286e5e5f85ba23ef25dd76fc598e822eb093e9392661f686bee0d4b1cc617",
       "files": {
-        "apps/api/src/product-observability-contract.ts": "b33618d67f6e93b74e3dc8eb884c2320aed92786683e21cdaedc56958349f941",
+        "apps/api/src/product-observability-contract.ts": "a12e02bb4c5e26b45b6fc6c5a6272f2c25101999125eddd3d6e5a2bb3bc942d8",
         "apps/api/src/product-native-observability.ts": "3d89afe1e7faa0c20f3e2f949bc81035d2ef624004dfb3627e517728868e52d3"
       }
     },

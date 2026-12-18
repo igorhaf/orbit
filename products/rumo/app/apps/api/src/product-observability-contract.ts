@@ -166,14 +166,15 @@ export type ModelCostReceipt={eventId:string;product:string;cardId:string|null;r
 export function normalizeModelCostReceipt(value:unknown,product?:string):ModelCostReceipt|null{
   if(!value||typeof value!=='object'||Array.isArray(value))return null;
   const row=value as Record<string,unknown>;
-  if(typeof row.eventId!=='string'||row.eventId.length>150||typeof row.product!=='string'||
-    ![`${row.product}_model_routing:`,`${row.product}_prompt_model:`].some(prefix=>row.eventId.startsWith(prefix))||
-    (product!==undefined&&row.product!==product)||
+  const eventId=row.eventId,receiptProduct=row.product;
+  if(typeof eventId!=='string'||eventId.length>150||typeof receiptProduct!=='string'||
+    ![`${receiptProduct}_model_routing:`,`${receiptProduct}_prompt_model:`].some(prefix=>eventId.startsWith(prefix))||
+    (product!==undefined&&receiptProduct!==product)||
     typeof row.observedAt!=='string'||!Number.isFinite(Date.parse(row.observedAt))||
     ['cardId','runId','model'].some(key=>row[key]!==null&&row[key]!==undefined&&(typeof row[key]!=='string'||row[key].length>100)))return null;
   const cost=row.estimatedCost===null||row.estimatedCost===undefined?null:typeof row.estimatedCost==='number'?row.estimatedCost:NaN;
   if(cost!==null&&(!Number.isFinite(cost)||cost<0||cost>100_000_000))return null;
-  return {eventId:row.eventId,product:row.product,cardId:typeof row.cardId==='string'?row.cardId:null,runId:typeof row.runId==='string'?row.runId:null,model:typeof row.model==='string'?row.model:null,observedAt:row.observedAt,estimatedCost:cost,unit:null,kind:'model_router_estimate'};
+  return {eventId,product:receiptProduct,cardId:typeof row.cardId==='string'?row.cardId:null,runId:typeof row.runId==='string'?row.runId:null,model:typeof row.model==='string'?row.model:null,observedAt:row.observedAt,estimatedCost:cost,unit:null,kind:'model_router_estimate'};
 }
 
 /** Operational-agent telemetry is limited to trigger, status, model and step
