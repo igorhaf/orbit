@@ -16,6 +16,7 @@ test('Core validation is a two-stage lane and is not registered as a product run
   assert.match(plan.scaffold.fingerprint, /^[a-f0-9]{64}$/);
   assert.deepEqual(plan.stages.map(stage => stage.id), ['forge-plugin-reconciliation', 'latest-core-compatibility']);
   assert.equal(config.runtimes.some(runtime => runtime.id === 'core'), false);
+  assert.ok(plan.stages[0].commands.some(command=>command.id==='forge-architecture-cycles'));
   assert.ok(plan.forge.registeredPlugins > 0);
   assert.deepEqual(plan.targets.map(target => target.runtime), ['gastro-oceanica']);
   assert.ok(plan.stages[1].coreOnlyTestCount > 0);

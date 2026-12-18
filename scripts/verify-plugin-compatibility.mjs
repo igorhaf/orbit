@@ -500,8 +500,7 @@ for (const environment of environments) {
     }
   }
   for (const [relativePath, pattern] of [
-    ['apps/web/components/ui.tsx', /import \{ Modal \} from ['"]\.\/modal['"]/],
-    ['apps/web/components/ui.tsx', /export \{ Modal \}/],
+    ['apps/web/components/ui.tsx', /export\s*\{\s*Modal\s*,\s*useConfirmModal\s*\}\s*from\s*['"]\.\/modal['"]/],
   ]) {
     try {
       if (!pattern.test(readFileSync(resolve(app, relativePath), 'utf8'))) {

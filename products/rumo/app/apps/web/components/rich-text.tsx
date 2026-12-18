@@ -6,7 +6,7 @@ import remarkGfm from 'remark-gfm';
 import Image from 'next/image';
 import { ExternalLink, Github, Link2, Youtube } from 'lucide-react';
 import { getToken, getProfileSimulation } from '@/lib/api';
-import { Modal } from './ui';
+import {Modal} from './modal';
 
 function authHeaders():Record<string,string> {
   const token=getToken();

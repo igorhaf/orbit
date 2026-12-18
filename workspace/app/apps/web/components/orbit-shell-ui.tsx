@@ -10,13 +10,13 @@ import { useCreationAvailability } from '@/plugins/project-boards/use-creation-a
 
 import { usePluginAvailability } from '@/lib/plugin-availability';
 
-import dynamic from 'next/dynamic';
+import type {ComponentType} from 'react';
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 
 import { usePathname, useRouter } from 'next/navigation';
 
-import Image from 'next/image';
+import {Avatar} from './avatar';
 
 import { Activity, Bell, CalendarDays, Check, ChevronDown, FolderKanban, Home, LayoutDashboard, LogOut, Wrench, Menu, DatabaseBackup, Archive, Moon, Search, Settings, Star, Sun, Undo2, Redo2, UserRound, X, Pin, PinOff, CreditCard, CheckSquare, Inbox, Vault, GripVertical, MoreHorizontal, Paintbrush, Plus, Radar } from 'lucide-react';
 
@@ -26,7 +26,7 @@ import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalList
 
 import { CSS } from '@dnd-kit/utilities';
 
-import { api, send, AppNotification, Board, SearchResults, ToolDiagnostics, User, boardColors, cardUrl, clearSession, getProfileSimulation, getUser, initials, orbitSocketAuth, watchOrbitProfileSimulation, setProfileSimulation, setUser } from '@/lib/api';
+import { api, send, AppNotification, Board, SearchResults, ToolDiagnostics, User, boardColors, cardUrl, clearSession, getProfileSimulation, getUser, orbitSocketAuth, watchOrbitProfileSimulation, setProfileSimulation, setUser } from '@/lib/api';
 
 import { historyState, redo, remember, undo } from '@/lib/history';
 import { createFavoriteBoardDragAccessibility } from '@/lib/board-drag';
@@ -37,15 +37,9 @@ import { ProfileSimulationContextLauncher } from './profile-simulation-context';
 
 import { io } from 'socket.io-client';
 
-const InboxPanel = dynamic(() => import('./orbit-inbox-panel').then((module) => module.InboxPanel));
 
 
-export function Avatar({ name, url, size = 'md' }: { name: string; url?: string | null; size?: 'sm'|'md'|'lg' }) {
-  const dimensions = size === 'sm' ? 'h-7 w-7 text-[10px]' : size === 'lg' ? 'h-16 w-16 text-xl' : 'h-8 w-8 text-xs';
-  return <span title={name} className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-[#dfe1f8] font-bold text-[#403294] ${dimensions}`}>
-    {url ? <Image alt={name} src={url} width={64} height={64} unoptimized className="h-full w-full object-cover" /> : initials(name)}
-  </span>;
-}
+export { Avatar } from './avatar';
 
 function NotificationPanel({ items, onRead, onReadAll, onClearAll, onChoose }: {
   items: AppNotification[];
@@ -520,7 +514,7 @@ function BoardBackgroundPopup({ board, onClose, onChanged }: { board: Board; onC
   return <Modal onClose={onClose}><div className="w-[min(92vw,400px)] p-6"><h2 className="mb-1 pr-8 text-lg font-bold">Plano de fundo</h2><p className="mb-4 text-sm text-[#626f86]">Escolha uma cor para “{board.title}”.</p>{error&&<p role="alert" className="mb-3 rounded bg-[#ffebe6] p-2 text-sm text-[#ae2a19]">{error}</p>}<div className="grid grid-cols-4 gap-2">{Object.entries(boardColors).map(([name,color])=>{const selected=board.background===name&&!board.background_image;return <button key={name} type="button" title={boardColorLabels[name]||name} aria-label={`Cor ${boardColorLabels[name]||name}`} aria-pressed={selected} disabled={busy} onClick={()=>void choose(name)} className={`h-14 rounded disabled:opacity-60 ${selected?'ring-2 ring-[#0c66e4] ring-offset-2':''}`} style={{background:color}}/>})}</div></div></Modal>;
 }
 
-export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeId?: string; onCreate?: ()=>void; onChoose?: (id:string)=>void }) {
+export function WorkspaceSidebar({ boards,activeId,InboxPanel }: { boards: Board[]; activeId?: string; onCreate?: ()=>void; onChoose?: (id:string)=>void; InboxPanel:ComponentType<{boards:Board[];dropId?:string}> }) {
   const router = useRouter();
   const pathname = usePathname();
   const {setNodeRef: setInboxTabDropRef,isOver: isInboxTabOver}=useDroppable({id:'inbox:tab',data:{type:'inbox'}});

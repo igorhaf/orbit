@@ -2,7 +2,7 @@
 
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {api,send} from '@/lib/api';
-import {Modal} from './ui';
+import {Modal} from './modal';
 import {ChevronDown} from 'lucide-react';
 
 type DraftFile={path:string;status:'added'|'deleted'|'modified';suggested:boolean;staged:boolean};

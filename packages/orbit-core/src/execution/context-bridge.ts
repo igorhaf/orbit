@@ -5,6 +5,7 @@ import {assertContextManifestIntegrity,canonicalContextJson,compareContextManife
 import {contextCompilerMaterialBudget,type ContextCompilerPolicy} from './context-compiler';
 import {historicalKnowledgeRequest,type HistoricalKnowledgeRequest,type HistoricalKnowledgeContextResult} from './knowledge-history-contract';
 
+export type {ContextBridgeExecutorHandle} from './types';
 export const contextBridgeProtocol='orbit-context-bridge/1' as const;
 /** Reserved above each serialized broker response for the bounded local adapter envelope. */
 export const contextBridgeTransportReserveBytes=256;

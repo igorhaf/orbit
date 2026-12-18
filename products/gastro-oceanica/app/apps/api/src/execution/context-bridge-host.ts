@@ -1,3 +1,4 @@
+import type {ContextBridgeExecutorHandle} from './context-bridge';
 import {relative,resolve,dirname,join} from 'node:path';
 import {realpath,stat,lstat,readFile} from 'node:fs/promises';
 import {ContextBridge,contextBridgeProtocol,bridgeKnowledgeAuditMetadata,bridgeHistoryAuditMetadata,type ContextBridgeLimits,type ContextBridgeAuditEvent} from './context-bridge';
@@ -6,7 +7,7 @@ import {ContextBridgeRepository} from './context-bridge-repository';
 import {ContextManifestRepository,assertContextManifestIntegrity,canonicalContextJson,contextQueryRows,hashContextValue,type ContextObject,type ContextJson,type ContextSource,type StoredContextManifest,type ContextManifest,type ContextQueryClient} from './context-manifest';
 import {compilerPolicyForManifest} from './context-compiler-host';
 import type {ContextCompilerPolicy} from './context-compiler';
-import {ProjectRegistry,type Project} from './project-registry';
+import type {ProjectRegistry,Project} from './project-registry';
 import {relevantPluginSources,contextTechnicalState} from './context-runtime';
 import type {PluginRegistry} from './registries';
 import {currentWorkspaceWriteLease,assertWorkspaceWriteCoverage,type WorkspaceWriteLease} from './workspace-coordinator';
@@ -23,7 +24,7 @@ import {localEmbeddingModel} from '../plugins/ai/embeddings';
 import type {Db} from '../db';
 
 export type ContextBridgeHostPolicy={schemaVersion:1;protocol:typeof contextBridgeProtocol;transport:'local-bound-adapter';codexIntegration:'not_homologated'|'stdio_peer_bound';limits:ContextBridgeLimits;knowledge?:KnowledgeBridgePolicy};
-export type ContextBridgeExecutorHandle={descriptor:ContextObject;exchange:(request:unknown)=>Promise<unknown>;signal:AbortSignal;codexMcp?:true};
+export type {ContextBridgeExecutorHandle} from './context-bridge';
 const object=(value:unknown):value is ContextObject=>Boolean(value&&typeof value==='object'&&!Array.isArray(value));
 /** Same host-env opt-in convention as03B/05, never a prompt-controlled flag. */
 export function contextBridgePolicyFromHost(compilation:ContextJson|undefined,env:NodeJS.ProcessEnv=process.env,knowledgeMetadata?:ContextJson):ContextBridgeHostPolicy|null{

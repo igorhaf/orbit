@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "a60c067e99ac83d3316324c686bbdb1c6dd55195",
-  "coreSourceVersion": "1.19.153",
+  "sourceCommit": "2ffc374d84c4e27ac27de55e27e3df3685ff85fd",
+  "coreSourceVersion": "1.19.158",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -623,8 +623,8 @@
       },
       "source": {
         "path": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
-        "line": 20,
-        "sha256": "468c90200e2f5951c3be842fea4f946fe05052ca206a33036ba860d1db6d1feb"
+        "line": 21,
+        "sha256": "08ca8ab2a304466c8424fe81bae703c526b1fae38e42f8f3b077bd26b79ebbc0"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -3896,7 +3896,7 @@
       "source": {
         "path": "forge/app/apps/api/src/execution/registries.ts",
         "line": 337,
-        "sha256": "8dbc7e0bb4e5c820c8a6a9c620c6cac26a1cb2b369aae723044f93cefe92bf95"
+        "sha256": "5cd59eedc69dd98bf21aa975a97a7d4f960ddd3af15275c247321cb4937dac75"
       },
       "sourceKind": "registered-factory",
       "routePolicies": []
@@ -6212,7 +6212,7 @@
       "source": {
         "path": "forge/app/apps/api/src/google/drive-backup.plugin.ts",
         "line": 158,
-        "sha256": "3d128c2deb9141b3c670e071db80f6fe6be0d7b0c5ebd2b4aa14945b12a110e3"
+        "sha256": "ecced5a68f5c3f49bc0efb987c4e41a8621d0da9456c454dd6a87aedd3665e3c"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -9992,7 +9992,7 @@
         {
           "path": "packages/orbit-core/src/execution/registries.ts",
           "line": 187,
-          "sha256": "8dbc7e0bb4e5c820c8a6a9c620c6cac26a1cb2b369aae723044f93cefe92bf95",
+          "sha256": "5cd59eedc69dd98bf21aa975a97a7d4f960ddd3af15275c247321cb4937dac75",
           "status": "current"
         }
       ],
@@ -10051,8 +10051,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/discovery-review-repository.ts",
-          "line": 105,
-          "sha256": "ccf42bb02f082474cbf828a9c65ad3130854bbfc915876d4cb1ce59b4b27d850",
+          "line": 106,
+          "sha256": "9cf277a0aa8569cd3ca2b693bf699296d4b361b183692138c0c2d862510ba5a8",
           "status": "current"
         }
       ],
@@ -10109,7 +10109,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-bridge.ts",
           "line": 67,
-          "sha256": "1ed352a379d89928a58976ca292ff314a17a181f1e477b3e8bc86bbba59a4a9f",
+          "sha256": "b38c2d0711fdce90374fbc19416fde05f260586610bb3b45a0057aa334d7becb",
           "status": "current"
         }
       ],
@@ -10131,8 +10131,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 191,
-          "sha256": "73fc49f3a9d02891d179f91321bb37ced764fff232be7e83a0876d918cded38d",
+          "line": 188,
+          "sha256": "c63123e88d5729c8fe326d7a7f08560531de4687a7d610a2e2a63f3a56ec61a0",
           "status": "current"
         },
         {
@@ -10160,14 +10160,14 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/agent-resolution-policy.ts",
-          "line": 6,
-          "sha256": "04d18fbe78e9e2a53bdf0651551abacd6a53a05a63feeaf09bc30f48eeef7c44",
+          "line": 22,
+          "sha256": "69f0a4686f527c80b72ecde6e55f67db7fe3c1098134b80be5b67b9e29d63513",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
-          "line": 112,
-          "sha256": "8a424972fe48137445ea4b38880d456f604b08df1004f9bf4f683f3cc896f7d2",
+          "line": 97,
+          "sha256": "2a320bbb011af909b9a6a8e96328495ef76b0d6c6e05d34943ea04a5f0736446",
           "status": "current"
         },
         {
@@ -10179,7 +10179,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
           "line": 27,
-          "sha256": "fc95b9dfe9954c9b9e3d6339daf31517a7fbde69561a98eb3e014d2c70cd85ee",
+          "sha256": "e60eb8721e5f935e9767e76ecaa3746f0dd8ad19e8bfaba60a310c7524c8643d",
           "status": "current"
         }
       ],
@@ -10252,20 +10252,20 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/execution-recovery.ts",
-          "line": 58,
-          "sha256": "81c0226bf45f3f284ee18c8fff7574509eaf03d3cc24e00aa441944dd0a5e784",
+          "line": 59,
+          "sha256": "321de9786a72d794eb51edd624fdb08c40aec5a5220844d43d69cf77fb34b2a4",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 900,
-          "sha256": "73fc49f3a9d02891d179f91321bb37ced764fff232be7e83a0876d918cded38d",
+          "line": 897,
+          "sha256": "c63123e88d5729c8fe326d7a7f08560531de4687a7d610a2e2a63f3a56ec61a0",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
           "line": 43,
-          "sha256": "fc95b9dfe9954c9b9e3d6339daf31517a7fbde69561a98eb3e014d2c70cd85ee",
+          "sha256": "e60eb8721e5f935e9767e76ecaa3746f0dd8ad19e8bfaba60a310c7524c8643d",
           "status": "current"
         },
         {
@@ -10293,20 +10293,20 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 162,
-          "sha256": "73fc49f3a9d02891d179f91321bb37ced764fff232be7e83a0876d918cded38d",
+          "line": 159,
+          "sha256": "c63123e88d5729c8fe326d7a7f08560531de4687a7d610a2e2a63f3a56ec61a0",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
-          "line": 75,
-          "sha256": "8a424972fe48137445ea4b38880d456f604b08df1004f9bf4f683f3cc896f7d2",
+          "line": 60,
+          "sha256": "2a320bbb011af909b9a6a8e96328495ef76b0d6c6e05d34943ea04a5f0736446",
           "status": "current"
         }
       ],
       "status": "current"
     }
   ],
-  "fingerprint": "2cfe0c6f3098056091b6c52dd961244bac1a5e0a7ea213b14af80ccec91092d3",
-  "capturedAt": "2026-12-18T21:27:53.241Z"
+  "fingerprint": "fd05822d99ba193ef924b11460d1ab8df6520b2fb3ef1e524612ecf163836caa",
+  "capturedAt": "2026-12-18T22:33:50.180Z"
 }

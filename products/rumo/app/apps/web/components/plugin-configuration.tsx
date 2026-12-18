@@ -4,7 +4,7 @@ import {useEffect,useState} from "react";
 import Link from "next/link";
 import {api,PluginCatalogItem,send} from "@/lib/api";
 import {CalendarIntegrations} from "@/components/calendar-integrations";
-import {Modal} from "@/components/ui";
+import {Modal} from "@/components/modal";
 
 import {VaultConstantSelect} from '@/components/vault-constant-select';
 

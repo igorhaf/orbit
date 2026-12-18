@@ -41,7 +41,7 @@ test('Gastro coverage and waitlist persist with workspace authorization and prot
   const previousKey = process.env.ORBIT_DATA_ENCRYPTION_KEY;
   try {
     const role = process.env.USER || 'orbit_test';
-    execFileSync(join(bindir, 'initdb'), ['-D', directory, '--no-locale', '--encoding=UTF8', '--auth=trust', `--username=${role}`], { stdio: 'ignore' });
+    execFileSync(join(bindir, 'initdb'), ['-D', directory, '--no-locale', '--encoding=UTF8', '--auth=trust', '--no-sync', `--username=${role}`], { stdio: 'ignore' });
     server = spawn(join(bindir, 'postgres'), ['-D', directory, '-h', '127.0.0.1', '-p', String(port), '-F', '-c', 'listen_addresses=127.0.0.1', '-c', `unix_socket_directories=${directory}`], { stdio: ['ignore', 'ignore', 'pipe'] });
     server.stderr?.on('data', chunk => { serverError = (serverError + String(chunk)).slice(-2000); });
     pool = new Pool({ connectionString: `postgresql://${encodeURIComponent(role)}@127.0.0.1:${port}/postgres`, connectionTimeoutMillis: 500 });

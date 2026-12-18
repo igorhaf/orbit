@@ -53,6 +53,8 @@ test('Drive upload uses the resumable upload endpoint and verifies bytes before 
 test('backup destinations remain independent registrations',()=>{
   const registry=new BackupDestinationRegistry(),provider={id:'google_drive',name:'Google Drive',upload:async()=>({archiveFileId:'a',manifestFileId:'b',folderId:'c'}),download:async()=>undefined};
   registry.register(provider);assert.equal(registry.get('google_drive'),provider);assert.throws(()=>registry.register(provider),/duplicado/);
+  assert.throws(()=>registry.getWithCapability('google_drive','uploadVault'),/Capacidade de backup indisponível/);
+  const artifact={...provider,id:'artifact',uploadVault:async()=>({archiveFileId:'a',manifestFileId:'b',folderId:'c'})};registry.register(artifact);assert.equal(registry.getWithCapability('artifact','uploadVault'),artifact);
 });
 
 test('Drive plugin exposes an executable backup action',async()=>{

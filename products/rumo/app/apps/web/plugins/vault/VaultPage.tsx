@@ -6,7 +6,8 @@ import {useRouter} from 'next/navigation';
 import {Plus,Search,Trash2,Vault} from 'lucide-react';
 import {api,Board,getToken,send,User,VaultItem,VaultItemDetail,VaultCredential} from '@/lib/api';
 import {VaultCredentialFields} from '@/components/vault-credential-fields';
-import {AppHeader,useConfirmModal,WorkspaceSidebar} from '@/components/ui';
+import {AppHeader, WorkspaceSidebar} from '@/components/ui';
+import {useConfirmModal} from '@/components/modal';
 
 export default function VaultPage(){
  const availability=usePluginAvailability(),available=availability.enabled('vault','vault.read'),router=useRouter();

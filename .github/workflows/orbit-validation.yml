@@ -1,0 +1,75 @@
+name: Órbita — validação e entrega
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['orbit-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: orbit-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      ORBIT_TEST_PG16_BIN: /usr/lib/postgresql/16/bin
+      TZ: UTC
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            forge/app/package-lock.json
+            workspace/app/package-lock.json
+            products/rumo/app/package-lock.json
+            products/gastro-oceanica/app/package-lock.json
+      - name: Instalar PostgreSQL 16 de teste
+        run: |
+          if ! test -x "$ORBIT_TEST_PG16_BIN/postgres"; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql-16
+          fi
+          "$ORBIT_TEST_PG16_BIN/postgres" --version
+      - name: Instalar dependências versionadas dos produtos
+        run: |
+          for app in forge/app workspace/app products/rumo/app products/gastro-oceanica/app; do
+            npm ci --prefix "$app" --no-audit --no-fund
+          done
+      - name: Conciliar projeções e executar regressão isolada
+        run: |
+          node tools/orbit/cli.mjs shared check
+          node tools/orbit/cli.mjs regression --run > "$RUNNER_TEMP/orbit-regression.json"
+      - name: Preservar recibo de validação
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbit-regression-${{ github.sha }}
+          path: ${{ runner.temp }}/orbit-regression.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Preparar entrega versionada
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p "$RUNNER_TEMP/orbit-delivery"
+          git archive --format=tar.gz --prefix=orbit/ --output="$RUNNER_TEMP/orbit-delivery/orbit-${GITHUB_SHA}.tar.gz" "$GITHUB_SHA"
+          cp "$RUNNER_TEMP/orbit-regression.json" "$RUNNER_TEMP/orbit-delivery/validation.json"
+          (cd "$RUNNER_TEMP/orbit-delivery" && sha256sum orbit-*.tar.gz validation.json > SHA256SUMS)
+      - name: Disponibilizar entrega validada
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbit-delivery-${{ github.sha }}
+          path: ${{ runner.temp }}/orbit-delivery/
+          if-no-files-found: error
+          retention-days: 30

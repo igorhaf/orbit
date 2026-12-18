@@ -31,7 +31,7 @@ import {
 import { remember } from "@/lib/history";
 import { cardDescriptionText } from "@/lib/card-description";
 import { uploadCardDescriptionFiles } from "@/lib/card-description-upload";
-import { Modal, useConfirmModal } from "./ui";
+import {Modal, useConfirmModal} from "./modal";
 import { RichText } from "./rich-text";
 import { CardFacetsPanel } from "./card-facets";
 import { CardDescriptionEditor } from "./card-description-editor";

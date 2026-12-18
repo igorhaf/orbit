@@ -217,6 +217,7 @@ test('child plugin declares parent dependency and stub rejects production', asyn
     const config = ts.parseJsonConfigFileContent(ts.readConfigFile(configPath, ts.sys.readFile).config, ts.sys, dirname(configPath));
     const compilerOptions = { ...config.options, incremental: false, noEmit: true };
     const host = ts.createCompilerHost(compilerOptions);
+    host.getCurrentDirectory = () => dirname(configPath);
     const originalRead = host.readFile.bind(host), originalExists = host.fileExists.bind(host), originalSource = host.getSourceFile.bind(host), originalDirectoryExists = host.directoryExists.bind(host);
     host.fileExists = path => virtualFiles.has(path) || originalExists(path);
     host.readFile = path => virtualFiles.get(path) ?? originalRead(path);

@@ -7,7 +7,7 @@ import {
   Card,
   send,
 } from "@/lib/api";
-import { Avatar } from "./ui";
+import {Avatar} from "./avatar";
 
 type Run = (action: () => Promise<unknown>) => Promise<boolean>;
 type Update = (

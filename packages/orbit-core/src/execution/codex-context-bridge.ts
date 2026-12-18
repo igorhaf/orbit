@@ -1,7 +1,7 @@
 import {stat} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import type {ContextBridgeLimits} from './context-bridge';
-import type {ContextBridgeExecutorHandle} from './context-bridge-host';
+import type {ContextBridgeExecutorHandle} from './context-bridge';
 import type {ContextDeliveryContract} from './context-delivery';
 import {createContextBridgePeer,readContextBridgePeerIdentity} from './context-bridge-peer';
 import {currentIsolatedExecution} from './isolated-execution-policy';

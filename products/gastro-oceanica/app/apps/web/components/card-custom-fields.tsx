@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { ListFilter, Plus, Settings2, Trash2 } from "lucide-react";
 import { Board, Card, CustomField, CustomValue, send } from "@/lib/api";
-import { useConfirmModal } from "./ui";
+import {useConfirmModal} from "./modal";
 
 type Mutate = (action: () => Promise<unknown>) => Promise<void>;
 const labels: Record<CustomField["type"], string> = {

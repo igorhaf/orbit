@@ -1,6 +1,6 @@
 import {hashContextValue,type ContextQueryClient} from './context-manifest';
 import {validateDiscoveryReviewPolicy,type DiscoveryReviewPolicy,type DiscoveryEvidenceCompatibility} from './discovery-review';
-import {type DiscoveryReviewOrigin} from './discovery-review-repository';
+import type {DiscoveryReviewOrigin} from './discovery-review';
 
 export type EditorialSourceReference={sourceId:string;id:string;version:string;hash:string};
 export type EditorialSourceScope=DiscoveryReviewOrigin&{runtimeId:string;projectId:string};

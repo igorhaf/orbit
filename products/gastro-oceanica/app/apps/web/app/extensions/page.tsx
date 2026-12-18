@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { api, User } from "@/lib/api";
-import { AccessShell, accessPanel as panel } from "@/components/access-shell";
+import {AccessShell} from "@/components/access-shell";
+import {accessPanel as panel} from "@/lib/access-styles";
 
 type Extension = {
   id: string;

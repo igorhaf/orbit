@@ -7,7 +7,7 @@ import {backupDirectory,backupPath,createDatabaseBackup,listDatabaseBackups,veri
 import {configBackupDirectory,configBackupPath,createConfigBackup,listConfigBackups,verifyConfigBackup,ConfigBackupManifest} from './config-backup';
 import {attachmentBackupDirectory,attachmentBackupPath,createAttachmentBackup,listAttachmentBackups,verifyAttachmentBackup,AttachmentBackupManifest} from './attachment-backup';
 import {GoogleCredentials,GOOGLE_DRIVE_FILE_SCOPE} from './google/credentials';
-import {AttachmentDriveLocation,GoogleDriveBackupPlugin} from './google/drive-backup.plugin';
+import type {AttachmentBackupLocation} from './backup-destinations';
 import {createVaultBackup,listVaultBackups,restoreVaultBackup,vaultBackupDirectory,vaultBackupPath,verifyVaultBackup,VaultBackupManifest} from './vault-backup';
 import {canExposeCentralIntegrationPlugin} from './execution/runtime-code-policy';
 
@@ -314,7 +314,7 @@ export class BackupService implements OnModuleInit,OnModuleDestroy {
     const row=await this.db.one<VaultCopy>("INSERT INTO vault_backup_cloud_copies(archive,owner_id,connection_id,status) VALUES($1,$2,$3,'uploading') ON CONFLICT(archive,owner_id,connection_id) DO UPDATE SET status='uploading',error=NULL,updated_at=now() WHERE vault_backup_cloud_copies.status<>'uploading' OR vault_backup_cloud_copies.updated_at<now()-interval '1 hour' RETURNING *",[manifest.archive,ownerId,connectionId]);
     if(!row)throw new HttpException('Este backup do cofre já está sendo enviado.',409);
     try{
-      const drive=this.destinations.get('google_drive') as GoogleDriveBackupPlugin;
+      const drive=this.destinations.getWithCapability('google_drive','uploadVault');
       const copy=await drive.uploadVault(ownerId,connectionId,vaultBackupPath(manifest.archive));
       const saved=await this.db.one<VaultCopy>("UPDATE vault_backup_cloud_copies SET status='success',folder_id=$2,archive_file_id=$3,manifest_file_id=$4,error=NULL,updated_at=now() WHERE id=$1 RETURNING *",[row.id,copy.folderId,copy.archiveFileId,copy.manifestFileId]);
       return safeVault(saved!);
@@ -330,7 +330,7 @@ export class BackupService implements OnModuleInit,OnModuleDestroy {
     const row=await this.db.one<VaultCopy>("INSERT INTO config_backup_cloud_copies(archive,owner_id,connection_id,status) VALUES($1,$2,$3,'uploading') ON CONFLICT(archive,owner_id,connection_id) DO UPDATE SET status='uploading',error=NULL,updated_at=now() WHERE config_backup_cloud_copies.status<>'uploading' OR config_backup_cloud_copies.updated_at<now()-interval '1 hour' RETURNING *",[manifest.archive,ownerId,connectionId]);
     if(!row)return safeConfig(existing!);
     try{
-      const drive=this.destinations.get('google_drive') as GoogleDriveBackupPlugin;
+      const drive=this.destinations.getWithCapability('google_drive','uploadConfig');
       const copy=await drive.uploadConfig(ownerId,connectionId,configBackupPath(manifest.archive));
       const saved=await this.db.one<VaultCopy>("UPDATE config_backup_cloud_copies SET status='success',folder_id=$2,archive_file_id=$3,manifest_file_id=$4,error=NULL,updated_at=now() WHERE id=$1 RETURNING *",[row.id,copy.folderId,copy.archiveFileId,copy.manifestFileId]);
       return safeConfig(saved!);
@@ -349,7 +349,7 @@ export class BackupService implements OnModuleInit,OnModuleDestroy {
     const row=await this.db.one<AttachmentCopy>("INSERT INTO attachment_backup_cloud_copies(archive,owner_id,connection_id,source_kind,source_id,card_id,status) VALUES($1,$2,$3,$4,$5,$6,'uploading') ON CONFLICT(archive,owner_id,connection_id) DO UPDATE SET status='uploading',error=NULL,updated_at=now() WHERE attachment_backup_cloud_copies.status<>'uploading' OR attachment_backup_cloud_copies.updated_at<now()-interval '1 hour' RETURNING *",[manifest.archive,ownerId,connectionId,manifest.source_kind,manifest.source_id,manifest.card_id]);
     if(!row)return safeAttachment(existing!);
     try{
-      const drive=this.destinations.get('google_drive') as GoogleDriveBackupPlugin;
+      const drive=this.destinations.getWithCapability('google_drive','uploadAttachment');
       const location=await this.attachmentLocation(ownerId,manifest.card_id,manifest.source_kind);
       const copy=await drive.uploadAttachment(ownerId,connectionId,attachmentBackupPath(manifest.archive),location);
       const saved=await this.db.one<AttachmentCopy>("UPDATE attachment_backup_cloud_copies SET status='success',folder_id=$2,archive_file_id=$3,manifest_file_id=$4,folder_path=$5,organized_at=now(),error=NULL,updated_at=now() WHERE id=$1 RETURNING *",[row.id,copy.folderId,copy.archiveFileId,copy.manifestFileId,copy.path]);
@@ -360,14 +360,14 @@ export class BackupService implements OnModuleInit,OnModuleDestroy {
       return safeAttachment(failed!);
     }
   }
-  private async attachmentLocation(ownerId:string,cardId:string,kind:'card'|'comment'):Promise<AttachmentDriveLocation>{
+  private async attachmentLocation(ownerId:string,cardId:string,kind:'card'|'comment'):Promise<AttachmentBackupLocation>{
     const card=await this.db.one<{board_id:string;board_title:string;card_title:string}>('SELECT b.id AS board_id,b.title AS board_title,c.title AS card_title FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id WHERE c.id=$1 AND b.owner_id=$2',[cardId,ownerId]);
     return {boardId:card?.board_id||null,boardTitle:card?.board_title||'',cardId,cardTitle:card?.card_title||'Cartão removido',kind};
   }
   private async organizeAttachmentCopy(copy:AttachmentCopy){
     if(!copy.archive_file_id||!copy.manifest_file_id)throw new Error('Cópia do anexo incompleta.');
     try{
-      const drive=this.destinations.get('google_drive') as GoogleDriveBackupPlugin;
+      const drive=this.destinations.getWithCapability('google_drive','moveCardAttachment');
       const location=await this.attachmentLocation(copy.owner_id,copy.card_id,copy.source_kind);
       const folder=await drive.moveCardAttachment(copy.owner_id,copy.connection_id,{archiveFileId:copy.archive_file_id,manifestFileId:copy.manifest_file_id},location);
       return (await this.db.one<AttachmentCopy>("UPDATE attachment_backup_cloud_copies SET folder_id=$2,folder_path=$3,organized_at=now(),error=NULL,updated_at=now() WHERE id=$1 RETURNING *",[copy.id,folder.folderId,folder.path]))!;

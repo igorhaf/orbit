@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "gastro-oceanica",
   "directory": "Data Doc/Functional Catalog/gastro-oceanica",
-  "sourceCommit": "a60c067e99ac83d3316324c686bbdb1c6dd55195",
-  "coreSourceVersion": "1.19.153",
+  "sourceCommit": "2ffc374d84c4e27ac27de55e27e3df3685ff85fd",
+  "coreSourceVersion": "1.19.158",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -1822,7 +1822,7 @@
       "source": {
         "path": "products/gastro-oceanica/app/apps/api/src/execution/registries.ts",
         "line": 337,
-        "sha256": "8dbc7e0bb4e5c820c8a6a9c620c6cac26a1cb2b369aae723044f93cefe92bf95"
+        "sha256": "5cd59eedc69dd98bf21aa975a97a7d4f960ddd3af15275c247321cb4937dac75"
       },
       "sourceKind": "registered-factory",
       "routePolicies": []
@@ -7295,6 +7295,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "e35818463413d282142b2e2cecb7f69bbe24bc081d1972633e48c4ec3339c86a",
-  "capturedAt": "2026-12-18T21:27:01.745Z"
+  "fingerprint": "f3bd8a39e40a6cb2fead3075daab4b30f4025596d348d12a97ae08a4616422bd",
+  "capturedAt": "2026-12-18T22:33:50.320Z"
 }

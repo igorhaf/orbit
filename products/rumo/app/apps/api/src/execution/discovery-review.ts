@@ -1,8 +1,8 @@
 import {hashContextValue} from './context-manifest';
-import {type StoredDiscovery} from './discovery-journal-repository';
 
 export const discoveryReviewStates=['proposed','in_review','needs_information','approved','rejected','approval_withdrawn'] as const;
 export type DiscoveryReviewState=typeof discoveryReviewStates[number];
+export type DiscoveryReviewOrigin={discoveryId:string;queue:'card_runs'|'card_ai_runs'};
 export type DiscoveryEvidenceCompatibility='unassessed'|'compatible'|'partially_compatible'|'incompatible'|'unavailable';
 export type DiscoveryPublicationEligibility='ineligible'|'eligible';
 export type DiscoveryReviewAction='start_review'|'request_information'|'approve'|'reject'|'withdraw_approval';
@@ -21,7 +21,7 @@ function assertCommand(c:DiscoveryReviewCommand){
  if(!c.reason.trim())fail('review_reason_required');
  if(c.action==='request_information'&&!c.informationRequest?.trim())fail('review_information_required');
 }
-export function initialDiscoveryReview(discovery:Pick<StoredDiscovery,'id'|'state'|'evidence'>,evidenceCompatibility:DiscoveryEvidenceCompatibility='unassessed'):DiscoveryReviewSnapshot{
+export function initialDiscoveryReview(discovery:{id:string;state:'proposed';evidence:readonly unknown[]},evidenceCompatibility:DiscoveryEvidenceCompatibility='unassessed'):DiscoveryReviewSnapshot{
  if(!uuid.test(discovery.id)||discovery.state!=='proposed'||!Array.isArray(discovery.evidence))fail('review_proposal_invalid');
  return {schemaVersion:1,discoveryId:discovery.id,reviewRevision:0,state:'proposed',evidenceCompatibility,publicationEligibility:'ineligible',lastDecisionHash:null,requestedInformation:null,stateChangedAt:'1970-01-01T00:00:00.000Z'};
 }

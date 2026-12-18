@@ -21,7 +21,8 @@ import {
   orbitSocketAuth,
   send,
   withExpansion, watchOrbitProfileSimulation } from "@/lib/api";
-import { Avatar, Modal } from "./ui";
+import {Avatar} from "./avatar";
+import {Modal} from "./modal";
 import { RichText } from "./rich-text";
 import Image from "next/image";
 import { clipboardFiles } from "@/lib/clipboard-files";

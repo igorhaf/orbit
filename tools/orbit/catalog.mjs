@@ -1,5 +1,6 @@
 import { impactObservation, observationActor, observeArchitecture } from './architecture-observation.mjs';
 import { analyzeStructuralDiff } from './diff-analysis.mjs';
+import { auditDependencyCycles,responsibilityLayer } from './dependency-cycles.mjs';
 import { readFileSync, existsSync, readdirSync, statSync, lstatSync, realpathSync, mkdirSync, writeFileSync, renameSync } from 'node:fs';
 import { resolve, relative, dirname, extname, join, sep } from 'node:path';
 import { createRequire } from 'node:module';
@@ -702,7 +703,7 @@ export async function execute(command, args, context) {
       if(args.includes('--path')&&!path||args.includes('--runtime')&&!runtime)throw new Error('Dependency inventory requires an explicit option value.');
       const architecture=args.includes('--architecture')
         ? JSON.parse(readFileSync(resolve(context.root,'workspace/app/apps/web/public/architecture-registry.json'),'utf8')).nodes : undefined;
-      return dependencyInventory(context.root,context.config,{runtime,path,details:args.includes('--details'),architecture});
+      return dependencyInventory(context.root,context.config,{runtime,path,details:args.includes('--details'),architecture,cycles:args.includes('--cycles'),verifyCycles:args.includes('--verify-cycles')});
     }
     return buildCatalog(context.root, context.config, option(args, '--runtime'));
   }
@@ -710,7 +711,7 @@ export async function execute(command, args, context) {
     if(args.includes('--actor-email')&&!option(args,'--actor-email'))throw new Error('--actor-email exige um valor.');
     const actor=observationActor({'actor-bootstrap':args.includes('--actor-bootstrap')?true:undefined,'actor-email':option(args,'--actor-email')});
     const started=Date.now(),result=analyzeImpact(context.root,context.config,changedFiles(context.root,args),{reference:option(args,'--base')||'HEAD'});
-    const {observeKnowledgeImpact}=await import('./consistency.mjs');
+    const {observeKnowledgeImpact}=await import('./knowledge-impact.mjs');
     const knowledgeImpact=await observeKnowledgeImpact(context,result);
     return actor?{...result,knowledgeImpact,telemetry:await observeArchitecture(context,impactObservation(result),actor,Date.now()-started)}:{...result,knowledgeImpact};
   }
@@ -726,7 +727,7 @@ export function runtimeImports(root, runtime) {
 
 /** Inventory compile-time, projection and declared plugin dependencies with
  * physical ownership and an optional bounded file-level neighborhood. */
-export function dependencyInventory(root,config,{runtime,path,details=false,projectRoot=root,architecture}={}){
+export function dependencyInventory(root,config,{runtime,path,details=false,projectRoot=root,architecture,cycles=false,verifyCycles=false}={}){
   const selected=config.runtimes.filter(item=>!runtime||item.id===runtime);
   if(runtime&&!selected.length)throw new Error('Unknown runtime for dependency inventory.');
   if(!inside(root,projectRoot)||path&&!inside(projectRoot,resolve(root,path)))throw new Error('Dependency inventory path escapes the authorized project.');
@@ -939,6 +940,18 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
         pluginSample:plugins.slice(0,3).map(item=>({...item,permissions:item.permissions.slice(0,12),actions:item.actions.slice(0,8),capabilities:item.capabilities.slice(0,8),events:item.events.slice(0,8)}))};
       return [component.id,{source,files:scope.size,outgoing:outgoing.length,incoming:incoming.length,internal:edges.filter(edge=>scope.has(edge.from)&&scope.has(edge.to)).length,outgoingSample:sample(outgoing),incomingSample:sample(incoming),componentDependencies,unmappedDependencies,publicContracts}];
     }));
+  }
+  if(cycles||architecture||verifyCycles){
+    const canonical=path=>{
+      const source=canonicalForTarget.get(path);
+      return source&&scan.digest(resolve(root,path))&&scan.digest(resolve(root,path))===scan.digest(resolve(root,source))?source:path;
+    };
+    for(const node of nodes.values()){
+      const role=responsibilityLayer(canonical(node.path));
+      if(role)node.responsibilityLayer=role;
+    }
+    result.cycleAudit=auditDependencyCycles(root,parser(root),nodes,edges,canonical);
+    if(verifyCycles){result.ok=result.cycleAudit.sourceGraph.cycles===0;result.cycleGate=result.ok?'passed':'failed';}
   }
   if(details)return {...result,nodeInventory:[...nodes.values()],edgeInventory:edges,unresolvedLocal:unresolvedAfterProjection};
   return result;

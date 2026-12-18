@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {Executor,ExecutionInput} from './types';
 import {redact} from './security';
 import {prepareOrbitCodexHome} from '../codex-home';
-import {prepareContextDelivery} from './context-delivery';
+import {prepareContextDelivery,codexExecutionEnvelope} from './context-delivery';
 import {prepareCodexContextBridge} from './codex-context-bridge';
 import {TokenBudgetTracker,validateTokenBudget} from './token-budget';
 
@@ -16,7 +16,7 @@ export const codexExecutionArgs=(isolated:boolean,writable:boolean,workingDirect
   if(model!==undefined&&!/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/.test(model))throw new Error('Modelo Codex inválido.');
   return ['exec',...(isolated?isolatedCodexPolicy(writable):['--disable','plugins','--ignore-user-config','--dangerously-bypass-approvals-and-sandbox']),'--skip-git-repo-check',...(model?['--model',model]:[]),'-c',mcpConfig??'mcp_servers={}','-C',workingDirectory,'--json','--output-last-message',output,'-'];
 };
-export const codexExecutionEnvelope=(action:string,permissions:string[],prompt:string)=>`Action: ${action}\nConfigured action permissions: ${permissions.join(', ')}\nWork only inside the project root validated for this run while its Orbit Core write lease is active, and restrict changes to the authorized write scope. Never modify Git refs, the index, or worktree metadata. Never read credentials or contact external services.\n\n${prompt}`;
+export {codexExecutionEnvelope} from './context-delivery';
 
 export class CodexExecutor implements Executor {
   id='codex';name='Codex local';

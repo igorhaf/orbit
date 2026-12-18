@@ -4,12 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { api, send, authenticatedBlob, User } from "@/lib/api";
-import {
-  AccessShell,
-  accessInput as input,
-  accessButton as button,
-  accessPanel as panel,
-} from "@/components/access-shell";
+import {AccessShell} from "@/components/access-shell";
+import {accessInput as input, accessButton as button, accessPanel as panel} from "@/lib/access-styles";
 import SchemaFields, { Schema, fieldAccessPayload, fieldAccessState, fieldLabel } from "./SchemaFields";
 import { editableRecordKindIds, writableRecordKindIds } from "./record-write-access";
 

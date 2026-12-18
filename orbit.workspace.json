@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.153",
+      "version": "1.19.158",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -1803,13 +1803,17 @@
         {
           "source": "src/execution/knowledge-consistency.ts",
           "target": "apps/api/src/execution/knowledge-consistency.ts"
+        },
+        {
+          "source": "src/execution/executor-composition.ts",
+          "target": "apps/api/src/execution/executor-composition.ts"
         }
       ]
     },
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.4.158",
+      "version": "1.4.159",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",
@@ -2457,6 +2461,14 @@
             "dev",
             "prod"
           ]
+        },
+        {
+          "source": "src/components/avatar.tsx",
+          "target": "apps/web/components/avatar.tsx"
+        },
+        {
+          "source": "src/lib/access-styles.ts",
+          "target": "apps/web/lib/access-styles.ts"
         }
       ]
     },

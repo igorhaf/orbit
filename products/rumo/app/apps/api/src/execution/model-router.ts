@@ -1,5 +1,7 @@
 import {hashContextValue,type ContextManifest} from './context-manifest';
-import type {CodexModelOption} from '../plugins/ai/codex-provider';
+export type ModelCatalogOption={id:string;name:string;version:string;reasoningEfforts:string[];defaultReasoningEffort:string;isDefault:boolean};
+export const MODEL_CATALOG=Symbol('ORBIT_MODEL_CATALOG');
+export interface ModelCatalog{models():Promise<ModelCatalogOption[]>}
 import type {PriorBudgetAttempt,CapacityFailure} from './token-budget';
 import {isId} from './security';
 
@@ -58,7 +60,7 @@ export function priorModelCapacityEvidence(attempts:ModelCapacityAttempt[],promp
 
 /** Selection uses the provider's current catalog. Profiles record project-verified
  * capability, window and prices in a single currency, per million units. */
-export function resolveExecutionModel(input:{requested:string|null;policy:RoutingPolicy;catalog:CodexModelOption[]|null;estimatedInput:number;estimatedOutput:number;history?:ModelHistory[];capacityEvidence?:ModelCapacityEvidence}):ModelRoutingReceipt{
+export function resolveExecutionModel(input:{requested:string|null;policy:RoutingPolicy;catalog:ModelCatalogOption[]|null;estimatedInput:number;estimatedOutput:number;history?:ModelHistory[];capacityEvidence?:ModelCapacityEvidence}):ModelRoutingReceipt{
   const {requested,policy,catalog,estimatedInput,estimatedOutput}=input;
   const escalation=requested===null?input.capacityEvidence:undefined;
   natural(estimatedInput,0,10_000_000,'Estimativa de entrada');natural(estimatedOutput,0,10_000_000,'Estimativa de saída');

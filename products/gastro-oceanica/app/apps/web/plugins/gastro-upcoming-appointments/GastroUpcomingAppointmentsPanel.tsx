@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowUpRight, CalendarClock, CalendarDays, Check, Clock3, RefreshCw, Sparkles } from 'lucide-react';
 import { api } from '@/lib/api';
-import { Modal } from '@/components/ui';
-import { AppHeader } from '@/components/ui';
+import {Modal} from '@/components/modal';
+import { AppHeader } from '@/components/orbit-shell-ui';
 import { useGastroUnits } from '@/components/gastro-units';
 
 type Appointment = { id: string; workspaceId: string; startsAt: string; endsAt: string; state: string; unitName: string };

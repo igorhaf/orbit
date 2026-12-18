@@ -2,7 +2,7 @@ import {assertContextManifestIntegrity,canonicalContextJson,hashContextText,type
 import {prepareKnowledgeCandidates,knowledgePolicyForManifest,projectKnowledgeRetriever,semanticRanker,searchAuthorizedHistoricalKnowledge} from './knowledge-host';
 import type {HistoricalKnowledgeRequest,HistoricalKnowledgeContextResult} from './knowledge-history-contract';
 import {knowledgeCandidateEvidence,knowledgeCorpusHash,type KnowledgeResult,type KnowledgeRetrievalPolicy} from './knowledge-retrieval';
-import {ProjectRegistry,type Project} from './project-registry';
+import type {ProjectRegistry,Project} from './project-registry';
 import {localEmbeddingModel} from '../plugins/ai/embeddings';
 import type {Db} from '../db';
 

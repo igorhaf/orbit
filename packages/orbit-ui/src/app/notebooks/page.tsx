@@ -4,7 +4,8 @@ import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Bold, ChevronLeft, ClipboardPaste, Code, CreditCard, Heading1, Italic, Link, List, ListOrdered, Plus, Redo2, Trash2, Underline, Undo2 } from 'lucide-react';
 import { api, Board, cardUrl, getToken, Notebook, send, User } from '@/lib/api';
-import { AppHeader, Modal, useConfirmModal, WorkspaceSidebar } from '@/components/ui';
+import {AppHeader, WorkspaceSidebar} from '@/components/ui';
+import {Modal, useConfirmModal} from '@/components/modal';
 
 function safeClipboardHtml(html:string) {
   const document = new DOMParser().parseFromString(html, 'text/html');

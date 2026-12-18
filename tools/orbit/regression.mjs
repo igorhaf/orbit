@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process';
 import {existsSync,mkdirSync,mkdtempSync,readdirSync,rmSync,readFileSync,writeFileSync,realpathSync} from 'node:fs';
 import {resolve,join,relative,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
-import {run,getVerificationSnapshot} from './verify.mjs';
+import {run,getVerificationSnapshot} from './verification-runtime.mjs';
 import {pg16TestBin,assertPostgres16TestBin} from './pg16-test-bin.mjs';
 
 const digest=value=>createHash('sha256').update(value).digest('hex');

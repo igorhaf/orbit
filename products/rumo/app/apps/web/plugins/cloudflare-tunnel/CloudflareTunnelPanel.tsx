@@ -3,7 +3,7 @@
 import {useEffect,useState} from 'react';
 import {Play,Square,RotateCw,ShieldCheck,RefreshCw} from 'lucide-react';
 import {api,send} from '@/lib/api';
-import {Modal} from '@/components/ui';
+import {Modal} from '@/components/modal';
 
 type Configuration={tunnelName:string;tunnelId:string;publicHostname:string;mode:'remote'|'local'|'quick';executablePath:string;configPath:string;quickUrl:string;managedBy:'orbit'|'system';autoStart:boolean;restartOnFailure:boolean;restartDelaySeconds:number;maxRestartAttempts:number;restartWindowSeconds:number;logLimit:number};
 type Status={state:string;enabled:boolean;installed:boolean;version:string|null;pid:number|null;startedAt:string|null;uptimeSeconds:number|null;restartCount:number;lastError:string|null;temporaryUrl:string|null;recovered:boolean;running:boolean;logs:Array<{at:string;stream:string;message:string}>};

@@ -4,7 +4,8 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarClock, ChevronLeft, ChevronRight, Clock3, CreditCard, Plus } from "lucide-react";
 import { api, Board, cardUrl, getToken, send, User } from "@/lib/api";
-import { AppHeader, Modal, WorkspaceSidebar } from "@/components/ui";
+import {AppHeader, WorkspaceSidebar} from "@/components/ui";
+import {Modal} from "@/components/modal";
 
 type PlannerCard = { id: string; url_token?: string; title: string; due_date: string | null; schedule_start_at: string | null; schedule_end_at: string | null; board_id: string; board_title: string; list_title: string };
 

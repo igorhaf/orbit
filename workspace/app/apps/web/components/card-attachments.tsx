@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Download, Paperclip } from 'lucide-react';
 import { CardAttachment, orbitApiHeaders } from '@/lib/api';
-import { Modal } from '@/components/ui';
+import {Modal} from '@/components/modal';
 
 function AttachmentImage({ attachment }: { attachment: CardAttachment }) {
   const [url, setUrl] = useState('');

@@ -1,3 +1,5 @@
+import type {BackupManifest} from './backup-destinations';
+export type {BackupManifest} from './backup-destinations';
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { createReadStream, createWriteStream } from 'node:fs';
@@ -12,20 +14,7 @@ const MAGIC = Buffer.from('ORBITBK1');
 const HEADER_LENGTH = MAGIC.length + 12 + 16;
 const BACKUP_PATTERN = /^orbit-\d{4}-\d{2}-\d{2}T[^/]+\.backup\.enc$/;
 
-export type BackupManifest = {
-  format: 'orbit-aes-256-gcm-v1';
-  key_fingerprint: string;
-  created_at: string;
-  reason: string;
-  database: string;
-  server: { host: string; port: string };
-  postgres_server: string;
-  postgres_client: string;
-  application_revision: string | null;
-  archive: string;
-  archive_bytes: number;
-  sha256: string;
-};
+
 
 type Connection = { host: string; port: string; database: string; user: string; password: string; sslmode?: string; sslrootcert?: string; sslcert?: string; sslkey?: string };
 

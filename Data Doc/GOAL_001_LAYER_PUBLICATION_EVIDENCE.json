@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T22:38:47.585194+00:00",
+  "change": "Eliminação exclusiva de linhas em branco finais, identificada pelo git diff --cached --check. Os bytes restantes são idênticos; a regressão anterior conserva seu fingerprint histórico.",
+  "sources": [
+    {
+      "path": "tools/orbit/knowledge-impact.mjs",
+      "before": "3de05c5fde74f153047639c66764fc891b93a6441dee829a0a2f6b660a466a3d",
+      "after": "36af8f48e2c8687b658dd8299c425ecfd112600448f99c2916c7376c0553245b",
+      "change": "trailing blank lines only"
+    },
+    {
+      "path": "tools/orbit/verification-runtime.mjs",
+      "before": "ab7239e940a8c39cf651253b90669ba73bde6db6f0af4364fc6d2d1cfb22e465",
+      "after": "937b21c9fb618ac7a85282c47e2e4f619fff81d3a2ff7e33f196d3ddc38fb3ba",
+      "change": "trailing blank lines only"
+    }
+  ],
+  "beforeFingerprint": "da6df0accfd62ce792c74fe551fcb85ee7f96094aa168dac912a8eef72ffab43",
+  "sourceFingerprint": "3f916d170458a6c552016ced1c324bcdd2a5f5cd7ee69078c8541b48406a8f3b",
+  "cycleGroups": 0,
+  "layerViolations": 70,
+  "validation": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json"
+}

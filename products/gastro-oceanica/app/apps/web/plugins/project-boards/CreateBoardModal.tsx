@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react';
-import {Modal} from '@/components/ui';
+import {Modal} from '@/components/modal';
 import {boardColors} from '@/lib/api';
 import {useCreationAvailability} from './use-creation-availability';
 

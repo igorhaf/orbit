@@ -4,13 +4,9 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { api, send, authenticatedBlob, User } from "@/lib/api";
-import { Modal } from "@/components/ui";
-import {
-  AccessShell,
-  accessInput as input,
-  accessButton as button,
-  accessPanel as panel,
-} from "@/components/access-shell";
+import {Modal} from "@/components/modal";
+import {AccessShell} from "@/components/access-shell";
+import {accessInput as input, accessButton as button, accessPanel as panel} from "@/lib/access-styles";
 import SchemaFields, { Schema, fieldAccessPayload, fieldAccessState, fieldLabel } from "../records/SchemaFields";
 import { editableRecordKindIds, writableRecordKindIds } from "../records/record-write-access";
 import { useGastroUnits } from "@/components/gastro-units";

@@ -1,4 +1,5 @@
-import type {ContextBridgeExecutorHandle} from '../../execution/context-bridge-host';
+import type {ModelCatalogOption} from '../../execution/model-router';
+import type {ContextBridgeExecutorHandle} from '../../execution/context-bridge';
 import {prepareCodexContextBridge} from '../../execution/codex-context-bridge';
 import {prepareContextDelivery,scopedPromptInstruction,type ContextDeliveryContract} from '../../execution/context-delivery';
 import {currentIsolatedExecution,assertIsolatedExecutionRoot,isolatedCodexPolicy,assertIsolatedChecks,isolatedProcessEnvironment} from '../../execution/isolated-execution-policy';
@@ -45,7 +46,7 @@ export type CodexExecution = { output:string; sessionId:string|null;fileChanges:
 export type CodexPromptImage = { name:string; mimeType:string; data:Buffer };
 export type AiActivityContext={actorId:string;kind:'card'|'comment'|'planning'|'assistant'|'plugin';title:string;projectId?:string|null;cardId?:string|null;sensitiveContent?:boolean};
 export type CodexProviderUsage={inputTokens:number;cachedInputTokens:number;outputTokens:number;totalTokens:number};
-export type CodexModelOption={id:string;name:string;version:string;reasoningEfforts:string[];defaultReasoningEffort:string;isDefault:boolean};
+export type CodexModelOption=ModelCatalogOption;
 /** Only a complete, internally consistent provider measurement is observable usage. */
 export function parseCodexProviderUsage(line:string):CodexProviderUsage|null {
   try {

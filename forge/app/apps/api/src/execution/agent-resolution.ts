@@ -1,5 +1,5 @@
 import {hashContextValue} from './context-manifest';
-import {agentResolutionPolicy,type AgentResolutionStrategy,type AgentResolutionRule,type AgentKnowledgeSelector} from './agent-resolution-policy';
+import {agentResolutionPolicy,type AgentResolutionRule,type AgentKnowledgeSelector,type AgentResolutionAttempt,type AgentKnowledgeEvidence,type AgentResolutionReceipt} from './agent-resolution-policy';
 import {identifier,redactContext} from './security';
 import type {DocumentResource,ExecutionConfig} from './types';
 import type {Project} from './project-registry';
@@ -9,22 +9,7 @@ export type SemanticAgentCandidate={id:string;text:string};
 export type SemanticAgentSuggestion={id:string;score:number;margin:number};
 export interface AgentSemanticSuggester {suggest(demand:string,candidates:readonly SemanticAgentCandidate[]):Promise<SemanticAgentSuggestion|null>}
 export type AgentHistory={runId:string;projectId:string;agent:string;cardRevision:number};
-export type AgentResolutionAttempt={strategy:AgentResolutionStrategy|'pinned'|'recovery_specialist';outcome:'selected'|'no_match'|'unavailable'|'rejected'|'not_applicable'};
-export type AgentKnowledgeEvidence={reference:string;revision:number;digest:string;recordHash:string;catalogPolicyHash:string};
-export type AgentResolutionReceipt={
-  schemaVersion:1;
-  agentId:string|null;
-  strategy:AgentResolutionStrategy|'pinned'|'unassigned'|'recovery_specialist';
-  reason:string;
-  policyHash:string;
-  documentHash:string|null;
-  sourceRunId:string|null;
-  sourceCardRevision:number|null;
-  semanticScore:number|null;
-  semanticMargin:number|null;
-  knowledge?:AgentKnowledgeEvidence;
-  attempts:AgentResolutionAttempt[];
-};
+export type {AgentResolutionAttempt,AgentKnowledgeEvidence,AgentResolutionReceipt} from './agent-resolution-policy';
 
 /** The first captured principal is shared by both Card execution entry points.
  * Historical prompts without a captured resolution do not establish a principal. */

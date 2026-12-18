@@ -1,10 +1,10 @@
 'use client';
 import {createContext,useContext,useEffect,useState,ReactNode} from 'react';
 import Image from 'next/image';
-import {api} from '@/lib/api';
+import {api,type AppBrand} from '@/lib/api';
 import {NavigationAnnouncer} from './navigation-announcer';
 
-export type AppBrand={app_name:string;icon_kind:'orbit'|'tree_of_life'|'custom';custom_icon_data:string|null;login_tagline:string;login_description:string;login_benefits:string[]};
+export type {AppBrand} from '@/lib/api';
 import {defaultBrand,defaultBrandIcon} from './branding-defaults';
 const BrandContext=createContext<AppBrand>(defaultBrand);
 export function BrandProvider({children}:{children:ReactNode}){

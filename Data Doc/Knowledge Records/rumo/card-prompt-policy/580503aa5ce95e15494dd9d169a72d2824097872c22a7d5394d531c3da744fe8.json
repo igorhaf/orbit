@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "rumo",
+  "key": "card-prompt-policy",
+  "revision": 3,
+  "previousDigest": "bc56f74eddb6ad86990323c1b88681837785ef943068f55e4aa9cd20dbd5c7bf",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T22:36:12.119Z",
+  "contentHash": "e0258fe45304e48721864a83fe89d91e96eefe7bcbefd200db7f66ca5eb0a5ee",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-layer-review-rumo-card-prompt-policy",
+    "mode": "implementation",
+    "reviewFingerprint": "6965ee2922dd04b6da6ca06e4afbe8553cd987887527a68d8a197facffc0466b",
+    "reviewedAt": "2026-12-18T22:36:11.984Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "e13e9be6f2384a35ded82d790c128e38367e1ad0081b162f24b9e6ca0a6416a2",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "da048d1a143261769ae62e0dcb0d0f9478347c1ad848506c14762820e32124ff",
+    "checks": [
+      {
+        "id": "fa47931f-f0b6-4a39-ab5a-8cec476a3d7e",
+        "evidenceHash": "dc16163d78191eac8685c0c7043d6bee9d18076285a5fa37559aab1fec2f8a9f",
+        "executedAt": "2026-12-18T22:36:11.978Z",
+        "sourceFingerprint": "d0d52fcc5c834d5181e5a4d10962145611eaa97021d807b9556de1934b42c4da",
+        "status": "passed"
+      }
+    ],
+    "commit": "2ffc374d84c4e27ac27de55e27e3df3685ff85fd",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "5b9204a213e27fb84b5d969b45081c3ac32a1010ca8db047463e1de0337d8eb1",
+    "runtime": "all-explicit",
+    "commit": "a60c067e99ac83d3316324c686bbdb1c6dd55195",
+    "capturedAt": "2026-12-18T21:43:59.585Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/token-budget.ts",
+      "hash": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c",
+      "previousHash": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "hash": "ad2d7be990ef4c9368bce8bcf89f1f099658015e0f4ce28ec51db1f89ee897d9",
+      "previousHash": "e6e0309f27387483c6c8458505ac9ef6a8715e062b0069fe695c327693dbc243",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/sql/migrations/323_prompt_turn_usage.sql",
+      "hash": "c8a5a8a03651fa37ead0470c2b32e2fbc121f7839f54eef4fedbe2fbf868b8ae",
+      "previousHash": "c8a5a8a03651fa37ead0470c2b32e2fbc121f7839f54eef4fedbe2fbf868b8ae",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-policy.ts",
+      "hash": "12be36136ea72f7b1efc1b9add6e033cc38353b129540eabc5819154c41db48c",
+      "previousHash": "12be36136ea72f7b1efc1b9add6e033cc38353b129540eabc5819154c41db48c",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "hash": "da51b627990dc555c7e3756f8297d6a8d349561ea0592ce5c6c6b06601b52cfe",
+      "previousHash": "da51b627990dc555c7e3756f8297d6a8d349561ea0592ce5c6c6b06601b52cfe",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "Rumo conserva sua execução textual assistiva, a autorização do provedor e os recibos de orçamento vinculados à revisão. As rotas históricas de prompt continuam sob as políticas do runtime, sem habilitar engenharia local de código. A prova histórica de consumo em PostgreSQL e os testes API do marco anterior mantêm suas limitações de provedor.",
+    "O contrato de catálogo de modelos agora pertence ao Core e o provedor existente conserva o alias compatível. As funções operacionais e evidências anteriores são rastreáveis pela revisão anterior.",
+    "A revisão 2 (bc56f74eddb6ad86990323c1b88681837785ef943068f55e4aa9cd20dbd5c7bf) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "580503aa5ce95e15494dd9d169a72d2824097872c22a7d5394d531c3da744fe8"
+}

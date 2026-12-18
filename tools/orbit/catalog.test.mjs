@@ -297,3 +297,24 @@ test('architecture inventory records exported declarations, literal route contra
   assert.equal(inventory.contractInventory.schemaFiles,1);
   assert.match(inventory.contractInventory.schemaFingerprint,/^[a-f0-9]{64}$/);
 });
+
+test('cycle audit distinguishes eager imports from erased types and deferred module loads',t=>{
+  const {root,write,runtime}=fixture(t),dev=runtime(),base=dev.app+'/apps/api/src/';
+  write(base+'domain/entity.ts',"import type { Store } from '../infrastructure/store'; export interface Entity { store: Store }");
+  write(base+'infrastructure/store.ts',"import type { Entity } from '../domain/entity'; export interface Store { entity: Entity }");
+  write(base+'application/use.ts',"import { adapter } from '../adapters/adapter'; export function use(){ return adapter(); }");
+  write(base+'adapters/adapter.ts',"import { use } from '../application/use'; export function adapter(){ return use; }");
+  write(base+'lazy-a.ts',"export async function load(){ return import('./lazy-b'); }");
+  write(base+'lazy-b.ts',"import { load } from './lazy-a'; export function use(){return load;}");
+  const inventory=dependencyInventory(root,{runtimes:[dev]},{verifyCycles:true});
+  assert.equal(inventory.ok,false);assert.equal(inventory.cycleGate,'failed');
+  const audit=inventory.cycleAudit;
+  assert.equal(audit.sourceGraph.cycles,3);
+  assert.equal(audit.eagerGraph.cycles,1);
+  assert.equal(audit.potentialEagerCycles,1);
+  assert.equal(audit.internalModes['type-only'],2);
+  assert.equal(audit.internalModes.deferred,1);
+  assert.deepEqual(audit.layerViolations.map(edge=>[edge.fromLayer,edge.toLayer,edge.mode]).sort(),[
+    ['application','adapters','eager'],['domain','infrastructure','type-only'],
+  ]);
+});

@@ -133,3 +133,22 @@ test('activation validation detects an incompatible transitive dependency before
   assert.equal(registry.catalog().find(item=>item.id==='child')?.configuredEnabled,false);
 });
 
+
+test('action execution preserves public context and validates the default output envelope',async()=>{
+  const registry=new PluginRegistry('dev');
+  const signal=new AbortController().signal;
+  const input={runId:'run',cardId:'card',userId:'actor',projectId:'project',title:'Private title',prompt:'Private prompt',workingDirectory:'/project',projectRoot:'/project',permissions:['filesystem.read'],action:'execute',integrations:[],signal,writeScope:['allowed.txt']} satisfies ExecutionInput;
+  registry.register({id:'operation',name:'Operation',version:'1.0.0',capabilities:[{id:'read',name:'Read',permissions:['filesystem.read']}],actions:[
+    {id:'read',name:'Read',requiredCapabilities:['read'],inputSchema:{type:'object',additionalProperties:false},async execute(_config,context){
+      assert.deepEqual(context.execution,input);
+      assert.notEqual(context.execution?.permissions,input.permissions);
+      assert.notEqual(context.execution?.writeScope,input.writeScope);
+      return {type:'text',value:'ok'};
+    }},
+    {id:'invalid',name:'Invalid',requiredCapabilities:['read'],inputSchema:{type:'object'},async execute(){return {type:'text'} as never;}}
+  ]});
+  const action=registry.discover(['filesystem.read'])[0].actions[0];
+  assert.ok(action.outputSchema?.required);
+  assert.deepEqual(await registry.execute({plugin:'operation',action:'read',config:{}},input),{type:'text',value:'ok'});
+  await assert.rejects(()=>registry.execute({plugin:'operation',action:'invalid',config:{}},input),/Saída do plugin inválida/);
+});

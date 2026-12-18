@@ -1,3 +1,4 @@
+import type {RecoveryDiagnostic} from './types';
 import {hashContextValue, type ContextManifest} from './context-manifest';
 import {ProjectCheckFailure} from './project-checks';
 import {identifier,isId} from './security';
@@ -7,7 +8,7 @@ import type {ExecutionUsage} from './token-budget';
 const actions=['analyze','review-code','implement-feature'];
 const sha=/^[a-f0-9]{64}$/;
 export type RecoveryStrategy='same_agent_retry'|'model_escalation'|'specialist_recovery';
-export type RecoveryDiagnostic={schemaVersion:1;kind:'verification_failed'|'model_capacity'|'unclassified';workspaceState:'unchanged'|'changed'|'unverified';checkIndex:number|null};
+export type {RecoveryDiagnostic} from './types';
 export type RecoveryPolicy={schemaVersion:1;maxAttempts:number;specialists:Record<string,string[]>};
 export type RecoveryAttempt={schemaVersion:1;parentRunId:string;rootRunId:string;attempt:number;strategy:RecoveryStrategy;principalAgent:string;agent:string;policyHash:string;parentDecisionHash:string;guidanceCheckIndex:number|null};
 export type RecoveryPlan={status:'retry';attempt:RecoveryAttempt}|{status:'intervention';reason:string};

@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  accessInput as input,
-  accessButton as button,
-} from "@/components/access-shell";
+import {accessInput as input, accessButton as button} from "@/lib/access-styles";
 import { useId, useState } from "react";
 
 export type SchemaFieldGroup = { id: string; label: string; fields: string[] };

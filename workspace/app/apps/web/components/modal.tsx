@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useId, useRef, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
@@ -96,4 +96,17 @@ export function Modal({ children, onClose, wide = false, extraWide = false, side
       <button aria-label="Fechar" onClick={onClose} className={`absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${theme === 'dark' ? 'text-[#9fadbc] hover:bg-white/10 hover:text-white' : 'text-[#626f86] hover:bg-[#f1f2f4] hover:text-[#172b4d]'} ${sidePanel?`z-10 border ${theme === 'dark' ? 'border-[#46515c] bg-[#252b31]' : 'border-[#dfe1e6] bg-white'} shadow-sm`:''}`} style={{ outlineColor: 'var(--orbit-focus, var(--orbit-accent, #0c66e4))' }}><X style={{ width: 'var(--orbit-icon-size, 20px)', height: 'var(--orbit-icon-size, 20px)' }}/></button>
     </div>
   </div>, document.body);
+}
+
+
+export function useConfirmModal() {
+  type Options={title:string;description:string;confirmLabel?:string;destructive?:boolean};
+  const [request,setRequest]=useState<{options:Options;action:()=>Promise<void>}|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+  const [restoreFocusTarget,setRestoreFocusTarget]=useState<HTMLElement|null>(null);
+  const confirm=useCallback((options:Options,action:()=>Promise<void>)=>{const active=document.activeElement;setRestoreFocusTarget(active instanceof HTMLElement?active:null);setError('');setRequest({options,action})},[]);
+  const close=useCallback(()=>{if(!busy)setRequest(null)},[busy]);
+  const run=useCallback(async()=>{if(!request)return;setBusy(true);setError('');try{await request.action();setRequest(null)}catch(value){setError((value as Error).message)}finally{setBusy(false)}},[request]);
+  const dark = process.env.NEXT_PUBLIC_ORBIT_THEME === "dark";
+  const confirmationModal=request?<Modal onClose={close} title={request.options.title} restoreFocusTo={restoreFocusTarget}><div className="p-6"><h2 className="pr-8 text-lg font-bold">{request.options.title}</h2><p className={`mt-3 whitespace-pre-wrap text-sm ${dark ? 'text-[#b6c2cf]' : 'text-[#44546f]'}`}>{request.options.description}</p>{error&&<p role="alert" className={`mt-3 text-sm ${dark ? 'text-rose-300' : 'text-[#ae2a19]'}`}>{error}</p>}<div className="mt-6 flex justify-end gap-2"><button disabled={busy} onClick={close} className={`rounded px-4 py-2 text-sm font-semibold disabled:opacity-50 ${dark ? 'bg-[#80909d] text-[#11161d] hover:bg-[#a1acb5]' : 'bg-[#e9eaed] text-[#172b4d]'}`}>Cancelar</button><button disabled={busy} onClick={()=>void run()} className={`rounded px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 ${request.options.destructive===false?'bg-[#0c66e4]':'bg-[#c9372c]'}`}>{busy?'Aguarde…':request.options.confirmLabel||'Confirmar'}</button></div></div></Modal>:null;
+  return {confirm,confirmationModal};
 }

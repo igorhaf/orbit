@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { ChevronDown, GitBranch, GitCommitHorizontal, Play, RotateCcw } from 'lucide-react';
 import { api, send } from '@/lib/api';
-import { Modal } from '../../components/ui';
+import {Modal} from '../../components/modal';
 import { GitCardWorkflow } from '../../components/git-card-workflow';
 
 type Repository = { id:string; name:string; branches:string[] };

@@ -3,7 +3,7 @@ import {Request,Response} from 'express';
 import {createWriteStream} from 'node:fs';
 import {Readable} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
-import type {BackupDestination} from '../backup-destinations';
+import type {BackupDestination,AttachmentBackupLocation} from '../backup-destinations';
 import type {BackupCopy} from '../backup-destinations';
 import {uploadFile} from '../google-drive-backup';
 import {GoogleCredentials,GOOGLE_DRIVE_FILE_SCOPE} from './credentials';
@@ -14,7 +14,7 @@ import {googleRedirectUri} from './redirect-uri';
 
 const api='https://www.googleapis.com/drive/v3/files';
 type DriveFile={id?:string;name?:string;mimeType?:string};
-export type AttachmentDriveLocation={boardId:string|null;boardTitle:string;cardId:string;cardTitle:string;kind:'card'|'comment'};
+export type AttachmentDriveLocation=AttachmentBackupLocation;
 type FolderInfo={folderId:string;rootId:string;path:string};
 const safeLabel=(value:string,fallback:string)=>(value.replace(/[\\/]/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||fallback);
 const folderLabel=(title:string,fallback:string,id:string)=>`${safeLabel(title,fallback)} [${id.slice(0,8)}]`;

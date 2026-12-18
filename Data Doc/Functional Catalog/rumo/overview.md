@@ -1,6 +1,6 @@
 # Catálogo funcional · rumo
 
-Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.153. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.158. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/rumo/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -9,7 +9,7 @@ Capacidades de plataforma por família de rota observada: access (38), account (
 ## ai · Inteligência artificial
 
 Versão 1.0.0 · active. Assistência de texto, diálogo, busca semântica e execução com provedores de IA.
-Dependências nenhuma declarada.  Fonte products/rumo/app/apps/api/src/plugins/ai/ai.plugin.ts:20.
+Dependências nenhuma declarada.  Fonte products/rumo/app/apps/api/src/plugins/ai/ai.plugin.ts:21.
 Capacidades Configurações e filas de IA (ai.settings) [ai.read, queues.read, queues.write]; Assistência de IA (ai.assistance) [ai.write].
 Ações Gerar resposta de IA (complete) [ai.write].
 Interfaces declaradas Assistente de IA.
@@ -332,7 +332,7 @@ As conversas nutricionais e financeiras usam envelopes protegidos por campo. A s
 
 ### revisao-editorial-descobertas
 
-A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado. Fontes packages/orbit-core/src/execution/discovery-review-access-host.ts:46; packages/orbit-core/src/execution/discovery-review-access-host.ts:61; packages/orbit-core/src/execution/discovery-review-runtime.ts:72; packages/orbit-core/src/execution/discovery-review-runtime.ts:91; packages/orbit-core/src/execution/discovery-review-repository.ts:105.
+A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado. Fontes packages/orbit-core/src/execution/discovery-review-access-host.ts:46; packages/orbit-core/src/execution/discovery-review-access-host.ts:61; packages/orbit-core/src/execution/discovery-review-runtime.ts:72; packages/orbit-core/src/execution/discovery-review-runtime.ts:91; packages/orbit-core/src/execution/discovery-review-repository.ts:106.
 
 ### embeddings-locais-assistivos
 

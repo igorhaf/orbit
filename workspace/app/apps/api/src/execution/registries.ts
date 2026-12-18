@@ -2,8 +2,8 @@ import {currentIsolatedExecution,assertIsolatedExecutionRoot} from './isolated-e
 import {currentWorkspaceWriteLease} from './workspace-coordinator';
 import {assertCoreCompatibility} from '../plugins/core-compatibility';
 import Ajv from 'ajv';
-import {Executor,ExecutionInput,Integration,Output,Plugin,PluginAction} from './types';
-import {ActionDefinition,CapabilityDefinition,PluginActionContext,PluginDefinition} from '../plugins/contract';
+import type {Executor,ExecutionInput,Integration,Output,Plugin,PluginAction} from './types';
+import {pluginOutputSchema,type ActionDefinition,type CapabilityDefinition,type PluginActionContext,type PluginDefinition} from '../plugins/contract';
 import {readResource,noSecrets} from './security';
 import {assertAiCodeDevelopmentPluginCanBeEnabled,canExposeAiCodeDevelopmentPlugin,canExposeAssistiveAiPlugin,canExposeCentralIntegrationPlugin} from './runtime-code-policy';
 
@@ -252,15 +252,15 @@ export class PluginRegistry {
       await assertIsolatedExecutionRoot(input.projectRoot);
       if(integration.plugin!=='filesystem'||integration.action!=='read')throw new Error('Esta action não possui autoridade de efeitos isolados homologada pelo host.');
     }
-    // Delivery attestation belongs to the host/adapter, never to a plugin action.
-    const execution=Object.fromEntries(Object.entries(input).filter(([key])=>!['contextDelivery','contextBridge'].includes(key))) as ExecutionInput;
+    // Preserve the public execution contract and isolate the host-owned delivery handles.
+    const execution={...Object.fromEntries(Object.entries(input).filter(([key])=>!['contextDelivery','contextBridge'].includes(key))),permissions:[...input.permissions],...(input.writeScope?{writeScope:[...input.writeScope]}:{})} as NonNullable<PluginActionContext['execution']>;
     const action=this.validate(integration,input.permissions);
     await this.authorizeAction?.(integration.plugin,integration.action,input.userId);
     await lease?.assertActive();
     if(!this.isEnabled(integration.plugin))throw new Error(`O plugin ${integration.plugin} está desativado.`);
     const output=await action.execute(integration.config||{},{userId:input.userId,projectId:input.projectId,cardId:input.cardId,runId:input.runId,connectionId:integration.connection_id,execution,services,logger:{info(){},warn(){}}});
     await lease?.assertActive();
-    if(action.outputSchema&&!this.ajv.validate(action.outputSchema,output))throw new Error('Saída do plugin inválida.');return output;
+    if(!this.ajv.validate(pluginOutputSchema,output)||action.outputSchema&&!this.ajv.validate(action.outputSchema,output))throw new Error('Saída do plugin inválida.');return output;
   }
   /** Operational discovery is scoped to effective permissions and the enabled dependency graph. */
   discover(permissions:readonly string[],allowedPlugins?:readonly string[]){
@@ -270,7 +270,7 @@ export class PluginRegistry {
       const capabilities=(plugin.capabilities||[]).filter(capability=>permits(capability.permissions));
       const accessible=new Set(capabilities.map(capability=>capability.id));
       const actions=(plugin.actions||[]).filter(action=>Boolean(action.execute)&&permits(action.permissions)&&(action.requiredCapabilities||[]).every(id=>accessible.has(id)))
-        .map(({id,name,description,permissions,requiredCapabilities,inputSchema,outputSchema})=>({id,name,description,permissions,requiredCapabilities,inputSchema,outputSchema}));
+        .map(({id,name,description,permissions,requiredCapabilities,inputSchema,outputSchema})=>({id,name,description,permissions,requiredCapabilities,inputSchema,outputSchema:outputSchema??pluginOutputSchema}));
       if(!capabilities.length&&!actions.length)return [];
       const {id,name,version,description,parentPlugin,dependencies}=plugin;
       return [{id,name,version,description,parentPlugin,dependencies:dependencies||[],capabilities,actions}];

@@ -1,7 +1,7 @@
 'use client';
 import {useState} from 'react';
 import Link from 'next/link';
-import {Modal} from '@/components/ui';
+import {Modal} from '@/components/modal';
 import ExtensionPage from '@/plugins/records/ExtensionPage';
 import {send,type RecordBoardScope} from '@/lib/api';
 export function RecordBoardContext({scope,onChanged}:{scope:RecordBoardScope;onChanged:()=>Promise<void>}){

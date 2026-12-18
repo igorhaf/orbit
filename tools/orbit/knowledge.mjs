@@ -610,7 +610,7 @@ export async function importVerificationChecks(context, { milestone, reportPath 
   const { root } = context, path = deliveryPath({ milestone });
   const initial = load(root, path, null);
   if (!initial || initial.schema !== SCHEMA) throw new Error('Initialize this delivery before importing verification checks.');
-  const helpers = await import('./verify.mjs');
+  const helpers = await import('./verification-runtime.mjs');
   const before = sourceSnapshot(root), { report, reportHash } = verificationReport(root, reportPath), snapshots = new Map();
   const checks = report.checks.map((check) => {
     const { evidence, scopes, sourcesCurrent } = verificationProof(context, check, helpers, snapshots);
@@ -631,7 +631,7 @@ async function deliveryReport(context, path, manifest) {
   const { root } = context;
   const snapshots = new Map();
   const importedSnapshots = new Map();
-  const verificationHelpers = manifest.checks.some((check) => check.provenance?.kind === 'orbit-verify') ? await import('./verify.mjs') : null;
+  const verificationHelpers = manifest.checks.some((check) => check.provenance?.kind === 'orbit-verify') ? await import('./verification-runtime.mjs') : null;
   const latestCheck = new Map(manifest.checks.map((check) => [check.name, check.id]));
   const checks = manifest.checks.map((check) => {
     let verified = false;

@@ -31,7 +31,7 @@ import {
   ChecklistItem,
   send,
 } from "@/lib/api";
-import { useConfirmModal } from "./ui";
+import {useConfirmModal} from "./modal";
 
 type Props = {
   card: Card;

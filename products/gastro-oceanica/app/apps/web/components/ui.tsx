@@ -1,9 +1,7 @@
 'use client';
-import { Modal } from './modal';
 
 import dynamic from 'next/dynamic';
 
-import { useCallback, useState } from 'react';
 
 import { Star } from 'lucide-react';
 
@@ -11,19 +9,12 @@ import { Board, boardColors } from '@/lib/api';
 import type { ComponentProps } from 'react';
 import { AppHeader as OrbitAppHeader, WorkspaceSidebar as OrbitWorkspaceSidebar } from './orbit-shell-ui';
 
-export { Modal };
+const InboxPanel = dynamic(() => import('./orbit-inbox-panel').then((module) => module.InboxPanel));
+const GastroRecentRecordsPanel=dynamic(()=>import('@/plugins/gastro-recent-records/GastroRecentRecordsPanel').then(module=>module.GastroRecentRecordsPanel));
+const GastroUpcomingAppointmentsPanel=dynamic(()=>import('@/plugins/gastro-upcoming-appointments/GastroUpcomingAppointmentsPanel').then(module=>module.GastroUpcomingAppointmentsPanel));
 
-export function useConfirmModal() {
-  type Options={title:string;description:string;confirmLabel?:string;destructive?:boolean};
-  const [request,setRequest]=useState<{options:Options;action:()=>Promise<void>}|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
-  const [restoreFocusTarget,setRestoreFocusTarget]=useState<HTMLElement|null>(null);
-  const confirm=useCallback((options:Options,action:()=>Promise<void>)=>{const active=document.activeElement;setRestoreFocusTarget(active instanceof HTMLElement?active:null);setError('');setRequest({options,action})},[]);
-  const close=useCallback(()=>{if(!busy)setRequest(null)},[busy]);
-  const run=useCallback(async()=>{if(!request)return;setBusy(true);setError('');try{await request.action();setRequest(null)}catch(value){setError((value as Error).message)}finally{setBusy(false)}},[request]);
-  const dark = process.env.NEXT_PUBLIC_ORBIT_THEME === "dark";
-  const confirmationModal=request?<Modal onClose={close} title={request.options.title} restoreFocusTo={restoreFocusTarget}><div className="p-6"><h2 className="pr-8 text-lg font-bold">{request.options.title}</h2><p className={`mt-3 whitespace-pre-wrap text-sm ${dark ? 'text-[#b6c2cf]' : 'text-[#44546f]'}`}>{request.options.description}</p>{error&&<p role="alert" className={`mt-3 text-sm ${dark ? 'text-rose-300' : 'text-[#ae2a19]'}`}>{error}</p>}<div className="mt-6 flex justify-end gap-2"><button disabled={busy} onClick={close} className={`rounded px-4 py-2 text-sm font-semibold disabled:opacity-50 ${dark ? 'bg-[#80909d] text-[#11161d] hover:bg-[#a1acb5]' : 'bg-[#e9eaed] text-[#172b4d]'}`}>Cancelar</button><button disabled={busy} onClick={()=>void run()} className={`rounded px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 ${request.options.destructive===false?'bg-[#0c66e4]':'bg-[#c9372c]'}`}>{busy?'Aguarde…':request.options.confirmLabel||'Confirmar'}</button></div></div></Modal>:null;
-  return {confirm,confirmationModal};
-}
+export { Modal, useConfirmModal } from './modal';
+
 
 export function BoardTile({ board, onClick }: { board: Board; onClick: () => void }) {
   const total = board.card_count || 0;
@@ -44,8 +35,8 @@ export { Avatar, boardColorLabels } from './orbit-shell-ui';
 export function AppHeader(props: ComponentProps<typeof OrbitAppHeader>) {
   return <OrbitAppHeader {...props} showBoards={false} />;
 }
-export function WorkspaceSidebar(props: ComponentProps<typeof OrbitWorkspaceSidebar>) {
+export function WorkspaceSidebar(props: Omit<ComponentProps<typeof OrbitWorkspaceSidebar>,'InboxPanel'|'GastroRecentRecordsPanel'|'GastroUpcomingAppointmentsPanel'>) {
   // Gastro mounts its clinical quick access once from the product layout.
   // Page-level shells may still render this compatibility wrapper.
-  return props.globalGastro ? <OrbitWorkspaceSidebar {...props}/> : null;
+  return props.globalGastro ? <OrbitWorkspaceSidebar {...props} InboxPanel={InboxPanel} GastroRecentRecordsPanel={GastroRecentRecordsPanel} GastroUpcomingAppointmentsPanel={GastroUpcomingAppointmentsPanel}/> : null;
 }

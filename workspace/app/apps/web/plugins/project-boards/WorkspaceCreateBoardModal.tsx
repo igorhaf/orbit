@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {Modal} from '@/components/ui';
+import {Modal} from '@/components/modal';
 import {api,boardColors,ProjectEnvironment} from '@/lib/api';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 

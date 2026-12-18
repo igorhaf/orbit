@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.153",
+  "version": "1.19.158",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -1750,6 +1750,10 @@
       {
         "source": "src/execution/knowledge-consistency.ts",
         "target": "apps/api/src/execution/knowledge-consistency.ts"
+      },
+      {
+        "source": "src/execution/executor-composition.ts",
+        "target": "apps/api/src/execution/executor-composition.ts"
       }
     ]
   }

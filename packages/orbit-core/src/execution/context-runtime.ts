@@ -3,7 +3,7 @@ import {dirname,join} from 'node:path';
 import {ContextCompatibility,ContextManifest,ContextManifestIdentity,ContextManifestRepository,ContextObject,ContextScope,ContextSource,CurrentContextObservation,StoredContextManifest,compareContextManifest,createContextManifest,hashContextText,hashContextValue,assertContextManifestIntegrity} from './context-manifest';
 import {IsolatedCheckoutRequest} from './isolated-checkout';
 import {runManagedProcess} from './managed-process';
-import {PluginRegistry} from './registries';
+import type {PluginRegistry} from './registries';
 import {coreVersion,inheritedCoreCompatibility} from '../plugins/core-compatibility';
 import {orbitContextRuntime} from '../orbit-architecture';
 

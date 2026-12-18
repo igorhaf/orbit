@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-18T21:42:31.761668+00:00",
+  "capturedAt": "2026-12-18T22:34:50.598470+00:00",
   "baselineCommit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
-  "currentHead": "a60c067e99ac83d3316324c686bbdb1c6dd55195",
+  "currentHead": "2ffc374d84c4e27ac27de55e27e3df3685ff85fd",
   "scope": "Comparação de blobs versionados do commit inicial com arquivos relevantes atuais, incluindo itens não rastreados no checkout. A working tree inicial já continha 696 entradas, logo a diferença de blobs não permite atribuir toda alteração exclusivamente ao Goal. Estados operacionais anteriores são documentados no relatório inicial e nos recibos históricos. A classificação IMPLEMENTADO indica código identificado, não uma certificação de todas as operações.",
   "classificationSummary": {
     "IMPLEMENTADO": 53,
@@ -19,21 +19,21 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 306,
       "baselineProjectionFiles": 1309,
-      "currentFiles": 406,
+      "currentFiles": 407,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 103,
-        "modified": 92,
+        "added": 104,
+        "modified": 97,
         "removed": 3,
-        "unchanged": 211
+        "unchanged": 206
       },
       "status": "IMPLEMENTADO",
       "contracts": [
         "packages/orbit-core/src/plugins/contract.ts"
       ],
       "observedContracts": {
-        "declarations": 1465,
-        "types": 360,
+        "declarations": 1486,
+        "types": 368,
         "routes": 300,
         "schemaDeclarations": 0,
         "plugins": 192
@@ -58,13 +58,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 115,
       "baselineProjectionFiles": 434,
-      "currentFiles": 140,
+      "currentFiles": 142,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 27,
-        "modified": 12,
+        "added": 29,
+        "modified": 36,
         "removed": 2,
-        "unchanged": 101
+        "unchanged": 77
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -72,7 +72,7 @@
         "packages/orbit-ui/src/components/card-facets.tsx"
       ],
       "observedContracts": {
-        "declarations": 343,
+        "declarations": 349,
         "types": 110,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -478,13 +478,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 783,
       "baselineProjectionFiles": 0,
-      "currentFiles": 933,
+      "currentFiles": 936,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 162,
-        "modified": 157,
+        "added": 165,
+        "modified": 187,
         "removed": 12,
-        "unchanged": 614
+        "unchanged": 584
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -492,8 +492,8 @@
         "forge/app/apps/api/src/orbit-architecture.ts"
       ],
       "observedContracts": {
-        "declarations": 2335,
-        "types": 549,
+        "declarations": 2362,
+        "types": 557,
         "routes": 485,
         "schemaDeclarations": 771,
         "plugins": 68
@@ -512,13 +512,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 792,
       "baselineProjectionFiles": 0,
-      "currentFiles": 943,
+      "currentFiles": 946,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 159,
-        "modified": 179,
+        "added": 162,
+        "modified": 209,
         "removed": 8,
-        "unchanged": 605
+        "unchanged": 575
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -526,8 +526,8 @@
         "workspace/app/apps/api/src/orbit-architecture.ts"
       ],
       "observedContracts": {
-        "declarations": 2365,
-        "types": 558,
+        "declarations": 2392,
+        "types": 567,
         "routes": 500,
         "schemaDeclarations": 770,
         "plugins": 56
@@ -550,9 +550,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 28,
-        "modified": 21,
+        "modified": 22,
         "removed": 3,
-        "unchanged": 33
+        "unchanged": 32
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -560,8 +560,8 @@
         "packages/orbit-core/src/execution/registries.ts"
       ],
       "observedContracts": {
-        "declarations": 294,
-        "types": 56,
+        "declarations": 298,
+        "types": 59,
         "routes": 72,
         "schemaDeclarations": 0,
         "plugins": 128
@@ -585,13 +585,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 463,
       "baselineProjectionFiles": 1859,
-      "currentFiles": 660,
+      "currentFiles": 663,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 202,
-        "modified": 110,
+        "added": 205,
+        "modified": 139,
         "removed": 5,
-        "unchanged": 348
+        "unchanged": 319
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -600,8 +600,8 @@
         "packages/orbit-core/src/plugins/plugin-lifecycle.ts"
       ],
       "observedContracts": {
-        "declarations": 2054,
-        "types": 549,
+        "declarations": 2081,
+        "types": 557,
         "routes": 316,
         "schemaDeclarations": 182,
         "plugins": 204
@@ -1297,8 +1297,8 @@
         "packages/orbit-core/sql/migrations/325_discovery_review_authority.sql"
       ],
       "observedContracts": {
-        "declarations": 42,
-        "types": 14,
+        "declarations": 43,
+        "types": 15,
         "routes": 9,
         "schemaDeclarations": 17,
         "plugins": 0
@@ -1443,7 +1443,7 @@
         "packages/orbit-core/src/execution/context-bridge.ts"
       ],
       "observedContracts": {
-        "declarations": 50,
+        "declarations": 51,
         "types": 20,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -1704,8 +1704,8 @@
         "packages/orbit-core/src/execution/context-bridge-mcp.ts"
       ],
       "observedContracts": {
-        "declarations": 33,
-        "types": 14,
+        "declarations": 34,
+        "types": 13,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -1811,7 +1811,7 @@
         "packages/orbit-core/src/execution/knowledge-host.ts"
       ],
       "observedContracts": {
-        "declarations": 33,
+        "declarations": 36,
         "types": 13,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -1847,8 +1847,8 @@
         "packages/orbit-core/src/execution/model-router.ts"
       ],
       "observedContracts": {
-        "declarations": 8,
-        "types": 4,
+        "declarations": 11,
+        "types": 6,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -1951,8 +1951,8 @@
         "packages/orbit-core/src/execution/types.ts"
       ],
       "observedContracts": {
-        "declarations": 25,
-        "types": 18,
+        "declarations": 27,
+        "types": 20,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -2686,13 +2686,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 749,
       "baselineProjectionFiles": 0,
-      "currentFiles": 868,
+      "currentFiles": 871,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 125,
-        "modified": 147,
+        "added": 128,
+        "modified": 182,
         "removed": 6,
-        "unchanged": 596
+        "unchanged": 561
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -2700,8 +2700,8 @@
         "products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts"
       ],
       "observedContracts": {
-        "declarations": 2279,
-        "types": 536,
+        "declarations": 2306,
+        "types": 544,
         "routes": 490,
         "schemaDeclarations": 763,
         "plugins": 56
@@ -2726,13 +2726,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 689,
       "baselineProjectionFiles": 0,
-      "currentFiles": 936,
+      "currentFiles": 939,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 256,
-        "modified": 149,
+        "added": 259,
+        "modified": 179,
         "removed": 9,
-        "unchanged": 531
+        "unchanged": 501
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -2740,8 +2740,8 @@
         "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts"
       ],
       "observedContracts": {
-        "declarations": 2446,
-        "types": 578,
+        "declarations": 2473,
+        "types": 586,
         "routes": 544,
         "schemaDeclarations": 847,
         "plugins": 60
@@ -2839,9 +2839,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 58,
-        "modified": 40,
+        "modified": 41,
         "removed": 8,
-        "unchanged": 64
+        "unchanged": 63
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -2849,8 +2849,8 @@
         "forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts"
       ],
       "observedContracts": {
-        "declarations": 565,
-        "types": 121,
+        "declarations": 569,
+        "types": 124,
         "routes": 121,
         "schemaDeclarations": 0,
         "plugins": 51
@@ -2873,9 +2873,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 0,
-        "modified": 8,
+        "modified": 11,
         "removed": 1,
-        "unchanged": 31
+        "unchanged": 28
       },
       "status": "PARCIAL",
       "contracts": [
@@ -2883,8 +2883,8 @@
         "packages/orbit-ui/src/lib/api.ts"
       ],
       "observedContracts": {
-        "declarations": 126,
-        "types": 50,
+        "declarations": 127,
+        "types": 51,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -2938,13 +2938,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 376,
       "baselineProjectionFiles": 0,
-      "currentFiles": 481,
+      "currentFiles": 482,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 109,
-        "modified": 126,
+        "added": 110,
+        "modified": 131,
         "removed": 4,
-        "unchanged": 246
+        "unchanged": 241
       },
       "status": "PARCIAL",
       "contracts": [
@@ -2952,8 +2952,8 @@
         "packages/orbit-core/src/execution/execution.service.ts"
       ],
       "observedContracts": {
-        "declarations": 1915,
-        "types": 436,
+        "declarations": 1936,
+        "types": 444,
         "routes": 500,
         "schemaDeclarations": 0,
         "plugins": 56
@@ -2972,13 +2972,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 383,
       "baselineProjectionFiles": 0,
-      "currentFiles": 477,
+      "currentFiles": 478,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 97,
-        "modified": 113,
+        "added": 98,
+        "modified": 121,
         "removed": 3,
-        "unchanged": 267
+        "unchanged": 259
       },
       "status": "PARCIAL",
       "contracts": [
@@ -2986,8 +2986,8 @@
         "products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts"
       ],
       "observedContracts": {
-        "declarations": 1865,
-        "types": 419,
+        "declarations": 1886,
+        "types": 427,
         "routes": 490,
         "schemaDeclarations": 0,
         "plugins": 56
@@ -3007,20 +3007,20 @@
       "baselineFiles": 1,
       "baselineProjectionFiles": 4,
       "currentFiles": 1,
-      "change": "Fonte idêntica ao commit inicial",
+      "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 0,
-        "modified": 0,
+        "modified": 1,
         "removed": 0,
-        "unchanged": 1
+        "unchanged": 0
       },
       "status": "PARCIAL",
       "contracts": [
         "packages/orbit-core/src/plugins/contract.ts"
       ],
       "observedContracts": {
-        "declarations": 26,
-        "types": 26,
+        "declarations": 30,
+        "types": 29,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -3039,13 +3039,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 389,
       "baselineProjectionFiles": 0,
-      "currentFiles": 501,
+      "currentFiles": 502,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 120,
-        "modified": 116,
+        "added": 121,
+        "modified": 121,
         "removed": 8,
-        "unchanged": 265
+        "unchanged": 260
       },
       "status": "PARCIAL",
       "contracts": [
@@ -3053,8 +3053,8 @@
         "packages/orbit-core/src/execution/codex-executor.ts"
       ],
       "observedContracts": {
-        "declarations": 1932,
-        "types": 433,
+        "declarations": 1953,
+        "types": 441,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 68
@@ -3120,7 +3120,7 @@
       ],
       "observedContracts": {
         "declarations": 12,
-        "types": 7,
+        "types": 4,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -3152,8 +3152,8 @@
         "packages/orbit-core/src/execution/agent-resolution-policy.ts"
       ],
       "observedContracts": {
-        "declarations": 6,
-        "types": 4,
+        "declarations": 9,
+        "types": 7,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -3251,8 +3251,8 @@
         "packages/orbit-core/src/execution/agent-resolution-policy.ts"
       ],
       "observedContracts": {
-        "declarations": 6,
-        "types": 4,
+        "declarations": 9,
+        "types": 7,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -3285,7 +3285,7 @@
       ],
       "observedContracts": {
         "declarations": 12,
-        "types": 7,
+        "types": 4,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -3319,7 +3319,7 @@
       ],
       "observedContracts": {
         "declarations": 12,
-        "types": 5,
+        "types": 4,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -3389,7 +3389,7 @@
       ],
       "observedContracts": {
         "declarations": 57,
-        "types": 13,
+        "types": 12,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -3508,20 +3508,20 @@
       "baselineFiles": 1,
       "baselineProjectionFiles": 4,
       "currentFiles": 1,
-      "change": "Fonte idêntica ao commit inicial",
+      "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 0,
-        "modified": 0,
+        "modified": 1,
         "removed": 0,
-        "unchanged": 1
+        "unchanged": 0
       },
       "status": "PARCIAL",
       "contracts": [
         "packages/orbit-core/src/plugins/contract.ts"
       ],
       "observedContracts": {
-        "declarations": 26,
-        "types": 26,
+        "declarations": 30,
+        "types": 29,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -3540,13 +3540,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 389,
       "baselineProjectionFiles": 0,
-      "currentFiles": 501,
+      "currentFiles": 502,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 120,
-        "modified": 116,
+        "added": 121,
+        "modified": 121,
         "removed": 8,
-        "unchanged": 265
+        "unchanged": 260
       },
       "status": "PARCIAL",
       "contracts": [
@@ -3554,8 +3554,8 @@
         "forge/app/apps/api/src/architecture-observability.ts"
       ],
       "observedContracts": {
-        "declarations": 1963,
-        "types": 439,
+        "declarations": 1984,
+        "types": 447,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 68

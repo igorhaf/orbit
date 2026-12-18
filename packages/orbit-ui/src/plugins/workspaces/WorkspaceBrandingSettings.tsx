@@ -2,7 +2,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { api, send } from '@/lib/api';
-import { accessButton as button, accessInput as input, accessPanel as panel } from '@/components/access-shell';
+import {accessButton as button, accessInput as input, accessPanel as panel} from '@/lib/access-styles';
 
 type Branding = {
   workspace_id: string; public_name: string | null; logo_url: string | null;

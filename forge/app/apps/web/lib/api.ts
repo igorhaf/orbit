@@ -1,3 +1,4 @@
+export type AppBrand={app_name:string;icon_kind:'orbit'|'tree_of_life'|'custom';custom_icon_data:string|null;login_tagline:string;login_description:string;login_benefits:string[]};
 export type CardFacetName = 'management' | 'development';
 export type CardFacet = { facet: CardFacetName; revision: number; content: Record<string, unknown>; empty: boolean; legacy_pending: boolean; origin?: string; provenance?: Record<string, unknown> };
 export type CardFacets = Record<CardFacetName, CardFacet>;

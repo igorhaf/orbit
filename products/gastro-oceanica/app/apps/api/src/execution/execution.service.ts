@@ -15,8 +15,7 @@ import {assertExecutionDecision,executionDecision,revalidateExecutionConfigurati
 import {AGENT_SEMANTIC_SUGGESTER,principalAgentHistorySql,resolveExecutionAgent,authorizedRecoverySpecialist,specialistRecoveryResolution,type AgentHistory,type AgentResolutionReceipt,type AgentSemanticSuggester} from './agent-resolution';
 import {agentResolutionPolicy} from './agent-resolution-policy';
 import {applyRecoveryGuidance,capturedRecoveryAttempt,diagnoseRecoveryFailure,planExecutionRecovery,projectRecoveryPolicy,recoveryDiagnostic,type RecoveryAttempt,type RecoveryDiagnostic,type RecoveryPolicy} from './execution-recovery';
-import {modelRoutingPolicy,resolveExecutionModel,priorModelCapacityEvidence,type ModelRoutingReceipt,type ModelHistory,type ModelCapacityAttempt} from './model-router';
-import {CodexAiService} from '../plugins/ai/codex-provider';
+import {MODEL_CATALOG,modelRoutingPolicy,resolveExecutionModel,priorModelCapacityEvidence,type ModelCatalog,type ModelRoutingReceipt,type ModelHistory,type ModelCapacityAttempt} from './model-router';
 import {capturedTokenBudget,planTokenBudget,recordedPromptBudgetHistorySql,revisionBudgetHistory,type TokenBudgetPlan,type ExecutionUsage} from './token-budget';
 import {contextTechnicalState,executionContextIdentity,manifestForExecution,relevantPluginSources,currentContext,verifyRunContext,finalRunContext,contextManifestDto,contextJson} from './context-runtime';
 import type {IsolatedCheckoutRequest} from './isolated-checkout';
@@ -44,15 +43,14 @@ import {ProjectRegistry,stringList} from './project-registry';
 import {compilerPolicyForManifest} from './context-compiler-host';
 import type {ContextCompilerPolicy} from './context-compiler';
 import {ContextBuilder} from './context-builder';
-import {ExecutorRegistry,PluginRegistry,filesystemPlugin} from './registries';
-import {CodexExecutor,codexExecutionEnvelope} from './codex-executor';
-import {contextDeliveryDescriptor,prepareContextDelivery} from './context-delivery';
+import {type ExecutorRegistry,PluginRegistry,filesystemPlugin} from './registries';
+import {EXECUTOR_COMPOSITION,composeExecutionAdapters,type ExecutorComposition} from './executor-composition';
+import {contextDeliveryDescriptor,prepareContextDelivery,codexExecutionEnvelope} from './context-delivery';
 import {assertAiCodeDevelopmentAllowed,assertLocalCodeExecutionAllowed,canExecuteCodeLocally} from './runtime-code-policy';
 import {Run,RunRepository} from './run-repository';
 import {emptyConfig,ExecutionConfig,ExecutionInput,ExecutionResult,permissions} from './types';
 import {validateConfig} from './config';
 import {containsSecretText,readResource,redact,safePath} from './security';
-import {PluginActionExecutor} from './plugin-action-executor';
 import {PluginNotifications} from '../plugins/notifications';
 import {assertForgeExecutor,forgeRunDispatchDigest,ForgeRunDispatch} from './forge-run-contract';
 import {WorkspaceRunRepository,WorkspaceRun,WorkspaceRunInput,validateWorkspaceRunInput} from './workspace-run-repository';
@@ -93,18 +91,17 @@ export type ExecutionSnapshotContributor={id:string;capture:(client:PoolClient,c
 
 @Injectable()
 export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
-  readonly contextManifests:ContextManifestRepository;readonly executors=new ExecutorRegistry();readonly plugins:PluginRegistry;readonly runs:RunRepository;readonly workspaceRuns:WorkspaceRunRepository;readonly context:ContextBuilder;
+  readonly contextManifests:ContextManifestRepository;readonly executors:ExecutorRegistry;readonly plugins:PluginRegistry;readonly runs:RunRepository;readonly workspaceRuns:WorkspaceRunRepository;readonly context:ContextBuilder;
   private timer?:ReturnType<typeof setInterval>;private active=false;private stopping=false;private nextRecoveryPollAt=0;
   private controllers=new Map<string,AbortController>();
   private workspaceRunControllers=new Map<string,AbortController>();
   private remoteContextBridges=new Map<string,{actorId:string;dispatchDigest:string;owner:string;bridge:Awaited<ReturnType<typeof openContextBridge>>;controller:AbortController;expiry:ReturnType<typeof setTimeout>}>();
   private notifications:PluginNotifications;
-  constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(ProjectRegistry) private projects:ProjectRegistry,@Inject(OrbitEvents) private events:OrbitEvents,@Inject(PluginRegistry) plugins:PluginRegistry,@Optional() @Inject(PluginNotifications) notifications?:PluginNotifications,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(EXECUTION_SNAPSHOT_CONTRIBUTORS) private snapshotContributors?:ExecutionSnapshotContributor[],@Optional() @Inject(AGENT_SEMANTIC_SUGGESTER) private semanticAgentSuggester?:AgentSemanticSuggester,@Optional() @Inject(CodexAiService) private modelCatalog?:CodexAiService){
+  constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(ProjectRegistry) private projects:ProjectRegistry,@Inject(OrbitEvents) private events:OrbitEvents,@Inject(PluginRegistry) plugins:PluginRegistry,@Optional() @Inject(PluginNotifications) notifications?:PluginNotifications,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(EXECUTION_SNAPSHOT_CONTRIBUTORS) private snapshotContributors?:ExecutionSnapshotContributor[],@Optional() @Inject(AGENT_SEMANTIC_SUGGESTER) private semanticAgentSuggester?:AgentSemanticSuggester,@Optional() @Inject(MODEL_CATALOG) private modelCatalog?:ModelCatalog,@Optional() @Inject(EXECUTOR_COMPOSITION) executorComposition?:ExecutorComposition){
     this.plugins=plugins;this.contextManifests=new ContextManifestRepository(db);
     this.notifications=notifications||new PluginNotifications(this.db);
     this.runs=new RunRepository(db);this.workspaceRuns=new WorkspaceRunRepository(db);this.context=new ContextBuilder(db,projects);
-    this.executors.register(new CodexExecutor(()=>this.plugins.isEnabled('ai')));
-    this.executors.register(new PluginActionExecutor(this.plugins,this.notifications));
+    this.executors=(executorComposition??composeExecutionAdapters)(this.plugins,this.notifications);
     this.plugins.register(filesystemPlugin());
   }
   private async captureExecutionSnapshots(client:PoolClient,runId:string,cardId:string){

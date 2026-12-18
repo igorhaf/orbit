@@ -14,17 +14,17 @@ const postgresBin = process.env.ORBIT_TEST_PG_BINDIR || '/usr/lib/postgresql/16/
 const supported = ['initdb', 'pg_ctl'].every(binary => existsSync(join(postgresBin, binary)));
 const workspace = '00000000-0000-4000-8000-000000000010';
 
-test('Gastro completed-attendance report reads authorized current records in a disposable PostgreSQL 16 cluster', { timeout: 45000, skip: !supported && 'PostgreSQL 16 binaries are unavailable; set ORBIT_TEST_PG_BINDIR.' }, async () => {
+test('Gastro completed-attendance report reads authorized current records in a disposable PostgreSQL 16 cluster', { timeout: 90000, skip: !supported && 'PostgreSQL 16 binaries are unavailable; set ORBIT_TEST_PG_BINDIR.' }, async () => {
   const directory = await mkdtemp(join(tmpdir(), 'orbit-gastro-reports-'));
   const data = join(directory, 'data');
   const port = 55447;
   const run = (binary: string, args: string[]) => execFileSync(join(postgresBin, binary), args, {
-    env: { PATH: '/usr/bin:/bin', LANG: 'C' }, timeout: 15000, stdio: 'pipe',
+    env: { PATH: '/usr/bin:/bin', LANG: 'C' }, timeout: 60000, stdio: 'pipe',
   });
   let running = false;
   let pool: PgPool | undefined;
   try {
-    run('initdb', ['-D', data, '-U', userInfo().username, '-A', 'trust', '--no-locale']);
+    run('initdb', ['-D', data, '-U', userInfo().username, '-A', 'trust', '--no-locale', '--no-sync']);
     run('pg_ctl', ['-D', data, '-l', join(directory, 'postgres.log'), '-o',
       `-k ${directory} -p ${port} -c listen_addresses='' -c unix_socket_permissions=0700`, '-w', 'start']);
     running = true;

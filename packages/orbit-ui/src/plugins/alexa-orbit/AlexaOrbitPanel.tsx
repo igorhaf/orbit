@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {api,send} from '@/lib/api';
-import {Modal} from '@/components/ui';
+import {Modal} from '@/components/modal';
 import {VaultConstantSelect} from '@/components/vault-constant-select';
 type Destination={boardId:string;columnId:string};
 type Config={aiEffort?:'low'|'medium'|'high';skillId:string;allowedUserIds:string[];publicEndpoint:string;timeZone:string;taskDestination:Destination|null;purchaseDestination:Destination|null;appointmentDestination:{calendarId:string;boardId?:string;columnId?:string}|null;developmentSimulation:boolean};

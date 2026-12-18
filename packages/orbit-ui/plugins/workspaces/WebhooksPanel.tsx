@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api, send } from "@/lib/api";
-import { accessButton as button, accessInput as input } from "@/components/access-shell";
+import {accessButton as button, accessInput as input} from "@/lib/access-styles";
 
 type Delivery = { id: string; event_type: string; status: string; attempt_count: number; last_error: string | null; created_at: string };
 type Subscription = { id: string; endpoint: string; event_types: string[]; active: boolean; deliveries: Delivery[] };

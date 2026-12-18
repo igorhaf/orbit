@@ -42,6 +42,7 @@ if(process.argv.includes('--dictionary')){
  const label=id=>nodes[id]?.label||id;
  const lines=[];
  lines.push('# Dicionário arquitetural do Órbita\n\nGerado do Architecture Registry. Os contratos esperados estão separados das evidências de implementação, relações de fluxo e instrumentação disponível. Uma referência de entrega pode cobrir somente parte da responsabilidade. As métricas efetivas são consultadas no OAM em tempo de execução.\n\n');
+ if(registry.dependencyAudit){const audit=registry.dependencyAudit;lines.push(`\n## Auditoria de dependências\n\n${audit.sourceCycles} ciclos de fonte, ${audit.eagerCycles} ciclos na emissão JavaScript e ${audit.layerViolations} vínculos entre camadas sujeitos a conciliação. ${audit.responsibilityCoverage.classified} fontes têm papel de camada declarado ou revisado e ${audit.responsibilityCoverage.unclassified} ainda requerem classificação. Evidência: [inventário de fontes](<${audit.evidence.replace('Data Doc/','')}>).\n`);}
  const render=(node,ancestors=[])=>{
   const indent='  '.repeat(ancestors.length);
   const title=[...ancestors,node.label].join(' / ');

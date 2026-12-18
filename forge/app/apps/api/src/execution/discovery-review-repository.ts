@@ -1,10 +1,11 @@
+import type {DiscoveryReviewOrigin} from './discovery-review';
 import {EditorialSourceError,editorialApprovalStillApplicable,type ResolvedEditorialConditions,type EditorialSourceReference} from './discovery-review-sources';
 import {canonicalContextJson,hashContextValue,contextQueryRows,type ContextQueryResultClient,type ContextQueryRow} from './context-manifest';
 import {DiscoveryReviewError,initialDiscoveryReview,resolveDiscoveryReviewRetry,discoveryPublicationEligibility,type DiscoveryReviewCommand,type DiscoveryReviewDecision,type DiscoveryReviewSnapshot,type DiscoveryReviewPolicy,type DiscoveryEvidenceCompatibility} from './discovery-review';
 
 export type DiscoveryReviewConnection=ContextQueryResultClient&{release:()=>void};
 export type DiscoveryReviewPool={connect:()=>Promise<DiscoveryReviewConnection>};
-export type DiscoveryReviewOrigin={discoveryId:string;queue:'card_runs'|'card_ai_runs'};
+export type {DiscoveryReviewOrigin} from './discovery-review';
 /** Host-supplied assessment only. Historical Journal evidence is not a positive assessment.
  * This callback and all repository methods confer no authentication/authorization. */
 export type DiscoveryReviewEvidenceResolver=(origin:DiscoveryReviewOrigin,db:ContextQueryResultClient)=>Promise<DiscoveryEvidenceCompatibility>;

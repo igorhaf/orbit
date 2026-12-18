@@ -1,0 +1,157 @@
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {extname,resolve} from 'node:path';
+
+// Iterative Kosaraju: no recursive traversal depth limit, linear graph work.
+export function dependencyCycles(edges){
+  const outgoing=new Map(),incoming=new Map();
+  for(const {from,to} of edges){
+    if(!outgoing.has(from))outgoing.set(from,[]);
+    if(!outgoing.has(to))outgoing.set(to,[]);
+    if(!incoming.has(from))incoming.set(from,[]);
+    if(!incoming.has(to))incoming.set(to,[]);
+    outgoing.get(from).push(to);incoming.get(to).push(from);
+  }
+  const visited=new Set(),completed=[];
+  for(const start of [...outgoing.keys()].sort()){
+    if(visited.has(start))continue;
+    visited.add(start);
+    const stack=[{node:start,next:0}];
+    while(stack.length){
+      const frame=stack.at(-1),neighbors=outgoing.get(frame.node);
+      if(frame.next<neighbors.length){
+        const next=neighbors[frame.next++];
+        if(!visited.has(next)){visited.add(next);stack.push({node:next,next:0});}
+      }else{completed.push(frame.node);stack.pop();}
+    }
+  }
+  const assigned=new Set(),cycles=[];
+  for(const start of completed.reverse()){
+    if(assigned.has(start))continue;
+    const component=[],stack=[start];assigned.add(start);
+    while(stack.length){
+      const node=stack.pop();component.push(node);
+      for(const parent of incoming.get(node))if(!assigned.has(parent)){assigned.add(parent);stack.push(parent);}
+    }
+    if(component.length>1||outgoing.get(start).includes(start))cycles.push(component.sort());
+  }
+  return cycles.sort((left,right)=>left[0].localeCompare(right[0]));
+}
+
+// Inspect literal import/export/require syntax. Function bodies defer requires;
+// dynamic import() is reported separately even if it appears at top level.
+function importModes(ts,filename,text){
+  const source=ts.createSourceFile(filename,text,ts.ScriptTarget.Latest,true);
+  const modes=new Map(),rank={type:0,deferred:1,eager:2};
+  const observe=(specifier,mode)=>{
+    if(!modes.has(specifier)||rank[mode]>rank[modes.get(specifier)])modes.set(specifier,mode);
+  };
+  function visit(node,inFunction=false){
+    if(ts.isImportDeclaration(node)&&ts.isStringLiteralLike(node.moduleSpecifier)){
+      const clause=node.importClause,bindings=clause?.namedBindings;
+      const onlyTypes=clause?.isTypeOnly||(!clause?.name&&bindings&&ts.isNamedImports(bindings)&&bindings.elements.length>0&&bindings.elements.every(item=>item.isTypeOnly));
+      observe(node.moduleSpecifier.text,onlyTypes?'type':'eager');
+    }else if(ts.isExportDeclaration(node)&&node.moduleSpecifier&&ts.isStringLiteralLike(node.moduleSpecifier)){
+      const exports=node.exportClause;
+      const onlyTypes=node.isTypeOnly||(exports&&ts.isNamedExports(exports)&&exports.elements.length>0&&exports.elements.every(item=>item.isTypeOnly));
+      observe(node.moduleSpecifier.text,onlyTypes?'type':'eager');
+    }else if(ts.isImportTypeNode(node)&&ts.isLiteralTypeNode(node.argument)&&ts.isStringLiteralLike(node.argument.literal)){
+      observe(node.argument.literal.text,'type');
+    }else if(ts.isImportEqualsDeclaration(node)&&ts.isExternalModuleReference(node.moduleReference)&&node.moduleReference.expression&&ts.isStringLiteralLike(node.moduleReference.expression)){
+      observe(node.moduleReference.expression.text,node.isTypeOnly?'type':inFunction?'deferred':'eager');
+    }else if(ts.isCallExpression(node)&&node.arguments.length&&ts.isStringLiteralLike(node.arguments[0])){
+      if(node.expression.kind===ts.SyntaxKind.ImportKeyword)observe(node.arguments[0].text,'deferred');
+      else if(ts.isIdentifier(node.expression)&&node.expression.text==='require')observe(node.arguments[0].text,inFunction?'deferred':'eager');
+    }
+    ts.forEachChild(node,child=>visit(child,inFunction||ts.isFunctionLike(node)));
+  }
+  visit(source);
+  return modes;
+}
+
+function sourceModes(root,ts){
+  const cache=new Map(),observations=new Map();
+  return {
+    classify(edge){
+      let result=observations.get(edge.from);
+      if(!result){
+        const text=readFileSync(resolve(root,edge.from),'utf8'),extension=extname(edge.from);
+        // API emits decorator metadata. The Web runtime erases types without it.
+        // ESNext emission keeps the import/require distinction available to the audit.
+        const api=edge.from.includes('/apps/api/')||edge.from.startsWith('packages/')&&!edge.from.startsWith('packages/orbit-ui/');
+        const key=[createHash('sha256').update(text).digest('hex'),extension,api?'api':'web'].join(':');
+        result=cache.get(key);
+        if(!result){
+          const syntax=importModes(ts,edge.from,text);
+          const emitted=/\.[cm]?tsx?$/.test(extension)?ts.transpileModule(text,{fileName:edge.from,compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,jsx:ts.JsxEmit.ReactJSX,experimentalDecorators:api,emitDecoratorMetadata:api}}).outputText:text;
+          result={syntax,emitted:importModes(ts,'emitted.js',emitted)};cache.set(key,result);
+        }
+        observations.set(edge.from,result);
+      }
+      const emitted=result.emitted.get(edge.specifier),syntax=result.syntax.get(edge.specifier);
+      return emitted==='eager'||emitted==='deferred'?emitted:syntax==='type'?'type-only':syntax?'erased':'unclassified';
+    },
+    counts(){return {observedFiles:observations.size,uniqueSourceAnalyses:cache.size,reusedAnalyses:observations.size-cache.size};}
+  };
+}
+
+function groupedCycles(cycles,canonical){
+  const groups=new Map();
+  for(const members of cycles){
+    const sources=[...new Set(members.map(path=>canonical(path)))].sort();
+    const key=JSON.stringify(sources),group=groups.get(key)||{sources,occurrences:[]};
+    group.occurrences.push(members);groups.set(key,group);
+  }
+  return [...groups.values()].sort((a,b)=>a.sources[0].localeCompare(b.sources[0]));
+}
+
+// Boundary restrictions apply only to explicitly identified source layers.
+// Other files are reported by the inventory but require ownership classification.
+const forbiddenLayerDependencies={
+  domain:new Set(['presentation','api','application','adapters','infrastructure']),
+  ports:new Set(['presentation','api','adapters','infrastructure']),
+  application:new Set(['presentation','api','adapters','infrastructure']),
+};
+
+export function auditDependencyCycles(root,ts,nodes,edges,canonical){
+  const imports=edges.filter(edge=>edge.kind==='import');
+  const structural=dependencyCycles(imports);
+  const componentOf=new Map();
+  for(const [index,members] of structural.entries())for(const path of members)componentOf.set(path,index);
+  const classifier=sourceModes(root,ts),internal=[];
+  for(const edge of imports){
+    if(componentOf.has(edge.from)&&componentOf.get(edge.from)===componentOf.get(edge.to))internal.push({...edge,mode:classifier.classify(edge)});
+  }
+  const eager=dependencyCycles(internal.filter(edge=>edge.mode==='eager'));
+  const potential=dependencyCycles(internal.filter(edge=>edge.mode==='eager'||edge.mode==='unclassified'));
+  const violations=[];
+  for(const edge of imports){
+    const from=nodes.get(edge.from)?.responsibilityLayer?.layer,to=nodes.get(edge.to)?.responsibilityLayer?.layer;
+    if(forbiddenLayerDependencies[from]?.has(to))violations.push({...edge,fromLayer:from,toLayer:to,mode:classifier.classify(edge)});
+  }
+  const roleCounts={};
+  for(const node of nodes.values())if(node.responsibilityLayer)roleCounts[node.responsibilityLayer.layer]=(roleCounts[node.responsibilityLayer.layer]||0)+1;
+  const modeCounts={};
+  for(const edge of internal)modeCounts[edge.mode]=(modeCounts[edge.mode]||0)+1;
+  return {schemaVersion:1,sourceGraph:{cycles:structural.length,files:structural.reduce((total,cycle)=>total+cycle.length,0),groups:groupedCycles(structural,canonical)},
+    eagerGraph:{cycles:eager.length,files:eager.reduce((total,cycle)=>total+cycle.length,0),groups:groupedCycles(eager,canonical)},
+    potentialEagerCycles:potential.length,internalModes:modeCounts,internalEdges:internal,layerViolations:violations,
+    analysis:classifier.counts(),responsibilityCoverage:{classified:Object.values(roleCounts).reduce((sum,count)=>sum+count,0),unclassified:nodes.size-Object.values(roleCounts).reduce((sum,count)=>sum+count,0),roles:roleCounts},limitations:['Source cycles include literal imports and reexports, including erased type references. Projection and plugin edges are excluded from the physical runtime graph.', 'Eager edges are observed in isolated TypeScript emission using API decorator metadata or Web type erasure. This is conservative static evidence, not a bundle or runtime trace.', 'Dynamic/computed imports and dependency injection need separate runtime evidence. Only source roles explicitly reviewed or declared by a layer directory are checked for forbidden implementation dependencies. Unclassified and mixed modules are accounted for separately.']};
+}
+
+// Reviewed roles for existing canonical modules. Mixed files and host-specific
+// code keep their observed layer label until their responsibilities are audited.
+const coreRoles={
+  domain:['execution/agent-resolution-policy.ts','execution/token-budget.ts','execution/model-router.ts','execution/context-compiler.ts','execution/discovery-review.ts','plugins/card-impact-policy.ts'],
+  ports:['plugins/contract.ts','plugins/notification-contract.ts','plugins/ai-port.ts','backup-destinations.ts','execution/types.ts','execution/forge-run-contract.ts','execution/knowledge-history-contract.ts','execution/context-delivery.ts'],
+  application:['execution/agent-resolution.ts','execution/project-registry.ts','execution/context-builder.ts','execution/execution-decision.ts','execution/execution.service.ts','execution/discovery-review-application.ts','execution/execution-recovery.ts','backup-service.ts','execution/context-runtime.ts','execution/context-bridge.ts','execution/knowledge-host.ts'],
+  adapters:['google/drive-backup.plugin.ts','plugins/ai/codex-provider.ts','execution/codex-executor.ts','execution/plugin-action-executor.ts','execution/context-bridge-adapter.ts','execution/context-bridge-mcp.ts','execution/forge-run-service-client.ts'],
+  infrastructure:['db.ts','database-backup.ts','config-backup.ts','attachment-backup.ts','vault-backup.ts','execution/discovery-journal-repository.ts','execution/discovery-review-repository.ts','execution/context-bridge-repository.ts','execution/managed-process.ts','execution/workspace-process.ts'],
+};
+const reviewedRoles=new Map(Object.entries(coreRoles).flatMap(([role,paths])=>paths.map(path=>['packages/orbit-core/src/'+path,role])));
+export function responsibilityLayer(path){
+  const reviewed=reviewedRoles.get(path);
+  if(reviewed)return {layer:reviewed,authority:'reviewed-source-role'};
+  const declared=/(?:^|\/)src\/(domain|application|ports|adapters|infrastructure)\//.exec(path)?.[1];
+  return declared?{layer:declared,authority:'declared-directory'}:null;
+}

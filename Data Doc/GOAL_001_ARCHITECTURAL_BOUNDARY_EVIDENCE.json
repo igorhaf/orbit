@@ -1,0 +1,1511 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T22:35:13.379680+00:00",
+  "baseline": "2ffc374d84c4e27ac27de55e27e3df3685ff85fd",
+  "versions": {
+    "core": "1.19.158",
+    "ui": "1.4.159"
+  },
+  "sourceFingerprint": "da6df0accfd62ce792c74fe551fcb85ee7f96094aa168dac912a8eef72ffab43",
+  "baselineCycleAnalysis": {
+    "sourceGraph": {
+      "cycles": 23,
+      "files": 212,
+      "groups": [
+        {
+          "sources": [
+            "forge/app/apps/web/components/branding-defaults.ts",
+            "packages/orbit-ui/src/components/branding.tsx"
+          ],
+          "occurrences": [
+            [
+              "forge/app/apps/web/components/branding-defaults.ts",
+              "forge/app/apps/web/components/branding.tsx"
+            ]
+          ]
+        },
+        {
+          "sources": [
+            "forge/app/apps/web/components/card-dialog.tsx",
+            "forge/app/apps/web/components/orbit-shell-ui.tsx",
+            "forge/app/apps/web/components/ui.tsx",
+            "forge/app/apps/web/plugins/records/ExtensionPage.tsx",
+            "packages/orbit-ui/components/orbit-inbox-panel.tsx",
+            "packages/orbit-ui/plugins/ai/card-ai.tsx",
+            "packages/orbit-ui/src/components/access-shell.tsx",
+            "packages/orbit-ui/src/components/card-attachments.tsx",
+            "packages/orbit-ui/src/components/card-checklists.tsx",
+            "packages/orbit-ui/src/components/card-comments.tsx",
+            "packages/orbit-ui/src/components/card-custom-fields.tsx",
+            "packages/orbit-ui/src/components/card-extras.tsx",
+            "packages/orbit-ui/src/components/card-labels.tsx",
+            "packages/orbit-ui/src/components/card-sections.tsx",
+            "packages/orbit-ui/src/components/git-card-workflow.tsx",
+            "packages/orbit-ui/src/components/rich-text.tsx",
+            "packages/orbit-ui/src/plugins/ai/card-renderers.tsx",
+            "packages/orbit-ui/src/plugins/card-layouts/CardSlot.tsx",
+            "packages/orbit-ui/src/plugins/project-boards/CreateBoardModal.tsx",
+            "packages/orbit-ui/src/plugins/record-cards/RecordBoardContext.tsx",
+            "packages/orbit-ui/src/plugins/records/ExtensionPage.tsx",
+            "packages/orbit-ui/src/plugins/records/SchemaFields.tsx",
+            "packages/orbit-ui/src/plugins/software-development/card-renderers.tsx",
+            "packages/orbit-ui/src/plugins/software-development/git-card-panel.tsx"
+          ],
+          "occurrences": [
+            [
+              "forge/app/apps/web/components/access-shell.tsx",
+              "forge/app/apps/web/components/card-attachments.tsx",
+              "forge/app/apps/web/components/card-checklists.tsx",
+              "forge/app/apps/web/components/card-comments.tsx",
+              "forge/app/apps/web/components/card-custom-fields.tsx",
+              "forge/app/apps/web/components/card-dialog.tsx",
+              "forge/app/apps/web/components/card-extras.tsx",
+              "forge/app/apps/web/components/card-labels.tsx",
+              "forge/app/apps/web/components/card-sections.tsx",
+              "forge/app/apps/web/components/git-card-workflow.tsx",
+              "forge/app/apps/web/components/orbit-inbox-panel.tsx",
+              "forge/app/apps/web/components/orbit-shell-ui.tsx",
+              "forge/app/apps/web/components/rich-text.tsx",
+              "forge/app/apps/web/components/ui.tsx",
+              "forge/app/apps/web/plugins/ai/card-ai.tsx",
+              "forge/app/apps/web/plugins/ai/card-renderers.tsx",
+              "forge/app/apps/web/plugins/card-layouts/CardSlot.tsx",
+              "forge/app/apps/web/plugins/project-boards/CreateBoardModal.tsx",
+              "forge/app/apps/web/plugins/record-cards/RecordBoardContext.tsx",
+              "forge/app/apps/web/plugins/records/ExtensionPage.tsx",
+              "forge/app/apps/web/plugins/records/ExtensionPageBase.tsx",
+              "forge/app/apps/web/plugins/records/SchemaFields.tsx",
+              "forge/app/apps/web/plugins/software-development/card-renderers.tsx",
+              "forge/app/apps/web/plugins/software-development/git-card-panel.tsx"
+            ]
+          ]
+        },
+        {
+          "sources": [
+            "packages/orbit-core/src/backup-service.ts",
+            "packages/orbit-core/src/google/drive-backup.plugin.ts"
+          ],
+          "occurrences": [
+            [
+              "forge/app/apps/api/src/backup-service.ts",
+              "forge/app/apps/api/src/google/drive-backup.plugin.ts"
+            ],
+            [
+              "packages/orbit-core/src/backup-service.ts",
+              "packages/orbit-core/src/google/drive-backup.plugin.ts"
+            ],
+            [
+              "products/gastro-oceanica/app/apps/api/src/backup-service.ts",
+              "products/gastro-oceanica/app/apps/api/src/google/drive-backup.plugin.ts"
+            ],
+            [
+              "products/rumo/app/apps/api/src/backup-service.ts",
+              "products/rumo/app/apps/api/src/google/drive-backup.plugin.ts"
+            ],
+            [
+              "workspace/app/apps/api/src/backup-service.ts",
+              "workspace/app/apps/api/src/google/drive-backup.plugin.ts"
+            ]
+          ]
+        },
+        {
+          "sources": [
+            "packages/orbit-core/src/execution/agent-resolution-policy.ts",
+            "packages/orbit-core/src/execution/agent-resolution.ts",
+            "packages/orbit-core/src/execution/codex-context-bridge.ts",
+            "packages/orbit-core/src/execution/config.ts",
+            "packages/orbit-core/src/execution/context-bridge-host.ts",
+            "packages/orbit-core/src/execution/context-runtime.ts",
+            "packages/orbit-core/src/execution/execution-decision.ts",
+            "packages/orbit-core/src/execution/execution-recovery.ts",
+            "packages/orbit-core/src/execution/knowledge-bridge.ts",
+            "packages/orbit-core/src/execution/knowledge-host.ts",
+            "packages/orbit-core/src/execution/model-router.ts",
+            "packages/orbit-core/src/execution/project-registry.ts",
+            "packages/orbit-core/src/execution/registries.ts",
+            "packages/orbit-core/src/execution/types.ts",
+            "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+            "packages/orbit-core/src/plugins/contract.ts"
+          ],
+          "occurrences": [
+            [
+              "forge/app/apps/api/src/execution/agent-resolution-policy.ts",
+              "forge/app/apps/api/src/execution/agent-resolution.ts",
+              "forge/app/apps/api/src/execution/codex-context-bridge.ts",
+              "forge/app/apps/api/src/execution/config.ts",
+              "forge/app/apps/api/src/execution/context-bridge-host.ts",
+              "forge/app/apps/api/src/execution/context-runtime.ts",
+              "forge/app/apps/api/src/execution/execution-decision.ts",
+              "forge/app/apps/api/src/execution/execution-recovery.ts",
+              "forge/app/apps/api/src/execution/knowledge-bridge.ts",
+              "forge/app/apps/api/src/execution/knowledge-host.ts",
+              "forge/app/apps/api/src/execution/model-router.ts",
+              "forge/app/apps/api/src/execution/project-registry.ts",
+              "forge/app/apps/api/src/execution/registries.ts",
+              "forge/app/apps/api/src/execution/types.ts",
+              "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+              "forge/app/apps/api/src/plugins/contract.ts"
+            ],
+            [
+              "packages/orbit-core/src/execution/agent-resolution-policy.ts",
+              "packages/orbit-core/src/execution/agent-resolution.ts",
+              "packages/orbit-core/src/execution/codex-context-bridge.ts",
+              "packages/orbit-core/src/execution/config.ts",
+              "packages/orbit-core/src/execution/context-bridge-host.ts",
+              "packages/orbit-core/src/execution/context-runtime.ts",
+              "packages/orbit-core/src/execution/execution-decision.ts",
+              "packages/orbit-core/src/execution/execution-recovery.ts",
+              "packages/orbit-core/src/execution/knowledge-bridge.ts",
+              "packages/orbit-core/src/execution/knowledge-host.ts",
+              "packages/orbit-core/src/execution/model-router.ts",
+              "packages/orbit-core/src/execution/project-registry.ts",
+              "packages/orbit-core/src/execution/registries.ts",
+              "packages/orbit-core/src/execution/types.ts",
+              "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+              "packages/orbit-core/src/plugins/contract.ts"
+            ],
+            [
+              "products/gastro-oceanica/app/apps/api/src/execution/agent-resolution-policy.ts",
+              "products/gastro-oceanica/app/apps/api/src/execution/agent-resolution.ts",
+              "products/gastro-oceanica/app/apps/api/src/execution/codex-context-bridge.ts",
+              "products/gastro-oceanica/app/apps/api/src/execution/config.ts",
+              "products/gastro-oceanica/app/apps/api/src/execution/context-bridge-host.ts",
+              "products/gastro-oceanica/app/apps/api/src/execution/context-runtime.ts",
+              "products/gastro-oceanica/app/apps/api/src/execution/execution-decision.ts",
+              "products/gastro-oceanica/app/apps/api/src/execution/execution-recovery.ts",
+              "products/gastro-oceanica/app/apps/api/src/execution/knowledge-bridge.ts",
+              "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
+              "products/gastro-oceanica/app/apps/api/src/execution/model-router.ts",
+              "products/gastro-oceanica/app/apps/api/src/execution/project-registry.ts",
+              "products/gastro-oceanica/app/apps/api/src/execution/registries.ts",
+              "products/gastro-oceanica/app/apps/api/src/execution/types.ts",
+              "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
+              "products/gastro-oceanica/app/apps/api/src/plugins/contract.ts"
+            ],
+            [
+              "products/rumo/app/apps/api/src/execution/agent-resolution-policy.ts",
+              "products/rumo/app/apps/api/src/execution/agent-resolution.ts",
+              "products/rumo/app/apps/api/src/execution/codex-context-bridge.ts",
+              "products/rumo/app/apps/api/src/execution/config.ts",
+              "products/rumo/app/apps/api/src/execution/context-bridge-host.ts",
+              "products/rumo/app/apps/api/src/execution/context-runtime.ts",
+              "products/rumo/app/apps/api/src/execution/execution-decision.ts",
+              "products/rumo/app/apps/api/src/execution/execution-recovery.ts",
+              "products/rumo/app/apps/api/src/execution/knowledge-bridge.ts",
+              "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
+              "products/rumo/app/apps/api/src/execution/model-router.ts",
+              "products/rumo/app/apps/api/src/execution/project-registry.ts",
+              "products/rumo/app/apps/api/src/execution/registries.ts",
+              "products/rumo/app/apps/api/src/execution/types.ts",
+              "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+              "products/rumo/app/apps/api/src/plugins/contract.ts"
+            ],
+            [
+              "workspace/app/apps/api/src/execution/agent-resolution-policy.ts",
+              "workspace/app/apps/api/src/execution/agent-resolution.ts",
+              "workspace/app/apps/api/src/execution/codex-context-bridge.ts",
+              "workspace/app/apps/api/src/execution/config.ts",
+              "workspace/app/apps/api/src/execution/context-bridge-host.ts",
+              "workspace/app/apps/api/src/execution/context-runtime.ts",
+              "workspace/app/apps/api/src/execution/execution-decision.ts",
+              "workspace/app/apps/api/src/execution/execution-recovery.ts",
+              "workspace/app/apps/api/src/execution/knowledge-bridge.ts",
+              "workspace/app/apps/api/src/execution/knowledge-host.ts",
+              "workspace/app/apps/api/src/execution/model-router.ts",
+              "workspace/app/apps/api/src/execution/project-registry.ts",
+              "workspace/app/apps/api/src/execution/registries.ts",
+              "workspace/app/apps/api/src/execution/types.ts",
+              "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
+              "workspace/app/apps/api/src/plugins/contract.ts"
+            ]
+          ]
+        },
+        {
+          "sources": [
+            "packages/orbit-core/src/execution/discovery-review-repository.ts",
+            "packages/orbit-core/src/execution/discovery-review-sources.ts"
+          ],
+          "occurrences": [
+            [
+              "forge/app/apps/api/src/execution/discovery-review-repository.ts",
+              "forge/app/apps/api/src/execution/discovery-review-sources.ts"
+            ],
+            [
+              "packages/orbit-core/src/execution/discovery-review-repository.ts",
+              "packages/orbit-core/src/execution/discovery-review-sources.ts"
+            ],
+            [
+              "products/gastro-oceanica/app/apps/api/src/execution/discovery-review-repository.ts",
+              "products/gastro-oceanica/app/apps/api/src/execution/discovery-review-sources.ts"
+            ],
+            [
+              "products/rumo/app/apps/api/src/execution/discovery-review-repository.ts",
+              "products/rumo/app/apps/api/src/execution/discovery-review-sources.ts"
+            ],
+            [
+              "workspace/app/apps/api/src/execution/discovery-review-repository.ts",
+              "workspace/app/apps/api/src/execution/discovery-review-sources.ts"
+            ]
+          ]
+        },
+        {
+          "sources": [
+            "packages/orbit-ui/components/orbit-inbox-panel.tsx",
+            "packages/orbit-ui/plugins/ai/card-ai.tsx",
+            "packages/orbit-ui/src/components/card-attachments.tsx",
+            "packages/orbit-ui/src/components/card-checklists.tsx",
+            "packages/orbit-ui/src/components/card-comments.tsx",
+            "packages/orbit-ui/src/components/card-custom-fields.tsx",
+            "packages/orbit-ui/src/components/card-extras.tsx",
+            "packages/orbit-ui/src/components/card-labels.tsx",
+            "packages/orbit-ui/src/components/card-sections.tsx",
+            "packages/orbit-ui/src/components/git-card-workflow.tsx",
+            "packages/orbit-ui/src/components/rich-text.tsx",
+            "packages/orbit-ui/src/plugins/ai/card-renderers.tsx",
+            "packages/orbit-ui/src/plugins/card-layouts/CardSlot.tsx",
+            "packages/orbit-ui/src/plugins/project-boards/CreateBoardModal.tsx",
+            "packages/orbit-ui/src/plugins/record-cards/RecordBoardContext.tsx",
+            "packages/orbit-ui/src/plugins/software-development/card-renderers.tsx",
+            "packages/orbit-ui/src/plugins/software-development/git-card-panel.tsx",
+            "products/gastro-oceanica/app/apps/web/components/access-shell.tsx",
+            "products/gastro-oceanica/app/apps/web/components/card-dialog.tsx",
+            "products/gastro-oceanica/app/apps/web/components/orbit-shell-ui.tsx",
+            "products/gastro-oceanica/app/apps/web/components/ui.tsx",
+            "products/gastro-oceanica/app/apps/web/plugins/gastro-clinic/GastroRecordsPageBase.tsx",
+            "products/gastro-oceanica/app/apps/web/plugins/gastro-upcoming-appointments/GastroUpcomingAppointmentsPanel.tsx",
+            "products/gastro-oceanica/app/apps/web/plugins/records/EncounterTimer.tsx",
+            "products/gastro-oceanica/app/apps/web/plugins/records/ExtensionPage.tsx",
+            "products/gastro-oceanica/app/apps/web/plugins/records/ExtensionPageBase.tsx",
+            "products/gastro-oceanica/app/apps/web/plugins/records/GastroInsuranceProviderPatients.tsx",
+            "products/gastro-oceanica/app/apps/web/plugins/records/GastroPatientChart.tsx",
+            "products/gastro-oceanica/app/apps/web/plugins/records/SchemaFields.tsx"
+          ],
+          "occurrences": [
+            [
+              "products/gastro-oceanica/app/apps/web/components/access-shell.tsx",
+              "products/gastro-oceanica/app/apps/web/components/card-attachments.tsx",
+              "products/gastro-oceanica/app/apps/web/components/card-checklists.tsx",
+              "products/gastro-oceanica/app/apps/web/components/card-comments.tsx",
+              "products/gastro-oceanica/app/apps/web/components/card-custom-fields.tsx",
+              "products/gastro-oceanica/app/apps/web/components/card-dialog.tsx",
+              "products/gastro-oceanica/app/apps/web/components/card-extras.tsx",
+              "products/gastro-oceanica/app/apps/web/components/card-labels.tsx",
+              "products/gastro-oceanica/app/apps/web/components/card-sections.tsx",
+              "products/gastro-oceanica/app/apps/web/components/git-card-workflow.tsx",
+              "products/gastro-oceanica/app/apps/web/components/orbit-inbox-panel.tsx",
+              "products/gastro-oceanica/app/apps/web/components/orbit-shell-ui.tsx",
+              "products/gastro-oceanica/app/apps/web/components/rich-text.tsx",
+              "products/gastro-oceanica/app/apps/web/components/ui.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/ai/card-ai.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/ai/card-renderers.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/card-layouts/CardSlot.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/gastro-clinic/GastroRecordsPageBase.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/gastro-upcoming-appointments/GastroUpcomingAppointmentsPanel.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/project-boards/CreateBoardModal.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/record-cards/RecordBoardContext.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/records/EncounterTimer.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/records/ExtensionPage.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/records/ExtensionPageBase.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/records/GastroInsuranceProviderPatients.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/records/GastroPatientChart.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/records/SchemaFields.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/software-development/card-renderers.tsx",
+              "products/gastro-oceanica/app/apps/web/plugins/software-development/git-card-panel.tsx"
+            ]
+          ]
+        },
+        {
+          "sources": [
+            "packages/orbit-ui/components/orbit-inbox-panel.tsx",
+            "packages/orbit-ui/plugins/ai/card-ai.tsx",
+            "packages/orbit-ui/src/components/access-shell.tsx",
+            "packages/orbit-ui/src/components/card-attachments.tsx",
+            "packages/orbit-ui/src/components/card-checklists.tsx",
+            "packages/orbit-ui/src/components/card-comments.tsx",
+            "packages/orbit-ui/src/components/card-custom-fields.tsx",
+            "packages/orbit-ui/src/components/card-extras.tsx",
+            "packages/orbit-ui/src/components/card-labels.tsx",
+            "packages/orbit-ui/src/components/card-sections.tsx",
+            "packages/orbit-ui/src/components/git-card-workflow.tsx",
+            "packages/orbit-ui/src/components/rich-text.tsx",
+            "packages/orbit-ui/src/plugins/ai/card-renderers.tsx",
+            "packages/orbit-ui/src/plugins/card-layouts/CardSlot.tsx",
+            "packages/orbit-ui/src/plugins/project-boards/CreateBoardModal.tsx",
+            "packages/orbit-ui/src/plugins/record-cards/RecordBoardContext.tsx",
+            "packages/orbit-ui/src/plugins/records/ExtensionPage.tsx",
+            "packages/orbit-ui/src/plugins/records/SchemaFields.tsx",
+            "packages/orbit-ui/src/plugins/software-development/card-renderers.tsx",
+            "packages/orbit-ui/src/plugins/software-development/git-card-panel.tsx",
+            "products/rumo/app/apps/web/components/card-dialog.tsx",
+            "products/rumo/app/apps/web/components/orbit-shell-ui.tsx",
+            "products/rumo/app/apps/web/components/ui.tsx",
+            "products/rumo/app/apps/web/plugins/card-layouts/RumoCardPluginSlot.tsx",
+            "products/rumo/app/apps/web/plugins/records/ExtensionPage.tsx"
+          ],
+          "occurrences": [
+            [
+              "products/rumo/app/apps/web/components/access-shell.tsx",
+              "products/rumo/app/apps/web/components/card-attachments.tsx",
+              "products/rumo/app/apps/web/components/card-checklists.tsx",
+              "products/rumo/app/apps/web/components/card-comments.tsx",
+              "products/rumo/app/apps/web/components/card-custom-fields.tsx",
+              "products/rumo/app/apps/web/components/card-dialog.tsx",
+              "products/rumo/app/apps/web/components/card-extras.tsx",
+              "products/rumo/app/apps/web/components/card-labels.tsx",
+              "products/rumo/app/apps/web/components/card-sections.tsx",
+              "products/rumo/app/apps/web/components/git-card-workflow.tsx",
+              "products/rumo/app/apps/web/components/orbit-inbox-panel.tsx",
+              "products/rumo/app/apps/web/components/orbit-shell-ui.tsx",
+              "products/rumo/app/apps/web/components/rich-text.tsx",
+              "products/rumo/app/apps/web/components/ui.tsx",
+              "products/rumo/app/apps/web/plugins/ai/card-ai.tsx",
+              "products/rumo/app/apps/web/plugins/ai/card-renderers.tsx",
+              "products/rumo/app/apps/web/plugins/card-layouts/CardSlot.tsx",
+              "products/rumo/app/apps/web/plugins/card-layouts/RumoCardPluginSlot.tsx",
+              "products/rumo/app/apps/web/plugins/project-boards/CreateBoardModal.tsx",
+              "products/rumo/app/apps/web/plugins/record-cards/RecordBoardContext.tsx",
+              "products/rumo/app/apps/web/plugins/records/ExtensionPage.tsx",
+              "products/rumo/app/apps/web/plugins/records/ExtensionPageBase.tsx",
+              "products/rumo/app/apps/web/plugins/records/SchemaFields.tsx",
+              "products/rumo/app/apps/web/plugins/software-development/card-renderers.tsx",
+              "products/rumo/app/apps/web/plugins/software-development/git-card-panel.tsx"
+            ]
+          ]
+        },
+        {
+          "sources": [
+            "packages/orbit-ui/components/orbit-inbox-panel.tsx",
+            "packages/orbit-ui/plugins/ai/card-ai.tsx",
+            "packages/orbit-ui/src/components/access-shell.tsx",
+            "packages/orbit-ui/src/components/card-attachments.tsx",
+            "packages/orbit-ui/src/components/card-checklists.tsx",
+            "packages/orbit-ui/src/components/card-comments.tsx",
+            "packages/orbit-ui/src/components/card-custom-fields.tsx",
+            "packages/orbit-ui/src/components/card-extras.tsx",
+            "packages/orbit-ui/src/components/card-labels.tsx",
+            "packages/orbit-ui/src/components/card-sections.tsx",
+            "packages/orbit-ui/src/components/git-card-workflow.tsx",
+            "packages/orbit-ui/src/components/rich-text.tsx",
+            "packages/orbit-ui/src/plugins/ai/card-renderers.tsx",
+            "packages/orbit-ui/src/plugins/card-layouts/CardSlot.tsx",
+            "packages/orbit-ui/src/plugins/record-cards/RecordBoardContext.tsx",
+            "packages/orbit-ui/src/plugins/records/ExtensionPage.tsx",
+            "packages/orbit-ui/src/plugins/records/SchemaFields.tsx",
+            "packages/orbit-ui/src/plugins/software-development/card-renderers.tsx",
+            "packages/orbit-ui/src/plugins/software-development/git-card-panel.tsx",
+            "workspace/app/apps/web/components/card-dialog.tsx",
+            "workspace/app/apps/web/components/orbit-shell-ui.tsx",
+            "workspace/app/apps/web/components/ui.tsx",
+            "workspace/app/apps/web/plugins/project-boards/WorkspaceCreateBoardModal.tsx",
+            "workspace/app/apps/web/plugins/records/ExtensionPage.tsx"
+          ],
+          "occurrences": [
+            [
+              "workspace/app/apps/web/components/access-shell.tsx",
+              "workspace/app/apps/web/components/card-attachments.tsx",
+              "workspace/app/apps/web/components/card-checklists.tsx",
+              "workspace/app/apps/web/components/card-comments.tsx",
+              "workspace/app/apps/web/components/card-custom-fields.tsx",
+              "workspace/app/apps/web/components/card-dialog.tsx",
+              "workspace/app/apps/web/components/card-extras.tsx",
+              "workspace/app/apps/web/components/card-labels.tsx",
+              "workspace/app/apps/web/components/card-sections.tsx",
+              "workspace/app/apps/web/components/git-card-workflow.tsx",
+              "workspace/app/apps/web/components/orbit-inbox-panel.tsx",
+              "workspace/app/apps/web/components/orbit-shell-ui.tsx",
+              "workspace/app/apps/web/components/rich-text.tsx",
+              "workspace/app/apps/web/components/ui.tsx",
+              "workspace/app/apps/web/plugins/ai/card-ai.tsx",
+              "workspace/app/apps/web/plugins/ai/card-renderers.tsx",
+              "workspace/app/apps/web/plugins/card-layouts/CardSlot.tsx",
+              "workspace/app/apps/web/plugins/project-boards/WorkspaceCreateBoardModal.tsx",
+              "workspace/app/apps/web/plugins/record-cards/RecordBoardContext.tsx",
+              "workspace/app/apps/web/plugins/records/ExtensionPage.tsx",
+              "workspace/app/apps/web/plugins/records/ExtensionPageBase.tsx",
+              "workspace/app/apps/web/plugins/records/SchemaFields.tsx",
+              "workspace/app/apps/web/plugins/software-development/card-renderers.tsx",
+              "workspace/app/apps/web/plugins/software-development/git-card-panel.tsx"
+            ]
+          ]
+        },
+        {
+          "sources": [
+            "packages/orbit-ui/src/components/branding.tsx",
+            "products/gastro-oceanica/app/apps/web/components/branding-defaults.ts"
+          ],
+          "occurrences": [
+            [
+              "products/gastro-oceanica/app/apps/web/components/branding-defaults.ts",
+              "products/gastro-oceanica/app/apps/web/components/branding.tsx"
+            ]
+          ]
+        },
+        {
+          "sources": [
+            "packages/orbit-ui/src/components/branding.tsx",
+            "products/rumo/app/apps/web/components/branding-defaults.ts"
+          ],
+          "occurrences": [
+            [
+              "products/rumo/app/apps/web/components/branding-defaults.ts",
+              "products/rumo/app/apps/web/components/branding.tsx"
+            ]
+          ]
+        },
+        {
+          "sources": [
+            "tools/orbit/catalog.mjs",
+            "tools/orbit/consistency.mjs",
+            "tools/orbit/knowledge.mjs",
+            "tools/orbit/verify.mjs"
+          ],
+          "occurrences": [
+            [
+              "tools/orbit/catalog.mjs",
+              "tools/orbit/consistency.mjs",
+              "tools/orbit/knowledge.mjs",
+              "tools/orbit/verify.mjs"
+            ]
+          ]
+        }
+      ]
+    },
+    "eagerGraph": {
+      "cycles": 0,
+      "files": 0,
+      "groups": []
+    },
+    "analysis": {
+      "observedFiles": 212,
+      "uniqueSourceAnalyses": 71,
+      "reusedAnalyses": 141
+    }
+  },
+  "currentCycleAnalysis": {
+    "sourceGraph": {
+      "cycles": 0,
+      "files": 0,
+      "groups": []
+    },
+    "eagerGraph": {
+      "cycles": 0,
+      "files": 0,
+      "groups": []
+    },
+    "potentialEagerCycles": 0,
+    "analysis": {
+      "observedFiles": 35,
+      "uniqueSourceAnalyses": 7,
+      "reusedAnalyses": 28
+    },
+    "responsibilityCoverage": {
+      "classified": 210,
+      "unclassified": 3809,
+      "roles": {
+        "infrastructure": 50,
+        "ports": 40,
+        "application": 55,
+        "adapters": 35,
+        "domain": 30
+      }
+    },
+    "limitations": [
+      "Source cycles include literal imports and reexports, including erased type references. Projection and plugin edges are excluded from the physical runtime graph.",
+      "Eager edges are observed in isolated TypeScript emission using API decorator metadata or Web type erasure. This is conservative static evidence, not a bundle or runtime trace.",
+      "Dynamic/computed imports and dependency injection need separate runtime evidence. Only source roles explicitly reviewed or declared by a layer directory are checked for forbidden implementation dependencies. Unclassified and mixed modules are accounted for separately."
+    ]
+  },
+  "layerViolations": {
+    "initialReviewedPhysicalCount": 85,
+    "initialReviewedCanonicalCount": 17,
+    "remainingPhysicalCount": 70,
+    "remainingCanonicalCount": 14,
+    "remainingCanonicalEdges": [
+      {
+        "from": "packages/orbit-core/src/backup-service.ts",
+        "to": "packages/orbit-core/src/attachment-backup.ts",
+        "kind": "import",
+        "specifier": "./attachment-backup",
+        "fromLayer": "application",
+        "toLayer": "infrastructure",
+        "mode": "eager"
+      },
+      {
+        "from": "packages/orbit-core/src/backup-service.ts",
+        "to": "packages/orbit-core/src/config-backup.ts",
+        "kind": "import",
+        "specifier": "./config-backup",
+        "fromLayer": "application",
+        "toLayer": "infrastructure",
+        "mode": "eager"
+      },
+      {
+        "from": "packages/orbit-core/src/backup-service.ts",
+        "to": "packages/orbit-core/src/database-backup.ts",
+        "kind": "import",
+        "specifier": "./database-backup",
+        "fromLayer": "application",
+        "toLayer": "infrastructure",
+        "mode": "eager"
+      },
+      {
+        "from": "packages/orbit-core/src/backup-service.ts",
+        "to": "packages/orbit-core/src/db.ts",
+        "kind": "import",
+        "specifier": "./db",
+        "fromLayer": "application",
+        "toLayer": "infrastructure",
+        "mode": "eager"
+      },
+      {
+        "from": "packages/orbit-core/src/backup-service.ts",
+        "to": "packages/orbit-core/src/vault-backup.ts",
+        "kind": "import",
+        "specifier": "./vault-backup",
+        "fromLayer": "application",
+        "toLayer": "infrastructure",
+        "mode": "eager"
+      },
+      {
+        "from": "packages/orbit-core/src/execution/context-builder.ts",
+        "to": "packages/orbit-core/src/db.ts",
+        "kind": "import",
+        "specifier": "../db",
+        "fromLayer": "application",
+        "toLayer": "infrastructure",
+        "mode": "erased"
+      },
+      {
+        "from": "packages/orbit-core/src/execution/context-runtime.ts",
+        "to": "packages/orbit-core/src/execution/managed-process.ts",
+        "kind": "import",
+        "specifier": "./managed-process",
+        "fromLayer": "application",
+        "toLayer": "infrastructure",
+        "mode": "eager"
+      },
+      {
+        "from": "packages/orbit-core/src/execution/discovery-review-application.ts",
+        "to": "packages/orbit-core/src/execution/discovery-review-repository.ts",
+        "kind": "import",
+        "specifier": "./discovery-review-repository",
+        "fromLayer": "application",
+        "toLayer": "infrastructure",
+        "mode": "eager"
+      },
+      {
+        "from": "packages/orbit-core/src/execution/execution.service.ts",
+        "to": "packages/orbit-core/src/db.ts",
+        "kind": "import",
+        "specifier": "../db",
+        "fromLayer": "application",
+        "toLayer": "infrastructure",
+        "mode": "eager"
+      },
+      {
+        "from": "packages/orbit-core/src/execution/execution.service.ts",
+        "to": "packages/orbit-core/src/execution/context-bridge-repository.ts",
+        "kind": "import",
+        "specifier": "./context-bridge-repository",
+        "fromLayer": "application",
+        "toLayer": "infrastructure",
+        "mode": "eager"
+      },
+      {
+        "from": "packages/orbit-core/src/execution/execution.service.ts",
+        "to": "packages/orbit-core/src/execution/discovery-journal-repository.ts",
+        "kind": "import",
+        "specifier": "./discovery-journal-repository",
+        "fromLayer": "application",
+        "toLayer": "infrastructure",
+        "mode": "eager"
+      },
+      {
+        "from": "packages/orbit-core/src/execution/execution.service.ts",
+        "to": "packages/orbit-core/src/execution/forge-run-service-client.ts",
+        "kind": "import",
+        "specifier": "./forge-run-service-client",
+        "fromLayer": "application",
+        "toLayer": "adapters",
+        "mode": "eager"
+      },
+      {
+        "from": "packages/orbit-core/src/execution/knowledge-host.ts",
+        "to": "packages/orbit-core/src/db.ts",
+        "kind": "import",
+        "specifier": "../db",
+        "fromLayer": "application",
+        "toLayer": "infrastructure",
+        "mode": "type-only"
+      },
+      {
+        "from": "packages/orbit-core/src/execution/project-registry.ts",
+        "to": "packages/orbit-core/src/db.ts",
+        "kind": "import",
+        "specifier": "../db",
+        "fromLayer": "application",
+        "toLayer": "infrastructure",
+        "mode": "eager"
+      }
+    ]
+  },
+  "validation": {
+    "catalogFixtures": {
+      "passed": 16,
+      "failed": 0
+    },
+    "coreEnvironmentFixture": {
+      "passed": 1,
+      "failed": 0
+    },
+    "verificationFixtures": {
+      "passed": 4,
+      "failed": 0
+    },
+    "consistencyFixtures": {
+      "passed": 13,
+      "failed": 0
+    },
+    "focusedCore": {
+      "passed": 45,
+      "failed": 0,
+      "scope": "Antes dos últimos testes de composição e catálogo de modelos, incluídos na regressão global."
+    },
+    "typecheck": {
+      "forgeApi": "passed",
+      "forgeWeb": "passed",
+      "workspaceWeb": "passed",
+      "rumoWeb": "passed",
+      "gastroWeb": "passed"
+    },
+    "sharedProjection": "passed",
+    "scaffoldRefresh": "passed",
+    "globalRegression": {
+      "schemaVersion": 1,
+      "operation": "regression",
+      "groups": [
+        "tooling",
+        "core",
+        "products"
+      ],
+      "runtimes": [
+        {
+          "id": "dev",
+          "app": "forge/app"
+        },
+        {
+          "id": "prod",
+          "app": "workspace/app"
+        },
+        {
+          "id": "gastro-oceanica",
+          "app": "products/gastro-oceanica/app"
+        },
+        {
+          "id": "rumo",
+          "app": "products/rumo/app"
+        }
+      ],
+      "database": "ephemeral-postgresql-unix-socket",
+      "concurrency": 1,
+      "sourceBefore": "9042de589331f37eb132e7f1ad99193a5c04eeaede810b4eb19d07f867ef3c7c",
+      "sourceAfter": "9042de589331f37eb132e7f1ad99193a5c04eeaede810b4eb19d07f867ef3c7c",
+      "sourcesStable": true,
+      "steps": [
+        {
+          "id": "tooling",
+          "status": "failed",
+          "exitCode": 1,
+          "elapsedMs": 455864,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 295,
+              "pass": 293,
+              "fail": 1,
+              "cancelled": 0,
+              "skipped": 1
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/tooling.log",
+          "outputHash": "e8061c72ae3d2ab2d2588e84eef570e269bc87ee32127bb98532faac4a4107fd"
+        },
+        {
+          "id": "core",
+          "status": "failed",
+          "exitCode": 1,
+          "elapsedMs": 3311,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/core.log",
+          "outputHash": "efe4f06663624fd8aac32485e5a1385670c9c93e8f870d5b7a81fabad6d01620"
+        },
+        {
+          "id": "dev-unit-migrations",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 731,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/dev-unit-migrations.log",
+          "outputHash": "684fd727865040213a070181a338360d94abfbff56475274cd086c28cc945155"
+        },
+        {
+          "id": "dev-unit",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 50623,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 482,
+              "pass": 481,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 1
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/dev-unit.log",
+          "outputHash": "4e052c72a36e3e658478d5af5feb8229c56bd9b53360f393a5e2a9fd5f0e9a80"
+        },
+        {
+          "id": "forge-oam",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 1069,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 16,
+              "pass": 16,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/forge-oam.log",
+          "outputHash": "c2b04fa9db4193b0d51d59855114220cacf69a8805459b4409b1505b927fdc99"
+        },
+        {
+          "id": "dev-api-supplemental",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 4611,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 25,
+              "pass": 25,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/dev-api-supplemental.log",
+          "outputHash": "8a9abc27c326f668726dd4e7855d754779d39651dc8c78330e526d45981282bf"
+        },
+        {
+          "id": "dev-integration-migrations",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 1422,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/dev-integration-migrations.log",
+          "outputHash": "684fd727865040213a070181a338360d94abfbff56475274cd086c28cc945155"
+        },
+        {
+          "id": "dev-integration",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 35698,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 34,
+              "pass": 33,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 1
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/dev-integration.log",
+          "outputHash": "d6d48a20c130d80449bb794a663827577ced41217f283be5bb79fac76127b8c4"
+        },
+        {
+          "id": "dev-web-unit",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 5070,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 33,
+              "pass": 33,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/dev-web-unit.log",
+          "outputHash": "8eeb0abea9b2686de242f66e1b79c8040d1cbf12d1cc00c9b5dc489cb38db3d8"
+        },
+        {
+          "id": "dev-api-typecheck",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 9471,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/dev-api-typecheck.log",
+          "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "dev-web-typecheck",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 12129,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/dev-web-typecheck.log",
+          "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "dev-lint",
+          "status": "failed",
+          "exitCode": 1,
+          "elapsedMs": 10425,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/dev-lint.log",
+          "outputHash": "785d9318ac5dbed9a978db145410f5e697bed30385bfe37c464958fd1d5b864a"
+        },
+        {
+          "id": "prod-unit-migrations",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 1074,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/prod-unit-migrations.log",
+          "outputHash": "debd75a20ffef7cac81ffffed13fb29c70d24e1624cd79729a446f59abcfe67d"
+        },
+        {
+          "id": "prod-unit",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 49648,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 480,
+              "pass": 478,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 2
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/prod-unit.log",
+          "outputHash": "f0293932c549f9f38f654bda7c4e3200b707c2bda2d00e5dba16c5f5298b440c"
+        },
+        {
+          "id": "prod-api-supplemental",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 4298,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 40,
+              "pass": 40,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/prod-api-supplemental.log",
+          "outputHash": "b90113041b9108058cfe7b332b08628fc9d940100fe682f5ac2709117384d299"
+        },
+        {
+          "id": "prod-integration-migrations",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 841,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/prod-integration-migrations.log",
+          "outputHash": "debd75a20ffef7cac81ffffed13fb29c70d24e1624cd79729a446f59abcfe67d"
+        },
+        {
+          "id": "prod-integration",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 34888,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 23,
+              "pass": 20,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 3
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/prod-integration.log",
+          "outputHash": "1c77acc9d3dd0f2cc27cd9e67c0f70fcd4910e74a968d4693625e1c6752a913a"
+        },
+        {
+          "id": "prod-web-unit",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 12884,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 53,
+              "pass": 53,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/prod-web-unit.log",
+          "outputHash": "c4d8060682db6abc375b3200b5a9662d058dcd8031d9d62a96f2e8070935838a"
+        },
+        {
+          "id": "prod-api-typecheck",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 10146,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/prod-api-typecheck.log",
+          "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "prod-web-typecheck",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 14609,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/prod-web-typecheck.log",
+          "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "prod-lint",
+          "status": "failed",
+          "exitCode": 1,
+          "elapsedMs": 10054,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/prod-lint.log",
+          "outputHash": "fd510a4e79a00585b8ca172247297c4a873e603c8a8263ecb8667e5b82578d2f"
+        },
+        {
+          "id": "gastro-oceanica-unit-migrations",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 844,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/gastro-oceanica-unit-migrations.log",
+          "outputHash": "7b6568de3b91f13dd2b47025fa381f949e3e2bd83225e2cd9005ae0c92f52e98"
+        },
+        {
+          "id": "gastro-oceanica-unit",
+          "status": "failed",
+          "exitCode": 1,
+          "elapsedMs": 152410,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 512,
+              "pass": 506,
+              "fail": 1,
+              "cancelled": 0,
+              "skipped": 5
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/gastro-oceanica-unit.log",
+          "outputHash": "05057cdad7317ce14c3458350b17763e92fe3ba4659754002f66066ad2b1a427"
+        },
+        {
+          "id": "gastro-oceanica-api-supplemental",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 818,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 8,
+              "pass": 8,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/gastro-oceanica-api-supplemental.log",
+          "outputHash": "1086efa93b7bb674e612efe068f9d93b49efe0f9fdb0f3704b7990a2661e154a"
+        },
+        {
+          "id": "gastro-oceanica-integration-migrations",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 745,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/gastro-oceanica-integration-migrations.log",
+          "outputHash": "7b6568de3b91f13dd2b47025fa381f949e3e2bd83225e2cd9005ae0c92f52e98"
+        },
+        {
+          "id": "gastro-oceanica-integration",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 30531,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 22,
+              "pass": 18,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 4
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/gastro-oceanica-integration.log",
+          "outputHash": "b9e7f9c237549a11685c2a82d4c6de8c0e72cb5382a0aaeb041c87c0c60c7271"
+        },
+        {
+          "id": "gastro-oceanica-web-unit",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 4266,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 44,
+              "pass": 44,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/gastro-oceanica-web-unit.log",
+          "outputHash": "52d39ce3060ec9dcf246922f92b0f9a0860f628f903f757412f394438bb45de7"
+        },
+        {
+          "id": "gastro-oceanica-api-typecheck",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 9610,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/gastro-oceanica-api-typecheck.log",
+          "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "gastro-oceanica-web-typecheck",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 12421,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/gastro-oceanica-web-typecheck.log",
+          "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "gastro-oceanica-lint",
+          "status": "failed",
+          "exitCode": 1,
+          "elapsedMs": 9167,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/gastro-oceanica-lint.log",
+          "outputHash": "e274d3688275602e26b907c9b92357c02afef29efe511487994aaf116892c263"
+        },
+        {
+          "id": "rumo-unit-migrations",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 933,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/rumo-unit-migrations.log",
+          "outputHash": "6b455383cb09e92cb43b25695b34c90a74f6d6bc6b20ab019c0e6c278afd673b"
+        },
+        {
+          "id": "rumo-unit",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 45775,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 563,
+              "pass": 558,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 5
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/rumo-unit.log",
+          "outputHash": "33f6926d171fd652448a622b66726081822b521a2c24186ce5083c5eefd6328c"
+        },
+        {
+          "id": "rumo-api-supplemental",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 5215,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 44,
+              "pass": 44,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/rumo-api-supplemental.log",
+          "outputHash": "46af9b805da585cdd8b23d5f83c6ea5e41c1afd40da39c9a6e3f589a6f001c9b"
+        },
+        {
+          "id": "rumo-integration-migrations",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 884,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/rumo-integration-migrations.log",
+          "outputHash": "6b455383cb09e92cb43b25695b34c90a74f6d6bc6b20ab019c0e6c278afd673b"
+        },
+        {
+          "id": "rumo-integration",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 29075,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 22,
+              "pass": 18,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 4
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/rumo-integration.log",
+          "outputHash": "0a245c00da9161008a8a19d72dc269288ba5d6cb633f2ff2baf420f5fe2d044d"
+        },
+        {
+          "id": "rumo-web-unit",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 3268,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 33,
+              "pass": 33,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/rumo-web-unit.log",
+          "outputHash": "5c5c3a782e2c4afe5e7193de048bf2d6d30eb9b928af855c50264bc0662aeaa9"
+        },
+        {
+          "id": "rumo-api-typecheck",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 25100,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/rumo-api-typecheck.log",
+          "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "rumo-web-typecheck",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 11977,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/rumo-web-typecheck.log",
+          "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "rumo-lint",
+          "status": "failed",
+          "exitCode": 1,
+          "elapsedMs": 10608,
+          "timedOut": false,
+          "counts": [],
+          "log": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/rumo-lint.log",
+          "outputHash": "de3d7e61348dbb70758ec73c0407ed6a9f74436f261416ce9076742c8f3ad144"
+        }
+      ],
+      "ok": false,
+      "finishedAt": "2026-12-18T22:28:15.523Z",
+      "receipt": ".orbit/cache/regression/ed9b6c8d-4f26-4176-af23-6acab9509466/receipt.json"
+    },
+    "firstCoreRetry": {
+      "schemaVersion": 1,
+      "operation": "regression",
+      "groups": [
+        "core"
+      ],
+      "runtimes": [
+        {
+          "id": "dev",
+          "app": "forge/app"
+        },
+        {
+          "id": "prod",
+          "app": "workspace/app"
+        },
+        {
+          "id": "gastro-oceanica",
+          "app": "products/gastro-oceanica/app"
+        },
+        {
+          "id": "rumo",
+          "app": "products/rumo/app"
+        }
+      ],
+      "database": "ephemeral-postgresql-unix-socket",
+      "concurrency": 1,
+      "sourceBefore": "57ec4cfa0c07b364ec9cbc18c26407ea47700c4aa6a5b22760ac2bbb69f3b719",
+      "sourceAfter": "57ec4cfa0c07b364ec9cbc18c26407ea47700c4aa6a5b22760ac2bbb69f3b719",
+      "sourcesStable": true,
+      "steps": [
+        {
+          "id": "core",
+          "status": "failed",
+          "exitCode": 1,
+          "elapsedMs": 104255,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 9,
+              "pass": 9,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            },
+            {
+              "tests": 558,
+              "pass": 553,
+              "fail": 1,
+              "cancelled": 0,
+              "skipped": 4
+            }
+          ],
+          "log": ".orbit/cache/regression/cc35cb1f-fb41-4b1f-8e7a-f0c3e7216c02/core.log",
+          "outputHash": "8ea0596a485ff77fe41f0087602a664c82c4621ac2878213d8d838654fd03e96"
+        }
+      ],
+      "ok": false,
+      "finishedAt": "2026-12-18T22:30:42.694Z",
+      "receipt": ".orbit/cache/regression/cc35cb1f-fb41-4b1f-8e7a-f0c3e7216c02/receipt.json"
+    },
+    "focusedCorrections": {
+      "templateCompiler": {
+        "passed": 1,
+        "failed": 0
+      },
+      "gastroDisposableFixtures": {
+        "passed": 4,
+        "failed": 0,
+        "reportsElapsedMs": 2000.558004,
+        "originalReportsElapsedMs": 21705.112604,
+        "originalOutcome": "timeout initdb; nova execução usa --no-sync exclusivamente em fixtures descartáveis"
+      },
+      "pluginPublicContext": {
+        "passed": 15,
+        "failed": 0
+      },
+      "lint": {
+        "forge": "passed",
+        "workspace": "passed",
+        "rumo": "passed",
+        "gastro": "passed",
+        "scope": "Retestes posteriores à retirada do import não usado; o contrato público de plugins foi ajustado novamente e o lint API é revalidado pelo gate Core final."
+      }
+    },
+    "finalCoreRetry": {
+      "schemaVersion": 1,
+      "operation": "regression",
+      "groups": [
+        "core"
+      ],
+      "runtimes": [
+        {
+          "id": "dev",
+          "app": "forge/app"
+        },
+        {
+          "id": "prod",
+          "app": "workspace/app"
+        },
+        {
+          "id": "gastro-oceanica",
+          "app": "products/gastro-oceanica/app"
+        },
+        {
+          "id": "rumo",
+          "app": "products/rumo/app"
+        }
+      ],
+      "database": "ephemeral-postgresql-unix-socket",
+      "concurrency": 1,
+      "sourceBefore": "4d9a56191bf9d4430dc62b54445d4d9697206681b5ffe79247827f75769f228e",
+      "sourceAfter": "4d9a56191bf9d4430dc62b54445d4d9697206681b5ffe79247827f75769f228e",
+      "sourcesStable": true,
+      "steps": [
+        {
+          "id": "core",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 78485,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 9,
+              "pass": 9,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            },
+            {
+              "tests": 558,
+              "pass": 554,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 4
+            }
+          ],
+          "log": ".orbit/cache/regression/b8bd386b-c9e7-4779-abbc-73b74c1c9429/core.log",
+          "outputHash": "3c0c727103b5eacba7d1ac104d62dffc69def7bf808fd7c2a3f25fd9428ed1c6"
+        }
+      ],
+      "ok": true,
+      "finishedAt": "2026-12-18T22:34:41.052Z",
+      "receipt": ".orbit/cache/regression/b8bd386b-c9e7-4779-abbc-73b74c1c9429/receipt.json"
+    },
+    "finalStatus": "Regressão global original com fontes estáveis, falhas reais registradas e retestes dirigidos aprovados. Não foi repetida toda a regressão após correções localizadas."
+  },
+  "limitations": [
+    "A resolução de ciclos estruturais é comprovada no grafo físico identificado. A atribuição de responsabilidades cobre os arquivos expressamente declarados ou revisados, não todos os componentes.",
+    "A regra estrita de ciclos não equivale à validação de todas as fronteiras entre camadas. As 14 dependências canônicas continuam pendentes.",
+    "Resultados focais são registrados separadamente para evitar dupla contagem com regressão global."
+  ],
+  "continuousIntegration": {
+    "workflow": ".github/workflows/orbit-validation.yml",
+    "yamlParse": "passed",
+    "remote": "pending",
+    "delivery": "Arquivo Git versionado, recibo de regressão e checksums após gate aprovado; sem deploy automático."
+  },
+  "functionalCatalogs": {
+    "rulesCurrent": 46,
+    "rulesStale": 0,
+    "observations": [
+      {
+        "runtime": "dev",
+        "observedAt": "2026-12-18T22:33:50.184Z",
+        "fingerprint": "fd05822d99ba193ef924b11460d1ab8df6520b2fb3ef1e524612ecf163836caa",
+        "plugins": 62,
+        "active": 44,
+        "recordKinds": 18,
+        "actions": 63,
+        "reviewedRules": 14,
+        "staleRules": 0,
+        "overviewBytes": 46333,
+        "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "prod",
+        "observedAt": "2026-12-18T22:33:50.261Z",
+        "fingerprint": "dc3ab7bb12cf5eae4610fec81abe5ea60a8642883a4ac58f404d4438eedadd27",
+        "plugins": 35,
+        "active": 35,
+        "recordKinds": 18,
+        "actions": 2,
+        "reviewedRules": 15,
+        "staleRules": 0,
+        "overviewBytes": 31597,
+        "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "observedAt": "2026-12-18T22:33:50.322Z",
+        "fingerprint": "f3bd8a39e40a6cb2fead3075daab4b30f4025596d348d12a97ae08a4616422bd",
+        "plugins": 31,
+        "active": 31,
+        "recordKinds": 35,
+        "actions": 1,
+        "reviewedRules": 7,
+        "staleRules": 0,
+        "overviewBytes": 36161,
+        "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "rumo",
+        "observedAt": "2026-12-18T22:33:50.383Z",
+        "fingerprint": "ad524b0529f2a5e6d09dcc20fb83e89514e3a09c1e54b6e28a71c98cb817f1fb",
+        "plugins": 37,
+        "active": 37,
+        "recordKinds": 18,
+        "actions": 2,
+        "reviewedRules": 10,
+        "staleRules": 0,
+        "overviewBytes": 29799,
+        "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+        "reused": false
+      }
+    ],
+    "records": [
+      {
+        "runtime": "dev",
+        "path": "Data Doc/Knowledge Records/dev/functional-catalog/8d7ea330f249ef37a1782d8ff35d7681b688bcc36f28cdc652886105db7570f8.json",
+        "revision": 16,
+        "digest": "8d7ea330f249ef37a1782d8ff35d7681b688bcc36f28cdc652886105db7570f8",
+        "sources": 65,
+        "context": 5
+      },
+      {
+        "runtime": "prod",
+        "path": "Data Doc/Knowledge Records/prod/functional-catalog/4b952e4f99c64955e0c5cc36192c505dd0e8785a574a76c2d79689863aeb1aaa.json",
+        "revision": 17,
+        "digest": "4b952e4f99c64955e0c5cc36192c505dd0e8785a574a76c2d79689863aeb1aaa",
+        "sources": 51,
+        "context": 5
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/d0b147a22a92afc027b64626ed43ed4c02391aa92fcc91c7f92b42a4ccace50b.json",
+        "revision": 16,
+        "digest": "d0b147a22a92afc027b64626ed43ed4c02391aa92fcc91c7f92b42a4ccace50b",
+        "sources": 24,
+        "context": 5
+      },
+      {
+        "runtime": "rumo",
+        "path": "Data Doc/Knowledge Records/rumo/functional-catalog/1ffe1c125fdeb3ad3f68ce0296a6e5e61a5ed47bc1892e4953779a2697e195ac.json",
+        "revision": 16,
+        "digest": "1ffe1c125fdeb3ad3f68ce0296a6e5e61a5ed47bc1892e4953779a2697e195ac",
+        "sources": 41,
+        "context": 5
+      }
+    ]
+  }
+}

@@ -267,3 +267,14 @@ test('optional execution snapshots are captured transactionally and require thei
   assert.ok(calls.includes('verified'));
   await assert.rejects(methods.verifyExecutionSnapshots('card',{missing:{revision:1}}),{status:409});
 });
+
+
+test('the execution service accepts an authorized host executor composition',async()=>{
+  const {CardExecutionService}=await import('./execution.service');
+  const executors=new ExecutorRegistry();
+  executors.register({id:'fixture',name:'Fixture',actions:[],async execute(){return {summary:'ok',outputs:[]}}});
+  const plugins=new PluginRegistry();
+  const service=new CardExecutionService({} as Db,{} as never,{} as never,{} as never,plugins,undefined,undefined,undefined,undefined,undefined,(registered)=>{assert.equal(registered,plugins);return executors;});
+  assert.equal(service.executors,executors);
+  assert.ok(plugins.list().some(plugin=>plugin.id==='filesystem'));
+});

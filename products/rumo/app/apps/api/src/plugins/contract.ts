@@ -1,6 +1,29 @@
-import type { ExecutionInput, Output } from "../execution/types";
+export type PluginOutput = { type: string; label?: string; value: unknown };
+export type PluginIntegration = { plugin: string; action: string; connection_id?: string; config?: Record<string, unknown> };
+/** Public portion of an execution. Host-owned context delivery and Bridge handles are private. */
+export type PluginExecutionContext = {
+  runId: string;
+  cardId: string;
+  userId: string;
+  projectId: string;
+  title: string;
+  prompt: string;
+  projectRoot: string;
+  workingDirectory: string;
+  permissions: string[];
+  action: string;
+  integrations: PluginIntegration[];
+  signal: AbortSignal;
+  model?: string;
+  usageBudget?: import('../execution/token-budget').TokenBudgetPlan;
+  onUsage?: (receipt: import('../execution/token-budget').ExecutionUsage) => void;
+  writeScope?: string[];
+  onProgress?: (message: string) => Promise<void> | void;
+};
 
 export type JsonSchema = Record<string, unknown>;
+/** Every executable action returns a structured envelope, even when it has no specialized output schema. */
+export const pluginOutputSchema:JsonSchema={type:'object',required:['type','value'],properties:{type:{type:'string',minLength:1},label:{type:'string'},value:{}},additionalProperties:true};
 export type PluginScope = "board" | "workspace" | "account";
 
 export type CapabilityDefinition = {
@@ -17,7 +40,7 @@ export type PluginActionContext = {
   cardId?: string;
   runId?: string;
   connectionId?: string;
-  execution?: ExecutionInput;
+  execution?: PluginExecutionContext;
   logger?: {
     info(message: string, metadata?: Record<string, unknown>): void;
     warn(message: string, metadata?: Record<string, unknown>): void;
@@ -38,7 +61,7 @@ export type ActionDefinition = {
   execute?: (
     input: Record<string, unknown>,
     context: PluginActionContext,
-  ) => Promise<Output>;
+  ) => Promise<PluginOutput>;
 };
 
 export type ConnectionProviderDefinition = {

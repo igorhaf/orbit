@@ -345,6 +345,17 @@
         "Data Doc/GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json",
         "tools/orbit/regression.mjs"
       ]
+    },
+    {
+      "id": "architecture-cycle-analysis-projection-reuse",
+      "scope": "Análise TypeScript de 212 arquivos físicos em 23 componentes fortemente conexos da baseline do grafo de imports, reutilizando projeções idênticas byte a byte",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 212,
+      "after": 71,
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json"
+      ]
     }
   ]
 }

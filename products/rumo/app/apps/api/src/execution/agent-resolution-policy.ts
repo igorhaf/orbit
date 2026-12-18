@@ -3,6 +3,22 @@ import {permissions} from './types';
 
 export const agentResolutionStrategies=['manual','deterministic','previous','default','semantic','fallback'] as const;
 export type AgentResolutionStrategy=typeof agentResolutionStrategies[number];
+export type AgentResolutionAttempt={strategy:AgentResolutionStrategy|'pinned'|'recovery_specialist';outcome:'selected'|'no_match'|'unavailable'|'rejected'|'not_applicable'};
+export type AgentKnowledgeEvidence={reference:string;revision:number;digest:string;recordHash:string;catalogPolicyHash:string};
+export type AgentResolutionReceipt={
+  schemaVersion:1;
+  agentId:string|null;
+  strategy:AgentResolutionStrategy|'pinned'|'unassigned'|'recovery_specialist';
+  reason:string;
+  policyHash:string;
+  documentHash:string|null;
+  sourceRunId:string|null;
+  sourceCardRevision:number|null;
+  semanticScore:number|null;
+  semanticMargin:number|null;
+  knowledge?:AgentKnowledgeEvidence;
+  attempts:AgentResolutionAttempt[];
+};
 export type AgentKnowledgeSelector={reference:string;terms:string[]};
 export type AgentResolutionRule={agent:string;executor?:string;action?:string;permissions?:string[];keywords?:string[];knowledge?:AgentKnowledgeSelector};
 export type AgentResolutionPolicy={
