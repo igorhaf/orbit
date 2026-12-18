@@ -30,16 +30,20 @@ const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 for(const first of ['generic','prompt'])test(`actual worker boundaries coordinate ${first} first without any provider`,{timeout:15000},async t=>{
  const workspace=mkdtempSync(join(tmpdir(),'orbit-actual-workers-'));t.after(()=>rmSync(workspace,{recursive:true,force:true}));
  const genericId='10000000-0000-4000-8000-000000000001',promptId='10000000-0000-4000-8000-000000000002';
+ const projectId='10000000-0000-4000-8000-000000000003';
  let promptStatus='queued',promptService;let writers=0,maximum=0,completed=false;const events=[];
  const entered={generic:latch(),prompt:latch()},release={generic:latch(),prompt:latch()},promptDone=latch();
  const card={id:promptId,title:'Fixture',description:'Fixture demand',board_id:'board',card_revision:1,ai_execution_mode:'bypass',ai_project_id:'project',ai_model:'fake',ai_effort:'high'};
+ const developmentFacet={revision:1,content_hash:'a'.repeat(64),content:{objective:'Fixture objective',expected_result:'Fixture result',acceptance_criteria:['Fixture acceptance']},origin:'manual',provenance:{}};
  const query=async(sql,args=[])=>{
+  if(sql.trimStart().startsWith('SELECT f.revision'))return [{revision:developmentFacet.revision,content_hash:developmentFacet.content_hash,content:developmentFacet.content,origin:developmentFacet.origin,provenance:developmentFacet.provenance}];
   if(sql.includes('pg_try_advisory_lock'))return [{locked:true}];
   if(sql.startsWith("SELECT cancel_requested FROM card_runs WHERE id=$1 AND worker_id=$2 AND status='running'"))return args[0]==='generic-run'?[{cancel_requested:false}]:[];
   if(sql.startsWith("UPDATE card_runs SET heartbeat_at=now() WHERE id=$1 AND status='running' AND worker_id=$2"))return args[0]==='generic-run'?[{cancel_requested:false}]:[];
   if(sql.includes('SELECT c.id')||sql.includes('SELECT c.*'))return [{...card,id:sql.includes('SELECT c.*')?genericId:promptId}];
-  if(sql.includes('SELECT id,name,local_path'))return [{id:'project',name:'Fixture',local_path:workspace,is_internal_orbit:false}];
+  if(sql.includes('SELECT id,name,local_path'))return [{id:projectId,name:'Fixture',local_path:workspace,is_internal_orbit:false}];
   if(sql.includes('SELECT card_revision FROM cards'))return [{card_revision:1}];
+  if(sql.includes('FROM card_execution_configs'))return [config];
   if(sql.includes('INSERT INTO card_ai_runs'))return [{id:'prompt-run'}];
   if(sql.includes('SELECT status,worker_id'))return [{status:promptStatus,worker_id:promptService.workerId}];
   if(sql.includes('SELECT status FROM card_ai_runs'))return [{status:promptStatus}];
@@ -57,12 +61,12 @@ for(const first of ['generic','prompt'])test(`actual worker boundaries coordinat
  const write=async name=>{writers++;maximum=Math.max(maximum,writers);entered[name].resolve();try{await release[name].promise;writeFileSync(join(workspace,name+'.txt'),name)}finally{writers--}};
  const registry=new PluginRegistry();
  const generic=new CardExecutionService(db,features,{},eventBus,registry,{});
- Object.assign(generic.runs,{stage:async()=>{},finish:async(_run,status)=>{assert.equal(status,'success');completed=true}});
- Object.assign(generic,{resolved:async()=>({project:{id:'project',root:workspace,config:{}},context:{workingDirectory:workspace,prompt:'Fixture',resources:[]},executor:{execute:async()=>{await write('generic');return {summary:'done',outputs:[]}}}})});
+ Object.assign(generic.runs,{stage:async()=>{},finish:async(_run,status,_result,error)=>{assert.equal(status,'success',error);completed=true}});
+ Object.assign(generic,{resolved:async()=>({project:{id:projectId,root:workspace,config:{}},context:{workingDirectory:workspace,prompt:'Fixture',resources:[]},executor:{execute:async()=>{await write('generic');return {summary:'done',outputs:[]}}}})});
  promptService=new PromptSessionsService(db,features,{isAvailable:()=>true,execute:async()=>{await write('prompt');return {output:'Done',sessionId:null,fileChanges:[],activities:[]}}},eventBus);
  Object.assign(promptService,{traceContextAvailable:()=>false,localPath:async()=>workspace,queuePaused:async()=>false,descriptionImages:async()=>[]});
- const config={...emptyConfig(),skills:[],context:{write_scope:['generic.txt']}};
- const run={id:'generic-run',card_id:genericId,project_id:'project',user_id:'user',executor:'fake',action:'write',status:'running',input:{config,card:{id:genericId,title:'Fixture',description:'Fixture demand'}},cancel_requested:false};
+ const config={...emptyConfig(),enabled:true,project_id:projectId,executor:'fake',action:'write',skills:[],context:{write_scope:['generic.txt']}};
+ const run={id:'generic-run',card_id:genericId,project_id:projectId,user_id:'user',executor:'fake',action:'write',status:'running',card_revision:1,input:{config,card:{id:genericId,title:'Fixture',card_revision:1},development_facet:developmentFacet},cancel_requested:false};
  let genericWork;
  if(first==='generic'){genericWork=generic.processRun(run);await entered.generic.promise;await promptService.execute(promptId,'user')}
  else{await promptService.execute(promptId,'user');await entered.prompt.promise;genericWork=generic.processRun(run)}

@@ -9,8 +9,8 @@ type State = 'proposed' | 'accepted' | 'rejected' | 'obsolete';
 type Input = {sourceFacet:CardFacet; destinationFacet:CardFacet; sourceRevision:number; destinationRevision:number; sourceHash:string; destinationHash:string; proposal:Record<string,unknown>; requestKey:string};
 
 export function validateFacetProposalContent(destination:CardFacet, proposal:unknown): asserts proposal is Record<string,string> {
- const fields=destination==='management'?['functional_guidance','objective','expected_result','acceptance_criteria']:destination==='development'?['functional_summary','delivered_result','scope_impact']:[];
- const required=destination==='management'?['functional_guidance','objective']:['functional_summary','scope_impact'];
+ const fields=destination==='management'?['functional_guidance','objective','expected_result','acceptance_criteria']:destination==='development'?['objective','expected_result','acceptance_criteria','functional_summary','delivered_result','scope_impact','components','dependencies']:[];
+ const required=destination==='management'?['functional_guidance','objective']:['objective','expected_result','acceptance_criteria','functional_summary','scope_impact'];
  if(!fields.length || !proposal || typeof proposal!=='object' || Array.isArray(proposal) || Object.getPrototypeOf(proposal)!==Object.prototype || Object.entries(proposal).some(([key,value])=>!fields.includes(key)||typeof value!=='string'||value.length>12000||value.includes('\0')) || required.some(key=>typeof (proposal as Record<string,unknown>)[key]!=='string'||!(proposal as Record<string,string>)[key].trim())) throw new HttpException('Conteúdo da proposta inválido.',400);
 }
 

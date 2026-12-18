@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T04:03:02.616546+00:00",
+  "git": {
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "branch": "main",
+    "workingTreeChangeCount": 1262
+  },
+  "sourceVersions": {
+    "core": "1.19.62",
+    "ui": "1.4.148",
+    "cards": "1.2.14"
+  },
+  "coreGate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "scaffold": {
+      "pass": 9,
+      "fail": 0
+    },
+    "coreTests": {
+      "tests": 496,
+      "pass": 492,
+      "fail": 0,
+      "skipped": 4
+    }
+  },
+  "runtimeTests": {
+    "forge": {
+      "access": {
+        "tests": 39,
+        "pass": 39,
+        "fail": 0,
+        "skipped": 0
+      },
+      "cardTypes": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "socialLogin": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0
+      },
+      "typescript": {
+        "api": "PASS",
+        "web": "PASS"
+      }
+    },
+    "workspace": {
+      "access": {
+        "tests": 38,
+        "pass": 38,
+        "fail": 0,
+        "skipped": 0
+      },
+      "cardTypes": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "socialLogin": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0
+      },
+      "typescript": {
+        "api": "PASS",
+        "web": "PASS"
+      }
+    },
+    "rumo": {
+      "access": {
+        "tests": 39,
+        "pass": 39,
+        "fail": 0,
+        "skipped": 0
+      },
+      "cardTypes": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "socialLogin": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0
+      },
+      "typescript": {
+        "api": "PASS",
+        "web": "PASS"
+      }
+    },
+    "gastro": {
+      "access": {
+        "tests": 38,
+        "pass": 38,
+        "fail": 0,
+        "skipped": 0
+      },
+      "cardTypes": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "socialLogin": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0
+      },
+      "typescript": {
+        "api": "PASS",
+        "web": "PASS"
+      }
+    }
+  },
+  "liveHttp": [
+    {
+      "runtime": "dev",
+      "checks": {
+        "/health": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/auth/social/providers": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/auth/social/google/nested/callback": {
+          "http": 404,
+          "expected": 404,
+          "pass": true
+        },
+        "login": {
+          "http": 201,
+          "pass": true
+        },
+        "/access/me": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/card-types/config": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/branding": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "runtime": "prod",
+      "checks": {
+        "/health": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/auth/social/providers": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/auth/social/google/nested/callback": {
+          "http": 404,
+          "expected": 404,
+          "pass": true
+        },
+        "login": {
+          "http": 201,
+          "pass": true
+        },
+        "/access/me": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/card-types/config": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/access/simulation/roles": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "checks": {
+        "/health": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/auth/social/providers": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/auth/social/google/nested/callback": {
+          "http": 404,
+          "expected": 404,
+          "pass": true
+        },
+        "login": {
+          "http": 201,
+          "pass": true
+        },
+        "/access/me": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/card-types/config": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/branding": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "runtime": "rumo",
+      "checks": {
+        "/health": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/auth/social/providers": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/auth/social/google/nested/callback": {
+          "http": 404,
+          "expected": 404,
+          "pass": true
+        },
+        "login": {
+          "http": 201,
+          "pass": true
+        },
+        "/access/me": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/card-types/config": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        },
+        "/branding": {
+          "http": 200,
+          "expected": 200,
+          "pass": true
+        }
+      },
+      "pass": true
+    }
+  ],
+  "seedDatabase": [
+    {
+      "runtime": "dev",
+      "status": "PASS",
+      "scope": "temporary-tables-rollback",
+      "checks": [
+        "existing-root-preserved",
+        "custom-brand-preserved",
+        "group-policy",
+        "optional-inbox",
+        "board-link",
+        "idempotent-inbox-members-list"
+      ]
+    },
+    {
+      "runtime": "prod",
+      "status": "PASS",
+      "scope": "temporary-tables-rollback",
+      "checks": [
+        "existing-root-preserved",
+        "custom-brand-preserved",
+        "group-policy",
+        "optional-inbox",
+        "board-link",
+        "idempotent-inbox-members-list"
+      ]
+    },
+    {
+      "runtime": "rumo",
+      "status": "PASS",
+      "scope": "temporary-tables-rollback",
+      "checks": [
+        "existing-root-preserved",
+        "custom-brand-preserved",
+        "group-policy",
+        "optional-inbox",
+        "board-link",
+        "idempotent-inbox-members-list"
+      ]
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "status": "PASS",
+      "scope": "temporary-tables-rollback",
+      "checks": [
+        "existing-root-preserved",
+        "custom-brand-preserved",
+        "group-policy",
+        "optional-inbox",
+        "board-link",
+        "idempotent-inbox-members-list"
+      ]
+    }
+  ],
+  "projectState": {
+    "status": "NOT_VERIFIED",
+    "reviewed": 37,
+    "pending": 14,
+    "projections": 2147,
+    "telemetryAvailable": true
+  },
+  "desiredState": {
+    "status": "DESIRED_CHECKS_ALIGNED",
+    "discrepancies": 0,
+    "actions": 0
+  },
+  "initialTestCorrections": [
+    "Suíte unificada detectou que POST /auth/social/providers ainda era público em três hosts, sem controller correspondente. A exceção foi removida e os quatro conjuntos passaram.",
+    "A primeira prova HTTP esperava 401 para uma rota inexistente; Nest responde 404 sem montar controller. Expectativa corrigida e prova real reexecutada."
+  ],
+  "limitations": [
+    "No browser or external provider login was exercised.",
+    "The global Goal remains partial; ownership evidence is not promotion certification."
+  ]
+}

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createHash} from 'node:crypto';
 import type {Db} from '../db';
+import {resolveForgeRunActor,verifiedRunActorEmail} from './forge-run-service-client';
 import {WorkspaceRunRepository,validateWorkspaceRunInput,workspaceRunDigest,sealRunOutput,verifiedRunOutput,type WorkspaceRunInput} from './workspace-run-repository';
 
 test('evidência é selada após sanitização e alteração ou ausência de hash falha fechada',()=>{
@@ -31,8 +32,18 @@ test('aceita somente snapshot com fingerprint íntegro',()=>{
   assert.throws(()=>validateWorkspaceRunInput({...input,prompt:'prompt alterado'}),/Fingerprint/);
   assert.throws(()=>validateWorkspaceRunInput({...input,developmentFacetRevision:3}),/Fingerprint/);
   assert.throws(()=>validateWorkspaceRunInput({...input,developmentFacetHash:'f'.repeat(64)}),/Fingerprint/);
+  assert.equal(validateWorkspaceRunInput(snapshot({agent:'workspace-orchestrator'})).agent,'workspace-orchestrator');
+  assert.throws(()=>validateWorkspaceRunInput({...snapshot({agent:'workspace-orchestrator'}),agent:'outro-agente'}),/Fingerprint/);
+  assert.throws(()=>validateWorkspaceRunInput(snapshot({agent:'INVALID AGENT'})),/contrato/);
   assert.throws(()=>validateWorkspaceRunInput(snapshot({developmentFacetRevision:undefined})),/contrato/);
   assert.throws(()=>validateWorkspaceRunInput(snapshot({writeScope:[]})),/contrato/);
+});
+
+test('o modelo selecionado compõe o fingerprint remoto e não aceita valores de opção',()=>{
+  const input=snapshot({model:'gpt-6.2-codex'});
+  assert.equal(validateWorkspaceRunInput(input).model,'gpt-6.2-codex');
+  assert.throws(()=>validateWorkspaceRunInput({...input,model:'gpt-6.1-codex'}),/Fingerprint/);
+  assert.throws(()=>validateWorkspaceRunInput(snapshot({model:'--dangerously-bypass-approvals-and-sandbox'})),/contrato/);
 });
 
 test('rejeita diretório absoluto e escopo de escrita reservado',()=>{
@@ -42,6 +53,37 @@ test('rejeita diretório absoluto e escopo de escrita reservado',()=>{
 
 test('rejeita permissões não declaradas pelo contrato do executor',()=>{
   assert.throws(()=>validateWorkspaceRunInput(snapshot({permissions:['filesystem.read','process.execute','mail.send']})),/contrato/);
+});
+
+test('envio determinístico preserva o fingerprint e limita as capacidades a leituras locais',()=>{
+  const input=snapshot({executor:'plugin',action:'execute',permissions:['filesystem.read'],integrations:[{plugin:'filesystem',action:'read',config:{path:'README.md'}}]});
+  assert.deepEqual(validateWorkspaceRunInput(input),input);
+  assert.throws(()=>validateWorkspaceRunInput({...input,integrations:[{plugin:'filesystem',action:'read',config:{path:'OTHER.md'}}]}),/Fingerprint/);
+  for(const overrides of [
+    {permissions:['filesystem.read','filesystem.write']},
+    {executor:'codex' as const},
+    {model:'some-model'},
+    {integrations:[{plugin:'filesystem',action:'write',config:{path:'README.md'}}]},
+    {integrations:[{plugin:'filesystem',action:'read',config:{path:'../README.md'}}]},
+    {integrations:[{plugin:'filesystem',action:'read',config:{path:'/etc/passwd'}}]},
+    {integrations:[{plugin:'filesystem',action:'read',connection_id:base.actorId,config:{path:'README.md'}}]},
+  ])assert.throws(()=>validateWorkspaceRunInput(snapshot({...input,...overrides})),/Forge/);
+});
+
+test('correlaciona contas verificadas sem trocar a identidade persistida de origem',async()=>{
+  const source=base.actorId,target=base.sourceProjectId;
+  const calls:{sql:string;args:unknown[]}[]=[];
+  const db={one:async(sql:string,args:unknown[])=>{
+    calls.push({sql,args});
+    if(sql.startsWith('SELECT email'))return {email:'verified@example.test'};
+    return args[0]==='verified@example.test'?{id:target}:null;
+  }} as unknown as Db;
+  assert.equal(await verifiedRunActorEmail(db,source),'verified@example.test');
+  assert.equal(await resolveForgeRunActor(db,source,'verified@example.test'),target);
+  assert.equal(await resolveForgeRunActor(db,source,undefined),source);
+  await assert.rejects(resolveForgeRunActor(db,source,'other@example.test'),{status:403});
+  await assert.rejects(resolveForgeRunActor(db,'bad-id','verified@example.test'),{status:403});
+  assert.ok(calls.every(call=>call.sql.includes('email_verified=true')&&call.sql.includes('disabled=false')));
 });
 
 test('claim recupera interrompidos atomicamente e mantém elegibilidade da fila',async()=>{
@@ -151,4 +193,14 @@ test('cancelamento e conclusão concorrentes preservam autoridade e estados term
     assert.equal(await repository.claim(),undefined);
     assert.equal((await pool.query("SELECT count(*)::int n FROM workspace_codex_runs WHERE status='running'")).rows[0].n,0);
   }finally{await pool?.end();try{await admin.query(`DROP SCHEMA IF EXISTS ${schema} CASCADE`)}finally{await admin.end()}}
+});
+
+
+test('remote compiled delivery and project check policy digests are bound to the dispatch',()=>{
+  const input=snapshot({contextDeliveryHash:'d'.repeat(64),projectChecksHash:'e'.repeat(64)});
+  assert.deepEqual(validateWorkspaceRunInput(input),input);
+  assert.throws(()=>validateWorkspaceRunInput({...input,contextDeliveryHash:'f'.repeat(64)}),/Fingerprint/);
+  assert.throws(()=>validateWorkspaceRunInput({...input,projectChecksHash:'f'.repeat(64)}),/Fingerprint/);
+  assert.throws(()=>validateWorkspaceRunInput(snapshot({contextDeliveryHash:'invalid'})),/contrato/);
+  assert.throws(()=>validateWorkspaceRunInput(snapshot({executor:'plugin',action:'execute',permissions:['filesystem.read'],integrations:[{plugin:'filesystem',action:'read',config:{path:'README.md'}}],contextDeliveryHash:'d'.repeat(64)})),/contrato/);
 });

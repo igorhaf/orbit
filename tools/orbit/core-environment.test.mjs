@@ -17,8 +17,8 @@ test('Core validation is a two-stage lane and is not registered as a product run
   assert.deepEqual(plan.stages.map(stage => stage.id), ['forge-plugin-reconciliation', 'latest-core-compatibility']);
   assert.equal(config.runtimes.some(runtime => runtime.id === 'core'), false);
   assert.ok(plan.forge.registeredPlugins > 0);
-  assert.deepEqual(plan.targets.map(target => target.runtime), []);
+  assert.deepEqual(plan.targets.map(target => target.runtime), ['gastro-oceanica']);
   assert.ok(plan.stages[1].coreOnlyTestCount > 0);
-  assert.deepEqual(plan.stages[1].commands.map(command => command.id), ['core-host-registry-contract', 'core-only-tests']);
+  assert.deepEqual(plan.stages[1].commands.map(command => command.id), ['core-host-registry-contract', 'core-only-tests', 'gastro-oceanica-api-lint', 'gastro-oceanica-api-build']);
   assert.ok(plan.stages[1].commands[1].args.every(argument => !argument.includes('/plugins/')));
 });

@@ -1,9 +1,10 @@
 import { Logger, Injectable, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
 import { Db } from "../../db";
+import { contextRetentionPolicy } from "../../execution/context-retention";
 
-export const ORBIT_KNOWLEDGE_RETENTION_INTERVAL_MS = 24 * 60 * 60 * 1000;
+export const ORBIT_KNOWLEDGE_RETENTION_INTERVAL_MS = contextRetentionPolicy.embeddingCache.sweepIntervalMs;
 export const ORBIT_KNOWLEDGE_RETENTION_SQL =
-  "DELETE FROM orbit_knowledge_embeddings WHERE updated_at < now() - INTERVAL '30 days'";
+  `DELETE FROM orbit_knowledge_embeddings WHERE updated_at < now() - INTERVAL '${contextRetentionPolicy.embeddingCache.expireAfterIdleDays} days'`;
 
 @Injectable()
 export class OrbitKnowledgeRetentionService implements OnModuleInit, OnModuleDestroy {

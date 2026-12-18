@@ -27,3 +27,57 @@ test('R16 returned evidence does not retain mutable candidate or policy referenc
 test('R18 recovered trust remains explicit and cannot become host policy',async()=>{for(const trust of ['hypothesis','historical','observation','result'] as const){const c=candidate('c','calendário turmas');c.source.trust=trust;const r=await retrieve([c]);const b=JSON.parse(knowledgeCompileInputs(r).blocks[0].text);assert.notEqual(b.classification,'retrieved_reference_data');assert.equal(b.trust,trust)}const c=candidate('host','calendário');c.source.trust='host_policy';await assert.rejects(retrieve([c]),/unavailable|scope/)});
 
 test('R9 cached scoring terms are invalidated when an authorized document label changes',async()=>{const c=candidate('stable','body unrelated');c.source.logicalPath='calendário.md';const retriever=new ProjectKnowledgeRetriever(),input={identity,query,candidates:[c],policy,authorize:async()=>true};const a=await retriever.retrieve(input);assert.equal(a.status,'matched');c.source.logicalPath='abacaxi.md';const b=await retriever.retrieve(input);assert.equal(b.status,'no_match');assert.notEqual(a.corpusHash,b.corpusHash)});
+
+import {buildKnowledgeGraph,traverseKnowledgeGraph,validKnowledgeGraphPath,type KnowledgeRelation} from './knowledge-graph';
+const relation=(from:string,to:string,kind:KnowledgeRelation['kind']='depends_on'):KnowledgeRelation=>({from,to,kind,origin:'project_configuration'});
+
+test('GraphRAG expands lexical seeds with a bounded versioned path and compiler provenance',async()=>{
+ const candidates=[candidate('a','calendário turmas'),candidate('b','repasses mensais'),candidate('c','banco relacional'),candidate('d','controle caixa'),candidate('unrelated','frutas')];
+ const relations=[relation('a','b'),relation('b','c'),relation('c','d'),relation('c','a','relates_to')];
+ const r=await retrieve(candidates,{relations});
+ assert.equal(r.algorithm,'orbit-bm25-graph/1');assert.ok(r.graph);
+ assert.deepEqual(r.selected.map(chunk=>chunk.source.id),['a','b','c','d']);
+ const related=r.selected.find(chunk=>chunk.source.id==='d')!;
+ assert.equal(related.graphPath?.path.length,2);assert.ok(validKnowledgeGraphPath(r.graph!,related.graphPath!));
+ const compiled=knowledgeCompileInputs(r);assert.equal(compiled.sources.find(source=>source.id==='d')?.selectionReason,'graph_retrieval_selected');
+ assert.equal(JSON.parse(compiled.blocks.find(block=>block.id===related.id)!.text).relation.seedSourceId,'a');
+ assert.equal((await retrieve([...candidates].reverse(),{relations:[...relations].reverse()})).fingerprint,r.fingerprint);
+ const changed=await retrieve(candidates,{relations:relations.slice(0,2)});assert.notEqual(changed.corpusHash,r.corpusHash);assert.ok(!changed.selected.some(chunk=>chunk.source.id==='d'));
+ assert.equal((await retrieve(candidates,{relations,policy:{...policy,maxResults:1}})).selected.length,1);
+});
+
+test('Context Graph impact propagates dependencies, governing rules and cycles without treating related-only edges as impact',()=>{
+ const nodes=['a','b','rule','c','d'].map(id=>candidate(id,id).source),graph=buildKnowledgeGraph(nodes,[relation('a','b'),relation('rule','b','governs'),relation('c','a','implements'),relation('b','rule','depends_on'),relation('d','b','relates_to')])!;
+ assert.deepEqual(traverseKnowledgeGraph(graph,['rule'],'impact').map(row=>row.sourceId),['b','a','c']);
+ assert.ok(traverseKnowledgeGraph(graph,['b'],'related').some(row=>row.sourceId==='d'));
+ assert.ok(!traverseKnowledgeGraph(graph,['b'],'impact').some(row=>row.sourceId==='d'));
+});
+
+test('GraphRAG never traverses unauthorized bridge nodes or leaks their identity in evidence',async()=>{
+ const candidates=[candidate('a','calendário'),candidate('PRIVATE','repasses mensais'),candidate('c','controle caixa')];
+ const relations=[relation('a','PRIVATE'),relation('PRIVATE','c')];
+ const r=await retrieve(candidates,{relations,authorize:async c=>c.source.id!=='PRIVATE'});
+ assert.equal(r.graph,undefined);assert.deepEqual(r.selected.map(chunk=>chunk.source.id),['a']);assert.ok(!JSON.stringify(r).includes('PRIVATE'));
+ let calls=0;await assert.rejects(()=>retrieve(candidates,{relations,authorize:async c=>c.source.id!=='PRIVATE'||++calls===1}),/revoked/);
+});
+
+test('semantic fallback is bounded, authorized, replayable and only runs after lexical misses',async()=>{
+ const a=candidate('allowed','reuniões agendadas'),b=candidate('excluded','eventos diários'),hidden=candidate('hidden','informação privada');let calls=0;
+ const ranker={model:'fixture',rank:async(_query:string,candidates:ReadonlyArray<{id:string;text:string}>)=>{calls++;assert.deepEqual(candidates.map(c=>c.text),[a.text]);return [{id:candidates[0].id,score:0.75}];}};
+ const semantic={sourceIds:new Set(['allowed','hidden']),ranker};
+ const options={semantic,authorize:async(c:KnowledgeCandidate)=>c.source.id!=='hidden'};
+ const result=await retrieve([a,b,hidden],options);
+ assert.equal(calls,1);assert.equal(result.algorithm,'orbit-bm25-semantic/1');assert.equal(result.selected[0].source.id,'allowed');assert.equal(result.semantic?.status,'matched');
+ assert.equal(knowledgeCompileInputs(result).sources[0].selectionReason,'semantic_retrieval_selected');assert.ok(!JSON.stringify(knowledgeRetrievalMetadata(result)).includes(a.text));
+ const replay=await retrieve([b,a,hidden],{...options,semantic:{...semantic,captured:result.semantic}});
+ assert.equal(calls,1);assert.equal(replay.fingerprint,result.fingerprint);
+ await assert.rejects(()=>retrieve([candidate('allowed','documento revisado','2'),b],{...options,semantic:{...semantic,captured:result.semantic}}),/changed/);
+ const lexical=await retrieve([a,candidate('lexical','calendário turmas')],options);assert.equal(lexical.semantic,undefined);assert.equal(calls,1);
+});
+test('semantic provider absence or failure is explicit and replays without new requests',async()=>{
+ const c=candidate('allowed','abacaxi oceano');
+ for(const status of ['unavailable','provider_error'] as const){let calls=0;const semantic={sourceIds:new Set(['allowed']),ranker:{model:'fixture',rank:async()=>{calls++;if(status==='provider_error')throw new Error('fixture');return null;}}};
+ const result=await retrieve([c],{semantic});assert.equal(result.status,'no_match');assert.equal(result.semantic?.status,status);
+ const replay=await retrieve([c],{semantic:{...semantic,captured:result.semantic}});assert.equal(replay.fingerprint,result.fingerprint);assert.equal(calls,1);
+ }
+});

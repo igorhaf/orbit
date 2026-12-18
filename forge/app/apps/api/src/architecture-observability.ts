@@ -1,0 +1,196 @@
+import {budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql} from './product-observability-contract';
+import type { Db } from './db';
+import {architectureOperationEventsSql,operationWindowCtes,type OperationCounters} from './architecture-operations';
+import {dsrEventsSql,dsrWindowCtes,type ReconciliationWindow} from './dsr-observability';
+
+export type ArchitectureProduct='forge'|'workspace'|'rumo'|'gastro-oceanica';
+export type ArchitectureFilters = { component?: string | null; agent?: string | null; model?: string | null; product?: ArchitectureProduct | null; hours?: number };
+
+/** Forge-owned, bounded metadata view of persisted execution evidence. */
+export async function architectureSnapshot(db: Db, cardId: string | null = null, runId: string | null = null, filters: ArchitectureFilters = {}) {
+  const observedAt = new Date().toISOString();
+  const {component = null, agent = null, model = null, product = null, hours = 720} = filters;
+  const window = hours === 1 ? '1 hour' : `${hours} hours`;
+  if (![1, 24, 168, 720].includes(hours) || (product && !['forge','workspace','rumo','gastro-oceanica'].includes(product)) || (component && !isObservabilityComponent(component)) || (agent && (agent.length > 100 || !/^[\w.:/+-]+$/.test(agent))) || (model && (model.length > 100 || !/^[\w.:/+-]+$/.test(model)))) throw new Error('Filtro de observabilidade inválido.');
+  if(product==='rumo'||product==='gastro-oceanica')return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,events:[] as SourceEvent[],metrics:[] as SourceMetric[],counts:{} as Record<string,number>,source:'remote-product-only',countsAre:'sample' as const};
+  const since = "now()-($6::int * interval '1 hour')";
+  try {
+    const observedSql=`
+      SELECT id::text,component,phase,status,card_id::text,run_id::text,project_id::text,card_revision,agent,model,effort,observed_at,duration_ms,attempt,exit_code,step_id::text,product FROM (
+        SELECT id::text,'orchestrator'::text AS component,stage AS phase,status,card_id,id AS run_id,project_id,card_revision,agent,input->>'selected_model' AS model,NULL::text AS effort,COALESCE(finished_at,started_at,created_at) AS observed_at,
+          CASE WHEN started_at IS NOT NULL AND finished_at IS NOT NULL THEN round(EXTRACT(epoch FROM (finished_at-started_at))*1000)::int ELSE NULL END AS duration_ms,NULL::int AS attempt,NULL::int AS exit_code,NULL::uuid AS step_id,'forge'::text AS product
+        FROM card_runs WHERE COALESCE(finished_at,started_at,created_at)>=${since}
+        UNION ALL
+        ${integrationGateEventsSql('forge')}
+        UNION ALL
+        ${dsrEventsSql()}
+        UNION ALL
+        ${architectureOperationEventsSql()}
+        UNION ALL
+        ${agentResolutionEventsSql('forge')}
+        UNION ALL
+        ${modelBudgetEventsSql('forge')}
+        UNION ALL
+        ${operationalAgentEventsSql('forge')}
+        UNION ALL
+        ${knowledgeGraphEventsSql('forge')}
+        UNION ALL
+        ${discoveryEventsSql('forge')}
+        UNION ALL
+        ${operationalMemoryEventsSql('forge')}
+        UNION ALL
+        ${semanticRetrievalEventsSql('forge')}
+        UNION ALL
+        SELECT ('decision:'||id)::text,'orchestrator','decision_captured','recorded',card_id,id,project_id,card_revision,agent,input->>'selected_model',NULL::text,created_at,
+          NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text
+        FROM card_runs WHERE input ? 'execution_decision' AND created_at>=${since}
+        UNION ALL
+        SELECT ('log:'||l.id)::text,'orchestrator',l.stage,'observed'::text,r.card_id,r.id,r.project_id,r.card_revision,r.agent,r.input->>'selected_model',NULL::text,l.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text
+        FROM card_run_logs l JOIN card_runs r ON r.id=l.run_id WHERE l.created_at>=${since}
+        UNION ALL
+        SELECT ('workspace:'||source_run_id)::text,'orchestrator','workspace_'||stage,status,source_card_id,source_run_id,source_project_id,card_revision,
+          input->>'agent',input->>'model',NULL::text,COALESCE(finished_at,started_at,created_at),
+          CASE WHEN started_at IS NOT NULL AND finished_at IS NOT NULL THEN round(EXTRACT(epoch FROM (finished_at-started_at))*1000)::int ELSE NULL END,NULL::int,NULL::int,NULL::uuid,'workspace'::text
+        FROM workspace_codex_runs WHERE COALESCE(finished_at,started_at,created_at)>=${since}
+        UNION ALL
+        SELECT ('workspace_log:'||l.id)::text,'orchestrator','workspace_'||l.stage,'observed'::text,r.source_card_id,r.source_run_id,r.source_project_id,r.card_revision,
+          r.input->>'agent',r.input->>'model',NULL::text,l.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
+        FROM workspace_codex_run_logs l JOIN workspace_codex_runs r ON r.source_run_id=l.source_run_id WHERE l.created_at>=${since}
+        UNION ALL
+        SELECT ('workspace_tool:'||l.id)::text,'tools','deterministic_filesystem_read','observed',r.source_card_id,r.source_run_id,r.source_project_id,r.card_revision,
+          r.input->>'agent',NULL::text,NULL::text,l.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
+        FROM workspace_codex_run_logs l JOIN workspace_codex_runs r ON r.source_run_id=l.source_run_id
+        WHERE l.created_at>=${since} AND l.stage='executor' AND r.input->>'executor'='plugin' AND r.input->>'action'='execute'
+        UNION ALL
+        SELECT ('workspace_validation:'||source_run_id)::text,'independent_validation','filesystem_read_verified','success',source_card_id,source_run_id,source_project_id,card_revision,
+          input->>'agent',NULL::text,NULL::text,finished_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
+        FROM workspace_codex_runs WHERE finished_at>=${since} AND status='success' AND input->>'executor'='plugin'
+          AND output @> '{"outputs":[{"type":"verification","value":{"kind":"read_only_filesystem"}}]}'::jsonb
+        UNION ALL
+        SELECT id::text,'prompt_engine','prompt_'||source,status,card_id,id,project_id,card_revision,NULL::text,model::text,effort::text,COALESCE(finished_at,started_at,created_at),
+          CASE WHEN started_at IS NOT NULL AND finished_at IS NOT NULL THEN round(EXTRACT(epoch FROM (finished_at-started_at))*1000)::int ELSE NULL END,NULL::int,NULL::int,NULL::uuid,'forge'::text
+        FROM card_ai_runs WHERE COALESCE(finished_at,started_at,created_at)>=${since}
+        UNION ALL
+        SELECT id::text,'delivery','delivery_run',status,card_id,id,project_id,NULL::bigint,NULL::text,NULL::text,NULL::text,COALESCE(finished_at,started_at,created_at),
+          CASE WHEN started_at IS NOT NULL AND finished_at IS NOT NULL THEN round(EXTRACT(epoch FROM (finished_at-started_at))*1000)::int ELSE NULL END,NULL::int,NULL::int,NULL::uuid,'forge'::text
+        FROM delivery_runs WHERE COALESCE(finished_at,started_at,created_at)>=${since}
+        UNION ALL
+        SELECT ('delivery_step:'||s.id)::text,'delivery','delivery_step',s.status,r.card_id,s.run_id,r.project_id,NULL::bigint,NULL::text,NULL::text,NULL::text,COALESCE(s.finished_at,s.started_at),
+          CASE WHEN s.started_at IS NOT NULL AND s.finished_at IS NOT NULL THEN round(EXTRACT(epoch FROM (s.finished_at-s.started_at))*1000)::int ELSE NULL END,s.attempt,s.exit_code,s.step_id,'forge'::text
+        FROM delivery_step_runs s JOIN delivery_runs r ON r.id=s.run_id WHERE COALESCE(s.finished_at,s.started_at)>=${since}
+        UNION ALL
+        SELECT id::text,'context-bridge',phase,COALESCE(status,'observed'),card_id,run_id,project_id,card_revision,NULL::text,NULL::text,NULL::text,observed_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text
+        FROM context_bridge_events WHERE observed_at>=${since}
+        UNION ALL
+        SELECT id::text,'context-compiler','compiled_manifest','ready',card_id,run_id,project_id,card_revision,NULL::text,NULL::text,NULL::text,created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text
+        FROM context_run_manifests WHERE created_at>=${since} AND manifest->'configuration'->'contextCompilation'->>'status'='ready'
+        UNION ALL
+        SELECT ('lexical:'||id::text)::text,'lexical','retrieval_'||(manifest->'configuration'->'knowledgeRetrieval'->>'status'),manifest->'configuration'->'knowledgeRetrieval'->>'status',card_id,run_id,project_id,card_revision,NULL::text,NULL::text,NULL::text,created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text
+        FROM context_run_manifests WHERE created_at>=${since} AND manifest->'configuration'->'knowledgeRetrieval'->>'status' IN ('matched','no_match','insufficient_corpus')
+        UNION ALL
+        SELECT ('knowledge_record:'||id::text||':'||(source->>'id'))::text,'knowledge_record_host','record_selected','available',card_id,run_id,project_id,card_revision,NULL::text,NULL::text,NULL::text,created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text
+        FROM context_run_manifests CROSS JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(manifest->'sources')='array' THEN manifest->'sources' ELSE '[]'::jsonb END) source
+        WHERE created_at>=${since} AND source->>'type'='knowledge_record' AND source->>'availability'='available'
+        UNION ALL
+        SELECT ('forge_dependency_snapshot:'||id)::text,'card_dependencies','execution_snapshot','recorded',card_id,id,project_id,card_revision,NULL::text,NULL::text,NULL::text,created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text
+        FROM card_runs WHERE input #>> '{execution_snapshots,card_dependencies,schemaVersion}' IN ('1','2') AND input #>> '{execution_snapshots,card_dependencies,contentHash}' ~ '^[a-f0-9]{64}$' AND created_at>=${since}
+        UNION ALL
+        SELECT ('dependency:'||card_id::text||':'||revision)::text,'card_dependencies','dependency_revision','recorded',card_id,
+          NULL::uuid,NULL::uuid,card_revision,NULL::text,NULL::text,NULL::text,created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text
+        FROM card_dependency_history WHERE created_at>=${since}
+        UNION ALL
+        SELECT ('succession:'||s.predecessor_id::text||':'||observed_card.phase)::text,'card_succession',observed_card.phase,'recorded',observed_card.card_id,
+          NULL::uuid,NULL::uuid,observed_card.card_revision,NULL::text,NULL::text,NULL::text,s.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text
+        FROM card_successions s CROSS JOIN LATERAL (VALUES
+          (s.predecessor_id,s.predecessor_revision,'predecessor_replaced'::text),
+          (s.successor_id,s.successor_revision,'successor_registered'::text)
+        ) observed_card(card_id,card_revision,phase) WHERE s.created_at>=${since}
+      ) observed WHERE ($1::uuid IS NULL OR card_id=$1::uuid) AND ($2::uuid IS NULL OR run_id=$2::uuid)
+        AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text)
+        AND ($7::text IS NULL OR product=$7::text)
+    `;
+    const rows=await db.query<{events:SourceEvent[];metrics:SourceMetric[]}>(`
+      WITH filtered AS MATERIALIZED (${observedSql}),
+      ${budgetWindowCtes(true)},
+      ${dsrWindowCtes},
+      ${operationWindowCtes},
+      recent AS (SELECT * FROM filtered ORDER BY observed_at DESC,id DESC LIMIT 100),
+      bucketed AS (
+        SELECT product,component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,observed_at) AS bucket,
+          count(*)::int AS events,
+          count(*) FILTER (WHERE lower(status) IN ('failed','error','denied','rejected','blocked'))::int AS failures,
+          count(*) FILTER (WHERE duration_ms BETWEEN 0 AND 1000000000)::int AS "knownDurations",
+          round(avg(duration_ms) FILTER (WHERE duration_ms BETWEEN 0 AND 1000000000))::int AS "averageDurationMs"
+        FROM filtered GROUP BY product,component,bucket
+      )
+      SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM recent) AS events,
+        (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END||CASE WHEN dsr_buckets.reconciliation IS NOT NULL THEN jsonb_build_object('reconciliation',dsr_buckets.reconciliation) ELSE '{}'::jsonb END||CASE WHEN operation_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',operation_buckets.counters) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket LEFT JOIN dsr_buckets ON bucketed.component='dsr' AND bucketed.product='forge' AND dsr_buckets.bucket=bucketed.bucket LEFT JOIN operation_buckets ON operation_buckets.product=bucketed.product AND operation_buckets.component=bucketed.component AND operation_buckets.bucket=bucketed.bucket) AS metrics
+    `,[cardId,runId,component,agent,model,hours,product]);
+    const {events,metrics}=rows[0]??{events:[],metrics:[]};
+    const counts = events.reduce<Record<string,number>>((result,event)=>{result[event.component]=(result[event.component]||0)+1;return result},{});
+    return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,events,metrics,counts,source:'forge-db',countsAre:'sample' as const};
+  } catch {
+    return {schema:'orbit-observability/1',status:'unavailable' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,events:[],metrics:[] as SourceMetric[],counts:{},source:'forge-db',countsAre:'sample' as const};
+  }
+}
+
+type SourceEvent={id:string;component:string;phase:string;status:string;card_id:string|null;run_id:string|null;project_id:string|null;card_revision:number|null;agent:string|null;model:string|null;effort:string|null;observed_at:string;duration_ms:number|null;attempt:number|null;exit_code:number|null;step_id:string|null;product:ArchitectureProduct};
+type SourceMetric={product:ArchitectureProduct;component:string;bucket:string;events:number;failures:number;knownDurations:number;averageDurationMs:number|null;budget?:BudgetWindowMetric;reconciliation?:ReconciliationWindow;operationCounters?:OperationCounters};
+type RemoteProduct=Exclude<ArchitectureProduct,'forge'>;
+const sourceKey:Record<RemoteProduct,string>={workspace:'workspaceNative',rumo:'rumoNative','gastro-oceanica':'gastroNative'};
+
+/** Normalize bounded signed sources. Unknown fields and sensitive payloads never reach Workspace. */
+function normalizedSource(product:RemoteProduct,remote:unknown):{events:SourceEvent[];metrics:SourceMetric[]|null}|null{
+  const source=remote&&typeof remote==='object'&&!Array.isArray(remote)?remote as Record<string,unknown>:null;
+  if(source?.schema!=='orbit-observability-source/1'||source.product!==product||!Array.isArray(source.events)||source.events.length>100)return null;
+  const events:SourceEvent[]=[];
+  for(const value of source.events){
+    if(!value||typeof value!=='object'||Array.isArray(value))return null;
+    const event=value as Record<string,unknown>;
+    if(event.product!==product||typeof event.id!=='string'||!event.id.startsWith(product+'_')||event.id.length>110||
+      !isObservabilityComponent(event.component)||typeof event.phase!=='string'||event.phase.length>100||typeof event.status!=='string'||event.status.length>100||
+      typeof event.observed_at!=='string'||!Number.isFinite(Date.parse(event.observed_at))||
+      ['card_id','run_id','project_id','agent','model','effort','step_id'].some(key=>event[key]!==null&&event[key]!==undefined&&(typeof event[key]!=='string'||event[key].length>100))||
+      ['card_revision','duration_ms','attempt','exit_code'].some(key=>event[key]!==null&&event[key]!==undefined&&(!Number.isInteger(event[key])||Math.abs(Number(event[key]))>1_000_000_000)))return null;
+    events.push({id:event.id,component:String(event.component),phase:event.phase,status:event.status,card_id:typeof event.card_id==='string'?event.card_id:null,run_id:typeof event.run_id==='string'?event.run_id:null,project_id:typeof event.project_id==='string'?event.project_id:null,card_revision:typeof event.card_revision==='number'?event.card_revision:null,agent:typeof event.agent==='string'?event.agent:null,model:typeof event.model==='string'?event.model:null,effort:typeof event.effort==='string'?event.effort:null,observed_at:event.observed_at,duration_ms:typeof event.duration_ms==='number'?event.duration_ms:null,attempt:typeof event.attempt==='number'?event.attempt:null,exit_code:typeof event.exit_code==='number'?event.exit_code:null,step_id:typeof event.step_id==='string'?event.step_id:null,product});
+  }
+  if(!Array.isArray(source.metrics))return {events,metrics:null};
+  if(source.metrics.length>1024)return null;
+  const metrics:SourceMetric[]=[];
+  for(const value of source.metrics){
+    if(!value||typeof value!=='object'||Array.isArray(value))return null;
+    const row=value as Record<string,unknown>;
+    if(row.product!==product||!isObservabilityComponent(row.component)||typeof row.bucket!=='string'||!Number.isFinite(Date.parse(row.bucket))||
+      ['events','failures','knownDurations'].some(key=>!Number.isSafeInteger(row[key])||Number(row[key])<0||Number(row[key])>1_000_000_000)||
+      Number(row.failures)>Number(row.events)||Number(row.knownDurations)>Number(row.events)||
+      row.averageDurationMs!==null&&(!Number.isSafeInteger(row.averageDurationMs)||Number(row.averageDurationMs)<0||Number(row.averageDurationMs)>1_000_000_000))return null;
+    const budget=row.budget===undefined?null:normalizeBudgetWindow(row.budget);
+    if(row.budget!==undefined&&(row.component!=='budget'||!budget||budget.attempts>Number(row.events)))return null;
+    metrics.push({product,component:String(row.component),bucket:row.bucket,events:Number(row.events),failures:Number(row.failures),knownDurations:Number(row.knownDurations),averageDurationMs:row.averageDurationMs===null?null:Number(row.averageDurationMs),...(budget?{budget}:{})});
+  }
+  return {events,metrics};
+}
+
+export function mergeProductSnapshots(local:Awaited<ReturnType<typeof architectureSnapshot>>,responses:Partial<Record<RemoteProduct,unknown>>){
+  const requested:RemoteProduct[]=local.product&&local.product!=='forge'?[local.product]:local.product==='forge'?[]:['workspace','rumo','gastro-oceanica'];
+  const sourceStatus:Record<string,string>={};
+  const metricSourceStatus:Record<string,string>={};
+  const statuses:string[]=[];
+  const collected:SourceEvent[]=[];
+  const metrics:SourceMetric[]=[];
+  if(local.product!=='rumo'&&local.product!=='gastro-oceanica'){sourceStatus.forge=local.status;metricSourceStatus.forge=local.status;statuses.push(local.status);if(local.status==='available'){collected.push(...local.events);metrics.push(...local.metrics)}}
+  for(const product of requested){
+    const source=normalizedSource(product,responses[product]);
+    const status=source?'available':'unavailable';sourceStatus[sourceKey[product]]=status;metricSourceStatus[sourceKey[product]]=source?.metrics?'available':'unavailable';statuses.push(status);
+    if(source){collected.push(...source.events);if(source.metrics)metrics.push(...source.metrics)}
+  }
+  const unique=new Map<string,SourceEvent>();
+  for(const event of collected)unique.set(`${event.product}:${event.id}`,event);
+  const events=[...unique.values()].sort((a,b)=>Date.parse(String(b.observed_at))-Date.parse(String(a.observed_at))||b.id.localeCompare(a.id)).slice(0,100);
+  const counts=events.reduce<Record<string,number>>((result,event)=>{result[event.component]=(result[event.component]||0)+1;return result},{});
+  const status=statuses.every(item=>item==='available')?'available' as const:statuses.some(item=>item==='available')?'partial' as const:'unavailable' as const;
+  return {...local,status,events,metrics,counts,source:'federated-signed-sources',sourceStatus,metricSourceStatus};
+}
+
+/** Compatibility helper for the existing Workspace-only tests and callers. */
+export function mergeWorkspaceNativeSnapshot(local:Awaited<ReturnType<typeof architectureSnapshot>>,remote:unknown){return mergeProductSnapshots(local,{workspace:remote})}

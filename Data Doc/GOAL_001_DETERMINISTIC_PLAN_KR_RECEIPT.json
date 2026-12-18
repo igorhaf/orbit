@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "record": {
+    "runtime": "shared",
+    "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/f3a7ce8102dc46565c76e06f8c84347c969d8418245fe290b227caf0b87ed1a9.json",
+    "revision": 1,
+    "digest": "f3a7ce8102dc46565c76e06f8c84347c969d8418245fe290b227caf0b87ed1a9"
+  },
+  "check": "passed"
+}

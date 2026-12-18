@@ -5,6 +5,7 @@ import {PluginRegistry} from '../execution/registries';
 import {CardLayoutsService} from './card-layouts';
 import {aiPlugin} from './ai/ai.plugin';
 import {softwareDevelopmentPlugin} from './software-development/software-development.plugin';
+import {cardsPlugin} from './cards.plugin';
 import {CodexAiService} from './ai/codex-provider';
 import {isAiRoute} from './ai/routes';
 import {defineCardLayout,definePlugin} from './sdk';
@@ -13,17 +14,17 @@ import {workspacesPlugin} from '../workspaces/workspaces.plugin';
 import {alexaOrbitPluginDefinition} from '../alexa-orbit/alexa-orbit.plugin';
 
 test('dependency selection, suspension and reactivation preserve independent configured state',()=>{
- const registry=new PluginRegistry('dev');registry.register(definePlugin(aiPlugin));registry.register(definePlugin(softwareDevelopmentPlugin));
- assert.deepEqual(registry.selection(['software-development']),['ai','software-development']);
- registry.setEnabled('ai',false);assert.equal(registry.isEnabled('software-development'),false);
+ const registry=new PluginRegistry('dev');registry.register(definePlugin(cardsPlugin));registry.register(definePlugin(aiPlugin));registry.register(definePlugin(softwareDevelopmentPlugin));
+ assert.deepEqual(registry.selection(['software-development']),['cards','software-development']);
+ registry.setEnabled('ai',false);assert.equal(registry.isEnabled('software-development'),true);
  assert.equal(registry.catalog().find(plugin=>plugin.id==='software-development')?.configuredEnabled,true);
- assert.throws(()=>registry.selection(['software-development']),/desativada/);
+ assert.deepEqual(registry.selection(['software-development']),['cards','software-development']);
  registry.setEnabled('ai',true);assert.equal(registry.isEnabled('software-development'),true);
  registry.setEnabled('software-development',false);assert.equal(registry.isEnabled('ai'),true);
 });
 test('hidden plugins are removed from instance contributions while their routes remain guarded',()=>{
- const previous=process.env.ORBIT_HIDDEN_PLUGINS;process.env.ORBIT_HIDDEN_PLUGINS='ai,software-development,alexa-orbit';
- try{const registry=new PluginRegistry();registry.register(aiPlugin);registry.register(softwareDevelopmentPlugin);registry.register(alexaOrbitPluginDefinition);assert.deepEqual(registry.list().map(plugin=>plugin.id),[]);assert.deepEqual(registry.catalog(),[]);for(const id of ['ai','software-development','alexa-orbit'])assert.equal(registry.isEnabled(id),false);assert.equal(registry.routePlugin('/ai/models'),'ai');assert.equal(registry.routePlugin('/codex/queues'),'ai');assert.equal(registry.routePlugin('/plugins/alexa-orbit/configuration'),'alexa-orbit');assert.equal(registry.routePlugin('/integrations/alexa/orbit'),'alexa-orbit')}
+ const previous=process.env.ORBIT_HIDDEN_PLUGINS;process.env.ORBIT_HIDDEN_PLUGINS='cards,ai,software-development,alexa-orbit';
+ try{const registry=new PluginRegistry();registry.register(cardsPlugin);registry.register(aiPlugin);registry.register(softwareDevelopmentPlugin);registry.register(alexaOrbitPluginDefinition);assert.deepEqual(registry.list().map(plugin=>plugin.id),[]);assert.deepEqual(registry.catalog(),[]);for(const id of ['cards','ai','software-development','alexa-orbit'])assert.equal(registry.isEnabled(id),false);assert.equal(registry.routePlugin('/ai/models'),'ai');assert.equal(registry.routePlugin('/codex/queues'),'ai');assert.equal(registry.routePlugin('/plugins/alexa-orbit/configuration'),'alexa-orbit');assert.equal(registry.routePlugin('/integrations/alexa/orbit'),'alexa-orbit')}
  finally{if(previous===undefined)delete process.env.ORBIT_HIDDEN_PLUGINS;else process.env.ORBIT_HIDDEN_PLUGINS=previous}
 });
 test('missing dependencies and cycles cannot execute; registering the missing dependency repairs availability',()=>{
@@ -33,13 +34,13 @@ test('missing dependencies and cycles cannot execute; registering the missing de
  assert.throws(()=>definePlugin({id:'self',name:'Self',version:'1.0.0',dependencies:['self']}),/si mesmo/);
 });
 test('code-development plugins are absent from product catalogs and remain visible in engineering runtimes',()=>{
- const product=new PluginRegistry('rumo');product.register(aiPlugin);product.register(softwareDevelopmentPlugin);
+ const product=new PluginRegistry('rumo');product.register(cardsPlugin);product.register(aiPlugin);product.register(softwareDevelopmentPlugin);
  assert.equal(product.catalog().some(plugin=>plugin.id==='software-development'),false);
  assert.equal(product.isInstalled('software-development'),false);
  assert.equal(product.isEnabled('software-development'),false);
  assert.throws(()=>product.setEnabled('software-development',true),/Plugins de desenvolvimento de código por IA só podem ser ativados no Forge e no Workspace/);
  assert.equal(product.isEnabled('software-development'),false);
- const engineering=new PluginRegistry('prod');engineering.register(aiPlugin);engineering.register(softwareDevelopmentPlugin);
+ const engineering=new PluginRegistry('prod');engineering.register(cardsPlugin);engineering.register(aiPlugin);engineering.register(softwareDevelopmentPlugin);
  assert.equal(engineering.catalog().some(plugin=>plugin.id==='software-development'),true);
  assert.equal(engineering.isInstalled('software-development'),true);
 });
@@ -97,7 +98,7 @@ test('catalogue explains transitive suspension and leaves explicitly disabled de
 });
 
 test('development classification labels context, denies execution and retains the classification',async()=>{
- const registry=new PluginRegistry('dev');registry.register(aiPlugin);registry.register(softwareDevelopmentPlugin);
+ const registry=new PluginRegistry('dev');registry.register(cardsPlugin);registry.register(aiPlugin);registry.register(softwareDevelopmentPlugin);
  let data={ 'software-development':{role:'context'} };
  const db={one:async(sql:string)=>sql.includes('vault_items')||sql.includes('SELECT 1 FROM card_ai_runs')?null:{card_type_id:'software-development',plugin_ids:['software-development','ai'],data},query:async(sql:string,args:unknown[])=>{if(sql.startsWith('UPDATE'))data={'software-development':{...data['software-development'],...JSON.parse(String(args[2]))}};return []}};
  const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board'} as never,registry);

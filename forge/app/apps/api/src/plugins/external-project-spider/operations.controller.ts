@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Inject, Param, Post, Query } from '@nestjs/common';
 import { ExternalProjectSpiderService } from './spider.service';
 
-/** Machine-only surface for the isolated Control product. AccessGuard authenticates its dedicated bearer token. */
+/** Machine-only Forge surface consumed by the authenticated Workspace Spider proxy. */
 @Controller('spider-operations')
 export class SpiderOperationsController {
   constructor(@Inject(ExternalProjectSpiderService) private readonly spider: ExternalProjectSpiderService) {}

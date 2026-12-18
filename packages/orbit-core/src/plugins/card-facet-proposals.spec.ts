@@ -29,13 +29,13 @@ test('idempotent creation, divergent key, actor scope and CAS',async()=>{
  assert.deepEqual(events,['proposed','accepted']);
 });
 test('requires meaningful direction-specific fields and validates all fields',()=>{
- const development={...input,sourceFacet:'management' as const,destinationFacet:'development' as const,proposal:{functional_summary:'Resumo',scope_impact:'Impacto',delivered_result:''}};
+ const development={...input,sourceFacet:'management' as const,destinationFacet:'development' as const,proposal:{objective:'Objetivo',expected_result:'Resultado esperado',acceptance_criteria:'Critérios',functional_summary:'Resumo',scope_impact:'Impacto',delivered_result:''}};
  assert.doesNotThrow(()=>validateProposal(input));
  assert.doesNotThrow(()=>validateProposal(development));
  assert.throws(()=>validateProposal({...input,proposal:development.proposal}));
  assert.throws(()=>validateProposal({...development,proposal:input.proposal}));
  for(const proposal of [{objective:'Objetivo'}, {functional_guidance:' ',objective:'Objetivo'}, {functional_guidance:'Guia',objective:'Objetivo',extra:'x'}, {functional_guidance:'Guia',objective:1}, {functional_guidance:'Guia',objective:'x'.repeat(12001)}]) assert.throws(()=>validateProposal({...input,proposal}));
- for(const proposal of [{functional_summary:'Resumo'}, {functional_summary:' ',scope_impact:'Impacto'}, {functional_summary:'Resumo',scope_impact:'\t'}]) assert.throws(()=>validateProposal({...development,proposal}));
+ for(const proposal of [{functional_summary:'Resumo'}, {...development.proposal,functional_summary:' '}, {...development.proposal,scope_impact:'\t'}]) assert.throws(()=>validateProposal({...development,proposal}));
 });
 test('rejects invalid direction, payload, size and revisions',()=>{
  for(const invalid of [{...input,destinationFacet:'development'}, {...input,proposal:[]}, {...input,proposal:{x:'x'.repeat(60001)}}, {...input,proposal:{x:NaN}}, {...input,sourceRevision:-1}, {...input,sourceHash:'bad'}, {...input,requestKey:' '}]) assert.throws(()=>validateProposal(invalid as Parameters<typeof validateProposal>[0]));

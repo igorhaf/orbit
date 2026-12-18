@@ -28,6 +28,8 @@ test('Codex argv disables plugins in isolated and shared execution',()=>{
   }
   for(const writable of [true,false]){
     assert.deepEqual(codexExecutionArgs(false,writable,'/checkout','/output'),['exec','--disable','plugins','--ignore-user-config','--dangerously-bypass-approvals-and-sandbox','--skip-git-repo-check','-c','mcp_servers={}','-C','/checkout','--json','--output-last-message','/output','-']);
+    assert.deepEqual(codexExecutionArgs(false,writable,'/checkout','/output','gpt-6.2-codex').slice(5,8),['--skip-git-repo-check','--model','gpt-6.2-codex']);
+    assert.throws(()=>codexExecutionArgs(false,writable,'/checkout','/output','--bad'),/Modelo Codex inválido/);
   }
 });
 

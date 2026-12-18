@@ -4,7 +4,8 @@ import {useCallback,useEffect,useState} from 'react';
 import {Activity,ArrowUpRight,Cpu,HardDrive,RefreshCw,Server} from 'lucide-react';
 import {AccessShell,accessPanel as panel} from '@/components/access-shell';
 import {AuthScreen} from '@/components/auth-screen';
-import {api,type User} from '@/lib/api';
+import {OrbitLoadingState} from '@/components/orbit-loading-state';
+import {api,clearSession,getToken,getUser,type User} from '@/lib/api';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 
 type Component={kind:'api'|'web';status:string;unitStatus?:string;pid?:number;memoryBytes?:number;cpuPercent?:number};
@@ -16,10 +17,11 @@ const tone=(status:string)=>status==='running'?'bg-[#dcfff1] text-[#216e4e]':sta
 
 export default function OrbitaOverviewPage(){
  const availability=usePluginAvailability();
- const [user,setUser]=useState<User|null>(null),[report,setReport]=useState<Overview|null>(null),[error,setError]=useState(''),[updated,setUpdated]=useState('');
- useEffect(()=>{let active=true;void api<User>('/auth/me').then(value=>{if(active)setUser(value)}).catch(()=>undefined);return()=>{active=false}},[]);
+ const [user,setUser]=useState<User|null>(null),[sessionResolved,setSessionResolved]=useState(false),[report,setReport]=useState<Overview|null>(null),[error,setError]=useState(''),[updated,setUpdated]=useState('');
+ useEffect(()=>{let active=true;const cached=getUser();if(!getToken()){queueMicrotask(()=>{if(active)setSessionResolved(true)});return()=>{active=false}}void api<User>('/auth/me').then(value=>{if(active)setUser(value)}).catch(error=>{if(!active)return;const status=(error as Error&{status?:number}).status;if(status===401||status===403)clearSession();else if(cached)setUser(cached)}).finally(()=>{if(active)setSessionResolved(true)});return()=>{active=false}},[]);
  const refresh=useCallback(async()=>{try{const value=await api<Overview>('/environment-management/overview');setReport(value);setUpdated(new Date().toISOString());setError('')}catch(cause){setError((cause as Error).message)}},[]);
  useEffect(()=>{let active=true,inFlight=false;const load=async()=>{if(inFlight)return;inFlight=true;try{const value=await api<Overview>('/environment-management/overview');if(active){setReport(value);setUpdated(new Date().toISOString());setError('')}}catch(cause){if(active)setError((cause as Error).message)}finally{inFlight=false}};void load();const timer=window.setInterval(()=>void load(),5000);return()=>{active=false;clearInterval(timer)}},[]);
+ if(!sessionResolved)return <OrbitLoadingState/>;
  if(!user)return <AuthScreen onDone={setUser}/>;
  const total=report?.host.totalBytes||0,available=report?.host.availableBytes||0;
  const operationLinks=[

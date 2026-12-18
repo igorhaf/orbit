@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "runtime": "shared",
+      "revision": 1,
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/eb78133be1ca3c63624810de296d3c17ccab04853d580332b25f5f03cb961c88.json"
+    }
+  ],
+  "technicalReview": "passed",
+  "historyPreserved": true,
+  "telemetryEventId": "896c35eb-497f-427b-aa21-8bce0cba806e"
+}

@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "kind": "actual-integrated-deterministic-run",
+  "capturedAt": "2026-12-18T10:14:49.521168+00:00",
+  "cardId": "e9f75a92-659a-47c8-b294-80388418739c",
+  "runId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+  "cardRevision": 1,
+  "developmentFacetRevision": 1,
+  "binding": {
+    "schemaVersion": 1,
+    "runtimeId": "prod",
+    "runId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+    "cardId": "e9f75a92-659a-47c8-b294-80388418739c",
+    "projectId": "b7f09199-8f71-4735-b13c-a1fb6af8e074",
+    "cardRevision": 1,
+    "developmentFacetRevision": 1,
+    "contextManifestId": "5c551f1c-9716-4f34-912d-84bf78f83490",
+    "contextManifestHash": "0577e72bace5e28d68f80fa7a8947fa6c9047dfb30719a2b35672cc7ebccdf8d",
+    "dispatchDigest": "0106fc42c057fbc4499b065c3d835e7b5541464cc4d6c46b3b29b9e50464e302",
+    "action": "execute",
+    "executor": "plugin",
+    "createdAt": "2026-12-18T10:13:16.974Z",
+    "finishedAt": "2026-12-18T10:13:21.960Z",
+    "status": "success",
+    "fileScopeEvidenceHash": "10444e9130b2c3a118d2b08905923d440e1dda395d51f07a0c21c235ebfe2884"
+  },
+  "preRunLinks": [
+    {
+      "eventId": "0581ae55-caff-4e59-b980-a4e46ab3b151",
+      "observedAt": "2026-12-18T10:12:39.350Z",
+      "relation": "before",
+      "replayed": false
+    },
+    {
+      "eventId": "9c46b5fb-1cbb-4a20-89db-ed738ae13f3a",
+      "observedAt": "2026-12-18T10:13:00.252Z",
+      "relation": "before",
+      "replayed": false
+    },
+    {
+      "eventId": "de52c5a6-95e3-4040-a2ab-f935ce1b11d5",
+      "observedAt": "2026-12-18T10:12:52.274Z",
+      "relation": "before",
+      "replayed": false
+    }
+  ],
+  "dependency": {
+    "predecessor": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+    "revision": 1,
+    "links": [
+      {
+        "cardId": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+        "kind": "mandatory",
+        "capturedRevision": 1,
+        "currentRevision": 1,
+        "stale": false
+      }
+    ],
+    "impact": {
+      "cardId": "e9f75a92-659a-47c8-b294-80388418739c",
+      "changedSources": [
+        "65b30c70-c729-4e9e-b949-56c9a45236d1"
+      ],
+      "kinds": [
+        "mandatory"
+      ],
+      "causes": [
+        {
+          "sourceCardId": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+          "previousCardId": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+          "kind": "mandatory",
+          "distance": 1
+        }
+      ],
+      "reviewRequired": true,
+      "contextRefreshRequired": false,
+      "executionRevalidationRequired": false,
+      "noticeOnly": false
+    }
+  },
+  "dependencySnapshot": {
+    "revision": 1,
+    "contentHash": "4975a896699808da7a13555ff9ef1d4303bf6397dd451542f0159b8e3c6fd106",
+    "schemaVersion": 2,
+    "transitiveHash": "70a7b50e9576547b58251fdd86896fb14f9c2a0038bbaf11c665f0a4497462be",
+    "dependencyCount": 1,
+    "transitiveCount": 1
+  },
+  "decision": {
+    "schemaVersion": 1,
+    "executor": "plugin",
+    "model": {
+      "id": null,
+      "status": "not_applicable"
+    },
+    "agent": {
+      "id": null,
+      "reason": "deterministic_executor",
+      "status": "unassigned",
+      "receipt": {
+        "reason": "deterministic_executor",
+        "agentId": null,
+        "attempts": [],
+        "strategy": "unassigned",
+        "policyHash": "2de0039f5f75b0a938d074332fd0e965e3f061e232db1c7c2e9c25839b07d188",
+        "sourceRunId": null,
+        "documentHash": null,
+        "schemaVersion": 1,
+        "semanticScore": null,
+        "semanticMargin": null,
+        "sourceCardRevision": null
+      },
+      "strategy": "unassigned"
+    },
+    "sources": [
+      {
+        "id": "host:architecture",
+        "type": "host_policy",
+        "availability": "available",
+        "version": "1"
+      },
+      {
+        "id": "card:e9f75a92-659a-47c8-b294-80388418739c",
+        "type": "demand",
+        "availability": "available",
+        "version": "1"
+      },
+      {
+        "id": "project:configuration",
+        "type": "configuration",
+        "availability": "available",
+        "version": null
+      },
+      {
+        "id": "file:README.md",
+        "type": "file",
+        "availability": "available",
+        "version": "sha256:9140229529d1cc50509da206929809fad71c848e81849fb515129c5e91f3b039"
+      },
+      {
+        "id": "file:Data Doc/Knowledge Records/shared/integrated-execution-read/03755b2bc517ee1e35e91c5a50911f9419c2e1ca3253d1806c05a09bdcd2ad82.json",
+        "type": "knowledge_record",
+        "availability": "available",
+        "version": "sha256:13679589cdc5e91cf5b8b100cad418a611ed12427a256e527464c6536ec4d305"
+      },
+      {
+        "id": "file:docs/project/overview.md",
+        "type": "reference",
+        "availability": "available",
+        "version": "sha256:aba037c1fcd43ac189606ed238c61d25b9595f6fcac142102d748f3d626ebf99"
+      },
+      {
+        "id": "file:docs/README.md",
+        "type": "reference",
+        "availability": "available",
+        "version": "sha256:c095dbbd67e8fd348348dedc2e973af50a5a41ee576ade7968f002e1345940ce"
+      },
+      {
+        "id": "execution:configuration",
+        "type": "configuration",
+        "availability": "available",
+        "version": "1"
+      },
+      {
+        "id": "plugin:filesystem",
+        "type": "plugin_contract",
+        "availability": "available",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "result": {
+    "status": "success",
+    "stage": "success",
+    "verificationMatches": true,
+    "verificationBytes": 207,
+    "outputMatches": true,
+    "fileScopeEvidence": {
+      "reason": "read_only_action_no_diff_capture",
+      "status": "unavailable",
+      "version": 1
+    },
+    "logs": [
+      {
+        "stage": "queued"
+      },
+      {
+        "stage": "queued"
+      },
+      {
+        "stage": "started"
+      },
+      {
+        "stage": "authorization"
+      },
+      {
+        "stage": "context"
+      },
+      {
+        "stage": "executor"
+      },
+      {
+        "stage": "verification"
+      },
+      {
+        "stage": "success"
+      }
+    ]
+  },
+  "context": {
+    "id": "5c551f1c-9716-4f34-912d-84bf78f83490",
+    "integrityHash": "0577e72bace5e28d68f80fa7a8947fa6c9047dfb30719a2b35672cc7ebccdf8d",
+    "contextStatus": "compatible",
+    "compilation": {
+      "schema_version": 1,
+      "policy_version": "orbit-context-compiler/1",
+      "budget": {
+        "safetyMarginRatio": 0.1,
+        "maxEstimatedTokens": 120000,
+        "reservedExternalTokens": 20000,
+        "reservedResponseTokens": 16000,
+        "reservedOperationTokens": 8000,
+        "historyMaxEstimatedTokens": 12000,
+        "documentMaxEstimatedTokens": 32000,
+        "perResourceMaxEstimatedTokens": 24000
+      },
+      "compiled_hash": "d99c08d6d4b11e8d9801ae827ff6e7ad86a5c4d26ae7f1d9983c2f1ec554aa19",
+      "fingerprint": "aedc9919cdc247dfff958a0f66378d48e422a707e9497df4b206acd880b71893",
+      "metrics": {
+        "estimated": true,
+        "estimator": "utf8-bytes-upper-bound/1",
+        "omittedBlocks": 0,
+        "partialBlocks": 0,
+        "includedBlocks": 11,
+        "deduplicatedBlocks": 0,
+        "omittedSourceCount": 0,
+        "billableTokensKnown": false,
+        "includedSourceCount": 8,
+        "originalSourceCount": 8,
+        "omittedEstimatedTokens": 0,
+        "compiledEstimatedTokens": 47424,
+        "metadataOnlySourceCount": 0,
+        "availableEstimatedTokens": 90000,
+        "mandatoryEstimatedTokens": 41482,
+        "deduplicatedEstimatedTokens": 0,
+        "configuredMaxEstimatedTokens": 120000,
+        "originalEligibleEstimatedTokens": 47424
+      },
+      "sections": [
+        "task",
+        "rules",
+        "technical",
+        "dependencies",
+        "operations"
+      ],
+      "absent_sections": [
+        "history"
+      ],
+      "warning_count": 3
+    },
+    "knowledgeRetrieval": {
+      "schema_version": 1,
+      "algorithm": "orbit-bm25-graph/1",
+      "policy_id": "orbit-lexical-retrieval/1",
+      "corpus_hash": "51e397375b9e930e2181879ab634a2fb4eb530d12e6fdc9227fb845d4773dc87",
+      "query_hash": "88819e92ca01136a55374dd511e8dd87faa9cbb85c50be63cab88b1086d27ff2",
+      "selection_fingerprint": "fd74f429fac8482515c730d1df1705c3ad3bb6b68ef0aad6dd63b87e3042f90b",
+      "status": "matched",
+      "authorized_candidates": 4,
+      "selected_chunks": 6,
+      "included_chunks": 6,
+      "omitted_chunks": 0,
+      "warning_count": 0
+    },
+    "git": {
+      "status": "observed",
+      "base_commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+      "reference": "refs/heads/main"
+    },
+    "sources": [
+      {
+        "id": "host:architecture",
+        "type": "host_policy",
+        "version": "1",
+        "availability": "available"
+      },
+      {
+        "id": "card:e9f75a92-659a-47c8-b294-80388418739c",
+        "type": "demand",
+        "version": "1",
+        "availability": "available"
+      },
+      {
+        "id": "project:configuration",
+        "type": "configuration",
+        "version": null,
+        "availability": "available"
+      },
+      {
+        "id": "file:README.md",
+        "type": "file",
+        "version": "sha256:9140229529d1cc50509da206929809fad71c848e81849fb515129c5e91f3b039",
+        "availability": "available"
+      },
+      {
+        "id": "file:Data Doc/Knowledge Records/shared/integrated-execution-read/03755b2bc517ee1e35e91c5a50911f9419c2e1ca3253d1806c05a09bdcd2ad82.json",
+        "type": "knowledge_record",
+        "version": "sha256:13679589cdc5e91cf5b8b100cad418a611ed12427a256e527464c6536ec4d305",
+        "availability": "available"
+      },
+      {
+        "id": "file:docs/project/overview.md",
+        "type": "reference",
+        "version": "sha256:aba037c1fcd43ac189606ed238c61d25b9595f6fcac142102d748f3d626ebf99",
+        "availability": "available"
+      },
+      {
+        "id": "file:docs/README.md",
+        "type": "reference",
+        "version": "sha256:c095dbbd67e8fd348348dedc2e973af50a5a41ee576ade7968f002e1345940ce",
+        "availability": "available"
+      },
+      {
+        "id": "execution:configuration",
+        "type": "configuration",
+        "version": "1",
+        "availability": "available"
+      },
+      {
+        "id": "plugin:filesystem",
+        "type": "plugin_contract",
+        "version": "1.0.0",
+        "availability": "available"
+      }
+    ]
+  },
+  "conditionalStages": {
+    "modelRouter": "not_applicable",
+    "tokenConsumption": "not_applicable",
+    "codexBridge": "not_applicable",
+    "diffCapture": "not_applicable_read_only",
+    "commitIntegration": "not_applicable_no_source_change"
+  },
+  "psrReceipt": {
+    "status": "recorded",
+    "eventId": "de52c5a6-95e3-4040-a2ab-f935ce1b11d5",
+    "observation": {
+      "schemaVersion": 1,
+      "eventId": "de52c5a6-95e3-4040-a2ab-f935ce1b11d5",
+      "durationMs": 9083,
+      "component": "psr",
+      "phase": "snapshot_observed",
+      "status": "not_verified",
+      "runtimeId": null,
+      "referenceHash": "88e12548d0dcd71186c2d00399cb50f35feafe736bb068fbee1182c310d7653d",
+      "counters": {
+        "runtimes": 4,
+        "projections": 2297,
+        "projectionDivergences": 0,
+        "ownershipPending": 0,
+        "ownershipReviewed": 51,
+        "workingTreeChanges": 1655,
+        "liveCatalogs": 4,
+        "activePlugins": 147,
+        "observedSources": 4
+      }
+    }
+  },
+  "dsrReceipt": {
+    "status": "recorded",
+    "eventId": "9c46b5fb-1cbb-4a20-89db-ed738ae13f3a",
+    "observation": {
+      "schemaVersion": 1,
+      "eventId": "9c46b5fb-1cbb-4a20-89db-ed738ae13f3a",
+      "authorityHash": "f1b6c13dad3cdd799a8a773c2b3e7c4b05e087d736b82cbf6c5ac4871b736fad",
+      "runtimeId": null,
+      "status": "success",
+      "durationMs": 4696,
+      "divergencesBefore": 0,
+      "divergencesAfter": 0,
+      "plannedBatches": 0,
+      "verifiedBatches": 0,
+      "blockedBatches": 0,
+      "handoffs": 0,
+      "dispatchedRuns": 0,
+      "dispatchRequested": false
+    }
+  },
+  "okeReceipt": {
+    "status": "recorded",
+    "eventId": "0581ae55-caff-4e59-b980-a4e46ab3b151",
+    "observation": {
+      "schemaVersion": 1,
+      "eventId": "0581ae55-caff-4e59-b980-a4e46ab3b151",
+      "durationMs": 175,
+      "component": "oke",
+      "phase": "knowledge_retrieved",
+      "status": "recorded",
+      "runtimeId": "shared",
+      "referenceHash": "9c70d8825b79e04eb5db84240bbec9aa801f12476bccbb310be214e660617ddc",
+      "counters": {
+        "retrievedChunks": 1,
+        "staleChunks": 0,
+        "reviewedChunks": 1,
+        "estimatedTokens": 200
+      }
+    }
+  }
+}

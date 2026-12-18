@@ -85,6 +85,28 @@ test('product reconciliation audit is read-only and excludes environment secrets
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
+test('a product watcher with runtime-specific active-run tables never enters safe updates', () => {
+  const root = mkdtempSync(join(tmpdir(), 'orbit-product-reconcile-watcher-'));
+  const write = (path, value) => { const full = resolve(root, path); mkdirSync(full.slice(0, full.lastIndexOf('/')), { recursive: true }); writeFileSync(full, value); };
+  const digest = value => createHash('sha256').update(value).digest('hex');
+  const path = 'apps/api/dev-watch.mjs';
+  try {
+    write(`products/demo/app/${path}`, 'SELECT 1 FROM card_runs WHERE status = queued');
+    write(`forge/app/${path}`, 'SELECT 1 FROM card_runs WHERE status = queued UNION SELECT 1 FROM workspace_codex_runs');
+    write('products/demo/product.profile.json', JSON.stringify({ id: 'demo', app: 'products/demo/app', basedOn: 'forge' }));
+    write('products/demo/generation.manifest.json', JSON.stringify({
+      generator: 'orbit.generate.product', source: { app: 'forge/app', mode: 'working-tree', dirty: false },
+      files: [{ path: `app/${path}`, sha256: digest('SELECT 1 FROM card_runs WHERE status = queued') }],
+    }));
+    const options = { root, runtime: { id: 'demo', app: 'products/demo/app' }, baseRuntime: { id: 'forge', app: 'forge/app' } };
+    const audit = auditProductReconciliation(options);
+    assert.equal(audit.counts['product-managed'], 1);
+    assert.deepEqual(audit.safeUpdates, []);
+    assert.throws(() => applySafeProductReconciliation({ ...options, paths: [path] }), /not unchanged upstream updates/);
+    assert.equal(readFileSync(resolve(root, 'products/demo/app', path), 'utf8'), 'SELECT 1 FROM card_runs WHERE status = queued');
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
 test('safe reconciliation applies only unchanged upstream paths and keeps accepted source hashes as incremental baseline', () => {
   const root = mkdtempSync(join(tmpdir(), 'orbit-product-reconcile-safe-'));
   const write = (path, value) => { const full = resolve(root, path); mkdirSync(full.slice(0, full.lastIndexOf('/')), { recursive: true }); writeFileSync(full, value); };

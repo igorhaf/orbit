@@ -1,0 +1,1203 @@
+{
+  "schemaVersion": 1,
+  "kind": "authenticated-codex-mcp-code-execution-observation",
+  "capturedAt": "2026-12-18T02:30:56.947430+00:00",
+  "versions": {
+    "executedCoreSource": "1.19.52",
+    "validatedCoreSource": "1.19.53",
+    "observabilitySource": "1.0.5",
+    "cardsSource": "1.2.12"
+  },
+  "card": {
+    "id": "e6a2e155-29a9-4016-a2dc-15df16c497c4",
+    "revision": 1,
+    "developmentFacetRevision": 1,
+    "agent": "forge-reconciler",
+    "model": "gpt-6-luna",
+    "board": "Bancada de desenvolvimento",
+    "list": "testando"
+  },
+  "runId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+  "attempts": [
+    {
+      "runId": "94de1d7e-7b77-4a7b-979e-c62d04189410",
+      "status": "failed",
+      "error": "O Bridge dinâmico requer um canal remoto autorizado antes de iniciar Codex.",
+      "functionalAcceptance": false,
+      "reason": "Forge estava em versão anterior e bloqueou Bridge dinâmico."
+    },
+    {
+      "runId": "581ff38b-8e56-43f8-9c7f-57a7fcdba9ec",
+      "status": "success",
+      "error": null,
+      "functionalAcceptance": false,
+      "reason": "O Codex informou que as ferramentas MCP não estavam disponíveis e não editou o arquivo. O manifesto teve entrega atestada e Bridge criado/encerrado."
+    }
+  ],
+  "result": {
+    "status": "success",
+    "executor": "codex",
+    "action": "implement-feature",
+    "model": "gpt-6-luna",
+    "fileScopeEvidence": {
+      "files": [
+        {
+          "path": "src/architecture-observability.ts",
+          "after": {
+            "mode": 436,
+            "bytes": 17715,
+            "binary": false,
+            "sha256": "96a56c223fa971e7e3b081e65c3d12cb3f7ebfca4aa8730f6c037c6ae2a17bb3"
+          },
+          "before": {
+            "mode": 436,
+            "bytes": 16548,
+            "binary": false,
+            "sha256": "b068f316fbcf377ccd82b26f4cd1488dd388f61384ade39b545302dc2c5e7a99"
+          },
+          "status": "modified",
+          "content": {
+            "patch": "@@ -60,8 +60,15 @@\n         SELECT id::text,'context-bridge',phase,COALESCE(status,'observed'),card_id,run_id,project_id,card_revision,NULL::text,NULL::text,NULL::text,observed_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text\n         FROM context_bridge_events WHERE observed_at>=${since}\n         UNION ALL\n-        SELECT id::text,'context-compiler','manifest_captured','observed',card_id,run_id,project_id,card_revision,NULL::text,NULL::text,NULL::text,created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text\n-        FROM context_run_manifests WHERE created_at>=${since}\n+        SELECT id::text,'context-compiler','compiled_manifest','ready',card_id,run_id,project_id,card_revision,NULL::text,NULL::text,NULL::text,created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text\n+        FROM context_run_manifests WHERE created_at>=${since} AND manifest->'configuration'->'contextCompilation'->>'status'='ready'\n+        UNION ALL\n+        SELECT ('lexical:'||id::text)::text,'lexical','retrieval_'||(manifest->'configuration'->'knowledgeRetrieval'->>'status'),manifest->'configuration'->'knowledgeRetrieval'->>'status',card_id,run_id,project_id,card_revision,NULL::text,NULL::text,NULL::text,created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text\n+        FROM context_run_manifests WHERE created_at>=${since} AND manifest->'configuration'->'knowledgeRetrieval'->>'status' IN ('matched','no_match','insufficient_corpus')\n+        UNION ALL\n+        SELECT ('knowledge_record:'||id::text||':'||(source->>'id'))::text,'knowledge_record_host','record_selected','available',card_id,run_id,project_id,card_revision,NULL::text,NULL::text,NULL::text,created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text\n+        FROM context_run_manifests CROSS JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(manifest->'sources')='array' THEN manifest->'sources' ELSE '[]'::jsonb END) source\n+        WHERE created_at>=${since} AND source->>'type'='knowledge_record' AND source->>'availability'='available'\n         UNION ALL\n         SELECT ('dependency:'||card_id::text||':'||revision)::text,'card_dependencies','dependency_revision','recorded',card_id,\n           NULL::uuid,NULL::uuid,card_revision,NULL::text,NULL::text,NULL::text,created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text\n",
+            "format": "complete_hunks",
+            "redacted": false
+          },
+          "content_status": "available"
+        }
+      ],
+      "status": "available",
+      "version": 2,
+      "truncated": false,
+      "observation": "shared_checkout_coordinated_snapshot_external_writes_not_excluded"
+    },
+    "fileScopeEvidenceHash": "f9533515a00deab5b10ea5e35ea586de97d7510957a843c22d6e9d3131ceed3f",
+    "beforeHash": "b068f316fbcf377ccd82b26f4cd1488dd388f61384ade39b545302dc2c5e7a99",
+    "afterHash": "96a56c223fa971e7e3b081e65c3d12cb3f7ebfca4aa8730f6c037c6ae2a17bb3",
+    "file": "forge/app/apps/api/src/architecture-observability.ts",
+    "acceptanceVerified": true,
+    "actualStages": [
+      {
+        "stage": "executor",
+        "message": "Context Bridge: catálogo MCP autorizado e consultado."
+      },
+      {
+        "stage": "executor",
+        "message": "Context Bridge: orbit_context_describe iniciada."
+      },
+      {
+        "stage": "executor",
+        "message": "Context Bridge: orbit_context_describe concluída."
+      },
+      {
+        "stage": "executor",
+        "message": "Context Bridge: orbit_knowledge_search iniciada."
+      },
+      {
+        "stage": "executor",
+        "message": "Context Bridge: orbit_knowledge_search concluída."
+      },
+      {
+        "stage": "verification",
+        "message": "Executando verificações obrigatórias do projeto no Forge."
+      }
+    ]
+  },
+  "sourceReceipt": {
+    "card_revision": 1,
+    "executor": "codex",
+    "action": "implement-feature",
+    "status": "success",
+    "snapshots": {
+      "card_dependencies": {
+        "revision": 0,
+        "contentHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "schemaVersion": 2,
+        "transitiveHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyCount": 0,
+        "transitiveCount": 0
+      }
+    },
+    "model": {
+      "id": "gpt-6-luna",
+      "status": "selected_for_codex_cli"
+    },
+    "decision_hash": "6582754deeea7f25754ddb56e034ccdd2c1201994d1ace73fe5b10ef95a51922",
+    "digest": "0359df556a225e2c89eb185bb0aeee5d8149401e9e2fa38a1b7e7261744fd251"
+  },
+  "forgeReceipt": {
+    "status": "success",
+    "stage": "success",
+    "card_revision": 1,
+    "dispatch_digest": "0359df556a225e2c89eb185bb0aeee5d8149401e9e2fa38a1b7e7261744fd251",
+    "context_manifest_hash": "17328af000545d91d007fd08c7a2ee703c218cac02396a591934aa7a21b8cb05",
+    "prompt_hash": "83b546c58cb9a4a253e755cb8a4f0a6887af0edc776fba726fb55c3c432372c5",
+    "started_at": "2026-12-18T02:21:06.601Z",
+    "finished_at": "2026-12-18T02:22:25.916Z",
+    "executor": null,
+    "model": "gpt-6-luna",
+    "scope_hash": "f9533515a00deab5b10ea5e35ea586de97d7510957a843c22d6e9d3131ceed3f"
+  },
+  "facetRevisions": [
+    {
+      "facet": "development",
+      "revision": "1",
+      "content_hash": "a5925f1d4373e5794965509e1fbed45bfe64226dab9465bd42000f29d0e98710"
+    },
+    {
+      "facet": "management",
+      "revision": "1",
+      "content_hash": "419143d02a63987f821d7555986099509d75241186dafb0ca418cb3ad1050b6d"
+    }
+  ],
+  "integrity": {
+    "dispatchMatches": true,
+    "manifestMatches": true,
+    "postCloseProbe": {
+      "status": 403,
+      "denied": true
+    }
+  },
+  "context": {
+    "id": "98f3a3a6-20ce-4033-ae38-56219f3a8663",
+    "contextStatus": "changed",
+    "integrityHash": "17328af000545d91d007fd08c7a2ee703c218cac02396a591934aa7a21b8cb05",
+    "compilation": {
+      "schema_version": 1,
+      "policy_version": "orbit-context-compiler/1",
+      "budget": {
+        "safetyMarginRatio": 0.1,
+        "maxEstimatedTokens": 120000,
+        "reservedExternalTokens": 20000,
+        "reservedResponseTokens": 16000,
+        "reservedOperationTokens": 8000,
+        "historyMaxEstimatedTokens": 12000,
+        "documentMaxEstimatedTokens": 32000,
+        "perResourceMaxEstimatedTokens": 24000
+      },
+      "compiled_hash": "83b546c58cb9a4a253e755cb8a4f0a6887af0edc776fba726fb55c3c432372c5",
+      "fingerprint": "05ad98514d7e3b8c33359f5c490662f2ad83a604c848466921e5a41f05443204",
+      "metrics": {
+        "estimated": true,
+        "estimator": "utf8-bytes-upper-bound/1",
+        "omittedBlocks": 0,
+        "partialBlocks": 0,
+        "includedBlocks": 10,
+        "deduplicatedBlocks": 0,
+        "omittedSourceCount": 0,
+        "billableTokensKnown": false,
+        "includedSourceCount": 9,
+        "originalSourceCount": 9,
+        "omittedEstimatedTokens": 0,
+        "compiledEstimatedTokens": 62803,
+        "metadataOnlySourceCount": 0,
+        "availableEstimatedTokens": 90000,
+        "mandatoryEstimatedTokens": 44282,
+        "deduplicatedEstimatedTokens": 0,
+        "configuredMaxEstimatedTokens": 120000,
+        "originalEligibleEstimatedTokens": 62803
+      },
+      "sections": [
+        "task",
+        "rules",
+        "technical",
+        "dependencies",
+        "operations"
+      ],
+      "absent_sections": [
+        "history"
+      ],
+      "warning_count": 3
+    },
+    "knowledgeRetrieval": {
+      "schema_version": 1,
+      "algorithm": "orbit-bm25-lexical/1",
+      "policy_id": "orbit-lexical-retrieval/1",
+      "corpus_hash": "dc6f6a2b806b0b5047d7c39fa82eb494315c2aee9ed3d3e1b96dca7f2a9c7486",
+      "query_hash": "5800aecb0926b88910f9e822ab822374b6c09973025aea9bd44b401546bba554",
+      "selection_fingerprint": "229a4c9dfe63da1bc2f12c0d8285a26aba08f2d025c4cf9432f4a2268fb92b84",
+      "status": "matched",
+      "authorized_candidates": 1,
+      "selected_chunks": 2,
+      "included_chunks": 2,
+      "omitted_chunks": 0,
+      "warning_count": 0
+    },
+    "bridge": {
+      "enabled": true,
+      "captured_policy": {
+        "limits": {
+          "maxSources": 64,
+          "maxRequests": 16,
+          "maxConcurrent": 1,
+          "maxTotalBytes": 10000,
+          "maxRequestBytes": 4096,
+          "maxResponseBytes": 4096,
+          "requestTimeoutMs": 2000,
+          "maxDependencyDepth": 8
+        },
+        "protocol": "orbit-context-bridge/1",
+        "knowledge": {
+          "maxResults": 3,
+          "maxQueryBytes": 1024,
+          "schemaVersion": 1
+        },
+        "transport": "local-bound-adapter",
+        "schemaVersion": 1,
+        "codexIntegration": "stdio_peer_bound"
+      },
+      "transport_status": "mcp_stdio_peer_bound",
+      "history": [
+        {
+          "id": "dcc69023-c230-4a7e-a1c1-7e6b8fc17464",
+          "sequence": "14",
+          "bridgeId": "64a38b8d-09fc-4bf6-88a2-adf800db1586",
+          "manifestId": "98f3a3a6-20ce-4033-ae38-56219f3a8663",
+          "contextFingerprint": "5526d75b88e0d4d703b4151ea02d67cd9d347cb6e58090469266ba547afbd3c5",
+          "event": {
+            "observedAt": "2026-12-18T02:22:17.466Z",
+            "phase": "closed",
+            "reason": "remote_finished",
+            "status": "closed"
+          },
+          "recordedAt": "2026-12-18T02:22:17.467Z"
+        },
+        {
+          "id": "cdd81139-ca61-4fe3-acc9-fadb1f434133",
+          "sequence": "13",
+          "bridgeId": "64a38b8d-09fc-4bf6-88a2-adf800db1586",
+          "manifestId": "98f3a3a6-20ce-4033-ae38-56219f3a8663",
+          "contextFingerprint": "5526d75b88e0d4d703b4151ea02d67cd9d347cb6e58090469266ba547afbd3c5",
+          "event": {
+            "capability": "knowledge.search",
+            "chargedBytes": 2481,
+            "knowledge": {
+              "corpusHash": "dc6f6a2b806b0b5047d7c39fa82eb494315c2aee9ed3d3e1b96dca7f2a9c7486",
+              "found": 2,
+              "omitted": 1,
+              "policy": "orbit-lexical-retrieval/1",
+              "queryHash": "7af1587f5953cfc1159e19c75c3a02a4e81a722418136e35bdbafa8eff8dfa2b",
+              "remainingBytes": 4011,
+              "returned": 1,
+              "schemaVersion": 1,
+              "sources": [
+                {
+                  "sourceHash": "b8c8001d81a1a6002f244a28b0041f25be37b01506dc1d603d4e03a4b071cfd5",
+                  "sourceId": "src_3c268b3427bf265e13ebb2ea70a7923b6ad6bd7022bebf518703b7d1569a4950",
+                  "sourceIdentityHash": "5d00e9fc0a770c317051f804452c89a6a313f5059570afd324f02199fd45b04b",
+                  "sourceVersion": "sha256:b8c8001d81a1a6002f244a28b0041f25be37b01506dc1d603d4e03a4b071cfd5"
+                }
+              ]
+            },
+            "observedAt": "2026-12-18T02:21:18.271Z",
+            "phase": "response_emitted",
+            "requestId": "c1a6c782-aa6a-4eb5-be99-04210de42c93",
+            "responseHash": "4e8636bed65f7acc8175c58032a438bf80b81ae859cc5e50950d72e78ae8e578",
+            "returnedBytes": 2225,
+            "status": "ok"
+          },
+          "recordedAt": "2026-12-18T02:21:18.271Z"
+        },
+        {
+          "id": "85aa205a-af5d-4e60-83c1-f45b6385aa33",
+          "sequence": "12",
+          "bridgeId": "64a38b8d-09fc-4bf6-88a2-adf800db1586",
+          "manifestId": "98f3a3a6-20ce-4033-ae38-56219f3a8663",
+          "contextFingerprint": "5526d75b88e0d4d703b4151ea02d67cd9d347cb6e58090469266ba547afbd3c5",
+          "event": {
+            "capability": "knowledge.search",
+            "knowledge": {
+              "corpusHash": "dc6f6a2b806b0b5047d7c39fa82eb494315c2aee9ed3d3e1b96dca7f2a9c7486",
+              "found": 0,
+              "omitted": 0,
+              "policy": "orbit-lexical-retrieval/1",
+              "queryHash": "7af1587f5953cfc1159e19c75c3a02a4e81a722418136e35bdbafa8eff8dfa2b",
+              "remainingBytes": 4011,
+              "returned": 0,
+              "schemaVersion": 1,
+              "sources": []
+            },
+            "observedAt": "2026-12-18T02:21:18.230Z",
+            "phase": "delivery_unverified",
+            "reason": "model_delivery_not_observed",
+            "requestId": "c1a6c782-aa6a-4eb5-be99-04210de42c93",
+            "status": "unverified"
+          },
+          "recordedAt": "2026-12-18T02:21:18.231Z"
+        },
+        {
+          "id": "68c01c56-1286-48eb-8e37-5c7821d476cd",
+          "sequence": "11",
+          "bridgeId": "64a38b8d-09fc-4bf6-88a2-adf800db1586",
+          "manifestId": "98f3a3a6-20ce-4033-ae38-56219f3a8663",
+          "contextFingerprint": "5526d75b88e0d4d703b4151ea02d67cd9d347cb6e58090469266ba547afbd3c5",
+          "event": {
+            "capability": "knowledge.search",
+            "chargedBytes": 2481,
+            "knowledge": {
+              "corpusHash": "dc6f6a2b806b0b5047d7c39fa82eb494315c2aee9ed3d3e1b96dca7f2a9c7486",
+              "found": 2,
+              "omitted": 1,
+              "policy": "orbit-lexical-retrieval/1",
+              "queryHash": "7af1587f5953cfc1159e19c75c3a02a4e81a722418136e35bdbafa8eff8dfa2b",
+              "remainingBytes": 4011,
+              "returned": 1,
+              "schemaVersion": 1,
+              "sources": [
+                {
+                  "sourceHash": "b8c8001d81a1a6002f244a28b0041f25be37b01506dc1d603d4e03a4b071cfd5",
+                  "sourceId": "src_3c268b3427bf265e13ebb2ea70a7923b6ad6bd7022bebf518703b7d1569a4950",
+                  "sourceIdentityHash": "5d00e9fc0a770c317051f804452c89a6a313f5059570afd324f02199fd45b04b",
+                  "sourceVersion": "sha256:b8c8001d81a1a6002f244a28b0041f25be37b01506dc1d603d4e03a4b071cfd5"
+                }
+              ]
+            },
+            "observedAt": "2026-12-18T02:21:18.174Z",
+            "phase": "response_prepared",
+            "requestId": "c1a6c782-aa6a-4eb5-be99-04210de42c93",
+            "responseHash": "4e8636bed65f7acc8175c58032a438bf80b81ae859cc5e50950d72e78ae8e578",
+            "returnedBytes": 2225,
+            "status": "ok"
+          },
+          "recordedAt": "2026-12-18T02:21:18.174Z"
+        },
+        {
+          "id": "21e4aa3c-0bb7-4945-90ab-d5a3d95efdca",
+          "sequence": "10",
+          "bridgeId": "64a38b8d-09fc-4bf6-88a2-adf800db1586",
+          "manifestId": "98f3a3a6-20ce-4033-ae38-56219f3a8663",
+          "contextFingerprint": "5526d75b88e0d4d703b4151ea02d67cd9d347cb6e58090469266ba547afbd3c5",
+          "event": {
+            "capability": "knowledge.search",
+            "knowledge": {
+              "corpusHash": "dc6f6a2b806b0b5047d7c39fa82eb494315c2aee9ed3d3e1b96dca7f2a9c7486",
+              "found": 0,
+              "omitted": 0,
+              "policy": "orbit-lexical-retrieval/1",
+              "queryHash": "7af1587f5953cfc1159e19c75c3a02a4e81a722418136e35bdbafa8eff8dfa2b",
+              "remainingBytes": 4011,
+              "returned": 0,
+              "schemaVersion": 1,
+              "sources": []
+            },
+            "observedAt": "2026-12-18T02:21:17.806Z",
+            "phase": "authorized",
+            "requestId": "c1a6c782-aa6a-4eb5-be99-04210de42c93",
+            "status": "authorized"
+          },
+          "recordedAt": "2026-12-18T02:21:17.807Z"
+        },
+        {
+          "id": "e43bc890-5914-4447-95ac-e655c4ae070e",
+          "sequence": "9",
+          "bridgeId": "64a38b8d-09fc-4bf6-88a2-adf800db1586",
+          "manifestId": "98f3a3a6-20ce-4033-ae38-56219f3a8663",
+          "contextFingerprint": "5526d75b88e0d4d703b4151ea02d67cd9d347cb6e58090469266ba547afbd3c5",
+          "event": {
+            "capability": "knowledge.search",
+            "knowledge": {
+              "corpusHash": "dc6f6a2b806b0b5047d7c39fa82eb494315c2aee9ed3d3e1b96dca7f2a9c7486",
+              "found": 0,
+              "omitted": 0,
+              "policy": "orbit-lexical-retrieval/1",
+              "queryHash": "7af1587f5953cfc1159e19c75c3a02a4e81a722418136e35bdbafa8eff8dfa2b",
+              "remainingBytes": 4011,
+              "returned": 0,
+              "schemaVersion": 1,
+              "sources": []
+            },
+            "observedAt": "2026-12-18T02:21:17.768Z",
+            "phase": "request_received",
+            "requestId": "c1a6c782-aa6a-4eb5-be99-04210de42c93",
+            "status": "received"
+          },
+          "recordedAt": "2026-12-18T02:21:17.769Z"
+        },
+        {
+          "id": "de90b58f-3555-4101-873d-5854b7f049f9",
+          "sequence": "8",
+          "bridgeId": "64a38b8d-09fc-4bf6-88a2-adf800db1586",
+          "manifestId": "98f3a3a6-20ce-4033-ae38-56219f3a8663",
+          "contextFingerprint": "5526d75b88e0d4d703b4151ea02d67cd9d347cb6e58090469266ba547afbd3c5",
+          "event": {
+            "capability": "context.describe",
+            "chargedBytes": 1637,
+            "observedAt": "2026-12-18T02:21:16.097Z",
+            "phase": "response_emitted",
+            "requestId": "831a5984-15ef-4627-ad09-97d0e136e83b",
+            "responseHash": "cde4c3ee629ea0fc298f5500913dfebd3f80a1de5c10a7bbcfb6eaf8059f0f6a",
+            "returnedBytes": 1381,
+            "status": "ok"
+          },
+          "recordedAt": "2026-12-18T02:21:16.098Z"
+        },
+        {
+          "id": "fd70fdaa-8b25-40a8-8da0-7111d8a25abb",
+          "sequence": "7",
+          "bridgeId": "64a38b8d-09fc-4bf6-88a2-adf800db1586",
+          "manifestId": "98f3a3a6-20ce-4033-ae38-56219f3a8663",
+          "contextFingerprint": "5526d75b88e0d4d703b4151ea02d67cd9d347cb6e58090469266ba547afbd3c5",
+          "event": {
+            "capability": "context.describe",
+            "observedAt": "2026-12-18T02:21:16.052Z",
+            "phase": "delivery_unverified",
+            "reason": "model_delivery_not_observed",
+            "requestId": "831a5984-15ef-4627-ad09-97d0e136e83b",
+            "status": "unverified"
+          },
+          "recordedAt": "2026-12-18T02:21:16.053Z"
+        },
+        {
+          "id": "1bb2d3fc-d601-4791-b604-1d92c14e640d",
+          "sequence": "6",
+          "bridgeId": "64a38b8d-09fc-4bf6-88a2-adf800db1586",
+          "manifestId": "98f3a3a6-20ce-4033-ae38-56219f3a8663",
+          "contextFingerprint": "5526d75b88e0d4d703b4151ea02d67cd9d347cb6e58090469266ba547afbd3c5",
+          "event": {
+            "capability": "context.describe",
+            "chargedBytes": 1637,
+            "observedAt": "2026-12-18T02:21:15.790Z",
+            "phase": "response_prepared",
+            "requestId": "831a5984-15ef-4627-ad09-97d0e136e83b",
+            "responseHash": "cde4c3ee629ea0fc298f5500913dfebd3f80a1de5c10a7bbcfb6eaf8059f0f6a",
+            "returnedBytes": 1381,
+            "status": "ok"
+          },
+          "recordedAt": "2026-12-18T02:21:15.790Z"
+        },
+        {
+          "id": "c48b3047-ff01-4f67-a276-9773d42525df",
+          "sequence": "5",
+          "bridgeId": "64a38b8d-09fc-4bf6-88a2-adf800db1586",
+          "manifestId": "98f3a3a6-20ce-4033-ae38-56219f3a8663",
+          "contextFingerprint": "5526d75b88e0d4d703b4151ea02d67cd9d347cb6e58090469266ba547afbd3c5",
+          "event": {
+            "capability": "context.describe",
+            "observedAt": "2026-12-18T02:21:15.630Z",
+            "phase": "authorized",
+            "requestId": "831a5984-15ef-4627-ad09-97d0e136e83b",
+            "status": "authorized"
+          },
+          "recordedAt": "2026-12-18T02:21:15.631Z"
+        },
+        {
+          "id": "600e042c-3bb6-4cac-8bde-844afb4756a2",
+          "sequence": "4",
+          "bridgeId": "64a38b8d-09fc-4bf6-88a2-adf800db1586",
+          "manifestId": "98f3a3a6-20ce-4033-ae38-56219f3a8663",
+          "contextFingerprint": "5526d75b88e0d4d703b4151ea02d67cd9d347cb6e58090469266ba547afbd3c5",
+          "event": {
+            "capability": "context.describe",
+            "observedAt": "2026-12-18T02:21:15.583Z",
+            "phase": "request_received",
+            "requestId": "831a5984-15ef-4627-ad09-97d0e136e83b",
+            "status": "received"
+          },
+          "recordedAt": "2026-12-18T02:21:15.583Z"
+        },
+        {
+          "id": "8f8502ca-1142-4d28-ab03-e28a45998c47",
+          "sequence": "3",
+          "bridgeId": "64a38b8d-09fc-4bf6-88a2-adf800db1586",
+          "manifestId": "98f3a3a6-20ce-4033-ae38-56219f3a8663",
+          "contextFingerprint": "5526d75b88e0d4d703b4151ea02d67cd9d347cb6e58090469266ba547afbd3c5",
+          "event": {
+            "observedAt": "2026-12-18T02:21:07.202Z",
+            "phase": "bridge_created",
+            "status": "active"
+          },
+          "recordedAt": "2026-12-18T02:21:07.204Z"
+        }
+      ],
+      "knowledge_search": {
+        "enabled_at_capture": true,
+        "schema_version": 1,
+        "queries_in_returned_history": 1,
+        "emitted_results_in_returned_history": 1,
+        "authority_state": "captured_policy_not_live_channel",
+        "corpus_state": "captured_not_live_search",
+        "counts_scope": "returned_history_only",
+        "model_consumption": "unverified"
+      },
+      "history_limited": false,
+      "counts_scope": "returned_history_only"
+    },
+    "verifications": [
+      {
+        "id": "6787031f-e9d6-436a-89d7-8c1c6bbd5781",
+        "phase": "delivered",
+        "status": "compatible",
+        "changes": [],
+        "reasons": [
+          "Material compilado verificado na fronteira remota do adaptador Codex."
+        ],
+        "observed_at": "2026-12-18T02:21:07.329Z",
+        "delivery": {
+          "schemaVersion": 1,
+          "boundary": "codex_cli_stdin",
+          "compiledHash": "83b546c58cb9a4a253e755cb8a4f0a6887af0edc776fba726fb55c3c432372c5",
+          "envelopeHash": "7408c8bb0a2c870d8d0dfc0176cfced516c19fc965e8a676a8998308bb68d5aa",
+          "policy": "orbit-context-compiler/1",
+          "estimator": "utf8-bytes-upper-bound/1",
+          "compiledEstimatedTokens": 62803,
+          "envelopeEstimatedTokens": 63174,
+          "externalEstimatedTokens": 371,
+          "billableTokensKnown": false,
+          "providerMemoryControlled": false,
+          "imageTokensKnown": false,
+          "dynamicContextBudgetBytes": 10000
+        }
+      }
+    ],
+    "git": {
+      "status": "observed",
+      "base_commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+      "reference": "refs/heads/main"
+    }
+  },
+  "observability": {
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "events": [
+      {
+        "id": "workspace:5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+        "component": "orchestrator",
+        "phase": "workspace_success",
+        "status": "success",
+        "product": "workspace",
+        "duration_ms": 79315,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:59",
+        "component": "orchestrator",
+        "phase": "workspace_success",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:58",
+        "component": "orchestrator",
+        "phase": "workspace_verification",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_bridge:dcc69023-c230-4a7e-a1c1-7e6b8fc17464",
+        "component": "context-bridge",
+        "phase": "closed",
+        "status": "closed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_log:57",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:56",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:55",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:54",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:53",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:52",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:51",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:50",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:49",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:48",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:47",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:46",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:45",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:44",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:43",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:42",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:41",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:40",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:39",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:38",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_bridge:cdd81139-ca61-4fe3-acc9-fadb1f434133",
+        "component": "context-bridge",
+        "phase": "response_emitted",
+        "status": "ok",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_bridge:85aa205a-af5d-4e60-83c1-f45b6385aa33",
+        "component": "context-bridge",
+        "phase": "delivery_unverified",
+        "status": "unverified",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_bridge:68c01c56-1286-48eb-8e37-5c7821d476cd",
+        "component": "context-bridge",
+        "phase": "response_prepared",
+        "status": "ok",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_bridge:21e4aa3c-0bb7-4945-90ab-d5a3d95efdca",
+        "component": "context-bridge",
+        "phase": "authorized",
+        "status": "authorized",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_bridge:e43bc890-5914-4447-95ac-e655c4ae070e",
+        "component": "context-bridge",
+        "phase": "request_received",
+        "status": "received",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_log:37",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:36",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_bridge:de90b58f-3555-4101-873d-5854b7f049f9",
+        "component": "context-bridge",
+        "phase": "response_emitted",
+        "status": "ok",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_bridge:fd70fdaa-8b25-40a8-8da0-7111d8a25abb",
+        "component": "context-bridge",
+        "phase": "delivery_unverified",
+        "status": "unverified",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_bridge:1bb2d3fc-d601-4791-b604-1d92c14e640d",
+        "component": "context-bridge",
+        "phase": "response_prepared",
+        "status": "ok",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_bridge:c48b3047-ff01-4f67-a276-9773d42525df",
+        "component": "context-bridge",
+        "phase": "authorized",
+        "status": "authorized",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_bridge:600e042c-3bb6-4cac-8bde-844afb4756a2",
+        "component": "context-bridge",
+        "phase": "request_received",
+        "status": "received",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_log:35",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:34",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:33",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:32",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:31",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_delivery:6787031f-e9d6-436a-89d7-8c1c6bbd5781",
+        "component": "context-compiler",
+        "phase": "adapter_delivery",
+        "status": "compatible",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_bridge:8f8502ca-1142-4d28-ab03-e28a45998c47",
+        "component": "context-bridge",
+        "phase": "bridge_created",
+        "status": "active",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_log:30",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:29",
+        "component": "orchestrator",
+        "phase": "workspace_context",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:28",
+        "component": "orchestrator",
+        "phase": "workspace_authorization",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:27",
+        "component": "orchestrator",
+        "phase": "workspace_started",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_log:26",
+        "component": "orchestrator",
+        "phase": "workspace_queued",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_lexical:98f3a3a6-20ce-4033-ae38-56219f3a8663",
+        "component": "lexical",
+        "phase": "retrieval_matched",
+        "status": "recorded",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_decision:5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+        "component": "orchestrator",
+        "phase": "decision_captured",
+        "status": "recorded",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": "gpt-6-luna"
+      },
+      {
+        "id": "workspace_compiler:98f3a3a6-20ce-4033-ae38-56219f3a8663",
+        "component": "context-compiler",
+        "phase": "compiled_manifest",
+        "status": "recorded",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      }
+    ],
+    "metrics": [
+      {
+        "product": "workspace",
+        "component": "orchestrator",
+        "events": 35,
+        "failures": 0,
+        "knownDurations": 1,
+        "averageDurationMs": 79315
+      },
+      {
+        "product": "workspace",
+        "component": "context-bridge",
+        "events": 12,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-compiler",
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "lexical",
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "orchestrator",
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      }
+    ]
+  },
+  "observabilityFilters": {
+    "context-compiler": {
+      "status": "available",
+      "events": 2,
+      "metricCount": 1,
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      }
+    },
+    "lexical": {
+      "status": "available",
+      "events": 1,
+      "metricCount": 1,
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      }
+    },
+    "context-bridge": {
+      "status": "available",
+      "events": 12,
+      "metricCount": 1,
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      }
+    }
+  },
+  "deterministicRegression": {
+    "cardId": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+    "runId": "a28d6427-8ffe-484f-9a10-f7c3a942bcf6",
+    "status": "success",
+    "executor": "plugin",
+    "model": null,
+    "verificationMatches": true,
+    "outputMatches": true,
+    "manifestId": "9e1c7947-bed8-448e-9286-2824c3265158",
+    "contextStatus": "compatible",
+    "knowledgeStatus": "matched"
+  },
+  "impact": {
+    "requestedFiles": [
+      "forge/app/apps/api/src/architecture-observability.spec.ts",
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "packages/orbit-core/src/execution/context-bridge-host.ts",
+      "packages/orbit-core/src/execution/execution.service.ts"
+    ],
+    "impactedFileCount": 833,
+    "runtimes": [
+      "dev",
+      "prod",
+      "gastro-oceanica",
+      "rumo"
+    ],
+    "checks": [
+      {
+        "id": "plugin-compatibility",
+        "reason": "Common plugin contracts must remain compatible across runtimes."
+      },
+      {
+        "id": "dev:api:typecheck",
+        "reason": "API source or a dependency changed."
+      },
+      {
+        "id": "dev:unit:affected",
+        "reason": "These test files import affected code."
+      },
+      {
+        "id": "prod:api:typecheck",
+        "reason": "API source or a dependency changed."
+      },
+      {
+        "id": "prod:unit:affected",
+        "reason": "These test files import affected code."
+      },
+      {
+        "id": "gastro-oceanica:api:typecheck",
+        "reason": "API source or a dependency changed."
+      },
+      {
+        "id": "gastro-oceanica:unit:affected",
+        "reason": "These test files import affected code."
+      },
+      {
+        "id": "rumo:api:typecheck",
+        "reason": "API source or a dependency changed."
+      },
+      {
+        "id": "rumo:unit:affected",
+        "reason": "These test files import affected code."
+      }
+    ],
+    "unknownFiles": [],
+    "conservative": false,
+    "requiresMilestone": true
+  },
+  "validation": {
+    "coreGate": "passed",
+    "coreTestsPassed": 454,
+    "coreTestsSkipped": 4,
+    "scaffoldTestsPassed": 9,
+    "oamTestsPassed": 8,
+    "postgresqlReadOnlyRegression": "passed",
+    "finalApiTypecheck": "passed",
+    "intermediateSqlPrecedenceProbe": "failed; final Codex diff corrected both expressions before terminal state",
+    "projectChecks": [
+      "TypeScript obrigatório executado pelo Forge no próprio run",
+      "Consulta PostgreSQL de regressão adicionada e executada após run"
+    ],
+    "psrStatus": "NOT_VERIFIED",
+    "dsrState": "DESIRED_CHECKS_ALIGNED",
+    "projectionsVerified": 2048,
+    "integrationPromotionReady": false,
+    "workingTreeChangeCountAtCapture": 1064
+  },
+  "limitations": [
+    "Model consumption and billable tokens remain unverified. MCP query responses were emitted and Codex tool completion was observed.",
+    "No commit or integration was performed; PSR remains NOT_VERIFIED.",
+    "Live prompt sessions keep the previous host policy; the new MCP opt-in is scoped to card execution.",
+    "Historical context differs after the authorized code change and additional project regression check; the captured manifest remains immutable.",
+    "Visual inspection is pending."
+  ]
+}

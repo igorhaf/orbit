@@ -3,13 +3,14 @@ import { Request } from 'express';
 import { Db } from './db';
 import { FeaturesService } from './features';
 
-type Brand = {app_name:string;icon_kind:'orbit'|'tree_of_life'|'custom';custom_icon_data:string|null;login_tagline:string;login_description:string;login_benefits:string[]};
-const defaults:Brand={app_name:"Orbita Forge",icon_kind:'orbit',custom_icon_data:null,login_tagline:"Construir, integrar e validar a plataforma.",login_description:"Engenharia Orbita para core, plugins, contratos e compatibilidade.",login_benefits:["Core e plugins em inspeção", "Contratos e versões visíveis", "Integração entre runtimes"]};
+import {defaultInstanceBranding} from './branding-defaults';
+import type {InstanceBranding} from './branding-seed';
+type Brand = InstanceBranding;
 
 @Controller('branding')
 export class BrandingController {
   constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService) {}
-  private async read():Promise<Brand>{return await this.db.one<Brand>('SELECT app_name,icon_kind,custom_icon_data,login_tagline,login_description,login_benefits FROM instance_branding WHERE id=true')||defaults}
+  private async read():Promise<Brand>{return await this.db.one<Brand>('SELECT app_name,icon_kind,custom_icon_data,login_tagline,login_description,login_benefits FROM instance_branding WHERE id=true')||defaultInstanceBranding}
   @Get()
   async publicBrand(){const brand=await this.read();return brand}
   @Patch()

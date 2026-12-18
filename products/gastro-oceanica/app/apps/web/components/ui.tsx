@@ -49,4 +49,3 @@ export function WorkspaceSidebar(props: ComponentProps<typeof OrbitWorkspaceSide
   // Page-level shells may still render this compatibility wrapper.
   return props.globalGastro ? <OrbitWorkspaceSidebar {...props}/> : null;
 }
-export { TransferCardModal } from './orbit-inbox-panel';

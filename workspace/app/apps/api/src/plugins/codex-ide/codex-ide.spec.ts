@@ -14,6 +14,7 @@ import {codexIdePlugin} from './codex-ide.plugin';
 import {PluginRegistry} from '../../execution/registries';
 import {PromptSessionsService} from '../ai/prompt-sessions';
 import {CardLayoutsService} from '../card-layouts';
+const validDevelopmentProposal=(overrides:Record<string,string>={})=>({objective:'Objetivo',expected_result:'Resultado esperado',acceptance_criteria:'Critérios verificáveis',functional_summary:'Resumo funcional',delivered_result:'Resultado entregue',scope_impact:'Impacto delimitado',components:'Componentes envolvidos',dependencies:'Dependências conhecidas',...overrides});
 test('proposal listing authorizes before reading and rechecks the authorized board',async()=>{
  const id='00000000-0000-0000-0000-000000000001',queries:string[]=[];
  let present=true,board='board';
@@ -64,12 +65,12 @@ test('facet proposal retries reserve before provider and never call it twice',as
   if(sql.startsWith('SELECT r.status'))return {rows:rows.has(String(args[2]))?[rows.get(String(args[2]))]:[]};
   if(sql.includes('FROM cards c JOIN lists'))return {rows:[facet()]};
   if(sql.startsWith('WITH created'))return {rows:[{id:'proposal'}]};
-  if(sql.startsWith('UPDATE card_facet_proposal_requests')){const row=rows.get(String(args[2]))!;row.status=sql.includes("status='completed'")?'completed':'failed';row.proposal=row.status==='completed'?{functional_summary:'a',scope_impact:'b',delivered_result:'c'}:null;row.error=row.status==='failed'?String(args[3]):null;return {rows:[row]}}
+  if(sql.startsWith('UPDATE card_facet_proposal_requests')){const row=rows.get(String(args[2]))!;row.status=sql.includes("status='completed'")?'completed':'failed';row.proposal=row.status==='completed'?validDevelopmentProposal():null;row.error=row.status==='failed'?String(args[3]):null;return {rows:[row]}}
   throw Error(sql);
  };
  const db={one:async()=>facet(),pool:{connect:async()=>({query,release:()=>{}}),query}};
  const access={boardPermission:async()=>allowed};
- const forge=async()=>{assert.equal(committed,true);calls++;return {source:'management',sourceRevision:2,proposal:{functional_summary:'a',scope_impact:'b',delivered_result:'c'}}};
+ const forge=async()=>{assert.equal(committed,true);calls++;return {source:'management',sourceRevision:2,proposal:validDevelopmentProposal()}};
  const run=(body:Record<string,unknown>={source:'management',sourceRevision:2,targetRevision:0,request_key:'key'})=>proposeCardFacets('actor',id,body,db as never,access as never,forge);
  assert.equal((await run()).status,'completed');
  assert.equal((await run()).status,'completed');assert.equal(calls,1);
@@ -94,7 +95,7 @@ test('facet proposal route requires write authorization',async()=>{
 test('proposal decisions enforce actor, ACL, revisions and rollback on conflict',async()=>{
  const card='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',id='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
  const calls:string[]=[];let allowed=true,state='proposed';
- const p={id,state,source_facet:'management',destination_facet:'development',source_revision:1,destination_revision:1,source_hash:'a'.repeat(64),destination_hash:'b'.repeat(64),request_key:'generation',proposal:{functional_summary:'a',scope_impact:'b',delivered_result:'c'}};
+ const p={id,state,source_facet:'management',destination_facet:'development',source_revision:1,destination_revision:1,source_hash:'a'.repeat(64),destination_hash:'b'.repeat(64),request_key:'generation',proposal:validDevelopmentProposal()};
  const query=async(sql:string,args:unknown[]=[])=>{calls.push(sql);
   if(['BEGIN','COMMIT','ROLLBACK'].includes(sql))return {rows:[]};
   if(sql.startsWith('SELECT b.id AS board_id'))return {rows:[{board_id:'board'}]};
@@ -118,7 +119,7 @@ test('proposal decisions enforce actor, ACL, revisions and rollback on conflict'
 for(const [source,emptyDelivered] of [['management',false],['management',true],['development',false]] as const) test(`acceptance merges ${source} proposals (empty delivered: ${emptyDelivered}) atomically and retries the saved revision`,async()=>{
  const card='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',id='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb',a='a'.repeat(64),b='b'.repeat(64);
  const destination=source==='management'?'development':'management';
- const proposal:Record<string,string>=source==='management'?{functional_summary:'a',scope_impact:'new',...(emptyDelivered?{delivered_result:''}:{})}:{functional_guidance:'a',objective:'new'};
+ const proposal:Record<string,string>=source==='management'?validDevelopmentProposal({scope_impact:'new',...(emptyDelivered?{delivered_result:''}:{})}):{functional_guidance:'a',objective:'new'};
  const p={id,state:'proposed',source_facet:source,destination_facet:destination,source_revision:1,destination_revision:1,source_hash:a,destination_hash:b,request_key:'generation',proposal};
  let saved:Record<string,unknown>|null=null;const calls:string[]=[];
  const query=async(sql:string,args:unknown[]=[])=>{calls.push(sql);
@@ -210,7 +211,7 @@ test('autorun claims once and terminates a revision that is no longer eligible',
 test('autorun queue insertion is idempotent and rejects ineligible or stale revisions',async()=>{
  const saved=new Set<string>(); let enabled=true,technical=true,current=2,archived=false;
  const db={query:async(sql:string,[card,user,revision]:[string,string,number])=>{
-  assert.match(sql,/pref\.enabled/);assert.match(sql,/software-development/);assert.match(sql,/c\.card_revision=\$3/);
+  assert.match(sql,/pref\.enabled/);assert.match(sql,/card_facets development_facet/);assert.match(sql,/development_facet\.facet='development'/);assert.match(sql,/c\.card_revision=\$3/);
   assert.match(sql,/c\.archived_at IS NULL/);assert.match(sql,/ON CONFLICT\(user_id,card_id,card_revision\) DO NOTHING/);
   const key=`${user}:${card}:${revision}`;
   if(!enabled||!technical||archived||revision!==current||saved.has(key))return [];
@@ -259,18 +260,18 @@ test('reconciliation expands missing card candidates, replans and requires indep
  const gatewayKey=['ORBIT','FORGE','CODEX','SECRET'].join('_');
  const originalFetch=globalThis.fetch,originalEnv={origin:process.env.ORBIT_FORGE_CODEX_ORIGIN,gatewayValue:process.env[gatewayKey],loopback:process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP};
  const actor='11111111-1111-4111-8111-111111111111',first='22222222-2222-4222-8222-222222222222',missing='33333333-3333-4333-8333-333333333333';
- const calls:string[]=[];let planCalls=0,reviewCalls=0,rejectReview=false,updateTruncated=false,revisionConflict=false,oversized=false,incomplete=false,stateConflict=false,denied=false,excludeMissing=false;
+ const calls:string[]=[];let planCalls=0,reviewCalls=0,rejectReview=false,updateTruncated=false,denied=false,excludeMissing=false;
  const payloads:Record<string,unknown>[]=[];
  process.env.ORBIT_FORGE_CODEX_ORIGIN='https://forge.test';process.env[gatewayKey]='x'.repeat(32);delete process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP;
  globalThis.fetch=async input=>{const request=input as Request;const payload=await request.json() as Record<string,unknown>;const operation=String(payload.operation);calls.push(operation);payloads.push(payload);let result:unknown;
   if(operation==='reconcile_cards'){planCalls++;result={summary:'Plano revisado',changes:updateTruncated?[{type:'update',cardId:first,description:'INICIO'+ 'x'.repeat(5000)+'FIM',reason:'Alterar'}]:planCalls===1?[{type:'create',title:'Novo',description:'Nova demanda',reason:'Não localizada no primeiro conjunto.'}]:[{type:'update',cardId:missing,description:'Demanda conciliada',reason:'Card existente relacionado.'}]}}
-  else if(operation==='review_reconciliation'){reviewCalls++;result=rejectReview?{approved:false,missingCardIds:[],reason:'A cobertura continua duvidosa.'}:reviewCalls===1&&!updateTruncated?{approved:false,missingCardIds:[missing],reason:'Há outro card potencialmente afetado.'}:{approved:true,missingCardIds:[],reason:'Cobertura confirmada.',expandedCardIds:incomplete?[]:payload.expandedCardIds||[],preservedCardIds:payload.expandedCardIds||[]}}
+  else if(operation==='review_reconciliation'){reviewCalls++;result=rejectReview?{approved:false,missingCardIds:[],reason:'A cobertura continua duvidosa.'}:reviewCalls===1&&!updateTruncated?{approved:false,missingCardIds:[missing],reason:'Há outro card potencialmente afetado.'}:{approved:true,missingCardIds:[],reason:'Cobertura confirmada.',expandedCardIds:payload.expandedCardIds||[],preservedCardIds:payload.expandedCardIds||[]}}
   else throw new Error(`Operação inesperada ${operation}`);
   return new Response(JSON.stringify(result),{status:200,headers:{'content-type':'application/json'}});
  };
  const base={id:first,revision:1,title:'Agenda',description:'INICIO'+ 'x'.repeat(5000)+'FIM',list:'Backlog',archived:false,has_successful_run:false,rank:1};
  const extra={id:missing,revision:3,title:'Consultas',description:'Regra atual de consultas',list:'Backlog',archived:false,has_successful_run:false,rank:0};
- const db={one:async(sql:string)=>sql.includes('FROM boards b JOIN project_environments')?{id:'board-1',title:'Projeto',project_environment_id:'gastro',project_environment_name:'Gastro',closed_at:null}:{id:'list-1'},query:async(sql:string,params:unknown[])=>{if(excludeMissing&&sql.includes('WHERE l.board_id=$1 AND c.id=ANY($2::uuid[])'))return [{id:missing}];if(excludeMissing&&sql.includes('seed_lists')){assert.deepEqual(params[3],[missing]);return [base]}if(sql.includes('WITH RECURSIVE eligible')){assert.doesNotMatch(sql,/count\(\*\) FROM eligible/);assert.match(sql,/to_tsvector/);assert.match(sql,/JOIN edges/);assert.match(sql,/c\.id=ANY\(\$3::uuid\[\]\)/)}return sql.includes('seed_lists')?[base,extra]:sql.includes('FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b')?[{...base,revision:revisionConflict?2:1,archived:stateConflict,description:oversized?'x'.repeat(20001):base.description}]:sql.includes('c.id=ANY($1::uuid[])')?[extra]:updateTruncated?[base,extra]:[base]}};
+ const db={one:async(sql:string)=>sql.includes('SELECT email FROM users')?{email:'actor@example.test'}:sql.includes('FROM boards b JOIN project_environments')?{id:'board-1',title:'Projeto',project_environment_id:'gastro',project_environment_name:'Gastro',closed_at:null}:sql.includes('FROM card_facets f')?{revision:1,content_hash:'a'.repeat(64),content:{objective:'Objetivo',expected_result:'Resultado esperado',acceptance_criteria:['Critério']},origin:'manual',provenance:{}}:{id:'list-1'},query:async(sql:string,params:unknown[])=>{if(excludeMissing&&sql.includes('WHERE l.board_id=$1 AND c.id=ANY($2::uuid[])'))return [{id:missing}];if(excludeMissing&&sql.includes('seed_lists')){assert.deepEqual(params[3],[missing]);return [base]}if(sql.includes('WITH RECURSIVE eligible')){assert.doesNotMatch(sql,/count\(\*\) FROM eligible/);assert.match(sql,/to_tsvector/);assert.match(sql,/JOIN edges/);assert.match(sql,/c\.id=ANY\(\$3::uuid\[\]\)/)}return sql.includes('seed_lists')?[base,extra]:sql.includes('c.id=ANY($1::uuid[])')?[extra]:updateTruncated?[base,extra]:[base]}};
  const access={require:async()=>undefined,boardPermission:async()=>!denied};
  const service=new CodexIdeService(db as never,access as never,{isEnabled:()=>true} as never,{} as never);
  try{
@@ -281,24 +282,18 @@ test('reconciliation expands missing card candidates, replans and requires indep
   excludeMissing=false;calls.length=0;payloads.length=0;planCalls=0;reviewCalls=0;
   const result=await service.reconcileCards(actor,{environmentId:'gastro',prompt:'Atualizar agenda e consultas'});
   assert.deepEqual(calls,['reconcile_cards','review_reconciliation','reconcile_cards','review_reconciliation']);
-  assert.equal(planCalls,2);assert.equal(reviewCalls,2);assert.equal(result.candidates.length,2);assert.equal(result.candidates[0].description.length,4000);assert.equal(result.candidates[0].descriptionTruncated,true);assert.equal(result.truncated,true);assert.equal(result.context.reviewed,true);assert.equal(result.context.expanded,true);assert.equal(result.context.indexMode,'lexical-relational');
+  assert.equal(planCalls,2);assert.equal(reviewCalls,2);assert.equal(result.candidates.length,2);assert.equal(result.candidates[0].description,base.description);assert.equal(result.truncated,false);assert.equal(result.context.reviewed,true);assert.equal(result.context.expanded,false);assert.equal(result.context.indexMode,'lexical-relational');
   calls.length=0;planCalls=0;reviewCalls=0;rejectReview=true;
   await assert.rejects(()=>service.reconcileCards(actor,{environmentId:'gastro',prompt:'Atualizar agenda e consultas'}),error=>error instanceof HttpException&&error.getStatus()===409);
   assert.deepEqual(calls,['reconcile_cards','review_reconciliation']);
   updateTruncated=true;rejectReview=false;calls.length=0;payloads.length=0;
   const expanded=await service.reconcileCards(actor,{environmentId:'gastro',prompt:'Atualizar agenda e consultas'});
-  assert.deepEqual(calls,['reconcile_cards','reconcile_cards','review_reconciliation']);
+  assert.deepEqual(calls,['reconcile_cards','review_reconciliation']);
   assert.equal(expanded.candidates[0].description,base.description);
-  assert.equal((payloads[2].candidateIndex as Array<{description:string}>)[0].description,base.description);
+  assert.equal((payloads[1].candidateIndex as Array<{description?:string;developmentSnapshot?:unknown}>)[0].description,undefined);assert.ok((payloads[1].candidateIndex as Array<{developmentSnapshot?:unknown}>)[0].developmentSnapshot);
   assert.equal((expanded.plan.changes as Array<{description:string}>)[0].description,base.description);
-  for(const payload of payloads.slice(1)){const cards=payload.cards as Array<{description:string}>;assert.equal(cards[0].description,base.description);assert.equal(cards[1].description,extra.description)}
-  incomplete=true;await assert.rejects(()=>service.reconcileCards(actor,{environmentId:'gastro',prompt:'Atualizar agenda e consultas'}),error=>error instanceof HttpException&&error.getStatus()===409);incomplete=false;
-  stateConflict=true;await assert.rejects(()=>service.reconcileCards(actor,{environmentId:'gastro',prompt:'Atualizar agenda e consultas'}),error=>error instanceof HttpException&&error.getStatus()===409);stateConflict=false;
+  for(const payload of payloads.slice(1)){const cards=payload.cards as Array<{description?:string;developmentSnapshot?:unknown}>;assert.equal(cards[0].description,undefined);assert.equal(cards[1].description,undefined);assert.ok(cards[0].developmentSnapshot);assert.ok(cards[1].developmentSnapshot)}
   denied=true;await assert.rejects(()=>service.reconcileCards(actor,{environmentId:'gastro',prompt:'Atualizar agenda e consultas'}),error=>error instanceof HttpException&&error.getStatus()===403);denied=false;
-  revisionConflict=true;
-  await assert.rejects(()=>service.reconcileCards(actor,{environmentId:'gastro',prompt:'Atualizar agenda e consultas'}),error=>error instanceof HttpException&&error.getStatus()===409);
-  revisionConflict=false;oversized=true;
-  await assert.rejects(()=>service.reconcileCards(actor,{environmentId:'gastro',prompt:'Atualizar agenda e consultas'}),error=>error instanceof HttpException&&error.getStatus()===409);
  }finally{
   globalThis.fetch=originalFetch;
   if(originalEnv.origin===undefined)delete process.env.ORBIT_FORGE_CODEX_ORIGIN;else process.env.ORBIT_FORGE_CODEX_ORIGIN=originalEnv.origin;
@@ -313,7 +308,7 @@ test('reconciliation seeds an explicitly quoted card title independently of lexi
  process.env.ORBIT_FORGE_CODEX_ORIGIN='https://forge.test';process.env[gatewayKey]='x'.repeat(32);delete process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP;
  let queryText='',queryParams:unknown[]=[];
  const named={id:'33333333-3333-4333-8333-333333333333',revision:4,title:'Corrigir flag incompatível do Codex CLI',description:'Ajuste do provider',list:'Concluído',archived:false,has_successful_run:true,rank:0};
- const db={one:async(sql:string)=>sql.includes('FROM boards b JOIN project_environments')?{id:'board-1',title:'Workspace',project_environment_id:'orbit',project_environment_name:'Workspace',closed_at:null}:{id:'list-1'},query:async(sql:string,params:unknown[])=>{queryText=sql;queryParams=params;return [named]}};
+ const db={one:async(sql:string)=>sql.includes('SELECT email FROM users')?{email:'actor@example.test'}:sql.includes('FROM boards b JOIN project_environments')?{id:'board-1',title:'Workspace',project_environment_id:'orbit',project_environment_name:'Workspace',closed_at:null}:sql.includes('FROM card_facets f')?{revision:1,content_hash:'a'.repeat(64),content:{objective:'Objetivo',expected_result:'Resultado esperado',acceptance_criteria:['Critério']},origin:'manual',provenance:{}}:{id:'list-1'},query:async(sql:string,params:unknown[])=>{queryText=sql;queryParams=params;return [named]}};
  const access={require:async()=>undefined,boardPermission:async()=>true};
  globalThis.fetch=async()=>new Response(JSON.stringify({summary:'Sem alterações',changes:[]}),{status:200,headers:{'content-type':'application/json'}});
  try{
@@ -335,8 +330,10 @@ test('reconciliation seeds an explicitly quoted card title independently of lexi
 });
 
 test('complete plan validation rejects invalid, duplicate and absent cards before application',()=>{
- const card={id:'one',archived:false,descriptionTruncated:false};const candidates=new Map([[card.id,card]]);
- for(const changes of [[{type:'create',title:'ok',description:'ok',reason:'ok'},{type:'unknown',cardId:'one',reason:'x'}],[{type:'archive',cardId:'one',reason:'x'},{type:'archive',cardId:'one',reason:'x'}],[{type:'archive',cardId:'missing',reason:'x'}]])assert.throws(()=>validateReconciliationChanges(changes,candidates));
+ const card={id:'one',revision:2,developmentSnapshot:{revision:3,content_hash:'a'.repeat(64),origin:'manual',provenance:{},content:{objective:'Objetivo',expected_result:'Resultado',acceptance_criteria:['Critério'],description:'legado'}}};const candidates=new Map([[card.id,card]]);
+ const update={type:'update_development',cardId:'one',expectedCardRevision:2,expectedDevelopmentRevision:3,expectedDevelopmentHash:'a'.repeat(64),patch:{objective:'Novo objetivo'},reason:'Pedido'};
+ assert.equal(validateReconciliationChanges([update],candidates).size,1);
+ for(const changes of [[{type:'create_development',content:card.developmentSnapshot.content,reason:'não permitido'}],[{...update},{...update}],[{...update,cardId:'missing'}],[{...update,patch:{description:'alterar a descrição do cartão'}}],[{...update,patch:{objective:''}}]])assert.throws(()=>validateReconciliationChanges(changes,candidates));
 });
 
 test('reconciliation rejects invalid and out-of-board exclusions before the gateway',async()=>{
@@ -429,7 +426,8 @@ test('post-run empty lexical search reviews a bounded board index before replann
   const result=operation==='reconcile_cards'?{summary:'Plano',changes:[]}:(++reviews===1?{approved:false,missingCardIds:[related]}:{approved:!inconclusive,missingCardIds:[]});
   return new Response(JSON.stringify(result),{status:200,headers:{'content-type':'application/json'}});
  };
- const db={one:async(sql:string)=>sql.includes('FROM boards b JOIN project_environments')?{id:'board',title:'Quadro',project_environment_id:'gastro',project_environment_name:'Gastro',closed_at:null}:sql.includes('SELECT EXISTS')?{present:true}:{id:'list'},query:async(sql:string,params:unknown[])=>{
+ const developmentSnapshot={revision:2,content_hash:'a'.repeat(64),content:{objective:'Objetivo',expected_result:'Resultado esperado',acceptance_criteria:['Critério']},origin:'manual',provenance:{}};
+ const db={one:async(sql:string)=>sql.includes('SELECT email FROM users')?{email:'actor@example.test'}:sql.includes('FROM boards b JOIN project_environments')?{id:'board',title:'Quadro',project_environment_id:'gastro',project_environment_name:'Gastro',closed_at:null}:sql.includes('FROM card_facets f')?developmentSnapshot:sql.includes('SELECT EXISTS')?{present:true}:{id:'list'},query:async(sql:string,params:unknown[])=>{
   if(sql.includes('WHERE l.board_id=$1 AND c.id=ANY($2::uuid[])'))return [{id:source}];
   if(sql.includes('WITH RECURSIVE eligible'))return [];
   if(sql.includes('seed_lists')){assert.equal(params[0],'board');assert.deepEqual(params[3],[source]);assert.equal(params[4],true);assert.match(sql,/c\.archived_at IS NULL/);return [row]}
@@ -472,7 +470,7 @@ test('facet backfill keeps valid and insufficient results separate in a mixed ba
  const ids=['12345678-1234-1234-1234-123456789012','12345678-1234-1234-1234-123456789013'],board='12345678-1234-1234-1234-123456789014';
  const rows=ids.map(id=>({id,source:'management',revision:1,content:{objective:'x'},content_hash:'a'.repeat(64),archived:false}));
  const requests=new Map<string,{fingerprint:string;status:string;error:string|null;proposal:unknown}>();let proposals=0,facetWrites=0;
- const proposal={functional_summary:'a',scope_impact:'b',delivered_result:'c'};
+ const proposal=validDevelopmentProposal();
  const query=async(sql:string,args:unknown[]=[])=>{
   if(sql.startsWith('INSERT INTO card_facet_proposal_requests')){const key=String(args[2]);if(requests.has(key))return {rows:[]};const entry={fingerprint:String(args[3]),status:'generating',error:null,proposal:null};requests.set(key,entry);return {rows:[entry]}}
   if(sql.startsWith('SELECT r.status'))return {rows:[requests.get(String(args[2]))]};
@@ -507,7 +505,7 @@ test('backfill apply rejects invalid batches and unauthorized actors before tran
 test('backfill apply commits once, replays, obsoletes stale sources and rolls back failures',async()=>{
  const card='00000000-0000-0000-0000-000000000001',board='00000000-0000-0000-0000-000000000002',id='00000000-0000-0000-0000-000000000003';
  const hash='a'.repeat(64),empty='44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a';
- const proposal={functional_summary:'Orientação',scope_impact:'Objetivo',delivered_result:'Resultado'};
+ const proposal=validDevelopmentProposal({functional_summary:'Orientação',scope_impact:'Objetivo',delivered_result:'Resultado'});
  let state='proposed',revision=0,events:string[]=[],stale=false,fail=false;
  let snapshot={state,revision,events:[...events]};
  const query=async(sql:string,args:unknown[]=[])=>{

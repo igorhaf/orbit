@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "operation": "desired-state-reconciliation",
+  "readOnly": true,
+  "written": false,
+  "authority": "proposal",
+  "desiredSource": "GOAL - 001, seção 49: preservar a composição existente dos produtos; proposta delimitada para o plugin Cards",
+  "psrGit": {
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "branch": "main",
+    "workingTreeChangeCount": 963
+  },
+  "state": "DESIRED_CHECKS_ALIGNED",
+  "independentDesiredState": true,
+  "psrStatus": "NOT_VERIFIED",
+  "liveState": "PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+  "promotionReady": false,
+  "observabilityEvidence": null,
+  "discrepancies": [],
+  "actions": [],
+  "actionOrder": [],
+  "actionGraphStatus": "ACYCLIC",
+  "limitations": [
+    "live-state-not-fully-verified",
+    "catalog-excludes-hidden-plugins",
+    "actions-require-independent-review"
+  ]
+}

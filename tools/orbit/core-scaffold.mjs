@@ -22,7 +22,7 @@ export function coreApprovalSnapshot(root, config) {
         // Runtime session and local state are not approval inputs. Skip the
         // entry before lstat so even a temporary session symlink is not followed.
         if (rel.endsWith('/.orbit') && ['sessions', 'local', 'cache', 'validations'].includes(name)) continue;
-        if (['node_modules', '.git', 'dist', '.next', 'coverage', '.turbo', '.cache'].includes(name) || name === '.env' || name.startsWith('.env.') || name.endsWith('.tsbuildinfo')) continue;
+        if (['node_modules', '.git', 'dist', '.next', 'coverage', '.turbo', '.cache'].includes(name) || name.startsWith('.next-') || name === '.env' || name.startsWith('.env.') || name.endsWith('.tsbuildinfo')) continue;
         walk(join(path, name));
       }
     } else if (stat.isFile()) entries[rel] = digest(readFileSync(path));
@@ -122,13 +122,13 @@ export function validateScaffoldManifest(directory, manifest, versions) {
   if (JSON.stringify(actualNames) !== JSON.stringify(declaredNames) || actualNames.some(name => actual[name] !== declared[name])) throw new Error('Hashes ou arquivos do scaffold desatualizados.');
   const sourceFiles = {};
   for (const [path, hash] of Object.entries(manifest.sourceFiles || {})) {
-    if (!/^src\/(?:access\/(?:privileges|profile-simulation-core)|plugins\/contract|execution\/types)\.ts$/.test(path)) throw new Error(`Módulo Core não autorizado no scaffold: ${path}`);
+    if (!/^src\/(?:access\/(?:privileges|profile-simulation-core|environment-inventory-auth)|plugins\/contract|execution\/types)\.ts$/.test(path)) throw new Error(`Módulo Core não autorizado no scaffold: ${path}`);
     const file = join(dirname(directory), path);
     if (!lstatSync(file).isFile() || lstatSync(file).isSymbolicLink()) throw new Error(`Módulo Core inválido: ${path}`);
     sourceFiles[path] = digest(readFileSync(file));
     if (sourceFiles[path] !== hash) throw new Error(`Hash de módulo Core desatualizado: ${path}`);
   }
-  const required = ['src/access/privileges.ts', 'src/access/profile-simulation-core.ts', 'src/plugins/contract.ts', 'src/execution/types.ts'];
+  const required = ['src/access/privileges.ts', 'src/access/profile-simulation-core.ts', 'src/access/environment-inventory-auth.ts', 'src/plugins/contract.ts', 'src/execution/types.ts'];
   if (manifest.sourceFiles && required.some(path => !sourceFiles[path])) throw new Error('Inventário de módulos Core incompleto.');
   // Bind every manifest field, including metadata not used by validation, to
   // the evidence fingerprint. Otherwise a later manifest edit can retain the

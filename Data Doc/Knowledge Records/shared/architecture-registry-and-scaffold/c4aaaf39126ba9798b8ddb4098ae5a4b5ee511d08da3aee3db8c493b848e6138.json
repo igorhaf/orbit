@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "architecture-registry-and-scaffold",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T09:12:17.545Z",
+  "contentHash": "f90478eff2437e54dcea26ebce9ee709083eabc19653f948a9002a0f9dd08d8e",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-registry-coverage-scaffold",
+    "mode": "implementation",
+    "reviewFingerprint": "a82ebb6630fd13d89ef335caab525d49b96954ab67402429f1be011379b8bcd4",
+    "reviewedAt": "2026-12-18T09:12:17.483Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "94171aeec1aed4eee8b680d5fa0a5218c6f23f5b0abea29f4fe59b74ddc4f79a",
+    "requirementsHash": "70fd844175045bf597c0291ef496da367ad0c600364e72bd98997052ac4f9387",
+    "acceptanceHash": "312fe9e84baaeb3fdd90b98b676c6547f00e85caf2255bde5fd308c87dfe9210",
+    "limitationsHash": "d7db27b618af1d4793041b473a6d723653c2259a644f0804519aa1d36617c20e",
+    "checks": [
+      {
+        "id": "86f6f59e-ef1f-4a30-b2ed-b524e5d37474",
+        "evidenceHash": "d2fcb6ba938c4173e8e702b507a56ca3ef0b0cf3585e9257aaa11fc4816f1126",
+        "executedAt": "2026-12-18T09:12:17.312Z",
+        "sourceFingerprint": "20403b860a9161dc6455deb629fd46ca5daf4deaceb9a8487b7646c61e5d6c05",
+        "status": "passed"
+      },
+      {
+        "id": "73ef769f-4163-4a62-9ef4-51e046766cac",
+        "evidenceHash": "7227c7c03fcecb58f924cfb0fafa736af035a96b12920111ff70f96f7421c86f",
+        "executedAt": "2026-12-18T09:12:17.452Z",
+        "sourceFingerprint": "ce86e995109b2cb37c72771ca26c2237e1fc3bcace6ac33352ab7b12ea38abd9",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_BASELINE_REGISTRY.json",
+    "hash": "73fff9d16cbc7a11548b6e17bc033d108b351bb46f31da2c80b90a88fdbff148",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T08:48:01.274Z"
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/architecture/check-goal-coverage.mjs",
+      "hash": "bf1a2f94245b0937e2723d0e67a2671836270469a6d31a531327b681671584b8",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "hash": "206be3e67983f4ca7d54ccc4d6df9493b2ba2659df4dda5f4705d833a5b3e88d",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/generate-diagrams.mjs",
+      "hash": "a62cc884cae91f63f535790b98296802a547b04d323bf0d1d621793dd098b80f",
+      "previousHash": "a74bd79a3f00d71d471af9373eb7646415372f59a69d1056a1db52eb0a1ef38c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "hash": "76e133a0c0590bb52ad28800a2e3d462b29ab866edcc30d61d8b0591a27200ec",
+      "previousHash": "263c98729c77c52b141082ec6e7a45bca8b8948daf6f8ff2ff4906761ce288b3",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/minimal-product-smoke.mjs",
+      "hash": "aaf058e875e150445e282cca5eb1b85db02156a11be8b565be219ec032e7c11e",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    }
+  ],
+  "context": [],
+  "statements": [
+    "Architecture Registry possui 120 componentes, 197 relações e estrutura recursiva com metadados de fonte, versão, proprietário, entradas e saídas esperadas, contratos e instrumentação. A projeção do Workspace usa o catálogo e o dicionário é gerado deterministicamente.",
+    "A matriz estruturada audita os 67 requisitos e subseções fundamentais, 104 requisitos detalhados e 22 etapas integradas, distinguindo evidências reais e parciais. O produto mínimo usa o gerador aprovado, banco PostgreSQL isolado e autenticação de navegador, com rotas e catálogo opcionais ausentes."
+  ],
+  "digest": "c4aaaf39126ba9798b8ddb4098ae5a4b5ee511d08da3aee3db8c493b848e6138"
+}

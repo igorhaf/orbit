@@ -4,9 +4,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Activity, AlertTriangle, CheckCircle2, Clock3, ExternalLink, RefreshCw, RotateCw, Send, Unplug } from 'lucide-react';
 import { AccessShell, accessButton, accessInput, accessPanel } from '@/components/access-shell';
 import { AuthScreen } from '@/components/auth-screen';
+import { OrbitLoadingState } from '@/components/orbit-loading-state';
 import { useConfirmModal } from '@/components/ui';
 import { usePluginAvailability } from '@/lib/plugin-availability';
-import { api, send, type User } from '@/lib/api';
+import { api, clearSession, getToken, getUser, send, type User } from '@/lib/api';
 
 type Job = { id: string; source: string | null; project: string | null; status: string; stage: string | null; createdAt: string | null; updatedAt: string | null };
 type Entry = { id: string; at: string | null; level: string; stage: string | null; event: string };
@@ -39,6 +40,7 @@ export default function SpiderOperationsPage() {
   const canRead = availability.enabled('environment-management', 'environments.read');
   const canManage = availability.enabled('environment-management', 'environments.manage');
   const [user, setUser] = useState<User | null>(null);
+  const [sessionResolved, setSessionResolved] = useState(false);
   const [report, setReport] = useState<Overview | null>(null);
   const [selectedId, setSelectedId] = useState('');
   const [logs, setLogs] = useState<Logs | null>(null);
@@ -54,7 +56,7 @@ export default function SpiderOperationsPage() {
   const [exportResult, setExportResult] = useState<ExportResult | null>(null);
   const { confirm, confirmationModal } = useConfirmModal();
 
-  useEffect(() => { let active = true; void api<User>('/auth/me').then(value => { if (active) setUser(value); }).catch(() => undefined); return () => { active = false; }; }, []);
+  useEffect(() => { let active = true; const cached = getUser(); if (!getToken()) { queueMicrotask(() => { if (active) setSessionResolved(true); }); return () => { active = false; }; } void api<User>('/auth/me').then(value => { if (active) setUser(value); }).catch(error => { if (!active) return; const status = (error as Error & { status?: number }).status; if (status === 401 || status === 403) clearSession(); else if (cached) setUser(cached); }).finally(() => { if (active) setSessionResolved(true); }); return () => { active = false; }; }, []);
 
   const refresh = useCallback(async () => {
     const next = await api<Overview>('/spider-operations');
@@ -198,6 +200,7 @@ export default function SpiderOperationsPage() {
     finally { setBusy(''); }
   }
 
+  if (!sessionResolved) return <OrbitLoadingState/>;
   if (!user) return <AuthScreen onDone={setUser}/>;
   return <AccessShell user={user} title="Rastreios externos">
     <header className="flex flex-wrap items-start justify-between gap-3">

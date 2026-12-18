@@ -13,17 +13,25 @@ export async function createBoardFixture(db: Db, title: string, ownerId: string,
   );
   if (environmentColumn?.present) {
     const environmentId = `fixture-${randomUUID()}`;
-    await db.query('INSERT INTO project_environments(id,name) VALUES($1,$2)', [environmentId, title]);
-    const result = options.aiDefaultProjectId
-      ? await db.one<{ id: string }>(
-        'INSERT INTO boards(title,owner_id,ai_default_project_id,project_environment_id) VALUES($1,$2,$3,$4) RETURNING id',
-        [title, ownerId, options.aiDefaultProjectId, environmentId],
-      )
-      : await db.one<{ id: string }>(
-        'INSERT INTO boards(title,owner_id,project_environment_id) VALUES($1,$2,$3) RETURNING id',
-        [title, ownerId, environmentId],
-      );
-    return result!.id;
+    const client=await db.pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query('INSERT INTO project_environments(id,name) VALUES($1,$2)', [environmentId, title]);
+      const result = options.aiDefaultProjectId
+        ? await client.query<{ id: string }>(
+          'INSERT INTO boards(title,owner_id,ai_default_project_id,project_environment_id) VALUES($1,$2,$3,$4) RETURNING id',
+          [title, ownerId, options.aiDefaultProjectId, environmentId],
+        )
+        : await client.query<{ id: string }>(
+          'INSERT INTO boards(title,owner_id,project_environment_id) VALUES($1,$2,$3) RETURNING id',
+          [title, ownerId, environmentId],
+        );
+      await client.query('COMMIT');
+      return result.rows[0].id;
+    } catch(error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally { client.release(); }
   }
   const result = options.aiDefaultProjectId
     ? await db.one<{ id: string }>(

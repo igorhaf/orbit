@@ -11,7 +11,7 @@ const optimizeDevMemory = process.env.NODE_ENV === 'development' && process.env.
 
 const nextConfig: NextConfig = {
   distDir: nextDistDir,
-  allowedDevOrigins: ['localhost', '127.0.0.1', 'orbit.meadadigital.com', 'forge.local', 'workspace.local', 'safdoulas.local', 'suinda.local', 'rumo.local', 'gastro-oceanica.local', 'control.local', ...localAddresses, ...privateNetworkOrigins],
+  allowedDevOrigins: ['localhost', '127.0.0.1', 'orbit.meadadigital.com', 'forge.local', 'workspace.local', 'safdoulas.local', 'suinda.local', 'rumo.local', 'gastro-oceanica.local', ...localAddresses, ...privateNetworkOrigins],
   env: { NEXT_PUBLIC_ORBIT_THEME: forcedTheme, NEXT_PUBLIC_ORBIT_ENV: orbitEnvironment },
   skipTrailingSlashRedirect: true,
   experimental: {
@@ -29,9 +29,6 @@ const nextConfig: NextConfig = {
       source: '/:path*',
       headers: [{ key: 'Cache-Control', value: 'no-store, max-age=0, must-revalidate' }],
     }];
-  },
-  async redirects() {
-    return [{ source: '/collections', destination: '/rumo/collections', permanent: true }];
   },
   async rewrites() {
     return [

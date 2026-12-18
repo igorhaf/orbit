@@ -186,3 +186,28 @@ test('impact ignores generated .next variants and returns tooling fast path with
   assert.deepEqual(tooling.runtimes,[]);
   assert.match(tooling.notes[0],/fast path/);
 });
+
+test('impact resolves deleted projected modules and separates integration/browser test candidates', t=>{
+ const {root,write,runtime}=fixture(t),dev=runtime(),prod=runtime('prod');
+ write('packages/shared/src/removed.ts','export const x=1;');
+ for(const entry of [dev,prod]){
+  write(`${entry.app}/apps/api/src/use.ts`,"import {x} from './removed';");
+  write(`${entry.app}/apps/api/src/use.spec.ts`,"import './use';");
+  write(`${entry.app}/apps/api/src/use.integration.spec.ts`,"import './use';");
+  write(`${entry.app}/apps/api/src/use.browser.spec.ts`,"import './use';");
+ }
+ const result=analyzeImpact(root,{runtimes:[dev,prod],sharedPackages:[{path:'packages/shared',files:[{source:'src/removed.ts',target:'apps/api/src/removed.ts',runtimes:['dev']}]}]},['packages/shared/src/removed.ts']);
+ assert.deepEqual(result.projectedFiles,['forge/app/apps/api/src/removed.ts']);
+ assert.deepEqual(result.testSelection.integration,['forge/app/apps/api/src/use.integration.spec.ts']);
+ assert.ok(result.dependencyTrace.some(edge=>edge.to==='forge/app/apps/api/src/removed.ts'&&edge.kinds.includes('projection')));
+ assert.ok(result.dependencyTrace.some(edge=>edge.to==='forge/app/apps/api/src/use.integration.spec.ts'&&edge.kinds.includes('import')));
+ assert.deepEqual(result.testSelection.browser,['forge/app/apps/api/src/use.browser.spec.ts']);
+ assert.deepEqual(result.testSelection.unit,['forge/app/apps/api/src/use.spec.ts']);
+});
+
+test('tooling impact follows import consumers and Data Doc updates stay passive',t=>{
+ const {root,write,runtime}=fixture(t),dev=runtime();
+ write('tools/orbit/helper.mjs','export const x=1;');write('tools/orbit/consumer.mjs',"export {x} from './helper.mjs';");write('tools/orbit/consumer.test.mjs',"import './consumer.mjs';");write('tools/orbit/other.test.mjs','');
+ const impact=analyzeImpact(root,{runtimes:[dev]},['tools/orbit/helper.mjs','Data Doc/report.md']);
+ assert.deepEqual(impact.testSelection.tooling,['tools/orbit/consumer.test.mjs']);assert.deepEqual(impact.runtimes,[]);
+});

@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-18T05:54:16.916290+00:00",
+  "baseline": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "sourceVersions": {
+    "core": "1.19.78",
+    "observability": "1.0.11"
+  },
+  "isolatedExecution": {
+    "status": "PASS",
+    "database": "isolated-schema",
+    "catalog": "synthetic",
+    "executor": "real CodexExecutor, simulated CLI transport and JSON events",
+    "first": {
+      "model": {
+        "id": "fixture-small",
+        "status": "selected_for_codex_cli",
+        "receipt": {
+          "selected": "fixture-small",
+          "strategy": "lowest_known_cost",
+          "requested": null,
+          "policyHash": "4cce20084abf660092b5371806bb2eadc03ef10f14bc44c4a6d27b2caf6977e6",
+          "catalogHash": "2a81f32799820ee146f8be2681af3e1bdb73033ef374ba4a467bf559dfdf0276",
+          "minimumTier": 2,
+          "contextWindow": 120000,
+          "estimatedCost": 0.101142,
+          "schemaVersion": 1,
+          "estimatedInput": 69142,
+          "estimatedOutput": 16000,
+          "observedHistory": null
+        }
+      },
+      "usage": {
+        "plan": {
+          "limits": {
+            "input": null,
+            "total": 120000,
+            "output": null,
+            "attempts": 3
+          },
+          "revision": {
+            "attempts": 0,
+            "maxActual": null,
+            "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "maxEstimated": 300000,
+            "priorObserved": null,
+            "priorEstimated": null,
+            "plannedAttempts": 0,
+            "measuredAttempts": 0
+          },
+          "inputEstimate": 69142,
+          "outputReserve": 16000,
+          "schemaVersion": 1
+        },
+        "unit": "provider_tokens",
+        "status": "unknown",
+        "observed": null,
+        "budgetStatus": "unverified",
+        "measuredTurns": 0,
+        "schemaVersion": 1,
+        "completedTurns": 0,
+        "capacityFailure": {
+          "kind": "context_window_exceeded",
+          "source": "codex_error_event",
+          "evidence": "provider_code"
+        },
+        "revisionObserved": {
+          "known": null,
+          "status": "unknown",
+          "attempts": 1,
+          "measuredAttempts": 0
+        }
+      }
+    },
+    "second": {
+      "model": {
+        "id": "fixture-large",
+        "status": "selected_for_codex_cli",
+        "receipt": {
+          "selected": "fixture-large",
+          "strategy": "capacity_escalation",
+          "requested": null,
+          "escalation": {
+            "model": "fixture-small",
+            "runId": "8b644158-c684-4809-a15e-00472fbd6cf1",
+            "reason": "context_window_exceeded",
+            "decisionHash": "bb8c1bcb9865fa725ba4ba81a4bdf5acdf41333901017fcf2edfaf3da8963c68",
+            "contextWindow": 120000
+          },
+          "policyHash": "4cce20084abf660092b5371806bb2eadc03ef10f14bc44c4a6d27b2caf6977e6",
+          "catalogHash": "2a81f32799820ee146f8be2681af3e1bdb73033ef374ba4a467bf559dfdf0276",
+          "minimumTier": 2,
+          "contextWindow": 200000,
+          "estimatedCost": 0.50571,
+          "schemaVersion": 1,
+          "estimatedInput": 69142,
+          "estimatedOutput": 16000,
+          "observedHistory": null
+        }
+      },
+      "usage": {
+        "plan": {
+          "limits": {
+            "input": null,
+            "total": 120000,
+            "output": null,
+            "attempts": 3
+          },
+          "revision": {
+            "attempts": 1,
+            "maxActual": null,
+            "historyHash": "112f089a45bd8dec1c155b43d548ca27f2a8e647fa3cdecd94dc6b4e2aa906e9",
+            "maxEstimated": 300000,
+            "priorObserved": null,
+            "priorEstimated": 85142,
+            "plannedAttempts": 1,
+            "measuredAttempts": 0
+          },
+          "inputEstimate": 69142,
+          "outputReserve": 16000,
+          "schemaVersion": 1
+        },
+        "unit": "provider_tokens",
+        "status": "observed",
+        "observed": {
+          "input": 200,
+          "total": 300,
+          "output": 100,
+          "cachedInput": 50
+        },
+        "budgetStatus": "within_limit",
+        "measuredTurns": 1,
+        "schemaVersion": 1,
+        "completedTurns": 1,
+        "revisionObserved": {
+          "known": {
+            "input": 200,
+            "total": 300,
+            "output": 100,
+            "cachedInput": 50
+          },
+          "status": "partial",
+          "attempts": 2,
+          "measuredAttempts": 1
+        }
+      }
+    },
+    "third": {
+      "model": {
+        "id": "fixture-large",
+        "status": "selected_for_codex_cli",
+        "receipt": {
+          "selected": "fixture-large",
+          "strategy": "capacity_escalation",
+          "requested": null,
+          "escalation": {
+            "model": "fixture-small",
+            "runId": "8b644158-c684-4809-a15e-00472fbd6cf1",
+            "reason": "context_window_exceeded",
+            "decisionHash": "bb8c1bcb9865fa725ba4ba81a4bdf5acdf41333901017fcf2edfaf3da8963c68",
+            "contextWindow": 120000
+          },
+          "policyHash": "4cce20084abf660092b5371806bb2eadc03ef10f14bc44c4a6d27b2caf6977e6",
+          "catalogHash": "2a81f32799820ee146f8be2681af3e1bdb73033ef374ba4a467bf559dfdf0276",
+          "minimumTier": 2,
+          "contextWindow": 200000,
+          "estimatedCost": 0.50571,
+          "schemaVersion": 1,
+          "estimatedInput": 69142,
+          "estimatedOutput": 16000,
+          "observedHistory": {
+            "id": "fixture-large",
+            "attempts": 1,
+            "successes": 1,
+            "meanSeconds": 2.2673
+          }
+        }
+      },
+      "usage": {
+        "plan": {
+          "limits": {
+            "input": null,
+            "total": 120000,
+            "output": null,
+            "attempts": 3
+          },
+          "revision": {
+            "attempts": 2,
+            "maxActual": null,
+            "historyHash": "4806ac53aebe4ae5c0c59d2b1633c776c89743ccddaaeb2792eddc27e7e87f62",
+            "maxEstimated": 300000,
+            "priorObserved": {
+              "input": 200,
+              "total": 300,
+              "output": 100,
+              "cachedInput": 50
+            },
+            "priorEstimated": 170284,
+            "plannedAttempts": 2,
+            "measuredAttempts": 1
+          },
+          "inputEstimate": 69142,
+          "outputReserve": 16000,
+          "schemaVersion": 1
+        },
+        "unit": "provider_tokens",
+        "status": "observed",
+        "observed": {
+          "input": 200,
+          "total": 300,
+          "output": 100,
+          "cachedInput": 50
+        },
+        "budgetStatus": "within_limit",
+        "measuredTurns": 1,
+        "schemaVersion": 1,
+        "completedTurns": 1,
+        "revisionObserved": {
+          "known": {
+            "input": 400,
+            "total": 600,
+            "output": 200,
+            "cachedInput": 100
+          },
+          "status": "partial",
+          "attempts": 3,
+          "measuredAttempts": 2
+        }
+      }
+    },
+    "fourth": "blocked by attempt ceiling",
+    "idempotent": true,
+    "routerEvents": [
+      {
+        "phase": "capacity_escalation",
+        "status": "selected"
+      },
+      {
+        "phase": "capacity_escalation",
+        "status": "selected"
+      },
+      {
+        "phase": "lowest_known_cost",
+        "status": "selected"
+      }
+    ],
+    "budgetEvents": [
+      {
+        "phase": "revision_partial",
+        "status": "partial"
+      },
+      {
+        "phase": "observed",
+        "status": "within_limit"
+      },
+      {
+        "phase": "estimated",
+        "status": "recorded"
+      },
+      {
+        "phase": "revision_partial",
+        "status": "partial"
+      },
+      {
+        "phase": "observed",
+        "status": "within_limit"
+      },
+      {
+        "phase": "estimated",
+        "status": "recorded"
+      },
+      {
+        "phase": "revision_unknown",
+        "status": "blocked"
+      },
+      {
+        "phase": "unknown",
+        "status": "blocked"
+      },
+      {
+        "phase": "estimated",
+        "status": "recorded"
+      }
+    ]
+  },
+  "focusedTests": {
+    "approved": 16,
+    "failed": 0
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/token-budget.ts",
+      "sha256": "e22164d58c8f4ddd74dbf1ab47873027e582adc33b8496172aa5b02e199d8fc4"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/model-router.ts",
+      "sha256": "e81a17de191651e8e53655b31c0237f71efbad392c0adde399c9eb881b2d6072"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "sha256": "bfac4bdbd3725be825ab5b5b743788bfaf1e6c4dd3aa87503692bcdff1c4ed4a"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "26b49114cb5682d7d8ce3bb74eb1cdd6eb5a69fe35d2b3463f9087658d4c86ae"
+    }
+  ],
+  "limitations": [
+    "Escalonamento aplica falha comprovada de janela de contexto no mesmo material e configuração. Falha de teste genérica não constitui evidência de maior capacidade.",
+    "Cota cumulativa real configurada bloqueia nova execução quando tentativa anterior não tem medição completa; a cota estimada separada utiliza as reservas capturadas.",
+    "A cadeia de agentes operacionais e os limites transversais de operações de IA continuam pendentes."
+  ],
+  "liveProviderExecution": {
+    "status": "PASS",
+    "database": "isolated-schema",
+    "catalog": "live",
+    "executor": "real CodexExecutor with authenticated provider",
+    "model": "gpt-6-luna",
+    "runStatus": "success",
+    "usage": {
+      "plan": {
+        "limits": {
+          "input": null,
+          "total": 120000,
+          "output": null,
+          "attempts": 1
+        },
+        "revision": {
+          "attempts": 0,
+          "maxActual": null,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "maxEstimated": null,
+          "priorObserved": null,
+          "priorEstimated": null,
+          "plannedAttempts": 0,
+          "measuredAttempts": 0
+        },
+        "inputEstimate": 69194,
+        "outputReserve": 16000,
+        "schemaVersion": 1
+      },
+      "unit": "provider_tokens",
+      "status": "observed",
+      "observed": {
+        "input": 21937,
+        "total": 21945,
+        "output": 8,
+        "cachedInput": 6656
+      },
+      "budgetStatus": "within_limit",
+      "measuredTurns": 1,
+      "schemaVersion": 1,
+      "completedTurns": 1,
+      "revisionObserved": {
+        "known": {
+          "input": 21937,
+          "total": 21945,
+          "output": 8,
+          "cachedInput": 6656
+        },
+        "status": "observed",
+        "attempts": 1,
+        "measuredAttempts": 1
+      }
+    },
+    "confirmation": true,
+    "error": null,
+    "routerEvents": [
+      {
+        "phase": "manual",
+        "status": "selected"
+      }
+    ],
+    "budgetEvents": [
+      {
+        "phase": "revision_observed",
+        "status": "observed"
+      },
+      {
+        "phase": "observed",
+        "status": "within_limit"
+      },
+      {
+        "phase": "estimated",
+        "status": "recorded"
+      }
+    ]
+  }
+}

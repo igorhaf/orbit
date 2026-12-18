@@ -17,7 +17,7 @@ Orbita Control foi descontinuado. Não há produto, runtime, serviço, quadro ou
 
 O Workspace registra demandas e apresenta a interface visual Codex. Conversas e execuções de cartões são enviadas ao Forge, que valida ator, alvo, revisão, manifesto de contexto, permissões e escopo de escrita. Workspace não executa desenvolvimento de código. O Core valida os plugins somente depois da conciliação Forge e sem plugins de domínio.
 
-Os quadros de desenvolvimento fixos são Core e Workspace; demais quadros existem somente quando associados a um ambiente/produto com demanda. Cada quadro canônico exige `boards.project_environment_id`, há no máximo um quadro por ambiente e o vínculo a Grupo continua em `workspace_id`. O quadro Gastro existente é preservado.
+Os quadros de desenvolvimento fixos são Core e Workspace; demais quadros existem somente quando associados a um ambiente/produto com demanda. Cada quadro exige `boards.project_environment_id`; um ambiente pode ter vários quadros para organizar demandas e o vínculo a Grupo continua em `workspace_id`. Os quadros Gastro existentes são preservados.
 
 Os sete cartões que estavam no quadro `Orbita Control · Requisitos de desenvolvimento` foram movidos para o Backlog do quadro `Workspace`. Os IDs e conteúdos dos cartões e a atividade associada foram mantidos. O quadro e o registro de ambiente `control` foram removidos do banco do Workspace.
 

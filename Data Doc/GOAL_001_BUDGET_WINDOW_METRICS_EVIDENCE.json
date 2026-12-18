@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T06:53:14.198681+00:00",
+  "git": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "observabilityVersion": "1.0.14",
+  "technicalIsolated": {
+    "status": "PASS",
+    "catalog": "synthetic",
+    "executor": "real CodexExecutor, simulated CLI transport and JSON events",
+    "budgetWindow": [
+      {
+        "blocked": 1,
+        "notUsed": 0,
+        "partial": 0,
+        "planned": 3,
+        "unknown": 1,
+        "attempts": 3,
+        "measured": 2,
+        "observedInput": 400,
+        "estimatedInput": 207426,
+        "observedOutput": 200,
+        "estimatedOutput": 48000,
+        "observedCachedInput": 100
+      }
+    ],
+    "pendingBudget": {
+      "blocked": 0,
+      "notUsed": 0,
+      "partial": 0,
+      "planned": 1,
+      "unknown": 1,
+      "attempts": 1,
+      "measured": 0,
+      "observedInput": null,
+      "estimatedInput": 69142,
+      "observedOutput": null,
+      "estimatedOutput": 16000,
+      "observedCachedInput": null
+    }
+  },
+  "operationalIsolated": {
+    "status": "PASS",
+    "provider": "synthetic",
+    "budget": {
+      "estimateBlocked": true,
+      "providerCapBlocked": true,
+      "observedMetric": {
+        "blocked": 0,
+        "notUsed": 0,
+        "partial": 0,
+        "planned": 1,
+        "unknown": 0,
+        "attempts": 1,
+        "measured": 1,
+        "observedInput": 100,
+        "estimatedInput": 1457,
+        "observedOutput": 20,
+        "estimatedOutput": 100,
+        "observedCachedInput": 25
+      },
+      "blockedMetric": {
+        "blocked": 1,
+        "notUsed": 1,
+        "partial": 0,
+        "planned": 1,
+        "unknown": 0,
+        "attempts": 1,
+        "measured": 0,
+        "observedInput": null,
+        "estimatedInput": 1179,
+        "observedOutput": null,
+        "estimatedOutput": 1,
+        "observedCachedInput": null
+      },
+      "actualObserved": {
+        "knownInput": 100,
+        "knownOutput": 20,
+        "knownCachedInput": 25,
+        "measuredSteps": 1,
+        "steps": 1,
+        "input": 100,
+        "output": 20,
+        "cachedInput": 25
+      },
+      "estimates": {
+        "providerCalls": 1,
+        "estimatedInput": 1457,
+        "estimatedOutput": 100,
+        "status": "within_limit"
+      }
+    }
+  },
+  "signedLive": {
+    "status": "PASS",
+    "source": "live Forge signed gateway called by Workspace",
+    "syntheticRun": true,
+    "noProviderCall": true,
+    "metric": {
+      "blocked": 1,
+      "notUsed": 1,
+      "partial": 0,
+      "planned": 1,
+      "unknown": 0,
+      "attempts": 1,
+      "measured": 0,
+      "observedInput": null,
+      "estimatedInput": 514,
+      "observedOutput": null,
+      "estimatedOutput": 1,
+      "observedCachedInput": null
+    },
+    "cleanup": "completed (command exit 0)"
+  },
+  "sourceAvailability": {
+    "ok": true,
+    "operation": "observability-verify",
+    "verifiedAt": "2026-12-18T06:51:35.632Z",
+    "hours": 720,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sampleEvents": 0,
+    "sampleLimit": 100,
+    "metricBuckets": 0,
+    "metricEvents": 0,
+    "countsAre": "events-in-window-not-unique-operations"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "d0b16d1d972459242b704b4494aa796e581679da1d4ae5e593f35cd20f48900a"
+    },
+    {
+      "path": "packages/orbit-observability/src/product-native-observability.ts",
+      "sha256": "3a0d6236f3fcc68f51ea03d1a4e64ea8dad877217e34dd2fe6076eafdf1f4703"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "sha256": "d6baf2563e7df3d4fee563ce2c16c1bd45c5ed414a0b7c4e00e9ef5dc70e356c"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.spec.ts",
+      "sha256": "b0d2ae7c2264552729af6f41cf693d15243e406ed0841d38054f0b3b5ec73213"
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "sha256": "c4d317df750352d59ba58091fdd16bc7a4bb730844e10242b65f91fe8aa47d89"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "sha256": "8a08701797aaf6cd3c882f8da0438df0b29cc6f758f3d3e0f4920b5c295d8de9"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts",
+      "sha256": "34fe1e42afc97e4596db17896e540a2ba84e96adb9b28e0d756c5a9955c39b70"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "sha256": "cecb0f1a8704850585cd0ab25eda9b9cc533da8cd7dcec206c8f6294748db6c1"
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "1f2e858df09a2f4808dbc09c9499884dd57a9a028bf51219d613353b763f5f66"
+    },
+    {
+      "path": "workspace/app/apps/web/public/architecture-registry.json",
+      "sha256": "f05aa01566bcbc053f3c0ee3030abc559e7130e3d5c60c2e45dd7051fec0db5a"
+    }
+  ]
+}

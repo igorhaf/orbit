@@ -1616,18 +1616,6 @@
       "sha256": "00dba2103ca292e08b045f1dc2f6680d278d0926eee585c843927cbee61c06a2"
     },
     {
-      "path": "app/apps/api/src/plugins/collections/collections.plugin.ts",
-      "sha256": "2bffe25173e363efaa75734d6a266f6a6791d052baa488731c62049aef3c7227"
-    },
-    {
-      "path": "app/apps/api/src/plugins/collections/collections.seed.ts",
-      "sha256": "9b6dde95438c1213c0a2dcebf213ffca0e5cc5f90dec878028bc1c6c9f1ca723"
-    },
-    {
-      "path": "app/apps/api/src/plugins/collections/collections.spec.ts",
-      "sha256": "f30b7411e35b92680afb1af691d2e6280ec875d8ffa24805a85ec149d2c3a88c"
-    },
-    {
       "path": "app/apps/api/src/plugins/common/identifiers.ts",
       "sha256": "95d22e7af0c3901c1acaaa7de4e1a3e86313dfa903098d8a0472c5bdfab1beca"
     },
@@ -1906,10 +1894,6 @@
     {
       "path": "app/apps/web/app/card-types/page.tsx",
       "sha256": "2bd0a6ceed95c93152723f2fe80c8f144e599bc4be4cb5c6952553bca5c127f7"
-    },
-    {
-      "path": "app/apps/web/app/collections/page.tsx",
-      "sha256": "ba48be1759964b2583f6650ab6112dbd3fd7c7a7a94725ef97c1b616ea6bd564"
     },
     {
       "path": "app/apps/web/app/extensions/[plugin]/page.tsx",
@@ -2286,14 +2270,6 @@
     {
       "path": "app/apps/web/plugins/cloudflare-tunnel/CloudflareTunnelPanel.tsx",
       "sha256": "1742864a8c20ae3aaab243cb56634dff26fc86293ccd58bfd998fece7c09bc5e"
-    },
-    {
-      "path": "app/apps/web/plugins/collections/CollectionPanel.tsx",
-      "sha256": "17161f4f9de9ea41cc364e6bdea37da6b1ec2432e14eee2616e5816c862086ad"
-    },
-    {
-      "path": "app/apps/web/plugins/collections/CollectionsPage.tsx",
-      "sha256": "c814b6d68c75a7d20f54b337c47d3b8d4fd624e1a3e15cd73f68f2567d72c1a4"
     },
     {
       "path": "app/apps/web/plugins/planner/PlannerPage.tsx",
@@ -3510,6 +3486,120 @@
           "baselineStatus": "captured",
           "sourceSha256": "c9c30aa45cd53a9a646c0ff710d146832e266aa8bca01cdc6bc03448a5b2b6da",
           "targetSha256": "f9b565e4def1f47aadab22ada928ffa1cafd9f329e1194a9da5f92c9517efd52"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "bcfb78b123c80c2f71a939b6b67df996bf1715ffba0a721b3509474e77e63a9c",
+      "reason": "Os índices de documentação centralizada precisam apontar para docs/products/rumo; o conteúdo e os links são específicos do produto e não devem ser copiados do Workspace/Forge.",
+      "recordedAt": "2026-12-17T10:12:02.909Z",
+      "files": [
+        {
+          "path": "apps/api/src/alexa-orbit/README.md",
+          "baselineSha256": "366a1d82d7930ed19387ec97b0dc0226d05b3569ad5e552076ab8b85f4717784",
+          "baselineStatus": "captured",
+          "sourceSha256": "cb9b80b838a5a351f9c7e22d326f9987bb31a39e983e8c5d988f121952fd3c90",
+          "targetSha256": "1fbb1545f6ea2839807448b0b67fd58619ffeb1da5828fec7044f182ff9eb910"
+        },
+        {
+          "path": "docs/README.md",
+          "baselineSha256": null,
+          "baselineStatus": "not-captured-at-generation",
+          "sourceSha256": "bcffa6ca6162e10f0c4af365b91fe72ad81d166f1a4ec3bed2e38a4ca90d1be6",
+          "targetSha256": "619302b79525750032b587195439094467381a5ac026fecc991a5d5a8c04f8f4"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "9a01f71ec0c67cbec734cea5778f1ddaa7d9dc50f9a5e6d1d178d63f88614e86",
+      "reason": "Revisão por arquivo: calendar/contract specs e board-list/tools mantêm integração Trello exclusiva do Rumo conforme AGENTS; prompt-sessions não herda autorun nem classificação de impacto da Workspace; card-layouts mantém o fluxo de impacto/meta do Workspace fora do Rumo; ui/boards do Rumo não herdam o seletor de projeto de ambiente exclusivo da Workspace; StructuredBoardView mantém seleção de tipo conforme catálogo do produto; WorkspacesPage administra Grupos do Rumo, não provisiona ambientes como Workspace. Preservar esses comportamentos e testes do produto.",
+      "recordedAt": "2026-12-17T10:17:59.454Z",
+      "files": [
+        {
+          "path": "apps/api/src/calendar/calendar.spec.ts",
+          "baselineSha256": "70e0e180c295f91d541f53e211d066bf49b8aae89660fb9576441a11a503094c",
+          "baselineStatus": "captured",
+          "sourceSha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd",
+          "targetSha256": "97957228613380d5862f544030a122ed08ac2b2d15fb0d1451d5dd0d1cb0bfce"
+        },
+        {
+          "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+          "baselineSha256": "ec53981236bc17f0e83c2c6e2713a148581d39bd90ad117527283e511a057272",
+          "baselineStatus": "captured",
+          "sourceSha256": "451a2dfe1d690bb0b5a03ba1bbd57206366144f5d4a92e36dcb46f8fb43c151f",
+          "targetSha256": "b4528dc0ca5b97557f7e5b98fc105fe73250800d8203e84cbf4f323e41385607"
+        },
+        {
+          "path": "apps/api/src/plugins/card-layouts.ts",
+          "baselineSha256": "ee1c1663c015e87892fbaccc2e6628cfa9ef15e3209ed8774d91cac20038ded1",
+          "baselineStatus": "captured",
+          "sourceSha256": "0cffd7ccab9052eccaf839aff8f6476ae4a25db7f97d2984b4dd54337e384b55",
+          "targetSha256": "3ac5e46c288212865f5c95ea4afd9de1ea39f4177def528901d33ac0cf9196b3"
+        },
+        {
+          "path": "apps/api/src/plugins/contract.spec.ts",
+          "baselineSha256": "77e1136255c20fd891ec3b805347f6b111b6cf94276e15a6fdd07b95ea6f2a31",
+          "baselineStatus": "captured",
+          "sourceSha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221",
+          "targetSha256": "09d6095b41a4c3001d5afc40fac0b6e5c506cda2863036579c785a91849078d4"
+        },
+        {
+          "path": "apps/web/components/board-list.tsx",
+          "baselineSha256": "3d765ccd0f9b38590deda936a475549d94d55bb76835cdd4a5c86de602cd612b",
+          "baselineStatus": "captured",
+          "sourceSha256": "332a50d4a92f124c94ca7965d528b89676472bbaaf1452a80def3a9990873d02",
+          "targetSha256": "61a7c5c2ffe3406bb73f8dec1bd2f9570d895fca78b0d7129e47d13ba0a45d62"
+        },
+        {
+          "path": "apps/web/components/board-tools.tsx",
+          "baselineSha256": "d863a6fa25eb5f48767cdceabb258bf1ddc13392f5ee76db6527d6b5a38f3e07",
+          "baselineStatus": "captured",
+          "sourceSha256": "d500a4164d4265a3dd81b8825ae4577e3c659bfd91e018c393b118626cc73b05",
+          "targetSha256": "32b6742a9f99af1cd1b01262a9344ec0f269938b55371a5d3188a64d501c3a43"
+        },
+        {
+          "path": "apps/web/components/ui.tsx",
+          "baselineSha256": "354282bc91124610c2bdbe6ff18fca9ddc77cb8141432813498a2e783855bfd8",
+          "baselineStatus": "captured",
+          "sourceSha256": "1f7bad2407c5bc4d8b409dbc064be6a4effd0a38ce0f91369f849a8dce16c970",
+          "targetSha256": "f5ba1fcfc5e466595cb6ec00c7e2072f317480ad5cc24e77962860864ffe3858"
+        },
+        {
+          "path": "apps/web/plugins/board-views/StructuredBoardView.tsx",
+          "baselineSha256": "f925501f4c3786be34c3ae1da841f98a70f70679e21a2bb47e83a7c4a2f8a66d",
+          "baselineStatus": "captured",
+          "sourceSha256": "6dd2010b576238a7cd7255be405a002821f9a749a270e85438b045743a443075",
+          "targetSha256": "b9fa3fc6d39bb2635d223e2128b48eb27adc7d6e21f40c8a50227929903e22f2"
+        },
+        {
+          "path": "apps/web/plugins/workspaces/WorkspacesPage.tsx",
+          "baselineSha256": "d7e28f97c6ccf40111c4ebe1053ba7c0c75f4d454eda68fe2ae8ca3edc2124c4",
+          "baselineStatus": "captured",
+          "sourceSha256": "b49792f7929bbb7209e8cbd67a57f7285110402c0b48f5a6359f76bb2a7b02fd",
+          "targetSha256": "c74b63f08fb00cbb828b434c43e37bca2191a86991b647b5d77cd7a2d30139ed"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "8659e243fedad3c223d8ef36d4f506d6de8a7e455e3a45388d02e54d9e323301",
+      "reason": "Rumo declara ListIntegration, TrelloBoardOption, TrelloConnection e TrelloListOption para os endpoints reais do trello-sync; os outros runtimes não expõem essas rotas. A tipagem é mantida no cliente Rumo e acompanha os campos retornados pela API.",
+      "recordedAt": "2026-12-17T10:34:07.360Z",
+      "files": [
+        {
+          "path": "apps/web/lib/api.ts",
+          "baselineSha256": "f7f4989b22a88a28e27a84734e0e61b66706521c137beff80fb4f312f17ee758",
+          "baselineStatus": "captured",
+          "sourceSha256": "a85f1d3da62d979d89eec56231e226b7ea7d2ffe3c3516ef35ea25a0338f641e",
+          "targetSha256": "e8be33b9fdfa4dda10be8af759cd10b0ec5da3af241bbbca9b3e715270b60ebc"
         }
       ]
     }

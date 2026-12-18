@@ -30,6 +30,7 @@ import {
 } from "@/lib/api";
 import { remember } from "@/lib/history";
 import { cardDescriptionText } from "@/lib/card-description";
+import { uploadCardDescriptionFiles } from "@/lib/card-description-upload";
 import { Modal, useConfirmModal } from "./ui";
 import { RichText } from "./rich-text";
 import { CardFacetsPanel } from "./card-facets";
@@ -41,18 +42,9 @@ import { SectionChoiceGroup } from "./section-choice-group";
 import { CardRevisionHistory } from "@/components/card-revision-history";
 import { CardComments } from "./card-comments";
 import {CardPlugins,CardPluginFields,useCardPlugins} from "@/plugins/card-layouts/CardPlugins";
-import {CardArchitectureImpact} from "@/plugins/card-layouts/CardArchitectureImpact";
 import {CardPluginSlot} from "@/plugins/card-layouts/CardSlot";
-import {CardTypeSelector} from "@/plugins/card-layouts/CardTypeSelector";
 import { CardOperations } from "./card-operations";
 import { PromptExecution } from "./prompt-execution";
-
-const fileData = (file: File) => new Promise<string>((resolve, reject) => {
-  const reader = new FileReader();
-  reader.onerror = () => reject(new Error("Não foi possível ler a imagem."));
-  reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
-  reader.readAsDataURL(file);
-});
 
 function PromptPreview({ card, board }: { card: Card; board: Board }) {
   const [run, setRun] = useState<PromptRun | null>(null);
@@ -184,8 +176,8 @@ export function CardDialog({
   const [panel, setPanel] = useState<"labels" | "date" | "move" | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [tab, setTab] = useState<"card" | "prompt" | "output">("card");
-  const visibleTab=cardPlugins.has("ai.prompt")?tab:"card";
+  const [tab, setTab] = useState<"management" | "development" | "card" | "prompt" | "output">("management");
+  const visibleTab=!managedRecord&&(cardPlugins.has("ai.prompt")||tab==="management"||tab==="development")?tab:"card";
   const [aiActionPending, setAiActionPending] = useState(false);
   const [previousCard, setPreviousCard] = useState(card);
   const markedActivityRead = useRef("");
@@ -256,16 +248,7 @@ export function CardDialog({
     }
   }
   async function uploadDescriptionFiles(files: File[]): Promise<CardAttachment[]> {
-    if (files.length > 10) throw new Error("Envie no máximo 10 anexos por vez.");
-    const attachments = await Promise.all(files.map(async file => {
-      if (file.size > 10_000_000) throw new Error(`O arquivo ${file.name} excede o limite de 10 MB.`);
-      const attachment = await send<{ id: string }>(`/cards/${card.id}/attachments`, "POST", {
-        name: file.name || "anexo",
-        mime_type: file.type || "application/octet-stream",
-        data: await fileData(file),
-      });
-      return { id: attachment.id, name: file.name || "anexo", mime_type: file.type || "application/octet-stream", size_bytes: file.size, created_at: new Date().toISOString() };
-    }));
+    const attachments = await uploadCardDescriptionFiles(card.id, files);
     await loadDetails();
     return attachments;
   }
@@ -393,13 +376,16 @@ export function CardDialog({
           selectedClassName="border-[#0c66e4] text-[#0c66e4]"
           unselectedClassName="border-transparent text-[#626f86] hover:text-[#172b4d]"
           options={[
-            { id: "card", content: <><span>Cartão</span>{aiEnabled && mainTabStatus && <span className={`ml-1 text-[11px] font-medium ${mainTabExecution ? "text-[#579dff]" : mainTabStatus === "Falhou" ? "text-[#ae2a19]" : "text-[#216e4e]"}`}>({mainTabStatus})</span>}</> },
+            ...(!managedRecord ? [{ id: "management", content: "Gestão" }, { id: "development", content: "Desenvolvimento" }] : []),
+            { id: "card", content: <><span>{managedRecord ? "Cartão" : "Atividade"}</span>{aiEnabled && mainTabStatus && <span className={`ml-1 text-[11px] font-medium ${mainTabExecution ? "text-[#579dff]" : mainTabStatus === "Falhou" ? "text-[#ae2a19]" : "text-[#216e4e]"}`}>({mainTabStatus})</span>}</> },
             ...(cardPlugins.has("ai.prompt") ? [{ id: "prompt", content: "Próximo prompt" }] : []),
             ...(cardPlugins.has("ai.execution") ? [{ id: "output", content: "Execução" }] : []),
           ]}
         />
-        {visibleTab === "card" && <div className={sidePanel?"mt-6 grid gap-7":"mt-6 grid gap-7 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,.92fr)]"}>
+        {!managedRecord && (visibleTab === "management" || visibleTab === "development") && <CardFacetsPanel key={`${card.id}:${visibleTab}`} cardId={card.id} allowProposals initialFacet={visibleTab} showTabs={false} />}
+        {(!managedRecord && ["management", "development", "card"].includes(visibleTab) || managedRecord && visibleTab === "card") && <div className={sidePanel?"mt-6 grid gap-7":"mt-6 grid gap-7 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,.92fr)]"}>
           <div className="min-w-0 space-y-7">
+            {(visibleTab === "management" || managedRecord) && <>
             <div className="flex flex-wrap gap-5 pl-1">
               {card.labels?.length > 0 && (
                 <div>
@@ -490,21 +476,33 @@ export function CardDialog({
                 <Clock3 size={16} className="mr-1 inline" />
                 Datas
               </button>
-              <button
+              {managedRecord && <button
                 onClick={() => document.getElementById("card-checklists")?.scrollIntoView({ behavior: "smooth" })}
                 className="rounded border border-[#dfe1e6] bg-white px-3 py-2 text-sm font-medium hover:bg-[#f1f2f4]"
               >
                 <CheckSquare size={16} className="mr-1 inline" />
                 Checklist
-              </button>
+              </button>}
             </div>
+            {recordContent}
+            </>}
+            {visibleTab === "card" && !managedRecord && <CardComments
+              card={card}
+              board={board}
+              details={details}
+              onChanged={onChanged}
+              refreshDetails={loadDetails}
+              run={run}
+              user={user}
+              aiEnabled={cardPlugins.has("ai.comments")}
+              aiLocked={aiLocked}
+              onAiActionStart={() => setAiActionPending(true)}
+              onAiActionEnd={() => setAiActionPending(false)}
+            />}
+            {(visibleTab === "development" || managedRecord) && <>
             <div className="pl-0 sm:pl-8">
-              {['normal','template'].includes(card.kind||'normal')&&<CardTypeSelector cardId={card.id} onChanged={onChanged}/>}
-              {recordContent}
-              {!managedRecord && <CardFacetsPanel key={card.id} cardId={card.id} />}
               {!managedRecord&&<CardPlugins model={cardPlugins}/>}
-              <CardArchitectureImpact cardId={card.id} boardId={board.id}/>
-              <CardPluginFields key={card.id+cardPlugins.state.selected.join()} cardId={card.id} model={cardPlugins}/>
+              <CardPluginFields key={card.id+cardPlugins.state.selected.join()} cardId={card.id} model={cardPlugins} />
               <div className="grid gap-4">
               {aiEnabled && <CardPluginSlot slot="ai.controls" slots={cardPlugins.state.slots}
                 key={card.id}
@@ -675,9 +673,11 @@ export function CardDialog({
             )}
             {aiEnabled && <CardPromptSummary key={`prompt-summary:${card.id}`} card={card} onOpenExecution={() => setTab("output")} onChanged={onChanged} aiLocked={aiLocked} onExecutionStart={() => setAiActionPending(true)} onExecutionEnd={() => setAiActionPending(false)} />}
             <CardChecklistSection card={card} board={board} onChanged={onChanged} priorityShortcut />
+            </>}
           </div>
           <aside className={sidePanel?"min-w-0 space-y-6 border-t border-[#dfe1e6] pt-6":"min-w-0 space-y-6 border-l border-[#dfe1e6] pl-0 xl:pl-7"}>
-            <CardComments
+            {visibleTab === "card" && <>
+            {managedRecord && <CardComments
               card={card}
               board={board}
               details={details}
@@ -689,17 +689,19 @@ export function CardDialog({
               aiLocked={aiLocked}
               onAiActionStart={() => setAiActionPending(true)}
               onAiActionEnd={() => setAiActionPending(false)}
-            />
+            />}
             {!board.record_scope && <CardRevisionHistory cardId={card.id} currentRevision={card.card_revision} />}
-            <CardSections
+            </>}
+            {(visibleTab === "development" || managedRecord) && <CardSections
               gitEnabled={cardPlugins.has("development.git")}
               developmentTemplateEnabled={cardPlugins.has("development.template")}
               key={`sections:${card.id}`}
               card={card}
               board={board}
               onChanged={onChanged}
-            />
+            />}
             {!managedRecord&&<>
+            {visibleTab === "card" && <>
             <div>
               <h4 className="mb-2 text-xs font-bold text-[#626f86]">Ações</h4>
               <div className="space-y-2">
@@ -742,6 +744,7 @@ export function CardDialog({
                 </button>
               </div>
             </div>
+            </>}
             </>}
           </aside>
         </div>}

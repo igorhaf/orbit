@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "semantic-retrieval-and-dsr-telemetry",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T09:40:51.718Z",
+  "contentHash": "3275b9015fb7d834e836ea71a1f023c0511895fbbcda2c5662bf11006ba1030a",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-semantic-dsr-observability",
+    "mode": "implementation",
+    "reviewFingerprint": "32c2c45f46beafcfe05187c3a6f73a76db6c88de561685c6436a2c5689f3ce53",
+    "reviewedAt": "2026-12-18T09:40:50.744Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "9bd254abeafb0abe9e0151600d52a9e0120443e4c38f99a027bf287c61992c64",
+    "requirementsHash": "601cfb58d498d0a13c0cf8656aed69fb2e3023ebb89fcd03eb7dea68617e857a",
+    "acceptanceHash": "88bcf99a7de35a042efb2f44958929b88727d1f779414eda82087feb74bbe095",
+    "limitationsHash": "3f456547b0a835c6b5e4f46873a708e73d8284dd05b7d5871bae4e79862e3b96",
+    "checks": [
+      {
+        "id": "4aea1370-cbd9-4d66-9ef5-c019fef8320c",
+        "evidenceHash": "a15cd141890d521df685f9c2c53e63400b60248ca5db121d80156c5316ed462a",
+        "executedAt": "2026-12-18T09:40:49.930Z",
+        "sourceFingerprint": "698f6b77a7f93ea4f3fd20521ed4733df844d03449f627590acd2cc70fb79aec",
+        "status": "passed"
+      },
+      {
+        "id": "ca8345ec-303d-46e9-81f3-2d5dc676bd02",
+        "evidenceHash": "18fd632f30bbe0445060c3605161e020e43407b8012450c6a912724c9f253da2",
+        "executedAt": "2026-12-18T09:40:50.115Z",
+        "sourceFingerprint": "0affb3e400e523c7672c983a10be8ead41fbed4efb19c1c3f0e10d062999cb25",
+        "status": "passed"
+      },
+      {
+        "id": "b415fddb-cb29-4363-a76d-51ecf3e6325d",
+        "evidenceHash": "be973a69f463c09793f407825b1c8ff85815dfded644ce3d3b41201174837b68",
+        "executedAt": "2026-12-18T09:40:50.671Z",
+        "sourceFingerprint": "6c5730fcfe26fd6d67704654fca76f5bd8f53269ed3ec66a48f17a4be4b2d16b",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_BASELINE_SEMANTIC_DSR.json",
+    "hash": "40478bb0f9cc1350803aa2f4af5d509a1e4139fd3aed8471e40a091bc5fd2a69",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T09:12:42.407Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/scaffold/product-manifest.json",
+      "hash": "f7fbeadc279847b6d81d8477bd3dd9215b39c6b2489bb7f59216e7888149f005",
+      "previousHash": "1222f4b2b4f19138604c887e72b1bf4e056c06d81fb014d87deff10ac67a60a4",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-builder.ts",
+      "hash": "9f6689904d269be6eff056412779189c271648b6e3685c288c31de1749c51b96",
+      "previousHash": "127408e22ab26c8f541e6669a755b0cc4c69c03b83d61f5fc58b474911325df4",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "d2185d5977a433664625e0d4d0bbcf8e77f34dfafca311b5279d69c41860a63b",
+      "previousHash": "564ad3e2cb50bf1eab143904636b6b7a0860b0b171329ae3b87977b3485fa5cd",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "hash": "167c9ab58146fde1d223e3bd2bb0e4521432579aad1fadff852fc6d27f86ef0f",
+      "previousHash": "7c4dfee254a509530be2bedc8ef690f57685ce1245bbc2e0aca8b5280455ffee",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-retrieval.spec.ts",
+      "hash": "f69937fd24eb9ab9ddb621217468173c150927022f083d68b298470bb3ec1483",
+      "previousHash": "8379d40f891e6aceb1360d3df208fdaf43e4ed26ff26094d501d65560811ab88",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+      "hash": "eeebfa69edaf0ab020d14ed605f70e1d4c1635c527fe2b993541cf439e2f9794",
+      "previousHash": "686d453ac67c0842b5bb2e40035b058fb5a293e5d73fc65e01f533f50ff16ec5",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
+      "hash": "92972757e9803e71606e32b454c621ba97233aabb55af97b473cf4e2a2fc8bf1",
+      "previousHash": "92972757e9803e71606e32b454c621ba97233aabb55af97b473cf4e2a2fc8bf1",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
+      "hash": "5312b24bb47cb4ebbc0e1de5c5d939df7a50878bfaf35f40802f2e7d398ea340",
+      "previousHash": "5312b24bb47cb4ebbc0e1de5c5d939df7a50878bfaf35f40802f2e7d398ea340",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "b90d118bcdfcb0aef4fa4baac9779fd96ee065cbbc0ad179f82213c22667842f",
+      "previousHash": "3899d826bbf1d5f36c1e787da67becb90bef212a16bec32bb56c08f653050370",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-observability/src/product-native-observability.ts",
+      "hash": "6cf029e08b7682f6d4552f85d1703aa0ae64dfeefe33d55a23f23ff6d8e448ff",
+      "previousHash": "a0c6a5cea3fe97dc613311d914f20945cdaf6dff5b70413ee56b66b2818f09b5",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "hash": "0420114daf275b4bfc7edf130f32a282c1712af01e532dc6a2d18739ec1ddc1d",
+      "previousHash": "206be3e67983f4ca7d54ccc4d6df9493b2ba2659df4dda5f4705d833a5b3e88d",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "hash": "4d32d7dffc63341242f8fea73aa98e9456c7a80a07421d85aa0b496febab739c",
+      "previousHash": "76e133a0c0590bb52ad28800a2e3d462b29ab866edcc30d61d8b0591a27200ec",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/desired-state.mjs",
+      "hash": "ebbf5e85824eaeda64eb4760fc1d7906c55501d33657659f37c426e46cf66c00",
+      "previousHash": "f7facbc09be25cec6b2f505c0361d536bf0885977c6b2ded9e07e29f4179c2c8",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/dsr-telemetry.mjs",
+      "hash": "843ea5f60d04dff208201ac7f6d0d40339cb8349528dedc67ddcb6a46227aa03",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/dsr-telemetry.test.mjs",
+      "hash": "974ed50a5c2dc3fc333ca4c218b318b9a48a101eb7cda89c78c56a63880f881c",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    }
+  ],
+  "context": [],
+  "statements": [
+    "DSR registra recibo autenticado no Forge, agregado no OAM com divergência, lotes, encaminhamentos, duração e idempotência.",
+    "Hybrid RAG prioriza recuperação lexical e relacional; fallback semântico usa serviço existente sob consentimento de política explícita, seleção capturada por hashes, cache por escopo e metadados de observabilidade. Core 1.19.90, Observability 1.0.19."
+  ],
+  "digest": "da3dffe9b8ad3dbadd58c1a130bb06feb69ffce4b8de0f2709e83d9c9766c210"
+}

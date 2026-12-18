@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T12:14:44.565390+00:00",
+  "evidence": {
+    "path": "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
+    "sha256": "d2c44feecf055841a69f7977c926c7d48cbd731545d3760a8573f3150d5f1e2b"
+  },
+  "knowledgeReconciliation": {
+    "schemaVersion": 1,
+    "previous": {
+      "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/03755b2bc517ee1e35e91c5a50911f9419c2e1ca3253d1806c05a09bdcd2ad82.json",
+      "digest": "03755b2bc517ee1e35e91c5a50911f9419c2e1ca3253d1806c05a09bdcd2ad82",
+      "revision": 1
+    },
+    "record": {
+      "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/8b8ff488dbf06f55aaf5f082edbd0692dc4d88908d8a1dfde672a7663c1d9dba.json",
+      "digest": "8b8ff488dbf06f55aaf5f082edbd0692dc4d88908d8a1dfde672a7663c1d9dba",
+      "revision": 2,
+      "runtime": "shared"
+    },
+    "historyPreserved": true
+  },
+  "applied": {
+    "card": "e9f75a92-659a-47c8-b294-80388418739c",
+    "before": {
+      "schemaVersion": 1,
+      "cardId": "e9f75a92-659a-47c8-b294-80388418739c",
+      "runId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+      "manifestId": "5c551f1c-9716-4f34-912d-84bf78f83490",
+      "manifestHash": "0577e72bace5e28d68f80fa7a8947fa6c9047dfb30719a2b35672cc7ebccdf8d",
+      "cardRevision": 1,
+      "developmentFacetRevision": 1,
+      "developmentFacetHash": "4a7fe6684063fbbeaac862251f662078c8192501b4430f145e96f3d92f64511f",
+      "status": "changed",
+      "records": [
+        {
+          "reference": "shared/integrated-execution-read",
+          "capturedDigest": "03755b2bc517ee1e35e91c5a50911f9419c2e1ca3253d1806c05a09bdcd2ad82",
+          "baselineDigest": "03755b2bc517ee1e35e91c5a50911f9419c2e1ca3253d1806c05a09bdcd2ad82",
+          "observedDigest": "8b8ff488dbf06f55aaf5f082edbd0692dc4d88908d8a1dfde672a7663c1d9dba",
+          "status": "changed"
+        }
+      ],
+      "observationHash": "5b9895e3344640576aa521997692e5d78cd5786803d6ae9948767b70c8f8e4d6",
+      "canReconcile": true
+    },
+    "applied": {
+      "http": 201,
+      "result": {
+        "cardId": "e9f75a92-659a-47c8-b294-80388418739c",
+        "runId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+        "revision": 2,
+        "replayed": false,
+        "changed": true
+      }
+    },
+    "replay": {
+      "http": 201,
+      "result": {
+        "cardId": "e9f75a92-659a-47c8-b294-80388418739c",
+        "runId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+        "revision": 2,
+        "replayed": true,
+        "changed": false
+      }
+    },
+    "after": {
+      "schemaVersion": 1,
+      "cardId": "e9f75a92-659a-47c8-b294-80388418739c",
+      "runId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+      "manifestId": "5c551f1c-9716-4f34-912d-84bf78f83490",
+      "manifestHash": "0577e72bace5e28d68f80fa7a8947fa6c9047dfb30719a2b35672cc7ebccdf8d",
+      "cardRevision": 1,
+      "developmentFacetRevision": 2,
+      "developmentFacetHash": "4a7fe6684063fbbeaac862251f662078c8192501b4430f145e96f3d92f64511f",
+      "status": "current",
+      "records": [
+        {
+          "reference": "shared/integrated-execution-read",
+          "capturedDigest": "03755b2bc517ee1e35e91c5a50911f9419c2e1ca3253d1806c05a09bdcd2ad82",
+          "baselineDigest": "8b8ff488dbf06f55aaf5f082edbd0692dc4d88908d8a1dfde672a7663c1d9dba",
+          "observedDigest": "8b8ff488dbf06f55aaf5f082edbd0692dc4d88908d8a1dfde672a7663c1d9dba",
+          "status": "current"
+        }
+      ],
+      "observationHash": "9db64fb01927639697fb47b0d9fb2316e6045668edaa8608a45f36d0a90f9110",
+      "canReconcile": false
+    }
+  },
+  "finalRuntime": {
+    "card": "e9f75a92-659a-47c8-b294-80388418739c",
+    "developmentRevision": 2,
+    "developmentHash": "4a7fe6684063fbbeaac862251f662078c8192501b4430f145e96f3d92f64511f",
+    "managementRevision": 1,
+    "runStatus": "success",
+    "runFreshness": "stale",
+    "runCardRevision": 1,
+    "registryRelations": 215,
+    "registryLinks": [
+      "manifest>pce",
+      "pce>cvm"
+    ]
+  },
+  "limits": [
+    "This authorized correction concerns the synthetic integrated-run Card; product business records were not modified.",
+    "Reviewed knowledge record changes are now versioned selectively in the existing Development facet. Other types of context and semantic conflicts remain open."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "runtime": "shared",
+      "revision": 1,
+      "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/03755b2bc517ee1e35e91c5a50911f9419c2e1ca3253d1806c05a09bdcd2ad82.json",
+      "digest": "03755b2bc517ee1e35e91c5a50911f9419c2e1ca3253d1806c05a09bdcd2ad82"
+    },
+    {
+      "runtime": "shared",
+      "revision": 1,
+      "path": "Data Doc/Knowledge Records/shared/integrated-run-result/a645b9fe51e74359dd1b2459b16af68422061fca376fe31d3915393461e47041.json",
+      "digest": "a645b9fe51e74359dd1b2459b16af68422061fca376fe31d3915393461e47041"
+    }
+  ],
+  "runId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+  "cardId": "e9f75a92-659a-47c8-b294-80388418739c",
+  "technicalReview": "passed",
+  "historyPreserved": true
+}

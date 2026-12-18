@@ -1,0 +1,77 @@
+import {linkedObservationJoin,linkedObservationColumns} from './architecture-run-link';
+import {HttpException} from '@nestjs/common';
+import type {Db} from './db';
+import type {AccessService} from './access/access';
+
+const psrCounters=['runtimes','projections','projectionDivergences','ownershipPending','ownershipReviewed','workingTreeChanges','liveCatalogs','activePlugins','observedSources'] as const;
+const runtimeHealthCounters=['healthyRuntimes','observedDatabases','alignedMigrationLedgers','verifiedCoreIdentities','distinctDatabases','alignedRegistryEntries'] as const;
+const daCounters=['changedFiles','impactedFiles','affectedRuntimes','affectedPluginReferences','recommendedChecks','unknownFiles'] as const;
+const structuralCounters=['changedSymbols','contractChanges','implementationChanges','structuralUnavailable','changedMigrations','projectedFiles','unitTests','integrationTests','browserTests','toolingTests'] as const;
+const contracts={
+  psr:{snapshot_observed:psrCounters,runtime_health_observed:[...psrCounters,...runtimeHealthCounters]},
+  kr:{record_reconciled:['createdRecords','updatedRecords','reusedRecords','reviewedSources','changedSources']},
+  oke:{index_updated:['indexedDocuments','chunks','reusedDocuments','updatedDocuments','skippedDocuments'],knowledge_retrieved:['retrievedChunks','staleChunks','reviewedChunks','estimatedTokens']},
+  da:{impact_analyzed:daCounters,structural_impact_analyzed:[...daCounters,...structuralCounters]},
+} as const;
+const fields=['schemaVersion','eventId','durationMs','component','phase','status','runtimeId','referenceHash','counters'];
+const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
+const object=(value:unknown):value is Record<string,unknown>=>!!value&&typeof value==='object'&&!Array.isArray(value);
+const isCount=(value:unknown):value is number=>Number.isSafeInteger(value)&&Number(value)>=0&&Number(value)<=1_000_000_000;
+export type ArchitectureObservation={schemaVersion:1;eventId:string;durationMs:number;component:keyof typeof contracts;phase:string;status:'recorded'|'partial'|'not_verified'|'blocked';runtimeId:string|null;referenceHash:string;counters:Record<string,number|null>};
+
+/** Validate component-specific counters before persistence. No demand, query, source body or arbitrary text is accepted. */
+export function validateArchitectureObservation(value:unknown):ArchitectureObservation{
+  if(!object(value)||Object.keys(value).length!==fields.length||Object.keys(value).some(key=>!fields.includes(key))||value.schemaVersion!==1||typeof value.eventId!=='string'||!uuid.test(value.eventId)||!isCount(value.durationMs)||typeof value.component!=='string'||!Object.hasOwn(contracts,value.component)||typeof value.phase!=='string'||typeof value.status!=='string'||!['recorded','partial','not_verified','blocked'].includes(value.status)||value.runtimeId!==null&&(typeof value.runtimeId!=='string'||! /^[a-z][a-z0-9_-]{0,79}$/.test(value.runtimeId))||typeof value.referenceHash!=='string'||!/^[a-f0-9]{64}$/.test(value.referenceHash)||!object(value.counters))throw new HttpException('Observação arquitetural inválida.',400);
+  const component=contracts[value.component as keyof typeof contracts] as Record<string,readonly string[]>;
+  const names=Object.hasOwn(component,value.phase)?component[value.phase]:undefined;
+  if(!names||Object.keys(value.counters).length!==names.length||Object.keys(value.counters).some(key=>!names.includes(key))||Object.values(value.counters).some(item=>item!==null&&!isCount(item)))throw new HttpException('Contadores arquiteturais inválidos.',400);
+  const c=value.counters as Record<string,number|null>;
+  const within=(part:string,total:string)=>c[part]===null||c[total]===null||c[part]!<=c[total]!;
+  if(value.component==='psr'&&(!within('projectionDivergences','projections')||!within('liveCatalogs','runtimes')||!within('observedSources','runtimes')||value.phase==='runtime_health_observed'&&(runtimeHealthCounters.some(name=>!within(name,'runtimes'))||!within('alignedMigrationLedgers','observedDatabases')||!within('distinctDatabases','observedDatabases')||!within('verifiedCoreIdentities','liveCatalogs')))||value.phase==='structural_impact_analyzed'&&(!within('contractChanges','changedSymbols')||!within('implementationChanges','changedSymbols')||!within('structuralUnavailable','changedFiles')||!within('changedMigrations','changedFiles')||!within('projectedFiles','impactedFiles'))||value.component==='kr'&&(!within('changedSources','reviewedSources')||[c.createdRecords,c.updatedRecords,c.reusedRecords].some(n=>n===null||n>1)||(c.createdRecords!+c.updatedRecords!+c.reusedRecords!)!==1)||value.phase==='index_updated'&&c.indexedDocuments!==null&&c.reusedDocuments!==null&&c.updatedDocuments!==null&&c.reusedDocuments+c.updatedDocuments!==c.indexedDocuments||value.phase==='knowledge_retrieved'&&(!within('staleChunks','retrievedChunks')||!within('reviewedChunks','retrievedChunks')))throw new HttpException('Contadores arquiteturais inconsistentes.',400);
+  return value as ArchitectureObservation;
+}
+
+/** Authenticated local operations, serialized and idempotent by receipt ID. */
+export async function recordArchitectureObservation(db:Db,access:Pick<AccessService,'accountByEmail'|'require'>,payload:Record<string,unknown>){
+  if(Object.keys(payload).some(key=>!['operation','actorEmail','observation'].includes(key))||typeof payload.actorEmail!=='string')throw new HttpException('Solicitação arquitetural inválida.',400);
+  const observation=validateArchitectureObservation(payload.observation),actor=await access.accountByEmail(payload.actorEmail);
+  await access.require(actor.id,'environments.manage');
+  const client=await db.pool.connect();
+  try{
+    await client.query('BEGIN');
+    await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',['architecture-observation:'+observation.eventId]);
+    const prior=(await client.query(`SELECT actor_id=$1::uuid AND details=$2::jsonb AS identical FROM delivery_audit WHERE event='architecture.observation' AND details->>'eventId'=$3 LIMIT 1`,[actor.id,JSON.stringify(observation),observation.eventId])).rows[0];
+    if(prior&&!prior.identical)throw new HttpException('Identificador de observação arquitetural já utilizado.',409);
+    if(!prior)await client.query("INSERT INTO delivery_audit(actor_id,event,details) VALUES($1,'architecture.observation',$2::jsonb)",[actor.id,JSON.stringify(observation)]);
+    await client.query('COMMIT');
+    return {status:'recorded',eventId:observation.eventId,replayed:!!prior};
+  }catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}
+}
+
+const since="now()-($6::int * interval '1 hour')";
+const validOperation=`event='architecture.observation' AND details->>'eventId' ~ '^[a-f0-9-]{36}$' AND ((details->>'component'='psr' AND details->>'phase' IN ('snapshot_observed','runtime_health_observed')) OR (details->>'component'='kr' AND details->>'phase'='record_reconciled') OR (details->>'component'='oke' AND details->>'phase' IN ('index_updated','knowledge_retrieved')) OR (details->>'component'='da' AND details->>'phase' IN ('impact_analyzed','structural_impact_analyzed'))) AND details->>'status' IN ('recorded','partial','not_verified','blocked')`;
+const capturedDiff=`output #>> '{fileScopeEvidence,status}'='available' AND output->>'fileScopeEvidenceHash' ~ '^[a-f0-9]{64}$' AND jsonb_typeof(output #> '{fileScopeEvidence,files}')='array' AND finished_at IS NOT NULL`;
+/** DA derives its Card/run observation from the persisted Forge remote execution receipt. */
+export function architectureOperationEventsSql(){return `SELECT ('forge_architecture:'||(details->>'eventId'))::text,details->>'component',details->>'phase',details->>'status',${linkedObservationColumns},NULL::text,NULL::text,NULL::text,created_at,CASE WHEN details->>'durationMs' ~ '^[0-9]{1,10}$' THEN CASE WHEN (details->>'durationMs')::numeric<=1000000000 THEN (details->>'durationMs')::int END END,NULL::int,NULL::int,NULL::uuid,'forge'::text
+  FROM delivery_audit ${linkedObservationJoin} WHERE ${validOperation} AND created_at>=${since}
+  UNION ALL
+  SELECT ('workspace_diff:'||source_run_id)::text,'da','diff_captured',CASE WHEN output #>> '{fileScopeEvidence,truncated}'='true' THEN 'partial' ELSE 'recorded' END,source_card_id,source_run_id,source_project_id,card_revision,input->>'agent',input->>'model',NULL::text,finished_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
+  FROM workspace_codex_runs WHERE ${capturedDiff} AND finished_at>=${since}`;}
+const counterNames=[...new Set(Object.values(contracts).flatMap(phases=>Object.values(phases).flat())),'filesObserved','completeCaptures','truncatedCaptures'];
+const counterSqlNames=counterNames.map(name=>`'${name}'`).join(',');
+export type OperationCounters=Record<string,{sum:number|null;known:number;latest:number|null;latestAt:string}>;
+/** Aggregate exact recorded counters per component and bucket; absent measurements remain null. */
+export const operationWindowCtes=`operation_receipts AS (
+  SELECT f.product,f.component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at) AS bucket,f.observed_at,f.id,a.details->'counters' AS counters
+  FROM filtered f JOIN delivery_audit a ON f.id=('forge_architecture:'||(a.details->>'eventId'))::text WHERE a.event='architecture.observation'
+  UNION ALL
+  SELECT f.product,f.component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at),f.observed_at,f.id,jsonb_build_object('filesObserved',jsonb_array_length(r.output #> '{fileScopeEvidence,files}'),'completeCaptures',CASE WHEN r.output #>> '{fileScopeEvidence,truncated}'='false' THEN 1 WHEN r.output #>> '{fileScopeEvidence,truncated}'='true' THEN 0 END,'truncatedCaptures',CASE WHEN r.output #>> '{fileScopeEvidence,truncated}'='true' THEN 1 WHEN r.output #>> '{fileScopeEvidence,truncated}'='false' THEN 0 END)
+  FROM filtered f JOIN workspace_codex_runs r ON f.id=('workspace_diff:'||r.source_run_id)::text WHERE f.component='da' AND f.phase='diff_captured' AND jsonb_typeof(r.output #> '{fileScopeEvidence,files}')='array'
+), operation_counter_values AS (
+  SELECT product,component,bucket,observed_at,id,entry.key,CASE WHEN entry.value::text ~ '^[0-9]{1,10}$' THEN CASE WHEN (entry.value::text)::numeric<=1000000000 THEN (entry.value::text)::bigint END END AS value
+  FROM operation_receipts CROSS JOIN LATERAL jsonb_each(CASE WHEN jsonb_typeof(counters)='object' THEN counters ELSE '{}'::jsonb END) entry WHERE entry.key IN (${counterSqlNames})
+), operation_counter_sums AS (
+  SELECT product,component,bucket,key,jsonb_build_object('sum',sum(value),'known',count(value)::int,'latest',(array_agg(value ORDER BY observed_at DESC,id DESC))[1],'latestAt',max(observed_at)) AS metric FROM operation_counter_values GROUP BY product,component,bucket,key
+), operation_buckets AS (
+  SELECT product,component,bucket,jsonb_object_agg(key,metric) AS counters FROM operation_counter_sums GROUP BY product,component,bucket
+)`;

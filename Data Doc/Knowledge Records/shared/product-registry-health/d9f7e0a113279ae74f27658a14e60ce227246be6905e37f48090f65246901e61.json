@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "product-registry-health",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T10:58:42.311Z",
+  "contentHash": "9bc17c2e73255cede3ed3d001a81b71f5534941f7a8726460215fdb96b6cb3d4",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-product-registry-health",
+    "mode": "implementation",
+    "reviewFingerprint": "f7fb3f0a369a25ad9ff9fccfc04e117a1f384010db82d14e5938b18dcb2c67c3",
+    "reviewedAt": "2026-12-18T10:58:41.139Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "96d7be97fe3fe402ecab5bb77f15990a4e808e7f35d18b51cb93bfac7621b55e",
+    "requirementsHash": "7ce81ac4cdde5a929cc8241e3fa24e36312be70bbe763eb710825f7c4aad39c5",
+    "acceptanceHash": "f116a35ef1545895d235761635d2579416bd98e57ad194c5ffb5947ad32c2c74",
+    "limitationsHash": "0082b0a2885c0f28778a64affcb0231a2c84b4906cb93063f1d5ddc8bf6eb4d2",
+    "checks": [
+      {
+        "id": "6c12ca69-c5cb-4183-8f4d-8f3a0be59c12",
+        "evidenceHash": "ed8153664687516b455a94d2bee232756dae02eafde4d1734fc138f263cf982c",
+        "executedAt": "2026-12-18T10:58:41.133Z",
+        "sourceFingerprint": "7831ad3e8bffbbb6b576c5c7f894fd4f4412bf2716c58c0d047f4cdfc24aa2a1",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "d836981898256981b86473f4827e25c566d52afd04f9119a18dfff34c3068941",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T10:38:24.299Z"
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/architecture-observation.mjs",
+      "hash": "0b1d3704f9e8ae6fd79b023f898c58498f7790fb07b65f34e6d0d32f8842555d",
+      "previousHash": "7016f7c4c68dea6942ce087d7d98a9fe77834f950fa623b2fa460e1e35f4e0c0",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/plugin-state.mjs",
+      "hash": "26e1ec452c4667681adf1408dfa2368ff862fdbe7d66e77f0d419b45407a5eac",
+      "previousHash": "9b7aac3bb616d544978eb5d4d618b542e1381844ebb5311eca835fcfd7467dc6",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/preflight.mjs",
+      "hash": "8b7ce74c326329f513c0920792d705f4873c7c6a6d725208612577648095218e",
+      "previousHash": "6c860b8196ec353a92cd47df412ef637223b9fcd0b02dff2bcec89bb8feddade",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/runtime-health.mjs",
+      "hash": "740be3c3b433df7423c1ae548866d39051334de7540aaf84fd16956aa44bf1a0",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": true
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+      "hash": "9c29fc5332c559da18228c29ef731d48810b98a301b7f29d488f014736c8b7bd"
+    }
+  ],
+  "statements": [
+    "O PSR passou a registrar hashes de contratos e IDs de ações e capacidades, além de saúde HTTP, identidade de Core, overrides e ledger PostgreSQL somente leitura. As quatro aplicações foram associadas a seus caminhos, portas, catálogos e bancos distintos.",
+    "O Workspace descobre produtos gerados com arquivos do host e manifestos coerentes, e valida os projetos pela existência de uma instância. Um scaffold limpo de teste foi gerado pelo endpoint real, localizado, repetido e removido, sem criar projeto órfão.",
+    "O Forge recebe fase PSR runtime_health_observed com seis contadores limitados, exibidos no Workspace por consulta real e verificação programática do navegador."
+  ],
+  "digest": "d9f7e0a113279ae74f27658a14e60ce227246be6905e37f48090f65246901e61"
+}

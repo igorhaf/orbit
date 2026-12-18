@@ -5,6 +5,8 @@ import { existsSync, lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { inspectShared, safePath } from './shared.mjs';
 import { buildCatalog, runtimeImports } from './catalog.mjs';
+import { psrObservation, observeArchitecture } from './architecture-observation.mjs';
+import { classifyRuntimeOwnership } from './architecture/runtime-ownership.mjs';
 
 const ranks = { PASS: 0, WARN: 1, NOT_VERIFIED: 2, BLOCK: 3 };
 export const aggregate = findings => findings.reduce((status, item) => ranks[item.status] > ranks[status] ? item.status : status, 'PASS');
@@ -18,12 +20,12 @@ function inspectUnmappedSourceDifferences(root, runtimes, sharedPackages) {
     const files = new Map();
     const visit = (absolute, relativePath) => {
       for (const entry of readdirSync(absolute, { withFileTypes: true })) {
-        if (entry.isSymbolicLink() || ['node_modules', '.next', 'dist', 'coverage', '.turbo'].includes(entry.name)) continue;
+        if (entry.isSymbolicLink() || ['node_modules', '.next', 'dist', 'coverage', '.turbo'].includes(entry.name) || entry.name.startsWith('.next-')) continue;
         const childPath = `${relativePath}/${entry.name}`;
         const child = `${absolute}/${entry.name}`;
         const stat = lstatSync(child);
         if (stat.isDirectory()) visit(child, childPath);
-        else if (stat.isFile() && sourceFile.test(entry.name) && !sharedTargets.has(childPath)) {
+        else if (stat.isFile() && entry.name !== 'next-env.d.ts' && sourceFile.test(entry.name) && !sharedTargets.has(childPath)) {
           const hash = createHash('sha256').update(readFileSync(child)).digest('hex');
           files.set(childPath, hash);
         }
@@ -86,7 +88,7 @@ export function preflight({ root, config }, runtimeId) {
       add(status, item.code, item);
     }
     for (const runtime of catalog.runtimes) {
-      runtimes.push({ id: runtime.id, coreVersion: runtime.coreVersion, plugins: runtime.plugins });
+      runtimes.push({ id: runtime.id, coreVersion: runtime.coreVersion, plugins: runtime.plugins, externalContracts: runtime.externalContracts });
       if (!runtime.diagnostics.length) add('PASS', 'declared-plugin-contracts', { runtime: runtime.id });
       let ajv;
       try {
@@ -128,11 +130,16 @@ export function preflight({ root, config }, runtimeId) {
   try {
     // Ownership is cross-runtime metadata even when other checks target one runtime.
     unmappedSourceDifferences = inspectUnmappedSourceDifferences(root, config.runtimes, config.sharedPackages);
-    add('NOT_VERIFIED', 'runtime-owned-product-differences', {
-      count: unmappedSourceDifferences.length,
-      paths: unmappedSourceDifferences,
-      message: `${unmappedSourceDifferences.length} source paths differ between runtimes outside shared mappings. Review ownership and compatibility; this inventory does not authorize copying or declare differences safe.`,
+    unmappedSourceDifferences = classifyRuntimeOwnership(root, config, unmappedSourceDifferences);
+    const pending = unmappedSourceDifferences.filter(entry => entry.ownership.status !== 'reviewed');
+    const reviewed = unmappedSourceDifferences.filter(entry => entry.ownership.status === 'reviewed');
+    add(pending.length ? 'NOT_VERIFIED' : 'PASS', 'runtime-owned-product-differences', {
+      count: pending.length,
+      paths: pending,
+      message: `${pending.length} runtime-owned paths have unresolved ownership. Review these differences before integrating affected changes.`,
     });
+    if (reviewed.length) add('PASS', 'runtime-owned-reviewed', { count: reviewed.length, paths: reviewed,
+      message: `${reviewed.length} divergent paths match recorded ownership reviews for their current hashes. Normal compatibility and integration checks still apply.` });
   } catch (error) {
     add('NOT_VERIFIED', 'runtime-owned-product-differences', { message: `Could not inventory unmapped source ownership: ${error.message}` });
   }
@@ -156,14 +163,151 @@ export function formatText(result) {
   });
   return [`Orbit preflight: ${result.status} (target=${result.target}, readOnly=true)`, ...findings, 'Checks recommended (not executed):', ...result.requiredChecks.map(item => `  ${item.command}`)].join('\n');
 }
+/** Compact known-state receipt for automation; no desired or live state is inferred. */
+export function summarizePreflight(result, config) {
+  const issues = new Map();
+  for (const finding of result.findings) if (finding.status !== 'PASS') {
+    const key = `${finding.status}:${finding.code}`;
+    issues.set(key, (issues.get(key) || 0) + 1);
+  }
+  return {
+    schemaVersion: 1, operation: 'preflight-summary', readOnly: true, written: false,
+    status: result.status, ok: result.ok, promotionReady: false, target: result.target,
+    git: result.git ? { head: result.git.head, branch: result.git.branch, changeCount: result.git.changes.length } : null,
+    sharedPackages: config.sharedPackages.map(({ id, version }) => ({ id, version })),
+    runtimes: result.runtimes.map(({ id, coreVersion, plugins }) => ({ id, coreVersion, declaredPluginCount: plugins.length })),
+    findingTotals: result.summary,
+    issueCodes: [...issues].map(([key, count]) => { const [status, code] = key.split(':'); return { status, code, count }; }).sort((a, b) => a.status.localeCompare(b.status) || a.code.localeCompare(b.code)),
+    unmappedSourceDifferenceCount: result.unmappedSourceDifferences.length,
+    runtimeOwnership: { reviewed: result.unmappedSourceDifferences.filter(entry => entry.ownership?.status === 'reviewed').length,
+      pending: result.unmappedSourceDifferences.filter(entry => entry.ownership?.status !== 'reviewed').length },
+    limitations: ['static-source-state-only', 'live-plugin-state-not-verified', 'desired-state-not-compared'],
+  };
+}
+/** Source-backed PSR receipt. Declared configuration is never called observed runtime health. */
+export function projectState(result, config, root) {
+  const declaredById = new Map(config.runtimes.map(runtime => [runtime.id, runtime]));
+  const knownById = new Map(result.runtimes.map(runtime => [runtime.id, runtime]));
+  const changedPaths = new Set((result.git?.changes || []).filter(entry => entry.length > 3 && entry[2] === ' ').map(entry => entry.slice(3)));
+  return {
+    schemaVersion: 1, operation: 'project-state', scope: 'source-known', readOnly: true, written: false,
+    git: result.git ? { head: result.git.head, branch: result.git.branch, workingTreeChangeCount: result.git.changes.length } : null,
+    status: result.status, ok: result.ok, promotionReady: false,
+    declaredSharedPackages: config.sharedPackages.map(pkg => ({ id: pkg.id, version: pkg.version })),
+    runtimes: [...declaredById.values()].filter(runtime => result.target === 'all' || result.target === runtime.id).map(runtime => {
+      const known = knownById.get(runtime.id);
+      const changedPlugins = new Set((known?.plugins || []).filter(plugin => changedPaths.has(plugin.path)).map(plugin => plugin.id));
+      const reverseDependencies = new Map();
+      for (const plugin of known?.plugins || []) for (const dependency of plugin.dependencies || []) {
+        const dependents = reverseDependencies.get(dependency) || new Set();
+        dependents.add(plugin.id);
+        reverseDependencies.set(dependency, dependents);
+      }
+      const impactedPlugins = new Set(changedPlugins), pending = [...changedPlugins];
+      while (pending.length) for (const dependent of reverseDependencies.get(pending.shift()) || []) if (!impactedPlugins.has(dependent)) { impactedPlugins.add(dependent); pending.push(dependent); }
+      const projections = result.projections.filter(item => item.runtime === runtime.id).map(item => ({
+        path: item.path, package: item.package ?? null, source: item.source ?? null, status: item.status, classification: item.classification,
+        canonicalHash: item.canonical ?? null, actualHash: item.actual ?? null, lockedHash: item.locked ?? null,
+      }));
+      return {
+        id: runtime.id, app: runtime.app,
+        declared: { webPort: runtime.webPort ?? null, apiPort: runtime.apiPort ?? null, product: runtime.product ?? null, aiCodeDevelopment: runtime.aiCodeDevelopment ?? null },
+        known: known ? {
+          coreVersion: known.coreVersion,
+          sharedPackageVersions: config.sharedPackages.filter(pkg=>pkg.files.some(file=>!file.runtimes||file.runtimes.includes(runtime.id))).map(pkg=>({id:pkg.id,version:pkg.version,authority:'declared-and-projection-checked'})),
+          externalContractHashes: (known.externalContracts || []).map(contract=>createHash('sha256').update(JSON.stringify(contract)).digest('hex')),
+          plugins: known.plugins.map(plugin => {
+            let sourceSha256 = null;
+            try { sourceSha256 = createHash('sha256').update(readFileSync(safePath(root, plugin.path))).digest('hex'); } catch { /* Missing source remains explicit in the receipt. */ }
+            const contract = { coreCompatibility: plugin.coreCompatibility ?? null, dependencies: plugin.dependencies, capabilities: plugin.capabilities, actions: plugin.actions, events: plugin.events, contributions: plugin.contributions };
+            const contractSha256 = createHash('sha256').update(JSON.stringify(contract)).digest('hex');
+            return { id: plugin.id, version: plugin.version, registeredInSource: plugin.registered === true, dependencies: plugin.dependencies, parentPlugin: plugin.parentPlugin ?? null, capabilities: plugin.capabilities.map(capability => capability.id), actions: (plugin.actions || []).map(action=>action.id).filter(Boolean), contractSha256, unresolvedContracts: plugin.unresolvedContracts || [], source: plugin.path, sourceLine: plugin.line ?? null, sourceSha256, sourceChangedInWorkingTree: changedPaths.has(plugin.path) };
+          }),
+        } : null,
+        pluginDependencyImpact: { changedPlugins: [...changedPlugins].sort(), affectedPlugins: [...impactedPlugins].filter(id => !changedPlugins.has(id)).sort(), authority: 'source-git-status-and-declared-plugin-dependencies' },
+        projectionSummary: { total: projections.length, passed: projections.filter(item => item.status === 'PASS').length, divergent: projections.filter(item => item.status !== 'PASS').length, digest: createHash('sha256').update(JSON.stringify(projections)).digest('hex') },
+        projections: projections.filter(item => item.status !== 'PASS'),
+        findings: result.findings.filter(item => item.runtime === runtime.id && item.status !== 'PASS').map(item => ({ status: item.status, code: item.code, path: item.path ?? null, plugin: item.plugin ?? null })),
+        observed: { serviceHealth: 'not-inspected', livePluginState: 'not-inspected', databaseState: 'not-inspected' },
+      };
+    }),
+    globalFindings: result.findings.filter(item => !item.runtime && item.status !== 'PASS').map(item => ({ status: item.status, code: item.code, count: item.count ?? null })),
+    runtimeOwnership: { reviewed: result.unmappedSourceDifferences.filter(entry => entry.ownership?.status === 'reviewed').map(entry => ({path:entry.path,basis:entry.ownership.basis})),
+      pending: result.unmappedSourceDifferences.filter(entry => entry.ownership?.status !== 'reviewed').map(entry => entry.path) },
+    limitations: ['source-state-only', 'working-tree-can-change-after-inspection', 'desired-state-not-compared', 'operational-state-not-inspected'],
+  };
+}
+
+const telemetrySources = { dev: 'forge', prod: 'workspaceNative', rumo: 'rumoNative', 'gastro-oceanica': 'gastroNative' };
+/** Adds a time-bounded OAM observation without upgrading static or unobserved PSR claims. */
+export function withObservabilityReceipt(state, receipt) {
+  if (receipt?.operation !== 'observability-verify') throw new Error('A sanitized OAM verification receipt is required.');
+  const safeStatus = value => ['available', 'unavailable'].includes(value) ? value : 'missing';
+  const observedAt = typeof receipt.verifiedAt === 'string' && !Number.isNaN(Date.parse(receipt.verifiedAt)) ? receipt.verifiedAt : null;
+  return {
+    ...state,
+    runtimes: state.runtimes.map(runtime => {
+      const source = telemetrySources[runtime.id] || null;
+      return { ...runtime, observed: {
+        ...runtime.observed,
+        telemetry: { source, status: source ? safeStatus(receipt.sourceStatus?.[source]) : 'missing',
+          metricStatus: source ? safeStatus(receipt.metricSourceStatus?.[source]) : 'missing', observedAt },
+      } };
+    }),
+    observabilityProbe: { ok: receipt.ok === true, status: ['available', 'partial', 'unavailable'].includes(receipt.status) ? receipt.status : 'unavailable',
+      observedAt, hours: [1, 24, 168, 720].includes(receipt.hours) ? receipt.hours : null,
+      error: typeof receipt.error === 'string' && /^gateway-(?:unreachable|http-\d{3})$|^invalid-json$/.test(receipt.error) ? receipt.error : null },
+    limitations: [...state.limitations.filter(item => item !== 'operational-state-not-inspected'), 'operational-state-partially-observed-by-oam', 'service-plugin-and-database-health-not-verified'],
+  };
+}
 export async function execute(command, args, context) {
-  let runtime;
+  const started=Date.now();
+  let runtime, summary = false, state = false, observe = false, record = false, pluginConfig = false, livePlugins = false, liveHealth = false, actorBootstrap = false, actorEmail;
   for (let i = 0; i < args.length; i++) {
-    const key = args[i], value = args[++i];
+    const key = args[i];
+    if (key === '--summary') { summary = true; continue; }
+    if (key === '--state') { state = true; continue; }
+    if (key === '--observe') { observe = true; continue; }
+    if (key === '--record') { record = true; continue; }
+    if (key === '--plugin-config') { pluginConfig = true; continue; }
+    if (key === '--live-plugins') { livePlugins = true; continue; }
+    if (key === '--live-health') { liveHealth = true; continue; }
+    if (key === '--actor-bootstrap') { actorBootstrap = true; continue; }
+    const value = args[++i];
     if (!value || value.startsWith('--')) throw new Error(`${key} requires a value`);
     if (key === '--runtime') runtime = value;
+    else if (key === '--actor-email') actorEmail = value;
     else if (key === '--format' && ['json', 'text'].includes(value)) { /* CLI renders without changing the result schema. */ }
     else throw new Error(`Unknown preflight argument: ${key} ${value}`);
   }
-  return preflight(context, runtime);
+  if (record&&!observe) throw new Error('Use --state --observe --record com um ator autorizado.');
+  if (summary && state) throw new Error('Choose either --summary or --state.');
+  if (pluginConfig && !state) throw new Error('Use --plugin-config with --state.');
+  if (livePlugins && !state) throw new Error('Use --live-plugins with --state.');
+  if (liveHealth && !state) throw new Error('Use --live-health with --state.');
+  if (observe && (!state || actorBootstrap === Boolean(actorEmail)) || !observe && (actorBootstrap || actorEmail))
+    throw new Error('Use --state --observe with exactly one of --actor-bootstrap or --actor-email.');
+  const result = preflight(context, runtime);
+  if (state) {
+    let receipt = projectState(result, context.config, context.root);
+    if (observe) {
+      const { execute: verifyObservability } = await import('./observability.mjs');
+      receipt = withObservabilityReceipt(receipt, await verifyObservability('observability', ['verify', actorBootstrap ? '--actor-bootstrap' : '--actor-email', ...(actorBootstrap ? [] : [actorEmail])], context));
+    }
+    if (pluginConfig || liveHealth) {
+      const { withPersistedPluginOverrides } = await import('./plugin-state.mjs');
+      receipt = await withPersistedPluginOverrides(receipt, context.root, context.config);
+    }
+    if (livePlugins || liveHealth) {
+      const { withLivePluginCatalog } = await import('./plugin-state.mjs');
+      receipt = await withLivePluginCatalog(receipt, context.root, context.config);
+    }
+    if (liveHealth) {
+      const { withRuntimeHealth } = await import('./runtime-health.mjs');
+      receipt = await withRuntimeHealth(receipt, context.root, context.config);
+    }
+    if(record)receipt.telemetry=await observeArchitecture(context,psrObservation(receipt),{actorBootstrap,actorEmail},Date.now()-started);
+    return receipt;
+  }
+  return summary ? summarizePreflight(result, context.config) : result;
 }

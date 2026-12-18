@@ -17,6 +17,9 @@ test('environment-management stays available without Delivery and is hidden when
   assert.equal(registry.isEnabled(id), true);
   assert.equal(registry.catalog().find(plugin => plugin.id === id)?.version, '1.1.0');
   assert.deepEqual(registry.dependencyChain(id), [id]);
+  assert.deepEqual(environmentManagementPlugin.configuration, [
+    { key: 'ORBIT_SPIDER_WORKSPACE_API_TOKEN', label: 'Token de serviço para chamadas do Workspace ao Spider do Forge', secret: true },
+  ]);
 
   registry.setEnabled('delivery', false);
 

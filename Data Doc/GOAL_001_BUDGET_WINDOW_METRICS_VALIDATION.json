@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T06:54:46.232006+00:00",
+  "targetedTests": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 2,
+    "skipReason": "DATABASE_URL not set for optional preexisting tests; separate isolated PostgreSQL integrated proofs passed"
+  },
+  "typecheck": {
+    "api": [
+      "dev",
+      "prod",
+      "rumo",
+      "gastro-oceanica"
+    ],
+    "workspaceWeb": "PASS"
+  },
+  "gastroLintChangedFiles": "PASS",
+  "pluginCompatibility": "PASS (4 runtimes)",
+  "sharedProjection": {
+    "passed": 2279,
+    "divergent": 0
+  },
+  "ownership": {
+    "reviewed": 51,
+    "pending": 0
+  },
+  "psr": "NOT_VERIFIED",
+  "dsr": "DESIRED_CHECKS_ALIGNED",
+  "dsrDiscrepancies": 0,
+  "registry": {
+    "nodes": 117,
+    "implemented": 38,
+    "partial": 77,
+    "planned": 2,
+    "flows": 25
+  },
+  "liveSignedEvidence": "GOAL_001_BUDGET_WINDOW_METRICS_EVIDENCE.json",
+  "gitDiffCheck": "PASS",
+  "previousCoreGate": "GOAL_001_OPERATIONAL_BUDGET_EVENTS_VALIDATION.json (Core unchanged in this increment)"
+}

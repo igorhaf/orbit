@@ -1,0 +1,981 @@
+{
+  "imported": 9,
+  "review": "completed",
+  "result": {
+    "schemaVersion": 1,
+    "operation": "integration-gate",
+    "id": "2390cbbe-1296-4e85-a506-4c0a5b875d6f",
+    "observedAt": "2026-12-18T11:28:42.365Z",
+    "ok": true,
+    "decision": "approved",
+    "promotionReady": false,
+    "scope": "candidate",
+    "milestone": "goal001-structural-diff-targeted",
+    "candidate": {
+      "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+      "files": [
+        {
+          "path": "packages/orbit-core/src/execution/model-router.ts",
+          "state": "present",
+          "sha256": "e81a17de191651e8e53655b31c0237f71efbad392c0adde399c9eb881b2d6072",
+          "mode": 436
+        }
+      ],
+      "changedCount": 1685,
+      "completeTree": false,
+      "indexDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fingerprint": "fd8b43be99f872849f6a36864ad96aca5113b07b2bcd9a090123bc59bdf10e6a"
+    },
+    "index": false,
+    "stagedTree": null,
+    "review": {
+      "status": "completed",
+      "current": true,
+      "fingerprint": "98b08d29f943b5ea4ef2a352808a6258bd685f0357aa44ffaa37a17dcb0f4ddb"
+    },
+    "impact": {
+      "files": [
+        "packages/orbit-core/src/execution/model-router.ts"
+      ],
+      "runtimes": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "conservative": false,
+      "affectedFileCount": 69,
+      "structural": {
+        "schemaVersion": 1,
+        "status": "analyzed",
+        "base": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+        "authority": "git-baseline-and-source-ast",
+        "files": [
+          {
+            "path": "packages/orbit-core/src/execution/model-router.ts",
+            "kind": "code",
+            "change": "added",
+            "baselineHash": null,
+            "currentHash": "e81a17de191651e8e53655b31c0237f71efbad392c0adde399c9eb881b2d6072",
+            "status": "analyzed",
+            "symbols": [
+              {
+                "name": "ModelCapacityAttempt",
+                "kind": "TypeAliasDeclaration",
+                "change": "added",
+                "exported": true,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": "module-export",
+                "contractChanged": true,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  12
+                ]
+              },
+              {
+                "name": "ModelCapacityEvidence",
+                "kind": "TypeAliasDeclaration",
+                "change": "added",
+                "exported": true,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": "module-export",
+                "contractChanged": true,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  11
+                ]
+              },
+              {
+                "name": "ModelHistory",
+                "kind": "TypeAliasDeclaration",
+                "change": "added",
+                "exported": true,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": "module-export",
+                "contractChanged": true,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  10
+                ]
+              },
+              {
+                "name": "ModelProfile",
+                "kind": "TypeAliasDeclaration",
+                "change": "added",
+                "exported": false,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": null,
+                "contractChanged": false,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  8
+                ]
+              },
+              {
+                "name": "ModelRoutingReceipt",
+                "kind": "TypeAliasDeclaration",
+                "change": "added",
+                "exported": true,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": "module-export",
+                "contractChanged": true,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  13
+                ]
+              },
+              {
+                "name": "RoutingPolicy",
+                "kind": "TypeAliasDeclaration",
+                "change": "added",
+                "exported": false,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": null,
+                "contractChanged": false,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  9
+                ]
+              },
+              {
+                "name": "capturedModelRouting",
+                "kind": "function",
+                "change": "added",
+                "exported": true,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": "module-export",
+                "contractChanged": true,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  96
+                ]
+              },
+              {
+                "name": "cost",
+                "kind": "function",
+                "change": "added",
+                "exported": false,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": null,
+                "contractChanged": false,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  18
+                ]
+              },
+              {
+                "name": "modelRoutingPolicy",
+                "kind": "function",
+                "change": "added",
+                "exported": true,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": "module-export",
+                "contractChanged": true,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  27
+                ]
+              },
+              {
+                "name": "natural",
+                "kind": "function",
+                "change": "added",
+                "exported": false,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": null,
+                "contractChanged": false,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  14
+                ]
+              },
+              {
+                "name": "priorModelCapacityEvidence",
+                "kind": "function",
+                "change": "added",
+                "exported": true,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": "module-export",
+                "contractChanged": true,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  45
+                ]
+              },
+              {
+                "name": "record",
+                "kind": "function",
+                "change": "added",
+                "exported": false,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": null,
+                "contractChanged": false,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  23
+                ]
+              },
+              {
+                "name": "resolveExecutionModel",
+                "kind": "function",
+                "change": "added",
+                "exported": true,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": "module-export",
+                "contractChanged": true,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  61
+                ]
+              },
+              {
+                "name": "module.imports",
+                "kind": "module",
+                "change": "added",
+                "exported": false,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": null,
+                "contractChanged": false,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "name": "actions",
+                "kind": "variable",
+                "change": "added",
+                "exported": false,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": null,
+                "contractChanged": false,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  7
+                ]
+              },
+              {
+                "name": "modelId",
+                "kind": "variable",
+                "change": "added",
+                "exported": false,
+                "signatureChanged": true,
+                "implementationChanged": true,
+                "contractSurface": null,
+                "contractChanged": false,
+                "contractRequiresReview": false,
+                "beforeLines": [],
+                "afterLines": [
+                  6
+                ]
+              }
+            ],
+            "risks": [
+              "public-contract-review",
+              "behavior-review"
+            ]
+          }
+        ],
+        "summary": {
+          "analyzedFiles": 1,
+          "unavailableFiles": 0,
+          "changedSymbols": 16,
+          "contractChanges": 8,
+          "implementationChanges": 16,
+          "migrations": 0
+        },
+        "limitations": [
+          "Structural changes and potential public contracts do not establish semantic equivalence or functional correctness.",
+          "Non-code changes require domain-specific validation."
+        ]
+      },
+      "projectedFiles": [
+        "forge/app/apps/api/src/execution/execution-decision.spec.ts",
+        "forge/app/apps/api/src/execution/execution-decision.ts",
+        "forge/app/apps/api/src/execution/execution.controller.spec.ts",
+        "forge/app/apps/api/src/execution/execution.controller.ts",
+        "forge/app/apps/api/src/execution/execution.integration.spec.ts",
+        "forge/app/apps/api/src/execution/execution.service.ts",
+        "forge/app/apps/api/src/execution/execution.spec.ts",
+        "forge/app/apps/api/src/execution/model-router.spec.ts",
+        "forge/app/apps/api/src/execution/model-router.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/execution-decision.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/execution-decision.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/execution.controller.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/execution.controller.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/execution.integration.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/execution.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/model-router.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/model-router.ts",
+        "products/rumo/app/apps/api/src/execution/execution-decision.spec.ts",
+        "products/rumo/app/apps/api/src/execution/execution-decision.ts",
+        "products/rumo/app/apps/api/src/execution/execution.controller.spec.ts",
+        "products/rumo/app/apps/api/src/execution/execution.controller.ts",
+        "products/rumo/app/apps/api/src/execution/execution.integration.spec.ts",
+        "products/rumo/app/apps/api/src/execution/execution.service.ts",
+        "products/rumo/app/apps/api/src/execution/execution.spec.ts",
+        "products/rumo/app/apps/api/src/execution/model-router.spec.ts",
+        "products/rumo/app/apps/api/src/execution/model-router.ts",
+        "workspace/app/apps/api/src/execution/execution-decision.spec.ts",
+        "workspace/app/apps/api/src/execution/execution-decision.ts",
+        "workspace/app/apps/api/src/execution/execution.controller.spec.ts",
+        "workspace/app/apps/api/src/execution/execution.controller.ts",
+        "workspace/app/apps/api/src/execution/execution.integration.spec.ts",
+        "workspace/app/apps/api/src/execution/execution.service.ts",
+        "workspace/app/apps/api/src/execution/execution.spec.ts",
+        "workspace/app/apps/api/src/execution/model-router.spec.ts",
+        "workspace/app/apps/api/src/execution/model-router.ts"
+      ],
+      "dependencyTrace": [
+        {
+          "from": "packages/orbit-core/src/execution/model-router.ts",
+          "to": "forge/app/apps/api/src/execution/model-router.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/model-router.ts",
+          "to": "packages/orbit-core/src/execution/execution-decision.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/model-router.ts",
+          "to": "packages/orbit-core/src/execution/execution.service.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/model-router.ts",
+          "to": "packages/orbit-core/src/execution/model-router.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/model-router.ts",
+          "to": "products/gastro-oceanica/app/apps/api/src/execution/model-router.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/model-router.ts",
+          "to": "products/rumo/app/apps/api/src/execution/model-router.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/model-router.ts",
+          "to": "workspace/app/apps/api/src/execution/model-router.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/execution/model-router.ts",
+          "to": "forge/app/apps/api/src/execution/execution-decision.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/execution/model-router.ts",
+          "to": "forge/app/apps/api/src/execution/execution.service.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/execution/model-router.ts",
+          "to": "forge/app/apps/api/src/execution/model-router.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/execution/model-router.ts",
+          "to": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/execution/model-router.ts",
+          "to": "forge/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution-decision.ts",
+          "to": "packages/orbit-core/src/execution/execution-decision.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution-decision.ts",
+          "to": "products/gastro-oceanica/app/apps/api/src/execution/execution-decision.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution-decision.ts",
+          "to": "products/rumo/app/apps/api/src/execution/execution-decision.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution-decision.ts",
+          "to": "workspace/app/apps/api/src/execution/execution-decision.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "packages/orbit-core/src/execution/execution.controller.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "packages/orbit-core/src/execution/execution.controller.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "packages/orbit-core/src/execution/execution.integration.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "packages/orbit-core/src/execution/execution.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "products/rumo/app/apps/api/src/execution/execution.service.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "workspace/app/apps/api/src/execution/execution.service.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/model-router.spec.ts",
+          "to": "products/gastro-oceanica/app/apps/api/src/execution/model-router.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/model-router.spec.ts",
+          "to": "products/rumo/app/apps/api/src/execution/model-router.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/model-router.spec.ts",
+          "to": "workspace/app/apps/api/src/execution/model-router.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "products/rumo/app/apps/api/src/execution/model-router.ts",
+          "to": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "products/rumo/app/apps/api/src/execution/model-router.ts",
+          "to": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/execution/execution-decision.ts",
+          "to": "forge/app/apps/api/src/execution/execution-decision.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/execution/execution.service.ts",
+          "to": "forge/app/apps/api/src/execution/execution.controller.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/execution/execution.service.ts",
+          "to": "forge/app/apps/api/src/execution/execution.controller.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/execution/execution.service.ts",
+          "to": "forge/app/apps/api/src/execution/execution.integration.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/execution/execution.service.ts",
+          "to": "forge/app/apps/api/src/execution/execution.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/execution/execution.service.ts",
+          "to": "forge/app/apps/api/src/main.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/execution/execution.service.ts",
+          "to": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "to": "forge/app/apps/api/src/plugins/ai/card-service.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "to": "forge/app/apps/api/src/prompt-sessions.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution-decision.spec.ts",
+          "to": "products/gastro-oceanica/app/apps/api/src/execution/execution-decision.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution-decision.spec.ts",
+          "to": "products/rumo/app/apps/api/src/execution/execution-decision.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution-decision.spec.ts",
+          "to": "workspace/app/apps/api/src/execution/execution-decision.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.controller.spec.ts",
+          "to": "products/gastro-oceanica/app/apps/api/src/execution/execution.controller.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.controller.spec.ts",
+          "to": "products/rumo/app/apps/api/src/execution/execution.controller.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.controller.spec.ts",
+          "to": "workspace/app/apps/api/src/execution/execution.controller.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.controller.ts",
+          "to": "products/gastro-oceanica/app/apps/api/src/execution/execution.controller.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.controller.ts",
+          "to": "products/rumo/app/apps/api/src/execution/execution.controller.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.controller.ts",
+          "to": "workspace/app/apps/api/src/execution/execution.controller.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.integration.spec.ts",
+          "to": "products/gastro-oceanica/app/apps/api/src/execution/execution.integration.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.integration.spec.ts",
+          "to": "products/rumo/app/apps/api/src/execution/execution.integration.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.integration.spec.ts",
+          "to": "workspace/app/apps/api/src/execution/execution.integration.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.spec.ts",
+          "to": "products/gastro-oceanica/app/apps/api/src/execution/execution.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.spec.ts",
+          "to": "products/rumo/app/apps/api/src/execution/execution.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.spec.ts",
+          "to": "workspace/app/apps/api/src/execution/execution.spec.ts",
+          "kinds": [
+            "projection"
+          ]
+        },
+        {
+          "from": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
+          "to": "products/gastro-oceanica/app/apps/api/src/main.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "products/rumo/app/apps/api/src/execution/execution.service.ts",
+          "to": "products/rumo/app/apps/api/src/main.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "workspace/app/apps/api/src/execution/execution.service.ts",
+          "to": "workspace/app/apps/api/src/main.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "workspace/app/apps/api/src/execution/execution.service.ts",
+          "to": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "to": "products/rumo/app/apps/api/src/plugins/ai/card-service.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "to": "products/rumo/app/apps/api/src/prompt-sessions.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "to": "forge/app/apps/api/dev-watch.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "to": "forge/app/apps/api/src/plugins/codex-ide/forge-gateway.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/prompt-sessions.ts",
+          "to": "forge/app/apps/api/src/pending-fixes.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "forge/app/apps/api/src/prompt-sessions.ts",
+          "to": "forge/app/apps/api/src/prompt-question.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "to": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.integration.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "to": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.reconciliation.integration.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "to": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.sessions.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "to": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "products/rumo/app/apps/api/src/prompt-sessions.ts",
+          "to": "products/rumo/app/apps/api/src/pending-fixes.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        },
+        {
+          "from": "products/rumo/app/apps/api/src/prompt-sessions.ts",
+          "to": "products/rumo/app/apps/api/src/prompt-question.spec.ts",
+          "kinds": [
+            "import"
+          ]
+        }
+      ],
+      "testSelection": {
+        "unit": [
+          "forge/app/apps/api/dev-watch.spec.ts",
+          "forge/app/apps/api/src/execution/execution-decision.spec.ts",
+          "forge/app/apps/api/src/execution/execution.controller.spec.ts",
+          "forge/app/apps/api/src/execution/execution.spec.ts",
+          "forge/app/apps/api/src/execution/model-router.spec.ts",
+          "forge/app/apps/api/src/pending-fixes.spec.ts",
+          "forge/app/apps/api/src/plugins/codex-ide/forge-gateway.spec.ts",
+          "forge/app/apps/api/src/prompt-question.spec.ts",
+          "workspace/app/apps/api/src/execution/execution-decision.spec.ts",
+          "workspace/app/apps/api/src/execution/execution.controller.spec.ts",
+          "workspace/app/apps/api/src/execution/execution.spec.ts",
+          "workspace/app/apps/api/src/execution/model-router.spec.ts",
+          "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.sessions.spec.ts",
+          "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.spec.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/execution-decision.spec.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/execution.controller.spec.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/execution.spec.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/model-router.spec.ts",
+          "products/rumo/app/apps/api/src/execution/execution-decision.spec.ts",
+          "products/rumo/app/apps/api/src/execution/execution.controller.spec.ts",
+          "products/rumo/app/apps/api/src/execution/execution.spec.ts",
+          "products/rumo/app/apps/api/src/execution/model-router.spec.ts",
+          "products/rumo/app/apps/api/src/pending-fixes.spec.ts",
+          "products/rumo/app/apps/api/src/prompt-question.spec.ts"
+        ],
+        "integration": [
+          "forge/app/apps/api/src/execution/execution.integration.spec.ts",
+          "workspace/app/apps/api/src/execution/execution.integration.spec.ts",
+          "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.integration.spec.ts",
+          "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.reconciliation.integration.spec.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/execution.integration.spec.ts",
+          "products/rumo/app/apps/api/src/execution/execution.integration.spec.ts"
+        ],
+        "browser": [],
+        "tooling": []
+      }
+    },
+    "verification": [
+      {
+        "id": "plugin-compatibility",
+        "status": "passed",
+        "evidenceHash": "ccb07a4a0e6c915feb00e5a1e0b827bcaf7bbc706db0adc2869fb3a0b4fe38ba",
+        "sourceHash": "36dfb0b90a3658a44dba9ad56e0cf609eab3e1a00fe53174fdd2e020932da531"
+      },
+      {
+        "id": "dev:api:typecheck",
+        "status": "passed",
+        "evidenceHash": "7aec4b28d18c45138ef9ff35db2bb2ae39e18ffb589ca5bde1d7ce9c55fc740d",
+        "sourceHash": "b01719577c65812bf26eafd2704f60e35e61a8f19c47feb39acf31d8b53daaae"
+      },
+      {
+        "id": "dev:unit:affected",
+        "status": "passed",
+        "evidenceHash": "c6bb03f7ceb56dc448728b7a50cf3b2ece17c71e52d1bb30c68b3237f61c8d63",
+        "sourceHash": "b01719577c65812bf26eafd2704f60e35e61a8f19c47feb39acf31d8b53daaae"
+      },
+      {
+        "id": "prod:api:typecheck",
+        "status": "passed",
+        "evidenceHash": "4efae6e0472a2595c123b1f1eb166ec444af52503f81d5e419022a2f9cf93306",
+        "sourceHash": "b81829de79529e457f8a100dffca0d71efff75631248ced84574d2d490a02818"
+      },
+      {
+        "id": "prod:unit:affected",
+        "status": "passed",
+        "evidenceHash": "216fd5a667496c293e864323f40113b7a36e8b75f3bc7e1bfd74b0dcff709504",
+        "sourceHash": "b81829de79529e457f8a100dffca0d71efff75631248ced84574d2d490a02818"
+      },
+      {
+        "id": "gastro-oceanica:api:typecheck",
+        "status": "passed",
+        "evidenceHash": "c72412dceb33b39f040ea00432b939abeabfe928c35933c0588c21009ad12850",
+        "sourceHash": "08441c34abef6fc9d416bf6ed7632b90f038a3f4a756dbfb710bcbb8810fb708"
+      },
+      {
+        "id": "gastro-oceanica:unit:affected",
+        "status": "passed",
+        "evidenceHash": "1cc9ff8e57483078d574edac837b59e99a444dc9a207e0bd20b4a6018a449bbb",
+        "sourceHash": "08441c34abef6fc9d416bf6ed7632b90f038a3f4a756dbfb710bcbb8810fb708"
+      },
+      {
+        "id": "rumo:api:typecheck",
+        "status": "passed",
+        "evidenceHash": "43fac91f832e39623f747e956309c72c976a9457a87e7fc1645a61065adbfa65",
+        "sourceHash": "3d9061d9c43b01ce20e7fa7da0271bf44ce8e6ffae797b78750f67b94b3dd0e9"
+      },
+      {
+        "id": "rumo:unit:affected",
+        "status": "passed",
+        "evidenceHash": "b7fd06cac9ae0dcc1ddf2d5cf466278d5d2024b3511fc0432cb1301ded27ede7",
+        "sourceHash": "3d9061d9c43b01ce20e7fa7da0271bf44ce8e6ffae797b78750f67b94b3dd0e9"
+      }
+    ],
+    "preflight": {
+      "status": "NOT_VERIFIED",
+      "summary": {
+        "PASS": 10,
+        "WARN": 5,
+        "NOT_VERIFIED": 4,
+        "BLOCK": 0
+      },
+      "warnings": [
+        {
+          "code": "working-tree",
+          "runtime": null,
+          "count": null
+        },
+        {
+          "code": "direct-ai-imports",
+          "runtime": "dev",
+          "count": 16
+        },
+        {
+          "code": "direct-ai-imports",
+          "runtime": "prod",
+          "count": 13
+        },
+        {
+          "code": "direct-ai-imports",
+          "runtime": "gastro-oceanica",
+          "count": 10
+        },
+        {
+          "code": "direct-ai-imports",
+          "runtime": "rumo",
+          "count": 17
+        }
+      ]
+    },
+    "desiredState": null,
+    "blockers": [],
+    "limitations": [
+      "point-in-time decision",
+      "candidate scope does not authorize a full release",
+      "no Git or deployment mutation performed"
+    ],
+    "record": ".orbit/local/integration-gates/2390cbbe-1296-4e85-a506-4c0a5b875d6f.json"
+  }
+}

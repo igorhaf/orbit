@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "operation": "desired-state-reconciliation",
+  "readOnly": true,
+  "written": false,
+  "authority": "approved",
+  "desiredSource": "GOAL - 001, seções 41–44: observabilidade real e interproduto",
+  "psrGit": {
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "branch": "main",
+    "workingTreeChangeCount": 1462
+  },
+  "state": "DESIRED_CHECKS_ALIGNED",
+  "independentDesiredState": true,
+  "psrStatus": "NOT_VERIFIED",
+  "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+  "promotionReady": false,
+  "observabilityEvidence": {
+    "status": "available",
+    "observedAt": "2026-12-18T05:25:51.235Z",
+    "hours": 24,
+    "sources": [
+      {
+        "runtime": "dev",
+        "source": "forge",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-18T05:25:51.235Z"
+      },
+      {
+        "runtime": "prod",
+        "source": "workspaceNative",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-18T05:25:51.235Z"
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "source": "gastroNative",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-18T05:25:51.235Z"
+      },
+      {
+        "runtime": "rumo",
+        "source": "rumoNative",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-18T05:25:51.235Z"
+      }
+    ]
+  },
+  "discrepancies": [],
+  "actions": [],
+  "actionOrder": [],
+  "actionGraphStatus": "ACYCLIC",
+  "limitations": [
+    "live-state-not-fully-verified",
+    "catalog-excludes-hidden-plugins",
+    "actions-require-independent-review"
+  ]
+}

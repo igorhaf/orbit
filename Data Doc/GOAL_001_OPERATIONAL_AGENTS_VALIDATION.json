@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-18T06:23:27.882054+00:00",
+  "git": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "sourceVersions": {
+    "core": "1.19.78",
+    "prompts": "1.0.14",
+    "ui": "1.4.150",
+    "observability": "1.0.12"
+  },
+  "checks": {
+    "core": {
+      "status": "passed",
+      "commands": [
+        {
+          "id": "forge-plugin-reconciliation",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "forge-canonical-projection",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-host-registry-contract",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-only-tests",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-lint",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-build",
+          "status": "passed",
+          "exitCode": 0
+        }
+      ],
+      "approved": 517,
+      "failed": 0,
+      "skipped": 4,
+      "scaffoldApproved": 9
+    },
+    "focusedRumo": {
+      "approved": 30,
+      "failed": 0,
+      "skipped": 0
+    },
+    "apiTypeScript": {
+      "forge": "passed",
+      "workspace": "passed",
+      "rumo": "passed"
+    },
+    "webTypeScript": {
+      "forge": "passed",
+      "workspace": "passed",
+      "rumo": "passed"
+    },
+    "pluginContracts": "passed",
+    "architectureProjection": "passed",
+    "gitDiffCheck": "passed",
+    "isolatedRumo": "passed",
+    "isolatedActualProvider": "passed",
+    "liveAuthenticatedApi": "passed"
+  },
+  "liveMigrations": [
+    {
+      "id": "dev",
+      "status": "applied",
+      "versions": [
+        "320_operational_agents.sql"
+      ],
+      "backup": {
+        "archive": "orbit-2026-12-18T06-11-27-827Z-1836072d.backup.enc",
+        "sha256": "0d446aef4351f5117be8569d7ce5de533089bf1f6780ea4ce898d96d64cb9a28",
+        "bytes": 676556,
+        "verified": true
+      },
+      "tables": {
+        "agents": true,
+        "runs": true,
+        "steps": true
+      }
+    },
+    {
+      "id": "prod",
+      "status": "applied",
+      "versions": [
+        "320_operational_agents.sql"
+      ],
+      "backup": {
+        "archive": "orbit-2026-12-18T06-11-30-517Z-701e42a8.backup.enc",
+        "sha256": "b0b1ae5f3b19d5ae5bbcf8a5e276f149e673aa0f5d3ea1a22572d3fb49e76ffc",
+        "bytes": 4244395,
+        "verified": true
+      },
+      "tables": {
+        "agents": true,
+        "runs": true,
+        "steps": true
+      }
+    },
+    {
+      "id": "rumo",
+      "status": "applied",
+      "versions": [
+        "320_operational_agents.sql",
+        "321_rumo_operational_agent_binding.sql"
+      ],
+      "backup": {
+        "archive": "orbit-2026-12-18T06-11-35-993Z-d8a6c509.backup.enc",
+        "sha256": "b81f13933c11327e9ffa37a837fa5e2989e898624f3debefbfaf1fef851f839c",
+        "bytes": 655295,
+        "verified": true
+      },
+      "tables": {
+        "agents": true,
+        "runs": true,
+        "steps": true
+      }
+    }
+  ],
+  "liveConfiguration": [
+    {
+      "id": "dev",
+      "status": "PASS",
+      "catalogAvailable": true,
+      "models": 9,
+      "tools": 0,
+      "persistedAndRead": true,
+      "encrypted": true,
+      "fixtureCleaned": true
+    },
+    {
+      "id": "prod",
+      "status": "PASS",
+      "catalogAvailable": true,
+      "models": 11,
+      "tools": 0,
+      "persistedAndRead": true,
+      "encrypted": true,
+      "fixtureCleaned": true
+    },
+    {
+      "id": "rumo",
+      "status": "PASS",
+      "catalogAvailable": true,
+      "models": 11,
+      "tools": 7,
+      "persistedAndRead": true,
+      "encrypted": true,
+      "fixtureCleaned": true
+    }
+  ],
+  "psr": "NOT_VERIFIED",
+  "dsr": "DESIRED_CHECKS_ALIGNED",
+  "projectionCount": 2273,
+  "ownershipReviewed": 51,
+  "ownershipPending": 0,
+  "registry": {
+    "nodes": 117,
+    "statusCounts": {
+      "implemented": 36,
+      "partial": 79,
+      "planned": 2
+    },
+    "views": 25
+  },
+  "oam": {
+    "ok": true,
+    "operation": "observability-verify",
+    "verifiedAt": "2026-12-18T06:22:00.704Z",
+    "hours": 24,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sampleEvents": 100,
+    "sampleLimit": 100,
+    "metricBuckets": 24,
+    "metricEvents": 138,
+    "countsAre": "events-in-window-not-unique-operations"
+  },
+  "limitations": [
+    "Execução de evento tem entrada autenticada e chave idempotente, integração automática de eventos de domínio depende de adaptadores específicos.",
+    "Forge e Workspace autorizam conteúdo textual submetido diretamente, sem ferramentas ou histórico de conversa. Rumo usa ferramentas de leitura de plugins ativos e autorizados.",
+    "A cota transversal de tokens e a avaliação semântica dos agentes permanecem parciais.",
+    "Validação de interface por TypeScript e API, sem inspeção visual."
+  ]
+}

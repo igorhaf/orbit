@@ -1,7 +1,7 @@
 import { closestCorners, pointerWithin, rectIntersection, type CollisionDetection } from '@dnd-kit/core';
 
 export const boardCollisionDetection: CollisionDetection = (args) => {
-  const sidebarTargets = args.droppableContainers.filter(container => ['inbox', 'collection'].includes(container.data.current?.type));
+  const sidebarTargets = args.droppableContainers.filter(container => container.data.current?.type === 'inbox');
   if (args.active.data.current?.type === 'card') {
     const detectSidebar = args.pointerCoordinates ? pointerWithin : rectIntersection;
     const sidebarCollisions = detectSidebar({ ...args, droppableContainers: sidebarTargets });
@@ -9,7 +9,7 @@ export const boardCollisionDetection: CollisionDetection = (args) => {
   }
   return closestCorners({
     ...args,
-    droppableContainers: args.droppableContainers.filter(container => !['inbox', 'collection'].includes(container.data.current?.type)),
+    droppableContainers: args.droppableContainers.filter(container => container.data.current?.type !== 'inbox'),
   });
 };
 
@@ -56,7 +56,6 @@ type BoardDragMove = { active: BoardDragData; over: BoardDragData | null };
 
 function boardDragItemLabel(data: Record<string, unknown> | undefined) {
   if (data?.type === "inbox") return "Inbox";
-  if (data?.type === "collection") return "coleção selecionada";
   const card = data?.card as { title?: unknown } | undefined;
   const list = data?.list as { title?: unknown } | undefined;
   if (typeof card?.title === "string" && card.title) return `cartão ${card.title}`;

@@ -39,4 +39,3 @@ export const CreateBoardModal=dynamic(()=>import('@/plugins/project-boards/Creat
 export function EmptyHint({children}:{children:React.ReactNode}) { return <div className="rounded-lg border border-dashed border-[#c1c7d0] bg-white p-8 text-center text-sm text-[#626f86]">{children}</div>; }
 
 export { Avatar, AppHeader, boardColorLabels, WorkspaceSidebar } from './orbit-shell-ui';
-export { TransferCardModal } from './orbit-inbox-panel';

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { PluginRegistry } from './registries';
+import { PluginRegistry, resolveHostPluginRoute, resolvePluginRoute } from './registries';
+import type { ExecutionInput } from './types';
 
 function registerNavigation(href: string) {
   const registry = new PluginRegistry();
@@ -46,3 +47,89 @@ test('fails closed when a registered plugin has a missing dependency', () => {
   assert.equal(registry.isEnabled('plugin-a'), false);
   assert.throws(() => registry.dependencyChain('plugin-a'), /Dependência não instalada: missing-plugin/);
 });
+
+test('resolves a plugin route together with the effective enabled state', () => {
+  const registry = new PluginRegistry();
+  registry.register({
+    id: 'route-plugin',
+    name: 'Route plugin',
+    version: '1.0.0',
+    handlesRoute: path => path.startsWith('/extensions/route-plugin'),
+  });
+
+  assert.deepEqual(resolvePluginRoute(registry, '/extensions/route-plugin/settings'), { pluginId: 'route-plugin', enabled: true });
+  registry.setEnabled('route-plugin', false);
+  assert.deepEqual(resolvePluginRoute(registry, '/extensions/route-plugin/settings'), { pluginId: 'route-plugin', enabled: false });
+  assert.deepEqual(resolvePluginRoute(registry, '/unowned'), { pluginId: undefined, enabled: true });
+});
+
+test('all declared owners gate an overlapping route, including an uninstalled extension', () => {
+  const registry=new PluginRegistry();
+  registry.register({id:'base',name:'Base',version:'1.0.0',handlesRoute:path=>path.startsWith('/shared/')});
+  registry.register({id:'extension',name:'Extension',version:'1.0.0',dependencies:['base'],handlesRoute:path=>path==='/shared/extension'});
+  assert.equal(resolveHostPluginRoute(registry,'/shared/extension').enabled,true);
+  registry.setEnabled('extension',false);
+  assert.equal(resolveHostPluginRoute(registry,'/shared/extension').enabled,false);
+  assert.equal(resolveHostPluginRoute(registry,'/shared/base').enabled,true);
+  registry.setEnabled('extension',true);
+  registry.setInstalled('extension',false);
+  assert.equal(resolveHostPluginRoute(registry,'/shared/extension').enabled,false);
+  registry.setInstalled('extension',true);
+  registry.setEnabled('base',false);
+  assert.equal(resolveHostPluginRoute(registry,'/shared/extension').enabled,false);
+  registry.setEnabled('base',true);
+  assert.equal(resolveHostPluginRoute(registry,'/shared/extension').enabled,true);
+});
+
+test('host compatibility routes preserve explicit adapter ownership and gate connectors', () => {
+  const registry=new PluginRegistry('dev');
+  registry.register({id:'environment-management',name:'Environment',version:'1.0.0',handlesRoute:path=>path.startsWith('/spider-operations')});
+  registry.register({id:'external-project-spider',name:'Spider',version:'1.0.0'});
+  registry.register({id:'gmail',name:'Gmail',version:'1.0.0'});
+  registry.register({id:'outlook_mail',name:'Outlook',version:'1.0.0'});
+  registry.register({id:'trello',name:'Trello',version:'1.0.0'});
+  registry.register({id:'cards',name:'Cards',version:'1.0.0',handlesRoute:path=>path.startsWith('/boards/')});
+  registry.setEnabled('environment-management',false);
+  assert.equal(resolveHostPluginRoute(registry,'/spider-operations/status',{override:'external-project-spider'}).enabled,true);
+  registry.setEnabled('external-project-spider',false);
+  assert.equal(resolveHostPluginRoute(registry,'/spider-operations/status',{override:'external-project-spider'}).enabled,false);
+  registry.setEnabled('gmail',false);
+  assert.equal(resolveHostPluginRoute(registry,'/mail/gmail/messages').enabled,false);
+  assert.equal(resolveHostPluginRoute(registry,'/mail/providers').enabled,true);
+  registry.setEnabled('outlook_mail',false);
+  assert.equal(resolveHostPluginRoute(registry,'/mail/providers').enabled,false);
+  registry.setEnabled('trello',false);
+  assert.equal(resolveHostPluginRoute(registry,'/boards/id/trello',{additionalOwner:'trello'}).enabled,false);
+  assert.equal(resolveHostPluginRoute(registry,'/boards/id').enabled,true);
+});
+
+test('discovery honors effective dependencies, project selection and action capability permissions', async()=>{
+  const registry=new PluginRegistry('dev');let calls=0;
+  registry.register({id:'base',name:'Base',version:'1.0.0'});
+  registry.register({id:'operation',name:'Operation',version:'1.0.0',dependencies:['base'],capabilities:[{id:'read',name:'Read',permissions:['filesystem.read']},{id:'write',name:'Write',permissions:['filesystem.write']}],actions:[{id:'run',name:'Run',requiredCapabilities:['read'],permissions:['process.execute'],inputSchema:{type:'object',additionalProperties:false},execute:async()=>{calls++;return {type:'text',value:'ok'}}}]});
+  assert.deepEqual(registry.discover(['filesystem.read'],['operation'])[0].capabilities.map(item=>item.id),['read']);
+  assert.deepEqual(registry.discover(['filesystem.read'],['operation'])[0].actions,[]);
+  assert.equal(registry.discover(['filesystem.read','process.execute'],['operation'])[0].actions[0].id,'run');
+  assert.deepEqual(registry.discover(['*'],[]),[]);
+  registry.setEnabled('base',false);
+  assert.deepEqual(registry.discover(['*']),[]);
+  assert.throws(()=>registry.getAction('operation','run'),/desativado/);
+  registry.setEnabled('base',true);
+  registry.setAuthorizer(async()=>{registry.setEnabled('base',false)});
+  await assert.rejects(()=>registry.execute({plugin:'operation',action:'run',config:{}},{permissions:['filesystem.read','process.execute'],userId:'actor'} as ExecutionInput),/desativado/);
+  assert.equal(calls,0);
+  registry.setEnabled('base',true);registry.setAuthorizer(async()=>{});
+  await registry.execute({plugin:'operation',action:'run',config:{}},{permissions:['filesystem.read','process.execute'],userId:'actor'} as ExecutionInput);
+  assert.equal(calls,1);
+  registry.setInstalled('operation',false);assert.deepEqual(registry.discover(['*']),[]);
+});
+
+test('activation validation detects an incompatible transitive dependency before changing state',()=>{
+  const registry=new PluginRegistry('rumo');
+  registry.register({id:'software-development',name:'Software development',version:'1.0.0'});
+  registry.register({id:'child',name:'Child',version:'1.0.0',dependencies:['software-development']});
+  registry.setEnabled('child',false);
+  assert.throws(()=>registry.assertCanSetEnabled('child',true),/Forge e no Workspace/);
+  assert.equal(registry.catalog().find(item=>item.id==='child')?.configuredEnabled,false);
+});
+

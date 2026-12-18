@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {prepareContextDelivery} from './context-delivery';
+import {prepareContextDelivery,contextDeliveryDescriptor,validateContextDeliveryDescriptor} from './context-delivery';
 import {defaultContextCompilerPolicy} from './context-compiler';
-import {hashContextText} from './context-manifest';
+import {hashContextText,type ContextManifest} from './context-manifest';
 import {redactContext,redact} from './security';
 
 test('delivery hashes the exact adapter envelope and verifies compiled material',()=>{
@@ -30,4 +30,18 @@ test('Bridge dynamic data and adapter overhead share the same reserved compiler 
  const text='task',policy=defaultContextCompilerPolicy({reservedExternalTokens:100});
  assert.throws(()=>prepareContextDelivery(text,'x'.repeat(51)+text,{compiledHash:hashContextText(text),policy,dynamicContextBudgetBytes:50}),/orçamento/);
  const receipt=prepareContextDelivery(text,'host '+text,{compiledHash:hashContextText(text),policy,dynamicContextBudgetBytes:50});assert.equal(receipt.dynamicContextBudgetBytes,50);
+});
+
+
+test('remote delivery is derived from the compiled manifest and validates the authorized descriptor',()=>{
+  const prompt='compiled demand',policy=defaultContextCompilerPolicy(),compiledHash=hashContextText(prompt);
+  const manifest={identity:{executor:'codex'},configuration:{contextCompilation:{status:'ready',compiledHash}},material:{promptHash:compiledHash}} as unknown as ContextManifest;
+  const descriptor=contextDeliveryDescriptor(manifest,policy,1024)!;
+  assert.deepEqual(validateContextDeliveryDescriptor(JSON.parse(JSON.stringify(descriptor))),descriptor);
+  assert.equal(contextDeliveryDescriptor({...manifest,identity:{...manifest.identity,executor:'plugin'}},policy),undefined);
+  assert.equal(contextDeliveryDescriptor(manifest,null),undefined);
+  assert.throws(()=>contextDeliveryDescriptor({...manifest,material:{...manifest.material,promptHash:'f'.repeat(64)}},policy),/manifesto/);
+  assert.throws(()=>validateContextDeliveryDescriptor({...descriptor,onDelivery:'injected'}),/inválido/);
+  assert.throws(()=>validateContextDeliveryDescriptor({...descriptor,dynamicContextBudgetBytes:999999}),/Reserva/);
+  assert.throws(()=>validateContextDeliveryDescriptor({...descriptor,policy:{...policy,budget:{...policy.budget,maxEstimatedTokens:0}}}),/Orçamento/);
 });

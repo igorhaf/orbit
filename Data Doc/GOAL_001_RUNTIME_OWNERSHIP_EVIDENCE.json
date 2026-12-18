@@ -1,0 +1,747 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+  "baseline": {
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "branch": "main",
+    "workingTreeEntries": 1200,
+    "workingTreeEntriesSha256": "1e8c9bf7e91ad63f4f03d214102918761d9369869c907f5862861c68fd47d104"
+  },
+  "method": "Comparação estática por arquivo, auditoria AST e leitura dos ledgers em transações read-only. Decisões de propriedade não dispensam testes de compatibilidade.",
+  "migrationAudit": [
+    {
+      "id": "dev",
+      "migrationAudit": {
+        "fileCount": 154,
+        "ledgerCount": 154,
+        "exact": 154,
+        "recognizedReplacements": [],
+        "missing": [],
+        "unrecognizedChecksum": []
+      },
+      "migrations": [
+        {
+          "path": "065_rbac_core.sql",
+          "checksum": "c61ff0667c5d498422a70d45e81aca6e70131de0a721ff3bf0549af0370c8406",
+          "ledgerMatch": true,
+          "appliedChecksum": "c61ff0667c5d498422a70d45e81aca6e70131de0a721ff3bf0549af0370c8406",
+          "recognizedReplacement": false,
+          "applied": true
+        },
+        {
+          "path": "223_meta_whatsapp_assistant.sql",
+          "checksum": "55b3599aac4925a11e1fb67d5f930c27063f12ba4080b7fa6f1e5264a586999c",
+          "ledgerMatch": true,
+          "appliedChecksum": "55b3599aac4925a11e1fb67d5f930c27063f12ba4080b7fa6f1e5264a586999c",
+          "recognizedReplacement": false,
+          "applied": true
+        },
+        {
+          "path": "226_board_project_environment.sql",
+          "checksum": "8e98fea9f28ef9c661b43fdce2e7ab97931f5ffcfd299429151ae01131aeccef",
+          "ledgerMatch": true,
+          "appliedChecksum": "8e98fea9f28ef9c661b43fdce2e7ab97931f5ffcfd299429151ae01131aeccef",
+          "recognizedReplacement": false,
+          "applied": true
+        }
+      ],
+      "access": {
+        "columns": 3
+      },
+      "roots": 1,
+      "assistant": [
+        {
+          "plugin_id": "alexa-orbit",
+          "enabled": false,
+          "installed": false,
+          "schema_exists": true
+        },
+        {
+          "plugin_id": "meta-whatsapp-assistant",
+          "enabled": false,
+          "installed": false,
+          "schema_exists": true
+        }
+      ],
+      "boards": {
+        "unbound_boards": 0,
+        "missing_projects": 0
+      }
+    },
+    {
+      "id": "prod",
+      "migrationAudit": {
+        "fileCount": 162,
+        "ledgerCount": 162,
+        "exact": 161,
+        "recognizedReplacements": [
+          "226_board_project_environment.sql"
+        ],
+        "missing": [],
+        "unrecognizedChecksum": []
+      },
+      "migrations": [
+        {
+          "path": "065_rbac_core.sql",
+          "checksum": "c61ff0667c5d498422a70d45e81aca6e70131de0a721ff3bf0549af0370c8406",
+          "ledgerMatch": true,
+          "appliedChecksum": "c61ff0667c5d498422a70d45e81aca6e70131de0a721ff3bf0549af0370c8406",
+          "recognizedReplacement": false,
+          "applied": true
+        },
+        {
+          "path": "223_meta_whatsapp_assistant.sql",
+          "checksum": "55b3599aac4925a11e1fb67d5f930c27063f12ba4080b7fa6f1e5264a586999c",
+          "ledgerMatch": true,
+          "appliedChecksum": "55b3599aac4925a11e1fb67d5f930c27063f12ba4080b7fa6f1e5264a586999c",
+          "recognizedReplacement": false,
+          "applied": true
+        },
+        {
+          "path": "226_board_project_environment.sql",
+          "checksum": "d3c3c4488eb7437e2b998372ac4b0aba00c9666073e14d8f35676d6373c21331",
+          "ledgerMatch": false,
+          "appliedChecksum": "438496fc6cc09ccc159f82fe68ca28891a59bbc4835fed5a294776d900154c5f",
+          "recognizedReplacement": true,
+          "applied": true
+        }
+      ],
+      "access": {
+        "columns": 3
+      },
+      "roots": 1,
+      "assistant": [
+        {
+          "plugin_id": "alexa-orbit",
+          "enabled": false,
+          "installed": false,
+          "schema_exists": true
+        },
+        {
+          "plugin_id": "meta-whatsapp-assistant",
+          "enabled": false,
+          "installed": false,
+          "schema_exists": true
+        }
+      ],
+      "boards": {
+        "unbound_boards": 0,
+        "missing_projects": 0
+      }
+    },
+    {
+      "id": "rumo",
+      "migrationAudit": {
+        "fileCount": 168,
+        "ledgerCount": 168,
+        "exact": 168,
+        "recognizedReplacements": [],
+        "missing": [],
+        "unrecognizedChecksum": []
+      },
+      "migrations": [
+        {
+          "path": "065_rbac_core.sql",
+          "checksum": "efc92f28f4d8f2b84c72b39433fdcaefded586bb426118bdad74ea385855fa50",
+          "ledgerMatch": true,
+          "appliedChecksum": "efc92f28f4d8f2b84c72b39433fdcaefded586bb426118bdad74ea385855fa50",
+          "recognizedReplacement": false,
+          "applied": true
+        },
+        {
+          "path": "223_meta_whatsapp_assistant.sql",
+          "checksum": "b3475c64b0827ccc5e5f42dd0657f5f170aaf5c5a1ed15a84258b16adfd57ac4",
+          "ledgerMatch": true,
+          "appliedChecksum": "b3475c64b0827ccc5e5f42dd0657f5f170aaf5c5a1ed15a84258b16adfd57ac4",
+          "recognizedReplacement": false,
+          "applied": true
+        }
+      ],
+      "access": {
+        "columns": 3
+      },
+      "roots": 2,
+      "assistant": [
+        {
+          "plugin_id": "alexa-orbit",
+          "enabled": true,
+          "installed": true,
+          "schema_exists": true
+        },
+        {
+          "plugin_id": "meta-whatsapp-assistant",
+          "enabled": true,
+          "installed": true,
+          "schema_exists": true
+        }
+      ],
+      "boards": null
+    },
+    {
+      "id": "gastro-oceanica",
+      "migrationAudit": {
+        "fileCount": 160,
+        "ledgerCount": 160,
+        "exact": 160,
+        "recognizedReplacements": [],
+        "missing": [],
+        "unrecognizedChecksum": []
+      },
+      "migrations": [
+        {
+          "path": "065_rbac_core.sql",
+          "checksum": "efc92f28f4d8f2b84c72b39433fdcaefded586bb426118bdad74ea385855fa50",
+          "ledgerMatch": true,
+          "appliedChecksum": "efc92f28f4d8f2b84c72b39433fdcaefded586bb426118bdad74ea385855fa50",
+          "recognizedReplacement": false,
+          "applied": true
+        }
+      ],
+      "access": {
+        "columns": 3
+      },
+      "roots": 2,
+      "assistant": null,
+      "boards": null
+    }
+  ],
+  "mainCompositionAudit": {
+    "common": 203,
+    "equal": 187,
+    "divergent": [
+      "Service.notebooks",
+      "Service.socialSession",
+      "Service.boards",
+      "Service.createBoard",
+      "Service.board",
+      "Service.updateBoard",
+      "Service.deleteBoard",
+      "Service.reopenBoard",
+      "Service.copyBoard",
+      "Service.restoreCard",
+      "Service.archiveCard",
+      "Service.createCard",
+      "Service.cardsCreateHost",
+      "Service.updateCard",
+      "ApiController.aiModels",
+      "bootstrap"
+    ],
+    "exclusive": [
+      "ApiController.socialLoginStart",
+      "ApiController.socialLoginCallback",
+      "Service.projectEnvironments",
+      "Service.canManageEnvironmentCatalog",
+      "Service.archivedCardReference",
+      "ApiController.forgeActor",
+      "ApiController.reconcileRun",
+      "ApiController.reconciliationRun",
+      "ApiController.reconcileCodexCards",
+      "ApiController.reconcileCodexCardsForActor",
+      "ApiController.codexReconciliations",
+      "ApiController.pluginStoreCatalog",
+      "ApiController.createPluginStoreDemands",
+      "ApiController.setPluginEnabled",
+      "ApiController.startSocialLogin",
+      "ApiController.finishSocialLogin",
+      "ApiController.projectEnvironments",
+      "ApiController.archivedCardReference"
+    ]
+  },
+  "apiTypeScript": {
+    "dev": "PASS",
+    "prod": "PASS",
+    "gastro-oceanica": "PASS",
+    "rumo": "PASS"
+  },
+  "initialOwnership": {
+    "rawDifferences": 50,
+    "previousReviews": 8,
+    "explicitReviews": 16
+  },
+  "reviews": [
+    {
+      "path": "apps/api/sql/migrations/065_rbac_core.sql",
+      "reason": "A política histórica de promoção de root difere da inicialização explícita dos produtos; as colunas de RBAC e o ledger aplicado foram conferidos por ambiente. Preservar os hashes históricos.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "c61ff0667c5d498422a70d45e81aca6e70131de0a721ff3bf0549af0370c8406",
+          "role": "Migração histórica da bancada"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "efc92f28f4d8f2b84c72b39433fdcaefded586bb426118bdad74ea385855fa50",
+          "role": "Root por bootstrap configurado"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "c61ff0667c5d498422a70d45e81aca6e70131de0a721ff3bf0549af0370c8406",
+          "role": "Migração histórica do Workspace"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "efc92f28f4d8f2b84c72b39433fdcaefded586bb426118bdad74ea385855fa50",
+          "role": "Root por bootstrap configurado"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/access/bootstrap-root.ts",
+          "sha256": "849e8036c650a57b8adabc001cd9ed1648df4cc00fb609e7b7eaf9269e3f9485"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/sql/migrations/223_meta_whatsapp_assistant.sql",
+      "reason": "A criação da estrutura é comum; o Rumo instala e habilita a integração operacional, Forge e Workspace a conservam desabilitada. Ledger e estado persistido conferidos.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "55b3599aac4925a11e1fb67d5f930c27063f12ba4080b7fa6f1e5264a586999c",
+          "role": "Integração opcional desabilitada"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "55b3599aac4925a11e1fb67d5f930c27063f12ba4080b7fa6f1e5264a586999c",
+          "role": "Integração opcional desabilitada"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "b3475c64b0827ccc5e5f42dd0657f5f170aaf5c5a1ed15a84258b16adfd57ac4",
+          "role": "Integração operacional do produto"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "path": "apps/api/sql/migrations/226_board_project_environment.sql",
+      "reason": "A bancada vincula ao projeto orbit-dev. O Workspace preserva orbit e o vínculo histórico dos quadros Gastro. O checksum anterior do Workspace é aceito pela equivalência de migração canônica; zero quadros sem projeto ou referência ausente.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "8e98fea9f28ef9c661b43fdce2e7ab97931f5ffcfd299429151ae01131aeccef",
+          "role": "Vínculo histórico à bancada"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "d3c3c4488eb7437e2b998372ac4b0aba00c9666073e14d8f35676d6373c21331",
+          "role": "Vínculos administrativos e históricos por ambiente"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/migration-equivalence.ts",
+          "sha256": "168bceb39e911d8dbf70cb6fda5b3901d06a4f34b020b437410763bb5e99cfab"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "reason": "Forge coleta e agrega dados operacionais e fontes de produtos. Workspace expõe a API de consulta autorizada através do gateway privado. A evidência do gate registra um evento efetivo observado no Workspace.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "7482843d5d8ff1f3d86a2a9f161d00fdebfd45441c62e6c19ada85d4cefd1474",
+          "role": "Coletor, correlação e agregação"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "1c151eb7adbf1ecdfb85c6d5ea7fafe228f4ca6f6cb39c9383194eb468037f4b",
+          "role": "Gateway e visualização autorizada"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json",
+          "sha256": "57ceb717cf4af6cfc13e785cc73a9af00d1431b980bce01c88818ca02da0dde9"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/branding-defaults.spec.ts",
+      "reason": "Os testes verificam o mesmo normalizador com mensagens, benefícios e identidade de cada produto.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "985c6d0aa6eb7e9ff900a0056a14cd4a477fbfa251ad700d046b0f7f8dc8e0c6",
+          "role": "Expectativas de marca Gastro"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "e371310502a848fd101bc10ba30e2acac0be82770e6585b43b8f1072b30d501f",
+          "role": "Expectativas de marca Rumo"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/branding-seed.ts",
+          "sha256": "af29dea62740059d491b58fa018dd04c7e9ec1d75c3492a9c49f07ea7f592590"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/branding-defaults.ts",
+      "reason": "O normalizador e controlador são fonte comum; a marca de cada host é configuração local, inclusive mensagens e benefícios.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "e7aa2d04d731f61ba8331928b2718854add0a21c32607cfb7cc9bf593afb7d2f",
+          "role": "Identidade Forge"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "914f5e6bc470f03e97573fb3a38876da695b7f70e9d40aced19926d6dab3709e",
+          "role": "Identidade Gastro"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "3a08a7e79d1c7f43736db93ef96cc37953a9695624ce509ba9733674baf46df8",
+          "role": "Identidade Rumo"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/branding-seed.ts",
+          "sha256": "af29dea62740059d491b58fa018dd04c7e9ec1d75c3492a9c49f07ea7f592590"
+        },
+        {
+          "path": "packages/orbit-core/src/branding.ts",
+          "sha256": "1c9464a8109bdcecbfbad5c5503d313183a246d81e6d5c6de367c3e3cde70a60"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "Raízes de composição com políticas de acesso, catálogo de projeto, ciclo de quadro, facetas e seleção de plugins específicas. Auditoria AST: 203 métodos/funções comuns, 187 coincidentes e 16 divergentes; 18 nomes exclusivos. Os critérios de quadro obrigatório Workspace e grupos/unidades Gastro, integração Trello Rumo e execução Forge permanecem distintos. Validação, branding, notebooks, cópia para Cards e MFA agora reutilizam fontes comuns; wrappers coincidentes ainda representam dívida de extração incremental.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "52b37310bc4389d352ef8ff86141752c7648c81ac29cb3c6b42d071af233e3d1",
+          "role": "Composição de engenharia e projeto dev"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "284afb3c57ba7fc54b1ab523ee2ed815ddcca9212dbc28eb32de7d691093bc84",
+          "role": "Composição clínica e escopo de unidades"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "f6d5ac2d165a1f3b31bf9e13b884345c4cc2972f79242624aca8342cb21e6c7f",
+          "role": "Composição de coordenação, vínculo de projeto e facetas"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "9fae7b931907aec00dde4265dbb8bdb8f5d6049dfaca98be37683f7ee326155e",
+          "role": "Composição de organização e integrações"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/request-validation.ts",
+          "sha256": "c8303cee883d19516582579542fc69c7f6732a8445973b16897b4fff5c6b5a11"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/notebooks-service.ts",
+          "sha256": "4c426890f30d809bd07fc775f58c1d7779da15487fc6151e70e99262e92a4542"
+        },
+        {
+          "path": "packages/orbit-cards/src/notebook-card.ts",
+          "sha256": "bcac98cc97c4d384f21963b2094c00babd54d303c5f4ade84dfa8895064f95a6"
+        },
+        {
+          "path": "packages/orbit-core/src/orbit-architecture-host.ts",
+          "sha256": "d4a33b51a45bd10074aba7d9f7724a6fa684e4593805350c4beaafacefd32d74"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "reason": "Forge hospeda a execução física e os controles de engenharia. Workspace coordena filas, propostas de facetas e reconciliação do conhecimento, enviando trabalho ao Forge pelo gateway. A jornada de Card versionado com MCP está registrada no ledger.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "930a2b4b3a63bc21141ce9437a32367fd5d76ec7e088527da67a468fe482aa9b",
+          "role": "Execução física e integração de engenharia"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "cc82b9374e73be1621d11b63c04be065d0575224311042344d379d856fe7cfc3",
+          "role": "Coordenação, facetas e gateway"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "sha256": "59bfec837b5b04056f1c17aa0e991157db1256a1a4d71d438d396f5604bf57ee"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/codex-ide/codex-ide.plugin.ts",
+          "sha256": "13d2c111d291b845ceaf4ca3e54e8fbea27cf6b89c528f717094b67489fb4eb1"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/codex-ide/transport.ts",
+      "reason": "Forge usa transporte local do Codex; Workspace usa transporte privado para o Forge. A composição mantém a separação de processos.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "7b71dc879e6cf8a7e3b15c731a173531021ac55b80824940fb1c0d67b9be8c89",
+          "role": "Transporte local Codex app-server"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "ffb0b20458828a0a81cb5e900324670fb620e453cfe38d07b358e3125f2deb2b",
+          "role": "Cliente privado do Forge"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "sha256": "59bfec837b5b04056f1c17aa0e991157db1256a1a4d71d438d396f5604bf57ee"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/core-compatibility.spec.ts",
+      "reason": "Os três hosts executam os testes de compatibilidade de versão comuns. Workspace testa adicionalmente a disponibilidade e autorizações do ambiente de gestão, um plugin de sua composição.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "2efe11b2d395533dd90bf41fa203c3b87311bf4c71142ce14ebc6b969c74023e",
+          "role": "Contratos comuns"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "2efe11b2d395533dd90bf41fa203c3b87311bf4c71142ce14ebc6b969c74023e",
+          "role": "Contratos comuns"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "dd39e0c4d366a709a12010ba6d2415b04559b970780eca0fcdb41389293fca69",
+          "role": "Contratos comuns e plugin administrativo"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "2efe11b2d395533dd90bf41fa203c3b87311bf4c71142ce14ebc6b969c74023e",
+          "role": "Contratos comuns"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/plugins/core-compatibility.ts",
+          "sha256": "7f71245afaa16eb289d4203ab3d5cf9037ac07be1fb87aa8a8cf85f89f6e7833"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/environment-management/environment-management-config.ts",
+      "reason": "O descriptor do plugin é compartilhado. A bancada recebe chamadas de serviço e o Workspace declara catálogo e cliente do Forge; os campos de segredo preservam classificação.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "d7f655ff3419eb63ec1c98c64eb49d327c7ada8f3fcdd30d06b2b93d555fb354",
+          "role": "Recepção de chamadas privadas do Workspace"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "d19ce32b268be2fa7f954f77866ee998e5d098cd833cf4d92c16691a0357c999",
+          "role": "Catálogo administrativo e cliente Forge"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/plugins/environment-management/environment-management.plugin.ts",
+          "sha256": "a78385d5e1a9fad5838a990a9160db694a7b3b6eb55e28055880244c85e7590e"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/external-project-spider/definition.ts",
+      "reason": "O contrato de capabilities Spider é compartilhado. Forge monta rotas de rastreio com escopo de grupo; Rumo fornece primitivas por conta para o subplugin OLX, que possui as próprias rotas.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "a6d6368e77b6e587d41f11c73288006d6063f63dca349fedf5507ed5f215bd28",
+          "role": "Descoberta pública por grupo"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "a6634d65e0675187f6ddc5efa829b5c32ac3cfb10bfd2a098b0c33bb5f478185",
+          "role": "Integração de conta e extensão OLX"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/plugins/external-project-spider/spider-contract.ts",
+          "sha256": "018c8205536497157f2b7e174de54ef7b79813d9b5863e9cbc2df87c23ff6c47"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/plugin-settings-policy.ts",
+      "reason": "O serviço de configurações comuns consulta a política local. Gastro protege plugins que garantem estrutura de unidades; os outros dois hosts deixam a lista vazia.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "379a08f36014c5a6a4fe8ed26bc8bdd6a4a3785a0360920ec0f469de5cb7f433",
+          "role": "Sem proteção adicional"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "ae55aa7ae42050f8f5071e1eb1428b8d3c085340ad565fba04745a331896197b",
+          "role": "Proteção de plugins de grupos e unidades"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "379a08f36014c5a6a4fe8ed26bc8bdd6a4a3785a0360920ec0f469de5cb7f433",
+          "role": "Sem proteção adicional"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/plugins/plugin-settings.ts",
+          "sha256": "1d5b0cda5bdd606cc2a4cd8f92a890546d0ecee39145de031e0b272a5eb6eb72"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/runtime-identity.ts",
+      "reason": "Identidade de runtime, campos de criação de quadro e limites históricos de MFA são políticas do host. As funções de validação e MFA foram extraídas ou reutilizadas em comum.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "c19350fdd9f5e38d06af5c03132785f672f8af3221cef7e7f339740b0a739e92",
+          "role": "Bancada com campos de projeto e MFA histórico"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "056311ab38744dc734666c7888399d05496f9b0c8e83552d69a6a72a4151f1d4",
+          "role": "Produto clínico com grupos/unidades próprios"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
+          "role": "Workspace, vínculo obrigatório e limite de confirmação próprio"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "e5b6bada03c18701c7b7933ea222b7b793981abf51061ea0836149d8dd09b82d",
+          "role": "Produto organizacional sem vínculo administrativo de ambiente"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/orbit-architecture-contract.ts",
+          "sha256": "15412b4f5961e8456ae814e41ae7bb3196231105fe79c9643b864f23095658d7"
+        },
+        {
+          "path": "packages/orbit-core/src/orbit-architecture-host.ts",
+          "sha256": "d4a33b51a45bd10074aba7d9f7724a6fa684e4593805350c4beaafacefd32d74"
+        },
+        {
+          "path": "packages/orbit-core/src/request-validation.ts",
+          "sha256": "c8303cee883d19516582579542fc69c7f6732a8445973b16897b4fff5c6b5a11"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/branding-defaults.ts",
+      "reason": "O componente de marca comum recebe configuração de produto; os caminhos dos ícones públicos e mensagens foram preservados.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "d57986ea33ca596f16ecf562637cc82574190ed92b6eed2578cd6c29717f2128",
+          "role": "Marca Forge sem ícone próprio"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "92717ccf0c5cf62c28a671540a4b4b53d5b599031b4c3dfc2e4721b310fdbbcc",
+          "role": "Marca e ícone Gastro"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "b39e9c22d8b1fd08670580f98ac06ad14e7348ab78dc49b140feb1eeb190dbe7",
+          "role": "Marca e ícone Rumo"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-ui/src/components/branding.tsx",
+          "sha256": "4a3cc730fd98b28ae5fe4e764ecbf1bc6fdfcd61e7dae3ee11db61fcf94fd946"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/next.config.ts",
+      "reason": "As diferenças são as portas padrão da API de cada ambiente e o marcador de produto Gastro utilizado por sua interface. A configuração restante é idêntica.",
+      "recordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "0a6f76ab83409755719f7f997fb6d60409c8448afc97fa4592bb7e3016200dff",
+          "role": "API 4001"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "38036c305ec00ce6380f5cae621f58df1e5d205eeb108d3c82c4669a25c5d52a",
+          "role": "API 4011 e marcador público Gastro"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "12dbce3cb8ce7865ea25dc13996eff3b80ee7c74dbf0164e284d098d0ab0033e",
+          "role": "API 4000"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "f6f062bfc49f0e7d890c0dd2c29931383c1f92d146243f2f685081ab31744059",
+          "role": "API 4012"
+        }
+      ],
+      "evidence": []
+    }
+  ],
+  "remainingPaths": [
+    "apps/api/src/access/access.spec.ts",
+    "apps/api/src/access/access.ts",
+    "apps/api/src/plugins/ai/prompt-sessions.ts",
+    "apps/api/src/plugins/card-types.spec.ts",
+    "apps/api/src/plugins/card-types.ts",
+    "apps/api/src/prompt-question.spec.ts",
+    "apps/api/src/seed.ts",
+    "apps/web/app/access/page.tsx",
+    "apps/web/app/auth/[mode]/page.tsx",
+    "apps/web/app/auth/social/callback/page.tsx",
+    "apps/web/app/board/[id]/page.tsx",
+    "apps/web/app/boards/page.tsx",
+    "apps/web/app/globals.css",
+    "apps/web/app/layout.tsx",
+    "apps/web/app/page.tsx",
+    "apps/web/app/profile/page.tsx",
+    "apps/web/components/auth-screen.tsx",
+    "apps/web/components/board-list.tsx",
+    "apps/web/components/board-tools.tsx",
+    "apps/web/components/calendar-integrations.tsx",
+    "apps/web/components/card-dialog.tsx",
+    "apps/web/components/orbit-shell-ui.tsx",
+    "apps/web/plugins/codex-ide/ActivityFeed.tsx",
+    "apps/web/plugins/codex-ide/sidebar.css",
+    "apps/web/plugins/codex-ide/Sidebar.tsx",
+    "apps/web/plugins/records/ExtensionPage.tsx"
+  ]
+}

@@ -9,6 +9,8 @@ import {identifier,readResource,safePath,redact,noSecrets} from './security';
 import {ContextSource,hashContextText,hashContextValue} from './context-manifest';
 import {orbitContextRuntime,orbitArchitecturePrompt} from '../orbit-architecture';
 import {canExposeProjectResourceKind} from './runtime-code-policy';
+import {assertCurrentKnowledgeRecordSource} from './knowledge-record-host';
+import {agentResolutionPolicy} from './agent-resolution-policy';
 
 export function parseYaml(text:string):Record<string,unknown>{
   if(text.length>64000)throw new Error('Configuração excede 64 KB.');
@@ -24,7 +26,8 @@ export function parseMarkdown(text:string){
   return {metadata:match?parseYaml(match[1]):{},body:match?text.slice(match[0].length):text};
 }
 export const stringList=(value:unknown,name:string):string[]=>{if(value===undefined)return [];if(!Array.isArray(value)||value.length>30||value.some(x=>typeof x!=='string'||x.length>1000))throw new Error(`${name}: lista inválida.`);return [...new Set(value)] as string[]};
-export type Project={id:string;name:string;root:string;resourcesRoot:string;config:Record<string,unknown>;resources:Resource[];warnings:string[];contextWarnings?:string[];authorizationRoot?:string;configObservation?:{logicalPath:string;hash:string|null}};
+type ResourceObservation={resource:Resource;rawHash:string;logicalPath:string;permissions:string[];dependencies:string[]};
+export type Project={id:string;name:string;root:string;resourcesRoot:string;config:Record<string,unknown>;resources:Resource[];resourceObservations?:ResourceObservation[];resourceObservationOwner?:string;warnings:string[];contextWarnings?:string[];authorizationRoot?:string;configObservation?:{logicalPath:string;hash:string|null}};
 export type ContextSelectionScope={workspaceId?:string|null};
 
 @Injectable()
@@ -44,6 +47,7 @@ export class ProjectRegistry {
     try{
       for(const key of ['agents','skills','rules','knowledge','plugins','permissions'])stringList(config[key],key);
       if(config.default_executor!==undefined&&!identifier(config.default_executor))throw new Error('Executor padrão inválido.');
+      agentResolutionPolicy(config);
       if(config.permissions&&stringList(config.permissions,'permissions').some(x=>!permissions.includes(x as typeof permissions[number])))throw new Error('Permissão de projeto desconhecida.');
     }catch(error){warnings.push((error as Error).message);config={}}
     const contextWarnings=[...warnings];
@@ -54,23 +58,45 @@ export class ProjectRegistry {
         const directory=await safePath(resourcesRoot,kind,'directory');
         const entries=await readdir(directory,{withFileTypes:true});
         if(entries.length>100)warnings.push(`${kind}: limite de 100 recursos excedido.`);
+        entries.sort((left,right)=>left.name<right.name?-1:left.name>right.name?1:0);
         for(const entry of entries.slice(0,100)){
           const id=entry.name.replace(/\.(md|ya?ml)$/,'');
           if(entry.isFile()&&identifier(id)&&/\.(md|ya?ml)$/.test(entry.name))resources.push({id,name:id,kind,file:entry.name});
         }
       }catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')warnings.push(`${kind}: ${(error as Error).message}`)}
     }
-    const project={id:row.id,name:row.name,root,resourcesRoot,config,resources,warnings,contextWarnings,configObservation},invalid=new Set<string>();
+    const project:Project={id:row.id,name:row.name,root,resourcesRoot,config,resources,warnings,contextWarnings,configObservation};
+    const observations:ResourceObservation[]=[];
     for(const resource of resources){
-      try{const document=await this.document(project,resource.kind,resource.id);resource.name=document.name}
-      catch(error){invalid.add(`${resource.kind}/${resource.id}`);warnings.push(`${resource.kind}/${resource.id}: ${(error as Error).message}`)}
+      try{
+        const document=await this.document(project,resource.kind,resource.id);
+        resource.name=document.name;
+        const dependencies=(['skills','rules','knowledge'] as const).flatMap(kind=>stringList(document.metadata[kind],kind).map(id=>`document:${kind}/${id}`));
+        const logicalPath=relative(root,join(resourcesRoot,resource.kind,resource.file!)).replaceAll('\\','/');
+        observations.push({resource,rawHash:document.hash,logicalPath,permissions:stringList(document.metadata.permissions,'permissions'),dependencies});
+      }catch(error){warnings.push(`${resource.kind}/${resource.id}: ${(error as Error).message}`)}
     }
-    const exists=(kind:ResourceKind,id:string)=>resources.some(resource=>resource.kind===kind&&resource.id===id);
+    const identities=new Set(resources.map(resource=>`document:${resource.kind}/${resource.id}`));
+    const exists=(kind:ResourceKind,id:string)=>identities.has(`document:${kind}/${id}`);
     for(const kind of ['agents','skills','rules','knowledge'] as ResourceKind[])for(const id of stringList(config[kind],kind))if(!exists(kind,id))warnings.push(`${kind}: recurso ${id} não encontrado.`);
-    for(const resource of resources.filter(item=>item.kind==='agents'&&!invalid.has(`agents/${item.id}`))){
-      const agent=await this.document(project,'agents',resource.id);for(const kind of ['skills','rules','knowledge'] as ResourceKind[])for(const id of stringList(agent.metadata[kind],kind))if(!exists(kind,id))warnings.push(`agents/${resource.id}: ${kind}/${id} não encontrado.`)
+    for(const {resource,dependencies} of observations.filter(item=>item.resource.kind==='agents')){
+      for(const dependency of dependencies)if(!identities.has(dependency))warnings.push(`agents/${resource.id}: ${dependency.slice('document:'.length)} não encontrado.`);
     }
+    project.resourceObservations=observations;
+    project.resourceObservationOwner=user;
     return project;
+  }
+  /** Describe metadata from the same bounded discovery pass. Selected material
+   * is still read and revalidated by the execution path. */
+  contextCatalog(project:Project,user:string,granted:readonly string[],scope:ContextSelectionScope={}){
+    if(project.resourceObservationOwner!==user)throw new Error('Catálogo de contexto fora do escopo autorizado.');
+    const allowed=new Set(granted);
+    const visible=allowed.has('filesystem.read')?(project.resourceObservations??[]).filter(item=>item.resource.kind==='agents'||item.permissions.every(permission=>allowed.has(permission))):[];
+    const ids=new Set(visible.map(({resource})=>`document:${resource.kind}/${resource.id}`));
+    const resources=visible.map(({resource,rawHash,logicalPath,permissions,dependencies})=>({resource,reference:{id:`document:${resource.kind}/${resource.id}`,origin:'project_document',logicalPath,version:'sha256:'+rawHash,rawHash,scope:{runtimeId:orbitContextRuntime,projectId:project.id,actorId:user,workspaceId:scope.workspaceId??null},dependencies:dependencies.filter(id=>ids.has(id))},permissions}));
+    const configurationVersion=allowed.has('filesystem.read')?project.configObservation?.hash??null:null;
+    const catalogHash=hashContextValue({projectId:project.id,actorId:user,workspaceId:scope.workspaceId??null,configurationVersion,resources});
+    return {schemaVersion:1,projectId:project.id,resources,configurationVersion,catalogHash};
   }
   async document(project:Project,kind:ResourceKind,id:string):Promise<DocumentResource>{
     if(!identifier(id)||!project.resources.some(x=>x.id===id&&x.kind===kind))throw new Error(`${kind}: recurso ${id} não encontrado.`);
@@ -114,10 +140,13 @@ export class ProjectRegistry {
     const row=await this.db.one('SELECT id,name,local_path FROM ai_projects WHERE id=$1 AND owner_id=$2',[project.id,user]);
     if(!row||await realpath(row.local_path)!==await realpath(project.authorizationRoot||project.root))throw new Error('Projeto não encontrado ou sem acesso ao contexto.');
     const observed=await this.observeSelection(project,user,sources,scope);
+    const cardIds=[...new Set(observed.filter(source=>source.origin==='card'||source.origin==='linked_card').map(source=>source.resourceId))];
+    const cards=cardIds.length?await this.db.query<{id:string;title:string;description:string;card_revision:number;workspace_id:string}>(`SELECT c.id,c.title,c.description,c.card_revision,b.workspace_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN authorized_board_members m ON m.board_id=b.id WHERE c.id=ANY($1::uuid[]) AND m.user_id=$2 AND b.closed_at IS NULL AND c.archived_at IS NULL AND l.archived_at IS NULL AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[cardIds,user]):[];
+    const cardById=new Map(cards.map(card=>[card.id,card]));
     for(let index=0;index<observed.length;index++){
       const source=observed[index];
       if(source.origin==='card'||source.origin==='linked_card'){
-        const card=await this.db.one<{title:string;description:string;card_revision:number;workspace_id:string}>(`SELECT c.title,c.description,c.card_revision,b.workspace_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN authorized_board_members m ON m.board_id=b.id WHERE c.id=$1 AND m.user_id=$2 AND b.closed_at IS NULL AND c.archived_at IS NULL AND l.archived_at IS NULL AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[source.resourceId,user]);
+        const card=cardById.get(source.resourceId);
         observed[index]=!card||card.workspace_id!==(scope.workspaceId??null)?{...source,availability:'unavailable',contentHash:null}:{...source,availability:Number.isSafeInteger(card.card_revision)?'available':'unverified',version:Number.isSafeInteger(card.card_revision)?String(card.card_revision):null,contentHash:hashContextValue({title:redact(card.title),description:redact(card.description)})};
       }else if(source.origin==='host_architecture')observed[index]={...source,contentHash:hashContextText(orbitArchitecturePrompt)};
       else if(source.origin!=='project_file'&&source.origin!=='project_document')observed[index]={...source,availability:'unverified'};
@@ -131,6 +160,7 @@ export class ProjectRegistry {
       if(source.origin!=='project_file'&&source.origin!=='project_document'){observed.push(source);continue}
       if(!source.logicalPath)throw new Error('Fonte de contexto sem caminho lógico.');
       try{
+        if(source.type==='knowledge_record')await assertCurrentKnowledgeRecordSource(project.root,source);
         const raw=await readResource(project.root,source.logicalPath);
         const body=source.origin==='project_document'?(/\.ya?ml$/.test(source.logicalPath)?'':parseMarkdown(raw).body):raw;
         observed.push({...source,contentHash:source.id==='project:configuration'?hashContextValue(parseYaml(raw)):source.provenance?.selectionOnly?hashContextValue({skills:stringList(parseMarkdown(raw).metadata.skills,'skills')}):hashContextText(redact(body)),availability:'available',provenance:{...source.provenance,rawHash:hashContextText(raw)},observedAt:new Date().toISOString()});
@@ -145,7 +175,7 @@ export class ProjectRegistry {
       if(before.availability!==after.availability||before.contentHash!==after.contentHash||(before.provenance?.rawHash??null)!==(after.provenance?.rawHash??null))throw new Error('Uma fonte selecionada mudou durante a composição do contexto.');
     }
   }
-  async skillPrompt(id:string,user:string,additionalSkills:string[]=[],additionalAgent?:string|null,scope:ContextSelectionScope={},checkoutProject?:Project){
+  async skillPrompt(id:string,user:string,additionalSkills:string[]=[],additionalAgent?:string|null,scope:ContextSelectionScope={},checkoutProject?:Project,principalAgentId?:string){
     const project=checkoutProject||await this.get(id,user);
     if(project.id!==id)throw new Error('Identidade do projeto de contexto incompatível.');
     const fatalWarnings=project.contextWarnings??project.warnings;
@@ -153,17 +183,21 @@ export class ProjectRegistry {
     const sources:ContextSource[]=[await this.configurationSource(project,user,scope)];
     const execution=project.config.execution&&typeof project.config.execution==='object'&&!Array.isArray(project.config.execution)?project.config.execution as Record<string,unknown>:{};
     const skills=[...stringList(project.config.skills,'skills'),...stringList(execution.skills,'execution.skills'),...additionalSkills];
-    const agentIds=[...new Set([execution.agent,additionalAgent].filter((agent):agent is string=>agent!==undefined&&agent!==null&&agent!==''))];
+    const agentIds=principalAgentId?[principalAgentId]:[...new Set([execution.agent,additionalAgent].filter((agent):agent is string=>agent!==undefined&&agent!==null&&agent!==''))];
+    let principalText='';
     for(const agentId of agentIds){
       if(!identifier(agentId))throw new Error('Agente configurado inválido.');
       const agent=await new AgentRegistry(this).resolve(project,agentId);
-      sources.push({...this.documentSource(project,agent,user,scope,'skill_selection_agent'),contentHash:hashContextValue({skills:stringList(agent.metadata.skills,`agent/${agentId}.skills`)}),provenance:{rawHash:agent.hash,selectionOnly:true}});
+      if(principalAgentId){
+        sources.push(this.documentSource(project,agent,user,scope,'principal_agent'));
+        principalText=`## Agente principal do projeto: ${agent.id}\n${redact(agent.body)}`;
+      }else sources.push({...this.documentSource(project,agent,user,scope,'skill_selection_agent'),contentHash:hashContextValue({skills:stringList(agent.metadata.skills,`agent/${agentId}.skills`)}),provenance:{rawHash:agent.hash,selectionOnly:true}});
       skills.push(...stringList(agent.metadata.skills,`agent/${agentId}.skills`));
     }
     const unique=[...new Set(skills)];
     const documents=await Promise.all(unique.map(skillId=>new SkillRegistry(this).resolve(project,skillId)));
     for(const document of documents)sources.push(this.documentSource(project,document,user,scope,'selected_skill'));
-    const text=documents.map(skill=>`## Skill do projeto: ${skill.id}\n${redact(skill.body)}`).join('\n\n');
+    const text=[principalText,...documents.map(skill=>`## Skill do projeto: ${skill.id}\n${redact(skill.body)}`)].filter(Boolean).join('\n\n');
     if(text.length>60000)throw new Error('As skills do projeto excedem o limite de contexto de 60 KB.');
     await this.assertSelectionUnchanged(project,user,sources,scope);
     return {skills:unique,text,sources,assemblyPolicy:'orbit-skill-prompt/1',configuration:{projectConfigurationHash:hashContextValue(project.config),skills:unique,agents:agentIds}};

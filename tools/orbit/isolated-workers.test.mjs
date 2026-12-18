@@ -42,7 +42,9 @@ test('actual queues route only to the pinned isolated checkout, preserving revis
  const ledger=new Map(),aiRuns=new Map(),calls=[];let latestRun,service,currentRevision=1;
  t.after(async()=>{for(let attempt=0;attempt<400&&[...aiRuns.values()].some(x=>['queued','running'].includes(x.status));attempt++)await pause(25);assert.equal([...aiRuns.values()].some(x=>['queued','running'].includes(x.status)),false,'do not delete a fixture with a live worker');const guards=`/tmp/orbit-write-coordination-${process.getuid()}`;if(existsSync(guards))for(const name of readdirSync(guards)){if(!name.endsWith('.json'))continue;const path=join(guards,name);let marker;try{marker=JSON.parse(readFileSync(path,'utf8'))}catch{continue}if(!ledger.has(marker.runId))continue;if(marker.roots.every(x=>x.path.startsWith(directory+'/'))){assert.equal(marker.pid,process.pid);rmSync(path);}}assert.equal(existsSync(join(directory,'no-codex-home')),false);for(const key of keys){if(saved[key]===undefined)delete process.env[key];else process.env[key]=saved[key]}rmSync(directory,{recursive:true,force:true});});
  const card=()=>({id:cardId,title:'Fixture',description:'Pinned demand',board_id:'board',workspace_id:workspaceId,card_revision:currentRevision,ai_execution_mode:'bypass',ai_project_id:projectId,ai_model:'fake',ai_effort:'high'});
+ const developmentFacet={revision:1,content_hash:'a'.repeat(64),content:{objective:'Fixture objective',expected_result:'Fixture result',acceptance_criteria:['Fixture acceptance']},origin:'manual',provenance:{}};
  const query=async(sql,args=[])=>{
+  if(sql.trimStart().startsWith('SELECT f.revision'))return [developmentFacet];
   if(sql.includes('pg_try_advisory_lock'))return [{locked:true}];
   if(sql.includes('FROM isolated_run_checkouts'))return ledger.has(args[1])?[ledger.get(args[1])]:[];
   if(sql.startsWith('INSERT INTO isolated_run_checkouts')){if(ledger.has(args[1]))return [];ledger.set(args[1],{queue:args[0],run_id:args[1],card_id:args[2],card_revision:args[3],project_id:args[4],workspace_id:args[5],owner_id:args[6],identity:JSON.parse(args[7]),state:'preparing',evidence:{}});return [{run_id:args[1]}]}
@@ -51,6 +53,7 @@ test('actual queues route only to the pinned isolated checkout, preserving revis
   if(sql.includes('SELECT c.id')||sql.includes('SELECT c.*'))return [card()];
   if(sql.includes('FROM ai_projects'))return [{id:projectId,name:'Fixture',local_path:workspace,is_internal_orbit:false}];
   if(sql.includes('SELECT card_revision FROM cards'))return [{card_revision:currentRevision}];
+  if(sql.includes('FROM card_execution_configs'))return [config];
   if(sql.startsWith("SELECT cancel_requested FROM card_runs WHERE id=$1 AND worker_id=$2 AND status='running'"))return [{cancel_requested:false}];
   if(sql.includes('request_key=$2'))return [...aiRuns.values()].filter(x=>x.request_key===args[1]);
   if(sql.startsWith('INSERT INTO card_ai_runs')){latestRun=randomUUID();aiRuns.set(latestRun,{id:latestRun,project_id:projectId,model:'fake',effort:'high',status:'queued',checkout_request:args[10]?JSON.parse(args[10]):undefined,request_key:args[11]});return [{id:latestRun}]}
@@ -76,15 +79,15 @@ test('actual queues route only to the pinned isolated checkout, preserving revis
  const generic=new CardExecutionService(db,features,projects,bus,new PluginRegistry(),{});
  let terminal;
  Object.assign(generic.runs,{stage:async()=>{},finish:async(run,status,result,error)=>{terminal={status,result,error}}});
- const config={...emptyConfig(),project_id:projectId,executor:'plugin',action:'fixture',permissions:[],context:{}};
+ const config={...emptyConfig(),enabled:true,project_id:projectId,executor:'plugin',action:'fixture',permissions:[],context:{write_scope:['shared.txt']}};
  Object.assign(generic,{resolved:async()=>({project,context:{workingDirectory:workspace,prompt:'Fixture',resources:[]},executor:{id:'plugin',execute:async input=>{calls.push({queue:'generic',path:input.projectRoot});assert.notEqual(input.projectRoot,workspace);currentRevision=2;writeFileSync(join(input.projectRoot,'shared.txt'),'generic result\n');return {summary:'done',outputs:[]}}}})});
  const {captureIsolationRequest}=require(join(root,'forge/app/apps/api/src/execution/isolated-checkout.ts'));
  const request=await captureIsolationRequest({...project,workspace_id:workspaceId}),genericRun=randomUUID();
- await generic.processRun({id:genericRun,card_id:cardId,card_revision:1,project_id:projectId,user_id:userId,executor:'plugin',action:'fixture',status:'running',input:{config,card:{id:cardId,title:'Fixture',description:'Pinned demand'},checkout_request:request}});
+ await generic.processRun({id:genericRun,card_id:cardId,card_revision:1,project_id:projectId,user_id:userId,executor:'plugin',action:'fixture',status:'running',input:{config,card:{id:cardId,title:'Fixture',card_revision:1},development_facet:developmentFacet,checkout_request:request}});
  assert.equal(terminal.status,'success',terminal.error);assert.equal(ledger.get(genericRun).card_revision,1);assert.equal(currentRevision,2);assert.equal(ledger.get(genericRun).evidence.integration,'not_integrated');
  const staleRun=randomUUID(),beforeStale=calls.length;
- await generic.processRun({id:staleRun,card_id:cardId,card_revision:1,project_id:projectId,user_id:userId,executor:'plugin',action:'fixture',status:'running',input:{config,card:{id:cardId,title:'Fixture',description:'Pinned demand'},checkout_request:request}});
- assert.equal(terminal.status,'failed');assert.match(terminal.error,/revisão|reconciliação/);assert.equal(calls.length,beforeStale,'queued stale revision must not invoke an executor');assert.equal(ledger.get(staleRun).evidence.executorStatus,'failed');
+ await generic.processRun({id:staleRun,card_id:cardId,card_revision:1,project_id:projectId,user_id:userId,executor:'plugin',action:'fixture',status:'running',input:{config,card:{id:cardId,title:'Fixture',card_revision:1},development_facet:developmentFacet,checkout_request:request}});
+ assert.equal(terminal.status,'failed');assert.match(terminal.error,/revisão|reconciliação|snapshot de desenvolvimento/i);assert.equal(calls.length,beforeStale,'queued stale revision must not invoke an executor');assert.equal(ledger.has(staleRun),false,'a stale run is rejected before acquiring an isolated checkout');
  let ask=false;
  service=new PromptSessionsService(db,features,{isAvailable:()=>true,execute:async(_prompt,path,_model,_effort,_progress,session)=>{
    calls.push({queue:'prompt',path,session});assert.notEqual(path,workspace);
@@ -102,6 +105,6 @@ test('actual queues route only to the pinned isolated checkout, preserving revis
  await service.execute(cardId,userId,{instruction:'yes'},undefined,{...waiting,output:waiting.output,multiple_agents:true,codex_session_id:'isolated-session'});await wait(question.id,'success');
  assert.equal(calls.at(-1).path,path);assert.equal(calls.at(-1).session,'isolated-session');
  assert.equal(readFileSync(join(workspace,'shared.txt'),'utf8'),'baseline\n');assert.equal(git('status','--porcelain'),'');assert.equal(git('rev-parse','HEAD'),head);
- assert.equal(ledger.size,4);assert.ok([...ledger.values()].every(x=>x.state==='preserved'&&x.evidence.integration==='not_integrated'));
+ assert.equal(ledger.size,3,'the stale run is rejected before isolated checkout allocation');assert.ok([...ledger.values()].every(x=>x.state==='preserved'&&x.evidence.integration==='not_integrated'));
 });
 

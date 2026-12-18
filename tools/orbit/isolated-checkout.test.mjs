@@ -7,12 +7,13 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { join, relative, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import {assertPostgres16TestBin,pg16TestBin} from './pg16-test-bin.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const filename = fileURLToPath(import.meta.url);
 const require = createRequire(join(root, 'forge/app/package.json'));
 const modulePath = join(root, 'packages/orbit-core/src/execution/isolated-checkout.ts');
-const pgBin = '/usr/lib/postgresql/16/bin';
+const pgBin = pg16TestBin();
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const quote = value => `'${value.replaceAll("'", "'\\''")}'`;
 const sha256 = value => createHash('sha256').update(value).digest('hex');
@@ -32,6 +33,7 @@ function assertOwnedPath(directory, target) {
 }
 
 async function isolatedPostgres(t) {
+  assertPostgres16TestBin(pgBin);
   assert.ok(existsSync(join(pgBin, 'initdb')), 'native PostgreSQL 16 is required; no DATABASE_URL fallback');
   const directory = mkdtempSync(join(tmpdir(), 'orbit-isolated-checkout-pg-'));
   const data = join(directory, 'database'), socket = join(directory, 'socket'), storage = join(directory, 'worktrees');

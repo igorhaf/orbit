@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "record": {
+    "path": "Data Doc/Knowledge Records/shared/product-registry-health/d9f7e0a113279ae74f27658a14e60ce227246be6905e37f48090f65246901e61.json",
+    "digest": "d9f7e0a113279ae74f27658a14e60ce227246be6905e37f48090f65246901e61",
+    "revision": 1,
+    "runtime": "shared"
+  },
+  "check": "passed",
+  "historyPreserved": true
+}

@@ -1,0 +1,33 @@
+{
+  "name": "@orbit/observability-source",
+  "version": "1.0.20",
+  "private": true,
+  "description": "Optional read-only product telemetry adapters for the Forge OAM.",
+  "files": [
+    "src"
+  ],
+  "orbit": {
+    "format": 1,
+    "distribution": "source-projection",
+    "files": [
+      {
+        "source": "src/contract.ts",
+        "target": "apps/api/src/product-observability-contract.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo",
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/product-native-observability.ts",
+        "target": "apps/api/src/product-native-observability.ts",
+        "runtimes": [
+          "rumo",
+          "gastro-oceanica"
+        ]
+      }
+    ]
+  }
+}

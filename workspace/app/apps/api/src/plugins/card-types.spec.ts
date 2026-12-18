@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {HttpException} from '@nestjs/common';
-import {CardTypesService} from './card-types';
+import {MetadataScanner} from '@nestjs/core/metadata-scanner';
+import {PATH_METADATA} from '@nestjs/common/constants';
+import {CardTypesController,CardTypesService} from './card-types';
 
 const board='00000000-0000-0000-0000-000000000001';
+
+test('Workspace card-type controller exposes inherited base routes and its migration routes',()=>{
+ const prototype=CardTypesController.prototype;
+ const routes=new MetadataScanner().getAllMethodNames(prototype).map(name=>Reflect.getMetadata(PATH_METADATA,prototype[name as keyof CardTypesController])).filter(Boolean);
+ assert.deepEqual(new Set(routes),new Set(['boards/:id/card-types','cards/:id/type','card-types/config','card-types/migration-preview','card-types/audit','card-types/migrate']));
+});
 const card='00000000-0000-0000-0000-000000000002';
 const declarations=[
  {id:'plugin-a',name:'Plugin A',contributions:{cardTypes:[{id:'type-a',name:'Tipo A',description:'A',slots:[]}]}},

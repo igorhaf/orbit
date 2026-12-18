@@ -171,7 +171,8 @@ export class PluginRegistry {
   setInstalled(id:string,installed:boolean){this.getById(id);this.assertCodeDevelopmentChainCanBeEnabled(id,installed);this.installationOverrides.set(id,installed);if(installed)this.uninstalled.delete(id);else this.uninstalled.add(id)}
   isInstalled(id:string){return this.items.has(id)&&!this.isHidden(id)}
   private isHidden(id:string){const explicitlyInstalled=this.installationOverrides.get(id);return this.uninstalled.has(id)||!canExposeAiCodeDevelopmentPlugin(this.runtimeId,id)||!canExposeAssistiveAiPlugin(this.runtimeId,id)||!canExposeCentralIntegrationPlugin(this.runtimeId,id,explicitlyInstalled??(this.runtimeId==='dev'))||new Set((process.env.ORBIT_HIDDEN_PLUGINS||'').split(',').map(value=>value.trim()).filter(Boolean)).has(id)}
-  routePlugin(path:string){return [...this.items.values()].find(plugin=>plugin.handlesRoute?.(path))?.id}
+  routePlugins(path:string){return [...this.items.values()].filter(plugin=>plugin.handlesRoute?.(path)).map(plugin=>plugin.id)}
+  routePlugin(path:string){return this.routePlugins(path)[0]}
   dependencyChain(id:string,requireRegistered=true,trail:string[]=[]):string[]{
     if(trail.includes(id))throw new Error(`Dependência circular: ${[...trail,id].join(' → ')}`);
     const plugin=this.items.get(id);if(!plugin){if(requireRegistered)throw new Error(`Dependência não instalada: ${id}`);return []}
@@ -190,10 +191,13 @@ export class PluginRegistry {
     if(ids.some(id=>!resolved.includes(id)))throw new Error('Plugin sem layout de cartão.');return resolved;
   }
 
-  setEnabled(id:string,enabled:boolean){
+  assertCanSetEnabled(id:string,enabled:boolean){
     this.getById(id);
     this.assertCodeDevelopmentChainCanBeEnabled(id,enabled);
     assertAiCodeDevelopmentPluginCanBeEnabled(this.runtimeId,id,enabled);
+  }
+  setEnabled(id:string,enabled:boolean){
+    this.assertCanSetEnabled(id,enabled);
     if(enabled)this.disabled.delete(id);else this.disabled.add(id)
   }
   list(){return [...this.items.values()].filter(plugin=>!this.isHidden(plugin.id))}
@@ -226,10 +230,55 @@ export class PluginRegistry {
     }
     // Delivery attestation belongs to the host/adapter, never to a plugin action.
     const execution=Object.fromEntries(Object.entries(input).filter(([key])=>!['contextDelivery','contextBridge'].includes(key))) as ExecutionInput;
-    const action=this.validate(integration,input.permissions);await this.authorizeAction?.(integration.plugin,integration.action,input.userId);const output=await action.execute(integration.config||{},{userId:input.userId,projectId:input.projectId,cardId:input.cardId,runId:input.runId,connectionId:integration.connection_id,execution,services,logger:{info(){},warn(){}}});
+    const action=this.validate(integration,input.permissions);
+    await this.authorizeAction?.(integration.plugin,integration.action,input.userId);
+    await lease?.assertActive();
+    if(!this.isEnabled(integration.plugin))throw new Error(`O plugin ${integration.plugin} está desativado.`);
+    const output=await action.execute(integration.config||{},{userId:input.userId,projectId:input.projectId,cardId:input.cardId,runId:input.runId,connectionId:integration.connection_id,execution,services,logger:{info(){},warn(){}}});
     await lease?.assertActive();
     if(action.outputSchema&&!this.ajv.validate(action.outputSchema,output))throw new Error('Saída do plugin inválida.');return output;
   }
+  /** Operational discovery is scoped to effective permissions and the enabled dependency graph. */
+  discover(permissions:readonly string[],allowedPlugins?:readonly string[]){
+    const grants=new Set(permissions),allowed=allowedPlugins===undefined?null:new Set(allowedPlugins);
+    const permits=(required:readonly string[]=[])=>grants.has('*')||required.every(permission=>grants.has(permission));
+    return this.list().filter(plugin=>this.isEnabled(plugin.id)&&(!allowed||allowed.has(plugin.id))).flatMap(plugin=>{
+      const capabilities=(plugin.capabilities||[]).filter(capability=>permits(capability.permissions));
+      const accessible=new Set(capabilities.map(capability=>capability.id));
+      const actions=(plugin.actions||[]).filter(action=>Boolean(action.execute)&&permits(action.permissions)&&(action.requiredCapabilities||[]).every(id=>accessible.has(id)))
+        .map(({id,name,description,permissions,requiredCapabilities,inputSchema,outputSchema})=>({id,name,description,permissions,requiredCapabilities,inputSchema,outputSchema}));
+      if(!capabilities.length&&!actions.length)return [];
+      const {id,name,version,description,parentPlugin,dependencies}=plugin;
+      return [{id,name,version,description,parentPlugin,dependencies:dependencies||[],capabilities,actions}];
+    });
+  }
   catalog(){return this.list().map(p=>({id:p.id,name:p.name,version:p.version,description:p.description,parentPlugin:p.parentPlugin,children:this.list().filter(child=>child.parentPlugin===p.id).map(child=>child.id),blockedBy:this.blockedBy(p.id),dependents:this.dependents(p.id),status:this.disabled.has(p.id)?"disabled":this.isEnabled(p.id)?"active":"blocked",dependencies:p.dependencies||[],configuredEnabled:!this.disabled.has(p.id),enabled:this.isEnabled(p.id),configurable:Boolean(p.configurable||p.configuration?.length),capabilities:p.capabilities,actions:(p.actions||[]).map(({id,name,permissions,requiredCapabilities,inputSchema,outputSchema})=>({id,name,permissions,requiredCapabilities,inputSchema,outputSchema})),connectionProvider:p.connectionProvider,contributions:p.contributions||{}}))}
 }
+
+export function resolvePluginRoute(registry: Pick<PluginRegistry, 'routePlugins' | 'isEnabled'>, path: string, hostOwner?:string) {
+  // A host-owned override identifies a deliberately different implementation of an endpoint.
+  const owners=hostOwner?[hostOwner]:registry.routePlugins(path);
+  const pluginId=owners[0];
+  return { pluginId, enabled: owners.every(owner=>registry.isEnabled(owner)) };
+}
+
+/** Compatibility aliases for shared connectors; product-only ownership is supplied by the host. */
+export function resolveHostPluginRoute(registry:Pick<PluginRegistry,'routePlugins'|'isEnabled'>,path:string,options:{override?:string;additionalOwner?:string}={}){
+  if(options.override)return {...resolvePluginRoute(registry,path,options.override),message:undefined};
+  const owners=registry.routePlugins(path);
+  const under=(prefix:string)=>path===prefix||path.startsWith(prefix+'/');
+  const aliases:[string,string][]=[['/github','github'],['/git','git'],['/delivery','delivery'],['/google/drive','google_drive'],['/dropbox','dropbox'],['/calendar/google','google_calendar'],['/calendar/microsoft','outlook_calendar']];
+  const alias=aliases.find(([prefix])=>under(prefix))?.[1];
+  if(alias)owners.push(alias);
+  else if(!owners.length&&under('/workspaces'))owners.push('workspaces');
+  else if(!owners.length&&(under('/planner')||path==='/ai/schedule'))owners.push('planner');
+  else if(under('/mail')){
+    const provider=path.split('/')[2];
+    if(provider==='gmail'||provider==='outlook_mail')owners.push(provider);
+    else if(!registry.isEnabled('gmail')&&!registry.isEnabled('outlook_mail'))return {pluginId:owners[0],enabled:false,message:'Os plugins de e-mail estão desativados.'};
+  }
+  if(options.additionalOwner)owners.push(options.additionalOwner);
+  return {pluginId:owners[0],enabled:[...new Set(owners)].every(owner=>registry.isEnabled(owner)),message:undefined};
+}
+
 export function filesystemPlugin():PluginDefinition{return {id:'filesystem',name:'Arquivos do projeto',version:'1.0.0',capabilities:[{id:'filesystem.read',name:'Ler arquivos',permissions:['filesystem.read']}],actions:[{id:'read',name:'Ler arquivo',permissions:['filesystem.read'],requiredCapabilities:['filesystem.read'],inputSchema:{type:'object',properties:{path:{type:'string',minLength:1,maxLength:1000}},required:['path'],additionalProperties:false},async execute(config,context){const input=context.execution;if(!input)throw new Error('Contexto de execução ausente.');return {type:'text',label:String(config.path),value:await readResource(input.projectRoot,String(config.path))}}}]}}

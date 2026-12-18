@@ -117,11 +117,11 @@ function adaptBootstrapMigration(files, sourceApp) {
 }
 
 function adaptContextRuntime(files, sourceApp, id, productName, sharedPackages) {
-  const path = 'apps/api/src/orbit-architecture.ts';
+  const path = files.has('apps/api/src/runtime-identity.ts') ? 'apps/api/src/runtime-identity.ts' : 'apps/api/src/orbit-architecture.ts';
   if (!files.has(path)) return [];
   if (sharedPackages.some(pkg => pkg.files.some(file => file.target === path))) throw new Error('A identidade de contexto é do runtime; separe-a da fonte compartilhada antes de gerar outro produto.');
   const original = files.get(path).toString();
-  const runtimeDeclaration = /^export const orbitContextRuntime\s*=\s*(['"])[^'"\r\n]+\1;[ \t]*(?=\r?$)/gm;
+  const runtimeDeclaration = /^export const orbitContextRuntime(?:\s*:\s*string)?\s*=\s*(['"])[^'"\r\n]+\1;[ \t]*(?=\r?$)/gm;
   const runtimeMatches = [...original.matchAll(runtimeDeclaration)];
   if (runtimeMatches.length > 1 || (!runtimeMatches.length && /\borbitContextRuntime\b/.test(original))) throw new Error('Identidade de contexto do runtime ambígua ou declaração não suportada.');
   const runtimeReplacement = `export const orbitContextRuntime: string=${JSON.stringify(id)};`;
@@ -195,7 +195,7 @@ function productEnvironment(source, profile, destination) {
     WEB_ORIGIN: `http://localhost:${profile.ports.web}`,
     ORBIT_API_PROXY_URL: `http://127.0.0.1:${profile.ports.api}`,
     ORBIT_NATIVE_ROOT: resolve(destination, 'app'), ORBIT_DEVELOPMENT_ROOT: resolve(destination, 'app'),
-    NEXT_PUBLIC_API_URL: '', THEME: profile.theme, NEXT_PUBLIC_ORBIT_THEME: profile.theme,
+    NEXT_PUBLIC_API_URL: '', ORBIT_RUNTIME_INVENTORY_SECRET: '', THEME: profile.theme, NEXT_PUBLIC_ORBIT_THEME: profile.theme,
   };
   let content = source || '';
   for (const [key, value] of Object.entries(values)) {
@@ -286,7 +286,7 @@ async function product(args, context) {
   const { positionals, flags } = options(args);
   assertFlags(flags, ['target', 'name', 'plugins', 'web-port', 'api-port', 'theme', 'base']);
   const [id] = positionals;
-  if (positionals.length !== 1 || !slugPattern.test(id || '')) throw new Error('Use generate product <slug> [--base core] [--plugins id,id] [--write].');
+  if (positionals.length !== 1 || !slugPattern.test(id || '') || id.length > 48) throw new Error('Use generate product <slug> [--base core] [--plugins id,id] [--write].');
   if (flags.base && flags.base !== 'core') throw new Error('A base de produto autorizada é core.');
   const productName = flags.name === undefined ? defaultProductName(id) : flags.name.trim();
   if (!productName || Array.from(productName).length > 80 || /[\u0000-\u001f\u007f]/u.test(productName)) throw new Error('--name precisa conter de 1 a 80 caracteres sem controles.');
@@ -360,10 +360,10 @@ async function product(args, context) {
     if (existsSync(safePath(context.root, web))) copyPlugin(web, `app/plugins/${pluginId}/web`);
     const physical = Object.fromEntries([...files].filter(([path]) => path.startsWith(`app/plugins/${pluginId}/`)).map(([path, bytes]) => [path.slice(4), sha(bytes)]));
     if (!Object.keys(physical).length) throw new Error(`Plugin ${pluginId} sem fonte física.`);
-    hostPlugins.push({ id: plugin.id, version: plugin.version, dependencies: (plugin.dependencies || []).map(d => typeof d === 'string' ? d : d.id), coreCompatibility: compatibility, capabilities: plugin.capabilities || [], permissions: plugin.permissions || [], actions: plugin.actions || [], contributions: plugin.contributions || {}, kind: 'metadata', files: physical });
+    hostPlugins.push({ id: plugin.id, name: plugin.name, parentPlugin: plugin.parentPlugin ?? null, version: plugin.version, dependencies: (plugin.dependencies || []).map(d => typeof d === 'string' ? d : d.id), coreCompatibility: compatibility, capabilities: plugin.capabilities || [], permissions: plugin.permissions || [], actions: plugin.actions || [], contributions: plugin.contributions || {}, kind: 'metadata', files: physical });
   }
   files.set('app/plugins/manifest.json', json({ format: 1, coreVersion: core.version, coreApiVersion: approval.versions.coreApi, plugins: hostPlugins }));
-  files.set('app/apps/api/core-host-version.json', json({ coreVersion: core.version, coreApiVersion: approval.versions.coreApi }));
+  files.set('app/apps/api/core-host-version.json', json({ runtimeId: id, coreVersion: core.version, coreApiVersion: approval.versions.coreApi }));
   const profile = { schemaVersion: 1, id, name: productName, app: `${destinationPath}/app`, basedOn: 'core', coreValidationEnvironment: 'core', theme, aiPolicy: 'assistive-only', aiCodeDevelopment: false, ports, database: { name: `orbit_${id.replaceAll('-', '_')}` }, plugins: { requested: selected, enabled, disabled: catalog.plugins.map(plugin => plugin.id).filter(plugin => !enabled.includes(plugin)).sort() } };
   files.set('product.profile.json', json(profile));
   const environment = productEnvironment('', profile, destination);

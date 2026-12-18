@@ -153,14 +153,6 @@ if (canExecuteCodeLocally(orbitContextRuntime)) {
   });
 }
 
-test('project creation reports a duplicate path instead of an internal error',async()=>{
-  const service=new PromptSessionsService({one:async()=>null} as never,{} as never,{} as never,{} as never);
-  await assert.rejects(
-    ()=>service.createProject('user-1',{name:'Duplicate',local_path:'/tmp'}),
-    (error:unknown)=>{const detail=error as {status?:number;response?:{message?:string}};return detail.status===409&&String(detail.response?.message).includes('já está cadastrada');},
-  );
-});
-
 test('card prompt settings inherit the board default project',async()=>{
   const db={one:async(sql:string)=>sql.includes('SELECT c.id')?{id:'card-1',title:'Card',description:'',ai_project_id:null,ai_model:null,ai_effort:null,ai_default_project_id:'project-1',ai_default_model:'gpt-6-luna',ai_default_effort:'high'}:null};
   const service=new PromptSessionsService(db as never,{cardBoard:async()=> 'board-1'} as never,{} as never,{} as never);

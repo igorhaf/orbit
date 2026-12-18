@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "runtime": "shared",
+      "revision": 13,
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/9951da0bbd61c84c9a4f3ab24ff5393d30dd14d07221c63b1e5b50c5f2a4f6a9.json"
+    }
+  ],
+  "technicalReview": "passed",
+  "historyPreserved": true
+}

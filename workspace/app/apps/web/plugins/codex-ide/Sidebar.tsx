@@ -5,10 +5,10 @@ import {createPortal} from 'react-dom';
 import {Activity,ArrowUp,Maximize2,Minimize2,Terminal,X} from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import {api,getToken,send} from '@/lib/api';
+import {api,getToken,send,type CardFacets} from '@/lib/api';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 import {ActivityFeed} from './ActivityFeed';
-import {createPostRunReconciler,reconciliationExecutionKey,type PostRunResult} from './reconciliation-execution';
+import {createPostRunReconciler,reconciliationExecutionTarget,reconciliationRunRequest,type ReconciliationExecutionTarget,type PostRunResult} from './reconciliation-execution';
 import {Modal} from '@/components/ui';
 import './sidebar.css';
 
@@ -20,12 +20,45 @@ function reconciliationOptionsPath(environment:string){
 type ReconciliationTarget={id:string;name:string;boardId:string;boardTitle:string;planningAvailable:boolean;projectName?:string};
 type PlanningSession={id:string;projectId:string;title:string;createdAt:string;environmentId:string;boardId:string};
 type PlanningRead={thread:{id:string;turns:Array<{id:string;status:string;items:Array<{id:string;type:string;text?:string;content?:Array<{text?:string}>}>}>};activeTurnId:string|null;partials:Array<{id:string;text:string}>};
-type ReconciliationResult={environment:{id:string;name:string};boardId:string;boardTitle:string;summary:string;truncated:boolean;reconciliationStatus?:'applying'|'completed'|'partial'|'failed';reconciliationId?:string;context?:{algorithm:string;candidateCount:number;indexedCount:number;expanded:boolean;reviewed:boolean;manifestHash:string};cards:Array<{id:string;title:string;state:'changed'|'created'|'reconciled'|'archived'|'kept'|'failed';reason:string;href:string;version?:{from:number|null;to:number|null};excerpt?:{before:string|null;after:string|null}}>};
+type ReconciliationResult={environment:{id:string;name:string};boardId:string;boardTitle:string;summary:string;truncated:boolean;reconciliationStatus?:'applying'|'completed'|'partial'|'failed';reconciliationId?:string;context?:{algorithm:string;candidateCount:number;indexedCount:number;expanded:boolean;reviewed:boolean;manifestHash:string};cards:Array<{id:string;title:string;state:'changed'|'created'|'reconciled'|'archived'|'kept'|'failed';reason:string;href:string;version?:{from:number|null;to:number|null};facetVersion?:{facet:string;from:number|null;to:number|null};excerpt?:{before:string|null;after:string|null}}>};
 type ReconciliationMemory=Array<{role:'user';text:string}|{role:'assistant';summary:string;cards:Array<{id:string;title:string;state:string;version?:{from:number|null;to:number|null}}>} >;
 type EvidenceFile={path:string;status:string;before:{sha256?:string;binary?:boolean}|null;after:{sha256?:string;binary?:boolean}|null;content_status?:string;content?:{before:string|null;after:string|null;redacted:boolean}};
 type FileScopeEvidence={version:number;status:string;reason?:string;observation?:string;truncated?:boolean;files?:EvidenceFile[]};
-type ConsoleExecution={status:'preparing'|'choose'|'queued'|'running'|'success'|'failed'|'blocked';candidates?:Array<{id:string;title:string}>;cardId?:string;runId?:string;detail?:string;evidence?:FileScopeEvidence|null;postRun?:PostRunResult;postRunError?:string;logsCursor?:string;logs?:Array<{stage:string;message:string;created_at?:string}>};
+type RunStatus='queued'|'running'|'success'|'failed'|'cancelled';
+type RunDecision={schemaVersion:number;cardRevision:number;developmentFacet:{revision:number};principalAgent:{id:string|null;status:string;strategy?:string};executor:string;action:string;context:{manifestId:string};sources:Array<{availability:string;id?:string;type?:string;version?:string|null}>;model:{id:string|null;status:string;receipt?:{strategy:string}}};
+type RunUsage={status:string;observed:{input:number;output:number;cachedInput:number;total:number}|null;budgetStatus:string};
+type RunDetail={card_id?:string;status:string;stage:string;error?:string|null;logs:Array<{stage:string;message:string;created_at?:string}>;logsCursor?:string;logsHasMore?:boolean;input?:{execution_decision?:RunDecision};output?:{fileScopeEvidence?:FileScopeEvidence|null;aiUsage?:RunUsage}|null};
+function runStatus(status:string):RunStatus{return status==='success'||status==='failed'||status==='cancelled'||status==='running'?status:'queued';}
+type ConsoleExecution={existing?:boolean;status:'preparing'|'choose'|'blocked'|RunStatus;stage?:string;decision?:RunDecision;usage?:RunUsage;observationPaused?:boolean;observationError?:string;candidates?:ReconciliationExecutionTarget[];cardId?:string;runId?:string;detail?:string;evidence?:FileScopeEvidence|null;postRun?:PostRunResult;postRunError?:string;logsCursor?:string;logs?:Array<{stage:string;message:string;created_at?:string}>};
 type Message={id:string;role:'user'|'assistant';text:string;environmentId:string;result?:ReconciliationResult;execute?:boolean;execution?:ConsoleExecution};
+
+type TrajectoryEvent={id:string;product:string;component:string;phase:string;status:string;observed_at:string;card_id:string|null;run_id:string|null};
+type TrajectorySnapshot={status:'available'|'partial'|'unavailable';cardId:string|null;runId:string|null;events:TrajectoryEvent[]};
+function ExecutionTelemetry({cardId,runId,running}:{cardId:string;runId:string;running:boolean}){
+  const [open,setOpen]=useState(false),[snapshot,setSnapshot]=useState<TrajectorySnapshot|null>(null),[error,setError]=useState('');
+  const path=`/architecture?${new URLSearchParams({cardId,runId,view:'execution'})}`;
+  useEffect(()=>{
+    if(!open)return;
+    let active=true,inFlight=false;
+    const load=async()=>{
+      if(inFlight)return;
+      inFlight=true;
+      try{
+        const result=await api<TrajectorySnapshot>(`/architecture-observability?${new URLSearchParams({cardId,runId,hours:'720'})}`);
+        if(result.cardId!==cardId||result.runId!==runId)throw new Error('OAM retornou um recorte de execução diferente.');
+        if(active){setSnapshot(result);setError('');}
+      }catch(failure){if(active)setError((failure as Error).message);}
+      finally{inFlight=false;}
+    };
+    void load();
+    const timer=running?window.setInterval(()=>void load(),10000):undefined;
+    return()=>{active=false;if(timer!==undefined)window.clearInterval(timer);};
+  },[open,cardId,runId,running]);
+  const events=snapshot?.events.filter(event=>event.card_id===cardId&&event.run_id===runId).sort((a,b)=>b.observed_at.localeCompare(a.observed_at))||[];
+  return <div><details onToggle={event=>setOpen(event.currentTarget.open)}><summary>Eventos da execução</summary>{open&&<div aria-live="polite">
+    {error?<p role="status">Observabilidade indisponível: {error}</p>:!snapshot?<p>Consultando OAM…</p>:<><p>{snapshot.status==='available'?'Telemetria disponível':snapshot.status==='partial'?'Telemetria parcial':'Telemetria indisponível'}</p>{events.length?<ul className="ci-trajectory-events">{events.map(event=><li key={event.id}>{event.product} · {event.component} · {event.phase} · {event.status} <time dateTime={event.observed_at}>{new Date(event.observed_at).toLocaleString('pt-BR')}</time></li>)}</ul>:<p>Sem eventos correlacionados neste período.</p>}</>}
+  </div>}</details><a href={path}>Ver trajetória na observabilidade</a></div>;
+}
 
 function EvidenceEntry({file}:{file:EvidenceFile}){
   const [expanded,setExpanded]=useState(false);
@@ -41,8 +74,10 @@ export function CodexIdeSidebar(){
   const availability=usePluginAvailability();
   const allowed=availability.enabled('codex-ide','codex.ide.read');
   const write=availability.enabled('codex-ide','codex.ide.write');
+  const canObserve=availability.enabled('platform-operations','environments.read')&&availability.enabled('platform-operations','monitoring.read');
   const [open,setOpen]=useState(false),[wide,setWide]=useState(false);
   const [view,setView]=useState<'activity'|'codex'|'planning'>('activity');
+  const [existingRunId,setExistingRunId]=useState<string|null>(null);
   const [targets,setTargets]=useState<ReconciliationTarget[]>([]),[environment,setEnvironment]=useState('');
   const [messages,setMessages]=useState<Message[]>([]),[text,setText]=useState('');
   const [planningSessions,setPlanningSessions]=useState<PlanningSession[]>([]),[planningSession,setPlanningSession]=useState(''),[planningRefresh,setPlanningRefresh]=useState(0);
@@ -66,13 +101,13 @@ export function CodexIdeSidebar(){
   };
 
   useEffect(()=>{
-    if(!open||!write||view!=='codex'||!environment)return;
+    if(existingRunId||!open||!write||view!=='codex'||!environment)return;
     let active=true;
     void api<ReconciliationOptions>(reconciliationOptionsPath(environment))
       .then(result=>{if(active){setOptions({...result,environment});setOptionsError('');}})
       .catch(()=>{if(active)setOptionsError('Não foi possível carregar as opções do Forge.');});
     return()=>{active=false;};
-  },[open,write,view,environment,optionsReload]);
+  },[existingRunId,open,write,view,environment,optionsReload]);
 
   const saveSelection=async(value:Selection|null)=>{
     if(!currentOptions||savingSelection)return;
@@ -86,76 +121,96 @@ export function CodexIdeSidebar(){
 
   const reconcileRun=useRef(createPostRunReconciler(runId=>api<PostRunResult>(`/codex-ide/reconcile-run/${encodeURIComponent(runId)}`),runId=>send<PostRunResult>('/codex-ide/reconcile-run','POST',{runId}))).current;
   const updateExecution=useCallback((messageId:string,execution:ConsoleExecution)=>setMessages(items=>items.map(message=>message.id===messageId?{...message,execution}:message)),[]);
-  const followExecution=useCallback(async(messageId:string,cardId:string,queued:{id:string;status:string},isActive:()=>boolean=()=>true)=>{
+  const watchers=useRef(new Map<string,()=>boolean>());
+  const followExecution=useCallback(async(messageId:string,cardId:string,queued:{id:string;status:string},isActive:()=>boolean=()=>true,existing=false)=>{
+    const key=`${messageId}:${queued.id}`;
+    if(watchers.current.get(key)?.())return;
+    const active=()=>isActive()&&watchers.current.get(key)===active;
+    watchers.current.set(key,active);
+    let last:ConsoleExecution={existing,status:runStatus(queued.status),cardId,runId:queued.id,logs:[],logsCursor:'0'};
     try{
-      let evidence:FileScopeEvidence|null=null;
-      let logCursor='0';const logs:Array<{stage:string;message:string;created_at?:string}>=[];
-      updateExecution(messageId,{status:queued.status==='success'?'success':'queued',cardId,runId:queued.id,logs,logsCursor:logCursor});
+      updateExecution(messageId,last);
       for(let attempt=0;attempt<600;attempt++){
         if(attempt)await new Promise(resolve=>window.setTimeout(resolve,1500));
-        if(!isActive())return;
-        const detail=await api<{status:string;stage:string;error?:string|null;logs:Array<{stage:string;message:string;created_at?:string}>;logsCursor?:string;logsHasMore?:boolean;output?:{fileScopeEvidence?:FileScopeEvidence|null}|null}>(`/execution/runs/${queued.id}?after=${encodeURIComponent(logCursor)}`);
-        if(!isActive())return;
-        if(detail.output?.fileScopeEvidence)evidence=detail.output.fileScopeEvidence;
-        logs.push(...(detail.logs||[]));logCursor=detail.logsCursor||logCursor;
-        const status=detail.status==='success'?'success':detail.status==='failed'||detail.status==='cancelled'?'failed':detail.status==='running'?'running':'queued';
-        updateExecution(messageId,{status,cardId,runId:queued.id,detail:detail.error||undefined,evidence,logs:[...logs],logsCursor:logCursor});
-        if((status==='success'||status==='failed')&&!detail.logsHasMore){
+        if(!active())return;
+        const detail=await api<RunDetail>(`/execution/runs/${queued.id}?after=${encodeURIComponent(last.logsCursor||'0')}`);
+        if(!active())return;
+        const status=runStatus(detail.status);
+        last={...last,status,stage:detail.stage,detail:detail.error||undefined,decision:detail.input?.execution_decision||last.decision,usage:detail.output?.aiUsage||last.usage,evidence:detail.output?.fileScopeEvidence||last.evidence,logs:[...(last.logs||[]),...(detail.logs||[])],logsCursor:detail.logsCursor||last.logsCursor};
+        updateExecution(messageId,last);
+        if((status==='success'||status==='failed'||status==='cancelled')&&!detail.logsHasMore){
           if(status==='success'){
-            const base:ConsoleExecution={status,cardId,runId:queued.id,detail:detail.error||undefined,evidence,logs:[...logs],logsCursor:logCursor};
             try{
-              let postRun=await reconcileRun(queued.id,isActive);
-              for(let poll=0;postRun?.state==='pending'&&poll<40&&isActive();poll++){
-                updateExecution(messageId,{...base,postRun});
+              let postRun:PostRunResult|undefined;
+              if(existing){try{postRun=await api<PostRunResult>(`/codex-ide/reconcile-run/${encodeURIComponent(queued.id)}`);}catch(failure){if((failure as {status?:number}).status!==404)throw failure;}}
+              else postRun=await reconcileRun(queued.id,active);
+              for(let poll=0;postRun?.state==='pending'&&poll<40&&active();poll++){
+                updateExecution(messageId,{...last,postRun});
                 await new Promise(resolve=>window.setTimeout(resolve,1500));
-                if(!isActive())return;
+                if(!active())return;
                 postRun=await api<PostRunResult>(`/codex-ide/reconcile-run/${encodeURIComponent(queued.id)}`);
               }
-              if(isActive()&&postRun)updateExecution(messageId,{...base,postRun});
-            }catch(failure){if(isActive())updateExecution(messageId,{...base,postRunError:(failure as Error).message});}
+              if(active()&&postRun)updateExecution(messageId,{...last,postRun});
+            }catch(failure){if(active())updateExecution(messageId,{...last,postRunError:(failure as Error).message});}
           }
           return;
         }
       }
-      updateExecution(messageId,{status:'failed',cardId,runId:queued.id,logs:[...logs],logsCursor:logCursor,detail:'A execução continua ativa após 15 minutos; consulte a atividade do cartão.'});
-    }catch(failure){if(isActive())updateExecution(messageId,{status:'failed',cardId,runId:queued.id,detail:(failure as Error).message});}
+      if(active())updateExecution(messageId,{...last,observationPaused:true,observationError:'Acompanhamento pausado após 15 minutos.'});
+    }catch(failure){if(active())updateExecution(messageId,{...last,observationPaused:true,observationError:(failure as Error).message});}
+    finally{if(watchers.current.get(key)===active)watchers.current.delete(key);}
   },[updateExecution,reconcileRun]);
-  const startExecution=async(messageId:string,cardId:string,reconciliationId:string|undefined)=>{
+  useEffect(()=>{
+    if(!allowed||!getToken())return;
+    const runId=new URLSearchParams(window.location.search).get('consoleRun');
+    if(!runId||!(/^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i).test(runId))return;
+    let active=true;
+    setExistingRunId(runId);setOpen(true);setView('codex');
+    void api<RunDetail>(`/execution/runs/${encodeURIComponent(runId)}`).then(detail=>{
+      if(!active)return;
+      if(!detail.card_id)throw new Error('A identidade do Card da execução está indisponível.');
+      const messageId=`existing-run:${runId}`;
+      setMessages(items=>items.some(item=>item.id===messageId)?items:[...items,{id:messageId,role:'assistant',text:'Acompanhamento da execução registrada.',environmentId:'',execute:true,execution:{existing:true,cardId:detail.card_id,runId,status:runStatus(detail.status)}}]);
+      void followExecution(messageId,detail.card_id,{id:runId,status:detail.status},()=>active,true);
+    }).catch(failure=>{if(active)setError((failure as Error).message);});
+    return()=>{active=false;};
+  },[allowed,followExecution]);
+
+  const startExecution=async(messageId:string,target:ReconciliationExecutionTarget,reconciliationId:string|undefined)=>{
+    const cardId=target.id;
+    updateExecution(messageId,{status:'preparing',cardId});
     try{
-      const requestKey=reconciliationExecutionKey(reconciliationId,cardId);
-      const queued=await send<{id:string;status:string}>(`/cards/${cardId}/runs`,'POST',{request_key:requestKey});
+      const queued=await send<{id:string;status:string}>(`/cards/${cardId}/runs`,'POST',reconciliationRunRequest(reconciliationId,target));
       await followExecution(messageId,cardId,queued);
     }catch(failure){updateExecution(messageId,{status:'failed',cardId,detail:(failure as Error).message});}
   };
   const prepareDirectExecution=async(messageId:string,result:ReconciliationResult)=>{
     updateExecution(messageId,{status:'preparing'});
     const changed=result.cards.filter(card=>['changed','created','reconciled'].includes(card.state));
-    const eligible:Array<{id:string;title:string}>=[];
+    const eligible:ReconciliationExecutionTarget[]=[];
     const blocked:string[]=[];
     for(const card of changed.slice(0,30)){
       try{
-        const [type,settings]=await Promise.all([
-          api<{currentTypeId:string|null}>(`/cards/${card.id}/type`),
+        const [facets,settings]=await Promise.all([
+          api<CardFacets>(`/cards/${card.id}/facets`),
           api<{execution:{enabled:boolean}}>(`/cards/${card.id}/execution`),
         ]);
-        if(type.currentTypeId!=='software-development'){blocked.push(`${card.title}: cartão não classificado como desenvolvimento`);continue;}
-        if(!settings.execution.enabled){blocked.push(`${card.title}: execução não habilitada no cartão`);continue;}
-        eligible.push({id:card.id,title:card.title});
+        eligible.push(reconciliationExecutionTarget(card,facets.development,settings.execution.enabled));
       }catch(failure){blocked.push(`${card.title}: ${(failure as Error).message}`);}
     }
-    if(eligible.length===1){await startExecution(messageId,eligible[0]!.id,result.reconciliationId);return;}
+    if(eligible.length===1){await startExecution(messageId,eligible[0]!,result.reconciliationId);return;}
     if(eligible.length>1){setExecutionTargets(current=>({...current,[messageId]:eligible[0]!.id}));updateExecution(messageId,{status:'choose',candidates:eligible,detail:'Mais de um cartão executável foi alterado. Escolha qual representa a demanda principal.'});return;}
-    updateExecution(messageId,{status:'blocked',detail:blocked[0]||'A reconciliação não produziu um cartão de desenvolvimento executável.'});
+    updateExecution(messageId,{status:'blocked',detail:blocked[0]||'A reconciliação não produziu um cartão com faceta Desenvolvimento preenchida e execução habilitada.'});
   };
 
   useEffect(()=>{
-    if(!open||!allowed||(view!=='codex'&&view!=='planning'))return;
+    if(existingRunId||!open||!allowed||(view!=='codex'&&view!=='planning'))return;
     let mounted=true;
     void api<{environments:ReconciliationTarget[]}>('/codex-ide/catalog')
       .then(catalog=>{if(mounted){setTargets(catalog.environments);setEnvironment(current=>catalog.environments.some(item=>item.id===current)?current:catalog.environments[0]?.id||'');}})
       .catch((failure:Error)=>{if(mounted)setError(failure.message);});
     return ()=>{mounted=false;};
-  },[allowed,open,view]);
+  },[existingRunId,allowed,open,view]);
   useEffect(()=>{
     if(!open||!allowed||view!=='planning'||!environment)return;
     let mounted=true;
@@ -201,14 +256,14 @@ export function CodexIdeSidebar(){
     finally{setPlanningBusy(false);}
   };
   useEffect(()=>{
-    if(!open||!allowed||view!=='codex'||!environment)return;
+    if(existingRunId||!open||!allowed||view!=='codex'||!environment)return;
     let mounted=true;
     void api<{reconciliations:Array<ReconciliationResult&{id:string;requestKey:string;prompt:string|null;executeRequested:boolean;status:'applying'|'completed'|'partial'|'failed';updatedAt:string;runs?:Array<{runId:string;cardId:string;status:string;stage:string}>}>}>(`/codex-ide/reconciliations?environmentId=${encodeURIComponent(environment)}`)
       .then(({reconciliations})=>{if(!mounted)return;setMessages(current=>{
         const live=current.filter(message=>message.environmentId===environment);
         const restored:Message[]=reconciliations.flatMap(item=>[
           ...(item.prompt?[{id:item.requestKey,role:'user' as const,text:item.prompt,environmentId:environment,execute:item.executeRequested}]:[]),
-          {id:item.id,role:'assistant' as const,text:item.summary,environmentId:environment,execute:item.executeRequested,result:{...item,reconciliationStatus:item.status,reconciliationId:item.id},...(item.runs?.length?{execution:{status:'queued' as const,cardId:item.runs[0]!.cardId,runId:item.runs[0]!.runId}}:{})},
+          {id:item.id,role:'assistant' as const,text:item.summary,environmentId:environment,execute:item.executeRequested,result:{...item,reconciliationStatus:item.status,reconciliationId:item.id},...(item.runs?.length?{execution:{status:runStatus(item.runs[0]!.status),cardId:item.runs[0]!.cardId,runId:item.runs[0]!.runId}}:{})},
         ]);
         const restoredIds=new Set(restored.map(item=>item.id));
         return [...restored.map(item=>live.find(message=>message.id===item.id&&message.execution)||item),...live.filter(message=>!restoredIds.has(message.id))].slice(-80);
@@ -217,7 +272,7 @@ export function CodexIdeSidebar(){
       })
       .catch((failure:Error)=>{if(mounted)setError(failure.message);});
     return()=>{mounted=false};
-  },[allowed,open,view,environment,followExecution]);
+  },[existingRunId,allowed,open,view,environment,followExecution]);
   const submit=async()=>{
     const prompt=text.trim(),execute=executeAfterReconcile;if(!prompt||busy||!write||!environment||!currentOptions||!validSelection||savingSelection)return;
     const history:ReconciliationMemory=messages.filter(message=>message.environmentId===environment).slice(-8).flatMap<ReconciliationMemory[number]>(message=>message.role==='user'?[{role:'user',text:message.text.slice(0,1200)}]:message.result?[{role:'assistant',summary:message.result.summary.slice(0,800),cards:message.result.cards.slice(0,8).map(card=>({id:card.id,title:card.title,state:card.state,...(card.version?{version:card.version}:{})}))}]:[]);
@@ -243,14 +298,14 @@ export function CodexIdeSidebar(){
     {!open?<button className="ci-ear" onClick={()=>setOpen(true)} aria-label="Abrir atividade de IA"><Terminal size={18}/><span>IA</span></button>:
     <aside className={`ci-panel ${wide?'ci-wide':''}`} aria-label="Assistente e atividade de IA">
       <header className="ci-header">
-        <button className="ci-icon" aria-label="Atividade" onClick={()=>{setError('');clearReconciliationOptions();setView('activity');}}><Activity size={18}/></button>
-        <button className="ci-icon" aria-label="Reconciliar demandas com Codex" onClick={()=>{setError('');setView('codex');}}><Terminal size={18}/></button>
-        <button className="ci-icon" aria-label="Conversar com Codex no Forge" onClick={()=>{setError('');clearReconciliationOptions();setView('planning');}}><span aria-hidden>◌</span></button>
-        <strong>{view==='codex'?'Contexto das demandas':view==='planning'?'Conversa Codex no Forge':'Atividade de IA'}</strong>
+        <button className="ci-icon" aria-label="Atividade" onClick={()=>{setExistingRunId(null);setError('');clearReconciliationOptions();setView('activity');}}><Activity size={18}/></button>
+        <button className="ci-icon" aria-label="Reconciliar demandas com Codex" onClick={()=>{setExistingRunId(null);setError('');setView('codex');}}><Terminal size={18}/></button>
+        <button className="ci-icon" aria-label="Conversar com Codex no Forge" onClick={()=>{setExistingRunId(null);setError('');clearReconciliationOptions();setView('planning');}}><span aria-hidden>◌</span></button>
+        <strong>{existingRunId?'Execução registrada':view==='codex'?'Contexto das demandas':view==='planning'?'Conversa Codex no Forge':'Atividade de IA'}</strong>
         <button className="ci-icon" aria-label={wide?'Reduzir painel':'Ampliar painel'} onClick={()=>setWide(!wide)}>{wide?<Minimize2 size={16}/>:<Maximize2 size={16}/>}</button>
         <button className="ci-icon" aria-label="Fechar" onClick={()=>{clearReconciliationOptions();setOpen(false);}}><X size={18}/></button>
       </header>
-      {(view==='codex'||view==='planning')&&<div className="ci-context">
+      {!existingRunId&&(view==='codex'||view==='planning')&&<div className="ci-context">
         <label className="ci-target-label" htmlFor="codex-context-environment">Ambiente e quadro</label>
         <select id="codex-context-environment" aria-label="Ambiente das demandas" disabled={busy||planningBusy||savingSelection} value={environment} onChange={event=>{clearReconciliationOptions();setPlanningRead(null);setPlanningSession('');setEnvironment(event.target.value);}}>
           <option value="">{targets.length?'Selecione um ambiente':'Nenhum quadro disponível'}</option>
@@ -291,13 +346,27 @@ export function CodexIdeSidebar(){
                   <span className="ci-card-balloon-reason">{card.reason}</span>
                 </a>)}
                 {message.execute&&!message.execution&&message.result?.reconciliationStatus==='completed'&&<button className="ci-resume-execution" type="button" onClick={()=>void prepareDirectExecution(message.id,message.result!)}>Retomar execução no Forge</button>}
+              </div>}
                 {message.execute&&message.execution&&<section className="ci-console-execution" aria-label="Execução no Forge">
-                  <strong>{message.execution.status==='preparing'?'Preparando execução no Forge…':message.execution.status==='choose'?'Escolha a demanda principal':message.execution.status==='queued'?'Na fila do Forge':message.execution.status==='running'?'Executando no Forge':message.execution.status==='success'?'Execução concluída no Forge':message.execution.status==='blocked'?'Execução não iniciada':'Falha na execução'}</strong>
+                  <strong>{message.execution.status==='preparing'?'Preparando execução no Forge…':message.execution.status==='choose'?'Escolha a demanda principal':message.execution.status==='queued'?'Na fila do Forge':message.execution.status==='running'?'Executando no Forge':message.execution.status==='success'?'Execução concluída no Forge':message.execution.status==='blocked'?'Execução não iniciada':message.execution.status==='cancelled'?'Execução cancelada':'Falha na execução'}</strong>
                   {message.execution.detail&&<p>{message.execution.detail}</p>}
-                  {message.execution.status==='choose'&&message.execution.candidates&&<div className="ci-console-run-choice"><select aria-label="Cartão de desenvolvimento para executar" value={executionTargets[message.id]||''} onChange={event=>setExecutionTargets(current=>({...current,[message.id]:event.target.value}))}>{message.execution.candidates.map(card=><option key={card.id} value={card.id}>{card.title}</option>)}</select><button type="button" disabled={!executionTargets[message.id]} onClick={()=>void startExecution(message.id,executionTargets[message.id]!,message.result?.reconciliationId)}>Executar no Forge</button></div>}
-                  {(message.execution.status==='queued'||message.execution.status==='running')&&message.execution.runId&&<button type="button" className="ci-console-cancel" onClick={()=>void send(`/execution/runs/${message.execution!.runId}/cancel`,'POST',{}).then(()=>updateExecution(message.id,{...message.execution!,detail:'Cancelamento solicitado ao Forge.'})).catch(failure=>updateExecution(message.id,{...message.execution!,detail:(failure as Error).message}))}>Cancelar execução</button>}
-                  {(message.execution.status==='success'||message.execution.status==='failed')&&message.execution.runId&&<div className="ci-evidence-status">{message.execution.evidence?.status==='available'?<><span>Diff disponível{message.execution.evidence.truncated?' · truncado':''}</span> <button type="button" onClick={()=>setReview(message.execution!.evidence!)}>Revisar diff</button></>:<span>{message.execution.evidence?.status==='unavailable'?`Diff indisponível: ${({result_limit:'limite do resultado',write_scope_missing:'escopo de escrita ausente',capture_failed:'falha na captura'} as Record<string,string>)[message.execution.evidence.reason||'']||'motivo não informado'}.`:'Diff indisponível: execução legada ou sem artefato de captura.'}</span>}</div>}
-                  {(message.execution.status==='queued'||message.execution.status==='running'||message.execution.status==='success'||message.execution.status==='failed')&&<pre className="ci-console-run-log">{(message.execution.logs||[]).map(log=>`[${log.stage}] ${log.message}`).join('\n')}{message.execution.detail?`\n${message.execution.detail}`:''}</pre>}
+                  {message.execution.stage&&<p>Etapa: {message.execution.stage}</p>}
+                  {message.execution.decision?.schemaVersion===1&&<dl className="ci-run-trajectory" aria-label="Decisões registradas da execução">
+                    <dt>Revisão do cartão</dt><dd>{message.execution.decision.cardRevision} · Desenvolvimento {message.execution.decision.developmentFacet.revision}</dd>
+                    <dt>Agente</dt><dd>{message.execution.decision.principalAgent.id||'Sem agente'} {message.execution.decision.principalAgent.strategy&&`(${message.execution.decision.principalAgent.strategy})`}</dd>
+                    <dt>Executor</dt><dd>{message.execution.decision.executor} · {message.execution.decision.action}</dd>
+                    <dt>Modelo</dt><dd>{message.execution.decision.model.id||message.execution.decision.model.status}</dd>
+                    <dt>Contexto</dt><dd>{message.execution.decision.sources.length} fontes · {message.execution.decision.context.manifestId}</dd>
+                  </dl>}
+                  {message.execution.decision?.sources.some(source=>source.type==='knowledge_record')&&<details><summary>Registros de conhecimento do contexto</summary><ul aria-label="Registros de conhecimento utilizados">{message.execution.decision.sources.filter(source=>source.type==='knowledge_record').map(source=><li key={source.id}>{source.id} · {source.availability}</li>)}</ul></details>}
+                  {message.execution.usage&&<p>Tokens observados: {message.execution.usage.observed?.total.toLocaleString('pt-BR')??'indisponíveis'} · {message.execution.usage.status} · orçamento {message.execution.usage.budgetStatus}</p>}
+                  {canObserve&&message.execution.cardId&&message.execution.runId&&<ExecutionTelemetry key={message.execution.runId} cardId={message.execution.cardId} runId={message.execution.runId} running={message.execution.status==='queued'||message.execution.status==='running'}/>}
+                  {message.execution.observationPaused&&message.execution.cardId&&message.execution.runId&&<><p role="status">{message.execution.observationError}</p><button type="button" onClick={()=>void followExecution(message.id,message.execution!.cardId!,{id:message.execution!.runId!,status:message.execution!.status},()=>true,Boolean(message.execution!.existing))}>Retomar acompanhamento</button></>}
+
+                  {message.execution.status==='choose'&&message.execution.candidates&&<div className="ci-console-run-choice"><select aria-label="Cartão de desenvolvimento para executar" value={executionTargets[message.id]||''} onChange={event=>setExecutionTargets(current=>({...current,[message.id]:event.target.value}))}>{message.execution.candidates.map(card=><option key={card.id} value={card.id}>{card.title}</option>)}</select><button type="button" disabled={!executionTargets[message.id]} onClick={()=>{const target=message.execution?.candidates?.find(card=>card.id===executionTargets[message.id]);if(target)void startExecution(message.id,target,message.result?.reconciliationId);}}>Executar no Forge</button></div>}
+                  {!message.execution.existing&&write&&(message.execution.status==='queued'||message.execution.status==='running')&&message.execution.runId&&<button type="button" className="ci-console-cancel" onClick={()=>void send(`/execution/runs/${message.execution!.runId}/cancel`,'POST',{}).then(()=>updateExecution(message.id,{...message.execution!,detail:'Cancelamento solicitado ao Forge.'})).catch(failure=>updateExecution(message.id,{...message.execution!,detail:(failure as Error).message}))}>Cancelar execução</button>}
+                  {(message.execution.status==='success'||message.execution.status==='failed'||message.execution.status==='cancelled')&&message.execution.runId&&<div className="ci-evidence-status">{message.execution.evidence?.status==='available'?<><span>Diff disponível{message.execution.evidence.truncated?' · truncado':''}</span> <button type="button" onClick={()=>setReview(message.execution!.evidence!)}>Revisar diff</button></>:<span>{message.execution.evidence?.status==='unavailable'?`Diff indisponível: ${({result_limit:'limite do resultado',write_scope_missing:'escopo de escrita ausente',capture_failed:'falha na captura'} as Record<string,string>)[message.execution.evidence.reason||'']||'motivo não informado'}.`:'Diff indisponível: execução legada ou sem artefato de captura.'}</span>}</div>}
+                  {(message.execution.status==='queued'||message.execution.status==='running'||message.execution.status==='success'||message.execution.status==='failed'||message.execution.status==='cancelled')&&<pre className="ci-console-run-log">{(message.execution.logs||[]).map(log=>`[${log.stage}] ${log.message}`).join('\n')}{message.execution.detail?`\n${message.execution.detail}`:''}</pre>}
                   {message.execution.postRunError&&<p role="alert">Reconciliação pós-run indisponível: {message.execution.postRunError}</p>}
                   {message.execution.postRun&&<div className="ci-card-balloons" aria-label="Reconciliação pós-run">
                     <p>Reconciliação pós-run: {message.execution.postRun.state==='pending'?'em andamento':message.execution.postRun.state==='blocked'||(message.execution.postRun.reconciliationStatus&&message.execution.postRun.reconciliationStatus!=='completed')?'bloqueada':message.execution.postRun.impact==='no-impact'?'sem impacto':'concluída'}</p>
@@ -312,7 +381,6 @@ export function CodexIdeSidebar(){
                   </div>}
 
                 </section>}
-              </div>}
             </>}
           </div>)}
           {busy&&<p role="status">Analisando o quadro e reconciliando as demandas…</p>}
@@ -323,7 +391,7 @@ export function CodexIdeSidebar(){
         {planningRead?.activeTurnId&&<button className="ci-icon" type="button" aria-label="Interromper turno" disabled={planningBusy} onClick={()=>void interruptPlanningTurn()}>■</button>}
         <button className="ci-icon" type="submit" disabled={planningBusy||!planningSession||!planningText.trim()} aria-label="Enviar mensagem ao Forge"><ArrowUp size={18}/></button>
       </form>}
-      {view==='codex'&&write&&<form className="ci-composer" onSubmit={event=>{event.preventDefault();void submit();}}>
+      {!existingRunId&&view==='codex'&&write&&<form className="ci-composer" onSubmit={event=>{event.preventDefault();void submit();}}>
         <div className="ci-reconciliation-options">
           <label>Modelo
             <select value={selection?.model??''} disabled={!currentOptions||busy||savingSelection} onChange={event=>{

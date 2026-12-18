@@ -9,6 +9,7 @@ import {migrateVersions} from '../../migrations';
 import {integrationAdminUrl} from '../../integration-test-db';
 import {writeCardFacetInTransaction} from '../card-facet-store';
 import {createCardFacetProposal} from '../card-facet-proposals';
+import {PromptSessionsService} from '../ai/prompt-sessions';
 
 test('autorun migrations are rerunnable and retain their constraints',async()=>{
   if(!process.env.DATABASE_URL)throw new Error('Configure DATABASE_URL para a integração PostgreSQL.');
@@ -20,9 +21,10 @@ test('autorun migrations are rerunnable and retain their constraints',async()=>{
     await pool.query('CREATE TABLE users(id uuid PRIMARY KEY); CREATE TABLE cards(id uuid PRIMARY KEY); CREATE TABLE card_runs(id uuid PRIMARY KEY)');
     const first=await readFile(resolve(__dirname,'../../../sql/migrations/237_codex_autorun_queue.sql'),'utf8');
     const second=await readFile(resolve(__dirname,'../../../sql/migrations/238_codex_autorun_dispatch.sql'),'utf8');
-    await pool.query(first);await pool.query(second);await pool.query(first);await pool.query(second);
+    const third=await readFile(resolve(__dirname,'../../../sql/migrations/324_codex_autorun_facet_revision.sql'),'utf8');
+    await pool.query(first);await pool.query(second);await pool.query(third);await pool.query(first);await pool.query(second);await pool.query(third);
     const columns=await pool.query<{column_name:string}>('SELECT column_name FROM information_schema.columns WHERE table_schema=$1 AND table_name=$2',[schema,'codex_autorun_queue']);
-    for(const name of ['user_id','card_id','card_revision','status','run_id','error_stage','error','updated_at'])assert.ok(columns.rows.some(column=>column.column_name===name),name);
+    for(const name of ['user_id','card_id','card_revision','status','run_id','error_stage','error','updated_at','development_facet_revision','development_facet_captured_at'])assert.ok(columns.rows.some(column=>column.column_name===name),name);
     const user=randomUUID(),card=randomUUID();
     await pool.query('INSERT INTO users VALUES($1)',[user]);
     await pool.query('INSERT INTO cards VALUES($1)',[card]);
@@ -51,9 +53,11 @@ test('autorun worker persists a revision conflict without dispatching',async()=>
       CREATE TABLE structured_view_parents(card_id uuid,parent_card_id uuid);
       CREATE TABLE codex_autorun_preferences(user_id uuid PRIMARY KEY,enabled boolean);
       CREATE TABLE card_plugin_layouts(card_id uuid,card_type_id text);
+      CREATE TABLE card_facets(card_id uuid,facet text,revision bigint);
       CREATE TABLE vault_items(card_id uuid)`);
     await pool.query(await readFile(resolve(__dirname,'../../../sql/migrations/237_codex_autorun_queue.sql'),'utf8'));
     await pool.query(await readFile(resolve(__dirname,'../../../sql/migrations/238_codex_autorun_dispatch.sql'),'utf8'));
+    await pool.query(await readFile(resolve(__dirname,'../../../sql/migrations/324_codex_autorun_facet_revision.sql'),'utf8'));
     const user=randomUUID(),board=randomUUID(),list=randomUUID(),card=randomUUID();
     await pool.query('INSERT INTO users VALUES($1)',[user]);
     await pool.query("INSERT INTO boards VALUES($1,'Board',NULL,$2)",[board,randomUUID()]);
@@ -61,6 +65,7 @@ test('autorun worker persists a revision conflict without dispatching',async()=>
     await pool.query("INSERT INTO cards VALUES($1,$2,1,2,NULL,'normal')",[card,list]);
     await pool.query('INSERT INTO codex_autorun_preferences VALUES($1,true)',[user]);
     await pool.query("INSERT INTO card_plugin_layouts VALUES($1,'software-development')",[card]);
+    await pool.query("INSERT INTO card_facets VALUES($1,'development',5)",[card]);
     await pool.query('INSERT INTO codex_autorun_queue(user_id,card_id,card_revision) VALUES($1,$2,1)',[user,card]);
     const db={pool,query:async(sql:string,args?:unknown[])=>(await pool.query(sql,args)).rows,one:async(sql:string,args?:unknown[])=>(await pool.query(sql,args)).rows[0]||null};
     let dispatches=0;
@@ -81,9 +86,10 @@ test('autorun worker persists a revision conflict without dispatching',async()=>
     const dispatched=new Promise<void>(resolve=>{entered=resolve;});
     const blocked=new Promise<void>(resolve=>{release=resolve;});
     const access={account:async()=>{},require:async()=>{}};
-    const executions={enqueue:async(cardId:string,userId:string,options:{request_key:string;expected_card_revision:number})=>{
+    const executions={enqueue:async(cardId:string,userId:string,options:{request_key:string;expected_card_revision:number;expected_development_facet_revision:number})=>{
       dispatches++;
       assert.equal(options.expected_card_revision,1);
+      assert.equal(options.expected_development_facet_revision,5);
       await pool.query("INSERT INTO card_runs VALUES($1,$2,$3,$4,$5,'running','dispatch',NULL)",[runId,cardId,userId,options.expected_card_revision,options.request_key]);
       entered();await blocked;
       return {id:runId};
@@ -95,6 +101,8 @@ test('autorun worker persists a revision conflict without dispatching',async()=>
     await first;
     let queued=(await pool.query('SELECT status,run_id FROM codex_autorun_queue')).rows[0];
     assert.equal(queued.status,'running');assert.equal(queued.run_id,runId);
+    const pinned=(await pool.query('SELECT development_facet_revision,development_facet_captured_at FROM codex_autorun_queue')).rows[0];
+    assert.equal(Number(pinned.development_facet_revision),5);assert.ok(pinned.development_facet_captured_at);
     // Simulate a crash after the run was created but before the queue checkpoint.
     await pool.query("UPDATE codex_autorun_queue SET run_id=NULL,status='queued'");
     await pool.query("UPDATE card_runs SET status='failed',stage='remote',error='Forge indisponível' WHERE id=$1",[runId]);
@@ -104,6 +112,17 @@ test('autorun worker persists a revision conflict without dispatching',async()=>
     assert.equal(queued.status,'failed');assert.equal(queued.error_stage,'remote');assert.equal(queued.error,'Forge indisponível');
     await active().processAutorun();
     assert.equal(dispatches,1);
+    await pool.query('UPDATE cards SET card_revision=2 WHERE id=$1',[card]);
+    const schedule=()=>PromptSessionsService.prototype.autorunCardRevision.call({db} as never,card,user,2);
+    assert.deepEqual(await schedule(),{queued:true,reason:'queued'});
+    assert.deepEqual(await schedule(),{queued:false,reason:'ineligible_or_existing'});
+    const scheduled=(await pool.query('SELECT development_facet_revision,development_facet_captured_at FROM codex_autorun_queue WHERE card_revision=2')).rows[0];
+    assert.equal(Number(scheduled.development_facet_revision),5);assert.ok(scheduled.development_facet_captured_at);
+    await pool.query('UPDATE card_facets SET revision=6 WHERE card_id=$1',[card]);
+    await active().processAutorun();
+    assert.equal(dispatches,1);
+    const stale=(await pool.query('SELECT status,error_stage FROM codex_autorun_queue WHERE card_revision=2')).rows[0];
+    assert.deepEqual(stale,{status:'failed',error_stage:'validation'});
   }finally{
     await pool.end();
     await admin.query(`DROP SCHEMA IF EXISTS ${schema} CASCADE`);

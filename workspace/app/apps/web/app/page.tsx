@@ -1,12 +1,14 @@
 'use client';
 import { OrbitLoadingState } from '@/components/orbit-loading-state';
+import { mountHomeSession } from '@/lib/home-session';
+import { useHomeBoardSearch } from '@/lib/home-board-search';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 import {RecordWorkOverview} from '@/plugins/record-cards/RecordWorkOverview';
 import {useCreationAvailability} from '@/plugins/project-boards/use-creation-availability';
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Archive, ArrowRight, Clock3, DatabaseBackup, FileArchive, LayoutDashboard, Plus, Search, Star } from 'lucide-react';
-import { api, send, Board, HomeData, SearchResults, User, clearSession, getToken, getUser, setUser, cardUrl } from '@/lib/api';
+import { Archive, ArrowRight, Clock3, DatabaseBackup, FileArchive, LayoutDashboard, Search, Star } from 'lucide-react';
+import { api, send, Board, HomeData, User, cardUrl } from '@/lib/api';
 import { AppHeader, BoardTile, CreateBoardModal, WorkspaceSidebar } from '@/components/ui';
 import { AuthScreen } from '@/components/auth-screen';
 import { useHydrated } from '@/lib/use-hydrated';
@@ -18,13 +20,13 @@ type ArchivedList={id:string;title:string;card_count:number;board_id:string;boar
 type ArchivedCard={id:string;title:string;archived_at:string;list_id:string;list_title:string;board_id:string;board_title:string};
 type BoardSection='favorites'|'recent';
 const blank: HomeData = { upNext:[], highlights:[], yourItems:[], recentBoards:[], favorites:[], recentConversations:[] };
-const blankSearch:SearchResults={boards:[],cards:[]};
 
 export default function Home() {
   const {canCreateBoard}=useCreationAvailability();
   const {processBoards}=usePluginAvailability();
   const router=useRouter();
   const [user,setCurrentUser]=useState<User|null>(null);
+  const [sessionResolved,setSessionResolved]=useState(false);
   const ready=useHydrated();
   const [boards,setBoards]=useState<Board[]>([]);
   const [data,setData]=useState<HomeData>(blank);
@@ -32,13 +34,11 @@ export default function Home() {
   const [archivedBoards,setArchivedBoards]=useState<ArchivedBoard[]>([]);
   const [archivedLists,setArchivedLists]=useState<ArchivedList[]>([]);
   const [archivedCards,setArchivedCards]=useState<ArchivedCard[]>([]);
-  const [query,setQuery]=useState('');
-  const [searchResults,setSearchResults]=useState<SearchResults>(blankSearch);
-  const [searchResultsTerm,setSearchResultsTerm]=useState('');
-  const [searchLoading,setSearchLoading]=useState(false);
+  const {query,setQuery,searchResults,searchResultsTerm,searchLoading}=useHomeBoardSearch();
   const [boardSection,setBoardSection]=useState<BoardSection>('favorites');
   const [create,setCreate]=useState(false); const [createFocusTarget,setCreateFocusTarget]=useState<HTMLElement|null>(null);
   const [error,setError]=useState('');
+  useEffect(()=>{if(new URLSearchParams(window.location.search).get('create')!=='board'||!canCreateBoard)return;const task=window.setTimeout(()=>{setCreate(true);router.replace('/',{scroll:false})},0);return()=>window.clearTimeout(task)},[canCreateBoard,router]);
   const load = useCallback(async () => {
     try {
       const [home,all,backupRows,closed]=await Promise.all([
@@ -60,38 +60,22 @@ export default function Home() {
       setError('');
     } catch (err) { setError((err as Error).message); }
   }, []);
-  useEffect(() => {
-    const cached=getUser();
-    if (getToken() && cached) {
-      api<User>('/auth/me').then(account => {setCurrentUser(account);setUser(account);load();}).catch(() => {clearSession();setCurrentUser(null);});
-    }
-    const onChange=()=>load();
-    const onAccount=()=>{if(!getToken())setCurrentUser(null)};
-    window.addEventListener('data:changed',onChange);
-    window.addEventListener('account:changed',onAccount);
-    return()=>{window.removeEventListener('data:changed',onChange);window.removeEventListener('account:changed',onAccount)};
-  },[load]);
-  useEffect(()=>{
-    const term=query.trim();
-    if(term.length<2)return;
-    let active=true;
-    const timer=window.setTimeout(()=>{setSearchLoading(true);api<SearchResults>(`/search?q=${encodeURIComponent(term)}`).then(result=>{if(active){setSearchResults(result);setSearchResultsTerm(term)}}).catch(()=>{if(active){setSearchResults(blankSearch);setSearchResultsTerm(term)}}).finally(()=>{if(active)setSearchLoading(false)});},220);
-    return()=>{active=false;window.clearTimeout(timer)};
-  },[query]);
+  useEffect(() => mountHomeSession({setCurrentUser,setSessionResolved,onAuthenticated:load,onDataChange:load,onRecoverableError:setError}),[load]);
+
   async function createBoard(title:string,background:string,workspaceId:string|undefined,projectEnvironmentId:string,projectEnvironmentName:string) {
     const board=await send<Board>('/boards','POST',{title,background,workspace_id:workspaceId,project_environment_id:projectEnvironmentId,project_environment_name:projectEnvironmentName});
     remember({label:'criar quadro',undo:[{path:`/boards/${board.id}/close`,method:'PATCH'}],redo:[{path:`/boards/${board.id}/reopen`,method:'PATCH'}]});
     router.push(`/board/${board.id}`);
   }
-  if (!ready) return <OrbitLoadingState />;
+  if (!ready||!sessionResolved) return <OrbitLoadingState />;
   if (!user) return <AuthScreen onDone={account => {setCurrentUser(account);load();}}/>;
   const visibleBoards=boards.filter(board=>!board.is_inbox);
   const activeBoards=boardSection==='favorites'?data.favorites:data.recentBoards;
   const boardTiles=activeBoards.length?activeBoards:visibleBoards.slice(0,8);
   const totalCards=visibleBoards.reduce((sum,board)=>sum+(board.card_count||0),0);
   const boardStats=(board:Board)=>({...board,...visibleBoards.find(item=>item.id===board.id)});
-  return <div className="flex min-h-screen flex-col bg-[#f7f8fa]"><AppHeader user={user} boards={boards}/><div className="flex min-h-0 flex-1"><WorkspaceSidebar boards={boards} onChoose={id=>router.push(id?`/board/${id}`:'/boards')}/><main className="mx-auto w-full max-w-[1400px] px-4 py-7 sm:px-7 lg:px-9">
-    <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div><p className="mb-1 text-xs font-bold uppercase tracking-[.12em] text-[#626f86]">PAINEL DE CONTROLE</p><h1 className="text-[27px] font-bold tracking-tight sm:text-[31px]">Visão geral</h1><p className="mt-1 text-sm text-[#626f86]">Acompanhe seus quadros e recursos em um só lugar.</p></div>{canCreateBoard&&<button onClick={(event)=>{setCreateFocusTarget(event.currentTarget);setCreate(true)}} className="flex items-center gap-2 rounded bg-[#0c66e4] px-3 py-2 text-sm font-semibold text-white hover:bg-[#0055cc]"><Plus size={16}/> Criar quadro</button>}</div>
+  return <div className="flex min-h-screen flex-col bg-[#f7f8fa]"><AppHeader user={user} boards={boards} onCreate={restoreFocusTo=>{setCreateFocusTarget(restoreFocusTo||null);setCreate(true)}} createActions={[{id:'new-backup',label:'Criar backup',onSelect:()=>router.push('/backups')}]}/><div className="flex min-h-0 flex-1"><WorkspaceSidebar boards={boards} onChoose={id=>router.push(id?`/board/${id}`:'/boards')}/><main className="mx-auto w-full max-w-[1400px] px-4 py-7 sm:px-7 lg:px-9">
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div><p className="mb-1 text-xs font-bold uppercase tracking-[.12em] text-[#626f86]">PAINEL DE CONTROLE</p><h1 className="text-[27px] font-bold tracking-tight sm:text-[31px]">Visão geral</h1><p className="mt-1 text-sm text-[#626f86]">Acompanhe seus quadros e recursos em um só lugar.</p></div></div>
     {error&&<p role="alert" className="mb-5 rounded bg-[#ffebe6] p-3 text-sm text-[#ae2a19]">{error}</p>}
 
     <RecordWorkOverview/>
@@ -99,7 +83,7 @@ export default function Home() {
 
     <div className="grid gap-5 xl:grid-cols-2">
       <section aria-label="Backups recentes" className="overflow-hidden rounded-xl border border-[#dfe1e6] bg-white shadow-sm">
-        <div className="flex items-center gap-3 border-b border-[#f1f2f4] px-5 py-4"><span className="grid h-9 w-9 place-items-center rounded-lg bg-[#eeedfd] text-[#403294]"><DatabaseBackup size={18}/></span><div className="min-w-0 flex-1"><h2 className="font-bold">Backups</h2><p className="text-xs text-[#626f86]">{backups.length} cópias salvas</p></div><button onClick={()=>router.push('/backups')} className="inline-flex items-center gap-1 rounded bg-[#403294] px-2.5 py-1.5 text-xs font-semibold text-white"><Plus size={14}/> Criar</button></div>
+        <div className="flex items-center gap-3 border-b border-[#f1f2f4] px-5 py-4"><span className="grid h-9 w-9 place-items-center rounded-lg bg-[#eeedfd] text-[#403294]"><DatabaseBackup size={18}/></span><div className="min-w-0 flex-1"><h2 className="font-bold">Backups</h2><p className="text-xs text-[#626f86]">{backups.length} cópias salvas</p></div></div>
         <div className="divide-y divide-[#f1f2f4]">{backups.slice(0,5).map(backup=><div key={backup.archive} className="flex items-center gap-3 px-5 py-3"><DatabaseBackup size={15} className="shrink-0 text-[#626f86]"/><div className="min-w-0 flex-1"><strong className="block truncate text-sm">{backup.archive}</strong><span className="text-xs text-[#626f86]">{backup.created_at?new Date(backup.created_at).toLocaleString('pt-BR'):'Data indisponível'}{backup.archive_bytes?` · ${(backup.archive_bytes/1024/1024).toFixed(1)} MB`:''}</span></div></div>)}{backups.length===0&&<p className="px-5 py-6 text-sm text-[#626f86]">Ainda não há backups. Crie o primeiro por aqui.</p>}</div>
         <div className="border-t border-[#f1f2f4] px-5 py-3"><button onClick={()=>router.push('/backups')} className="text-xs font-semibold text-[#0c66e4] hover:underline">Gerenciar todos os backups <ArrowRight size={13} className="ml-1 inline"/></button></div>
       </section>

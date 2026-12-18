@@ -4,7 +4,7 @@ import {mkdtemp,mkdir,writeFile,rm,unlink,symlink,rename} from 'node:fs/promises
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {randomUUID} from 'node:crypto';
-import {contextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,openContextBridge} from './context-bridge-host';
+import {contextBridgePolicyFromHost,cardContextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,openContextBridge} from './context-bridge-host';
 import type {ContextBridgeAuditEvent} from './context-bridge';
 import {ContextBuilder} from './context-builder';
 import {ProjectRegistry} from './project-registry';
@@ -79,3 +79,20 @@ test('B12 changing the local Git layout or replacing the approved root revokes t
 });
 
 test('07A content-addressed optional sources keep legacy sources.read semantics',async()=>{const f=await fixture(false,true);try{const id=await f.source();const source=f.record.manifest.sources.find(s=>s.id==='file:guide.txt')!;assert.equal(source.required,false);assert.match(source.version!,/^sha256:/);const response=await f.ask('sources.read',{sourceId:id});const result=record(response.result);assert.equal(result.status,'ok',JSON.stringify(response));const data=record(result.data);assert.ok(typeof data.text==='string');assert.ok(data.text.includes('Fixture Reference'));assert.ok(!data.text.includes('fixturesecret'))}finally{await f.cleanup()}});
+
+
+test('MCP on the host is opt-in and historical Bridge policies stay pinned',()=>{
+  const compilation={schemaVersion:1,status:'ready',policy:defaultContextCompilerPolicy()} as const;
+  const env={ORBIT_CONTEXT_BRIDGE_ENABLED:'1',ORBIT_CONTEXT_BRIDGE_CODEX_ENABLED:'1'};
+  const policy=contextBridgePolicyFromHost(compilation as unknown as import('./context-manifest').ContextJson,env);
+  assert.equal(policy?.codexIntegration,'stdio_peer_bound');
+  assert.throws(()=>contextBridgePolicyFromHost(compilation as unknown as import('./context-manifest').ContextJson,{ORBIT_CONTEXT_BRIDGE_CODEX_ENABLED:'1'}),/habilitado/);
+});
+
+
+test('card-only MCP opt-in preserves prompt session policy and captured card policy',()=>{
+  const compilation={schemaVersion:1,status:'ready',policy:defaultContextCompilerPolicy()} as const;
+  const env={ORBIT_CONTEXT_BRIDGE_ENABLED:'0',ORBIT_CONTEXT_BRIDGE_CODEX_ENABLED:'0',ORBIT_CARD_CONTEXT_BRIDGE_ENABLED:'1',ORBIT_CARD_CONTEXT_BRIDGE_CODEX_ENABLED:'1'};
+  assert.equal(contextBridgePolicyFromHost(compilation as unknown as import('./context-manifest').ContextJson,env),null);
+  assert.equal(cardContextBridgePolicyFromHost(compilation as unknown as import('./context-manifest').ContextJson,env)?.codexIntegration,'stdio_peer_bound');
+});

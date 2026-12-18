@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.6",
+  "version": "1.19.98",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -13,6 +13,22 @@
     "format": 1,
     "distribution": "source-projection",
     "files": [
+      {
+        "source": "sql/migrations/318_private_service_nonces.sql",
+        "target": "apps/api/sql/migrations/318_private_service_nonces.sql"
+      },
+      {
+        "source": "sql/migrations/317_execution_decision.sql",
+        "target": "apps/api/sql/migrations/317_execution_decision.sql"
+      },
+      {
+        "source": "src/execution/execution-decision.ts",
+        "target": "apps/api/src/execution/execution-decision.ts"
+      },
+      {
+        "source": "src/execution/execution-decision.spec.ts",
+        "target": "apps/api/src/execution/execution-decision.spec.ts"
+      },
       {
         "source": "core-version.json",
         "target": "apps/api/core-version.json"
@@ -76,6 +92,10 @@
       {
         "source": "sql/migrations/224_card_change_impact.sql",
         "target": "apps/api/sql/migrations/224_card_change_impact.sql"
+      },
+      {
+        "source": "sql/migrations/244_card_impact_deterministic_reconciliation.sql",
+        "target": "apps/api/sql/migrations/244_card_impact_deterministic_reconciliation.sql"
       },
       {
         "source": "sql/migrations/225_cms_toolkit.sql",
@@ -238,8 +258,16 @@
         "target": "apps/api/src/backup-service.ts"
       },
       {
+        "source": "src/backup-service.spec.ts",
+        "target": "apps/api/src/backup-service.spec.ts"
+      },
+      {
         "source": "src/boards/board-membership.spec.ts",
         "target": "apps/api/src/boards/board-membership.spec.ts"
+      },
+      {
+        "source": "src/boards/legacy-collection-board-policy.ts",
+        "target": "apps/api/src/boards/legacy-collection-board-policy.ts"
       },
       {
         "source": "src/boards/board-membership.ts",
@@ -426,6 +454,10 @@
         "target": "apps/api/src/dropbox/dropbox.spec.ts"
       },
       {
+        "source": "src/execution/codex-context-bridge.ts",
+        "target": "apps/api/src/execution/codex-context-bridge.ts"
+      },
+      {
         "source": "src/execution/codex-executor.ts",
         "target": "apps/api/src/execution/codex-executor.ts"
       },
@@ -502,6 +534,14 @@
         "target": "apps/api/src/execution/context-builder.ts"
       },
       {
+        "source": "src/execution/operational-memory.ts",
+        "target": "apps/api/src/execution/operational-memory.ts"
+      },
+      {
+        "source": "src/execution/operational-memory.spec.ts",
+        "target": "apps/api/src/execution/operational-memory.spec.ts"
+      },
+      {
         "source": "src/execution/context-compiler-host.spec.ts",
         "target": "apps/api/src/execution/context-compiler-host.spec.ts"
       },
@@ -536,6 +576,10 @@
       {
         "source": "src/execution/context-registry.spec.ts",
         "target": "apps/api/src/execution/context-registry.spec.ts"
+      },
+      {
+        "source": "src/execution/context-retention.ts",
+        "target": "apps/api/src/execution/context-retention.ts"
       },
       {
         "source": "src/execution/context-runtime.spec.ts",
@@ -650,6 +694,18 @@
         "target": "apps/api/src/execution/knowledge-lexical.js"
       },
       {
+        "source": "src/execution/knowledge-record-contract.d.ts",
+        "target": "apps/api/src/execution/knowledge-record-contract.d.ts"
+      },
+      {
+        "source": "src/execution/knowledge-record-contract.js",
+        "target": "apps/api/src/execution/knowledge-record-contract.js"
+      },
+      {
+        "source": "src/execution/knowledge-record-host.ts",
+        "target": "apps/api/src/execution/knowledge-record-host.ts"
+      },
+      {
         "source": "src/execution/knowledge-retrieval.spec.ts",
         "target": "apps/api/src/execution/knowledge-retrieval.spec.ts"
       },
@@ -752,6 +808,22 @@
       {
         "source": "src/git/git.plugin.ts",
         "target": "apps/api/src/git/git.plugin.ts"
+      },
+      {
+        "source": "src/git/integration-gate.ts",
+        "target": "apps/api/src/git/integration-gate.ts"
+      },
+      {
+        "source": "src/execution/workspace-root.ts",
+        "target": "apps/api/src/execution/workspace-root.ts"
+      },
+      {
+        "source": "src/git/integration-gate.spec.ts",
+        "target": "apps/api/src/git/integration-gate.spec.ts"
+      },
+      {
+        "source": "src/git/integration-gate.integration.spec.ts",
+        "target": "apps/api/src/git/integration-gate.integration.spec.ts"
       },
       {
         "source": "src/git/path.spec.ts",
@@ -991,18 +1063,6 @@
         "target": "apps/api/src/plugins/codex-ide/forge-run-gateway.ts"
       },
       {
-        "source": "src/plugins/collections/collections.plugin.ts",
-        "target": "apps/api/src/plugins/collections/collections.plugin.ts"
-      },
-      {
-        "source": "src/plugins/collections/collections.seed.ts",
-        "target": "apps/api/src/plugins/collections/collections.seed.ts"
-      },
-      {
-        "source": "src/plugins/collections/collections.spec.ts",
-        "target": "apps/api/src/plugins/collections/collections.spec.ts"
-      },
-      {
         "source": "src/plugins/common/identifiers.ts",
         "target": "apps/api/src/plugins/common/identifiers.ts"
       },
@@ -1239,12 +1299,343 @@
         "target": "apps/api/sql/migrations/242_card_facet_proposal_requests.sql"
       },
       {
+        "source": "sql/migrations/243_card_forge_reconciliation_origin.sql",
+        "target": "apps/api/sql/migrations/243_card_forge_reconciliation_origin.sql"
+      },
+      {
         "source": "src/plugins/card-facet-proposals.ts",
         "target": "apps/api/src/plugins/card-facet-proposals.ts"
       },
       {
         "source": "src/plugins/card-facet-proposals.spec.ts",
         "target": "apps/api/src/plugins/card-facet-proposals.spec.ts"
+      },
+      {
+        "source": "src/plugins/settings.ts",
+        "target": "apps/api/src/plugins/settings.ts"
+      },
+      {
+        "source": "src/plugins/ai/ai.plugin.spec.ts",
+        "target": "apps/api/src/plugins/ai/ai.plugin.spec.ts"
+      },
+      {
+        "source": "src/plugins/workspace-vault.ts",
+        "target": "apps/api/src/plugins/workspace-vault.ts"
+      },
+      {
+        "source": "src/access/auth-lifecycle.spec.ts",
+        "target": "apps/api/src/access/auth-lifecycle.spec.ts"
+      },
+      {
+        "source": "src/access/auth-lifecycle.ts",
+        "target": "apps/api/src/access/auth-lifecycle.ts"
+      },
+      {
+        "source": "src/access/login-attempts.integration.spec.ts",
+        "target": "apps/api/src/access/login-attempts.integration.spec.ts"
+      },
+      {
+        "source": "src/access/login-attempts.spec.ts",
+        "target": "apps/api/src/access/login-attempts.spec.ts"
+      },
+      {
+        "source": "src/access/login-history.spec.ts",
+        "target": "apps/api/src/access/login-history.spec.ts"
+      },
+      {
+        "source": "src/access/request-rate-limits.integration.spec.ts",
+        "target": "apps/api/src/access/request-rate-limits.integration.spec.ts"
+      },
+      {
+        "source": "src/backup.ts",
+        "target": "apps/api/src/backup.ts"
+      },
+      {
+        "source": "src/calendar/calendar.service.ts",
+        "target": "apps/api/src/calendar/calendar.service.ts"
+      },
+      {
+        "source": "src/calendar/google-calendar.plugin.ts",
+        "target": "apps/api/src/calendar/google-calendar.plugin.ts"
+      },
+      {
+        "source": "src/calendar/microsoft-calendar.spec.ts",
+        "target": "apps/api/src/calendar/microsoft-calendar.spec.ts"
+      },
+      {
+        "source": "src/calendar/microsoft-graph.ts",
+        "target": "apps/api/src/calendar/microsoft-graph.ts"
+      },
+      {
+        "source": "src/calendar/outlook-calendar.plugin.ts",
+        "target": "apps/api/src/calendar/outlook-calendar.plugin.ts"
+      },
+      {
+        "source": "src/calendar/types.ts",
+        "target": "apps/api/src/calendar/types.ts"
+      },
+      {
+        "source": "src/credential-store.ts",
+        "target": "apps/api/src/credential-store.ts"
+      },
+      {
+        "source": "src/database-backup.ts",
+        "target": "apps/api/src/database-backup.ts"
+      },
+      {
+        "source": "src/env-settings.spec.ts",
+        "target": "apps/api/src/env-settings.spec.ts"
+      },
+      {
+        "source": "src/env-settings.ts",
+        "target": "apps/api/src/env-settings.ts"
+      },
+      {
+        "source": "src/features.ts",
+        "target": "apps/api/src/features.ts"
+      },
+      {
+        "source": "src/google/credentials.ts",
+        "target": "apps/api/src/google/credentials.ts"
+      },
+      {
+        "source": "src/google/redirect-uri.ts",
+        "target": "apps/api/src/google/redirect-uri.ts"
+      },
+      {
+        "source": "src/migrate.spec.ts",
+        "target": "apps/api/src/migrate.spec.ts"
+      },
+      {
+        "source": "src/migrate.ts",
+        "target": "apps/api/src/migrate.ts"
+      },
+      {
+        "source": "src/migration-backup-policy.ts",
+        "target": "apps/api/src/migration-backup-policy.ts"
+      },
+      {
+        "source": "src/migrations.ts",
+        "target": "apps/api/src/migrations.ts"
+      },
+      {
+        "source": "src/monitoring.ts",
+        "target": "apps/api/src/monitoring.ts"
+      },
+      {
+        "source": "src/plugins/ai/ai.plugin.ts",
+        "target": "apps/api/src/plugins/ai/ai.plugin.ts"
+      },
+      {
+        "source": "src/plugins/ai/knowledge-retention.spec.ts",
+        "target": "apps/api/src/plugins/ai/knowledge-retention.spec.ts"
+      },
+      {
+        "source": "src/plugins/ai/knowledge-retention.ts",
+        "target": "apps/api/src/plugins/ai/knowledge-retention.ts"
+      },
+      {
+        "source": "src/plugins/ai/knowledge-retrieval.spec.ts",
+        "target": "apps/api/src/plugins/ai/knowledge-retrieval.spec.ts"
+      },
+      {
+        "source": "src/plugins/ai/knowledge-retrieval.ts",
+        "target": "apps/api/src/plugins/ai/knowledge-retrieval.ts"
+      },
+      {
+        "source": "src/plugins/ai/queue-management.spec.ts",
+        "target": "apps/api/src/plugins/ai/queue-management.spec.ts"
+      },
+      {
+        "source": "src/plugins/ai/queue-management.ts",
+        "target": "apps/api/src/plugins/ai/queue-management.ts"
+      },
+      {
+        "source": "src/plugins/notifications.spec.ts",
+        "target": "apps/api/src/plugins/notifications.spec.ts"
+      },
+      {
+        "source": "src/plugins/notifications.ts",
+        "target": "apps/api/src/plugins/notifications.ts"
+      },
+      {
+        "source": "src/plugins/records/records.integration.spec.ts",
+        "target": "apps/api/src/plugins/records/records.integration.spec.ts"
+      },
+      {
+        "source": "src/plugins/removed-list-integration.integration.spec.ts",
+        "target": "apps/api/src/plugins/removed-list-integration.integration.spec.ts"
+      },
+      {
+        "source": "src/plugins/vault/vault.service.ts",
+        "target": "apps/api/src/plugins/vault/vault.service.ts"
+      },
+      {
+        "source": "src/plugins/webhooks.ts",
+        "target": "apps/api/src/plugins/webhooks.ts"
+      },
+      {
+        "source": "src/vault-backup.integration.spec.ts",
+        "target": "apps/api/src/vault-backup.integration.spec.ts"
+      },
+      {
+        "source": "src/vault-credentials.integration.spec.ts",
+        "target": "apps/api/src/vault-credentials.integration.spec.ts"
+      },
+      {
+        "source": "src/workspaces/workspaces.plugin.ts",
+        "target": "apps/api/src/workspaces/workspaces.plugin.ts"
+      },
+      {
+        "source": "src/access/profile-simulation-context.ts",
+        "target": "apps/api/src/access/profile-simulation-context.ts"
+      },
+      {
+        "source": "src/access/profile-simulation-context.spec.ts",
+        "target": "apps/api/src/access/profile-simulation-context.spec.ts"
+      },
+      {
+        "source": "src/orbit-architecture-host.ts",
+        "target": "apps/api/src/orbit-architecture.ts"
+      },
+      {
+        "source": "src/orbit-architecture-contract.ts",
+        "target": "apps/api/src/orbit-architecture-contract.ts"
+      },
+      {
+        "source": "src/branding.ts",
+        "target": "apps/api/src/branding.ts",
+        "runtimes": [
+          "dev",
+          "rumo",
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/branding-seed.ts",
+        "target": "apps/api/src/branding-seed.ts"
+      },
+      {
+        "source": "src/request-validation.ts",
+        "target": "apps/api/src/request-validation.ts"
+      },
+      {
+        "source": "src/plugins/notebooks-service.ts",
+        "target": "apps/api/src/plugins/notebooks-service.ts"
+      },
+      {
+        "source": "src/plugins/plugin-settings.ts",
+        "target": "apps/api/src/plugins/plugin-settings.ts",
+        "runtimes": [
+          "dev",
+          "rumo",
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/plugins/codex-ide/codex-ide.plugin.ts",
+        "target": "apps/api/src/plugins/codex-ide/codex-ide.plugin.ts",
+        "runtimes": [
+          "dev",
+          "prod"
+        ]
+      },
+      {
+        "source": "src/plugins/environment-management/environment-management.plugin.ts",
+        "target": "apps/api/src/plugins/environment-management/environment-management.plugin.ts",
+        "runtimes": [
+          "dev",
+          "prod"
+        ]
+      },
+      {
+        "source": "src/plugins/external-project-spider/spider-contract.ts",
+        "target": "apps/api/src/plugins/external-project-spider/spider-contract.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/access/access-engine.ts",
+        "target": "apps/api/src/access/access-engine.ts"
+      },
+      {
+        "source": "src/access/access-policy.ts",
+        "target": "apps/api/src/access/access-policy.ts"
+      },
+      {
+        "source": "src/access/access-engine.spec.ts",
+        "target": "apps/api/src/access/access-engine.spec.ts"
+      },
+      {
+        "source": "src/access/access-contract.spec.ts",
+        "target": "apps/api/src/access/access-contract.spec.ts"
+      },
+      {
+        "source": "src/seed.ts",
+        "target": "apps/api/src/seed.ts"
+      },
+      {
+        "source": "src/seed-policy.ts",
+        "target": "apps/api/src/seed-policy.ts"
+      },
+      {
+        "source": "src/execution/agent-resolution-policy.ts",
+        "target": "apps/api/src/execution/agent-resolution-policy.ts"
+      },
+      {
+        "source": "src/execution/agent-resolution.ts",
+        "target": "apps/api/src/execution/agent-resolution.ts"
+      },
+      {
+        "source": "src/execution/agent-resolution.spec.ts",
+        "target": "apps/api/src/execution/agent-resolution.spec.ts"
+      },
+      {
+        "source": "src/execution/model-router.ts",
+        "target": "apps/api/src/execution/model-router.ts"
+      },
+      {
+        "source": "src/execution/model-router.spec.ts",
+        "target": "apps/api/src/execution/model-router.spec.ts"
+      },
+      {
+        "source": "src/execution/token-budget.ts",
+        "target": "apps/api/src/execution/token-budget.ts"
+      },
+      {
+        "source": "src/execution/token-budget.spec.ts",
+        "target": "apps/api/src/execution/token-budget.spec.ts"
+      },
+      {
+        "source": "src/plugins/ai/agent-suggestion.ts",
+        "target": "apps/api/src/plugins/ai/agent-suggestion.ts"
+      },
+      {
+        "source": "src/plugins/ai/agent-suggestion.spec.ts",
+        "target": "apps/api/src/plugins/ai/agent-suggestion.spec.ts"
+      },
+      {
+        "source": "src/plugins/card-impact-policy.ts",
+        "target": "apps/api/src/plugins/card-impact-policy.ts"
+      },
+      {
+        "source": "src/plugins/card-impact-policy.spec.ts",
+        "target": "apps/api/src/plugins/card-impact-policy.spec.ts",
+        "runtimes": [
+          "dev",
+          "rumo",
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/execution/knowledge-graph.ts",
+        "target": "apps/api/src/execution/knowledge-graph.ts"
+      },
+      {
+        "source": "src/execution/knowledge-consistency.ts",
+        "target": "apps/api/src/execution/knowledge-consistency.ts"
       }
     ]
   }

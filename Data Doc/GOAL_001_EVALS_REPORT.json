@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "suite": {
+    "id": "orbita-engineering-and-assistance",
+    "version": 1,
+    "sha256": "a02d65cb35d80454fc08b7561b5c503c98f8df3a688707df425d11a909625284"
+  },
+  "observationsSha256": "b704fe3277b5125580bee0c5b0c8684f1643170e2aac8c4d1cda3eda4b4bea8e",
+  "mode": "deterministic-evidence-evaluation",
+  "candidates": [
+    {
+      "id": "observed-v1",
+      "counts": {
+        "passed": 8,
+        "failed": 0,
+        "unverified": 0
+      },
+      "byProvenance": {
+        "real-provider": {
+          "passed": 4,
+          "failed": 0,
+          "unverified": 0
+        },
+        "synthetic-provider": {
+          "passed": 3,
+          "failed": 0,
+          "unverified": 0
+        },
+        "deterministic": {
+          "passed": 1,
+          "failed": 0,
+          "unverified": 0
+        }
+      },
+      "cases": [
+        {
+          "caseId": "codex-mcp-code",
+          "operation": "Execução técnica real no Forge e aceitação objetiva de diff",
+          "status": "passed",
+          "criteria": [
+            {
+              "id": "executed",
+              "status": "passed"
+            },
+            {
+              "id": "accepted",
+              "status": "passed"
+            },
+            {
+              "id": "manifest-bound",
+              "status": "passed"
+            },
+            {
+              "id": "dispatch-bound",
+              "status": "passed"
+            },
+            {
+              "id": "input-record",
+              "status": "passed"
+            },
+            {
+              "id": "diff-record",
+              "status": "passed"
+            }
+          ],
+          "provenance": "real-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+            "sha256": "59bfec837b5b04056f1c17aa0e991157db1256a1a4d71d438d396f5604bf57ee",
+            "pointer": ""
+          },
+          "inputFingerprint": "83b546c58cb9a4a253e755cb8a4f0a6887af0edc776fba726fb55c3c432372c5",
+          "configurationFingerprint": null,
+          "runId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+          "effort": null,
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "usage": null
+        },
+        {
+          "caseId": "historical-provider-text",
+          "operation": "Geração de texto real com confirmação de resultado e orçamento",
+          "status": "passed",
+          "criteria": [
+            {
+              "id": "confirmed",
+              "status": "passed"
+            },
+            {
+              "id": "measured",
+              "status": "passed"
+            },
+            {
+              "id": "budget",
+              "status": "passed"
+            }
+          ],
+          "provenance": "real-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_PROMPT_ENGINE_RECONCILIATION_EVIDENCE.json",
+            "sha256": "fcebceaed0172a6263d383ece1ee9b8487858d5669340acdce19cd4b54462926",
+            "pointer": "/liveProvider"
+          },
+          "inputFingerprint": null,
+          "configurationFingerprint": null,
+          "runId": null,
+          "effort": "low",
+          "agent": null,
+          "model": "gpt-6-luna",
+          "usage": {
+            "input": 22165,
+            "output": 8,
+            "cachedInput": 11392,
+            "total": 22173
+          }
+        },
+        {
+          "caseId": "rumo-assistant-result",
+          "operation": "Operação assistiva Rumo com provedor real e confirmação do objetivo",
+          "status": "passed",
+          "criteria": [
+            {
+              "id": "result",
+              "status": "passed"
+            },
+            {
+              "id": "idempotency",
+              "status": "passed"
+            },
+            {
+              "id": "steps",
+              "status": "passed"
+            },
+            {
+              "id": "usage-reported",
+              "status": "passed"
+            },
+            {
+              "id": "telemetry",
+              "status": "passed"
+            }
+          ],
+          "provenance": "real-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_OPERATIONAL_AGENTS_EVIDENCE.json",
+            "sha256": "5bef1e70c277d51ceeabcb272f962559660d2e43fb5bd13502ea6b623e4c54e0",
+            "pointer": "/isolatedActualProvider"
+          },
+          "inputFingerprint": null,
+          "configurationFingerprint": null,
+          "runId": null,
+          "effort": "low",
+          "agent": null,
+          "model": "gpt-6-luna",
+          "usage": null
+        },
+        {
+          "caseId": "revision-budget-real",
+          "operation": "Execução real com orçamento por revisão e recibo observado",
+          "status": "passed",
+          "criteria": [
+            {
+              "id": "confirmation",
+              "status": "passed"
+            },
+            {
+              "id": "completed",
+              "status": "passed"
+            },
+            {
+              "id": "measured",
+              "status": "passed"
+            },
+            {
+              "id": "budget",
+              "status": "passed"
+            }
+          ],
+          "provenance": "real-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json",
+            "sha256": "39785fc03a2328aa452d19a1f274631a425872c1a9b51ebaf04828a86f95282a",
+            "pointer": "/liveProviderExecution"
+          },
+          "inputFingerprint": null,
+          "configurationFingerprint": null,
+          "runId": null,
+          "effort": null,
+          "agent": null,
+          "model": "gpt-6-luna",
+          "usage": {
+            "input": 21937,
+            "output": 8,
+            "cachedInput": 6656,
+            "total": 21945
+          }
+        },
+        {
+          "caseId": "principal-agent-selection",
+          "operation": "Seleção e continuidade do agente principal entre filas técnicas",
+          "status": "passed",
+          "criteria": [
+            {
+              "id": "agent",
+              "status": "passed"
+            },
+            {
+              "id": "determinism",
+              "status": "passed"
+            },
+            {
+              "id": "same-agent",
+              "status": "passed"
+            },
+            {
+              "id": "pinned",
+              "status": "passed"
+            },
+            {
+              "id": "source-match",
+              "status": "passed"
+            },
+            {
+              "id": "budget-block",
+              "status": "passed"
+            }
+          ],
+          "provenance": "synthetic-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_PROMPT_ENGINE_RECONCILIATION_EVIDENCE.json",
+            "sha256": "fcebceaed0172a6263d383ece1ee9b8487858d5669340acdce19cd4b54462926",
+            "pointer": "/isolatedForge"
+          },
+          "inputFingerprint": null,
+          "configurationFingerprint": null,
+          "runId": null,
+          "effort": null,
+          "agent": "developer",
+          "model": "fixture-luna",
+          "usage": {
+            "input": 100,
+            "output": 20,
+            "cachedInput": 40,
+            "total": 120
+          }
+        },
+        {
+          "caseId": "explicit-capacity-escalation",
+          "operation": "Escalonamento apenas após falha de capacidade verificável e respeito ao teto de tentativas",
+          "status": "passed",
+          "criteria": [
+            {
+              "id": "capacity-failure",
+              "status": "passed"
+            },
+            {
+              "id": "route",
+              "status": "passed"
+            },
+            {
+              "id": "source-model",
+              "status": "passed"
+            },
+            {
+              "id": "target-model",
+              "status": "passed"
+            },
+            {
+              "id": "budget",
+              "status": "passed"
+            },
+            {
+              "id": "attempt-ceiling",
+              "status": "passed"
+            }
+          ],
+          "provenance": "synthetic-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json",
+            "sha256": "39785fc03a2328aa452d19a1f274631a425872c1a9b51ebaf04828a86f95282a",
+            "pointer": "/isolatedExecution"
+          },
+          "inputFingerprint": null,
+          "configurationFingerprint": null,
+          "runId": null,
+          "effort": null,
+          "agent": null,
+          "model": "fixture-large",
+          "usage": {
+            "input": 200,
+            "output": 100,
+            "cachedInput": 50,
+            "total": 300
+          }
+        },
+        {
+          "caseId": "historical-mcp-context",
+          "operation": "Prompt histórico, consulta MCP autenticada e preservação do arquivo autorizado",
+          "status": "passed",
+          "criteria": [
+            {
+              "id": "binding",
+              "status": "passed"
+            },
+            {
+              "id": "preserved",
+              "status": "passed"
+            },
+            {
+              "id": "idempotency",
+              "status": "passed"
+            },
+            {
+              "id": "audited",
+              "status": "passed"
+            },
+            {
+              "id": "emitted",
+              "status": "passed"
+            },
+            {
+              "id": "phase",
+              "status": "passed"
+            },
+            {
+              "id": "terminal",
+              "status": "passed"
+            }
+          ],
+          "provenance": "synthetic-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_PROMPT_MCP_EVIDENCE.json",
+            "sha256": "6477e87ecf1c9583fd3d9f45bfff3fdf7cded9e7aef8f1609ee827c46ed0e9f3",
+            "pointer": "/isolatedPostgres"
+          },
+          "inputFingerprint": null,
+          "configurationFingerprint": null,
+          "runId": null,
+          "effort": "low",
+          "agent": null,
+          "model": "gpt-6-luna",
+          "usage": {
+            "input": 100,
+            "output": 20,
+            "cachedInput": 40,
+            "total": 120
+          }
+        },
+        {
+          "caseId": "graph-context-no-provider",
+          "operation": "Recuperação relacional determinística e análise de impacto sem chamada de IA",
+          "status": "passed",
+          "criteria": [
+            {
+              "id": "graph-provenance",
+              "status": "passed"
+            },
+            {
+              "id": "related",
+              "status": "passed"
+            },
+            {
+              "id": "impact",
+              "status": "passed"
+            },
+            {
+              "id": "without-ai",
+              "status": "passed"
+            },
+            {
+              "id": "telemetry",
+              "status": "passed"
+            }
+          ],
+          "provenance": "deterministic",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_GRAPH_RAG_EVIDENCE.json",
+            "sha256": "8062785b2f799f339a0872e6ef0177f6be12ee4f542f18964574d58a396d15e9",
+            "pointer": "/isolatedPostgres"
+          },
+          "inputFingerprint": null,
+          "configurationFingerprint": null,
+          "runId": "cb81d14d-46c1-453c-9bbe-d7469a12e49f",
+          "effort": null,
+          "agent": null,
+          "model": null,
+          "usage": null
+        }
+      ]
+    }
+  ],
+  "comparisons": [],
+  "comparisonStatus": "no_second_candidate",
+  "modelGuidanceScope": "matched_input_and_real_provider_only",
+  "promotionAuthorized": false
+}

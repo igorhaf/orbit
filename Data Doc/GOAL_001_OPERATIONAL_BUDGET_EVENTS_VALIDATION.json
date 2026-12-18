@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T06:45:00.297674+00:00",
+  "coreGate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "unitPassed": 517,
+    "unitFailed": 0,
+    "unitSkipped": 4,
+    "scaffoldPassed": 9,
+    "scaffoldFailed": 0
+  },
+  "rumoFocused": {
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0
+  },
+  "typecheck": {
+    "dev": {
+      "api": "PASS",
+      "web": "PASS"
+    },
+    "prod": {
+      "api": "PASS",
+      "web": "PASS"
+    },
+    "rumo": {
+      "api": "PASS",
+      "web": "PASS"
+    }
+  },
+  "providerLive": {
+    "status": "PASS",
+    "database": "isolated PostgreSQL schema",
+    "provider": "live",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "resultConfirmed": true,
+    "idempotent": true,
+    "budget": {
+      "providerCalls": 1,
+      "estimatedInput": 30530,
+      "estimatedOutput": 100,
+      "status": "within_limit"
+    },
+    "usage": {
+      "knownInput": 28288,
+      "knownOutput": 8,
+      "knownCachedInput": 28160,
+      "measuredSteps": 1,
+      "steps": 1,
+      "input": 28288,
+      "output": 8,
+      "cachedInput": 28160
+    },
+    "completedSteps": 1,
+    "oamEvents": [
+      {
+        "phase": "operation",
+        "status": "success",
+        "component": "operational_agents",
+        "step": null
+      },
+      {
+        "phase": "step",
+        "status": "success",
+        "component": "operational_agents",
+        "step": 1
+      }
+    ]
+  },
+  "routesLive": [
+    {
+      "id": "dev",
+      "status": "PASS",
+      "migration": 322,
+      "historyRoute": "available",
+      "missingRun": "404"
+    },
+    {
+      "id": "prod",
+      "status": "PASS",
+      "migration": 322,
+      "historyRoute": "available",
+      "missingRun": "404"
+    },
+    {
+      "id": "rumo",
+      "status": "PASS",
+      "migration": 322,
+      "historyRoute": "available",
+      "missingRun": "404"
+    }
+  ],
+  "psr": {
+    "status": "NOT_VERIFIED",
+    "projectionPassed": 2279,
+    "projectionDivergent": 0,
+    "ownershipReviewed": 51,
+    "ownershipPending": 0
+  },
+  "dsr": {
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "authority": "approved",
+    "discrepancies": 0
+  },
+  "oam": {
+    "ok": true,
+    "operation": "observability-verify",
+    "verifiedAt": "2026-12-18T06:41:47.516Z",
+    "hours": 24,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sampleEvents": 100,
+    "sampleLimit": 100,
+    "metricBuckets": 24,
+    "metricEvents": 138,
+    "countsAre": "events-in-window-not-unique-operations"
+  },
+  "diagrams": "25 projected flows synchronized",
+  "gitDiffCheck": "PASS"
+}

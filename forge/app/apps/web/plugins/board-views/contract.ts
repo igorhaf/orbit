@@ -7,7 +7,7 @@ export type ContextLink={cardId:string;contextId:string;position:number};
 export type BoardViewProps={
   canWrite:boolean;board:Board;userId?:string;query:string;fieldFilter:string;labelFilter:string;dueFilter:string;
   onOpen:(card:Card)=>void;onAdd:(listId:string,title:string,position:number,typeId?:string)=>Promise<Card|undefined>;
-  cardTypes:Array<{id:string;name:string}>;savedFilters:SavedBoardFilter[];
+  cardTypes:Array<{id:string;name:string}>;allowTypeSelection?:boolean;savedFilters:SavedBoardFilter[];
   onSaveFilters:(filters:SavedBoardFilter[])=>Promise<void>;
   selectionMode:boolean;selection:string[];children?:ReactNode;
 };

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "rumo",
+  "key": "card-prompt-policy",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T07:28:34.275Z",
+  "contentHash": "d09254b34e6489bae38bc63782c3034a1ee924427edcbe960bc90e8ffc85cbf5",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-prompt-engine-rumo",
+    "mode": "implementation",
+    "reviewFingerprint": "a593361b224216e06fdb35b8fa583932113864381fd74cab81986a86f7600161",
+    "reviewedAt": "2026-12-18T07:28:33.228Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "3e8b8c813873fef1570a8ae3129bb1ec8c0eda748560c5350c23bb4cf4ddb367",
+    "requirementsHash": "d7b676eb1e63ce7acf25094fc87c0d961b4d3b1dc6702b03562e079c4f43e681",
+    "acceptanceHash": "5f8f2e04051742f9882d134e56a00da1f50675ad5cf5e20670e8ed0941f03608",
+    "limitationsHash": "de27e3c084cee55af8c5d2cbb12dca5ceb3dcce260731f08d152fb0568a82f6e",
+    "checks": [
+      {
+        "id": "60fe74d2-4f3d-41dc-aaad-e95444742b18",
+        "evidenceHash": "696cec592960753626a6b404a85e2aa25fac68878d054de3eb399ffade237f0d",
+        "executedAt": "2026-12-18T07:28:29.369Z",
+        "sourceFingerprint": "b08cea00632030afa453f48315e675c4908e8a73cdfc326dba99adaaedceea1a",
+        "status": "passed"
+      },
+      {
+        "id": "63eadc89-c680-441f-b77f-575c7d6b9141",
+        "evidenceHash": "d934a20f4ff69885fefd558deda3e2b62452658fa7249bc51de50b91f59375ee",
+        "executedAt": "2026-12-18T07:28:33.045Z",
+        "sourceFingerprint": "b08cea00632030afa453f48315e675c4908e8a73cdfc326dba99adaaedceea1a",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_BASELINE_PROMPT_ENGINE.json",
+    "hash": "9b50f3ca6fc673b5d6aba97c214092d0a844403f914f7f02203adb1adbd80b43",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T06:56:04.945Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/token-budget.ts",
+      "hash": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c",
+      "previousHash": "caacf08394a1096f3ccb9190fc8e982a98603c97edf815db792ffe6d4a22e08a",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "hash": "076e760f22200611fffe333db62ed18eee75f8eca7459eb879ff1dba18218e33",
+      "previousHash": "a8e3434a728013d5c855e304463944da2bb6dfd6504c47f92c36b61642d68c1f",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "b4821afda5a29af3f242ff5257744192020d891224984a09041c1521d3b637b8",
+      "previousHash": "d0b16d1d972459242b704b4494aa796e581679da1d4ae5e593f35cd20f48900a",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/sql/migrations/323_prompt_turn_usage.sql",
+      "hash": "c8a5a8a03651fa37ead0470c2b32e2fbc121f7839f54eef4fedbe2fbf868b8ae",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-policy.ts",
+      "hash": "12be36136ea72f7b1efc1b9add6e033cc38353b129540eabc5819154c41db48c",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": true
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "hash": "e69e606f7f1f9ee2cbe9c589e7cbbd84dc6a9812262f1aa04c4200aad7af2924",
+      "previousHash": "b5450135c55fbcd129fe557ddba73d2528fe7860fc9e24c7537e5cad5d146027",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [],
+  "statements": [
+    "O caminho textual histórico do Rumo mantém a política assistiva, usa o mesmo roteador e orçamento do plugin Prompts e registra os recibos por manifesto. OAM nativo observa o modelo e o orçamento; prova em PostgreSQL isolado confirmou consumo conhecido sem agente técnico."
+  ],
+  "digest": "27a23766d345434882d0b8428dec7c6efa5d091682456217808a51cd95e8a6fc"
+}

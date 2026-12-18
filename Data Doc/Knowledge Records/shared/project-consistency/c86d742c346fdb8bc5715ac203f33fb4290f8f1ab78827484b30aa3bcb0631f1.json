@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "project-consistency",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T11:43:54.397Z",
+  "contentHash": "c9a0a4151ec1358e2f418d3c0bc37c081da6b72fa278b21a1f66de9d03af2b9f",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-project-consistency-review",
+    "mode": "implementation",
+    "reviewFingerprint": "121853d8a25ed25fe59a21fd9a23abeeaedf8cf981a067699dc2eb3056da21b8",
+    "reviewedAt": "2026-12-18T11:43:53.382Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "fe7d5661d8b12cecb94ac99c4b92bc8e561b7766c555e21545c6d472ebcb16f4",
+    "requirementsHash": "a2ece1a4665083743dcb4d1a12c38a9229839461362528c214e47ee0d8bc159b",
+    "acceptanceHash": "db730dab6286d042eddc370f684a4a06b3920b141359c1715056c11ebbb8a90e",
+    "limitationsHash": "5b112c7090fc60749a4c72608607ec62c6aea56649337d870635e7299dc952a0",
+    "checks": [
+      {
+        "id": "54cef412-bd76-44b6-89e1-2e8fddbd64c8",
+        "evidenceHash": "8bbbfc7c979f95e048fa58e86104688b09a0a2ae2e235e4cebd8f422e19b855c",
+        "executedAt": "2026-12-18T11:43:53.376Z",
+        "sourceFingerprint": "42259f1d38c087ab10903e165050b8379262840178e78db137b818594ffde1b8",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b257aa67cfed7f75d723aad16d0fceea64b587b08f05481484d52e6c14e6d5d6",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T11:32:20.771Z"
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/consistency.mjs",
+      "hash": "3ea291dc53ca62de605954a46f6991266c90d9cd596cd7fd40a88ef7bd0aa2e3",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/desired-state.mjs",
+      "hash": "c9429858c53ccca778cddf7f65be4222c956b5c7480cb320668e6d8eca780251",
+      "previousHash": "ebbf5e85824eaeda64eb4760fc1d7906c55501d33657659f37c426e46cf66c00",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/integration-gate.mjs",
+      "hash": "e7ce5b6988a80c9dd445a7ef7721bf72e08372432751a8a6c0747a5b433b0cd6",
+      "previousHash": "2aed7f71b39d3a0c45a65f00f7971b8f1b23e42f40f2e8d1bffc64b4fda122d5",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge-reconciliation.mjs",
+      "hash": "05b41a77030c698ce1dcd68b173f0998a3045ff95a94b3bb6e3894b3f2b7c33d",
+      "previousHash": "3931b95a4f26f75a237bb6678bb9e0e19714c2308948f8885f3803f7c4bde4a0",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
+      "hash": "56c321a710dfefe15a63379314e5035ed29f6ab7132c6b5c7e13f83e7c3c750b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json",
+      "hash": "b450927016389596640290ef202b5bd78cd0a84d0e707405ba33ff8b5f9b43e4"
+    }
+  ],
+  "statements": [
+    "PCE relaciona fontes diretas e dependências de DA com registros de conhecimento; o hash atual separa revisão vigente, fonte alterada e indisponível. O caso Model Router indicou 68 relações causais e 11 registros atingidos.",
+    "DSR suporta exigências independentes de registros vigentes; uma divergência real de product-registry-health convergiu para zero após revisão KR 2, mantendo a revisão 1. Os três registros atuais com dependências atingidas pelo caso Model Router permanecem vigentes e sujeitos a revisão contextual.",
+    "O Integration Gate reutiliza a análise de impacto na avaliação de requisitos de conhecimento em promoção. A suíte focal de cinco grupos aprovou 50 testes sem falhas finais."
+  ],
+  "digest": "c86d742c346fdb8bc5715ac203f33fb4290f8f1ab78827484b30aa3bcb0631f1"
+}

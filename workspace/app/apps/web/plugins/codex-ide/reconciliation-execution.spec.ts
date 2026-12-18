@@ -1,6 +1,6 @@
 import {strict as assert} from 'node:assert';
 import {test} from 'node:test';
-import {reconciliationExecutionKey} from './reconciliation-execution';
+import {reconciliationExecutionKey,reconciliationExecutionTarget,reconciliationRunRequest} from './reconciliation-execution';
 
 test('a chave usa a reconciliação persistida e é estável em retries',()=>{
   const key=reconciliationExecutionKey('reconciliation-id','card-id');
@@ -30,4 +30,15 @@ test('conflito consulta novamente; erros não duplicam POST',async()=>{
   await assert.rejects(()=>failure('run'),/failed/);await assert.rejects(()=>failure('run'),/failed/);assert.equal(posts,1);
   const forbidden=createPostRunReconciler(async()=>{throw Object.assign(new Error('forbidden'),{status:403});},async()=>{posts++;return {state:'complete'};});
   await assert.rejects(()=>forbidden('run'),/forbidden/);assert.equal(posts,1);
+});
+
+
+test('execução preserva as revisões conciliadas e rejeita versões ausentes ou obsoletas',()=>{
+  const card={id:'card',title:'Demanda',version:{from:2,to:3},facetVersion:{facet:'development',from:4,to:5}};
+  const target=reconciliationExecutionTarget(card,{revision:5},true);
+  assert.deepEqual(reconciliationRunRequest('reconciliation',target),{request_key:'codex-console:reconciliation:card',expected_card_revision:3,expected_development_facet_revision:5});
+  assert.throws(()=>reconciliationExecutionTarget(card,{revision:6},true),/mudou/);
+  assert.throws(()=>reconciliationExecutionTarget({...card,facetVersion:undefined},{revision:5},true),/Reconcilie novamente/);
+  assert.throws(()=>reconciliationExecutionTarget(card,{revision:5,empty:true},true),/Preencha/);
+  assert.throws(()=>reconciliationExecutionTarget(card,{revision:5},false),/não habilitada/);
 });

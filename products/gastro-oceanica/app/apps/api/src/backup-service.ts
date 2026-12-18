@@ -9,6 +9,7 @@ import {attachmentBackupDirectory,attachmentBackupPath,createAttachmentBackup,li
 import {GoogleCredentials,GOOGLE_DRIVE_FILE_SCOPE} from './google/credentials';
 import {AttachmentDriveLocation,GoogleDriveBackupPlugin} from './google/drive-backup.plugin';
 import {createVaultBackup,listVaultBackups,restoreVaultBackup,vaultBackupDirectory,vaultBackupPath,verifyVaultBackup,VaultBackupManifest} from './vault-backup';
+import {canExposeCentralIntegrationPlugin} from './execution/runtime-code-policy';
 
 type Copy={id:string;archive:string;owner_id:string;provider:string;connection_id:string;status:string;folder_id:string|null;archive_file_id:string|null;manifest_file_id:string|null;error:string|null;created_at:string;updated_at:string};
 type VaultCopy=Omit<Copy,'provider'>;
@@ -18,9 +19,11 @@ const safeVault=(copy:VaultCopy)=>({...safe({...copy,provider:'google_drive'}),k
 const safeConfig=(copy:VaultCopy)=>({...safe({...copy,provider:'google_drive'}),kind:'config'});
 const safeAttachment=(copy:AttachmentCopy)=>({...safe({...copy,provider:'google_drive'}),kind:'attachment',sourceKind:copy.source_kind,sourceId:copy.source_id,cardId:copy.card_id,folderPath:copy.folder_path,organizedAt:copy.organized_at});
 
+export function canUseGoogleDriveBackup(runtimeId:string,installed=false){return canExposeCentralIntegrationPlugin(runtimeId,'google_drive',installed||runtimeId==='dev')}
+
 @Injectable()
 export class BackupService implements OnModuleInit,OnModuleDestroy {
-  constructor(@Inject(Db) private db:Db,@Inject(BackupDestinationRegistry) private destinations:BackupDestinationRegistry,@Inject(GoogleCredentials) private google:GoogleCredentials){}
+  constructor(@Inject(Db) private db:Db,@Inject(BackupDestinationRegistry) private destinations:BackupDestinationRegistry,@Inject(GoogleCredentials) private google:GoogleCredentials,@Inject('ORBIT_RUNTIME_ID') private runtimeId:string){}
   private vaultAvailable=()=>true;
   setVaultAvailability(provider:()=>boolean){this.vaultAvailable=provider}
   private requireVault(){if(!this.vaultAvailable())throw new HttpException('O Cofre não está disponível nesta instância.',409)}
@@ -29,6 +32,7 @@ export class BackupService implements OnModuleInit,OnModuleDestroy {
   private attachmentJobs=new Map<string,Promise<ReturnType<typeof safeAttachment>|null>>();
   private attachmentScan?:Promise<{processed:number;failed:number}>;
   onModuleInit(){
+    if(this.runtimeId!=='dev'&&!canUseGoogleDriveBackup(this.runtimeId))return;
     this.configTimer=setInterval(()=>{
       void this.syncConfigs().catch(error=>console.warn(`Config backup: ${(error as Error).message}`));
       void this.syncAttachments().catch(error=>console.warn(`Attachment backup: ${(error as Error).message}`));
@@ -38,10 +42,16 @@ export class BackupService implements OnModuleInit,OnModuleDestroy {
     void this.syncAttachments().catch(error=>console.warn(`Attachment backup: ${(error as Error).message}`));
   }
   onModuleDestroy(){if(this.configTimer)clearInterval(this.configTimer)}
-  private async pluginEnabled(provider:string){const row=await this.db.one<{enabled:boolean}>('SELECT enabled FROM plugin_settings WHERE plugin_id=$1',[provider]);if(row?.enabled===false)throw new HttpException('O plugin de destino está desativado.',409)}
+  private async googleDriveEnabled(){
+    if(this.runtimeId!=='dev'&&!canUseGoogleDriveBackup(this.runtimeId))return false;
+    const installed=this.runtimeId==='dev'||(await this.db.one<{installed:boolean}>("SELECT installed FROM plugin_installations WHERE plugin_id='google_drive'"))?.installed===true;
+    if(!canUseGoogleDriveBackup(this.runtimeId,installed))return false;
+    const plugin=await this.db.one<{enabled:boolean}>("SELECT enabled FROM plugin_settings WHERE plugin_id='google_drive'");
+    return plugin?.enabled!==false;
+  }
+  private async pluginEnabled(provider:string){if(provider==='google_drive'&&!await this.googleDriveEnabled())throw new HttpException('O Google Drive não está disponível neste ambiente.',404);const row=await this.db.one<{enabled:boolean}>('SELECT enabled FROM plugin_settings WHERE plugin_id=$1',[provider]);if(row?.enabled===false)throw new HttpException('O plugin de destino está desativado.',409)}
   private async automaticConnection(ownerId:string){
-    const plugin=await this.db.one<{enabled:boolean}>('SELECT enabled FROM plugin_settings WHERE plugin_id=$1',['google_drive']);
-    if(plugin?.enabled===false)return {connectionId:null,enabled:false,needsSelection:false};
+    if(!await this.googleDriveEnabled())return {connectionId:null,enabled:false,needsSelection:false};
     const available=await this.google.available(ownerId,[GOOGLE_DRIVE_FILE_SCOPE]);
     const saved=await this.db.one<{connection_id:string;auto_upload:boolean}>('SELECT connection_id,auto_upload FROM backup_cloud_settings WHERE owner_id=$1',[ownerId]);
     const connection=saved?available.find(item=>item.id===saved.connection_id):available.length===1?available[0]:undefined;
@@ -58,7 +68,7 @@ export class BackupService implements OnModuleInit,OnModuleDestroy {
     if(enabled)void this.syncAttachments(ownerId,100).catch(error=>console.warn(`Attachment backup: ${(error as Error).message}`));
     return this.automaticConnection(ownerId);
   }
-  async options(ownerId:string){const disabled=(await this.db.one<{enabled:boolean}>('SELECT enabled FROM plugin_settings WHERE plugin_id=$1',['google_drive']))?.enabled===false;return {destinations:[{id:'local',name:'Somente local'},...disabled?[]:this.destinations.catalog()],googleConfigured:this.google.configured(),googleConnections:disabled?[]:await this.google.available(ownerId,[GOOGLE_DRIVE_FILE_SCOPE]),automatic:disabled?{connectionId:null,enabled:false,needsSelection:false}:await this.automaticConnection(ownerId)}}
+  async options(ownerId:string){const enabled=await this.googleDriveEnabled();return {destinations:[{id:'local',name:'Somente local'},...(enabled?this.destinations.catalog():[])],googleConfigured:enabled?this.google.configured():false,googleConnections:enabled?await this.google.available(ownerId,[GOOGLE_DRIVE_FILE_SCOPE]):[],automatic:enabled?await this.automaticConnection(ownerId):{connectionId:null,enabled:false,needsSelection:false}}}
   async list(ownerId:string){const backups=await listDatabaseBackups();const copies=await this.db.query<Copy>('SELECT * FROM backup_cloud_copies WHERE owner_id=$1 ORDER BY created_at DESC',[ownerId]);const local=new Set(backups.map(backup=>backup.archive));const remote=[...new Set(copies.filter(copy=>copy.status==='success'&&!local.has(copy.archive)).map(copy=>copy.archive))].map(archive=>({archive,remoteOnly:true,created_at:copies.find(copy=>copy.archive===archive)?.created_at}));return [...backups,...remote].map(backup=>({...backup,cloudCopies:copies.filter(copy=>copy.archive===backup.archive).map(safe)}))}
   async listVault(ownerId:string){this.requireVault();
     const backups=await listVaultBackups(ownerId);
@@ -99,6 +109,7 @@ export class BackupService implements OnModuleInit,OnModuleDestroy {
     try{return await job}finally{this.attachmentScan=undefined}
   }
   private async performAttachmentScan(ownerId?:string,limit=20){
+    if(!await this.googleDriveEnabled())return {processed:0,failed:0};
     const owners=ownerId?[{id:ownerId}]:await this.db.query<{id:string}>('SELECT id FROM users ORDER BY id');
     let processed=0,failed=0;
     for(const owner of owners){

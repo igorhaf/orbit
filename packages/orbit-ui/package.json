@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.4.120",
+  "version": "1.4.151",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -17,10 +17,6 @@
       {
         "source": "src/app/card-types/page.tsx",
         "target": "apps/web/app/card-types/page.tsx"
-      },
-      {
-        "source": "src/app/collections/page.tsx",
-        "target": "apps/web/app/collections/page.tsx"
       },
       {
         "source": "src/app/extensions/[plugin]/page.tsx",
@@ -64,7 +60,12 @@
       },
       {
         "source": "src/app/notebooks/page.tsx",
-        "target": "apps/web/app/notebooks/page.tsx"
+        "target": "apps/web/app/notebooks/page.tsx",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
       },
       {
         "source": "src/app/planner/page.tsx",
@@ -96,7 +97,12 @@
       },
       {
         "source": "src/components/access-shell.tsx",
-        "target": "apps/web/components/access-shell.tsx"
+        "target": "apps/web/components/access-shell.tsx",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
       },
       {
         "source": "src/components/ai-model-fields.tsx",
@@ -121,6 +127,10 @@
       {
         "source": "src/components/card-comments.tsx",
         "target": "apps/web/components/card-comments.tsx"
+      },
+      {
+        "source": "src/components/card-facets.tsx",
+        "target": "apps/web/components/card-facets.tsx"
       },
       {
         "source": "src/components/card-contexts.tsx",
@@ -257,6 +267,10 @@
       {
         "source": "src/lib/card-description.ts",
         "target": "apps/web/lib/card-description.ts"
+      },
+      {
+        "source": "src/lib/card-facets.ts",
+        "target": "apps/web/lib/card-facets.ts"
       },
       {
         "source": "src/lib/card-move.spec.ts",
@@ -409,10 +423,6 @@
         "target": "apps/web/plugins/cloudflare-tunnel/CloudflareTunnelPanel.tsx"
       },
       {
-        "source": "src/plugins/collections/CollectionPanel.tsx",
-        "target": "apps/web/plugins/collections/CollectionPanel.tsx"
-      },
-      {
         "source": "src/plugins/planner/PlannerPage.tsx",
         "target": "apps/web/plugins/planner/PlannerPage.tsx"
       },
@@ -442,7 +452,12 @@
       },
       {
         "source": "src/plugins/records/ExtensionPage.tsx",
-        "target": "apps/web/plugins/records/ExtensionPageBase.tsx"
+        "target": "apps/web/plugins/records/ExtensionPageBase.tsx",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
       },
       {
         "source": "src/plugins/records/record-write-access.ts",
@@ -450,7 +465,12 @@
       },
       {
         "source": "src/plugins/records/SchemaFields.tsx",
-        "target": "apps/web/plugins/records/SchemaFields.tsx"
+        "target": "apps/web/plugins/records/SchemaFields.tsx",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
       },
       {
         "source": "src/plugins/software-development/card-renderers.tsx",
@@ -471,6 +491,156 @@
       {
         "source": "src/plugins/workspaces/WorkspaceResources.tsx",
         "target": "apps/web/plugins/workspaces/WorkspaceResources.tsx"
+      },
+      {
+        "source": "src/components/configuration-modules.tsx",
+        "target": "apps/web/components/configuration-modules.tsx"
+      },
+      {
+        "source": "src/components/project-runtime-link.tsx",
+        "target": "apps/web/components/project-runtime-link.tsx",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "app/inbox/page.tsx",
+        "target": "apps/web/app/inbox/page.tsx"
+      },
+      {
+        "source": "app/search/page.tsx",
+        "target": "apps/web/app/search/page.tsx"
+      },
+      {
+        "source": "components/auth-token-screen.tsx",
+        "target": "apps/web/components/auth-token-screen.tsx"
+      },
+      {
+        "source": "components/delivery-project-settings.tsx",
+        "target": "apps/web/components/delivery-project-settings.tsx"
+      },
+      {
+        "source": "components/orbit-inbox-panel.tsx",
+        "target": "apps/web/components/orbit-inbox-panel.tsx"
+      },
+      {
+        "source": "plugins/ai/card-ai.tsx",
+        "target": "apps/web/plugins/ai/card-ai.tsx"
+      },
+      {
+        "source": "plugins/workspaces/WebhooksPanel.tsx",
+        "target": "apps/web/plugins/workspaces/WebhooksPanel.tsx"
+      },
+      {
+        "source": "src/components/branding.tsx",
+        "target": "apps/web/components/branding.tsx",
+        "runtimes": [
+          "dev",
+          "rumo",
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/lib/api.ts",
+        "target": "apps/web/lib/api.ts"
+      },
+      {
+        "source": "src/lib/api.stream.spec.ts",
+        "target": "apps/web/lib/api.stream.spec.ts"
+      },
+      {
+        "source": "src/lib/social-login-flow.ts",
+        "target": "apps/web/lib/social-login-flow.ts"
+      },
+      {
+        "source": "src/lib/social-login-flow.spec.ts",
+        "target": "apps/web/lib/social-login-flow.spec.ts"
+      },
+      {
+        "source": "src/components/calendar-integrations-base.tsx",
+        "target": "apps/web/components/calendar-integrations-base.tsx"
+      },
+      {
+        "source": "src/lib/auth-login-flow.ts",
+        "target": "apps/web/lib/auth-login-flow.ts"
+      },
+      {
+        "source": "src/lib/access-rbac-flow.ts",
+        "target": "apps/web/lib/access-rbac-flow.ts"
+      },
+      {
+        "source": "src/lib/home-session.ts",
+        "target": "apps/web/lib/home-session.ts"
+      },
+      {
+        "source": "src/lib/home-board-search.ts",
+        "target": "apps/web/lib/home-board-search.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/lib/board-list-filter.ts",
+        "target": "apps/web/lib/board-list-filter.ts"
+      },
+      {
+        "source": "src/lib/card-description-upload.ts",
+        "target": "apps/web/lib/card-description-upload.ts"
+      },
+      {
+        "source": "src/lib/board-tools-flow.ts",
+        "target": "apps/web/lib/board-tools-flow.ts"
+      },
+      {
+        "source": "src/lib/board-page-flow.ts",
+        "target": "apps/web/lib/board-page-flow.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/lib/board-directory-flow.ts",
+        "target": "apps/web/lib/board-directory-flow.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/lib/profile-account-flow.ts",
+        "target": "apps/web/lib/profile-account-flow.ts"
+      },
+      {
+        "source": "src/lib/shell-ui-flow.ts",
+        "target": "apps/web/lib/shell-ui-flow.ts"
+      },
+      {
+        "source": "src/lib/shared-host-flows.spec.ts",
+        "target": "apps/web/lib/shared-host-flows.spec.ts"
+      },
+      {
+        "source": "src/components/operational-agent-configurator.tsx",
+        "target": "apps/web/components/operational-agent-configurator.tsx",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/components/operational-agent-manager.tsx",
+        "target": "apps/web/components/operational-agent-manager.tsx",
+        "runtimes": [
+          "dev",
+          "prod"
+        ]
       }
     ]
   }

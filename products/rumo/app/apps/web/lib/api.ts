@@ -1,3 +1,6 @@
+export type CardFacetName = 'management' | 'development';
+export type CardFacet = { facet: CardFacetName; revision: number; content: Record<string, unknown>; empty: boolean; legacy_pending: boolean; origin?: string; provenance?: Record<string, unknown> };
+export type CardFacets = Record<CardFacetName, CardFacet>;
 export type Preferences = {
   theme: 'light' | 'dark' | 'terroso';
   notifications: boolean;
@@ -29,6 +32,8 @@ export type CustomValue = { field_id:string;name?:string;type?:CustomField['type
 export type ChecklistGroup = { id:string;card_id:string;title:string;position:number;items:ChecklistItem[] };
 export type CardExtensions = { checklists:ChecklistGroup[];values:CustomValue[] };
 export type Card = {managed_record?:boolean;
+  change_impact?:{impact_revision:number;component_ids:string[];core_affected:boolean;core_version:string|null;plugin_ids:string[];plugin_versions:Record<string,string>;plugin_metadata:Record<string,{name:string;parentPlugin:string|null;compatibilityOnly?:boolean;productRuntime?:string|null}>;classification_source:'manual'|'ai'|'deterministic';rationale:string|null;confidence:number|null;provenance:Record<string,unknown>;review_required:boolean}|null;
+  architecture_badges?:Array<{id:string;label:string;kind:'core'|'plugin'|'subplugin'}>;
   card_revision?:number;
   plugin_badges?:Array<{pluginId:string;field:string;value:string;label:string;color:string}>;
   execution_blocked?:boolean;
@@ -77,16 +82,8 @@ export type Card = {managed_record?:boolean;
   checklist_done: number;
   custom_values?: CustomValue[];
 };
-export type ListIntegration = {
-  id: string;
-  service: string;
-  direction: 'inbound' | 'outbound' | 'bidirectional';
-  source_name: string;
-  external_list_name: string | null;
-  enabled: boolean;
-  last_error: string | null;
-};
-export type List = { id: string; board_id: string; title: string; position: number; parent_list_id?: string | null; color: string | null; collapsed: boolean; archived_at?: string | null; card_count?: number; integrations?: ListIntegration[]; cards: Card[] };
+export type ListIntegration = { id: string; service: string; direction: 'inbound' | 'outbound' | 'bidirectional'; source_name: string; external_list_name: string | null; enabled: boolean; last_error: string | null };
+export type List = { id: string; board_id: string; title: string; position: number; parent_list_id?: string | null; color: string | null; collapsed: boolean; archived_at?: string | null; card_count?: number; cards: Card[]; integrations?: ListIntegration[] };
 export type RecordBoardScope={board_id:string;record_id:string;plugin_id:string;workspace_id:string;primary_card_id:string;label:string;fixed_scope:true;state:string;record_href:string;can_write:boolean;phases:Array<{id:string;label:string;list_id:string}>;templates:Array<{id:string;name:string;phase:string;description:string;checklist:string[]}>};
 export type Board = {
   record_scope?:RecordBoardScope|null;
@@ -105,6 +102,8 @@ export type Board = {
   card_count?: number;
   workspace_id?: string;
   workspace_name?: string;
+  project_environment_id?: string;
+  project_environment_name?: string;
   favorite_position?: number | null;
   visited_at?: string | null;
   member_count?: number;
@@ -118,22 +117,20 @@ export type Board = {
   ai_global_model?: string | null;
   ai_global_effort?: AiEffort | null;
 };
+export type ProjectEnvironment = { id: string; name: string; available: boolean };
 export type AiModel = {id:string;name:string;version:string};
 export type AiEffort = 'low'|'medium'|'high'|'xhigh';
-export type AiProject = {id:string;name:string;local_path:string;ai_default_model:string|null;ai_default_effort:AiEffort|null;created_at:string;updated_at:string;is_internal_orbit?:boolean};
+export type AiProject = {id:string;name:string;local_path:string;ai_default_model:string|null;ai_default_effort:AiEffort|null;created_at:string;updated_at:string;is_internal_orbit?:boolean;system_project?:'Core'|'Forge'|'Workspace'|null};
 export type PromptFileChange={path:string;kind:'add'|'delete'|'update';additions?:number;deletions?:number;diff?:string};
 export type PromptActivity={id:string;kind:'command';command:string;output:string;status:'running'|'completed'|'failed';exitCode?:number};
 export type PromptRun = {write_coordination?:{phase?:string;owner?:string;resource?:string};id:string;card_revision?:number|null;current_card_revision?:number;freshness?:'pending'|'current'|'stale'|'unversioned';finished_card_revision?:number|null;project_id?:string;model:string;effort?:AiEffort;source?:'description'|'comment';multiple_agents?:boolean;summary?:string|null;file_changes?:PromptFileChange[];activities?:PromptActivity[];status:'queued'|'running'|'waiting_answer'|'success'|'error'|'cancelled';prompt?:string;output?:string|null;error?:string|null;codex_session_id?:string|null;started_at:string;finished_at?:string|null};
 export type ToolDiagnostic={run_id:string;card_id:string;board_id:string;card_title:string;board_title:string;created_at:string;kind:'missing'|'permission'|'command'|'authentication'|'version';tool:string;title:string;details:string;installCommands:string[];failedCommand:string|null};
 export type ToolDiagnostics={status:'error'|'success'|'running';issues:ToolDiagnostic[]};
-export type TrelloConnection = { id:string; trello_board_id:string; trello_board_name:string; enabled:boolean; last_synced_at:string|null; last_error:string|null; created_at:string };
-export type TrelloBoardOption = { id:string; name:string; url:string|null };
-export type TrelloListOption = {connection_id:string;trello_board_name:string;mapped_list_id:string|null;lists:{id:string;name:string}[]};
 export type Workspace = { id: string; name: string; board_count: number };
 export type Notebook = {id:string;title:string;content_html:string;created_at:string;updated_at:string};
-export type VaultItem = {id:string;title:string;category:string;created_at:string;updated_at:string;card_id?:string|null;board_id?:string|null;url_token?:string|null};
-export type VaultCredential = {id:string;name:string;constant:string;value:string};
-export type VaultItemDetail = VaultItem & {content_html:string;credentials:VaultCredential[];card_id?:string|null;board_id?:string|null;url_token?:string|null};
+export type VaultItem = {id:string;title:string;created_at:string;updated_at:string};
+export type VaultCredential = {id:string;name:string;constant?:string;value:string};
+export type VaultItemDetail = VaultItem & {credentials:VaultCredential[]};
 export type CommentAttachment = {id:string;kind:'file'|'card'|'board';name:string;url:string|null;target_id:string|null;mime_type:string|null;size_bytes:number|null};
 export type CardAttachment = {id:string;name:string;mime_type:string|null;size_bytes:number|null;created_at:string};
 export type Comment = { id: string; body: string; created_at: string; edited_at?:string|null; author_id: string; author_name: string; is_ai?:boolean; ai_status?:'queued'|'running'|'success'|'error'|null; ai_error?:string|null; attachments?:CommentAttachment[] };
@@ -261,6 +258,23 @@ export async function apiBlob(path: string): Promise<Blob> {
 }
 export const send = <T = unknown>(path: string, method: 'POST' | 'PATCH' | 'PUT' | 'DELETE', body?: unknown) =>
   api<T>(path, { method, body: body === undefined ? undefined : JSON.stringify(body) });
+export async function streamEvents<T extends {type:string}>(path:string,body:unknown,onEvent:(event:T)=>void):Promise<void>{
+  let response:Response;
+  try{response=await fetch(`${BASE}${path}`,{method:'POST',headers:{'Content-Type':'application/json',...orbitApiHeaders()},body:JSON.stringify(body),cache:'no-store'})}
+  catch(reason){const detail=reason instanceof Error&&reason.message?` (${reason.message})`:'';throw new Error(`Não foi possível conectar à API.${detail}`)}
+  if(!response.ok){
+    const raw=await response.text();let message=`A API respondeu ${response.status}.`;
+    try{const data=JSON.parse(raw) as {message?:unknown};if(typeof data.message==='string')message=data.message;else if(Array.isArray(data.message))message=data.message.filter((item):item is string=>typeof item==='string').join(' ')}catch{/* mantém status */}
+    throw new Error(message);
+  }
+  if(!response.body)throw new Error('A API não iniciou o fluxo de resposta.');
+  const reader=response.body.getReader(),decoder=new TextDecoder();let pending='';
+  const dispatch=(frame:string)=>{const data=frame.split(/\r?\n/).filter(line=>line.startsWith('data:')).map(line=>line.slice(5).trimStart()).join('\n');if(data)onEvent(JSON.parse(data) as T)};
+  try{
+    while(true){const chunk=await reader.read();pending+=decoder.decode(chunk.value,{stream:!chunk.done});let split:number;while((split=pending.search(/\r?\n\r?\n/))>=0){const frame=pending.slice(0,split);const ending=pending.slice(split).match(/^\r?\n\r?\n/)?.[0].length||2;pending=pending.slice(split+ending);dispatch(frame)}if(chunk.done)break}
+    if(pending.trim())dispatch(pending);
+  }finally{reader.releaseLock()}
+}
 export async function commentAttachmentBlob(id:string):Promise<Blob>{
   const response=await fetch(`${BASE}/comment-attachments/${id}/content`,{headers:orbitApiHeaders()});
   if(!response.ok)throw new Error('Não foi possível abrir o anexo.');

@@ -2,7 +2,8 @@ import { definePlugin } from '../sdk';
 import { inheritedCoreCompatibility } from '../core-compatibility';
 import type { PluginDefinition } from '../contract';
 
-export const EXTERNAL_PROJECT_SPIDER_ID = 'external-project-spider';
+import {EXTERNAL_PROJECT_SPIDER_ID,externalProjectSpiderCapabilities} from './spider-contract';
+export {EXTERNAL_PROJECT_SPIDER_ID} from './spider-contract';
 export const externalProjectSpiderPlugin: PluginDefinition = definePlugin({
   id: EXTERNAL_PROJECT_SPIDER_ID,
   name: 'Rastreio de projetos externos',
@@ -12,8 +13,5 @@ export const externalProjectSpiderPlugin: PluginDefinition = definePlugin({
   description: 'Rastreia somente páginas públicas autorizadas, preserva evidências limitadas e mantém demandas em revisão humana.',
   handlesRoute: path => path === '/external-project-spider' || path.startsWith('/external-project-spider/'),
   routePermission: (_path, method) => `plugin.${EXTERNAL_PROJECT_SPIDER_ID}.${['GET', 'HEAD'].includes(method) ? 'read' : 'write'}`,
-  capabilities: [
-    { id: 'spider.read', name: 'Consultar rastreios', permissions: [`plugin.${EXTERNAL_PROJECT_SPIDER_ID}.read`] },
-    { id: 'spider.write', name: 'Criar rastreios e revisar evidências', permissions: [`plugin.${EXTERNAL_PROJECT_SPIDER_ID}.write`] },
-  ],
+  capabilities: externalProjectSpiderCapabilities,
 });

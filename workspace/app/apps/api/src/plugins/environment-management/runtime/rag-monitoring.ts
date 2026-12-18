@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parseEnv } from 'node:util';
+import { createRequire } from 'node:module';
 import { Pool, type PoolClient } from 'pg';
 import { numeric } from './model';
 
@@ -43,6 +44,33 @@ type RagEnvironment = {
   };
 };
 
+export type KnowledgeBankOverview = {
+  status: 'available' | 'unavailable';
+  indexedAt?: string;
+  schemaVersion?: number;
+  documents?: number;
+  chunks?: number;
+  uniqueBodies?: number;
+  bodyPostings?: number;
+  labelPostings?: number;
+  databaseBytes?: number;
+  scopes?: Array<{ runtime: string; documents: number; chunks: number }>;
+};
+
+/** Read the OKE's materialized metadata directly. No child process or search is
+ * started by the monitoring poll. The local tool owns schema and scope checks. */
+export function inspectKnowledgeBank(root = orbitRoot): KnowledgeBankOverview {
+  try {
+    const tool = createRequire(__filename)(resolve(root, 'tools/orbit/knowledge-bank.mjs')) as {
+      inspectRepositoryKnowledgeBank(root: string): KnowledgeBankOverview;
+    };
+    const observed = tool.inspectRepositoryKnowledgeBank(root);
+    if (observed.status !== 'available') return { status: 'unavailable' };
+    const { indexedAt, schemaVersion, documents, chunks, uniqueBodies, bodyPostings, labelPostings, databaseBytes, scopes } = observed;
+    return { status: 'available', indexedAt, schemaVersion, documents, chunks, uniqueBodies, bodyPostings, labelPostings, databaseBytes, scopes };
+  } catch { return { status: 'unavailable' }; }
+}
+
 const empty = (keys: Record<string, number | boolean>): Metric => ({ status: 'unavailable', ...keys });
 const count = (row: Record<string, unknown> | undefined, key: string) => numeric(row?.[key]);
 const timestamp = (value: unknown) => value instanceof Date ? value.toISOString() : typeof value === 'string' ? value : null;
@@ -71,6 +99,19 @@ export function normalizeProviderUsage(row: Record<string, unknown> | null) {
     cachedInputTokens: measuredActions ? numeric(row.cached) : null,
     outputTokens: measuredActions ? numeric(row.output) : null,
     totalTokens: measuredActions ? numeric(row.total) : null };
+}
+
+/** Use the configured native database port, while retaining loopback and database identity checks. */
+function monitoringConnectionString(rawUrl: string, expectedDatabase: string): string | null {
+  const url = new URL(rawUrl);
+  const port = url.port ? Number(url.port) : 5432;
+  if (!['postgres:', 'postgresql:'].includes(url.protocol) || !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)
+    || !Number.isInteger(port) || port < 1 || port > 65535 || url.pathname.slice(1) !== expectedDatabase
+    || !url.username || !url.password) return null;
+  // pg connection-string options must not replace the validated endpoint or identity.
+  const overrides = ['host','hostaddr','port','database','dbname','user','password'];
+  if ([...url.searchParams.keys()].some(key => overrides.includes(key.toLowerCase()))) return null;
+  return url.href;
 }
 
 export async function inspectRuntime(id: keyof typeof runtimeSources, dependencies = { readFile, createPool: (options: ConstructorParameters<typeof Pool>[0]) => new Pool(options) }): Promise<RagEnvironment> {
@@ -106,14 +147,10 @@ export async function inspectRuntime(id: keyof typeof runtimeSources, dependenci
     const environment = parseEnv(await dependencies.readFile(source.envFile, 'utf8'));
     const rawUrl = environment.DATABASE_URL;
     if (!rawUrl) return unavailable;
-    const databaseUrl = new URL(rawUrl);
-    if (!['postgres:', 'postgresql:'].includes(databaseUrl.protocol)
-      || !['127.0.0.1', 'localhost', '[::1]'].includes(databaseUrl.hostname)
-      || (Number(databaseUrl.port) || 5432) !== 5432
-      || databaseUrl.pathname.slice(1) !== source.database
-      || !databaseUrl.username || !databaseUrl.password) return unavailable;
+    const connectionString = monitoringConnectionString(rawUrl,source.database);
+    if (!connectionString) return unavailable;
 
-    pool = dependencies.createPool({ connectionString: databaseUrl.href, max: 1, connectionTimeoutMillis: 1500, idleTimeoutMillis: 500, statement_timeout: 2500 });
+    pool = dependencies.createPool({ connectionString, max: 1, connectionTimeoutMillis: 1500, idleTimeoutMillis: 500, statement_timeout: 2500 });
     client = await pool.connect();
     await client.query('BEGIN READ ONLY');
     await client.query("SET LOCAL statement_timeout = '2500ms'");
@@ -258,13 +295,9 @@ export class RagMonitoringService {
       const environment = parseEnv(await readFile(source.envFile, 'utf8'));
       const rawUrl = environment.DATABASE_URL;
       if (!rawUrl) return unavailable;
-      const databaseUrl = new URL(rawUrl);
-      if (!['postgres:', 'postgresql:'].includes(databaseUrl.protocol)
-        || !['127.0.0.1', 'localhost', '[::1]'].includes(databaseUrl.hostname)
-        || (Number(databaseUrl.port) || 5432) !== 5432
-        || databaseUrl.pathname.slice(1) !== source.database
-        || !databaseUrl.username || !databaseUrl.password) return unavailable;
-      pool = new Pool({ connectionString: databaseUrl.href, max: 1, connectionTimeoutMillis: 1500, idleTimeoutMillis: 500, statement_timeout: 2500 });
+      const connectionString = monitoringConnectionString(rawUrl,source.database);
+      if (!connectionString) return unavailable;
+      pool = new Pool({ connectionString, max: 1, connectionTimeoutMillis: 1500, idleTimeoutMillis: 500, statement_timeout: 2500 });
       client = await pool.connect();
       await client.query('BEGIN READ ONLY');
       await client.query("SET LOCAL statement_timeout = '2500ms'");
@@ -363,9 +396,9 @@ export class RagMonitoringService {
   async overview() {
     if (this.cache && Date.now() - this.cache.at < 5000) return this.cache.value;
     if (this.pending) return this.pending;
-    this.pending = Promise.all([Promise.all((Object.keys(runtimeSources) as Array<keyof typeof runtimeSources>).filter(id => runtimeSources[id].aiMode !== 'none').map(id => inspectRuntime(id))), this.sharedPackages()])
-      .then(([environments, sharedPackages]) => {
-        const value = { window: '30 dias', observedAt: new Date().toISOString(), sharedPackages, environments };
+    this.pending = Promise.all([Promise.all((Object.keys(runtimeSources) as Array<keyof typeof runtimeSources>).filter(id => runtimeSources[id].aiMode !== 'none').map(id => inspectRuntime(id))), this.sharedPackages(), Promise.resolve().then(() => inspectKnowledgeBank())])
+      .then(([environments, sharedPackages, knowledgeBank]) => {
+        const value = { window: '30 dias', observedAt: new Date().toISOString(), sharedPackages, environments, knowledgeBank };
         this.cache = { at: Date.now(), value };
         return value;
       }).finally(() => { this.pending = undefined; });

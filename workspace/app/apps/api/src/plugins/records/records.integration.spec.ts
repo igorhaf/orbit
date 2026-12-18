@@ -1,5 +1,4 @@
-import {seedCollections} from "../collections/collections.seed";
-import { collectionsPlugin, installCollectionsAccess } from "../collections/collections.plugin";
+import { installLegacyCollectionBoardPolicy } from "../../boards/legacy-collection-board-policy";
 import "reflect-metadata";
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -80,34 +79,14 @@ test(
         [workspace, owner, reviewer],
       );
       const registry = new PluginRegistry();
-      registry.register(workspacesPlugin); registry.register(collectionsPlugin);
+      registry.register(workspacesPlugin);
       for (const plugin of [...genericPlugins, auditHistoryPlugin])
         registry.register(plugin);
       const access = new AccessService(db);
       access.registerPlugins(registry.list());
       new WorkspacesService(db, access).onModuleInit();
-      installCollectionsAccess(db,registry,access);
-const hasProjectEnvironment = Boolean((await pool.query("SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='boards' AND column_name='project_environment_id') AS present")).rows[0].present);
-      const collectionBoard = (await pool.query(
-        hasProjectEnvironment
-          ? "INSERT INTO boards(title,owner_id,workspace_id,project_environment_id,is_collection) VALUES('Preserved collection',$1,$2,'orbit',true) RETURNING id"
-          : "INSERT INTO boards(title,owner_id,workspace_id,is_collection) VALUES('Preserved collection',$1,$2,true) RETURNING id",
-        [owner,workspace],
-      )).rows[0].id;
-      await pool.query("INSERT INTO access_roles(id,name,permissions) VALUES('collections_fixture','Collection reader',ARRAY['plugin.collections.read','boards.read'])");
-      await pool.query("INSERT INTO access_grants(user_id,role_id) VALUES($1,'collections_fixture')",[reviewer]);
-      assert.equal((await pool.query('SELECT * FROM authorized_board_members WHERE board_id=$1 AND user_id=$2',[collectionBoard,reviewer])).rowCount,1);
-      await pool.query("INSERT INTO access_user_exceptions(user_id,permission_id,effect) VALUES($1,'plugin.collections.read','deny')",[reviewer]);
-      assert.equal((await pool.query('SELECT * FROM authorized_board_members WHERE board_id=$1 AND user_id=$2',[collectionBoard,reviewer])).rowCount,0);
-      await pool.query("DELETE FROM access_user_exceptions WHERE user_id=$1 AND permission_id='plugin.collections.read'",[reviewer]);
-      await pool.query("UPDATE plugin_settings SET enabled=false WHERE plugin_id='collections'");registry.setEnabled('collections',false);
-      assert.equal((await pool.query('SELECT * FROM authorized_board_members WHERE board_id=$1',[collectionBoard])).rowCount,0);
-      assert.equal(await access.boardPermission(collectionBoard,owner),false);
-      await seedCollections(pool,owner);
-      assert.equal((await pool.query('SELECT id FROM lists WHERE board_id=$1',[collectionBoard])).rowCount,0, 'disabled plugin must not seed categories');
-      assert.equal((await pool.query('SELECT id FROM boards WHERE id=$1',[collectionBoard])).rowCount,1);
-      await pool.query("UPDATE plugin_settings SET enabled=true WHERE plugin_id='collections'");registry.setEnabled('collections',true);
-      assert.equal(await access.boardPermission(collectionBoard,owner),true);
+      installLegacyCollectionBoardPolicy(db,registry,access);
+
 
       const permissions = recordPlugins.flatMap(({ plugin }) =>
         ["read", "write", "publish"].map(

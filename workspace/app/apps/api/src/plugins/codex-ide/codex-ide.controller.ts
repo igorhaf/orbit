@@ -12,9 +12,10 @@ import {verifiedRunOutput} from '../../execution/workspace-run-repository';
 import {redactContext} from '../../execution/security';
 import {createCardFacetProposal,transitionCardFacetProposal,validateProposal,validateFacetProposalContent} from '../card-facet-proposals';
 import {writeCardFacetInTransaction} from '../card-facet-store';
+import {assertDevelopmentSnapshot,readDevelopmentSnapshot,type DevelopmentFacetSnapshot} from '../card-facet-store';
 
 type ReconciliationSelection={model:string;effort:string};
-type ReconciliationModel={id:string;label:string;efforts:string[];defaultEffort:string;isDefault:boolean};
+type ReconciliationModel={id:string;label:string;version:string;efforts:string[];defaultEffort:string;isDefault:boolean};
 type Payload = Record<string,unknown>;
 export async function proposeCardFacets(actor:string,cardId:string,body:Payload,db:Pick<Db,'one'|'pool'>,access:Pick<AccessService,'boardPermission'>,forge:typeof callForgeCodex=callForgeCodex){
   if(!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(cardId)||!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(key=>!['source','sourceRevision','targetRevision','request_key'].includes(key))||!['management','development'].includes(String(body.source))||!Number.isSafeInteger(body.sourceRevision)||Number(body.sourceRevision)<1||!Number.isSafeInteger(body.targetRevision)||Number(body.targetRevision)<0||typeof body.request_key!=='string'||!body.request_key.trim()||body.request_key.length>200||body.request_key.includes('\0'))throw new HttpException('Solicitação de facetas inválida.',400);
@@ -53,7 +54,7 @@ export async function proposeCardFacets(actor:string,cardId:string,body:Payload,
   } catch(error){await client.query('ROLLBACK');throw error} finally {client.release()}
   try {
   const result=await forge({actorId:actor,operation:'reconcile_facets',environmentId:row.environment_id,cardId,source,sourceRevision:Number(row.revision),content:row.content},220_000) as Payload;
-  const fields=source==='development'?['functional_guidance','objective','expected_result','acceptance_criteria']:['functional_summary','delivered_result','scope_impact'];
+  const fields=target==='management'?['functional_guidance','objective','expected_result','acceptance_criteria']:['objective','expected_result','acceptance_criteria','functional_summary','delivered_result','scope_impact','components','dependencies'];
   const proposal=result?.proposal as Payload;
   if(!result||typeof result!=='object'||Array.isArray(result)||Object.keys(result).some(key=>!['proposal','source','sourceRevision'].includes(key))||result.source!==source||result.sourceRevision!==Number(row.revision)||!proposal||typeof proposal!=='object'||Array.isArray(proposal)||Object.keys(proposal).length!==fields.length||Object.keys(proposal).some(key=>!fields.includes(key))||fields.some(key=>typeof proposal[key]!=='string'||(proposal[key] as string).length>12000||(proposal[key] as string).includes('\0'))||Buffer.byteLength(JSON.stringify(proposal),'utf8')>60000)throw new HttpException('Resposta de facetas inválida do Forge.',502);
   try{validateFacetProposalContent(target,proposal)}catch{throw new HttpException('Resposta de facetas inválida do Forge.',502)}
@@ -289,7 +290,7 @@ export async function reconcileCompletedRun(actor:string,runId:unknown,execution
   const source=await db.one<{title:string;description:string;environment_id:string;board_id:string}>(`SELECT c.title,coalesce(c.description,'') AS description,b.project_environment_id AS environment_id,b.id AS board_id
     FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
     JOIN project_environments pe ON pe.id=b.project_environment_id
-    JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development'
+    JOIN card_facets development_facet ON development_facet.card_id=c.id AND development_facet.facet='development'
     WHERE c.id=$1 AND b.closed_at IS NULL AND NOT b.is_inbox AND NOT b.is_collection AND l.archived_at IS NULL
       AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[run.card_id]);
   if(!source)return blocked('O card de origem não pertence a um quadro de desenvolvimento válido.');
@@ -381,26 +382,18 @@ function planningRead(value:unknown,sessionId:string){
   }):[];
   return {thread:{id:planningText(thread.id,200),turns},activeTurnId:typeof response.activeTurnId==='string'?planningText(response.activeTurnId,200):null,partials};
 }
-export function validateReconciliationChanges(changes:unknown[],candidates:Map<string,{id:string;archived:boolean;descriptionTruncated:boolean}>) {
+export function validateReconciliationChanges(changes:unknown[],candidates:Map<string,{id:string;revision:number;developmentSnapshot:DevelopmentFacetSnapshot}>) {
   const ids=new Set<string>();
   for(const raw of changes){
     if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new HttpException('O Forge retornou uma mudança inválida.',502);
     const change=raw as Payload;
-    if(typeof change.reason!=='string'||change.reason.length>1000)throw new HttpException('O Forge retornou uma justificativa inválida.',502);
-    if(change.type==='create'){
-      if(Object.keys(change).some(key=>!['type','title','description','reason'].includes(key))||typeof change.title!=='string'||!change.title.trim()||change.title.length>300||typeof change.description!=='string'||!change.description.trim()||change.description.length>20_000)throw new HttpException('O Forge retornou um novo card inválido.',502);
-      continue;
-    }
+    if(change.type!=='update_development'||Object.keys(change).some(key=>!['type','cardId','expectedCardRevision','expectedDevelopmentRevision','expectedDevelopmentHash','patch','reason'].includes(key))||typeof change.reason!=='string'||!change.reason.trim()||change.reason.length>1000)throw new HttpException('O Forge retornou uma mudança fora do contrato técnico.',502);
     if(typeof change.cardId!=='string'||!candidates.has(change.cardId)||ids.has(change.cardId))throw new HttpException('O Forge referenciou um card fora do contexto ou repetido.',502);
     const card=candidates.get(change.cardId)!;ids.add(change.cardId);
-    if(change.type==='update'){
-      if(Object.keys(change).some(key=>!['type','cardId','title','description','reason'].includes(key))||change.title===undefined&&change.description===undefined||change.title!==undefined&&(typeof change.title!=='string'||!change.title.trim()||change.title.length>300)||change.description!==undefined&&(typeof change.description!=='string'||change.description.length>20_000))throw new HttpException('Atualização de card inválida.',502);
-    }else if(change.type==='restore'){
-      if(Object.keys(change).some(key=>!['type','cardId','reason'].includes(key))||!card.archived)throw new HttpException('Reativação de card inválida.',502);
-    }else if(change.type==='archive'){
-      if(Object.keys(change).some(key=>!['type','cardId','reason'].includes(key)))throw new HttpException('Arquivamento de card inválido.',502);
-    }else throw new HttpException('Tipo de mudança de card inválido.',502);
-    if(card.descriptionTruncated&&['update','archive'].includes(String(change.type)))throw new HttpException(`Reconciliação bloqueada para o card ${card.id}: descrição integral não verificada. Nenhuma alteração foi aplicada.`,409);
+    const snapshot=card.developmentSnapshot,patch=change.patch;
+    if(!Number.isSafeInteger(change.expectedCardRevision)||Number(change.expectedCardRevision)!==card.revision||!Number.isSafeInteger(change.expectedDevelopmentRevision)||Number(change.expectedDevelopmentRevision)!==snapshot.revision||change.expectedDevelopmentHash!==snapshot.content_hash||!patch||typeof patch!=='object'||Array.isArray(patch)||Object.getPrototypeOf(patch)!==Object.prototype||!Object.keys(patch as object).length||Object.keys(patch as object).some(key=>['title','description'].includes(key)||key.includes('\0'))||Buffer.byteLength(JSON.stringify(patch),'utf8')>20_000)throw new HttpException('Revisão, hash ou patch técnico inválido.',502);
+    const merged={...snapshot.content,...patch as Record<string,unknown>};
+    assertDevelopmentSnapshot({...snapshot,content:merged},snapshot.revision);
   }
   return ids;
 }
@@ -452,7 +445,7 @@ export class CodexIdeService {
           const url=new URL(origin);
           const loopback=process.env.ORBIT_ENV==='development'&&process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP==='1'&&/^http:\/\/(?:127\.0\.0\.1|\[::1\])(?::[0-9]+)?\/?$/.test(origin);
           if(!this.executions||String(orbitContextRuntime)!=='prod'||!this.plugins.isEnabled('codex-ide')||(!loopback&&url.protocol!=='https:')||url.username||url.password||url.pathname!=='/'||url.search||url.hash||(process.env.ORBIT_FORGE_CODEX_SECRET||'').length<32)throw new Error('Gateway de execução indisponível.');
-          await this.db.query('SELECT q.run_id,q.error_stage,q.error,q.updated_at,p.enabled FROM codex_autorun_queue q CROSS JOIN codex_autorun_preferences p LIMIT 0');
+          await this.db.query('SELECT q.run_id,q.error_stage,q.error,q.updated_at,q.development_facet_revision,q.development_facet_captured_at,p.enabled FROM codex_autorun_queue q CROSS JOIN codex_autorun_preferences p LIMIT 0');
           if(this.autorunStopped)return;
           this.autorunReady=true;
           await this.processAutorun();
@@ -473,13 +466,13 @@ export class CodexIdeService {
       // The session lock survives the transaction and covers dispatch. A crash releases it;
       // the stable request key then recovers any run committed before the crash.
       await client.query('BEGIN');
-      const row=(await client.query<{id:string;user_id:string;card_id:string;card_revision:number;run_id:string|null}>(`WITH RECURSIVE hierarchy AS (
+      const row=(await client.query<{id:string;user_id:string;card_id:string;card_revision:number;development_facet_revision:string|null;run_id:string|null}>(`WITH RECURSIVE hierarchy AS (
         SELECT c.id,ARRAY[c.position] AS path,ARRAY[c.id] AS visited FROM cards c
         WHERE NOT EXISTS (SELECT 1 FROM structured_view_parents p WHERE p.card_id=c.id)
         UNION ALL SELECT c.id,h.path||c.position,h.visited||c.id FROM hierarchy h
         JOIN structured_view_parents p ON p.parent_card_id=h.id JOIN cards c ON c.id=p.card_id
         WHERE NOT c.id=ANY(h.visited)
-      ) SELECT q.id,q.user_id,q.card_id,q.card_revision,q.run_id FROM codex_autorun_queue q
+      ) SELECT q.id,q.user_id,q.card_id,q.card_revision,q.development_facet_revision,q.run_id FROM codex_autorun_queue q
         JOIN cards c ON c.id=q.card_id JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
         LEFT JOIN LATERAL (SELECT path FROM hierarchy WHERE id=c.id ORDER BY path LIMIT 1) h ON true
         WHERE q.status IN ('queued','running')
@@ -492,17 +485,22 @@ export class CodexIdeService {
       let run=await this.db.one<{id:string;status:string;stage:string;error:string|null}>('SELECT id,status,stage,error FROM card_runs WHERE card_id=$1 AND user_id=$2 AND card_revision=$3 AND request_key=$4',[row.card_id,row.user_id,row.card_revision,key]);
       try{
         if(!run){
-          const eligible=await this.db.one(`SELECT c.id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
+          const eligible=await this.db.one<{id:string;development_facet_revision:string}>(`SELECT c.id,development_facet.revision AS development_facet_revision FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
             JOIN codex_autorun_preferences p ON p.user_id=$2 AND p.enabled
-            JOIN card_plugin_layouts layout ON layout.card_id=c.id AND layout.card_type_id='software-development'
+            JOIN card_facets development_facet ON development_facet.card_id=c.id AND development_facet.facet='development'
             WHERE c.id=$1 AND c.card_revision=$3 AND c.archived_at IS NULL AND l.archived_at IS NULL AND b.closed_at IS NULL
             AND b.project_environment_id IS NOT NULL AND c.kind IN ('normal','template')
-            AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[row.card_id,row.user_id,row.card_revision]);
+            AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)
+            AND ($4::bigint IS NULL OR development_facet.revision=$4::bigint)`,[row.card_id,row.user_id,row.card_revision,row.development_facet_revision]);
           if(!eligible)throw new HttpException('Autorun cancelado: preferência, cartão ou revisão não são mais elegíveis.',409);
           await this.authorize(row.user_id,true);
           await this.access.account(row.user_id);
           await this.access.require(row.user_id,'projects.read');
-          const dispatched=await this.executions.enqueue(row.card_id,row.user_id,{request_key:key,expected_card_revision:row.card_revision});
+          const facetRevision=Number(eligible.development_facet_revision);
+          if(!Number.isSafeInteger(facetRevision)||facetRevision<1)throw new HttpException('Autorun cancelado: revisão de Desenvolvimento inválida.',409);
+          // Older queued rows did not capture a facet revision. Record the first eligible revision before dispatch.
+          if(row.development_facet_revision===null)await this.db.query('UPDATE codex_autorun_queue SET development_facet_revision=$2,development_facet_captured_at=now() WHERE id=$1 AND development_facet_revision IS NULL',[row.id,facetRevision]);
+          const dispatched=await this.executions.enqueue(row.card_id,row.user_id,{request_key:key,expected_card_revision:row.card_revision,expected_development_facet_revision:facetRevision});
           run=await this.db.one('SELECT id,status,stage,error FROM card_runs WHERE id=$1',[dispatched.id]);
           if(!run)throw new Error('Execução registrada não encontrada.');
         }
@@ -559,7 +557,7 @@ export class CodexIdeService {
       SELECT c.id,h.path||c.position,h.visited||c.id FROM hierarchy h
       JOIN structured_view_parents p ON p.parent_card_id=h.id JOIN cards c ON c.id=p.card_id
       WHERE NOT c.id=ANY(h.visited)
-    ) SELECT q.id,q.card_id,q.card_revision,q.status,q.created_at,
+    ) SELECT q.id,q.card_id,q.card_revision,q.development_facet_revision,q.development_facet_captured_at,q.status,q.created_at,
       c.card_revision AS current_card_revision,c.title,l.id AS list_id,l.title AS list_title,
       b.id AS board_id,b.title AS board_title
       FROM codex_autorun_queue q JOIN cards c ON c.id=q.card_id
@@ -581,6 +579,7 @@ export class CodexIdeService {
     assertAiCodeDevelopmentAllowed(orbitContextRuntime);
     await this.access.account(actorId);await this.access.require(actorId,'ai.write');await this.access.require(actorId,'projects.read');
     if(!this.executions)throw new HttpException('Validador de execução do Workspace indisponível.',503);
+    if(payload.operation==='bridge_exchange'||payload.operation==='bridge_close')return this.executions.exchangeForgeBridge(payload);
     return this.executions.authorizeForgeRun(payload);
   }
 
@@ -614,7 +613,17 @@ export class CodexIdeService {
   }
 
   private async forgeReconciliationModels(user:string){
-    return await callForgeCodex({actorId:user,operation:'reconciliation_models'},70_000) as {models:ReconciliationModel[]};
+    const actor=await this.db.one<{email:string}>(`SELECT email FROM users WHERE id=$1`,[user]);
+    if(!actor?.email)throw new HttpException('A identidade do usuário está indisponível para o Forge.',503);
+    return await callForgeCodex({actorId:user,actorEmail:actor.email,operation:'reconciliation_models'},70_000) as {models:ReconciliationModel[]};
+  }
+
+  async modelsForAi(user:string){
+    const actor=await this.db.one<{email:string}>(`SELECT email FROM users WHERE id=$1`,[user]);
+    if(!actor?.email)throw new HttpException('A identidade do usuário está indisponível para o Forge.',503);
+    const {models}=await callForgeCodex({actorId:user,actorEmail:actor.email,operation:'model_catalog'},70_000) as {models:ReconciliationModel[]};
+    if(!Array.isArray(models))throw new HttpException('O Forge retornou um catálogo de modelos inválido.',502);
+    return models.map(model=>({id:model.id,name:model.label,version:model.version,reasoningEfforts:model.efforts,defaultReasoningEffort:model.defaultEffort,isDefault:model.isDefault}));
   }
 
   private async validateReconciliationSelection(user:string,body:Payload):Promise<ReconciliationSelection|undefined>{
@@ -649,7 +658,11 @@ export class CodexIdeService {
   }
 
   private async requestReconciliation(payload:Payload,selected:boolean,timeout:number){
-    try{return await callForgeCodex(payload,timeout) as Payload;}
+    const actorId=payload.actorId;
+    if(typeof actorId!=='string')throw new HttpException('Identidade inválida para o Forge.',503);
+    const actor=await this.db.one<{email:string}>(`SELECT email FROM users WHERE id=$1`,[actorId]);
+    if(!actor?.email)throw new HttpException('A identidade do usuário está indisponível para o Forge.',503);
+    try{return await callForgeCodex({...payload,actorEmail:actor.email},timeout) as Payload;}
     catch(error){
       if(selected&&error instanceof HttpException&&error.getStatus()===409)throw new HttpException('O Forge recusou a combinação de modelo e esforço. Atualize as opções e escolha outra combinação ou restaure o padrão.',409);
       throw error;
@@ -698,109 +711,88 @@ export class CodexIdeService {
     const explicitTitles=reconciliationExplicitTitles(body.prompt);
     const historyCardIds=[...new Set(history.flatMap(turn=>turn.role==='assistant'?turn.cards.map(card=>card.id):[]))].slice(-32);
     if(!searchQuery&&historyCardIds.length===0&&explicitTitles.length===0)throw new HttpException('A solicitação não contém termos suficientes para localizar demandas relacionadas. Detalhe os componentes ou funcionalidades envolvidos.',409);
-    const rows=await this.db.query<{id:string;revision:number;title:string;description:string;list:string;archived:boolean;has_successful_run:boolean;rank:number}>(`WITH RECURSIVE eligible AS MATERIALIZED (
-      SELECT c.id FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development'
-      WHERE l.board_id=$1 AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT (c.id=ANY($5::uuid[]))
+    const rows=await this.db.query<{id:string;revision:number;title:string;list:string;archived:boolean;has_successful_run:boolean;rank:number}>(`WITH RECURSIVE eligible AS MATERIALIZED (
+      SELECT c.id FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_facets development_facet ON development_facet.card_id=c.id AND development_facet.facet='development'
+        JOIN card_facet_revisions development_revision ON development_revision.card_id=development_facet.card_id AND development_revision.facet=development_facet.facet AND development_revision.revision=development_facet.revision AND development_revision.content=development_facet.content AND development_revision.origin=development_facet.origin AND development_revision.provenance=development_facet.provenance
+      WHERE l.board_id=$1 AND l.archived_at IS NULL AND c.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT (c.id=ANY($5::uuid[]))
         AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)
+        AND octet_length(development_facet.content::text)<=20000
+        AND coalesce(development_facet.content->>'objective','')<>'' AND coalesce(development_facet.content->>'expected_result','')<>''
+        AND (coalesce(development_facet.content->>'acceptance_criteria','')<>'' OR jsonb_typeof(development_facet.content->'acceptance_criteria')='array')
     ), edges AS (
       SELECT card_id AS source,parent_card_id AS target FROM structured_view_parents
       UNION SELECT parent_card_id,card_id FROM structured_view_parents
       UNION SELECT card_id,context_card_id FROM card_contexts
       UNION SELECT context_card_id,card_id FROM card_contexts
     ), related(id) AS (
-      SELECT c.id FROM cards c JOIN eligible e ON e.id=c.id
-      WHERE ($2::text IS NOT NULL AND (SELECT count(*) FROM unnest(string_to_array($2,' | ')) AS term WHERE to_tsvector('simple',concat_ws(' ',c.title,c.description)) @@ plainto_tsquery('simple',term)) >= GREATEST(LEAST(2,array_length(string_to_array($2,' | '),1)),ceil(array_length(string_to_array($2,' | '),1)*0.5))) OR c.id=ANY($3::uuid[]) OR EXISTS(SELECT 1 FROM unnest($4::text[]) AS explicit_title WHERE lower(trim(c.title))=lower(trim(explicit_title)))
+      SELECT c.id FROM cards c JOIN eligible e ON e.id=c.id JOIN card_facets development_facet ON development_facet.card_id=c.id AND development_facet.facet='development'
+      WHERE ($2::text IS NOT NULL AND (SELECT count(*) FROM unnest(string_to_array($2,' | ')) AS term WHERE to_tsvector('simple',development_facet.content::text) @@ plainto_tsquery('simple',term)) >= GREATEST(LEAST(2,array_length(string_to_array($2,' | '),1)),ceil(array_length(string_to_array($2,' | '),1)*0.5))) OR c.id=ANY($3::uuid[]) OR EXISTS(SELECT 1 FROM unnest($4::text[]) AS explicit_title WHERE lower(trim(c.title))=lower(trim(explicit_title)))
       UNION SELECT edges.target FROM related JOIN edges ON edges.source=related.id JOIN eligible e ON e.id=edges.target
-    ) SELECT c.id,c.card_revision AS revision,c.title,c.description,l.title AS list,
+    ) SELECT c.id,c.card_revision AS revision,c.title,l.title AS list,
         (c.archived_at IS NOT NULL) AS archived,
         EXISTS(SELECT 1 FROM card_runs r WHERE r.card_id=c.id AND r.status='success') AS has_successful_run,
-        COALESCE(ts_rank_cd(to_tsvector('simple',concat_ws(' ',c.title,c.description)),to_tsquery('simple',$2)),0) AS rank
-      FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development'
+        COALESCE(ts_rank_cd(to_tsvector('simple',development_facet.content::text),to_tsquery('simple',$2)),0) AS rank
+      FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_facets development_facet ON development_facet.card_id=c.id AND development_facet.facet='development'
+      JOIN card_facet_revisions development_revision ON development_revision.card_id=development_facet.card_id AND development_revision.facet=development_facet.facet AND development_revision.revision=development_facet.revision AND development_revision.content=development_facet.content AND development_revision.origin=development_facet.origin AND development_revision.provenance=development_facet.provenance
       JOIN related ON related.id=c.id
       ORDER BY (c.id=ANY($3::uuid[])) DESC,EXISTS(SELECT 1 FROM unnest($4::text[]) AS explicit_title WHERE lower(trim(c.title))=lower(trim(explicit_title))) DESC,rank DESC,c.updated_at DESC,c.id LIMIT 41`,[board.id,searchQuery,historyCardIds,explicitTitles,excludedIds]);
     if(rows.length===0&&body.excludeCardIds===undefined){
-      const existing=await this.db.one<{present:boolean}>(`SELECT EXISTS(SELECT 1 FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' WHERE l.board_id=$1 AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)) AS present`,[board.id]);
+      const existing=await this.db.one<{present:boolean}>(`SELECT EXISTS(SELECT 1 FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_facets development_facet ON development_facet.card_id=c.id AND development_facet.facet='development' WHERE l.board_id=$1 AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)) AS present`,[board.id]);
       if(existing?.present)throw new HttpException('A busca não encontrou cards relacionados neste quadro. Reformule a solicitação para que as demandas existentes possam ser verificadas antes de criar outras.',409);
     }
     const candidateOverflow=rows.length>40;
     const algorithm='lexical-relational-review/2';
     const indexMode=body.excludeCardIds!==undefined&&rows.length===0?'board-wide-fallback':'lexical-relational';
-    let candidates=rows.slice(0,40).map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||'').slice(0,4000),descriptionTruncated:String(row.description||'').length>4000,list:String(row.list).slice(0,160),archived:row.archived,executionState:row.has_successful_run?'executed':'not_executed'}));
+    const snapshotCards=async(items:Array<{id:string;revision:number;title:string;list:string;archived:boolean;has_successful_run:boolean;description?:string}>)=>Promise.all(items.map(async row=>{const snapshot=await readDevelopmentSnapshot(this.db,row.id);assertDevelopmentSnapshot(snapshot,Number(snapshot?.revision));if(Buffer.byteLength(JSON.stringify(snapshot),'utf8')>20_000)throw new HttpException('Snapshot técnico excede o limite da reconciliação.',409);return {id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||''),descriptionTruncated:false,list:String(row.list).slice(0,160),archived:row.archived,executionState:row.has_successful_run?'executed' as const:'not_executed' as const,developmentSnapshot:snapshot as DevelopmentFacetSnapshot}}));
+    const forgeCard=(card:Awaited<ReturnType<typeof snapshotCards>>[number])=>({id:card.id,revision:card.revision,metadata:{title:card.title,list:card.list,executionState:card.executionState,archived:card.archived},developmentSnapshot:card.developmentSnapshot});
+    let candidates=await snapshotCards(rows.slice(0,40));
     const targetList=await this.db.one<{id:string}>('SELECT id FROM lists WHERE board_id=$1 AND archived_at IS NULL ORDER BY CASE WHEN lower(trim(title))=\'backlog\' THEN 0 ELSE 1 END,position,created_at LIMIT 1',[board.id]);
     if(!targetList)throw new HttpException('O quadro precisa ter uma lista ativa para criar novos cards.',409);
     const relevantHistory=history.map(turn=>turn.role==='user'?turn:{...turn,cards:turn.cards.filter(card=>candidates.some(candidate=>candidate.id===card.id))}).filter(turn=>turn.role==='user'||turn.cards.length>0);
-    let plan=await this.requestReconciliation({...selection,actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates},Boolean(selection),220_000);
+    let plan=await this.requestReconciliation({...selection,actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates.map(forgeCard)},Boolean(selection),220_000);
     const validatePlan=()=>{if(excludedIds.length&&JSON.stringify(plan).toLowerCase().match(new RegExp(excludedIds.join('|'))))throw new HttpException('O plano referenciou cartão excluído. Nenhuma alteração foi aplicada.',409)};
     validatePlan();
-    const risky=()=>Array.isArray(plan.changes)&&((plan.changes as Payload[]).some(change=>['create','archive'].includes(String(change.type)))||(plan.changes as Payload[]).length>=8||candidateOverflow);
+    const risky=()=>Array.isArray(plan.changes)&&plan.changes.length>0||candidateOverflow;
     let reviewed=false,reviewedCandidates=0,reviewIndexFingerprint='';
-    let candidateIndex:Array<{id:string;revision:number;title:string;description:string;descriptionTruncated:boolean;list:string;archived:boolean}>=[];
+    let candidateIndex:Awaited<ReturnType<typeof snapshotCards>>=[];
     if(risky()||body.excludeCardIds!==undefined){
-      const indexRows=await this.db.query<{id:string;revision:number;title:string;description:string;description_truncated:boolean;list:string;archived:boolean}>(`WITH eligible AS MATERIALIZED (
-        SELECT c.id,c.list_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' WHERE l.board_id=$1 AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT (c.id=ANY($4::uuid[])) AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)
+      const indexRows=await this.db.query<{id:string;revision:number;title:string;description:string;list:string;archived:boolean;has_successful_run:boolean}>(`WITH eligible AS MATERIALIZED (
+        SELECT c.id,c.list_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_facets development_facet ON development_facet.card_id=c.id AND development_facet.facet='development'
+        JOIN card_facet_revisions development_revision ON development_revision.card_id=development_facet.card_id AND development_revision.facet=development_facet.facet AND development_revision.revision=development_facet.revision AND development_revision.content=development_facet.content AND development_revision.origin=development_facet.origin AND development_revision.provenance=development_facet.provenance
+        WHERE l.board_id=$1 AND l.archived_at IS NULL AND c.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT (c.id=ANY($4::uuid[])) AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)
+          AND octet_length(development_facet.content::text)<=20000 AND coalesce(development_facet.content->>'objective','')<>'' AND coalesce(development_facet.content->>'expected_result','')<>'' AND (coalesce(development_facet.content->>'acceptance_criteria','')<>'' OR jsonb_typeof(development_facet.content->'acceptance_criteria')='array')
       ), edges AS (
         SELECT card_id AS source,parent_card_id AS target FROM structured_view_parents UNION SELECT parent_card_id,card_id FROM structured_view_parents
         UNION SELECT card_id,context_card_id FROM card_contexts UNION SELECT context_card_id,card_id FROM card_contexts
       ), seed_lists AS (SELECT DISTINCT e.list_id FROM eligible e WHERE e.id=ANY($3::uuid[])), review_ids AS (
         SELECT e.id FROM eligible e JOIN cards c ON c.id=e.id JOIN lists l ON l.id=c.list_id
         WHERE CASE WHEN $5::boolean THEN c.archived_at IS NULL ELSE
-          ($2::text IS NOT NULL AND to_tsvector('simple',c.title) @@ to_tsquery('simple',$2)) OR e.list_id IN (SELECT list_id FROM seed_lists) OR e.id IN (SELECT target FROM edges WHERE source=ANY($3::uuid[])) END
-      ) SELECT c.id,c.card_revision AS revision,c.title,left(coalesce(c.description,''),800) AS description,(length(coalesce(c.description,''))>800) AS description_truncated,l.title AS list,(c.archived_at IS NOT NULL) AS archived
-        FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' JOIN review_ids r ON r.id=c.id ORDER BY (c.id=ANY($3::uuid[])) DESC,c.updated_at DESC,c.id LIMIT 121`,[board.id,searchQuery,candidates.map(card=>card.id),excludedIds,indexMode==='board-wide-fallback']);
+          ($2::text IS NOT NULL AND EXISTS(SELECT 1 FROM card_facets df WHERE df.card_id=c.id AND df.facet='development' AND to_tsvector('simple',df.content::text) @@ to_tsquery('simple',$2))) OR e.list_id IN (SELECT list_id FROM seed_lists) OR e.id IN (SELECT target FROM edges WHERE source=ANY($3::uuid[])) END
+      ) SELECT c.id,c.card_revision AS revision,c.title,''::text AS description,l.title AS list,(c.archived_at IS NOT NULL) AS archived,EXISTS(SELECT 1 FROM card_runs r WHERE r.card_id=c.id AND r.status='success') AS has_successful_run
+        FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_facets development_facet ON development_facet.card_id=c.id AND development_facet.facet='development' JOIN review_ids r ON r.id=c.id ORDER BY (c.id=ANY($3::uuid[])) DESC,c.updated_at DESC,c.id LIMIT 121`,[board.id,searchQuery,candidates.map(card=>card.id),excludedIds,indexMode==='board-wide-fallback']);
       if(indexRows.length>120&&body.excludeCardIds===undefined)throw new HttpException('A revisão encontrou um conjunto amplo demais para verificar com segurança. Nenhuma alteração foi aplicada; divida a demanda em partes menores.',409);
       if(indexRows.length>120)return {environment:{id:board.project_environment_id,name:board.project_environment_name},boardId:board.id,boardTitle:board.title,targetListId:targetList.id,excludedCardIds:excludedIds,candidates,truncated:true,context:{algorithm,indexMode,candidateCount:candidates.length,indexedCount:0,expanded:false,reviewed:false,manifestHash:''},plan};
-      candidateIndex=indexRows.map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||''),descriptionTruncated:row.description_truncated,list:String(row.list).slice(0,160),archived:row.archived}));
+      candidateIndex=await snapshotCards(indexRows);
       reviewedCandidates=candidateIndex.length;
-      reviewIndexFingerprint=createHash('sha256').update(JSON.stringify(candidateIndex.map(card=>[card.id,card.revision]))).digest('hex');
-      let review=await this.requestReconciliation({...selection,actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates,candidateIndex,proposal:plan},Boolean(selection),150_000);
+      reviewIndexFingerprint=createHash('sha256').update(JSON.stringify(candidateIndex.map(card=>[card.id,card.revision,card.developmentSnapshot.revision,card.developmentSnapshot.content_hash]))).digest('hex');
+      let review=await this.requestReconciliation({...selection,actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates.map(forgeCard),candidateIndex:candidateIndex.map(forgeCard),proposal:plan},Boolean(selection),150_000);
       const missing=Array.isArray(review.missingCardIds)?[...new Set(review.missingCardIds.filter((id):id is string=>typeof id==='string'))]:[];
       if(missing.some(id=>excludedIds.includes(id.toLowerCase())))throw new HttpException('A revisão solicitou cartão excluído. Nenhuma alteração foi aplicada.',409);
       if(missing.some(id=>!candidateIndex.some(card=>card.id===id)))throw new HttpException('A revisão solicitou cartão fora do índice autorizado. Nenhuma alteração foi aplicada.',409);
       if(missing.length){
-        const additions=await this.db.query<{id:string;revision:number;title:string;description:string;list:string;archived:boolean;has_successful_run:boolean}>(`SELECT c.id,c.card_revision AS revision,c.title,c.description,l.title AS list,(c.archived_at IS NOT NULL) AS archived,EXISTS(SELECT 1 FROM card_runs r WHERE r.card_id=c.id AND r.status='success') AS has_successful_run FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development' WHERE c.id=ANY($1::uuid[]) AND l.board_id=$2 AND NOT (c.id=ANY($3::uuid[])) AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[missing,board.id,excludedIds]);
+        const additions=await this.db.query<{id:string;revision:number;title:string;description:string;list:string;archived:boolean;has_successful_run:boolean}>(`SELECT c.id,c.card_revision AS revision,c.title,c.description,l.title AS list,(c.archived_at IS NOT NULL) AS archived,EXISTS(SELECT 1 FROM card_runs r WHERE r.card_id=c.id AND r.status='success') AS has_successful_run FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_facets development_facet ON development_facet.card_id=c.id AND development_facet.facet='development' WHERE c.id=ANY($1::uuid[]) AND l.board_id=$2 AND NOT (c.id=ANY($3::uuid[])) AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[missing,board.id,excludedIds]);
         if(additions.length!==missing.length||candidates.length+additions.length>80)throw new HttpException('A revisão apontou cards adicionais que não puderam ser carregados integralmente. Nenhuma alteração foi aplicada.',409);
-        candidates=[...candidates,...additions.map(row=>({id:row.id,revision:Number(row.revision),title:String(row.title).slice(0,300),description:String(row.description||'').slice(0,4000),descriptionTruncated:String(row.description||'').length>4000,list:String(row.list).slice(0,160),archived:row.archived,executionState:row.has_successful_run?'executed' as const:'not_executed' as const}))];
-        plan=await this.requestReconciliation({...selection,actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates},Boolean(selection),220_000);
+        candidates=[...candidates,...await snapshotCards(additions)];
+        plan=await this.requestReconciliation({...selection,actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates.map(forgeCard)},Boolean(selection),220_000);
         validatePlan();
-        review=await this.requestReconciliation({...selection,actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates,candidateIndex,proposal:plan},Boolean(selection),150_000);
+        review=await this.requestReconciliation({...selection,actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates.map(forgeCard),candidateIndex:candidateIndex.map(forgeCard),proposal:plan},Boolean(selection),150_000);
       }
       if(review.approved!==true||!Array.isArray(review.missingCardIds)||review.missingCardIds.length){
         if(body.excludeCardIds===undefined)throw new HttpException('A revisão automática não confirmou cobertura suficiente. Nenhuma alteração foi aplicada.',409);
       }else reviewed=true;
     }
-    const affectedTruncated=Array.isArray(plan.changes)?candidates.filter(card=>card.descriptionTruncated&&(plan.changes as Payload[]).some(change=>change&&change.cardId===card.id&&['update','archive'].includes(String(change.type)))):[];
-    if(affectedTruncated.length){
-      await this.authorize(user,true);await this.access.require(user,'projects.read');
-      if(!await this.access.boardPermission(board.id,user,'boards.write'))throw new HttpException('Autorização do quadro alterada. Nenhuma alteração foi aplicada.',403);
-      const expanded=await this.db.query<{id:string;revision:number;description:string;archived:boolean}>(`SELECT c.id,c.card_revision AS revision,coalesce(c.description,'') AS description,(c.archived_at IS NOT NULL) AS archived
-        FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN project_environments pe ON pe.id=b.project_environment_id
-        JOIN card_plugin_layouts cpl ON cpl.card_id=c.id AND cpl.card_type_id='software-development'
-        WHERE c.id=ANY($1::uuid[]) AND b.id=$2 AND pe.id=$3 AND b.closed_at IS NULL AND NOT b.is_inbox AND NOT b.is_collection
-          AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[affectedTruncated.map(card=>card.id),board.id,board.project_environment_id]);
-      if(expanded.length!==affectedTruncated.length||affectedTruncated.some(card=>!expanded.some(row=>row.id===card.id&&Number(row.revision)===card.revision&&row.archived===card.archived)))throw new HttpException('O quadro, autorização ou revisão mudou durante a expansão. Nenhuma alteração foi aplicada.',409);
-      if(expanded.some(row=>row.description.length>20_000))throw new HttpException('Descrição excede 20 mil caracteres. Nenhuma alteração foi aplicada.',409);
-      candidates=candidates.map(card=>{const full=expanded.find(row=>row.id===card.id);return full?{...card,description:full.description,descriptionTruncated:false}:card});
-      candidateIndex=candidateIndex.map(card=>{const full=expanded.find(row=>row.id===card.id);return full?{...card,description:full.description,descriptionTruncated:false}:card});
-      for(const card of candidates.filter(card=>expanded.some(row=>row.id===card.id)))if(!candidateIndex.some(item=>item.id===card.id))candidateIndex.push({id:card.id,revision:card.revision,title:card.title,description:card.description,descriptionTruncated:false,list:card.list,archived:card.archived});
-      plan=await this.requestReconciliation({...selection,actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates},Boolean(selection),220_000);
-      validatePlan();
-      const expandedCardIds=expanded.map(card=>card.id);
-      const review=await this.requestReconciliation({...selection,actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates,candidateIndex,proposal:plan,expandedCardIds},Boolean(selection),150_000);
-      const preservedIds=Array.isArray(plan.changes)?(plan.changes as Payload[]).filter(change=>change.type==='update'&&typeof change.description==='string'&&expandedCardIds.includes(String(change.cardId))).map(change=>String(change.cardId)):[];
-      const exact=(value:unknown,expected:string[])=>Array.isArray(value)&&value.length===expected.length&&new Set(value).size===expected.length&&expected.every(id=>value.includes(id));
-      if(!exact(review.expandedCardIds,expandedCardIds)||!exact(review.preservedCardIds,preservedIds)||review.approved!==true||!Array.isArray(review.missingCardIds)||review.missingCardIds.length)throw new HttpException('A revisão da expansão não confirmou cobertura suficiente. Nenhuma alteração foi aplicada.',409);
-      reviewed=true;reviewedCandidates=candidateIndex.length;
-      reviewIndexFingerprint=createHash('sha256').update(JSON.stringify(candidateIndex.map(card=>[card.id,card.revision]))).digest('hex');
-    }
-    // A second proposal may introduce another truncated candidate: never expand it implicitly.
-    if(Array.isArray(plan.changes))for(const raw of plan.changes){
-      if(!raw||typeof raw!=='object'||Array.isArray(raw))continue;
-      const change=raw as Payload;
-      const card=candidates.find(candidate=>candidate.id===change.cardId);
-      if(card?.descriptionTruncated&&['update','archive'].includes(String(change.type)))throw new HttpException(`Reconciliação bloqueada para o card ${card.id}: descrição integral não verificada. Nenhuma alteração foi aplicada.`,409);
-    }
-    const context={algorithm,indexMode,candidateCount:candidates.length,indexedCount:reviewedCandidates,expanded:candidates.length>Math.min(rows.length,40),reviewed,manifestHash:createHash('sha256').update(JSON.stringify({policy:algorithm,indexMode,actor:user,environmentId:board.project_environment_id,boardId:board.id,requestHash:createHash('sha256').update(body.prompt).digest('hex'),cards:candidates.map(card=>[card.id,card.revision]),...(selection?{selection}:{}),reviewIndexFingerprint,candidateOverflow})).digest('hex')};
-    return {environment:{id:board.project_environment_id,name:board.project_environment_name},boardId:board.id,boardTitle:board.title,targetListId:targetList.id,...(body.excludeCardIds!==undefined?{excludedCardIds:excludedIds}:{}),candidates,truncated:candidateOverflow||candidates.some(card=>card.descriptionTruncated),context,plan};
+    const context={algorithm,indexMode,candidateCount:candidates.length,indexedCount:reviewedCandidates,expanded:false,reviewed,manifestHash:createHash('sha256').update(JSON.stringify({policy:algorithm,indexMode,actor:user,environmentId:board.project_environment_id,boardId:board.id,requestHash:createHash('sha256').update(body.prompt).digest('hex'),cards:candidates.map(card=>[card.id,card.revision,card.developmentSnapshot.revision,card.developmentSnapshot.content_hash]),...(selection?{selection}:{}),reviewIndexFingerprint,candidateOverflow})).digest('hex')};
+    return {environment:{id:board.project_environment_id,name:board.project_environment_name},boardId:board.id,boardTitle:board.title,targetListId:targetList.id,...(body.excludeCardIds!==undefined?{excludedCardIds:excludedIds}:{}),candidates,truncated:candidateOverflow||false,context,plan};
   }
 
   private async planningTarget(user:string,environmentId:string){
@@ -840,7 +832,9 @@ export class CodexIdeService {
     if(typeof body.environmentId!=='string'||Object.keys(body).length!==1)throw new HttpException('Selecione um ambiente válido.',400);
     await this.access.require(user,'projects.read');
     const target=await this.planningTarget(user,body.environmentId);
-    const session=await callForgeCodex({actorId:user,projectId:target.projectId,operation:'create'}) as Omit<Session,'environmentId'|'boardId'>;
+    const actor=await this.db.one<{email:string}>(`SELECT email FROM users WHERE id=$1`,[user]);
+    if(!actor?.email)throw new HttpException('A identidade do usuário está indisponível para o Forge.',503);
+    const session=await callForgeCodex({actorId:user,actorEmail:actor.email,projectId:target.projectId,operation:'create'}) as Omit<Session,'environmentId'|'boardId'>;
     if(typeof session?.id!=='string'||!/^[a-zA-Z0-9_-]{1,200}$/.test(session.id)||session.projectId!==target.projectId||
       typeof session.title!=='string'||typeof session.createdAt!=='string'){
       throw new HttpException('Resposta inválida do Forge.',502);
@@ -855,7 +849,9 @@ export class CodexIdeService {
   async conversation(user:string,id:string,operation:'read'|'turn'|'interrupt',parameters:Payload={}){
     await this.access.require(user,'projects.read');
     const {projectId}=await this.owner(user,id);
-    const result=await callForgeCodex({...parameters,actorId:user,projectId,sessionId:id,operation});
+    const actor=await this.db.one<{email:string}>(`SELECT email FROM users WHERE id=$1`,[user]);
+    if(!actor?.email)throw new HttpException('A identidade do usuário está indisponível para o Forge.',503);
+    const result=await callForgeCodex({...parameters,actorId:user,actorEmail:actor.email,projectId,sessionId:id,operation});
     return operation==='read'?planningRead(result,id):result;
   }
 

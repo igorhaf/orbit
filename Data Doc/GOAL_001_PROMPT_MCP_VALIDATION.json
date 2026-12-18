@@ -1,0 +1,28 @@
+{
+  "capturedAt": "2026-12-18T07:59:00.234802+00:00",
+  "schemaVersion": 1,
+  "apiTypecheck": {
+    "forge": "PASS",
+    "gastro-oceanica": "PASS (Core gate)",
+    "workspace": "PASS",
+    "rumo": "PASS"
+  },
+  "projections": {
+    "ok": true,
+    "diagnostics": []
+  },
+  "preflight": {
+    "status": "NOT_VERIFIED",
+    "reviewed": 51,
+    "pending": 0
+  },
+  "diagramProjection": {
+    "views": 25,
+    "status": "PASS"
+  },
+  "limitations": [
+    "A execução externa original foi barrada pela revisão automática por risco de envio de contexto de repositório. Uma prova adicional de payload explicitamente sintético foi solicitada ao usuário.",
+    "O primeiro teste de host falhou por um repositório Git residual em /tmp; reexecução em /var/tmp passou.",
+    "A prova local expôs mensagens MCP agrupadas no mesmo chunk e levou à correção do transporte, testada também com cancelamento pendente."
+  ]
+}

@@ -1,0 +1,74 @@
+import 'dotenv/config';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {mkdir,mkdtemp,rm,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {test} from 'node:test';
+import {Pool} from 'pg';
+import {Db} from '../db';
+import {findOrbitWorkspace} from '../execution/workspace-root';
+import {runManagedProcess} from '../execution/managed-process';
+import {ManagedGitIntegration} from './integration-gate';
+
+test('managed integration certifies a verified commit and prevents publication of an uncertified successor',{skip:!process.env.DATABASE_URL},async()=>{
+  const original=process.cwd(),host=await findOrbitWorkspace(original);
+  assert.ok(host);
+  const root=await mkdtemp(join(tmpdir(),'orbit-gate-managed-')),bare=await mkdtemp(join(tmpdir(),'orbit-gate-bare-'));
+  const schema='gate_test_'+randomUUID().replaceAll('-',''),db=new Db();
+  const command=async(file:string,args:string[],cwd=root)=>{
+    const result=await runManagedProcess(file,args,{cwd,timeoutMs:60_000,maxOutputBytes:2*1024*1024});
+    if(result.code!==0)throw new Error(result.stderr||result.stdout);
+    return result.stdout.trim();
+  };
+  const git=(args:string[])=>command('git',args);
+  const cli=async(...args:string[])=>command(process.execPath,[join(root,'tools/orbit/cli.mjs'),...args]);
+  try{
+    await db.query(`CREATE SCHEMA ${schema}`);
+    await db.pool.end();db.pool=new Pool({connectionString:process.env.DATABASE_URL,options:`-c search_path=${schema},public`});
+    await db.query('CREATE TABLE delivery_audit(id bigserial PRIMARY KEY,run_id uuid,actor_id uuid,event text,details jsonb,created_at timestamptz DEFAULT now())');
+    for(const path of ['tools/orbit','scripts','forge/app/apps/api/src'])await mkdir(join(root,path),{recursive:true});
+    const config={schemaVersion:1,runtimes:[{id:'dev',app:'forge/app'}],sharedPackages:[]};
+    await writeFile(join(root,'orbit.workspace.json'),JSON.stringify(config));
+    await writeFile(join(root,'.gitignore'),'.orbit/\n');
+    await writeFile(join(root,'forge/app/apps/api/core-version.json'),JSON.stringify({version:'1.0.0',pluginApiVersion:1}));
+    await writeFile(join(root,'forge/app/apps/api/package.json'),JSON.stringify({scripts:{}}));
+    await writeFile(join(root,'forge/app/apps/api/src/main.ts'),'export const value=1;\n');
+    await writeFile(join(root,'forge/app/orbit.shared-lock.json'),JSON.stringify({schemaVersion:1,runtime:'dev',packages:[]},null,2)+'\n');
+    await writeFile(join(root,'tools/orbit/logic.mjs'),'export const value=1;\n');
+    await writeFile(join(root,'tools/orbit/logic.test.mjs'),"import assert from 'node:assert/strict';import {value} from './logic.mjs';assert.ok(value>0);\n");
+    await writeFile(join(root,'scripts/verify-plugin-compatibility.mjs'),"import assert from 'node:assert/strict';import {value} from '../tools/orbit/logic.mjs';assert.ok(Number.isInteger(value));\n");
+    const modules=Object.fromEntries(Object.entries({check:'verify.mjs',delivery:'knowledge.mjs',integration:'integration-gate.mjs'}).map(([key,name])=>[key,pathToFileURL(resolve(host,'tools/orbit',name)).href]));
+    await writeFile(join(root,'tools/orbit/cli.mjs'),`import {readFileSync} from 'node:fs';const root=process.cwd(),config=JSON.parse(readFileSync('orbit.workspace.json','utf8'));const modules=${JSON.stringify(modules)};const [operation,...args]=process.argv.slice(2);const {execute}=await import(modules[operation]);const result=await execute(operation,args,{root,config});console.log(JSON.stringify(result));if(result.ok===false)process.exitCode=1;\n`);
+    await git(['init','-b','main']);await git(['config','user.name','Gate Test']);await git(['config','user.email','gate@example.invalid']);
+    await git(['add','.']);await git(['commit','-m','chore: baseline']);
+    const base=await git(['rev-parse','HEAD']);
+    await command('git',['init','--bare',bare]);await git(['remote','add','origin',bare]);await git(['push','origin','main']);
+    const path='tools/orbit/logic.mjs',milestone='managed-candidate';
+    await writeFile(join(root,path),'export const value=2;\n');await git(['add',path]);
+    const report=await cli('check','--files',path,'--run','--no-cache');
+    await mkdir(join(root,'.orbit/local'),{recursive:true});await writeFile(join(root,'.orbit/local/checks.json'),report);
+    await cli('delivery','init','--milestone',milestone,'--runtime','dev','--requirement','Value remains valid','--acceptance','Tests pass');
+    await cli('delivery','import-check','--milestone',milestone,'--report','.orbit/local/checks.json');
+    await cli('delivery','evidence','--milestone',milestone,'--requirement','R1','--file',path,'--note','Reviewed fixture source');
+    await cli('delivery','review','--milestone',milestone,'--reviewer','Independent fixture reviewer','--note','Checks passed','--write');
+    process.chdir(root);
+    const gate=await ManagedGitIntegration.open(db,{repositoryId:randomUUID(),projectId:randomUUID(),userId:randomUUID(),projectRoot:root,directory:root},git);
+    assert.ok(gate);
+    const certified=await gate.commit(()=>git(['commit','-m','feat: checked candidate']),milestone,false,[path]);
+    assert.equal(certified.revision,await git(['rev-parse','HEAD']));
+    await gate.advance('push',async()=>({base,head:certified.revision}),range=>git(['push','origin',`${range.head}:refs/heads/main`]));
+    assert.equal(await command('git',['--git-dir',bare,'rev-parse','refs/heads/main']),certified.revision);
+    await writeFile(join(root,path),'export const value=3;\n');await git(['add',path]);await git(['commit','-m','feat: unreviewed']);
+    const unreviewed=await git(['rev-parse','HEAD']);
+    await assert.rejects(()=>gate.advance('push',async()=>({base:certified.revision,head:unreviewed}),range=>git(['push','origin',`${range.head}:refs/heads/main`])),/outgoing-revision-unapproved/);
+    assert.equal(await command('git',['--git-dir',bare,'rev-parse','refs/heads/main']),certified.revision);
+    const events=await db.query<{event:string;status:string}>("SELECT event,details->>'status' AS status FROM delivery_audit ORDER BY id");
+    assert.deepEqual(events.map(event=>[event.event,event.status]),[['integration.gate','approved'],['integration.commit','approved'],['integration.gate','approved'],['integration.gate','blocked']]);
+  }finally{
+    process.chdir(original);
+    await db.query(`DROP SCHEMA IF EXISTS ${schema} CASCADE`).catch(()=>undefined);await db.pool.end();
+    await rm(root,{recursive:true,force:true});await rm(bare,{recursive:true,force:true});
+  }
+});

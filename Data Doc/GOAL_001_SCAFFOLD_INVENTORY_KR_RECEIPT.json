@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "record": {
+    "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/d475e3ec7b2312178745286f03ec08d80b6a4349f5e01c09722943e052ebaf69.json",
+    "digest": "d475e3ec7b2312178745286f03ec08d80b6a4349f5e01c09722943e052ebaf69",
+    "revision": 1,
+    "runtime": "shared"
+  },
+  "check": "passed",
+  "historyPreserved": true
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "authority": "proposal",
+  "source": "GOAL - 001, seção 49: preservar a composição existente dos produtos; proposta delimitada para o plugin Cards",
+  "sharedPackages": [],
+  "runtimes": [
+    { "id": "dev", "plugins": [{ "id": "cards", "enabled": true }] },
+    { "id": "prod", "plugins": [{ "id": "cards", "enabled": true }] },
+    { "id": "gastro-oceanica", "plugins": [{ "id": "cards", "enabled": true }] },
+    { "id": "rumo", "plugins": [{ "id": "cards", "enabled": true }] }
+  ]
+}

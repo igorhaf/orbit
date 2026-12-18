@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T05:25:57.172843+00:00",
+  "record": {
+    "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/3950fd372a8eee5435b579dcf41d132adbb6669fbd496b44772ca5069dfa2b45.json",
+    "digest": "3950fd372a8eee5435b579dcf41d132adbb6669fbd496b44772ca5069dfa2b45",
+    "scope": "shared",
+    "key": "knowledge-reconciliation",
+    "revision": 4,
+    "authority": "delivery-review-receipt",
+    "sha256": "cf0a1e71afa2b02751d14169741b750cab9beef6edc8ead85da8adb3ddaca2d5"
+  },
+  "review": {
+    "milestone": "goal001-knowledge-bank",
+    "status": "completed",
+    "functionalReviewCurrent": true
+  },
+  "history": [
+    {
+      "revision": 1,
+      "status": "historical"
+    },
+    {
+      "revision": 2,
+      "status": "historical"
+    },
+    {
+      "revision": 3,
+      "status": "historical"
+    },
+    {
+      "revision": 4,
+      "status": "current"
+    }
+  ],
+  "queryMatch": {
+    "backend": "sqlite",
+    "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/3950fd372a8eee5435b579dcf41d132adbb6669fbd496b44772ca5069dfa2b45.json",
+    "authority": "delivery-review-receipt",
+    "stale": false
+  },
+  "liveGraphAfterPublication": {
+    "status": "PASS",
+    "cardId": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+    "project": "Orbita Monorepo · Workspace",
+    "graphHash": "fdbadbd3b6f08b609444e7959ddb206f74da0927e99b0d44f4475a10e251f966",
+    "nodes": 4,
+    "edges": 5,
+    "impact": [
+      "file:Data Doc/Knowledge Records/shared/knowledge-reconciliation/3950fd372a8eee5435b579dcf41d132adbb6669fbd496b44772ca5069dfa2b45.json",
+      "file:README.md"
+    ],
+    "related": [
+      "file:Data Doc/Knowledge Records/shared/knowledge-reconciliation/3950fd372a8eee5435b579dcf41d132adbb6669fbd496b44772ca5069dfa2b45.json",
+      "file:README.md",
+      "file:docs/project/overview.md"
+    ]
+  },
+  "finalIndex": {
+    "indexed": 4404,
+    "chunks": 11145,
+    "reused": 4376,
+    "updated": 28,
+    "skipped": 266,
+    "index": ".orbit/cache/knowledge/index.json",
+    "indexedAt": "2026-12-18T05:26:17.428Z",
+    "bank": {
+      "path": ".orbit/cache/knowledge/bank.sqlite",
+      "status": "available",
+      "schemaVersion": 2,
+      "documents": 4404,
+      "chunks": 11145,
+      "uniqueBodies": 4568,
+      "bodyPostings": 716560,
+      "labelPostings": 33540,
+      "reused": 4376,
+      "updated": 28,
+      "removed": 0,
+      "reclassified": 0,
+      "newBodies": 68,
+      "migrated": false,
+      "compacted": false
+    }
+  },
+  "snapshot": {
+    "output": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_NEXT.json",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "runtime": "all-explicit",
+    "counts": {
+      "current": 4404,
+      "changed": 0,
+      "unavailable": 0
+    },
+    "authority": "source-evidence-only",
+    "approval": "not-reviewed"
+  },
+  "incrementalIndexMeasurement": {
+    "wallSeconds": 2.21,
+    "peakRSSKiB": 438708
+  }
+}

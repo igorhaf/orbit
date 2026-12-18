@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T12:16:26.153188+00:00",
+  "files": [
+    {
+      "path": "tools/orbit/plan.mjs",
+      "sha256": "04dffcbfdffa88bcce8991996974e90f96169b4aa711a4ffb3d3fff87150d513"
+    },
+    {
+      "path": "tools/orbit/plan.test.mjs",
+      "sha256": "8d6e8d5618b13efc4ad2d4a7cf76db937385eac2993fa7b722ff64a33b56ccf1"
+    },
+    {
+      "path": "tools/orbit/workflow.mjs",
+      "sha256": "c282ea032b9bca0dead60f020195a49572dde89b9283385ed3308a056d3356da"
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "sha256": "626e651ed19d7f079f35c9b289dcffd3475dc47746db6bbd6ed292b359fd90e5"
+    },
+    {
+      "path": "docs/acceleration/README.md",
+      "sha256": "1849867d6437b4aa9090837a3bc2047d1080d71e7bb381a296973d5600fbf84f"
+    }
+  ],
+  "inputEvidence": [
+    {
+      "path": "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+      "sha256": "c54d99453a78464780ece14104c598ae6f280b08fc3a997f89d2cac2b9d09a4f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json",
+      "sha256": "f6a7486e116ac6c238453b9648498a7560a879c8aae05ea3dc12b5036477e1ca"
+    }
+  ],
+  "internalWorkflow": {
+    "id": "goal001-deterministic-planning",
+    "mode": "read-only",
+    "promptIncludesCoveragePlanning": true,
+    "result": {
+      "schemaVersion": 1,
+      "operation": "coverage-plan",
+      "readOnly": true,
+      "total": 104,
+      "complete": 67,
+      "pending": 37,
+      "classifications": {
+        "predominantly-deterministic": 28,
+        "mixed": 7,
+        "external-semantic": 2,
+        "unclassified": 0
+      },
+      "validatedPercent": 64.4,
+      "completionPercent": 64.4,
+      "deterministicPendingPercent": 75.7,
+      "conditionalCoveragePercent": 91.3,
+      "deterministicBatches": [
+        {
+          "id": "plugin-lifecycle",
+          "requirements": [
+            "5.4",
+            "5.6",
+            "5.7",
+            "5.8"
+          ]
+        },
+        {
+          "id": "context-governance",
+          "requirements": [
+            "15.1",
+            "15.5",
+            "15.7",
+            "15.9"
+          ]
+        },
+        {
+          "id": "retrieval-governance",
+          "requirements": [
+            "16.4"
+          ]
+        },
+        {
+          "id": "knowledge-governance",
+          "requirements": [
+            "39.1",
+            "39.3",
+            "39.7"
+          ]
+        },
+        {
+          "id": "observability",
+          "requirements": [
+            "44.1",
+            "44.2"
+          ]
+        },
+        {
+          "id": "local-tooling",
+          "requirements": [
+            "50.3",
+            "50.7",
+            "50.13",
+            "50.15"
+          ]
+        },
+        {
+          "id": "regression-security",
+          "requirements": [
+            "51.7",
+            "51.11",
+            "51.12"
+          ]
+        },
+        {
+          "id": "delivery-evidence",
+          "requirements": [
+            "54.1",
+            "54.2",
+            "54.3",
+            "54.5",
+            "54.9",
+            "54.10",
+            "54.12"
+          ]
+        }
+      ],
+      "reviewQueue": [
+        {
+          "id": "15.10",
+          "classification": "mixed"
+        },
+        {
+          "id": "15.11",
+          "classification": "mixed"
+        },
+        {
+          "id": "16.2",
+          "classification": "external-semantic"
+        },
+        {
+          "id": "16.3",
+          "classification": "external-semantic"
+        },
+        {
+          "id": "16.6",
+          "classification": "mixed"
+        },
+        {
+          "id": "39.2",
+          "classification": "mixed"
+        },
+        {
+          "id": "44.3",
+          "classification": "mixed"
+        },
+        {
+          "id": "44.4",
+          "classification": "mixed"
+        },
+        {
+          "id": "51.17",
+          "classification": "mixed"
+        }
+      ],
+      "pendingRequirements": [
+        {
+          "id": "5.4",
+          "title": "Plugin Lifecycle",
+          "status": "PARCIAL",
+          "remaining": "Desativação e atualização ponta a ponta por capacidade.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "5.6",
+          "title": "Capability Registry",
+          "status": "PARCIAL",
+          "remaining": "Descoberta e consumo integral por agentes.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "5.7",
+          "title": "Host Adapter",
+          "status": "PARCIAL",
+          "remaining": "Completar fronteiras dos wrappers específicos.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "5.8",
+          "title": "Extension Points",
+          "status": "PARCIAL",
+          "remaining": "Caminhos opcionais e rotas desativadas por plugin.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "15.1",
+          "title": "Context Registry",
+          "status": "PARCIAL",
+          "remaining": "Catálogo completo funcional por projeto.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "15.5",
+          "title": "Context Runtime",
+          "status": "PARCIAL",
+          "remaining": "Continuidade e recuperação de todos os hosts.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "15.7",
+          "title": "Knowledge Bridge",
+          "status": "PARCIAL",
+          "remaining": "Consumo pelos demais componentes.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "15.9",
+          "title": "Knowledge Retention",
+          "status": "PARCIAL",
+          "remaining": "Política controlada de retenção/expurgo por tipo.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "15.10",
+          "title": "Discovery Journal",
+          "status": "IMPLEMENTADO",
+          "remaining": "Homologação de descobertas em operação real.",
+          "classification": "mixed"
+        },
+        {
+          "id": "15.11",
+          "title": "Discovery Review",
+          "status": "IMPLEMENTADO",
+          "remaining": "Provar promoção por fluxo operacional completo.",
+          "classification": "mixed"
+        },
+        {
+          "id": "16.2",
+          "title": "Semantic Retrieval",
+          "status": "PARCIAL",
+          "remaining": "Homologação do provedor real requer credencial e ativação explicitamente configuradas; sem chamada externa nesta execução.",
+          "classification": "external-semantic"
+        },
+        {
+          "id": "16.3",
+          "title": "Hybrid RAG",
+          "status": "PARCIAL",
+          "remaining": "Medir qualidade e seletividade usando embeddings reais quando disponíveis; recuperação dinâmica do Bridge permanece lexical-relacional.",
+          "classification": "external-semantic"
+        },
+        {
+          "id": "16.4",
+          "title": "Versioned RAG",
+          "status": "PARCIAL",
+          "remaining": "Consulta explícita de histórico e vigência em todos os consumidores.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "16.6",
+          "title": "Context Graph",
+          "status": "PARCIAL",
+          "remaining": "Descoberta e conciliação das dependências restantes de código/domínio.",
+          "classification": "mixed"
+        },
+        {
+          "id": "39.1",
+          "title": "Demandas",
+          "status": "PARCIAL",
+          "remaining": "Consumo completo das dependências de demandas por OKE.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "39.2",
+          "title": "Conhecimento funcional",
+          "status": "PARCIAL",
+          "remaining": "Catálogo funcional vigente por produto com regras e autoridade.",
+          "classification": "mixed"
+        },
+        {
+          "id": "39.3",
+          "title": "Conhecimento arquitetural",
+          "status": "PARCIAL",
+          "remaining": "Completar estados, contratos e referências individuais.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "39.7",
+          "title": "Reutilização operacional",
+          "status": "PARCIAL",
+          "remaining": "Completar consumo efetivo pelos demais componentes enumerados.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "44.1",
+          "title": "Mapa interativo",
+          "status": "PARCIAL",
+          "remaining": "I/O efetivamente medido por conexão e histórico completo por componente.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "44.2",
+          "title": "Dashboard consolidado",
+          "status": "PARCIAL",
+          "remaining": "Séries históricas, filtro quadro e tipo de operação, e navegação completa de indicadores.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "44.3",
+          "title": "Observabilidade por Card",
+          "status": "PARCIAL",
+          "remaining": "Completar custos e testes ao vivo para o percurso assistido e todas as variantes.",
+          "classification": "mixed"
+        },
+        {
+          "id": "44.4",
+          "title": "Dashboards de produto",
+          "status": "PARCIAL",
+          "remaining": "Integrações e telas assistivas restantes quando pertinentes.",
+          "classification": "mixed"
+        },
+        {
+          "id": "50.3",
+          "title": "Análise de dependências",
+          "status": "PARCIAL",
+          "remaining": "Cobertura de dependências de código e camada.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "50.7",
+          "title": "Conciliação de código",
+          "status": "PARCIAL",
+          "remaining": "Extração e conciliação dos wrappers restantes.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "50.13",
+          "title": "Instrumentação",
+          "status": "PARCIAL",
+          "remaining": "Cobrir métricas restantes.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "50.15",
+          "title": "Regressão integral",
+          "status": "PARCIAL",
+          "remaining": "Executar regressão global pertinente no estado de entrega.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "51.7",
+          "title": "Migrations",
+          "status": "PARCIAL",
+          "remaining": "Comprovar universo de migrations de todos os produtos na revisão final.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "51.11",
+          "title": "Regressão",
+          "status": "PARCIAL",
+          "remaining": "Regressão final global pertinente.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "51.12",
+          "title": "Segurança e permissões",
+          "status": "PARCIAL",
+          "remaining": "Matriz completa de rotas/especializações após evolução.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "51.17",
+          "title": "Retomada e recuperação",
+          "status": "PARCIAL",
+          "remaining": "Percurso integral de recuperação progressiva.",
+          "classification": "mixed"
+        },
+        {
+          "id": "54.1",
+          "title": "Resumo executivo",
+          "status": "PARCIAL",
+          "remaining": "Atualizar síntese de estado final.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "54.2",
+          "title": "Inventário arquitetural",
+          "status": "PARCIAL",
+          "remaining": "Completar estados, alterações e validação por componente.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "54.3",
+          "title": "Dicionário completo",
+          "status": "PARCIAL",
+          "remaining": "Completar contratos e dependências individuais.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "54.5",
+          "title": "Matriz de conciliação",
+          "status": "PARCIAL",
+          "remaining": "Consolidar todos os itens e justificativas finais.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "54.9",
+          "title": "Observabilidade",
+          "status": "PARCIAL",
+          "remaining": "Métricas faltantes e retenção.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "54.10",
+          "title": "Validação",
+          "status": "PARCIAL",
+          "remaining": "Selar revisão final sem somar suites sobrepostas.",
+          "classification": "predominantly-deterministic"
+        },
+        {
+          "id": "54.12",
+          "title": "Pendências",
+          "status": "PARCIAL",
+          "remaining": "Encerrar os itens solucionáveis antes de publicar lista final.",
+          "classification": "predominantly-deterministic"
+        }
+      ],
+      "resolvedSinceClassification": [],
+      "measuredTokenSavings": null,
+      "limitations": [
+        "Classifications are reviewed inputs, not inferred permissions or proof of completion.",
+        "Technical verification and acceptance remain required for each item."
+      ]
+    },
+    "changedFiles": [],
+    "finish": "completed",
+    "verification": {
+      "ok": true,
+      "status": "not-applicable",
+      "reason": "Read-only execution with no source delta.",
+      "checks": []
+    }
+  },
+  "tests": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tokenSavingsScenario": {
+    "basis": "Equivalent weight per remaining sub-requirement; illustrative, not measured.",
+    "deterministicPendingPercent": 75.7,
+    "assumedReductionWithinDeterministicWork": [
+      50,
+      70
+    ],
+    "conditionalReductionOfRemainingTokensPercent": [
+      37.8,
+      53.0
+    ],
+    "assumedRemainingTokensRange": [
+      1500000,
+      3000000
+    ],
+    "conditionalSavedTokensRange": [
+      567000,
+      1590000
+    ],
+    "measuredTokensSaved": null,
+    "externalModelCallsForPlanning": 0
+  }
+}

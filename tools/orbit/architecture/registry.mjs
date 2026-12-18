@@ -1,0 +1,207 @@
+import {readFileSync} from 'node:fs';
+import {componentMetadata,contractReferences,validationGroups,telemetryBindings} from './component-metadata.mjs';
+
+// Structural inventory for the Orbita architecture. A node is "implemented" only
+// when its evidence points at a concrete source file; diagrams are not runtime health.
+const entries = [
+  ['core','Orbit Core','implemented','packages/orbit-core/src'],
+  ['ui','Orbit UI','implemented','packages/orbit-ui/src'],
+  ['cli','Orbit CLI','implemented','tools/orbit/cli.mjs'],
+  ['forge','Forge','implemented','forge/app/apps/api/src/main.ts'],
+  ['workspace','Workspace','implemented','workspace/app/apps/api/src/main.ts'],
+  ['scaffold','Core Scaffold','implemented','packages/orbit-core/scaffold'],
+  ['validation','Core Validation','implemented','tools/orbit/cli.mjs'],
+  ['evals','Evals de agentes, modelos e contexto','partial','tools/orbit/evals.mjs'],
+  ['control','Controle administrativo (Workspace)','implemented','workspace/app/apps/api/src/plugins/environment-management'],
+  ['products','Product Registry','implemented','workspace/app/apps/api/src/plugins/environment-management'],
+  ['projection','Source Projection','implemented','tools/orbit/cli.mjs'],
+  ['dev','DEV','implemented','forge/app'],['prod','PROD','implemented','workspace/app'],
+  ['plugin_sdk','Plugin SDK / Registry','implemented','packages/orbit-core/src/plugins'],
+  ['plugins','Plugins','implemented','packages'],
+  ['cards','Cards Base','implemented','packages/orbit-cards/src/cards.plugin.ts'],
+  ['workspace_cards','Workspace Cards','implemented','packages/orbit-cards/src/workspace-cards.plugin.ts'],
+  ['task_cards','Rumo Tasks Cards','partial','products/rumo/app'],
+  ['market_cards','Rumo Marketplace Cards','partial','products/rumo/app'],
+  ['record_cards','Record Cards','implemented','packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts'],
+  ['cvm','Card Version Manager','partial','forge/app/apps/api/src/card-versions.ts'],
+  ['psr','Project State Registry','implemented','tools/orbit/preflight.mjs'],['pce','Project Consistency Engine','partial','packages/orbit-cards/src/card-dependency-graph.ts'],['dsr','Desired State Reconciler','partial','tools/orbit/desired-state.mjs'],
+  ['card_dependencies','Cards Dependency Store','partial','packages/orbit-cards/src/cards-dependencies.ts'],
+  ['dependency_snapshot','Snapshot transitivo de dependências','implemented','packages/orbit-cards/src/cards-dependencies.ts'],
+  ['card_succession','Sucessão de demandas','partial','packages/orbit-cards/src/cards-succession.ts'],
+  ['pcr','Project Context Registry','partial','packages/orbit-core/src/execution/project-registry.ts'],
+  ['ce','Context Engine','partial','forge/app/apps/api/src/execution/context-builder.ts'],
+  ['cc','Context Compiler','implemented','forge/app/apps/api/src/execution/context-compiler.ts'],
+  ['memory','Memory Engine','partial','packages/orbit-core/src/execution/operational-memory.ts'],
+  ['context_retention','Knowledge Retention','implemented','packages/orbit-core/src/execution/context-retention.ts'],
+  ['historical_manifest','Manifestos de revisões anteriores','implemented','packages/orbit-core/sql/migrations/160_context_manifests.sql'],
+  ['lexical','Lexical Retrieval','implemented','forge/app/apps/api/src/execution/knowledge-retrieval.ts'],
+  ['semantic','Semantic Retrieval','partial','forge/app/apps/api/src/execution/knowledge-retrieval.ts'],
+  ['hybrid','Hybrid RAG','partial','forge/app/apps/api/src/execution/knowledge-retrieval.ts'],
+  ['versioned','Versioned RAG','partial','forge/app/apps/api/src/execution/context-manifest.ts'],
+  ['graph','GraphRAG','partial','packages/orbit-core/src/execution/knowledge-graph.ts'],['context_graph','Context Graph','partial','packages/orbit-core/src/execution/knowledge-host.ts'],['knowledge_impact','Impacto de fontes de conhecimento','implemented','packages/orbit-core/src/execution/knowledge-graph.ts'],['index','Indexing Engine','partial','forge/app/apps/api/src/execution/knowledge-retrieval.ts'],
+  ['manifest','Context Manifest','implemented','forge/app/apps/api/src/execution/context-manifest.ts'],
+  ['bridge','Context Bridge','implemented','forge/app/apps/api/src/execution/context-bridge.ts'],
+  ['mcp','MCP Adapter','partial','packages/orbit-core/src/execution/codex-context-bridge.ts'],
+  ['agent_registry','Agent Registry','partial','packages/orbit-core/src/execution/project-registry.ts'],
+  ['arp','Agent Resolution Pipeline','partial','packages/orbit-core/src/execution/agent-resolution.ts'],
+  ['router','Model Router','partial','packages/orbit-core/src/execution/model-router.ts'],
+  ['budget','Token Budget Manager','implemented','packages/orbit-core/src/execution/token-budget.ts'],
+  ['compactor','Context Compactor','partial','forge/app/apps/api/src/execution/context-compiler.ts'],
+  ['orchestrator','Execution Orchestrator','partial','forge/app/apps/api/src/execution'],
+  ['prompt_engine','Prompt Engine','partial','forge/app/apps/api/src/plugins/ai/prompt-sessions.ts'],
+  ['delivery','Delivery Pipeline','partial','forge/app/apps/api/src/delivery/runner.ts'],
+  ['codex','Codex Bridge','implemented','forge/app/apps/api/src/plugins/codex-ide'],
+  ['tools','Local Tool Executor','partial','forge/app/apps/api/src/execution'],
+  ['diff','Diff Analyzer','partial','tools/orbit'],
+  ['gate','Integration Gate','partial','packages/orbit-core/src/git/integration-gate.ts'],
+  ['git','Git / Releases','partial','tools/orbit'],
+  ['kr','Knowledge Reconciliation','partial','tools/orbit/knowledge-reconciliation.mjs'],
+  ['knowledge_records','Registros versionados de conhecimento','implemented','tools/orbit/knowledge-reconciliation.mjs'],
+  ['knowledge_record_host','Recuperação de registros no contexto','implemented','packages/orbit-core/src/execution/knowledge-record-host.ts'],
+  ['oke','Orbita Knowledge Engine','partial','tools/orbit/knowledge.mjs'],
+  ['architecture','Architecture Registry','partial','tools/orbit/architecture/registry.mjs'],
+  ['telemetry','Telemetry Engine','partial','forge/app/apps/api/src/architecture-observability.ts'],
+  ['workspace_remote_runs','Execuções remotas do Workspace','partial','forge/app/apps/api/src/execution/workspace-run-repository.ts'],
+  ['workspace_native_runs','Execuções locais do Workspace','partial','workspace/app/apps/api/src/workspace-native-observability.ts'],
+  ['rumo_native_runs','Execuções locais do Rumo','partial','products/rumo/app/apps/api/src/product-native-observability.ts'],
+  ['gastro_native_runs','Execuções locais do Gastro','partial','products/gastro-oceanica/app/apps/api/src/product-native-observability.ts'],
+  ['oam','Orbita Architecture Monitor','partial','workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx'],
+  ['dashboard','Dashboard','partial','workspace/app/apps/web/app/monitoring/page.tsx'],
+  ['gastro','Gastro Oceânica','implemented','products/gastro-oceanica/app'],
+  ['rumo','Rumo','implemented','products/rumo/app'],
+  ['olx','Rumo OLX','partial','products/rumo/app'],
+  ['postgres','PostgreSQL','implemented','forge/app/apps/api/sql/migrations'],
+  ['external','Serviços externos','implemented','forge/app/apps/api/src/plugins'],
+  ['presentation','Apresentação Next.js / React','partial','workspace/app/apps/web/app'],
+  ['api_layer','API NestJS','implemented','workspace/app/apps/api/src/main.ts'],
+  ['use_cases','Aplicação / casos de uso','partial','workspace/app/apps/api/src'],
+  ['domain','Domínio / regras de negócio','partial','products/gastro-oceanica/app/apps/api/src'],
+  ['ports','Portas e contratos públicos','partial','packages/orbit-core/src/plugins/contract.ts'],
+  ['adapters','Adaptadores','partial','forge/app/apps/api/src'],
+  ['infrastructure','Infraestrutura','partial','forge/app/apps/api/src/db.ts'],
+  ['manual','Seleção manual','partial','packages/orbit-core/src/execution/agent-resolution.ts'],
+  ['deterministic','Regras determinísticas','partial','packages/orbit-core/src/execution/agent-resolution-policy.ts'],
+  ['semantic_suggestion','Sugestão semântica','partial','packages/orbit-core/src/plugins/ai/agent-suggestion.ts'],
+  ['prior_agent','Agente da versão anterior','partial','packages/orbit-core/src/execution/execution.service.ts'],
+  ['default_agent','Padrão da plataforma / quadro','partial','packages/orbit-core/src/execution/agent-resolution-policy.ts'],
+  ['agent_authorization','Agente cadastrado e autorizado','partial','packages/orbit-core/src/execution/agent-resolution.ts'],
+  ['fallback','Fallback ou intervenção','partial','forge/app/apps/api/src/execution'],
+  ['independent_validation','Validação independente','partial','tools/orbit/verify.mjs'],
+  ['controlled_recovery','Recuperação controlada','partial','forge/app/apps/api/src/execution'],
+  ['acceptance','Card e critérios de aceite','partial','packages/orbit-core/src/card-versions.ts'],
+  ['tests_evidence','Testes e evidências','implemented','tools/orbit/verify.mjs'],
+  ['knowledge_bank','Banco de conhecimento OKE','implemented','tools/orbit/knowledge-bank.mjs'],
+  ['core_events','Contratos de eventos do Core','partial','packages/orbit-core/src/plugins/contract.ts'],
+  ['monitored_components','Componentes monitorados','partial','forge/app/apps/api/src'],
+  ['metrics','Agregação de métricas','partial','forge/app/apps/api/src/architecture-observability.ts'],
+  ['structural_view','Visão estrutural','partial','workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx'],
+  ['operational_view','Visão operacional','partial','workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx'],
+  ['vault','Vault','implemented','packages/orbit-core/src/plugins/vault/vault.plugin.ts'],
+  ['settings','Settings','implemented','packages/orbit-core/src/plugins/settings.ts'],
+  ['notifications','Notifications','implemented','packages/orbit-core/src/plugins/notifications.ts'],
+  ['spider','External Project Spider','partial','forge/app/apps/api/src/plugins/external-project-spider'],
+  ['rumo_calendar','Calendário Rumo','implemented','products/rumo/app/apps/api/src/calendar/calendar.service.ts'],
+  ['rumo_notebooks','Cadernos Rumo','implemented','products/rumo/app/apps/api/src/plugins/notebooks.ts'],
+  ['rumo_planner','Planejador Rumo','partial','products/rumo/app/apps/api/src/planner/planner.plugin.ts'],
+  ['rumo_tasks','Tasks Rumo','partial','products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts'],
+  ['rumo_marketplace','Marketplace Rumo','partial','products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts'],
+  ['operational_agents','Agentes operacionais','implemented','packages/orbit-prompts/src/operational-agents.ts'],
+  ['rumo_nutrition','Agente nutricional','partial','products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts'],
+  ['rumo_finance','Pluggy / finanças','partial','products/rumo/app/apps/api/src/plugins/pluggy-client.ts'],
+  ['olx_controller','Rumo OLX Controller','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.controller.ts'],
+  ['olx_ledger','Operation Ledger','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts'],
+  ['olx_worker','OLX Worker','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/worker.ts'],
+  ['olx_browser','Browser Adapter','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts'],
+  ['olx_session','Sessão cifrada','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts'],
+  ['olx_https','Spider HTTPS','partial','forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts'],
+  ['olx_snapshot','Snapshot externo','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts'],
+  ['olx_chat','Chat Service','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts'],
+  ['olx_oauth','OAuth OLX','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts'],
+  ['olx_webhook','Webhook OLX','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts'],
+  ['olx_official','API oficial OLX','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts'],
+];
+
+const view = (id,title,paths)=>({id,title,paths:paths.map(path=>path.split('>'))});
+export const views = [
+ view('ecosystem','Ecossistema integral',['core>scaffold>products>workspace','core>plugin_sdk>plugins>gastro','core>plugin_sdk>plugins>rumo','ui>workspace','cli>forge>validation']),
+ view('foundation','Core, UI, CLI, Forge e Workspace',['core>scaffold>validation','core>plugin_sdk>forge>workspace','ui>workspace','cli>forge']),
+ view('environments','Ambientes, runtimes e isolamento',['dev>forge>postgres','prod>workspace>postgres','prod>workspace>control','products>rumo','products>gastro']),
+ view('plugins','Ecossistema de plugins',['core>plugin_sdk>plugins>cards>workspace_cards','cards>task_cards','cards>market_cards','cards>record_cards','plugins>olx']),
+ view('cards','Governança, Cards e versionamento',['cards>workspace_cards>cvm>card_succession','cards>task_cards>cvm','cards>market_cards>cvm','cards>record_cards']),
+ view('consistency','PSR, PCE e DSR',['workspace_cards>cvm>psr>pce>dsr>workspace>forge','dsr>projection','cards>card_dependencies>pce','card_dependencies>dependency_snapshot>orchestrator','cvm>card_succession>pce','context_graph>knowledge_impact','diff>pce','knowledge_records>pce','pce>gate','manifest>pce>cvm']),
+ view('context','PCR, CE, CC e Memory Engine',['pcr>ce>cc>manifest>bridge','memory>ce','historical_manifest>memory','oke>ce','knowledge_records>knowledge_record_host>ce','context_retention>memory','context_retention>historical_manifest','context_retention>knowledge_records','context_retention>semantic']),
+ view('rag','Hybrid RAG, Versioned RAG e GraphRAG',['index>lexical>hybrid>ce','index>semantic>hybrid','manifest>versioned>ce','context_graph>graph>hybrid>ce']),
+ view('agents','Agent Registry e resolução',['workspace_cards>arp>agent_registry>orchestrator','pcr>arp','workspace>operational_agents','forge>operational_agents','rumo>operational_agents']),
+ view('model_budget','Router, orçamento e compactação',['arp>router>budget>compactor>orchestrator','evals>router']),
+ view('execution','Orquestração e Codex Bridge',['workspace_cards>workspace>forge>orchestrator>codex>tools','card_dependencies>dependency_snapshot>orchestrator']),
+ view('tools_mcp','Ferramentas, adapters e MCP',['orchestrator>tools>external','cc>manifest>bridge>mcp>codex']),
+ view('code','MDD, Diff Analyzer e conciliação',['workspace_cards>forge>tools>diff>gate','plugin_sdk>projection>diff']),
+ view('integration','Validação, gate, Git e releases',['diff>validation>gate>git>projection>products','validation>evals']),
+ view('knowledge','KR, OKE e Architecture Registry',['workspace_cards>kr>knowledge_records>oke>architecture','knowledge_records>knowledge_record_host>ce','git>kr','manifest>oke','tests_evidence>kr']),
+ view('observability','OAM e telemetria',['core>forge>telemetry>oam>workspace','workspace_remote_runs>telemetry','workspace_native_runs>telemetry','rumo_native_runs>telemetry','gastro_native_runs>telemetry','orchestrator>telemetry','prompt_engine>telemetry','delivery>telemetry','card_dependencies>telemetry','card_succession>telemetry','bridge>telemetry','cc>telemetry','memory>telemetry','dsr>telemetry','semantic>telemetry','psr>telemetry','kr>telemetry','oke>telemetry','diff>telemetry','architecture>oam>dashboard']),
+ view('integrated','Demanda ao conhecimento',['workspace_cards>cvm>psr>pce>dsr>pcr>ce>hybrid>cc>arp>router>budget>orchestrator>tools>codex>diff>validation>gate>git>kr>oke>architecture>oam>workspace','cc>orchestrator>tools>validation>kr','card_dependencies>dependency_snapshot>orchestrator']),
+ view('attached_layers','Fluxo anexo 1 · Camadas',['presentation>api_layer>use_cases>domain>ports>adapters>infrastructure>postgres','infrastructure>external']),
+ view('attached_context','Fluxo anexo 2 · OKE e contexto',['git>oke>memory>ce>cc>manifest>bridge>mcp>agent_registry','oke>index>lexical>ce','oke>versioned>ce','oke>context_graph>graph>ce','oke>pcr>cc','knowledge_records>knowledge_record_host>ce']),
+ view('attached_agents','Fluxo anexo 3 · Resolução e execução',['acceptance>arp>agent_authorization>orchestrator>router>budget>compactor>independent_validation','manual>arp','deterministic>arp','semantic_suggestion>arp','prior_agent>arp','default_agent>arp','agent_authorization>fallback','independent_validation>controlled_recovery>orchestrator']),
+ view('attached_knowledge','Fluxo anexo 4 · Reconciliação de conhecimento',['acceptance>kr>knowledge_records>oke>architecture','diff>kr','tests_evidence>kr','git>kr','oke>knowledge_bank','oke>rumo','oke>gastro']),
+ view('attached_oam','Fluxo anexo 5 · OAM',['core_events>monitored_components>telemetry>metrics>oam>structural_view>workspace','arp>telemetry','operational_agents>telemetry','workspace_remote_runs>telemetry','workspace_native_runs>telemetry','rumo_native_runs>telemetry','gastro_native_runs>telemetry','architecture>oam>operational_view>workspace']),
+ view('attached_plugins','Fluxo anexo 6 · Plugins',['core>plugin_sdk>plugins>cards>workspace_cards','cards>task_cards','cards>market_cards>olx','cards>record_cards','plugins>vault','plugins>settings','plugins>spider>olx','plugins>notifications']),
+ view('attached_rumo','Fluxo anexo 7 · Rumo',['rumo>rumo_calendar','rumo>rumo_notebooks','rumo>rumo_planner','rumo>rumo_tasks>task_cards','rumo>rumo_marketplace>market_cards>olx','rumo>operational_agents>rumo_nutrition','rumo>operational_agents>rumo_finance','rumo>operational_agents>rumo_tasks','rumo>operational_agents>rumo_marketplace']),
+ view('attached_olx','Fluxo anexo 8 · OLX',['rumo_marketplace>olx_controller>olx_ledger>olx_worker>olx_browser>olx_session','olx_worker>olx_https>olx_snapshot>notifications','olx_controller>olx_chat>olx_webhook>olx_official','olx_controller>olx_oauth>olx_official']),
+];
+
+const root = new URL('../../../', import.meta.url);
+const readJson = path => JSON.parse(readFileSync(new URL(path,root),'utf8'));
+const workspace = readJson('orbit.workspace.json');
+const metadata = new Map(componentMetadata.map(([id,parent,responsibility,input,output])=>[id,{parent,responsibility,interface:{input,output}}]));
+const acronyms={cli:'CLI',ui:'UI',cvm:'CVM',psr:'PSR',pce:'PCE',dsr:'DSR',pcr:'PCR',ce:'CE',cc:'CC',memory:'ME',hybrid:'RAG',graph:'GraphRAG',arp:'ARP',router:'MR',budget:'TBM',compactor:'CP',codex:'CB',tools:'LTE',diff:'DA',gate:'IG',kr:'KR',oke:'OKE',oam:'OAM',mcp:'MCP'};
+const knownDependencies = {
+ memory:['manifest','context_retention'], context_retention:[], semantic:['context_retention'], knowledge_record_host:['knowledge_records'],
+ graph:['context_graph'], cc:['manifest'], dependency_snapshot:['card_dependencies'],
+ pce:['card_dependencies','diff','knowledge_records','manifest'], dsr:['psr','pce','projection'], oam:['architecture','telemetry'],
+ structural_view:['architecture'], operational_view:['telemetry'],
+ metrics:['telemetry'], knowledge_bank:[],
+};
+
+function ownership(path){
+ const pkg=workspace.sharedPackages.find(item=>path===item.path||path.startsWith(`${item.path}/`));
+ const runtime=workspace.runtimes.find(item=>path===item.app||path.startsWith(`${item.app}/`));
+ if(pkg) return {module:pkg.id,source:path,version:pkg.version,runtime:null,projectedTo:workspace.runtimes.filter(item=>pkg.files.some(file=>!file.runtimes||file.runtimes.includes(item.id))).map(item=>item.id)};
+ if(runtime){
+  const relative=path.slice(runtime.app.length+1);
+  const projected=workspace.sharedPackages.flatMap(item=>item.files.filter(file=>file.target===relative&&(!file.runtimes||file.runtimes.includes(runtime.id))).map(file=>({item,file})))[0];
+  if(projected) return {module:projected.item.id,source:`${projected.item.path}/${projected.file.source}`,version:projected.item.version,runtime:runtime.id,projectedTo:workspace.runtimes.filter(item=>!projected.file.runtimes||projected.file.runtimes.includes(item.id)).map(item=>item.id)};
+  const surface=relative.startsWith('apps/web/')?'web':'api';
+  return {module:`${runtime.id}/${surface}`,source:path,version:readJson(`${runtime.app}/apps/${surface}/package.json`).version||null,runtime:runtime.id,projectedTo:[]};
+ }
+ return {module:path.startsWith('tools/orbit')?'Orbit CLI':'Ecossistema Órbita',source:path,version:path.startsWith('tools/orbit')?readJson('package.json').version:null,runtime:null,projectedTo:[]};
+}
+
+const relationships=new Map();
+for(const view of views)for(const path of view.paths)for(let index=1;index<path.length;index++){
+ const from=path[index-1],to=path[index],id=`${from}>${to}`;
+ if(!relationships.has(id))relationships.set(id,{id,from,to,type:'architectural-flow',views:[]});
+ const relation=relationships.get(id);if(!relation.views.includes(view.id))relation.views.push(view.id);
+}
+const relations=[...relationships.values()];
+
+export const nodes=Object.fromEntries(entries.map(([id,label,status,evidence])=>{
+ const details=metadata.get(id);if(!details)throw new Error(`Metadados ausentes: ${id}`);
+ const relatedEvidence=validationGroups.filter(([ids])=>ids.includes(id)).map(([,file])=>`Data Doc/${file}`);
+ const incoming=relations.filter(item=>item.to===id).map(item=>item.from);
+ const outgoing=relations.filter(item=>item.from===id).map(item=>item.to);
+ const dependencyCoverage=Object.hasOwn(knownDependencies,id)?'declared-subset':'not-mapped';
+ return [id,{id,label,acronym:acronyms[id]||null,status,evidence:evidence||null,...details,
+  children:componentMetadata.filter(([,parent])=>parent===id).map(([child])=>child),
+  ownership:ownership(evidence),
+  contracts:contractReferences[id]||[],
+  dependencyCoverage,dependencies:knownDependencies[id]||[],
+  incoming:[...new Set(incoming)],outgoing:[...new Set(outgoing)],
+  validationEvidence:relatedEvidence,
+  history:relatedEvidence.map(reference=>({kind:'delivery-evidence',reference})),
+  instrumentation:{components:telemetryBindings[id]||[],mode:telemetryBindings[id]?'observed-events':'not-directly-mapped'},
+ }];
+}));
+
+// Ownership hierarchy is an inventory relationship, not a runtime dependency.
+export const registry={schema:'orbit-architecture-registry/1',generatedFrom:'curated-source-evidence',nodes:Object.values(nodes),relations,views};

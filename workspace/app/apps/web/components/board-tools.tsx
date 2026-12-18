@@ -18,16 +18,13 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import {
-  Activity,
-  AiModel,
-  AiProject,
-  api,
   Board,
   boardColors,
   send,
 } from "@/lib/api";
+import type { Activity, AiModel, AiProject } from "@/lib/api";
 import { customFieldFilterValue } from "@/plugins/board-views/custom-field-filter";
-import { remember } from "@/lib/history";
+import { loadBoardActivity, loadBoardAiDefaults, recordBoardDescriptionChange, uploadBoardBackground } from "@/lib/board-tools-flow";
 import { boardColorLabels, Modal, useConfirmModal } from "./ui";
 import { RichText } from "./rich-text";
 import { AiEffortField, AiModelFields } from "./ai-model-fields";
@@ -83,19 +80,16 @@ export function BoardTools({
   }, [menu]);
   useEffect(() => {
     if (panel !== "activity") return;
-    api<Activity[]>(`/boards/${board.id}/activity?commentsOnly=${commentsOnly}`)
+    loadBoardActivity(board.id, commentsOnly)
       .then(setActivities)
       .catch((err) => setError((err as Error).message));
   }, [board.id, panel, commentsOnly]);
   useEffect(() => {
     if (panel === "ai")
-      Promise.all([
-        api<AiModel[]>("/ai/models"),
-        api<AiProject[]>("/ai/projects"),
-      ])
-        .then(([availableModels, availableProjects]) => {
-          setModels(availableModels);
-          setProjects(availableProjects);
+      loadBoardAiDefaults()
+        .then(({ models, projects }) => {
+          setModels(models);
+          setProjects(projects);
         })
         .catch((err) => setError((err as Error).message));
   }, [panel]);
@@ -128,45 +122,12 @@ export function BoardTools({
     if (
       await run(() => send(`/boards/${board.id}`, "PATCH", { description }))
     ) {
-      remember({
-        label: "editar descrição do quadro",
-        undo: [
-          {
-            path: `/boards/${board.id}`,
-            method: "PATCH",
-            body: { description: before },
-          },
-        ],
-        redo: [
-          {
-            path: `/boards/${board.id}`,
-            method: "PATCH",
-            body: { description },
-          },
-        ],
-      });
+      recordBoardDescriptionChange(board.id, before, description);
       setFeedback("Descrição salva.");
     }
   }
-  async function upload(file: File) {
-    if (
-      !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
-      file.size > 1500000
-    ) {
-      setError("Escolha PNG, JPEG ou WebP com até 1,5 MB.");
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = async () => {
-      if (typeof reader.result === "string")
-        await run(() =>
-          send(`/boards/${board.id}/background`, "POST", {
-            data_url: reader.result,
-          }),
-        );
-    };
-    reader.onerror = () => setError("Não foi possível ler a imagem.");
-    reader.readAsDataURL(file);
+  function upload(file: File) {
+    uploadBoardBackground(board.id, file, run, setError);
   }
   async function copyLink() {
     try {
@@ -534,8 +495,8 @@ export function BoardTools({
             {panel === "copy" && canCreateBoard && (
               <div className="space-y-3 p-1">
                 <h3 className="text-base font-bold">Cópia de quadro</h3>
-                <p className="text-sm text-[#626f86]">Uma cópia herdaria o projeto <strong>{board.project_environment_name || board.project_environment_id}</strong>, que já tem seu quadro canônico. A criação foi bloqueada para manter um único quadro por projeto.</p>
-                <p className="text-sm text-[#626f86]">Para outro quadro de desenvolvimento, cadastre um novo ambiente no Workspace. As demandas do projeto atual permanecem neste quadro.</p>
+                <p className="text-sm text-[#626f86]">A cópia do conteúdo deste quadro ainda não está disponível. O projeto <strong>{board.project_environment_name || board.project_environment_id}</strong> pode ter vários quadros.</p>
+                <p className="text-sm text-[#626f86]">Para criar outro quadro vinculado ao projeto, use o menu Criar. As demandas e cartões existentes permanecem neste quadro.</p>
               </div>
             )}
           </div>

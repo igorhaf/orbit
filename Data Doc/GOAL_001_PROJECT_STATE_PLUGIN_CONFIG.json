@@ -1,0 +1,4200 @@
+{
+  "schemaVersion": 1,
+  "operation": "project-state",
+  "scope": "source-known",
+  "readOnly": true,
+  "written": false,
+  "git": {
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "branch": "main",
+    "workingTreeChangeCount": 960
+  },
+  "status": "NOT_VERIFIED",
+  "ok": false,
+  "promotionReady": false,
+  "declaredSharedPackages": [
+    {
+      "id": "@orbit/core-source",
+      "version": "1.19.42"
+    },
+    {
+      "id": "@orbit/ui-source",
+      "version": "1.4.145"
+    },
+    {
+      "id": "@orbit/cards-source",
+      "version": "1.2.10"
+    },
+    {
+      "id": "@orbit/observability-source",
+      "version": "1.0.4"
+    },
+    {
+      "id": "@orbit/prompts-source",
+      "version": "1.0.10"
+    }
+  ],
+  "runtimes": [
+    {
+      "id": "dev",
+      "app": "forge/app",
+      "declared": {
+        "webPort": 3001,
+        "apiPort": 4001,
+        "product": null,
+        "aiCodeDevelopment": null
+      },
+      "known": {
+        "coreVersion": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1,
+          "releaseFormat": 1
+        },
+        "plugins": [
+          {
+            "id": "adope-courses",
+            "version": "1.0.0",
+            "dependencies": [
+              "adope-site",
+              "cms-content"
+            ],
+            "parentPlugin": "adope-site",
+            "capabilities": [
+              "content.read",
+              "content.write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts",
+            "sourceLine": 21,
+            "sourceSha256": "45940410a96fc8efb8020ba187c73402480b5e3f6b0599a6df6923a0e8c06990",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "adope-events",
+            "version": "1.0.0",
+            "dependencies": [
+              "adope-site"
+            ],
+            "parentPlugin": "adope-site",
+            "capabilities": [
+              "events.read",
+              "events.write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
+            "sourceLine": 76,
+            "sourceSha256": "91177189f8ce45130877f58725b974b8f143f9c3a4dcbd91577c58b455d43474",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "adope-faq",
+            "version": "1.0.0",
+            "dependencies": [
+              "adope-site",
+              "cms-content"
+            ],
+            "parentPlugin": "adope-site",
+            "capabilities": [
+              "content.read",
+              "content.write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts",
+            "sourceLine": 21,
+            "sourceSha256": "45940410a96fc8efb8020ba187c73402480b5e3f6b0599a6df6923a0e8c06990",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "adope-homepage",
+            "version": "1.0.0",
+            "dependencies": [
+              "adope-site",
+              "cms-content"
+            ],
+            "parentPlugin": "adope-site",
+            "capabilities": [
+              "content.read",
+              "content.write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts",
+            "sourceLine": 21,
+            "sourceSha256": "45940410a96fc8efb8020ba187c73402480b5e3f6b0599a6df6923a0e8c06990",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "adope-membership",
+            "version": "1.0.0",
+            "dependencies": [
+              "adope-site",
+              "cms-content"
+            ],
+            "parentPlugin": "adope-site",
+            "capabilities": [
+              "content.read",
+              "content.write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts",
+            "sourceLine": 21,
+            "sourceSha256": "45940410a96fc8efb8020ba187c73402480b5e3f6b0599a6df6923a0e8c06990",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "adope-site",
+            "version": "1.1.0",
+            "dependencies": [
+              "cms-toolkit",
+              "cms-content",
+              "cms-media",
+              "cms-taxonomy",
+              "cms-navigation",
+              "cms-templates",
+              "crm-toolkit",
+              "crm-leads"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [],
+            "source": "forge/app/apps/api/src/plugins/cms/adope-site.plugin.ts",
+            "sourceLine": 6,
+            "sourceSha256": "beb2567cacf60890424f2c7bd09cf1f4f7b0e2f2b2f87241732023d2d839c14b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "adope-site-assets",
+            "version": "1.0.0",
+            "dependencies": [
+              "adope-site",
+              "cms-content",
+              "cms-media"
+            ],
+            "parentPlugin": "adope-site",
+            "capabilities": [
+              "content.read",
+              "content.write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts",
+            "sourceLine": 21,
+            "sourceSha256": "45940410a96fc8efb8020ba187c73402480b5e3f6b0599a6df6923a0e8c06990",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "ai",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "ai.settings",
+              "ai.assistance"
+            ],
+            "source": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
+            "sourceLine": 18,
+            "sourceSha256": "e028a95cbc7a6ddde051f271158e639254096e1d148cff90bd109d577f521fbd",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "alexa-orbit",
+            "version": "1.0.0",
+            "dependencies": [
+              "ai"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "voice.create"
+            ],
+            "source": "forge/app/apps/api/src/alexa-orbit/alexa-orbit.plugin.ts",
+            "sourceLine": 11,
+            "sourceSha256": "4a909b0438f3b6e10c1d942885e4690229792824e4b6af206e0eda7a6dda3c1f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "annotations",
+            "version": "1.0.0",
+            "dependencies": [
+              "notebooks"
+            ],
+            "parentPlugin": "notebooks",
+            "capabilities": [],
+            "source": "forge/app/apps/api/src/plugins/annotations/definition.ts",
+            "sourceLine": 3,
+            "sourceSha256": "9e61982ad7b1603fbda363225268655f326ae09bcbba78f8fb2fe0036879a009",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "assessments",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "forge/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "audit-history",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read"
+            ],
+            "source": "forge/app/apps/api/src/plugins/records/audit.ts",
+            "sourceLine": 8,
+            "sourceSha256": "74b12049c9971fddbc18d23148f14d14929b7846d3c385eae381d7e8e3b33fd5",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "board-view",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "forge/app/apps/api/src/plugins/board-views/board-view.plugins.ts",
+            "sourceLine": 3,
+            "sourceSha256": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cards",
+            "version": "1.1.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/cards.plugin.ts",
+            "sourceLine": 21,
+            "sourceSha256": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "cloudflare-tunnel",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "tunnel.read",
+              "tunnel.manage"
+            ],
+            "source": "forge/app/apps/api/src/cloudflare-tunnel/cloudflare-tunnel.plugin.ts",
+            "sourceLine": 113,
+            "sourceSha256": "9a68a5cd1a20365300811e0c97c78becf135fab9efb0c256dfd845ed46f64718",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "cms-content",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "content.read",
+              "content.write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 32,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-media",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "media.read",
+              "media.write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 33,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-navigation",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit",
+              "cms-content"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "navigation.read",
+              "navigation.write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 35,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-taxonomy",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit",
+              "cms-content"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "taxonomy.read",
+              "taxonomy.write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 34,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-templates",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit",
+              "cms-content"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "templates.read",
+              "templates.write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 36,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-toolkit",
+            "version": "2.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "forge/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 31,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "codex-ide",
+            "version": "2.4.0",
+            "dependencies": [
+              "ai"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "codex.ide",
+              "codex.ide.full"
+            ],
+            "source": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.plugin.ts",
+            "sourceLine": 2,
+            "sourceSha256": "bb053c6e530ec52a1dd8074a887b3f30132c6920aaa8402e4e7ff85278e6782c",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "compliance",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "forge/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "crm-leads",
+            "version": "1.0.0",
+            "dependencies": [
+              "crm-toolkit"
+            ],
+            "parentPlugin": "crm-toolkit",
+            "capabilities": [
+              "leads.read",
+              "leads.write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/crm/crm.plugin.ts",
+            "sourceLine": 24,
+            "sourceSha256": "5311599745b17fcf6ed8e43d4bafb553b29fe60411fe2d1d88f5040b66e72b74",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "crm-toolkit",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "forge/app/apps/api/src/plugins/crm/crm.plugin.ts",
+            "sourceLine": 19,
+            "sourceSha256": "5311599745b17fcf6ed8e43d4bafb553b29fe60411fe2d1d88f5040b66e72b74",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "deadlines",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "forge/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "delivery",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "pipeline.run"
+            ],
+            "source": "forge/app/apps/api/src/delivery/controller.ts",
+            "sourceLine": 45,
+            "sourceSha256": "08022986d7d2ebb8c6d5f81b51b58255f92856fc3f2b6c43f6b46927e4ada52a",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "documents",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "forge/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "dropbox",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "files.read",
+              "sharing.write"
+            ],
+            "source": "forge/app/apps/api/src/dropbox/dropbox.plugin.ts",
+            "sourceLine": 65,
+            "sourceSha256": "54e1dd8d0587fe0729ae139d78430fd1832b5fee7cc046edd34c725534ab3f02",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "environment-management",
+            "version": "1.1.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "environments.read",
+              "environments.manage"
+            ],
+            "source": "forge/app/apps/api/src/plugins/environment-management/environment-management.plugin.ts",
+            "sourceLine": 4,
+            "sourceSha256": "036575f1ab84b5310411dd9f2c9b044f84d50b0b717112b1e500a5224bc7cb5e",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "external-project-spider",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "spider.read",
+              "spider.write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/external-project-spider/definition.ts",
+            "sourceLine": 6,
+            "sourceSha256": "b13c17cb5155d50e1503b9cfb5542a4dd5656316e3cf941f5dd8620865f1a102",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "forms",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "forge/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "git",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "history.read",
+              "commit.write",
+              "pipeline.run"
+            ],
+            "source": "forge/app/apps/api/src/git/git.plugin.ts",
+            "sourceLine": 254,
+            "sourceSha256": "45ab3f676546e41ee8a093d41f5ccc306e198b73881183c2102a06550ca37b4c",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "github",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "repository.read",
+              "repository.write",
+              "issues.read",
+              "issues.write",
+              "pull_requests.read",
+              "pull_requests.write",
+              "branches.read",
+              "branches.write"
+            ],
+            "source": "forge/app/apps/api/src/github/github.plugin.ts",
+            "sourceLine": 86,
+            "sourceSha256": "31f4b70fb9ddd26da34ae4564a31f892e461a6a588c514e55423971337cc3e81",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "gmail",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "mail.read",
+              "mail.draft",
+              "mail.send"
+            ],
+            "source": "forge/app/apps/api/src/mail/mail.service.ts",
+            "sourceLine": 171,
+            "sourceSha256": "95af15bbe9be020ccae0d8deebc5fda52caf9f246a898cc6b1d6b02e6bbae33f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "google_calendar",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "calendar.events.read",
+              "calendar.events.write",
+              "calendar.availability.read"
+            ],
+            "source": "forge/app/apps/api/src/calendar/google-calendar.plugin.ts",
+            "sourceLine": 1061,
+            "sourceSha256": "ed4461e732f2e1529657a16b3b764dc03dab4a85c9e653b71a31e991169d2933",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "google_drive",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "backup.upload"
+            ],
+            "source": "forge/app/apps/api/src/google/drive-backup.plugin.ts",
+            "sourceLine": 158,
+            "sourceSha256": "3d128c2deb9141b3c670e071db80f6fe6be0d7b0c5ebd2b4aa14945b12a110e3",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "iclinic-project-spider",
+            "version": "1.0.0",
+            "dependencies": [
+              "external-project-spider",
+              "ai"
+            ],
+            "parentPlugin": "external-project-spider",
+            "capabilities": [
+              "iclinic.map"
+            ],
+            "source": "forge/app/apps/api/src/plugins/external-project-spider/saas/iclinic.ts",
+            "sourceLine": 21,
+            "sourceSha256": "50df4d8858facb13b9847e7a750ed1cfd298262fb3eb4b858e4ef511598b865f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "labels",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "labels.read",
+              "labels.manage"
+            ],
+            "source": "forge/app/apps/api/src/plugins/labels/labels.plugin.ts",
+            "sourceLine": 3,
+            "sourceSha256": "f6a936067f1c8ec7f31ca134c4d3126a4011e38afef9073dfd4b5725b2e93236",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "meta-whatsapp-assistant",
+            "version": "1.0.0",
+            "dependencies": [
+              "ai"
+            ],
+            "parentPlugin": "ai",
+            "capabilities": [
+              "whatsapp.assistance"
+            ],
+            "source": "forge/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
+            "sourceLine": 23,
+            "sourceSha256": "1aa162e522f20c9c8f3327402fe3f120ff6154ec7d4af62575a3060a6e1708b6",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "microsoft_teams",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "online_meetings.read",
+              "online_meetings.write"
+            ],
+            "source": "forge/app/apps/api/src/calendar/microsoft-teams.plugin.ts",
+            "sourceLine": 201,
+            "sourceSha256": "25e7d3d2780532fc9dc46bb2f3a8a94e8ad0c8d25302af17b7096a11429113e3",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "notebooks",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/notebooks.ts",
+            "sourceLine": 4,
+            "sourceSha256": "728eea82c6d791773d4a556cca643ecc3814077b5211809b3dd5c6a54bae3d8d",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "outlook_calendar",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "calendar.events.read",
+              "calendar.events.write",
+              "calendar.availability.read"
+            ],
+            "source": "forge/app/apps/api/src/calendar/outlook-calendar.plugin.ts",
+            "sourceLine": 972,
+            "sourceSha256": "cfd9d445ea0f10b7de4a5134166cd249124b1756ee7ad696bff4b035a800b0a2",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "outlook_mail",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "mail.read",
+              "mail.draft",
+              "mail.send"
+            ],
+            "source": "forge/app/apps/api/src/mail/mail.service.ts",
+            "sourceLine": 171,
+            "sourceSha256": "95af15bbe9be020ccae0d8deebc5fda52caf9f246a898cc6b1d6b02e6bbae33f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "planner",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "plan.read",
+              "plan.write"
+            ],
+            "source": "forge/app/apps/api/src/planner/planner.plugin.ts",
+            "sourceLine": 213,
+            "sourceSha256": "33f78dea46eb6750daf8bd204238d7550728d4034015244bc30875b4fe4354e4",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "platform-operations",
+            "version": "1.1.0",
+            "dependencies": [
+              "environment-management"
+            ],
+            "parentPlugin": "environment-management",
+            "capabilities": [],
+            "source": "forge/app/apps/api/src/plugins/environment-management/platform-operations.plugin.ts",
+            "sourceLine": 4,
+            "sourceSha256": "54d562b111146d18e30861b94363a53425c0d9f54e5b44715bf4a3f59137131e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "policy-parameters",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "forge/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "privacy",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "forge/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "process-board",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records",
+              "structured-view"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read"
+            ],
+            "source": "forge/app/apps/api/src/plugins/process-board/process-board.plugin.ts",
+            "sourceLine": 4,
+            "sourceSha256": "62888ebc28efd33b9d717b7af674df091dd50eeb8b83c1e95f004d73e4b0521c",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "project-boards",
+            "version": "1.1.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "boards",
+              "projects"
+            ],
+            "source": "forge/app/apps/api/src/plugins/project-boards/project-boards.plugin.ts",
+            "sourceLine": 5,
+            "sourceSha256": "59ccf51f1c66920afeab2b2de7c7148ade012106030c780b2e2e1c61c91d8bd3",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "record-cards",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records",
+              "cards"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
+            "sourceLine": 10,
+            "sourceSha256": "196fe8815da3c41f6db3c3ffbd1fcf3f41b04de3c149206670838f2bd500afc2",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "reference-library",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "forge/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "settings",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "manage"
+            ],
+            "source": "forge/app/apps/api/src/plugins/settings.ts",
+            "sourceLine": 4,
+            "sourceSha256": "ae1e0e54f5301d8a166d8f2ffd584ac519de20613b65b4507f8634d3080d0b54",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "software-development",
+            "version": "1.0.0",
+            "dependencies": [
+              "cards"
+            ],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "forge/app/apps/api/src/plugins/software-development/software-development.plugin.ts",
+            "sourceLine": 2,
+            "sourceSha256": "42ce3cbff3f5bbf3e897c59eee3b6fda9b35e1e3aab89618fc3e990692dd1cc9",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "ssh",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "connection.test",
+              "command.execute"
+            ],
+            "source": "forge/app/apps/api/src/delivery/controller.ts",
+            "sourceLine": 44,
+            "sourceSha256": "08022986d7d2ebb8c6d5f81b51b58255f92856fc3f2b6c43f6b46927e4ada52a",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "structured-view",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "forge/app/apps/api/src/plugins/board-views/board-view.plugins.ts",
+            "sourceLine": 8,
+            "sourceSha256": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "terms",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "forge/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "trello",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "cards.external.read",
+              "cards.external.write"
+            ],
+            "source": "forge/app/apps/api/src/trello-sync.ts",
+            "sourceLine": 10,
+            "sourceSha256": "4e953c381a8036ceb694fd091dcfef6693d41e11c20b329189d5404320a8a88e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "vault",
+            "version": "1.1.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/vault/vault.plugin.ts",
+            "sourceLine": 6,
+            "sourceSha256": "faaeea9872be62c1edb7b49e7d5a9df17685c9d3d9a332d9fdf1e047ad972814",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "versioned-records",
+            "version": "1.0.0",
+            "dependencies": [
+              "workspaces"
+            ],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "forge/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 88,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "webhooks",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "webhooks.manage"
+            ],
+            "source": "forge/app/apps/api/src/plugins/webhooks.ts",
+            "sourceLine": 46,
+            "sourceSha256": "5aa363a45ce92ca03903b9d64a2cc7b37415e09be048dc0d24a6a825f0eda546",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "workflows",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "forge/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "workspace-branding",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "sourceLine": 12,
+            "sourceSha256": "1947a501ed5738b9135478ac87bf05c0aac4866a73d509e2d8e24e29738b7eed",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "workspace-cards",
+            "version": "1.0.0",
+            "dependencies": [
+              "cards"
+            ],
+            "parentPlugin": "cards",
+            "capabilities": [],
+            "source": "forge/app/apps/api/src/plugins/workspace-cards.plugin.ts",
+            "sourceLine": 21,
+            "sourceSha256": "deb020535330374c1dfa3824308f3fa203b7174f681b1ec85776446e0b189dc0",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "workspace-vault",
+            "version": "1.0.0",
+            "dependencies": [
+              "workspaces",
+              "vault"
+            ],
+            "parentPlugin": "workspaces",
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "forge/app/apps/api/src/plugins/workspace-vault.ts",
+            "sourceLine": 3,
+            "sourceSha256": "1278cc3e481880dd963eac88a9b9df8b6182188962ad586a37a7a4fbda601fc8",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "workspaces",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "workspaces.read",
+              "workspaces.write",
+              "workspaces.manage"
+            ],
+            "source": "forge/app/apps/api/src/workspaces/workspaces.plugin.ts",
+            "sourceLine": 6,
+            "sourceSha256": "c60642b1ab057943f67c67bfe55a2b0ad8722422f64fa18f31fa9eaa20e325b5",
+            "sourceChangedInWorkingTree": false
+          }
+        ]
+      },
+      "pluginDependencyImpact": {
+        "changedPlugins": [
+          "cards",
+          "cloudflare-tunnel",
+          "environment-management",
+          "record-cards",
+          "settings",
+          "software-development",
+          "vault",
+          "workspace-cards",
+          "workspace-vault"
+        ],
+        "affectedPlugins": [
+          "platform-operations"
+        ],
+        "authority": "source-git-status-and-declared-plugin-dependencies"
+      },
+      "projectionSummary": {
+        "total": 507,
+        "passed": 507,
+        "divergent": 0,
+        "digest": "f6b49d951426371da4a83c8c700f13f5e0f53db93a23f50f5a304c35cdb3c292"
+      },
+      "projections": [],
+      "findings": [
+        {
+          "status": "WARN",
+          "code": "direct-ai-imports",
+          "path": null,
+          "plugin": null
+        },
+        {
+          "status": "NOT_VERIFIED",
+          "code": "live-plugin-state",
+          "path": null,
+          "plugin": null
+        }
+      ],
+      "observed": {
+        "serviceHealth": "not-inspected",
+        "livePluginState": "not-inspected",
+        "databaseState": "not-inspected",
+        "telemetry": {
+          "source": "forge",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-18T00:08:35.204Z"
+        },
+        "persistedPluginConfiguration": {
+          "status": "available",
+          "runtime": "dev",
+          "observedAt": "2026-12-18T00:08:35.205Z",
+          "authority": "database-overrides-only",
+          "settings": [
+            {
+              "id": "alexa-orbit",
+              "value": false
+            },
+            {
+              "id": "collections",
+              "value": false
+            },
+            {
+              "id": "external-project-spider",
+              "value": false
+            },
+            {
+              "id": "iclinic-project-spider",
+              "value": false
+            },
+            {
+              "id": "meta-whatsapp-assistant",
+              "value": false
+            },
+            {
+              "id": "process-board",
+              "value": true
+            },
+            {
+              "id": "project-boards",
+              "value": true
+            },
+            {
+              "id": "record-cards",
+              "value": true
+            },
+            {
+              "id": "vault",
+              "value": true
+            },
+            {
+              "id": "workspaces",
+              "value": true
+            }
+          ],
+          "installations": [
+            {
+              "id": "alexa-orbit",
+              "value": false
+            },
+            {
+              "id": "meta-whatsapp-assistant",
+              "value": false
+            }
+          ],
+          "unknownSettings": [
+            "collections"
+          ],
+          "unknownInstallations": [],
+          "limitations": [
+            "effective-plugin-registry-not-inspected",
+            "database-overrides-do-not-prove-provider-availability"
+          ]
+        }
+      }
+    },
+    {
+      "id": "prod",
+      "app": "workspace/app",
+      "declared": {
+        "webPort": 3000,
+        "apiPort": 4000,
+        "product": null,
+        "aiCodeDevelopment": null
+      },
+      "known": {
+        "coreVersion": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1,
+          "releaseFormat": 1
+        },
+        "plugins": [
+          {
+            "id": "ai",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "ai.settings",
+              "ai.assistance"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/ai/ai.plugin.ts",
+            "sourceLine": 18,
+            "sourceSha256": "e028a95cbc7a6ddde051f271158e639254096e1d148cff90bd109d577f521fbd",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "alexa-orbit",
+            "version": "1.0.0",
+            "dependencies": [
+              "ai"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "voice.create"
+            ],
+            "source": "workspace/app/apps/api/src/alexa-orbit/alexa-orbit.plugin.ts",
+            "sourceLine": 11,
+            "sourceSha256": "4a909b0438f3b6e10c1d942885e4690229792824e4b6af206e0eda7a6dda3c1f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "assessments",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "audit-history",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/records/audit.ts",
+            "sourceLine": 8,
+            "sourceSha256": "74b12049c9971fddbc18d23148f14d14929b7846d3c385eae381d7e8e3b33fd5",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "board-view",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "workspace/app/apps/api/src/plugins/board-views/board-view.plugins.ts",
+            "sourceLine": 3,
+            "sourceSha256": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cards",
+            "version": "1.1.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/cards.plugin.ts",
+            "sourceLine": 21,
+            "sourceSha256": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "cloudflare-tunnel",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "tunnel.read",
+              "tunnel.manage"
+            ],
+            "source": "workspace/app/apps/api/src/cloudflare-tunnel/cloudflare-tunnel.plugin.ts",
+            "sourceLine": 113,
+            "sourceSha256": "9a68a5cd1a20365300811e0c97c78becf135fab9efb0c256dfd845ed46f64718",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "cms-content",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "content.read",
+              "content.write"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 32,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-media",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "media.read",
+              "media.write"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 33,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-navigation",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit",
+              "cms-content"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "navigation.read",
+              "navigation.write"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 35,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-taxonomy",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit",
+              "cms-content"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "taxonomy.read",
+              "taxonomy.write"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 34,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-templates",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit",
+              "cms-content"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "templates.read",
+              "templates.write"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 36,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-toolkit",
+            "version": "2.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "workspace/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 31,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "codex-ide",
+            "version": "2.4.0",
+            "dependencies": [
+              "ai"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "codex.ide",
+              "codex.ide.full"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.plugin.ts",
+            "sourceLine": 2,
+            "sourceSha256": "327ab0c4f270531b8a254336e712792cbf4cd525bd898fb58b143a6774bea947",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "compliance",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "deadlines",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "delivery",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "pipeline.run"
+            ],
+            "source": "workspace/app/apps/api/src/delivery/controller.ts",
+            "sourceLine": 45,
+            "sourceSha256": "08022986d7d2ebb8c6d5f81b51b58255f92856fc3f2b6c43f6b46927e4ada52a",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "documents",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "dropbox",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "files.read",
+              "sharing.write"
+            ],
+            "source": "workspace/app/apps/api/src/dropbox/dropbox.plugin.ts",
+            "sourceLine": 65,
+            "sourceSha256": "54e1dd8d0587fe0729ae139d78430fd1832b5fee7cc046edd34c725534ab3f02",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "environment-management",
+            "version": "1.1.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "environments.read",
+              "environments.manage"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/environment-management/environment-management.plugin.ts",
+            "sourceLine": 3,
+            "sourceSha256": "b25e4521341e4641fe61b68f2a8fbae45a7723e0e6b24b7708182e59f4487d6f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "forms",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "git",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "history.read",
+              "commit.write",
+              "pipeline.run"
+            ],
+            "source": "workspace/app/apps/api/src/git/git.plugin.ts",
+            "sourceLine": 254,
+            "sourceSha256": "45ab3f676546e41ee8a093d41f5ccc306e198b73881183c2102a06550ca37b4c",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "github",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "repository.read",
+              "repository.write",
+              "issues.read",
+              "issues.write",
+              "pull_requests.read",
+              "pull_requests.write",
+              "branches.read",
+              "branches.write"
+            ],
+            "source": "workspace/app/apps/api/src/github/github.plugin.ts",
+            "sourceLine": 86,
+            "sourceSha256": "31f4b70fb9ddd26da34ae4564a31f892e461a6a588c514e55423971337cc3e81",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "gmail",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "mail.read",
+              "mail.draft",
+              "mail.send"
+            ],
+            "source": "workspace/app/apps/api/src/mail/mail.service.ts",
+            "sourceLine": 171,
+            "sourceSha256": "95af15bbe9be020ccae0d8deebc5fda52caf9f246a898cc6b1d6b02e6bbae33f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "google_calendar",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "calendar.events.read",
+              "calendar.events.write",
+              "calendar.availability.read"
+            ],
+            "source": "workspace/app/apps/api/src/calendar/google-calendar.plugin.ts",
+            "sourceLine": 1061,
+            "sourceSha256": "ed4461e732f2e1529657a16b3b764dc03dab4a85c9e653b71a31e991169d2933",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "google_drive",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "backup.upload"
+            ],
+            "source": "workspace/app/apps/api/src/google/drive-backup.plugin.ts",
+            "sourceLine": 158,
+            "sourceSha256": "3d128c2deb9141b3c670e071db80f6fe6be0d7b0c5ebd2b4aa14945b12a110e3",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "labels",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "labels.read",
+              "labels.manage"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/labels/labels.plugin.ts",
+            "sourceLine": 3,
+            "sourceSha256": "f6a936067f1c8ec7f31ca134c4d3126a4011e38afef9073dfd4b5725b2e93236",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "meta-whatsapp-assistant",
+            "version": "1.0.0",
+            "dependencies": [
+              "ai"
+            ],
+            "parentPlugin": "ai",
+            "capabilities": [
+              "whatsapp.assistance"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
+            "sourceLine": 23,
+            "sourceSha256": "1aa162e522f20c9c8f3327402fe3f120ff6154ec7d4af62575a3060a6e1708b6",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "microsoft_teams",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "online_meetings.read",
+              "online_meetings.write"
+            ],
+            "source": "workspace/app/apps/api/src/calendar/microsoft-teams.plugin.ts",
+            "sourceLine": 201,
+            "sourceSha256": "25e7d3d2780532fc9dc46bb2f3a8a94e8ad0c8d25302af17b7096a11429113e3",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "notebooks",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/notebooks.ts",
+            "sourceLine": 4,
+            "sourceSha256": "728eea82c6d791773d4a556cca643ecc3814077b5211809b3dd5c6a54bae3d8d",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "outlook_calendar",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "calendar.events.read",
+              "calendar.events.write",
+              "calendar.availability.read"
+            ],
+            "source": "workspace/app/apps/api/src/calendar/outlook-calendar.plugin.ts",
+            "sourceLine": 972,
+            "sourceSha256": "cfd9d445ea0f10b7de4a5134166cd249124b1756ee7ad696bff4b035a800b0a2",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "outlook_mail",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "mail.read",
+              "mail.draft",
+              "mail.send"
+            ],
+            "source": "workspace/app/apps/api/src/mail/mail.service.ts",
+            "sourceLine": 171,
+            "sourceSha256": "95af15bbe9be020ccae0d8deebc5fda52caf9f246a898cc6b1d6b02e6bbae33f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "planner",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "plan.read",
+              "plan.write"
+            ],
+            "source": "workspace/app/apps/api/src/planner/planner.plugin.ts",
+            "sourceLine": 213,
+            "sourceSha256": "33f78dea46eb6750daf8bd204238d7550728d4034015244bc30875b4fe4354e4",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "platform-operations",
+            "version": "1.1.0",
+            "dependencies": [
+              "environment-management"
+            ],
+            "parentPlugin": "environment-management",
+            "capabilities": [],
+            "source": "workspace/app/apps/api/src/plugins/environment-management/ai-economy.plugin.ts",
+            "sourceLine": 4,
+            "sourceSha256": "51621634c9867d83f50b8a9c940ce2b44b907cef273a693efab327dd7b402a6c",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "policy-parameters",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "privacy",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "process-board",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records",
+              "structured-view"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/process-board/process-board.plugin.ts",
+            "sourceLine": 4,
+            "sourceSha256": "62888ebc28efd33b9d717b7af674df091dd50eeb8b83c1e95f004d73e4b0521c",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "project-boards",
+            "version": "1.1.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "boards",
+              "projects"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/project-boards/project-boards.plugin.ts",
+            "sourceLine": 5,
+            "sourceSha256": "59ccf51f1c66920afeab2b2de7c7148ade012106030c780b2e2e1c61c91d8bd3",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "prompts",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/prompts/prompts.plugin.ts",
+            "sourceLine": 1,
+            "sourceSha256": "9b71e9085d584ca3604124aa061a9ada1c2bcf6e7079042e2fc16a39564c4d8f",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "record-cards",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records",
+              "cards"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
+            "sourceLine": 10,
+            "sourceSha256": "196fe8815da3c41f6db3c3ffbd1fcf3f41b04de3c149206670838f2bd500afc2",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "reference-library",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "settings",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "manage"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/settings.ts",
+            "sourceLine": 4,
+            "sourceSha256": "ae1e0e54f5301d8a166d8f2ffd584ac519de20613b65b4507f8634d3080d0b54",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "software-development",
+            "version": "1.0.0",
+            "dependencies": [
+              "cards"
+            ],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "workspace/app/apps/api/src/plugins/software-development/software-development.plugin.ts",
+            "sourceLine": 2,
+            "sourceSha256": "42ce3cbff3f5bbf3e897c59eee3b6fda9b35e1e3aab89618fc3e990692dd1cc9",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "ssh",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "connection.test",
+              "command.execute"
+            ],
+            "source": "workspace/app/apps/api/src/delivery/controller.ts",
+            "sourceLine": 44,
+            "sourceSha256": "08022986d7d2ebb8c6d5f81b51b58255f92856fc3f2b6c43f6b46927e4ada52a",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "structured-view",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "workspace/app/apps/api/src/plugins/board-views/board-view.plugins.ts",
+            "sourceLine": 8,
+            "sourceSha256": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "terms",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "vault",
+            "version": "1.1.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/vault/vault.plugin.ts",
+            "sourceLine": 6,
+            "sourceSha256": "faaeea9872be62c1edb7b49e7d5a9df17685c9d3d9a332d9fdf1e047ad972814",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "versioned-records",
+            "version": "1.0.0",
+            "dependencies": [
+              "workspaces"
+            ],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 88,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "webhooks",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "webhooks.manage"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/webhooks.ts",
+            "sourceLine": 46,
+            "sourceSha256": "5aa363a45ce92ca03903b9d64a2cc7b37415e09be048dc0d24a6a825f0eda546",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "workflows",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "workspace-branding",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "sourceLine": 12,
+            "sourceSha256": "1947a501ed5738b9135478ac87bf05c0aac4866a73d509e2d8e24e29738b7eed",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "workspace-cards",
+            "version": "1.0.0",
+            "dependencies": [
+              "cards"
+            ],
+            "parentPlugin": "cards",
+            "capabilities": [],
+            "source": "workspace/app/apps/api/src/plugins/workspace-cards.plugin.ts",
+            "sourceLine": 21,
+            "sourceSha256": "deb020535330374c1dfa3824308f3fa203b7174f681b1ec85776446e0b189dc0",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "workspace-prompt",
+            "version": "1.0.0",
+            "dependencies": [
+              "prompts",
+              "ai"
+            ],
+            "parentPlugin": "prompts",
+            "capabilities": [
+              "workspace.read",
+              "workspace.write"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/prompts/prompts.plugin.ts",
+            "sourceLine": 13,
+            "sourceSha256": "9b71e9085d584ca3604124aa061a9ada1c2bcf6e7079042e2fc16a39564c4d8f",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "workspace-settings",
+            "version": "1.0.0",
+            "dependencies": [
+              "settings"
+            ],
+            "parentPlugin": "settings",
+            "capabilities": [],
+            "source": "workspace/app/apps/api/src/plugins/workspace-settings.ts",
+            "sourceLine": 3,
+            "sourceSha256": "a4699a57659cef778e304b303788245aba2ce1d7a5c3b7948f216b876f204309",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "workspace-vault",
+            "version": "1.0.0",
+            "dependencies": [
+              "workspaces",
+              "vault"
+            ],
+            "parentPlugin": "workspaces",
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "workspace/app/apps/api/src/plugins/workspace-vault.ts",
+            "sourceLine": 3,
+            "sourceSha256": "1278cc3e481880dd963eac88a9b9df8b6182188962ad586a37a7a4fbda601fc8",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "workspaces",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "workspaces.read",
+              "workspaces.write",
+              "workspaces.manage"
+            ],
+            "source": "workspace/app/apps/api/src/workspaces/workspaces.plugin.ts",
+            "sourceLine": 6,
+            "sourceSha256": "c60642b1ab057943f67c67bfe55a2b0ad8722422f64fa18f31fa9eaa20e325b5",
+            "sourceChangedInWorkingTree": false
+          }
+        ]
+      },
+      "pluginDependencyImpact": {
+        "changedPlugins": [
+          "cards",
+          "cloudflare-tunnel",
+          "prompts",
+          "record-cards",
+          "settings",
+          "software-development",
+          "vault",
+          "workspace-cards",
+          "workspace-prompt",
+          "workspace-settings",
+          "workspace-vault"
+        ],
+        "affectedPlugins": [],
+        "authority": "source-git-status-and-declared-plugin-dependencies"
+      },
+      "projectionSummary": {
+        "total": 511,
+        "passed": 511,
+        "divergent": 0,
+        "digest": "98fa4a4337a7bb41a23914fca2f1d99c6ae7dbaf24e5e4554a372c8cb550619b"
+      },
+      "projections": [],
+      "findings": [
+        {
+          "status": "WARN",
+          "code": "direct-ai-imports",
+          "path": null,
+          "plugin": null
+        },
+        {
+          "status": "NOT_VERIFIED",
+          "code": "live-plugin-state",
+          "path": null,
+          "plugin": null
+        }
+      ],
+      "observed": {
+        "serviceHealth": "not-inspected",
+        "livePluginState": "not-inspected",
+        "databaseState": "not-inspected",
+        "telemetry": {
+          "source": "workspaceNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-18T00:08:35.204Z"
+        },
+        "persistedPluginConfiguration": {
+          "status": "available",
+          "runtime": "prod",
+          "observedAt": "2026-12-18T00:08:35.243Z",
+          "authority": "database-overrides-only",
+          "settings": [
+            {
+              "id": "alexa-orbit",
+              "value": false
+            },
+            {
+              "id": "collections",
+              "value": false
+            },
+            {
+              "id": "meta-whatsapp-assistant",
+              "value": false
+            },
+            {
+              "id": "process-board",
+              "value": true
+            },
+            {
+              "id": "project-boards",
+              "value": true
+            },
+            {
+              "id": "record-cards",
+              "value": true
+            },
+            {
+              "id": "vault",
+              "value": true
+            },
+            {
+              "id": "workspaces",
+              "value": true
+            }
+          ],
+          "installations": [
+            {
+              "id": "alexa-orbit",
+              "value": false
+            },
+            {
+              "id": "meta-whatsapp-assistant",
+              "value": false
+            }
+          ],
+          "unknownSettings": [
+            "collections"
+          ],
+          "unknownInstallations": [],
+          "limitations": [
+            "effective-plugin-registry-not-inspected",
+            "database-overrides-do-not-prove-provider-availability"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gastro-oceanica",
+      "app": "products/gastro-oceanica/app",
+      "declared": {
+        "webPort": 3011,
+        "apiPort": 4011,
+        "product": "clinical-management",
+        "aiCodeDevelopment": false
+      },
+      "known": {
+        "coreVersion": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1,
+          "releaseFormat": 1
+        },
+        "plugins": [
+          {
+            "id": "ai",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "ai.settings",
+              "ai.assistance"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/ai/ai.plugin.ts",
+            "sourceLine": 8,
+            "sourceSha256": "e028a95cbc7a6ddde051f271158e639254096e1d148cff90bd109d577f521fbd",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "alexa-orbit",
+            "version": "1.0.0",
+            "dependencies": [
+              "ai"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "voice.create"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/alexa-orbit/alexa-orbit.plugin.ts",
+            "sourceLine": 11,
+            "sourceSha256": "4a909b0438f3b6e10c1d942885e4690229792824e4b6af206e0eda7a6dda3c1f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "annotations",
+            "version": "1.0.0",
+            "dependencies": [
+              "notebooks"
+            ],
+            "parentPlugin": "notebooks",
+            "capabilities": [],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/annotations/definition.ts",
+            "sourceLine": 3,
+            "sourceSha256": "9e61982ad7b1603fbda363225268655f326ae09bcbba78f8fb2fe0036879a009",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "assessments",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "audit-history",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/records/audit.ts",
+            "sourceLine": 8,
+            "sourceSha256": "74b12049c9971fddbc18d23148f14d14929b7846d3c385eae381d7e8e3b33fd5",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "board-view",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/board-views/board-view.plugins.ts",
+            "sourceLine": 3,
+            "sourceSha256": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cards",
+            "version": "1.1.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/cards.plugin.ts",
+            "sourceLine": 21,
+            "sourceSha256": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "cloudflare-tunnel",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "tunnel.read",
+              "tunnel.manage"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/cloudflare-tunnel/cloudflare-tunnel.plugin.ts",
+            "sourceLine": 113,
+            "sourceSha256": "9a68a5cd1a20365300811e0c97c78becf135fab9efb0c256dfd845ed46f64718",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "cms-content",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "content.read",
+              "content.write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 32,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-media",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "media.read",
+              "media.write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 33,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-navigation",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit",
+              "cms-content"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "navigation.read",
+              "navigation.write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 35,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-taxonomy",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit",
+              "cms-content"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "taxonomy.read",
+              "taxonomy.write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 34,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-templates",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit",
+              "cms-content"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "templates.read",
+              "templates.write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 36,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-toolkit",
+            "version": "2.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 31,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "compliance",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "deadlines",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "delivery",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "pipeline.run"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/delivery/controller.ts",
+            "sourceLine": 45,
+            "sourceSha256": "08022986d7d2ebb8c6d5f81b51b58255f92856fc3f2b6c43f6b46927e4ada52a",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "documents",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "dropbox",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "files.read",
+              "sharing.write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/dropbox/dropbox.plugin.ts",
+            "sourceLine": 65,
+            "sourceSha256": "54e1dd8d0587fe0729ae139d78430fd1832b5fee7cc046edd34c725534ab3f02",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "forms",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "gastro-clinic",
+            "version": "1.4.1",
+            "dependencies": [
+              "versioned-records",
+              "workspaces"
+            ],
+            "parentPlugin": "versioned-records",
+            "capabilities": [
+              "read",
+              "write",
+              "clinical-read",
+              "clinical-write",
+              "encounter-content-read",
+              "encounter-content-write",
+              "manage-patient-records",
+              "manage-appointments",
+              "manage-encounters",
+              "manage-waitlist",
+              "manage-schedule-blocks",
+              "manage-specialties",
+              "manage-teams",
+              "manage-contacts",
+              "manage-communication-templates",
+              "manage-communication-drafts",
+              "manage-professionals",
+              "manage-professional-schedule",
+              "manage-services",
+              "manage-clinical-templates",
+              "manage-insurance-providers",
+              "manage-insurance-plans",
+              "manage-patient-coverage"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts",
+            "sourceLine": 348,
+            "sourceSha256": "a48220c2c05ee1338b7ab24821a6aeeba04b6ecd8969656f85d97995a78d1c63",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "gastro-finance",
+            "version": "1.7.0",
+            "dependencies": [
+              "gastro-clinic"
+            ],
+            "parentPlugin": "gastro-clinic",
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts",
+            "sourceLine": 71,
+            "sourceSha256": "14e7c5f9f3d02c4428ac895d53889560546f5c03852c30b77ab8367a26fc97b3",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "gastro-inventory",
+            "version": "1.3.0",
+            "dependencies": [
+              "gastro-clinic"
+            ],
+            "parentPlugin": "gastro-clinic",
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts",
+            "sourceLine": 33,
+            "sourceSha256": "c01c74928e3ce1e73dacda8114fc3c3e0d177b685a14d6ba3f949fb1d3e3fe6e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "gastro-recent-records",
+            "version": "1.0.0",
+            "dependencies": [
+              "gastro-clinic",
+              "gastro-units"
+            ],
+            "parentPlugin": "gastro-clinic",
+            "capabilities": [
+              "read"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/gastro-clinic-sidebar.ts",
+            "sourceLine": 187,
+            "sourceSha256": "677cedd58fa914ab3a3f37322985f06ca89f54843ce6323d50c2667366bb5ce7",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "gastro-reports",
+            "version": "1.3.0",
+            "dependencies": [
+              "gastro-clinic"
+            ],
+            "parentPlugin": "gastro-clinic",
+            "capabilities": [
+              "read"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts",
+            "sourceLine": 68,
+            "sourceSha256": "f55421664ceead14ada58e8558ca0bf09c2bd9a8f7bea67b09dd23914a431e2f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "gastro-units",
+            "version": "1.0.0",
+            "dependencies": [
+              "workspaces"
+            ],
+            "parentPlugin": "workspaces",
+            "capabilities": [
+              "gastro-units.read"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/definition.ts",
+            "sourceLine": 3,
+            "sourceSha256": "79d38fac450bff1c0cf5a734030f77331c1f8078fdc6db5a9549207d2239c9c3",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "gastro-upcoming-appointments",
+            "version": "1.0.0",
+            "dependencies": [
+              "gastro-clinic",
+              "gastro-units"
+            ],
+            "parentPlugin": "gastro-clinic",
+            "capabilities": [
+              "read"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/gastro-clinic-sidebar.ts",
+            "sourceLine": 187,
+            "sourceSha256": "677cedd58fa914ab3a3f37322985f06ca89f54843ce6323d50c2667366bb5ce7",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "git",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "history.read",
+              "commit.write",
+              "pipeline.run"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/git/git.plugin.ts",
+            "sourceLine": 254,
+            "sourceSha256": "45ab3f676546e41ee8a093d41f5ccc306e198b73881183c2102a06550ca37b4c",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "github",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "repository.read",
+              "repository.write",
+              "issues.read",
+              "issues.write",
+              "pull_requests.read",
+              "pull_requests.write",
+              "branches.read",
+              "branches.write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/github/github.plugin.ts",
+            "sourceLine": 86,
+            "sourceSha256": "31f4b70fb9ddd26da34ae4564a31f892e461a6a588c514e55423971337cc3e81",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "gmail",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "mail.read",
+              "mail.draft",
+              "mail.send"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/mail/mail.service.ts",
+            "sourceLine": 171,
+            "sourceSha256": "95af15bbe9be020ccae0d8deebc5fda52caf9f246a898cc6b1d6b02e6bbae33f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "google_calendar",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "calendar.events.read",
+              "calendar.events.write",
+              "calendar.availability.read"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/calendar/google-calendar.plugin.ts",
+            "sourceLine": 1061,
+            "sourceSha256": "ed4461e732f2e1529657a16b3b764dc03dab4a85c9e653b71a31e991169d2933",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "google_drive",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "backup.upload"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/google/drive-backup.plugin.ts",
+            "sourceLine": 158,
+            "sourceSha256": "3d128c2deb9141b3c670e071db80f6fe6be0d7b0c5ebd2b4aa14945b12a110e3",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "labels",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "labels.read",
+              "labels.manage"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/labels/labels.plugin.ts",
+            "sourceLine": 3,
+            "sourceSha256": "f6a936067f1c8ec7f31ca134c4d3126a4011e38afef9073dfd4b5725b2e93236",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "microsoft_teams",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "online_meetings.read",
+              "online_meetings.write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/calendar/microsoft-teams.plugin.ts",
+            "sourceLine": 201,
+            "sourceSha256": "25e7d3d2780532fc9dc46bb2f3a8a94e8ad0c8d25302af17b7096a11429113e3",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "notebooks",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/notebooks.ts",
+            "sourceLine": 4,
+            "sourceSha256": "728eea82c6d791773d4a556cca643ecc3814077b5211809b3dd5c6a54bae3d8d",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "outlook_calendar",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "calendar.events.read",
+              "calendar.events.write",
+              "calendar.availability.read"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/calendar/outlook-calendar.plugin.ts",
+            "sourceLine": 972,
+            "sourceSha256": "cfd9d445ea0f10b7de4a5134166cd249124b1756ee7ad696bff4b035a800b0a2",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "outlook_mail",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "mail.read",
+              "mail.draft",
+              "mail.send"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/mail/mail.service.ts",
+            "sourceLine": 171,
+            "sourceSha256": "95af15bbe9be020ccae0d8deebc5fda52caf9f246a898cc6b1d6b02e6bbae33f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "planner",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "plan.read",
+              "plan.write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/planner/planner.plugin.ts",
+            "sourceLine": 213,
+            "sourceSha256": "33f78dea46eb6750daf8bd204238d7550728d4034015244bc30875b4fe4354e4",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "policy-parameters",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "privacy",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "process-board",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records",
+              "structured-view"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/process-board/process-board.plugin.ts",
+            "sourceLine": 4,
+            "sourceSha256": "62888ebc28efd33b9d717b7af674df091dd50eeb8b83c1e95f004d73e4b0521c",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "project-boards",
+            "version": "1.1.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "boards",
+              "projects"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/project-boards/project-boards.plugin.ts",
+            "sourceLine": 5,
+            "sourceSha256": "59ccf51f1c66920afeab2b2de7c7148ade012106030c780b2e2e1c61c91d8bd3",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "record-cards",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records",
+              "cards"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
+            "sourceLine": 10,
+            "sourceSha256": "196fe8815da3c41f6db3c3ffbd1fcf3f41b04de3c149206670838f2bd500afc2",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "reference-library",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "settings",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "manage"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/settings.ts",
+            "sourceLine": 4,
+            "sourceSha256": "ae1e0e54f5301d8a166d8f2ffd584ac519de20613b65b4507f8634d3080d0b54",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "software-development",
+            "version": "1.0.0",
+            "dependencies": [
+              "cards"
+            ],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/software-development/software-development.plugin.ts",
+            "sourceLine": 2,
+            "sourceSha256": "42ce3cbff3f5bbf3e897c59eee3b6fda9b35e1e3aab89618fc3e990692dd1cc9",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "ssh",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "connection.test",
+              "command.execute"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/delivery/controller.ts",
+            "sourceLine": 44,
+            "sourceSha256": "08022986d7d2ebb8c6d5f81b51b58255f92856fc3f2b6c43f6b46927e4ada52a",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "structured-view",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/board-views/board-view.plugins.ts",
+            "sourceLine": 8,
+            "sourceSha256": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "terms",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "vault",
+            "version": "1.1.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/vault/vault.plugin.ts",
+            "sourceLine": 6,
+            "sourceSha256": "faaeea9872be62c1edb7b49e7d5a9df17685c9d3d9a332d9fdf1e047ad972814",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "versioned-records",
+            "version": "1.0.0",
+            "dependencies": [
+              "workspaces"
+            ],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 88,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "webhooks",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "webhooks.manage"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/webhooks.ts",
+            "sourceLine": 46,
+            "sourceSha256": "5aa363a45ce92ca03903b9d64a2cc7b37415e09be048dc0d24a6a825f0eda546",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "workflows",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "workspace-branding",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "sourceLine": 12,
+            "sourceSha256": "1947a501ed5738b9135478ac87bf05c0aac4866a73d509e2d8e24e29738b7eed",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "workspace-vault",
+            "version": "1.0.0",
+            "dependencies": [
+              "workspaces",
+              "vault"
+            ],
+            "parentPlugin": "workspaces",
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/plugins/workspace-vault.ts",
+            "sourceLine": 3,
+            "sourceSha256": "1278cc3e481880dd963eac88a9b9df8b6182188962ad586a37a7a4fbda601fc8",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "workspaces",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "workspaces.read",
+              "workspaces.write",
+              "workspaces.manage"
+            ],
+            "source": "products/gastro-oceanica/app/apps/api/src/workspaces/workspaces.plugin.ts",
+            "sourceLine": 6,
+            "sourceSha256": "c60642b1ab057943f67c67bfe55a2b0ad8722422f64fa18f31fa9eaa20e325b5",
+            "sourceChangedInWorkingTree": false
+          }
+        ]
+      },
+      "pluginDependencyImpact": {
+        "changedPlugins": [
+          "ai",
+          "cards",
+          "cloudflare-tunnel",
+          "gastro-recent-records",
+          "gastro-upcoming-appointments",
+          "record-cards",
+          "settings",
+          "software-development",
+          "vault",
+          "workspace-vault"
+        ],
+        "affectedPlugins": [
+          "alexa-orbit"
+        ],
+        "authority": "source-git-status-and-declared-plugin-dependencies"
+      },
+      "projectionSummary": {
+        "total": 502,
+        "passed": 502,
+        "divergent": 0,
+        "digest": "9cfbb6a22f256d0e8f624adc49fb4950cce537766d07a3379191bec8f14a40f9"
+      },
+      "projections": [],
+      "findings": [
+        {
+          "status": "WARN",
+          "code": "direct-ai-imports",
+          "path": null,
+          "plugin": null
+        },
+        {
+          "status": "NOT_VERIFIED",
+          "code": "live-plugin-state",
+          "path": null,
+          "plugin": null
+        }
+      ],
+      "observed": {
+        "serviceHealth": "not-inspected",
+        "livePluginState": "not-inspected",
+        "databaseState": "not-inspected",
+        "telemetry": {
+          "source": "gastroNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-18T00:08:35.204Z"
+        },
+        "persistedPluginConfiguration": {
+          "status": "available",
+          "runtime": "gastro-oceanica",
+          "observedAt": "2026-12-18T00:08:35.271Z",
+          "authority": "database-overrides-only",
+          "settings": [
+            {
+              "id": "ai",
+              "value": false
+            },
+            {
+              "id": "collections",
+              "value": false
+            },
+            {
+              "id": "gastro-recent-records",
+              "value": true
+            },
+            {
+              "id": "gastro-upcoming-appointments",
+              "value": true
+            },
+            {
+              "id": "process-board",
+              "value": true
+            },
+            {
+              "id": "project-boards",
+              "value": true
+            },
+            {
+              "id": "record-cards",
+              "value": true
+            },
+            {
+              "id": "vault",
+              "value": true
+            },
+            {
+              "id": "workspaces",
+              "value": true
+            }
+          ],
+          "installations": [
+            {
+              "id": "gastro-recent-records",
+              "value": true
+            },
+            {
+              "id": "gastro-upcoming-appointments",
+              "value": true
+            }
+          ],
+          "unknownSettings": [
+            "collections"
+          ],
+          "unknownInstallations": [],
+          "limitations": [
+            "effective-plugin-registry-not-inspected",
+            "database-overrides-do-not-prove-provider-availability"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rumo",
+      "app": "products/rumo/app",
+      "declared": {
+        "webPort": 3012,
+        "apiPort": 4012,
+        "product": "visual-project-management",
+        "aiCodeDevelopment": false
+      },
+      "known": {
+        "coreVersion": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1,
+          "releaseFormat": 1
+        },
+        "plugins": [
+          {
+            "id": "ai",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "ai.settings",
+              "ai.assistance"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/ai/ai.plugin.ts",
+            "sourceLine": 18,
+            "sourceSha256": "e028a95cbc7a6ddde051f271158e639254096e1d148cff90bd109d577f521fbd",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "alexa-orbit",
+            "version": "1.0.0",
+            "dependencies": [
+              "ai"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "voice.create"
+            ],
+            "source": "products/rumo/app/apps/api/src/alexa-orbit/alexa-orbit.plugin.ts",
+            "sourceLine": 11,
+            "sourceSha256": "4a909b0438f3b6e10c1d942885e4690229792824e4b6af206e0eda7a6dda3c1f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "assessments",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "audit-history",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/records/audit.ts",
+            "sourceLine": 8,
+            "sourceSha256": "74b12049c9971fddbc18d23148f14d14929b7846d3c385eae381d7e8e3b33fd5",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "board-view",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "products/rumo/app/apps/api/src/plugins/board-views/board-view.plugins.ts",
+            "sourceLine": 3,
+            "sourceSha256": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cards",
+            "version": "1.1.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/cards.plugin.ts",
+            "sourceLine": 21,
+            "sourceSha256": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "cloudflare-tunnel",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "tunnel.read",
+              "tunnel.manage"
+            ],
+            "source": "products/rumo/app/apps/api/src/cloudflare-tunnel/cloudflare-tunnel.plugin.ts",
+            "sourceLine": 113,
+            "sourceSha256": "9a68a5cd1a20365300811e0c97c78becf135fab9efb0c256dfd845ed46f64718",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "cms-content",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "content.read",
+              "content.write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 32,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-media",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "media.read",
+              "media.write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 33,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-navigation",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit",
+              "cms-content"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "navigation.read",
+              "navigation.write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 35,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-taxonomy",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit",
+              "cms-content"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "taxonomy.read",
+              "taxonomy.write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 34,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-templates",
+            "version": "1.0.0",
+            "dependencies": [
+              "cms-toolkit",
+              "cms-content"
+            ],
+            "parentPlugin": "cms-toolkit",
+            "capabilities": [
+              "templates.read",
+              "templates.write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 36,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "cms-toolkit",
+            "version": "2.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "products/rumo/app/apps/api/src/plugins/cms/cms.plugin.ts",
+            "sourceLine": 31,
+            "sourceSha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "compliance",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "deadlines",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "delivery",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "pipeline.run"
+            ],
+            "source": "products/rumo/app/apps/api/src/delivery/controller.ts",
+            "sourceLine": 45,
+            "sourceSha256": "08022986d7d2ebb8c6d5f81b51b58255f92856fc3f2b6c43f6b46927e4ada52a",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "documents",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "dropbox",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "files.read",
+              "sharing.write"
+            ],
+            "source": "products/rumo/app/apps/api/src/dropbox/dropbox.plugin.ts",
+            "sourceLine": 65,
+            "sourceSha256": "54e1dd8d0587fe0729ae139d78430fd1832b5fee7cc046edd34c725534ab3f02",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "external-project-spider",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "spider.read",
+              "spider.write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/external-project-spider/definition.ts",
+            "sourceLine": 9,
+            "sourceSha256": "6b97ea3f3182ea21ff980ccc3090fa3105f1e28225dfb59c1b58edadabbe815b",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "forms",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "git",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "history.read",
+              "commit.write",
+              "pipeline.run"
+            ],
+            "source": "products/rumo/app/apps/api/src/git/git.plugin.ts",
+            "sourceLine": 254,
+            "sourceSha256": "45ab3f676546e41ee8a093d41f5ccc306e198b73881183c2102a06550ca37b4c",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "github",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "repository.read",
+              "repository.write",
+              "issues.read",
+              "issues.write",
+              "pull_requests.read",
+              "pull_requests.write",
+              "branches.read",
+              "branches.write"
+            ],
+            "source": "products/rumo/app/apps/api/src/github/github.plugin.ts",
+            "sourceLine": 86,
+            "sourceSha256": "31f4b70fb9ddd26da34ae4564a31f892e461a6a588c514e55423971337cc3e81",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "gmail",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "mail.read",
+              "mail.draft",
+              "mail.send"
+            ],
+            "source": "products/rumo/app/apps/api/src/mail/mail.service.ts",
+            "sourceLine": 171,
+            "sourceSha256": "95af15bbe9be020ccae0d8deebc5fda52caf9f246a898cc6b1d6b02e6bbae33f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "google_calendar",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "calendar.events.read",
+              "calendar.events.write",
+              "calendar.availability.read"
+            ],
+            "source": "products/rumo/app/apps/api/src/calendar/google-calendar.plugin.ts",
+            "sourceLine": 1061,
+            "sourceSha256": "ed4461e732f2e1529657a16b3b764dc03dab4a85c9e653b71a31e991169d2933",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "google_drive",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "backup.upload"
+            ],
+            "source": "products/rumo/app/apps/api/src/google/drive-backup.plugin.ts",
+            "sourceLine": 158,
+            "sourceSha256": "3d128c2deb9141b3c670e071db80f6fe6be0d7b0c5ebd2b4aa14945b12a110e3",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "labels",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "labels.read",
+              "labels.manage"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/labels/labels.plugin.ts",
+            "sourceLine": 3,
+            "sourceSha256": "f6a936067f1c8ec7f31ca134c4d3126a4011e38afef9073dfd4b5725b2e93236",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "meta-whatsapp-assistant",
+            "version": "1.0.0",
+            "dependencies": [
+              "ai"
+            ],
+            "parentPlugin": "ai",
+            "capabilities": [
+              "whatsapp.assistance"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
+            "sourceLine": 23,
+            "sourceSha256": "1aa162e522f20c9c8f3327402fe3f120ff6154ec7d4af62575a3060a6e1708b6",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "microsoft_teams",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "online_meetings.read",
+              "online_meetings.write"
+            ],
+            "source": "products/rumo/app/apps/api/src/calendar/microsoft-teams.plugin.ts",
+            "sourceLine": 201,
+            "sourceSha256": "25e7d3d2780532fc9dc46bb2f3a8a94e8ad0c8d25302af17b7096a11429113e3",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "notebooks",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/notebooks.ts",
+            "sourceLine": 4,
+            "sourceSha256": "728eea82c6d791773d4a556cca643ecc3814077b5211809b3dd5c6a54bae3d8d",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "outlook_calendar",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "calendar.events.read",
+              "calendar.events.write",
+              "calendar.availability.read"
+            ],
+            "source": "products/rumo/app/apps/api/src/calendar/outlook-calendar.plugin.ts",
+            "sourceLine": 972,
+            "sourceSha256": "cfd9d445ea0f10b7de4a5134166cd249124b1756ee7ad696bff4b035a800b0a2",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "outlook_mail",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "mail.read",
+              "mail.draft",
+              "mail.send"
+            ],
+            "source": "products/rumo/app/apps/api/src/mail/mail.service.ts",
+            "sourceLine": 171,
+            "sourceSha256": "95af15bbe9be020ccae0d8deebc5fda52caf9f246a898cc6b1d6b02e6bbae33f",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "planner",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "plan.read",
+              "plan.write"
+            ],
+            "source": "products/rumo/app/apps/api/src/planner/planner.plugin.ts",
+            "sourceLine": 213,
+            "sourceSha256": "33f78dea46eb6750daf8bd204238d7550728d4034015244bc30875b4fe4354e4",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "policy-parameters",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "privacy",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "process-board",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records",
+              "structured-view"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/process-board/process-board.plugin.ts",
+            "sourceLine": 4,
+            "sourceSha256": "62888ebc28efd33b9d717b7af674df091dd50eeb8b83c1e95f004d73e4b0521c",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "project-boards",
+            "version": "1.1.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "boards",
+              "projects"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/project-boards/project-boards.plugin.ts",
+            "sourceLine": 5,
+            "sourceSha256": "59ccf51f1c66920afeab2b2de7c7148ade012106030c780b2e2e1c61c91d8bd3",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "prompts",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/prompts/prompts.plugin.ts",
+            "sourceLine": 1,
+            "sourceSha256": "9b71e9085d584ca3604124aa061a9ada1c2bcf6e7079042e2fc16a39564c4d8f",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "record-cards",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records",
+              "cards"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
+            "sourceLine": 10,
+            "sourceSha256": "196fe8815da3c41f6db3c3ffbd1fcf3f41b04de3c149206670838f2bd500afc2",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "reference-library",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "rumo-assistant",
+            "version": "1.0.0",
+            "dependencies": [
+              "prompts",
+              "ai"
+            ],
+            "parentPlugin": "prompts",
+            "capabilities": [
+              "read",
+              "write",
+              "calendar-read"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/rumo-assistant.plugin.ts",
+            "sourceLine": 3,
+            "sourceSha256": "ec44f059b96ea7363a111d21b4d26bf7db1cd4bf7d57fad7ff8ae75f1331cb02",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "rumo-finance",
+            "version": "1.0.0",
+            "dependencies": [
+              "rumo-assistant",
+              "prompts",
+              "ai"
+            ],
+            "parentPlugin": "rumo-assistant",
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
+            "sourceLine": 385,
+            "sourceSha256": "284fc4199f69ffac07a0579398336a7e5f7077d74ae4ffaadd4f062873a45dd1",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "rumo-marketplace-cards",
+            "version": "1.0.0",
+            "dependencies": [
+              "cards"
+            ],
+            "parentPlugin": "cards",
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/rumo-cards.ts",
+            "sourceLine": 62,
+            "sourceSha256": "d449e7d1a3913e2e0250553f58aaae0cf14ce4e2306838604aaffa364c2b1d3b",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "rumo-nutrition",
+            "version": "1.0.0",
+            "dependencies": [
+              "rumo-assistant",
+              "prompts",
+              "ai"
+            ],
+            "parentPlugin": "rumo-assistant",
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.plugin.ts",
+            "sourceLine": 3,
+            "sourceSha256": "00806f06e0164395b0ccd2f7a54adc1f8cf5df01f3aabfbe8a0369761aabadae",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "rumo-olx",
+            "version": "1.0.0",
+            "dependencies": [
+              "external-project-spider",
+              "rumo-marketplace-cards"
+            ],
+            "parentPlugin": "external-project-spider",
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.plugin.ts",
+            "sourceLine": 4,
+            "sourceSha256": "e58edbb93bb613e2638af774330239d8e4e43466eca96b27597e224eddde00b3",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "rumo-settings",
+            "version": "1.0.0",
+            "dependencies": [
+              "settings"
+            ],
+            "parentPlugin": "settings",
+            "capabilities": [],
+            "source": "products/rumo/app/apps/api/src/plugins/rumo-settings.ts",
+            "sourceLine": 3,
+            "sourceSha256": "ec7241cfd181983a46989e6d3307dd5f5a2418d249ff0d747b76666d75c8099e",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "rumo-tasks-cards",
+            "version": "1.0.0",
+            "dependencies": [
+              "cards"
+            ],
+            "parentPlugin": "cards",
+            "capabilities": [
+              "assistant-read"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/rumo-cards.ts",
+            "sourceLine": 5,
+            "sourceSha256": "d449e7d1a3913e2e0250553f58aaae0cf14ce4e2306838604aaffa364c2b1d3b",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "settings",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "manage"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/settings.ts",
+            "sourceLine": 4,
+            "sourceSha256": "ae1e0e54f5301d8a166d8f2ffd584ac519de20613b65b4507f8634d3080d0b54",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "software-development",
+            "version": "1.0.0",
+            "dependencies": [
+              "cards"
+            ],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "products/rumo/app/apps/api/src/plugins/software-development/software-development.plugin.ts",
+            "sourceLine": 2,
+            "sourceSha256": "42ce3cbff3f5bbf3e897c59eee3b6fda9b35e1e3aab89618fc3e990692dd1cc9",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "ssh",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "connection.test",
+              "command.execute"
+            ],
+            "source": "products/rumo/app/apps/api/src/delivery/controller.ts",
+            "sourceLine": 44,
+            "sourceSha256": "08022986d7d2ebb8c6d5f81b51b58255f92856fc3f2b6c43f6b46927e4ada52a",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "structured-view",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "products/rumo/app/apps/api/src/plugins/board-views/board-view.plugins.ts",
+            "sourceLine": 8,
+            "sourceSha256": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "terms",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "trello",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "cards.external.read",
+              "cards.external.write"
+            ],
+            "source": "products/rumo/app/apps/api/src/trello-sync.ts",
+            "sourceLine": 10,
+            "sourceSha256": "4e953c381a8036ceb694fd091dcfef6693d41e11c20b329189d5404320a8a88e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "vault",
+            "version": "1.1.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/vault/vault.plugin.ts",
+            "sourceLine": 6,
+            "sourceSha256": "faaeea9872be62c1edb7b49e7d5a9df17685c9d3d9a332d9fdf1e047ad972814",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "versioned-records",
+            "version": "1.0.0",
+            "dependencies": [
+              "workspaces"
+            ],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 88,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "webhooks",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "webhooks.manage"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/webhooks.ts",
+            "sourceLine": 46,
+            "sourceSha256": "5aa363a45ce92ca03903b9d64a2cc7b37415e09be048dc0d24a6a825f0eda546",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "workflows",
+            "version": "1.0.0",
+            "dependencies": [
+              "versioned-records"
+            ],
+            "parentPlugin": null,
+            "capabilities": [
+              "read",
+              "write",
+              "publish"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+            "sourceLine": 62,
+            "sourceSha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "workspace-branding",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [],
+            "source": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "sourceLine": 12,
+            "sourceSha256": "1947a501ed5738b9135478ac87bf05c0aac4866a73d509e2d8e24e29738b7eed",
+            "sourceChangedInWorkingTree": false
+          },
+          {
+            "id": "workspace-prompt",
+            "version": "1.0.0",
+            "dependencies": [
+              "prompts",
+              "ai"
+            ],
+            "parentPlugin": "prompts",
+            "capabilities": [
+              "workspace.read",
+              "workspace.write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/prompts/prompts.plugin.ts",
+            "sourceLine": 13,
+            "sourceSha256": "9b71e9085d584ca3604124aa061a9ada1c2bcf6e7079042e2fc16a39564c4d8f",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "workspace-vault",
+            "version": "1.0.0",
+            "dependencies": [
+              "workspaces",
+              "vault"
+            ],
+            "parentPlugin": "workspaces",
+            "capabilities": [
+              "read",
+              "write"
+            ],
+            "source": "products/rumo/app/apps/api/src/plugins/workspace-vault.ts",
+            "sourceLine": 3,
+            "sourceSha256": "1278cc3e481880dd963eac88a9b9df8b6182188962ad586a37a7a4fbda601fc8",
+            "sourceChangedInWorkingTree": true
+          },
+          {
+            "id": "workspaces",
+            "version": "1.0.0",
+            "dependencies": [],
+            "parentPlugin": null,
+            "capabilities": [
+              "workspaces.read",
+              "workspaces.write",
+              "workspaces.manage"
+            ],
+            "source": "products/rumo/app/apps/api/src/workspaces/workspaces.plugin.ts",
+            "sourceLine": 6,
+            "sourceSha256": "c60642b1ab057943f67c67bfe55a2b0ad8722422f64fa18f31fa9eaa20e325b5",
+            "sourceChangedInWorkingTree": false
+          }
+        ]
+      },
+      "pluginDependencyImpact": {
+        "changedPlugins": [
+          "ai",
+          "cards",
+          "cloudflare-tunnel",
+          "external-project-spider",
+          "prompts",
+          "record-cards",
+          "rumo-assistant",
+          "rumo-finance",
+          "rumo-marketplace-cards",
+          "rumo-nutrition",
+          "rumo-olx",
+          "rumo-settings",
+          "rumo-tasks-cards",
+          "settings",
+          "software-development",
+          "vault",
+          "workspace-prompt",
+          "workspace-vault"
+        ],
+        "affectedPlugins": [
+          "alexa-orbit",
+          "meta-whatsapp-assistant"
+        ],
+        "authority": "source-git-status-and-declared-plugin-dependencies"
+      },
+      "projectionSummary": {
+        "total": 515,
+        "passed": 515,
+        "divergent": 0,
+        "digest": "a5d9f4c49b24237e83b80674e5bea6f3070decef6d84daca8d7cb80ddda51805"
+      },
+      "projections": [],
+      "findings": [
+        {
+          "status": "WARN",
+          "code": "direct-ai-imports",
+          "path": null,
+          "plugin": null
+        },
+        {
+          "status": "NOT_VERIFIED",
+          "code": "live-plugin-state",
+          "path": null,
+          "plugin": null
+        }
+      ],
+      "observed": {
+        "serviceHealth": "not-inspected",
+        "livePluginState": "not-inspected",
+        "databaseState": "not-inspected",
+        "telemetry": {
+          "source": "rumoNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-18T00:08:35.204Z"
+        },
+        "persistedPluginConfiguration": {
+          "status": "available",
+          "runtime": "rumo",
+          "observedAt": "2026-12-18T00:08:35.299Z",
+          "authority": "database-overrides-only",
+          "settings": [
+            {
+              "id": "alexa-orbit",
+              "value": true
+            },
+            {
+              "id": "collections",
+              "value": false
+            },
+            {
+              "id": "meta-whatsapp-assistant",
+              "value": true
+            },
+            {
+              "id": "process-board",
+              "value": true
+            },
+            {
+              "id": "project-boards",
+              "value": true
+            },
+            {
+              "id": "record-cards",
+              "value": true
+            },
+            {
+              "id": "vault",
+              "value": true
+            },
+            {
+              "id": "workspaces",
+              "value": true
+            }
+          ],
+          "installations": [
+            {
+              "id": "alexa-orbit",
+              "value": true
+            },
+            {
+              "id": "meta-whatsapp-assistant",
+              "value": true
+            }
+          ],
+          "unknownSettings": [
+            "collections"
+          ],
+          "unknownInstallations": [],
+          "limitations": [
+            "effective-plugin-registry-not-inspected",
+            "database-overrides-do-not-prove-provider-availability"
+          ]
+        }
+      }
+    }
+  ],
+  "globalFindings": [
+    {
+      "status": "WARN",
+      "code": "working-tree",
+      "count": null
+    },
+    {
+      "status": "NOT_VERIFIED",
+      "code": "runtime-owned-product-differences",
+      "count": 53
+    }
+  ],
+  "limitations": [
+    "source-state-only",
+    "working-tree-can-change-after-inspection",
+    "desired-state-not-compared",
+    "operational-state-partially-observed-by-oam",
+    "service-plugin-and-database-health-not-verified",
+    "effective-plugin-registry-not-inspected-by-db-overrides"
+  ],
+  "observabilityProbe": {
+    "ok": true,
+    "status": "available",
+    "observedAt": "2026-12-18T00:08:35.204Z",
+    "hours": 24,
+    "error": null
+  }
+}

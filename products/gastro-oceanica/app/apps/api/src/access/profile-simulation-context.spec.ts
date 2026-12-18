@@ -1,30 +1,27 @@
+import test from 'node:test';
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
-import { gastroClinicPlugin } from '../gastro-clinic.plugin';
-import { simulatedDemoContext } from './profile-simulation-context';
-import { withProfileSimulationPluginExamples } from './profile-simulation-plugins';
+import {orbitProductName} from '../orbit-architecture';
+import {simulatedDemoContext} from './profile-simulation-context';
 
-test('Gastro keeps role persona isolated and gates generic tasks by effective board permission', () => {
-  const role = { id: 'clinic-reader', name: 'Leitura clínica', permissions: ['plugin.gastro-clinic.read'] };
-  const context = simulatedDemoContext(role, role.permissions);
-
-  assert.equal(context.product, 'Gastro Oceânica');
-  assert.equal(context.role.id, role.id);
-  assert.match(context.persona.email, /@demo\.invalid$/);
-  assert.deepEqual(context.records, []);
-  assert.equal(context.flows.find(flow => flow.id === 'boards.read')?.available, false);
-
-  const enriched = withProfileSimulationPluginExamples(context, [gastroClinicPlugin], {
-    roleId: role.id, roleName: role.name, permissions: role.permissions,
-  });
-  assert.ok(enriched.records.some(record => record.type === 'patient'));
-  assert.ok(enriched.records.every(record => record.is_demo));
+test('runtime profile fixture preserves product examples and filters them by effective permission',()=>{
+  const profile={id:'project-member',name:'Membro de projetos',permissions:['boards.read']};
+  const context=simulatedDemoContext(profile,['boards.read']);
+  const product=String(orbitProductName);
+  assert.equal(context.mode,'read_only_demo');
+  assert.equal(context.product,orbitProductName);
+  assert.match(context.workspace.name,product==='Rumo'?/Espaço de projetos/:/Operação de exemplo/);
+  const expected=product==='Rumo'
+    ?[['board','active'],['card','in_progress'],['card','done']]
+    :[['task','new'],['task','in_progress'],['task','done']];
+  assert.deepEqual(context.records.map(({type,state})=>[type,state]),expected);
+  assert.ok(context.records.every(record=>record.is_demo));
+  assert.equal(context.flows.find(flow=>flow.id==='boards.read')?.available,true);
+  assert.equal(context.flows.find(flow=>flow.id==='boards.write')?.available,false);
 });
 
-test('Gastro generic board examples appear only when boards.read is effective', () => {
-  const role = { id: 'board-reader', name: 'Leitor de quadros', permissions: ['boards.read'] };
-  const context = simulatedDemoContext(role, role.permissions);
-
-  assert.deepEqual(context.records.map(record => record.type), ['task', 'task', 'task']);
-  assert.ok(context.records.every(record => record.is_demo));
+test('runtime profile fixture hides domain examples when the effective role cannot read boards',()=>{
+  const context=simulatedDemoContext({id:'observer',name:'Observador',permissions:['access.audit.read']},['access.audit.read']);
+  assert.deepEqual(context.records,[]);
+  assert.equal(context.flows.find(flow=>flow.id==='boards.read')?.available,false);
+  assert.equal(context.flows.find(flow=>flow.id==='access.audit.read')?.available,true);
 });

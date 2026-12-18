@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T09:26:04.258575+00:00",
+  "git": {
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "branch": "main",
+    "workingTreeChangeCount": 1634
+  },
+  "versions": {
+    "core": "1.19.89",
+    "observability": "1.0.18"
+  },
+  "desiredSpec": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V3.json",
+  "reconciliation": {
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "psrStatus": "NOT_VERIFIED",
+    "written": false,
+    "dispatchRequested": false,
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "ff45dfb4-7864-49a0-a38e-81758a175962",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "ff45dfb4-7864-49a0-a38e-81758a175962",
+        "authorityHash": "c0dc1d1d5865d4a7162c5ded4240afc6073f564bbc809ea5d9b69d521c269111",
+        "runtimeId": null,
+        "status": "success",
+        "durationMs": 10134,
+        "divergencesBefore": 0,
+        "divergencesAfter": 0,
+        "plannedBatches": 0,
+        "verifiedBatches": 0,
+        "blockedBatches": 0,
+        "handoffs": 0,
+        "dispatchedRuns": 0,
+        "dispatchRequested": false
+      }
+    }
+  },
+  "liveValidation": {
+    "observedAt": "2026-12-18T09:25:05.700Z",
+    "eventId": "ff45dfb4-7864-49a0-a38e-81758a175962",
+    "actualEvent": {
+      "id": "forge_dsr:ff45dfb4-7864-49a0-a38e-81758a175962",
+      "component": "dsr",
+      "phase": "converged",
+      "status": "success",
+      "durationMs": 10134
+    },
+    "metrics": [
+      {
+        "bucket": "2026-12-18T06:00:00-03:00",
+        "events": 1,
+        "product": "forge",
+        "failures": 0,
+        "component": "dsr",
+        "knownDurations": 1,
+        "reconciliation": {
+          "handoffs": 0,
+          "converged": 1,
+          "knownInitial": 1,
+          "blockedBatches": 0,
+          "dispatchedRuns": 0,
+          "knownRemaining": 1,
+          "plannedBatches": 0,
+          "reconciliations": 1,
+          "verifiedBatches": 0,
+          "divergencesAfter": 0,
+          "divergencesBefore": 0
+        },
+        "averageDurationMs": 10134
+      }
+    ],
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "replayNoDuplicate": true,
+    "conflictingReplayRejected": true,
+    "unknownFieldRejected": true,
+    "browserFilterAndMetrics": true,
+    "sourceWritten": false,
+    "dispatchRequested": false
+  },
+  "tests": {
+    "cli": {
+      "passed": 18,
+      "failed": 0
+    },
+    "forgeApi": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 2
+    },
+    "web": {
+      "passed": 8,
+      "failed": 0
+    },
+    "forgeTypecheck": "PASS",
+    "forgeFocalLint": "PASS",
+    "webTypecheck": "PASS",
+    "webFocalLint": "PASS",
+    "sharedProjection": "PASS"
+  },
+  "runtimeRecovery": {
+    "initialFilteredResponse": "partial because Rumo and Gastro retained the previous observability contract",
+    "activeQueuesBeforeRestart": {
+      "rumo": 0,
+      "gastro-oceanica": 0
+    },
+    "nativeServicesReloaded": [
+      "native-rumo-api",
+      "native-gastro-oceanica-api"
+    ],
+    "health": "PASS for both after watcher build",
+    "browserFirstAttempt": "The exact implicit-label locator timed out; the select locator was corrected and replayed with the same receipt."
+  },
+  "limitations": [
+    "A execução real encontrou o estado alinhado, sem mudanças de fonte, lotes ou despacho. A execução de correção e despacho continuam comprovadas por fixtures no recibo DSR anterior.",
+    "A coleta grava apenas contadores e o hash da especificação, sem conteúdo de demanda ou segredos. A conciliação não é considerada falha quando a telemetria está indisponível; o recibo informa o estado da coleta. Inspeção read-only não escreve evento. Aplicação sem ator autenticável informa ausência de telemetria.",
+    "O último Gate Core selado antecede esta mudança de contrato; os testes e typecheck pertinentes foram repetidos nesta etapa.",
+    "PSR NOT_VERIFIED, estado desejado observado alinhado; sem promoção, commit ou PR."
+  ],
+  "files": [
+    {
+      "path": "tools/orbit/dsr-telemetry.mjs",
+      "sha256": "843ea5f60d04dff208201ac7f6d0d40339cb8349528dedc67ddcb6a46227aa03"
+    },
+    {
+      "path": "tools/orbit/dsr-telemetry.test.mjs",
+      "sha256": "974ed50a5c2dc3fc333ca4c218b318b9a48a101eb7cda89c78c56a63880f881c"
+    },
+    {
+      "path": "tools/orbit/desired-state.mjs",
+      "sha256": "ebbf5e85824eaeda64eb4760fc1d7906c55501d33657659f37c426e46cf66c00"
+    },
+    {
+      "path": "forge/app/apps/api/src/dsr-observability.ts",
+      "sha256": "13127fa58935eda2fd5a9c23bee889099a191962ca8d9b59d4bf3d62b2626935"
+    },
+    {
+      "path": "forge/app/apps/api/src/dsr-observability.spec.ts",
+      "sha256": "27c45301403f9305d729078f4d8d0157a2698111572fc62b6e973bc035d73730"
+    },
+    {
+      "path": "forge/app/apps/api/src/main.ts",
+      "sha256": "8614667cc5793f1ab8f1082ef74bc9cabff7b84d02cb76c33dcfab7ca9210a4e"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "sha256": "00aee27009f93cb561bee6c09ec9eb7505c776397d56a0d30145729a219b4619"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "604429c3a42cbc967908afef5879ed34490a295ec3903a8942b753d196645f30"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "sha256": "948e93e7834120e1977474cb74b87227e6fec53af79a6ce4e975f4be7b9d4e30"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "sha256": "3200a605fcbe70d85751333ec40bfc1c5595dd074e3cabbd5edff80a269fa471"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts",
+      "sha256": "50eb58ccce771ca1eabf35c3d05fd3e39ad2ed638cf8f0a85ad9545d3a630e48"
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "f3f44b6030112258bd8e95aaa186abeabacf0e633e696a84f0b4a0a1c658722c"
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "sha256": "3983162dcce012d14d36c051cafb4cb1a03054faa579e6944951fb221b0256fa"
+    },
+    {
+      "path": "workspace/app/apps/web/public/architecture-registry.json",
+      "sha256": "23b398b6dc24e87a83721b5773b52df252a48884ff4f984801b15e35dc4b6c92"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V3.json",
+      "sha256": "c0dc1d1d5865d4a7162c5ded4240afc6073f564bbc809ea5d9b69d521c269111"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+      "sha256": "30c7b7a6d123373492db003da530bef318577d0fa6f1abb05828538335e73c87"
+    },
+    {
+      "path": "Data Doc/ARCHITECTURE_DIAGRAMS.md",
+      "sha256": "318f9b6ec5e46ad225e0807e7a72c1d7875653ad8cc2cacc48c94e7965bee748"
+    },
+    {
+      "path": "Data Doc/ARCHITECTURE_DICTIONARY.md",
+      "sha256": "986c4d358cbc1dc8d60202a946901f1ef79ac36508d3e31eef994b5e86c2dcee"
+    }
+  ]
+}

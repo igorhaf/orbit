@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "record": {
+    "path": "Data Doc/Knowledge Records/shared/structural-diff/710856b6be135e9df7c2f0cb54881535cc18eb279c4d8cb94dd3421f4fb06c46.json",
+    "digest": "710856b6be135e9df7c2f0cb54881535cc18eb279c4d8cb94dd3421f4fb06c46",
+    "revision": 1,
+    "runtime": "shared"
+  },
+  "check": "passed",
+  "historyPreserved": true
+}

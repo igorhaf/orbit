@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "runtime": "shared",
+      "revision": 10,
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/f9b637d236b7fc2e136426822c41227d189bab5d593579ba28ee89913cb79461.json"
+    },
+    {
+      "runtime": "dev",
+      "revision": 1,
+      "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/48581ac328670a66f15d0b79823e9de04a835409fa2ffd1d4cf79b5fdd1ed58b.json"
+    },
+    {
+      "runtime": "rumo",
+      "revision": 1,
+      "path": "Data Doc/Knowledge Records/rumo/card-prompt-policy/27a23766d345434882d0b8428dec7c6efa5d091682456217808a51cd95e8a6fc.json"
+    }
+  ],
+  "technicalReview": "passed",
+  "historyPreserved": true,
+  "rumoRegression": {
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "approvedRetry": true
+  }
+}

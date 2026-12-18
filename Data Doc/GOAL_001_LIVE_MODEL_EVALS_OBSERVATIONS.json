@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "suiteSha256": "857241b596ec2852660e0e40b1d0804466d09732f0e27b359848c8ec22092663",
+  "baseline": "automatic",
+  "candidates": [
+    {
+      "id": "automatic",
+      "cases": [
+        {
+          "caseId": "synthetic-approval-rule",
+          "provenance": "real-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
+            "sha256": "7329a9f654267d87b658ae5accd121f00d933a2eed1bbe68a536f2f570753686",
+            "pointer": "/runs/0"
+          },
+          "modelPointer": "/model",
+          "effortPointer": "/effort",
+          "agentPointer": "/agent",
+          "usagePointer": "/usage",
+          "inputFingerprintPointer": "/inputFingerprint",
+          "configurationFingerprintPointer": "/configurationFingerprint",
+          "runIdPointer": "/runId"
+        }
+      ]
+    },
+    {
+      "id": "alternative",
+      "cases": [
+        {
+          "caseId": "synthetic-approval-rule",
+          "provenance": "real-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
+            "sha256": "7329a9f654267d87b658ae5accd121f00d933a2eed1bbe68a536f2f570753686",
+            "pointer": "/runs/1"
+          },
+          "modelPointer": "/model",
+          "effortPointer": "/effort",
+          "agentPointer": "/agent",
+          "usagePointer": "/usage",
+          "inputFingerprintPointer": "/inputFingerprint",
+          "configurationFingerprintPointer": "/configurationFingerprint",
+          "runIdPointer": "/runId"
+        }
+      ]
+    }
+  ]
+}

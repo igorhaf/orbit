@@ -8,16 +8,18 @@ import { runInNewContext } from 'node:vm';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {assertPostgres16TestBin,pg16TestBin} from './pg16-test-bin.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const runtimes = JSON.parse(readFileSync(join(root, 'orbit.workspace.json'), 'utf8')).runtimes;
 const require = createRequire(join(root, 'forge/app/package.json'));
 const { Pool } = require('pg');
-const pgBin = '/usr/lib/postgresql/16/bin';
+const pgBin = pg16TestBin();
 const migrationPath = join(root, 'packages/orbit-core/sql/migrations/157_card_revisions.sql');
 const quote = value => `'${value.replaceAll("'", "'\\''")}'`;
 
 async function isolatedPostgres(t) {
+  assertPostgres16TestBin(pgBin);
   if (!existsSync(join(pgBin, 'initdb')) || !existsSync(join(pgBin, 'pg_ctl'))) throw new Error('Native PostgreSQL 16 binaries are required; never fall back to DATABASE_URL.');
   // pg reads PG* defaults lazily even when host/user/database are explicit.
   // This test file has its own Node process; restore inherited values at teardown.
@@ -118,12 +120,19 @@ test('card revisions migration and helpers preserve history in an isolated nativ
 
   await t.test('the actual card PATCH SQL rejects concurrent stale overwrites in every runtime', async () => {
     const statements = runtimes.map(runtime => {
-      const source = readFileSync(join(root, runtime.app, 'apps/api/src/main.ts'), 'utf8');
-      assert.match(source, /c\.card_revision,c\.title,c\.description,slot\.url_token/, 'board response must refresh the effective source revision');
-      const statement = source.match(/const card=await this\.db\.one\(`(UPDATE cards SET title=\$2,[^`]+WHERE id=\$1 AND \(\$17::integer IS NULL OR card_revision=\$17\) RETURNING \*)`,/);
-      assert.ok(statement, `${runtime.id} must preserve the atomic CAS query`);
-      return { id: runtime.id, sql: statement[1] };
+      const app = join(root, runtime.app, 'apps/api/src');
+      const host = readFileSync(join(app, 'main.ts'), 'utf8');
+      const boardCards = readFileSync(join(app, 'plugins/cards-board-cards.ts'), 'utf8');
+      const update = readFileSync(join(app, 'plugins/cards-update.ts'), 'utf8');
+      assert.match(host, /getBoardCardsWithCardsPlugin/, `${runtime.id} must use the Cards board projection`);
+      assert.match(boardCards, /c\.card_revision,c\.title,c\.description,slot\.url_token/, `${runtime.id} board projection must refresh the source revision`);
+      assert.match(host, /updateCardWithCardsPlugin\(this\.db,/, `${runtime.id} host must delegate update persistence to Cards`);
+      const statement = update.match(/host\.one<T>\(`(UPDATE cards SET title=\$2,[^`]+WHERE id=\$1 AND \(\$17::integer IS NULL OR card_revision=\$17\) RETURNING \*)`,/);
+      assert.ok(statement, `${runtime.id} shared Cards helper must preserve the atomic CAS query`);
+      return { id: runtime.id, sql: statement[1], update, boardCards };
     });
+    assert.equal(new Set(statements.map(item => item.update)).size, 1, 'all runtimes must project the same Cards update contract');
+    assert.equal(new Set(statements.map(item => item.boardCards)).size, 1, 'all runtimes must project the same Cards board revision contract');
     for (const { id: runtimeId, sql } of statements) {
       assert.match(sql, /WHERE id=\$1 AND \(\$17::integer IS NULL OR card_revision=\$17\) RETURNING \*$/, `${runtimeId} keeps the atomic revision compare-and-swap`);
       const id = await create(`Concurrent overwrite ${runtimeId}`);

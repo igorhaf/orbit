@@ -40,7 +40,8 @@ export async function runContextBridgeMcpEntrypoint(bootstrap:ContextBridgeMcpBo
   let adapter:ContextBridgeMcpAdapter|undefined;
   try{
     const init=await exchange('initialize',{protocolVersion:'orbit-context-bridge/1'});if(!isRecord(init)||init.protocolVersion!=='orbit-context-bridge/1')throw new Error('Bridge protocol mismatch.');
-    adapter=new ContextBridgeMcpAdapter({query:request=>exchange('capabilities/call',{request}),close:stop,signal:controller.signal,...contextBridgeMcpBinding(init)},{maxFrameBytes:l.maxRequestBytes??4096,maxResponseBytes:l.maxResponseBytes+256,maxTransportBytes:l.maxTotalBytes,maxPendingRequests:l.maxConcurrent,maxMessages:l.maxRequests+4},bootstrap.presentation??'structured');
+    const binding=contextBridgeMcpBinding(init);
+    adapter=new ContextBridgeMcpAdapter({query:request=>exchange('capabilities/call',{request}),close:stop,signal:controller.signal,...binding},{maxFrameBytes:l.maxRequestBytes??4096,maxResponseBytes:l.maxResponseBytes+256,maxTransportBytes:l.maxTotalBytes,maxPendingRequests:l.maxConcurrent,maxMessages:l.maxRequests+4},bootstrap.presentation??'structured',async()=>{const current=contextBridgeMcpBinding(await exchange('capabilities/list',{}));if(JSON.stringify(current)!==JSON.stringify(binding))throw new Error('Bridge MCP catalogue changed.');});
     await adapter.attach(input,output).done;if(failure)throw failure;
   }finally{await adapter?.close();stop();signal?.removeEventListener('abort',externalAbort)}
 }

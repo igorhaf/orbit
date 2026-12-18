@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T09:12:08.760118+00:00",
+  "git": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "catalog": {
+    "nodes": 120,
+    "relations": 197,
+    "views": 25,
+    "hierarchyRoots": 10,
+    "metadataEntries": 120,
+    "directTelemetryBindings": 19,
+    "individualDependencyMapping": 11
+  },
+  "validation": {
+    "projection": "PASS",
+    "graphAndMetricsTests": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "webTypecheck": "PASS",
+    "targetedLint": "PASS",
+    "browser": {
+      "authenticated": true,
+      "route": "/architecture",
+      "hierarchyPath": [
+        "DEV",
+        "Forge",
+        "Execution Orchestrator",
+        "Context Engine",
+        "Memory Engine"
+      ],
+      "detailsRendered": true,
+      "sourceAndEvidenceVisible": true,
+      "childVisible": true,
+      "liveOam": {
+        "status": "available",
+        "component": "memory",
+        "events": 0,
+        "sourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        }
+      },
+      "browserErrors": 0,
+      "observedAt": "2026-12-18T08:54:53.998Z"
+    },
+    "realHistoricalTrajectory": {
+      "observedAt": "2026-12-18T09:02:26.175Z",
+      "cardId": "e6a2e155-29a9-4016-a2dc-15df16c497c4",
+      "runId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+      "route": "/architecture",
+      "source": "real historical Codex execution",
+      "timelineRows": 51,
+      "apiEvents": 51,
+      "allRowsMatchCardAndRun": true,
+      "components": [
+        "context-bridge",
+        "context-compiler",
+        "lexical",
+        "orchestrator"
+      ],
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "operationStatus": "available",
+      "synthetic": false
+    },
+    "coverageMatrixCheck": {
+      "schemaVersion": 1,
+      "coverageMatrixValid": true,
+      "sections": 67,
+      "sectionStatus": {
+        "VALIDADO": 19,
+        "IMPLEMENTADO": 0,
+        "PARCIAL": 48,
+        "NÃO IMPLEMENTADO": 0,
+        "BLOQUEADO": 0,
+        "LEGADO": 0,
+        "NÃO APLICÁVEL": 0
+      },
+      "subRequirements": 104,
+      "subRequirementStatus": {
+        "VALIDADO": 65,
+        "IMPLEMENTADO": 2,
+        "PARCIAL": 37,
+        "NÃO IMPLEMENTADO": 0,
+        "BLOQUEADO": 0,
+        "LEGADO": 0,
+        "NÃO APLICÁVEL": 0
+      },
+      "integratedSteps": 22,
+      "integratedStatus": {
+        "VALIDADO": 13,
+        "IMPLEMENTADO": 0,
+        "PARCIAL": 9,
+        "NÃO IMPLEMENTADO": 0,
+        "BLOQUEADO": 0,
+        "LEGADO": 0,
+        "NÃO APLICÁVEL": 0
+      },
+      "singleEndToEndProven": false,
+      "goalComplete": false
+    },
+    "observabilityAfterScaffold": {
+      "ok": true,
+      "operation": "observability-verify",
+      "verifiedAt": "2026-12-18T09:11:47.272Z",
+      "hours": 24,
+      "status": "available",
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "metricSourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "sampleEvents": 100,
+      "sampleLimit": 100,
+      "metricBuckets": 24,
+      "metricEvents": 138,
+      "countsAre": "events-in-window-not-unique-operations"
+    },
+    "dictionaryAndRegistryPipeReplay": "byte-identical",
+    "coreGate": "PASS"
+  },
+  "limitations": [
+    "Os campos de entrada e saída representam o contrato arquitetural esperado. Evidências de implementação, relações de fluxo, autoria e instrumentação são registradas separadamente. Não há afirmação de medição de tráfego por aresta.",
+    "A hierarquia de composição foi cadastrada independentemente da direção de dependência. Dependências individuais e contratos ainda não mapeados são explicitamente identificados.",
+    "Os recibos vinculados comprovam seus escopos específicos, não a integralidade de cada componente. O filtro de memória retornou zero eventos no intervalo consultado.",
+    "O teste de trajetória real após a correção de lint comprovou inicialização dos filtros, Card e run; o console de engenharia completo ainda exige prova equivalente.",
+    "O gerador inicial podia truncar a saída ao usar pipe por encerramento antes do flush de stdout. Corrigido e confirmado por comparação byte a byte dos dois formatos."
+  ],
+  "files": [
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "76e133a0c0590bb52ad28800a2e3d462b29ab866edcc30d61d8b0591a27200ec"
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "sha256": "206be3e67983f4ca7d54ccc4d6df9493b2ba2659df4dda5f4705d833a5b3e88d"
+    },
+    {
+      "path": "tools/orbit/architecture/generate-diagrams.mjs",
+      "sha256": "a62cc884cae91f63f535790b98296802a547b04d323bf0d1d621793dd098b80f"
+    },
+    {
+      "path": "workspace/app/apps/web/public/architecture-registry.json",
+      "sha256": "353e987b28d3fa50dcc0e038978c2b64182268ab0a58281b1a9815402ed6c372"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "sha256": "2e122a52ebdecb2e6437bd381de65d5bbbf289775f5aee0dab561665add1d64a"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-graph.spec.ts",
+      "sha256": "541a7894f9f5dc7e72d345af3413965b14c8621654d5934534bccb362d791251"
+    },
+    {
+      "path": "Data Doc/ARCHITECTURE_DIAGRAMS.md",
+      "sha256": "e09a8d2cee5fa05038c25699797885d8329088cb4156d3ba137fbdbd5c711a52"
+    },
+    {
+      "path": "Data Doc/ARCHITECTURE_DICTIONARY.md",
+      "sha256": "f316b7bfb4eb4e5a5d10afffc28c24549ac7c72198ddfb0d5d894a90dde180d1"
+    },
+    {
+      "path": "tools/orbit/architecture/check-goal-coverage.mjs",
+      "sha256": "bf1a2f94245b0937e2723d0e67a2671836270469a6d31a531327b681671584b8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+      "sha256": "f3ea457b028ebb4b303f5609b71d09bc7c8769c6ee56d034f34aa07fe42ce412"
+    }
+  ]
+}

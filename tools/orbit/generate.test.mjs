@@ -107,11 +107,13 @@ test('approved Core scaffold produces a plan and a physical product without runt
     assert.equal(existsSync(resolve(context.root, plan.destination)), false);
     const result = await execute('generate', ['product', 'academy', '--write'], context);
     const base = resolve(context.root, result.destination);
-    for (const path of ['app/apps/api/src/access.ts', 'app/apps/web/app/page.tsx', 'app/src/access/privileges.ts', 'app/plugins/manifest.json', 'generation.manifest.json']) assert.ok(existsSync(resolve(base, path)), path);
+    for (const path of ['app/apps/api/src/access.ts', 'app/apps/web/app/page.tsx', 'app/src/access/privileges.ts', 'app/src/access/environment-inventory-auth.ts', 'app/plugins/manifest.json', 'generation.manifest.json']) assert.ok(existsSync(resolve(base, path)), path);
     assert.equal(existsSync(resolve(base, 'app/apps/api/src/orbit-architecture.ts')), false);
     assert.equal(existsSync(resolve(base, 'app/.env')), false);
     assert.match(readFileSync(resolve(base, 'app/apps/api/src/access.ts'), 'utf8'), /\.\.\/\.\.\/\.\.\/src\/access\/privileges/);
     assert.match(readFileSync(resolve(base, '.env.example'), 'utf8'), /orbit_academy/);
+    assert.match(readFileSync(resolve(base, '.env.example'), 'utf8'), /^ORBIT_RUNTIME_INVENTORY_SECRET=$/m);
+    assert.equal(JSON.parse(readFileSync(resolve(base, 'app/apps/api/core-host-version.json'), 'utf8')).runtimeId,'academy');
     const app = resolve(base, 'app');
     const pkg = JSON.parse(readFileSync(resolve(app, 'package.json'), 'utf8'));
     assert.deepEqual(pkg.workspaces, ['apps/api', 'apps/web']);

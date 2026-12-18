@@ -1,11 +1,12 @@
 import {Inject,Injectable} from '@nestjs/common';
 import {mkdtemp,realpath,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
-import {join,resolve} from 'node:path';
+import {isAbsolute,join,resolve} from 'node:path';
 import {Db} from '../db';
 import {allowedBranch,branchName,gitPaths} from '../git/rules';
 import {CommandExecutorRegistry,CommandResult,DeliveryCredentialService,shellQuote} from './executors';
 import {StepServices} from './contracts';
+import {ManagedGitIntegration,remoteRevision} from '../git/integration-gate';
 
 type Repository={id:string;project_id:string;relative_path:string;branches:string[];local_path:string};
 type Remote={id:string;repository_id:string;name:string;url:string;credential_id:string|null;default_branch:string|null};
@@ -30,19 +31,45 @@ export class DeliveryGitService {
     const current=async()=>{const branch=await checked(['branch','--show-current']);return allowedBranch(branch,repository.branches)};
     const allowed=(input:unknown)=>allowedBranch(branchName(input),repository.branches);
     const remote=async()=>{const row=await this.remote(str(config.remoteId,'Remote'),repository.id);const actual=await checked(['remote','get-url',row.name]);if(actual!==row.url)throw new Error('URL do remote difere da configuração.');return row};
+    const gate=()=>ManagedGitIntegration.open(this.db,{
+      repositoryId:repository.id,projectId:services.projectId,userId:services.userId,cardId:services.cardId,runId:services.runId,
+      projectRoot:repository.local_path,directory:isAbsolute(cwd)?cwd:resolve(repository.local_path,cwd),executor:executor.id,
+    },args=>checked(args));
+    const promotion=config.integrationPromotion===true;
     let output='',branch:string|undefined,remoteName:string|undefined;
     if(type==='git.status')output=await checked(['status','--short','--branch']);
     else if(type==='git.add'){branch=await current();const paths=gitPaths(config.paths);output=await checked(['add','--',...paths]);}
     else if(type==='git.commit'){
       branch=await current();const message=str(config.message,'Mensagem de commit');
       const lines=message.split('\n');if(lines.length>3||!/^(feat|fix|chore)(\([a-z0-9-]+\))?!?: [^\n]{1,100}$/.test(lines[0])||lines.slice(1).some(line=>line.length>180))throw new Error('Commit deve usar Conventional Commits e no máximo duas linhas de descrição.');
-      await checked(['commit','-m',lines[0],...lines.length>1?['-m',lines.slice(1).join('\n')]:[]]);output=await checked(['rev-parse','HEAD']);
-      if(services.cardId)await this.db.query('INSERT INTO git_card_commits(card_id,repository_id,sha,branch,title,comments,files,merge) VALUES($1,$2,$3,$4,$5,$6,$7::jsonb,false) ON CONFLICT DO NOTHING',[services.cardId,repository.id,output,branch,lines[0],lines.slice(1).join('\n'),JSON.stringify((await checked(['show','--pretty=format:','--name-only','HEAD'])).split('\n').filter(Boolean))]);
+      const integration=await gate(),commit=()=>checked(['commit','-m',lines[0],...lines.length>1?['-m',lines.slice(1).join('\n')]:[]]);
+      if(integration)output=(await integration.commit(commit,config.integrationMilestone,promotion)).revision;
+      else{await commit();output=await checked(['rev-parse','HEAD'])}
+      if(services.cardId)await this.db.query('INSERT INTO git_card_commits(card_id,repository_id,sha,branch,title,comments,files,merge) VALUES($1,$2,$3,$4,$5,$6,$7::jsonb,false) ON CONFLICT DO NOTHING',[services.cardId,repository.id,output,branch,lines[0],lines.slice(1).join('\n'),JSON.stringify((await checked(['show','--pretty=format:','--name-only',output])).split('\n').filter(Boolean))]);
     }
     else if(type==='git.checkout'||type==='git.switch'){branch=allowed(config.branch);output=await checked([type==='git.checkout'?'checkout':'switch',branch]);}
     else if(type==='git.log'){branch=await current();output=await checked(['log','-n','20','--format=%H %s']);}
-    else if(type==='git.tag'){branch=await current();const tag=name(config.tag);output=await checked(['tag',tag]);}
-    else if(type==='git.merge'){branch=await current();const source=allowed(config.source);if(source===branch)throw new Error('Origem e destino do merge são iguais.');output=await checked(['merge','--no-edit',source]);}
+    else if(type==='git.tag'){
+      branch=await current();const tag=name(config.tag),integration=await gate();
+      output=integration?await integration.advance('tag',async()=>{const head=await checked(['rev-parse','HEAD']);return {base:head,head}},range=>checked(['tag',tag,range.head]),true):await checked(['tag',tag]);
+    }
+    else if(type==='git.merge'){
+      branch=await current();const source=allowed(config.source);if(source===branch)throw new Error('Origem e destino do merge são iguais.');
+      const integration=await gate();
+      output=integration?await integration.advance('merge',async()=>({base:await checked(['rev-parse','HEAD']),head:await checked(['rev-parse',`refs/heads/${source}`])}),range=>checked(['merge','--ff-only',range.head]),promotion):await checked(['merge','--no-edit',source]);
+    }
+    else if(type==='git.verify-promotion'||type==='git.verify-deploy'){
+      const integration=await gate();
+      if(type==='git.verify-promotion'){
+        const source=allowed(config.source),target=allowed(config.target);
+        if(integration)await integration.advance('promotion',async()=>({base:await checked(['rev-parse',`refs/heads/${target}`]),head:await checked(['rev-parse',`refs/heads/${source}`])}),async()=>undefined,true);
+      }else{
+        const revision=await checked(['rev-parse','FETCH_HEAD']);
+        if(config.revision&&config.revision!==revision)throw new Error('A revisão a implantar não corresponde à solicitada.');
+        if(integration)await integration.advance('deploy',async()=>({base:revision,head:revision}),async()=>undefined,true);
+        output=revision;
+      }
+    }
     else if(['git.push','git.pull','git.fetch'].includes(type)){
       const row=await remote();remoteName=row.name;branch=allowed(config.branch??row.default_branch);if(type!=='git.fetch'&&(await current())!==branch)throw new Error('A branch local difere da branch configurada.');
       if(type==='git.pull'&&(await checked(['status','--porcelain'])))throw new Error('Árvore de trabalho deve estar limpa para pull.');
@@ -62,7 +89,24 @@ export class DeliveryGitService {
             env={GIT_SSH_COMMAND:`ssh -i ${shellQuote(keyPath)} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes`};
           }
         }
-        output=await checked(type==='git.pull'?['pull','--ff-only',row.name,branch]:[type.slice(4),row.name,branch],env);
+        const integration=type==='git.fetch'?null:await gate();
+        if(!integration)output=await checked(type==='git.pull'?['pull','--ff-only',row.name,branch]:[type.slice(4),row.name,branch],env);
+        else if(type==='git.push'){
+          const targetBranch=branch;
+          output=await integration.advance('push',async()=>({
+            base:remoteRevision(await checked(['ls-remote','--refs',row.name,`refs/heads/${targetBranch}`],env),targetBranch),
+            head:await checked(['rev-parse',`refs/heads/${targetBranch}`]),
+          }),range=>checked(['push',row.name,`${range.head}:refs/heads/${targetBranch}`],env),promotion);
+        }else{
+          const targetBranch=branch;
+          output=await integration.advance('pull',async()=>{
+            await checked(['fetch','--no-tags',row.name,`refs/heads/${targetBranch}`],env);
+            return {base:await checked(['rev-parse','HEAD']),head:await checked(['rev-parse','FETCH_HEAD'])};
+          },async range=>{
+            if(await checked(['status','--porcelain']))throw new Error('Árvore de trabalho deve estar limpa para pull.');
+            return checked(['merge','--ff-only',range.head]);
+          },promotion);
+        }
       }finally{if(temporary)await rm(temporary,{recursive:true,force:true})}
     }else throw new Error(`Operação Git não registrada: ${type}`);
     return {outputs:{...branch?{branch}:{},...remoteName?{remote:remoteName}:{},...type==='git.commit'?{commitSha:output}:{},output:output.slice(0,4000)},stdout:output.slice(0,4000),exitCode:0};

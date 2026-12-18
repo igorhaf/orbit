@@ -1,0 +1,2881 @@
+{
+  "schemaVersion": 1,
+  "objective": "GOAL - 001 — Implementação, refatoração e conciliação arquitetural integral do Órbita",
+  "originalSpecificationSha256": "e3f119cf59c194f82b0339bb6a40392f723f6d8e7fc0065b5b5bf836280f47",
+  "capturedAt": "2026-12-18T13:02:15.342808+00:00",
+  "git": {
+    "branch": "main",
+    "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "assessmentRule": "VALIDADO comprova o requisito no escopo descrito; PARCIAL conserva trabalho ou evidência insuficiente. Uma referência histórica de outra versão não constitui homologação do estado atual nem de todos os requisitos do componente. As linhas de seção e subseção não são pesos de esforço.",
+  "requirements": [
+    {
+      "id": "1",
+      "title": "Missão integral",
+      "status": "PARCIAL",
+      "scope": "Auditoria, refatorações e integrações realizadas em múltiplas entregas, com alterações locais preservadas.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json"
+      ],
+      "remaining": "Fechar os requisitos parciais e o fluxo integrado sem confundir entrega de componentes com homologação integral.",
+      "components": []
+    },
+    {
+      "id": "2",
+      "title": "Estratégia determinística",
+      "status": "VALIDADO",
+      "scope": "CLI, cache incremental, conciliação e automações reutilizáveis, com referências e evidências. Planejamento de cobertura determinístico e agrupamento de estratégias comprovados no workflow interno somente leitura, com autorização de escopo e revisão final local. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards.",
+      "evidence": [
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_EVALS_VALIDATION.json",
+        "tools/orbit/cli.mjs",
+        "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json"
+      ],
+      "remaining": null,
+      "components": []
+    },
+    {
+      "id": "3",
+      "title": "Fundação da plataforma",
+      "status": "PARCIAL",
+      "scope": "Nove grupos de fonte, runtime e cadastro conciliados em escopos distintos. Cadastro, identidade e saúde local dos quatro ambientes conciliados; produto mínimo gerado e descoberto pelo endpoint normal. Inventário autenticado do host mínimo em execução comprovado pelo consumidor Workspace.",
+      "evidence": [
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/GOAL_001_MINIMAL_PRODUCT_EVIDENCE.json",
+        "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json"
+      ],
+      "remaining": "Completar validação integral da UI.",
+      "components": []
+    },
+    {
+      "id": "3.1",
+      "title": "Orbit Core",
+      "status": "VALIDADO",
+      "scope": "Core canônico e gate aprovado. Produto sintético gerado, API e web compiladas, banco isolado, login e catálogo vazio reais; rotas opcionais de Cards/IA/OAM ausentes. Core 1.19.91 materializa o contrato de inventário assinado no host mínimo.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_MINIMAL_PRODUCT_EVIDENCE.json",
+        "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "core",
+        "scaffold"
+      ]
+    },
+    {
+      "id": "3.2",
+      "title": "Orbit UI",
+      "status": "PARCIAL",
+      "scope": "Projeções verificadas, componentes e fluxos revisados.",
+      "evidence": [
+        "Data Doc/GOAL_001_AGENT_AND_UI_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json"
+      ],
+      "remaining": "Validar integralmente a experiência dos produtos em suas rotas funcionais.",
+      "components": [
+        "ui"
+      ]
+    },
+    {
+      "id": "3.3",
+      "title": "Orbit CLI",
+      "status": "VALIDADO",
+      "scope": "CLI com geração, checks, recuperação, conciliação e artefatos executados.",
+      "evidence": [
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_EVALS_VALIDATION.json",
+        "tools/orbit/cli.mjs"
+      ],
+      "remaining": null,
+      "components": [
+        "cli"
+      ]
+    },
+    {
+      "id": "3.4",
+      "title": "Forge",
+      "status": "VALIDADO",
+      "scope": "Execuções determinística e Codex reais, observabilidade e validação no runtime de engenharia.",
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "forge"
+      ]
+    },
+    {
+      "id": "3.5",
+      "title": "Workspace",
+      "status": "VALIDADO",
+      "scope": "Coordenação autenticada pelo Forge e apresentação no Workspace. Navegador autenticado confirmou trajetória recente de uma demanda determinística, 24 eventos, contexto e evidência de resultado, além do diff histórico assistido.",
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "workspace"
+      ]
+    },
+    {
+      "id": "3.6",
+      "title": "Core Scaffold",
+      "status": "VALIDADO",
+      "scope": "Scaffold aprovado e materializado pelo gerador real em ambiente descartável. 26 arquivos verificados por hash; PostgreSQL e login browser comprovados. Gerador real validou os 27 hashes e o módulo HMAC canônico no host compilado.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "tools/orbit/generate.test.mjs",
+        "Data Doc/GOAL_001_MINIMAL_PRODUCT_EVIDENCE.json",
+        "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "scaffold"
+      ]
+    },
+    {
+      "id": "3.7",
+      "title": "Core Validation Environment",
+      "status": "VALIDADO",
+      "scope": "Gate de validação em dois estágios executado, incluindo testes do Core e lint/build Gastro.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "validation"
+      ]
+    },
+    {
+      "id": "3.8",
+      "title": "Product Registry",
+      "status": "VALIDADO",
+      "scope": "Registro real de quatro aplicações, associação de IDs, caminhos e portas, Core API e catálogos autenticados, capacidades/ações, serviços e bancos distintos. Endpoint real gerou scaffold limpo em products, descobriu e repetiu idempotentemente; projetos com quadros verificados, fixture removida. Inventário HMAC compartilhado comprovado com produto mínimo real isolado, compatibilidade Core e versão do pacote, saúde HTTP e proteção contra replay, audiência incorreta, segredo incorreto e mistura de credenciais. Workspace exibe os 165 plugins visíveis das quatro APIs sem omitir identificadores.",
+      "evidence": [
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_PROJECT_STATE_OBSERVED.json",
+        "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "products"
+      ]
+    },
+    {
+      "id": "3.9",
+      "title": "Source Projection",
+      "status": "VALIDADO",
+      "scope": "Mapeamentos e locks verificados e reparação de drift exercitada.",
+      "evidence": [
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "projection"
+      ]
+    },
+    {
+      "id": "3.10",
+      "title": "DEV, PROD e CONTROL",
+      "status": "VALIDADO",
+      "scope": "Quatro runtimes isolados identificados; Control descontinuado, funções integradas ao Workspace.",
+      "evidence": [
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "AGENTS.md"
+      ],
+      "remaining": null,
+      "components": [
+        "dev",
+        "prod",
+        "control"
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Arquitetura em camadas",
+      "status": "PARCIAL",
+      "scope": "Contratos canônicos e diferenças runtime-owned revisadas; mapa de camadas disponível. Grafo determinístico de importações, dependências de plugins e projeções com rastreabilidade causal; resolução de módulos removidos.",
+      "evidence": [
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json"
+      ],
+      "remaining": "Auditar e resolver dependências de implementação e ciclos de todas as camadas, além das relações de fluxo.",
+      "components": [
+        "presentation",
+        "api_layer",
+        "use_cases",
+        "domain",
+        "ports",
+        "adapters",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Plugins",
+      "status": "PARCIAL",
+      "scope": "Manifests, SDK, registry, catálogo efetivo e composição por produto conciliados. Descoberta autorizada de capacidades e ações; rotas multi-proprietário e guardas de quatro hosts conciliados.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_STATE_RECONCILIATION.json",
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json"
+      ],
+      "remaining": "Homologar lifecycle integral por capacidade e as extensões opcionais restantes.",
+      "components": [
+        "plugin_sdk",
+        "plugins"
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Cards modular",
+      "status": "PARCIAL",
+      "scope": "Cards Base, Workspace Cards e Record Cards separados; cards Rumo com implementações próprias.",
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json"
+      ],
+      "remaining": "Completar extração genérica remanescente e comportamento de tasks/marketplace com plugins opcionais.",
+      "components": [
+        "cards",
+        "workspace_cards",
+        "task_cards",
+        "market_cards",
+        "record_cards"
+      ]
+    },
+    {
+      "id": "7",
+      "title": "CVM",
+      "status": "VALIDADO",
+      "scope": "Revisões, facetas, snapshots de execução e sucessão representadas por contratos e testes; Card real versionado. Revisão seletiva de Desenvolvimento comprovada no Workspace real: mudança de conhecimento revisado avançou a faceta 1→2, preservou conteúdo da faceta, Gestão, revisão-base e execução imutável; replay idempotente e freshness stale.",
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "tools/orbit/card-revisions.postgres.test.mjs",
+        "tools/orbit/card-version-enqueue.test.mjs",
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+      ],
+      "remaining": null,
+      "components": [
+        "cvm",
+        "card_succession"
+      ]
+    },
+    {
+      "id": "8",
+      "title": "PSR",
+      "status": "VALIDADO",
+      "scope": "PSR determinístico registra estado de fonte, versões e hashes de projeção, funcionalidades por IDs de ações e capacidades, contratos, dependências, configuração, validação e Git, separando observações HTTP, plugins, Core, ledger PostgreSQL e OAM. Quatro ambientes observados; 2.297 projeções íntegras, 51 propriedades revisadas, zero pendentes. Estado conhecido conserva limitações explícitas. Inventário Workspace completo de 165 plugins visíveis após correção do filtro de identificadores.",
+      "evidence": [
+        "Data Doc/GOAL_001_PROJECT_STATE_OBSERVED.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "psr"
+      ]
+    },
+    {
+      "id": "9",
+      "title": "PCE",
+      "status": "PARCIAL",
+      "scope": "Grafo de dependências, impacto transitivo, autorização e snapshot causal; GraphRAG de relações declaradas. Dependência obrigatória real e causalidade capturadas na execução integrada. Evidência DA estruturada com rastreabilidade causal disponível para conciliação de impacto. PCE cruza mudanças estruturais e grafo causal com os hashes atuais de registros revisados. Caso Model Router: 68 relações, 11 registros atingidos, três vigentes com revisão contextual e oito desatualizados. A seleção real do manifesto foi reconciliada deterministicamente após revisão KR vigente. O Workspace avançou somente Desenvolvimento de 1 para 2, preservou histórico, rejeitou conhecimento indisponível e retornou estado vigente após reaplicação.",
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json",
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+      ],
+      "remaining": "Completar conflitos semânticos e versionamento seletivo de outras fontes contextuais e propagação entre demandas.",
+      "components": [
+        "pce",
+        "card_dependencies",
+        "dependency_snapshot"
+      ]
+    },
+    {
+      "id": "10",
+      "title": "DSR",
+      "status": "PARCIAL",
+      "scope": "Plano e aplicação controlada com idempotência em fixtures. Conciliação real alinhada gerou evento e métricas DSR no Forge, com filtro autenticado no navegador. DSR alinhado antes e depois da demanda integrada, com vínculos auditados. Uma exigência independente de conhecimento encontrou divergência real em product-registry-health. A revisão 2 passou por KR e preservou a revisão 1. A mesma proposta DSR convergiu para zero divergências; o scaffold já vigente permaneceu igual.",
+      "evidence": [
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_TELEMETRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json"
+      ],
+      "remaining": "Prova de despacho corretivo real vinculado a Card aprovado, para uma divergência que exija execução, sem fabricar drift.",
+      "components": [
+        "dsr"
+      ]
+    },
+    {
+      "id": "11",
+      "title": "PCR",
+      "status": "PARCIAL",
+      "scope": "Catálogo de fontes autorizadas e referências capturadas em manifesto. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+      ],
+      "remaining": "Completar catálogo de dependências, funcionalidades e regras por projeto.",
+      "components": [
+        "pcr",
+        "manifest"
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Context Engine",
+      "status": "PARCIAL",
+      "scope": "Seleção, revalidação e entrega por manifesto exercitadas no fluxo real; memória versionada. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+      ],
+      "remaining": "Validar atualização e continuidade contextual de ponta a ponta em todos os hosts autorizados.",
+      "components": [
+        "ce"
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Context Compiler",
+      "status": "VALIDADO",
+      "scope": "Compilação com critérios, orçamento, referências e métricas, observada em execução real.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "cc"
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Memory Engine",
+      "status": "PARCIAL",
+      "scope": "Recuperação delimitada de referências operacionais e corte temporal validado em PostgreSQL isolado, sem eventos vivos no intervalo. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+      ],
+      "remaining": "Comprovar trajetória real com uso da memória operacional; política de retenção por tipo validada.",
+      "components": [
+        "memory",
+        "historical_manifest"
+      ]
+    },
+    {
+      "id": "15",
+      "title": "Contexto auxiliar",
+      "status": "PARCIAL",
+      "scope": "Builder, Manifest, Bridge, journal, revisão e recuperação versionada existentes. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+      ],
+      "remaining": "Completar continuidade dos hosts, consumo do Knowledge Bridge e homologação operacional de Discovery Journal e Review.",
+      "components": [
+        "bridge",
+        "manifest",
+        "knowledge_record_host"
+      ]
+    },
+    {
+      "id": "16",
+      "title": "RAG",
+      "status": "PARCIAL",
+      "scope": "Lexical, Versioned RAG, GraphRAG e índice incremental conciliados; fallback semântico integrado aos contextos e comprovado com vetores sintéticos e PostgreSQL isolado. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo.",
+      "evidence": [
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+      ],
+      "remaining": "Provedor externo desativado nos quatro ambientes; medir qualidade e seletividade com embeddings reais quando configurados. Faltam evidências integradas de vigência e recuperação histórica.",
+      "components": [
+        "lexical",
+        "semantic",
+        "hybrid",
+        "versioned",
+        "graph",
+        "context_graph",
+        "index"
+      ]
+    },
+    {
+      "id": "17",
+      "title": "Agent Registry",
+      "status": "PARCIAL",
+      "scope": "Perfis de desenvolvimento e configuração de agentes operacionais identificados.",
+      "evidence": [
+        "Data Doc/GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json",
+        "Data Doc/GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json"
+      ],
+      "remaining": "Completar catálogo de competências e critérios por agente e provar controle integral de ferramentas.",
+      "components": [
+        "agent_registry"
+      ]
+    },
+    {
+      "id": "18",
+      "title": "ARP",
+      "status": "PARCIAL",
+      "scope": "Seleção autorizada, manual, determinística e histórico; políticas e recibos compartilhados.",
+      "evidence": [
+        "Data Doc/GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json",
+        "Data Doc/GOAL_001_AGENT_AND_UI_VALIDATION.json",
+        "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+      ],
+      "remaining": "Prova de sugestão semântica em execução real e colaboração linear em todos os caminhos.",
+      "components": [
+        "arp"
+      ]
+    },
+    {
+      "id": "19",
+      "title": "Model Router",
+      "status": "PARCIAL",
+      "scope": "Catálogo vivo, resolução automática por capacidade e alternativa manual validadas com dois modelos reais sobre a mesma revisão e prompt sintético. Escalonamento por falha de capacidade comprovado em fixture determinística; preços desconhecidos preservados como nulos.",
+      "evidence": [
+        "Data Doc/GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json",
+        "Data Doc/GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_EVALS_VALIDATION.json",
+        "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
+        "Data Doc/GOAL_001_LIVE_MODEL_EVALS_REPORT.json"
+      ],
+      "remaining": "Comprovar escalonamento em ocorrência real de insuficiência e ampliar avaliação de qualidade por operação.",
+      "components": [
+        "router"
+      ]
+    },
+    {
+      "id": "20",
+      "title": "Token Budget Manager",
+      "status": "PARCIAL",
+      "scope": "Estimativas, limites, uso cumulativo real e separação entrada/saída/cache por execução. Dois runs reais da mesma revisão: 42.467 tokens acumulados, terceira tentativa bloqueada antes do provedor, recibos consultados no OAM local.",
+      "evidence": [
+        "Data Doc/GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
+        "Data Doc/GOAL_001_OPERATIONAL_BUDGET_EVENTS_VALIDATION.json",
+        "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json"
+      ],
+      "remaining": "Completar limites transversais por etapa e operações sem medição conhecida.",
+      "components": [
+        "budget"
+      ]
+    },
+    {
+      "id": "21",
+      "title": "Context Compactor",
+      "status": "PARCIAL",
+      "scope": "Redução determinística incorporada ao compilador com métricas e regras obrigatórias.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": "Avaliar necessidade de redução semântica em casos insuficientes e registrar método quando aplicada.",
+      "components": [
+        "compactor"
+      ]
+    },
+    {
+      "id": "22",
+      "title": "Agentes operacionais",
+      "status": "PARCIAL",
+      "scope": "Configuração persistente, interface, cadeia e orçamento no escopo comprovado.",
+      "evidence": [
+        "Data Doc/GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json",
+        "Data Doc/GOAL_001_OPERATIONAL_BUDGET_EVENTS_VALIDATION.json"
+      ],
+      "remaining": "Exercitar acionamentos por eventos e ferramentas em todos os módulos assistivos autorizados.",
+      "components": [
+        "operational_agents"
+      ]
+    },
+    {
+      "id": "23",
+      "title": "Execution Orchestrator",
+      "status": "PARCIAL",
+      "scope": "Execuções reais, estados, versão, autorização e resultados.",
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+      ],
+      "remaining": "Completar estados/intervenção e recuperação linear por colaborador em percurso real.",
+      "components": [
+        "orchestrator"
+      ]
+    },
+    {
+      "id": "24",
+      "title": "Codex Bridge",
+      "status": "VALIDADO",
+      "scope": "Execução Codex real versionada e troca de eventos, contexto, diff e resultado comprovados.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "codex"
+      ]
+    },
+    {
+      "id": "25",
+      "title": "Forge Gateway",
+      "status": "VALIDADO",
+      "scope": "Despacho autenticado Workspace → Forge com idempotência e estado de execução demonstrados.",
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "forge",
+        "workspace_remote_runs"
+      ]
+    },
+    {
+      "id": "26",
+      "title": "Workspace Coordinator",
+      "status": "VALIDADO",
+      "scope": "Coordenação por associação de Card, ambiente, versão e execução remota.",
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json"
+      ],
+      "remaining": null,
+      "components": [
+        "workspace"
+      ]
+    },
+    {
+      "id": "27",
+      "title": "Local Tool Executor",
+      "status": "PARCIAL",
+      "scope": "Operações de leitura reais, ferramentas e evidências de execução. Planejamento de cobertura determinístico e agrupamento de estratégias comprovados no workflow interno somente leitura, com autorização de escopo e revisão final local.",
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json"
+      ],
+      "remaining": "Completar broker e catálogos locais para todas as categorias de ferramentas e recursos do plano.",
+      "components": [
+        "tools"
+      ]
+    },
+    {
+      "id": "28",
+      "title": "Tool Broker e Adapters",
+      "status": "PARCIAL",
+      "scope": "Ferramentas registradas, autorização e adaptadores de execução existentes.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": "Inventariar autorização/descoberta e contrato de saída por ferramenta e prova de consumo por agentes.",
+      "components": [
+        "tools",
+        "adapters"
+      ]
+    },
+    {
+      "id": "29",
+      "title": "MCP",
+      "status": "PARCIAL",
+      "scope": "Fluxo técnico moderno com provedor real, fluxo histórico com sessão e cliente sintético autenticados.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json"
+      ],
+      "remaining": "Homologação externa do caminho histórico aguarda autorização específica para fixture sintética após recusa automática de egress.",
+      "components": [
+        "mcp",
+        "bridge"
+      ]
+    },
+    {
+      "id": "30",
+      "title": "Infraestrutura de execução",
+      "status": "PARCIAL",
+      "scope": "Filas, workers, controle de ausência de sessão, contratos versionados e execução real.",
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json"
+      ],
+      "remaining": "Provar todas as etapas da recuperação progressiva incluindo colaborador e intervenção no fluxo real.",
+      "components": [
+        "orchestrator",
+        "controlled_recovery"
+      ]
+    },
+    {
+      "id": "31",
+      "title": "MDD",
+      "status": "PARCIAL",
+      "scope": "Geração MDD canônica e materialização de produto mínimo comprovadas em runtime isolado, além de templates e manifests.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "tools/orbit/generate.test.mjs",
+        "Data Doc/GOAL_001_MINIMAL_PRODUCT_EVIDENCE.json"
+      ],
+      "remaining": "Completar integração de modelos de domínio à geração e evolução.",
+      "components": [
+        "scaffold",
+        "projection"
+      ]
+    },
+    {
+      "id": "32",
+      "title": "Diff Analyzer",
+      "status": "PARCIAL",
+      "scope": "DA compara baseline Git com fontes atuais por AST, símbolos, assinaturas públicas e rotas declaradas, implementações, riscos, migrações, projeções, grafo causal de importações/dependências e seleção de testes. Prova real 100 símbolos, 18 contratos alterados ou sob revisão, 98 implementações, 40 projeções, 75 arquivos impactados; OAM exibiu os contadores. Validation Engine executou seleção focal; Integration Gate consumiu recibo estrutural e aprovou candidato. PCE e DSR consomem a trilha de DA e correlacionam fontes revisadas com hashes atuais; Integration Gate reutiliza a análise de impacto na inspeção de promoção com contratos de conhecimento.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATION_GATE_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+        "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json"
+      ],
+      "remaining": "Completar interpretação semântica, dependências dinâmicas e efeitos comportamentais quando pertinentes; homologar promoção integral.",
+      "components": [
+        "diff"
+      ]
+    },
+    {
+      "id": "33",
+      "title": "Validation Engine",
+      "status": "VALIDADO",
+      "scope": "Checks independentes e gate de Core, validação objetiva SQL e typecheck após execução real. Execução real de nove checks direcionados em quatro consumidores, 177 testes aprovados e 18 skips.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "independent_validation"
+      ]
+    },
+    {
+      "id": "34",
+      "title": "Evals",
+      "status": "VALIDADO",
+      "scope": "Suíte retrospectiva de oito casos, suíte sintética congelada com dois candidatos reais, seis critérios objetivos aprovados por candidato, identidade de entrada/configuração e esforço padrão verificada, consumo medido e orientação limitada ao caso. CLI reproduz a comparação por hashes.",
+      "evidence": [
+        "Data Doc/GOAL_001_EVALS_VALIDATION.json",
+        "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
+        "Data Doc/GOAL_001_LIVE_MODEL_EVALS_REPORT.json",
+        "Data Doc/GOAL_001_LIVE_MODEL_EVALS_SUITE.json",
+        "Data Doc/GOAL_001_LIVE_MODEL_EVALS_OBSERVATIONS.json"
+      ],
+      "remaining": null,
+      "components": [
+        "evals"
+      ]
+    },
+    {
+      "id": "35",
+      "title": "Integration Gate",
+      "status": "VALIDADO",
+      "scope": "Bloqueio e reapreciação por evidência; adapter Git e operações gerenciadas testados. Gate real aprovou candidato Model Router de um arquivo com nove verificações importadas, análise estrutural e rastreabilidade; sem commit ou promoção.",
+      "evidence": [
+        "Data Doc/GOAL_001_INTEGRATION_GATE_EVIDENCE.json",
+        "Data Doc/GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json",
+        "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "gate"
+      ]
+    },
+    {
+      "id": "36",
+      "title": "Conciliação compartilhada",
+      "status": "PARCIAL",
+      "scope": "Projeções íntegras, 51 caminhos de ownership revisados, contratos e DSR determinísticos.",
+      "evidence": [
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": "Reduzir wrappers e duplicação remanescente, completar cobertura de contratos de camada.",
+      "components": [
+        "projection"
+      ]
+    },
+    {
+      "id": "37",
+      "title": "Git e CI/CD",
+      "status": "PARCIAL",
+      "scope": "Vínculo de evidências ao Git, gate e integração gerenciada, sem promoção.",
+      "evidence": [
+        "Data Doc/GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATION_GATE_EVIDENCE.json"
+      ],
+      "remaining": "Homologar release/CI/CD e políticas de integração remota no escopo autorizado.",
+      "components": [
+        "git"
+      ]
+    },
+    {
+      "id": "38",
+      "title": "KR",
+      "status": "VALIDADO",
+      "scope": "Registros versionados revisados, reconciliação com fonte, check e evidências persistidas. KR com recibo autenticado registra criação real e dez fontes revisadas. Registro pós-run sela o vínculo autenticado Workspace/Forge e o manifesto da mesma demanda.",
+      "evidence": [
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_RECEIPT.json",
+        "Data Doc/GOAL_001_DSR_RECEIPT.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "kr",
+        "knowledge_records"
+      ]
+    },
+    {
+      "id": "39",
+      "title": "OKE",
+      "status": "PARCIAL",
+      "scope": "Índice SQLite incremental, 4524 documentos na última captura, registros versionados consumidos pelo Context Engine e exportação de snapshot. Índice e consulta real registrados no OAM; recuperação do novo registro revisado em SQLite com uma referência vigente. Registro revisado incluído no manifesto real; indexação e recuperação posteriores ligadas ao mesmo run. PCE e DSR passaram a consultar registros de conhecimento revisados e hashes observados durante a conciliação; a revisão real de saúde convergiu e preservou história. Conhecimento revisado consumido também na inspeção de consistência da última execução no Workspace. A revisão seletiva técnica foi efetivamente realizada e registrada.",
+      "evidence": [
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json",
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+      ],
+      "remaining": "Completar consumidores ARP e geração, validação transversal e governança de vigência histórica.",
+      "components": [
+        "oke",
+        "knowledge_bank",
+        "knowledge_record_host"
+      ]
+    },
+    {
+      "id": "40",
+      "title": "Architecture Registry",
+      "status": "PARCIAL",
+      "scope": "120 componentes, 197 relações, estrutura recursiva, interface esperada, autoria, versões, fontes, evidências e telemetria. Navegação real confirmada. Vínculos de telemetria PSR, KR, OKE e DA acrescentados ao registro. Fluxo integrado ampliado para 210 relações e evidências da execução real.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+      ],
+      "remaining": "Completar referências individuais de contratos, dependências, histórico e validação de todos os componentes.",
+      "components": [
+        "architecture"
+      ]
+    },
+    {
+      "id": "41",
+      "title": "OAM",
+      "status": "VALIDADO",
+      "scope": "Estrutura e telemetria independentes; agregação Forge, interface Workspace, quatro fontes autenticadas disponíveis.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": [
+        "oam"
+      ]
+    },
+    {
+      "id": "42",
+      "title": "Telemetry Engine",
+      "status": "PARCIAL",
+      "scope": "Telemetria persistida existente, coleta de quatro fontes, DSR com recibo autenticado, agregação e polling. A recuperação semântica passou a projetar metadados vinculados ao manifesto persistido. PSR emite fase de saúde observada com seis contadores limitados, preservando contratos históricos.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_TELEMETRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json"
+      ],
+      "remaining": "Cobrir I/O, throughput por aresta, recursos/cache e retenção.",
+      "components": [
+        "telemetry",
+        "metrics"
+      ]
+    },
+    {
+      "id": "43",
+      "title": "Métricas por componente",
+      "status": "PARCIAL",
+      "scope": "Métricas próprias do DSR observadas no OAM: conciliação, divergências, convergência, lotes, encaminhamentos e duração. Demais métricas de execução e IA registradas conforme disponibilidade. O evento semântico é derivado do manifesto com estado da tentativa e modelo; confirmado em PostgreSQL isolado. Contadores específicos de PSR, KR, OKE e DA são mapeados no OAM com proveniência; DA real correlacionado ao run. Contadores de serviço, banco, migração, identidade Core, isolamento e cadastro consultados no navegador real. Dez contadores estruturais e de seleção DA consultados na interface real. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards.",
+      "evidence": [
+        "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_TELEMETRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json"
+      ],
+      "remaining": "Completar métricas I/O, associações de contratos afetados, retenção e os contadores individuais remanescentes.",
+      "components": [
+        "metrics"
+      ]
+    },
+    {
+      "id": "44",
+      "title": "Interfaces de monitoramento",
+      "status": "PARCIAL",
+      "scope": "Mapa, árvore, dashboard, filtro DSR, métricas persistidas e trajetória real por Card/run no navegador. Filtro de recuperação semântica autenticado; quatro fontes disponíveis. Navegador confirmou filtros PSR, KR, OKE e DA, captura PSR mais recente e filtro de diff por Card/run. Vínculo de 24 eventos da mesma demanda e abertura por run no console real. Navegador confirmou seis contadores adicionais de saúde do PSR e quatro fontes disponíveis. Navegador confirmou evento e métricas da fase structural_impact_analyzed. O painel de impacto do Card no Workspace passou a consultar e registrar revisão de consistência da última execução. API, projeção de diagramas e comportamento de versionamento foram verificados no ambiente ativo.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_TELEMETRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+      ],
+      "remaining": "Completar filtros de quadro/tipo de operação, séries e todos os cenários assistidos.",
+      "components": [
+        "structural_view",
+        "operational_view",
+        "dashboard"
+      ]
+    },
+    {
+      "id": "45",
+      "title": "Diagramas obrigatórios",
+      "status": "VALIDADO",
+      "scope": "17 fluxos do §45 e 8 diagramas orientados pelos anexos gerados deterministicamente do registro; projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null,
+      "components": [
+        "architecture"
+      ]
+    },
+    {
+      "id": "46",
+      "title": "Prompt Engine",
+      "status": "PARCIAL",
+      "scope": "Plugin Prompts, sessão, assistência Rumo e execução Workspace; caminhos modernos e históricos conciliados em código.",
+      "evidence": [
+        "Data Doc/GOAL_001_PROMPT_ENGINE_RECONCILIATION_VALIDATION.json",
+        "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json"
+      ],
+      "remaining": "Homologar MCP externo histórico e completar extração de wrappers que ainda pertencem aos hosts.",
+      "components": [
+        "prompt_engine"
+      ]
+    },
+    {
+      "id": "47",
+      "title": "Console Workspace",
+      "status": "PARCIAL",
+      "scope": "Captura versionada, autorun, pausa e retomada, consumo e vínculo ao OAM em teste controlado; API real de monitoramento. Console real de run existente exibiu conhecimento, trajetória e diff histórico, sem reiniciar reconciliação.",
+      "evidence": [
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+      ],
+      "remaining": "Iniciar e concluir uma demanda assistida nova pelo console com as autorizações e provedor disponíveis.",
+      "components": [
+        "workspace",
+        "oam"
+      ]
+    },
+    {
+      "id": "48",
+      "title": "Práticas transversais",
+      "status": "PARCIAL",
+      "scope": "Context Engineering, harness, guardrails e determinismo exercitados por múltiplas entregas.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_EVALS_VALIDATION.json"
+      ],
+      "remaining": "Consolidar LLMOps e agentes colaboradores sobre o fluxo integrado real.",
+      "components": []
+    },
+    {
+      "id": "49",
+      "title": "Produtos e plugins",
+      "status": "PARCIAL",
+      "scope": "Quatro APIs e frontends mantidos, contratos conciliados, ownership revisado e integração de Cards; dados preservados. Catálogo real e configuração comparados, migrações alinhadas nos quatro bancos, legado permanece arquivado e projeto sem quadro não é publicado. Produto mínimo isolado apresenta inventário assinado e saúde ao consumidor Workspace.",
+      "evidence": [
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
+        "Data Doc/GOAL_003_RUMO_OLX_IMPLEMENTATION.md",
+        "Data Doc/GOAL_007_REPORT.md",
+        "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json"
+      ],
+      "remaining": "Executar matriz funcional completa das integrações disponíveis; externos sujeitos a fixtures e credenciais autorizadas, sem operações reais indevidas.",
+      "components": [
+        "workspace",
+        "forge",
+        "rumo",
+        "gastro",
+        "vault",
+        "settings",
+        "notifications",
+        "spider",
+        "olx"
+      ]
+    },
+    {
+      "id": "50",
+      "title": "Automações determinísticas",
+      "status": "PARCIAL",
+      "scope": "CLI, geração, testes, OKE, DSR, catálogo, arquitetura e verificação reutilizáveis. Verificação repetível PSR com `--live-health` e geração limpa pelo endpoint de provisionamento. Seleção determinística por grafo de dependências, categorias de teste e fallback conservador; execução real em quatro consumidores. Planejamento de cobertura determinístico e agrupamento de estratégias comprovados no workflow interno somente leitura, com autorização de escopo e revisão final local. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards.",
+      "evidence": [
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "tools/orbit/cli.mjs",
+        "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json"
+      ],
+      "remaining": "Comprovar automações restantes de seleção de testes afetados e regressão integral a partir dos impactos.",
+      "components": []
+    },
+    {
+      "id": "51",
+      "title": "Estratégia de testes",
+      "status": "PARCIAL",
+      "scope": "Testes Core e de scaffold, PostgreSQL isolado, build real e browser do produto mínimo, além das validações por runtime e execuções reais.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_MINIMAL_PRODUCT_EVIDENCE.json",
+        "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json"
+      ],
+      "remaining": "Consolidar regressão e segurança globais pertinentes por produto sem somar suítes sobrepostas.",
+      "components": []
+    },
+    {
+      "id": "52",
+      "title": "Fluxo integrado obrigatório",
+      "status": "VALIDADO",
+      "scope": "Percurso end-to-end determinístico em demanda real: CVM, PSR, PCE, DSR, PCR/CE, RAG/OKE, compilação, ARP, executor LTE, validação, evidência Git, KR, OKE, Registry, OAM e console. MR/TBM com provedor, Codex Bridge, DA de escrita e IG de integração são condicionalmente não aplicáveis à leitura. Prova assistida anterior preservada.",
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATION_GATE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+      ],
+      "remaining": null,
+      "components": []
+    },
+    {
+      "id": "53",
+      "title": "Documentação obrigatória",
+      "status": "PARCIAL",
+      "scope": "Três documentos principais e recibos atualizados, com histórico preservado.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/COVERAGE_REPORT.md",
+        "Data Doc/PROGRESS.md",
+        "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+      ],
+      "remaining": "Selar revisão final e reindexar as fontes ao concluir as pendências.",
+      "components": []
+    },
+    {
+      "id": "54",
+      "title": "Relatório principal",
+      "status": "PARCIAL",
+      "scope": "Relatório histórico e dicionário estrutural disponíveis; matriz explicitamente vinculada ao Goal.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+      ],
+      "remaining": "Consolidar resumo final, validação visual por cenário e pendências finais.",
+      "components": []
+    },
+    {
+      "id": "55",
+      "title": "Artefatos estruturados",
+      "status": "VALIDADO",
+      "scope": "Registro, relações, diagramas, matriz de cobertura, validações e snapshot versionáveis.",
+      "evidence": [
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+        "Data Doc/GOAL_001_COVERAGE_MATRIX.json"
+      ],
+      "remaining": null,
+      "components": []
+    },
+    {
+      "id": "56",
+      "title": "Definition of Done",
+      "status": "PARCIAL",
+      "scope": "Diversas responsabilidades com evidências válidas no escopo indicado.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": "Há requisitos essenciais ainda parciais e ausência de prova integral. Goal ativo.",
+      "components": []
+    },
+    {
+      "id": "57",
+      "title": "Saída final",
+      "status": "PARCIAL",
+      "scope": "Sínteses intermediárias concisas com estado e pendências.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md"
+      ],
+      "remaining": "Entregar síntese final após fechamento do Goal.",
+      "components": []
+    }
+  ],
+  "integratedFlow": {
+    "singleEndToEndProven": true,
+    "realCodexEvidence": "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+    "realDeterministicEvidence": "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+    "steps": [
+      {
+        "step": 1,
+        "title": "Criação ou seleção de demanda",
+        "status": "VALIDADO",
+        "scope": "Card Codex real identificado e executado.",
+        "evidence": [
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 2,
+        "title": "Versionamento CVM",
+        "status": "VALIDADO",
+        "scope": "Revisões do Card e das facetas capturadas no mesmo run.",
+        "evidence": [
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
+          "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 3,
+        "title": "Identificação PSR",
+        "status": "VALIDADO",
+        "scope": "PSR observado antes do run real, recibo autenticado com quatro fontes e zero divergências de projeção, associado à demanda preservando a data. Status operacional NOT_VERIFIED mantido.",
+        "evidence": [
+          "Data Doc/GOAL_001_PROJECT_STATE_OBSERVED.json",
+          "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 4,
+        "title": "Consistência PCE",
+        "status": "VALIDADO",
+        "scope": "Dependência obrigatória de Card real, causalidade de impacto, captura versão 2 e revalidação no fluxo executado. Revisão, hash e contagem transitiva persistidos.",
+        "evidence": [
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+          "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
+          "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json",
+          "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
+          "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 5,
+        "title": "Reconciliação DSR",
+        "status": "VALIDADO",
+        "scope": "Conciliação DSR real alinhada antes e depois da mesma execução, sem necessidade de ação corretiva. Recibos vinculados e replay idempotente.",
+        "evidence": [
+          "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_DSR_TELEMETRY_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+          "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
+          "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 6,
+        "title": "Contexto PCR/CE",
+        "status": "VALIDADO",
+        "scope": "Manifesto e material capturados para o run Codex real.",
+        "evidence": [
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 7,
+        "title": "Recuperação RAG/OKE",
+        "status": "VALIDADO",
+        "scope": "Registro OKE revisado e vigente selecionado no mesmo manifesto real; seis trechos recuperados e incluídos, consulta prévia vinculada.",
+        "evidence": [
+          "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+          "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+          "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
+          "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+          "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
+          "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 8,
+        "title": "Compilação e compactação",
+        "status": "VALIDADO",
+        "scope": "Compilador registrou material e orçamento no run.",
+        "evidence": [
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 9,
+        "title": "Seleção ARP",
+        "status": "VALIDADO",
+        "scope": "Agente principal e modelo registrado no histórico real do Card.",
+        "evidence": [
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 10,
+        "title": "Seleção MR",
+        "status": "VALIDADO",
+        "scope": "Seleção automática por capacidade e alternativa manual comprovadas no worker real com catálogo vivo, mesmo Card/revisão e agente. Escalonamento por falha de capacidade validado em fixture determinística.",
+        "evidence": [
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json",
+          "Data Doc/GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+          "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
+          "Data Doc/GOAL_001_LIVE_MODEL_EVALS_REPORT.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 11,
+        "title": "Controle TBM",
+        "status": "VALIDADO",
+        "scope": "Recibo real do provedor em dois runs isolados, orçamento acumulado por revisão e bloqueio pré-provedor da terceira tentativa, OAM local mostrou estimativas e medições.",
+        "evidence": [
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+          "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 12,
+        "title": "Execução",
+        "status": "VALIDADO",
+        "scope": "Run Codex real e run determinístico real terminados com sucesso.",
+        "evidence": [
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 13,
+        "title": "Ferramentas LTE",
+        "status": "VALIDADO",
+        "scope": "Operações reais, MCP e verificação de escopo do run Codex.",
+        "evidence": [
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 14,
+        "title": "Codex Bridge",
+        "status": "VALIDADO",
+        "scope": "Comunicação real de execução Codex, eventos MCP e resultado.",
+        "evidence": [
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 15,
+        "title": "Diff Analyzer",
+        "status": "VALIDADO",
+        "scope": "Diff de código real no run Codex, arquivos e hashes capturados. OAM passou a correlacionar a captura de diff do mesmo run e Card com contagem de arquivos persistida.",
+        "evidence": [
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 16,
+        "title": "Validação independente",
+        "status": "VALIDADO",
+        "scope": "TypeScript do Forge e consulta PostgreSQL de regressão no percurso associado.",
+        "evidence": [
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 17,
+        "title": "Integration Gate",
+        "status": "VALIDADO",
+        "scope": "Gate bloqueado e reapreciado com run/Card correspondente; não houve integração.",
+        "evidence": [
+          "Data Doc/GOAL_001_INTEGRATION_GATE_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 18,
+        "title": "Evidências Git",
+        "status": "VALIDADO",
+        "scope": "HEAD, arquivos, hashes e revisão associados ao candidato do mesmo run.",
+        "evidence": [
+          "Data Doc/GOAL_001_INTEGRATION_GATE_EVIDENCE.json",
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 19,
+        "title": "KR",
+        "status": "VALIDADO",
+        "scope": "KR revisado criado após a mesma execução com identidade autenticada de origem, manifesto e revisão dentro do registro, vinculado no OAM.",
+        "evidence": [
+          "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+          "Data Doc/GOAL_001_MEMORY_ENGINE_RECEIPT.json",
+          "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 20,
+        "title": "OKE/Architecture Registry",
+        "status": "VALIDADO",
+        "scope": "OKE atualizou índice e recuperou o registro pós-run com contadores vinculados. Registry atualizado com fluxo integral e referências da prova; leitura sem alteração de código dispensa novos componentes.",
+        "evidence": [
+          "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+          "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+          "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 21,
+        "title": "OAM",
+        "status": "VALIDADO",
+        "scope": "Eventos reais do run Codex e fontes observadas no OAM. PSR, KR, OKE e DA com contadores e filtro de Card/run em navegador real.",
+        "evidence": [
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+        ],
+        "remaining": null
+      },
+      {
+        "step": 22,
+        "title": "Workspace",
+        "status": "VALIDADO",
+        "scope": "Navegador real exibiu percurso do Card no console e OAM, os 24 eventos, registro contextual e diff histórico de run Codex; sem chamada externa de reconciliação.",
+        "evidence": [
+          "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+          "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+          "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+          "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+        ],
+        "remaining": null
+      }
+    ],
+    "deterministicBranch": {
+      "status": "VALIDADO",
+      "receipt": "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+      "evidence": "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+      "runId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+      "conditional": [
+        "Modelo e consumo IA",
+        "Codex Bridge",
+        "Diff de alteração de código",
+        "Integração Git de mudanças"
+      ],
+      "reason": "Execução determinística de leitura, sem alterações de código ou necessidade de provedor."
+    },
+    "assistedBranch": {
+      "status": "PARCIAL",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
+        "Data Doc/GOAL_001_LIVE_MODEL_EVALS_REPORT.json"
+      ],
+      "remaining": "A seleção MR e orçamento TBM foram provados em Card isolado com provedor real. Ainda falta ligar toda a trajetória assistida a um único run operacional de Workspace, com escalonamento diante de insuficiência real e MCP autorizado."
+    }
+  },
+  "registry": {
+    "source": "workspace/app/apps/web/public/architecture-registry.json",
+    "nodeCount": 121,
+    "relationCount": 219,
+    "viewCount": 25
+  },
+  "subRequirements": [
+    {
+      "id": "5.1",
+      "title": "Plugin Registry",
+      "status": "VALIDADO",
+      "scope": "Catálogo efetivo e declarações reconciliados.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_STATE_RECONCILIATION.json",
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "5.2",
+      "title": "Plugin SDK",
+      "status": "VALIDADO",
+      "scope": "Contrato compartilhado e gate de compatibilidade.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_STATE_RECONCILIATION.json",
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "5.3",
+      "title": "Plugin Manifest",
+      "status": "VALIDADO",
+      "scope": "Manifestos e versões verificados.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_STATE_RECONCILIATION.json",
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "5.4",
+      "title": "Plugin Lifecycle",
+      "status": "PARCIAL",
+      "scope": "Instalação e estado habilitado registrados. Ativação valida dependências transitivas antes da persistência, remoção e reativação exercitadas no registro real isolado.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_STATE_RECONCILIATION.json",
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json"
+      ],
+      "remaining": "Homologar instalação, inicialização, configuração e atualização completas por capacidade."
+    },
+    {
+      "id": "5.5",
+      "title": "Dependency Resolution",
+      "status": "VALIDADO",
+      "scope": "Dependências e compatibilidade verificadas no gate Core.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_STATE_RECONCILIATION.json",
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "5.6",
+      "title": "Capability Registry",
+      "status": "VALIDADO",
+      "scope": "Catálogo de capacidades e configuração disponível. Descoberta de capacidades e ações ativas filtradas por permissões efetivas e projeto. Autorização reavaliada na execução; catálogos autenticados dos quatro runtimes e consumo do assistente Rumo comprovados.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_STATE_RECONCILIATION.json",
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json"
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "5.7",
+      "title": "Host Adapter",
+      "status": "PARCIAL",
+      "scope": "Adaptadores e projeções revisados. Adaptador comum de rotas com aliases e sobreposições explícitas do host nos quatro runtimes.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_STATE_RECONCILIATION.json",
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json"
+      ],
+      "remaining": "Completar fronteiras dos demais wrappers específicos."
+    },
+    {
+      "id": "5.8",
+      "title": "Extension Points",
+      "status": "PARCIAL",
+      "scope": "Contratos e componentes de extensão existentes. Rotas compartilhadas com todos os proprietários declarados, inclusive desinstalados. Negação operacional comprovada em amostras de Forge e Gastro.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_STATE_RECONCILIATION.json",
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json"
+      ],
+      "remaining": "Homologar extensões opcionais de interface e eventos restantes."
+    },
+    {
+      "id": "15.1",
+      "title": "Context Registry",
+      "status": "VALIDADO",
+      "scope": "Fontes e manifesto de contexto versionado. Catálogo funcional por projeto no GET /execution/catalog?include_context=true: metadados autorizados de documentos, versão, hash, dependências, configuração, candidatos explícitos e referências revisadas indisponíveis. Forge e Workspace verificaram 11 documentos e três candidatos vigentes por projeto; os hosts de produto negam a rota por política. Após KR e registro explícito, seis candidatos vigentes em cada host, uma referência ampla histórica indisponível.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_GATE_RECEIPT.json"
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "15.2",
+      "title": "Context Builder",
+      "status": "VALIDADO",
+      "scope": "Composição e revalidação exercitadas em Card real.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "15.3",
+      "title": "Context Manifest",
+      "status": "VALIDADO",
+      "scope": "Captura imutável e hash no run real.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "15.4",
+      "title": "Context Delivery",
+      "status": "VALIDADO",
+      "scope": "Material compilado entregue em execução real.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "15.5",
+      "title": "Context Runtime",
+      "status": "PARCIAL",
+      "scope": "Sessões, versões e revalidação. Revalidação em lote preserva autorização, revisão e indisponibilidade de Cards, com teste de três referências.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+      ],
+      "remaining": "Continuar a homologação de recuperação de todos os hosts autorizados."
+    },
+    {
+      "id": "15.6",
+      "title": "Context Bridge",
+      "status": "VALIDADO",
+      "scope": "Consulta autenticada observada pelo Codex real.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "15.7",
+      "title": "Knowledge Bridge",
+      "status": "PARCIAL",
+      "scope": "Recuperação autorizada de registros.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": "Consumo pelos demais componentes."
+    },
+    {
+      "id": "15.8",
+      "title": "Knowledge Retrieval",
+      "status": "VALIDADO",
+      "scope": "Seleção lexical e relacional no escopo documentado.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "15.9",
+      "title": "Knowledge Retention",
+      "status": "VALIDADO",
+      "scope": "Persistência e atualidade explícitas. Política compartilhada por categoria, expiração de cache após 30 dias de inatividade, seleção limitada de memória anterior autorizada, histórico de evidência imutável e recuperação somente de revisão vigente. Expurgo do cache e preservação das tabelas de evidência comprovados com migrations reais em PostgreSQL isolado.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_GATE_RECEIPT.json"
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "15.10",
+      "title": "Discovery Journal",
+      "status": "IMPLEMENTADO",
+      "scope": "Journal versionado existente.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": "Homologação de descobertas em operação real."
+    },
+    {
+      "id": "15.11",
+      "title": "Discovery Review",
+      "status": "IMPLEMENTADO",
+      "scope": "Revisão e ACL de descoberta existentes.",
+      "evidence": [
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+      ],
+      "remaining": "Provar promoção por fluxo operacional completo."
+    },
+    {
+      "id": "16.1",
+      "title": "Lexical Retrieval",
+      "status": "VALIDADO",
+      "scope": "Busca lexical real e evidência de seleção.",
+      "evidence": [
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "16.2",
+      "title": "Semantic Retrieval",
+      "status": "PARCIAL",
+      "scope": "Serviço comum de embeddings acoplado ao contexto com autorização explícita, 16 chunks no máximo, cache isolado, seleção capturada e revalidada. Prova sintética e banco real isolado.",
+      "evidence": [
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+        "packages/orbit-core/src/plugins/ai/embeddings.ts",
+        "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
+        "packages/orbit-core/src/plugins/ai/knowledge-retrieval.spec.ts",
+        "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json"
+      ],
+      "remaining": "Homologação do provedor real requer credencial e ativação explicitamente configuradas; sem chamada externa nesta execução."
+    },
+    {
+      "id": "16.3",
+      "title": "Hybrid RAG",
+      "status": "PARCIAL",
+      "scope": "Lexical e GraphRAG precedem o fallback semântico; evidência de que o provedor é dispensado quando existe correspondência lexical e de que replay não repete chamadas.",
+      "evidence": [
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+        "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json"
+      ],
+      "remaining": "Medir qualidade e seletividade usando embeddings reais quando disponíveis; recuperação dinâmica do Bridge permanece lexical-relacional."
+    },
+    {
+      "id": "16.4",
+      "title": "Versioned RAG",
+      "status": "PARCIAL",
+      "scope": "Versões e hashes de referências registrados. Catálogo autorizado informa candidatos vigentes e registros revisados indisponíveis.",
+      "evidence": [
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+      ],
+      "remaining": "Consulta explícita de histórico e vigência em todos os consumidores."
+    },
+    {
+      "id": "16.5",
+      "title": "GraphRAG",
+      "status": "VALIDADO",
+      "scope": "Relação e expansão comprovadas no schema PostgreSQL isolado.",
+      "evidence": [
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "16.6",
+      "title": "Context Graph",
+      "status": "PARCIAL",
+      "scope": "Relações declaradas, impacto e proveniência.",
+      "evidence": [
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json"
+      ],
+      "remaining": "Descoberta e conciliação das dependências restantes de código/domínio."
+    },
+    {
+      "id": "16.7",
+      "title": "Indexing Engine",
+      "status": "VALIDADO",
+      "scope": "Índice SQLite incremental, atualização seletiva e snapshot.",
+      "evidence": [
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "39.1",
+      "title": "Demandas",
+      "status": "PARCIAL",
+      "scope": "Cards e execuções versionados, registros de execução e KR. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas.",
+      "evidence": [
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+      ],
+      "remaining": "Consumo completo das dependências de demandas por OKE."
+    },
+    {
+      "id": "39.2",
+      "title": "Conhecimento funcional",
+      "status": "PARCIAL",
+      "scope": "Documentação e fontes indexadas.",
+      "evidence": [
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json"
+      ],
+      "remaining": "Catálogo funcional vigente por produto com regras e autoridade."
+    },
+    {
+      "id": "39.3",
+      "title": "Conhecimento arquitetural",
+      "status": "PARCIAL",
+      "scope": "Architecture Registry, documentos e registros versionados.",
+      "evidence": [
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json"
+      ],
+      "remaining": "Completar estados, contratos e referências individuais."
+    },
+    {
+      "id": "39.4",
+      "title": "Conhecimento de engenharia",
+      "status": "VALIDADO",
+      "scope": "Registros revisados de entregas e evidências.",
+      "evidence": [
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "39.5",
+      "title": "Evolução e proveniência",
+      "status": "VALIDADO",
+      "scope": "Hashes, versionamento de registros e snapshots.",
+      "evidence": [
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "39.6",
+      "title": "Persistência",
+      "status": "VALIDADO",
+      "scope": "JSON versionado e índice SQLite operacional.",
+      "evidence": [
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "39.7",
+      "title": "Reutilização operacional",
+      "status": "PARCIAL",
+      "scope": "Recuperação pelo contexto real e fixtures. PCE e DSR consultam registros revisados no fluxo real; gate reutiliza impacto em promoção. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas.",
+      "evidence": [
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+        "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json",
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+      ],
+      "remaining": "Completar consumo efetivo pelos demais componentes enumerados."
+    },
+    {
+      "id": "44.1",
+      "title": "Mapa interativo",
+      "status": "PARCIAL",
+      "scope": "Grafo, hierarquia recursiva, filtros, zoom, detalhes e browser real.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json"
+      ],
+      "remaining": "I/O efetivamente medido por conexão e histórico completo por componente."
+    },
+    {
+      "id": "44.2",
+      "title": "Dashboard consolidado",
+      "status": "PARCIAL",
+      "scope": "Janela, métricas agregadas, filtros por produto/componente/agente/modelo/Card/run.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json"
+      ],
+      "remaining": "Séries históricas, filtro quadro e tipo de operação, e navegação completa de indicadores."
+    },
+    {
+      "id": "44.3",
+      "title": "Observabilidade por Card",
+      "status": "PARCIAL",
+      "scope": "Trajetória de 51 eventos reais do mesmo Card/run confirmada em navegador autenticado; API e UI concordaram integralmente. O console real apresentou fonte revisada, 24 eventos correlacionados e diff histórico. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+      ],
+      "remaining": "Completar custos e testes ao vivo para o percurso assistido e todas as variantes."
+    },
+    {
+      "id": "44.4",
+      "title": "Dashboards de produto",
+      "status": "PARCIAL",
+      "scope": "Consumo e eventos de produto disponíveis pela coleta nativa.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json"
+      ],
+      "remaining": "Integrações e telas assistivas restantes quando pertinentes."
+    },
+    {
+      "id": "45.1",
+      "title": "Ecossistema integral",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.2",
+      "title": "Core, UI, CLI, Forge e Workspace",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.3",
+      "title": "Ambientes, runtimes e isolamento",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.4",
+      "title": "Ecossistema de plugins",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.5",
+      "title": "Governança, Cards e versionamento",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.6",
+      "title": "PSR, PCE e DSR",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.7",
+      "title": "PCR, CE, CC e Memory Engine",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.8",
+      "title": "Hybrid RAG, Versioned RAG e GraphRAG",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.9",
+      "title": "Agent Registry e resolução",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.10",
+      "title": "Router, orçamento e compactação",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.11",
+      "title": "Orquestração e Codex Bridge",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.12",
+      "title": "Ferramentas, adapters e MCP",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.13",
+      "title": "MDD, Diff Analyzer e conciliação",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.14",
+      "title": "Validação, gate, Git e releases",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.15",
+      "title": "KR, OKE e Architecture Registry",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.16",
+      "title": "OAM e telemetria",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "45.17",
+      "title": "Demanda ao conhecimento",
+      "status": "VALIDADO",
+      "scope": "Fluxo determinístico no catálogo versionado, com teste de layout e projeção sincronizada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "workspace/app/apps/web/public/architecture-registry.json",
+        "Data Doc/ARCHITECTURE_DIAGRAMS.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "50.1",
+      "title": "Auditoria e inventário",
+      "status": "VALIDADO",
+      "scope": "Preflight e catálogo de arquitetura.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "50.2",
+      "title": "Registro de componentes",
+      "status": "VALIDADO",
+      "scope": "Metadados canônicos e geração verificável.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "50.3",
+      "title": "Análise de dependências",
+      "status": "PARCIAL",
+      "scope": "Grafo de Cards e relações declaradas. Grafo de importações, dependências declaradas e projeções com trilha causal; módulo removido mantém consumidor identificável. DA→PCE comprovou 68 relações causais do Model Router em 11 registros de conhecimento.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json"
+      ],
+      "remaining": "Cobertura de dependências de código e camada."
+    },
+    {
+      "id": "50.4",
+      "title": "Análise de impacto",
+      "status": "VALIDADO",
+      "scope": "Impacto de fontes e diffs no escopo comprovado. Comparação de símbolos e contratos com baseline Git, riscos e testes afetados.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "50.5",
+      "title": "Detecção de duplicação e drift",
+      "status": "VALIDADO",
+      "scope": "Hashes, ownership e projeções.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "50.6",
+      "title": "Validação de contratos",
+      "status": "VALIDADO",
+      "scope": "Gate de compatibilidade e testes.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "50.7",
+      "title": "Conciliação de código",
+      "status": "PARCIAL",
+      "scope": "Reparação automática de projeções autorizadas.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": "Extração e conciliação dos wrappers restantes."
+    },
+    {
+      "id": "50.8",
+      "title": "Sincronização de projeções",
+      "status": "VALIDADO",
+      "scope": "Shared sync/check e DSR.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "50.9",
+      "title": "Versões",
+      "status": "VALIDADO",
+      "scope": "Locks e versões canônicas.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "50.10",
+      "title": "Migrations",
+      "status": "VALIDADO",
+      "scope": "Verificações e schemas PostgreSQL isolados.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "50.11",
+      "title": "Atualização OKE",
+      "status": "VALIDADO",
+      "scope": "Índice incremental, registros e snapshot.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "50.12",
+      "title": "Diagramas",
+      "status": "VALIDADO",
+      "scope": "Gerador determinístico e projeção.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "50.13",
+      "title": "Instrumentação",
+      "status": "PARCIAL",
+      "scope": "OAM verify e filtros persistidos. Comparação local e workflow interno de contagens, tempo e tokens por escopo equivalente, com evidências e natureza da medição. Registro de contagens da descoberta documental e revalidação de Cards em lote, com redução de 30% e 66,67% nos cenários equivalentes.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json"
+      ],
+      "remaining": "Cobrir métricas restantes."
+    },
+    {
+      "id": "50.14",
+      "title": "Seleção de testes afetados",
+      "status": "VALIDADO",
+      "scope": "Seleção reutilizável de testes afetados pelo grafo causal, por runtime e categoria, com fallback conservador para migrações/configuração. Prova real: 24 arquivos unitários selecionados, 6 candidatos de integração; nove checks executados com sucesso em quatro consumidores.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "50.15",
+      "title": "Regressão integral",
+      "status": "PARCIAL",
+      "scope": "Gate Core e suites focais de produto.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": "Executar regressão global pertinente no estado de entrega."
+    },
+    {
+      "id": "50.16",
+      "title": "Runtime",
+      "status": "VALIDADO",
+      "scope": "Health e APIs autenticadas dos quatro runtimes.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "50.17",
+      "title": "Navegador",
+      "status": "VALIDADO",
+      "scope": "Testes automatizados e prova real da árvore e OAM.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "50.18",
+      "title": "Evidências e relatórios",
+      "status": "VALIDADO",
+      "scope": "Recibos, snapshots e matriz versionada.",
+      "evidence": [
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "51.1",
+      "title": "Baseline",
+      "status": "VALIDADO",
+      "scope": "HEAD e árvore de trabalho inicial registrados.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "51.2",
+      "title": "Unitários",
+      "status": "VALIDADO",
+      "scope": "520 testes Core aprovados e quatro skips na última selagem.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "51.3",
+      "title": "Integração",
+      "status": "VALIDADO",
+      "scope": "Execuções reais Card e gateway.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "51.4",
+      "title": "Contratos",
+      "status": "VALIDADO",
+      "scope": "Gate Core e projeções.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "51.5",
+      "title": "Persistência",
+      "status": "VALIDADO",
+      "scope": "Manifestos e consultas concretas.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "51.6",
+      "title": "PostgreSQL isolado",
+      "status": "VALIDADO",
+      "scope": "Migrations e consulta de memória real em cluster isolado.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "51.7",
+      "title": "Migrations",
+      "status": "PARCIAL",
+      "scope": "Migrações do escopo aplicadas/testadas e schemas isolados.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": "Comprovar universo de migrations de todos os produtos na revisão final."
+    },
+    {
+      "id": "51.8",
+      "title": "Builds",
+      "status": "VALIDADO",
+      "scope": "Quatro APIs compiladas em marco anterior.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "51.9",
+      "title": "Type checking",
+      "status": "VALIDADO",
+      "scope": "Typechecks API/Web e novo painel.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "51.10",
+      "title": "Lint",
+      "status": "VALIDADO",
+      "scope": "Lint Gastro/Core e painel focal.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "51.11",
+      "title": "Regressão",
+      "status": "PARCIAL",
+      "scope": "Checks focais e gates por marco.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": "Regressão final global pertinente."
+    },
+    {
+      "id": "51.12",
+      "title": "Segurança e permissões",
+      "status": "PARCIAL",
+      "scope": "ACL, autenticação, isolamento e checks focais.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": "Matriz completa de rotas/especializações após evolução."
+    },
+    {
+      "id": "51.13",
+      "title": "Isolamento entre produtos",
+      "status": "VALIDADO",
+      "scope": "Quatro runtimes, bancos e escopos distintos, OAM assinado.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "51.14",
+      "title": "Ponta a ponta",
+      "status": "VALIDADO",
+      "scope": "Teste ponta a ponta determinístico real, com etapas condicionais registradas, associação de recibos e console autenticado.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "51.15",
+      "title": "Navegador",
+      "status": "VALIDADO",
+      "scope": "Browser real autenticado de arquitetura e fixtures de console.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "51.16",
+      "title": "Eventos e telemetria",
+      "status": "VALIDADO",
+      "scope": "Eventos reais observados e consultas de métricas.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "51.17",
+      "title": "Retomada e recuperação",
+      "status": "PARCIAL",
+      "scope": "Testes controlados de recuperação e recarga dos runtimes.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+      ],
+      "remaining": "Percurso integral de recuperação progressiva."
+    },
+    {
+      "id": "51.18",
+      "title": "Criação de produto mínimo",
+      "status": "VALIDADO",
+      "scope": "Gerador real com Core aprovado produziu 26 arquivos verificados. Web e API compilados, PostgreSQL privado, login/logout e ausência de capacidades opcionais comprovados; fixture removida.",
+      "evidence": [
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_MINIMAL_PRODUCT_EVIDENCE.json"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "54.1",
+      "title": "Resumo executivo",
+      "status": "PARCIAL",
+      "scope": "Histórico, baseline e marcos documentados.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+      ],
+      "remaining": "Atualizar síntese de estado final."
+    },
+    {
+      "id": "54.2",
+      "title": "Inventário arquitetural",
+      "status": "PARCIAL",
+      "scope": "Catálogo e matriz estruturados.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+      ],
+      "remaining": "Completar estados, alterações e validação por componente."
+    },
+    {
+      "id": "54.3",
+      "title": "Dicionário completo",
+      "status": "PARCIAL",
+      "scope": "Dicionário hierárquico gerado.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+      ],
+      "remaining": "Completar contratos e dependências individuais."
+    },
+    {
+      "id": "54.4",
+      "title": "Arquitetura implementada",
+      "status": "VALIDADO",
+      "scope": "Diagramas e distinção estrutural/operacional.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "54.5",
+      "title": "Matriz de conciliação",
+      "status": "PARCIAL",
+      "scope": "Revisões de ownership e fontes, matrizes por marco.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md",
+        "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json"
+      ],
+      "remaining": "Consolidar todos os itens e justificativas finais."
+    },
+    {
+      "id": "54.6",
+      "title": "Persistência e isolamento",
+      "status": "VALIDADO",
+      "scope": "Escopos, bancos, migrations, memória e OKE documentados.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "54.7",
+      "title": "Automações",
+      "status": "VALIDADO",
+      "scope": "Catálogo consolidado de comandos, finalidade, caminhos, entradas, resultados e evidências incluído no relatório.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "54.8",
+      "title": "Economia de recursos",
+      "status": "VALIDADO",
+      "scope": "Benchmarks reais do OKE e limites explicitados.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "54.9",
+      "title": "Observabilidade",
+      "status": "PARCIAL",
+      "scope": "Fontes, eventos e métricas documentados.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+      ],
+      "remaining": "Métricas faltantes e retenção."
+    },
+    {
+      "id": "54.10",
+      "title": "Validação",
+      "status": "PARCIAL",
+      "scope": "Recibos por marco e testes de navegador.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+      ],
+      "remaining": "Selar revisão final sem somar suites sobrepostas."
+    },
+    {
+      "id": "54.11",
+      "title": "Roteiro visual e funcional",
+      "status": "VALIDADO",
+      "scope": "Roteiro consolidado de cenários com endereço, passos, resultado esperado, sinais de falha e evidências já disponíveis.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "54.12",
+      "title": "Pendências",
+      "status": "PARCIAL",
+      "scope": "Matriz explicita critérios e limitações.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md",
+        "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json"
+      ],
+      "remaining": "Encerrar os itens solucionáveis antes de publicar lista final."
+    },
+    {
+      "id": "54.13",
+      "title": "Git",
+      "status": "VALIDADO",
+      "scope": "Branch, HEAD e referências dos recibos documentados.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+      ],
+      "remaining": null
+    },
+    {
+      "id": "54.14",
+      "title": "Artefatos atualizados",
+      "status": "VALIDADO",
+      "scope": "Registro, diagramas, dicionário, matriz e snapshot referenciados.",
+      "evidence": [
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
+        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+      ],
+      "remaining": null
+    }
+  ]
+}

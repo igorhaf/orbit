@@ -1,5 +1,6 @@
 "use client";
 import {useCreationAvailability} from '@/plugins/project-boards/use-creation-availability';
+import {usePluginAvailability} from '@/lib/plugin-availability';
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -18,16 +19,13 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import {
-  Activity,
-  AiModel,
-  AiProject,
-  api,
   Board,
   boardColors,
   send,
 } from "@/lib/api";
+import type { Activity, AiModel, AiProject } from "@/lib/api";
 import { customFieldFilterValue } from "@/plugins/board-views/custom-field-filter";
-import { remember } from "@/lib/history";
+import { loadBoardActivity, loadBoardAiDefaults, recordBoardDescriptionChange, uploadBoardBackground } from "@/lib/board-tools-flow";
 import { boardColorLabels, Modal, useConfirmModal } from "./ui";
 import { RichText } from "./rich-text";
 import { AiEffortField, AiModelFields } from "./ai-model-fields";
@@ -54,6 +52,8 @@ export function BoardTools({
 }) {
   const router = useRouter();
   const {canCreateBoard}=useCreationAvailability();
+  const {enabled:pluginEnabled}=usePluginAvailability();
+  const aiEnabled=pluginEnabled('ai');
   const { confirm, confirmationModal } = useConfirmModal();
   const [menu, setMenu] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -84,22 +84,19 @@ export function BoardTools({
   }, [menu]);
   useEffect(() => {
     if (panel !== "activity") return;
-    api<Activity[]>(`/boards/${board.id}/activity?commentsOnly=${commentsOnly}`)
+    loadBoardActivity(board.id, commentsOnly)
       .then(setActivities)
       .catch((err) => setError((err as Error).message));
   }, [board.id, panel, commentsOnly]);
   useEffect(() => {
-    if (panel === "ai")
-      Promise.all([
-        api<AiModel[]>("/ai/models"),
-        api<AiProject[]>("/ai/projects"),
-      ])
-        .then(([availableModels, availableProjects]) => {
-          setModels(availableModels);
-          setProjects(availableProjects);
+    if (panel === "ai" && aiEnabled)
+      loadBoardAiDefaults()
+        .then(({ models, projects }) => {
+          setModels(models);
+          setProjects(projects);
         })
         .catch((err) => setError((err as Error).message));
-  }, [panel]);
+  }, [panel,aiEnabled]);
   async function run(action: () => Promise<unknown>, refresh = true) {
     setBusy(true);
     setError("");
@@ -115,6 +112,7 @@ export function BoardTools({
     }
   }
   function open(next: Panel) {
+    if(next==='ai'&&!aiEnabled)return;
     const active = document.activeElement;
     const menuTrigger = menuRef.current?.querySelector<HTMLElement>('button[title="Menu do quadro"]') ?? null;
     setPanelRestoreFocusTo(menuRef.current?.contains(active) && menuTrigger
@@ -129,45 +127,12 @@ export function BoardTools({
     if (
       await run(() => send(`/boards/${board.id}`, "PATCH", { description }))
     ) {
-      remember({
-        label: "editar descrição do quadro",
-        undo: [
-          {
-            path: `/boards/${board.id}`,
-            method: "PATCH",
-            body: { description: before },
-          },
-        ],
-        redo: [
-          {
-            path: `/boards/${board.id}`,
-            method: "PATCH",
-            body: { description },
-          },
-        ],
-      });
+      recordBoardDescriptionChange(board.id, before, description);
       setFeedback("Descrição salva.");
     }
   }
-  async function upload(file: File) {
-    if (
-      !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
-      file.size > 1500000
-    ) {
-      setError("Escolha PNG, JPEG ou WebP com até 1,5 MB.");
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = async () => {
-      if (typeof reader.result === "string")
-        await run(() =>
-          send(`/boards/${board.id}/background`, "POST", {
-            data_url: reader.result,
-          }),
-        );
-    };
-    reader.onerror = () => setError("Não foi possível ler a imagem.");
-    reader.readAsDataURL(file);
+  function upload(file: File) {
+    uploadBoardBackground(board.id, file, run, setError);
   }
   async function copyLink() {
     try {
@@ -194,7 +159,7 @@ export function BoardTools({
   }
   return (
     <>
-      {!board.closed_at && (
+      {aiEnabled&&!board.closed_at && (
         <button
           type="button"
           onClick={() => open("ai")}
@@ -239,7 +204,7 @@ export function BoardTools({
               label="Atividade"
               onClick={() => open("activity")}
             />
-            {!board.closed_at && (
+            {aiEnabled&&!board.closed_at && (
             <MenuButton
               icon={<Sparkles size={16} />}
               label="Padrões de IA dos cartões"
@@ -374,7 +339,7 @@ export function BoardTools({
                 )}
               </div>
             )}
-            {panel === "ai" && (
+            {panel === "ai" && aiEnabled && (
               <div className="space-y-5">
                 <p className="text-sm text-[#626f86]">
                   Modelo, versão e esforço padrão para os cartões deste quadro. Cada cartão pode substituir esses valores nas configurações de IA do próprio cartão.

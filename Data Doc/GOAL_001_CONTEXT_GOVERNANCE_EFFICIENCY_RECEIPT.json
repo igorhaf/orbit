@@ -1,0 +1,80 @@
+{
+  "operation": "efficiency",
+  "readOnly": true,
+  "measurements": [
+    {
+      "id": "rumo-agent-catalog-scans",
+      "scope": "Inventário de agentes Rumo em três domínios, fixture de duas ferramentas",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 3,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json"
+      ],
+      "reductionPercent": 66.67
+    },
+    {
+      "id": "rumo-agent-permission-lookups",
+      "scope": "Avaliações na interface de permissões na listagem Rumo, fixture de duas ferramentas",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json"
+      ],
+      "reductionPercent": 50
+    },
+    {
+      "id": "goal-001-remaining-tokens-low",
+      "scope": "Cenário histórico de 100 tokens hipotéticos restantes, com 28/37 lacunas determinísticas e redução de 50% nesse grupo",
+      "unit": "tokens",
+      "basis": "scenario",
+      "before": 100,
+      "after": 62.2,
+      "evidence": [
+        "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json"
+      ],
+      "reductionPercent": 37.8
+    },
+    {
+      "id": "goal-001-remaining-tokens-high",
+      "scope": "Cenário histórico de 100 tokens hipotéticos restantes, com 28/37 lacunas determinísticas e redução de 70% nesse grupo",
+      "unit": "tokens",
+      "basis": "scenario",
+      "before": 100,
+      "after": 47,
+      "evidence": [
+        "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json"
+      ],
+      "reductionPercent": 53
+    },
+    {
+      "id": "project-document-observations",
+      "scope": "Mesma fixture de sete documentos de projeto, três agentes, inspeção do catálogo",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 10,
+      "after": 7,
+      "evidence": [
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+      ],
+      "reductionPercent": 30
+    },
+    {
+      "id": "context-card-validation-queries",
+      "scope": "Mesma fixture de três cartões selecionados, autorização e vigência",
+      "unit": "queries",
+      "basis": "deterministic-count",
+      "before": 3,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+      ],
+      "reductionPercent": 66.67
+    }
+  ],
+  "observedTokenComparisons": [],
+  "note": "Compare equivalent scopes and keep measured observations, deterministic operation counts and scenarios separate."
+}

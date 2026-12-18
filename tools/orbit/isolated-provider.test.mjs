@@ -24,7 +24,7 @@ test('real provider uses only a fake CLI with isolated sandbox arguments, saniti
  Object.assign(process.env,{CODEX_BIN:binary,DATABASE_URL:'synthetic-must-not-inherit',GIT_WORK_TREE:'/synthetic-wrong-tree',HOME:home,CODEX_HOME:home});
  t.after(()=>{for(const key of Object.keys(saved)){if(saved[key]===undefined)delete process.env[key];else process.env[key]=saved[key]}rmSync(directory,{recursive:true,force:true})});
  const log=join(directory,'args.json');
- writeFileSync(binary,`#!/usr/bin/node\nconst fs=require('node:fs');const args=process.argv.slice(2);fs.writeFileSync(${JSON.stringify(log)},JSON.stringify({args,env:{HOME:process.env.HOME,CODEX_HOME:process.env.CODEX_HOME,DATABASE_URL:process.env.DATABASE_URL,GIT_WORK_TREE:process.env.GIT_WORK_TREE}}));fs.writeFileSync(args[args.indexOf('--output-last-message')+1],'synthetic result');process.stdin.resume();\n`,{mode:0o700});
+ writeFileSync(binary,`#!${process.execPath}\nconst fs=require('node:fs');const args=process.argv.slice(2);fs.writeFileSync(${JSON.stringify(log)},JSON.stringify({args,env:{HOME:process.env.HOME,CODEX_HOME:process.env.CODEX_HOME,DATABASE_URL:process.env.DATABASE_URL,GIT_WORK_TREE:process.env.GIT_WORK_TREE}}));fs.writeFileSync(args[args.indexOf('--output-last-message')+1],'synthetic result');process.stdin.resume();\n`,{mode:0o700});
  const db={pool:{connect:async()=>Object.assign(new EventEmitter(),{query:async sql=>({rows:sql.includes('pg_try_advisory_lock')?[{locked:true}]:[]}),release(){}})}};
  const provider=new CodexAiService();let homes=0;
  provider.codexHome=async()=>{homes++;return home};

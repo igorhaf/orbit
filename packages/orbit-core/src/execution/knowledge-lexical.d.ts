@@ -4,6 +4,7 @@ export function lexicalWords(text:string):string[];
 export type LexicalDocument={id:string;text?:string;label?:string;tokens?:string[]};
 export type LexicalRanked<T extends LexicalDocument>={document:T;score:number;matchedTerms:string[]};
 export function rankLexical<T extends LexicalDocument>(query:string,documents:T[],options?:{tieBreak?:(left:T,right:T)=>number}):LexicalRanked<T>[];
+export function rankLexicalFrequencies<T extends {id:string}>(query:string,entries:{document:T;length:number;frequencies:Map<string,number>}[],options?:{tieBreak?:(left:T,right:T)=>number}):{document:T;score:number;matchedTerms:string[]}[];
 export type LexicalChunkLocation={startLine:number;endLine:number;startOffset:number;endOffset:number;heading:string|null;kind:'paragraph'|'code'|'heading'};
 export type LexicalChunk=LexicalChunkLocation&{text:string};
 export type LexicalChunkOmission=LexicalChunkLocation&{reason:'oversized_block'|'chunk_limit'};

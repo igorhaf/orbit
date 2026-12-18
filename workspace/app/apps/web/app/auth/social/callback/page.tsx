@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, LayoutDashboard, ShieldCheck } from "lucide-react";
 import { send, setSession, type User } from "@/lib/api";
+import { confirmSocialLoginMfa, parseSocialLoginFragment } from "@/lib/social-login-flow";
 
 export default function SocialLoginCallbackPage() {
   const router = useRouter();
@@ -20,16 +21,14 @@ export default function SocialLoginCallbackPage() {
     let active = true;
     queueMicrotask(() => {
       if (!active) return;
-      const params = new URLSearchParams(window.location.hash.slice(1));
+      const result = parseSocialLoginFragment<User>(window.location.hash);
       window.history.replaceState(null, "", window.location.pathname);
-      const token = params.get("token"), rawUser = params.get("user");
-      if (token && rawUser) {
-        try { const user = JSON.parse(rawUser) as User; if (!user.id || !user.email) throw new Error("invalid user"); setSession(token, user); router.replace("/"); return; }
-        catch { setError("Não foi possível concluir o login social. Tente novamente."); setLoading(false); return; }
+      if (result.token && (result.user || result.tokenInvalid)) {
+        if (result.user) { try { setSession(result.token, result.user); router.replace("/"); return; } catch { /* Show the same incomplete-session error below. */ } }
+        setError("Não foi possível concluir o login social. Tente novamente."); setLoading(false); return;
       }
-      const challenge = params.get("challenge_id"), address = params.get("email");
-      if (params.get("mfa_required") === "true" && challenge && address) { setChallengeId(challenge); setEmail(address); setEmailHint(params.get("email_hint") || address); setLoading(false); return; }
-      setError(params.has("error") ? "O login social não foi concluído. Confira a conta e tente novamente." : "Resposta de autenticação inválida."); setLoading(false);
+      if (result.mfaRequired && result.challengeId && result.email) { setChallengeId(result.challengeId); setEmail(result.email); setEmailHint(result.emailHint || result.email); setLoading(false); return; }
+      setError(result.hasError ? "O login social não foi concluído. Confira a conta e tente novamente." : "Resposta de autenticação inválida."); setLoading(false);
     });
     return () => { active = false; };
   }, [router]);
@@ -38,8 +37,7 @@ export default function SocialLoginCallbackPage() {
     event.preventDefault(); if (busy) return;
     setBusy(true); setError("");
     try {
-      const result = await send<{ user?: User; token?: string }>("/auth/login", "POST", { email, mfa_challenge_id: challengeId, mfa_code: code });
-      if (!result.user || !result.token) throw new Error("A confirmação não retornou uma sessão.");
+      const result = await confirmSocialLoginMfa<User>(send, email, challengeId, code);
       setSession(result.token, result.user); router.replace("/");
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Código inválido ou expirado."); }
     finally { setBusy(false); }

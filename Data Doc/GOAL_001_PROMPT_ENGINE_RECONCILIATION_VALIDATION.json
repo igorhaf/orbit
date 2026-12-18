@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T07:27:19.942119+00:00",
+  "coreGate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "unitPassed": 517,
+    "unitFailed": 0,
+    "unitSkipped": 4,
+    "scaffoldPassed": 9,
+    "approvalRetry": "A primeira verificação passou nos seis comandos, mas foi descartada por ajuste do texto de ownership durante a validação. A segunda, com fontes estáveis, foi aprovada."
+  },
+  "forgeFocused": {
+    "passed": 55,
+    "failed": 0,
+    "skipped": 3,
+    "skipReasons": [
+      "duas provas opcionais condicionadas a DATABASE_URL, substituídas por provas reais em schema isolado",
+      "política de execução assistiva condicional ao runtime"
+    ]
+  },
+  "apiTypecheck": {
+    "dev": "PASS",
+    "prod": "PASS",
+    "rumo": "PASS",
+    "gastro-oceanica": "PASS (gate)"
+  },
+  "psr": {
+    "status": "NOT_VERIFIED",
+    "projectionPassed": 2285,
+    "projectionDivergent": 0,
+    "ownershipReviewed": 51,
+    "ownershipPending": 0,
+    "forgePrompts": {
+      "id": "prompts",
+      "version": "1.0.0",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true
+    }
+  },
+  "dsr": {
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "discrepancies": 0
+  },
+  "oam": {
+    "ok": true,
+    "operation": "observability-verify",
+    "verifiedAt": "2026-12-18T07:18:28.981Z",
+    "hours": 24,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sampleEvents": 100,
+    "sampleLimit": 100,
+    "metricBuckets": 24,
+    "metricEvents": 138,
+    "countsAre": "events-in-window-not-unique-operations"
+  },
+  "diagrams": "25 flows synchronized",
+  "gitDiffCheck": "PASS"
+}

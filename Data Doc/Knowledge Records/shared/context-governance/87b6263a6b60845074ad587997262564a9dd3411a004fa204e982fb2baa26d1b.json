@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "context-governance",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T13:03:03.952Z",
+  "contentHash": "a523f56c2e2c1eee6c15579d099be53820409c49441f30cf5449c0774b4e5166",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-context-governance-context-governance-review",
+    "mode": "implementation",
+    "reviewFingerprint": "dad7e630e36fbe833bb558818b4bf34b8ac47d8cc3ef85512bb6b6193e9925df",
+    "reviewedAt": "2026-12-18T13:03:02.770Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "a1904e58fafcb8424803cd18ac898988b7c1bb0d8bb4f2b2571901cb9ca6f635",
+    "requirementsHash": "76367c172ad891977cd4a56e917edc3dd2e0701d07bcfa2f9503161981abdcd9",
+    "acceptanceHash": "20a16d59f87e7c6ef1172f227fbe215e0aaeea1085b2ecc4aa59ea7c2e9c4f50",
+    "limitationsHash": "ca9ebfca062075b9b3a21bbb59e2adc4d0177dc3b2353b6ed4f7c0cdd789952d",
+    "checks": [
+      {
+        "id": "27561fe8-c845-4c23-bb98-33acc847d5d7",
+        "evidenceHash": "a9397abb871adec4474de3e6ea5e146f5e66009617d0264ae9c76873bcb10d1d",
+        "executedAt": "2026-12-18T13:03:02.764Z",
+        "sourceFingerprint": "57e9e3af9aa98d9e99474c18908cafc3c1f77fcd7454d08d81c8cb8e157b526a",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "41bc5c4c4699f0d35567d0c6aa350a9a4111785bde9e99c2c6632391c601ee52",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T12:47:48.581Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/context-builder.ts",
+      "hash": "63a0bedec35c19dcb7831c03650ef40ec86311f2ff99665771ee1e31d8c1b223",
+      "previousHash": "9f6689904d269be6eff056412779189c271648b6e3685c288c31de1749c51b96",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-retention.ts",
+      "hash": "3083af82527ebbe16909643c6dc7d4ff92c733a3ae620737e2541af9114507ae",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "b1e8922f7a80b5e1e76edc9149ba3edec3ffb2bb5688935030e79f7fb5e9a6b1",
+      "previousHash": "08739bacb74f655f20d907cc9274fe8197e514a7f248d89268f9a135c1929111",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "hash": "2532e09721d5d41745c727587e35a6f8479299879c5926e2f0998dd4da8b2ce3",
+      "previousHash": "167c9ab58146fde1d223e3bd2bb0e4521432579aad1fadff852fc6d27f86ef0f",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/operational-memory.ts",
+      "hash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+      "previousHash": "f1399b6c5e845e0b3ea9baafe8baed9286e7e0192b8d55ce916d9742db209ee2",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/project-registry.ts",
+      "hash": "0de547a9cd2006ba7b58f19508e0f52c4f3135df88b5313b3bcce890081068f9",
+      "previousHash": "9dce259c717baea03c4ba0ebe619cb2c664d24440aef361158b7ad296a7ac12d",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/knowledge-retention.ts",
+      "hash": "d9a016759cb3bc9037354f9ebb44bf346bdeeedbc2b0db87f51b33453968aaf3",
+      "previousHash": "f52c13a57c34cf9fae4675db5aa064175bcd89299dc5cd1e72e7f8af4f0dd0a5",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json",
+      "hash": "c586cb710899e55ab8815e19e3a3deed2d262a95bbe83d59383cb9b18539eaf3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
+      "hash": "dbb004571ca06691d1e23d3826608033123cee64cb31224b3a1d12206aa20e9f"
+    }
+  ],
+  "statements": [
+    "O Project Registry observa cada documento uma vez, cataloga referências com metadados, versão e dependências autorizadas e expõe os candidatos de conhecimento por consulta explícita. Registros revisados indisponíveis são sinalizados sem entregar seus textos.",
+    "A revalidação de Cards usa uma consulta autorizada em lote, preservando escopo, disponibilidade e versão. Regras e conhecimento explícitos respeitam permissões requeridas, e a consulta de conhecimento do Card verifica permissões atuais.",
+    "A política compartilhada de retenção limita a memória operacional às seis referências anteriores autorizadas e expira cache vetorial sem uso por 30 dias. As evidências são imutáveis e revisões aprovadas conservam histórico. O teste PostgreSQL verificou expiração repetível e proteção das evidências."
+  ],
+  "digest": "87b6263a6b60845074ad587997262564a9dd3411a004fa204e982fb2baa26d1b"
+}

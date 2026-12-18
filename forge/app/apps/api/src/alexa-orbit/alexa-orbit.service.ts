@@ -9,6 +9,7 @@ import {PluginRegistry} from '../execution/registries';
 import {CalendarService} from '../calendar/calendar.service';
 import {resolveVaultReference} from '../credential-store';
 import {cardKindFromTitle} from '../card-rules';
+import {orbitContextRuntime} from '../orbit-architecture';
 import {Configuration,Destination,Envelope,PLUGIN_ID,appointmentInstant,configuration,emptyConfiguration,response,listen,slot,VoiceResponse} from './model';
 export const ORBIT_VOICE_REPLY_BUDGET=Symbol('ORBIT_VOICE_REPLY_BUDGET');
 export const ORBIT_VOICE_OPERATIONS=Symbol('ORBIT_VOICE_OPERATIONS');
@@ -71,7 +72,7 @@ export class AlexaOrbitService implements OnModuleInit,OnModuleDestroy{
   const promise=new Promise<void>(resolve=>{finish=()=>{if(timer)clearTimeout(timer);const listeners=this.signals.get(id);listeners?.delete(finish);if(!listeners?.size)this.signals.delete(id);resolve()};const listeners=this.signals.get(id)||new Set<()=>void>();listeners.add(finish);this.signals.set(id,listeners);timer=setTimeout(finish,Math.max(0,timeout))});
   return {promise,dispose:finish};
  }
- onModuleInit(){if(!this.ai||!this.vault)return;this.startWorker();this.timer=setInterval(()=>this.startWorker(),2000);this.timer.unref()}
+ onModuleInit(){if(!this.ai||!this.vault||(String(orbitContextRuntime)==='gastro-oceanica'&&!this.enabled()))return;this.startWorker();this.timer=setInterval(()=>this.startWorker(),2000);this.timer.unref()}
  async onModuleDestroy(){this.stopping=true;if(this.timer)clearInterval(this.timer);await this.draining}
  private speaker(envelope:Envelope){return createHash('sha256').update(envelope.context?.System?.user?.userId||envelope.session?.user?.userId||'local').digest('hex')}
  async jobs(owner:string){await this.stored(owner);const rows=await this.db.query<{id:string;state:string;created_at:Date;encrypted_result:string|null}>('SELECT id,state,created_at,encrypted_result FROM alexa_orbit_ai_jobs WHERE owner_id=$1 ORDER BY created_at DESC LIMIT 10',[owner]);return rows.map(row=>({id:row.id,state:row.state,createdAt:row.created_at,message:row.encrypted_result&&this.vault?this.vault.open<{text:string}>(row.encrypted_result).text:''}))}

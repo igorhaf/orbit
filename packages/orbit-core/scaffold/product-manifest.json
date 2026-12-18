@@ -7,12 +7,12 @@
     "releaseFormat": 1
   },
   "files": {
-    "README.md": "2a895541be8566f54e141d0312a8b793ff3e98cd840bb20e83273d480b5b0139",
+    "README.md": "e889e175261b0aae24f34cd2b041306680339fd3961c157f24b3756ae25e4d51",
     "api/package.json": "568e9d81f9bb4e35e3ea3649b3ac6bc15946c06a3580c7b3d592dffab539746f",
     "api/sql/migrations/001_core_host.sql": "522b568d2c12d9df5fee80d7dbf0efe3257540b24b45b6af12e74d40f50e58c6",
     "api/src/access.ts": "483ec4259d650220389da234ef7f649d77055a371db4142b6811b170776c8e30",
-    "api/src/main.ts": "dd1183c965ea93b65c8b0748b5061ea9cb17c47288d635ce779313283d8dd19f",
-    "api/src/plugin-registry.ts": "b22ac1026d05fbeed4d625e2066d7ef7f823f38097456b0c4e2cadd5f08c80d3",
+    "api/src/main.ts": "2dacb7224839fe6612f6b25d895be20688e5217d44ee6b1c496ae155159d25e4",
+    "api/src/plugin-registry.ts": "95b4e50d01a9f6bacb7774052115103755a5cbba1c1bc5160eb3a4fd9129bcb5",
     "api/tsconfig.json": "7b3754392a229612ec292c0a43ac34d1718df64888c26aa27864d37061f808ca",
     "package.json": "14689e6ef1cc2b54749d50185a1baae474cb50ab74e0128174e80b11e3ead0ef",
     "web/app/globals.css": "44c6ca9a644cf2defeb98c2e1b850d0c65555bbcc516cdaf9b4e2d6234a45c16",
@@ -23,12 +23,13 @@
     "web/tsconfig.json": "84012265f711da93b0cd6a866029f42f27358eb31f5a32a2d88334585ea2bd01"
   },
   "source": "@orbit/core-source",
-  "coreVersion": "1.19.6",
-  "uiVersion": "1.4.120",
+  "coreVersion": "1.19.98",
+  "uiVersion": "1.4.151",
   "sourceFiles": {
     "src/access/privileges.ts": "8d5a46b6c7edb88664526bc66cf374710296a0ffd3f35f1fb1630a4845ebb064",
     "src/access/profile-simulation-core.ts": "15d63709ad4150ef3b9f9517822fb42e4e13e7f34dbe4aec79ae5fa232452820",
     "src/plugins/contract.ts": "c1db64eacf659661c972360bf96d0108b0b5e4cefffe14db20775467a5c144b3",
-    "src/execution/types.ts": "1a56b0e8080b547aec9b7762dccdc6e40de0afb984de2bd2cffe6e3c636611bc"
+    "src/execution/types.ts": "7a5628199c5de55226f0f51464de008025eb27e40aba0e0ec780dfe5af0b0025",
+    "src/access/environment-inventory-auth.ts": "dded974ca53105600a2ace570d2054af07366efe010959b41a7c734dc9b3e2e3"
   }
 }

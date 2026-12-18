@@ -34,13 +34,17 @@ export class DeliveryHandlers {
     const target=await this.db.one<DeployTarget>('SELECT t.* FROM delivery_targets t JOIN delivery_environments e ON e.id=t.environment_id JOIN ai_projects p ON p.id=t.project_id WHERE t.id=$1 AND t.project_id=$2 AND e.project_id=t.project_id AND p.owner_id=$3',[config.deployTargetId,services.projectId,services.userId]);
     if(!target||target.environment_id!==config.environmentId||!target.repository_id||!target.git_remote_id)throw new Error('Deploy target Git inválido ou não autorizado.');
     const branch=branchName(config.branch??target.git_branch),executor=target.executor_type;
-    const common={repositoryId:target.repository_id,remoteId:target.git_remote_id,branch,executor,serverId:target.server_id,workingDirectory:target.working_directory};
+    const common={repositoryId:target.repository_id,remoteId:target.git_remote_id,branch,executor,serverId:target.server_id,workingDirectory:target.working_directory,integrationPromotion:true};
     const lock=await this.db.one('INSERT INTO delivery_target_locks(target_id,run_id) VALUES($1,$2) ON CONFLICT DO NOTHING RETURNING target_id',[target.id,services.runId]);
     if(!lock)throw new Error('Deploy target ocupado por outra execução.');
     try{
       await this.git.operation('git.fetch',common,services);
+      await this.git.operation('git.verify-deploy',{...common,revision:config.revision},services);
       await this.git.operation('git.checkout',common,services);
       await this.git.operation('git.pull',common,services);
+      const beforeBuild=await this.git.operation('git.log',common,services);
+      const activatedRevision=String(beforeBuild.outputs?.output||'').split(' ')[0];
+      if(config.revision&&config.revision!==activatedRevision)throw new Error('A revisão a implantar não corresponde à solicitada.');
       for(const command of target.build_commands){await this.command({executor,serverId:target.server_id,workingDirectory:target.working_directory,command},services)}
       if(target.restart_command)await this.command({executor,serverId:target.server_id,workingDirectory:target.working_directory,command:target.restart_command},services);
       const log=await this.git.operation('git.log',common,services);const revision=String(log.outputs?.output||'').split(' ')[0];
@@ -51,8 +55,9 @@ export class DeliveryHandlers {
   async gitPromotion(config:Record<string,unknown>,services:StepServices){
     const source=branchName(config.source),target=branchName(config.target);
     if(source===target)throw new Error('Promotion exige branches distintas.');
-    const common={repositoryId:config.repositoryId,remoteId:config.remoteId,executor:config.executor,serverId:config.serverId,workingDirectory:config.workingDirectory};
+    const common={repositoryId:config.repositoryId,remoteId:config.remoteId,executor:config.executor,serverId:config.serverId,workingDirectory:config.workingDirectory,integrationPromotion:true};
     await this.git.operation('git.fetch',{...common,branch:source},services);
+    await this.git.operation('git.verify-promotion',{...common,source,target},services);
     await this.git.operation('git.checkout',{...common,branch:target},services);
     await this.git.operation('git.merge',{...common,source},services);
     await this.git.operation('git.push',{...common,branch:target},services);
@@ -66,7 +71,7 @@ export class DeliveryHandlers {
     const string={type:'string',minLength:1,maxLength:1000};
     const base=(required:string[],properties:Record<string,unknown>)=>({type:'object',required,properties,additionalProperties:false});
     for(const type of ['git.add','git.commit','git.push','git.fetch','git.checkout','git.pull','git.merge']){
-      const extra=type==='git.add'?{paths:{type:'array',items:string,minItems:1}}:type==='git.commit'?{message:string}:type==='git.merge'?{source:string}:type==='git.checkout'?{branch:string}:{remoteId:string,branch:string};
+      const extra=type==='git.add'?{paths:{type:'array',items:string,minItems:1}}:type==='git.commit'?{message:string,integrationMilestone:string,integrationPromotion:{type:'boolean'}}:type==='git.merge'?{source:string}:type==='git.checkout'?{branch:string}:{remoteId:string,branch:string};
       const required=['repositoryId',...type==='git.add'?['paths']:type==='git.commit'?['message']:type==='git.merge'?['source']:type==='git.checkout'?['branch']:['remoteId','branch']];
       steps.register({type,category:'git',schema:base(required,{repositoryId:string,executor:{enum:['local','ssh']},serverId:string,workingDirectory:string,...extra}),run:(config,services)=>this.git.operation(type,config,services)});
     }

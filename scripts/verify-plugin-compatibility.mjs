@@ -45,7 +45,10 @@ for (const environment of environments) {
   }
   try {
     const architecture = readFileSync(resolve(runtimeApp(environment), 'apps/api/src/orbit-architecture.ts'), 'utf8');
-    const declaredRuntime = architecture.match(/export\s+const\s+orbitContextRuntime\s*=\s*['"]([^'"]+)['"]/)?.[1];
+    const identitySource = /export\s*\{[^}]*\borbitContextRuntime\b[^}]*\}\s*from\s*['"]\.\/runtime-identity['"]/.test(architecture)
+      ? readFileSync(resolve(runtimeApp(environment), 'apps/api/src/runtime-identity.ts'), 'utf8')
+      : architecture;
+    const declaredRuntime = identitySource.match(/export\s+const\s+orbitContextRuntime\s*=\s*['"]([^'"]+)['"]/)?.[1];
     if (declaredRuntime !== runtimeId) {
       errors.push(`${environment}: orbitContextRuntime deve ser ${runtimeId}, encontrado ${declaredRuntime || 'ausente'}`);
     }
@@ -230,20 +233,28 @@ for (const [environment, identity] of Object.entries(productIdentity).filter(([i
       const brandingName = new RegExp(`app_name\\s*:\\s*['\"]${identity.name}['\"]`);
       const defaultsPath = resolve(app, 'apps/api/src/branding-defaults.ts');
       const apiDefaults = existsSync(defaultsPath) ? readFileSync(defaultsPath, 'utf8') : apiBrand;
-      if (!brandingName.test(brand) || !brandingName.test(apiDefaults)) {
+      const webDefaults = /import\s*\{[^}]*\bdefaultBrand\b[^}]*\}\s*from\s*['"]\.\/branding-defaults['"]/.test(brand)
+        ? readFileSync(resolve(app, 'apps/web/components/branding-defaults.ts'), 'utf8')
+        : brand;
+      if (!brandingName.test(webDefaults) || !brandingName.test(apiDefaults)) {
         errors.push(`${environment}: marca de fallback frontend/API não corresponde ao produto`);
       }
-      if (brand.includes(`app_name:'Orbit'`) || apiBrand.includes(`app_name:'Orbit'`)) errors.push(`${environment}: fallback de branding ainda usa nome genérico Orbit`);
+      if (webDefaults.includes(`app_name:'Orbit'`) || apiDefaults.includes(`app_name:'Orbit'`)) errors.push(`${environment}: fallback de branding ainda usa nome genérico Orbit`);
       if (identity.defaultBranding) {
         const seed = readFileSync(resolve(app, 'apps/api/src/seed.ts'), 'utf8');
-        if (!apiBrand.includes(identity.defaultBranding) || !apiBrand.includes("from './branding-defaults'")
-          || !seed.includes(identity.seedResolver) || !seed.includes('WHERE NOT instance_branding.login_content_customized')
+        const seedIdentity = /import\s*\{\s*databaseSeedPolicy\s*\}\s*from\s*['"]\.\/seed-host-policy['"]/.test(seed)
+          ? readFileSync(resolve(app, 'apps/api/src/seed-host-policy.ts'), 'utf8')
+          : seed;
+        const sharesDefaultBranding = apiBrand.includes(identity.defaultBranding) ||
+          (apiBrand.includes('defaultInstanceBranding') && new RegExp(`export\\s+const\\s+defaultInstanceBranding\\s*=\\s*${identity.defaultBranding}\\b`).test(apiDefaults));
+        if (!sharesDefaultBranding || !apiBrand.includes("from './branding-defaults'")
+          || !seedIdentity.includes(identity.seedResolver) || !seed.includes('WHERE NOT instance_branding.login_content_customized')
           || !seed.includes('app_name=EXCLUDED.app_name') || !seed.includes('icon_kind=EXCLUDED.icon_kind')
           || !seed.includes('custom_icon_data=EXCLUDED.custom_icon_data')) {
           errors.push(`${environment}: defaults do seed/API não compartilham a marca ou não preservam personalização ROOT`);
         }
       }
-      if (identity.icon && (!brand.includes(identity.icon) || !readFileSync(resolve(app, 'apps/web/public', identity.icon.slice(1)), 'utf8').includes('<svg'))) {
+      if (identity.icon && (!webDefaults.includes(identity.icon) || !readFileSync(resolve(app, 'apps/web/public', identity.icon.slice(1)), 'utf8').includes('<svg'))) {
         errors.push(`${environment}: ícone padrão de produto ausente ou não integrado`);
       }
     }
@@ -322,6 +333,18 @@ try {
     errors.push(`Catálogo de plugins ${scope}: ${diagnostic.code}${diagnostic.plugin ? ` (${diagnostic.plugin})` : ''}`);
   }
   const registered = new Map(catalog.runtimes.map(runtime => [runtime.id, new Set(runtime.plugins.filter(plugin => plugin.registered).map(plugin => plugin.id))]));
+  const forgeRuntime=catalog.runtimes.find(runtime=>runtime.id==='dev');
+  const gastroRuntime=catalog.runtimes.find(runtime=>runtime.id==='gastro-oceanica');
+  const gastroContract=forgeRuntime?.externalContracts?.find(item=>item.id==='gastro-oceanica-domain-contracts');
+  if(!gastroContract||gastroContract.sourceRuntime!=='gastro-oceanica'||gastroContract.ownership!=='product'||gastroContract.execution!=='not-installed-in-forge')errors.push('Forge: contratos de domínio Gastro ausentes ou marcados como executáveis no Forge');
+  else if(!Array.isArray(gastroContract.plugins)||gastroContract.plugins.length!==7)errors.push('Forge: o contrato Gastro precisa enumerar os quatro plugins de domínio e três subplugins de composição');
+  else for(const contract of gastroContract.plugins){
+    const actual=gastroRuntime?.plugins.find(plugin=>plugin.id===contract.id);
+    if(!actual?.registered)errors.push(`Gastro: plugin declarado sem registro físico (${contract.id})`);
+    else if(actual.version!==contract.version||actual.parentPlugin!==contract.parentPlugin||JSON.stringify([...actual.dependencies].sort())!==JSON.stringify([...contract.dependencies].sort()))errors.push(`Forge/Gastro: contrato externo divergente (${contract.id})`);
+    if(typeof contract.source!=='string'||!existsSync(resolve(root,contract.source)))errors.push(`Forge: origem do contrato Gastro ausente (${contract.id})`);
+    if(registered.get('dev')?.has(contract.id))errors.push(`Forge: plugin Gastro não pode ser instalado como runtime de domínio (${contract.id})`);
+  }
   const workspacePlugins = registered.get('prod');
   const codePlugins = new Set(['codex-ide', 'software-development']);
   for (const runtimeId of workspaceManifest.runtimes.map(runtime => runtime.id).filter(id => !['dev', 'prod'].includes(id))) {
@@ -355,17 +378,27 @@ try {
     }
   };
   if (workspacePlugins) {
-    const excludedForProducts = new Set(['adope-site', 'codex-ide', 'environment-management', 'platform-operations', 'software-development']);
+    const excludedForProducts = new Set([
+      'adope-site', 'codex-ide', 'environment-management', 'platform-operations', 'software-development',
+      'workspace-cards', 'workspace-prompt', 'workspace-settings', 'workspace-vault',
+    ]);
     const rumoPlugins = new Set([...workspacePlugins].filter(plugin => !excludedForProducts.has(plugin)));
     // Meta's assistant and Trello are Rumo-only integrations; Gastro has no AI capabilities.
-    const rumoOnlyPlugins = new Set(['meta-whatsapp-assistant', 'trello', 'rumo-collections']);
+    const rumoOnlyPlugins = new Set([
+      'external-project-spider', 'meta-whatsapp-assistant', 'rumo-assistant', 'rumo-finance',
+      'rumo-marketplace-cards', 'rumo-nutrition', 'rumo-olx', 'rumo-settings', 'rumo-tasks-cards', 'trello',
+    ]);
     for (const plugin of rumoOnlyPlugins) rumoPlugins.add(plugin);
     for (const runtimeId of workspaceManifest.runtimes.map(runtime => runtime.id).filter(id => !['dev', 'rumo'].includes(id))) {
       if (registered.get(runtimeId)?.has('trello')) errors.push(`${runtimeId}: o plugin Trello está registrado fora do Rumo`);
     }
-    const gastroPlugins = new Set([...rumoPlugins].filter(plugin => !rumoOnlyPlugins.has(plugin) && plugin !== 'vault'));
+    const gastroExcludedPlugins = new Set([
+      ...rumoOnlyPlugins, 'ai', 'prompts', 'settings', 'vault',
+      'workspace-cards', 'workspace-prompt', 'workspace-settings', 'workspace-vault',
+    ]);
+    const gastroPlugins = new Set([...rumoPlugins].filter(plugin => !gastroExcludedPlugins.has(plugin)));
     for (const plugin of ['annotations', 'gastro-clinic', 'gastro-finance', 'gastro-inventory', 'gastro-reports', 'gastro-recent-records', 'gastro-units', 'gastro-upcoming-appointments']) gastroPlugins.add(plugin);
-    if (registered.has('rumo')) comparePluginSet('rumo', rumoPlugins, 'Workspace menos capacidades de engenharia');
+    if (registered.has('rumo')) comparePluginSet('rumo', rumoPlugins, 'plugins comuns do Workspace sem wrappers próprios e capacidades de engenharia');
     if (registered.has('gastro-oceanica')) comparePluginSet('gastro-oceanica', gastroPlugins, 'Workspace menos capacidades de engenharia e plugins de domínio Gastro');
   } else errors.push('Workspace: catálogo registrado ausente para derivar as composições dos produtos');
   const shared = inspectShared({root, config});
@@ -449,12 +482,13 @@ for (const environment of environments) {
     ['plugins/contract.ts', /coreCompatibility\?: import\(["']\.\/core-compatibility["']\)\.CoreCompatibility/],
     ['plugins/sdk.ts', /assertCoreCompatibility\(definition\)/],
     ['execution/registries.ts', /assertCoreCompatibility\(plugin\)/],
-    ['access/access.ts', /registerRecordPermissionProvider\(/],
-    ['access/access.ts', /authorizeRecord\(/],
-    ['access/access.ts', /withProfileSimulationPluginExamples\(/],
-    ['access/access.ts', /simulatedDemoContext\(/],
-    ['access/access.ts', /(?:async )?(?:simulationContext|profileSimulationContext)\((?:actor|user):string\)/],
-    ['access/access.ts', /demo_context/],
+    ['access/access.ts', /export \* from ['"]\.\/access-engine['"]/],
+    ['access/access-engine.ts', /registerRecordPermissionProvider\(/],
+    ['access/access-engine.ts', /authorizeRecord\(/],
+    ['access/access-engine.ts', /withProfileSimulationPluginExamples\(/],
+    ['access/access-engine.ts', /simulatedDemoContext\(/],
+    ['access/access-engine.ts', /(?:async )?(?:simulationContext|profileSimulationContext)\((?:actor|user):string\)/],
+    ['access/access-engine.ts', /demo_context/],
   ];
   for (const [relativePath, pattern] of checks) {
     try {

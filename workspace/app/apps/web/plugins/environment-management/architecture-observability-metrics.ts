@@ -1,0 +1,94 @@
+export type SampleEvent = { component: string; status: string; duration_ms: number | null };
+export type ComponentSample = { component: string; events: number; failures: number; knownDurations: number; averageDurationMs: number | null };
+export type BudgetMetric = { attempts:number; planned:number; measured:number; partial:number; unknown:number; notUsed:number; blocked:number; estimatedInput:number|null; estimatedOutput:number|null; observedInput:number|null; observedOutput:number|null; observedCachedInput:number|null };
+export type ReconciliationMetric={reconciliations:number;converged:number;knownInitial:number;knownRemaining:number;divergencesBefore:number|null;divergencesAfter:number|null;plannedBatches:number|null;verifiedBatches:number|null;blockedBatches:number|null;handoffs:number|null;dispatchedRuns:number|null};
+export type WindowMetric = { product: string; component: string; bucket: string; events: number; failures: number; knownDurations: number; averageDurationMs: number | null; budget?: BudgetMetric; reconciliation?:ReconciliationMetric; operationCounters?:Record<string,{sum:number|null;known:number;latest?:number|null;latestAt?:string}> };
+export type ComponentWindow = { product: string; component: string; events: number; failures: number; knownDurations: number; averageDurationMs: number | null; series: { bucket: string; events: number }[] };
+
+/** Combine exact persisted bucket counts without conflating product origins. */
+export function componentWindow(metrics: readonly WindowMetric[]): ComponentWindow[] {
+  const grouped = new Map<string, { product: string; component: string; events: number; failures: number; knownDurations: number; durationTotal: number; series: Map<string, number> }>();
+  for (const metric of metrics) {
+    const key = `${metric.product}:${metric.component}`;
+    const row = grouped.get(key) || { product: metric.product, component: metric.component, events: 0, failures: 0, knownDurations: 0, durationTotal: 0, series: new Map<string, number>() };
+    row.events += metric.events;
+    row.failures += metric.failures;
+    row.knownDurations += metric.knownDurations;
+    row.durationTotal += (metric.averageDurationMs || 0) * metric.knownDurations;
+    row.series.set(metric.bucket, (row.series.get(metric.bucket) || 0) + metric.events);
+    grouped.set(key, row);
+  }
+  return [...grouped.values()].map(row => ({
+    product: row.product, component: row.component, events: row.events, failures: row.failures,
+    knownDurations: row.knownDurations, averageDurationMs: row.knownDurations ? Math.round(row.durationTotal / row.knownDurations) : null,
+    series: [...row.series].sort(([a], [b]) => a.localeCompare(b)).map(([bucket, events]) => ({ bucket, events })),
+  })).sort((a, b) => b.events - a.events || a.product.localeCompare(b.product) || a.component.localeCompare(b.component));
+}
+
+/** Sum distinct budget receipts by product, preserving absent measurements. */
+export function budgetWindow(metrics: readonly WindowMetric[]): (BudgetMetric & {product:string})[] {
+  const grouped = new Map<string,BudgetMetric & {product:string}>();
+  const sum = (left:number|null, right:number|null) => left === null && right === null ? null : (left ?? 0) + (right ?? 0);
+  for (const {product,budget} of metrics) {
+    if (!budget) continue;
+    const previous = grouped.get(product);
+    if (!previous) { grouped.set(product,{product,...budget}); continue; }
+    grouped.set(product,{product,
+      attempts:previous.attempts+budget.attempts,planned:previous.planned+budget.planned,
+      measured:previous.measured+budget.measured,partial:previous.partial+budget.partial,unknown:previous.unknown+budget.unknown,
+      notUsed:previous.notUsed+budget.notUsed,blocked:previous.blocked+budget.blocked,
+      estimatedInput:sum(previous.estimatedInput,budget.estimatedInput),estimatedOutput:sum(previous.estimatedOutput,budget.estimatedOutput),
+      observedInput:sum(previous.observedInput,budget.observedInput),observedOutput:sum(previous.observedOutput,budget.observedOutput),
+      observedCachedInput:sum(previous.observedCachedInput,budget.observedCachedInput),
+    });
+  }
+  return [...grouped.values()].sort((a,b)=>a.product.localeCompare(b.product));
+}
+
+const failedStates = new Set(['failed', 'error', 'denied', 'rejected', 'blocked']);
+
+/** Event counts and durations describe the bounded response, never total throughput. */
+export function componentSample(events: readonly SampleEvent[]): ComponentSample[] {
+  const grouped = new Map<string, { events: number; failures: number; durationTotal: number; knownDurations: number }>();
+  for (const event of events) {
+    const row = grouped.get(event.component) || { events: 0, failures: 0, durationTotal: 0, knownDurations: 0 };
+    row.events++;
+    if (failedStates.has(event.status)) row.failures++;
+    if (typeof event.duration_ms === 'number' && Number.isFinite(event.duration_ms) && event.duration_ms >= 0) {
+      row.durationTotal += event.duration_ms;
+      row.knownDurations++;
+    }
+    grouped.set(event.component, row);
+  }
+  return [...grouped].map(([component, row]) => ({
+    component, events: row.events, failures: row.failures, knownDurations: row.knownDurations,
+    averageDurationMs: row.knownDurations ? Math.round(row.durationTotal / row.knownDurations) : null,
+  })).sort((a, b) => b.events - a.events || a.component.localeCompare(b.component));
+}
+
+/** Persisted DSR counts, retaining unknown counts rather than coercing them to zero. */
+export function reconciliationWindow(metrics:readonly WindowMetric[]):ReconciliationMetric|null {
+  const rows=metrics.flatMap(row=>row.component==='dsr'&&row.reconciliation?[row.reconciliation]:[]);
+  if(!rows.length)return null;
+  const sum=(key:'divergencesBefore'|'divergencesAfter'|'plannedBatches'|'verifiedBatches'|'blockedBatches'|'handoffs'|'dispatchedRuns')=>{const known=rows.flatMap(row=>row[key]===null?[]:[row[key]]);return known.length?known.reduce((total,value)=>total+value,0):null};
+  return {reconciliations:rows.reduce((n,row)=>n+row.reconciliations,0),converged:rows.reduce((n,row)=>n+row.converged,0),knownInitial:rows.reduce((n,row)=>n+row.knownInitial,0),knownRemaining:rows.reduce((n,row)=>n+row.knownRemaining,0),divergencesBefore:sum('divergencesBefore'),divergencesAfter:sum('divergencesAfter'),plannedBatches:sum('plannedBatches'),verifiedBatches:sum('verifiedBatches'),blockedBatches:sum('blockedBatches'),handoffs:sum('handoffs'),dispatchedRuns:sum('dispatchedRuns')};
+}
+
+/** Each total is additive across persisted observations, with a separate count of known measurements. */
+export function architectureOperationWindow(metrics:readonly WindowMetric[]){
+ const groups=new Map<string,{product:string;component:string;values:Record<string,{sum:number|null;known:number;latest?:number|null;latestAt?:string}>}>();
+ for(const metric of metrics){
+  if(!metric.operationCounters)continue;
+  const key=`${metric.product}:${metric.component}`,group=groups.get(key)??{product:metric.product,component:metric.component,values:{}};
+  for(const [name,counter] of Object.entries(metric.operationCounters)){
+   const prior=group.values[name];
+   const latest=counter.latestAt&&(!prior?.latestAt||Date.parse(counter.latestAt)>=Date.parse(prior.latestAt))?counter:prior;
+   group.values[name]={sum:prior?.sum==null&&counter.sum===null?null:(prior?.sum??0)+(counter.sum??0),known:(prior?.known??0)+counter.known,...(latest?.latestAt?{latest:latest.latest??null,latestAt:latest.latestAt}:{})};
+  }
+  groups.set(key,group);
+ }
+ return [...groups.values()].sort((a,b)=>a.component.localeCompare(b.component)||a.product.localeCompare(b.product));
+}
+export const architectureCounterLabels:Record<string,string>={
+ runtimes:'Ambientes observados',projections:'Projeções verificadas',projectionDivergences:'Divergências nas projeções',ownershipPending:'Propriedades pendentes',ownershipReviewed:'Propriedades revisadas',workingTreeChanges:'Alterações na árvore de trabalho',liveCatalogs:'Catálogos ativos consultados',activePlugins:'Plugins ativos observados',observedSources:'Fontes disponíveis',healthyRuntimes:'Ambientes com API e Web disponíveis',observedDatabases:'Bancos observados',alignedMigrationLedgers:'Históricos de migração alinhados',verifiedCoreIdentities:'Identidades Core verificadas',distinctDatabases:'Bancos distintos',alignedRegistryEntries:'Registros de ambientes alinhados',createdRecords:'Registros criados',updatedRecords:'Registros revisados',reusedRecords:'Registros reutilizados',reviewedSources:'Fontes revisadas',changedSources:'Fontes alteradas',indexedDocuments:'Documentos indexados',chunks:'Trechos no índice',reusedDocuments:'Documentos reaproveitados',updatedDocuments:'Documentos atualizados',skippedDocuments:'Documentos ignorados pelo índice',retrievedChunks:'Trechos recuperados',staleChunks:'Trechos desatualizados',reviewedChunks:'Trechos de registros revisados',estimatedTokens:'Tokens estimados da recuperação',changedFiles:'Arquivos analisados',impactedFiles:'Arquivos afetados',affectedRuntimes:'Ambientes afetados',affectedPluginReferences:'Referências de plugins afetadas',recommendedChecks:'Verificações recomendadas',unknownFiles:'Arquivos sem classificação',changedSymbols:'Símbolos alterados',contractChanges:'Contratos alterados ou sob revisão',implementationChanges:'Implementações alteradas',structuralUnavailable:'Arquivos sem análise estrutural',changedMigrations:'Migrações alteradas',projectedFiles:'Projeções afetadas',unitTests:'Testes unitários afetados',integrationTests:'Testes de integração afetados',browserTests:'Testes de navegador afetados',toolingTests:'Testes de ferramentas afetados',filesObserved:'Arquivos em diffs capturados',completeCaptures:'Capturas completas',truncatedCaptures:'Capturas truncadas',
+};

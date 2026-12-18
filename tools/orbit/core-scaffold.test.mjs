@@ -52,6 +52,8 @@ test('approval binds source bytes, versions, commit and passed status', t => {
   execFileSync('git', ['-C', root, '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '--allow-empty', '-qm', 'fixture']);
   const config = { sharedPackages: [{ id: '@orbit/core-source', path: 'core', version: '1' }, { id: '@orbit/ui-source', path: 'ui', version: '2' }], runtimes: [{ id: 'dev', app: 'forge' }, { id: 'prod', app: 'workspace' }, { id: 'rumo', app: 'rumo' }, { id: 'gastro', app: 'gastro' }] };
   const snapshot = coreApprovalSnapshot(root, config);
+  put('forge/apps/web/.next-dev/dev/trace', 'runtime trace');
+  assert.equal(coreApprovalSnapshot(root, config).fingerprint, snapshot.fingerprint);
   mkdirSync(join(root, 'forge/apps/api/.orbit'), { recursive: true });
   symlinkSync('/nonexistent-session-target', join(root, 'forge/apps/api/.orbit/sessions'));
   assert.equal(coreApprovalSnapshot(root, config).fingerprint, snapshot.fingerprint);
@@ -89,7 +91,7 @@ test('the canonical scaffold inventories its imported Core modules', () => {
   const result = validateScaffoldManifest(directory.pathname, manifest, {
     coreVersion: manifest.coreVersion, uiVersion: manifest.uiVersion, coreApiVersion: api,
   });
-  assert.equal(Object.keys(result.sourceFiles).length, 4);
+  assert.equal(Object.keys(result.sourceFiles).length, 5);
   assert.throws(() => validateScaffoldManifest(directory.pathname, { ...manifest, sourceFiles: { ...manifest.sourceFiles, 'src/access/privileges.ts': '0'.repeat(64) } }, {
     coreVersion: manifest.coreVersion, uiVersion: manifest.uiVersion, coreApiVersion: api,
   }), /Hash de módulo Core/);
@@ -107,7 +109,8 @@ test('product registry verifies physical metadata, dependencies and compatibilit
   const plugin = { id: 'example', version: '1.0.0', kind: 'metadata', dependencies: [], coreCompatibility: { minVersion: '1.0.0', maxExclusive: '2.0.0', pluginApiVersion: 1 }, capabilities: [], permissions: [], actions: [], contributions: {}, files: { 'plugins/example/source.json': createHash('sha256').update(content).digest('hex') } };
   const write = plugins => writeFileSync(join(root, 'plugins/manifest.json'), JSON.stringify({ format: 1, coreVersion: '1.0.0', coreApiVersion: api, plugins }));
   write([]); assert.equal(new PluginRegistry(root, api, '1.0.0').list().length, 0);
-  write([plugin]); assert.equal(new PluginRegistry(root, api, '1.0.0').list()[0].id, 'example');
+  write([plugin]); const registry = new PluginRegistry(root, api, '1.0.0'); assert.equal(registry.list()[0].id, 'example');
+  assert.deepEqual(registry.catalog(), [{id:'example',name:'example',parentPlugin:null,version:'1.0.0',kind:'metadata',dependencies:[],capabilities:[],actions:[],enabled:true,configuredEnabled:true,status:'active'}]);
   write([{ ...plugin, dependencies: ['missing'] }]); assert.throws(() => new PluginRegistry(root, api, '1.0.0'), /dependency/);
   write([{ ...plugin, services: [{ id: 'worker' }] }]); assert.throws(() => new PluginRegistry(root, api, '1.0.0'), /Unsupported/);
   write([{ ...plugin, actions: [{ id: 'execute' }] }]); assert.throws(() => new PluginRegistry(root, api, '1.0.0'), /Unsupported/);

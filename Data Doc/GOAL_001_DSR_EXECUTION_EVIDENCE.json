@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T08:27:53.421086+00:00",
+  "git": {
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "branch": "main",
+    "workingTreeChangeCount": 1600
+  },
+  "desiredSpec": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE.json",
+  "realReconciliation": {
+    "schemaVersion": 1,
+    "operation": "desired-state-execution",
+    "mode": "apply",
+    "written": false,
+    "dispatchRequested": false,
+    "readOnly": true,
+    "ok": true,
+    "before": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "readOnly": true,
+      "written": false,
+      "authority": "approved",
+      "desiredSource": "GOAL - 001, contrato de versões e projeções canônicas e observabilidade, declaração orbit.workspace.json",
+      "psrGit": {
+        "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+        "branch": "main",
+        "workingTreeChangeCount": 1600
+      },
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "independentDesiredState": true,
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-18T08:22:15.772Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:22:15.772Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:22:15.772Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:22:15.772Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:22:15.772Z"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "actions": [],
+      "actionOrder": [],
+      "actionGraphStatus": "ACYCLIC",
+      "limitations": [
+        "live-state-not-fully-verified",
+        "catalog-excludes-hidden-plugins",
+        "automatic-actions-require-a-verified-write-plan",
+        "other-actions-require-independent-review"
+      ]
+    },
+    "after": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "readOnly": true,
+      "written": false,
+      "authority": "approved",
+      "desiredSource": "GOAL - 001, contrato de versões e projeções canônicas e observabilidade, declaração orbit.workspace.json",
+      "psrGit": {
+        "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+        "branch": "main",
+        "workingTreeChangeCount": 1600
+      },
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "independentDesiredState": true,
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-18T08:22:23.694Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:22:23.694Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:22:23.694Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:22:23.694Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:22:23.694Z"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "actions": [],
+      "actionOrder": [],
+      "actionGraphStatus": "ACYCLIC",
+      "limitations": [
+        "live-state-not-fully-verified",
+        "catalog-excludes-hidden-plugins",
+        "automatic-actions-require-a-verified-write-plan",
+        "other-actions-require-independent-review"
+      ]
+    },
+    "batches": [],
+    "outstanding": [],
+    "handoffs": [],
+    "promotionReady": false
+  },
+  "realReplay": {
+    "schemaVersion": 1,
+    "operation": "desired-state-execution",
+    "mode": "apply",
+    "written": false,
+    "dispatchRequested": false,
+    "readOnly": true,
+    "ok": true,
+    "before": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "readOnly": true,
+      "written": false,
+      "authority": "approved",
+      "desiredSource": "GOAL - 001, contrato de versões e projeções canônicas e observabilidade, declaração orbit.workspace.json",
+      "psrGit": {
+        "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+        "branch": "main",
+        "workingTreeChangeCount": 1600
+      },
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "independentDesiredState": true,
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-18T08:23:06.918Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:23:06.918Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:23:06.918Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:23:06.918Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:23:06.918Z"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "actions": [],
+      "actionOrder": [],
+      "actionGraphStatus": "ACYCLIC",
+      "limitations": [
+        "live-state-not-fully-verified",
+        "catalog-excludes-hidden-plugins",
+        "automatic-actions-require-a-verified-write-plan",
+        "other-actions-require-independent-review"
+      ]
+    },
+    "after": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "readOnly": true,
+      "written": false,
+      "authority": "approved",
+      "desiredSource": "GOAL - 001, contrato de versões e projeções canônicas e observabilidade, declaração orbit.workspace.json",
+      "psrGit": {
+        "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+        "branch": "main",
+        "workingTreeChangeCount": 1600
+      },
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "independentDesiredState": true,
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-18T08:23:06.918Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:23:06.918Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:23:06.918Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:23:06.918Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:23:06.918Z"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "actions": [],
+      "actionOrder": [],
+      "actionGraphStatus": "ACYCLIC",
+      "limitations": [
+        "live-state-not-fully-verified",
+        "catalog-excludes-hidden-plugins",
+        "automatic-actions-require-a-verified-write-plan",
+        "other-actions-require-independent-review"
+      ]
+    },
+    "batches": [],
+    "outstanding": [],
+    "handoffs": [],
+    "promotionReady": false
+  },
+  "validation": {
+    "focusedTests": {
+      "passed": 61,
+      "failed": 0,
+      "skipped": 0
+    },
+    "graphTests": {
+      "passed": 3,
+      "failed": 0
+    },
+    "sharedProjection": "PASS",
+    "controlledFixtures": [
+      "Reparação de projeção e lock, confirmação por hash e replay idempotente",
+      "Recusa de divergência independente, ausência e alteração de autoridade",
+      "Despacho versionado, dependências, chave idempotente e reobservação",
+      "Contrato HTTP e perda de observação após aceitação"
+    ]
+  },
+  "limitations": [
+    "Os ciclos reais verificaram estado alinhado. A correção e o despacho foram exercitados com fixtures locais.",
+    "PSR NOT_VERIFIED e catálogo operacional parcial; sem promoção.",
+    "Telemetria própria do DSR pendente."
+  ],
+  "files": [
+    {
+      "path": "tools/orbit/desired-state.mjs",
+      "sha256": "f7facbc09be25cec6b2f505c0361d536bf0885977c6b2ded9e07e29f4179c2c8"
+    },
+    {
+      "path": "tools/orbit/dsr-dispatch.mjs",
+      "sha256": "1e10c4c2d9d3fab37240fbb145df614d63e11ea742c5372fbd2eab01843b04b5"
+    },
+    {
+      "path": "tools/orbit/desired-state.test.mjs",
+      "sha256": "c77b942fba0144382a985698d7f1a8f1ee4cd7ddc4e7fbc2ccf46b5e52892ced"
+    },
+    {
+      "path": "tools/orbit/dsr-dispatch.test.mjs",
+      "sha256": "344eeb430ea96e2dbcaf294996027b1966ac88e701c9e58595daa36f1f54ae11"
+    },
+    {
+      "path": "tools/orbit/preflight.mjs",
+      "sha256": "396a7f9fe5fd015beebf214b0246b0d56a04d0104453ec2f90d813b1e66712d2"
+    },
+    {
+      "path": "tools/orbit/plugin-state.mjs",
+      "sha256": "9b7aac3bb616d544978eb5d4d618b542e1381844ebb5311eca835fcfd7467dc6"
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "sha256": "5fbcd221a14cc9f85ae652f500a23e2c2748d800011c50f79fe546eb625798ac"
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "3c8e2e794788786cb844f422650e4d701dbd0e025d09bbfb39be685981abe2c8"
+    },
+    {
+      "path": "workspace/app/apps/web/public/architecture-registry.json",
+      "sha256": "486698226013b7915e0d89b14c4156050cb4a6de978b9a69d563f892942b39c8"
+    },
+    {
+      "path": "Data Doc/ARCHITECTURE_DIAGRAMS.md",
+      "sha256": "cc8dca3e2483c6c6d78cf4beb65b99214f3f816cfeb9865427086c6c8df1dc59"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE.json",
+      "sha256": "ea5a8a3e2c9cb040f86fbcd61c952e1caec3bae3654f31cd988bf6beaaddffcc"
+    }
+  ]
+}

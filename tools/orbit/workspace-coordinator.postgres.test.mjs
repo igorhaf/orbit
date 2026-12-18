@@ -5,14 +5,15 @@ import { createRequire } from 'node:module';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { randomInt, randomUUID } from 'node:crypto';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { delimiter,join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import {assertPostgres16TestBin,pg16TestBin} from './pg16-test-bin.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const filename = fileURLToPath(import.meta.url);
 const require = createRequire(join(root, 'forge/app/package.json'));
-const pgBin = '/usr/lib/postgresql/16/bin';
+const pgBin = pg16TestBin();
 const quote = value => `'${value.replaceAll("'", "'\\''")}'`;
 const delay = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 const coordinatorPath = join(root, 'packages/orbit-core/src/execution/workspace-coordinator.ts');
@@ -69,6 +70,7 @@ async function runClient() {
 }
 
 async function isolatedPostgres(t) {
+  assertPostgres16TestBin(pgBin);
   if (!existsSync(join(pgBin, 'initdb')) || !existsSync(join(pgBin, 'pg_ctl'))) throw new Error('Native PostgreSQL 16 binaries are required; never fall back to DATABASE_URL.');
   const inherited = Object.entries(process.env).filter(([key]) => key.startsWith('PG') || key === 'DATABASE_URL');
   for (const [key] of inherited) delete process.env[key];
@@ -290,16 +292,24 @@ if (process.argv[2] === '--workspace-client') {
           ADD COLUMN error text,ADD COLUMN cancel_requested boolean DEFAULT false,ADD COLUMN metadata jsonb DEFAULT '{}'::jsonb;
         CREATE TABLE card_run_logs(run_id uuid,stage text,message text);
       `);
+      await pool.query(readFileSync(join(root,'packages/orbit-core/sql/migrations/240_card_facets.sql'),'utf8'));
       const ts=require('typescript'),path=join(root,'packages/orbit-core/src/execution/run-repository.ts'),loaded={exports:{}},calls=[];
+      const nodeModule=require('node:module'),priorNodePath=process.env.NODE_PATH;
+      process.env.NODE_PATH=[join(root,'forge/app/node_modules'),priorNodePath].filter(Boolean).join(delimiter);
+      nodeModule._initPaths();
       const compiled=ts.transpileModule(readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
       const local=createRequire(path);
-      vm.runInThisContext(`(function(require,module,exports,__filename,__dirname){${compiled}\n})`)(specifier=>specifier==='../codex-limits'?{enforceCodexQuota:async(_db,force=false)=>calls.push(force)}:specifier==='./runtime-code-policy'?{assertLocalCodeExecutionAllowed:runtime=>assert.equal(runtime,'dev')}:specifier.startsWith('.')||specifier.startsWith('/')?local(specifier):require(specifier),loaded,loaded.exports,path,join(root,'forge/app/apps/api/src/execution'));
+      vm.runInThisContext(`(function(require,module,exports,__filename,__dirname){${compiled}\n})`)(specifier=>specifier==='../codex-limits'?{enforceCodexQuota:async(_db,force=false)=>calls.push(force)}:specifier==='./runtime-code-policy'?{assertLocalCodeExecutionAllowed:runtime=>assert.equal(runtime,'dev')}:specifier==='@nestjs/common'?require('@nestjs/common'):specifier.startsWith('.')||specifier.startsWith('/')?local(specifier):require(specifier),loaded,loaded.exports,path,join(root,'forge/app/apps/api/src/execution'));
       const {RunRepository}=loaded.exports;
       const db={pool},repository=new RunRepository(db),foreign=new RunRepository(db),id=randomUUID(),user=randomUUID();
       await pool.query("INSERT INTO cards(id,title) VALUES($1,'Run repository fixture')",[id]);await pool.query("INSERT INTO users(id) VALUES($1)",[user]);
       const config={project_id:randomUUID(),agent:null,executor:'plugin',action:'execute'};
+      const facetContent={objective:'Fixture objective',expected_result:'Fixture result',acceptance_criteria:['Fixture acceptance']};
+      await pool.query("INSERT INTO card_facets(card_id,facet,content,origin,provenance,request_key) VALUES($1,'development',$2::jsonb,'manual','{}'::jsonb,'fixture-facet')",[id,JSON.stringify(facetContent)]);
+      const facet=(await pool.query("SELECT f.revision,r.content_hash,r.content,f.origin,f.provenance FROM card_facets f JOIN card_facet_revisions r ON r.card_id=f.card_id AND r.facet=f.facet AND r.revision=f.revision WHERE f.card_id=$1 AND f.facet='development'",[id])).rows[0];
+      facet.revision=Number(facet.revision);
       const connection=await pool.connect();let run;
-      try{await connection.query('BEGIN');run=await repository.enqueue(connection,{id,title:'Run repository fixture',description:'',board_id:randomUUID(),card_revision:1},user,config,'fixture-key');await connection.query('COMMIT')}finally{connection.release()}
+      try{await connection.query('BEGIN');run=await repository.enqueue(connection,{id,title:'Run repository fixture',description:'',board_id:randomUUID(),card_revision:1},user,config,'fixture-key',facet);await connection.query('COMMIT')}finally{connection.release()}
       const claimed=await repository.claim();assert.equal(claimed.id,run.id);assert.equal(claimed.worker_id,repository.workerId);assert.deepEqual(calls,[false]);
       await assert.rejects(()=>foreign.stage(run.id,'executor','foreign writer'),/pertencer/);
       await foreign.finish(claimed,'success',{summary:'must not finish',outputs:[]});
@@ -308,7 +318,7 @@ if (process.argv[2] === '--workspace-client') {
       const completed=(await pool.query('SELECT * FROM card_runs WHERE id=$1',[run.id])).rows[0];assert.equal(completed.status,'success');assert.equal(completed.card_revision,1);assert.equal(completed.finished_card_revision,1);assert.deepEqual(calls,[false,false,false]);
       assert.ok((await pool.query('SELECT * FROM card_run_logs WHERE run_id=$1',[run.id])).rows.length>=3);
       await pool.query("UPDATE cards SET title='Edited after finish' WHERE id=$1",[id]);
-      const replay=await pool.connect();try{await replay.query('BEGIN');const same=await repository.enqueue(replay,{id,title:'Edited after finish',description:'',board_id:randomUUID(),card_revision:2},user,config,'fixture-key');assert.equal(same.id,run.id);assert.equal(same.card_revision,1);await replay.query('COMMIT')}finally{replay.release()}
+      const replay=await pool.connect();try{await replay.query('BEGIN');const same=await repository.enqueue(replay,{id,title:'Edited after finish',description:'',board_id:randomUUID(),card_revision:2},user,config,'fixture-key',facet);assert.equal(same.id,run.id);assert.equal(same.card_revision,1);await replay.query('COMMIT')}finally{replay.release()}
     });
 
     await t.test('F9: coordination starts and completes without AI, registry or runtime initialization', async t => {

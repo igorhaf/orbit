@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "prod",
+  "key": "workspace-deterministic-execution",
+  "revision": 2,
+  "previousDigest": "ccbfc0316bf4ebf1e0894e53f362289219dd37b2698ab38b695c4aeecb77e3a8",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T02:31:53.850Z",
+  "contentHash": "8aa93251a81dae4658ee92621130b42e8c4f9d28d888d9830d89d5e962224b91",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-workspace-deterministic-regression",
+    "mode": "implementation",
+    "reviewFingerprint": "7c2c511fdc8c9fefdf7d201b6c6edcdfedfeeb090b8b5769fe0ef3a3f01d9e9f",
+    "reviewedAt": "2026-12-18T02:31:37.594Z",
+    "reviewerHash": "bbf9141f370685530725ee233c977967209169416a8da64f93045d6ea1eddcaa",
+    "reviewNoteHash": "920de97c21b58237444f3c9dde9e01e89f65c489a283f03ea74ff8845769cef1",
+    "requirementsHash": "d750a5dab5fa6f09b71a8748ecaf5d6f017e371c1f0d720ed9968eeb1caae18a",
+    "acceptanceHash": "87f76169847f5dc73a463451e83a91b7cbd91ae78346534b0d9397c0bc01d032",
+    "limitationsHash": "492f1fb9dc33d8a7f2f6284f39f88c05a58725d83bba86602b35ac0178e03bcd",
+    "checks": [
+      {
+        "id": "c6d19122-f6fb-4155-b1d4-da38d70ddead",
+        "evidenceHash": "c580e4b8ebe084ab7536513cc32ce05322c43a24d9efa25ddd72022305c549b1",
+        "executedAt": "2026-12-18T02:31:36.274Z",
+        "sourceFingerprint": "69eca3a4e1e6b2e64755b882d6c0225ff9868ad969c557ee0583de7246921088",
+        "status": "passed"
+      },
+      {
+        "id": "d251ed1f-e2c6-4df0-b5f9-c59881c00acc",
+        "evidenceHash": "2f51b42b844b3ca46c7e0cd4b36b040dfc338cedcaafb195d05d50c4177fb4fc",
+        "executedAt": "2026-12-18T02:31:37.433Z",
+        "sourceFingerprint": "bd204c80223d336568c19ac0609dccea67e2b064c15474e364423bcdc9e3b5be",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_BASELINE_CODEX_MCP.json",
+    "hash": "60452dbc06a6998a30cf01cffdf3761ce80395fa929cb96e27adeca4ace39db1",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T01:59:30.030Z"
+  },
+  "sources": [
+    {
+      "path": "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+      "hash": "59bfec837b5b04056f1c17aa0e991157db1256a1a4d71d438d396f5604bf57ee",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-host.ts",
+      "hash": "bd8a59d9019a686e577279dc4d70dd680b59d82c676c4b3cd7ec39d6826c2a73",
+      "previousHash": "e3765c8e342e1c200d659de0bad39a4813a84495311353bdd4996ed5b2f17cfe",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-builder.ts",
+      "hash": "56e49a112d30e196cce8bfc23b0cd6f90a1ad9acc6b23dfbfd4b9e688b9d65f5",
+      "previousHash": "56e49a112d30e196cce8bfc23b0cd6f90a1ad9acc6b23dfbfd4b9e688b9d65f5",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-delivery.ts",
+      "hash": "6c3a08afae222d7fd2f5ddd873b34ff8cc48057393b3d408b11ed1c388798801",
+      "previousHash": "94e386879b5e866f3ce9e37042d659997e50eaa758f12f8d040f8aeddb483c5b",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "36fd13b149fb6197404c0d7766a00b7cdca03b9b23dd9614ed62d3e8371928a6",
+      "previousHash": "6a54f478ec145429e42350ed6998485afdcbb5704082c29f281a3be6d9e3d4a7",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/forge-run-contract.ts",
+      "hash": "e6d12f0ba7a9df7a40b959624bad00abfd9132b42b1ccd5b8bc83d147a4ac0d5",
+      "previousHash": "fca12c701638dcc91d02875885e9ced61f86097699a7d456061e4101a4d179d1",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/execution/forge-run-service-client.ts",
+      "hash": "648b96f37a84641b72a8c1f97babcad59cef6e9cb564123532543a2eb1688a7e",
+      "previousHash": "9e47016e2db0502220aec3fbce1631e743f0f29449af74bb0a389289052d87ad",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+      "hash": "8b318f526eb8608d8734cd3fd1f69470722538399a55c4d39f733430498fd485",
+      "previousHash": "9948385f959b71f1653d6348e7b5e6d7e1f46fd03663bedd1b0ef3dd664e4967",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "996987cce0e7552ac21b17d5891b6ca59dd97e97f721c82d93320ed049116c84",
+      "previousHash": "996987cce0e7552ac21b17d5891b6ca59dd97e97f721c82d93320ed049116c84",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "hash": "1ec86fca3baead66cbdcbc5850538379f8a2957a5e2affec604aa5d5fcb0dc20",
+      "previousHash": "c47c719286e27a4a11ee1dec00a77330816b1373d4433e51121004e936f59b8a",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [],
+  "statements": [
+    "A leitura determinística Workspace–Forge continua operacional com o contrato Core 1.19.53, reserva de contexto e recuperação lexical, sem dependência do MCP ou do modelo. O recibo da regressão e a execução Codex paralela demonstram a seleção condicional dos executores."
+  ],
+  "digest": "80d7e832a1de530147bc826d5e735d0c1684fdc633d443acff187c7fa11452c3"
+}

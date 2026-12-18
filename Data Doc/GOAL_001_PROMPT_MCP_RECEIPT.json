@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "runtime": "shared",
+      "revision": 11,
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/39aa5ce9231fb0a834289ec60a9e7759173eb4024221efa9cb7b97af6890d3ad.json"
+    },
+    {
+      "runtime": "dev",
+      "revision": 2,
+      "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/d896eafa618d18be9bf3c06fafb72397cdc2b3283d0e03c1191febeb8aba77eb.json"
+    }
+  ],
+  "technicalReview": "passed",
+  "historyPreserved": true
+}

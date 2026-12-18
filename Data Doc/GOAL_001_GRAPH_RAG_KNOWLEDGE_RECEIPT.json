@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T05:03:03.236863+00:00",
+  "record": {
+    "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/52a69aab9c21436ddeaf35639d469599dc3a77f1c5ac83507b0c8cb6750a5da7.json",
+    "digest": "52a69aab9c21436ddeaf35639d469599dc3a77f1c5ac83507b0c8cb6750a5da7",
+    "scope": "shared",
+    "key": "knowledge-reconciliation",
+    "revision": 3,
+    "authority": "delivery-review-receipt",
+    "sha256": "30bc25a16c580da303805694183976cffb133679040c69ca1564626727239f54"
+  },
+  "review": {
+    "milestone": "goal001-graphrag-knowledge-reconciliation",
+    "status": "completed",
+    "functionalReviewCurrent": true
+  },
+  "history": [
+    {
+      "revision": 1,
+      "status": "historical"
+    },
+    {
+      "revision": 2,
+      "status": "historical"
+    },
+    {
+      "revision": 3,
+      "status": "current"
+    }
+  ],
+  "queryMatch": {
+    "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/52a69aab9c21436ddeaf35639d469599dc3a77f1c5ac83507b0c8cb6750a5da7.json",
+    "authority": "delivery-review-receipt",
+    "stale": false
+  },
+  "liveGraphAfterPublication": {
+    "status": "PASS",
+    "cardId": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+    "project": "Orbita Monorepo · Workspace",
+    "graphHash": "6f390d6e995921c95aea82ce612ff42558ff2d02f36840b6cc29be26db0cfb6a",
+    "nodes": 4,
+    "edges": 5,
+    "impact": [
+      "file:Data Doc/Knowledge Records/shared/knowledge-reconciliation/52a69aab9c21436ddeaf35639d469599dc3a77f1c5ac83507b0c8cb6750a5da7.json",
+      "file:README.md"
+    ],
+    "related": [
+      "file:Data Doc/Knowledge Records/shared/knowledge-reconciliation/52a69aab9c21436ddeaf35639d469599dc3a77f1c5ac83507b0c8cb6750a5da7.json",
+      "file:README.md",
+      "file:docs/project/overview.md"
+    ]
+  },
+  "finalCoreGate": {
+    "status": "passed",
+    "coreSuite": {
+      "pass": 506,
+      "fail": 0,
+      "skipped": 4
+    },
+    "scaffoldSuite": {
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    }
+  }
+}

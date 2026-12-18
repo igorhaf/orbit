@@ -64,10 +64,10 @@ export default function ProvisioningPage() {
     {loadingOptions && <p className={`${panel} mb-4 text-sm`} role="status"><LoaderCircle size={16} className="mr-2 inline animate-spin"/>Carregando Grupos e ambientes…</p>}
     {!canManage ? <p role="status" className={`${panel} text-sm`}>Seu perfil não pode provisionar ambientes ou quadros.</p> : <div className="grid gap-4 xl:grid-cols-2">
       <form onSubmit={createEnvironment} className={`${panel} space-y-4`}>
-        <div className="flex items-start gap-3"><Boxes size={20} className="mt-1 text-[#0c66e4]"/><div><h2 className="text-lg font-bold">Novo ambiente</h2><p className="text-sm text-[#626f86]">Usa Workspace como base e validação via Core no catálogo do Orbit.</p></div></div>
+        <div className="flex items-start gap-3"><Boxes size={20} className="mt-1 text-[#0c66e4]"/><div><h2 className="text-lg font-bold">Novo ambiente</h2><p className="text-sm text-[#626f86]">Gera uma cópia física do scaffold limpo do Core dentro de products/.</p></div></div>
         <label className="block text-sm font-semibold">Identificador<input required pattern="[a-z][a-z0-9]*(?:-[a-z0-9]+)*" maxLength={48} value={newEnvironmentId} onChange={event => setNewEnvironmentId(event.target.value.toLowerCase())} placeholder="ex.: produto-clinica" className="mt-1 min-h-11 w-full rounded-lg border border-[#c1c7d0] px-3 font-normal"/></label>
         <label className="block text-sm font-semibold">Nome do ambiente<input required maxLength={80} value={environmentName} onChange={event => setEnvironmentName(event.target.value)} placeholder="Nome para exibição" className="mt-1 min-h-11 w-full rounded-lg border border-[#c1c7d0] px-3 font-normal"/></label>
-        <p className="text-xs text-[#626f86]">O produto novo permanece com IA de desenvolvimento desativada e precisa de banco e configuração próprios antes de ser iniciado.</p>
+        <p className="text-xs text-[#626f86]">O produto permanece parado, com IA de desenvolvimento desativada, e precisa de banco e configuração próprios antes de ser iniciado.</p>
         <button className={button} type="submit" disabled={loadingOptions || Boolean(busy)}>{busy === 'environment' ? <LoaderCircle size={16} className="mr-2 inline animate-spin"/> : <CirclePlus size={16} className="mr-2 inline"/>}Criar ambiente</button>
       </form>
 

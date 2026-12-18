@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Files, LoaderCircle, Terminal, XCircle } from 'lucide-react';
+import { Files, LoaderCircle, Terminal, Trash2, XCircle } from 'lucide-react';
 import { Modal } from './modal';
 import { io } from 'socket.io-client';
 import Markdown from 'react-markdown';
@@ -104,6 +104,7 @@ export function PromptExecution({card,board,active}:{card:Card;board:Board;activ
   const [liveActivities,setLiveActivities]=useState<Record<string,PromptActivity[]>>({});
   const [runId,setRunId]=useState<string|null>(null);
   const [historyRunId,setHistoryRunId]=useState<string|null>(null);
+  const [clearedTrafficRunId,setClearedTrafficRunId]=useState<string|null>(null);
   const loadRuns=useCallback(()=>api<PromptRun[]>(`/cards/${card.id}/prompt-runs`).then(value=>{setRuns(value);setRunId(current=>current||value.find(item=>['queued','running','waiting_answer'].includes(item.status))?.id||null);}).catch(()=>undefined),[card.id]);
   useEffect(()=>{
     let mounted=true;
@@ -114,6 +115,7 @@ export function PromptExecution({card,board,active}:{card:Card;board:Board;activ
       if(event.cardId!==card.id)return;
       setRunId(event.runId);
       setHistoryRunId(null);
+      setClearedTrafficRunId(null);
       if(event.output)setStreamedOutput(current=>({...current,[event.runId]:event.replace?event.message:(current[event.runId]||'')+event.message}));
       else if(event.message)setEvents(current=>[...current,event].slice(-200));
       const changed=event.files;
@@ -140,20 +142,22 @@ export function PromptExecution({card,board,active}:{card:Card;board:Board;activ
     catch(error){setAnswerError(error instanceof Error?error.message:'Não foi possível enviar a resposta.')}
     finally{setAnswerBusy(false)}
   };
-  const current=events.filter(event=>event.runId===displayedRunId),last=current.at(-1);
+  const trafficCleared=Boolean(displayedRunId&&clearedTrafficRunId===displayedRunId);
+  const current=trafficCleared?[]:events.filter(event=>event.runId===displayedRunId),last=current.at(-1);
   const dot=last?.status==='error'||last?.status==='success'?'':runId?'animate-pulse bg-[#579dff]':'bg-[#8590a2]';
   const dotStyle=last?.status==='error'?{backgroundColor:'var(--orbit-status-danger-strong, #ff8f73)'}:last?.status==='success'?{backgroundColor:'var(--orbit-status-success-strong, #7ee2b8)'}:undefined;
   const rawOutput=displayedRun?.status==='waiting_answer'?displayedRun.output:streamedOutput[displayedRunId||'']??displayedRun?.output;
-  const output=rawOutput?withoutSummary(rawOutput):rawOutput;
-  const changedFiles=displayedRun?.file_changes?.length?displayedRun.file_changes:liveFiles[displayedRunId||'']||[];
-  const activities=displayedRun?.activities?.length?displayedRun.activities:liveActivities[displayedRunId||'']||[];
+  const output=trafficCleared?'':rawOutput?withoutSummary(rawOutput):rawOutput;
+  const changedFiles=trafficCleared?[]:displayedRun?.file_changes?.length?displayedRun.file_changes:liveFiles[displayedRunId||'']||[];
+  const activities=trafficCleared?[]:displayedRun?.activities?.length?displayedRun.activities:liveActivities[displayedRunId||'']||[];
+  const clearTraffic=()=>{if(!displayedRunId)return;setEvents([]);setStreamedOutput(current=>({...current,[displayedRunId]:''}));setLiveFiles(current=>({...current,[displayedRunId]:[]}));setLiveActivities(current=>({...current,[displayedRunId]:[]}));setClearedTrafficRunId(displayedRunId);};
   const outputRef=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     const container=outputRef.current;
     if(container)container.scrollTop=container.scrollHeight;
   },[current.length,output,activities.length,changedFiles.length,displayedRunId]);
   return <section className={active?'':'hidden'} aria-label="Execução de prompt">
-    <div className="mb-3 flex items-center gap-2 font-semibold"><Terminal size={21}/> Execução</div>
+    <div className="mb-3 flex items-center gap-2 font-semibold"><Terminal size={21}/> Execução<button type="button" disabled={!displayedRunId} onClick={clearTraffic} aria-label="Limpar trânsito de IA" title="Limpar trânsito de IA desta sessão" className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded border border-[#dfe1e6] bg-white px-3 text-xs font-medium text-[#44546f] hover:bg-[#f1f2f4] disabled:cursor-not-allowed disabled:opacity-50"><Trash2 size={14}/>Limpar trânsito de IA</button></div>
     <div className="overflow-hidden rounded-lg border border-white/10 bg-[#171d26] text-[#d0d9e8]">
       <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2 text-xs"><span className={`h-2 w-2 rounded-full ${dot}`} style={dotStyle}/>{(last?.status==='running'||displayedRun?.status==='running')&&<LoaderCircle size={14} className="animate-spin text-[#79c0ff]"/>}<span>{displayedRun?.status==='waiting_answer'?'Aguardando resposta':last?.status==='error'||displayedRun?.status==='error'?'Falhou':displayedRun?.status==='cancelled'?'Cancelada':last?.status==='success'||displayedRun?.status==='success'?'Concluída':last?.status==='queued'||displayedRun?.status==='queued'?'Na fila':runId?'Em execução':'Aguardando execução'}</span>{displayedRun&&['queued','waiting_answer'].includes(displayedRun.status)&&<button type="button" onClick={()=>void cancel()} className="ml-auto rounded border border-[#ff8f73] px-2 py-1 font-semibold text-[#ff8f73]">Cancelar</button>}</div>
       <div ref={outputRef} className="min-h-48 max-h-[44vh] overflow-y-auto p-3 font-mono text-xs leading-5">
@@ -166,7 +170,7 @@ export function PromptExecution({card,board,active}:{card:Card;board:Board;activ
         {output&&<LiveMarkdown text={output}/>}
         <CommandActivities activities={activities}/>
         <FileChangeReview files={changedFiles}/>
-        {!displayedRun&&current.length===0&&!output?<p className="text-[#9fadbc]">Inicie uma execução na sessão de prompt para acompanhar o Codex aqui.</p>:null}
+        {!displayedRun&&current.length===0&&!output?<p className="text-[#9fadbc]">Inicie uma execução na sessão de prompt para acompanhar o Codex aqui.</p>:trafficCleared?<p role="status" className="text-[#9fadbc]">Trânsito desta sessão limpo. O registro da execução continua no histórico.</p>:null}
       </div>
     </div>
     {displayedRun?.status==='waiting_answer'&&<form onSubmit={event=>{event.preventDefault();void respond()}} className="mt-3 space-y-2 rounded-lg border border-[#c3b6f7] p-3">
@@ -177,6 +181,6 @@ export function PromptExecution({card,board,active}:{card:Card;board:Board;activ
     </form>}
     {runs.some(run=>run.status==='waiting_answer')&&<div className="mt-3"><h4 className="text-sm font-semibold">Fila de perguntas</h4>{runs.filter(run=>run.status==='waiting_answer').map(run=><button key={run.id} type="button" onClick={()=>setHistoryRunId(run.id)} className="block w-full truncate rounded border px-3 py-2 text-left text-sm">{run.output}</button>)}</div>}
     <DevelopmentHistory cardId={card.id}/>
-    {runs.length>0&&<div className="mt-4"><h4 className="mb-2 text-sm font-semibold">Histórico de execuções</h4><div className="space-y-1">{runs.map(run=><button key={run.id} type="button" onClick={()=>setHistoryRunId(run.id)} className={`flex w-full items-center justify-between rounded border px-3 py-2 text-left text-xs ${displayedRunId===run.id?'border-[#0c66e4] bg-[#e9f2ff]':'border-[#dfe1e6] bg-white'}`}><span className="min-w-0 truncate"><span className={`mr-2 inline-block rounded px-1.5 py-0.5 text-[10px] font-semibold ${run.source==='comment'?'bg-[#e9ddff] text-[#403294]':'bg-[#dfeeff] text-[#0747a6]'}`}>{run.source==='comment'?'Comentário':'Descrição'}</span>{new Date(run.started_at).toLocaleString('pt-BR')} · {run.model} · {run.effort} · {run.multiple_agents?'Múltiplos agentes':'Agente único'} · {run.card_revision?`r${run.card_revision}`:'sem revisão'}{runRevisionFreshness(run,card.card_revision)==='stale'?' · revisão anterior':''}</span><span className={run.status==='error'?'text-[#ae2a19]':run.status==='success'?'text-[#0c66e4]':'text-[#626f86]'}>{run.write_coordination?.phase==='waiting_workspace'&&run.status==='queued'?'Aguardando workspace':run.status==='waiting_answer'?'Aguardando resposta':run.status==='success'?'Concluída':run.status==='error'?'Falhou':run.status==='cancelled'?'Cancelada':run.status==='queued'?'Na fila':'Executando'}</span></button>)}</div></div>}
+    {runs.length>0&&<div className="mt-4"><h4 className="mb-2 text-sm font-semibold">Histórico de execuções</h4><div className="space-y-1">{runs.map(run=><button key={run.id} type="button" onClick={()=>{setHistoryRunId(run.id);setClearedTrafficRunId(null)}} className={`flex w-full items-center justify-between rounded border px-3 py-2 text-left text-xs ${displayedRunId===run.id?'border-[#0c66e4] bg-[#e9f2ff]':'border-[#dfe1e6] bg-white'}`}><span className="min-w-0 truncate"><span className={`mr-2 inline-block rounded px-1.5 py-0.5 text-[10px] font-semibold ${run.source==='comment'?'bg-[#e9ddff] text-[#403294]':'bg-[#dfeeff] text-[#0747a6]'}`}>{run.source==='comment'?'Comentário':'Descrição'}</span>{new Date(run.started_at).toLocaleString('pt-BR')} · {run.model} · {run.effort} · {run.multiple_agents?'Múltiplos agentes':'Agente único'} · {run.card_revision?`r${run.card_revision}`:'sem revisão'}{runRevisionFreshness(run,card.card_revision)==='stale'?' · revisão anterior':''}</span><span className={run.status==='error'?'text-[#ae2a19]':run.status==='success'?'text-[#0c66e4]':'text-[#626f86]'}>{run.write_coordination?.phase==='waiting_workspace'&&run.status==='queued'?'Aguardando workspace':run.status==='waiting_answer'?'Aguardando resposta':run.status==='success'?'Concluída':run.status==='error'?'Falhou':run.status==='cancelled'?'Cancelada':run.status==='queued'?'Na fila':'Executando'}</span></button>)}</div></div>}
   </section>;
 }

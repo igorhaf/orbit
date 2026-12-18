@@ -1,0 +1,140 @@
+{
+  "name": "@orbit/prompts-source",
+  "version": "1.0.20",
+  "private": true,
+  "description": "Session, history, deterministic tool selection and provider adapter contracts for Orbit prompts.",
+  "files": [
+    "src"
+  ],
+  "orbit": {
+    "format": 1,
+    "distribution": "source-projection",
+    "files": [
+      {
+        "source": "src/prompts.plugin.ts",
+        "target": "apps/api/src/plugins/prompts/prompts.plugin.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/assistant-engine.ts",
+        "target": "apps/api/src/plugins/prompts/assistant-engine.ts",
+        "runtimes": [
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/assistant-engine.spec.ts",
+        "target": "apps/api/src/plugins/prompts/assistant-engine.spec.ts",
+        "runtimes": [
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/session-lifecycle.ts",
+        "target": "apps/api/src/plugins/prompts/session-lifecycle.ts",
+        "runtimes": [
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/session-lifecycle.spec.ts",
+        "target": "apps/api/src/plugins/prompts/session-lifecycle.spec.ts",
+        "runtimes": [
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/agent-selection.ts",
+        "target": "apps/api/src/plugins/prompts/agent-selection.ts"
+      },
+      {
+        "source": "src/agent-selection.spec.ts",
+        "target": "apps/api/src/plugins/prompts/agent-selection.spec.ts"
+      },
+      {
+        "source": "sql/migrations/262_prompt_assistant_sessions.sql",
+        "target": "apps/api/sql/migrations/262_prompt_assistant_sessions.sql",
+        "runtimes": [
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/card-prompt-material.ts",
+        "target": "apps/api/src/plugins/prompts/card-prompt-material.ts"
+      },
+      {
+        "source": "src/card-prompt-material.spec.ts",
+        "target": "apps/api/src/plugins/prompts/card-prompt-material.spec.ts"
+      },
+      {
+        "source": "src/operational-agents.ts",
+        "target": "apps/api/src/plugins/prompts/operational-agents.ts"
+      },
+      {
+        "source": "src/operational-agents.spec.ts",
+        "target": "apps/api/src/plugins/prompts/operational-agents.spec.ts"
+      },
+      {
+        "source": "src/operational-agent-events.ts",
+        "target": "apps/api/src/plugins/prompts/operational-agent-events.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "sql/migrations/322_operational_agent_domain_events.sql",
+        "target": "apps/api/sql/migrations/322_operational_agent_domain_events.sql",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "sql/migrations/320_operational_agents.sql",
+        "target": "apps/api/sql/migrations/320_operational_agents.sql",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/operational-agent-host.ts",
+        "target": "apps/api/src/plugins/prompts/operational-agent-host.ts",
+        "runtimes": [
+          "dev",
+          "prod"
+        ]
+      },
+      {
+        "source": "src/card-prompt-policy.ts",
+        "target": "apps/api/src/plugins/prompts/card-prompt-policy.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "sql/migrations/323_prompt_turn_usage.sql",
+        "target": "apps/api/sql/migrations/323_prompt_turn_usage.sql",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      }
+    ]
+  }
+}

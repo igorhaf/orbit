@@ -1,10 +1,13 @@
 import type {ContextBridgeExecutorHandle} from '../../execution/context-bridge-host';
-import {prepareContextDelivery,type ContextDeliveryContract} from '../../execution/context-delivery';
+import {prepareCodexContextBridge} from '../../execution/codex-context-bridge';
+import {prepareContextDelivery,scopedPromptInstruction,type ContextDeliveryContract} from '../../execution/context-delivery';
 import {currentIsolatedExecution,assertIsolatedExecutionRoot,isolatedCodexPolicy,assertIsolatedChecks,isolatedProcessEnvironment} from '../../execution/isolated-execution-policy';
 import { extractPromptQuestion } from '../../prompt-question';
 import { HttpException, Injectable } from '@nestjs/common';
 import {randomUUID} from 'node:crypto';
+import {spawn,type ChildProcessWithoutNullStreams} from 'node:child_process';
 import { mkdtemp, readFile, realpath, rm, stat, writeFile } from 'node:fs/promises';
+import {createInterface} from 'node:readline';
 import { tmpdir } from 'node:os';
 import { isAbsolute, join, relative, resolve as resolvePath, sep } from 'node:path';
 import {spawnWorkspaceProcess} from '../../execution/workspace-process';
@@ -12,10 +15,11 @@ import {currentWorkspaceWriteLease} from '../../execution/workspace-coordinator'
 import {runManagedProcess} from '../../execution/managed-process';
 import { prepareOrbitCodexHome } from '../../codex-home';
 import { orbitArchitecturePrompt, orbitContextRuntime } from '../../orbit-architecture';
-import { aiCodeAssistanceUnavailableMessage, assertAiTextAssistanceExecution, assertAiTextAssistanceOnly, canUseAiCodeDevelopment, codexCodeExecutionToolArgs, filterAiTextAssistanceOutput } from '../../execution/runtime-code-policy';
+import { aiCodeAssistanceUnavailableMessage, assertAiTextAssistanceExecution, assertAiTextAssistanceOnly, canUseAiCodeDevelopment, canExecuteCodeLocally, codexCodeExecutionToolArgs, filterAiTextAssistanceOutput } from '../../execution/runtime-code-policy';
 import { captureFileScope } from '../../execution/file-scope';
 import {runProjectChecks} from '../../execution/project-checks';
 import {redact} from '../../execution/security';
+import {providerUsageCounts,TokenBudgetTracker,validateTokenBudget,type TokenBudgetPlan,type ExecutionUsage} from '../../execution/token-budget';
 
 const MAX_OUTPUT = 20_000;
 const stripAnsi=(value:string)=>value.replace(new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`,'g'),'');
@@ -36,27 +40,25 @@ export type PromptFileChange = {path:string;kind:'add'|'delete'|'update';additio
 export type PromptActivity = {id:string;kind:'command';command:string;output:string;status:'running'|'completed'|'failed';exitCode?:number};
 type ProgressDetails = {fileChanges?:Array<Pick<PromptFileChange,'path'|'kind'>>;activity?:PromptActivity};
 type Progress = (message:string,output?:boolean,replace?:boolean,details?:ProgressDetails)=>void;
+export type PromptUsageTracking={plan:TokenBudgetPlan;onReceipt:(receipt:ExecutionUsage)=>Promise<void>|void};
 export type CodexExecution = { output:string; sessionId:string|null;fileChanges:PromptFileChange[];activities:PromptActivity[] };
 export type CodexPromptImage = { name:string; mimeType:string; data:Buffer };
-export type AiActivityContext={actorId:string;kind:'card'|'comment'|'planning'|'assistant'|'plugin';title:string;projectId?:string|null;cardId?:string|null};
+export type AiActivityContext={actorId:string;kind:'card'|'comment'|'planning'|'assistant'|'plugin';title:string;projectId?:string|null;cardId?:string|null;sensitiveContent?:boolean};
 export type CodexProviderUsage={inputTokens:number;cachedInputTokens:number;outputTokens:number;totalTokens:number};
+export type CodexModelOption={id:string;name:string;version:string;reasoningEfforts:string[];defaultReasoningEffort:string;isDefault:boolean};
 /** Only a complete, internally consistent provider measurement is observable usage. */
 export function parseCodexProviderUsage(line:string):CodexProviderUsage|null {
   try {
     const event:unknown=JSON.parse(line);
     if(!event||typeof event!=='object'||(event as {type?:unknown}).type!=='turn.completed')return null;
-    const usage=(event as {usage?:unknown}).usage;
-    if(!usage||typeof usage!=='object')return null;
-    const {input_tokens:input,cached_input_tokens:cached,output_tokens:output}=usage as Record<string,unknown>;
-    if(![input,cached,output].every(value=>typeof value==='number'&&Number.isSafeInteger(value)&&value>=0))return null;
-    const inputTokens=input as number,cachedInputTokens=cached as number,outputTokens=output as number;
-    if(cachedInputTokens>inputTokens||!Number.isSafeInteger(inputTokens+outputTokens))return null;
-    return {inputTokens,cachedInputTokens,outputTokens,totalTokens:inputTokens+outputTokens};
+    const usage=providerUsageCounts((event as {usage?:unknown}).usage);
+    return usage?{inputTokens:usage.input,cachedInputTokens:usage.cachedInput,outputTokens:usage.output,totalTokens:usage.total}:null;
   } catch {return null}
 }
 export const UNTRUSTED_TEXT_TOOL_ARGS=['--disable','shell_tool','--disable','unified_exec','--disable','code_mode','--disable','code_mode_host'] as const;
 export type AiActivityEvent=AiActivityContext&{id:string;status:'running'|'success'|'error';updatedAt:string;content?:string|null;providerUsage?:CodexProviderUsage|null};
 export const codexErrorMessage=(detail:string) => {
+  if (/Canal MCP|catálogo MCP|Context Bridge Codex|reserva de contexto compilada|Orçamento MCP|Entrypoint MCP/.test(detail)) return 'O vínculo MCP da execução está indisponível ou não autorizado.';
   if (/ENOENT/.test(detail)) return 'O executável local do Codex não foi encontrado. Configure CODEX_BIN no servidor.';
   if (/mountinfo path is not absolute/i.test(detail)) return 'O Codex CLI instalado tem uma falha no sandbox Linux (mountinfo path is not absolute). Atualize o CODEX_BIN para uma versão estável posterior à correção e reinicie a API.';
   if (/(?:tempo limite|inatividade|tempo máximo|execução não está mais ativa)/i.test(detail)) return detail;
@@ -74,40 +76,118 @@ export const codexErrorMessage=(detail:string) => {
 export class CodexAiService {
   private available:()=>boolean=()=>true;
   private activitySink:((event:AiActivityEvent)=>Promise<void>|void)|undefined;
+  private modelCatalogCache:{expiresAt:number;models:CodexModelOption[]}|null=null;
+  private modelCatalogRequest:Promise<CodexModelOption[]>|null=null;
   private async codexHome(){return prepareOrbitCodexHome()}
   setAvailability(check:()=>boolean){this.available=check}
   setActivitySink(sink:(event:AiActivityEvent)=>Promise<void>|void){this.activitySink=sink}
   isAvailable(){return this.available()}
 
-  async complete(instruction: string, model?: string, effort?: string, activity?:AiActivityContext): Promise<string> {
+  async models():Promise<CodexModelOption[]>{
+    if(this.modelCatalogCache&&this.modelCatalogCache.expiresAt>Date.now())return this.modelCatalogCache.models;
+    if(this.modelCatalogRequest)return this.modelCatalogRequest;
+    this.modelCatalogRequest=this.loadModelCatalog();
+    try{
+      const models=await this.modelCatalogRequest;
+      this.modelCatalogCache={models,expiresAt:Date.now()+5_000};
+      return models;
+    }finally{this.modelCatalogRequest=null}
+  }
+
+  private async loadModelCatalog():Promise<CodexModelOption[]>{
+    const home=await this.codexHome();
+    return new Promise<CodexModelOption[]>((resolve,reject)=>{
+      const args=['app-server','-c','approval_policy="never"','-c','sandbox_mode="read-only"','-c','mcp_servers={}'];
+      let child:ChildProcessWithoutNullStreams;
+      try{child=spawn(process.env.CODEX_BIN||'codex',args,{env:isolatedProcessEnvironment(home),stdio:'pipe'})}catch(error){reject(error);return}
+      let settled=false,sequence=0;
+      const pending=new Map<number,{resolve:(value:unknown)=>void;reject:(error:Error)=>void;timer:ReturnType<typeof setTimeout>}>();
+      const finish=(error?:Error,models?:CodexModelOption[])=>{
+        if(settled)return;settled=true;clearTimeout(timeout);
+        for(const item of pending.values()){clearTimeout(item.timer);item.reject(error||new Error('Consulta do catálogo encerrada.'))}pending.clear();
+        child.kill('SIGTERM');
+        if(error)reject(error);else resolve(models||[]);
+      };
+      const timeout=setTimeout(()=>finish(new Error('Tempo limite ao consultar o catálogo do Codex.')),30_000);
+      const call=<T>(method:string,params:Record<string,unknown>={})=>new Promise<T>((resolveCall,rejectCall)=>{
+        const id=++sequence,timer=setTimeout(()=>{pending.delete(id);rejectCall(new Error(`O Codex não respondeu a ${method}.`))},20_000);
+        pending.set(id,{resolve:value=>resolveCall(value as T),reject:rejectCall,timer});
+        child.stdin.write(JSON.stringify({id,method,params})+'\n');
+      });
+      child.stderr.resume();
+      createInterface({input:child.stdout}).on('line',line=>{
+        let message:Record<string,unknown>;try{message=JSON.parse(line) as Record<string,unknown>}catch{return}
+        if(typeof message.id!=='number')return;
+        const item=pending.get(message.id);if(!item)return;
+        clearTimeout(item.timer);pending.delete(message.id);
+        if(message.error&&typeof message.error==='object')item.reject(new Error(String((message.error as Record<string,unknown>).message||'Erro no Codex App Server.')));
+        else item.resolve(message.result);
+      });
+      child.once('error',error=>finish(error));
+      child.once('exit',()=>{if(!settled)finish(new Error('O Codex App Server encerrou durante a consulta do catálogo.'))});
+      child.stdin.once('error',error=>finish(error));
+      void (async()=>{
+        await call('initialize',{clientInfo:{name:'orbita_model_catalog',title:'Orbita model catalog',version:'1.0.0'},capabilities:{experimentalApi:true}});
+        child.stdin.write(JSON.stringify({method:'initialized',params:{}})+'\n');
+        const models:CodexModelOption[]=[];let cursor:string|null=null;
+        for(let page=0;page<10;page++){
+          const result:{data?:unknown[];nextCursor?:string|null}=await call('model/list',{limit:100,cursor,includeHidden:false});
+          for(const raw of result.data||[]){
+            if(!raw||typeof raw!=='object')continue;
+            const entry=raw as Record<string,unknown>,id=entry.model,name=entry.displayName;
+            if(entry.hidden===true||typeof id!=='string'||!id||typeof name!=='string'||!name)continue;
+            const reasoningEfforts=Array.isArray(entry.supportedReasoningEfforts)?entry.supportedReasoningEfforts.flatMap(option=>{
+              if(!option||typeof option!=='object')return[];
+              const effort=(option as Record<string,unknown>).reasoningEffort;
+              return typeof effort==='string'&&/^[a-z][a-z0-9_-]*$/.test(effort)?[effort]:[];
+            }):[];
+            if(!reasoningEfforts.length)continue;
+            const modelVersion=typeof entry.modelVersion==='string'?entry.modelVersion:typeof entry.version==='string'?entry.version:null;
+            const versionMatch=/^gpt-([0-9]+(?:\.[0-9]+)?)/i.exec(id);
+            const version=modelVersion?(modelVersion.toUpperCase().startsWith('GPT-')?modelVersion:`GPT-${modelVersion}`):versionMatch?`GPT-${versionMatch[1]}`:'Codex';
+            const nameWithoutVersion=name.toLowerCase().startsWith(version.toLowerCase())?name.slice(version.length).replace(/^[-_\s]+/,'').trim():name;
+            const defaultReasoningEffort=typeof entry.defaultReasoningEffort==='string'&&reasoningEfforts.includes(entry.defaultReasoningEffort)?entry.defaultReasoningEffort:reasoningEfforts[0];
+            models.push({id,name:nameWithoutVersion||name,version,reasoningEfforts,defaultReasoningEffort,isDefault:entry.isDefault===true});
+          }
+          cursor=typeof result.nextCursor==='string'&&result.nextCursor?result.nextCursor:null;
+          if(!cursor)break;
+        }
+        if(!models.length)throw new Error('O Codex App Server não retornou modelos disponíveis.');
+        finish(undefined,models);
+      })().catch(error=>finish(error instanceof Error?error:new Error('Não foi possível consultar os modelos do Codex.')));
+    }).catch(()=>{throw new HttpException({message:'O catálogo atual de modelos do Codex está indisponível.'},503)});
+  }
+
+  async complete(instruction: string, model?: string, effort?: string, activity?:AiActivityContext, onDelta?:(text:string)=>void): Promise<string> {
     // Text generation is not authorization to edit the application's source.
     assertAiTextAssistanceOnly(orbitContextRuntime,instruction);
     const id=activity&&this.activitySink?randomUUID():null;
     let providerUsage:CodexProviderUsage|null=null;
     const capture=(usage:CodexProviderUsage)=>{providerUsage=usage};
-    const record=async(status:AiActivityEvent['status'],content?:string)=>{if(!id||!activity||!this.activitySink)return;try{await this.activitySink({...activity,id,status,updatedAt:new Date().toISOString(),...(status==='running'?{}:{providerUsage}),...(content===undefined?{}:{content:redact(content).slice(0,100000)})})}catch{/* Activity visibility must never interrupt an authorized AI request. */}};
+    const record=async(status:AiActivityEvent['status'],content?:string)=>{if(!id||!activity||!this.activitySink)return;try{await this.activitySink({...activity,id,status,updatedAt:new Date().toISOString(),...(status==='running'?{}:{providerUsage}),...(content===undefined||activity.sensitiveContent?{}:{content:redact(content).slice(0,100000)})})}catch{/* Activity visibility must never interrupt an authorized AI request. */}};
     await record('running');
     try{
-      const result=await this.run(instruction, process.cwd(), model, effort, undefined, undefined, undefined, undefined, 'planning', [], false, undefined, instruction, false, capture);
+      const progress:Progress|undefined=onDelta?(message,output)=>{if(output&&message)onDelta(message)}:undefined;
+      const result=await this.run(instruction, process.cwd(), model, effort, progress, undefined, undefined, undefined, 'planning', [], false, undefined, instruction, false, capture);
       const output=filterAiTextAssistanceOutput(orbitContextRuntime,typeof result==='string'?result:result.output);
       await record('success',output);return output;
     }catch(error){await record('error');throw error}
   }
   /** Generate a text-only draft from untrusted documents with every Codex execution tool disabled. */
-  async completeUntrustedText(instruction: string, model?: string, effort?: string, activity?:AiActivityContext): Promise<string> {
+  async completeUntrustedText(instruction: string, model?: string, effort?: string, activity?:AiActivityContext, images:CodexPromptImage[]=[]): Promise<string> {
     assertAiTextAssistanceOnly(orbitContextRuntime,instruction);
     const id=activity&&this.activitySink?randomUUID():null;
     let providerUsage:CodexProviderUsage|null=null;
     const capture=(usage:CodexProviderUsage)=>{providerUsage=usage};
-    const record=async(status:AiActivityEvent['status'],content?:string)=>{if(!id||!activity||!this.activitySink)return;try{await this.activitySink({...activity,id,status,updatedAt:new Date().toISOString(),...(status==='running'?{}:{providerUsage}),...(content===undefined?{}:{content:redact(content).slice(0,100000)})})}catch{/* Activity visibility must never interrupt an authorized AI request. */}};
+    const record=async(status:AiActivityEvent['status'],content?:string)=>{if(!id||!activity||!this.activitySink)return;try{await this.activitySink({...activity,id,status,updatedAt:new Date().toISOString(),...(status==='running'?{}:{providerUsage}),...(content===undefined||activity.sensitiveContent?{}:{content:redact(content).slice(0,100000)})})}catch{/* Activity visibility must never interrupt an authorized AI request. */}};
     await record('running');
     try{
-      const result=await this.run(instruction, process.cwd(), model, effort, undefined, undefined, undefined, undefined, 'planning', [], false, undefined, instruction, true, capture);
+      const result=await this.run(instruction, process.cwd(), model, effort, undefined, undefined, undefined, undefined, 'planning', images, false, undefined, instruction, true, capture);
       const output=filterAiTextAssistanceOutput(orbitContextRuntime,typeof result==='string'?result:result.output);
       await record('success',output);return output;
     }catch(error){await record('error');throw error}
   }
-  async execute(instruction: string, projectPath: string, model: string, effort: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[], writeScope?:string[], projectChecks:string[][]=[], allowQuestions=false, multiAgents=false, contextDelivery?:ContextDeliveryContract,contextBridge?:ContextBridgeExecutorHandle): Promise<CodexExecution> {
+  async execute(instruction: string, projectPath: string, model: string, effort: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[], writeScope?:string[], projectChecks:string[][]=[], allowQuestions=false, multiAgents=false, contextDelivery?:ContextDeliveryContract,contextBridge?:ContextBridgeExecutorHandle,usageTracking?:PromptUsageTracking): Promise<CodexExecution> {
     assertAiTextAssistanceOnly(orbitContextRuntime,instruction);
     const codeDevelopmentAllowed=canUseAiCodeDevelopment(orbitContextRuntime);
     // Product APIs may retain legacy card settings, but assistive-only runtimes
@@ -121,16 +201,22 @@ export class CodexAiService {
       if(details?.fileChanges?.length||details?.activity)return;
       progress(message,output,replace,details);
     }:progress;
-    if(contextBridge)throw new HttpException('Context Bridge Codex não homologado; configuração MCP e sandbox preservados.',409);
+    if(contextBridge&&(!contextBridge.codexMcp||!canExecuteCodeLocally(orbitContextRuntime)||currentIsolatedExecution()))throw new HttpException('Context Bridge Codex não homologado para esta execução.',409);
     const lease=currentWorkspaceWriteLease();
-    if((effectiveExecutionMode!=='planning'||effectiveWriteScope!==undefined||effectiveProjectChecks.length)&&!lease)throw new HttpException('Execução mutável sem proteção compartilhada do workspace.',409);
+    if((contextBridge||effectiveExecutionMode!=='planning'||effectiveWriteScope!==undefined||effectiveProjectChecks.length)&&!lease)throw new HttpException('Execução mutável sem proteção compartilhada do workspace.',409);
     await lease?.assertActive();
     await assertIsolatedExecutionRoot(projectPath);
     assertIsolatedChecks(effectiveProjectChecks);
     const verify=effectiveWriteScope===undefined?null:await captureFileScope(projectPath,effectiveWriteScope);
+    const plan=usageTracking?validateTokenBudget(usageTracking.plan):null;
+    const tracker=plan?new TokenBudgetTracker(plan):null;
+    const observe=tracker?(event:unknown)=>{tracker.consume(event);return tracker.receipt().budgetStatus!=='exceeded';}:undefined;
     try{
-      const scoped=effectiveWriteScope===undefined?instruction:`ESCRITA LIMITADA A ESTES ARQUIVOS (alterações fora desta lista interrompem a execução; restauração exige autoria comprovada):\n${effectiveWriteScope.join('\n')}\n\n${instruction}`;
-      const result=await this.run(scoped, projectPath, model, effort, guardedProgress, sessionId, onSessionId, onHeartbeat, effectiveExecutionMode, images, multiAgents,contextDelivery,instruction);
+      const scoped=scopedPromptInstruction(instruction,effectiveWriteScope);
+      if(plan&&Buffer.byteLength(scoped,'utf8')>plan.inputEstimate)throw new HttpException('O material do prompt excede a estimativa autorizada.',409);
+      const result=await this.run(scoped, projectPath, model, effort, guardedProgress, sessionId, onSessionId, onHeartbeat, effectiveExecutionMode, images, multiAgents,contextDelivery,instruction,false,undefined,observe,contextBridge);
+      const usage=tracker?.receipt();
+      if(usage?.budgetStatus==='exceeded'||usage?.budgetStatus==='unverified')throw new HttpException('Orçamento de IA requer intervenção: '+usage.budgetStatus,409);
       if(verify)await verify();
       if(effectiveProjectChecks.length&&!(allowQuestions&&extractPromptQuestion(typeof result==='string'?result:result.output))){
         progress?.('Validando as verificações obrigatórias do projeto…');
@@ -149,11 +235,11 @@ export class CodexAiService {
         else await verify();
       }
       throw error;
-    }
+    }finally{if(tracker)await usageTracking!.onReceipt(tracker.receipt());}
   }
   private progressMessage(line:string):{message:string;output?:boolean;delta?:boolean;replace?:boolean;cumulative?:boolean;itemId?:string;fileChanges?:Array<{path:string;kind:'add'|'delete'|'update'}>;activity?:PromptActivity}|null {
     try {
-      const event=JSON.parse(line) as {type?:string;delta?:string;text?:string;item_id?:string;item?:{id?:string;type?:string;text?:string;delta?:string;command?:string;aggregated_output?:string;output?:string;changes?:{path?:string;kind?:string}[];status?:string;exit_code?:number}};
+      const event=JSON.parse(line) as {type?:string;delta?:string;text?:string;item_id?:string;item?:{id?:string;type?:string;server?:string;tool?:string;text?:string;delta?:string;command?:string;aggregated_output?:string;output?:string;changes?:{path?:string;kind?:string}[];status?:string;exit_code?:number}};
       const item=event.item;
       if((event.type==='message.delta'||event.type==='item/agentMessage/delta'||event.type==='item/agent_message/delta')&&(event.delta||item?.delta))return {message:event.delta||item?.delta||'',output:true,delta:true};
       if(event.type==='item.updated'&&item?.type==='agent_message'&&typeof item.text==='string')return {message:item.text,output:true,cumulative:true,itemId:item.id||event.item_id};
@@ -167,6 +253,7 @@ export class CodexAiService {
         if(item.status==='failed')return {message:'A alteração de arquivos falhou.'};
         if(fileChanges.length)return {message:`${fileChanges.length} arquivo${fileChanges.length===1?'':'s'} editado${fileChanges.length===1?'':'s'}.`,fileChanges};
       }
+      if(item?.type==='mcp_tool_call'&&item.server==='orbit_context_bridge'&&typeof item.tool==='string'&&/^[a-z_]{1,80}$/.test(item.tool))return {message:`Context Bridge: ${item.tool} ${event.type==='item.completed'?'concluída':'iniciada'}.`};
       if(item?.type==='reasoning')return {message:'Analisando a solicitação…'};
       if(event.type==='turn.started')return {message:'Preparando a execução…'};
       if(event.type==='turn.completed')return {message:'Finalizando a execução…'};
@@ -174,7 +261,7 @@ export class CodexAiService {
     } catch { return null; }
     return null;
   }
-  private async run(instruction: string, workingDirectory: string, model?: string, effort?: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[], multiAgents=false,contextDelivery?:ContextDeliveryContract,compiledInstruction=instruction,disableExecutionTools=false,onUsage?:(usage:CodexProviderUsage)=>void): Promise<string|CodexExecution> {
+  private async run(instruction: string, workingDirectory: string, model?: string, effort?: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[], multiAgents=false,contextDelivery?:ContextDeliveryContract,compiledInstruction=instruction,disableExecutionTools=false,onUsage?:(usage:CodexProviderUsage)=>void,onBudgetEvent?:(event:unknown)=>boolean,contextBridge?:ContextBridgeExecutorHandle): Promise<string|CodexExecution> {
     if(!this.available())throw new HttpException('O plugin de IA está desativado.',409);
     await assertIsolatedExecutionRoot(workingDirectory);
     const codexHome = await this.codexHome();
@@ -201,18 +288,23 @@ export class CodexAiService {
       const envelope=contextDelivery?instruction:`${orbitArchitecturePrompt}\n\n${instruction}`;
       if(contextDelivery){const receipt=prepareContextDelivery(compiledInstruction,envelope,contextDelivery);await contextDelivery.onDelivery?.(receipt);}
       const releaseExecution=await acquireCodexExecutionSlot();
-      try{await new Promise<void>((resolve, reject) => {
+      let mcp:Awaited<ReturnType<typeof prepareCodexContextBridge>>|undefined;
+      try{
+        if(contextBridge)mcp=await prepareCodexContextBridge(contextBridge,contextDelivery,undefined,()=>progress?.('Context Bridge: catálogo MCP autorizado e consultado.'));
+        await new Promise<void>((resolve, reject) => {
         const executionPolicy = currentIsolatedExecution() ? isolatedCodexPolicy(executionMode!=='planning') : executionMode === 'planning' ? ['--sandbox', 'read-only'] : ['--dangerously-bypass-approvals-and-sandbox'];
-        const agentOptions=[...codexCodeExecutionToolArgs(orbitContextRuntime),...(disableExecutionTools?UNTRUSTED_TEXT_TOOL_ARGS:[]),...(multiAgents?['--enable','multi_agent']:[])];
+        const agentOptions=[...(mcp?['--disable','plugins','--ignore-user-config','-c',mcp.config]:[]),...codexCodeExecutionToolArgs(orbitContextRuntime),...(disableExecutionTools?UNTRUSTED_TEXT_TOOL_ARGS:[]),...(multiAgents?['--enable','multi_agent']:[])];
         const command = sessionId
           ? ['exec', ...agentOptions, '-C', workingDirectory, ...executionPolicy, '--skip-git-repo-check', 'resume', sessionId, ...(model ? ['--model', model] : []), ...(effort ? ['-c', `model_reasoning_effort=${JSON.stringify(effort)}`] : [])]
           : ['exec', ...agentOptions, ...executionPolicy, '--skip-git-repo-check', ...(model ? ['--model', model] : []), ...(effort ? ['-c', `model_reasoning_effort=${JSON.stringify(effort)}`] : []), '-C', workingDirectory];
+        const bridgeEnv:NodeJS.ProcessEnv={CODEX_HOME:codexHome};
+        if(mcp)for(const key of ['PATH','HOME','TMPDIR','LANG','LC_ALL'])if(process.env[key])bridgeEnv[key]=process.env[key];
         const child = spawnWorkspaceProcess(executable, [
           ...command,
           ...imageFiles.flatMap(image=>['--image',image]),
-          ...((progress||onUsage) ? ['--json'] : []),
+          ...((progress||onUsage||onBudgetEvent||mcp) ? ['--json'] : []),
           '--output-last-message', output, '-',
-        ], { env: currentIsolatedExecution()?isolatedProcessEnvironment(codexHome):{ ...process.env, CODEX_HOME: codexHome }, stdio: ['pipe', (progress||onUsage)?'pipe':'ignore', 'pipe'], detached:process.platform!=='win32' });
+        ], { env: currentIsolatedExecution()?isolatedProcessEnvironment(codexHome):mcp?bridgeEnv:{ ...process.env, CODEX_HOME: codexHome }, stdio: ['pipe', (progress||onUsage||onBudgetEvent||mcp)?'pipe':'ignore', 'pipe'], detached:process.platform!=='win32' });
         child.stdin?.on('error', () => { /* The Codex process may exit before consuming the prompt. */ });
         child.stdin?.end(envelope);
         let stderr = '';
@@ -247,6 +339,8 @@ export class CodexAiService {
         const onProtectionLost=()=>timeoutProcess('Execução interrompida por perda de proteção do workspace.');
         activeLease?.signal.addEventListener('abort',onProtectionLost,{once:true});
         if(activeLease?.signal.aborted)onProtectionLost();
+        const onBridgeRevoked=()=>timeoutProcess('Canal MCP não foi autenticado ou teve a autorização revogada.');
+        if(mcp){mcp.signal.addEventListener('abort',onBridgeRevoked,{once:true});void mcp.authorize(child.pid).catch(onBridgeRevoked);if(mcp.signal.aborted)onBridgeRevoked();}
         const heartbeatTimer=setInterval(()=>{
           if(child.exitCode===null&&child.signalCode===null)void Promise.resolve(onHeartbeat?.()).then(active=>{if(active===false)timeoutProcess('A execução não está mais ativa neste worker.')}).catch(()=>timeoutProcess('A proteção do worker deixou de responder.'));
         },timeoutSetting('CODEX_AI_HEARTBEAT_INTERVAL_MS',5_000));
@@ -254,7 +348,7 @@ export class CodexAiService {
         armIdleTimeout();
         const maxRuntimeTimer=setTimeout(()=>timeoutProcess('A execução do Codex excedeu o tempo máximo permitido.'),maxRuntime);
         maxRuntimeTimer.unref();
-        const clearTimers=()=>{activeLease?.signal.removeEventListener('abort',onProtectionLost);if(timeoutTimer)clearTimeout(timeoutTimer);if(maxRuntimeTimer)clearTimeout(maxRuntimeTimer);if(killTimer&&!timedOut)clearTimeout(killTimer);clearInterval(heartbeatTimer);};
+        const clearTimers=()=>{activeLease?.signal.removeEventListener('abort',onProtectionLost);mcp?.signal.removeEventListener('abort',onBridgeRevoked);if(timeoutTimer)clearTimeout(timeoutTimer);if(maxRuntimeTimer)clearTimeout(maxRuntimeTimer);if(killTimer&&!timedOut)clearTimeout(killTimer);clearInterval(heartbeatTimer);};
         finish=(error?:Error)=>{
           if(settled)return;
           settled=true;clearTimers();
@@ -267,6 +361,7 @@ export class CodexAiService {
             const usage=onUsage&&parseCodexProviderUsage(line);if(usage)onUsage?.(usage);
             try {
               const event=JSON.parse(line) as {type?:string;thread_id?:string};
+              if(onBudgetEvent&&!onBudgetEvent(event))timeoutProcess('Orçamento de IA excedido; intervenção necessária.');
               if(event.type==='thread.started'&&typeof event.thread_id==='string'){
                 detectedSessionId=event.thread_id;
                 sessionPersistence=sessionPersistence.then(async()=>{
@@ -311,12 +406,14 @@ export class CodexAiService {
         child.stderr?.on('data', (chunk: Buffer) => { armIdleTimeout();stderr = (stderr + chunk.toString()).slice(-2000); });
         child.on('error', error => {console.error('[CodexAi] Falha ao iniciar o processo.',redact(error.message));finish(error)});
         child.on('close', code => {
-          if(stdout){const usage=onUsage&&parseCodexProviderUsage(stdout);if(usage)onUsage?.(usage)}
+          if(stdout){const usage=onUsage&&parseCodexProviderUsage(stdout);if(usage)onUsage?.(usage);if(onBudgetEvent){try{onBudgetEvent(JSON.parse(stdout))}catch{/* O provedor pode encerrar com uma linha incompleta. */}}}
           if(timedOut)finish(new Error(timeoutMessage));
           else if (code === 0) finish();
           else finish(new Error(stderr || 'O Codex não conseguiu concluir a solicitação.'));
         });
-      })}finally{releaseExecution()}
+      });
+        await mcp?.assertDiscovered();
+      }finally{try{await mcp?.close()}finally{releaseExecution()}}
       await sessionPersistence;
       if(sessionPersistenceError)throw sessionPersistenceError;
       const text = (await readFile(output, 'utf8')).trim();
@@ -326,7 +423,7 @@ export class CodexAiService {
       return progress ? result : result.output;
     } catch (error) {
       const detail = error instanceof Error ? error.message : '';
-      if (sessionId && /(?:no (?:saved )?(?:session|conversation|thread|rollout)|(?:session|conversation|thread|rollout).*(?:not found|does not exist|could not be found)|could not find (?:the )?(?:session|conversation|thread|rollout))/i.test(detail)) {
+      if (sessionId && !onBudgetEvent && !contextBridge && /(?:no (?:saved )?(?:session|conversation|thread|rollout)|(?:session|conversation|thread|rollout).*(?:not found|does not exist|could not be found)|could not find (?:the )?(?:session|conversation|thread|rollout))/i.test(detail)) {
         progress?.('A sessão anterior não está disponível neste armazenamento; iniciando uma nova sessão.');
         return await this.run(instruction, workingDirectory, model, effort, progress, null, onSessionId, onHeartbeat, executionMode, images, multiAgents, contextDelivery, compiledInstruction, disableExecutionTools, onUsage);
       }

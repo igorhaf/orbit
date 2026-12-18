@@ -23,7 +23,7 @@ test('compiled delivery receipts match actual fake CLI stdin in both adapters',{
  const keys=['CODEX_BIN','HOME','CODEX_HOME','DATABASE_URL','OPENAI_API_KEY'],saved=Object.fromEntries(keys.map(key=>[key,process.env[key]]));
  Object.assign(process.env,{CODEX_BIN:binary,HOME:home,CODEX_HOME:home});delete process.env.DATABASE_URL;delete process.env.OPENAI_API_KEY;
  t.after(()=>{for(const key of keys){if(saved[key]===undefined)delete process.env[key];else process.env[key]=saved[key]}rmSync(directory,{recursive:true,force:true})});
- writeFileSync(binary,`#!/usr/bin/node\nconst fs=require('node:fs');let input='';process.stdin.setEncoding('utf8');process.stdin.on('data',x=>input+=x);process.stdin.on('end',()=>{const args=process.argv.slice(2);fs.writeFileSync(${JSON.stringify(log)},JSON.stringify({input,args,home:process.env.CODEX_HOME}));fs.writeFileSync(args[args.indexOf('--output-last-message')+1],'Fixture output');});\n`,{mode:0o700});
+ writeFileSync(binary,`#!${process.execPath}\nconst fs=require('node:fs');let input='';process.stdin.setEncoding('utf8');process.stdin.on('data',x=>input+=x);process.stdin.on('end',()=>{const args=process.argv.slice(2);fs.writeFileSync(${JSON.stringify(log)},JSON.stringify({input,args,home:process.env.CODEX_HOME}));fs.writeFileSync(args[args.indexOf('--output-last-message')+1],'Fixture output');});\n`,{mode:0o700});
  // Override only the legacy home adapter, so neither test can inspect/create real Orbit sessions.
  const source=join(api,'execution/codex-executor.ts'),ts=require('typescript'),module={exports:{}},localRequire=createRequire(source);
  const compiled=ts.transpileModule(readFileSync(source,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;

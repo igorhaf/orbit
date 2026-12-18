@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "prod",
+  "key": "budget-window-observability",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T06:55:36.892Z",
+  "contentHash": "72094416f4a2adf2f9df3e31dc1b54633bbec9664d200aa92798b69241ef0061",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-budget-window-metrics-workspace",
+    "mode": "implementation",
+    "reviewFingerprint": "b5e35961536a4449ac4735eeb488de9910c0cf2622ab8eb21cd6078e71c8013a",
+    "reviewedAt": "2026-12-18T06:55:36.055Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "3e8b8c813873fef1570a8ae3129bb1ec8c0eda748560c5350c23bb4cf4ddb367",
+    "requirementsHash": "c66644647d89ed77238555ce30aec671e7796df0469a607cbfcd3de0af1d061d",
+    "acceptanceHash": "a43d15769e5884b744f7e7712804e3417a82f941a4cba247e327a99170e9539f",
+    "limitationsHash": "f67f47e85586c989363274b2a093fd321c754a78b680a7d52c33c8b780782c38",
+    "checks": [
+      {
+        "id": "eee0dfe3-933a-46ef-b6a1-6d424507f08e",
+        "evidenceHash": "f8233bf2f7678685a3c0e29d1921bd26d4092d61c9f2892fc2faff53c822b714",
+        "executedAt": "2026-12-18T06:55:33.368Z",
+        "sourceFingerprint": "79d4aa3d3162ec62128c8c7de8eaaff5bf70c2e6c7bbccc6b83a746d8bebe206",
+        "status": "passed"
+      },
+      {
+        "id": "a87d42f9-23a5-4cfd-adec-ae8fbadbfbbb",
+        "evidenceHash": "9dc010dc21a63f1e2aba0c364a17ad8001d50e53d5747e4aaf21e720ff77fdb7",
+        "executedAt": "2026-12-18T06:55:35.958Z",
+        "sourceFingerprint": "79d4aa3d3162ec62128c8c7de8eaaff5bf70c2e6c7bbccc6b83a746d8bebe206",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_BASELINE_BUDGET_WINDOW_METRICS.json",
+    "hash": "1ea9b94e17acdbf9e398bc8a2162feb67cea1f6d822ed60c50881b8cf90d8f8d",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T06:45:59.348Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "d0b16d1d972459242b704b4494aa796e581679da1d4ae5e593f35cd20f48900a",
+      "previousHash": "3bd312af51b145a02f505bb08c9e358623c9d0c5a20b1c956f413f16b42eabda",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "hash": "c4d317df750352d59ba58091fdd16bc7a4bb730844e10242b65f91fe8aa47d89",
+      "previousHash": "25ba83b47694e8eb6ed5497c6cae1fbea74503a3b8cd43c8d5d9f4fc3c2441d4",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "hash": "cecb0f1a8704850585cd0ab25eda9b9cc533da8cd7dcec206c8f6294748db6c1",
+      "previousHash": "674f347381de125bbeda514c4d1eb54a1325394e2d86e8ece965280c5677dcad",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "hash": "8a08701797aaf6cd3c882f8da0438df0b29cc6f758f3d3e0f4920b5c295d8de9",
+      "previousHash": "2ebd7dd432856b1d4668faff4ea8c6998c744db83bec351581b9c107da47df45",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [],
+  "statements": [
+    "Workspace consome pelo gateway assinado os agregados de orçamento na mesma janela e filtros do OAM. A fonte nativa utiliza o contrato SQL comum. A UI agrega por produto com estimativa, uso conhecido, ausência de medição e bloqueios."
+  ],
+  "digest": "a8c318868a1658d9c0aa44ebb6801b7e41d9879b786f70aae461c02a4a22fa94"
+}

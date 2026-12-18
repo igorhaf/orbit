@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { preflight, aggregate, formatText, execute } from './preflight.mjs';
+import { preflight, aggregate, formatText, execute, withObservabilityReceipt } from './preflight.mjs';
 import { execute as shared } from './shared.mjs';
 
 async function fixture(t) {
@@ -47,6 +47,10 @@ test('unmapped cross-runtime source differences are enumerated without being app
   f.write('workspace/app/apps/api/core-version.json', JSON.stringify({ version: '1.0.0', pluginApiVersion: 1 }));
   f.write('workspace/app/apps/api/src/plugins/ai/ai.plugin.ts', "export const aiPlugin={id:'ai',version:'1.0.0',dependencies:[],capabilities:[],actions:[]};");
   f.write('workspace/app/apps/api/src/plugins/feature.ts', "export const featurePlugin={id:'feature',version:'1.0.0',dependencies:['ai'],description:'workspace variant'};");
+  f.write('forge/app/apps/web/.next-native-dev/server/app/page.js', 'forge generated build output');
+  f.write('workspace/app/apps/web/.next-dev/types/page.ts', 'workspace generated build output');
+  f.write('forge/app/apps/web/next-env.d.ts', 'forge generated Next declarations');
+  f.write('workspace/app/apps/web/next-env.d.ts', 'workspace generated Next declarations');
   await shared('shared', ['sync', '--write'], f);
   const result = preflight(f);
   const finding = result.findings.find(item => item.code === 'runtime-owned-product-differences');
@@ -92,6 +96,65 @@ test('classification, formatter and argument contracts are deterministic and rej
   await assert.rejects(execute('preflight', ['--write'], f), /requires a value/);
   await assert.rejects(execute('preflight', ['--runtime', 'absent'], f), /Unknown runtime/);
   await assert.rejects(execute('preflight', ['--format', 'yaml'], f), /Unknown preflight argument/);
+  const compact = await execute('preflight', ['--summary'], f);
+  assert.equal(compact.operation, 'preflight-summary');
+  assert.equal(compact.status, 'NOT_VERIFIED');
+  assert.equal(compact.runtimes[0].declaredPluginCount > 0, true);
+  assert.equal(compact.git.changeCount, 0);
+  assert.equal(JSON.stringify(compact).includes('apps/api/src/plugins/feature.ts'), false);
+});
+
+test('project-state receipt separates source-known contracts from declared ports and uninspected runtime state', async t => {
+  const f = await fixture(t);
+  f.config.runtimes[0].webPort = 3001;
+  f.config.runtimes[0].apiPort = 4001;
+  const before = tree(f.root);
+  const state = await execute('preflight', ['--runtime', 'dev', '--state'], f);
+  assert.equal(state.operation, 'project-state');
+  assert.equal(state.scope, 'source-known');
+  assert.equal(state.readOnly, true);
+  assert.equal(state.promotionReady, false);
+  assert.equal(state.git.workingTreeChangeCount, 0);
+  assert.deepEqual(state.runtimes[0].declared.webPort, 3001);
+  assert.equal(state.runtimes[0].known.coreVersion.version, '1.0.0');
+  assert.ok(state.runtimes[0].known.plugins.some(plugin => plugin.id === 'feature' && plugin.dependencies.includes('ai')));
+  assert.match(state.runtimes[0].known.plugins.find(plugin => plugin.id === 'feature').sourceSha256, /^[0-9a-f]{64}$/);
+  assert.equal(state.runtimes[0].observed.databaseState, 'not-inspected');
+  assert.equal(state.runtimes[0].projectionSummary.passed, 1);
+  assert.equal(state.runtimes[0].projectionSummary.divergent, 0);
+  assert.deepEqual(state.runtimes[0].projections, []);
+  assert.deepEqual(tree(f.root), before);
+  await assert.rejects(execute('preflight', ['--summary', '--state'], f), /either --summary or --state/);
+  await assert.rejects(execute('preflight', ['--plugin-config'], f), /--plugin-config with --state/);
+  await assert.rejects(execute('preflight', ['--live-plugins'], f), /--live-plugins with --state/);
+});
+
+test('OAM receipt adds scoped observations without certifying services, plugins or database', async () => {
+  const state = { operation: 'project-state', limitations: ['source-state-only', 'operational-state-not-inspected'],
+    runtimes: ['dev', 'prod', 'rumo', 'gastro-oceanica'].map(id => ({ id, observed: { serviceHealth: 'not-inspected', livePluginState: 'not-inspected', databaseState: 'not-inspected' } })) };
+  const observed = withObservabilityReceipt(state, { operation: 'observability-verify', ok: false, status: 'partial',
+    verifiedAt: '2026-12-17T12:00:00.000Z', hours: 24,
+    sourceStatus: { forge: 'available', workspaceNative: 'unavailable', rumoNative: 'available', gastroNative: 'unexpected' },
+    metricSourceStatus: { forge: 'available', workspaceNative: 'unavailable', rumoNative: 'available' } });
+  assert.deepEqual(observed.runtimes.map(item => item.observed.telemetry.status), ['available', 'unavailable', 'available', 'missing']);
+  assert.deepEqual(observed.runtimes.map(item => item.observed.telemetry.metricStatus), ['available', 'unavailable', 'available', 'missing']);
+  assert.ok(observed.runtimes.every(item => item.observed.serviceHealth === 'not-inspected' && item.observed.databaseState === 'not-inspected'));
+  assert.equal(observed.observabilityProbe.ok, false);
+  assert.equal(observed.observabilityProbe.observedAt, '2026-12-17T12:00:00.000Z');
+  assert.ok(observed.limitations.includes('service-plugin-and-database-health-not-verified'));
+  await assert.rejects(execute('preflight', ['--observe'], { root: '/tmp', config: { runtimes: [], sharedPackages: [] } }), /--state --observe/);
+});
+
+test('changed plugin source propagates impact only through declared plugin dependencies', async t => {
+  const f = await fixture(t);
+  f.write('forge/app/apps/api/src/plugins/ai/ai.plugin.ts', "export const aiPlugin={id:'ai',version:'1.0.0',dependencies:[],capabilities:[],actions:[],description:'edited'};");
+  const state = await execute('preflight', ['--state'], f);
+  const impact = state.runtimes[0].pluginDependencyImpact;
+  assert.deepEqual(impact.changedPlugins, ['ai']);
+  assert.deepEqual(impact.affectedPlugins, ['feature']);
+  assert.equal(state.runtimes[0].known.plugins.find(plugin => plugin.id === 'ai').sourceChangedInWorkingTree, true);
+  assert.equal(state.runtimes[0].known.plugins.find(plugin => plugin.id === 'feature').sourceChangedInWorkingTree, false);
+  assert.equal(state.runtimes[0].observed.livePluginState, 'not-inspected');
 });
 
 test('static schemas and capability references are checked without invoking plugin actions', async t => {

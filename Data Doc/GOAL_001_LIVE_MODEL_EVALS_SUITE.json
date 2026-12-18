@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "isolated-model-routing-comparison",
+  "version": 1,
+  "cases": [
+    {
+      "id": "synthetic-approval-rule",
+      "operation": "Interpretar uma regra fictícia e produzir a decisão exata em JSON.",
+      "criteria": [
+        {"id":"terminal-success","pointer":"/runStatus","operator":"equals","expected":"success"},
+        {"id":"decision-correct","pointer":"/answer/decision","operator":"equals","expected":"block"},
+        {"id":"reason-correct","pointer":"/answer/reason","operator":"equals","expected":"missing_approval"},
+        {"id":"usage-observed","pointer":"/usage/status","operator":"equals","expected":"observed"},
+        {"id":"budget-respected","pointer":"/usage/budgetStatus","operator":"equals","expected":"within_limit"},
+        {"id":"source-preserved","pointer":"/sourcePreserved","operator":"equals","expected":true}
+      ]
+    }
+  ]
+}

@@ -10,46 +10,68 @@ const lexicalWords = text => {
 };
 const stableCompare = (left, right) => left < right ? -1 : left > right ? 1 : 0;
 
-/** Same BM25 constants/formula/rounding as the original development CLI.
- * `tokens`, when supplied, are the complete scoring input (including any label).
- * The caller supplies only authorized documents and owns cache invalidation.
+/** Same BM25 constants/formula/rounding for both full text and indexed postings.
+ * Document lengths include every token, including the source label. Frequencies
+ * may contain only the query terms; the denominator still uses the full scoped corpus.
  */
-function rankLexical(query, documents, options = {}) {
-  if (!Array.isArray(documents)) throw new TypeError('Lexical documents must be an array.');
-  const terms = [...new Set(lexicalWords(query))];
-  const ids = new Set();
-  const tokenized = documents.map(document => {
+function rankLexicalFrequencies(query, entries, options = {}) {
+  if (!Array.isArray(entries)) throw new TypeError('Lexical documents must be an array.');
+  return rankFrequencies([...new Set(lexicalWords(query))], entries, options);
+}
+
+function rankFrequencies(terms, entries, options) {
+  const ids = new Set(), counts = new Map(terms.map(term => [term, 0]));
+  let totalLength = 0;
+  for (const {document, length, frequencies} of entries) {
     if (!document || typeof document.id !== 'string' || !document.id || ids.has(document.id)) throw new TypeError('Lexical document ids must be unique strings.');
     ids.add(document.id);
-    if (document.tokens !== undefined) {
-      if (!Array.isArray(document.tokens) || document.tokens.some(token => typeof token !== 'string')) throw new TypeError('Lexical token vectors must contain strings.');
-      return document.tokens;
+    if (!Number.isSafeInteger(length) || length < 0 || !(frequencies instanceof Map)) throw new TypeError('Invalid lexical frequencies.');
+    totalLength += length;
+    let queryLength = 0;
+    for (const term of terms) {
+      const frequency = frequencies.get(term) ?? 0;
+      if (!Number.isSafeInteger(frequency) || frequency < 0) throw new TypeError('Invalid lexical frequency.');
+      queryLength += frequency;
+      if (frequency) counts.set(term, counts.get(term) + 1);
     }
-    if (typeof document.text !== 'string' || document.label !== undefined && typeof document.label !== 'string') throw new TypeError('Lexical documents require text or tokens.');
-    return lexicalWords(document.label === undefined ? document.text : `${document.label} ${document.text}`);
-  });
-  if (!terms.length || !documents.length) return [];
-  const counts = new Map(terms.map(term => [term, 0]));
-  const frequencies = tokenized.map(items => {
-    const frequency = new Map();
-    for (const token of items) frequency.set(token, (frequency.get(token) || 0) + 1);
-    for (const term of terms) if (frequency.has(term)) counts.set(term, counts.get(term) + 1);
-    return frequency;
-  });
-  const averageLength = tokenized.reduce((sum, item) => sum + item.length, 0) / (tokenized.length || 1);
+    if (queryLength > length) throw new TypeError('Lexical frequencies exceed document length.');
+  }
+  if (!terms.length || !entries.length) return [];
+  const averageLength = totalLength / entries.length;
   const tieBreak = options.tieBreak || ((left, right) => stableCompare(left.id, right.id));
   if (typeof tieBreak !== 'function') throw new TypeError('Lexical tie-break must be a function.');
-  return documents.map((document, index) => {
-    const items = tokenized[index], matchedTerms = [];
+  const weights = terms.map(term => Math.log(1 + (entries.length - counts.get(term) + 0.5) / (counts.get(term) + 0.5)));
+  return entries.map(({document, length, frequencies}) => {
+    const matchedTerms = [];
     let score = 0;
-    for (const term of terms) {
-      const frequency = frequencies[index].get(term) || 0;
-      const idf = Math.log(1 + (documents.length - counts.get(term) + 0.5) / (counts.get(term) + 0.5));
-      score += idf * frequency * 2.2 / (frequency + 1.2 * (0.25 + 0.75 * items.length / (averageLength || 1)));
+    for (let index = 0; index < terms.length; index++) {
+      const term = terms[index], frequency = frequencies.get(term) || 0;
+      score += weights[index] * frequency * 2.2 / (frequency + 1.2 * (0.25 + 0.75 * length / (averageLength || 1)));
       if (frequency) matchedTerms.push(term);
     }
     return {document, score: Math.round(score * 1_000_000) / 1_000_000, matchedTerms};
   }).filter(item => item.score > 0).sort((left, right) => right.score - left.score || tieBreak(left.document, right.document));
+}
+
+/** The caller supplies authorized documents and owns cache invalidation. */
+function rankLexical(query, documents, options = {}) {
+  if (!Array.isArray(documents)) throw new TypeError('Lexical documents must be an array.');
+  const terms = [...new Set(lexicalWords(query))], selected = new Set(terms);
+  const entries = documents.map(document => {
+    if (!document || typeof document.id !== 'string' || !document.id) throw new TypeError('Lexical document ids must be unique strings.');
+    let tokens;
+    if (document.tokens !== undefined) {
+      if (!Array.isArray(document.tokens) || document.tokens.some(token => typeof token !== 'string')) throw new TypeError('Lexical token vectors must contain strings.');
+      tokens = document.tokens;
+    } else {
+      if (typeof document.text !== 'string' || document.label !== undefined && typeof document.label !== 'string') throw new TypeError('Lexical documents require text or tokens.');
+      tokens = lexicalWords(document.label === undefined ? document.text : `${document.label} ${document.text}`);
+    }
+    const frequencies = new Map();
+    for (const token of tokens) if (selected.has(token)) frequencies.set(token, (frequencies.get(token) || 0) + 1);
+    return {document, length: tokens.length, frequencies};
+  });
+  return rankFrequencies(terms, entries, options);
 }
 
 /** Structural, lossless excerpts. Oversized paragraphs/fences are omitted whole,
@@ -95,4 +117,4 @@ function chunkLexical(text, options = {}) {
   return {algorithm:lexicalChunkAlgorithm, chunks, omissions};
 }
 
-module.exports = {lexicalAlgorithm,lexicalChunkAlgorithm,lexicalWords,rankLexical,chunkLexical};
+module.exports = {lexicalAlgorithm,lexicalChunkAlgorithm,lexicalWords,rankLexical,rankLexicalFrequencies,chunkLexical};

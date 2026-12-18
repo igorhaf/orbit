@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "status": "validated",
+  "coreVersion": "1.19.91",
+  "smoke": {
+    "schemaVersion": 1,
+    "observedAt": "2026-12-18T11:13:18.127Z",
+    "syntheticProduct": true,
+    "sourceVersion": "1.19.91",
+    "sourceCommit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "approvalFingerprint": "92119013447c729aeade596c44191425d65b3911746c60d6b37d372ae8b5322d",
+    "manifestFilesVerified": 27,
+    "enabledPlugins": [],
+    "postgresVersion": "18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+    "isolatedTables": [
+      "host_role_permissions",
+      "host_roles",
+      "host_sessions",
+      "host_user_roles",
+      "host_users"
+    ],
+    "apiBuild": "PASS",
+    "webBuild": "PASS",
+    "checks": {
+      "health": true,
+      "authentication": true,
+      "authorizedRegistryEmpty": true,
+      "unauthenticatedRegistryDenied": true,
+      "optionalRoutesAbsent": true,
+      "browserLogin": true,
+      "browserCompositionEmpty": true,
+      "browserLogout": true,
+      "signedInventory": true,
+      "replayDenied": true,
+      "wrongAudienceDenied": true,
+      "wrongSecretDenied": true,
+      "expiredSignatureDenied": true,
+      "mixedCredentialsDenied": true,
+      "simulationDenied": true,
+      "unrelatedRouteDenied": true,
+      "workspaceInventory": true
+    },
+    "workspaceInventory": {
+      "coreVersionSource": "live",
+      "sourcePackageVersion": "1.19.91",
+      "coreVersionAligned": true,
+      "serviceStates": [
+        {
+          "name": "api",
+          "state": "unmanaged",
+          "health": "healthy"
+        },
+        {
+          "name": "web",
+          "state": "unmanaged",
+          "health": "healthy"
+        }
+      ],
+      "processManagementAvailable": false
+    },
+    "registered": false
+  },
+  "workspaceLive": {
+    "runtimes": [
+      {
+        "id": "dev",
+        "source": "live",
+        "core": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1
+        },
+        "inventorySource": "live",
+        "plugins": 62,
+        "capabilities": 120,
+        "services": [
+          {
+            "state": "active",
+            "health": "healthy"
+          },
+          {
+            "state": "active",
+            "health": "healthy"
+          }
+        ]
+      },
+      {
+        "id": "prod",
+        "source": "live",
+        "core": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1
+        },
+        "inventorySource": "live",
+        "plugins": 35,
+        "capabilities": 62,
+        "services": [
+          {
+            "state": "active",
+            "health": "healthy"
+          },
+          {
+            "state": "active",
+            "health": "healthy"
+          }
+        ]
+      },
+      {
+        "id": "gastro-oceanica",
+        "source": "live",
+        "core": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1
+        },
+        "inventorySource": "live",
+        "plugins": 31,
+        "capabilities": 77,
+        "services": [
+          {
+            "state": "active",
+            "health": "healthy"
+          },
+          {
+            "state": "active",
+            "health": "healthy"
+          }
+        ]
+      },
+      {
+        "id": "rumo",
+        "source": "live",
+        "core": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1
+        },
+        "inventorySource": "live",
+        "plugins": 37,
+        "capabilities": 71,
+        "services": [
+          {
+            "state": "active",
+            "health": "healthy"
+          },
+          {
+            "state": "active",
+            "health": "healthy"
+          }
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "id": "core",
+        "hasBoard": true
+      },
+      {
+        "id": "rumo",
+        "hasBoard": true
+      },
+      {
+        "id": "gastro-oceanica",
+        "hasBoard": true
+      },
+      {
+        "id": "orbit",
+        "hasBoard": true
+      },
+      {
+        "id": "orbit-dev",
+        "hasBoard": true
+      }
+    ]
+  },
+  "tests": {
+    "corePassed": 522,
+    "coreSkipped": 4,
+    "scaffoldPassed": 9,
+    "generatorPassed": 9,
+    "workspaceFocusedPassed": 4,
+    "failedFinal": 0,
+    "workspaceApiTypecheck": "passed",
+    "workspaceWebTypecheck": "passed",
+    "workspaceAffectedLint": "passed",
+    "sharedProjection": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ]
+  },
+  "corrections": [
+    "O inventário Workspace omitia cinco identificadores com sublinhado no Forge; o filtro passou a aceitar os identificadores do registry.",
+    "O teste focal introduziu tipo explícito any, rejeitado pelo lint do supervisor; foi substituído por tipo declarado e o build/reload ocorreu.",
+    "Os dois primeiros gates tiveram testes aprovados e foram invalidados por alterações nas fontes durante a execução. O último gate foi selado."
+  ],
+  "limitations": [
+    "O produto mínimo executa somente o host de metadados por design. O teste de inventário utiliza segredo sintético e não modifica o banco operacional do Workspace.",
+    "O produto de teste não foi cadastrado como ambiente persistente e o banco/processos/arquivos foram descartados. A prova de descoberta e provisionamento pela rota real permanece em GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json.",
+    "Serviços do produto gerado são monitorados por HTTP sem ações de supervisor. A configuração do segredo de inventário é do ambiente operacional."
+  ],
+  "files": [
+    {
+      "path": "packages/orbit-core/scaffold/api/src/main.ts",
+      "sha256": "2dacb7224839fe6612f6b25d895be20688e5217d44ee6b1c496ae155159d25e4"
+    },
+    {
+      "path": "packages/orbit-core/scaffold/api/src/plugin-registry.ts",
+      "sha256": "95b4e50d01a9f6bacb7774052115103755a5cbba1c1bc5160eb3a4fd9129bcb5"
+    },
+    {
+      "path": "packages/orbit-core/src/access/environment-inventory-auth.ts",
+      "sha256": "dded974ca53105600a2ace570d2054af07366efe010959b41a7c734dc9b3e2e3"
+    },
+    {
+      "path": "packages/orbit-core/scaffold/product-manifest.json",
+      "sha256": "87307129a55e22cf1587738bb2303526687d85fee5678e1805ea2d5ad4a1e8e4"
+    },
+    {
+      "path": "tools/orbit/core-scaffold.mjs",
+      "sha256": "224be3051dde7cc12769fdbd07f1a9b0d6e848b25670516a3bf4a93034f7bb73"
+    },
+    {
+      "path": "tools/orbit/generate.mjs",
+      "sha256": "e22cf2c71739e9be92d78a4266715a97ef103037ff2650819757155206664497"
+    },
+    {
+      "path": "tools/orbit/minimal-product-smoke.mjs",
+      "sha256": "a7c1f7cdbce244e29f4949a2975ed004fc573590d0c843a2e01a01fa111cda6d"
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts",
+      "sha256": "0f70199b81bce3c67d91befc67ab7da22b0dc3c1b9151eca61932375ed75ea03"
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/environment-management/runtime/release-operations.ts",
+      "sha256": "d3a5e7b45722d270453ccd53c08c47ec6ab0585dd40a038e8bff59b0fd46702a"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/EnvironmentDetailPage.tsx",
+      "sha256": "b37efe9a227dba4129f6ccc9be733dc9481726f059be7e6af7c8961bb6bf4e64"
+    }
+  ]
+}

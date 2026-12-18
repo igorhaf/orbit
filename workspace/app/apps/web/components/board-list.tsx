@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { api, send, Board, Card, List } from "@/lib/api";
 import { parseRequirementListTitle } from "@/lib/requirement-title";
-import { matchesCustomFieldFilter } from "@/plugins/board-views/custom-field-filter";
+import { filterBoardListCards } from "@/lib/board-list-filter";
 import { useConfirmModal } from "./ui";
 
 const colors: Record<string, string> = {
@@ -49,13 +49,12 @@ export function BoardList({
   fieldFilter,
   labelFilter = '',
   dueFilter = '',
-  cardTypes = [],
 }: {
   list: List;
   lists: List[];
   boards: Board[];
   onOpen: (card: Card) => void;
-  onAdd: (listId: string, text: string, position: number, cardTypeId?: string) => Promise<Card>;
+  onAdd: (listId: string, text: string, position: number) => Promise<Card>;
   onRename: (listId: string, title: string) => Promise<void>;
   onAction: Action;
   renderCard: (card: Card, listColor?: string | null) => React.ReactNode;
@@ -63,7 +62,6 @@ export function BoardList({
   fieldFilter: string;
   labelFilter?: string;
   dueFilter?: string;
-  cardTypes?: Array<{id:string;name:string}>;
 }) {
   void onOpen;
   const { confirm, confirmationModal } = useConfirmModal();
@@ -77,7 +75,6 @@ export function BoardList({
   } = useSortable({ id: `list:${list.id}`, data: { type: "list", list } });
   const [adding, setAdding] = useState(false);
   const [title, setTitle] = useState("");
-  const [cardTypeId,setCardTypeId]=useState("");
   const [insertPosition, setInsertPosition] = useState<number | null>(null);
   const [editing, setEditing] = useState(false);
   const [listTitle, setListTitle] = useState(list.title);
@@ -102,18 +99,7 @@ export function BoardList({
   );
   const cardsRef = useRef<HTMLDivElement>(null);
   const [actionError, setActionError] = useState("");
-  const visible = list.cards.filter((card) => {
-    const fieldMatch = matchesCustomFieldFilter(card.custom_values, fieldFilter);
-    // eslint-disable-next-line react-hooks/purity
-    const now=Date.now();const due=card.due_date?new Date(card.due_date).getTime():null;
-    const label=!labelFilter||card.labels.some(item=>item.id===labelFilter);
-    const dueMatch=dueFilter===''||dueFilter==='all'||(dueFilter==='overdue'?Boolean(due&&due<now):dueFilter==='week'?Boolean(due&&due>=now&&due<=now+7*86400000):due===null);
-    return (
-      fieldMatch && label && dueMatch &&
-      (card.title.toLowerCase().includes(query.toLowerCase()) ||
-        card.description?.toLowerCase().includes(query.toLowerCase()))
-    );
-  });
+  const visible = filterBoardListCards(list.cards, {query,fieldFilter,labelFilter,dueFilter});
   useEffect(() => {
     if (!pendingScroll || !list.cards.some((card) => card.id === pendingScroll.cardId)) return;
     const frame = window.requestAnimationFrame(() => {
@@ -378,7 +364,6 @@ export function BoardList({
                       list.id,
                       title,
                       insertPosition ?? list.cards.length,
-                      cardTypes.length===1?cardTypes[0].id:cardTypeId||undefined,
                     );
                     // Newly created cards are appended by default. Always reveal
                     // the footer after creation so the latest card stays readable.
@@ -400,7 +385,6 @@ export function BoardList({
                   maxLength={300}
                   className="w-full rounded-lg border-0 bg-white p-3 text-sm shadow-card"
                 />
-                {cardTypes.length>1&&<label className="mt-2 block text-xs font-semibold">Tipo de cartão<select aria-label="Tipo de cartão" value={cardTypeId} onChange={event=>setCardTypeId(event.target.value)} required className="mt-1 min-h-11 w-full rounded-lg border border-[#dfe1e6] bg-white px-3 text-sm font-normal"><option value="">Escolha o tipo de cartão</option>{cardTypes.map(type=><option key={type.id} value={type.id}>{type.name}</option>)}</select></label>}
                 {insertPosition !== null && (
                   <p className="mt-1 text-xs text-[#626f86]">
                     Posição {insertPosition + 1} na lista

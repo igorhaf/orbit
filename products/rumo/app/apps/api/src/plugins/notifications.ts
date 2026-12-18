@@ -1,10 +1,9 @@
 import { HttpException, Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit, Optional } from "@nestjs/common";
 import { Db } from "../db";
 import type { AuthMailer } from "../access/auth-lifecycle";
-import { PluginDefinition } from "./contract";
 import webpush from "web-push";
 import { pinnedHttpsAgent, resolvePublicHttpsTarget, UnsafeHttpsTargetError } from "../secure-https-target";
-import type { PluginNotificationInput as OrbitPluginNotificationInput } from "./notification-contract";
+import { publishPluginNotification, type PluginNotificationInput as OrbitPluginNotificationInput } from "./notification-contract";
 
 type PushSubscriptionInput = { endpoint: string; expirationTime?: number | null; keys: { p256dh: string; auth: string } };
 
@@ -26,18 +25,7 @@ function webOrigin() {
   return (process.env.WEB_ORIGIN || "http://localhost:3000").replace(/\/$/, "");
 }
 
-export const cardNotificationPlugin: PluginDefinition = {
-  id: "cards", name: "Cartões", version: "1.0.1",
-  contributions: { cardTypes: [
-    { id: "business-management", name: "Gestão de negócio", description: "Demanda operacional ou de negócio; não pode iniciar execução de código.", slots: [] },
-  ], notifications: [
-    { id: "assignment", label: "Atribuições" },
-    { id: "comment", label: "Comentários" },
-    { id: "mention", label: "Menções" },
-    { id: "card_updated", label: "Atualizações de cartão" },
-    { id: "card_execution", label: "Execuções de cartão" },
-  ] },
-};
+export { cardsPlugin as cardNotificationPlugin } from "./cards.plugin";
 
 export type PluginNotificationInput = OrbitPluginNotificationInput;
 
@@ -245,18 +233,13 @@ export class PluginNotifications implements OnModuleInit, OnModuleDestroy {
   }
 
   async publish(pluginId: string, userId: string, input: PluginNotificationInput) {
-    if (!/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/.test(pluginId)) throw new Error("ID de plugin inválido.");
-    const kind = input.kind.trim();
-    const title = input.title.trim();
-    const targetUrl = input.targetUrl?.trim() || null;
-    if (!kind || kind.length > 32 || !title || title.length > 300 || (input.body?.length || 0) > 12_000) throw new Error("Notificação inválida.");
-    if (targetUrl && (!targetUrl.startsWith("/") || targetUrl.startsWith("//"))) throw new Error("Destino de notificação inválido.");
-    const preferences = await this.db.one<{ enabled: boolean }>("SELECT COALESCE((preferences->>'notifications')::boolean,true) AS enabled FROM users WHERE id=$1", [userId]);
-    if (!preferences?.enabled) return null;
-    return this.db.one(
-      `INSERT INTO notifications(plugin_id,user_id,board_id,card_id,kind,title,body,target_url)
-       VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id,plugin_id,user_id,kind,title,body,target_url,created_at`,
-      [pluginId,userId,input.boardId || null,input.cardId || null,kind,title,input.body || "",targetUrl],
-    );
+    return publishPluginNotification(pluginId,userId,input,{
+      notificationsEnabled: async owner => Boolean((await this.db.one<{ enabled: boolean }>("SELECT COALESCE((preferences->>'notifications')::boolean,true) AS enabled FROM users WHERE id=$1", [owner]))?.enabled),
+      insert: notification => this.db.one(
+        `INSERT INTO notifications(plugin_id,user_id,board_id,card_id,kind,title,body,target_url)
+         VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id,plugin_id,user_id,kind,title,body,target_url,created_at`,
+        [notification.pluginId,notification.userId,notification.boardId,notification.cardId,notification.kind,notification.title,notification.body,notification.targetUrl],
+      ),
+    });
   }
 }

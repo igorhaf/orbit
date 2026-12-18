@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "deterministic-coverage-planning",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T12:18:04.969Z",
+  "contentHash": "4cd004d9db4c16b7b8e9de89afed56734c399d79d3cdedf74fb41316131b6f25",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-deterministic-coverage-plan-review",
+    "mode": "implementation",
+    "reviewFingerprint": "5e0441ce370c32aafcb6639c488c1c7c0481643eafc13ddb73a18bbe6253a878",
+    "reviewedAt": "2026-12-18T12:18:03.837Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "b01de62df4c81e2f37d072a2014631525d90d8a10ad9d7a8f62925e9329f29a6",
+    "requirementsHash": "1ac99239a91bba316af6b42a05d4560e81b711ec2fd23757b45796048e538f0a",
+    "acceptanceHash": "747a62b6ec4dca981f9e9832e1cf3faf5aab33e22250123849e41eb175267d73",
+    "limitationsHash": "fcb1a80cc2e6da90d070986c0cf6c850fd56ee490a3bfa054759b7f8efbf6af6",
+    "checks": [
+      {
+        "id": "791a5584-7627-43ff-b020-3d5e1d37c110",
+        "evidenceHash": "3973cf494e60ddc29bcaf444cca5fd6989c796f829bebb0c54e61606db5b9d3d",
+        "executedAt": "2026-12-18T12:18:03.833Z",
+        "sourceFingerprint": "b9beb226c09c12018667d5dba4eb7e22cc508883821014717c82e64f6dd6991b",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "a83af61b3200f0cc9d29c8c22a886932f90db824ffd9238ede05c8d3e1699158",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T11:45:06.726Z"
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/cli.mjs",
+      "hash": "626e651ed19d7f079f35c9b289dcffd3475dc47746db6bbd6ed292b359fd90e5",
+      "previousHash": "1e0b5bd46d4a7c8fcb6ff6d9c5fa10aab84bfa5835cc8200f1d75367a1a0097f",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/plan.mjs",
+      "hash": "04dffcbfdffa88bcce8991996974e90f96169b4aa711a4ffb3d3fff87150d513",
+      "previousHash": "cc7c5fee941eb0fbe4f56d9468e0f69534dc9a93648b9544b424a41d39d7f893",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/workflow.mjs",
+      "hash": "c282ea032b9bca0dead60f020195a49572dde89b9283385ed3308a056d3356da",
+      "previousHash": "624754de20484ccd828783d22aa59ccb553114bd86e8bff2d68cc8b5d1d8a5bd",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
+      "hash": "865f7f1d421b7e7dabb18f21f6d5b29c50c3a6ea7548e239e079cfad7717c42d"
+    }
+  ],
+  "statements": [
+    "O planejador plan --coverage recebe matriz e classificação revisada, agrupa pendências determinísticas por lote, preserva IDs e deixa itens mistos, externos ou sem classificação em fila de revisão. A cobertura condicional é recalculada conforme o estado atual.",
+    "O workflow interno do executor Orbit aceita a ação plan com arquivos autorizados no projeto, inclusive no modo somente leitura. O prompt de preparação orienta o reaproveitamento de ferramentas locais e a revisão de interpretação; o workflow comprovado executou planejamento e revisão sem chamada externa a modelo."
+  ],
+  "digest": "f3a7ce8102dc46565c76e06f8c84347c969d8418245fe290b227caf0b87ed1a9"
+}

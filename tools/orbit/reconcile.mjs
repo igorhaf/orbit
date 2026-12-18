@@ -20,6 +20,8 @@ export function classifyReconciliationFile({ baselineHash = null, targetHash = n
 
 function isProductManagedPath(path) {
   return path === '.env.example' || path === '.orbit/runtime.json' || path === '.orbit/orbit.yaml' || path === 'orbit.shared-lock.json'
+    // Each runtime checks its own active-run tables before replacing its API process.
+    || path === 'apps/api/dev-watch.mjs'
     || path === 'package.json' || path === 'package-lock.json' || /(?:^|\/)package(?:-lock)?\.json$/.test(path)
     || /(?:^|\/)next-env\.d\.ts$/.test(path);
 }
@@ -271,7 +273,8 @@ export function recordIntentionalProductDivergences({ root, runtime, baseRuntime
 
 export function applySafeProductReconciliation({ root, runtime, baseRuntime, integrationRuntime, paths }) {
   const plan = auditProductReconciliation({ root, runtime, baseRuntime, integrationRuntime });
-  if (!plan.safeUpdates.length) return { ...plan, mode: 'safe-updates-applied', applied: { count: 0, paths: [] } };
+  if (!plan.safeUpdates.length && (paths === undefined || (Array.isArray(paths) && !paths.length)))
+    return { ...plan, mode: 'safe-updates-applied', applied: { count: 0, paths: [] } };
   if (!Array.isArray(paths) || !paths.length || paths.some(path => typeof path !== 'string' || !path))
     throw new Error('Safe reconciliation requires an explicit reviewed --paths allowlist.');
   if (new Set(paths).size !== paths.length) throw new Error('Duplicate path in safe reconciliation allowlist.');

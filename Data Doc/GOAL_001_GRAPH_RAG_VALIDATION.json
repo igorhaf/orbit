@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T04:58:27.018682+00:00",
+  "git": {
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "branch": "main",
+    "workingTreeChangeCount": 1440
+  },
+  "packages": {
+    "@orbit/core-source": "1.19.72",
+    "@orbit/ui-source": "1.4.149",
+    "@orbit/cards-source": "1.2.14",
+    "@orbit/observability-source": "1.0.9",
+    "@orbit/prompts-source": "1.0.11"
+  },
+  "isolatedPostgres": {
+    "status": "PASS",
+    "database": "isolated-schema",
+    "cardId": "4293cc79-9496-455f-b1eb-901cbfe0de1a",
+    "runId": "cb81d14d-46c1-453c-9bbe-d7469a12e49f",
+    "manifestId": "0fa04d4f-8aa7-4a5a-b089-f8c0f635b7b7",
+    "algorithm": "orbit-bm25-graph/1",
+    "graphHash": "8605de7f74e2fd0449390e4bac88b80497d89be65847645382c105e21af18e68",
+    "related": {
+      "sourceId": "file:zinnia.md",
+      "seed": "file:api-guide.md",
+      "depth": 1,
+      "compiled": "included"
+    },
+    "impact": [
+      "file:api-guide.md"
+    ],
+    "telemetry": [
+      {
+        "phase": "related_recovered",
+        "status": "matched",
+        "product": "forge",
+        "runId": "cb81d14d-46c1-453c-9bbe-d7469a12e49f"
+      }
+    ],
+    "providerInvoked": false
+  },
+  "liveImpact": {
+    "status": "PASS",
+    "cardId": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+    "project": "Orbita Monorepo · Workspace",
+    "graphHash": "ac85cee6e54333ec9489f436d452bc9590d578d35ba2fda7b1ae8e7d720b0b33",
+    "nodes": 3,
+    "edges": 2,
+    "impact": [
+      "file:README.md"
+    ],
+    "related": [
+      "file:README.md",
+      "file:docs/project/overview.md"
+    ]
+  },
+  "liveWorkspaceForge": {
+    "status": "PASS",
+    "cardId": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+    "runId": "7368c2d7-365a-43e3-be6c-7dff4d5a3446",
+    "revision": 1,
+    "executionStatus": "success",
+    "selectedModel": null,
+    "manifestId": "58cb97d4-3720-46f8-bd32-80775c881fc9",
+    "graphHash": "ac85cee6e54333ec9489f436d452bc9590d578d35ba2fda7b1ae8e7d720b0b33",
+    "nodes": 3,
+    "edges": 2,
+    "selectionStatus": "matched",
+    "graphSelected": 0,
+    "observability": [
+      {
+        "id": "workspace_knowledge_graph:58cb97d4-3720-46f8-bd32-80775c881fc9",
+        "component": "graph",
+        "phase": "graph_considered",
+        "status": "matched",
+        "product": "workspace"
+      }
+    ]
+  },
+  "coreGateBeforeTestFixtureReconciliation": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "coreSuite": {
+      "pass": 505,
+      "fail": 0,
+      "skipped": 4
+    },
+    "scaffoldSuite": {
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "finalCoreGate": {
+    "status": "passed",
+    "coreSuite": {
+      "pass": 506,
+      "fail": 0,
+      "skipped": 4
+    },
+    "scaffoldSuite": {
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    },
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "deliveryEvidence": ".orbit/local/deliveries/evidence/goal001-graphrag-knowledge-reconciliation-cf012ce7-1339-4449-b2aa-05c39402dcec.json",
+    "evidenceHash": "cfb0ac78dcb497982b0c3a8414e5e1a969af68b6fea9d019a55b66d50812242a"
+  },
+  "targetedTests": {
+    "forge": {
+      "tests": 46,
+      "pass": 44,
+      "fail": 0,
+      "skipped": 2
+    },
+    "workspace": {
+      "tests": 46,
+      "pass": 45,
+      "fail": 0,
+      "skipped": 1
+    },
+    "rumo": {
+      "tests": 46,
+      "pass": 45,
+      "fail": 0,
+      "skipped": 1
+    },
+    "gastro": {
+      "tests": 46,
+      "pass": 45,
+      "fail": 0,
+      "skipped": 1
+    }
+  },
+  "typeChecks": {
+    "forgeApi": "PASS",
+    "workspaceApi": "PASS",
+    "workspaceWeb": "PASS",
+    "workspaceGraphPanel": "PASS"
+  },
+  "ownership": {
+    "reviewed": 51,
+    "pending": 0
+  },
+  "projectionSummary": {
+    "dev": {
+      "total": 562,
+      "passed": 562,
+      "divergent": 0,
+      "digest": "c7e63b6b5f2de6b55dc0de5eba2e3d818cec85d92a1ea8fbf7cbb82b2dfc1145"
+    },
+    "prod": {
+      "total": 560,
+      "passed": 560,
+      "divergent": 0,
+      "digest": "0d439e986d9d09b144d3ecb15b508fa59acdd7d226df7c2001e38312924152b8"
+    },
+    "gastro-oceanica": {
+      "total": 551,
+      "passed": 551,
+      "divergent": 0,
+      "digest": "a270fc89c619e0bea5535c51e13aca14bfad927dbeea6d20377a1bb56a48fde0"
+    },
+    "rumo": {
+      "total": 566,
+      "passed": 566,
+      "divergent": 0,
+      "digest": "fd16e9fd039c0ad762f659ee813d4403d15480a841e692ee091151be30da35be"
+    }
+  },
+  "registry": {
+    "implemented": 35,
+    "partial": 78,
+    "planned": 3
+  },
+  "diagramCount": 25,
+  "psrStatus": "NOT_VERIFIED",
+  "dsrStatus": "DESIRED_CHECKS_ALIGNED",
+  "dsrDiscrepancies": 0,
+  "limitations": [
+    "GraphRAG opera com relações declaradas e referências verificadas, sem descoberta automática integral de dependências.",
+    "A análise de impacto indica fontes afetadas com caminho de proveniência; não cria revisões automaticamente.",
+    "A execução real Workspace–Forge considerou o grafo de três fontes e duas relações, mas completou a seleção por busca lexical. A expansão efetiva foi comprovada no schema isolado.",
+    "Os testes inicialmente executados nos produtos assistenciais usavam documentos de desenvolvimento restritos pelo host. Os fixtures foram adaptados para arquivos autorizados, mantendo o teste explícito de recusa desses recursos.",
+    "Os primeiros builds dos watchers foram bloqueados por lint, corrigido na fonte canônica; o recarregamento automático foi confirmado na API Workspace pela rota e execução reais.",
+    "Nenhuma inspeção visual realizada, conforme orientação do usuário.",
+    "Uma execução intermediária do gate aprovou os testes, mas invalidou o recibo por edição simultânea do painel web. A repetição com as fontes estáveis produziu o recibo final aprovado."
+  ]
+}

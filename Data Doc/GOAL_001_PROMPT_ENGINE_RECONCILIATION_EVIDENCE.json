@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T07:17:20.450812+00:00",
+  "git": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "versions": {
+    "core": "1.19.83",
+    "prompts": "1.0.19",
+    "observability": "1.0.16"
+  },
+  "isolatedForge": {
+    "status": "PASS",
+    "database": "isolated PostgreSQL schema",
+    "provider": "synthetic text fixture",
+    "providerCalls": 1,
+    "principal": {
+      "reason": "configured_rule",
+      "agentId": "developer",
+      "attempts": [
+        {
+          "outcome": "no_match",
+          "strategy": "manual"
+        },
+        {
+          "outcome": "no_match",
+          "strategy": "previous"
+        },
+        {
+          "outcome": "selected",
+          "strategy": "deterministic"
+        }
+      ],
+      "strategy": "deterministic",
+      "policyHash": "a77da97a2884f700d10206fa9919ea13652400d9c1b340d771b7f423b69e7819",
+      "sourceRunId": null,
+      "documentHash": "930c9c3fb03ca6cd7677297214d6a53751b6f57affffd942882e415c1bbfe6db",
+      "schemaVersion": 1,
+      "semanticScore": null,
+      "semanticMargin": null,
+      "sourceCardRevision": null
+    },
+    "model": {
+      "selected": "fixture-luna",
+      "strategy": "manual",
+      "requested": "fixture-luna",
+      "policyHash": "744af4895b2572fdd8944998f70c2895eaa90ad15e55cd0d518930e4cb909af7",
+      "catalogHash": "cc317586d1dece1a55639e1221aef697aca262bf6060c80aeaa612af82024802",
+      "minimumTier": 0,
+      "contextWindow": null,
+      "estimatedCost": null,
+      "schemaVersion": 1,
+      "estimatedInput": 72382,
+      "estimatedOutput": 16000,
+      "observedHistory": null
+    },
+    "sourceFull": true,
+    "usage": {
+      "plan": {
+        "limits": {
+          "input": null,
+          "total": null,
+          "output": null,
+          "attempts": 2
+        },
+        "revision": {
+          "attempts": 0,
+          "maxActual": 200000,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "maxEstimated": null,
+          "priorObserved": null,
+          "priorEstimated": null,
+          "plannedAttempts": 0,
+          "measuredAttempts": 0
+        },
+        "inputEstimate": 72382,
+        "outputReserve": 16000,
+        "schemaVersion": 1
+      },
+      "unit": "provider_tokens",
+      "status": "observed",
+      "observed": {
+        "input": 100,
+        "total": 120,
+        "output": 20,
+        "cachedInput": 40
+      },
+      "budgetStatus": "within_limit",
+      "measuredTurns": 1,
+      "schemaVersion": 1,
+      "completedTurns": 1,
+      "revisionObserved": {
+        "known": {
+          "input": 100,
+          "total": 120,
+          "output": 20,
+          "cachedInput": 40
+        },
+        "status": "observed",
+        "attempts": 1,
+        "measuredAttempts": 1
+      }
+    },
+    "aggregate": {
+      "blocked": 0,
+      "notUsed": 0,
+      "partial": 0,
+      "planned": 1,
+      "unknown": 0,
+      "attempts": 1,
+      "measured": 1,
+      "observedInput": 100,
+      "estimatedInput": 72382,
+      "observedOutput": 20,
+      "estimatedOutput": 16000,
+      "observedCachedInput": 40
+    },
+    "crossBudgetBlocked": true,
+    "crossQueue": {
+      "selected": "developer",
+      "strategy": "pinned",
+      "sourceMatched": true
+    },
+    "idempotent": true,
+    "conflictingAgentRejected": true,
+    "oam": {
+      "arp": [
+        {
+          "phase": "pinned",
+          "status": "selected",
+          "agent": "developer"
+        },
+        {
+          "phase": "deterministic",
+          "status": "selected",
+          "agent": "developer"
+        }
+      ],
+      "router": [
+        {
+          "phase": "manual",
+          "status": "selected",
+          "model": "fixture-luna"
+        }
+      ]
+    }
+  },
+  "isolatedRumo": {
+    "status": "PASS",
+    "database": "isolated PostgreSQL schema",
+    "provider": "synthetic",
+    "providerCalls": 1,
+    "model": {
+      "selected": "fixture-luna",
+      "strategy": "manual",
+      "requested": "fixture-luna",
+      "policyHash": "744af4895b2572fdd8944998f70c2895eaa90ad15e55cd0d518930e4cb909af7",
+      "catalogHash": "cc317586d1dece1a55639e1221aef697aca262bf6060c80aeaa612af82024802",
+      "minimumTier": 0,
+      "contextWindow": null,
+      "estimatedCost": null,
+      "schemaVersion": 1,
+      "estimatedInput": 71949,
+      "estimatedOutput": 16000,
+      "observedHistory": null
+    },
+    "usage": {
+      "plan": {
+        "limits": {
+          "input": null,
+          "total": null,
+          "output": null,
+          "attempts": 2
+        },
+        "revision": {
+          "attempts": 0,
+          "maxActual": 200000,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "maxEstimated": null,
+          "priorObserved": null,
+          "priorEstimated": null,
+          "plannedAttempts": 0,
+          "measuredAttempts": 0
+        },
+        "inputEstimate": 71949,
+        "outputReserve": 16000,
+        "schemaVersion": 1
+      },
+      "unit": "provider_tokens",
+      "status": "observed",
+      "observed": {
+        "input": 100,
+        "total": 120,
+        "output": 20,
+        "cachedInput": 40
+      },
+      "budgetStatus": "within_limit",
+      "measuredTurns": 1,
+      "schemaVersion": 1,
+      "completedTurns": 1,
+      "revisionObserved": {
+        "known": {
+          "input": 100,
+          "total": 120,
+          "output": 20,
+          "cachedInput": 40
+        },
+        "status": "observed",
+        "attempts": 1,
+        "measuredAttempts": 1
+      }
+    },
+    "aggregate": {
+      "blocked": 0,
+      "notUsed": 0,
+      "partial": 0,
+      "planned": 1,
+      "unknown": 0,
+      "attempts": 1,
+      "measured": 1,
+      "observedInput": 100,
+      "estimatedInput": 71949,
+      "observedOutput": 20,
+      "estimatedOutput": 16000,
+      "observedCachedInput": 40
+    },
+    "technicalPrincipal": false
+  },
+  "liveProvider": {
+    "status": "PASS",
+    "provider": "real Codex CLI",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "confirmation": true,
+    "receipt": {
+      "schemaVersion": 1,
+      "unit": "provider_tokens",
+      "status": "observed",
+      "observed": {
+        "input": 22165,
+        "cachedInput": 11392,
+        "output": 8,
+        "total": 22173
+      },
+      "completedTurns": 1,
+      "measuredTurns": 1,
+      "budgetStatus": "within_limit",
+      "plan": {
+        "schemaVersion": 1,
+        "inputEstimate": 80000,
+        "outputReserve": 100,
+        "limits": {
+          "input": 100000,
+          "output": 10000,
+          "total": 110000,
+          "attempts": null
+        }
+      }
+    }
+  },
+  "migrations323": [
+    {
+      "id": "dev",
+      "status": "applied",
+      "versions": [
+        "323_prompt_turn_usage.sql"
+      ],
+      "backup": {
+        "archive": "orbit-2026-12-18T07-08-13-857Z-2bd0e875.backup.enc",
+        "sha256": "01ce6a700c55c83e7ca63d0d8ff3d207f9839fbaa5a7fbea48fb7fcee71d73a7",
+        "bytes": 692281,
+        "verified": true
+      },
+      "tables": {
+        "agents": true,
+        "runs": true,
+        "steps": true
+      }
+    },
+    {
+      "id": "prod",
+      "status": "applied",
+      "versions": [
+        "323_prompt_turn_usage.sql"
+      ],
+      "backup": {
+        "archive": "orbit-2026-12-18T07-08-19-991Z-ae31c409.backup.enc",
+        "sha256": "9df4c856fd605a4f32ae673a8124f0f82903099e33f13fdac83756c97ff07b8a",
+        "bytes": 4259722,
+        "verified": true
+      },
+      "tables": {
+        "agents": true,
+        "runs": true,
+        "steps": true
+      }
+    },
+    {
+      "id": "rumo",
+      "status": "applied",
+      "versions": [
+        "323_prompt_turn_usage.sql"
+      ],
+      "backup": {
+        "archive": "orbit-2026-12-18T07-08-25-109Z-c2f1010b.backup.enc",
+        "sha256": "cb53a231911cdbbd3071b3e940b0d4398e0bff6981af77165c2b1cfef388507d",
+        "bytes": 671485,
+        "verified": true
+      },
+      "tables": {
+        "agents": true,
+        "runs": true,
+        "steps": true
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/agent-resolution.ts",
+      "sha256": "aedac7ce15109c2f339694f5ee0bebff2105ae0d221f2c0ea345017d1961d71e"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "sha256": "efd9c91c73a9b3e4b4f08a21a6cf328a4d1d0694f2dd9583b3ae97d081973f5f"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/project-registry.ts",
+      "sha256": "9dce259c717baea03c4ba0ebe619cb2c664d24440aef361158b7ad296a7ac12d"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/token-budget.ts",
+      "sha256": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-delivery.ts",
+      "sha256": "ac734ed4307c78935e6ff22698c7ea2273fb68c82610fdda5f0ff32fc018855f"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "sha256": "076e760f22200611fffe333db62ed18eee75f8eca7459eb879ff1dba18218e33"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-registry.spec.ts",
+      "sha256": "8b8be1ea28f82355a32046a9eedb95b12aaa8190c76af1ea4574dada45e8fcac"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/codex-provider.policy.spec.ts",
+      "sha256": "9dfbdda11a6c0493e7f929ae3e1436af17c03fce8021791572bdf4c301652442"
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-policy.ts",
+      "sha256": "12be36136ea72f7b1efc1b9add6e033cc38353b129540eabc5819154c41db48c"
+    },
+    {
+      "path": "packages/orbit-prompts/src/prompts.plugin.ts",
+      "sha256": "9b71e9085d584ca3604124aa061a9ada1c2bcf6e7079042e2fc16a39564c4d8f"
+    },
+    {
+      "path": "packages/orbit-prompts/src/operational-agent-host.ts",
+      "sha256": "de8a03566e440810454043130a68a912e4183ba24257a4a087a21cca5a8ebb80"
+    },
+    {
+      "path": "packages/orbit-prompts/sql/migrations/323_prompt_turn_usage.sql",
+      "sha256": "c8a5a8a03651fa37ead0470c2b32e2fbc121f7839f54eef4fedbe2fbf868b8ae"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "b4821afda5a29af3f242ff5257744192020d891224984a09041c1521d3b637b8"
+    },
+    {
+      "path": "packages/orbit-observability/src/product-native-observability.ts",
+      "sha256": "7c1f9edf7b64a7b738b3d9a0d2df0a73b2272fdaead55594cc1c5fac138a5533"
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "sha256": "f6594b023515ee5a70a02a5437dbadb2454fd91e4dce6c3f26a9330132576fd4"
+    },
+    {
+      "path": "forge/app/apps/api/src/main.ts",
+      "sha256": "5b1ff71dc475921b897a40cc316f48c092c475cc42179be96312d4e3581078bd"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "sha256": "e69e606f7f1f9ee2cbe9c589e7cbbd84dc6a9812262f1aa04c4200aad7af2924"
+    }
+  ],
+  "limitations": [
+    "O provedor sintético foi usado no teste integrado PostgreSQL; a chamada real isolada validou o adaptador e a medição de consumo em separado.",
+    "Retomadas históricas sem resolução ou orçamento capturados preservam o contrato legado; nenhuma medição antiga é fabricada.",
+    "O custo observado só pode ser calculado quando há valores do provedor e preços conhecidos.",
+    "Os trabalhos anteriores sem plano ou medição mantêm sua ausência explícita."
+  ]
+}

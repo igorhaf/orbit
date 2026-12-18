@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T07:41:13.943548+00:00",
+  "git": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "scope": "Workspace",
+  "changes": [
+    "Execução direta captura as versões de cartão e faceta Desenvolvimento devolvidas pela reconciliação e recusa versão obsoleta ou ausente.",
+    "Autorun registra a revisão da faceta e a data de captura na fila, aplica controle otimista no despacho e recupera run existente de forma idempotente.",
+    "Console exibe etapa, decisão, agente, executor, modelo, manifesto, fontes e uso real quando presentes. Falha de consulta pausa o acompanhamento e mantém o último status; Cancelado tem estado próprio.",
+    "OAM consultado sob demanda com cardId/runId, permissão de monitoramento e link para o fluxo execution. Resposta parcial e eventos correlacionados explícitos."
+  ],
+  "validation": {
+    "apiFocused": {
+      "passed": 41,
+      "failed": 0,
+      "skipped": 1
+    },
+    "unitHandoff": {
+      "passed": 4,
+      "failed": 0
+    },
+    "isolatedPostgres": {
+      "passed": 2,
+      "failed": 0,
+      "realScheduling": true,
+      "legacyCapture": true,
+      "staleFacetRejected": true,
+      "duplicateDispatchPrevented": true
+    },
+    "browserFixture": {
+      "passed": 1,
+      "failed": 0,
+      "syntheticGateway": true,
+      "transportPauseResume": true,
+      "decisionAndUsage": true,
+      "filteredEvents": true
+    },
+    "apiAndWebTypecheck": "PASS",
+    "sharedProjectionProd": "PASS"
+  },
+  "migration": {
+    "id": "prod",
+    "status": "applied",
+    "versions": [
+      "324_codex_autorun_facet_revision.sql"
+    ],
+    "backup": {
+      "archive": "orbit-2026-12-18T07-38-57-505Z-8bb8cbaf.backup.enc",
+      "sha256": "5579f5bb1403c64d73d3b96c344fad1e5cc734546672d82473dbbd3c8f67b75f",
+      "bytes": 4261545,
+      "verified": true
+    },
+    "tables": {
+      "queue": true,
+      "revision": true,
+      "captured": true
+    },
+    "queue": {
+      "total": 0,
+      "legacy_active": 0
+    }
+  },
+  "limitations": [
+    "O teste de navegador usa respostas controladas e não comprova execução Codex real neste console. A execução integrada real de Card/gateway já consta em evidências anteriores.",
+    "A fila preserva a unicidade histórica por usuário, Card e revisão geral. Para pendências legadas sem revisão de faceta, captura-se a primeira versão elegível antes do despacho; o banco do Workspace tinha zero entradas.",
+    "A navegação OAM é vinculada por consulta URL; a tela de arquitetura ainda requer suas permissões. O mecanismo operacional externo e a promoção das fontes seguem os critérios originais."
+  ],
+  "files": [
+    {
+      "path": "workspace/app/apps/api/sql/migrations/324_codex_autorun_facet_revision.sql",
+      "sha256": "b6d1b3084a53be173770732d368e78269ee183b490146aaf769cd75e1c72b678"
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "sha256": "ae5c26b773ca5025a0e1c0bc661205013b8aad525e0dc22b12c2104c7ca4c962"
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "sha256": "fa039bdbcd99d2cb77a9038af9088e356351ba8830e6200c3a74f4a025e900f3"
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.integration.spec.ts",
+      "sha256": "6006e6a3273a2d2d828347a8a2f09c0733df5225e6910076115f9495060fd809"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/Sidebar.tsx",
+      "sha256": "539955d0be40376f212ebdb63e948777814c3f31048df17068fb179545d8035b"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/sidebar.css",
+      "sha256": "44542a67c59393ee9be59a5f0249f5dd4ca81d037c636f8b9ab439c71272d3b4"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/reconciliation-execution.ts",
+      "sha256": "c3ee44221fcb3adb2c42261020f62832a7a3e94f1ecbba5e144ef5f8065e2a71"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/reconciliation-execution.spec.ts",
+      "sha256": "aa0217eb56be9838c8b4fd3a969d3279d9d1702cc6d1df8b1945a52afabd1661"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/Sidebar.spec.tsx",
+      "sha256": "4bcdd4ead0b6f4143dd291d5bcb5e58fc3bb87922f69686cc21bb567ff863e17"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "sha256": "4aa3f9a49a56739cca7d73870b52a0e0ade964843d9df31ce07ccd042dbfed6e"
+    },
+    {
+      "path": "workspace/app/apps/api/src/execution/codex-ide-diff.browser.spec.ts",
+      "sha256": "7ff033a6275e5d3d0aadbf1279bef5fa26db73db5a6b309a1fb9fe8cb56990ff"
+    }
+  ]
+}

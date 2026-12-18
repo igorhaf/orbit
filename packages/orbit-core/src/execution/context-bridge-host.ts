@@ -19,14 +19,15 @@ import {orbitContextRuntime} from '../orbit-architecture';
 import {assertKnowledgeBridgeMetadata,createKnowledgeBridgeCallback,type KnowledgeBridgePolicy} from './knowledge-bridge';
 import {knowledgePolicyFromHost,knowledgePolicyForManifest} from './knowledge-host';
 
-export type ContextBridgeHostPolicy={schemaVersion:1;protocol:typeof contextBridgeProtocol;transport:'local-bound-adapter';codexIntegration:'not_homologated';limits:ContextBridgeLimits;knowledge?:KnowledgeBridgePolicy};
-export type ContextBridgeExecutorHandle={descriptor:ContextObject;exchange:(request:unknown)=>Promise<unknown>;signal:AbortSignal};
+export type ContextBridgeHostPolicy={schemaVersion:1;protocol:typeof contextBridgeProtocol;transport:'local-bound-adapter';codexIntegration:'not_homologated'|'stdio_peer_bound';limits:ContextBridgeLimits;knowledge?:KnowledgeBridgePolicy};
+export type ContextBridgeExecutorHandle={descriptor:ContextObject;exchange:(request:unknown)=>Promise<unknown>;signal:AbortSignal;codexMcp?:true};
 const object=(value:unknown):value is ContextObject=>Boolean(value&&typeof value==='object'&&!Array.isArray(value));
 /** Same host-env opt-in convention as03B/05, never a prompt-controlled flag. */
 export function contextBridgePolicyFromHost(compilation:ContextJson|undefined,env:NodeJS.ProcessEnv=process.env,knowledgeMetadata?:ContextJson):ContextBridgeHostPolicy|null{
-  const dynamic=env.ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED;
+  const dynamic=env.ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED,codex=env.ORBIT_CONTEXT_BRIDGE_CODEX_ENABLED;
+  if(codex!==undefined&&codex!=='0'&&codex!=='1')throw new Error('Ativação MCP do Bridge inválida no host.');
   if(dynamic!==undefined&&dynamic!=='0'&&dynamic!=='1')throw new Error('Ativação da busca lexical no Bridge inválida no host.');
-  if(env.ORBIT_CONTEXT_BRIDGE_ENABLED===undefined||env.ORBIT_CONTEXT_BRIDGE_ENABLED==='0'){if(dynamic==='1')throw new Error('Busca lexical dinâmica exige Context Bridge habilitado.');return null;}
+  if(env.ORBIT_CONTEXT_BRIDGE_ENABLED===undefined||env.ORBIT_CONTEXT_BRIDGE_ENABLED==='0'){if(dynamic==='1'||codex==='1')throw new Error('Busca dinâmica e MCP exigem Context Bridge habilitado.');return null;}
   if(env.ORBIT_CONTEXT_BRIDGE_ENABLED!=='1')throw new Error('Ativação do Context Bridge inválida no host.');
   if(!object(compilation)||compilation.schemaVersion!==1||compilation.status!=='ready'||!object(compilation.policy)||compilation.policy.id!=='orbit-context-compiler/1'||!object(compilation.policy.budget))throw new Error('O Bridge exige contexto compilado verificável.');
   const policy=compilation.policy as unknown as ContextCompilerPolicy;
@@ -45,14 +46,27 @@ export function contextBridgePolicyFromHost(compilation:ContextJson|undefined,en
     if(!lexical||canonicalContextJson(lexical)!==canonicalContextJson(knowledgeMetadata.policy))throw new Error('A busca dinâmica exige recuperação lexical capturada e compatível.');
     knowledge={schemaVersion:1,maxQueryBytes:1024,maxResults:3};
   }
-  return {schemaVersion:1,protocol:contextBridgeProtocol,transport:'local-bound-adapter',codexIntegration:'not_homologated',limits,...(knowledge?{knowledge}:{})};
+  return {schemaVersion:1,protocol:contextBridgeProtocol,transport:'local-bound-adapter',codexIntegration:codex==='1'?'stdio_peer_bound':'not_homologated',limits,...(knowledge?{knowledge}:{})};
+}
+/** Card execution and prompt sessions have independent adapter approval. */
+function cardBridgeEnvironment(env:NodeJS.ProcessEnv):NodeJS.ProcessEnv{
+  const selected={...env};
+  for(const suffix of ['ENABLED','KNOWLEDGE_ENABLED','CODEX_ENABLED']){
+    const value=env[`ORBIT_CARD_CONTEXT_BRIDGE_${suffix}`];
+    if(value!==undefined)selected[`ORBIT_CONTEXT_BRIDGE_${suffix}`]=value;
+  }
+  return selected;
+}
+export function cardContextBridgePolicyFromHost(compilation:ContextJson|undefined,env:NodeJS.ProcessEnv=process.env,knowledgeMetadata?:ContextJson){
+  return contextBridgePolicyFromHost(compilation,cardBridgeEnvironment(env),knowledgeMetadata);
 }
 export function contextBridgePolicyForManifest(manifest:ContextManifest|null,env:NodeJS.ProcessEnv=process.env):ContextBridgeHostPolicy|null{
   const captured=manifest?.configuration.contextBridge;
   if(captured===undefined)return null;
+  if(manifest?.identity?.queue==='card_runs')env=cardBridgeEnvironment(env);
   const hasKnowledge=object(captured)&&captured.knowledge!==undefined;
   // Existing five-capability bindings stay unchanged when a later host flag turns on.
-  const effectiveEnv=hasKnowledge?env:{...env,ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED:'0'};
+  const effectiveEnv={...env,...(!hasKnowledge?{ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED:'0'}:{}),...(object(captured)&&captured.codexIntegration==='not_homologated'?{ORBIT_CONTEXT_BRIDGE_CODEX_ENABLED:'0'}:{})};
   if(hasKnowledge&&!knowledgePolicyForManifest(manifest,env))throw new Error('Recuperação lexical histórica indisponível.');
   const current=contextBridgePolicyFromHost(manifest!.configuration.contextCompilation,effectiveEnv,manifest!.configuration.knowledgeRetrieval);
   if(!current||canonicalContextJson(current)!==canonicalContextJson(captured))throw new Error('O vínculo ou a política do Bridge mudou; reconciliação necessária.');
@@ -88,10 +102,12 @@ async function localGitSeal(root:string,git:ContextObject|null):Promise<string>{
 }
 
 type CurrentCard={id:string;card_revision:number;workspace_id?:string|null;title:string|null;description:string|null};
-export type OpenContextBridgeInput={db:ContextQueryClient;projects:ProjectRegistry;plugins:PluginRegistry;record:StoredContextManifest;project:Project;lease:WorkspaceWriteLease;workerId:string;signal:AbortSignal;card:()=>Promise<CurrentCard>};
+type BridgeAuthority=Pick<WorkspaceWriteLease,'owner'|'signal'|'assertActive'>;
+export type OpenContextBridgeInput={db:ContextQueryClient;projects:ProjectRegistry;plugins:PluginRegistry;record:StoredContextManifest;project:Project;signal:AbortSignal;card:()=>Promise<CurrentCard>} & (
+  {lease:WorkspaceWriteLease;workerId:string;remote?:never}|{remote:BridgeAuthority;lease?:never;workerId?:never});
 /** Host-only authorization/observation. The adapter receives only a bound exchange closure. */
 export async function openContextBridge(input:OpenContextBridgeInput){
-  const {db,projects,plugins,record,project,lease}=input,manifest=record.manifest,identity=manifest.identity;
+  const {db,projects,plugins,record,project}=input,lease=input.remote??input.lease,manifest=record.manifest,identity=manifest.identity;
   const policy=contextBridgePolicyForManifest(manifest);
   if(!policy)throw new Error('Bridge não foi capturado para esta execução.');
   compilerPolicyForManifest(manifest);assertContextManifestIntegrity(manifest);
@@ -102,7 +118,7 @@ export async function openContextBridge(input:OpenContextBridgeInput){
   if(isolated||manifest.checkout?.mode==='isolated'){
     // Only in-process Core queries in an actively managed03B checkout. This does
     // not provision MCP, authorize UDS in the provider sandbox or change CLI guards.
-    if(!policy.knowledge||!isolated||manifest.checkout?.mode!=='isolated'||manifest.git?.status!=='pinned'||isolated.root!==root||isolated.queue!==record.queue||isolated.runId!==record.runId||isolated.cardRevision!==identity.cardRevision||isolated.baseCommit!==manifest.git.baseCommit||currentWorkspaceWriteLease()!==lease)throw new Error('Bridge isolado exige vínculo lexical e checkout gerenciado ativo.');
+    if(input.remote||!policy.knowledge||!isolated||manifest.checkout?.mode!=='isolated'||manifest.git?.status!=='pinned'||isolated.root!==root||isolated.queue!==record.queue||isolated.runId!==record.runId||isolated.cardRevision!==identity.cardRevision||isolated.baseCommit!==manifest.git.baseCommit||currentWorkspaceWriteLease()!==lease)throw new Error('Bridge isolado exige vínculo lexical e checkout gerenciado ativo.');
     await lease.assertActive();await assertWorkspaceWriteCoverage(root);
     verifyCheckout=await bindActiveIsolatedCheckout(db,{queue:record.queue,runId:record.runId,projectId:identity.projectId,cardId:identity.cardId,cardRevision:identity.cardRevision,workspaceId:identity.workspaceId,root,authorizedProjectRoot:originalRoot,baseCommit:isolated.baseCommit,sourceIdentity:manifest.checkout.sourceIdentity});
   }else{
@@ -120,7 +136,7 @@ export async function openContextBridge(input:OpenContextBridgeInput){
     await lease.assertActive();compilerPolicyForManifest(manifest);contextBridgePolicyForManifest(manifest);assertContextManifestIntegrity(manifest);
     const row=(await db.query(`SELECT user_id,project_id,card_id,status,worker_id,card_revision${record.queue==='card_runs'?',cancel_requested':''} FROM ${record.queue} WHERE id=$1`,[record.runId]));
     const active=(Array.isArray(row)?row:row.rows)[0];
-    if(!active||active.status!=='running'||active.worker_id!==input.workerId||active.user_id!==identity.actorId||active.project_id!==identity.projectId||active.card_id!==identity.cardId||active.card_revision!==identity.cardRevision||active.cancel_requested===true)throw new Error('Execução não está ativa ou perdeu ownership.');
+    if(!active||(input.remote?!['queued','running'].includes(String(active.status)):active.status!=='running'||active.worker_id!==input.workerId)||active.user_id!==identity.actorId||active.project_id!==identity.projectId||active.card_id!==identity.cardId||active.card_revision!==identity.cardRevision||active.cancel_requested===true)throw new Error('Execução não está ativa ou perdeu ownership.');
     const card=await input.card();if(card.id!==identity.cardId||card.card_revision!==identity.cardRevision||(card.workspace_id??null)!==identity.workspaceId)throw new Error('Revisão ou autorização do cartão mudou.');
     const configRows=await db.query('SELECT * FROM card_execution_configs WHERE card_id=$1',[identity.cardId]);
     const configRow=(Array.isArray(configRows)?configRows:configRows.rows)[0];
@@ -160,11 +176,16 @@ export async function openContextBridge(input:OpenContextBridgeInput){
     if(signal.aborted||operationSignal.aborted)throw new Error('Bridge revogado.');await lease.assertActive();
   };
   const selectedProject=()=>({...project,root,authorizationRoot:originalRoot,resourcesRoot:resolve(root,relative(project.root,project.resourcesRoot))});
+  const activeDemand=async(source:ContextSource)=>{
+    const card=await input.card();
+    return {...source,version:String(card.card_revision),contentHash:hashContextValue({title:redact(card.title??''),description:redact(card.description??'')}),availability:'available' as const};
+  };
+  const isActiveDemand=(source:ContextSource)=>source.origin==='card'&&source.type==='demand'&&source.resourceId===identity.cardId;
   const observe=async(sources:ContextSource[],operationSignal:AbortSignal)=>{
     await authorize(operationSignal);
     const selected=await projects.revalidateSelection(selectedProject(),identity.actorId,sources,scope);
     const pluginSources=relevantPluginSources(identity,plugins,sources.filter(source=>source.origin==='plugin_registry').map(source=>source.resourceId.replace(/^plugin:/,''))),byId=new Map(pluginSources.map(source=>[source.id,source]));
-    return {sources:selected.map(source=>byId.get(source.id)??source)}; // Deliberately partial: no false global compatibility.
+    return {sources:await Promise.all(selected.map(source=>isActiveDemand(source)?activeDemand(manifest.sources.find(captured=>captured.id===source.id)!):byId.get(source.id)??source))}; // Deliberately partial: no false global compatibility.
   };
   const read=async(source:ContextSource,operationSignal:AbortSignal)=>{
     await authorize(operationSignal);let observed:ContextSource,text:string;
@@ -175,6 +196,8 @@ export async function openContextBridge(input:OpenContextBridgeInput){
       const prefix=source.type+'/',id=source.resourceId.startsWith(prefix)?source.resourceId.slice(prefix.length):'';
       const document=await projects.document(selectedProject(),source.type as 'skills',id);
       observed=projects.documentSource(selectedProject(),document,identity.actorId,scope,source.selectionReason);text=redactContext(document.body);
+    }else if(isActiveDemand(source)){
+      const card=await input.card();observed=await activeDemand(source);text=redactContext(JSON.stringify({title:card.title??'',description:card.description??''}));
     }else if(source.origin==='card'||source.origin==='linked_card'){
       const rows=await db.query(`SELECT c.id,c.title,c.description,c.card_revision,b.workspace_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN authorized_board_members m ON m.board_id=b.id WHERE c.id=$1 AND m.user_id=$2 AND b.closed_at IS NULL AND c.archived_at IS NULL AND l.archived_at IS NULL AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[source.resourceId,identity.actorId]);
       const card=(Array.isArray(rows)?rows:rows.rows)[0] as CurrentCard|undefined;if(!card||(card.workspace_id??null)!==identity.workspaceId)throw new Error('Fonte indisponível.');
@@ -196,6 +219,6 @@ export async function openContextBridge(input:OpenContextBridgeInput){
   catch(error){await bridge.close('audit_unavailable').catch(()=>undefined);throw error;}
   const transportSignal=AbortSignal.any([signal,bridge.signal]);
   const adapter=new ContextBridgeAdapter({knowledge:policy.knowledge,capabilities:bridge.descriptor().capabilities as string[],query:async request=>{try{const response=await bridge.query(request);await audit({phase:'response_emitted',requestId:response.requestId,capability:response.capability,status:response.status,responseHash:response.contentHash,returnedBytes:response.returnedBytes,chargedBytes:response.returnedBytes+256,...(bridgeKnowledgeAuditMetadata(response)?{knowledge:bridgeKnowledgeAuditMetadata(response)}:{}),observedAt:new Date().toISOString()});await authorize(transportSignal);return response;}catch(error){await bridge.revoke('adapter_or_authorization_failure').catch(()=>undefined);throw error;}},close:reason=>bridge.close(reason),signal:transportSignal},{maxFrameBytes:policy.limits.maxRequestBytes,maxResponseBytes:policy.limits.maxResponseBytes+256,maxPendingRequests:policy.limits.maxConcurrent,maxMessages:policy.limits.maxRequests+2,maxTransportBytes:policy.limits.maxTotalBytes});
-  const handle:ContextBridgeExecutorHandle={descriptor:bridge.descriptor() as unknown as ContextObject,exchange:request=>adapter.handleJsonRpc(request),signal:transportSignal};
+  const handle:ContextBridgeExecutorHandle={descriptor:bridge.descriptor() as unknown as ContextObject,exchange:request=>adapter.handleJsonRpc(request),signal:transportSignal,...(policy.codexIntegration==='stdio_peer_bound'?{codexMcp:true as const}:{})};
   return {handle,close:async(reason='run_finished')=>{await adapter.close(reason)},summary:()=>bridge.summary()};
 }

@@ -7,7 +7,7 @@ import {ExtensionRecords} from '../records/records.service';
 import type {PluginDefinition} from '../contract';
 import type {CalendarItem} from '../../calendar/types';
 
-export const recordCardsPlugin:PluginDefinition={id:'record-cards',name:'Cartões de registros',version:'1.0.0',dependencies:['versioned-records'],description:'Comentários, anexos, checklist e datas nativos para registros de plugins, com acesso validado no registro original.',handlesRoute:path=>path==='/record-cards/mine'||/^\/record-cards\/boards\/[0-9a-f-]{36}(?:\/templates\/[a-z0-9-]+)?$/.test(path)||/^\/record-cards\/[a-z0-9-]+\/records\/[0-9a-f-]{36}$/.test(path),routePermission:()=>null,capabilities:['read','write'].map(action=>({id:action,name:action==='read'?'Consultar cartões de registros':'Colaborar nos cartões de registros',permissions:[`plugin.record-cards.${action}`]}))};
+export const recordCardsPlugin:PluginDefinition={id:'record-cards',name:'Cartões de registros',version:'1.0.0',dependencies:['versioned-records','cards'],description:'Comentários, anexos, checklist e datas nativos para registros de plugins, com acesso validado no registro original.',handlesRoute:path=>path==='/record-cards/mine'||/^\/record-cards\/boards\/[0-9a-f-]{36}(?:\/templates\/[a-z0-9-]+)?$/.test(path)||/^\/record-cards\/[a-z0-9-]+\/records\/[0-9a-f-]{36}$/.test(path),routePermission:()=>null,capabilities:['read','write'].map(action=>({id:action,name:action==='read'?'Consultar cartões de registros':'Colaborar nos cartões de registros',permissions:[`plugin.record-cards.${action}`]}))};
 type Mapping={record_id:string;card_id:string;board_id:string;plugin_id:string;kind:string};
 @Injectable()
 export class RecordCardsService{

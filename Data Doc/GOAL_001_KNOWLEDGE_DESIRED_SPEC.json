@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "authority": "proposal",
+  "source": "GOAL - 001, seções 9, 10 e 32, exigência de conhecimento técnico revisado e atual",
+  "sharedPackages": [],
+  "runtimes": [],
+  "knowledgeRecords": [
+    { "runtime": "shared", "key": "product-registry-health" },
+    { "runtime": "shared", "key": "scaffold-inventory" }
+  ]
+}

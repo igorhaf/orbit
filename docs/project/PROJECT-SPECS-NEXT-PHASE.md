@@ -172,12 +172,12 @@ A migração futura abrange todo o acervo atual dos quadros e projetos no escopo
 A migração do acervo precede qualquer afirmação de que “todos os cartões” seguem a arquitetura nova. Deve ser planejada, revisável, idempotente e auditável:
 
 1. Inventariar quadros, projetos/ambientes, cartões, hierarquia, estados, campos, comentários, revisões, anexos, referências e automações.
-2. Validar `boards.project_environment_id` e a unicidade do quadro canônico por projeto. Preservar os painéis internos previstos pelo contrato, os quadros fixos de Core e Workspace e o quadro existente de Gastro Oceânica. Consolidar vínculos inválidos ou duplicados depois de preservar cartões, links e histórico. Quadros canônicos são criados conforme demanda de desenvolvimento.
+2. Validar o vínculo explícito `boards.project_environment_id` em cada quadro e preservar os painéis internos previstos pelo contrato, os quadros de Core e Workspace e todos os quadros existentes de Gastro Oceânica. Vários quadros no mesmo ambiente são válidos; corrigir somente vínculos inválidos, preservando cartões, links e histórico. Novos quadros são criados conforme demanda de desenvolvimento.
 3. Criar ambas as abas e mapear os tipos legados conforme o contrato acima, preservando texto e proveniência. Conteúdo misto pode permanecer em ambas; conteúdo incerto fica em área de revisão, sem bloquear Gestão nem habilitar execução técnica.
 4. Para cartões de desenvolvimento, propor campos ausentes, critérios de aceite e impactos arquiteturais a partir de evidência existente. Não inventar regra de negócio nem registrar como fato informação inferida.
 5. Produzir dry-run e relatório de alterações com contagens, amostras, ambiguidades, riscos e estratégia de rollback antes da escrita.
 6. Migrar em lotes idempotentes, mantendo IDs, relações e conteúdo histórico. Mudanças de conteúdo usam APIs e revisões autorizadas. Arquivar cartões obsoletos pelo fluxo do Core. O processo de migração preserva as execuções antigas e impede criação de runs de código por efeito colateral.
-7. Validar por quadro/projeto: cardinalidade, abas, permissões, revisões, relações, fila e links; corrigir e registrar exceções antes de avançar ao lote seguinte.
+7. Validar por quadro/projeto: vínculo explícito de cada quadro, abas, permissões, revisões, relações, fila e links; múltiplos quadros por ambiente são permitidos e cada cartão permanece ligado ao seu próprio quadro.
 
 ## Operações de plataforma e compromissos anteriores
 

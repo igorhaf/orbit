@@ -3,21 +3,42 @@ import {ProjectRegistry,type Project,stringList} from './project-registry';
 import {redactContext} from './security';
 import {compilerPolicyForManifest} from './context-compiler-host';
 import type {ContextCompilerPolicy} from './context-compiler';
-import {defaultKnowledgeRetrievalPolicy,type KnowledgeCandidate,type KnowledgeRetrievalPolicy,ProjectKnowledgeRetriever,knowledgeQueryFromCard,knowledgeCompileInputs,knowledgeRetrievalMetadata} from './knowledge-retrieval';
+import {defaultKnowledgeRetrievalPolicy,type KnowledgeCandidate,type KnowledgeRetrievalPolicy,type SemanticSelection,type SemanticRanker,ProjectKnowledgeRetriever,knowledgeQueryFromCard,knowledgeCompileInputs,knowledgeRetrievalMetadata} from './knowledge-retrieval';
+import {assertKnowledgeRecordReference,isKnowledgeReferencePath,readCurrentKnowledgeRecord} from './knowledge-record-host';
+import type {Db} from '../db';
+import {ORBIT_EMBEDDING_MODEL,OrbitEmbeddingsService} from '../plugins/ai/embeddings';
+import {OrbitKnowledgeRetrievalService} from '../plugins/ai/knowledge-retrieval';
+import {orbitContextRuntime} from '../orbit-architecture';
+import {buildKnowledgeGraph,knowledgeRelationKinds,traverseKnowledgeGraph,type KnowledgeGraph,type KnowledgeRelation} from './knowledge-graph';
 
 export type KnowledgeHostOptions={projects:ProjectRegistry;project:Project;user:string;workspaceId?:string|null;permissions:string[];signal?:AbortSignal};
-export type KnowledgeCandidateCatalog={schemaVersion:1;policyId:'orbit-knowledge-catalog/1';policyHash:string;catalogHash:string;candidates:KnowledgeCandidate[]};
+export type KnowledgeCandidateCatalog={schemaVersion:1;policyId:'orbit-knowledge-catalog/1';policyHash:string;catalogHash:string;candidates:KnowledgeCandidate[];graph?:KnowledgeGraph;semanticSourceIds?:string[];unavailableReviewedRecords?:string[]};
 const active=(signal?:AbortSignal)=>{if(signal?.aborted)throw new Error('Preparação do conhecimento interrompida.');};
 const semantic=(source:ContextSource)=>Object.fromEntries(Object.entries(source).filter(([key])=>key!=='observedAt'));
-const forbidden=/(^|\/)(?:\.env(?:\..*)?|\.git|\.ssh|\.codex|\.next|data|backups?|sessions?|state|snapshots|dist|build|coverage|node_modules|cache|caches|logs?|\.cache|auth(?:\..*)?|credentials?(?:\..*)?|secrets?(?:\..*)?|[^/]*\.(?:pem|key|p12|pfx))(?:\/|$)/i;
 function policy(project:Project){
  const raw=project.config.knowledge_retrieval;
  if(raw===undefined)return {schemaVersion:1,id:'orbit-knowledge-catalog/1',documents:[] as string[],files:[] as string[]};
- if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(k=>!['documents','files'].includes(k)))throw new Error('Catálogo de conhecimento inválido.');
- const value=raw as Record<string,unknown>,documents=stringList(value.documents,'knowledge_retrieval.documents').sort(),files=stringList(value.files,'knowledge_retrieval.files').sort();
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(k=>!['documents','files','records','relations','graph','semantic_sources'].includes(k)))throw new Error('Catálogo de conhecimento inválido.');
+ const value=raw as Record<string,unknown>,documents=stringList(value.documents,'knowledge_retrieval.documents').sort(),files=stringList(value.files,'knowledge_retrieval.files').sort(),records=stringList(value.records,'knowledge_retrieval.records').sort();
  for(const document of documents)if(!/^(knowledge|rules|skills)\/[a-z][a-z0-9_-]{0,79}$/.test(document))throw new Error('Documento de recuperação inválido.');
- for(const file of files)if(/(?:^|\/)\.orbit\/(?:local|validations)(?:\/|$)/i.test(file)||!/\.(md|mdx|txt|rst|ts|tsx|js|jsx|mjs|cjs|json|yaml|yml|sql|css)$/i.test(file)||file.startsWith('/')||file.includes('\\')||file.split('/').some(p=>p==='..'||p==='.'||!p)||forbidden.test(file)||file.split('').some(character=>'*?[]{}'.includes(character)))throw new Error('Arquivo de recuperação reservado ou inválido.');
- return {schemaVersion:1,id:'orbit-knowledge-catalog/1',documents,files};
+ for(const file of files)if(!isKnowledgeReferencePath(file))throw new Error('Arquivo de recuperação reservado ou inválido.');
+ for(const reference of records)assertKnowledgeRecordReference(reference,orbitContextRuntime);
+ if(value.graph!==undefined&&typeof value.graph!=='boolean')throw new Error('Ativação do grafo de conhecimento inválida.');
+ const refs=new Set([...documents.map(ref=>'document:'+ref),...files.map(ref=>'file:'+ref),...records.map(ref=>'record:'+ref)]);
+ const semanticSources=stringList(value.semantic_sources,'knowledge_retrieval.semantic_sources').sort();
+ if(semanticSources.length>16||new Set(semanticSources).size!==semanticSources.length||semanticSources.some(ref=>!ref.startsWith('document:knowledge/')||!refs.has(ref)))throw new Error('Fontes semânticas exigem documentos de conhecimento declarados no catálogo.');
+ const rawRelations=value.relations??[];
+ if(!Array.isArray(rawRelations)||rawRelations.length>256||value.graph===false&&rawRelations.length>0)throw new Error('Relações do catálogo de conhecimento inválidas.');
+ const seen=new Set<string>();
+ const relations=rawRelations.map((item:unknown):KnowledgeRelation=>{
+  if(!item||typeof item!=='object'||Array.isArray(item)||Object.keys(item).sort().join()!=='from,kind,to')throw new Error('Relação de conhecimento inválida.');
+  const {from,to,kind}=item as KnowledgeRelation;
+  if(typeof from!=='string'||typeof to!=='string'||!refs.has(from)||!refs.has(to)||from===to||!knowledgeRelationKinds.includes(kind))throw new Error('Relação exige referências distintas no catálogo autorizado e tipo válido.');
+  const key=canonicalContextJson({from,to,kind});if(seen.has(key))throw new Error('Relação de conhecimento duplicada.');seen.add(key);
+  return {from,to,kind,origin:'project_configuration'};
+ }).sort((left,right)=>canonicalContextJson(left)<canonicalContextJson(right)?-1:1);
+ // Preserve historical catalog hashes for configurations without graph declarations.
+ return {schemaVersion:1,id:'orbit-knowledge-catalog/1',documents,files,...(records.length?{records}:{}),...(relations.length?{relations}:{}),...(value.graph===true?{graph:true as const}:{}),...(semanticSources.length?{semanticSources}:{})};
 }
 
 /** Host configuration only. A project file or request cannot opt the service in. */
@@ -43,7 +64,8 @@ export function knowledgePolicyForManifest(manifest:ContextManifest|null,env:Nod
 export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):Promise<KnowledgeCandidateCatalog>{
  const {projects,project,user,signal}=options,scope={workspaceId:options.workspaceId??null};active(signal);
  await projects.revalidateSelection(project,user,[],scope);active(signal);
- const configured=policy(project),policyHash=hashContextValue(configured),candidates:KnowledgeCandidate[]=[];
+ const configured=policy(project),policyHash=hashContextValue(configured),candidates:KnowledgeCandidate[]=[],references=new Map<string,string>(),reviewedSources=new Map<string,string[]>();
+ const unavailableReviewedRecords:string[]=[];
  for(const reference of configured.documents){
   active(signal);const [kind,id]=reference.split('/') as ['knowledge'|'rules'|'skills',string],document=await projects.document(project,kind,id);active(signal);
   const required=stringList(document.metadata.permissions,'permissions');
@@ -51,18 +73,41 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
   if(required.some(permission=>!options.permissions.includes(permission)))continue;
   const source={...projects.documentSource(project,document,user,scope,'knowledge_candidate'),version:'sha256:'+document.hash,required:false,trust:'documental' as const,selectionReason:'knowledge_retrieval_candidate'};
   candidates.push({source,text:redactContext(document.body),authorizationPolicy:configured.id+':'+policyHash});
+  references.set('document:'+reference,source.id);
  }
  if(options.permissions.includes('filesystem.read'))for(const path of configured.files){
   active(signal);const selected=await projects.fileSource(project,path,user,scope,{required:false,type:'reference',selectionReason:'knowledge_retrieval_candidate'});active(signal);
   if(selected.text===null)throw new Error('Arquivo configurado para recuperação indisponível.');
   candidates.push({source:{...selected.source,version:'sha256:'+String(selected.source.provenance?.rawHash)},text:redactContext(selected.text),authorizationPolicy:configured.id+':'+policyHash});
+  references.set('file:'+path,selected.source.id);
+ }
+ if(options.permissions.includes('filesystem.read'))for(const reference of configured.records??[]){
+  active(signal);
+  const current=await readCurrentKnowledgeRecord(project.root,reference,orbitContextRuntime);
+  active(signal);
+  if(!current){unavailableReviewedRecords.push(reference);continue;}
+  const selected=await projects.fileSource(project,current.path,user,scope,{required:false,type:'knowledge_record',selectionReason:'knowledge_retrieval_candidate'});
+  if(selected.source.provenance?.rawHash!==current.rawHash)throw new Error('O registro de conhecimento mudou durante a preparação.');
+  const source={...selected.source,version:'sha256:'+current.rawHash,provenance:{...selected.source.provenance,
+    knowledgeRecordReference:reference,knowledgeRecordDigest:current.record.digest,knowledgeRecordRevision:current.record.revision,knowledgeRecordAuthority:current.record.authority}};
+  candidates.push({source,text:current.text,authorizationPolicy:configured.id+':'+policyHash});
+  references.set('record:'+reference,source.id);
+  reviewedSources.set(source.id,[...new Set([...current.record.sources,...current.record.context].map(item=>item.path))]);
  }
  const ordered=candidates.sort((a,b)=>a.source.id<b.source.id?-1:a.source.id>b.source.id?1:0);
  if(new Set(ordered.map(c=>c.source.id)).size!==ordered.length)throw new Error('Candidato de conhecimento ambíguo.');
  await projects.configurationSource(project,user,scope);active(signal);
  const observed=await projects.revalidateSelection(project,user,ordered.map(c=>c.source),scope);active(signal);
  if(canonicalContextJson(observed.map(semantic))!==canonicalContextJson(ordered.map(c=>semantic(c.source))))throw new Error('Uma fonte candidata mudou durante a preparação do conhecimento.');
- return {schemaVersion:1,policyId:'orbit-knowledge-catalog/1',policyHash,catalogHash:hashContextValue({policyHash,sources:ordered.map(c=>({source:semantic(c.source),authorizationPolicy:c.authorizationPolicy}))}),candidates:ordered};
+ const relations:KnowledgeRelation[]=[];
+ for(const relation of configured.relations??[]){const from=references.get(relation.from),to=references.get(relation.to);if(from&&to)relations.push({...relation,from,to});}
+ // Reviewed records already bind their source paths to hashes. Relate only those also authorized in this catalog.
+ for(const [recordId,paths] of configured.graph||configured.relations?.length?reviewedSources:[]){
+  const targets=new Set(paths);
+  for(const candidate of ordered)if(candidate.source.logicalPath&&targets.has(candidate.source.logicalPath)&&candidate.source.id!==recordId)relations.push({from:recordId,to:candidate.source.id,kind:'depends_on',origin:'reviewed_record'});
+ }
+ const graph=buildKnowledgeGraph(ordered.map(candidate=>candidate.source),relations);
+ return {schemaVersion:1,policyId:'orbit-knowledge-catalog/1',policyHash,catalogHash:hashContextValue({policyHash,sources:ordered.map(c=>({source:semantic(c.source),authorizationPolicy:c.authorizationPolicy})),...(graph?{graphHash:graph.hash}:{})}),candidates:ordered,...(graph?{graph}:{}),...((configured.semanticSources??[]).length?{semanticSourceIds:(configured.semanticSources??[]).flatMap(reference=>references.get(reference)??[])}:{}),...(unavailableReviewedRecords.length?{unavailableReviewedRecords}:{})};
 }
 /** Rebuild only the explicit catalog to reauthorize both selected and omitted
  * candidates. A corpus change may change ranking and cannot update an old run. */
@@ -71,16 +116,37 @@ export async function revalidateKnowledgeCandidates(options:KnowledgeHostOptions
  if(current.policyHash!==catalog.policyHash||current.catalogHash!==catalog.catalogHash)throw new Error('O corpus de conhecimento mudou ou perdeu autorização.');
 }
 
+/** Captured selections are replayed against the current authorized corpus, without another provider request. */
+export function semanticSelectionForManifest(manifest:ContextManifest|null|undefined):SemanticSelection|null{
+ const metadata=manifest?.configuration.knowledgeRetrieval;
+ const captured=metadata&&typeof metadata==='object'&&!Array.isArray(metadata)?metadata.semantic:undefined;
+ if(captured===undefined)return null;
+ if(!captured||typeof captured!=='object'||Array.isArray(captured)||captured.schemaVersion!==1||captured.model!==ORBIT_EMBEDDING_MODEL)throw new Error('Captura semântica inválida.');
+ return captured as unknown as SemanticSelection;
+}
+function semanticRanker(db:Db,scope:ContextManifestIdentity):SemanticRanker{
+ const service=new OrbitKnowledgeRetrievalService(db,new OrbitEmbeddingsService());
+ return {model:ORBIT_EMBEDDING_MODEL,rank:async(query,candidates)=>{
+  if(!scope.workspaceId||!service.isAvailable())return null;
+  const text=redactContext(query).trim().slice(0,8000);if(!text)return [];
+  const ranked=await service.rank({workspaceId:scope.workspaceId,pluginId:'project-context',collectionId:hashContextValue({runtime:scope.runtimeId,project:scope.projectId,actor:scope.actorId})},text,candidates.map(candidate=>({key:candidate.id,text:redactContext(candidate.text),value:candidate.id})),6);
+  return ranked.map(row=>({id:row.value,score:Math.min(1,Math.max(0,row.score))}));
+ }};
+}
+
 export const projectKnowledgeRetriever=new ProjectKnowledgeRetriever();
 const retrieval=projectKnowledgeRetriever;
-/** Host composition seam shared by the two queues. No model, provider or MCP is required. */
-export async function prepareProjectKnowledge(options:KnowledgeHostOptions&{scope:ContextManifestIdentity;compilerPolicy:ContextCompilerPolicy|null;policy:KnowledgeRetrievalPolicy;card:{id:string;title:string;description:string;card_revision?:number|null}}){
+/** Host composition seam shared by the two queues. Semantic fallback requires explicit authorization and a configured provider. */
+export async function prepareProjectKnowledge(options:KnowledgeHostOptions&{scope:ContextManifestIdentity;compilerPolicy:ContextCompilerPolicy|null;policy:KnowledgeRetrievalPolicy;db?:Db;semanticSelection?:SemanticSelection|null;card:{id:string;title:string;description:string;card_revision?:number|null}}){
  if(!options.compilerPolicy)throw new Error('A recuperação lexical exige o Context Compiler.');
  if(options.scope.actorId!==options.user||options.scope.projectId!==options.project.id||options.scope.cardId!==options.card.id||options.scope.cardRevision!==options.card.card_revision)throw new Error('Identidade da demanda de conhecimento incompatível.');
  if(canonicalContextJson(knowledgePolicyFromHost(options.compilerPolicy))!==canonicalContextJson(options.policy))throw new Error('A política de recuperação do host mudou durante a preparação.');
  const host={...options,workspaceId:options.scope.workspaceId};
  const catalog=await prepareKnowledgeCandidates(host);
- const result=await retrieval.retrieve({identity:options.scope,checkout:{approvedRootHash:hashContextText(options.project.root)},query:knowledgeQueryFromCard(options.card),candidates:catalog.candidates,policy:options.policy,signal:options.signal,authorize:async candidate=>{
+ const semanticEnabled=process.env.ORBIT_KNOWLEDGE_SEMANTIC_ENABLED==='1'&&options.permissions.includes('ai.read')&&!!catalog.semanticSourceIds?.length&&!!options.db&&options.semanticSelection!==null;
+ if(options.semanticSelection&&!semanticEnabled)throw new Error('A autorização da seleção semântica capturada mudou.');
+ const semanticOptions=semanticEnabled?{sourceIds:new Set(catalog.semanticSourceIds),ranker:semanticRanker(options.db!,options.scope),...(options.semanticSelection?{captured:options.semanticSelection}:{})}:undefined;
+ const result=await retrieval.retrieve({semantic:semanticOptions,identity:options.scope,checkout:{approvedRootHash:hashContextText(options.project.root)},query:knowledgeQueryFromCard(options.card),candidates:catalog.candidates,relations:catalog.graph?.edges,policy:options.policy,signal:options.signal,authorize:async candidate=>{
   active(options.signal);
   const observed=await options.projects.revalidateSelection(options.project,options.user,[candidate.source],{workspaceId:options.scope.workspaceId});
   active(options.signal);
@@ -89,4 +155,16 @@ export async function prepareProjectKnowledge(options:KnowledgeHostOptions&{scop
  await revalidateKnowledgeCandidates(host,catalog);
  const inputs=knowledgeCompileInputs(result);
  return {...inputs,result,metadata:{...knowledgeRetrievalMetadata(result),catalogPolicyHash:catalog.policyHash,catalogHash:catalog.catalogHash} as ContextObject};
+}
+
+export class KnowledgeGraphSourceUnavailable extends Error {}
+
+/** Current, authorized graph and transitive impact evidence. The caller supplies a card's permissions and scope. */
+export async function inspectKnowledgeGraph(options:KnowledgeHostOptions,sourceId?:string){
+ const catalog=await prepareKnowledgeCandidates(options);
+ if(sourceId!==undefined&&!catalog.candidates.some(candidate=>candidate.source.id===sourceId))throw new KnowledgeGraphSourceUnavailable('Fonte de conhecimento não disponível no catálogo.');
+ const impact=sourceId&&catalog.graph?traverseKnowledgeGraph(catalog.graph,[sourceId],'impact'):[];
+ const related=sourceId&&catalog.graph?traverseKnowledgeGraph(catalog.graph,[sourceId],'related'):[];
+ await revalidateKnowledgeCandidates(options,catalog);
+ return {schemaVersion:1,catalogHash:catalog.catalogHash,graph:catalog.graph??null,sources:catalog.candidates.map(({source})=>({id:source.id,type:source.type,version:source.version,contentHash:source.contentHash,trust:source.trust})),unavailableReviewedRecords:catalog.unavailableReviewedRecords??[],sourceId:sourceId??null,impact,related};
 }

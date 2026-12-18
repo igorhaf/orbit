@@ -3,7 +3,7 @@ import {Db} from '../db';
 import {redact,scrub} from './security';
 import {validateWriteScope} from './file-scope';
 
-import {forgeRunDispatchDigest,type ForgeRunDispatch} from './forge-run-contract';
+import {assertForgeExecutor,forgeRunDispatchDigest,type ForgeRunDispatch} from './forge-run-contract';
 
 export type WorkspaceRunInput=ForgeRunDispatch;
 export type WorkspaceRun={source_run_id:string;source_card_id:string;source_project_id:string;actor_id:string;forge_project_id:string;card_revision:number;context_manifest_id:string;context_manifest_hash:string;prompt_hash:string;dispatch_digest:string;input:WorkspaceRunInput;status:string;stage:string;worker_id:string|null;cancel_requested:boolean};
@@ -37,7 +37,7 @@ export function verifiedRunOutput(value:unknown){
 export function validateWorkspaceRunInput(value:unknown):WorkspaceRunInput{
   if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Snapshot de execução inválido.');
   const input=value as Record<string,unknown>;
-  const keys=['sourceRuntime','sourceRunId','sourceCardId','sourceProjectId','actorId','cardRevision','developmentFacetRevision','developmentFacetHash','contextManifestId','contextManifestHash','promptHash','dispatchDigest','title','prompt','workingDirectory','action','permissions','writeScope'];
+  const keys=['sourceRuntime','sourceRunId','sourceCardId','sourceProjectId','actorId','cardRevision','developmentFacetRevision','developmentFacetHash','contextManifestId','contextManifestHash','promptHash','dispatchDigest','title','prompt','workingDirectory','action','permissions','writeScope','model','agent','executor','integrations','contextDeliveryHash','projectChecksHash'];
   if(Object.keys(input).some(key=>!keys.includes(key))||input.sourceRuntime!=='prod'||
     ![input.sourceRunId,input.sourceCardId,input.sourceProjectId,input.actorId,input.contextManifestId].every(item=>typeof item==='string'&&uuid.test(item))||
     !Number.isSafeInteger(input.cardRevision)||Number(input.cardRevision)<1||
@@ -45,11 +45,17 @@ export function validateWorkspaceRunInput(value:unknown):WorkspaceRunInput{
     ![input.developmentFacetHash,input.contextManifestHash,input.promptHash,input.dispatchDigest].every(item=>typeof item==='string'&&sha256.test(item))||
     typeof input.title!=='string'||!input.title.trim()||input.title.length>500||typeof input.prompt!=='string'||!input.prompt.trim()||Buffer.byteLength(input.prompt,'utf8')>750_000||
     typeof input.workingDirectory!=='string'||input.workingDirectory.length>1000||input.workingDirectory.includes('\0')||input.workingDirectory.includes('\\')||input.workingDirectory.startsWith('/')||
-    !['analyze','implement-feature','review-code'].includes(String(input.action))||!Array.isArray(input.permissions)||input.permissions.length>10||input.permissions.some(permission=>typeof permission!=='string'||!permissions.has(permission))||
+    (input.model!==undefined&&(typeof input.model!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/.test(input.model)))||
+    (input.agent!==undefined&&(typeof input.agent!=='string'||!/^[a-z][a-z0-9_-]{0,79}$/.test(input.agent)))||
+    [input.contextDeliveryHash,input.projectChecksHash].some(hash=>hash!==undefined&&(typeof hash!=='string'||!sha256.test(hash)))||
+    (input.executor==='plugin'&&input.contextDeliveryHash!==undefined)||
+    (input.executor!==undefined&&input.executor!=='codex'&&input.executor!=='plugin')||
+    (input.integrations!==undefined&&!Array.isArray(input.integrations))||!Array.isArray(input.permissions)||input.permissions.length>10||input.permissions.some(permission=>typeof permission!=='string'||!permissions.has(permission))||
     (!Array.isArray(input.writeScope)||!input.writeScope.length||input.writeScope.length>100||input.writeScope.some(path=>typeof path!=='string'||!path||path.length>1000))){
     throw new Error('Snapshot de execução fora do contrato.');
   }
   const parsed=input as unknown as WorkspaceRunInput;
+  assertForgeExecutor(parsed);
   if(parsed.writeScope!==undefined)parsed.writeScope=validateWriteScope(parsed.writeScope);
   if(workspaceRunDigest(parsed)!==parsed.dispatchDigest || createHash('sha256').update(parsed.prompt).digest('hex')!==parsed.promptHash)throw new Error('Fingerprint da execução inválido.');
   return parsed;

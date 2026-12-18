@@ -20,6 +20,12 @@ import {PluginRegistry} from './registries';
 import {defineAction,defineCapability,definePlugin} from '../plugins/sdk';
 import {createBoardFixture} from '../test-support/board-fixture';
 import {callForgeRunGateway} from './forge-run-service-client';
+import {AccessService} from '../access/access';
+import {readDevelopmentSnapshot,writeCardFacet} from '../plugins/card-facet-store';
+import {prepareKnowledgeCandidates} from './knowledge-host';
+import {knowledgeRecordContract} from './knowledge-record-host';
+import {ContextManifestRepository,createContextManifest,hashContextText,hashContextValue} from './context-manifest';
+import type {KnowledgeRecord} from './knowledge-record-contract';
 
 test('gateway assina as operações remotas mesmo com transporte simulado',async()=>{
   const keys=['ORBIT_FORGE_CODEX_SECRET','ORBIT_FORGE_CODEX_ORIGIN','ORBIT_ENV','ORBIT_FORGE_CODEX_LOOPBACK_HTTP'] as const;
@@ -45,6 +51,115 @@ async function cleanSyntheticProjectRoots(roots:string[]){
   try{for(const file of await readdir(markerRoot)){if(!file.endsWith('.json'))continue;const marker=JSON.parse(await readFile(join(markerRoot,file),'utf8'));if(!Array.isArray(marker.roots))return;for(const root of marker.roots)if(root&&typeof root.dev==='number'&&typeof root.ino==='number')marked.push({dev:root.dev,ino:root.ino});}}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')return;}
   for(const root of roots){try{const identity=await stat(root);if(!marked.some(value=>value.dev===identity.dev&&value.ino===identity.ino))await rm(root,{recursive:true,force:true});}catch{/* Keep cleanup best-effort when a synthetic root is already gone. */}}
 }
+
+test('Discovery Journal captures an authorized typed executor result through the real Card worker',async t=>{
+  if(!process.env.DATABASE_URL||!canExecuteCodeLocally(orbitContextRuntime)){t.skip('Forge e PostgreSQL necessários para a execução isolada');return;}
+  const schema='discovery_worker_test_'+randomUUID().replaceAll('-','');
+  const root=await mkdtemp(join('/dev/shm',`orbit-discovery-worker-${randomUUID()}-`));
+  const db=new Db();let created=false;let service:CardExecutionService|undefined;
+  const keys=['ORBIT_DISCOVERY_JOURNAL_ENABLED','ORBIT_DISCOVERY_JOURNAL_PROJECTS','ORBIT_DISCOVERY_JOURNAL_TEXT_POLICY','ORBIT_DISCOVERY_JOURNAL_REVIEWED_ENVELOPES'];
+  const previous=Object.fromEntries(keys.map(key=>[key,process.env[key]]));
+  try{
+    await db.query(`CREATE SCHEMA ${schema}`);created=true;
+    await db.pool.end();db.pool=new Pool({connectionString:process.env.DATABASE_URL,options:`-c search_path=${schema},public`});
+    await db.query(await readFile(resolve(__dirname,'../../sql/schema.sql'),'utf8'));
+    await db.query(await readFile(resolve(__dirname,'../../sql/pre-022-compat.sql'),'utf8'));await migrateVersions(db.pool);
+    const user=(await db.one("INSERT INTO users(name,email,password_hash,is_root) VALUES('Fixture',$1,'test',true) RETURNING id",[randomUUID()+'@example.invalid']))!.id;
+    const board=await createBoardFixture(db,'Discovery fixture',user);
+    await db.query("INSERT INTO board_members(board_id,user_id,role) VALUES($1,$2,'owner')",[board,user]);
+    const list=(await db.one("INSERT INTO lists(board_id,title,position) VALUES($1,'Ready',0) RETURNING id",[board]))!.id;
+    const card=(await db.one("INSERT INTO cards(list_id,title) VALUES($1,'Discovery fixture') RETURNING id",[list]))!.id;
+    const project=(await db.one("INSERT INTO ai_projects(owner_id,name,local_path) VALUES($1,'Discovery fixture',$2) RETURNING id",[user,root]))!.id;
+    await writeCardFacet(db,card,user,'development',{content:{objective:'Observe a synthetic reference',expected_result:'Structured evidence',acceptance_criteria:['The source is authorized']},expected_revision:0,request_key:'discovery-development'});
+    await mkdir(join(root,'agents'));
+    await writeFile(join(root,'orbit.yaml'),'default_executor: fixture\npermissions: [filesystem.read]\nagents: [developer]\n');
+    await writeFile(join(root,'agents/developer.md'),'---\nid: developer\nexecutor: fixture\npermissions: [filesystem.read]\n---\nFixture instructions');
+    await writeFile(join(root,'selected.txt'),'Synthetic reference for discovery.');
+    const envelope={schemaVersion:1,kind:'orbit.discovery.proposals',proposals:[{category:'technical_observation',statement:'The fixture reference was read.',evidence:[{kind:'manifest_source',reference:'file:selected.txt'}]}]};
+    Object.assign(process.env,{ORBIT_DISCOVERY_JOURNAL_ENABLED:'1',ORBIT_DISCOVERY_JOURNAL_PROJECTS:project,ORBIT_DISCOVERY_JOURNAL_TEXT_POLICY:'review_required',ORBIT_DISCOVERY_JOURNAL_REVIEWED_ENVELOPES:project+':'+hashContextValue(envelope)});
+    const access=new AccessService(db),features=new FeaturesService(db,undefined,access),projects=new ProjectRegistry(db);
+    service=new CardExecutionService(db,features,projects,new OrbitEvents(),new PluginRegistry());
+    service.executors.register({id:'fixture',name:'Fixture',actions:[{id:'observe',name:'Observe',permissions:['filesystem.read']}],execute:async input=>{
+      assert.equal(await readFile(join(input.projectRoot,'selected.txt'),'utf8'),'Synthetic reference for discovery.');
+      return {summary:'Fixture observed',outputs:[{type:'text',value:JSON.stringify(envelope)}]};
+    }});
+    await service.save(card,user,{...emptyConfig(),enabled:true,project_id:project,agent:'developer',executor:'fixture',action:'observe',permissions:['filesystem.read'],context:{files:['selected.txt']}});
+    const run=await service.enqueue(card,user,{request_key:'discovery-worker'});await service.tick();
+    const row=await db.one("SELECT status,metadata->'discovery_capture' AS capture FROM card_runs WHERE id=$1",[run.id]);
+    assert.equal(row?.status,'success');assert.equal(row?.capture.receipts[0].state,'persisted');
+    const journal=await service.discoveryDetail('card_runs',run.id,user);
+    assert.equal(journal.records.length,1);assert.equal(journal.records[0].statement,envelope.proposals[0].statement);
+    assert.equal(journal.records[0].semanticApproval,false);assert.equal(journal.records[0].evidence[0].recordedState,'verified');
+    assert.equal((await service.discoveryDetail('card_runs',run.id,user)).records[0].id,journal.records[0].id);
+    assert.equal(Number((await db.one('SELECT count(*) n FROM discovery_journal_entries'))!.n),1);
+    await assert.rejects(()=>service!.discoveryDetail('card_runs',run.id,randomUUID()));
+    delete process.env.ORBIT_DISCOVERY_JOURNAL_REVIEWED_ENVELOPES;
+    const withheld=await service.discoveryDetail('card_runs',run.id,user);
+    assert.equal(withheld.records[0].statement,null);assert.equal(withheld.records[0].semanticApproval,false);
+  }finally{
+    service?.onModuleDestroy();for(const key of keys){if(previous[key]===undefined)delete process.env[key];else process.env[key]=previous[key];}
+    try{if(created)await db.query(`DROP SCHEMA ${schema} CASCADE`);}finally{await db.onModuleDestroy();await cleanSyntheticProjectRoots([root]);}
+  }
+});
+
+test('PCE versions only a development facet with an observed reviewed knowledge change',async t=>{
+  if(!process.env.DATABASE_URL){t.skip('DATABASE_URL necessário para schema temporário');return;}
+  const schema='knowledge_review_test_'+randomUUID().replaceAll('-',''),root=await mkdtemp(join('/tmp','orbit-knowledge-review-'));
+  const db=new Db();let created=false;
+  try{
+    await db.query(`CREATE SCHEMA ${schema}`);created=true;
+    await db.pool.end();db.pool=new Pool({connectionString:process.env.DATABASE_URL,options:`-c search_path=${schema},public`});
+    await db.query(await readFile(resolve(__dirname,'../../sql/schema.sql'),'utf8'));
+    await db.query(await readFile(resolve(__dirname,'../../sql/pre-022-compat.sql'),'utf8'));
+    await migrateVersions(db.pool);
+    const user=(await db.one("INSERT INTO users(name,email,password_hash,is_root) VALUES('Fixture',$1,'test',true) RETURNING id",[randomUUID()+'@example.invalid']))!.id;
+    const board=await createBoardFixture(db,'PCE fixture',user);
+    await db.query("INSERT INTO board_members(board_id,user_id,role) VALUES($1,$2,'owner')",[board,user]);
+    const list=(await db.one("INSERT INTO lists(board_id,title,position) VALUES($1,'Ready',0) RETURNING id",[board]))!.id;
+    const card=(await db.one("INSERT INTO cards(list_id,title) VALUES($1,'PCE fixture') RETURNING id",[list]))!.id;
+    const projectId=(await db.one("INSERT INTO ai_projects(owner_id,name,local_path) VALUES($1,'PCE fixture',$2) RETURNING id",[user,root]))!.id;
+    const content={objective:'Verificar demanda',expected_result:'Evidência atual',acceptance_criteria:['Conteúdo preservado']};
+    await writeCardFacet(db,card,user,'development',{content,expected_revision:0,request_key:'development'});
+    await writeCardFacet(db,card,user,'management',{content:{objective:'Organização'},expected_revision:0,request_key:'management'});
+    const facet=await readDevelopmentSnapshot(db,card);assert.ok(facet);
+    await db.query("INSERT INTO card_execution_configs(card_id,project_id,permissions) VALUES($1,$2,ARRAY['filesystem.read'])",[card,projectId]);
+    await mkdir(join(root,'.orbit'),{recursive:true});await mkdir(join(root,'docs'));
+    await writeFile(join(root,'.orbit/orbit.yaml'),'permissions: [filesystem.read]\nknowledge_retrieval:\n  records: [shared/fixture]\n');
+    const directory=join(root,knowledgeRecordContract.recordDirectory('shared','fixture'));await mkdir(directory,{recursive:true});
+    const path='docs/source.md';
+    async function publish(text:string,previous?:KnowledgeRecord){
+      const record=knowledgeRecordContract.buildKnowledgeRecord({runtime:'shared',key:'fixture',category:'engineering',delivery:{milestone:'fixture'},baseline:{},sources:[{path,hash:hashContextText(await readFile(join(root,path),'utf8'))}],context:[],statements:[text]},previous,new Date().toISOString());
+      await writeFile(join(directory,record.digest+'.json'),JSON.stringify(record,null,2)+'\n');return record;
+    }
+    await writeFile(join(root,path),'Initial reviewed source.');const first=await publish('Initial knowledge.');
+    const projects=new ProjectRegistry(db),project=await projects.get(projectId,user),access=new AccessService(db),features=new FeaturesService(db,undefined,access),service=new CardExecutionService(db,features,projects,new OrbitEvents(),new PluginRegistry());
+    const workspaceId=(await db.one('SELECT workspace_id FROM boards WHERE id=$1',[board]))!.workspace_id??null;
+    const catalog=await prepareKnowledgeCandidates({projects,project,user,workspaceId,permissions:['filesystem.read']});
+    const runId=randomUUID();
+    const manifest=createContextManifest({identity:{runtimeId:orbitContextRuntime,projectId,workspaceId,actorId:user,queue:'card_runs',runId,cardId:card,cardRevision:1,executor:'fixture',executionType:'card_execution'},sources:catalog.candidates.map(item=>item.source),configuration:{},git:null,checkout:null,assemblyPolicy:{},material:{contextHash:hashContextText('context'),promptHash:hashContextText('prompt')}});
+    const client=await db.pool.connect();
+    try{await client.query('BEGIN');await client.query("INSERT INTO card_runs(id,card_id,project_id,user_id,executor,action,status,input,request_key,finished_at,card_revision) VALUES($1,$2,$3,$4,'fixture','execute','success',$5::jsonb,'captured',now(),1)",[runId,card,projectId,user,JSON.stringify({development_facet:facet})]);await new ContextManifestRepository(db).store(client,manifest);await client.query('COMMIT');}catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}
+    const request=(review:Awaited<ReturnType<CardExecutionService['knowledgeConsistency']>>)=>({run_id:runId,observation_hash:review.observationHash,expected_card_revision:review.cardRevision,expected_development_facet_revision:review.developmentFacetRevision});
+    const current=await service.knowledgeConsistency(card,user,runId);assert.equal(current.status,'current');assert.equal((await service.reconcileKnowledgeConsistency(card,user,request(current))).changed,false);
+    await writeFile(join(root,path),'Revised source.');const stale=await service.knowledgeConsistency(card,user,runId);assert.equal(stale.status,'unavailable');
+    await assert.rejects(()=>service.reconcileKnowledgeConsistency(card,user,request(stale)),/indisponível/);
+    const second=await publish('Revised knowledge.',first);const changed=await service.knowledgeConsistency(card,user,runId);assert.equal(changed.status,'changed');assert.equal(changed.records[0].observedDigest,second.digest);assert.ok(changed.canReconcile);
+    await assert.rejects(()=>service.reconcileKnowledgeConsistency(card,user,request(current)),/mudou/);
+    const applied=await service.reconcileKnowledgeConsistency(card,user,request(changed));assert.equal(applied.revision,2);assert.equal(applied.changed,true);
+    assert.equal((await service.runDetail(runId,user)).freshness,'stale');
+    const replay=await service.reconcileKnowledgeConsistency(card,user,request(changed));assert.equal(replay.replayed,true);assert.equal(replay.revision,2);
+    const aligned=await service.knowledgeConsistency(card,user,runId);assert.equal(aligned.status,'current');assert.equal(aligned.records[0].baselineDigest,second.digest);
+    await writeFile(join(root,path),'Another reviewed source.');const third=await publish('Another revision.',second);
+    const changedAgain=await service.knowledgeConsistency(card,user,runId);assert.equal(changedAgain.records[0].observedDigest,third.digest);assert.equal(changedAgain.records[0].baselineDigest,second.digest);
+    assert.equal((await service.reconcileKnowledgeConsistency(card,user,request(changedAgain))).revision,3);
+    const latest=await readDevelopmentSnapshot(db,card);assert.equal(latest?.revision,3);assert.deepEqual(latest?.content,content);assert.equal(latest?.content_hash,facet.content_hash);
+    assert.equal(Number((await db.one("SELECT revision FROM card_facets WHERE card_id=$1 AND facet='management'",[card]))!.revision),1);
+    assert.equal((await db.one("SELECT count(*)::int n FROM card_facet_revisions WHERE card_id=$1 AND facet='development'",[card]))!.n,3);
+    assert.equal((await db.one('SELECT card_revision FROM cards WHERE id=$1',[card]))!.card_revision,1);
+    await assert.rejects(()=>service.knowledgeConsistency(card,randomUUID(),runId));
+    service.onModuleDestroy();
+  }finally{try{if(created)await db.query(`DROP SCHEMA ${schema} CASCADE`);}finally{await db.onModuleDestroy();await rm(root,{recursive:true,force:true});}}
+});
 
 test('executable cards preserve normal cards and persist audited runs',async t=>{
   if(!canExecuteCodeLocally(orbitContextRuntime)){t.skip(`Local code execution is restricted in ${orbitContextRuntime}; Workspace dispatches development runs to Forge.`);return;}

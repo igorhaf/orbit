@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "goal001-efficiency-review",
+  "mode": "read-only",
+  "stages": [
+    {
+      "stage": "prepare",
+      "seconds": 5.763424102
+    },
+    {
+      "stage": "action",
+      "seconds": 0.7529681639999999
+    },
+    {
+      "stage": "finish",
+      "seconds": 1.6207512709999992
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "rumo-agent-catalog-scans",
+      "reductionPercent": 66.67,
+      "basis": "deterministic-count"
+    },
+    {
+      "id": "rumo-agent-permission-lookups",
+      "reductionPercent": 50,
+      "basis": "deterministic-count"
+    },
+    {
+      "id": "goal-001-remaining-tokens-low",
+      "reductionPercent": 37.8,
+      "basis": "scenario"
+    },
+    {
+      "id": "goal-001-remaining-tokens-high",
+      "reductionPercent": 53,
+      "basis": "scenario"
+    }
+  ],
+  "observedTokenComparisons": [],
+  "changedFiles": [],
+  "status": "completed",
+  "modelCalls": 0
+}

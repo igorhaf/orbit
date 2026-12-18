@@ -1616,18 +1616,6 @@
       "sha256": "00dba2103ca292e08b045f1dc2f6680d278d0926eee585c843927cbee61c06a2"
     },
     {
-      "path": "app/apps/api/src/plugins/collections/collections.plugin.ts",
-      "sha256": "2bffe25173e363efaa75734d6a266f6a6791d052baa488731c62049aef3c7227"
-    },
-    {
-      "path": "app/apps/api/src/plugins/collections/collections.seed.ts",
-      "sha256": "9b6dde95438c1213c0a2dcebf213ffca0e5cc5f90dec878028bc1c6c9f1ca723"
-    },
-    {
-      "path": "app/apps/api/src/plugins/collections/collections.spec.ts",
-      "sha256": "f30b7411e35b92680afb1af691d2e6280ec875d8ffa24805a85ec149d2c3a88c"
-    },
-    {
       "path": "app/apps/api/src/plugins/common/identifiers.ts",
       "sha256": "95d22e7af0c3901c1acaaa7de4e1a3e86313dfa903098d8a0472c5bdfab1beca"
     },
@@ -1906,10 +1894,6 @@
     {
       "path": "app/apps/web/app/card-types/page.tsx",
       "sha256": "2bd0a6ceed95c93152723f2fe80c8f144e599bc4be4cb5c6952553bca5c127f7"
-    },
-    {
-      "path": "app/apps/web/app/collections/page.tsx",
-      "sha256": "ba48be1759964b2583f6650ab6112dbd3fd7c7a7a94725ef97c1b616ea6bd564"
     },
     {
       "path": "app/apps/web/app/extensions/[plugin]/page.tsx",
@@ -2286,14 +2270,6 @@
     {
       "path": "app/apps/web/plugins/cloudflare-tunnel/CloudflareTunnelPanel.tsx",
       "sha256": "1742864a8c20ae3aaab243cb56634dff26fc86293ccd58bfd998fece7c09bc5e"
-    },
-    {
-      "path": "app/apps/web/plugins/collections/CollectionPanel.tsx",
-      "sha256": "17161f4f9de9ea41cc364e6bdea37da6b1ec2432e14eee2616e5816c862086ad"
-    },
-    {
-      "path": "app/apps/web/plugins/collections/CollectionsPage.tsx",
-      "sha256": "c814b6d68c75a7d20f54b337c47d3b8d4fd624e1a3e15cd73f68f2567d72c1a4"
     },
     {
       "path": "app/apps/web/plugins/planner/PlannerPage.tsx",
@@ -3528,6 +3504,148 @@
           "baselineStatus": "captured",
           "sourceSha256": "c9c30aa45cd53a9a646c0ff710d146832e266aa8bca01cdc6bc03448a5b2b6da",
           "targetSha256": "7e8d8d83332b3e38b23ade1fb9ca2999f91e69f42c7b4b44e0063f7d136c3d81"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "dev",
+      "sourceApp": "forge/app",
+      "sourceSnapshotSha256": "ca3ab900d2c09fca48189b9debb0023b96cd969aeea91a1567eea7f5b64276e2",
+      "reason": "Preservar composição e regras de negócio do Gastro: identificadores e apresentação de notebooks, texto de acesso, formulários e campos clínicos do prontuário.",
+      "recordedAt": "2026-12-14T05:47:50.377Z",
+      "files": [
+        {
+          "path": "apps/web/app/notebooks/page.tsx",
+          "baselineSha256": "a8d768cc045acbdfc0e594f899ea1c6d2d87f27073508fa294f83425368707fb",
+          "baselineStatus": "captured",
+          "sourceSha256": "f9c4b0c1374bfd5d572529338ef99beb74ad09ba8dea61ae10d2311a6f3e26ff",
+          "targetSha256": "98a69830385f2d6e84f9f3ef4883b7f39b57b3b8791be635f5af44b57b4268b1"
+        },
+        {
+          "path": "apps/web/components/access-shell.tsx",
+          "baselineSha256": "2893c4053ef27ebaa9be0204f5c8f32220cf8f99f91667a3c69d6d7f6ec1ced8",
+          "baselineStatus": "captured",
+          "sourceSha256": "0b36ee3630e457dd9f0e32af5893504933d86fdb2f3edffb2ce0b20b451d91ef",
+          "targetSha256": "ee355d2f9d229b2a1ea0fd9bbcb60298d898391a4e90f0b736b4d4d8a61227f3"
+        },
+        {
+          "path": "apps/web/plugins/records/ExtensionPageBase.tsx",
+          "baselineSha256": null,
+          "baselineStatus": "not-captured-at-generation",
+          "sourceSha256": "f115761c5d09ef7ee5e8f0cff875257541531eb29329f379563c6aeb5b215dfa",
+          "targetSha256": "b8a3257317c66ce8a188702d4ea7b60ad7b9bd97c2a72d6fe6e14ff273aa8b17"
+        },
+        {
+          "path": "apps/web/plugins/records/SchemaFields.tsx",
+          "baselineSha256": "23303f57f8d152bf782536c633b23a0bd4e89cea97dc9ba359b122e3312a0666",
+          "baselineStatus": "captured",
+          "sourceSha256": "03b734f650324b03678dfd1fc8b2f260bbe3c365ee07fb0af3ccaaafb86bdcfb",
+          "targetSha256": "cd17f28a0abb8673f99cda51faf82106a0e1f630bb34adc5e085f5152d8b411d"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "bcfb78b123c80c2f71a939b6b67df996bf1715ffba0a721b3509474e77e63a9c",
+      "reason": "Os índices de documentação centralizada precisam apontar para docs/products/gastro-oceanica; o conteúdo e os links são específicos do produto e não devem ser copiados do Workspace/Forge.",
+      "recordedAt": "2026-12-17T10:12:03.251Z",
+      "files": [
+        {
+          "path": "apps/api/src/alexa-orbit/README.md",
+          "baselineSha256": "366a1d82d7930ed19387ec97b0dc0226d05b3569ad5e552076ab8b85f4717784",
+          "baselineStatus": "captured",
+          "sourceSha256": "cb9b80b838a5a351f9c7e22d326f9987bb31a39e983e8c5d988f121952fd3c90",
+          "targetSha256": "777e7b377c9464107918335cbeed4c85400665aa7ce1c26e552dcabac1e9080d"
+        },
+        {
+          "path": "docs/README.md",
+          "baselineSha256": null,
+          "baselineStatus": "not-captured-at-generation",
+          "sourceSha256": "bcffa6ca6162e10f0c4af365b91fe72ad81d166f1a4ec3bed2e38a4ca90d1be6",
+          "targetSha256": "d5e7b9281e2c810d80bf7d4487c668f459080c2aa5fc7974cce9155df8311f7d"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "89bc9bc21159cfddcdcdc40b64168ae2f139911ecc491b01adebf70e677e729b",
+      "reason": "Revisão por arquivo: Gastro mantém prontuário e navegação clínica como fluxo central conforme AGENTS; plugin page e card-dialog compõem os plugins clínicos ativos sem registrar IA; prompt-sessions e impacto do Workspace não são habilitados na Gastro; board-list/tools, ui e StructuredBoardView preservam contexto/ações do produto e não importam provisionamento por projeto de ambiente do Workspace; WorkspacesPage administra Grupos, não provisionamento. Regras clínicas e cartões existentes permanecem inalterados.",
+      "recordedAt": "2026-12-17T10:18:12.665Z",
+      "files": [
+        {
+          "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+          "baselineSha256": "ec53981236bc17f0e83c2c6e2713a148581d39bd90ad117527283e511a057272",
+          "baselineStatus": "captured",
+          "sourceSha256": "451a2dfe1d690bb0b5a03ba1bbd57206366144f5d4a92e36dcb46f8fb43c151f",
+          "targetSha256": "b4528dc0ca5b97557f7e5b98fc105fe73250800d8203e84cbf4f323e41385607"
+        },
+        {
+          "path": "apps/api/src/plugins/card-layouts.ts",
+          "baselineSha256": "ee1c1663c015e87892fbaccc2e6628cfa9ef15e3209ed8774d91cac20038ded1",
+          "baselineStatus": "captured",
+          "sourceSha256": "0cffd7ccab9052eccaf839aff8f6476ae4a25db7f97d2984b4dd54337e384b55",
+          "targetSha256": "3ac5e46c288212865f5c95ea4afd9de1ea39f4177def528901d33ac0cf9196b3"
+        },
+        {
+          "path": "apps/web/app/boards/page.tsx",
+          "baselineSha256": "edc6dcbd7279f85adef1680fbf94c3775c2d6989fb905f93881a53dc4e715a44",
+          "baselineStatus": "captured",
+          "sourceSha256": "29e856df860a7874382cf7a1755dadc0a84609ac4f120b90edcc71d1d7f69144",
+          "targetSha256": "82a1d24fbf0aac25818a65c90cdc4517634c1814f2c87b4959b605bdcfbf09f4"
+        },
+        {
+          "path": "apps/web/app/plugins/page.tsx",
+          "baselineSha256": "189bf46d199517192e5b49410a4b54c43d2131ac22343296dc25c64bd8a5be76",
+          "baselineStatus": "captured",
+          "sourceSha256": "45cc580d35d51bb12a7c4eee1c2fb0a72d774877ab63acdc703d3a372c3bfb4e",
+          "targetSha256": "5ad68cd969adb757abf8a3d3a76693ae9bef1e926f04b8f8cb47a2af30e9b9d2"
+        },
+        {
+          "path": "apps/web/components/board-list.tsx",
+          "baselineSha256": "3d765ccd0f9b38590deda936a475549d94d55bb76835cdd4a5c86de602cd612b",
+          "baselineStatus": "captured",
+          "sourceSha256": "332a50d4a92f124c94ca7965d528b89676472bbaaf1452a80def3a9990873d02",
+          "targetSha256": "e0ce7fd67fab120c9ed1b5abf24b02bea6331eafc709cded855b5935cd0ff5ad"
+        },
+        {
+          "path": "apps/web/components/board-tools.tsx",
+          "baselineSha256": "d863a6fa25eb5f48767cdceabb258bf1ddc13392f5ee76db6527d6b5a38f3e07",
+          "baselineStatus": "captured",
+          "sourceSha256": "d500a4164d4265a3dd81b8825ae4577e3c659bfd91e018c393b118626cc73b05",
+          "targetSha256": "16b74955c79ce8f30af492ba3ba940c053c289c6a02f9d2dc8370ed30099bf5c"
+        },
+        {
+          "path": "apps/web/components/card-dialog.tsx",
+          "baselineSha256": "680caf861c27c89ea3cfcb12dfc84d4b000f37240a78b4ba83a0146170f16426",
+          "baselineStatus": "captured",
+          "sourceSha256": "2dfd072c9057615efd1860a9de0af013677c79d5061fb71f7df06632285a7f42",
+          "targetSha256": "aef9c80068349ec3fc6e6fb1c925847515b9a52c7740ce2ee1f91646a6f1c669"
+        },
+        {
+          "path": "apps/web/components/ui.tsx",
+          "baselineSha256": "354282bc91124610c2bdbe6ff18fca9ddc77cb8141432813498a2e783855bfd8",
+          "baselineStatus": "captured",
+          "sourceSha256": "1f7bad2407c5bc4d8b409dbc064be6a4effd0a38ce0f91369f849a8dce16c970",
+          "targetSha256": "638735e27788c6a2946fe6db58ea4993a87bdb3450335714e611967c3747dd5d"
+        },
+        {
+          "path": "apps/web/plugins/board-views/StructuredBoardView.tsx",
+          "baselineSha256": "f925501f4c3786be34c3ae1da841f98a70f70679e21a2bb47e83a7c4a2f8a66d",
+          "baselineStatus": "captured",
+          "sourceSha256": "6dd2010b576238a7cd7255be405a002821f9a749a270e85438b045743a443075",
+          "targetSha256": "b9fa3fc6d39bb2635d223e2128b48eb27adc7d6e21f40c8a50227929903e22f2"
+        },
+        {
+          "path": "apps/web/plugins/workspaces/WorkspacesPage.tsx",
+          "baselineSha256": "d7e28f97c6ccf40111c4ebe1053ba7c0c75f4d454eda68fe2ae8ca3edc2124c4",
+          "baselineStatus": "captured",
+          "sourceSha256": "b49792f7929bbb7209e8cbd67a57f7285110402c0b48f5a6359f76bb2a7b02fd",
+          "targetSha256": "cbec4e0d32fc62e10e3d413697f335819d150fcf334bc6b26c38564a091c0f53"
         }
       ]
     }

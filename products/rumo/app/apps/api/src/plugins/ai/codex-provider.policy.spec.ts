@@ -4,7 +4,7 @@ import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { HttpException } from '@nestjs/common';
 import { orbitContextRuntime } from '../../orbit-architecture';
-import { aiCodeAssistanceUnavailableMessage, canUseAiCodeDevelopment } from '../../execution/runtime-code-policy';
+import { aiCodeAssistanceUnavailableMessage, canUseAiCodeDevelopment, canExecuteCodeLocally } from '../../execution/runtime-code-policy';
 import { CodexAiService, UNTRUSTED_TEXT_TOOL_ARGS, parseCodexProviderUsage } from './codex-provider';
 
 test('provider usage requires a complete valid turn and does not double count cached input', () => {
@@ -76,6 +76,31 @@ test('Codex disables execution tools for untrusted text in every runtime', async
   assert.equal(args[13], true);
 });
 
+test('Codex forwards text deltas and untrusted images while omitting sensitive activity content', async () => {
+  const service = new CodexAiService();
+  const events: Array<{ status: string; content?: string | null }> = [];
+  service.setActivitySink(event => { events.push(event); });
+  const activity = { actorId: 'actor', kind: 'assistant' as const, title: 'Análise nutricional', sensitiveContent: true };
+  const deltas: string[] = [];
+  let runArgs: unknown[] = [];
+  (service as unknown as { run: (...args: unknown[]) => Promise<unknown> }).run = async (...args) => {
+    runArgs = args;
+    (args[4] as ((message: string, output?: boolean) => void) | undefined)?.('parte recebida', true);
+    return { output: 'Rascunho completo.', sessionId: null, fileChanges: [], activities: [] };
+  };
+
+  assert.equal(await service.complete('Resuma o diário informado.', undefined, undefined, activity, delta => deltas.push(delta)), 'Rascunho completo.');
+  assert.deepEqual(deltas, ['parte recebida']);
+  assert.equal(events.at(-1)?.status, 'success');
+  assert.equal(events.at(-1)?.content, undefined);
+
+  const images = [{ name: 'diario.png', mimeType: 'image/png', data: Buffer.from('synthetic-image') }];
+  assert.equal(await service.completeUntrustedText('Resuma este registro sintético.', undefined, undefined, activity, images), 'Rascunho completo.');
+  assert.deepEqual(runArgs[9], images);
+  assert.equal(runArgs[13], true);
+  assert.equal(events.at(-1)?.content, undefined);
+});
+
 
 test('simulated Codex stream records usage, preserves missing usage and tolerates sink failures', async () => {
   const directory = await mkdtemp(join(process.cwd(), '.codex-usage-test-'));
@@ -109,4 +134,43 @@ else process.stdout.write(JSON.stringify({type:'turn.completed'}));
     delete process.env.ORBIT_TEST_USAGE;
     await rm(directory, {recursive:true, force:true});
   }
+});
+
+
+test('direct prompt provider records per-turn budget receipts and rejects excess or unknown measured usage', async () => {
+  const directory=await mkdtemp(join(process.cwd(),'.codex-prompt-budget-test-'));
+  const executable=join(directory,'codex'),previous=process.env.CODEX_BIN;
+  const {planTokenBudget}=await import('../../execution/token-budget');
+  try{
+    await writeFile(executable,String.raw`#!/usr/bin/env node
+const fs=require('node:fs');const args=process.argv.slice(2);
+fs.writeFileSync(args[args.indexOf('--output-last-message')+1],'OK');
+process.stdout.write(JSON.stringify({type:'turn.started'})+'\n');
+process.stdout.write(JSON.stringify(process.env.ORBIT_TEST_USAGE==='yes'?{type:'turn.completed',usage:{input_tokens:100,cached_input_tokens:40,output_tokens:20}}:{type:'turn.completed'})+'\n');
+`,{mode:0o700});
+    process.env.CODEX_BIN=executable;
+    const service=new CodexAiService();
+    (service as unknown as {codexHome:()=>Promise<string>}).codexHome=async()=>directory;
+    const receipts:import('../../execution/token-budget').ExecutionUsage[]=[];
+    const run=(limit:number)=>service.execute('OK',directory,'fixture-luna','low',undefined,undefined,undefined,undefined,'planning',[],undefined,[],false,false,undefined,undefined,{plan:planTokenBudget({max_input:limit},20,0),onReceipt:receipt=>{receipts.push(receipt);}});
+    process.env.ORBIT_TEST_USAGE='yes';
+    assert.equal((await run(200)).output,'OK');
+    assert.equal(receipts.at(-1)?.observed?.total,120);assert.equal(receipts.at(-1)?.budgetStatus,'within_limit');
+    await assert.rejects(()=>run(90));assert.equal(receipts.at(-1)?.budgetStatus,'exceeded');
+    process.env.ORBIT_TEST_USAGE='no';await assert.rejects(()=>run(200));assert.equal(receipts.at(-1)?.budgetStatus,'unverified');assert.equal(receipts.at(-1)?.observed,null);
+    assert.equal(receipts.length,3);
+  }finally{if(previous===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=previous;delete process.env.ORBIT_TEST_USAGE;await rm(directory,{recursive:true,force:true});}
+});
+
+
+test('direct prompt MCP requires an approved local binding and a live workspace lease', async () => {
+  const service=new CodexAiService();
+  const controller=new AbortController();
+  const handle={descriptor:{},signal:controller.signal,exchange:async()=>({}),codexMcp:true as const};
+  let calls=0;
+  (service as unknown as {run:(...args:unknown[])=>Promise<string>}).run=async()=>{calls++;return 'OK'};
+  const run=(bridge:import('../../execution/context-bridge-host').ContextBridgeExecutorHandle)=>service.execute('Resuma o contexto.',process.cwd(),'fixture-luna','low',undefined,undefined,undefined,undefined,'planning',[],undefined,[],false,false,undefined,bridge);
+  await assert.rejects(()=>run({...handle,codexMcp:undefined}),(error:unknown)=>error instanceof HttpException&&error.getStatus()===409);
+  await assert.rejects(()=>run(handle),(error:unknown)=>error instanceof HttpException&&error.getStatus()===409&&String(error.message).includes(canExecuteCodeLocally(orbitContextRuntime)?'proteção compartilhada':'não homologado'));
+  assert.equal(calls,0);
 });

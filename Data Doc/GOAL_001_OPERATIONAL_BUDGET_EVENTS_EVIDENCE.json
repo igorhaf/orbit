@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T06:40:53.585303+00:00",
+  "git": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "versions": {
+    "core": "1.19.79",
+    "prompts": "1.0.16",
+    "ui": "1.4.151",
+    "observability": "1.0.13"
+  },
+  "isolatedRumo": {
+    "budget": {
+      "estimateBlocked": true,
+      "providerCapBlocked": true,
+      "actualObserved": {
+        "knownInput": 100,
+        "knownOutput": 20,
+        "knownCachedInput": 25,
+        "measuredSteps": 1,
+        "steps": 1,
+        "input": 100,
+        "output": 20,
+        "cachedInput": 25
+      },
+      "estimates": {
+        "providerCalls": 1,
+        "estimatedInput": 1457,
+        "estimatedOutput": 100,
+        "status": "within_limit"
+      }
+    },
+    "domainEvent": {
+      "createdOnCompletion": true,
+      "idempotent": true,
+      "dispatched": true,
+      "ownerIsolation": true,
+      "optOut": true,
+      "cancelled": true,
+      "interruptedRecovery": true,
+      "observability": true
+    },
+    "oam": [
+      {
+        "phase": "event",
+        "status": "success",
+        "step": null
+      },
+      {
+        "phase": "step",
+        "status": "success",
+        "step": 2
+      },
+      {
+        "phase": "step",
+        "status": "success",
+        "step": 1
+      }
+    ],
+    "replayWithoutCatalog": true,
+    "status": "PASS",
+    "database": "isolated PostgreSQL schema",
+    "provider": "synthetic",
+    "auth": "real AccessService root and non-root visitor",
+    "checks": {
+      "runs": 3,
+      "steps": 5,
+      "encrypted_configs": 2,
+      "encrypted_steps": 5
+    },
+    "submission": {
+      "agentKey": "first",
+      "steps": 2,
+      "inputTokens": 200
+    },
+    "event": {
+      "idempotent": true,
+      "steps": 2,
+      "usage": {
+        "knownInput": 200,
+        "knownOutput": 40,
+        "knownCachedInput": 50,
+        "measuredSteps": 2,
+        "steps": 2,
+        "input": 200,
+        "output": 40,
+        "cachedInput": 50
+      }
+    },
+    "operation": {
+      "steps": 1
+    },
+    "ownerIsolation": true,
+    "toolCalls": 8,
+    "providerCalls": 7
+  },
+  "migration322": {
+    "isolated": "PASS",
+    "live": [
+      {
+        "runtime": "dev",
+        "archive": "orbit-2026-12-18T06-36-31-097Z-5dd11186.backup.enc",
+        "sha256": "ad0ff149256daff924639bff71e1a4ce7f4b3732b37e98f2d801d898b27ef0ae",
+        "bytes": 684718,
+        "verified": true
+      },
+      {
+        "runtime": "prod",
+        "archive": "orbit-2026-12-18T06-36-37-797Z-da549090.backup.enc",
+        "sha256": "4ccf0e5ddc0fccf9fdbd623a57af7d4ef556f992476a33eead83cb82ccd70cdc",
+        "bytes": 4252592,
+        "verified": true
+      },
+      {
+        "runtime": "rumo",
+        "archive": "orbit-2026-12-18T06-36-43-125Z-941184a1.backup.enc",
+        "sha256": "acd63980fd0dd162bac01a0d000e506502465d77e82d48da990bbff3b54d28af",
+        "bytes": 664233,
+        "verified": true
+      }
+    ],
+    "gastro": "not applied by product policy"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/token-budget.ts",
+      "sha256": "caacf08394a1096f3ccb9190fc8e982a98603c97edf815db792ffe6d4a22e08a"
+    },
+    {
+      "path": "packages/orbit-prompts/src/operational-agents.ts",
+      "sha256": "1bfe9bfe5a6481fe4f4c6c4333d6bfebdfbca9e53fea52963f50605d6ee356f5"
+    },
+    {
+      "path": "packages/orbit-prompts/src/operational-agent-events.ts",
+      "sha256": "0274e131aec0d104acab8c9f9d9e030db115d4b8f9f71a1797b14d84a3d2a485"
+    },
+    {
+      "path": "packages/orbit-prompts/src/operational-agent-host.ts",
+      "sha256": "2d81fc986642967c032335ffa584745081dd73f85cda0943926477f8e5dee927"
+    },
+    {
+      "path": "packages/orbit-prompts/src/operational-agents.spec.ts",
+      "sha256": "1f1e88d02be0f890b67950748196bca3277c00ab018cf92aa0a80b5a7848546e"
+    },
+    {
+      "path": "packages/orbit-prompts/sql/migrations/322_operational_agent_domain_events.sql",
+      "sha256": "26d8bbd32ed670d186c946f201e47834c14de4cd6c2c2700b5cc3202a2a0c6e4"
+    },
+    {
+      "path": "packages/orbit-ui/src/components/operational-agent-configurator.tsx",
+      "sha256": "f1fc8954f501c0ff5e251d587bfa616e27f65d7dc316371696ebc56ac03d5beb"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "3bd312af51b145a02f505bb08c9e358623c9d0c5a20b1c956f413f16b42eabda"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/main.ts",
+      "sha256": "8e02e28aaf474194fe27675546b97941abc8508915ec48eabff3420d2e2d254b"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
+      "sha256": "dd392d44ff15b8a6acad00654f5034b1085ca4f1ddc86de55cad4da0c8ac98e4"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts",
+      "sha256": "323ac737dcb07a0deb63e68a56c0f662b5f63a4bd87dd9f5d3bb385e457ab419"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-operational-events.ts",
+      "sha256": "11f2471d9c3c302ed5a2e3c183ca8f178d1f55fc836ee89176691fed3dba136d"
+    }
+  ],
+  "limitations": [
+    "O limite estimado depende da reserva explícita do contexto interno do provedor; o consumo efetivo é conferido após o retorno.",
+    "O orçamento acumulado é da cadeia desta execução. Eventos automáticos suportados inicialmente: conclusão de tarefa no Rumo.",
+    "Interrupção com chamada já iniciada pode deixar consumo desconhecido; uma chave registrada impede nova chamada automática.",
+    "A prova integrada do evento utiliza provedor sintético e banco PostgreSQL real isolado."
+  ]
+}

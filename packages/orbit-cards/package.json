@@ -1,0 +1,143 @@
+{
+  "name": "@orbit/cards-source",
+  "version": "1.2.14",
+  "private": true,
+  "description": "AI-independent base Cards plugin and Workspace card specialization.",
+  "files": [
+    "src"
+  ],
+  "orbit": {
+    "format": 1,
+    "distribution": "source-projection",
+    "files": [
+      {
+        "source": "src/cards.plugin.ts",
+        "target": "apps/api/src/plugins/cards.plugin.ts"
+      },
+      {
+        "source": "src/cards-host.contract.ts",
+        "target": "apps/api/src/plugins/cards-host.contract.ts"
+      },
+      {
+        "source": "src/cards-search.ts",
+        "target": "apps/api/src/plugins/cards-search.ts"
+      },
+      {
+        "source": "src/cards-crud.ts",
+        "target": "apps/api/src/plugins/cards-crud.ts"
+      },
+      {
+        "source": "src/cards-lists.ts",
+        "target": "apps/api/src/plugins/cards-lists.ts"
+      },
+      {
+        "source": "src/cards-archive.ts",
+        "target": "apps/api/src/plugins/cards-archive.ts"
+      },
+      {
+        "source": "src/cards-board-state.ts",
+        "target": "apps/api/src/plugins/cards-board-state.ts"
+      },
+      {
+        "source": "src/cards-board-update.ts",
+        "target": "apps/api/src/plugins/cards-board-update.ts"
+      },
+      {
+        "source": "src/cards-board-delete.ts",
+        "target": "apps/api/src/plugins/cards-board-delete.ts"
+      },
+      {
+        "source": "src/cards-board-create.ts",
+        "target": "apps/api/src/plugins/cards-board-create.ts"
+      },
+      {
+        "source": "src/cards-board-list.ts",
+        "target": "apps/api/src/plugins/cards-board-list.ts"
+      },
+      {
+        "source": "src/cards-board-copy.ts",
+        "target": "apps/api/src/plugins/cards-board-copy.ts"
+      },
+      {
+        "source": "src/cards-copy-content.ts",
+        "target": "apps/api/src/plugins/cards-copy-content.ts"
+      },
+      {
+        "source": "src/cards-board-get.ts",
+        "target": "apps/api/src/plugins/cards-board-get.ts"
+      },
+      {
+        "source": "src/cards-board-cards.ts",
+        "target": "apps/api/src/plugins/cards-board-cards.ts"
+      },
+      {
+        "source": "src/cards-list-lifecycle.ts",
+        "target": "apps/api/src/plugins/cards-list-lifecycle.ts"
+      },
+      {
+        "source": "src/cards-card-mutation.ts",
+        "target": "apps/api/src/plugins/cards-card-mutation.ts"
+      },
+      {
+        "source": "src/cards-list-copy.ts",
+        "target": "apps/api/src/plugins/cards-list-copy.ts"
+      },
+      {
+        "source": "src/cards-card-batch.ts",
+        "target": "apps/api/src/plugins/cards-card-batch.ts"
+      },
+      {
+        "source": "src/cards-update.ts",
+        "target": "apps/api/src/plugins/cards-update.ts"
+      },
+      {
+        "source": "src/cards-content.ts",
+        "target": "apps/api/src/plugins/cards-content.ts"
+      },
+      {
+        "source": "src/cards-history.ts",
+        "target": "apps/api/src/plugins/cards-history.ts"
+      },
+      {
+        "source": "src/card-dependency-graph.ts",
+        "target": "apps/api/src/plugins/card-dependency-graph.ts"
+      },
+      {
+        "source": "src/cards-dependencies.ts",
+        "target": "apps/api/src/plugins/cards-dependencies.ts"
+      },
+      {
+        "source": "src/cards-succession.ts",
+        "target": "apps/api/src/plugins/cards-succession.ts"
+      },
+      {
+        "source": "sql/migrations/314_card_dependencies.sql",
+        "target": "apps/api/sql/migrations/314_card_dependencies.sql"
+      },
+      {
+        "source": "sql/migrations/315_card_dependency_history.sql",
+        "target": "apps/api/sql/migrations/315_card_dependency_history.sql"
+      },
+      {
+        "source": "sql/migrations/316_card_successions.sql",
+        "target": "apps/api/sql/migrations/316_card_successions.sql"
+      },
+      {
+        "source": "src/workspace-cards.plugin.ts",
+        "target": "apps/api/src/plugins/workspace-cards.plugin.ts",
+        "runtimes": [
+          "dev",
+          "prod"
+        ]
+      },
+      {
+        "source": "src/notebook-card.ts",
+        "target": "apps/api/src/plugins/notebook-card.ts"
+      },
+      {
+        "source": "src/card-types-base.ts",
+        "target": "apps/api/src/plugins/card-types-base.ts"
+      }
+    ]
+  }
+}

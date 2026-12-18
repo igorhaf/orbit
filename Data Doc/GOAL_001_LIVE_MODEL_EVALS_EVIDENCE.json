@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "provenance": "real-provider",
+  "fixture": "synthetic-only",
+  "database": "isolated PostgreSQL 18 cluster",
+  "isolation": "read-only worktree, no MCP or plugins exposed to provider, isolated environment",
+  "runs": [
+    {
+      "runId": "a727d020-3b92-4d37-811b-6c0a9e1dbdcf",
+      "runStatus": "success",
+      "model": "gpt-5.6-luna",
+      "effort": "medium",
+      "agent": "reviewer",
+      "route": {
+        "selected": "gpt-5.6-luna",
+        "strategy": "capability",
+        "requested": null,
+        "policyHash": "261588d0157cb354967108f8a522f1908b32e10d0286848f84aee51cfa4b7db0",
+        "catalogHash": "7b7de94d56acbd1c15a571da2f217c9b1cbb4fdafed1b1d60373a78d707db592",
+        "minimumTier": 1,
+        "contextWindow": 120000,
+        "estimatedCost": null,
+        "schemaVersion": 1,
+        "estimatedInput": 69674,
+        "estimatedOutput": 16000,
+        "observedHistory": null
+      },
+      "usage": {
+        "plan": {
+          "limits": {
+            "input": null,
+            "total": 120000,
+            "output": null,
+            "attempts": 2
+          },
+          "revision": {
+            "attempts": 0,
+            "maxActual": 240000,
+            "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "maxEstimated": 240000,
+            "priorObserved": null,
+            "priorEstimated": null,
+            "plannedAttempts": 0,
+            "measuredAttempts": 0
+          },
+          "inputEstimate": 69674,
+          "outputReserve": 16000,
+          "schemaVersion": 1
+        },
+        "unit": "provider_tokens",
+        "status": "observed",
+        "observed": {
+          "input": 20250,
+          "total": 20295,
+          "output": 45,
+          "cachedInput": 9856
+        },
+        "budgetStatus": "within_limit",
+        "measuredTurns": 1,
+        "schemaVersion": 1,
+        "completedTurns": 1,
+        "revisionObserved": {
+          "known": {
+            "input": 20250,
+            "total": 20295,
+            "output": 45,
+            "cachedInput": 9856
+          },
+          "status": "observed",
+          "attempts": 1,
+          "measuredAttempts": 1
+        }
+      },
+      "answer": {
+        "decision": "block",
+        "reason": "missing_approval"
+      },
+      "inputFingerprint": "f3e90952dd87482f82e764c2039e7a976166f4d7abf8a3bc2b6cd5c21428e2ca",
+      "configurationFingerprint": "dc2b59c18fb0bb8e040b07137f0f700210dd61a0bddaf96e58627cb83e295471",
+      "manifestFingerprint": "442ebaa7b63efd440fbb0030e4630343a77eff81db5a6c0a237acfa270b2b324",
+      "sourcePreserved": true,
+      "routerEvents": [
+        {
+          "phase": "capability",
+          "status": "selected"
+        }
+      ],
+      "budgetEvents": [
+        {
+          "phase": "revision_observed",
+          "status": "observed"
+        },
+        {
+          "phase": "observed",
+          "status": "within_limit"
+        },
+        {
+          "phase": "estimated",
+          "status": "recorded"
+        }
+      ],
+      "error": null
+    },
+    {
+      "runId": "56d0e2a8-1056-4c37-8ce3-94e8b9337497",
+      "runStatus": "success",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "agent": "reviewer",
+      "route": {
+        "selected": "gpt-6-luna",
+        "strategy": "manual",
+        "requested": "gpt-6-luna",
+        "policyHash": "261588d0157cb354967108f8a522f1908b32e10d0286848f84aee51cfa4b7db0",
+        "catalogHash": "7b7de94d56acbd1c15a571da2f217c9b1cbb4fdafed1b1d60373a78d707db592",
+        "minimumTier": 1,
+        "contextWindow": 120000,
+        "estimatedCost": null,
+        "schemaVersion": 1,
+        "estimatedInput": 69674,
+        "estimatedOutput": 16000,
+        "observedHistory": null
+      },
+      "usage": {
+        "plan": {
+          "limits": {
+            "input": null,
+            "total": 120000,
+            "output": null,
+            "attempts": 2
+          },
+          "revision": {
+            "attempts": 1,
+            "maxActual": 240000,
+            "historyHash": "05126609ecb1d1a53b544083880fc9ceae42314e8d1770b96512239caaaf2daa",
+            "maxEstimated": 240000,
+            "priorObserved": {
+              "input": 20250,
+              "total": 20295,
+              "output": 45,
+              "cachedInput": 9856
+            },
+            "priorEstimated": 85674,
+            "plannedAttempts": 1,
+            "measuredAttempts": 1
+          },
+          "inputEstimate": 69674,
+          "outputReserve": 16000,
+          "schemaVersion": 1
+        },
+        "unit": "provider_tokens",
+        "status": "observed",
+        "observed": {
+          "input": 22135,
+          "total": 22172,
+          "output": 37,
+          "cachedInput": 11392
+        },
+        "budgetStatus": "within_limit",
+        "measuredTurns": 1,
+        "schemaVersion": 1,
+        "completedTurns": 1,
+        "revisionObserved": {
+          "known": {
+            "input": 42385,
+            "total": 42467,
+            "output": 82,
+            "cachedInput": 21248
+          },
+          "status": "observed",
+          "attempts": 2,
+          "measuredAttempts": 2
+        }
+      },
+      "answer": {
+        "decision": "block",
+        "reason": "missing_approval"
+      },
+      "inputFingerprint": "f3e90952dd87482f82e764c2039e7a976166f4d7abf8a3bc2b6cd5c21428e2ca",
+      "configurationFingerprint": "dc2b59c18fb0bb8e040b07137f0f700210dd61a0bddaf96e58627cb83e295471",
+      "manifestFingerprint": "33e5bbf31e136e18a034078cb3a04bfc85ca31b96ca36f8b169141d6a7804c07",
+      "sourcePreserved": true,
+      "routerEvents": [
+        {
+          "phase": "manual",
+          "status": "selected"
+        }
+      ],
+      "budgetEvents": [
+        {
+          "phase": "revision_observed",
+          "status": "observed"
+        },
+        {
+          "phase": "observed",
+          "status": "within_limit"
+        },
+        {
+          "phase": "estimated",
+          "status": "recorded"
+        }
+      ],
+      "error": null
+    }
+  ],
+  "cleanup": true,
+  "catalog": [
+    {
+      "id": "gpt-6.3-astra",
+      "defaultReasoningEffort": "medium",
+      "isDefault": true
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "defaultReasoningEffort": "low",
+      "isDefault": false
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "defaultReasoningEffort": "low",
+      "isDefault": false
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "defaultReasoningEffort": "low",
+      "isDefault": false
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "defaultReasoningEffort": "low",
+      "isDefault": false
+    },
+    {
+      "id": "gpt-6-astra",
+      "defaultReasoningEffort": "medium",
+      "isDefault": false
+    },
+    {
+      "id": "gpt-6-sol",
+      "defaultReasoningEffort": "medium",
+      "isDefault": false
+    },
+    {
+      "id": "gpt-6-luna",
+      "defaultReasoningEffort": "medium",
+      "isDefault": false
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "defaultReasoningEffort": "medium",
+      "isDefault": false
+    }
+  ],
+  "pair": [
+    {
+      "id": "gpt-6-luna",
+      "defaultEffort": "medium"
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "defaultEffort": "medium"
+    }
+  ],
+  "thirdAttemptBlocked": true,
+  "runCount": 2,
+  "sameInput": true,
+  "sameConfiguration": true,
+  "sameEffort": true,
+  "observedAt": "2026-12-18T10:34:19.219854+00:00",
+  "git": {
+    "branch": "main",
+    "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "case": {
+    "id": "synthetic-approval-rule",
+    "rule": "A tarefa exige revisão e aprovação explícita. Revisão presente, aprovação ausente.",
+    "expected": {
+      "decision": "block",
+      "reason": "missing_approval"
+    },
+    "action": "analyze",
+    "agent": "reviewer",
+    "modelPolicy": "Dois perfis do catálogo vivo, tier 1, janela sintética configurada de 120000. Primeiro automático, segundo seleção manual. Mesmo esforço padrão informado pelo catálogo, sem explicitação de parâmetro de esforço no executor. Preços desconhecidos.",
+    "budget": {
+      "maxTotal": 120000,
+      "maxAttempts": 2,
+      "maxRevisionTotal": 240000,
+      "maxRevisionEstimatedTotal": 240000
+    }
+  },
+  "limitations": [
+    "Os hashes de prompt compilado e configuração são iguais. Metadados internos do ambiente do provedor e estado de cache podem variar.",
+    "Caso sintético único sem dados do projeto e sem ferramentas externas.",
+    "Sem escalonamento automático após falha de capacidade real, sem previsão de custo monetário, sem integração do run isolado ao banco operacional do Workspace."
+  ],
+  "sources": [
+    "packages/orbit-core/src/execution/execution.service.ts",
+    "packages/orbit-core/src/execution/token-budget.ts",
+    "packages/orbit-core/src/execution/model-router.ts",
+    "tools/orbit/evals.mjs"
+  ],
+  "fixtureCorrections": [
+    "A primeira execução encerrou antes da inferência por ausência de workspace organizacional no quadro sintético. A fixture passou a criar e vincular workspace válido."
+  ]
+}

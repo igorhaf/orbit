@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "runtime": "shared",
+      "revision": 1,
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/c4aaaf39126ba9798b8ddb4098ae5a4b5ee511d08da3aee3db8c493b848e6138.json"
+    }
+  ],
+  "technicalReview": "passed",
+  "historyPreserved": true
+}

@@ -1,11 +1,13 @@
 'use client';
 import { OrbitLoadingState } from '@/components/orbit-loading-state';
+import { mountHomeSession } from '@/lib/home-session';
+import { useHomeBoardSearch } from '@/lib/home-board-search';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 import {useCreationAvailability} from '@/plugins/project-boards/use-creation-availability';
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Clock3, LayoutDashboard, Plus, Search, Star } from 'lucide-react';
-import { api, send, Board, HomeData, SearchResults, User, clearSession, getToken, getUser, setUser, cardUrl } from '@/lib/api';
+import { ArrowRight, Clock3, LayoutDashboard, Search, Star } from 'lucide-react';
+import { api, send, Board, HomeData, User, cardUrl } from '@/lib/api';
 import { AppHeader, BoardTile, CreateBoardModal, WorkspaceSidebar } from '@/components/ui';
 import { AuthScreen } from '@/components/auth-screen';
 import { useHydrated } from '@/lib/use-hydrated';
@@ -13,20 +15,17 @@ import { remember } from '@/lib/history';
 
 type BoardSection='favorites'|'recent';
 const blank: HomeData = { upNext:[], highlights:[], yourItems:[], recentBoards:[], favorites:[], recentConversations:[] };
-const blankSearch:SearchResults={boards:[],cards:[]};
 
 export default function Home() {
   const {canCreateBoard}=useCreationAvailability();
   const {processBoards}=usePluginAvailability();
   const router=useRouter();
   const [user,setCurrentUser]=useState<User|null>(null);
+  const [sessionResolved,setSessionResolved]=useState(false);
   const ready=useHydrated();
   const [boards,setBoards]=useState<Board[]>([]);
   const [data,setData]=useState<HomeData>(blank);
-  const [query,setQuery]=useState('');
-  const [searchResults,setSearchResults]=useState<SearchResults>(blankSearch);
-  const [searchResultsTerm,setSearchResultsTerm]=useState('');
-  const [searchLoading,setSearchLoading]=useState(false);
+  const {query,setQuery,searchResults,searchResultsTerm,searchLoading}=useHomeBoardSearch();
   const [boardSection,setBoardSection]=useState<BoardSection>('favorites');
   const [create,setCreate]=useState(false); const [createFocusTarget,setCreateFocusTarget]=useState<HTMLElement|null>(null);
   const [error,setError]=useState('');
@@ -40,30 +39,14 @@ export default function Home() {
       setError('');
     } catch (err) { setError((err as Error).message); }
   }, []);
-  useEffect(() => {
-    const cached=getUser();
-    if (getToken() && cached) {
-      api<User>('/auth/me').then(account => {setCurrentUser(account);setUser(account);load();}).catch(() => {clearSession();setCurrentUser(null);});
-    }
-    const onChange=()=>load();
-    const onAccount=()=>{if(!getToken())setCurrentUser(null)};
-    window.addEventListener('data:changed',onChange);
-    window.addEventListener('account:changed',onAccount);
-    return()=>{window.removeEventListener('data:changed',onChange);window.removeEventListener('account:changed',onAccount)};
-  },[load]);
-  useEffect(()=>{
-    const term=query.trim();
-    if(term.length<2)return;
-    let active=true;
-    const timer=window.setTimeout(()=>{setSearchLoading(true);api<SearchResults>(`/search?q=${encodeURIComponent(term)}`).then(result=>{if(active){setSearchResults(result);setSearchResultsTerm(term)}}).catch(()=>{if(active){setSearchResults(blankSearch);setSearchResultsTerm(term)}}).finally(()=>{if(active)setSearchLoading(false)});},220);
-    return()=>{active=false;window.clearTimeout(timer)};
-  },[query]);
+  useEffect(() => mountHomeSession({setCurrentUser,setSessionResolved,onAuthenticated:load,onDataChange:load,onRecoverableError:setError}),[load]);
+
   async function createBoard(title:string,background:string,workspaceId?:string) {
     const board=await send<Board>('/boards','POST',{title,background,workspace_id:workspaceId});
     remember({label:'criar quadro',undo:[{path:`/boards/${board.id}/close`,method:'PATCH'}],redo:[{path:`/boards/${board.id}/reopen`,method:'PATCH'}]});
     router.push(`/board/${board.id}`);
   }
-  if (!ready) return <OrbitLoadingState />;
+  if (!ready||!sessionResolved) return <OrbitLoadingState />;
   if (!user) return <AuthScreen onDone={account => {setCurrentUser(account);load();}}/>;
   const visibleBoards=boards.filter(board=>!board.is_inbox);
   const activeBoards=boardSection==='favorites'?data.favorites:data.recentBoards;
@@ -81,7 +64,6 @@ export default function Home() {
             <h1 className="text-[27px] font-bold tracking-tight sm:text-[31px]">Seus quadros</h1>
             <p className="mt-1 text-sm text-[#626f86]">Organize o trabalho em listas, cartões e próximos passos.</p>
           </div>
-          {canCreateBoard&&<button onClick={(event)=>{setCreateFocusTarget(event.currentTarget);setCreate(true)}} className="flex items-center gap-2 rounded bg-[var(--orbit-brand)] px-3 py-2 text-sm font-semibold text-white hover:bg-[var(--orbit-brand-strong)]"><Plus size={16}/> Criar quadro</button>}
         </header>
         {error&&<p role="alert" className="mb-5 rounded bg-[#ffebe6] p-3 text-sm text-[#ae2a19]">{error}</p>}
 
@@ -105,7 +87,6 @@ export default function Home() {
                 <LayoutDashboard className="mx-auto mb-3 text-[var(--orbit-brand)]" size={28}/>
                 <p className="font-semibold">{boardSection==='favorites'?'Nenhum favorito por enquanto':'Seus quadros recentes aparecerão aqui'}</p>
                 <p className="mt-1 text-sm text-[#626f86]">Crie um quadro ou escolha um projeto no menu lateral para começar.</p>
-                {canCreateBoard&&<button onClick={(event)=>{setCreateFocusTarget(event.currentTarget);setCreate(true)}} className="mt-4 inline-flex items-center gap-2 rounded bg-[var(--orbit-brand)] px-3 py-2 text-sm font-semibold text-white"><Plus size={16}/> Criar quadro</button>}
               </div>}
           <button onClick={()=>router.push('/boards')} className="mt-4 inline-flex items-center text-xs font-semibold text-[var(--orbit-brand-strong)] hover:underline">Ver todos os quadros <ArrowRight size={13} className="ml-1"/></button>
         </section>

@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import type {Db} from './db';import type {AccessService} from './access/access';import {architectureRunOwner} from './architecture-run-owner';
+const run='00000000-0000-4000-8000-000000000001',actor='00000000-0000-4000-8000-000000000002',card='00000000-0000-4000-8000-000000000003',project='00000000-0000-4000-8000-000000000004',manifest='00000000-0000-4000-8000-000000000005',hash='a'.repeat(64);
+const access={accountByEmail:async()=>({id:actor}),require:async(id:string,permission:string)=>{assert.equal(id,actor);assert.equal(permission,'environments.manage')}} as unknown as AccessService;
+test('Workspace verifies source ownership and returns only the sealed execution identity',async()=>{
+ const db={one:async(sql:string,args:unknown[])=>{assert.match(sql,/user_id=\$2/);assert.match(sql,/status='success'/);assert.deepEqual(args,[run,actor]);return {id:run,card_id:card,project_id:project,card_revision:1,dispatch_digest:hash,context_manifest_id:manifest,context_manifest_hash:hash};}} as unknown as Db;
+ const payload={operation:'architecture_run_owner',actorEmail:'test@example.invalid',runId:run};const result=await architectureRunOwner(db,access,payload);assert.equal(result.actorId,actor);assert.equal(result.contextManifestHash,hash);await assert.rejects(()=>architectureRunOwner({one:async()=>null},access,payload));await assert.rejects(()=>architectureRunOwner(db,access,{...payload,cardId:card}));
+});

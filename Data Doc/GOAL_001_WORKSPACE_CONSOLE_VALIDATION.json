@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T07:43:01.267099+00:00",
+  "tests": {
+    "passed": 48,
+    "failed": 0,
+    "skipped": 1
+  },
+  "typecheck": {
+    "api": "PASS",
+    "web": "PASS"
+  },
+  "preflight": {
+    "status": "NOT_VERIFIED",
+    "ownershipReviewed": 51,
+    "ownershipPending": 0
+  },
+  "dsr": {
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "promotionReady": false
+  },
+  "oam": {
+    "status": "available",
+    "hours": 720,
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sampleEvents": 100,
+    "metricBuckets": 18,
+    "metricEvents": 150
+  },
+  "knowledgeRecord": {
+    "status": "PASS",
+    "revision": 1,
+    "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/e76350730e877c7525e61858caa4775590827617cda922ee3f40c28cfed5a00b.json"
+  },
+  "checksRetried": [
+    "A primeira execução dos testes focais na raiz do app não carregou o tsconfig de decorators Nest; a segunda execução do teste com Git no sandbox foi impedida. As reexecuções na pasta da API, com subprocessos autorizados, passaram."
+  ]
+}

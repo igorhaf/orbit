@@ -10,13 +10,34 @@ def emit(value):
     sys.stdout.buffer.flush()
 
 
-def identity(pid):
+def process_stat(pid):
     with open('/proc/%d/stat' % pid, 'r', encoding='ascii') as handle:
         text = handle.read(8192)
     tail = text[text.rfind(')') + 2:].split()
     if len(tail) < 20 or tail[0] == 'Z':
         raise ValueError('dead_peer')
-    return tail[19]
+    return tail
+
+
+def identity(pid):
+    return process_stat(pid)[19]
+
+
+def descendant(pid, root, argv):
+    if identity(root['pid']) != root['startTime']:
+        return False
+    with open('/proc/%d/cmdline' % pid, 'rb') as handle:
+        command = handle.read(16385)
+    if len(command) > 16384 or command.rstrip(b'\0').split(b'\0') != [arg.encode('utf8') for arg in argv]:
+        return False
+    for _ in range(64):
+        if pid == root['pid']:
+            return identity(pid) == root['startTime']
+        parent = int(process_stat(pid)[1])
+        if parent <= 1 or parent == pid:
+            return False
+        pid = parent
+    return False
 
 
 def main():
@@ -47,6 +68,9 @@ def main():
     selector.register(sys.stdin.fileno(), selectors.EVENT_READ, 'host')
     emit({'event': 'ready'})
     expected = None
+    descendant_root = None
+    expected_argv = None
+    root_pidfd = None
     peer = None
     peer_pidfd = None
     controls = b''
@@ -74,13 +98,26 @@ def main():
                             return
                         if command.get('type') == 'authorize':
                             value = command['identity']
-                            if expected is not None or peer is not None or set(value) != {'pid', 'startTime', 'uid'} or type(value['pid']) is not int or value['pid'] < 1 or type(value['uid']) is not int or value['uid'] != os.getuid() or not isinstance(value['startTime'], str) or not value['startTime'].isdigit() or identity(value['pid']) != value['startTime']:
+                            if expected is not None or descendant_root is not None or peer is not None or set(value) != {'pid', 'startTime', 'uid'} or type(value['pid']) is not int or value['pid'] < 1 or type(value['uid']) is not int or value['uid'] != os.getuid() or not isinstance(value['startTime'], str) or not value['startTime'].isdigit() or identity(value['pid']) != value['startTime']:
                                 raise ValueError('invalid_peer_authorization')
                             expected = value
                             peer_pidfd = os.pidfd_open(value['pid'], 0)
                             if identity(value['pid']) != value['startTime']:
                                 raise ValueError('peer_replaced')
                             selector.register(peer_pidfd, selectors.EVENT_READ, 'pidfd')
+                            selector.register(listener, selectors.EVENT_READ, 'listen')
+                            emit({'event': 'authorized'})
+                        elif command.get('type') == 'authorize_descendant':
+                            value = command['identity']
+                            argv = command['argv']
+                            if expected is not None or descendant_root is not None or peer is not None or set(value) != {'pid', 'startTime', 'uid'} or type(value['pid']) is not int or value['pid'] < 1 or value['uid'] != os.getuid() or identity(value['pid']) != value['startTime'] or not isinstance(argv, list) or not 2 <= len(argv) <= 8 or any(not isinstance(arg, str) or not arg or len(arg) > 4096 or '\0' in arg for arg in argv):
+                                raise ValueError('invalid_descendant_authorization')
+                            descendant_root = value
+                            expected_argv = argv
+                            root_pidfd = os.pidfd_open(value['pid'], 0)
+                            if identity(value['pid']) != value['startTime']:
+                                raise ValueError('root_replaced')
+                            selector.register(root_pidfd, selectors.EVENT_READ, 'root_pidfd')
                             selector.register(listener, selectors.EVENT_READ, 'listen')
                             emit({'event': 'authorized'})
                         elif command.get('type') == 'response':
@@ -94,14 +131,26 @@ def main():
                             pending.remove(request_id)
                         else:
                             raise ValueError('unknown_control')
-                elif key.data == 'pidfd':
+                elif key.data in ('pidfd', 'root_pidfd'):
                     return
                 elif key.data == 'listen':
                     candidate, _ = listener.accept()
                     pid, uid, _gid = struct.unpack('3i', candidate.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize('3i')))
-                    valid = expected is not None and pid == expected['pid'] and uid == expected['uid'] and not select.select([peer_pidfd], [], [], 0)[0]
+                    valid = False
                     try:
-                        valid = valid and identity(pid) == expected['startTime']
+                        if descendant_root is not None:
+                            start = identity(pid)
+                            if uid == descendant_root['uid'] and not select.select([root_pidfd], [], [], 0)[0] and descendant(pid, descendant_root, expected_argv):
+                                candidate_pidfd = os.pidfd_open(pid, 0)
+                                if identity(pid) == start and descendant(pid, descendant_root, expected_argv):
+                                    expected = {'pid': pid, 'uid': uid, 'startTime': start}
+                                    peer_pidfd = candidate_pidfd
+                                    selector.register(peer_pidfd, selectors.EVENT_READ, 'pidfd')
+                                    valid = True
+                                else:
+                                    os.close(candidate_pidfd)
+                        else:
+                            valid = expected is not None and pid == expected['pid'] and uid == expected['uid'] and not select.select([peer_pidfd], [], [], 0)[0] and identity(pid) == expected['startTime']
                     except (OSError, ValueError):
                         valid = False
                     if not valid:
@@ -143,6 +192,8 @@ def main():
         listener.close()
         if peer_pidfd is not None:
             os.close(peer_pidfd)
+        if root_pidfd is not None:
+            os.close(root_pidfd)
         try:
             current = os.lstat(path)
             if current.st_dev == owned.st_dev and current.st_ino == owned.st_ino and stat.S_ISSOCK(current.st_mode):

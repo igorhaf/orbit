@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "record": {
+    "path": "Data Doc/Knowledge Records/shared/live-model-evals/2882afa5361aa91bfb776a90540b2420b6c5c101bf7b135e9de4209d7b7a55c8.json",
+    "digest": "2882afa5361aa91bfb776a90540b2420b6c5c101bf7b135e9de4209d7b7a55c8",
+    "revision": 1,
+    "runtime": "shared"
+  },
+  "check": "passed",
+  "scope": "isolated real-provider runs",
+  "historyPreserved": true,
+  "coreGate": {
+    "status": "passed",
+    "corePassed": 522,
+    "coreSkipped": 4,
+    "coreFailed": 0,
+    "scaffoldPassed": 9,
+    "scaffoldFailed": 0,
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "coreVersion": "1.19.90"
+  }
+}

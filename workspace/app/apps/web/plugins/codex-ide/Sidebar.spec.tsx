@@ -33,11 +33,12 @@ test('Sidebar uses Forge reconciliation options while keeping direct execution o
 
   const preferences = new Map<string, Selection>();
   const submissions: Submission[] = [];
-  const dispatches: string[] = [];
+  const dispatches: unknown[] = [];
   const unexpected: string[] = [];
   t.after(() => assert.deepEqual(unexpected, []));
   const models = [{ id: 'forge-fixture', label: 'Modelo do catálogo de teste', efforts: ['medium', 'high'], defaultEffort: 'medium', isDefault: true }];
   let respondingWithConflict = true;
+  let runReads=0;
   const conflict = 'Modelo ou esforço indisponível. Atualize as opções do Forge e selecione outra combinação.';
   const origin = 'http://localhost';
   const openSidebar = async (actor: string) => {
@@ -62,8 +63,8 @@ test('Sidebar uses Forge reconciliation options while keeping direct execution o
       }
       const environment = url.searchParams.get('environmentId');
       const key = `${actor}:${environment}`;
-      if (path === '/api/plugins') return route.fulfill({ json: { plugins: [{ id: 'codex-ide', enabled: true }] } });
-      if (path === '/api/auth/me') return route.fulfill({ json: { id: actor, permissions: ['codex.ide.read', 'codex.ide.write'] } });
+      if (path === '/api/plugins') return route.fulfill({ json: { plugins: [{ id: 'codex-ide', enabled: true },{id:'platform-operations',enabled:true}] } });
+      if (path === '/api/auth/me') return route.fulfill({ json: { id: actor, permissions: ['codex.ide.read', 'codex.ide.write','environments.read','monitoring.read'] } });
       if (path === '/api/codex-ide/activity') return route.fulfill({ json: [] });
       if (path === '/api/codex-ide/catalog') return route.fulfill({ json: { environments: ['forge', 'workspace'].map(id => ({ id, name: id, boardId: id, boardTitle: id, planningAvailable: false })) } });
       if (path === '/api/codex-ide/reconciliations') return route.fulfill({ json: { reconciliations: [] } });
@@ -84,16 +85,23 @@ test('Sidebar uses Forge reconciliation options while keeping direct execution o
         return route.fulfill({ json: {
           reconciliationId: submission.execute ? 'direct-reconciliation' : 'reconciliation', reconciliationStatus: 'completed', summary: 'Cartão atualizado',
           environment: { id: submission.environmentId, name: submission.environmentId }, boardTitle: 'Quadro',
-          cards: [{ id: 'card', title: 'Demanda de teste', state: 'changed', href: '/cards/card', reason: 'Atualizada', version: { from: 2, to: 3 } }],
+          cards: [{ id: 'card', title: 'Demanda de teste', state: 'changed', href: '/cards/card', reason: 'Atualizada', version: { from: 2, to: 3 }, facetVersion: {facet: 'development', from: 0, to: 1} }],
         } });
       }
-      if (path === '/api/cards/card/type') return route.fulfill({ json: { currentTypeId: 'software-development' } });
+      if (path === '/api/cards/card/facets') return route.fulfill({ json: { management: { revision: 1, content: {} }, development: { revision: 1, content: { objective: 'Executar tarefa', expected_result: 'Resultado confirmado', acceptance_criteria: ['Critério confirmado'] } } } });
       if (path === '/api/cards/card/execution') return route.fulfill({ json: { execution: { enabled: true } } });
       if (path === '/api/cards/card/runs') {
-        dispatches.push(request.postDataJSON().request_key);
+        dispatches.push(request.postDataJSON());
         return route.fulfill({ json: { id: 'run', status: 'queued' } });
       }
-      if (path === '/api/execution/runs/run') return route.fulfill({ json: { status: 'failed', logs: [] } });
+      if(path==='/api/architecture-observability'){
+        assert.equal(url.searchParams.get('cardId'),'card');assert.equal(url.searchParams.get('runId'),'run');assert.equal(url.searchParams.get('hours'),'720');
+        return route.fulfill({json:{status:'partial',cardId:'card',runId:'run',events:[{id:'event',product:'forge',component:'orchestrator',phase:'validation',status:'failed',card_id:'card',run_id:'run',observed_at:'2026-12-18T07:00:00Z'},{id:'other',product:'forge',component:'unrelated',phase:'other',status:'success',card_id:'other',run_id:'other',observed_at:'2026-12-18T07:00:00Z'}]}});
+      }
+      if (path === '/api/execution/runs/run') {
+        if(++runReads===1)return route.fulfill({status:503,json:{message:'Gateway indisponível temporariamente'}});
+        return route.fulfill({json:{status:'failed',stage:'validation',logs:[],input:{execution_decision:{schemaVersion:1,cardRevision:3,developmentFacet:{revision:1},principalAgent:{id:'agent-fixture',status:'selected',strategy:'manual'},executor:'codex',action:'develop',context:{manifestId:'manifest-fixture'},sources:[{availability:'available'}],model:{id:'forge-fixture',status:'selected_for_codex_cli'}}},output:{aiUsage:{status:'observed',observed:{total:1234,input:1000,output:234,cachedInput:0},budgetStatus:'within_limit'}}}});
+      }
       unexpected.push(path);
       return route.abort();
     });
@@ -170,10 +178,20 @@ test('Sidebar uses Forge reconciliation options while keeping direct execution o
   await direct(page).check();
   await prompt.fill('Execute a mudança de agenda');
   await submit.click();
+  await page.getByRole('button',{name:'Retomar acompanhamento'}).waitFor();
+  assert.equal(await page.getByText('Falha na execução',{exact:true}).count(),0);
+  await page.getByRole('button',{name:'Retomar acompanhamento'}).click();
   await page.getByText('Falha na execução', { exact: true }).waitFor();
+  await page.getByText('agent-fixture (manual)',{exact:true}).waitFor();
+  await page.getByText(/Tokens observados: 1.234/).waitFor();
+  assert.equal(await page.getByRole('link',{name:'Ver trajetória na observabilidade'}).getAttribute('href'),'/architecture?cardId=card&runId=run&view=execution');
+  await page.getByText('Eventos da execução',{exact:true}).click();
+  await page.getByText('Telemetria parcial',{exact:true}).waitFor();
+  await page.getByText(/forge · orchestrator · validation · failed/).waitFor();
+  assert.equal(await page.getByText(/unrelated/).count(),0);
   assert.equal(submissions[3]?.execute, true);
   assert.deepEqual([submissions[3]?.model, submissions[3]?.effort], ['forge-fixture', 'medium']);
-  assert.deepEqual(dispatches, ['codex-console:direct-reconciliation:card']);
+  assert.deepEqual(dispatches, [{request_key:'codex-console:direct-reconciliation:card',expected_card_revision:3,expected_development_facet_revision:1}]);
 
   models[0].efforts = ['high'];
   await page.getByRole('button', { name: 'Atualizar opções' }).click();

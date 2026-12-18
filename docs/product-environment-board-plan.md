@@ -4,26 +4,26 @@ Inventário de referência para associar os quadros do Workspace ao produto cert
 
 ## Regra de composição
 
-Cada quadro de desenvolvimento tem `project_environment_id` explícito e obrigatório. Há no máximo um quadro canônico por projeto de ambiente, garantido pela API e por índice único no banco; Inbox e Coleções são quadros internos. Grupos continuam sendo o escopo de compartilhamento; `ai_projects` continua sendo contexto técnico de IA. As colunas representam componentes/áreas do produto, e cada cartão registra uma capacidade ou regra verificável. Core não tem runtime nem banco, mas pode ter um quadro de desenvolvimento próprio quando houver demanda.
+Cada quadro de desenvolvimento tem `project_environment_id` explícito e obrigatório. Um projeto só existe enquanto tiver pelo menos um quadro vinculado e pode ter vários quadros para organização; Inbox é um quadro interno. Grupos continuam sendo o escopo de compartilhamento; `ai_projects` continua sendo contexto técnico de IA. As colunas representam componentes/áreas do produto, e cada cartão registra uma capacidade ou regra verificável. Core não tem runtime nem banco, mas pode ter quadros de desenvolvimento quando houver demanda.
 
 ## Inventário atual do Workspace
 
-Estado confirmado depois da migration 228 e da migração administrativa para o Workspace em 2026-11-30. Todos os projetos do catálogo têm exatamente um quadro; Inbox e Coleções são internos. Os cartões abaixo são demandas/regras estruturadas, não declaração de que cada requisito está implementado ou homologado.
+Fotografia do inventário depois da migration 228 e da migração administrativa para o Workspace em 2026-11-30; desde a migration 245, cada ambiente pode ter quadros adicionais. Na captura original, todos os projetos do catálogo tinham um quadro; Inbox e Coleções eram internos. Os cartões abaixo são demandas/regras estruturadas, não declaração de que cada requisito está implementado ou homologado.
 
 | Ambiente | ID | Quadro existente | Cartões | Ação |
 | --- | --- | --- | ---: | --- |
 | Forge | `orbit-dev` | Orbit legado, fechado | 6 | Preservado; continua vinculado ao Forge |
-| Workspace | `orbit` | Workspace | 15 | Quadro canônico; desenvolvimento, governança e operações administrativas |
+| Workspace | `orbit` | Workspace | 15 | Quadro registrado na captura; desenvolvimento, governança e operações administrativas |
 | Core | `core` | Core · Base limpa e validação | 3 | Quadro de desenvolvimento no Workspace; Core não ganhou runtime ou banco |
-| Safdoulas | `safdoulas` | SafDoulas | 8 | Quadro canônico; processo, dossiê, avaliação e governança |
-| Suindá | `suinda` | Suindá · Plataforma acadêmica | 7 | Quadro canônico; instituições, aprendizagem e integrações |
+| Safdoulas | `safdoulas` | SafDoulas | 8 | Quadro registrado na captura; processo, dossiê, avaliação e governança |
+| Suindá | `suinda` | Suindá · Plataforma acadêmica | 7 | Quadro registrado na captura; instituições, aprendizagem e integrações |
 | Gastro Oceânica | `gastro-oceanica` | Gastro Oceânica · Requisitos de desenvolvimento | 268 | Preservado; nenhuma duplicata criada |
-| Rumo | `rumo` | Rumo · Gestão organizacional | 5 | Quadro canônico; trabalho, integrações e IA assistiva |
+| Rumo | `rumo` | Rumo · Gestão organizacional | 5 | Quadro registrado na captura; trabalho, integrações e IA assistiva |
 | Adope | `adope` | Adope | 14 | Preservado e vinculado |
 | Muda | `muda` | Muda | 6 ativos, 1 arquivado | Requisitos de comércio estruturados; cartão de teste `aaaa` arquivado |
 | Semente | `semente` | Semente | 59 ativos, 13 arquivados antes do encerramento | Quadro fechado; histórico preservado, sem exclusão de cartões |
 
-Inbox e Coleções são quadros internos do produto e permanecem vinculados ao Workspace, fora da regra de unicidade. A consulta final encontrou zero vínculos nulos, zero quadros sem projeto, zero projetos duplicados e uma restrição única no banco. A migration 228 separou Muda e Semente pelos títulos existentes e os quadros foram vinculados aos ambientes correspondentes. Em 2026-11-30, os sete cards do antigo quadro Orbita Control foram movidos ao Backlog do quadro Workspace, preservando IDs, conteúdo, revisões, autoria e atividade; o quadro e o registro de ambiente `control` foram removidos. As operações administrativas agora são uma capacidade do runtime Workspace. O quadro de teste de Muda foi preservado no histórico por arquivamento, não apagado. Semente foi fechado pela API autenticada, preservando seus cartões e vínculo para auditoria; não permanece como quadro ativo. Core continua sendo somente uma faixa de validação e não recebeu runtime ou banco.
+Inbox e Coleções são quadros internos do produto e permanecem vinculados ao Workspace. Na validação feita durante a migration 228, foram encontrados zero vínculos nulos, zero quadros sem projeto, zero projetos duplicados e foi aplicada a regra de um quadro por ambiente, posteriormente substituída pela migration 245 para permitir quadros múltiplos. A migration 228 separou Muda e Semente pelos títulos existentes e os quadros foram vinculados aos ambientes correspondentes. Em 2026-11-30, os sete cards do antigo quadro Orbita Control foram movidos ao Backlog do quadro Workspace, preservando IDs, conteúdo, revisões, autoria e atividade; o quadro e o registro de ambiente `control` foram removidos. As operações administrativas agora são uma capacidade do runtime Workspace. O quadro de teste de Muda foi preservado no histórico por arquivamento, não apagado. Semente foi fechado pela API autenticada, preservando seus cartões e vínculo para auditoria; não permanece como quadro ativo. Core continua sendo somente uma faixa de validação e não recebeu runtime ou banco.
 
 ## Estrutura proposta dos cartões
 
@@ -55,7 +55,7 @@ Os cartões abaixo descrevem critérios de produto derivados das regras e docume
 
 **Grupos, projetos e quadros**
 
-- **Exigir um quadro canônico por projeto:** toda criação recebe `project_environment_id`; Workspace valida o ambiente no catálogo e persiste ID/nome pela própria API autenticada. A interface só oferece projetos sem quadro, a API e o índice único rejeitam duplicatas, e cópias de quadros canônicos são bloqueadas porque herdariam o mesmo vínculo. O banco também rejeita vínculos nulos.
+- **Vincular cada quadro ao projeto correto:** toda criação recebe `project_environment_id`; Workspace valida o ambiente no catálogo e persiste ID/nome pela própria API autenticada. A interface oferece todos os projetos existentes, mesmo quando já têm outros quadros. A API permite múltiplos quadros no mesmo projeto e o banco rejeita vínculos nulos. Grupos e `ai_projects` não substituem esse vínculo.
 - **Manter Grupo separado de produto:** `workspace_id` identifica o Grupo e suas permissões; ele não substitui o vínculo de ambiente nem `ai_projects`.
 
 **Cartões e revisões**

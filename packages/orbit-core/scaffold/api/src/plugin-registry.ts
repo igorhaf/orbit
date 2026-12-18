@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 
-type Entry = { id: string; version: string; kind: string; dependencies: string[]; coreCompatibility: { minVersion: string; maxExclusive: string; pluginApiVersion: number }; capabilities: unknown[]; permissions: unknown[]; actions: unknown[]; services?: unknown[]; contributions: object; files: Record<string, string> };
+type Entry = { id: string; name?: string; parentPlugin?: string | null; version: string; kind: string; dependencies: string[]; coreCompatibility: { minVersion: string; maxExclusive: string; pluginApiVersion: number }; capabilities: unknown[]; permissions: unknown[]; actions: unknown[]; services?: unknown[]; contributions: object; files: Record<string, string> };
 const semver = /^\d+\.\d+\.\d+$/;
 const compare = (a: string, b: string) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); return x[0]-y[0] || x[1]-y[1] || x[2]-y[2]; };
 
@@ -33,4 +33,12 @@ export class PluginRegistry {
     }
   }
   list(): readonly Entry[] { return [...this.definitions.values()]; }
+  /** Service inventory describes the loaded metadata. Runtime actions and services remain unavailable. */
+  catalog() {
+    return this.list().map(p => ({
+      id: p.id, name: p.name ?? p.id, parentPlugin: p.parentPlugin ?? null, version: p.version,
+      kind: 'metadata', dependencies: p.dependencies, capabilities: p.capabilities, actions: p.actions,
+      enabled: true, configuredEnabled: true, status: 'active',
+    }));
+  }
 }

@@ -1,0 +1,9 @@
+# Operações web genéricas: limites atuais
+
+`secure-web-request.ts` oferece requisições HTTPS para um host explicitamente permitido. Valida endereço público com o resolvedor do crawler existente, fixa o IP no transporte TLS e rejeita redirecionamentos, corpo ou resposta acima de 1 MiB, credenciais embutidas na URL e cabeçalhos com quebras de linha. O host permitido deve vir de configuração confiável do plugin, nunca de dados arbitrários da requisição. Recebe autorização por requisição, sem persistência, logs ou repetição automática. O consumidor deve classificar resultados incertos de mutação e reconciliar com a origem antes de repetir.
+
+`web-workflow.ts` executa etapas declaradas em um adapter fornecido pelo consumidor, valida o plano, escopo do destino e cancelamento e devolve somente IDs e códigos operacionais, sem valores ou erros arbitrários. `completed` significa que todos os métodos retornaram; confirmação externa é responsabilidade do consumidor. Falha em submit ou falha posterior gera `inconclusive`.
+
+**Limitação:** não há adapter de navegador ou de sessão implementado. Antes de usá-lo com um navegador, o adapter precisa impor o host e o IP autorizados em todas as requisições, redirecionamentos, frames, subrecursos e websockets, isolar a sessão e resolver IDs de arquivo somente no armazenamento autorizado. A existência do contrato não implementa essas garantias. O componente não persiste estado nem controla concorrência entre processos; trabalhos de longa duração precisam de fila durável e reconciliação no produto consumidor.
+
+A fonte reside no Forge. Para uso no Rumo, distribuir arquivos físicos e dependências segundo o catálogo e as regras de projeção de plugins; não compartilhar dados, credenciais ou sessões entre runtimes. Não há endpoints públicos novos nem inicialização automática de serviços.

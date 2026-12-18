@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "prod",
+  "key": "workspace-deterministic-execution",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T01:56:30.247Z",
+  "contentHash": "ac7056d6934153211819a8990246f0e0f12d15a8d88634d38bb97cde18157fa7",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-workspace-deterministic-execution",
+    "mode": "implementation",
+    "reviewFingerprint": "43c800f88b61a4b6fb32917a4091471cffbfc06a4217c1a367c2e78133623629",
+    "reviewedAt": "2026-12-18T01:56:06.287Z",
+    "reviewerHash": "bbf9141f370685530725ee233c977967209169416a8da64f93045d6ea1eddcaa",
+    "reviewNoteHash": "091c17a139c6456086d1e226e50f52f77f012575daeb890adea466147d9b6cd9",
+    "requirementsHash": "f5effc5263e0ba31cd1d78a1b3e7825ae7933ec0f523e288a94c650208da7724",
+    "acceptanceHash": "ae832598722ee311c41d4c8fb14ba6aebf5c3420f3eecc0657f103f45e8d0278",
+    "limitationsHash": "faf4b8d47ab1f588b049280d8bad8ff97f8823c00a04e635618f1d46a0d6a473",
+    "checks": [
+      {
+        "id": "064a7be2-0b11-40b8-9c48-b44d99db4cfa",
+        "evidenceHash": "524936a8e9b6dbd5b0642500a80f25030bb0a5a4ea7d7fd7ee9948b66f61bdb4",
+        "executedAt": "2026-12-18T01:55:52.005Z",
+        "sourceFingerprint": "5dad4a2f65328a0cacc0889c4a11bb3fa6462f268d69b9d46fd09a71bfc868b1",
+        "status": "passed"
+      },
+      {
+        "id": "64b9eef7-e25b-40c2-8207-2ad3a0070be1",
+        "evidenceHash": "b1846f0284feb17916ae6ffc132ba79ff37b2e31923c2dfd85d212bdd0956283",
+        "executedAt": "2026-12-18T01:55:52.591Z",
+        "sourceFingerprint": "21f4b9295681f74e0d77706fb5e4a1288ed4ffcadd883fc8733feb28cbb41a89",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_BASELINE_DETERMINISTIC.json",
+    "hash": "fae9971ce35c783b2f03efc98c1e46ae330858f7a80449959e03f5988dbc8823",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T01:27:40.337Z"
+  },
+  "sources": [
+    {
+      "path": "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+      "hash": "d68fd7ab1797170a070b2d897ac5a764f2639cbfa1fca8a777ebd71cbc5ff99c",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-builder.ts",
+      "hash": "56e49a112d30e196cce8bfc23b0cd6f90a1ad9acc6b23dfbfd4b9e688b9d65f5",
+      "previousHash": "79d23ae48f07ab137fc0e0252695f10fd251ee99ab058abb1e0dbfb946cd1353",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "6a54f478ec145429e42350ed6998485afdcbb5704082c29f281a3be6d9e3d4a7",
+      "previousHash": "0523eaf025dc3fcef7409a0385c2b966dc8f3d93270ed79e9ffe61b8c6664155",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/forge-run-contract.ts",
+      "hash": "fca12c701638dcc91d02875885e9ced61f86097699a7d456061e4101a4d179d1",
+      "previousHash": "767656255c798e991ca9a36fd6ad291eebc482b7f109dc9e48ade49534b05933",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/execution/forge-run-service-client.ts",
+      "hash": "9e47016e2db0502220aec3fbce1631e743f0f29449af74bb0a389289052d87ad",
+      "previousHash": "5ee130e223f45db4f389c5d5d7409c137cd2a59df1bc05a01f0b4b5a9d270aea",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+      "hash": "9948385f959b71f1653d6348e7b5e6d7e1f46fd03663bedd1b0ef3dd664e4967",
+      "previousHash": "05758bb4a434db09483d0ace681589ffb94b396d3c7ca000645f032cf6c92b79",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "996987cce0e7552ac21b17d5891b6ca59dd97e97f721c82d93320ed049116c84",
+      "previousHash": "cea81d89a1a4bc8955e59ab1489cd564ed360b3d4df3e9d4f2ce95d86e8bf669",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "hash": "c47c719286e27a4a11ee1dec00a77330816b1373d4433e51121004e936f59b8a",
+      "previousHash": "4adfb9378d4e151087857fc97732efa782032f2d42ffb9142aeb33ac363d458e",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [],
+  "statements": [
+    "O Workspace encaminha a action filesystem.read ao Forge com fingerprint do executor e parâmetros, identidade verificada entre bases, autorização de projeto e verificação independente; a recuperação de registro versionado, a decisão de execução e os eventos OAM são correlacionados ao cartão e à execução reais."
+  ],
+  "digest": "ccbfc0316bf4ebf1e0894e53f362289219dd37b2698ab38b695c4aeecb77e3a8"
+}

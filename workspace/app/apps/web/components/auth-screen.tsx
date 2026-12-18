@@ -3,9 +3,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Eye, EyeOff, LayoutDashboard, ShieldCheck, Sparkles } from 'lucide-react';
 import { api, send, setSession, User } from '@/lib/api';
+import { loadSocialProviders, resolveLoginResponse, startSocialLogin, submitLogin, type SocialProvider } from '@/lib/auth-login-flow';
 
-type LoginResult={user?:User;token?:string;mfa_required?:boolean;challenge_id?:string;email_hint?:string};
-type SocialProvider={id:string;name:string};
 
 export function AuthScreen({ onDone }: { onDone: (user: User) => void }) {
   const [email,setEmail]=useState('');
@@ -18,21 +17,20 @@ export function AuthScreen({ onDone }: { onDone: (user: User) => void }) {
   const [mfaEmailHint,setMfaEmailHint]=useState('');
   const [socialProviders,setSocialProviders]=useState<SocialProvider[]>([]);
 
-  useEffect(()=>{let active=true;void api<{providers:SocialProvider[]}>('/auth/social/providers').then(result=>{if(active)setSocialProviders(result.providers)}).catch(()=>undefined);return()=>{active=false}},[]);
+  useEffect(()=>{let active=true;void loadSocialProviders(api).then(result=>{if(active)setSocialProviders(result)}).catch(()=>undefined);return()=>{active=false}},[]);
 
   async function submit(event:React.FormEvent){
     event.preventDefault();setBusy(true);setError('');
     try{
-      const data=await send<LoginResult>('/auth/login','POST',mfaChallengeId?{email,mfa_challenge_id:mfaChallengeId,mfa_code:mfaCode}:{email,password});
-      if(data.mfa_required&&data.challenge_id){setMfaChallengeId(data.challenge_id);setMfaEmailHint(data.email_hint||email);setPassword('');return;}
-      if(!data.user||!data.token)throw new Error('Não foi possível concluir a sessão.');
-      setSession(data.token,data.user);onDone(data.user);
+      const result=resolveLoginResponse(await submitLogin<User>(send,email,password,mfaChallengeId,mfaCode),email,'Não foi possível concluir a sessão.');
+      if(result.kind==='mfa'){setMfaChallengeId(result.challengeId);setMfaEmailHint(result.hint);setPassword('');return;}
+      setSession(result.token,result.user);onDone(result.user);
     }catch(cause){setError((cause as Error).message)}finally{setBusy(false)}
   }
 
   async function loginWith(provider:SocialProvider){
     setBusy(true);setError('');
-    try{const result=await send<{url:string}>(`/auth/social/${encodeURIComponent(provider.id)}/start`,'POST',{});window.location.assign(result.url)}
+    try{window.location.assign(await startSocialLogin(send,provider.id))}
     catch(cause){setError(cause instanceof Error?cause.message:'Não foi possível iniciar o login social.');setBusy(false)}
   }
 

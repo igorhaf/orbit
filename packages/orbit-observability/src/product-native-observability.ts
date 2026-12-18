@@ -1,0 +1,70 @@
+import type {QueryResultRow} from 'pg';
+import {budgetWindowCtes,type BudgetWindowMetric,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,discoveryEventsSql} from './product-observability-contract';
+
+export type SourceProduct='rumo'|'gastro-oceanica';
+export type SourceFilters={cardId?:string;runId?:string;component?:string;agent?:string;model?:string;hours:number};
+type ReadDb={query<T extends QueryResultRow=QueryResultRow>(sql:string,params?:unknown[]):Promise<T[]>};
+export type SourceEvent={id:string;component:string;phase:string;status:string;card_id:string|null;run_id:string|null;project_id:string|null;card_revision:number|null;agent:string|null;model:string|null;effort:string|null;observed_at:string;duration_ms:number|null;attempt:number|null;exit_code:number|null;step_id:string|null;product:SourceProduct};
+export type SourceMetric={product:SourceProduct;component:string;bucket:string;events:number;failures:number;knownDurations:number;averageDurationMs:number|null;budget?:BudgetWindowMetric};
+
+/** Optional product adapter. Only fixed metadata columns cross the signed service boundary. */
+export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filters:SourceFilters):Promise<{events:SourceEvent[];metrics:SourceMetric[]}>{
+  const {cardId=null,runId=null,component=null,agent=null,model=null,hours}=filters;
+  const since="now()-($6::int * interval '1 hour')";
+  const observedSql=`
+    SELECT id,component,phase,status,card_id::text,run_id::text,project_id::text,card_revision,agent,model,effort,observed_at,duration_ms,attempt,exit_code,step_id::text,product FROM (
+      SELECT ($7::text||'_native:'||id)::text AS id,'orchestrator'::text AS component,stage AS phase,status,card_id,id AS run_id,project_id,card_revision,agent,input->>'selected_model' AS model,NULL::text AS effort,COALESCE(finished_at,started_at,created_at) AS observed_at,
+        CASE WHEN started_at IS NOT NULL AND finished_at IS NOT NULL THEN round(EXTRACT(epoch FROM (finished_at-started_at))*1000)::int ELSE NULL END AS duration_ms,NULL::int AS attempt,NULL::int AS exit_code,NULL::uuid AS step_id,$7::text AS product
+      FROM card_runs WHERE COALESCE(finished_at,started_at,created_at)>=${since}
+      UNION ALL
+      ${integrationGateEventsSql('product')}
+        UNION ALL
+        ${agentResolutionEventsSql('product')}
+        UNION ALL
+        ${modelBudgetEventsSql('product',product==='rumo')}
+        ${product==='rumo'?`UNION ALL ${operationalAgentEventsSql('product')}`:''}
+        ${product==='rumo'?`UNION ALL ${discoveryEventsSql('product')}`:''}
+        UNION ALL
+        ${knowledgeGraphEventsSql('product')}
+        UNION ALL
+        ${operationalMemoryEventsSql('product')}
+        UNION ALL
+        ${semanticRetrievalEventsSql('product')}
+      UNION ALL
+      SELECT ($7::text||'_native_log:'||l.id)::text,'orchestrator',l.stage,'observed'::text,r.card_id,r.id,r.project_id,r.card_revision,r.agent,r.input->>'selected_model',NULL::text,l.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,$7::text
+      FROM card_run_logs l JOIN card_runs r ON r.id=l.run_id WHERE l.created_at>=${since}
+      UNION ALL
+      SELECT ($7::text||'_prompt:'||id)::text,'prompt_engine','prompt_'||source,status,card_id,id,project_id,card_revision,NULL::text,model::text,effort::text,COALESCE(finished_at,started_at,created_at),
+        CASE WHEN started_at IS NOT NULL AND finished_at IS NOT NULL THEN round(EXTRACT(epoch FROM (finished_at-started_at))*1000)::int ELSE NULL END,NULL::int,NULL::int,NULL::uuid,$7::text
+      FROM card_ai_runs WHERE COALESCE(finished_at,started_at,created_at)>=${since}
+      UNION ALL
+      SELECT ($7::text||'_dependency:'||card_id::text||':'||revision)::text,'card_dependencies','dependency_revision','recorded',card_id,
+        NULL::uuid,NULL::uuid,card_revision,NULL::text,NULL::text,NULL::text,created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,$7::text
+      FROM card_dependency_history WHERE created_at>=${since}
+      UNION ALL
+      SELECT ($7::text||'_succession:'||s.predecessor_id::text||':'||observed_card.phase)::text,'card_succession',observed_card.phase,'recorded',observed_card.card_id,
+        NULL::uuid,NULL::uuid,observed_card.card_revision,NULL::text,NULL::text,NULL::text,s.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,$7::text
+      FROM card_successions s CROSS JOIN LATERAL (VALUES
+        (s.predecessor_id,s.predecessor_revision,'predecessor_replaced'::text),
+        (s.successor_id,s.successor_revision,'successor_registered'::text)
+      ) observed_card(card_id,card_revision,phase) WHERE s.created_at>=${since}
+    ) observed WHERE ($1::uuid IS NULL OR card_id=$1::uuid) AND ($2::uuid IS NULL OR run_id=$2::uuid)
+      AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text)
+  `;
+  const rows=await db.query<{events:SourceEvent[];metrics:SourceMetric[]}>(`
+    WITH filtered AS MATERIALIZED (${observedSql}),
+      ${budgetWindowCtes(product==='rumo')},
+    recent AS (SELECT * FROM filtered ORDER BY observed_at DESC,id DESC LIMIT 100),
+    bucketed AS (
+      SELECT product,component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,observed_at) AS bucket,
+        count(*)::int AS events,
+        count(*) FILTER (WHERE lower(status) IN ('failed','error','denied','rejected','blocked'))::int AS failures,
+        count(*) FILTER (WHERE duration_ms BETWEEN 0 AND 1000000000)::int AS "knownDurations",
+        round(avg(duration_ms) FILTER (WHERE duration_ms BETWEEN 0 AND 1000000000))::int AS "averageDurationMs"
+      FROM filtered GROUP BY product,component,bucket
+    )
+    SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM recent) AS events,
+      (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket) AS metrics
+  `,[cardId,runId,component,agent,model,hours,product]);
+  return rows[0]??{events:[],metrics:[]};
+}

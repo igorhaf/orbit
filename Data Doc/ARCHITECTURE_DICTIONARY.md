@@ -1,0 +1,1577 @@
+# Dicionário arquitetural do Órbita
+
+Gerado do Architecture Registry. Os contratos esperados estão separados das evidências de implementação, relações de fluxo e instrumentação disponível. Uma referência de entrega pode cobrir somente parte da responsabilidade. As métricas efetivas são consultadas no OAM em tempo de execução.
+
+- **Orbit Core** · `core` · implemented
+  - Responsabilidade: Fundação White Label e contratos reutilizáveis.
+  - Entrada esperada: Manifestos e extensões
+  - Saída esperada: Capacidades genéricas e contratos
+  - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+  - Implementação: `packages/orbit-core/src`
+  - Caminho hierárquico: Orbit Core
+  - Contratos referenciados: `packages/orbit-core/src/plugins/contract.ts`
+  - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+  - Relações de entrada: ausentes no fluxo registrado
+  - Relações de saída e consumidores previstos: Core Scaffold, Plugin SDK / Registry, Forge
+  - Evidências e histórico de entregas: [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json](<GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+  - Componentes de telemetria: sem vínculo direto mapeado
+  - **Core Scaffold** · `scaffold` · implemented
+    - Responsabilidade: Materializar produtos mínimos a partir da fonte canônica.
+    - Entrada esperada: Versões Core/UI e definição de produto
+    - Saída esperada: Projeto inicial e manifestos
+    - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `packages/orbit-core/scaffold`
+    - Caminho hierárquico: Orbit Core / Core Scaffold
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Orbit Core
+    - Relações de saída e consumidores previstos: Product Registry, Core Validation
+    - Evidências e histórico de entregas: [GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json](<GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+  - **Core Validation** · `validation` · implemented
+    - Responsabilidade: Validar compatibilidade canônica e scaffold.
+    - Entrada esperada: Fontes e checks de compatibilidade
+    - Saída esperada: Recibo de validação
+    - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `tools/orbit/cli.mjs`
+    - Caminho hierárquico: Orbit Core / Core Validation
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Forge, Core Scaffold, Diff Analyzer, Local Tool Executor
+    - Relações de saída e consumidores previstos: Integration Gate, Evals de agentes, modelos e contexto, Knowledge Reconciliation
+    - Evidências e histórico de entregas: [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+  - **Plugin SDK / Registry** · `plugin_sdk` · implemented
+    - Responsabilidade: Definir contratos, registro, descoberta e composição de plugins.
+    - Entrada esperada: Manifestos e capacidades
+    - Saída esperada: Registro e contratos públicos
+    - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `packages/orbit-core/src/plugins`
+    - Caminho hierárquico: Orbit Core / Plugin SDK / Registry
+    - Contratos referenciados: `packages/orbit-core/src/plugins/contract.ts`, `packages/orbit-core/src/execution/registries.ts`
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Orbit Core
+    - Relações de saída e consumidores previstos: Plugins, Forge, Source Projection
+    - Evidências e histórico de entregas: [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+    - **Contratos de eventos do Core** · `core_events` · partial
+      - Responsabilidade: Definir contratos compartilhados de eventos.
+      - Entrada esperada: Eventos das capacidades
+      - Saída esperada: Tipos e interfaces de evento
+      - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+      - Implementação: `packages/orbit-core/src/plugins/contract.ts`
+      - Caminho hierárquico: Orbit Core / Plugin SDK / Registry / Contratos de eventos do Core
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: ausentes no fluxo registrado
+      - Relações de saída e consumidores previstos: Componentes monitorados
+      - Evidências e histórico de entregas: ainda sem referência individual
+      - Componentes de telemetria: sem vínculo direto mapeado
+  - **Portas e contratos públicos** · `ports` · partial
+    - Responsabilidade: Definir fronteiras e contratos das capacidades.
+    - Entrada esperada: Tipos e interfaces declaradas
+    - Saída esperada: Contratos de extensão
+    - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `packages/orbit-core/src/plugins/contract.ts`
+    - Caminho hierárquico: Orbit Core / Portas e contratos públicos
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Domínio / regras de negócio
+    - Relações de saída e consumidores previstos: Adaptadores
+    - Evidências e histórico de entregas: [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+- **Orbit UI (UI)** · `ui` · implemented
+  - Responsabilidade: Biblioteca de componentes e padrões de interação.
+  - Entrada esperada: Propriedades e eventos de interface
+  - Saída esperada: Componentes reutilizáveis
+  - Proprietário: `@orbit/ui-source` (1.4.151); runtime fonte compartilhada ou conceito de engenharia.
+  - Implementação: `packages/orbit-ui/src`
+  - Caminho hierárquico: Orbit UI
+  - Contratos referenciados: ainda sem mapeamento individual
+  - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+  - Relações de entrada: ausentes no fluxo registrado
+  - Relações de saída e consumidores previstos: Workspace
+  - Evidências e histórico de entregas: [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+  - Componentes de telemetria: sem vínculo direto mapeado
+  - **Apresentação Next.js / React** · `presentation` · partial
+    - Responsabilidade: Apresentar funcionalidades por Next.js e React.
+    - Entrada esperada: Estado, interação e API
+    - Saída esperada: Interface e comandos
+    - Proprietário: `prod/web` (1.0.0); runtime prod.
+    - Implementação: `workspace/app/apps/web/app`
+    - Caminho hierárquico: Orbit UI / Apresentação Next.js / React
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: ausentes no fluxo registrado
+    - Relações de saída e consumidores previstos: API NestJS
+    - Evidências e histórico de entregas: [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+- **Orbit CLI (CLI)** · `cli` · implemented
+  - Responsabilidade: Interface determinística de engenharia.
+  - Entrada esperada: Comandos, argumentos e manifests
+  - Saída esperada: Planos, artefatos e recibos
+  - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+  - Implementação: `tools/orbit/cli.mjs`
+  - Caminho hierárquico: Orbit CLI
+  - Contratos referenciados: `tools/orbit/cli.mjs`, `tools/orbit/plan.mjs`, `tools/orbit/workflow.mjs`, `tools/orbit/knowledge.mjs`
+  - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+  - Relações de entrada: ausentes no fluxo registrado
+  - Relações de saída e consumidores previstos: Forge
+  - Evidências e histórico de entregas: [GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json](<GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json>), [GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json](<GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json>), [GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json](<GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json>)
+  - Componentes de telemetria: sem vínculo direto mapeado
+  - **Evals de agentes, modelos e contexto** · `evals` · partial
+    - Responsabilidade: Comparar evidências de casos de IA com critérios objetivos.
+    - Entrada esperada: Suíte e observações versionadas
+    - Saída esperada: Avaliações e comparações elegíveis
+    - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `tools/orbit/evals.mjs`
+    - Caminho hierárquico: Orbit CLI / Evals de agentes, modelos e contexto
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Core Validation
+    - Relações de saída e consumidores previstos: Model Router
+    - Evidências e histórico de entregas: [GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json](<GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json>), [GOAL_001_LIVE_MODEL_EVALS_REPORT.json](<GOAL_001_LIVE_MODEL_EVALS_REPORT.json>), [GOAL_001_EVALS_VALIDATION.json](<GOAL_001_EVALS_VALIDATION.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+  - **Source Projection** · `projection` · implemented
+    - Responsabilidade: Distribuir fontes canônicas e conferir versões e hashes.
+    - Entrada esperada: Pacotes, mappings e locks
+    - Saída esperada: Projeções e diagnóstico de drift
+    - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `tools/orbit/cli.mjs`
+    - Caminho hierárquico: Orbit CLI / Source Projection
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Desired State Reconciler, Plugin SDK / Registry, Git / Releases
+    - Relações de saída e consumidores previstos: Diff Analyzer, Product Registry
+    - Evidências e histórico de entregas: [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>), [GOAL_001_DSR_EXECUTION_EVIDENCE.json](<GOAL_001_DSR_EXECUTION_EVIDENCE.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+  - **Project State Registry (PSR)** · `psr` · implemented
+    - Responsabilidade: Registrar o estado conhecido e observado de projetos.
+    - Entrada esperada: Manifestos, locks, catálogo e evidências
+    - Saída esperada: Estado com proveniência e limitações
+    - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `tools/orbit/preflight.mjs`
+    - Caminho hierárquico: Orbit CLI / Project State Registry
+    - Contratos referenciados: `tools/orbit/preflight.mjs`, `tools/orbit/architecture-run.mjs`
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Card Version Manager
+    - Relações de saída e consumidores previstos: Project Consistency Engine, Telemetry Engine
+    - Evidências e histórico de entregas: [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json](<GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json>), [GOAL_001_DSR_EXECUTION_EVIDENCE.json](<GOAL_001_DSR_EXECUTION_EVIDENCE.json>)
+    - Componentes de telemetria: psr
+  - **Project Consistency Engine (PCE)** · `pce` · partial
+    - Responsabilidade: Verificar consistência e impacto transitivo das demandas.
+    - Entrada esperada: Dependências, versões e regras
+    - Saída esperada: Diagnóstico, conflitos e impactos
+    - Proprietário: `@orbit/cards-source` (1.2.14); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `packages/orbit-cards/src/card-dependency-graph.ts`
+    - Caminho hierárquico: Orbit CLI / Project Consistency Engine
+    - Contratos referenciados: `packages/orbit-cards/src/card-dependency-graph.ts`, `tools/orbit/consistency.mjs`, `tools/orbit/knowledge-reconciliation.mjs`, `packages/orbit-core/src/execution/knowledge-consistency.ts`
+    - Dependências mapeadas: Cards Dependency Store, Diff Analyzer, Registros versionados de conhecimento, Context Manifest (declared-subset)
+    - Relações de entrada: Project State Registry, Cards Dependency Store, Sucessão de demandas, Diff Analyzer, Registros versionados de conhecimento, Context Manifest
+    - Relações de saída e consumidores previstos: Desired State Reconciler, Integration Gate, Card Version Manager
+    - Evidências e histórico de entregas: [GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json](<GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json>), [GOAL_001_PCE_DSR_EVIDENCE.json](<GOAL_001_PCE_DSR_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_DSR_EXECUTION_EVIDENCE.json](<GOAL_001_DSR_EXECUTION_EVIDENCE.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+  - **Desired State Reconciler (DSR)** · `dsr` · partial
+    - Responsabilidade: Planejar e aplicar conciliação de estado desejado.
+    - Entrada esperada: Estado desejado e estado conhecido
+    - Saída esperada: Plano, ações autorizadas e reobservação
+    - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `tools/orbit/desired-state.mjs`
+    - Caminho hierárquico: Orbit CLI / Desired State Reconciler
+    - Contratos referenciados: `tools/orbit/desired-state.mjs`, `forge/app/apps/api/src/architecture-run-link.ts`
+    - Dependências mapeadas: Project State Registry, Project Consistency Engine, Source Projection (declared-subset)
+    - Relações de entrada: Project Consistency Engine
+    - Relações de saída e consumidores previstos: Workspace, Source Projection, Telemetry Engine, Project Context Registry
+    - Evidências e histórico de entregas: [GOAL_001_PCE_DSR_EVIDENCE.json](<GOAL_001_PCE_DSR_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_DSR_TELEMETRY_EVIDENCE.json](<GOAL_001_DSR_TELEMETRY_EVIDENCE.json>), [GOAL_001_DSR_EXECUTION_EVIDENCE.json](<GOAL_001_DSR_EXECUTION_EVIDENCE.json>)
+    - Componentes de telemetria: dsr
+  - **Diff Analyzer (DA)** · `diff` · partial
+    - Responsabilidade: Identificar alterações e impactos no código.
+    - Entrada esperada: Diff e referências Git
+    - Saída esperada: Arquivos, impactos e evidências
+    - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `tools/orbit`
+    - Caminho hierárquico: Orbit CLI / Diff Analyzer
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Local Tool Executor, Source Projection, Codex Bridge
+    - Relações de saída e consumidores previstos: Project Consistency Engine, Integration Gate, Core Validation, Telemetry Engine, Knowledge Reconciliation
+    - Evidências e histórico de entregas: [GOAL_001_PCE_DSR_EVIDENCE.json](<GOAL_001_PCE_DSR_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json](<GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json>), [GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json](<GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json>)
+    - Componentes de telemetria: da
+  - **Git / Releases** · `git` · partial
+    - Responsabilidade: Registrar operações Git e vínculos de entrega.
+    - Entrada esperada: Checkout, referência e operação
+    - Saída esperada: Diff, commit e recibo
+    - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `tools/orbit`
+    - Caminho hierárquico: Orbit CLI / Git / Releases
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Integration Gate
+    - Relações de saída e consumidores previstos: Source Projection, Knowledge Reconciliation, Orbita Knowledge Engine
+    - Evidências e histórico de entregas: [GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json](<GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+  - **Orbita Knowledge Engine (OKE)** · `oke` · partial
+    - Responsabilidade: Organizar, recuperar e exportar conhecimento estruturado.
+    - Entrada esperada: Fontes, registros e consultas
+    - Saída esperada: Índice, registros e snapshots
+    - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `tools/orbit/knowledge.mjs`
+    - Caminho hierárquico: Orbit CLI / Orbita Knowledge Engine
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Registros versionados de conhecimento, Context Manifest, Knowledge Reconciliation, Git / Releases
+    - Relações de saída e consumidores previstos: Context Engine, Architecture Registry, Telemetry Engine, Memory Engine, Indexing Engine, Versioned RAG, Context Graph, Project Context Registry, Banco de conhecimento OKE, Rumo, Gastro Oceânica
+    - Evidências e histórico de entregas: [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json](<GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_BANK_VALIDATION.json](<GOAL_001_KNOWLEDGE_BANK_VALIDATION.json>)
+    - Componentes de telemetria: oke
+    - **Indexing Engine** · `index` · partial
+      - Responsabilidade: Indexar fontes e invalidar conteúdo alterado.
+      - Entrada esperada: Fontes versionadas e hashes
+      - Saída esperada: Índice recuperável
+      - Proprietário: `@orbit/core-source` (1.19.97); runtime dev.
+      - Implementação: `packages/orbit-core/src/execution/knowledge-retrieval.ts`
+      - Caminho hierárquico: Orbit CLI / Orbita Knowledge Engine / Indexing Engine
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Orbita Knowledge Engine
+      - Relações de saída e consumidores previstos: Lexical Retrieval, Semantic Retrieval
+      - Evidências e histórico de entregas: [GOAL_001_KNOWLEDGE_BANK_VALIDATION.json](<GOAL_001_KNOWLEDGE_BANK_VALIDATION.json>)
+      - Componentes de telemetria: sem vínculo direto mapeado
+    - **Knowledge Reconciliation (KR)** · `kr` · partial
+      - Responsabilidade: Conciliar conhecimento com evidências revisadas de entrega.
+      - Entrada esperada: Demanda, código, checks e revisão
+      - Saída esperada: Registro versionado de conhecimento
+      - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+      - Implementação: `tools/orbit/knowledge-reconciliation.mjs`
+      - Caminho hierárquico: Orbit CLI / Orbita Knowledge Engine / Knowledge Reconciliation
+      - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-record-contract.js`, `tools/orbit/architecture-run.mjs`
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Workspace Cards, Git / Releases, Testes e evidências, Core Validation, Card e critérios de aceite, Diff Analyzer
+      - Relações de saída e consumidores previstos: Registros versionados de conhecimento, Telemetry Engine, Orbita Knowledge Engine
+      - Evidências e histórico de entregas: [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json](<GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_BANK_VALIDATION.json](<GOAL_001_KNOWLEDGE_BANK_VALIDATION.json>)
+      - Componentes de telemetria: kr
+      - **Registros versionados de conhecimento** · `knowledge_records` · implemented
+        - Responsabilidade: Persistir registros revisados e histórico.
+        - Entrada esperada: Referências verificadas e revisão
+        - Saída esperada: Registro versionável com hash
+        - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+        - Implementação: `tools/orbit/knowledge-reconciliation.mjs`
+        - Caminho hierárquico: Orbit CLI / Orbita Knowledge Engine / Knowledge Reconciliation / Registros versionados de conhecimento
+        - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-record-contract.js`
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Knowledge Retention, Knowledge Reconciliation
+        - Relações de saída e consumidores previstos: Project Consistency Engine, Recuperação de registros no contexto, Orbita Knowledge Engine
+        - Evidências e histórico de entregas: [GOAL_001_PCE_DSR_EVIDENCE.json](<GOAL_001_PCE_DSR_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_BANK_VALIDATION.json](<GOAL_001_KNOWLEDGE_BANK_VALIDATION.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+    - **Architecture Registry** · `architecture` · partial
+      - Responsabilidade: Manter catálogo arquitetural estruturado e versionado.
+      - Entrada esperada: Identidades, relações e evidências
+      - Saída esperada: Registro e diagramas
+      - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+      - Implementação: `tools/orbit/architecture/registry.mjs`
+      - Caminho hierárquico: Orbit CLI / Orbita Knowledge Engine / Architecture Registry
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Orbita Knowledge Engine
+      - Relações de saída e consumidores previstos: Orbita Architecture Monitor
+      - Evidências e histórico de entregas: [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json](<GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+      - Componentes de telemetria: sem vínculo direto mapeado
+    - **Banco de conhecimento OKE** · `knowledge_bank` · implemented
+      - Responsabilidade: Persistir índice estruturado para consulta local.
+      - Entrada esperada: Fontes e hashes
+      - Saída esperada: Índice SQLite e estatísticas
+      - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+      - Implementação: `tools/orbit/knowledge-bank.mjs`
+      - Caminho hierárquico: Orbit CLI / Orbita Knowledge Engine / Banco de conhecimento OKE
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (declared-subset)
+      - Relações de entrada: Orbita Knowledge Engine
+      - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+      - Evidências e histórico de entregas: [GOAL_001_KNOWLEDGE_BANK_VALIDATION.json](<GOAL_001_KNOWLEDGE_BANK_VALIDATION.json>)
+      - Componentes de telemetria: sem vínculo direto mapeado
+- **DEV** · `dev` · implemented
+  - Responsabilidade: Ambiente de desenvolvimento que hospeda a bancada.
+  - Entrada esperada: Código, configuração e demandas
+  - Saída esperada: Runtime de engenharia
+  - Proprietário: `dev/api` (1.0.0); runtime dev.
+  - Implementação: `forge/app`
+  - Caminho hierárquico: DEV
+  - Contratos referenciados: ainda sem mapeamento individual
+  - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+  - Relações de entrada: ausentes no fluxo registrado
+  - Relações de saída e consumidores previstos: Forge
+  - Evidências e histórico de entregas: [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+  - Componentes de telemetria: sem vínculo direto mapeado
+  - **Forge** · `forge` · implemented
+    - Responsabilidade: Executar engenharia, conciliação e coleta de telemetria.
+    - Entrada esperada: Demandas autorizadas e ferramentas
+    - Saída esperada: Resultados, evidências e eventos
+    - Proprietário: `dev/api` (1.0.0); runtime dev.
+    - Implementação: `forge/app/apps/api/src/main.ts`
+    - Caminho hierárquico: DEV / Forge
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Orbit CLI, Plugin SDK / Registry, DEV, Workspace, Workspace Cards, Orbit Core
+    - Relações de saída e consumidores previstos: Core Validation, Workspace, PostgreSQL, Agentes operacionais, Execution Orchestrator, Local Tool Executor, Telemetry Engine
+    - Evidências e histórico de entregas: [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+    - **Execution Orchestrator** · `orchestrator` · partial
+      - Responsabilidade: Coordenar ciclo autorizado de execução e recuperação.
+      - Entrada esperada: Card, contexto e políticas
+      - Saída esperada: Execução, estado e resultados
+      - Proprietário: `dev/api` (1.0.0); runtime dev.
+      - Implementação: `forge/app/apps/api/src/execution`
+      - Caminho hierárquico: DEV / Forge / Execution Orchestrator
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Snapshot transitivo de dependências, Agent Registry, Context Compactor, Forge, Token Budget Manager, Context Compiler, Agente cadastrado e autorizado, Recuperação controlada
+      - Relações de saída e consumidores previstos: Codex Bridge, Local Tool Executor, Telemetry Engine, Model Router
+      - Evidências e histórico de entregas: [GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json](<GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json>), [GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json](<GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json>), [GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json](<GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>)
+      - Componentes de telemetria: orchestrator
+      - **Context Engine (CE)** · `ce` · partial
+        - Responsabilidade: Resolver e gerenciar contexto de execução.
+        - Entrada esperada: Demanda, escopo e regras
+        - Saída esperada: Material contextual selecionado
+        - Proprietário: `@orbit/core-source` (1.19.97); runtime dev.
+        - Implementação: `packages/orbit-core/src/execution/context-builder.ts`
+        - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine
+        - Contratos referenciados: `packages/orbit-core/src/execution/context-builder.ts`
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Project Context Registry, Memory Engine, Orbita Knowledge Engine, Recuperação de registros no contexto, Hybrid RAG, Versioned RAG, Lexical Retrieval, GraphRAG
+        - Relações de saída e consumidores previstos: Context Compiler, Hybrid RAG
+        - Evidências e histórico de entregas: [GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json](<GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json](<GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json>), [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+        - **Project Context Registry (PCR)** · `pcr` · partial
+          - Responsabilidade: Catalogar referências autorizadas e identidade contextual.
+          - Entrada esperada: Projeto, Card e referências
+          - Saída esperada: Manifesto de fontes candidatas
+          - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+          - Implementação: `packages/orbit-core/src/execution/project-registry.ts`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Project Context Registry
+          - Contratos referenciados: `packages/orbit-core/src/execution/project-registry.ts`, `packages/orbit-core/src/execution/knowledge-host.ts`, `packages/orbit-core/src/execution/context-manifest.ts`
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: Desired State Reconciler, Orbita Knowledge Engine
+          - Relações de saída e consumidores previstos: Context Engine, Agent Resolution Pipeline, Context Compiler
+          - Evidências e histórico de entregas: [GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json](<GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json>), [GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json](<GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
+          - Componentes de telemetria: sem vínculo direto mapeado
+        - **Context Compiler (CC)** · `cc` · implemented
+          - Responsabilidade: Compilar material conforme regras, escopo e orçamento.
+          - Entrada esperada: Blocos de contexto e configuração
+          - Saída esperada: Contexto compilado e métricas
+          - Proprietário: `@orbit/core-source` (1.19.97); runtime dev.
+          - Implementação: `packages/orbit-core/src/execution/context-compiler.ts`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Context Compiler
+          - Contratos referenciados: `packages/orbit-core/src/execution/context-compiler.ts`
+          - Dependências mapeadas: Context Manifest (declared-subset)
+          - Relações de entrada: Context Engine, Hybrid RAG, Project Context Registry
+          - Relações de saída e consumidores previstos: Context Manifest, Telemetry Engine, Agent Resolution Pipeline, Execution Orchestrator
+          - Evidências e histórico de entregas: [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+          - Componentes de telemetria: context-compiler
+          - **Context Compactor (CP)** · `compactor` · partial
+            - Responsabilidade: Reduzir contexto preservando regras obrigatórias.
+            - Entrada esperada: Blocos e orçamento
+            - Saída esperada: Contexto reduzido e métricas
+            - Proprietário: `@orbit/core-source` (1.19.97); runtime dev.
+            - Implementação: `packages/orbit-core/src/execution/context-compiler.ts`
+            - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Context Compiler / Context Compactor
+            - Contratos referenciados: ainda sem mapeamento individual
+            - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+            - Relações de entrada: Token Budget Manager
+            - Relações de saída e consumidores previstos: Execution Orchestrator, Validação independente
+            - Evidências e histórico de entregas: [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+            - Componentes de telemetria: sem vínculo direto mapeado
+        - **Memory Engine (ME)** · `memory` · partial
+          - Responsabilidade: Recuperar metadados operacionais versionados autorizados.
+          - Entrada esperada: Card, ator, escopo e corte temporal
+          - Saída esperada: Referências históricas opcionais
+          - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+          - Implementação: `packages/orbit-core/src/execution/operational-memory.ts`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Memory Engine
+          - Contratos referenciados: `packages/orbit-core/src/execution/operational-memory.ts`, `packages/orbit-core/sql/migrations/160_context_manifests.sql`
+          - Dependências mapeadas: Context Manifest, Knowledge Retention (declared-subset)
+          - Relações de entrada: Manifestos de revisões anteriores, Knowledge Retention, Orbita Knowledge Engine
+          - Relações de saída e consumidores previstos: Context Engine, Telemetry Engine
+          - Evidências e histórico de entregas: [GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json](<GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+          - Componentes de telemetria: memory
+          - **Manifestos de revisões anteriores** · `historical_manifest` · implemented
+            - Responsabilidade: Conservar capturas de revisões anteriores.
+            - Entrada esperada: Manifestos persistidos
+            - Saída esperada: Referências disponíveis por escopo
+            - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+            - Implementação: `packages/orbit-core/sql/migrations/160_context_manifests.sql`
+            - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Memory Engine / Manifestos de revisões anteriores
+            - Contratos referenciados: ainda sem mapeamento individual
+            - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+            - Relações de entrada: Knowledge Retention
+            - Relações de saída e consumidores previstos: Memory Engine
+            - Evidências e histórico de entregas: [GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json](<GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+            - Componentes de telemetria: sem vínculo direto mapeado
+        - **Knowledge Retention** · `context_retention` · implemented
+          - Responsabilidade: Aplicar a política de vigência e retenção por categoria de contexto.
+          - Entrada esperada: Categoria, ciclo de execução, versão e idade do cache
+          - Saída esperada: Seleção histórica limitada e expiração de cache reconstruível
+          - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+          - Implementação: `packages/orbit-core/src/execution/context-retention.ts`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Knowledge Retention
+          - Contratos referenciados: `packages/orbit-core/src/execution/context-retention.ts`, `packages/orbit-core/src/plugins/ai/knowledge-retention.ts`, `packages/orbit-core/sql/migrations/160_context_manifests.sql`
+          - Dependências mapeadas: sem dependências individuais registradas (declared-subset)
+          - Relações de entrada: ausentes no fluxo registrado
+          - Relações de saída e consumidores previstos: Memory Engine, Manifestos de revisões anteriores, Registros versionados de conhecimento, Semantic Retrieval
+          - Evidências e histórico de entregas: [GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json](<GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json>)
+          - Componentes de telemetria: sem vínculo direto mapeado
+        - **Hybrid RAG (RAG)** · `hybrid` · partial
+          - Responsabilidade: Combinar estratégias de recuperação progressivamente.
+          - Entrada esperada: Consulta, filtros e fontes
+          - Saída esperada: Resultados selecionados
+          - Proprietário: `@orbit/core-source` (1.19.97); runtime dev.
+          - Implementação: `packages/orbit-core/src/execution/knowledge-retrieval.ts`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Hybrid RAG
+          - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-retrieval.ts`
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: Lexical Retrieval, Semantic Retrieval, GraphRAG, Context Engine
+          - Relações de saída e consumidores previstos: Context Engine, Context Compiler
+          - Evidências e histórico de entregas: [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json](<GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json>), [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
+          - Componentes de telemetria: sem vínculo direto mapeado
+          - **Lexical Retrieval** · `lexical` · implemented
+            - Responsabilidade: Recuperar fontes com correspondência lexical.
+            - Entrada esperada: Termos de consulta e corpus
+            - Saída esperada: Resultados ordenados
+            - Proprietário: `@orbit/core-source` (1.19.97); runtime dev.
+            - Implementação: `packages/orbit-core/src/execution/knowledge-retrieval.ts`
+            - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Hybrid RAG / Lexical Retrieval
+            - Contratos referenciados: ainda sem mapeamento individual
+            - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+            - Relações de entrada: Indexing Engine
+            - Relações de saída e consumidores previstos: Hybrid RAG, Context Engine
+            - Evidências e histórico de entregas: [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
+            - Componentes de telemetria: lexical
+          - **Semantic Retrieval** · `semantic` · partial
+            - Responsabilidade: Recuperar por similaridade semântica quando disponível e apropriada.
+            - Entrada esperada: Consulta e fontes autorizadas
+            - Saída esperada: Resultados semânticos
+            - Proprietário: `@orbit/core-source` (1.19.97); runtime dev.
+            - Implementação: `packages/orbit-core/src/execution/knowledge-retrieval.ts`
+            - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Hybrid RAG / Semantic Retrieval
+            - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-host.ts`, `packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts`, `packages/orbit-core/src/plugins/ai/embeddings.ts`
+            - Dependências mapeadas: Knowledge Retention (declared-subset)
+            - Relações de entrada: Knowledge Retention, Indexing Engine
+            - Relações de saída e consumidores previstos: Hybrid RAG, Telemetry Engine
+            - Evidências e histórico de entregas: [GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json](<GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json>)
+            - Componentes de telemetria: semantic
+          - **Versioned RAG** · `versioned` · partial
+            - Responsabilidade: Preservar versão e vigência das referências recuperadas.
+            - Entrada esperada: Consulta e metadados de versão
+            - Saída esperada: Referências com proveniência
+            - Proprietário: `@orbit/core-source` (1.19.97); runtime dev.
+            - Implementação: `packages/orbit-core/src/execution/context-manifest.ts`
+            - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Hybrid RAG / Versioned RAG
+            - Contratos referenciados: ainda sem mapeamento individual
+            - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+            - Relações de entrada: Context Manifest, Orbita Knowledge Engine
+            - Relações de saída e consumidores previstos: Context Engine
+            - Evidências e histórico de entregas: [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
+            - Componentes de telemetria: sem vínculo direto mapeado
+          - **GraphRAG (GraphRAG)** · `graph` · partial
+            - Responsabilidade: Recuperar conhecimento pelas relações entre entidades.
+            - Entrada esperada: Grafo autorizado e consulta
+            - Saída esperada: Resultados relacionais
+            - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+            - Implementação: `packages/orbit-core/src/execution/knowledge-graph.ts`
+            - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Hybrid RAG / GraphRAG
+            - Contratos referenciados: ainda sem mapeamento individual
+            - Dependências mapeadas: Context Graph (declared-subset)
+            - Relações de entrada: Context Graph
+            - Relações de saída e consumidores previstos: Hybrid RAG, Context Engine
+            - Evidências e histórico de entregas: [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
+            - Componentes de telemetria: graph
+            - **Context Graph** · `context_graph` · partial
+              - Responsabilidade: Representar relações contextuais declaradas.
+              - Entrada esperada: Entidades e vínculos
+              - Saída esperada: Grafo navegável
+              - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+              - Implementação: `packages/orbit-core/src/execution/knowledge-host.ts`
+              - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Hybrid RAG / GraphRAG / Context Graph
+              - Contratos referenciados: ainda sem mapeamento individual
+              - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+              - Relações de entrada: Orbita Knowledge Engine
+              - Relações de saída e consumidores previstos: Impacto de fontes de conhecimento, GraphRAG
+              - Evidências e histórico de entregas: [GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json](<GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json>), [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
+              - Componentes de telemetria: sem vínculo direto mapeado
+              - **Impacto de fontes de conhecimento** · `knowledge_impact` · implemented
+                - Responsabilidade: Consultar relações e impactos de fontes de conhecimento.
+                - Entrada esperada: Identificador de fonte e escopo
+                - Saída esperada: Relações e caminhos de impacto
+                - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+                - Implementação: `packages/orbit-core/src/execution/knowledge-graph.ts`
+                - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Hybrid RAG / GraphRAG / Context Graph / Impacto de fontes de conhecimento
+                - Contratos referenciados: ainda sem mapeamento individual
+                - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+                - Relações de entrada: Context Graph
+                - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+                - Evidências e histórico de entregas: [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
+                - Componentes de telemetria: sem vínculo direto mapeado
+        - **Context Manifest** · `manifest` · implemented
+          - Responsabilidade: Registrar material selecionado, versão e autorização.
+          - Entrada esperada: Referências, configuração e hashes
+          - Saída esperada: Manifesto persistido
+          - Proprietário: `@orbit/core-source` (1.19.97); runtime dev.
+          - Implementação: `packages/orbit-core/src/execution/context-manifest.ts`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Context Manifest
+          - Contratos referenciados: ainda sem mapeamento individual
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: Context Compiler
+          - Relações de saída e consumidores previstos: Project Consistency Engine, Context Bridge, Versioned RAG, Orbita Knowledge Engine
+          - Evidências e histórico de entregas: [GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json](<GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json>)
+          - Componentes de telemetria: sem vínculo direto mapeado
+        - **Context Bridge** · `bridge` · implemented
+          - Responsabilidade: Fornecer contexto mediante contrato de acesso controlado.
+          - Entrada esperada: Solicitação, sessão e autorização
+          - Saída esperada: Referência ou conteúdo permitido
+          - Proprietário: `@orbit/core-source` (1.19.97); runtime dev.
+          - Implementação: `packages/orbit-core/src/execution/context-bridge.ts`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Context Bridge
+          - Contratos referenciados: `packages/orbit-core/src/execution/context-bridge.ts`
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: Context Manifest
+          - Relações de saída e consumidores previstos: MCP Adapter, Telemetry Engine
+          - Evidências e histórico de entregas: [GOAL_001_PROMPT_MCP_VALIDATION.json](<GOAL_001_PROMPT_MCP_VALIDATION.json>)
+          - Componentes de telemetria: context-bridge
+          - **MCP Adapter (MCP)** · `mcp` · partial
+            - Responsabilidade: Expor capacidades de contexto pelo protocolo MCP.
+            - Entrada esperada: Consulta MCP autorizada
+            - Saída esperada: Resultado ou erro do protocolo
+            - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+            - Implementação: `packages/orbit-core/src/execution/codex-context-bridge.ts`
+            - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Context Bridge / MCP Adapter
+            - Contratos referenciados: `packages/orbit-core/src/execution/codex-context-bridge.ts`
+            - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+            - Relações de entrada: Context Bridge
+            - Relações de saída e consumidores previstos: Codex Bridge, Agent Registry
+            - Evidências e histórico de entregas: [GOAL_001_PROMPT_MCP_VALIDATION.json](<GOAL_001_PROMPT_MCP_VALIDATION.json>)
+            - Componentes de telemetria: sem vínculo direto mapeado
+        - **Recuperação de registros no contexto** · `knowledge_record_host` · implemented
+          - Responsabilidade: Consumir conhecimento revisado por escopo.
+          - Entrada esperada: Registros e consulta contextual
+          - Saída esperada: Fontes autorizadas
+          - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+          - Implementação: `packages/orbit-core/src/execution/knowledge-record-host.ts`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Recuperação de registros no contexto
+          - Contratos referenciados: ainda sem mapeamento individual
+          - Dependências mapeadas: Registros versionados de conhecimento (declared-subset)
+          - Relações de entrada: Registros versionados de conhecimento
+          - Relações de saída e consumidores previstos: Context Engine
+          - Evidências e histórico de entregas: [GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json](<GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_BANK_VALIDATION.json](<GOAL_001_KNOWLEDGE_BANK_VALIDATION.json>)
+          - Componentes de telemetria: knowledge_record_host
+      - **Agent Registry** · `agent_registry` · partial
+        - Responsabilidade: Registrar agentes de desenvolvimento e seus perfis.
+        - Entrada esperada: Identidade e configuração
+        - Saída esperada: Perfis e capacidades
+        - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+        - Implementação: `packages/orbit-core/src/execution/project-registry.ts`
+        - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Registry
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Agent Resolution Pipeline, MCP Adapter
+        - Relações de saída e consumidores previstos: Execution Orchestrator
+        - Evidências e histórico de entregas: [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+      - **Agent Resolution Pipeline (ARP)** · `arp` · partial
+        - Responsabilidade: Resolver o agente autorizado por estratégia.
+        - Entrada esperada: Demanda, regras e candidatos
+        - Saída esperada: Agente e estratégia escolhida
+        - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+        - Implementação: `packages/orbit-core/src/execution/agent-resolution.ts`
+        - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline
+        - Contratos referenciados: `packages/orbit-core/src/execution/agent-resolution.ts`
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Workspace Cards, Project Context Registry, Context Compiler, Card e critérios de aceite, Seleção manual, Regras determinísticas, Sugestão semântica, Agente da versão anterior, Padrão da plataforma / quadro
+        - Relações de saída e consumidores previstos: Agent Registry, Model Router, Agente cadastrado e autorizado, Telemetry Engine
+        - Evidências e histórico de entregas: [GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json](<GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json>), [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
+        - Componentes de telemetria: arp
+        - **Seleção manual** · `manual` · partial
+          - Responsabilidade: Validar a escolha explícita de agente.
+          - Entrada esperada: Agente solicitado
+          - Saída esperada: Seleção ou rejeição
+          - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+          - Implementação: `packages/orbit-core/src/execution/agent-resolution.ts`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline / Seleção manual
+          - Contratos referenciados: ainda sem mapeamento individual
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: ausentes no fluxo registrado
+          - Relações de saída e consumidores previstos: Agent Resolution Pipeline
+          - Evidências e histórico de entregas: [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
+          - Componentes de telemetria: sem vínculo direto mapeado
+        - **Regras determinísticas** · `deterministic` · partial
+          - Responsabilidade: Aplicar política determinística de resolução.
+          - Entrada esperada: Demanda e regras
+          - Saída esperada: Seleção elegível
+          - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+          - Implementação: `packages/orbit-core/src/execution/agent-resolution-policy.ts`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline / Regras determinísticas
+          - Contratos referenciados: ainda sem mapeamento individual
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: ausentes no fluxo registrado
+          - Relações de saída e consumidores previstos: Agent Resolution Pipeline
+          - Evidências e histórico de entregas: [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
+          - Componentes de telemetria: sem vínculo direto mapeado
+        - **Sugestão semântica** · `semantic_suggestion` · partial
+          - Responsabilidade: Solicitar sugestão de agente quando a política permitir.
+          - Entrada esperada: Demanda minimizada e candidatos
+          - Saída esperada: Sugestão validável
+          - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+          - Implementação: `packages/orbit-core/src/plugins/ai/agent-suggestion.ts`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline / Sugestão semântica
+          - Contratos referenciados: ainda sem mapeamento individual
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: ausentes no fluxo registrado
+          - Relações de saída e consumidores previstos: Agent Resolution Pipeline
+          - Evidências e histórico de entregas: ainda sem referência individual
+          - Componentes de telemetria: sem vínculo direto mapeado
+        - **Agente da versão anterior** · `prior_agent` · partial
+          - Responsabilidade: Considerar agente da versão anterior.
+          - Entrada esperada: Histórico autorizado
+          - Saída esperada: Candidato anterior
+          - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+          - Implementação: `packages/orbit-core/src/execution/execution.service.ts`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline / Agente da versão anterior
+          - Contratos referenciados: ainda sem mapeamento individual
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: ausentes no fluxo registrado
+          - Relações de saída e consumidores previstos: Agent Resolution Pipeline
+          - Evidências e histórico de entregas: [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
+          - Componentes de telemetria: sem vínculo direto mapeado
+        - **Padrão da plataforma / quadro** · `default_agent` · partial
+          - Responsabilidade: Aplicar padrão do quadro ou plataforma.
+          - Entrada esperada: Configuração vigente
+          - Saída esperada: Candidato padrão
+          - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+          - Implementação: `packages/orbit-core/src/execution/agent-resolution-policy.ts`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline / Padrão da plataforma / quadro
+          - Contratos referenciados: ainda sem mapeamento individual
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: ausentes no fluxo registrado
+          - Relações de saída e consumidores previstos: Agent Resolution Pipeline
+          - Evidências e histórico de entregas: [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
+          - Componentes de telemetria: sem vínculo direto mapeado
+        - **Agente cadastrado e autorizado** · `agent_authorization` · partial
+          - Responsabilidade: Validar identidade e autorização do agente.
+          - Entrada esperada: Candidato e escopo
+          - Saída esperada: Agente autorizado ou rejeição
+          - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+          - Implementação: `packages/orbit-core/src/execution/agent-resolution.ts`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline / Agente cadastrado e autorizado
+          - Contratos referenciados: ainda sem mapeamento individual
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: Agent Resolution Pipeline
+          - Relações de saída e consumidores previstos: Execution Orchestrator, Fallback ou intervenção
+          - Evidências e histórico de entregas: [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
+          - Componentes de telemetria: sem vínculo direto mapeado
+        - **Fallback ou intervenção** · `fallback` · partial
+          - Responsabilidade: Aplicar fallback elegível ou encaminhar intervenção.
+          - Entrada esperada: Falha de resolução
+          - Saída esperada: Escolha ou bloqueio
+          - Proprietário: `dev/api` (1.0.0); runtime dev.
+          - Implementação: `forge/app/apps/api/src/execution`
+          - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline / Fallback ou intervenção
+          - Contratos referenciados: ainda sem mapeamento individual
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: Agente cadastrado e autorizado
+          - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+          - Evidências e histórico de entregas: [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
+          - Componentes de telemetria: sem vínculo direto mapeado
+      - **Model Router (MR)** · `router` · partial
+        - Responsabilidade: Selecionar modelo conforme política de capacidades e custos.
+        - Entrada esperada: Demanda, orçamento, catálogo
+        - Saída esperada: Modelo e motivo
+        - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+        - Implementação: `packages/orbit-core/src/execution/model-router.ts`
+        - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Model Router
+        - Contratos referenciados: `packages/orbit-core/src/execution/model-router.ts`
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Agent Resolution Pipeline, Evals de agentes, modelos e contexto, Execution Orchestrator
+        - Relações de saída e consumidores previstos: Token Budget Manager
+        - Evidências e histórico de entregas: [GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json](<GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json>), [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
+        - Componentes de telemetria: router
+      - **Token Budget Manager (TBM)** · `budget` · implemented
+        - Responsabilidade: Controlar estimativas, limites, tentativas e consumo de IA.
+        - Entrada esperada: Política, estimativas e uso observado
+        - Saída esperada: Decisões e recibos de consumo
+        - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+        - Implementação: `packages/orbit-core/src/execution/token-budget.ts`
+        - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Token Budget Manager
+        - Contratos referenciados: `packages/orbit-core/src/execution/token-budget.ts`
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Model Router
+        - Relações de saída e consumidores previstos: Context Compactor, Execution Orchestrator
+        - Evidências e histórico de entregas: [GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json](<GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json>), [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
+        - Componentes de telemetria: budget
+      - **Codex Bridge (CB)** · `codex` · implemented
+        - Responsabilidade: Comunicar execução entre Forge e ambiente Codex.
+        - Entrada esperada: Instruções, escopo e sessão
+        - Saída esperada: Eventos, respostas e resultados
+        - Proprietário: `dev/api` (1.0.0); runtime dev.
+        - Implementação: `forge/app/apps/api/src/plugins/codex-ide`
+        - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Codex Bridge
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Execution Orchestrator, MCP Adapter, Local Tool Executor
+        - Relações de saída e consumidores previstos: Local Tool Executor, Diff Analyzer
+        - Evidências e histórico de entregas: [GOAL_001_PROMPT_MCP_VALIDATION.json](<GOAL_001_PROMPT_MCP_VALIDATION.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+      - **Local Tool Executor (LTE)** · `tools` · partial
+        - Responsabilidade: Executar ferramentas locais conforme autorização.
+        - Entrada esperada: Ferramenta, argumentos e escopo
+        - Saída esperada: Resultado estruturado e estado
+        - Proprietário: `dev/api` (1.0.0); runtime dev.
+        - Implementação: `forge/app/apps/api/src/execution`
+        - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Local Tool Executor
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Codex Bridge, Execution Orchestrator, Forge
+        - Relações de saída e consumidores previstos: Serviços externos, Diff Analyzer, Codex Bridge, Core Validation
+        - Evidências e histórico de entregas: [GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json](<GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json>), [GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json](<GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json>), [GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json](<GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>)
+        - Componentes de telemetria: tools
+      - **Recuperação controlada** · `controlled_recovery` · partial
+        - Responsabilidade: Controlar recuperação e tentativas de execução.
+        - Entrada esperada: Estado de falha e política
+        - Saída esperada: Tentativa ou intervenção
+        - Proprietário: `dev/api` (1.0.0); runtime dev.
+        - Implementação: `forge/app/apps/api/src/execution`
+        - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Recuperação controlada
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Validação independente
+        - Relações de saída e consumidores previstos: Execution Orchestrator
+        - Evidências e histórico de entregas: ainda sem referência individual
+        - Componentes de telemetria: sem vínculo direto mapeado
+    - **Delivery Pipeline** · `delivery` · partial
+      - Responsabilidade: Conduzir etapas de entrega e evidências.
+      - Entrada esperada: Demanda, execução e checks
+      - Saída esperada: Resultado da entrega
+      - Proprietário: `@orbit/core-source` (1.19.97); runtime dev.
+      - Implementação: `packages/orbit-core/src/delivery/runner.ts`
+      - Caminho hierárquico: DEV / Forge / Delivery Pipeline
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: ausentes no fluxo registrado
+      - Relações de saída e consumidores previstos: Telemetry Engine
+      - Evidências e histórico de entregas: [GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json](<GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json>)
+      - Componentes de telemetria: delivery
+      - **Validação independente** · `independent_validation` · partial
+        - Responsabilidade: Verificar resultados por critérios objetivos.
+        - Entrada esperada: Resultado, testes e contratos
+        - Saída esperada: Evidências de aprovação ou falha
+        - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+        - Implementação: `tools/orbit/verify.mjs`
+        - Caminho hierárquico: DEV / Forge / Delivery Pipeline / Validação independente
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Context Compactor
+        - Relações de saída e consumidores previstos: Recuperação controlada
+        - Evidências e histórico de entregas: [GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json](<GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json>)
+        - Componentes de telemetria: independent_validation
+      - **Testes e evidências** · `tests_evidence` · implemented
+        - Responsabilidade: Registrar resultados das verificações.
+        - Entrada esperada: Comandos e resultados
+        - Saída esperada: Evidências verificáveis
+        - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
+        - Implementação: `tools/orbit/verify.mjs`
+        - Caminho hierárquico: DEV / Forge / Delivery Pipeline / Testes e evidências
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: ausentes no fluxo registrado
+        - Relações de saída e consumidores previstos: Knowledge Reconciliation
+        - Evidências e histórico de entregas: [GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json](<GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+    - **Integration Gate (IG)** · `gate` · partial
+      - Responsabilidade: Verificar evidências antes de permitir integração.
+      - Entrada esperada: Políticas, Git e validações
+      - Saída esperada: Aprovação ou bloqueio justificado
+      - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+      - Implementação: `packages/orbit-core/src/git/integration-gate.ts`
+      - Caminho hierárquico: DEV / Forge / Integration Gate
+      - Contratos referenciados: `packages/orbit-core/src/git/integration-gate.ts`
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Project Consistency Engine, Diff Analyzer, Core Validation
+      - Relações de saída e consumidores previstos: Git / Releases
+      - Evidências e histórico de entregas: [GOAL_001_PCE_DSR_EVIDENCE.json](<GOAL_001_PCE_DSR_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json](<GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json>)
+      - Componentes de telemetria: gate
+    - **Telemetry Engine** · `telemetry` · partial
+      - Responsabilidade: Coletar e disponibilizar eventos operacionais existentes.
+      - Entrada esperada: Eventos e recibos persistidos
+      - Saída esperada: Amostras e métricas agregadas
+      - Proprietário: `dev/api` (1.0.0); runtime dev.
+      - Implementação: `forge/app/apps/api/src/architecture-observability.ts`
+      - Caminho hierárquico: DEV / Forge / Telemetry Engine
+      - Contratos referenciados: `packages/orbit-observability/src/contract.ts`, `forge/app/apps/api/src/architecture-run-link.ts`, `workspace/app/apps/api/src/architecture-run-owner.ts`
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Forge, Execuções remotas do Workspace, Execuções locais do Workspace, Execuções locais do Rumo, Execuções locais do Gastro, Execution Orchestrator, Prompt Engine, Delivery Pipeline, Cards Dependency Store, Sucessão de demandas, Context Bridge, Context Compiler, Memory Engine, Desired State Reconciler, Semantic Retrieval, Project State Registry, Knowledge Reconciliation, Orbita Knowledge Engine, Diff Analyzer, Componentes monitorados, Agent Resolution Pipeline, Agentes operacionais
+      - Relações de saída e consumidores previstos: Orbita Architecture Monitor, Agregação de métricas
+      - Evidências e histórico de entregas: [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json](<GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json>), [GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json](<GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json>), [GOAL_001_DSR_TELEMETRY_EVIDENCE.json](<GOAL_001_DSR_TELEMETRY_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+      - Componentes de telemetria: sem vínculo direto mapeado
+      - **Execuções remotas do Workspace** · `workspace_remote_runs` · partial
+        - Responsabilidade: Observar execuções despachadas do Workspace ao Forge.
+        - Entrada esperada: Execuções remotas persistidas
+        - Saída esperada: Eventos correlacionados
+        - Proprietário: `@orbit/core-source` (1.19.97); runtime dev.
+        - Implementação: `packages/orbit-core/src/execution/workspace-run-repository.ts`
+        - Caminho hierárquico: DEV / Forge / Telemetry Engine / Execuções remotas do Workspace
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: ausentes no fluxo registrado
+        - Relações de saída e consumidores previstos: Telemetry Engine
+        - Evidências e histórico de entregas: [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+      - **Execuções locais do Workspace** · `workspace_native_runs` · partial
+        - Responsabilidade: Observar eventos nativos do Workspace.
+        - Entrada esperada: Execuções e sessões nativas
+        - Saída esperada: Eventos de origem Workspace
+        - Proprietário: `prod/api` (1.0.0); runtime prod.
+        - Implementação: `workspace/app/apps/api/src/workspace-native-observability.ts`
+        - Caminho hierárquico: DEV / Forge / Telemetry Engine / Execuções locais do Workspace
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: ausentes no fluxo registrado
+        - Relações de saída e consumidores previstos: Telemetry Engine
+        - Evidências e histórico de entregas: [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+      - **Execuções locais do Rumo** · `rumo_native_runs` · partial
+        - Responsabilidade: Observar operações nativas do Rumo.
+        - Entrada esperada: Execuções autorizadas do produto
+        - Saída esperada: Eventos de origem Rumo
+        - Proprietário: `@orbit/observability-source` (1.0.20); runtime rumo.
+        - Implementação: `packages/orbit-observability/src/product-native-observability.ts`
+        - Caminho hierárquico: DEV / Forge / Telemetry Engine / Execuções locais do Rumo
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: ausentes no fluxo registrado
+        - Relações de saída e consumidores previstos: Telemetry Engine
+        - Evidências e histórico de entregas: [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+      - **Execuções locais do Gastro** · `gastro_native_runs` · partial
+        - Responsabilidade: Observar operações nativas da Gastro.
+        - Entrada esperada: Execuções autorizadas do produto
+        - Saída esperada: Eventos de origem Gastro
+        - Proprietário: `@orbit/observability-source` (1.0.20); runtime gastro-oceanica.
+        - Implementação: `packages/orbit-observability/src/product-native-observability.ts`
+        - Caminho hierárquico: DEV / Forge / Telemetry Engine / Execuções locais do Gastro
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: ausentes no fluxo registrado
+        - Relações de saída e consumidores previstos: Telemetry Engine
+        - Evidências e histórico de entregas: [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+      - **Componentes monitorados** · `monitored_components` · partial
+        - Responsabilidade: Organizar origens operacionais monitoradas.
+        - Entrada esperada: Fontes instrumentadas
+        - Saída esperada: Eventos por componente
+        - Proprietário: `dev/api` (1.0.0); runtime dev.
+        - Implementação: `forge/app/apps/api/src`
+        - Caminho hierárquico: DEV / Forge / Telemetry Engine / Componentes monitorados
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Contratos de eventos do Core
+        - Relações de saída e consumidores previstos: Telemetry Engine
+        - Evidências e histórico de entregas: ainda sem referência individual
+        - Componentes de telemetria: sem vínculo direto mapeado
+      - **Agregação de métricas** · `metrics` · partial
+        - Responsabilidade: Agregar métricas das fontes disponíveis.
+        - Entrada esperada: Eventos, janela e filtros
+        - Saída esperada: Métricas por componente
+        - Proprietário: `dev/api` (1.0.0); runtime dev.
+        - Implementação: `forge/app/apps/api/src/architecture-observability.ts`
+        - Caminho hierárquico: DEV / Forge / Telemetry Engine / Agregação de métricas
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: Telemetry Engine (declared-subset)
+        - Relações de entrada: Telemetry Engine
+        - Relações de saída e consumidores previstos: Orbita Architecture Monitor
+        - Evidências e histórico de entregas: [GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json](<GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json>), [GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json](<GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json>), [GOAL_001_DSR_TELEMETRY_EVIDENCE.json](<GOAL_001_DSR_TELEMETRY_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+    - **Adaptadores** · `adapters` · partial
+      - Responsabilidade: Conectar contratos à infraestrutura e serviços.
+      - Entrada esperada: Operação contratada
+      - Saída esperada: Resultado do adaptador
+      - Proprietário: `dev/api` (1.0.0); runtime dev.
+      - Implementação: `forge/app/apps/api/src`
+      - Caminho hierárquico: DEV / Forge / Adaptadores
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Portas e contratos públicos
+      - Relações de saída e consumidores previstos: Infraestrutura
+      - Evidências e histórico de entregas: [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+      - Componentes de telemetria: sem vínculo direto mapeado
+    - **Infraestrutura** · `infrastructure` · partial
+      - Responsabilidade: Fornecer persistência e mecanismos de comunicação.
+      - Entrada esperada: Operações de infraestrutura
+      - Saída esperada: Resultados e falhas
+      - Proprietário: `@orbit/core-source` (1.19.97); runtime dev.
+      - Implementação: `packages/orbit-core/src/db.ts`
+      - Caminho hierárquico: DEV / Forge / Infraestrutura
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Adaptadores
+      - Relações de saída e consumidores previstos: PostgreSQL, Serviços externos
+      - Evidências e histórico de entregas: [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+      - Componentes de telemetria: sem vínculo direto mapeado
+- **PROD** · `prod` · implemented
+  - Responsabilidade: Ambiente de operação local que hospeda o Workspace.
+  - Entrada esperada: Configuração e fontes projetadas
+  - Saída esperada: Runtime de gestão
+  - Proprietário: `prod/api` (1.0.0); runtime prod.
+  - Implementação: `workspace/app`
+  - Caminho hierárquico: PROD
+  - Contratos referenciados: ainda sem mapeamento individual
+  - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+  - Relações de entrada: ausentes no fluxo registrado
+  - Relações de saída e consumidores previstos: Workspace
+  - Evidências e histórico de entregas: [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+  - Componentes de telemetria: sem vínculo direto mapeado
+  - **Workspace** · `workspace` · implemented
+    - Responsabilidade: Coordenar demandas e apresentar a gestão e execução dos projetos.
+    - Entrada esperada: Operações de usuário e resultados do Forge
+    - Saída esperada: Cards, planos, acompanhamento e comandos autorizados
+    - Proprietário: `prod/api` (1.0.0); runtime prod.
+    - Implementação: `workspace/app/apps/api/src/main.ts`
+    - Caminho hierárquico: PROD / Workspace
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Product Registry, Orbit UI, Forge, PROD, Desired State Reconciler, Workspace Cards, Orbita Architecture Monitor, Visão estrutural, Visão operacional
+    - Relações de saída e consumidores previstos: PostgreSQL, Controle administrativo (Workspace), Forge, Agentes operacionais
+    - Evidências e histórico de entregas: [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json](<GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json](<GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+    - **Controle administrativo (Workspace)** · `control` · implemented
+      - Responsabilidade: Exercer administração e coordenação dos ambientes no Workspace após descontinuação do Control independente.
+      - Entrada esperada: Inventário e saúde dos ambientes
+      - Saída esperada: Operações administrativas autorizadas
+      - Proprietário: `prod/api` (1.0.0); runtime prod.
+      - Implementação: `workspace/app/apps/api/src/plugins/environment-management`
+      - Caminho hierárquico: PROD / Workspace / Controle administrativo (Workspace)
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Workspace
+      - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+      - Evidências e histórico de entregas: [GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json](<GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+      - Componentes de telemetria: sem vínculo direto mapeado
+      - **Product Registry** · `products` · implemented
+        - Responsabilidade: Descobrir e registrar produtos, ambientes e capacidades.
+        - Entrada esperada: Manifestos e instâncias descobertas
+        - Saída esperada: Catálogo de produtos
+        - Proprietário: `prod/api` (1.0.0); runtime prod.
+        - Implementação: `workspace/app/apps/api/src/plugins/environment-management`
+        - Caminho hierárquico: PROD / Workspace / Controle administrativo (Workspace) / Product Registry
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Core Scaffold, Source Projection
+        - Relações de saída e consumidores previstos: Workspace, Rumo, Gastro Oceânica
+        - Evidências e histórico de entregas: [GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json](<GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+    - **Orbita Architecture Monitor (OAM)** · `oam` · partial
+      - Responsabilidade: Apresentar arquitetura e telemetria coletada pelo Forge.
+      - Entrada esperada: Registro, filtros e métricas
+      - Saída esperada: Mapa e investigação operacional
+      - Proprietário: `prod/web` (1.0.0); runtime prod.
+      - Implementação: `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx`
+      - Caminho hierárquico: PROD / Workspace / Orbita Architecture Monitor
+      - Contratos referenciados: `workspace/app/apps/api/src/architecture-observability.ts`
+      - Dependências mapeadas: Architecture Registry, Telemetry Engine (declared-subset)
+      - Relações de entrada: Telemetry Engine, Architecture Registry, Agregação de métricas
+      - Relações de saída e consumidores previstos: Workspace, Dashboard, Visão estrutural, Visão operacional
+      - Evidências e histórico de entregas: [GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json](<GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json](<GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json>), [GOAL_001_DSR_TELEMETRY_EVIDENCE.json](<GOAL_001_DSR_TELEMETRY_EVIDENCE.json>), [GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json](<GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+      - Componentes de telemetria: sem vínculo direto mapeado
+      - **Dashboard** · `dashboard` · partial
+        - Responsabilidade: Apresentar indicadores agregados, períodos e filtros.
+        - Entrada esperada: Métricas observadas
+        - Saída esperada: Indicadores e navegação
+        - Proprietário: `@orbit/ui-source` (1.4.151); runtime prod.
+        - Implementação: `packages/orbit-ui/src/app/monitoring/page.tsx`
+        - Caminho hierárquico: PROD / Workspace / Orbita Architecture Monitor / Dashboard
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Orbita Architecture Monitor
+        - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+        - Evidências e histórico de entregas: [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+      - **Visão estrutural** · `structural_view` · partial
+        - Responsabilidade: Navegar estrutura e relações do Architecture Registry.
+        - Entrada esperada: Registro e seleção
+        - Saída esperada: Grafo interativo e detalhes
+        - Proprietário: `prod/web` (1.0.0); runtime prod.
+        - Implementação: `workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx`
+        - Caminho hierárquico: PROD / Workspace / Orbita Architecture Monitor / Visão estrutural
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: Architecture Registry (declared-subset)
+        - Relações de entrada: Orbita Architecture Monitor
+        - Relações de saída e consumidores previstos: Workspace
+        - Evidências e histórico de entregas: [GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json](<GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+      - **Visão operacional** · `operational_view` · partial
+        - Responsabilidade: Visualizar estado e eventos operacionais.
+        - Entrada esperada: Telemetria e filtros
+        - Saída esperada: Mapa de operação
+        - Proprietário: `prod/web` (1.0.0); runtime prod.
+        - Implementação: `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx`
+        - Caminho hierárquico: PROD / Workspace / Orbita Architecture Monitor / Visão operacional
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: Telemetry Engine (declared-subset)
+        - Relações de entrada: Orbita Architecture Monitor
+        - Relações de saída e consumidores previstos: Workspace
+        - Evidências e histórico de entregas: [GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json](<GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+    - **API NestJS** · `api_layer` · implemented
+      - Responsabilidade: Receber requisições e aplicar autenticação e autorização.
+      - Entrada esperada: Requisições HTTP
+      - Saída esperada: Respostas e encaminhamentos
+      - Proprietário: `prod/api` (1.0.0); runtime prod.
+      - Implementação: `workspace/app/apps/api/src/main.ts`
+      - Caminho hierárquico: PROD / Workspace / API NestJS
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Apresentação Next.js / React
+      - Relações de saída e consumidores previstos: Aplicação / casos de uso
+      - Evidências e histórico de entregas: [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+      - Componentes de telemetria: sem vínculo direto mapeado
+    - **Aplicação / casos de uso** · `use_cases` · partial
+      - Responsabilidade: Coordenar operações e casos de uso.
+      - Entrada esperada: Comando autorizado
+      - Saída esperada: Resultado do caso de uso
+      - Proprietário: `prod/api` (1.0.0); runtime prod.
+      - Implementação: `workspace/app/apps/api/src`
+      - Caminho hierárquico: PROD / Workspace / Aplicação / casos de uso
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: API NestJS
+      - Relações de saída e consumidores previstos: Domínio / regras de negócio
+      - Evidências e histórico de entregas: [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+      - Componentes de telemetria: sem vínculo direto mapeado
+- **Plugins** · `plugins` · implemented
+  - Responsabilidade: Organizar as capacidades opcionais do ecossistema.
+  - Entrada esperada: Plugins declarados e configuração
+  - Saída esperada: Composição de capacidades
+  - Proprietário: `Ecossistema Órbita`; runtime fonte compartilhada ou conceito de engenharia.
+  - Implementação: `packages`
+  - Caminho hierárquico: Plugins
+  - Contratos referenciados: `packages/orbit-core/src/execution/registries.ts`, `packages/orbit-core/src/plugins/plugin-settings.ts`
+  - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+  - Relações de entrada: Plugin SDK / Registry
+  - Relações de saída e consumidores previstos: Gastro Oceânica, Rumo, Cards Base, Rumo OLX, Vault, Settings, External Project Spider, Notifications
+  - Evidências e histórico de entregas: [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json](<GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+  - Componentes de telemetria: sem vínculo direto mapeado
+  - **Cards Base** · `cards` · implemented
+    - Responsabilidade: Oferecer colaboração genérica de quadros, listas e cartões.
+    - Entrada esperada: Operações de Cards e permissões
+    - Saída esperada: Cartões e histórico
+    - Proprietário: `@orbit/cards-source` (1.2.14); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `packages/orbit-cards/src/cards.plugin.ts`
+    - Caminho hierárquico: Plugins / Cards Base
+    - Contratos referenciados: `packages/orbit-cards/src/cards.plugin.ts`
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Plugins
+    - Relações de saída e consumidores previstos: Workspace Cards, Rumo Tasks Cards, Rumo Marketplace Cards, Record Cards, Cards Dependency Store
+    - Evidências e histórico de entregas: ainda sem referência individual
+    - Componentes de telemetria: sem vínculo direto mapeado
+    - **Workspace Cards** · `workspace_cards` · implemented
+      - Responsabilidade: Especializar Cards para gestão e desenvolvimento.
+      - Entrada esperada: Facetas, critérios e demandas
+      - Saída esperada: Cards de engenharia e negócio
+      - Proprietário: `@orbit/cards-source` (1.2.14); runtime fonte compartilhada ou conceito de engenharia.
+      - Implementação: `packages/orbit-cards/src/workspace-cards.plugin.ts`
+      - Caminho hierárquico: Plugins / Cards Base / Workspace Cards
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Cards Base
+      - Relações de saída e consumidores previstos: Card Version Manager, Agent Resolution Pipeline, Workspace, Forge, Knowledge Reconciliation
+      - Evidências e histórico de entregas: ainda sem referência individual
+      - Componentes de telemetria: sem vínculo direto mapeado
+    - **Rumo Tasks Cards** · `task_cards` · partial
+      - Responsabilidade: Especializar Cards para tarefas pessoais e recorrência.
+      - Entrada esperada: Tarefas e regras de recorrência
+      - Saída esperada: Cards e histórico de conclusão
+      - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+      - Implementação: `products/rumo/app`
+      - Caminho hierárquico: Plugins / Cards Base / Rumo Tasks Cards
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Cards Base, Tasks Rumo
+      - Relações de saída e consumidores previstos: Card Version Manager
+      - Evidências e histórico de entregas: ainda sem referência individual
+      - Componentes de telemetria: sem vínculo direto mapeado
+    - **Rumo Marketplace Cards** · `market_cards` · partial
+      - Responsabilidade: Especializar Cards para anúncios e negociação.
+      - Entrada esperada: Anúncios e dados comerciais
+      - Saída esperada: Cards de Marketplace
+      - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+      - Implementação: `products/rumo/app`
+      - Caminho hierárquico: Plugins / Cards Base / Rumo Marketplace Cards
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Cards Base, Marketplace Rumo
+      - Relações de saída e consumidores previstos: Card Version Manager, Rumo OLX
+      - Evidências e histórico de entregas: ainda sem referência individual
+      - Componentes de telemetria: sem vínculo direto mapeado
+    - **Record Cards** · `record_cards` · implemented
+      - Responsabilidade: Relacionar colaboração a registros de domínio.
+      - Entrada esperada: Identidade do registro e permissões
+      - Saída esperada: Projeção de Card vinculada
+      - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+      - Implementação: `packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts`
+      - Caminho hierárquico: Plugins / Cards Base / Record Cards
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Cards Base
+      - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+      - Evidências e histórico de entregas: [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+      - Componentes de telemetria: sem vínculo direto mapeado
+    - **Card Version Manager (CVM)** · `cvm` · partial
+      - Responsabilidade: Versionar demandas, decisões e critérios.
+      - Entrada esperada: Revisão, facetas e execução
+      - Saída esperada: Snapshots e versões imutáveis
+      - Proprietário: `@orbit/core-source` (1.19.97); runtime dev.
+      - Implementação: `packages/orbit-core/src/card-versions.ts`
+      - Caminho hierárquico: Plugins / Cards Base / Card Version Manager
+      - Contratos referenciados: `packages/orbit-core/src/card-versions.ts`, `packages/orbit-core/src/plugins/card-facet-store.ts`
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Workspace Cards, Rumo Tasks Cards, Rumo Marketplace Cards, Project Consistency Engine
+      - Relações de saída e consumidores previstos: Sucessão de demandas, Project State Registry
+      - Evidências e histórico de entregas: [GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json](<GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>)
+      - Componentes de telemetria: sem vínculo direto mapeado
+      - **Sucessão de demandas** · `card_succession` · partial
+        - Responsabilidade: Preservar predecessoras e sucessoras de demandas.
+        - Entrada esperada: Cards e revisões
+        - Saída esperada: Vínculos de sucessão
+        - Proprietário: `@orbit/cards-source` (1.2.14); runtime fonte compartilhada ou conceito de engenharia.
+        - Implementação: `packages/orbit-cards/src/cards-succession.ts`
+        - Caminho hierárquico: Plugins / Cards Base / Card Version Manager / Sucessão de demandas
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Card Version Manager
+        - Relações de saída e consumidores previstos: Project Consistency Engine, Telemetry Engine
+        - Evidências e histórico de entregas: ainda sem referência individual
+        - Componentes de telemetria: card_succession
+      - **Card e critérios de aceite** · `acceptance` · partial
+        - Responsabilidade: Associar critérios à revisão executada.
+        - Entrada esperada: Card, facetas e critérios
+        - Saída esperada: Critérios versionados
+        - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+        - Implementação: `packages/orbit-core/src/card-versions.ts`
+        - Caminho hierárquico: Plugins / Cards Base / Card Version Manager / Card e critérios de aceite
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: ausentes no fluxo registrado
+        - Relações de saída e consumidores previstos: Agent Resolution Pipeline, Knowledge Reconciliation
+        - Evidências e histórico de entregas: [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>)
+        - Componentes de telemetria: sem vínculo direto mapeado
+    - **Cards Dependency Store** · `card_dependencies` · partial
+      - Responsabilidade: Persistir e consultar as dependências versionadas de Cards.
+      - Entrada esperada: Vínculos e revisões
+      - Saída esperada: Grafo e versões das dependências
+      - Proprietário: `@orbit/cards-source` (1.2.14); runtime fonte compartilhada ou conceito de engenharia.
+      - Implementação: `packages/orbit-cards/src/cards-dependencies.ts`
+      - Caminho hierárquico: Plugins / Cards Base / Cards Dependency Store
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Cards Base
+      - Relações de saída e consumidores previstos: Project Consistency Engine, Snapshot transitivo de dependências, Telemetry Engine
+      - Evidências e histórico de entregas: ainda sem referência individual
+      - Componentes de telemetria: card_dependencies
+      - **Snapshot transitivo de dependências** · `dependency_snapshot` · implemented
+        - Responsabilidade: Capturar dependências transitivas para execução.
+        - Entrada esperada: Grafo autorizado e revisão
+        - Saída esperada: Snapshot com hash
+        - Proprietário: `@orbit/cards-source` (1.2.14); runtime fonte compartilhada ou conceito de engenharia.
+        - Implementação: `packages/orbit-cards/src/cards-dependencies.ts`
+        - Caminho hierárquico: Plugins / Cards Base / Cards Dependency Store / Snapshot transitivo de dependências
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: Cards Dependency Store (declared-subset)
+        - Relações de entrada: Cards Dependency Store
+        - Relações de saída e consumidores previstos: Execution Orchestrator
+        - Evidências e histórico de entregas: [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>)
+        - Componentes de telemetria: card_dependencies
+  - **Prompt Engine** · `prompt_engine` · partial
+    - Responsabilidade: Gerenciar prompts e sessões com políticas do produto.
+    - Entrada esperada: Instruções, contexto e modelo
+    - Saída esperada: Respostas, estados e eventos
+    - Proprietário: `dev/api` (1.0.0); runtime dev.
+    - Implementação: `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts`
+    - Caminho hierárquico: Plugins / Prompt Engine
+    - Contratos referenciados: `packages/orbit-prompts/src/operational-agents.ts`
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: ausentes no fluxo registrado
+    - Relações de saída e consumidores previstos: Telemetry Engine
+    - Evidências e histórico de entregas: [GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json](<GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json>), [GOAL_001_PROMPT_MCP_VALIDATION.json](<GOAL_001_PROMPT_MCP_VALIDATION.json>)
+    - Componentes de telemetria: prompt_engine
+    - **Agentes operacionais** · `operational_agents` · implemented
+      - Responsabilidade: Configurar e executar agentes operacionais autorizados.
+      - Entrada esperada: Perfil, ferramentas, entradas e políticas
+      - Saída esperada: Resultado operacional e auditoria
+      - Proprietário: `@orbit/prompts-source` (1.0.20); runtime fonte compartilhada ou conceito de engenharia.
+      - Implementação: `packages/orbit-prompts/src/operational-agents.ts`
+      - Caminho hierárquico: Plugins / Prompt Engine / Agentes operacionais
+      - Contratos referenciados: `packages/orbit-prompts/src/operational-agents.ts`
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Workspace, Forge, Rumo
+      - Relações de saída e consumidores previstos: Telemetry Engine, Agente nutricional, Pluggy / finanças, Tasks Rumo, Marketplace Rumo
+      - Evidências e histórico de entregas: [GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json](<GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json>)
+      - Componentes de telemetria: operational_agents
+  - **Vault** · `vault` · implemented
+    - Responsabilidade: Gerenciar credenciais conforme escopo e autorização.
+    - Entrada esperada: Credencial e proprietário
+    - Saída esperada: Registro e acesso protegido
+    - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `packages/orbit-core/src/plugins/vault/vault.plugin.ts`
+    - Caminho hierárquico: Plugins / Vault
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Plugins
+    - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+    - Evidências e histórico de entregas: [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+  - **Settings** · `settings` · implemented
+    - Responsabilidade: Oferecer contratos de configuração reutilizáveis.
+    - Entrada esperada: Configuração e permissões
+    - Saída esperada: Configurações vigentes
+    - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `packages/orbit-core/src/plugins/settings.ts`
+    - Caminho hierárquico: Plugins / Settings
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Plugins
+    - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+    - Evidências e histórico de entregas: [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+  - **Notifications** · `notifications` · implemented
+    - Responsabilidade: Publicar notificações de operações autorizadas.
+    - Entrada esperada: Eventos e destinatário
+    - Saída esperada: Alertas
+    - Proprietário: `@orbit/core-source` (1.19.97); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `packages/orbit-core/src/plugins/notifications.ts`
+    - Caminho hierárquico: Plugins / Notifications
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Plugins, Snapshot externo
+    - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+    - Evidências e histórico de entregas: [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+  - **External Project Spider** · `spider` · partial
+    - Responsabilidade: Acessar projetos externos pelos contratos de integração.
+    - Entrada esperada: Solicitação e autorização
+    - Saída esperada: Resultado externo normalizado
+    - Proprietário: `dev/api` (1.0.0); runtime dev.
+    - Implementação: `forge/app/apps/api/src/plugins/external-project-spider`
+    - Caminho hierárquico: Plugins / External Project Spider
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Plugins
+    - Relações de saída e consumidores previstos: Rumo OLX
+    - Evidências e histórico de entregas: ainda sem referência individual
+    - Componentes de telemetria: sem vínculo direto mapeado
+- **Gastro Oceânica** · `gastro` · implemented
+  - Responsabilidade: Hospedar funcionalidades clínicas da Gastro Oceânica.
+  - Entrada esperada: Operações clínicas autorizadas
+  - Saída esperada: Registros e fluxos do produto
+  - Proprietário: `gastro-oceanica/api` (1.0.0); runtime gastro-oceanica.
+  - Implementação: `products/gastro-oceanica/app`
+  - Caminho hierárquico: Gastro Oceânica
+  - Contratos referenciados: ainda sem mapeamento individual
+  - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+  - Relações de entrada: Plugins, Product Registry, Orbita Knowledge Engine
+  - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+  - Evidências e histórico de entregas: [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+  - Componentes de telemetria: sem vínculo direto mapeado
+  - **Domínio / regras de negócio** · `domain` · partial
+    - Responsabilidade: Representar invariantes e regras de negócio do produto.
+    - Entrada esperada: Entidades e comandos
+    - Saída esperada: Transições autorizadas
+    - Proprietário: `gastro-oceanica/api` (1.0.0); runtime gastro-oceanica.
+    - Implementação: `products/gastro-oceanica/app/apps/api/src`
+    - Caminho hierárquico: Gastro Oceânica / Domínio / regras de negócio
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Aplicação / casos de uso
+    - Relações de saída e consumidores previstos: Portas e contratos públicos
+    - Evidências e histórico de entregas: [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+    - Componentes de telemetria: sem vínculo direto mapeado
+- **Rumo** · `rumo` · implemented
+  - Responsabilidade: Hospedar organização pessoal, Marketplace e assistência.
+  - Entrada esperada: Operações autorizadas do produto
+  - Saída esperada: Organização e serviços do Rumo
+  - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+  - Implementação: `products/rumo/app`
+  - Caminho hierárquico: Rumo
+  - Contratos referenciados: ainda sem mapeamento individual
+  - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+  - Relações de entrada: Plugins, Product Registry, Orbita Knowledge Engine
+  - Relações de saída e consumidores previstos: Agentes operacionais, Calendário Rumo, Cadernos Rumo, Planejador Rumo, Tasks Rumo, Marketplace Rumo
+  - Evidências e histórico de entregas: [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json](<GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+  - Componentes de telemetria: sem vínculo direto mapeado
+  - **Calendário Rumo** · `rumo_calendar` · implemented
+    - Responsabilidade: Organizar agenda e eventos do Rumo.
+    - Entrada esperada: Eventos e permissões
+    - Saída esperada: Agenda
+    - Proprietário: `@orbit/core-source` (1.19.97); runtime rumo.
+    - Implementação: `packages/orbit-core/src/calendar/calendar.service.ts`
+    - Caminho hierárquico: Rumo / Calendário Rumo
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Rumo
+    - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+    - Evidências e histórico de entregas: ainda sem referência individual
+    - Componentes de telemetria: sem vínculo direto mapeado
+  - **Cadernos Rumo** · `rumo_notebooks` · implemented
+    - Responsabilidade: Gerenciar cadernos do Rumo.
+    - Entrada esperada: Anotações e permissões
+    - Saída esperada: Cadernos
+    - Proprietário: `@orbit/core-source` (1.19.97); runtime rumo.
+    - Implementação: `packages/orbit-core/src/plugins/notebooks.ts`
+    - Caminho hierárquico: Rumo / Cadernos Rumo
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Rumo
+    - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+    - Evidências e histórico de entregas: ainda sem referência individual
+    - Componentes de telemetria: sem vínculo direto mapeado
+  - **Planejador Rumo** · `rumo_planner` · partial
+    - Responsabilidade: Gerenciar planejamento pessoal.
+    - Entrada esperada: Itens de planejamento
+    - Saída esperada: Planejador
+    - Proprietário: `@orbit/core-source` (1.19.97); runtime rumo.
+    - Implementação: `packages/orbit-core/src/planner/planner.plugin.ts`
+    - Caminho hierárquico: Rumo / Planejador Rumo
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Rumo
+    - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+    - Evidências e histórico de entregas: ainda sem referência individual
+    - Componentes de telemetria: sem vínculo direto mapeado
+  - **Tasks Rumo** · `rumo_tasks` · partial
+    - Responsabilidade: Operar tarefas e recorrência no Rumo.
+    - Entrada esperada: Tarefas e datas
+    - Saída esperada: Estado de tarefas
+    - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+    - Implementação: `products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts`
+    - Caminho hierárquico: Rumo / Tasks Rumo
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Rumo, Agentes operacionais
+    - Relações de saída e consumidores previstos: Rumo Tasks Cards
+    - Evidências e histórico de entregas: ainda sem referência individual
+    - Componentes de telemetria: sem vínculo direto mapeado
+  - **Marketplace Rumo** · `rumo_marketplace` · partial
+    - Responsabilidade: Gerenciar anúncios e negociações no Marketplace.
+    - Entrada esperada: Dados comerciais e ações
+    - Saída esperada: Anúncios e estado comercial
+    - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+    - Implementação: `products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts`
+    - Caminho hierárquico: Rumo / Marketplace Rumo
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Rumo, Agentes operacionais
+    - Relações de saída e consumidores previstos: Rumo Marketplace Cards, Rumo OLX Controller
+    - Evidências e histórico de entregas: ainda sem referência individual
+    - Componentes de telemetria: sem vínculo direto mapeado
+    - **Rumo OLX** · `olx` · partial
+      - Responsabilidade: Integrar anúncios e operações OLX sob autorização.
+      - Entrada esperada: Anúncios, sessão e operações
+      - Saída esperada: Estado de integração e resultados
+      - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+      - Implementação: `products/rumo/app`
+      - Caminho hierárquico: Rumo / Marketplace Rumo / Rumo OLX
+      - Contratos referenciados: ainda sem mapeamento individual
+      - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+      - Relações de entrada: Plugins, Rumo Marketplace Cards, External Project Spider
+      - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+      - Evidências e histórico de entregas: ainda sem referência individual
+      - Componentes de telemetria: marketplace
+      - **Rumo OLX Controller** · `olx_controller` · partial
+        - Responsabilidade: Receber operações OLX e aplicar sua autorização.
+        - Entrada esperada: Requisição de integração
+        - Saída esperada: Resposta da operação
+        - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+        - Implementação: `products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.controller.ts`
+        - Caminho hierárquico: Rumo / Marketplace Rumo / Rumo OLX / Rumo OLX Controller
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Marketplace Rumo
+        - Relações de saída e consumidores previstos: Operation Ledger, Chat Service, OAuth OLX
+        - Evidências e histórico de entregas: ainda sem referência individual
+        - Componentes de telemetria: sem vínculo direto mapeado
+      - **Operation Ledger** · `olx_ledger` · partial
+        - Responsabilidade: Persistir operações e estados de conciliação OLX.
+        - Entrada esperada: Operação e resultado
+        - Saída esperada: Registro e eventos de operação
+        - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+        - Implementação: `products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts`
+        - Caminho hierárquico: Rumo / Marketplace Rumo / Rumo OLX / Operation Ledger
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Rumo OLX Controller
+        - Relações de saída e consumidores previstos: OLX Worker
+        - Evidências e histórico de entregas: ainda sem referência individual
+        - Componentes de telemetria: sem vínculo direto mapeado
+        - **Snapshot externo** · `olx_snapshot` · partial
+          - Responsabilidade: Registrar estado externo observado para conciliação.
+          - Entrada esperada: Resposta externa e operação
+          - Saída esperada: Snapshot e estado de conciliação
+          - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+          - Implementação: `products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts`
+          - Caminho hierárquico: Rumo / Marketplace Rumo / Rumo OLX / Operation Ledger / Snapshot externo
+          - Contratos referenciados: ainda sem mapeamento individual
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: Spider HTTPS
+          - Relações de saída e consumidores previstos: Notifications
+          - Evidências e histórico de entregas: ainda sem referência individual
+          - Componentes de telemetria: sem vínculo direto mapeado
+      - **OLX Worker** · `olx_worker` · partial
+        - Responsabilidade: Processar operações enfileiradas.
+        - Entrada esperada: Operações e sessões autorizadas
+        - Saída esperada: Estado e resultado
+        - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+        - Implementação: `products/rumo/app/apps/api/src/plugins/rumo-olx/worker.ts`
+        - Caminho hierárquico: Rumo / Marketplace Rumo / Rumo OLX / OLX Worker
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Operation Ledger
+        - Relações de saída e consumidores previstos: Browser Adapter, Spider HTTPS
+        - Evidências e histórico de entregas: ainda sem referência individual
+        - Componentes de telemetria: sem vínculo direto mapeado
+        - **Browser Adapter** · `olx_browser` · partial
+          - Responsabilidade: Operar navegação OLX pelo adaptador de navegador.
+          - Entrada esperada: Operação e sessão
+          - Saída esperada: Resultado do navegador
+          - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+          - Implementação: `products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts`
+          - Caminho hierárquico: Rumo / Marketplace Rumo / Rumo OLX / OLX Worker / Browser Adapter
+          - Contratos referenciados: ainda sem mapeamento individual
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: OLX Worker
+          - Relações de saída e consumidores previstos: Sessão cifrada
+          - Evidências e histórico de entregas: ainda sem referência individual
+          - Componentes de telemetria: sem vínculo direto mapeado
+          - **Sessão cifrada** · `olx_session` · partial
+            - Responsabilidade: Gerenciar estado de sessão cifrado.
+            - Entrada esperada: Sessão autorizada
+            - Saída esperada: Estado reutilizável e validade
+            - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+            - Implementação: `products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts`
+            - Caminho hierárquico: Rumo / Marketplace Rumo / Rumo OLX / OLX Worker / Browser Adapter / Sessão cifrada
+            - Contratos referenciados: ainda sem mapeamento individual
+            - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+            - Relações de entrada: Browser Adapter
+            - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+            - Evidências e histórico de entregas: ainda sem referência individual
+            - Componentes de telemetria: sem vínculo direto mapeado
+        - **Spider HTTPS** · `olx_https` · partial
+          - Responsabilidade: Realizar solicitações HTTPS permitidas do Spider.
+          - Entrada esperada: URL e política de acesso
+          - Saída esperada: Resposta HTTPS
+          - Proprietário: `dev/api` (1.0.0); runtime dev.
+          - Implementação: `forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts`
+          - Caminho hierárquico: Rumo / Marketplace Rumo / Rumo OLX / OLX Worker / Spider HTTPS
+          - Contratos referenciados: ainda sem mapeamento individual
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: OLX Worker
+          - Relações de saída e consumidores previstos: Snapshot externo
+          - Evidências e histórico de entregas: ainda sem referência individual
+          - Componentes de telemetria: sem vínculo direto mapeado
+      - **Chat Service** · `olx_chat` · partial
+        - Responsabilidade: Gerenciar integração de conversas OLX.
+        - Entrada esperada: Eventos e mensagens autorizadas
+        - Saída esperada: Estado de conversa
+        - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+        - Implementação: `products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts`
+        - Caminho hierárquico: Rumo / Marketplace Rumo / Rumo OLX / Chat Service
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Rumo OLX Controller
+        - Relações de saída e consumidores previstos: Webhook OLX
+        - Evidências e histórico de entregas: ainda sem referência individual
+        - Componentes de telemetria: sem vínculo direto mapeado
+        - **Webhook OLX** · `olx_webhook` · partial
+          - Responsabilidade: Receber eventos da integração oficial.
+          - Entrada esperada: Evento externo e autenticação
+          - Saída esperada: Evento aceito ou rejeitado
+          - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+          - Implementação: `products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts`
+          - Caminho hierárquico: Rumo / Marketplace Rumo / Rumo OLX / Chat Service / Webhook OLX
+          - Contratos referenciados: ainda sem mapeamento individual
+          - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+          - Relações de entrada: Chat Service
+          - Relações de saída e consumidores previstos: API oficial OLX
+          - Evidências e histórico de entregas: ainda sem referência individual
+          - Componentes de telemetria: sem vínculo direto mapeado
+      - **OAuth OLX** · `olx_oauth` · partial
+        - Responsabilidade: Gerenciar conexão OAuth quando configurada.
+        - Entrada esperada: Autorização e parâmetros
+        - Saída esperada: Estado de conexão
+        - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+        - Implementação: `products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts`
+        - Caminho hierárquico: Rumo / Marketplace Rumo / Rumo OLX / OAuth OLX
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Rumo OLX Controller
+        - Relações de saída e consumidores previstos: API oficial OLX
+        - Evidências e histórico de entregas: ainda sem referência individual
+        - Componentes de telemetria: sem vínculo direto mapeado
+      - **API oficial OLX** · `olx_official` · partial
+        - Responsabilidade: Encapsular chamadas à API oficial quando disponível.
+        - Entrada esperada: Operação e autenticação
+        - Saída esperada: Resposta ou falha da API
+        - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+        - Implementação: `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts`
+        - Caminho hierárquico: Rumo / Marketplace Rumo / Rumo OLX / API oficial OLX
+        - Contratos referenciados: ainda sem mapeamento individual
+        - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+        - Relações de entrada: Webhook OLX, OAuth OLX
+        - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+        - Evidências e histórico de entregas: ainda sem referência individual
+        - Componentes de telemetria: sem vínculo direto mapeado
+  - **Agente nutricional** · `rumo_nutrition` · partial
+    - Responsabilidade: Prestar assistência nutricional dentro do escopo do Rumo.
+    - Entrada esperada: Dados nutricionais autorizados
+    - Saída esperada: Resultados assistivos
+    - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+    - Implementação: `products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts`
+    - Caminho hierárquico: Rumo / Agente nutricional
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Agentes operacionais
+    - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+    - Evidências e histórico de entregas: ainda sem referência individual
+    - Componentes de telemetria: sem vínculo direto mapeado
+  - **Pluggy / finanças** · `rumo_finance` · partial
+    - Responsabilidade: Consultar dados financeiros via Pluggy com autorização.
+    - Entrada esperada: Conexão e consulta autorizada
+    - Saída esperada: Dados financeiros disponíveis
+    - Proprietário: `rumo/api` (1.0.0); runtime rumo.
+    - Implementação: `products/rumo/app/apps/api/src/plugins/pluggy-client.ts`
+    - Caminho hierárquico: Rumo / Pluggy / finanças
+    - Contratos referenciados: ainda sem mapeamento individual
+    - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+    - Relações de entrada: Agentes operacionais
+    - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+    - Evidências e histórico de entregas: ainda sem referência individual
+    - Componentes de telemetria: sem vínculo direto mapeado
+- **PostgreSQL** · `postgres` · implemented
+  - Responsabilidade: Persistir estado relacional isolado por runtime.
+  - Entrada esperada: Transações e migrations
+  - Saída esperada: Registros persistidos
+  - Proprietário: `dev/api` (1.0.0); runtime dev.
+  - Implementação: `forge/app/apps/api/sql/migrations`
+  - Caminho hierárquico: PostgreSQL
+  - Contratos referenciados: ainda sem mapeamento individual
+  - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+  - Relações de entrada: Forge, Workspace, Infraestrutura
+  - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+  - Evidências e histórico de entregas: [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+  - Componentes de telemetria: sem vínculo direto mapeado
+- **Serviços externos** · `external` · implemented
+  - Responsabilidade: Representar integrações externas contratadas.
+  - Entrada esperada: Chamadas autorizadas
+  - Saída esperada: Respostas e erros externos
+  - Proprietário: `dev/api` (1.0.0); runtime dev.
+  - Implementação: `forge/app/apps/api/src/plugins`
+  - Caminho hierárquico: Serviços externos
+  - Contratos referenciados: ainda sem mapeamento individual
+  - Dependências mapeadas: sem dependências individuais registradas (not-mapped)
+  - Relações de entrada: Local Tool Executor, Infraestrutura
+  - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+  - Evidências e histórico de entregas: ainda sem referência individual
+  - Componentes de telemetria: sem vínculo direto mapeado

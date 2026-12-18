@@ -27,3 +27,6 @@
 .ci-reconciliation-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:12px}
 .ci-reconciliation-options label{display:grid;gap:4px;min-width:0}
 .ci-reconciliation-options button{grid-column:1/-1;justify-self:start;min-height:32px;text-decoration:underline}
+
+.ci-run-trajectory{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px;margin:0;font-size:11px}.ci-run-trajectory dt{font-weight:600}.ci-run-trajectory dd{margin:0;overflow-wrap:anywhere}
+ .ci-trajectory-events{margin:6px 0;padding-left:17px;font-size:11px}.ci-trajectory-events time{display:block;opacity:.8}

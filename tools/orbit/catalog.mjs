@@ -1,4 +1,6 @@
-import { readFileSync, existsSync, readdirSync, statSync, lstatSync, mkdirSync, writeFileSync, renameSync } from 'node:fs';
+import { impactObservation, observationActor, observeArchitecture } from './architecture-observation.mjs';
+import { analyzeStructuralDiff } from './diff-analysis.mjs';
+import { readFileSync, existsSync, readdirSync, statSync, lstatSync, realpathSync, mkdirSync, writeFileSync, renameSync } from 'node:fs';
 import { resolve, relative, dirname, extname, join, sep } from 'node:path';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
@@ -31,7 +33,7 @@ function inside(root, path) {
   const result = relative(root, resolve(root, path));
   return result === '' || (!result.startsWith(`..${sep}`) && result !== '..' && !result.startsWith(sep));
 }
-function resolveImport(file, specifier, root) {
+function resolveImport(file, specifier, root, knownPaths) {
   let base;
   if (specifier.startsWith('.')) base = resolve(dirname(file), specifier);
   else if (specifier.startsWith('@/')) {
@@ -41,10 +43,9 @@ function resolveImport(file, specifier, root) {
   }
   if (!base || !inside(root, base)) return null;
   const withoutJs = /\.[cm]?js$/.test(base) ? base.replace(/\.[cm]?js$/, '') : base;
-  for (const candidate of unique([base, ...['.ts', '.tsx', '.mjs', '.js', '.json'].map(extension => withoutJs + extension), ...['index.ts', 'index.tsx', 'index.mjs', 'index.js'].map(name => join(base, name))])) {
-    if (existsSync(candidate) && statSync(candidate).isFile()) return candidate;
-  }
-  return null;
+  const candidates = unique([base, ...['.ts', '.tsx', '.mjs', '.js', '.json'].map(extension => withoutJs + extension), ...['index.ts', 'index.tsx', 'index.mjs', 'index.js'].map(name => join(base, name))]);
+  for (const candidate of candidates) if (existsSync(candidate) && statSync(candidate).isFile() && inside(root,realpathSync(candidate))) return candidate;
+  return candidates.find(candidate => knownPaths?.has(slash(relative(root,candidate)))) ?? null;
 }
 
 /** A bounded TypeScript AST interpreter for metadata. It never evaluates source JavaScript. */
@@ -373,6 +374,8 @@ function metadataCache(root, runtime, sources, versionPath) {
 export function catalogRuntime(root, runtime, existingScan, options = {}) {
   const app = resolve(root, runtime.app), base = join(app, 'apps/api/src');
   const sources = walk(base, path => /\.[cm]?tsx?$/.test(path) && !/\.(?:spec|test)\.tsx?$/.test(path));
+  const externalContractsPath = join(base, 'product-contracts/gastro-domain-contracts.json');
+  if (existsSync(externalContractsPath)) sources.push(externalContractsPath);
   const versionPath = join(app, 'apps/api/core-version.json');
   const cache = options.cache === false ? { save() {} } : metadataCache(root, runtime, sources, versionPath);
   if (cache.cached) return {...cache.cached, cache:{hit:true, fingerprint:cache.fingerprint}};
@@ -434,7 +437,9 @@ export function catalogRuntime(root, runtime, existingScan, options = {}) {
   else diagnostics.push({ severity: 'warning', code: 'core-version-unavailable', path: slash(relative(root, versionPath)) });
   plugins.sort((left, right) => left.id.localeCompare(right.id));
   diagnostics.push(...diagnosePlugins(plugins, coreVersion));
-  const result = { id: runtime.id, app: runtime.app, coreVersion, plugins, diagnostics };
+  let externalContracts=[];
+  if(existsSync(externalContractsPath))try{externalContracts=[JSON.parse(readFileSync(externalContractsPath,'utf8'))]}catch{diagnostics.push({severity:'error',code:'invalid-external-product-contract',path:slash(relative(root,externalContractsPath))})}
+  const result = { id: runtime.id, app: runtime.app, coreVersion, plugins, externalContracts, diagnostics };
   cache.save(result, scan.modules.keys());
   return {...result, cache:{hit:false, fingerprint:cache.fingerprint}};
 }
@@ -477,33 +482,48 @@ function changedFiles(root, args) {
   return unique(files);
 }
 function check(id, cwd, command, reason, extra = {}) { return { id, cwd, command, reason, ...extra }; }
-export function analyzeImpact(root, config, inputFiles) {
+export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
   for (const path of inputFiles) if (!inside(root, path)) throw new Error(`Changed path escapes the repository: ${path}`);
   const files = unique(inputFiles.map(path => slash(relative(root, resolve(root, path))))).sort();
+  const knownPaths = new Set(files);
+  for(const pkg of config.sharedPackages||[])for(const mapping of pkg.files||[])for(const runtime of config.runtimes)if(!mapping.runtimes||mapping.runtimes.includes(runtime.id))knownPaths.add(slash(join(runtime.app,mapping.target)));
+  const structural = reference === undefined ? undefined : analyzeStructuralDiff(root, files, parser(root), reference);
+  const structuralReceipt = structural ? {structural} : {};
   const toolingTests = changed => {
-    const all = walk(resolve(root, 'tools/orbit'), path => /\.test\.mjs$/.test(path)).map(path => slash(relative(root, path))).sort();
-    if (changed.some(path => path === 'orbit.workspace.json' || path === 'package.json')) return all;
-    const selected = new Set();
-    let unknownSource = false;
-    for (const path of changed.filter(path => path.startsWith('tools/orbit/'))) {
-      if (/\.test\.mjs$/.test(path)) { selected.add(path); continue; }
-      if (!/\.mjs$/.test(path)) { unknownSource = true; continue; }
-      const sibling = path.replace(/\.mjs$/, '.test.mjs');
-      if (all.includes(sibling)) selected.add(sibling);
-      else unknownSource = true;
+    const sources=walk(resolve(root,'tools/orbit'),path=>/\.[cm]?[jt]sx?$/.test(path));
+    const all=sources.filter(path=>/\.test\.mjs$/.test(path)).map(path=>slash(relative(root,path))).sort();
+    if(changed.some(path=>path==='orbit.workspace.json'||path==='package.json'))return all;
+    const tools=changed.filter(path=>path.startsWith('tools/orbit/'));
+    if(!tools.length)return [];
+    const reverse=new Map(),ts=parser(root);
+    for(const file of sources)for(const specifier of ts.preProcessFile(readFileSync(file,'utf8'),true,true).importedFiles){
+      const target=resolveImport(file,specifier.fileName,root,knownPaths);if(!target)continue;
+      const key=slash(relative(root,target));if(!reverse.has(key))reverse.set(key,new Set());reverse.get(key).add(slash(relative(root,file)));
     }
-    // Keep conservative coverage when a changed tool has no focused sibling suite.
-    return unknownSource ? all : [...selected].sort();
+    const selected=new Set();
+    for(const path of tools){
+      const visited=new Set([path]),queue=[path];
+      for(let i=0;i<queue.length;i++)for(const dependent of reverse.get(queue[i])||[])if(!visited.has(dependent)){visited.add(dependent);queue.push(dependent);}
+      const sibling=path.replace(/\.mjs$/,'.test.mjs');
+      const affected=all.filter(test=>visited.has(test)||test===sibling);
+      if(!affected.length)return all; // A tool without a known test consumer requires conservative coverage.
+      affected.forEach(test=>selected.add(test));
+    }
+    return [...selected].sort();
   };
-  const passive = path => /^(?:docs\/|tools\/orbit\/|README|MONOREPO|AGENTS\.md)/.test(path);
+  const passive = path => /^(?:docs\/|Data Doc\/|tools\/orbit\/|README|MONOREPO|AGENTS\.md)/.test(path);
   if (files.every(passive)) {
     const checks = [];
     if (files.length && existsSync(resolve(root, 'scripts/verify-plugin-compatibility.mjs'))) checks.push(check('plugin-compatibility', '.', ['node', 'scripts/verify-plugin-compatibility.mjs'], 'Common plugin contracts must remain compatible across runtimes.'));
     const tests = toolingTests(files);
     if (files.some(path => path.startsWith('tools/orbit/')) && tests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', '--test-concurrency=1', ...tests], 'Development tooling changed.', { env: { ORBIT_TEST_RUNTIME: 'dev' } }));
-    return {files, impactedFiles:files, runtimes:[], checks, unknownFiles:[], conservative:false, requiresMilestone:files.length>0, notes:['Tooling/documentation fast path: application ASTs are not loaded.', 'Existing mandatory card checks still apply.']};
+    return {files, impactedFiles:files, runtimes:[], checks, ...structuralReceipt, projectedFiles:[], dependencyTrace:[], testSelection:{tooling:tests,unit:[],integration:[],browser:[]}, unknownFiles:[], conservative:false, requiresMilestone:files.length>0, notes:['Tooling/documentation fast path: application ASTs are not loaded.', 'Existing mandatory card checks still apply.']};
   }
-  const ts = parser(root), reverse = new Map(), sourceFiles = [];
+  const ts = parser(root), reverse = new Map(), edgeKinds=new Map(), sourceFiles = [];
+  function addEdge(from,to,kind){
+    if(!reverse.has(from))reverse.set(from,new Set());reverse.get(from).add(to);
+    const key=`${from}\0${to}`;if(!edgeKinds.has(key))edgeKinds.set(key,new Set());edgeKinds.get(key).add(kind);
+  }
   for (const runtime of config.runtimes) sourceFiles.push(...walk(resolve(root, runtime.app, 'apps'), path => /\.[cm]?[jt]sx?$/.test(path)));
   for (const shared of config.sharedPackages || []) {
     const sharedPath = shared.path || shared.source || shared.root;
@@ -513,11 +533,10 @@ export function analyzeImpact(root, config, inputFiles) {
     // preProcessFile scans imports without allocating or retaining a full syntax tree.
     const imports = ts.preProcessFile(readFileSync(file, 'utf8'), true, true).importedFiles;
     for (const specifier of imports) {
-      const target = resolveImport(file, specifier.fileName, root);
+      const target = resolveImport(file, specifier.fileName, root, knownPaths);
       if (target) {
         const key = slash(relative(root, target));
-        if (!reverse.has(key)) reverse.set(key, new Set());
-        reverse.get(key).add(slash(relative(root, file)));
+        addEdge(key,slash(relative(root,file)),'import');
       }
     }
   }
@@ -529,8 +548,7 @@ export function analyzeImpact(root, config, inputFiles) {
     for (const plugin of catalog.plugins) for (const dependency of Array.isArray(plugin.dependencies) ? plugin.dependencies : []) {
       const owner = byId.get(dependency);
       if (!owner) continue;
-      if (!reverse.has(owner.path)) reverse.set(owner.path, new Set());
-      reverse.get(owner.path).add(plugin.path);
+      addEdge(owner.path,plugin.path,'plugin-dependency');
     }
   }
   const sharedRoots = [];
@@ -539,47 +557,66 @@ export function analyzeImpact(root, config, inputFiles) {
     const mappedSources = new Set((shared.files || []).map(mapping => slash(join(shared.path, mapping.source))));
     const packageChanges = files.filter(path => shared.path && path.startsWith(`${slash(shared.path)}/`) && !mappedSources.has(path));
     for (const path of packageChanges) {
-      if (!reverse.has(path)) reverse.set(path, new Set());
-      for (const source of mappedSources) reverse.get(path).add(source);
+      for (const source of mappedSources) addEdge(path,source,'shared-package');
     }
     for (const mapping of shared.files || []) {
       if (!shared.path || !mapping.source || !mapping.target) continue;
       const source = slash(join(shared.path, mapping.source));
-      if (!reverse.has(source)) reverse.set(source, new Set());
-      for (const runtime of config.runtimes) reverse.get(source).add(slash(join(runtime.app, mapping.target)));
+      for (const runtime of config.runtimes) if (!mapping.runtimes || mapping.runtimes.includes(runtime.id)) addEdge(source,slash(join(runtime.app,mapping.target)),'projection');
     }
   }
-  const impacted = new Set(files), queue = [...files];
-  while (queue.length) for (const dependent of reverse.get(queue.shift()) || []) if (!impacted.has(dependent)) { impacted.add(dependent); queue.push(dependent); }
+  const impacted = new Set(files), queue = [...files],dependencyTrace=[];
+  for(let position=0;position<queue.length;position++)for(const dependent of [...(reverse.get(queue[position])||[])].sort())if(!impacted.has(dependent)){
+    const cause=queue[position];impacted.add(dependent);queue.push(dependent);
+    dependencyTrace.push({from:cause,to:dependent,kinds:[...(edgeKinds.get(`${cause}\0${dependent}`)||[])].sort()});
+  }
   const unknown = files.filter(path => !config.runtimes.some(runtime => path.startsWith(`${runtime.app}/`))
     && !sharedRoots.some(base => path.startsWith(`${base}/`))
-    && !/^(?:docs\/|tools\/orbit\/|scripts\/verify-plugin-compatibility\.mjs$|README|MONOREPO|AGENTS\.md)/.test(path));
-  const runtimes = [], checks = [];
+    && !/^(?:docs\/|Data Doc\/|tools\/orbit\/|scripts\/verify-plugin-compatibility\.mjs$|README|MONOREPO|AGENTS\.md)/.test(path));
+  const runtimes = [], checks = [], testSelection={unit:[],integration:[],browser:[],tooling:[]};
+  const sourcePaths=unique(sourceFiles.map(path=>slash(relative(root,path))));
+  const projectedFiles = unique((config.sharedPackages||[]).flatMap(pkg=>(pkg.files||[]).filter(mapping=>pkg.path&&impacted.has(slash(join(pkg.path,mapping.source)))).flatMap(mapping=>config.runtimes.filter(runtime=>!mapping.runtimes||mapping.runtimes.includes(runtime.id)).map(runtime=>slash(join(runtime.app,mapping.target)))))).sort();
   if (files.length && existsSync(resolve(root, 'scripts/verify-plugin-compatibility.mjs'))) checks.push(check('plugin-compatibility', '.', ['node', 'scripts/verify-plugin-compatibility.mjs'], 'Common plugin contracts must remain compatible across runtimes.'));
   for (const runtime of config.runtimes) {
     const affected = [...impacted].filter(path => path.startsWith(`${runtime.app}/`));
     const broad = unknown.length > 0;
+    const apiBroad=broad||affected.some(path=>path.includes('/sql/migrations/')||path===`${runtime.app}/apps/api/tsconfig.json`||path===`${runtime.app}/apps/api/package.json`||path===`${runtime.app}/package-lock.json`||path===`${runtime.app}/package.json`);
+    const webBroad=broad||affected.some(path=>path===`${runtime.app}/apps/web/tsconfig.json`||path===`${runtime.app}/apps/web/package.json`||path===`${runtime.app}/package-lock.json`||path===`${runtime.app}/package.json`);
     if (!affected.length && !broad) continue;
     const api = broad || affected.some(path => path.includes('/apps/api/') || /(?:package(?:-lock)?\.json|tsconfig\.json)$/.test(path));
     const web = broad || affected.some(path => path.includes('/apps/web/') || /(?:package(?:-lock)?\.json|tsconfig\.json)$/.test(path));
-    const entry = { id: runtime.id, files: affected.sort(), plugins: (pluginCatalogs.get(runtime.id)?.plugins || []).filter(plugin => impacted.has(plugin.path)).map(plugin => plugin.id), conservative: broad, reasons: broad ? [`Unclassified repository changes: ${unknown.join(', ')}`] : ['Changed source, transitive import, or runtime configuration.'] };
+    const entry = { id: runtime.id, files: affected.sort(), plugins: (pluginCatalogs.get(runtime.id)?.plugins || []).filter(plugin => impacted.has(plugin.path)).map(plugin => plugin.id), conservative: broad||apiBroad||webBroad, reasons: broad ? [`Unclassified repository changes: ${unknown.join(', ')}`] : ['Changed source, transitive import, or runtime configuration.'] };
+    if(!broad&&(apiBroad||webBroad))entry.reasons.push('Migration or runtime configuration changes require broader test selection.');
     runtimes.push(entry);
     if (api && existsSync(resolve(root, runtime.app, 'apps/api/tsconfig.json'))) checks.push(check(`${runtime.id}:api:typecheck`, runtime.app, ['node', 'node_modules/typescript/bin/tsc', '--noEmit', '-p', 'apps/api/tsconfig.json'], 'API source or a dependency changed.'));
     if (web && existsSync(resolve(root, runtime.app, 'apps/web/tsconfig.json'))) checks.push(check(`${runtime.id}:web:typecheck`, runtime.app, ['node', 'node_modules/typescript/bin/tsc', '--noEmit', '--incremental', 'false', '-p', 'apps/web/tsconfig.json'], 'Web source or a dependency changed.'));
-    const unitTests = affected.filter(path => /\.(?:spec|test)\.tsx?$/.test(path) && !/\.(?:integration|browser)\.spec\./.test(path));
-    if (api && broad) {
-      if (existsSync(resolve(root, runtime.app, 'apps/api/package.json')) && JSON.parse(readFileSync(resolve(root, runtime.app, 'apps/api/package.json'), 'utf8')).scripts?.test) checks.push(check(`${runtime.id}:api:unit`, `${runtime.app}/apps/api`, ['npm', 'test'], 'Conservative API coverage for an unclassified shared change.'));
-    } else if (unitTests.length) checks.push(check(`${runtime.id}:unit:affected`, runtime.app, ['node', '--import', 'tsx', '--test', '--test-concurrency=1', ...unitTests.map(path => path.slice(runtime.app.length + 1))], 'These test files import affected code.', { env: { TSX_TSCONFIG_PATH: 'apps/api/tsconfig.json' } }));
+    const tests=unique([...affected,...sourcePaths.filter(path=>apiBroad&&path.startsWith(`${runtime.app}/apps/api/`)||webBroad&&path.startsWith(`${runtime.app}/apps/web/`))]).filter(path=>/\.(?:spec|test)\.[cm]?[jt]sx?$/.test(path)&&existsSync(resolve(root,path))).sort();
+    const integrationTests=tests.filter(path=>/\.(?:integration|postgres)\.(?:spec|test)\./.test(path));
+    const browserTests=tests.filter(path=>/\.browser\.(?:spec|test)\./.test(path));
+    const unitTests=tests.filter(path=>!integrationTests.includes(path)&&!browserTests.includes(path));
+    testSelection.unit.push(...unitTests);testSelection.integration.push(...integrationTests);testSelection.browser.push(...browserTests);
+    const automaticTests=tests.filter(path=>/\.(?:spec|test)\.tsx?$/.test(path)&&!/\.(?:integration|browser)\.spec\./.test(path));
+    const apiTests=automaticTests.filter(path=>!path.startsWith(`${runtime.app}/apps/web/`));
+    const webTests=automaticTests.filter(path=>path.startsWith(`${runtime.app}/apps/web/`));
+    if (api && apiBroad && existsSync(resolve(root,runtime.app,'apps/api/package.json')) && JSON.parse(readFileSync(resolve(root,runtime.app,'apps/api/package.json'),'utf8')).scripts?.test) {
+      checks.push(check(`${runtime.id}:api:unit`, `${runtime.app}/apps/api`, ['npm', 'test'], 'Conservative API coverage for configuration, migration or unclassified changes.'));
+    } else if (apiTests.length) checks.push(check(`${runtime.id}:unit:affected`, runtime.app, ['node', '--import', 'tsx', '--test', '--test-concurrency=1', ...apiTests.map(path => path.slice(runtime.app.length + 1))], 'These test files import affected code.', { env: { TSX_TSCONFIG_PATH: 'apps/api/tsconfig.json' } }));
+    if(webTests.length)checks.push(check(`${runtime.id}:web:unit:affected`,runtime.app,['node','--import','tsx','--test','--test-concurrency=1',...webTests.map(path=>path.slice(runtime.app.length+1))],'Web tests affected by dependencies or configuration.',{env:{TSX_TSCONFIG_PATH:'apps/web/tsconfig.json'}}));
     if (affected.some(path => path.includes('/sql/migrations/'))) entry.reasons.push('Database changes require migration review and an isolated integration milestone.');
   }
-  const toolTests = toolingTests(files);
+  const toolTests = toolingTests(files);testSelection.tooling=toolTests;
   if (files.some(path => /^(?:tools\/orbit\/|orbit\.workspace\.json|package\.json)/.test(path)) && toolTests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', '--test-concurrency=1', ...toolTests], 'Development tooling changed.', { timeout: 900_000, env: { ORBIT_TEST_RUNTIME: 'dev' } }));
-  return { files, impactedFiles: [...impacted].sort(), runtimes, checks, unknownFiles: unknown, conservative: unknown.length > 0, requiresMilestone: files.length > 0, notes: ['Checks are recommendations only; no process is executed.', 'Existing card write_scope and post_execution_checks remain mandatory.', 'The milestone broadens functional and integration coverage; service lifecycle and browser execution follow project authorization rules.'] };
+  return { files, impactedFiles: [...impacted].sort(), runtimes, checks, ...structuralReceipt, projectedFiles, dependencyTrace, testSelection, unknownFiles: unknown, conservative: unknown.length > 0 || runtimes.some(runtime=>runtime.conservative), requiresMilestone: files.length > 0, notes: ['Checks are recommendations only; no process is executed.', 'Existing card write_scope and post_execution_checks remain mandatory.', 'The milestone broadens functional and integration coverage; service lifecycle and browser execution follow project authorization rules.'] };
 }
 
 export async function execute(command, args, context) {
   if (command === 'catalog') return buildCatalog(context.root, context.config, option(args, '--runtime'));
-  if (command === 'impact') return analyzeImpact(context.root, context.config, changedFiles(context.root, args));
+  if (command === 'impact') {
+    if(args.includes('--actor-email')&&!option(args,'--actor-email'))throw new Error('--actor-email exige um valor.');
+    const actor=observationActor({'actor-bootstrap':args.includes('--actor-bootstrap')?true:undefined,'actor-email':option(args,'--actor-email')});
+    const started=Date.now(),result=analyzeImpact(context.root,context.config,changedFiles(context.root,args),{reference:option(args,'--base')||'HEAD'});
+    return actor?{...result,telemetry:await observeArchitecture(context,impactObservation(result),actor,Date.now()-started)}:result;
+  }
   throw new Error(`Unsupported catalog command: ${command}`);
 }
 

@@ -7,6 +7,7 @@ import { Db } from './db';
 import { OrbitEvents } from './orbit-events';
 import {configuredRequestLimit,RequestRateLimiter} from './access/request-rate-limits';
 import { PluginNotifications } from './plugins/notifications';
+import { searchCards, searchCardsAdvanced, listSavedCardSearches, saveCardSearch, deleteSavedCardSearch } from './plugins/cards-search';
 
 export const SINGLE_EMAIL = 'igorhaf@gmail.com';
 const bad = (message: string, status = 400): never => { throw new HttpException({ message }, status); };
@@ -320,7 +321,7 @@ export class FeaturesService {
       b.title AS board_title,c.title AS card_title,c.url_token AS card_url_token,u.name AS actor_name
       FROM activities a JOIN users u ON u.id=a.actor_id
       LEFT JOIN boards b ON b.id=a.board_id LEFT JOIN cards c ON c.id=a.card_id
-      WHERE (a.board_id IS NULL OR b.closed_at IS NULL) AND (a.actor_id=$1 OR (a.board_id IS NOT NULL AND EXISTS
+      WHERE (a.board_id IS NULL OR (b.closed_at IS NULL AND NOT b.is_collection)) AND (a.actor_id=$1 OR (a.board_id IS NOT NULL AND EXISTS
         (SELECT 1 FROM authorized_board_members bm WHERE bm.board_id=a.board_id AND bm.user_id=$1)))
       ORDER BY a.created_at DESC LIMIT $2`,[userId,Math.min(limit,100)]);
   }
@@ -331,7 +332,7 @@ export class FeaturesService {
     const rows=await this.db.query<{id:string;board_id:string;title:string}>(`SELECT c.id,c.url_token,c.title,c.description,c.due_date,false AS completed,true AS assigned_to_me,b.id AS board_id,
       b.title AS board_title,b.background,l.title AS list_title
       FROM card_assignees ca JOIN cards c ON c.id=ca.card_id JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
-      WHERE ca.user_id=$1 AND b.closed_at IS NULL AND l.archived_at IS NULL AND c.archived_at IS NULL
+      WHERE ca.user_id=$1 AND b.closed_at IS NULL AND NOT b.is_collection AND l.archived_at IS NULL AND c.archived_at IS NULL
       AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)
       ORDER BY c.due_date ASC NULLS LAST,c.updated_at DESC`,[userId]);
     const permitted=new Set<string>();
@@ -365,41 +366,19 @@ export class FeaturesService {
     return{assigned:true,card_ids:ids};
   }
 
-  async search(userId: string, term: string) {
-    const q=term.trim().slice(0,100);
-    if (q.length<2) return { boards: [], lists: [], cards: [] };
-    const pattern=`%${q}%`;
-    const [boards,lists,cards]=await Promise.all([
-      this.db.query(`SELECT b.id,b.title,b.background,b.starred,w.name AS workspace_name
-        FROM boards b JOIN authorized_board_members bm ON bm.board_id=b.id AND bm.user_id=$1
-        LEFT JOIN workspaces w ON w.id=b.workspace_id WHERE b.closed_at IS NULL AND b.title ILIKE $2 ORDER BY b.starred DESC,b.title LIMIT 12`,[userId,pattern]),
-      this.db.query(`SELECT l.id,l.title,l.board_id,b.title AS board_title,b.background
-        FROM lists l JOIN boards b ON b.id=l.board_id JOIN authorized_board_members bm ON bm.board_id=b.id AND bm.user_id=$1
-        WHERE b.closed_at IS NULL AND b.is_inbox=false AND b.is_collection=false AND l.archived_at IS NULL AND l.title ILIKE $2 ORDER BY b.title,l.position LIMIT 12`,[userId,pattern]),
-      this.db.query(`SELECT c.id,c.url_token,c.title,c.description,c.due_date,false AS completed,b.id AS board_id,b.title AS board_title,
-        l.id AS list_id,l.title AS list_title FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
-        JOIN authorized_board_members bm ON bm.board_id=b.id AND bm.user_id=$1
-        WHERE b.closed_at IS NULL AND l.archived_at IS NULL AND c.archived_at IS NULL AND (c.title ILIKE $2 OR c.description ILIKE $2) ORDER BY c.updated_at DESC LIMIT 20`,[userId,pattern]),
-    ]);
-    return { boards,lists,cards };
+  private cardsSearchHost() {
+    return {
+      query: (sql: string, args?: unknown[]) => this.db.query(sql, args),
+      one: (sql: string, args?: unknown[]) => this.db.one(sql, args),
+      validateId: validId,
+      invalid: bad,
+    };
   }
-
-  async advancedSearch(userId:string, filters:Record<string,string>) {
-    const term=(filters.q||'').trim().slice(0,100);const values:unknown[]=[userId];const where=['bm.user_id=$1'];
-    const add=(sql:string,value:unknown)=>{values.push(value);where.push(sql.replace('?',`$${values.length}`));};
-    if(term){values.push(`%${term}%`);const p=`$${values.length}`;where.push(`(c.title ILIKE ${p} OR c.description ILIKE ${p} OR EXISTS(SELECT 1 FROM comments cm WHERE cm.card_id=c.id AND cm.body ILIKE ${p}) OR EXISTS(SELECT 1 FROM checklist_items ci WHERE ci.card_id=c.id AND ci.text ILIKE ${p}))`);}
-    if(filters.board_id)add('b.id=?',validId(filters.board_id));if(filters.list_id)add('l.id=?',validId(filters.list_id));
-    if(filters.label_id){values.push(validId(filters.label_id));where.push(`EXISTS(SELECT 1 FROM card_labels cl WHERE cl.card_id=c.id AND cl.label_id=$${values.length})`);}
-    if(filters.archived==='only')where.push('c.archived_at IS NOT NULL');else if(filters.archived!=='all')where.push('c.archived_at IS NULL AND l.archived_at IS NULL AND b.closed_at IS NULL');
-    if(filters.due==='overdue')where.push('c.due_date<now()');if(filters.due==='week')where.push("c.due_date BETWEEN now() AND now()+interval '7 days'");if(filters.due==='none')where.push('c.due_date IS NULL');
-    if(filters.comments==='yes')where.push('EXISTS(SELECT 1 FROM comments cm WHERE cm.card_id=c.id)');if(filters.checklist==='yes')where.push('EXISTS(SELECT 1 FROM checklist_items ci WHERE ci.card_id=c.id)');
-    const sort=filters.sort==='created'?'c.created_at DESC':filters.sort==='due'?'c.due_date ASC NULLS LAST':'c.updated_at DESC';
-    const cards=await this.db.query(`SELECT c.id,c.url_token,c.title,c.description,c.due_date,false AS completed,c.updated_at,b.id AS board_id,b.title AS board_title,l.id AS list_id,l.title AS list_title,COALESCE((SELECT json_agg(json_build_object('id',la.id,'name',la.name,'color',la.color)) FROM labels la JOIN card_labels cl ON cl.label_id=la.id WHERE cl.card_id=c.id),'[]') AS labels FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN authorized_board_members bm ON bm.board_id=b.id WHERE ${where.join(' AND ')} ORDER BY ${sort} LIMIT 100`,values);
-    return {cards};
-  }
-  async savedSearches(userId:string){return this.db.query('SELECT id,name,query,created_at,updated_at FROM saved_searches WHERE user_id=$1 ORDER BY updated_at DESC',[userId]);}
-  async saveSearch(userId:string,body:Record<string,unknown>){const name=bounded(body.name,'Nome',120);if(!body.query||typeof body.query!=='object'||Array.isArray(body.query))bad('Pesquisa inválida.');return this.db.one('INSERT INTO saved_searches(user_id,name,query) VALUES($1,$2,$3::jsonb) RETURNING id,name,query,created_at,updated_at',[userId,name,JSON.stringify(body.query)]);}
-  async deleteSavedSearch(userId:string,id:string){validId(id);const row=await this.db.one('DELETE FROM saved_searches WHERE id=$1 AND user_id=$2 RETURNING id',[id,userId]);if(!row)bad('Pesquisa salva não encontrada.',404);return {ok:true};}
+  search(userId: string, term: string) { return searchCards(this.cardsSearchHost(), userId, term); }
+  advancedSearch(userId: string, filters: Record<string, string>) { return searchCardsAdvanced(this.cardsSearchHost(), userId, filters); }
+  savedSearches(userId: string) { return listSavedCardSearches(this.cardsSearchHost(), userId); }
+  saveSearch(userId: string, body: Record<string, unknown>) { return saveCardSearch(this.cardsSearchHost(), userId, body); }
+  deleteSavedSearch(userId: string, id: string) { return deleteSavedCardSearch(this.cardsSearchHost(), userId, id); }
 
   async planner(userId:string, boardId?:string) {
     const boardFilter=boardId?` AND b.id=$2`:''; const params=boardId?[userId,validId(boardId)]:[userId];

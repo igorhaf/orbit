@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "knowledge-reconciliation",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T01:05:24.997Z",
+  "contentHash": "d4e36eb0594daf018bc6ee35b024b24dbc0c608a5fa7ca6ff19160acb13143cd",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-knowledge-reconciliation",
+    "mode": "implementation",
+    "reviewFingerprint": "212090e1dff685bbbd459cc16103de2a7d1cbca60a6c68a6cd4406860f92107e",
+    "reviewedAt": "2026-12-18T01:05:14.319Z",
+    "reviewerHash": "75a6d24d0247a34caa85aa1521b1e1318e05ce5addb6c6cea70c51c410bc954a",
+    "reviewNoteHash": "6ef63d92831029a56b6d009ae7e148ea2de0bb8f734e0a6e9ebb43baf631add6",
+    "requirementsHash": "ba6b800c829a647fd041e3704d77f7c61b59d3b2e08190b4526a24156327ddb5",
+    "acceptanceHash": "54d31bf97d68cbc7a00ac0e429afc9a9f32f0e3ba6bf9ef6835d3d94666ff239",
+    "limitationsHash": "06d8ab58eea767150017f7607564ca9000526ce579d37644033f463ac73f76a5",
+    "checks": [
+      {
+        "id": "b9eec0e8-9b0f-427c-a727-d352bb31721a",
+        "evidenceHash": "88e4b34d7588bd7ef9b4c4556089da9c8990d3c0e740615cf9668926ac01ee7f",
+        "executedAt": "2026-12-18T01:04:45.770Z",
+        "sourceFingerprint": "f15b85402c0a58e5e591f8f68aee92b9473ddd9d7d320fcf921dc222b1b862b6",
+        "status": "passed"
+      },
+      {
+        "id": "53613e0d-1cf6-464a-aa02-1b43b731d8e9",
+        "evidenceHash": "84ac8d003dea87aef38f6de2ce05c14abe7b8451e95afe120e7b9fa9a375a2c9",
+        "executedAt": "2026-12-18T01:04:57.744Z",
+        "sourceFingerprint": "85a44e365cc86750ce8a962e3be1eb83b2bf5aae685d059db7663a722c72f7e5",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_BASELINE_KR.json",
+    "hash": "1970f68c09b8eba575ead82a89117ba3944c1524242d0bbd4489688268b42e39",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T00:56:08.652Z"
+  },
+  "sources": [
+    {
+      "path": "docs/acceleration/knowledge.md",
+      "hash": "970a99a4bda22ae56ba667409550a9897da1f3e98804cc25acebdf6c03f63cb8",
+      "previousHash": "6f224c67cb72ccb0828e7e5b8d145cb3cf0a2b9debd82c9540a29799813d4179",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "hash": "978212d7bb4e3625846a78e6dada2c1b6432d0b169bd3e2bcb60cbd80ebc3e5a",
+      "previousHash": "8dad61136205ffeadd90e7d6c864cf61a5f700b26780e3cbe51b3e96f4a80588",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "hash": "6651d959b21dc843a53aa7de516f5f6f68bccfa7434ac65b29eb02f85bc6556f",
+      "previousHash": "b4195476cdb80bd77ea60cecede9006b649b82eba79533c681f38e9127966291",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge-reconciliation.mjs",
+      "hash": "3411a75c9f2f08c37da54d2f8930ff0769f2d9062752b9419d4dbd564008189e",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/knowledge.mjs",
+      "hash": "c95a097d3cb3a461a99afd228fc467086ab07e67ab8fe16c483a53ddb18843b1",
+      "previousHash": "3fac701aa5a72602a373700a02759cc33e0b49911af78eda72e79dbcc5251a68",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": ".orbit/knowledge/architecture.md",
+      "hash": "b8c8001d81a1a6002f244a28b0041f25be37b01506dc1d603d4e03a4b071cfd5"
+    }
+  ],
+  "statements": [
+    "O Knowledge Reconciliation registra afirmações de engenharia de entregas revisadas em JSON versionado, com hashes de fontes, contexto, critérios, revisão e testes.",
+    "A recuperação lexical distingue o recibo de revisão de entrega das fontes comuns e seleciona a última revisão vigente no runtime autorizado."
+  ],
+  "digest": "378a4c6ea47fa02cf22d80df05bd1db7d9d3fbc5fc89f427f3361d97d99a5e64"
+}

@@ -1,6 +1,9 @@
+import {newOperationalMemorySelection,operationalMemorySelection,retrieveOperationalMemory} from '../../execution/operational-memory';
+import {resolvePromptAgentSelection} from '../prompts/agent-selection';
+import {cardChecklistPrompt,cardConversationPrompt,cardExecutionGuidance,cardImagesPrompt,cardSummaryInstruction,cardDelegationGuidance,buildCardPrompt} from '../prompts/card-prompt-material';
 import {discoveryConfiguration} from '../../execution/discovery-journal';
 import {captureExecutionDiscoveries} from '../../execution/discovery-journal-host';
-import {knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge} from '../../execution/knowledge-host';
+import {knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge,semanticSelectionForManifest} from '../../execution/knowledge-host';
 import {knowledgeRetrievalMetadata,type KnowledgeRetrievalPolicy} from '../../execution/knowledge-retrieval';
 import {contextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,openContextBridge,type ContextBridgeHostPolicy} from '../../execution/context-bridge-host';
 import {compileContext,compilationMetadata,type ContextCompilationDecision,type ContextCompileBlock,type ContextCompilerPolicy} from '../../execution/context-compiler';
@@ -19,7 +22,7 @@ import {withWorkspaceWriteLease} from '../../execution/workspace-coordinator';
 import {cardRevisionFreshnessSql} from '../../card-versions';
 import {CardLayoutsService} from '../../plugins/card-layouts';
 import { orbitDevelopmentGuidance } from '../../execution/development-policy';
-import { assertOrbitFields, orbitArchitecture } from '../../orbit-architecture';
+import { assertOrbitFields, orbitArchitecture, orbitContextRuntime } from '../../orbit-architecture';
 import { extractPromptQuestion, questionGuidance } from '../../prompt-question';
 import {validateProjectChecks} from '../../execution/project-checks';
 import {redact,redactContext,redactFileChanges} from '../../execution/security';
@@ -47,22 +50,15 @@ type CardContext = { workspace_id?:string; card_revision:number; id:string; titl
 type CommentSettings = {projectId:string;model:string;effort:Effort};
 type CommentJob = {comment_id:string;card_id:string;user_id:string;project_id:string;model:string;effort:Effort};
 type CommentReply = CommentJob & {authorLabel:string};
-const catalog=[
-  {id:'gpt-6-astra',name:'Astra',version:'GPT-6'},
-  {id:'gpt-6.1-sol',name:'Sol',version:'GPT-6.1'},
-  {id:'gpt-6-luna',name:'Luna',version:'GPT-6'},
-] as const;
 const fail=(message:string,status=400):never=>{throw new HttpException({message},status)};
 const errorMessage=(error:unknown)=>{
   if(error instanceof HttpException){const response=error.getResponse();if(typeof response==='string')return response;if(response&&typeof response==='object'&&'message'in response)return String((response as {message:unknown}).message);}
   return error instanceof Error?error.message:'O GPT não conseguiu concluir a solicitação.';
 };
 const uuid=(value:unknown,label:string):string=>{if(typeof value!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value))fail(`${label} inválido.`);return value as string;};
-const selectedModel=(value:unknown):string=>{if(typeof value!=='string'||!catalog.some(item=>item.id===value))fail('Modelo inválido.');return value as string;};
+const selectedModel=(value:unknown):string=>{if(typeof value!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/.test(value))fail('Modelo inválido.');return value as string;};
 const selectedEffort=(value:unknown):Effort=>{if(value!=='low'&&value!=='medium'&&value!=='high'&&value!=='xhigh')fail('Esforço inválido.');return value as Effort;};
 const has=(body:Payload,key:string)=>Object.prototype.hasOwnProperty.call(body,key);
-const summaryStart='[[ORBIT_SUMMARY]]';
-const summaryEnd='[[/ORBIT_SUMMARY]]';
 // Heartbeats run every five seconds. Two minutes tolerate temporary process or
 // database stalls without leaving genuinely abandoned runs stuck indefinitely.
 const staleRunAfter='2 minutes';
@@ -77,6 +73,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
   private async quota(){return enforceCodexQuota(this.db)}
   private async member(boardId:string,userId:string){if(!await this.db.one('SELECT board_id FROM board_members WHERE board_id=$1 AND user_id=$2',[boardId,userId]))fail('Quadro não encontrado.',404);}
   async onModuleInit(){
+    if(String(orbitContextRuntime)==='gastro-oceanica')return;
     this.staleRunTimer=setInterval(()=>void this.maintainAiQueues().catch(error=>console.error('Não foi possível atualizar as filas de IA.',error)),5_000);
     this.staleRunTimer.unref();
     if(!this.codex.isAvailable())return;
@@ -84,6 +81,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     await this.maintainAiQueues();
   }
   private async maintainAiQueues(){
+    if(String(orbitContextRuntime)==='gastro-oceanica')return;
     if(!this.codex.isAvailable())return;
     await this.quota();
     await this.recoverStaleRuns();
@@ -109,7 +107,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       this.events.promptProgress(run.board_id,run.card_id,{runId:run.id,status:'error',message});
     }
   }
-  models(){return catalog;}
+  models(){return this.codex.models();}
   async updateGlobal(userId:string,body:Payload){
     const current=await this.db.one<{ai_default_model:string|null;ai_default_effort:Effort|null}>('SELECT ai_default_model,ai_default_effort FROM users WHERE id=$1',[userId]);
     if(!current)fail('Conta não encontrada.',404);
@@ -337,9 +335,8 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     }
   }
   private replyAuthorLabel(model:string,effort:Effort){
-    const definition=catalog.find(item=>item.id===model);
     const version=/^gpt-([0-9]+(?:\.[0-9]+)?)-/.exec(model)?.[1]||'GPT';
-    const name=(definition?.name||model).replace(/^\d+(?:\.\d+)?\s+/,'');
+    const name=model.split(/[-_:/.]/).filter(Boolean).at(-1)?.replace(/^[a-z]/,letter=>letter.toUpperCase())||model;
     const efforts:Record<Effort,string>={low:'Baixo',medium:'Médio',high:'Alto',xhigh:'Muito alto'};
     return `[GPT] [${name}] [v${version}] [${efforts[effort]}]`;
   }
@@ -413,7 +410,15 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     if(requestKey&&!resume){const previous=await this.db.one('SELECT id,project_id,model,effort,status FROM card_ai_runs WHERE card_id=$1 AND request_key=$2',[cardId,requestKey]);if(previous)return previous;}
     if(!this.codex.isAvailable())fail('O plugin de IA está desativado.',409);
     await this.layouts?.assertExecutionAllowed(cardId,userId);
-    const model=resume?.model||commentReply?.model||card.ai_model||card.ai_default_model||card.project_ai_default_model||card.user_ai_default_model;const effort=resume?.effort||commentReply?.effort||card.ai_effort||card.ai_default_effort||card.project_ai_default_effort||card.user_ai_default_effort;const projectId=resume?.project_id||commentReply?.project_id||card.ai_project_id||card.ai_default_project_id;
+    const selection=resolvePromptAgentSelection([
+      {source:'resume',model:resume?.model,effort:resume?.effort,projectId:resume?.project_id},
+      {source:'comment',model:commentReply?.model,effort:commentReply?.effort,projectId:commentReply?.project_id},
+      {source:'card',model:card.ai_model,effort:card.ai_effort,projectId:card.ai_project_id},
+      {source:'card_default',model:card.ai_default_model,effort:card.ai_default_effort,projectId:card.ai_default_project_id},
+      {source:'project_default',model:card.project_ai_default_model,effort:card.project_ai_default_effort},
+      {source:'user_default',model:card.user_ai_default_model,effort:card.user_ai_default_effort},
+    ]);
+    const model=selection.model;const effort=selection.effort;const projectId=selection.projectId;
     if(!model)fail('Escolha um modelo no cartão, quadro, projeto ou configuração global.',409);if(!effort)fail('Escolha um esforço no cartão, quadro, projeto ou configuração global.',409);if(!projectId)fail('Selecione um projeto no cartão ou configure o padrão do quadro.',409);
     const project=await this.db.one<{id:string;name:string;local_path:string;is_internal_orbit:boolean}>('SELECT id,name,local_path,is_internal_orbit FROM ai_projects WHERE id=$1 AND owner_id=$2',[projectId,userId]);
     if(!project)fail('Projeto não encontrado.',404);const currentProject=project as {id:string;name:string;local_path:string;is_internal_orbit:boolean};
@@ -447,25 +452,15 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       `SELECT cl.title AS checklist_title,ci.text AS item_text,ci.completed
        FROM checklists cl LEFT JOIN checklist_items ci ON ci.checklist_id=cl.id
        WHERE cl.card_id=$1 ORDER BY cl.position,cl.id,ci.position,ci.id`,[cardId]);
-    const checklistGroups=new Map<string,string[]>();
-    for(const row of checklistRows){
-      const items=checklistGroups.get(row.checklist_title)||[];
-      if(row.item_text)items.push(`- [${row.completed?'x':' '}] ${row.item_text}`);
-      checklistGroups.set(row.checklist_title,items);
-    }
-    const checklistPrompt=checklistGroups.size
-      ? `\n\nCHECKLISTS DO CARTÃO (itens [ ] pendentes; itens [x] já concluídos):\n${[...checklistGroups].map(([title,items])=>`${title}${items.length?`\n${items.join('\n')}`:'\n- (sem itens)'}`).join('\n\n')}\n\nEXECUÇÃO OBRIGATÓRIA DO CHECKLIST:\n- Execute todos os itens [ ] em ordem, um por vez; itens [x] servem apenas como contexto e não devem ser refeitos.\n- Ao concluir cada item, valide o resultado com as verificações adequadas e marque o item correspondente do checklist do cartão como concluído.\n- Se uma verificação falhar, investigue a causa, corrija e repita a verificação. Só marque como concluído quando passar.\n- Se não conseguir corrigir uma falha, registre o item como não corrigido, incluindo o motivo, sem marcá-lo como concluído; depois continue com o próximo item pendente. Não pare por causa de uma falha isolada.\n- Ao final, revise todos os itens: confirme quais foram marcados como concluídos e informe quais permaneceram não corrigidos. Não declare concluído um item que não tenha sido executado e validado.`
-      : '';
+    const checklistPrompt=cardChecklistPrompt(checklistRows);
     const conversationRows=commentReply?await this.db.query<{author_name:string;body:string}>(
       `SELECT COALESCE(c.author_label,u.name) AS author_name,c.body
        FROM comments c JOIN users u ON u.id=c.author_id
        WHERE c.card_id=$1 ORDER BY c.created_at ASC,c.id ASC`,[cardId]):[];
-    const conversationPrompt=commentReply
-      ? `\n\nCONVERSA COMPLETA DE COMENTÁRIOS DESTE CARTÃO (em ordem cronológica; use todas as mensagens como contexto):\n${conversationRows.map(row=>`${row.author_name}:\n${row.body}`).join('\n\n')||'(sem comentários anteriores)'}\n\nConsidere o histórico inteiro, mesmo quando partes dele se repetirem.`
-      : '';
+    const conversationPrompt=cardConversationPrompt(conversationRows,Boolean(commentReply));
     const initialCommentIsAlreadyInHistory=commentReply&&conversationRows.some(row=>row.body===additional);
     let previousSessionId:string|null=null;let continuing=Boolean(resume?.codex_session_id);
-    const executionGuidance='Use o histórico anterior como referência e confira o estado atual dos arquivos e das verificações; não presuma que uma execução anterior concluiu ou validou o trabalho. Implemente somente a solicitação atual e os itens pendentes da checklist deste cartão. Não execute checklists dos cartões de contexto nem repita trabalho já comprovado. Implemente a solicitação nesta execução. Você pode editar arquivos, executar builds e verificações adequadas e respeitar as regras de ciclo de vida do projeto: só reinicie serviços quando o usuário solicitar explicitamente. Se alguma coisa bugar durante a execução, identifique a causa, corrija o problema e retome a solicitação até concluir ou registrar claramente o bloqueio. Não encerre com a execução pendente nem publique alterações sem pedido explícito do usuário. TRABALHO LONGO E RETOMADA: divida solicitações grandes em etapas pequenas, independentes e verificáveis; conclua e registre cada etapa no artefato persistente apropriado antes de iniciar a próxima. Não concentre muitas demandas, verificações ou alterações em um único bloco longo. Antes de repetir uma etapa após interrupção, confira arquivos, histórico e verificações para reaproveitar o progresso válido e evitar efeitos duplicados. Envie progresso curto em cada marco e, se o limite da execução se aproximar, deixe um checkpoint explícito com o que foi concluído, o próximo passo e os riscos, para a próxima execução continuar dali. ECONOMIA DE DADOS: use o histórico e a descrição como contexto sem repeti-los na resposta; envie mensagens de progresso curtas; não copie arquivos completos, diffs ou saídas de terminal para a resposta. Em comandos de validação longos, grave a saída em arquivo temporário, mostre apenas sucesso/falha e, se falhar, apresente somente as linhas relevantes do erro. Seja breve, salvo quando o usuário pedir detalhes.';
+    const executionGuidance=cardExecutionGuidance;
     const selectedLinkedCards=await linkedCardContexts(this.db,cardId,userId);
     const contextsPrompt=cardContextsPrompt(selectedLinkedCards);
     const selectedSkillConfig=traceEnabled?await this.db.one<{skills:string[];agent:string|null}>('SELECT skills,agent FROM card_execution_configs WHERE card_id=$1',[cardId]):null;
@@ -481,22 +476,22 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         [commentReply.comment_id]);
       promptImages.push(...commentImages.map(row=>({name:row.name,mimeType:row.mime_type,data:row.data})));
     }
-    const imagePrompt=promptImages.length?`\n\nIMAGENS ANEXADAS AO CARTÃO: ${promptImages.length} arquivo(s) de imagem foram anexados ao cartão e estão disponíveis visualmente nesta solicitação. Analise seu conteúdo junto com o texto e identifique os elementos visuais solicitados.`:'';
+    const imagePrompt=cardImagesPrompt(promptImages.length);
     const summaryLineLimit=card.ai_execution_mode==='planning'?null:10;
-    const summaryInstruction=`\n\nFORMATO FINAL OBRIGATÓRIO:\nDepois da implementação, responda em português com no máximo 5 tópicos curtos, sem repetir o prompt, o histórico, arquivos inteiros ou logs. Em seguida, encerre com um resumo objetivo e didático${summaryLineLimit===null?'':' em até 10 linhas físicas (use menos quando bastar)'}, exatamente neste bloco:\n${summaryStart}\n${summaryLineLimit===null?'[resumo objetivo e didático, sem limite de linhas]':'[resumo em até 10 linhas]'}\n[[ORBIT_COMMIT_TYPE]]\n[um tipo Conventional Commit em minúsculas, como feat, fix, chore, docs, refactor, test ou outro tipo apropriado]\n[[ORBIT_COMMIT_SUMMARY]]\n[descrição simples e objetiva do que foi feito, em uma única linha, sem prefixo de tipo]\n${summaryEnd}\nNão escreva nada depois do marcador final. Relate o que foi feito e o resultado das verificações; não invente resultados.`;
+    const summaryInstruction=cardSummaryInstruction(summaryLineLimit);
     const questionMode=Boolean(resume)||card.ai_execution_mode==='question';
     const initialQuestion=questionMode&&!resume;
     const modeGuidance=questionMode?`\n\n${questionGuidance(Boolean(resume))}${resume?`\n\nPERGUNTA ANTERIOR:\n${resume.output}`:''}`:'';
-    const delegationGuidance=multipleAgents?'\n\nDELEGAÇÃO PARA MÚLTIPLOS AGENTES: a execução iniciou com suporte nativo do Codex a subagentes. Primeiro avalie se há frentes independentes cuja divisão deve reduzir tanto o tempo total quanto o uso total de tokens, incluindo coordenação e integração. Se não houver essa vantagem clara, execute em sequência sem criar subagentes. Se delegar, use a menor quantidade necessária, atribua escopos de arquivos sem sobreposição e critérios claros, mantenha este agente como integrador, revise todo resultado e preserve integralmente o escopo de escrita e as verificações obrigatórias do projeto. A delegação nunca amplia permissões nem escopo.':'';
+    const delegationGuidance=cardDelegationGuidance(multipleAgents);
     const developmentGuidance=orbitDevelopmentGuidance(Boolean(currentProject.is_internal_orbit||existsSync(resolve(localPath,'orbit.workspace.json'))||existsSync(resolve(localPath,'orbit.shared-lock.json'))),multipleAgents);
-    const makePrompt=()=>(continuing
-      ? `${executionGuidance}${delegationGuidance}${developmentGuidance}\n\nContinue a conversa deste cartão. A descrição atual é a fonte de requisitos; só altere o projeto quando a mensagem pedir. ${commentReply?'A conversa completa já está nesta sessão; use-a como contexto e processe somente o comentário novo abaixo. ':''}Esta orientação substitui instruções anteriores da sessão que impeçam a implementação ou a validação local.\n\nCARTÃO: ${card.title}${skillsPrompt}\n\nDESCRIÇÃO ATUAL:\n${card.description||card.title}${imagePrompt}${contextsPrompt}${checklistPrompt}${commentReply?'':conversationPrompt}\n\n${commentReply?'NOVA MENSAGEM DO COMENTÁRIO':'NOVA INSTRUÇÃO'}:\n${additional||'Continue a implementação e informe o próximo resultado.'}${summaryInstruction}`
-      : `${executionGuidance}${delegationGuidance}${developmentGuidance}\n\nVocê está iniciando a sessão de prompt da Orbita no projeto selecionado. Trabalhe somente dentro do diretório atual.\n\nCARTÃO: ${card.title}${skillsPrompt}\n\nINSTRUÇÃO PRINCIPAL:\n${card.description||card.title}${imagePrompt}${contextsPrompt}${checklistPrompt}${conversationPrompt}${additional&&!initialCommentIsAlreadyInHistory?`\n\n${commentReply?'COMENTÁRIO INICIAL':'INSTRUÇÃO ADICIONAL'}:\n${additional}`:''}${summaryInstruction}`)+modeGuidance;
+    const makePrompt=()=>buildCardPrompt({continuing,commentReply:Boolean(commentReply),card,executionGuidance,delegationGuidance,developmentGuidance,skillsPrompt,imagePrompt,contextsPrompt,checklistPrompt,conversationPrompt,additional,initialCommentIsAlreadyInHistory:Boolean(initialCommentIsAlreadyInHistory),summaryInstruction,modeGuidance});
     let prompt=redact(makePrompt());
     if(checkoutRequest){
       if(projectChecks.length)fail('Verificações requerem provisionamento seguro antes de executar em worktree isolada.',409);
       await validateIsolationRequest({id:currentProject.id,root:localPath,workspace_id:card.workspace_id},checkoutRequest);
     }
+    let semanticSelection=resume?semanticSelectionForManifest(contextRecord?.manifest):undefined;
+    const memorySelection=resume?operationalMemorySelection(contextRecord?.manifest):newOperationalMemorySelection();
     const identityFor=(id:string)=>executionContextIdentity('card_ai_runs',id,card,currentProject.id,userId,'codex',questionMode?'prompt_question':'prompt');
     const sessionBinding={mode:resume?'resume_same_run':'new_session',requestedSessionHash:resume?.codex_session_id?hashContextText(resume.codex_session_id):null,parentContextFingerprint:contextRecord?.manifest.fingerprint??null};
     const compilationTurn=contextRecord?contextRecord.turn+1:0;
@@ -555,14 +550,17 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         // Whole comment records are optional history. The current instruction is always mandatory above.
         conversation.forEach((row,index)=>add(`history-${index}`,'history',['prompt:conversation'],JSON.stringify(row),false,'historical'));
         add('images','dependencies',['prompt:images'],images.length?`${images.length} imagens anexadas são entregues separadamente. Seu custo de tokens não é conhecido; o orçamento limita apenas o texto controlado pelo Orbita.`:'');
-        const retrieval=knowledgePolicy?await prepareProjectKnowledge({projects:this.projectRegistry,project:selectedProject,user:userId,scope,permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard}):null;
+        const retrieval=knowledgePolicy?await prepareProjectKnowledge({projects:this.projectRegistry,project:selectedProject,user:userId,scope,permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null;
+        semanticSelection=retrieval?.result.semantic??null;
         if(retrieval){for(const source of retrieval.sources){const existing=sources.find(s=>s.id===source.id);if(existing){if(existing.contentHash!==source.contentHash)throw new Error('Uma fonte recuperada divergiu do contexto explícito.');if(existing.version===null)existing.version=source.version;}else sources.push(source);}blocks.push(...retrieval.blocks);}
+        const memory=await retrieveOperationalMemory(this.db,scope,selectedProject.config.operational_memory===true?memorySelection:null);
+        if(memory){sources.push(...memory.sources);blocks.push(...memory.blocks);}
         const compilation=compileContext({identity:scope,turn:compilationTurn,sources,blocks,policy:compilerPolicy});
         if(compilation.status!=='ready')throw new Error('Compilação de contexto bloqueada: '+compilation.blockers.join('; '));
         const metadata=compilationMetadata(compilation);
         if(bridgePolicy===undefined)bridgePolicy=contextBridgePolicyFromHost(metadata,undefined,retrieval?{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}:undefined);
         if(bridgePolicy&&hashContextValue(contextBridgePolicyFromHost(metadata,bridgePolicy.knowledge?process.env:{...process.env,ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED:'0'},retrieval?{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}:undefined))!==hashContextValue(bridgePolicy))throw new Error('A política do Bridge mudou durante a execução.');
-        return {sources,configuration:bridgeConfiguration({...promptConfiguration(),contextCompilation:metadata,...(retrieval?{knowledgeRetrieval:{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}}:{})},bridgePolicy),assemblyPolicy:compilerPolicy.id,prompt:compilation.text};
+        return {sources,configuration:bridgeConfiguration({...promptConfiguration(),contextCompilation:metadata,...(memory?{operationalMemory:memory.metadata}:{}),...(retrieval?{knowledgeRetrieval:{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}}:{})},bridgePolicy),assemblyPolicy:compilerPolicy.id,prompt:compilation.text};
       }
       if(bridgePolicy===undefined)bridgePolicy=contextBridgePolicyFromHost(undefined);
       return {sources,configuration:promptConfiguration(),assemblyPolicy:'orbit-prompt-sessions/1',prompt};

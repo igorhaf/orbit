@@ -52,6 +52,63 @@ test('registry identifies only incorporated resources and explicit optional omis
   }finally{await f.cleanup()}
 });
 
+test('project catalog observes each document once, retains versions and filters unauthorized references',async()=>{
+  const f=await fixture();try{
+    for(const directory of ['agents','rules','knowledge'])await mkdir(join(f.root,'.orbit',directory));
+    for(const id of ['developer','reviewer','tester'])await writeFile(join(f.root,'.orbit/agents',id+'.md'),'---\nskills: [selected]\nrules: [private]\n---\nAgent body');
+    await writeFile(join(f.root,'.orbit/rules/private.md'),'---\npermissions: [filesystem.write]\n---\nPRIVATE RULE BODY');
+    await writeFile(join(f.root,'.orbit/knowledge/guide.md'),'Guide body');
+    const reads:string[]=[];
+    const original=f.registry.document.bind(f.registry);
+    f.registry.document=async(project,kind,id)=>{reads.push(`${kind}/${id}`);return original(project,kind,id)};
+    const project=await f.registry.get('project','actor');
+    assert.equal(reads.length,7);
+    assert.equal(new Set(reads).size,7);
+    const catalog=f.registry.contextCatalog(project,'actor',['filesystem.read'],{workspaceId:'workspace'});
+    assert.equal(catalog.resources.length,6);
+    assert.equal(catalog.resources.some(item=>item.resource.id==='private'),false);
+    const developer=catalog.resources.find(item=>item.resource.id==='developer')!;
+    assert.deepEqual(developer.reference.dependencies,['document:skills/selected']);
+    assert.equal(developer.reference.scope.workspaceId,'workspace');
+    assert.match(developer.reference.version,/^sha256:[a-f0-9]{64}$/);
+    assert.doesNotMatch(JSON.stringify(catalog),/PRIVATE RULE BODY|Agent body|Guide body/);
+    assert.equal(f.registry.contextCatalog(project,'actor',['filesystem.read'],{workspaceId:'workspace'}).catalogHash,catalog.catalogHash);
+    assert.equal(reads.length,7);
+    assert.throws(()=>f.registry.contextCatalog(project,'another-actor',['filesystem.read']),/escopo/);
+    assert.equal(f.registry.contextCatalog(project,'actor',[]).resources.length,0);
+    await writeFile(join(f.root,'.orbit/knowledge/guide.md'),'Revised guide');
+    const updated=await f.registry.get('project','actor');
+    assert.notEqual(f.registry.contextCatalog(updated,'actor',['filesystem.read'],{workspaceId:'workspace'}).catalogHash,catalog.catalogHash);
+  }finally{await f.cleanup()}
+});
+
+test('card context revalidation uses one authorized query for all selected cards',async()=>{
+  const f=await fixture();try{
+    const ids=['00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000003'];
+    let calls=0;
+    f.db.query=async(sql,params)=>{
+      calls++;
+      assert.match(sql,/authorized_board_members/);assert.match(sql,/vault_items/);assert.deepEqual(params,[ids,'actor']);
+      return [{id:ids[0],title:'Current',description:'Reference',card_revision:2,workspace_id:'workspace'},{id:ids[1],title:'Other',description:'Private',card_revision:3,workspace_id:'another-workspace'}] as never;
+    };
+    const sources=ids.map(id=>f.registry.contextSource(f.project,'actor',{workspaceId:'workspace'},{id:'card:'+id,type:'related_card',origin:'linked_card',resourceId:id,version:'1',contentHash:hashContextValue({title:'Old',description:'Reference'}),availability:'available',required:true,selectionReason:'linked_card',dependencies:[],trust:'documental'}));
+    const observed=await f.registry.revalidateSelection(f.project,'actor',sources,{workspaceId:'workspace'});
+    assert.equal(calls,1);assert.deepEqual(observed.map(item=>item.availability),['available','unavailable','unavailable']);
+    assert.equal(observed[0].version,'2');assert.equal(observed[1].contentHash,null);assert.equal(observed[2].contentHash,null);
+  }finally{await f.cleanup()}
+});
+
+test('explicit rule and knowledge selections enforce their declared permissions',async()=>{
+  const f=await fixture();try{
+    for(const kind of ['rules','knowledge']){
+      await mkdir(join(f.root,'.orbit',kind));
+      await writeFile(join(f.root,'.orbit',kind,'restricted.md'),'---\npermissions: [filesystem.write]\n---\nRestricted content');
+    }
+    const project=await f.registry.get('project','actor');
+    for(const kind of ['rules','knowledge'])await assert.rejects(()=>f.builder.build(project,{...f.config,context:{...f.config.context,[kind]:['restricted']}},f.card,'actor'),/exige filesystem.write/);
+  }finally{await f.cleanup()}
+});
+
 test('changes to unselected documents do not change selected source semantics',async()=>{
   const f=await fixture();try{
     const first=await f.builder.build(f.project,f.config,f.card,'actor');
@@ -110,6 +167,9 @@ test('skill prompt provenance follows the actual selected bodies and selection a
     const built=await f.registry.skillPrompt('project','actor',[],'developer',{workspaceId:'workspace'},project);
     assert.match(built.text,/Use selected content/);assert.doesNotMatch(built.text,/Agent body/);
     assert.ok(built.sources.some(source=>source.id==='document:agents/developer'&&source.provenance?.selectionOnly===true));
+    const principal=await f.registry.skillPrompt('project','actor',[],'developer',{workspaceId:'workspace'},project,'developer');
+    assert.match(principal.text,/Agente principal do projeto: developer/);
+    assert.ok(principal.sources.some(source=>source.id==='document:agents/developer'&&source.selectionReason==='principal_agent'&&source.provenance?.selectionOnly!==true));
     assert.equal(built.sources.find(source=>source.id==='document:skills/selected')?.availability,'available');
   }finally{await f.cleanup()}
 });
@@ -152,3 +212,16 @@ test('selected related cards cannot cross the authorized workspace',async()=>{
 });
 
 test('resolved default executor has the same effective configuration fingerprint as explicit selection',async()=>{const f=await fixture();try{const first=await f.builder.build(f.project,{...f.config,executor:null},f.card,'actor');const second=await f.builder.build(f.project,{...f.config,executor:first.executor},f.card,'actor');assert.equal(first.configuration.executionConfigHash,second.configuration.executionConfigHash);assert.equal(first.prompt,second.prompt);}finally{await f.cleanup()}});
+
+
+test('plugin determinístico preserva permissões de leitura sem herdar skills de implementação',async()=>{
+  const f=await fixture();try{
+    await writeFile(join(f.root,'.orbit/skills/selected.md'),'---\nid: selected\npermissions: [filesystem.write]\n---\nImplementação');
+    const config={...f.config,executor:'plugin',action:'execute'};
+    const context=await f.builder.build(f.project,config,f.card,'actor');
+    assert.equal(context.executor,'plugin');
+    assert.ok(!context.resources.some(source=>source.kind==='skill'));
+    await assert.rejects(f.builder.build(f.project,{...config,skills:['selected']},f.card,'actor'),/filesystem.write/);
+    await assert.rejects(f.builder.build(f.project,{...config,executor:'codex'},f.card,'actor'),/filesystem.write/);
+  }finally{await f.cleanup()}
+});

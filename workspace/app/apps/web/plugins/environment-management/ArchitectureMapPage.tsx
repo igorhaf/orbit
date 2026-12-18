@@ -5,7 +5,9 @@ import Link from 'next/link';
 import {Activity,ArrowRight,ArrowDown,RefreshCw,Server,ShieldCheck,Workflow} from 'lucide-react';
 import {AccessShell,accessPanel as panel} from '@/components/access-shell';
 import {AuthScreen} from '@/components/auth-screen';
-import {api,type User} from '@/lib/api';
+import {OrbitLoadingState} from '@/components/orbit-loading-state';
+import {api,clearSession,getToken,getUser,type User} from '@/lib/api';
+import {ArchitectureRegistryPanel} from './ArchitectureRegistryPanel';
 
 type RuntimeComponent={kind:'api'|'web';status:string;unitStatus?:string};
 type Application={id:string;name:string;status:string;health:string;components:RuntimeComponent[]};
@@ -105,9 +107,9 @@ function EnvironmentNode({app,rag}:{app:Application;rag?:RagEnvironment}){
 }
 
 export default function ArchitectureMapPage(){
- const [user,setUser]=useState<User|null>(null),[overview,setOverview]=useState<Overview|null>(null),[operations,setOperations]=useState<Operations|null>(null),[rag,setRag]=useState<RagReport|null>(null);
+ const [user,setUser]=useState<User|null>(null),[sessionResolved,setSessionResolved]=useState(false),[overview,setOverview]=useState<Overview|null>(null),[operations,setOperations]=useState<Operations|null>(null),[rag,setRag]=useState<RagReport|null>(null);
  const [runtimeObservedAt,setRuntimeObservedAt]=useState(''),[ragObservedAt,setRagObservedAt]=useState(''),[runtimeError,setRuntimeError]=useState(''),[ragError,setRagError]=useState(''),[refreshToken,setRefreshToken]=useState(0);
- useEffect(()=>{let alive=true;void api<User>('/auth/me').then(value=>{if(alive)setUser(value)}).catch(()=>undefined);return()=>{alive=false}},[]);
+ useEffect(()=>{let alive=true;const cached=getUser();if(!getToken()){queueMicrotask(()=>{if(alive)setSessionResolved(true)});return()=>{alive=false}}void api<User>('/auth/me').then(value=>{if(alive)setUser(value)}).catch(error=>{if(!alive)return;const status=(error as Error&{status?:number}).status;if(status===401||status===403)clearSession();else if(cached)setUser(cached)}).finally(()=>{if(alive)setSessionResolved(true)});return()=>{alive=false}},[]);
  useEffect(()=>{
   let alive=true,inFlight=false;
   const load=async()=>{
@@ -134,6 +136,7 @@ export default function ArchitectureMapPage(){
  const apps=overview?.applications||emptyApplications;
  const ragById=useMemo(()=>new Map((rag?.environments||[]).map(env=>[env.id,env])),[rag]);
  const orderedApps=useMemo(()=>{const order=['orbit','orbit-dev','gastro-oceanica','rumo','safdoulas','suinda','adope'];return [...apps].sort((a,b)=>{const ai=order.indexOf(a.id),bi=order.indexOf(b.id);return (ai<0?99:ai)-(bi<0?99:bi)})},[apps]);
+ if(!sessionResolved)return <OrbitLoadingState/>;
  if(!user)return <AuthScreen onDone={setUser}/>;
  const workspace=apps.find(app=>app.id==='orbit'),forge=apps.find(app=>app.id==='orbit-dev');
  const workspaceRag=ragForApp(workspace,ragById),forgeRag=ragForApp(forge,ragById),recentJobs=(operations?.jobs||[]).filter(job=>activeJobStatuses.has(job.status));
@@ -143,13 +146,14 @@ export default function ArchitectureMapPage(){
  return <AccessShell user={user} title="Arquitetura em tempo real">
   <header className="flex flex-wrap items-end justify-between gap-4"><div><p className="max-w-3xl text-sm text-[#626f86]">Mapa macro da plataforma: o Workspace registra demandas, o Forge executa e concilia, e o Core valida a base limpa. Os estados dentro dos componentes são atualizados continuamente.</p><div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#626f86]" aria-live="polite"><span>Runtimes: {runtimeObservedAt?`atualizado ${new Date(runtimeObservedAt).toLocaleTimeString('pt-BR')}`:'conectando'} · a cada 5 s</span><span>IA e contexto: {ragObservedAt?`atualizado ${new Date(ragObservedAt).toLocaleTimeString('pt-BR')}`:'conectando'} · a cada 10 s</span></div></div><button type="button" onClick={()=>setRefreshToken(value=>value+1)} className="min-h-11 rounded-lg border border-[#c1c7d0] bg-white px-4 text-sm font-semibold"><RefreshCw size={15} className="mr-2 inline"/>Atualizar</button></header>
   {(runtimeError||ragError)&&<p role="status" className="rounded-lg border border-[#f5cd47] bg-[#fff7d6] p-3 text-sm text-[#7f5f01]">Telemetria parcialmente indisponível. Os últimos dados recebidos permanecem visíveis; sem sinal não significa disponível. {runtimeError||ragError}</p>}
+  <ArchitectureRegistryPanel health={{workspace:workspace?.status,forge:forge?.status,rumo:apps.find(app=>app.id==='rumo')?.status,gastro:apps.find(app=>app.id==='gastro-oceanica')?.status}}/>
   {overview&&<section className="grid gap-3 sm:grid-cols-3" aria-label="Resumo da arquitetura"><Summary icon={<Server size={17}/>} label="Disponíveis" value={`${healthy}/${apps.length}`} detail="Runtimes com frontend e backend ativos"/><Summary icon={<Activity size={17}/>} label="Em atenção" value={attention} detail="Parados, degradados ou sem conclusão"/><Summary icon={<Workflow size={17}/>} label="Jobs operacionais" value={operations?recentJobs.length:'—'} detail={recentJobs.length?recentJobs.slice(0,2).map(job=>`${job.operation} · ${job.target} · ${job.status}`).join(' | '):operations?'Nenhum job ativo':'Sem sinal do Workspace'}/></section>}
   <section className="space-y-3" aria-labelledby="architecture-title"><header><h2 id="architecture-title" className="text-lg font-bold">Arquitetura operacional</h2><p className="text-sm text-[#626f86]">Um mapa único: produtos e runtimes no mesmo contêiner, com o ciclo de desenvolvimento ligado à camada de execução.</p></header>
    <div className="relative space-y-5 rounded-xl border-2 border-[#c1c7d0] bg-[#f1f2f4] p-4 pt-6 sm:p-6 sm:pt-6"><span className="absolute -top-3 left-4 rounded bg-[#f1f2f4] px-2 text-xs font-bold uppercase tracking-wide text-[#44546f]">ORBITA · MAPA DE ARQUITETURA</span>
     <div className="rounded-lg border border-[#c1c7d0] bg-white p-3 sm:p-4">
      <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-[#44546f]">Ciclo de desenvolvimento · demanda → execução → validação</h3>
      <div className="overflow-x-auto"><div className="grid items-stretch gap-1 md:min-w-[1080px] md:grid-cols-[minmax(0,0.8fr)_34px_minmax(0,1.2fr)_34px_minmax(0,1.2fr)_34px_minmax(0,0.9fr)]">
-     <DiagramNode step="01 · Entrada" title="Usuários e demandas" subtitle="Solicitação registrada em quadro de projeto" tone="passive" stateText="Origem"><Signal label="Vínculo" value="Um quadro por projeto" tone="passive"/><Signal label="Execução de código" value="Somente pelo Forge" tone="passive"/></DiagramNode>
+     <DiagramNode step="01 · Entrada" title="Usuários e demandas" subtitle="Solicitação registrada em quadro de projeto" tone="passive" stateText="Origem"><Signal label="Vínculo" value="Vários quadros por projeto" tone="passive"/><Signal label="Execução de código" value="Somente pelo Forge" tone="passive"/></DiagramNode>
      <DiagramConnector label="demanda"/>
      <DiagramNode step="02 · Interface" title="Workspace" subtitle="Grupos, quadros e acompanhamento" tone={workspaceTone} stateText={runtimeStatusLabel(workspace?.status)}>
       <Signal label="Frontend" value={applicationComponent(workspace,'web')?.status==='healthy'?'Disponível':applicationComponent(workspace,'web')?.status==='unhealthy'?'Indisponível':'Sem sinal'} tone={applicationComponent(workspace,'web')?.status==='healthy'?'healthy':applicationComponent(workspace,'web')?.status==='unhealthy'?'down':'unknown'}/>

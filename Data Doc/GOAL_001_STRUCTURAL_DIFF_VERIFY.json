@@ -1,0 +1,316 @@
+{
+  "ok": true,
+  "verificationStatus": "passed",
+  "mode": "impact",
+  "shared": {
+    "operation": "check",
+    "written": false,
+    "ok": true,
+    "packages": [
+      {
+        "id": "@orbit/core-source",
+        "version": "1.19.91",
+        "integrity": "35128f41c01495ae977d172408134aa3432b9ae607482d6f4f3180563052f922",
+        "fileCount": 396
+      },
+      {
+        "id": "@orbit/ui-source",
+        "version": "1.4.151",
+        "integrity": "fa8d0df3786572b24a1b766b66cdc9363a6ad34858c30e43e4cb1b683fad8c92",
+        "fileCount": 139
+      },
+      {
+        "id": "@orbit/cards-source",
+        "version": "1.2.14",
+        "integrity": "874811105f84f38de8a8b93a3c02b1a656c1768d4d88fcc37b7466d5e852ff5c",
+        "fileCount": 31
+      },
+      {
+        "id": "@orbit/observability-source",
+        "version": "1.0.20",
+        "integrity": "4ee4aee8bc506dceaa8337746d9d1958879c024c33a4c9e4e7a8bfcccfd57877",
+        "fileCount": 2
+      },
+      {
+        "id": "@orbit/prompts-source",
+        "version": "1.0.19",
+        "integrity": "81bb8436c414e5a65709240b82f6c4e82335d4f08c5bf02920855cac99253b20",
+        "fileCount": 18
+      }
+    ],
+    "updates": [],
+    "locks": [],
+    "diagnostics": []
+  },
+  "catalog": {
+    "ok": true,
+    "diagnostics": [],
+    "runtimes": [
+      {
+        "id": "dev",
+        "pluginCount": 68
+      },
+      {
+        "id": "prod",
+        "pluginCount": 56
+      },
+      {
+        "id": "gastro-oceanica",
+        "pluginCount": 56
+      },
+      {
+        "id": "rumo",
+        "pluginCount": 60
+      }
+    ]
+  },
+  "changedFiles": [
+    "packages/orbit-core/src/execution/model-router.ts"
+  ],
+  "conservative": false,
+  "structural": {
+    "analyzedFiles": 1,
+    "unavailableFiles": 0,
+    "changedSymbols": 16,
+    "contractChanges": 8,
+    "implementationChanges": 16,
+    "migrations": 0
+  },
+  "testSelection": {
+    "unit": [
+      "forge/app/apps/api/dev-watch.spec.ts",
+      "forge/app/apps/api/src/execution/execution-decision.spec.ts",
+      "forge/app/apps/api/src/execution/execution.controller.spec.ts",
+      "forge/app/apps/api/src/execution/execution.spec.ts",
+      "forge/app/apps/api/src/execution/model-router.spec.ts",
+      "forge/app/apps/api/src/pending-fixes.spec.ts",
+      "forge/app/apps/api/src/plugins/codex-ide/forge-gateway.spec.ts",
+      "forge/app/apps/api/src/prompt-question.spec.ts",
+      "workspace/app/apps/api/src/execution/execution-decision.spec.ts",
+      "workspace/app/apps/api/src/execution/execution.controller.spec.ts",
+      "workspace/app/apps/api/src/execution/execution.spec.ts",
+      "workspace/app/apps/api/src/execution/model-router.spec.ts",
+      "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.sessions.spec.ts",
+      "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.spec.ts",
+      "products/gastro-oceanica/app/apps/api/src/execution/execution-decision.spec.ts",
+      "products/gastro-oceanica/app/apps/api/src/execution/execution.controller.spec.ts",
+      "products/gastro-oceanica/app/apps/api/src/execution/execution.spec.ts",
+      "products/gastro-oceanica/app/apps/api/src/execution/model-router.spec.ts",
+      "products/rumo/app/apps/api/src/execution/execution-decision.spec.ts",
+      "products/rumo/app/apps/api/src/execution/execution.controller.spec.ts",
+      "products/rumo/app/apps/api/src/execution/execution.spec.ts",
+      "products/rumo/app/apps/api/src/execution/model-router.spec.ts",
+      "products/rumo/app/apps/api/src/pending-fixes.spec.ts",
+      "products/rumo/app/apps/api/src/prompt-question.spec.ts"
+    ],
+    "integration": [
+      "forge/app/apps/api/src/execution/execution.integration.spec.ts",
+      "workspace/app/apps/api/src/execution/execution.integration.spec.ts",
+      "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.integration.spec.ts",
+      "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.reconciliation.integration.spec.ts",
+      "products/gastro-oceanica/app/apps/api/src/execution/execution.integration.spec.ts",
+      "products/rumo/app/apps/api/src/execution/execution.integration.spec.ts"
+    ],
+    "browser": [],
+    "tooling": []
+  },
+  "checks": [
+    {
+      "id": "plugin-compatibility",
+      "cwd": ".",
+      "command": [
+        "node",
+        "scripts/verify-plugin-compatibility.mjs"
+      ],
+      "reason": "Common plugin contracts must remain compatible across runtimes.",
+      "status": "passed",
+      "elapsedMs": 481,
+      "evidence": ".orbit/cache/checks/b5f60559dfceeed2db214c54b6ccef81f01c608188543365f6e9401703c4f8c4-74f11a7e-3b53-407b-9fb0-83c62a040c0a.json",
+      "key": "b5f60559dfceeed2db214c54b6ccef81f01c608188543365f6e9401703c4f8c4",
+      "evidenceHash": "ccb07a4a0e6c915feb00e5a1e0b827bcaf7bbc706db0adc2869fb3a0b4fe38ba",
+      "executedAt": "2026-12-18T11:26:24.265Z"
+    },
+    {
+      "id": "dev:api:typecheck",
+      "cwd": "forge/app",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "apps/api/tsconfig.json"
+      ],
+      "reason": "API source or a dependency changed.",
+      "status": "passed",
+      "elapsedMs": 8971,
+      "evidence": ".orbit/cache/checks/264e6c21ce8bc0aa7193d6e52d80987a475a89499207883cafbee5239ba16ac9-ff932e88-a89b-413e-b14e-cd9ff2bee3ed.json",
+      "key": "264e6c21ce8bc0aa7193d6e52d80987a475a89499207883cafbee5239ba16ac9",
+      "evidenceHash": "7aec4b28d18c45138ef9ff35db2bb2ae39e18ffb589ca5bde1d7ce9c55fc740d",
+      "executedAt": "2026-12-18T11:26:33.442Z"
+    },
+    {
+      "id": "dev:unit:affected",
+      "cwd": "forge/app",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "apps/api/dev-watch.spec.ts",
+        "apps/api/src/execution/execution-decision.spec.ts",
+        "apps/api/src/execution/execution.controller.spec.ts",
+        "apps/api/src/execution/execution.spec.ts",
+        "apps/api/src/execution/model-router.spec.ts",
+        "apps/api/src/pending-fixes.spec.ts",
+        "apps/api/src/plugins/codex-ide/forge-gateway.spec.ts",
+        "apps/api/src/prompt-question.spec.ts"
+      ],
+      "reason": "These test files import affected code.",
+      "env": {
+        "TSX_TSCONFIG_PATH": "apps/api/tsconfig.json"
+      },
+      "status": "passed",
+      "elapsedMs": 9423,
+      "evidence": ".orbit/cache/checks/6020030182a2bdc0fd9d17339852f3465ba2518b321a602aa1daa1ef18f46c01-c90353de-1ec3-4c6f-b029-4b1b9907eb2c.json",
+      "key": "6020030182a2bdc0fd9d17339852f3465ba2518b321a602aa1daa1ef18f46c01",
+      "evidenceHash": "c6bb03f7ceb56dc448728b7a50cf3b2ece17c71e52d1bb30c68b3237f61c8d63",
+      "executedAt": "2026-12-18T11:26:43.071Z"
+    },
+    {
+      "id": "prod:api:typecheck",
+      "cwd": "workspace/app",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "apps/api/tsconfig.json"
+      ],
+      "reason": "API source or a dependency changed.",
+      "status": "passed",
+      "elapsedMs": 13603,
+      "evidence": ".orbit/cache/checks/f2fb93ca7a886ffeaf438fdc14842908ec4be424555112d14c07ff0e3ba6cfd4-6fb3b2a0-65de-4063-91f4-4ae24ac2d616.json",
+      "key": "f2fb93ca7a886ffeaf438fdc14842908ec4be424555112d14c07ff0e3ba6cfd4",
+      "evidenceHash": "4efae6e0472a2595c123b1f1eb166ec444af52503f81d5e419022a2f9cf93306",
+      "executedAt": "2026-12-18T11:26:56.928Z"
+    },
+    {
+      "id": "prod:unit:affected",
+      "cwd": "workspace/app",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "apps/api/src/execution/execution-decision.spec.ts",
+        "apps/api/src/execution/execution.controller.spec.ts",
+        "apps/api/src/execution/execution.spec.ts",
+        "apps/api/src/execution/model-router.spec.ts",
+        "apps/api/src/plugins/codex-ide/codex-ide.sessions.spec.ts",
+        "apps/api/src/plugins/codex-ide/codex-ide.spec.ts"
+      ],
+      "reason": "These test files import affected code.",
+      "env": {
+        "TSX_TSCONFIG_PATH": "apps/api/tsconfig.json"
+      },
+      "status": "passed",
+      "elapsedMs": 6437,
+      "evidence": ".orbit/cache/checks/d2224aeeac06756c222f4aaa537658eb60e42c115c16bf23b876c4d0e48c9fa0-b86570d8-c175-4ce7-960c-a77357b19062.json",
+      "key": "d2224aeeac06756c222f4aaa537658eb60e42c115c16bf23b876c4d0e48c9fa0",
+      "evidenceHash": "216fd5a667496c293e864323f40113b7a36e8b75f3bc7e1bfd74b0dcff709504",
+      "executedAt": "2026-12-18T11:27:03.590Z"
+    },
+    {
+      "id": "gastro-oceanica:api:typecheck",
+      "cwd": "products/gastro-oceanica/app",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "apps/api/tsconfig.json"
+      ],
+      "reason": "API source or a dependency changed.",
+      "status": "passed",
+      "elapsedMs": 12034,
+      "evidence": ".orbit/cache/checks/ea7020a7a2570a1638d63e0b1cdd261945030a327c34f631caeb00e061a22848-9ab61592-f800-4551-89eb-b8e76e40a2b6.json",
+      "key": "ea7020a7a2570a1638d63e0b1cdd261945030a327c34f631caeb00e061a22848",
+      "evidenceHash": "c72412dceb33b39f040ea00432b939abeabfe928c35933c0588c21009ad12850",
+      "executedAt": "2026-12-18T11:27:15.865Z"
+    },
+    {
+      "id": "gastro-oceanica:unit:affected",
+      "cwd": "products/gastro-oceanica/app",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "apps/api/src/execution/execution-decision.spec.ts",
+        "apps/api/src/execution/execution.controller.spec.ts",
+        "apps/api/src/execution/execution.spec.ts",
+        "apps/api/src/execution/model-router.spec.ts"
+      ],
+      "reason": "These test files import affected code.",
+      "env": {
+        "TSX_TSCONFIG_PATH": "apps/api/tsconfig.json"
+      },
+      "status": "passed",
+      "elapsedMs": 5716,
+      "evidence": ".orbit/cache/checks/ca50fdb846fbc4f5226be3ca29f1bc4847eea87dfffedee64c344cddb953872b-20747576-9ade-45c4-8a9f-9984fe9b2675.json",
+      "key": "ca50fdb846fbc4f5226be3ca29f1bc4847eea87dfffedee64c344cddb953872b",
+      "evidenceHash": "1cc9ff8e57483078d574edac837b59e99a444dc9a207e0bd20b4a6018a449bbb",
+      "executedAt": "2026-12-18T11:27:21.825Z"
+    },
+    {
+      "id": "rumo:api:typecheck",
+      "cwd": "products/rumo/app",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "apps/api/tsconfig.json"
+      ],
+      "reason": "API source or a dependency changed.",
+      "status": "passed",
+      "elapsedMs": 28231,
+      "evidence": ".orbit/cache/checks/845071a5e0c7c212c267abcfecb53c395a39242da94ea62a273e1cb48c7502b5-f8a73e72-5b52-4e86-8c0b-1481d9dc5e7b.json",
+      "key": "845071a5e0c7c212c267abcfecb53c395a39242da94ea62a273e1cb48c7502b5",
+      "evidenceHash": "43fac91f832e39623f747e956309c72c976a9457a87e7fc1645a61065adbfa65",
+      "executedAt": "2026-12-18T11:27:50.294Z"
+    },
+    {
+      "id": "rumo:unit:affected",
+      "cwd": "products/rumo/app",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "apps/api/src/execution/execution-decision.spec.ts",
+        "apps/api/src/execution/execution.controller.spec.ts",
+        "apps/api/src/execution/execution.spec.ts",
+        "apps/api/src/execution/model-router.spec.ts",
+        "apps/api/src/pending-fixes.spec.ts",
+        "apps/api/src/prompt-question.spec.ts"
+      ],
+      "reason": "These test files import affected code.",
+      "env": {
+        "TSX_TSCONFIG_PATH": "apps/api/tsconfig.json"
+      },
+      "status": "passed",
+      "elapsedMs": 10991,
+      "evidence": ".orbit/cache/checks/62b74e269a91322459dd9135935f7c9cca6eca872dc987d8332042222d439762-90281d1d-637a-4b2a-9f9e-c5aec760f269.json",
+      "key": "62b74e269a91322459dd9135935f7c9cca6eca872dc987d8332042222d439762",
+      "evidenceHash": "b7fd06cac9ae0dcc1ddf2d5cf466278d5d2024b3511fc0432cb1301ded27ede7",
+      "executedAt": "2026-12-18T11:28:01.508Z"
+    }
+  ],
+  "functionalReview": "pending",
+  "note": "Commands run sequentially with --run. No application lifecycle, database mutation or browser startup is part of these checks."
+}

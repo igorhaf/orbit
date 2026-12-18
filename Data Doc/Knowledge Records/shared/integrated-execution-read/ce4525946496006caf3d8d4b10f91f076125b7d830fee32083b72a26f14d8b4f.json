@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "integrated-execution-read",
+  "revision": 3,
+  "previousDigest": "8b8ff488dbf06f55aaf5f082edbd0692dc4d88908d8a1dfde672a7663c1d9dba",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T13:03:05.357Z",
+  "contentHash": "e0d656846d24c2039fcb5bb347adfca286ec5c90af88b0544c57ce779aa39ae8",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-context-governance-integrated-execution-read-review",
+    "mode": "implementation",
+    "reviewFingerprint": "4d41226f9fddf3937ae100fa66d8cd6e3c5cf846cf392a06e86666d1c7b0d54b",
+    "reviewedAt": "2026-12-18T13:03:04.209Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "57a3d232f288a17c0cbcda896690b4f777dfe8deadccd9860c34a297594b835f",
+    "requirementsHash": "b85ca9b3762b161ce303913004124e47fa82ce5f485657c654a6eb786ea98eb7",
+    "acceptanceHash": "06d404b3b91d558c7e30c5b20fda3e227adfbd565897d4458bb93b9f9cb9acc1",
+    "limitationsHash": "48402146675fc5852d46feefedf54fcca17007a1e42930669e921bfb99e5e03c",
+    "checks": [
+      {
+        "id": "95253670-9f8a-41eb-a9b6-ccebdd0bdaff",
+        "evidenceHash": "93bf697251f8de4a0dcac8604b8432558762ae5519be3e884e09a3f78826ed39",
+        "executedAt": "2026-12-18T13:03:04.203Z",
+        "sourceFingerprint": "c8717e6c32b8319cfdeae32934446e66315dbbb62ead1e1950380c79b6e239b1",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "41bc5c4c4699f0d35567d0c6aa350a9a4111785bde9e99c2c6632391c601ee52",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T12:47:48.581Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-cards/src/card-dependency-graph.ts",
+      "hash": "a972b4d1711e179250d238cd4a70b3d787e6b1275be0520aa31ba7bc70480cc9",
+      "previousHash": "a972b4d1711e179250d238cd4a70b3d787e6b1275be0520aa31ba7bc70480cc9",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/cards-dependencies.ts",
+      "hash": "323c965fc28af88c85288392e989db78eb38e9a1aa234dd6e3c912b132b4054e",
+      "previousHash": "323c965fc28af88c85288392e989db78eb38e9a1aa234dd6e3c912b132b4054e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.controller.ts",
+      "hash": "9fc3e29945ccbdf10e5398cb574edda7bb045f6d5a9e1ea46c1f99c2b85970bb",
+      "previousHash": "3884b6f8f2efa8fb47ddd80398ee4ca85d064e5dda9153ad407c2402e8538189",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "b1e8922f7a80b5e1e76edc9149ba3edec3ffb2bb5688935030e79f7fb5e9a6b1",
+      "previousHash": "08739bacb74f655f20d907cc9274fe8197e514a7f248d89268f9a135c1929111",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-consistency.ts",
+      "hash": "cd4079ebd98cea3bffd5252708f7dcb5f02a0f083358e1718269d8425db5e6d7",
+      "previousHash": "cd4079ebd98cea3bffd5252708f7dcb5f02a0f083358e1718269d8425db5e6d7",
+      "change": "unchanged",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+      "hash": "8b318f526eb8608d8734cd3fd1f69470722538399a55c4d39f733430498fd485",
+      "previousHash": "8b318f526eb8608d8734cd3fd1f69470722538399a55c4d39f733430498fd485",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
+      "hash": "d2c44feecf055841a69f7977c926c7d48cbd731545d3760a8573f3150d5f1e2b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
+      "hash": "dbb004571ca06691d1e23d3826608033123cee64cb31224b3a1d12206aa20e9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+      "hash": "a56ad0f34f17530b1b4fb5a03517040dff34a82b1c16ea08fffeedb03ada1579"
+    }
+  ],
+  "statements": [
+    "Na execução determinística de filesystem.read entre Workspace e Forge, o executor compara o conteúdo retornado com uma leitura direta autorizada e registra a verificação independente com hash e quantidade de bytes. A demanda integra o contexto sem exigir modelo de IA.",
+    "O PCE captura a revisão e o hash das dependências obrigatórias e transitivas. A execução revalida a captura antes de produzir efeitos, bloqueando dependências obrigatórias alteradas ou inconsistentes.",
+    "O PCE consulta somente registros de conhecimento selecionados pelo manifesto da última execução bem-sucedida. Uma revisão vigente com digest diferente permite nova revisão técnica autorizada, mantendo conteúdo e Gestão. Fonte indisponível bloqueia o POST e uma seleção sem alterações não avança a revisão. O histórico registra a proveniência da observação e a execução anterior aparece como desatualizada quando a revisão técnica avança.",
+    "A consulta de consistência do Card verifica novamente permissões efetivas do ator, além dos limites do projeto e agente. O teste PCE atual comprovou revisão seletiva, replay e preservação da faceta técnica. O catálogo de contexto informa fontes de registros revisados indisponíveis."
+  ],
+  "digest": "ce4525946496006caf3d8d4b10f91f076125b7d830fee32083b72a26f14d8b4f"
+}

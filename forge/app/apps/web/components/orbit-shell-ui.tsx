@@ -18,7 +18,7 @@ import { usePathname, useRouter } from 'next/navigation';
 
 import Image from 'next/image';
 
-import { Bell, CalendarDays, Check, ChevronDown, FolderKanban, Home, LayoutDashboard, LogOut, Wrench, Menu, DatabaseBackup, Archive, Moon, Search, Settings, Star, Sun, Undo2, Redo2, UserRound, X, Pin, PinOff, CreditCard, CheckSquare, Inbox, NotebookPen, Vault, FolderOpen, GripVertical, MoreHorizontal, Paintbrush } from 'lucide-react';
+import { Bell, CalendarDays, Check, ChevronDown, FolderKanban, Home, LayoutDashboard, LogOut, Wrench, Menu, DatabaseBackup, Archive, Moon, Search, Settings, Star, Sun, Undo2, Redo2, UserRound, X, Pin, PinOff, CreditCard, CheckSquare, Inbox, NotebookPen, Vault, GripVertical, MoreHorizontal, Paintbrush , Plus } from 'lucide-react';
 
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useDroppable, useSensor, useSensors, DragEndEvent } from '@dnd-kit/core';
 
@@ -30,6 +30,8 @@ import { api, send, AppNotification, Board, SearchResults, ToolDiagnostics, User
 
 import { historyState, redo, remember, undo } from '@/lib/history';
 import { createFavoriteBoardDragAccessibility } from '@/lib/board-drag';
+import { subscribeAccountSnapshot, getAccountSnapshot, getServerAccountSnapshot, parseAccountSnapshot, subscribeFavoriteIds, getFavoriteIdsSnapshot, getFavoriteIdsServerSnapshot, loadShellNotifications, markShellNotificationRead, markAllShellNotificationsRead, clearShellNotifications, newUnreadShellNotifications, searchShell, visibleShellSearchResults, matchShellBoards } from '@/lib/shell-ui-flow';
+import { updateAccountPreference } from '@/lib/profile-account-flow';
 
 import { ProfileSimulationContextLauncher } from './profile-simulation-context';
 
@@ -39,15 +41,6 @@ import { BrandMark, useBranding } from '@/components/branding';
 
 const InboxPanel = dynamic(() => import('./orbit-inbox-panel').then((module) => module.InboxPanel));
 
-const CollectionPanel=dynamic(()=>import('@/plugins/collections/CollectionPanel').then(module=>module.CollectionPanel));
-
-const subscribeAccountSnapshot=(callback:()=>void)=>{window.addEventListener('account:changed',callback);window.addEventListener('storage',callback);return()=>{window.removeEventListener('account:changed',callback);window.removeEventListener('storage',callback)}};
-
-const getAccountSnapshot=()=>typeof window==='undefined'?null:localStorage.getItem('orbit_user');
-
-const getServerAccountSnapshot=()=>null;
-
-const parseAccountSnapshot=(snapshot:string|null):User|null=>{try{return JSON.parse(snapshot||'null')}catch{return null}};
 
 export function Avatar({ name, url, size = 'md' }: { name: string; url?: string | null; size?: 'sm'|'md'|'lg' }) {
   const dimensions = size === 'sm' ? 'h-7 w-7 text-[10px]' : size === 'lg' ? 'h-16 w-16 text-xl' : 'h-8 w-8 text-xs';
@@ -55,21 +48,6 @@ export function Avatar({ name, url, size = 'md' }: { name: string; url?: string 
     {url ? <Image alt={name} src={url} width={64} height={64} unoptimized className="h-full w-full object-cover" /> : initials(name)}
   </span>;
 }
-
-const subscribeFavoriteIds = (callback: () => void) => {
-  window.addEventListener('storage', callback);
-  window.addEventListener('sidebar:favorite-order-changed', callback);
-  return () => {
-    window.removeEventListener('storage', callback);
-    window.removeEventListener('sidebar:favorite-order-changed', callback);
-  };
-};
-
-const getFavoriteIdsSnapshot = (): string => {
-  return localStorage.getItem('orbit_sidebar_favorite_ids') || '';
-};
-
-const getFavoriteIdsServerSnapshot = (): string => '';
 
 function NotificationPanel({ items, onRead, onReadAll, onClearAll, onChoose }: {
   items: AppNotification[];
@@ -102,7 +80,6 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
   const brand=useBranding();
   const [developmentAiAvailable,setDevelopmentAiAvailable]=useState(false);
   const {enabled:pluginEnabled,processBoards:pluginBoards,navigation} = usePluginAvailability();
-  const collectionsAvailable=pluginEnabled('collections');
   const {canCreateBoard,canCreateProject,boardCreators}=useCreationAvailability();
   const router = useRouter();
   const pathname = usePathname();
@@ -154,7 +131,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
   const [query, setQuery] = useState('');
   const [searchResponse, setSearchResponse] = useState<{query:string; data:SearchResults}>({query:'',data:{boards:[],lists:[],cards:[]}});
   const results = panel === 'search' && query.trim().length >= 2 && searchResponse.query === query
-    ? {...searchResponse.data,boards:searchResponse.data.boards.filter(board=>!board.is_inbox&&!board.is_collection)} : {boards:[],lists:[],cards:[]};
+    ? visibleShellSearchResults(searchResponse.data) : {boards:[],lists:[],cards:[]};
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [notificationToast, setNotificationToast] = useState<{title:string;body:string}|null>(null);
   const [toastFading, setToastFading] = useState(false);
@@ -170,7 +147,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
   const knownNotifications = useRef(new Set<string>());
   const syncNotifications = useCallback((items: AppNotification[]) => {
     if (initializedNotifications.current) {
-      const fresh = items.filter(item => !item.read_at && !knownNotifications.current.has(item.id));
+      const fresh = newUnreadShellNotifications(items, knownNotifications.current, true);
       if (fresh.length) {
         const item = fresh[0];
         setNotificationToast({title:item.title,body:item.body || item.board_title || ''});
@@ -226,7 +203,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
     if (!user) return;
     let active = true;
     const refresh = () => {
-      void api<AppNotification[]>('/notifications').then(items => {
+      void loadShellNotifications().then(items => {
         if (active) syncNotifications(items);
       }).catch(() => undefined);
     };
@@ -239,7 +216,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
   }, [user, syncNotifications]);
   useEffect(() => {
     if (panel !== 'search' || query.trim().length < 2) return;
-    const timer = window.setTimeout(() => api<SearchResults>(`/search?q=${encodeURIComponent(query)}`)
+    const timer = window.setTimeout(() => searchShell(query)
       .then(data => setSearchResponse({query,data}))
       .catch(() => setSearchResponse({query,data:{boards:[],lists:[],cards:[]}})), 220);
     return () => window.clearTimeout(timer);
@@ -250,9 +227,9 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
     let active = true;
     const poll = async () => {
       try {
-        const items = await api<AppNotification[]>('/notifications');
+        const items = await loadShellNotifications();
         if (!active) return;
-        const newItems = initializedNotifications.current ? items.filter(item => !item.read_at && !knownNotifications.current.has(item.id)) : [];
+        const newItems = newUnreadShellNotifications(items, knownNotifications.current, initializedNotifications.current);
         syncNotifications(items);
         const canNotify = initializedNotifications.current && user.preferences?.browserNotifications && typeof Notification !== 'undefined' && Notification.permission === 'granted';
         if (canNotify) newItems.forEach(item => new Notification(item.title, { body: item.body || item.board_title || '' }));
@@ -294,15 +271,15 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
   }, [panel, user?.preferences?.shortcuts]);
 
   async function markRead(id: string) {
-    await send(`/notifications/${id}/read`, 'PATCH');
+    await markShellNotificationRead(id);
     setNotifications(old => old.map(item => item.id === id ? {...item,read_at:new Date().toISOString()} : item));
   }
   async function markAll() {
-    await send('/notifications/read-all', 'PATCH');
+    await markAllShellNotificationsRead();
     setNotifications(old => old.map(item => ({...item,read_at:item.read_at || new Date().toISOString()})));
   }
   async function clearAllNotifications() {
-    await send('/notifications', 'DELETE');
+    await clearShellNotifications();
     setNotifications([]);
   }
   function chooseNotification(item: AppNotification) {
@@ -314,7 +291,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
   async function toggleTheme() {
     const theme = user?.preferences?.theme === 'dark' ? 'light' : 'dark';
     try {
-      const account = await send<User>('/account/preferences','PATCH',{theme});
+      const account = await updateAccountPreference('theme', theme);
       setUser(account); updateUser(account);
     } catch (error) { setMessage((error as Error).message); }
     setPanel(null);
@@ -333,7 +310,6 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
     ...(canUse('calendar.read')?[{label:'Calendário',href:'/calendar',icon:CalendarDays}]:[]),
     ...(pluginEnabled('planner')?[{label:'Planner',href:'/planner',icon:CalendarDays}]:[]),
     {label:'Inbox',href:'/inbox',icon:Inbox},
-    ...(collectionsAvailable?[{label:'Coleções',href:'/collections',icon:FolderOpen}]:[]),
     ...(canUse('notebooks.read')?[{label:'Cadernos',href:'/notebooks',icon:NotebookPen}]:[]),
     ...(pluginEnabled('vault','vault.read')?[{label:'Cofre',href:'/vault',icon:Vault}]:[]),
     ...(canUse('backups.read')?[{label:'Backups',href:'/backups',icon:DatabaseBackup}]:[]),
@@ -341,7 +317,7 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
     {label:'Perfil e configurações',href:'/profile',icon:Settings},
     {label:'Lixeira',href:'/trash',icon:Archive},
   ];
-  const boardMatches = boards.filter(board => !board.is_inbox && !board.is_collection && board.title.toLowerCase().includes(query.toLowerCase())).slice(0,8);
+  const boardMatches = matchShellBoards(boards, query);
   useEffect(() => {
     if (panel !== 'account') return;
     const closeOutside = (event: MouseEvent) => {
@@ -433,9 +409,9 @@ export function AppHeader({ user: initialUser, boards = [], onCreate }: { user: 
 </button>
 <button onClick={() => router.push('/')} className="min-h-11 min-w-11 rounded p-2 text-[#44546f] hover:bg-[#f1f2f4] lg:hidden" title="Home"><Home size={19}/></button>
 <div className="relative lg:hidden"><button ref={mobileNavigationTriggerRef} onClick={() => setPanel(panel==='mobile'?null:'mobile')} aria-label="Abrir navegação" aria-expanded={panel==='mobile'} aria-controls="orbit-mobile-navigation" className="min-h-11 min-w-11 rounded p-2 text-[#44546f] hover:bg-[#f1f2f4]"><Menu size={19}/></button>{panel==='mobile'&&<nav id="orbit-mobile-navigation" aria-label="Navegação principal" className="fixed left-2 right-2 top-[calc(3.5rem+env(safe-area-inset-top))] z-[60] grid max-h-[min(70dvh,560px)] w-auto translate-x-0 grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-[#dfe1e6] bg-white p-2 shadow-dialog sm:grid-cols-3">{mobileLinks.map(item=><button key={`${item.href}:${item.label}`} onClick={()=>{setPanel(null);router.push(item.href)}} className="flex min-h-12 min-w-0 items-center gap-2 rounded-lg px-2 py-2 text-left text-xs font-semibold hover:bg-[#f1f2f4]"><item.icon size={17} className="shrink-0 text-[#6554c0]"/><span className="min-w-0 break-words">{item.label}</span></button>)}<PluginNavigation menus={navigation.menus} standalone={navigation.standalone} mobile onNavigate={()=>setPanel(null)}/></nav>}</div>
-    {(canCreateBoard||canCreateProject||boardCreators.length>0)&&<div ref={createMenuRef} className="relative ml-1">
-      <button ref={createTriggerRef} onClick={() => setPanel(panel === 'create' ? null : 'create')} aria-expanded={panel === 'create'} aria-controls="orbit-create-menu" className="rounded bg-[#0c66e4] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#0055cc]">Criar</button>
-      {panel === 'create' && <div id="orbit-create-menu" role="region" aria-label="Ações de criação" className="absolute left-0 top-full z-40 mt-1 w-56 rounded-lg border border-[#dfe1e6] bg-white p-2 shadow-dialog">
+    {(canCreateBoard||canCreateProject||boardCreators.length>0)&&<div ref={createMenuRef} onMouseEnter={() => setPanel("create")} onFocus={() => setPanel("create")} onMouseLeave={() => { if (panel === "create") setPanel(null); }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPanel(null); }} className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-6 z-[70]">
+      <button ref={createTriggerRef} type="button" onClick={() => setPanel(panel === 'create' ? null : 'create')} aria-label="Criar" title="Criar" aria-expanded={panel === 'create'} aria-controls="orbit-create-menu" className="grid h-14 w-14 place-items-center rounded-full bg-[#0c66e4] text-white shadow-lg transition-colors hover:bg-[#0055cc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0c66e4]"><Plus size={24} className={`transition-transform duration-200 ${panel === 'create' ? 'rotate-45' : ''}`}/></button>
+      {panel === 'create' && <div id="orbit-create-menu" role="region" aria-label="Ações de criação" className="absolute bottom-full right-0 z-40 w-60 rounded-lg border border-[#dfe1e6] bg-white p-2 shadow-dialog">
         {boardCreators.map(item=><button key={item.id} onClick={()=>{setPanel(null);router.push(item.href)}} className="flex min-h-11 w-full items-center gap-2 rounded px-2 text-left text-sm hover:bg-[#f1f2f4]"><FolderKanban size={16}/>{item.name}</button>)}
         {canCreateBoard&&<button onClick={() => { const restoreFocusTo = createTriggerRef.current || undefined; setPanel(null); if (onCreate) { onCreate(restoreFocusTo); } else { router.push('/boards?create=1'); } }} className="flex w-full items-center gap-2 rounded px-2 py-2 text-left text-sm hover:bg-[#f1f2f4]"><LayoutDashboard size={16}/> Criar quadro</button>}
         {canCreateProject&&<button onClick={() => { setPanel(null); router.push('/profile?tab=projects'); }} className="flex w-full items-center gap-2 rounded px-2 py-2 text-left text-sm hover:bg-[#f1f2f4]"><FolderKanban size={16}/> Criar projeto</button>}
@@ -532,11 +508,10 @@ export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeI
   const [backgroundOverrides, setBackgroundOverrides] = useState<Record<string,string>>({});
   const sensors = useSensors(useSensor(PointerSensor,{activationConstraint:{distance:5}}),useSensor(KeyboardSensor,{coordinateGetter:sortableKeyboardCoordinates}));
   const scope=useRecordBoardScope(activeId||pathname.match(/^\/board\/([a-f0-9-]{36})/)?.[1]);
-  const [tab, setTab] = useState<'inbox'|'collections'|'models'>(pathname === '/collections' ? 'collections' : pathname.startsWith('/board/')?'models':'inbox');
-  const {enabled:pluginEnabled,processBoards} = usePluginAvailability();
+  const [tab, setTab] = useState<'inbox'|'models'>(pathname.startsWith('/board/')?'models':'inbox');
+  const {processBoards} = usePluginAvailability();
   useEffect(()=>{const show=()=>{setTab('inbox');if(window.innerWidth<1024)setMobileInbox(true)};const open=()=>setMobileInbox(true);window.addEventListener('inbox:show',show);window.addEventListener('inbox:open',open);return()=>{window.removeEventListener('inbox:show',show);window.removeEventListener('inbox:open',open)}},[]);
-  const collectionsAvailable=pluginEnabled('collections');
-  const effectiveTab=scope?(tab==='inbox'?'inbox':'models'):(collectionsAvailable&&tab==='collections'?'collections':'inbox');
+  const effectiveTab=scope?(tab==='inbox'?'inbox':'models'):'inbox';
   useEffect(() => {
     const sync = () => setPinned(localStorage.getItem('orbit_sidebar_pinned') !== 'false');
     sync(); window.addEventListener('sidebar:changed', sync);
@@ -587,9 +562,9 @@ export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeI
     catch { setFavoriteOrderError('Não foi possível salvar a ordem dos favoritos.'); }
   }
   return <><aside aria-label="Menu lateral" className={`scrollbar-thin hidden shrink-0 overflow-y-auto border-r border-[#dfe1e6] bg-white py-4 transition-[width] lg:block ${pinned?'w-[64px] px-2 lg:w-[300px] lg:px-3':'w-[56px] px-2'}`}>
-    <div className="mb-3 flex gap-1"><button ref={setInboxTabDropRef} data-orbit-inbox-tab-drop onClick={()=>setTab('inbox')} aria-pressed={effectiveTab === 'inbox'} aria-label="Aba Inbox" className={`flex h-9 flex-1 items-center justify-center rounded-lg ${isInboxTabOver?'ring-2 ring-[#0c66e4]':''} ${effectiveTab === 'inbox' ? 'bg-[#e9f2ff] text-[#0c66e4]' : 'text-[#44546f] hover:bg-[#f1f2f4]'}`}><Inbox size={18}/><span className="ml-2 hidden text-sm font-semibold lg:inline">Inbox</span></button>{scope?<button onClick={()=>setTab('models')} aria-pressed={effectiveTab==='models'} className="min-h-11 flex-1 rounded-lg px-2 text-sm font-semibold hover:bg-[#f0edff]">Modelos</button>:collectionsAvailable&&<button onClick={()=>setTab('collections')} aria-pressed={effectiveTab === 'collections'} aria-label="Aba Coleções" className={`flex h-9 flex-1 items-center justify-center rounded-lg ${effectiveTab === 'collections' ? 'bg-[#f0edff] text-[#6554c0]' : 'text-[#44546f] hover:bg-[#f1f2f4]'}`}><FolderOpen size={18}/><span className="ml-2 hidden text-sm font-semibold lg:inline">Coleções</span></button>}</div>
-    {pinned && <div className="hidden lg:block">{effectiveTab==='models'&&scope?<RecordBoardModels scope={scope}/>:effectiveTab === 'collections' ? <CollectionPanel boards={boards}/> : <InboxPanel boards={collectionsAvailable?boards:boards.filter(board=>!board.is_collection)}/>}</div>}
-    <section className={`${effectiveTab === 'collections' ? 'hidden' : 'mt-4 border-t border-[#dfe1e6] pt-3'}`}>
+    <div className="mb-3 flex gap-1"><button ref={setInboxTabDropRef} data-orbit-inbox-tab-drop onClick={()=>setTab('inbox')} aria-pressed={effectiveTab === 'inbox'} aria-label="Aba Inbox" className={`flex h-9 flex-1 items-center justify-center rounded-lg ${isInboxTabOver?'ring-2 ring-[#0c66e4]':''} ${effectiveTab === 'inbox' ? 'bg-[#e9f2ff] text-[#0c66e4]' : 'text-[#44546f] hover:bg-[#f1f2f4]'}`}><Inbox size={18}/><span className="ml-2 hidden text-sm font-semibold lg:inline">Inbox</span></button>{scope&&<button onClick={()=>setTab('models')} aria-pressed={effectiveTab==='models'} className="min-h-11 flex-1 rounded-lg px-2 text-sm font-semibold hover:bg-[#f0edff]">Modelos</button>}</div>
+    {pinned && <div className="hidden lg:block">{effectiveTab==='models'&&scope?<RecordBoardModels scope={scope}/>:<InboxPanel boards={boards.filter(board=>!board.is_collection)}/>}</div>}
+    <section className="mt-4 border-t border-[#dfe1e6] pt-3">
       {favorites.length > 0 && <div className="mb-3">
         {pinned&&<h2 className="mb-1 hidden px-2 text-xs font-bold uppercase tracking-wide text-[#626f86] lg:block">Favoritos <span className="font-normal normal-case tracking-normal">· arraste para ordenar</span></h2>}
         <DndContext accessibility={favoriteDragAccessibility} sensors={sensors} collisionDetection={closestCenter} onDragEnd={event=>void reorderFavorites(event)}><SortableContext items={favorites.map(board=>board.id)} strategy={verticalListSortingStrategy}><nav aria-label="Favoritos" className="space-y-1">{favorites.map(board=><SortableFavoriteBoard key={board.id} board={board} pinned={pinned} onChoose={id=>router.push(`/board/${id}`)} onBackground={id=>setBackgroundBoardId(id)} onToggleStar={toggleBoardStar}/>)}</nav></SortableContext></DndContext>
@@ -604,5 +579,5 @@ export function WorkspaceSidebar({ boards,activeId }: { boards: Board[]; activeI
       </nav>
     </section>
     {backgroundBoardId&&(()=>{const board=regularBoards.find(item=>item.id===backgroundBoardId);return board?<BoardBackgroundPopup board={board} onClose={()=>setBackgroundBoardId('')} onChanged={background=>setBackgroundOverrides(current=>({...current,[board.id]:background}))}/>:null})()}
-  </aside>{mobileInbox&&<Modal onClose={()=>setMobileInbox(false)}><div className="max-h-[80dvh] w-[min(92vw,420px)] overflow-y-auto p-4"><h2 className="mb-4 pr-10 text-xl font-bold">Meu Inbox</h2><InboxPanel boards={collectionsAvailable?boards:boards.filter(board=>!board.is_collection)} dropId="inbox:mobile-panel"/></div></Modal>}</>;
+  </aside>{mobileInbox&&<Modal onClose={()=>setMobileInbox(false)}><div className="max-h-[80dvh] w-[min(92vw,420px)] overflow-y-auto p-4"><h2 className="mb-4 pr-10 text-xl font-bold">Meu Inbox</h2><InboxPanel boards={boards.filter(board=>!board.is_collection)} dropId="inbox:mobile-panel"/></div></Modal>}</>;
 }

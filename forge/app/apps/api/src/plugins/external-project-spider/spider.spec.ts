@@ -10,6 +10,8 @@ const publicResolver = (hostname: string) => async () => [{ address: hostname ==
 
 test('spider plugins have versioned Core compatibility and the iClinic child depends on the agnostic base', () => {
   assert.equal(externalProjectSpiderPlugin.id, 'external-project-spider');
+  assert.equal(externalProjectSpiderPlugin.scope, 'workspace', 'Forge discovery evidence is shared within its workspace');
+  assert.deepEqual(externalProjectSpiderPlugin.capabilities?.map(({id}) => id), ['spider.read', 'spider.write']);
   assert.equal(iclinicProjectSpiderPlugin.parentPlugin, externalProjectSpiderPlugin.id);
   assert.ok(iclinicProjectSpiderPlugin.dependencies?.includes(externalProjectSpiderPlugin.id));
   assert.equal(definePlugin(externalProjectSpiderPlugin).id, externalProjectSpiderPlugin.id);

@@ -129,7 +129,18 @@ export function buildCoreValidationPlan(root, config) {
   const coreCommands = [
     command('core-host-registry-contract', integrationRuntime.app, ['--import', 'tsx', '--test', '../../tools/orbit/core-scaffold.test.mjs'], 'Verifica o manifesto e o registry do host de produto.'),
     command('core-only-tests', integrationRuntime.app, ['--import', 'tsx', '--test', '--test-concurrency=1', ...coreTestFiles.map(path => `./${path}`)], 'Executa testes unitários da projeção Forge sem suítes de plugins, banco ou navegador.'),
-    ...targetCatalogs.map(({ id }) => ({ id: `${id}-api-build`, cwd: `${runtimeFor(root, config, id).app}`, executable: 'npm', args: ['run', 'build', '-w', 'apps/api'], reason: `Compila o runtime ${id} contra a projeção do Core atual.` })),
+    ...targetCatalogs.flatMap(({ id }) => {
+      const app = runtimeFor(root, config, id).app;
+      const api = `${app}/apps/api`;
+      const binaries = `${app}/node_modules/.bin`;
+      const lint = resolve(root, binaries, 'eslint');
+      const tsc = resolve(root, binaries, 'tsc');
+      for (const binary of [lint, tsc]) if (!existsSync(binary)) throw new Error(`Ferramenta local necessária à validação Core ausente: ${binary}`);
+      return [
+        { id: `${id}-api-lint`, cwd: api, executable: lint, args: ['src', '--max-warnings', '0'], reason: `Valida o lint API do runtime ${id} contra a projeção do Core atual.` },
+        { id: `${id}-api-build`, cwd: api, executable: tsc, args: ['-p', 'tsconfig.json'], reason: `Compila o runtime ${id} contra a projeção do Core atual.` },
+      ];
+    }),
   ];
   const blockers = [
     ...versionErrors.map(message => ({ code: 'core-version-mismatch', message })),

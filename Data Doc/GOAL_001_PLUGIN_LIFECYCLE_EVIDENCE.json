@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T12:37:32.606995+00:00",
+  "files": [
+    {
+      "path": "packages/orbit-core/src/execution/registries.ts",
+      "sha256": "6f863f5de891c4b87993384ed868457e279a73bdc96ce2b97c9c19b5fe1bcf4c"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/registries-navigation.spec.ts",
+      "sha256": "c49112fbf23b158d84f0409e7c8e9c854678aacb6eb6b684cb40da5abe5cfc7c"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "sha256": "08739bacb74f655f20d907cc9274fe8197e514a7f248d89268f9a135c1929111"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/software-development/software-development.plugin.ts",
+      "sha256": "ce9ba633a788a18088f20a413201b1ffe5700ff9312fd83abb65ed3fbf6524de"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/plugin-settings.ts",
+      "sha256": "02d2adfe15095e1b3a194d56133627da99a48b22e0c7f4c1eb4b683bcbebe652"
+    },
+    {
+      "path": "packages/orbit-prompts/src/prompts.plugin.ts",
+      "sha256": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
+      "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.spec.ts",
+      "sha256": "9e2bc42496d7213d9d734014f069bfdd36b5cb0e7eb95dad29a49475948917c1"
+    },
+    {
+      "path": "tools/orbit/knowledge.mjs",
+      "sha256": "24552b6650cb2e66d753d9e505140a5db88d16a1ea16e54703d073607d7b8ec8"
+    },
+    {
+      "path": "tools/orbit/knowledge.test.mjs",
+      "sha256": "1ecce6d105cde8f40d0782d231bb0e3cbdc4a7a32fd22287ff99983a4b9b94d0"
+    },
+    {
+      "path": "tools/orbit/workflow.mjs",
+      "sha256": "efe13c00e22463aa83a3491ce7f8e41a4b558e13302af2a2a8b9eaaf6c237753"
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "sha256": "3aba1e4ab5c3d06e762e4a09c3c959c269b1982ba03a03d8e90abdbce80633c9"
+    },
+    {
+      "path": "forge/app/apps/api/src/main.ts",
+      "sha256": "74f3b71fc4c74a1af76171a36171cac5d8b732747ec571b472540e23faa9fb7a"
+    },
+    {
+      "path": "workspace/app/apps/api/src/main.ts",
+      "sha256": "b99a075a8d6061a0f9323bb8b9e22c19248c72a513d5ed752f5b5501723bbb78"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/main.ts",
+      "sha256": "80a17b127992e5d0d3ced2045d80a9e4895cb07a6b33dcc4b58f0ea0e931cf6b"
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+      "sha256": "8b80ea41d01c7271e1c4146d145cbce9e13160ce3e0895a1f225506fea0ee414"
+    },
+    {
+      "path": "tools/orbit/plan.test.mjs",
+      "sha256": "8610bcf90b4259b22e6a445f8a632a58cfc829d302a6d4cef86b4841d755e6ba"
+    }
+  ],
+  "sourceRelease": {
+    "coreSource": "1.19.95",
+    "promptsSource": "1.0.20",
+    "projections": "shared check passed"
+  },
+  "tests": {
+    "registryLayoutController": {
+      "passed": 23,
+      "failed": 0,
+      "skipped": 2
+    },
+    "rumoAssistantAndPromptEngine": {
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0
+    },
+    "metricsAndPlan": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Comparação CLI, workflow somente leitura, evidência fora do projeto rejeitada, cobertura atual e sessões de métricas",
+      "initialFailureCorrections": "Configuração mínima de runtimes adicionada à fixture; execução final 4/4 aprovada."
+    },
+    "apiTypechecksPassed": [
+      "Forge",
+      "Workspace",
+      "Gastro Oceânica",
+      "Rumo"
+    ]
+  },
+  "actualManifestLifecycle": {
+    "routes": [
+      "card prompt runs",
+      "card execution knowledge consistency",
+      "execution catalog"
+    ],
+    "scenarioResults": {
+      "promptsDisabled": [
+        false,
+        true,
+        true
+      ],
+      "workspacePromptDisabled": [
+        false,
+        true,
+        true
+      ],
+      "softwareDevelopmentDisabled": [
+        true,
+        false,
+        false
+      ],
+      "cardsDisabled": [
+        false,
+        false,
+        false
+      ]
+    },
+    "reenableRestored": true,
+    "fixtureOnly": true
+  },
+  "settingsPrevalidation": {
+    "blockedBeforeWrite": true,
+    "sqlCalls": 0,
+    "configuredEnabled": false
+  },
+  "live": [
+    {
+      "runtime": "dev",
+      "managementStatus": 200,
+      "enabled": 44,
+      "disabled": [
+        "cms-toolkit",
+        "cms-content",
+        "cms-media",
+        "cms-taxonomy",
+        "cms-navigation",
+        "cms-templates",
+        "crm-toolkit",
+        "crm-leads",
+        "adope-site",
+        "adope-events",
+        "adope-homepage",
+        "adope-courses",
+        "adope-membership",
+        "adope-faq",
+        "adope-site-assets",
+        "external-project-spider",
+        "iclinic-project-spider",
+        "cloudflare-tunnel"
+      ],
+      "discoveryStatus": 200,
+      "discovered": [
+        {
+          "id": "ai",
+          "capabilities": 1,
+          "actions": 1
+        },
+        {
+          "id": "trello",
+          "capabilities": 2,
+          "actions": 0
+        },
+        {
+          "id": "google_calendar",
+          "capabilities": 3,
+          "actions": 0
+        },
+        {
+          "id": "gmail",
+          "capabilities": 3,
+          "actions": 6
+        },
+        {
+          "id": "outlook_mail",
+          "capabilities": 3,
+          "actions": 6
+        },
+        {
+          "id": "github",
+          "capabilities": 8,
+          "actions": 10
+        },
+        {
+          "id": "git",
+          "capabilities": 3,
+          "actions": 5
+        },
+        {
+          "id": "ssh",
+          "capabilities": 2,
+          "actions": 2
+        },
+        {
+          "id": "delivery",
+          "capabilities": 1,
+          "actions": 1
+        },
+        {
+          "id": "outlook_calendar",
+          "capabilities": 3,
+          "actions": 7
+        },
+        {
+          "id": "microsoft_teams",
+          "capabilities": 2,
+          "actions": 3
+        },
+        {
+          "id": "filesystem",
+          "capabilities": 1,
+          "actions": 1
+        }
+      ],
+      "disabledDiscovered": [],
+      "checks": [
+        {
+          "path": "/spider-operations/jobs",
+          "expected": 409,
+          "status": 409,
+          "ok": true,
+          "availabilityDenied": true
+        },
+        {
+          "path": "/plugins/cloudflare-tunnel/status",
+          "expected": 409,
+          "status": 404,
+          "ok": false,
+          "availabilityDenied": true,
+          "interpretation": "HTTP 404 from disabled connector is a valid denial, although the initial precise 409 expectation did not match this route."
+        }
+      ]
+    },
+    {
+      "runtime": "prod",
+      "managementStatus": 200,
+      "enabled": 35,
+      "disabled": [],
+      "discoveryStatus": 200,
+      "discovered": [
+        {
+          "id": "ai",
+          "capabilities": 1,
+          "actions": 1
+        },
+        {
+          "id": "workspace-prompt",
+          "capabilities": 2,
+          "actions": 0
+        },
+        {
+          "id": "filesystem",
+          "capabilities": 1,
+          "actions": 1
+        }
+      ],
+      "disabledDiscovered": [],
+      "checks": []
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "managementStatus": 200,
+      "enabled": 31,
+      "disabled": [],
+      "discoveryStatus": 403,
+      "disabledDiscovered": [],
+      "checks": [
+        {
+          "path": "/ai/models",
+          "expected": 409,
+          "status": 409,
+          "ok": true,
+          "availabilityDenied": true
+        },
+        {
+          "path": "/execution/catalog",
+          "expected": 403,
+          "status": 403,
+          "ok": true,
+          "availabilityDenied": true
+        }
+      ]
+    },
+    {
+      "runtime": "rumo",
+      "managementStatus": 200,
+      "enabled": 37,
+      "disabled": [],
+      "discoveryStatus": 403,
+      "disabledDiscovered": [],
+      "checks": [
+        {
+          "path": "/execution/catalog",
+          "expected": 403,
+          "status": 403,
+          "ok": true,
+          "availabilityDenied": true
+        }
+      ]
+    }
+  ],
+  "deterministicSavings": {
+    "scope": "Rumo agents inventory, 3 domains and 2 declared tools in regression fixture",
+    "catalogScans": {
+      "before": 3,
+      "after": 1,
+      "basis": "deterministic count from previous per-domain traversal and test after"
+    },
+    "authorizationLookupCalls": {
+      "before": 2,
+      "after": 1,
+      "basis": "2 tool permission evaluations versus one effective snapshot; actual execution retains per-tool reauthorization"
+    },
+    "modelTokenSavingsMeasured": null
+  },
+  "limits": [
+    "Lifecycle states toggled only in isolated registry fixture; no production plugin configuration modified.",
+    "Availability denied on real endpoint samples, not every optional UI or external provider scenario.",
+    "Rumo fixture measures calls to discovery and permission interface, not total database statements or provider tokens."
+  ],
+  "efficiencyReceipt": "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json"
+}

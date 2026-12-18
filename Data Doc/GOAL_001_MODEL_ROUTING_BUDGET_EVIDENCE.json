@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-18T05:39:32.584035+00:00",
+  "git": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "method": "Esquema PostgreSQL temporário, serviço real de execução e retenção de manifestos, catálogo e executor sintéticos, consulta SQL real de OAM. Nenhuma inferência externa.",
+  "isolatedExecution": {
+    "status": "PASS",
+    "database": "isolated-schema",
+    "catalog": "synthetic",
+    "executor": "synthetic with real worker coordination",
+    "model": {
+      "id": "fixture-small",
+      "status": "selected_for_codex_cli",
+      "receipt": {
+        "selected": "fixture-small",
+        "strategy": "lowest_known_cost",
+        "requested": null,
+        "policyHash": "4cce20084abf660092b5371806bb2eadc03ef10f14bc44c4a6d27b2caf6977e6",
+        "catalogHash": "2a81f32799820ee146f8be2681af3e1bdb73033ef374ba4a467bf559dfdf0276",
+        "minimumTier": 2,
+        "contextWindow": 120000,
+        "estimatedCost": 0.101142,
+        "schemaVersion": 1,
+        "estimatedInput": 69142,
+        "estimatedOutput": 16000,
+        "observedHistory": null
+      }
+    },
+    "usage": {
+      "plan": {
+        "limits": {
+          "input": null,
+          "total": 120000,
+          "output": null,
+          "attempts": 2
+        },
+        "inputEstimate": 69142,
+        "outputReserve": 16000,
+        "schemaVersion": 1
+      },
+      "unit": "provider_tokens",
+      "status": "observed",
+      "observed": {
+        "input": 200,
+        "total": 300,
+        "output": 100,
+        "cachedInput": 50
+      },
+      "budgetStatus": "within_limit",
+      "measuredTurns": 1,
+      "schemaVersion": 1,
+      "completedTurns": 1
+    },
+    "idempotent": true,
+    "routerEvents": [
+      {
+        "phase": "lowest_known_cost",
+        "status": "selected"
+      }
+    ],
+    "budgetEvents": [
+      {
+        "phase": "observed",
+        "status": "within_limit"
+      },
+      {
+        "phase": "estimated",
+        "status": "recorded"
+      }
+    ]
+  },
+  "targetedTests": {
+    "passed": 37,
+    "failed": 0
+  },
+  "sourceHashes": [
+    {
+      "path": "packages/orbit-core/src/execution/model-router.ts",
+      "sha256": "d3d017998edb70f947609d036da6d16e04f34702a17152b3b52ee49c9a8ca5da"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/token-budget.ts",
+      "sha256": "55d9c4eabaf053a3093728f5c08d60ae866573feea9aeac8f02af6a460065fe8"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "sha256": "493459edba8ac91a33f1b63c31f47927df9a0c071f9eb194dcac17d27f1db48b"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution-decision.ts",
+      "sha256": "7d5d8403a1bb781fd845bf5a9e8f59e4a6ae7c3a4da1cb1e2d840aca028664ed"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/codex-executor.ts",
+      "sha256": "9d4f3fc5334fa0b6f743064186ed12d1dcbfa3dde268159702737fc697665b34"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-delivery.ts",
+      "sha256": "7fd9252fea20135dbcc07369839fc0c685b682fcb414edfc28feabef8a9db967"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "d0831000619d806f176a2b79e37372d74dc9cd9ebb7934c654c8410f533eb826"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "sha256": "9778cb12906b9c73063d92749cb8eeb538e579590b090ff4f523a8bbf874b0f8"
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "sha256": "8096084b8f6d94431e0ba937e8ef51ce9e73850dfc1c52cb41c09450da85f419"
+    },
+    {
+      "path": "packages/orbit-observability/src/product-native-observability.ts",
+      "sha256": "2a2aefc8a9c5c5645e999026ba8620ce21762caa3b273971043ff2c0745afb74"
+    }
+  ],
+  "limitations": [
+    "Preço e janela dependem de perfis verificados configurados no projeto.",
+    "Limites efetivos dependem de informação de consumo do CLI após a geração.",
+    "Escalonamento automático progressivo e orçamento acumulado entre execuções continuam parciais."
+  ]
+}

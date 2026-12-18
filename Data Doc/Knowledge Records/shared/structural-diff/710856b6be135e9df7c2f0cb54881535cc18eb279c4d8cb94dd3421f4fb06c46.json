@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "structural-diff",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T11:31:54.501Z",
+  "contentHash": "72fbd5e9731ef40876e50c7f68d2c078ad4cbfab8f3883d3bb718594bbc9a83d",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-structural-diff-review",
+    "mode": "implementation",
+    "reviewFingerprint": "c312ca893c78bf5e9a580b55be048e8b36479e7de97912c5428b966ce32b80da",
+    "reviewedAt": "2026-12-18T11:31:53.545Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "40be56be60d0dfe3687408178d4c1e1365c20915a35e99aeb49642079260eac4",
+    "requirementsHash": "62106f9f06cc86ed6c3367876a47e890cc1b33bd444a306940011a31d8aacc8a",
+    "acceptanceHash": "a5227e6c607b22f73666b88e4739a3a10a6301b29c5bc8a3e121910dd2279643",
+    "limitationsHash": "ba362bd11e68448ef06626d88f3e77dda6b5bf3da7d86805e2d6156f77eec2d2",
+    "checks": [
+      {
+        "id": "aeced783-4dce-4ae2-9cc9-be4f62c500d7",
+        "evidenceHash": "1a6350d366847535792071dfbab08b313b605d9fa05fea787a6c3684e0562347",
+        "executedAt": "2026-12-18T11:31:53.538Z",
+        "sourceFingerprint": "1ebce78845e1bb9ba78f16172ffe863bf906f97e0d87b612abba6866ec2755a2",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "09d444e7d394cadba741a72fdc47fed50016353ea150a7e5ab1d0ab60c08f737",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T11:15:37.101Z"
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "hash": "bf2631d8ce32758449cc6e37bfaecd866b58b855680a289a05e47fa4a9cb169e",
+      "previousHash": "d18b9925fcaf963c4c7bb1f97699b8ec6985970a61f7165efe670b156bfa4054",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/diff-analysis.mjs",
+      "hash": "29e4c498381c3f347ac360fba1cc11772164cfe1f0cd18ad28c2d4416862b9f7",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/integration-gate.mjs",
+      "hash": "2aed7f71b39d3a0c45a65f00f7971b8f1b23e42f40f2e8d1bffc64b4fda122d5",
+      "previousHash": "96038cba032e34b2bbf51e0730057d511abfe6d429ac5ac00177a193343b7764",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/verify.mjs",
+      "hash": "517606a9c0fb0692f9408c5bfd5402dc0ba67f7c69d4451a7467824acc4e093f",
+      "previousHash": "cdab32c8931480e1fbc28bbf7966c0194dd71fb8bdfdbf00823bf21e397fae1b",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
+      "hash": "e33264f54632f726f3b0b2c599a645d06515230885a23fa036cd2040d5ac5ea8"
+    }
+  ],
+  "statements": [
+    "Orbit impact compara fontes com baseline Git e reporta símbolos, assinaturas, implementações, riscos, migrações, projeções, rastreabilidade causal e categorias de teste.",
+    "Caso focal de Model Router selecionou 24 arquivos unitários e seis candidatos de integração. Nove checks reais foram aprovados nos quatro consumidores; 177 testes aprovados e 18 skips. O Integration Gate aprovou o candidato de um arquivo, sem commit ou promoção.",
+    "O evento estrutural DA comprovado pelo navegador OAM apresentou dez contadores, preservando o contrato de observação anterior."
+  ],
+  "digest": "710856b6be135e9df7c2f0cb54881535cc18eb279c4d8cb94dd3421f4fb06c46"
+}

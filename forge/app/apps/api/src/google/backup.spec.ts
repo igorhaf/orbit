@@ -157,7 +157,7 @@ test('remote copies remain visible after local retention removes the archive',as
   const root=await mkdtemp(join(tmpdir(),'orbit-backup-list-')),old=process.env.ORBIT_BACKUP_DIR;process.env.ORBIT_BACKUP_DIR=root;
   try{
     const copy={id:'copy',archive:'orbit-2026-10-06T00-00-00.backup.enc',owner_id:'owner',provider:'google_drive',connection_id:'connection',status:'success',folder_id:'folder',archive_file_id:'archive',manifest_file_id:'manifest',error:null,created_at:'2026-10-06T00:00:00Z',updated_at:'2026-10-06T00:00:00Z'};
-    const service=new BackupService({query:async()=>[copy]} as never,new BackupDestinationRegistry(),{} as never);
+    const service=new BackupService({query:async()=>[copy]} as never,new BackupDestinationRegistry(),{} as never,'dev');
     const listed=await service.list('owner');assert.equal(listed.length,1);assert.equal('remoteOnly' in listed[0] && listed[0].remoteOnly,true);assert.equal(listed[0].cloudCopies[0].archiveFileId,'archive');
   }finally{if(old===undefined)delete process.env.ORBIT_BACKUP_DIR;else process.env.ORBIT_BACKUP_DIR=old;await rm(root,{recursive:true,force:true})}
 });
@@ -184,7 +184,7 @@ test('failed cloud delivery keeps the local archive and retries the same copy sa
   }};
   const destinations=new BackupDestinationRegistry();
   destinations.register({id:'google_drive',name:'Google Drive',async upload(){attempts++;if(attempts===1)throw new Error('simulated Drive outage');return{folderId:'folder-fixture',archiveFileId:'archive-fixture',manifestFileId:'manifest-fixture'}},async download(){}});
-  const service=new BackupService(db as never,destinations,{} as never);
+  const service=new BackupService(db as never,destinations,{} as never,'dev');
   const upload=(service as unknown as {uploadVerified(owner:string,manifest:{archive:string},connection:string):Promise<{status:string;error:string|null}>}).uploadVerified.bind(service);
   try{
     const manifest={archive} as Parameters<typeof upload>[1];

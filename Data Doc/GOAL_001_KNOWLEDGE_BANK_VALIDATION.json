@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T05:24:51.338128+00:00",
+  "git": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "sourceVersions": {
+    "core": "1.19.73",
+    "ui": "1.4.149",
+    "observability": "1.0.9",
+    "cards": "1.2.14",
+    "prompts": "1.0.11"
+  },
+  "compatibility": {
+    "runtimes": 4,
+    "projections": 2239,
+    "ownershipReviewed": 51,
+    "ownershipPending": 0,
+    "diagrams": 25
+  },
+  "checks": {
+    "core": {
+      "status": "passed",
+      "commands": [
+        {
+          "id": "forge-plugin-reconciliation",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "forge-canonical-projection",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-host-registry-contract",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-only-tests",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-lint",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-build",
+          "status": "passed",
+          "exitCode": 0
+        }
+      ],
+      "pass": 506,
+      "fail": 0,
+      "skip": 4,
+      "scaffoldPass": 9,
+      "deliveryEvidence": ".orbit/local/deliveries/evidence/goal001-knowledge-bank-a93537b5-c8ed-4cb9-b926-993f3f21efd3.json",
+      "evidenceHash": "681756d58a583a23bc1dec487c6e9989af491eb95eb7cb108289957485e10e54"
+    },
+    "knowledge": {
+      "status": "passed",
+      "pass": 25,
+      "fail": 0,
+      "skip": 0,
+      "deliveryEvidence": ".orbit/local/deliveries/evidence/goal001-knowledge-bank-f01cad8b-30d7-4b89-939e-524d53fb86a4.json",
+      "evidenceHash": "a2e0726c5dc100712c9463f1bac00d2699b59dada1397fcccab4ed151136c7ec"
+    },
+    "workspace": {
+      "pass": 51,
+      "fail": 0,
+      "skip": 0,
+      "apiTypeScript": "PASS",
+      "webTypeScript": "PASS",
+      "lint": "PASS"
+    }
+  },
+  "live": {
+    "status": "PASS",
+    "observedAt": "2026-12-18T05:19:53.438Z",
+    "bank": {
+      "status": "available",
+      "indexedAt": "2026-12-18T05:03:24.886Z",
+      "schemaVersion": 2,
+      "documents": 4399,
+      "chunks": 11121,
+      "uniqueBodies": 4544,
+      "bodyPostings": 714487,
+      "labelPostings": 33520,
+      "databaseBytes": 53235712,
+      "scopes": [
+        {
+          "runtime": "dev",
+          "documents": 815,
+          "chunks": 1946
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "documents": 830,
+          "chunks": 2216
+        },
+        {
+          "runtime": "prod",
+          "documents": 831,
+          "chunks": 2016
+        },
+        {
+          "runtime": "rumo",
+          "documents": 784,
+          "chunks": 1973
+        },
+        {
+          "runtime": "shared",
+          "documents": 1139,
+          "chunks": 2970
+        }
+      ]
+    },
+    "environments": [
+      {
+        "id": "dev",
+        "status": "available",
+        "databaseConnected": true,
+        "retrieval": "available",
+        "dynamicSearch": "available",
+        "assistant": "available"
+      },
+      {
+        "id": "prod",
+        "status": "available",
+        "databaseConnected": true,
+        "retrieval": "available",
+        "dynamicSearch": "available",
+        "assistant": "available"
+      },
+      {
+        "id": "rumo",
+        "status": "available",
+        "databaseConnected": true,
+        "retrieval": "available",
+        "dynamicSearch": "available",
+        "assistant": "available"
+      }
+    ],
+    "economy": {
+      "availableEnvironments": 3,
+      "environmentCount": 3,
+      "environmentStatuses": [
+        {
+          "id": "dev",
+          "status": "available"
+        },
+        {
+          "id": "prod",
+          "status": "available"
+        },
+        {
+          "id": "rumo",
+          "status": "available"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Os testes focais do Workspace e do gate têm interseção.",
+    "Os tempos/RSS foram medidos sobre o mesmo corpus; não representam consumo faturado de tokens.",
+    "O conhecimento aprovado permanece versionado em registros JSON.",
+    "A observabilidade RAG de ambientes continua respeitando a política de produtos sem IA.",
+    "A inspeção visual foi excluída conforme orientação do usuário."
+  ]
+}

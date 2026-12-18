@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "runtime": "shared",
+      "path": "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/11991cdd10513222df79022665eae018dd77353b1829053828b2bdcf58b515eb.json",
+      "revision": 1,
+      "digest": "11991cdd10513222df79022665eae018dd77353b1829053828b2bdcf58b515eb"
+    },
+    {
+      "runtime": "shared",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/86f50d503c05b37664195b415b30bba08b928ada7f869b970ccde478d8cedd5b.json",
+      "revision": 1,
+      "digest": "86f50d503c05b37664195b415b30bba08b928ada7f869b970ccde478d8cedd5b"
+    }
+  ],
+  "check": "passed"
+}

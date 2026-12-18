@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T08:09:26.995471+00:00",
+  "git": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "caseResults": {
+    "real-provider": {
+      "passed": 4,
+      "failed": 0,
+      "unverified": 0
+    },
+    "synthetic-provider": {
+      "passed": 3,
+      "failed": 0,
+      "unverified": 0
+    },
+    "deterministic": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0
+    }
+  },
+  "comparisonStatus": "no_second_candidate",
+  "validation": {
+    "evalHarnessTests": {
+      "passed": 3,
+      "failed": 0
+    },
+    "graphTests": {
+      "passed": 3,
+      "failed": 0
+    },
+    "byteIdenticalReplay": true,
+    "sharedProjection": "PASS",
+    "preflight": {
+      "status": "NOT_VERIFIED",
+      "ownershipReviewed": 51,
+      "ownershipPending": 0
+    },
+    "dsr": {
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "promotionReady": false
+    },
+    "oam": {
+      "status": "available",
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "metricSourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "sampleEvents": 100,
+      "metricBuckets": 18,
+      "metricEvents": 150
+    }
+  },
+  "limitations": [
+    "Os quatro casos de provedor real são avaliações retrospectivas de evidências já produzidas em execução real; não houve uma nova chamada de IA nesta etapa. Os outros quatro têm proveniência sintética ou determinística e mantêm essa classificação.",
+    "Ainda não há dois candidatos reais com identidade de entrada e configuração comparável por caso. O comparador foi validado com fixtures; nenhuma recomendação real de modelo ou promoção é emitida nesta suíte.",
+    "A primeira execução detectou dois critérios numéricos definidos sobre arrays; corrigidos para exigir coleções não vazias, mantendo a mesma exigência objetiva antes da publicação.",
+    "O relatório de Evals é de engenharia local, o nó estrutural é parcial e não gera eventos operacionais fictícios no OAM."
+  ],
+  "files": [
+    {
+      "path": "tools/orbit/evals.mjs",
+      "sha256": "003744053ea853d3fd3d58e5ff94e26319a6d24251e76f26660cd7ab7dd1a3b3"
+    },
+    {
+      "path": "tools/orbit/evals.test.mjs",
+      "sha256": "f7e03e10422062ad109781c6e23cbf125d195cab6a9f7a5adf74764ba77abd05"
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "sha256": "67545bf24998931a8e65fd9210d451a69f10bfd066b3f14703a5f54d6f3bb504"
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "7220b1e86e8051825866ac59e39d4217c888c3464d4625b03045aaf7d619b7d6"
+    },
+    {
+      "path": "workspace/app/apps/web/public/architecture-registry.json",
+      "sha256": "fd8f6fbb83949828a56bd2ec3231fdc7fcce622ddb69d723434bcb675930214e"
+    },
+    {
+      "path": "Data Doc/ARCHITECTURE_DIAGRAMS.md",
+      "sha256": "5154cc059f992fe2223e20ff898176ff81b705fd02c9b62c24a051b8b6ccfabd"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EVALS_SUITE.json",
+      "sha256": "a02d65cb35d80454fc08b7561b5c503c98f8df3a688707df425d11a909625284"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EVALS_OBSERVATIONS.json",
+      "sha256": "b704fe3277b5125580bee0c5b0c8684f1643170e2aac8c4d1cda3eda4b4bea8e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EVALS_REPORT.json",
+      "sha256": "11d538ba9a8cb86129d3672a91dc383e588e96ba72184345450c1857f586ba28"
+    }
+  ]
+}

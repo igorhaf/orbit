@@ -53,6 +53,18 @@ test('J5/J6 evidence records distinguish artifact linkage, unavailable refs and 
  assert.equal((await f.journal.capture(f.authority,f.artifact)).state,'persisted');const e=f.calls[0].submission.proposals[0].evidence;assert.deepEqual(e.map(x=>x.state),['unavailable','historical_reference','unavailable','unverified']);assert.equal(e[1].hash,hashContextValue(f.envelope));assert.equal(e[3].hash,null);assert.equal(f.observeCalls,0);
 });
 
+test('one capture observes a repeated authorized source once and a new capture observes it again',async t=>{
+ const f=fixture(t);
+ const evidence=f.envelope.proposals[0].evidence[0];
+ f.envelope.proposals=[{category:'technical_observation',statement:'First observation.',evidence:[evidence,{...evidence,location:{startLine:1,endLine:1}}]},{category:'technical_observation',statement:'Second observation.',evidence:[evidence]}];
+ f.review();
+ const receipt=await f.journal.capture(f.authority,f.artifact);
+ assert.equal(receipt.state,'persisted');assert.equal(f.observeCalls,1);assert.equal(f.authCalls,2);
+ assert.equal(f.calls[0].submission.proposals.flatMap(p=>p.evidence).length,3);
+ assert.ok(f.calls[0].submission.proposals.every(p=>p.evidence.every(e=>e.state==='verified')));
+ assert.equal((await f.journal.capture(f.authority,f.artifact)).state,'duplicate');assert.equal(f.observeCalls,2);assert.equal(f.authCalls,4);
+});
+
 test('J5/J21 changed source version, hash, scope or trust never becomes verified',async t=>{
  const f=fixture(t);for(const mutate of [(s:ContextSource)=>s.version='2',(s:ContextSource)=>s.contentHash=hashContextText('changed'),(s:ContextSource)=>s.scope.actorId=randomUUID(),(s:ContextSource)=>s.trust='host_policy']){f.authority.observe=async()=>{const s=clone(f.source);mutate(s);return s};const receipt=await f.journal.capture(f.authority,{id:'output:'+f.calls.length,value:f.envelope});assert.equal(receipt.state,'persisted');assert.equal(f.calls.at(-1)!.submission.proposals[0].evidence[0].state,'changed')}
 });
@@ -87,6 +99,8 @@ test('J13 store failure is a pending capture receipt rather than a thrown execut
 test('J14 natural-language facts, JSON fences and untyped outputs are not captured',t=>{
  const f=fixture(t);for(const text of ['Discovered an approved rule.', '```json\n'+JSON.stringify(f.envelope)+'\n```','Prefix '+JSON.stringify(f.envelope),'{}','{invalid'])assert.deepEqual(discoveryArtifacts('card_ai_runs',text),[]);
  assert.deepEqual(discoveryArtifacts('card_runs',[{type:'text',value:f.envelope}]),[]);assert.equal(discoveryArtifacts('card_ai_runs',JSON.stringify(f.envelope))[0].id,'output:structured');assert.equal(discoveryArtifacts('card_runs',[{type:'text'},{type:'orbit.discovery.proposals',value:f.envelope}])[0].id,'output:1');
+ assert.deepEqual(discoveryArtifacts('card_runs',[{type:'text',value:'```json\n'+JSON.stringify(f.envelope)+'\n```'}]),[]);
+ assert.deepEqual(discoveryArtifacts('card_runs',[{type:'text',value:JSON.stringify(f.envelope)}]),[{id:'output:0',value:f.envelope}]);
 });
 
 test('J14 absent and empty proposals require no fabricated entry or storage call',async t=>{

@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "kind": "integration-gate-candidate-observation",
+  "relatedRunId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+  "relatedCardId": "e6a2e155-29a9-4016-a2dc-15df16c497c4",
+  "initialDecision": {
+    "schemaVersion": 1,
+    "operation": "integration-gate",
+    "id": "1275ca29-68f5-441f-8f19-34911a99a392",
+    "observedAt": "2026-12-18T02:40:35.990Z",
+    "ok": false,
+    "decision": "blocked",
+    "promotionReady": false,
+    "scope": "candidate",
+    "milestone": "goal001-forge-codex-mcp",
+    "candidate": {
+      "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+      "files": [
+        {
+          "path": "forge/app/apps/api/src/architecture-observability.ts",
+          "state": "present",
+          "sha256": "96a56c223fa971e7e3b081e65c3d12cb3f7ebfca4aa8730f6c037c6ae2a17bb3",
+          "mode": 436
+        }
+      ],
+      "changedCount": 1070,
+      "completeTree": false,
+      "indexDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fingerprint": "7a4a8d7b9a8d3244b771fe395b36bade93161ad3910d9c9410429e5a15d9a491"
+    },
+    "review": {
+      "status": "completed",
+      "current": true,
+      "fingerprint": "f659ab51d497523287cf7fb824464b8cbd919b0af81ec31a848073794831b8e3"
+    },
+    "impact": {
+      "files": [
+        "forge/app/apps/api/src/architecture-observability.ts"
+      ],
+      "runtimes": [
+        "dev"
+      ],
+      "conservative": false,
+      "affectedFileCount": 3
+    },
+    "verification": [
+      {
+        "id": "plugin-compatibility",
+        "status": "missing",
+        "evidenceHash": null,
+        "sourceHash": null
+      },
+      {
+        "id": "dev:api:typecheck",
+        "status": "missing",
+        "evidenceHash": null,
+        "sourceHash": null
+      },
+      {
+        "id": "dev:unit:affected",
+        "status": "missing",
+        "evidenceHash": null,
+        "sourceHash": null
+      }
+    ],
+    "preflight": {
+      "status": "NOT_VERIFIED",
+      "summary": {
+        "PASS": 8,
+        "WARN": 5,
+        "NOT_VERIFIED": 5,
+        "BLOCK": 0
+      },
+      "warnings": [
+        {
+          "code": "working-tree",
+          "runtime": null,
+          "count": null
+        },
+        {
+          "code": "direct-ai-imports",
+          "runtime": "dev",
+          "count": 9
+        },
+        {
+          "code": "direct-ai-imports",
+          "runtime": "prod",
+          "count": 7
+        },
+        {
+          "code": "direct-ai-imports",
+          "runtime": "gastro-oceanica",
+          "count": 5
+        },
+        {
+          "code": "direct-ai-imports",
+          "runtime": "rumo",
+          "count": 11
+        }
+      ]
+    },
+    "desiredState": null,
+    "blockers": [
+      {
+        "code": "required-verification-missing",
+        "check": "plugin-compatibility"
+      },
+      {
+        "code": "required-verification-missing",
+        "check": "dev:api:typecheck"
+      },
+      {
+        "code": "required-verification-missing",
+        "check": "dev:unit:affected"
+      },
+      {
+        "code": "candidate-outside-verification",
+        "path": "forge/app/apps/api/src/architecture-observability.ts"
+      },
+      {
+        "code": "unreconciled-product-ownership",
+        "path": "apps/api/src/architecture-observability.ts"
+      },
+      {
+        "code": "unreconciled-product-ownership",
+        "path": "apps/api/src/main.ts"
+      }
+    ],
+    "limitations": [
+      "point-in-time decision",
+      "candidate scope does not authorize a full release",
+      "no Git or deployment mutation performed"
+    ],
+    "record": ".orbit/local/integration-gates/1275ca29-68f5-441f-8f19-34911a99a392.json"
+  },
+  "reviewedDecision": {
+    "schemaVersion": 1,
+    "operation": "integration-gate",
+    "id": "25d26cac-9907-4a04-866e-8991b57ec1d4",
+    "observedAt": "2026-12-18T02:45:16.148Z",
+    "ok": false,
+    "decision": "blocked",
+    "promotionReady": false,
+    "scope": "candidate",
+    "milestone": "goal001-integration-candidate",
+    "candidate": {
+      "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+      "files": [
+        {
+          "path": "forge/app/apps/api/src/architecture-observability.ts",
+          "state": "present",
+          "sha256": "96a56c223fa971e7e3b081e65c3d12cb3f7ebfca4aa8730f6c037c6ae2a17bb3",
+          "mode": 436
+        }
+      ],
+      "changedCount": 1071,
+      "completeTree": false,
+      "indexDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fingerprint": "7a4a8d7b9a8d3244b771fe395b36bade93161ad3910d9c9410429e5a15d9a491"
+    },
+    "review": {
+      "status": "completed",
+      "current": true,
+      "fingerprint": "7844338c44977e1603913390353e62096068eaeb5d57d2329ea9434624045d90"
+    },
+    "impact": {
+      "files": [
+        "forge/app/apps/api/src/architecture-observability.ts"
+      ],
+      "runtimes": [
+        "dev"
+      ],
+      "conservative": false,
+      "affectedFileCount": 3
+    },
+    "verification": [
+      {
+        "id": "plugin-compatibility",
+        "status": "passed",
+        "evidenceHash": "fdd57dd2c87aa74b336ef1a112a10e9dcc5a5eb117e740646cffcf8b1262f5b4",
+        "sourceHash": "a32c6cb932468b50dcae0d392295a159fb1cbc865feeb7c05fbdd28530eaf0c9"
+      },
+      {
+        "id": "dev:api:typecheck",
+        "status": "passed",
+        "evidenceHash": "2465085305c47738e8ef68fb800e529fbfcb58e4bda7ecc4f62d30a681ef6e0e",
+        "sourceHash": "36d522ddb434c113f219cbe862c877c37032355f08ea5cbde2c55a507be35bf0"
+      },
+      {
+        "id": "dev:unit:affected",
+        "status": "passed",
+        "evidenceHash": "87f6529b00fa6e7b3ca14c7d47dc9d859964fde7d5cfdda9c2f4f7a90fe72053",
+        "sourceHash": "36d522ddb434c113f219cbe862c877c37032355f08ea5cbde2c55a507be35bf0"
+      }
+    ],
+    "preflight": {
+      "status": "NOT_VERIFIED",
+      "summary": {
+        "PASS": 8,
+        "WARN": 5,
+        "NOT_VERIFIED": 5,
+        "BLOCK": 0
+      },
+      "warnings": [
+        {
+          "code": "working-tree",
+          "runtime": null,
+          "count": null
+        },
+        {
+          "code": "direct-ai-imports",
+          "runtime": "dev",
+          "count": 9
+        },
+        {
+          "code": "direct-ai-imports",
+          "runtime": "prod",
+          "count": 7
+        },
+        {
+          "code": "direct-ai-imports",
+          "runtime": "gastro-oceanica",
+          "count": 5
+        },
+        {
+          "code": "direct-ai-imports",
+          "runtime": "rumo",
+          "count": 11
+        }
+      ]
+    },
+    "desiredState": null,
+    "blockers": [
+      {
+        "code": "unreconciled-product-ownership",
+        "path": "apps/api/src/architecture-observability.ts"
+      },
+      {
+        "code": "unreconciled-product-ownership",
+        "path": "apps/api/src/main.ts"
+      }
+    ],
+    "limitations": [
+      "point-in-time decision",
+      "candidate scope does not authorize a full release",
+      "no Git or deployment mutation performed"
+    ],
+    "record": ".orbit/local/integration-gates/25d26cac-9907-4a04-866e-8991b57ec1d4.json"
+  },
+  "verification": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "plugin-compatibility",
+        "status": "passed",
+        "evidenceHash": "fdd57dd2c87aa74b336ef1a112a10e9dcc5a5eb117e740646cffcf8b1262f5b4",
+        "elapsedMs": 438
+      },
+      {
+        "id": "dev:api:typecheck",
+        "status": "passed",
+        "evidenceHash": "2465085305c47738e8ef68fb800e529fbfcb58e4bda7ecc4f62d30a681ef6e0e",
+        "elapsedMs": 8334
+      },
+      {
+        "id": "dev:unit:affected",
+        "status": "passed",
+        "evidenceHash": "87f6529b00fa6e7b3ca14c7d47dc9d859964fde7d5cfdda9c2f4f7a90fe72053",
+        "elapsedMs": 549
+      }
+    ],
+    "focusedTests": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    "architectureProjection": {
+      "status": "passed",
+      "views": 25
+    }
+  },
+  "implementationLimits": [
+    "Decision is local and point-in-time. The engineering workflow records the result after review. Git/Delivery APIs and live OAM do not yet enforce or expose this receipt.",
+    "Current candidate is blocked by two runtime-owned paths whose full compatibility/ownership review remains outstanding.",
+    "No commit, push, release, deployment, or migration was made."
+  ]
+}

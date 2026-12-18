@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "runtime": "shared",
+      "revision": 1,
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/da3dffe9b8ad3dbadd58c1a130bb06feb69ffce4b8de0f2709e83d9c9766c210.json"
+    }
+  ],
+  "technicalReview": "passed",
+  "historyPreserved": true
+}

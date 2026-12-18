@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
+import { loadWorkspaceConfig } from './workspace-config.mjs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,22 +8,31 @@ const [command = 'help', ...args] = process.argv.slice(2);
 const modules = {
   catalog: './catalog.mjs', impact: './catalog.mjs', generate: './generate.mjs', migrate: './generate.mjs', reconcile: './reconcile.mjs', core: './core-environment.mjs',
   knowledge: './knowledge.mjs', metrics: './knowledge.mjs', delivery: './knowledge.mjs',
-  preflight: './preflight.mjs', shared: './shared.mjs', plan: './plan.mjs', check: './verify.mjs', verify: './verify.mjs',
+  preflight: './preflight.mjs', shared: './shared.mjs', plan: './plan.mjs', check: './verify.mjs', verify: './verify.mjs', observability: './observability.mjs', 'architecture-run': './architecture-run.mjs',
+  pce: './consistency.mjs', dsr: './desired-state.mjs', evals: './evals.mjs',
+  integration: './integration-gate.mjs', workflow: './workflow.mjs',
 };
 
 if (command === 'help' || command === '--help') {
   console.log(`Orbit development tools (Node.js; no external AI service required)
 
-  preflight [--runtime id] [--format json|text]  Read-only architecture readiness
+  preflight [--runtime id] [--format json|text] [--summary|--state]  Read-only architecture readiness or source-known project state
+  preflight --state --observe --actor-bootstrap|--actor-email email  Attach time-bounded OAM source availability; --record persists bounded PSR metrics
+  preflight --state --plugin-config           Read persisted plugin overrides without certifying effective registry
+  preflight --state --live-plugins            Read authenticated in-memory plugin catalogs using configured test ROOT credentials
+  preflight --state --live-health             Check local HTTP, catalog identity, migration ledger and database isolation
+  dsr inspect [--spec relative.json] [--runtime id] [--observe --actor-bootstrap|--actor-email email] [--live-plugins]  Compare desired contracts with PSR
+  dsr reconcile --spec relative.json [--runtime id] [--write] [--dispatch --actor-bootstrap]  Apply approved projections or dispatch bound Cards
   catalog [--runtime id]                 Discover real plugin definitions and contracts
   core verify [--run]                    Validate Forge plugins against the latest isolated Core
-  impact [--files path,...] [--base ref] Identify dependent files/runtimes and checks
+  impact [--files path,...] [--base ref] Compare structural Git changes, affected files, symbols and tests
+  pce inspect --files path,... [--base ref] Inspect reviewed knowledge affected by structural changes
   shared audit                           Find identical sources and preserved differences
   shared check [--runtime id]            Verify versioned source projections
   shared sync [--write] [--runtime id]   Plan or update source projections and locks
   shared bump <id> patch|minor|major     Plan a package version increment
          [--write]                       Apply the increment before syncing
-  generate product <slug> [--name text] [--base runtime] [--write]  Create an isolated environment (Workspace flow; Core scaffold pending)
+  generate product <slug> [--name text] [--base core] [--write]  Create an isolated product from the approved Core scaffold
   generate plugin <id> [--write]        Generate plugin/child, contract fixture and stub
   reconcile product --runtime id [--base id]  Audit product/base drift (read-only by default)
   reconcile product --runtime id --base id --write-safe --paths p1,p2
@@ -31,33 +40,38 @@ if (command === 'help' || command === '--help') {
   reconcile product --runtime id --base id --record-intentional --paths p1,p2 --reason text
                                            Record reviewed product-specific differences without changing app files
   migrate imports ... | rollback ...    Plan/apply/revert import adaptations
-  knowledge index|query|context ...     Retrieve local development context with citations
+  knowledge index|query|context ...     Retrieve local development context with citations; index/query accept --actor-bootstrap|--actor-email email for telemetry
+  knowledge audit|snapshot ...          Check source drift and export versioned source evidence
+  knowledge bank                        Inspect the local SQL knowledge index and scope counts
+  knowledge reconcile --milestone id --key id --baseline snapshot.json --source path [--category engineering] [--write]
+                                          Reconcile reviewed delivery statements against current source evidence
+  knowledge records [--runtime id|--all] [--history]  Inspect current, stale and historical reviewed records
+  observability verify --actor-email <email>|--actor-bootstrap [--hours 24]  Verify live signed OAM sources and window metrics
+  architecture-run inspect|link --run-id uuid --actor-bootstrap [--event-id uuid ...]
+                                          Inspect a successful Workspace run or associate existing observed events
+  evals compare --suite <file.json> --observations <file.json>  Evaluate recorded AI cases and comparable model results
   plan --spec <file.json>               Assess independent tasks, time and token estimates
+  plan --coverage <matrix.json> --classification <classification.json>  Group reviewed deterministic requirements and the review queue
   check [--milestone] [--run]           Plan checks or run selected checks sequentially
   delivery init|check|evidence|report    Record a milestone and actual verification evidence
+  integration inspect --milestone id --files path,... [--promotion --spec relative.json] [--write]
+                                          Decide whether current reviewed evidence authorizes the candidate
+  integration authorize-index [--milestone id] [--promotion --spec relative.json]
+                                          Validate the actual staged tree for a Git integration
+  workflow prepare|action|reconcile|finish|status|pause|abort
+                                          Run the scoped engineering workflow
   metrics start|stop|report             Measure actual development phases
+  metrics efficiency --spec <file.json> Compare equivalent operation counts, elapsed time and token observations
 
 See docs/acceleration/README.md. Generators and migrations preview changes by default.
 `);
 } else {
   try {
     if (!modules[command]) throw new Error(`Unknown command: ${command}. Use help.`);
-    const config = JSON.parse(readFileSync(resolve(root, 'orbit.workspace.json'), 'utf8'));
-    if (config.schemaVersion !== 1 || !Array.isArray(config.runtimes) || !Array.isArray(config.sharedPackages)) throw new Error('Unsupported orbit.workspace.json.');
-    const products = resolve(root, config.productsDirectory || 'products');
-    if (existsSync(products) && !lstatSync(products).isSymbolicLink()) for (const entry of readdirSync(products, { withFileTypes: true })) {
-      if (!entry.isDirectory() || entry.isSymbolicLink()) continue;
-      const path = resolve(products, entry.name, 'product.profile.json');
-      if (!existsSync(path) || lstatSync(path).isSymbolicLink()) continue;
-      const profile = JSON.parse(readFileSync(path, 'utf8'));
-      const expectedApp = `${config.productsDirectory || 'products'}/${entry.name}/app`;
-      const declared = config.runtimes.find(runtime => runtime.id === profile.id);
-      if (profile.id !== entry.name || profile.app !== expectedApp || declared && declared.app !== profile.app) throw new Error(`Invalid or duplicate generated product profile: ${entry.name}`);
-      if (!declared) config.runtimes.push({ id: profile.id, app: profile.app, webPort: profile.ports.web, apiPort: profile.ports.api });
-    }
+    const config = loadWorkspaceConfig(root);
     const { execute, formatText } = await import(modules[command]);
     const result = await execute(command, args, { root, config });
-    console.log(command === 'preflight' && args[args.indexOf('--format') + 1] === 'text' && formatText ? formatText(result) : JSON.stringify(result, null, 2));
+    console.log(command === 'preflight' && !args.includes('--summary') && !args.includes('--state') && args[args.indexOf('--format') + 1] === 'text' && formatText ? formatText(result) : JSON.stringify(result, null, 2));
     if (result?.ok === false || (result?.check && result.check.status !== 'passed')) process.exitCode = 1;
   } catch (error) {
     console.error(JSON.stringify({ ok: false, error: error.message }));

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T13:05:32.878253+00:00",
+  "core": {
+    "package": "@orbit/core-source",
+    "packageVersion": "1.19.97",
+    "coreApiVersion": "1.0.1",
+    "pluginApiVersion": 1,
+    "releaseFormat": 1
+  },
+  "verificationStatus": "passed",
+  "approval": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-18T13:03:01.622Z",
+    "fingerprint": "b0f26f2697915d5d1e53c631e2bd636d49507e4416f502c2840b0ba145c89843",
+    "versions": {
+      "core": "1.19.97",
+      "ui": "1.4.151",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "counts": {
+    "forge": {
+      "passed": 529,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "commandResults": [
+    {
+      "id": "forge-plugin-reconciliation",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "forge-canonical-projection",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-host-registry-contract",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-only-tests",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-lint",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-build",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "finalApiTypechecks": [
+    "Forge",
+    "Workspace",
+    "Rumo"
+  ],
+  "gastro": "build and lint in gate",
+  "registryProjection": {
+    "nodes": 121,
+    "relations": 219,
+    "views": 25,
+    "httpStatus": 200,
+    "servedByteIdentical": true,
+    "sha256": "972bfbf666e34d59a5859bd005c06c7d955b2e8e41eccbb38caa0541bc109150"
+  },
+  "liveAfterKnowledgeReconciliation": [
+    {
+      "runtime": "dev",
+      "ordinary": 200,
+      "extended": 200,
+      "repeat": 200,
+      "projectId": "ecb730cb-d04a-4942-9654-d75b5d069e49",
+      "resources": 11,
+      "candidateSources": 6,
+      "hash": "5dbe7d1db58b266c9033cb4c01d4082f7f94f24be0787f62bcaa551720246c8d",
+      "knowledgeHash": "9a865bac04c59a88cfbf0a1724c8c60a301eabf543874da298fc3366f5d5eeaa",
+      "replayStable": true,
+      "metadataOnly": true,
+      "scopeCorrect": true,
+      "unavailableReviewedRecords": [
+        "shared/knowledge-reconciliation"
+      ],
+      "retention": {
+        "schemaVersion": 1,
+        "activeContext": {
+          "lifetime": "execution",
+          "persist": "authorized_evidence"
+        },
+        "embeddingCache": {
+          "expireAfterIdleDays": 30,
+          "sweepIntervalMs": 86400000
+        },
+        "operationalMemory": {
+          "selectionLimit": 6,
+          "access": "current_authorized_previous_revisions",
+          "retention": "retain_execution_evidence"
+        },
+        "contextEvidence": {
+          "retention": "immutable",
+          "purge": "explicit_administrative_policy"
+        },
+        "discoveryJournal": {
+          "retention": "append_only",
+          "purge": "explicit_administrative_policy"
+        },
+        "reviewedKnowledge": {
+          "retention": "version_history",
+          "retrieval": "current_authorized_revision"
+        }
+      }
+    },
+    {
+      "runtime": "prod",
+      "ordinary": 200,
+      "extended": 200,
+      "repeat": 200,
+      "projectId": "b7f09199-8f71-4735-b13c-a1fb6af8e074",
+      "resources": 11,
+      "candidateSources": 6,
+      "hash": "5806b73c20e134086ba68f6b85fd445f91ed125c7a6f1d7b15db3e235d46149a",
+      "knowledgeHash": "50623f18e05aa7226bf40f794f87a9f4e842f281cc74d5e98098c5eaeb51f3e1",
+      "replayStable": true,
+      "metadataOnly": true,
+      "scopeCorrect": true,
+      "unavailableReviewedRecords": [
+        "shared/knowledge-reconciliation"
+      ],
+      "retention": {
+        "schemaVersion": 1,
+        "activeContext": {
+          "lifetime": "execution",
+          "persist": "authorized_evidence"
+        },
+        "embeddingCache": {
+          "expireAfterIdleDays": 30,
+          "sweepIntervalMs": 86400000
+        },
+        "operationalMemory": {
+          "selectionLimit": 6,
+          "access": "current_authorized_previous_revisions",
+          "retention": "retain_execution_evidence"
+        },
+        "contextEvidence": {
+          "retention": "immutable",
+          "purge": "explicit_administrative_policy"
+        },
+        "discoveryJournal": {
+          "retention": "append_only",
+          "purge": "explicit_administrative_policy"
+        },
+        "reviewedKnowledge": {
+          "retention": "version_history",
+          "retrieval": "current_authorized_revision"
+        }
+      }
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "availability": 403
+    },
+    {
+      "runtime": "rumo",
+      "availability": 403
+    }
+  ],
+  "projectKnowledgeConfigurationSha256": "787feb47fb225054a56d6764dcba97da9026b305895ed9447f76813002dd2f05"
+}

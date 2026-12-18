@@ -61,8 +61,14 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
  let mode='bypass',question=false,during=false,duringRevision=false,duringUnrelated=false,currentRevision=1,beforePrompt=false,beforePromptAction=null,isolatedPrompt=false,service,configuredModel='fake-model';
  let conversation=[];
  const card=()=>({id:cardId,title:'Fixture task',description:'Execute fixture task',card_revision:currentRevision,board_id:'board',workspace_id:workspaceId,ai_project_id:projectId,ai_model:configuredModel,ai_effort:'high',ai_execution_mode:mode});
- const config={...emptyConfig(),enabled:true,project_id:projectId,executor:'fixture',action:'run',permissions:['filesystem.read'],context:{}};
+ const config={...emptyConfig(),enabled:true,project_id:projectId,executor:'fixture',action:'run',permissions:['filesystem.read'],context:{write_scope:['.orbit/skills/selected.md','.orbit/skills/selected.md.fixture-backup','generic.txt','isolated-result.txt','unrelated.txt']}};
  const query=async(sql,p=[])=>{
+  const developmentContent={objective:'Fixture objective',expected_result:'Fixture result',acceptance_criteria:['Fixture acceptance']};
+  if(sql.includes('FROM card_facets f')&&sql.includes('card_facet_revisions')){
+   if(sql.trimStart().startsWith('SELECT f.revision'))return [{revision:1,content_hash:'a'.repeat(64),content:clone(developmentContent),origin:'manual',provenance:{}}];
+   if(sql.startsWith('SELECT f.facet'))return [{facet:'development',revision:'1',content_hash:'a'.repeat(64),content:clone(developmentContent),actor_id:userId,origin:'manual',provenance:{},request_key:'fixture',updated_at:new Date().toISOString()}];
+  }
+  if(sql.includes('FROM cards c JOIN lists l')&&sql.includes('workspace_id')&&sql.includes('FOR UPDATE OF c'))return [{board_id:'board',archived_at:null,list_archived_at:null,workspace_id:workspaceId}];
   if(sql.startsWith("SELECT metadata->'discovery_capture' AS discovery_capture")){const run=genericRuns.get(p[0]);return run?.user_id===p[1]?[{discovery_capture:clone(run.metadata?.discovery_capture??null)}]:[];}
   if(sql.startsWith('SELECT discovery_capture FROM card_ai_runs')){const run=aiRuns.get(p[0]);return run?.user_id===p[1]?[{discovery_capture:clone(run.discovery_capture??null)}]:[];}
   if(sql.startsWith('SELECT * FROM orbit_discovery_capture(')){
@@ -110,7 +116,7 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
   if(sql.includes('UPDATE card_runs SET input=input||jsonb_build_object')){genericRuns.get(p[0]).input.context_manifest_id=p[1];return []}
   if(sql.startsWith('SELECT card_id,project_id,user_id')&&sql.includes('FROM card_runs'))return genericRuns.has(p[0])?[genericRuns.get(p[0])]:[];
   if(sql.startsWith('SELECT card_id,project_id,user_id')&&sql.includes('FROM card_ai_runs'))return aiRuns.has(p[0])?[aiRuns.get(p[0])]:[];
-  if(sql.includes('FROM card_runs')&&sql.includes('request_key=$2'))return [...genericRuns.values()].filter(row=>row.card_id===p[0]&&row.request_key===p[1]);
+  if(sql.includes('FROM card_runs')&&sql.includes('request_key=$2'))return [...genericRuns.values()].filter(row=>row.card_id===p[0]&&row.request_key===p[1]).map(row=>({...row,facet_revision:String(row.input?.development_facet?.revision??''),workspace_mode:row.input?.checkout_request?'isolated':null}));
   if(sql.startsWith('INSERT INTO card_ai_runs')){
    const row={id:randomUUID(),card_id:p[0],project_id:p[1],user_id:p[2],model:p[3],effort:p[4],prompt:p[5],worker_id:p[7],multiple_agents:p[8],card_revision:p[9],checkout_request:p[10]?JSON.parse(p[10]):null,request_key:p[11],status:'queued'};aiRuns.set(row.id,row);return [{id:row.id}];
   }
@@ -138,6 +144,7 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
  const projects=new ProjectRegistry(db),knowledgeReadRoots=[],documentRead=projects.document.bind(projects);projects.document=async(project,...args)=>{if(dynamicKnowledge&&args[0]==='knowledge')knowledgeReadRoots.push(project.root);return documentRead(project,...args)};const plugins=new PluginRegistry();plugins.register({id:'ai',name:'Fixture AI contract',version:'1.0.0',actions:[],capabilities:[]});
  const selectionRead=projects.revalidateSelection.bind(projects);projects.revalidateSelection=async(project,user,sources,...args)=>{if(journalEnabled&&sources.some(source=>source.id==='document:skills/selected'))journalReadRoots.push(project.root);return selectionRead(project,user,sources,...args)};
  const generic=new CardExecutionService(db,features,projects,bus,plugins,{});
+ const enqueueGeneric=(cardId,userId,body={})=>generic.enqueue(cardId,userId,{expected_development_facet_revision:1,...body});
  const assertCompiled=(queue,id,prompt)=>{
   const record=manifests.filter(row=>row.queue===queue&&row.run_id===id).sort((a,b)=>b.turn-a.turn)[0];assert.ok(record,'executor must have an immutable manifest');
   const metadata=record.manifest.configuration.contextCompilation;
@@ -188,13 +195,13 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
  t.after(async()=>{for(let n=0;n<200&&[...aiRuns.values()].some(row=>['queued','running'].includes(row.status));n++)await pause(10);assert.ok(![...aiRuns.values()].some(row=>['queued','running'].includes(row.status)));assert.equal(existsSync(join(directory,'no-auth')),false);for(const key of Object.keys(process.env))if((key.startsWith('ORBIT_CONTEXT_COMPILER_')||key.startsWith('ORBIT_CONTEXT_BRIDGE_')||key==='ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED'||key.startsWith('ORBIT_DISCOVERY_JOURNAL_')))delete process.env[key];for(const key of keys){if(saved[key]===undefined)delete process.env[key];else process.env[key]=saved[key]}rmSync(directory,{recursive:true,force:true});});
 
  await t.test('T7/T8 generic enqueue keeps original context on retry and rejects pre-execution drift',async()=>{
-  reset();const queued=await generic.enqueue(cardId,userId,{request_key:'generic-before'}),run=genericRuns.get(queued.id),manifest=manifests.find(row=>row.id===run.input.context_manifest_id),count=manifests.length;
+  reset();const queued=await enqueueGeneric(cardId,userId,{request_key:'generic-before'}),run=genericRuns.get(queued.id),manifest=manifests.find(row=>row.id===run.input.context_manifest_id),count=manifests.length;
   writeFileSync(selected,'Changed before executor');
-  config.enabled=false;try{assert.equal((await generic.enqueue(cardId,userId,{request_key:'generic-before'})).id,queued.id);assert.equal(manifests.length,count);}finally{config.enabled=true;}
+  config.enabled=false;try{assert.equal((await enqueueGeneric(cardId,userId,{request_key:'generic-before'})).id,queued.id);assert.equal(manifests.length,count);}finally{config.enabled=true;}
   const before=calls.length;await runGeneric(queued.id);assert.equal(run.status,'failed');assert.match(run.error,/incompatível|reconciliação/);assert.equal(calls.length,before);assert.equal(checks(manifest.id).at(-1).status,'changed');
  });
  await t.test('T9 generic preserves output and records changed context independently',async()=>{
-  reset();const queued=await generic.enqueue(cardId,userId,{request_key:'generic-during'});during=true;const run=await runGeneric(queued.id);during=false;
+  reset();const queued=await enqueueGeneric(cardId,userId,{request_key:'generic-during'});during=true;const run=await runGeneric(queued.id);during=false;
   assert.equal(run.status,'success',run.error);assert.equal(run.result.summary,'Generic output preserved');assert.equal(checks(run.input.context_manifest_id).at(-1).status,'changed');
  });
  await t.test('T7/T8 prompt retry retains initial manifest and worker blocks drift without provider call',async()=>{
@@ -224,7 +231,7 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
   };
   try{
    Object.assign(config,{executor:'plugin',action:'execute',integrations:[{plugin:'filesystem',action:'read',config:{path:'.orbit/skills/selected.md'}}]});
-   const queued=await generic.enqueue(cardId,userId,{request_key:'generic-isolated',workspace_mode:'isolated'}),run=await runGeneric(queued.id);
+   const queued=await enqueueGeneric(cardId,userId,{request_key:'generic-isolated',workspace_mode:'isolated'}),run=await runGeneric(queued.id);
    assert.equal(run.status,'success',run.error+' '+JSON.stringify(checks(run.input.context_manifest_id).map(row=>row.observation.compatibility)));assert.equal(run.result.outputs[0].value,originalSource);assertBinding('card_runs',queued.id);
    Object.assign(config,originalConfig);isolatedPrompt=true;
    const prompt=await service.execute(cardId,userId,{request_key:'prompt-isolated',workspace_mode:'isolated'}),completed=await wait(prompt.id,'success');
@@ -247,9 +254,9 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
  if(compilerEnabled&&!bridgeEnabled&&!knowledgeEnabled){
   await t.test('C12 C15: card edits retain captured compilation and unrelated files keep selected context compatible',async()=>{
    reset();mode='bypass';
-   const first=await generic.enqueue(cardId,userId,{request_key:'compiler-revision-during'}),record=manifests.find(row=>row.run_id===first.id),snapshot=clone(record);
+   const first=await enqueueGeneric(cardId,userId,{request_key:'compiler-revision-during'}),record=manifests.find(row=>row.run_id===first.id),snapshot=clone(record);
    try{duringRevision=true;const run=await runGeneric(first.id);assert.equal(run.status,'success',run.error);assert.equal(currentRevision,2);assert.equal(record.manifest.identity.cardRevision,1);assert.deepEqual(record,snapshot);assert.equal(checks(record.id).at(-1).status,'changed');}finally{duringRevision=false;currentRevision=1;}
-   const second=await generic.enqueue(cardId,userId,{request_key:'compiler-unrelated'});
+   const second=await enqueueGeneric(cardId,userId,{request_key:'compiler-unrelated'});
    try{duringUnrelated=true;const run=await runGeneric(second.id);assert.equal(run.status,'success',run.error);assert.equal(checks(run.input.context_manifest_id).at(-1).status,'compatible');}finally{duringUnrelated=false;}
   });
   await t.test('C5 C19: optional duplicate comment history records savings with both queues compiled',async()=>{
@@ -281,16 +288,16 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
    const budget={ORBIT_CONTEXT_COMPILER_MAX_ESTIMATED_TOKENS:'1024',ORBIT_CONTEXT_COMPILER_RESERVED_RESPONSE_TOKENS:'0',ORBIT_CONTEXT_COMPILER_RESERVED_OPERATION_TOKENS:'0',ORBIT_CONTEXT_COMPILER_RESERVED_EXTERNAL_TOKENS:'0',ORBIT_CONTEXT_COMPILER_SAFETY_MARGIN_RATIO:'0'};
    const previous=Object.fromEntries(Object.keys(budget).map(key=>[key,process.env[key]]));Object.assign(process.env,budget);
    try{
-    await assert.rejects(()=>generic.enqueue(cardId,userId,{request_key:'compiler-budget-generic'}),/orçamento|compila|budget|obrigatório/i);
+    await assert.rejects(()=>enqueueGeneric(cardId,userId,{request_key:'compiler-budget-generic'}),/orçamento|compila|budget|obrigatório/i);
     await assert.rejects(()=>service.execute(cardId,userId,{request_key:'compiler-budget-prompt'}),/orçamento|compila|budget|obrigatório/i);
     assert.equal(manifests.length,count);assert.equal(calls.length,before);assert.equal(genericRuns.size,genericCount);assert.equal(aiRuns.size,aiCount);
    }finally{for(const key of Object.keys(budget))if(previous[key]===undefined)delete process.env[key];else process.env[key]=previous[key];}
   });
   await t.test('C9 C11: queued compiled generic run retains idempotent original and rejects a changed host policy',async()=>{
-   reset();const queued=await generic.enqueue(cardId,userId,{request_key:'compiler-policy-before'}),run=genericRuns.get(queued.id),record=manifests.find(row=>row.id===run.input.context_manifest_id),snapshot=clone(record),count=manifests.length,before=calls.length;
+   reset();const queued=await enqueueGeneric(cardId,userId,{request_key:'compiler-policy-before'}),run=genericRuns.get(queued.id),record=manifests.find(row=>row.id===run.input.context_manifest_id),snapshot=clone(record),count=manifests.length,before=calls.length;
    process.env.ORBIT_CONTEXT_COMPILER_MAX_ESTIMATED_TOKENS=String(record.manifest.configuration.contextCompilation.policy.budget.maxEstimatedTokens+1);
    try{
-    assert.equal((await generic.enqueue(cardId,userId,{request_key:'compiler-policy-before'})).id,queued.id);
+    assert.equal((await enqueueGeneric(cardId,userId,{request_key:'compiler-policy-before'})).id,queued.id);
     assert.equal(manifests.length,count);await runGeneric(queued.id);assert.equal(run.status,'failed');assert.match(run.error,/política|compila|reconciliação/i);assert.equal(calls.length,before);assert.deepEqual(record,snapshot);
    }finally{delete process.env.ORBIT_CONTEXT_COMPILER_MAX_ESTIMATED_TOKENS;}
   });
@@ -306,7 +313,7 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
   await t.test('C19: enabling the host after preparation preserves legacy material in both queued pipelines',async()=>{
    reset();mode='bypass';process.env.ORBIT_CONTEXT_COMPILER_ENABLED='0';
    try{
-    const queued=await generic.enqueue(cardId,userId,{request_key:'compiler-existing-legacy-generic'}),record=manifests.find(row=>row.run_id===queued.id),snapshot=clone(record);
+    const queued=await enqueueGeneric(cardId,userId,{request_key:'compiler-existing-legacy-generic'}),record=manifests.find(row=>row.run_id===queued.id),snapshot=clone(record);
     assert.equal(record.manifest.configuration.contextCompilation,undefined);process.env.ORBIT_CONTEXT_COMPILER_ENABLED='1';
     const completedGeneric=await runGeneric(queued.id);assert.equal(completedGeneric.status,'success',completedGeneric.error);assert.deepEqual(record,snapshot);assert.equal(record.manifest.material.promptHash,hashContextText(calls.at(-1).prompt));
     process.env.ORBIT_CONTEXT_COMPILER_ENABLED='0';beforePromptAction=()=>{process.env.ORBIT_CONTEXT_COMPILER_ENABLED='1'};
@@ -328,7 +335,7 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
   try{
    for(const state of ['not_applicable','unborn']){
     if(state==='unborn')git('init','--quiet');
-    const queued=await generic.enqueue(cardId,userId,{request_key:'technical-'+state}),run=await runGeneric(queued.id);
+    const queued=await enqueueGeneric(cardId,userId,{request_key:'technical-'+state}),run=await runGeneric(queued.id);
     assert.equal(run.status,'success',run.error);
     const manifest=manifests.find(row=>row.id===run.input.context_manifest_id);assert.equal(manifest.manifest.git.status,state);assert.equal(checks(manifest.id).at(-1).status,'compatible');
    }
@@ -345,12 +352,12 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
 
  if(knowledgeEnabled){
   await t.test('R17/R18 both queues record selected optional knowledge and actual compilation decisions',async()=>{
-   reset();mode='bypass';question=false;const q=await generic.enqueue(cardId,userId,{request_key:'knowledge-generic'});await runGeneric(q.id);assert.equal(genericRuns.get(q.id).status,'success',genericRuns.get(q.id).error);
+   reset();mode='bypass';question=false;const q=await enqueueGeneric(cardId,userId,{request_key:'knowledge-generic'});await runGeneric(q.id);assert.equal(genericRuns.get(q.id).status,'success',genericRuns.get(q.id).error);
    const p=await service.execute(cardId,userId,{request_key:'knowledge-prompt'});await wait(p.id,'success');
    for(const id of [q.id,p.id]){const record=manifests.find(m=>m.run_id===id);const k=record.manifest.configuration.knowledgeRetrieval;assert.equal(k.schemaVersion,1);assert.equal(k.candidateCount,2);assert.ok(k.selected.length);assert.ok(k.compilationDecisions.some(d=>d.state==='included'));assert.ok(record.manifest.sources.find(s=>s.id==='document:knowledge/catalog'));assert.equal(record.manifest.sources.some(s=>s.id==='document:knowledge/other'),false);assert.ok(calls.find(c=>c.runId===id).prompt.includes('Fixture task reference'));assert.equal(JSON.stringify(k).includes('reference for executing'),false);}
   });
   await t.test('R19/R21 changed unselected corpus blocks both workers and retries keep original selection',async()=>{
-   reset();const q=await generic.enqueue(cardId,userId,{request_key:'knowledge-drift-generic'}),record=clone(manifests.find(m=>m.run_id===q.id)),count=manifests.length,before=calls.length;writeFileSync(otherKnowledge,'Changed unrelated corpus');assert.equal((await generic.enqueue(cardId,userId,{request_key:'knowledge-drift-generic'})).id,q.id);assert.equal(manifests.length,count);await runGeneric(q.id);assert.equal(genericRuns.get(q.id).status,'failed');assert.equal(calls.length,before);assert.deepEqual(manifests.find(m=>m.id===record.id),record);
+   reset();const q=await enqueueGeneric(cardId,userId,{request_key:'knowledge-drift-generic'}),record=clone(manifests.find(m=>m.run_id===q.id)),count=manifests.length,before=calls.length;writeFileSync(otherKnowledge,'Changed unrelated corpus');assert.equal((await enqueueGeneric(cardId,userId,{request_key:'knowledge-drift-generic'})).id,q.id);assert.equal(manifests.length,count);await runGeneric(q.id);assert.equal(genericRuns.get(q.id).status,'failed');assert.equal(calls.length,before);assert.deepEqual(manifests.find(m=>m.id===record.id),record);
    reset();beforePromptAction=()=>writeFileSync(otherKnowledge,'Changed prompt corpus before worker');const p=await service.execute(cardId,userId,{request_key:'knowledge-drift-prompt'});await wait(p.id,'error');assert.equal(calls.length,before);
   });
   await t.test('R23 resumed question refuses changed corpus without consuming history',async()=>{
@@ -364,35 +371,35 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
    try{const p=await service.execute(cardId,userId,{request_key:'dynamic-legacy-prompt'});await wait(p.id,'success');const record=manifests.find(m=>m.run_id===p.id);assert.equal(record.manifest.configuration.contextBridge.knowledge,undefined);assert.equal(bridgeHandles.at(-1).descriptor.capabilities.includes('knowledge.search'),false);}finally{beforePromptAction=null;process.env.ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED='1';}
   });
   await t.test('R21 captured disabled recovery stays disabled when host enables later',async()=>{
-   reset();process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED='0';if(dynamicKnowledge)process.env.ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED='0';const q=await generic.enqueue(cardId,userId,{request_key:'knowledge-legacy'});process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED='1';if(dynamicKnowledge)process.env.ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED='1';await runGeneric(q.id);assert.equal(genericRuns.get(q.id).status,'success',genericRuns.get(q.id).error);assert.equal(manifests.find(m=>m.run_id===q.id).manifest.configuration.knowledgeRetrieval,undefined);
+   reset();process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED='0';if(dynamicKnowledge)process.env.ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED='0';const q=await enqueueGeneric(cardId,userId,{request_key:'knowledge-legacy'});process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED='1';if(dynamicKnowledge)process.env.ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED='1';await runGeneric(q.id);assert.equal(genericRuns.get(q.id).status,'success',genericRuns.get(q.id).error);assert.equal(manifests.find(m=>m.run_id===q.id).manifest.configuration.knowledgeRetrieval,undefined);
   });
  }
  if(journalEnabled){
   await t.test('J22/J23 both real queue services capture structured proposals with host identity and preserved output',async()=>{
    reset();mode='bypass';question=false;setJournalMode('valid');
-   const genericQueued=await generic.enqueue(cardId,userId,{request_key:'journal-generic'}),genericRecord=clone(manifests.find(m=>m.run_id===genericQueued.id));
+   const genericQueued=await enqueueGeneric(cardId,userId,{request_key:'journal-generic'}),genericRecord=clone(manifests.find(m=>m.run_id===genericQueued.id));
    const genericRun=await runGeneric(genericQueued.id);assert.equal(genericRun.status,'success',genericRun.error);assert.equal(genericRun.result.outputs[0].type,'orbit.discovery.proposals');assert.equal(genericRun.metadata.discovery_capture.receipts[0].state,'persisted');
    const promptQueued=await service.execute(cardId,userId,{request_key:'journal-prompt'}),promptRun=await wait(promptQueued.id,'success');assert.deepEqual(JSON.parse(promptRun.output),envelope());assert.equal(promptRun.discovery_capture.receipts[0].state,'persisted');
    for(const [queue,id] of [['card_runs',genericQueued.id],['card_ai_runs',promptQueued.id]]){const entries=journalEntries.filter(e=>e.binding.queue===queue&&e.binding.runId===id);assert.equal(entries.length,1);assert.equal(entries[0].binding.actorId,userId);assert.equal(entries[0].binding.cardId,cardId);assert.equal(entries[0].binding.cardRevision,currentRevision);assert.equal(entries[0].proposal.evidence[0].state,'verified');assert.match(entries[0].proposal.evidence[0].hash,/^[a-f0-9]{64}$/);assert.equal(entries[0].submission.origin,'structured_output');assert.equal(entries[0].submission.artifactHash,hashContextValue(envelope()));}
    assert.deepEqual(manifests.find(m=>m.id===genericRecord.id),genericRecord);setJournalMode('absent');
   });
   await t.test('J21 changed evidence is recorded as changed rather than current verified knowledge',async()=>{
-   reset();mode='bypass';question=false;setJournalMode('valid');const queued=await generic.enqueue(cardId,userId,{request_key:'journal-changed-evidence'}),original=clone(manifests.find(m=>m.run_id===queued.id));
+   reset();mode='bypass';question=false;setJournalMode('valid');const queued=await enqueueGeneric(cardId,userId,{request_key:'journal-changed-evidence'}),original=clone(manifests.find(m=>m.run_id===queued.id));
    try{during=true;const completed=await runGeneric(queued.id);assert.equal(completed.status,'success',completed.error);const entry=journalEntries.find(e=>e.binding.runId===queued.id);assert.ok(entry);assert.equal(entry.proposal.evidence[0].state,'changed');assert.equal(entry.proposal.evidence[0].hash,original.manifest.sources.find(s=>s.id==='document:skills/selected').contentHash);assert.deepEqual(manifests.find(m=>m.id===original.id),original);}finally{during=false;reset();setJournalMode('absent');}
   });
   await t.test('J17/J24 a captured source replaced by an external symlink is unavailable and never read as verified evidence',async()=>{
-   reset();mode='bypass';question=false;setJournalMode('valid');const queued=await generic.enqueue(cardId,userId,{request_key:'journal-external-symlink'});
+   reset();mode='bypass';question=false;setJournalMode('valid');const queued=await enqueueGeneric(cardId,userId,{request_key:'journal-external-symlink'});
    try{journalExternalSymlink=true;const completed=await runGeneric(queued.id);assert.equal(completed.status,'success',completed.error);const entry=journalEntries.find(e=>e.binding.runId===queued.id);assert.ok(entry);assert.equal(entry.proposal.evidence[0].state,'unavailable');assert.ok(!JSON.stringify(entry).includes('DO-NOT-LEAK-EXTERNAL-FIXTURE-BODY'));assert.ok(!JSON.stringify(entry).includes(externalEvidence));}finally{journalExternalSymlink=false;if(existsSync(selected+'.fixture-backup')){unlinkSync(selected);renameSync(selected+'.fixture-backup',selected);}setJournalMode('absent');}
   });
   await t.test('J13/J14 absence and Journal persistence failure leave technical results intact in both queues',async()=>{
    reset();mode='bypass';question=false;setJournalMode('absent');const count=journalEntries.length;
-   const none=await generic.enqueue(cardId,userId,{request_key:'journal-absent'}),noneRun=await runGeneric(none.id);assert.equal(noneRun.status,'success');assert.equal(noneRun.metadata.discovery_capture.receipts[0].state,'absent');assert.equal(journalEntries.length,count);
+   const none=await enqueueGeneric(cardId,userId,{request_key:'journal-absent'}),noneRun=await runGeneric(none.id);assert.equal(noneRun.status,'success');assert.equal(noneRun.metadata.discovery_capture.receipts[0].state,'absent');assert.equal(journalEntries.length,count);
    setJournalMode('valid');journalStoreFailure=true;
-   try{const genericQueued=await generic.enqueue(cardId,userId,{request_key:'journal-db-failure-generic'}),genericRun=await runGeneric(genericQueued.id);assert.equal(genericRun.status,'success',genericRun.error);assert.equal(genericRun.result.summary,'Generic output preserved');assert.equal(genericRun.metadata.discovery_capture.receipts[0].state,'pending');const promptQueued=await service.execute(cardId,userId,{request_key:'journal-db-failure-prompt'}),promptRun=await wait(promptQueued.id,'success');assert.deepEqual(JSON.parse(promptRun.output),envelope());assert.equal(promptRun.discovery_capture.receipts[0].state,'pending');assert.equal(journalEntries.length,count);}finally{journalStoreFailure=false;setJournalMode('absent');}
+   try{const genericQueued=await enqueueGeneric(cardId,userId,{request_key:'journal-db-failure-generic'}),genericRun=await runGeneric(genericQueued.id);assert.equal(genericRun.status,'success',genericRun.error);assert.equal(genericRun.result.summary,'Generic output preserved');assert.equal(genericRun.metadata.discovery_capture.receipts[0].state,'pending');const promptQueued=await service.execute(cardId,userId,{request_key:'journal-db-failure-prompt'}),promptRun=await wait(promptQueued.id,'success');assert.deepEqual(JSON.parse(promptRun.output),envelope());assert.equal(promptRun.discovery_capture.receipts[0].state,'pending');assert.equal(journalEntries.length,count);}finally{journalStoreFailure=false;setJournalMode('absent');}
   });
   await t.test('J2/J17 invalid or unreviewed structured envelopes are refused without changing successful execution',async()=>{
    reset();mode='bypass';question=false;const count=journalEntries.length;
-   for(const variant of ['invalid','unreviewed']){setJournalMode(variant);const queued=await generic.enqueue(cardId,userId,{request_key:'journal-'+variant}),run=await runGeneric(queued.id);assert.equal(run.status,'success',run.error);assert.equal(run.metadata.discovery_capture.receipts[0].state,'rejected');assert.equal(journalEntries.length,count);}
+   for(const variant of ['invalid','unreviewed']){setJournalMode(variant);const queued=await enqueueGeneric(cardId,userId,{request_key:'journal-'+variant}),run=await runGeneric(queued.id);assert.equal(run.status,'success',run.error);assert.equal(run.metadata.discovery_capture.receipts[0].state,'rejected');assert.equal(journalEntries.length,count);}
    setJournalMode('absent');
   });
   await t.test('J11/J23 waiting question retains its turn and resumed structured result belongs only to the new manifest',async()=>{
@@ -403,11 +410,11 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
   await t.test('J21/J24 proposals observe captured evidence only in the approved physical worktree in both queues',async()=>{
    reset();mode='bypass';question=false;setJournalMode('valid');assert.equal(git('status','--porcelain'),'');const storage=join(directory,'journal-isolated');mkdirSync(storage,{mode:0o700});const previousIsolation=process.env.ORBIT_ISOLATED_RUNS,previousStorage=process.env.ORBIT_WORKTREE_ROOT,previousConfig=clone(config),pluginExecutor=generic.executors.get('plugin'),previousExecute=pluginExecutor.execute;process.env.ORBIT_ISOLATED_RUNS='1';process.env.ORBIT_WORKTREE_ROOT=storage;
    Object.assign(config,{executor:'plugin',action:'execute',integrations:[{plugin:'filesystem',action:'read',config:{path:'.orbit/skills/selected.md'}}]});pluginExecutor.execute=async input=>{assert.notEqual(input.projectRoot,workspace);assert.equal(readFileSync(join(input.projectRoot,'.orbit/skills/selected.md'),'utf8'),'---\nid: selected\n---\nSelected fixture policy');return {summary:'Synthetic isolated Journal output',outputs:[{type:'orbit.discovery.proposals',value:envelope()}]}};
-   try{const q=await generic.enqueue(cardId,userId,{request_key:'journal-isolated-generic',workspace_mode:'isolated'}),before=journalReadRoots.length,run=await runGeneric(q.id);assert.equal(run.status,'success',run.error);const genericRoot=checkoutLedger.get(q.id).identity.root;assert.notEqual(genericRoot,workspace);assert.ok(journalReadRoots.slice(before).includes(genericRoot));assert.equal(journalEntries.find(e=>e.binding.runId===q.id).proposal.evidence[0].state,'verified');Object.assign(config,previousConfig);isolatedPrompt=true;const p=await service.execute(cardId,userId,{request_key:'journal-isolated-prompt',workspace_mode:'isolated'}),completed=await wait(p.id,'success');assert.equal(completed.discovery_capture.receipts[0].state,'persisted');const promptRoot=checkoutLedger.get(p.id).identity.root;assert.ok(journalReadRoots.includes(promptRoot));assert.equal(journalEntries.find(e=>e.binding.runId===p.id).proposal.evidence[0].state,'verified');assert.equal(readFileSync(selected,'utf8'),'---\nid: selected\n---\nSelected fixture policy');assert.equal(existsSync(join(workspace,'isolated-result.txt')),false);}finally{pluginExecutor.execute=previousExecute;Object.assign(config,previousConfig);isolatedPrompt=false;setJournalMode('absent');process.env.ORBIT_ISOLATED_RUNS=previousIsolation;if(previousStorage===undefined)delete process.env.ORBIT_WORKTREE_ROOT;else process.env.ORBIT_WORKTREE_ROOT=previousStorage;}
+   try{const q=await enqueueGeneric(cardId,userId,{request_key:'journal-isolated-generic',workspace_mode:'isolated'}),before=journalReadRoots.length,run=await runGeneric(q.id);assert.equal(run.status,'success',run.error);const genericRoot=checkoutLedger.get(q.id).identity.root;assert.notEqual(genericRoot,workspace);assert.ok(journalReadRoots.slice(before).includes(genericRoot));assert.equal(journalEntries.find(e=>e.binding.runId===q.id).proposal.evidence[0].state,'verified');Object.assign(config,previousConfig);isolatedPrompt=true;const p=await service.execute(cardId,userId,{request_key:'journal-isolated-prompt',workspace_mode:'isolated'}),completed=await wait(p.id,'success');assert.equal(completed.discovery_capture.receipts[0].state,'persisted');const promptRoot=checkoutLedger.get(p.id).identity.root;assert.ok(journalReadRoots.includes(promptRoot));assert.equal(journalEntries.find(e=>e.binding.runId===p.id).proposal.evidence[0].state,'verified');assert.equal(readFileSync(selected,'utf8'),'---\nid: selected\n---\nSelected fixture policy');assert.equal(existsSync(join(workspace,'isolated-result.txt')),false);}finally{pluginExecutor.execute=previousExecute;Object.assign(config,previousConfig);isolatedPrompt=false;setJournalMode('absent');process.env.ORBIT_ISOLATED_RUNS=previousIsolation;if(previousStorage===undefined)delete process.env.ORBIT_WORKTREE_ROOT;else process.env.ORBIT_WORKTREE_ROOT=previousStorage;}
   });
   await t.test('J2/J20 legacy captures are not retrofitted and authorized Journal reads remain scoped and paginated',async()=>{
    reset();mode='bypass';question=false;setJournalMode('valid');process.env.ORBIT_DISCOVERY_JOURNAL_ENABLED='0';const count=journalEntries.length;
-   try{const q=await generic.enqueue(cardId,userId,{request_key:'journal-existing-legacy-generic'});process.env.ORBIT_DISCOVERY_JOURNAL_ENABLED='1';const run=await runGeneric(q.id);assert.equal(run.status,'success',run.error);assert.equal(manifests.find(m=>m.run_id===q.id).manifest.configuration.discoveryJournal,undefined);assert.equal(journalEntries.length,count);}finally{process.env.ORBIT_DISCOVERY_JOURNAL_ENABLED='1';setJournalMode('absent');}
+   try{const q=await enqueueGeneric(cardId,userId,{request_key:'journal-existing-legacy-generic'});process.env.ORBIT_DISCOVERY_JOURNAL_ENABLED='1';const run=await runGeneric(q.id);assert.equal(run.status,'success',run.error);assert.equal(manifests.find(m=>m.run_id===q.id).manifest.configuration.discoveryJournal,undefined);assert.equal(journalEntries.length,count);}finally{process.env.ORBIT_DISCOVERY_JOURNAL_ENABLED='1';setJournalMode('absent');}
    const entry=journalEntries.find(e=>e.binding.queue==='card_runs');assert.ok(entry);const dto=await generic.discoveryDetail('card_runs',entry.binding.runId,userId,{limit:'1',offset:'0'});assert.equal(dto.records.length,1);assert.equal(dto.latestCapture.receipts[0].state,'persisted');assert.equal(dto.latestCapture.scope,'last_host_receipt_not_global_history');assert.equal(dto.records[0].state,'proposed');assert.equal(dto.records[0].semanticApproval,false);assert.equal(dto.countsScope,'returned_page_only');assert.equal(dto.records[0].compatibility,'historical_not_revalidated');assert.equal(dto.records[0].evidence[0].availability,'not_revalidated');await assert.rejects(()=>generic.discoveryDetail('card_runs',entry.binding.runId,randomUUID(),{}));await assert.rejects(()=>generic.discoveryDetail('card_runs',entry.binding.runId,userId,{limit:'101'}));const page=await generic.discoveryDetail('card_runs',entry.binding.runId,userId,{limit:'1',offset:'1'});assert.equal(page.records.length,0);
   });
  }

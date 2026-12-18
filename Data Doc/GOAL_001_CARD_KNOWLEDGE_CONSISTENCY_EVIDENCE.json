@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T12:05:48.937063+00:00",
+  "files": [
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-consistency.ts",
+      "sha256": "cd4079ebd98cea3bffd5252708f7dcb5f02a0f083358e1718269d8425db5e6d7"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "sha256": "f3b57eba838cfc21d50e4018a7a896fdac30e3d0864acf469db10b712d305bb6"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.controller.ts",
+      "sha256": "3884b6f8f2efa8fb47ddd80398ee4ca85d064e5dda9153ad407c2402e8538189"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-host.spec.ts",
+      "sha256": "af9f61310df68f66489c695ebef1a0d0807fae697d87020ae26b139b8a5a72b9"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.integration.spec.ts",
+      "sha256": "3043b93f97a6fa5646933ea52a04a1515bd1fc190b717f42b2d861b8d7d06cf6"
+    },
+    {
+      "path": "packages/orbit-cards/src/card-dependency-graph.ts",
+      "sha256": "a972b4d1711e179250d238cd4a70b3d787e6b1275be0520aa31ba7bc70480cc9"
+    },
+    {
+      "path": "packages/orbit-cards/src/cards-dependencies.ts",
+      "sha256": "323c965fc28af88c85288392e989db78eb38e9a1aa234dd6e3c912b132b4054e"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+      "sha256": "8b318f526eb8608d8734cd3fd1f69470722538399a55c4d39f733430498fd485"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx",
+      "sha256": "6496626962197c7579184836fc65fd10448910af1a709791bba095ed0da7c716"
+    },
+    {
+      "path": "packages/orbit-core/package.json",
+      "sha256": "35ee4378274e6803013b5e3100b9d4049136a62642218065e04f378cbe7a1dff"
+    },
+    {
+      "path": "orbit.workspace.json",
+      "sha256": "d1e0c7d3732c3e2cdd7458bb4db420698fa400ca7673eeb13d8b1c2b3c024c1d"
+    },
+    {
+      "path": "packages/orbit-core/scaffold/product-manifest.json",
+      "sha256": "7e382add85f2b4488559b8226dec9f5cc5a422aeff1f8ec20458aaf4906a2577"
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "28bcbff17ab63378a44b15de8bdf54c80b93537cc904fdae90b3cfee9488ad72"
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "sha256": "3c43b18f589ee896e55db41f6f35a7406f3cc07e7312b781aeb303e6862ba261"
+    },
+    {
+      "path": "workspace/app/apps/web/public/architecture-registry.json",
+      "sha256": "e10b2e6c9f0182794d3e1eb87c9d332f2d3afcda8b857d5053e7c2087100ce3a"
+    }
+  ],
+  "shared": {
+    "version": "1.19.94",
+    "runtimes": 4,
+    "diagnostics": 0,
+    "ok": true
+  },
+  "tests": {
+    "integrationPassed": 1,
+    "focusedPassed": 15,
+    "focusedSkipped": 2,
+    "failed": 0,
+    "typechecks": [
+      "Forge API",
+      "Workspace API",
+      "Rumo API",
+      "Gastro API",
+      "Workspace web"
+    ],
+    "lint": "passed",
+    "initialFailures": [
+      "Fixture did not supply the captured Card revision; corrected.",
+      "Run detail freshness was not declared in the TypeScript query result; corrected.",
+      "Core gate detected stale scaffold source version; manifest synchronized, gate passed."
+    ]
+  },
+  "observedWorkspaceBefore": [
+    {
+      "card": "e9f75a92-659a-47c8-b294-80388418739c",
+      "http": 200,
+      "receipt": {
+        "schemaVersion": 1,
+        "cardId": "e9f75a92-659a-47c8-b294-80388418739c",
+        "runId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+        "manifestId": "5c551f1c-9716-4f34-912d-84bf78f83490",
+        "manifestHash": "0577e72bace5e28d68f80fa7a8947fa6c9047dfb30719a2b35672cc7ebccdf8d",
+        "cardRevision": 1,
+        "developmentFacetRevision": 1,
+        "developmentFacetHash": "4a7fe6684063fbbeaac862251f662078c8192501b4430f145e96f3d92f64511f",
+        "status": "unavailable",
+        "records": [
+          {
+            "reference": "shared/integrated-execution-read",
+            "capturedDigest": "03755b2bc517ee1e35e91c5a50911f9419c2e1ca3253d1806c05a09bdcd2ad82",
+            "baselineDigest": "03755b2bc517ee1e35e91c5a50911f9419c2e1ca3253d1806c05a09bdcd2ad82",
+            "observedDigest": null,
+            "status": "unavailable"
+          }
+        ],
+        "observationHash": "8ed1339a6998290fe6888502725e352a29ce7a53ff230b0f5b268b8d29f69cef",
+        "canReconcile": false
+      }
+    },
+    {
+      "card": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+      "http": 200,
+      "receipt": {
+        "schemaVersion": 1,
+        "cardId": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+        "runId": "7368c2d7-365a-43e3-be6c-7dff4d5a3446",
+        "manifestId": "58cb97d4-3720-46f8-bd32-80775c881fc9",
+        "manifestHash": "04a380cdd58c1ca5dd1e4aed6308d1aa1321bb06f0496544e03e83086b96af45",
+        "cardRevision": 1,
+        "developmentFacetRevision": 1,
+        "developmentFacetHash": "8f2aab065f56795d67dcbb27bc3d33b21832c0e306818222a339011a37447742",
+        "status": "current",
+        "records": [],
+        "observationHash": "04671a91191a2b7c674044a67e64b3a8b664c1bb6906df2c538b08b748d41d5a",
+        "canReconcile": false
+      }
+    }
+  ],
+  "limits": [
+    "Knowledge review uses the latest successful manifest and selected reviewed records only.",
+    "A changed or missing unreviewed source prevents application until a current reviewed record is available.",
+    "Other context source types and complex semantic conflicts remain separate pending scope.",
+    "No source business rules, management facet, or existing execution history changed."
+  ],
+  "runtimeNoOpAndUnavailable": [
+    {
+      "card": "e9f75a92-659a-47c8-b294-80388418739c",
+      "before": "unavailable",
+      "revision": 1,
+      "result": {
+        "http": 409,
+        "result": {
+          "message": "Existe conhecimento selecionado indisponível para revisão."
+        }
+      },
+      "after": {
+        "schemaVersion": 1,
+        "cardId": "e9f75a92-659a-47c8-b294-80388418739c",
+        "runId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+        "manifestId": "5c551f1c-9716-4f34-912d-84bf78f83490",
+        "manifestHash": "0577e72bace5e28d68f80fa7a8947fa6c9047dfb30719a2b35672cc7ebccdf8d",
+        "cardRevision": 1,
+        "developmentFacetRevision": 1,
+        "developmentFacetHash": "4a7fe6684063fbbeaac862251f662078c8192501b4430f145e96f3d92f64511f",
+        "status": "unavailable",
+        "records": [
+          {
+            "reference": "shared/integrated-execution-read",
+            "capturedDigest": "03755b2bc517ee1e35e91c5a50911f9419c2e1ca3253d1806c05a09bdcd2ad82",
+            "baselineDigest": "03755b2bc517ee1e35e91c5a50911f9419c2e1ca3253d1806c05a09bdcd2ad82",
+            "observedDigest": null,
+            "status": "unavailable"
+          }
+        ],
+        "observationHash": "8ed1339a6998290fe6888502725e352a29ce7a53ff230b0f5b268b8d29f69cef",
+        "canReconcile": false
+      }
+    },
+    {
+      "card": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+      "before": "current",
+      "revision": 1,
+      "result": {
+        "http": 201,
+        "result": {
+          "cardId": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+          "runId": "7368c2d7-365a-43e3-be6c-7dff4d5a3446",
+          "revision": 1,
+          "replayed": false,
+          "changed": false
+        }
+      },
+      "after": {
+        "schemaVersion": 1,
+        "cardId": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+        "runId": "7368c2d7-365a-43e3-be6c-7dff4d5a3446",
+        "manifestId": "58cb97d4-3720-46f8-bd32-80775c881fc9",
+        "manifestHash": "04a380cdd58c1ca5dd1e4aed6308d1aa1321bb06f0496544e03e83086b96af45",
+        "cardRevision": 1,
+        "developmentFacetRevision": 1,
+        "developmentFacetHash": "8f2aab065f56795d67dcbb27bc3d33b21832c0e306818222a339011a37447742",
+        "status": "current",
+        "records": [],
+        "observationHash": "04671a91191a2b7c674044a67e64b3a8b664c1bb6906df2c538b08b748d41d5a",
+        "canReconcile": false
+      }
+    }
+  ],
+  "coreGate": {
+    "status": "passed",
+    "corePassed": 522,
+    "coreSkipped": 4,
+    "scaffoldPassed": 9,
+    "failed": 0,
+    "approvedCoreApiVersion": "1.0.1",
+    "checks": []
+  }
+}

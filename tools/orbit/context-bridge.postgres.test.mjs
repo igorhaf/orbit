@@ -8,12 +8,13 @@ import {join,relative,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import net from 'node:net';
+import {assertPostgres16TestBin,pg16TestBin} from './pg16-test-bin.mjs';
 const root=fileURLToPath(new URL('../..',import.meta.url));
 const require=createRequire(join(root,'forge/app/package.json'));
 const manifestMigrationPath=join(root,'packages/orbit-core/sql/migrations/160_context_manifests.sql');
 const bridgeMigrationPath=join(root,'packages/orbit-core/sql/migrations/207_context_bridge_audit.sql');
 const knowledgeMigrationPath=join(root,'packages/orbit-core/sql/migrations/208_context_bridge_knowledge_audit.sql');
-const pgBin='/usr/lib/postgresql/16/bin';
+const pgBin=pg16TestBin();
 const clone=value=>JSON.parse(JSON.stringify(value));
 const quote=value=>`'${value.replaceAll("'", "'\\''")}'`;
 const scrubbed=key=>key==='HOME'||key.includes('DATABASE_URL')||/^(PG|CODEX|OPENAI)/.test(key);
@@ -36,6 +37,7 @@ function assertOwnedPath(directory, path) {
 }
 
 async function isolatedPostgres(t) {
+  assertPostgres16TestBin(pgBin);
   assert.ok(existsSync(join(pgBin, 'initdb')), 'native PostgreSQL 16 required; product DATABASE_URL is never a fallback');
   const directory = mkdtempSync(join(tmpdir(), 'orbit-context-bridge-pg-'));
   const data = join(directory, 'database'), socket = join(directory, 'socket');

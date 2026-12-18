@@ -18,8 +18,8 @@ test('credential payload stays encrypted with notes and validates stable IDs',()
   assert.throws(()=>credentials([{...rows[0],constant:'bad constant'}]),/constante/);
   assert.throws(()=>credentials([{...rows[0],invented:'field'}]),/inválido/);
 });
-test('integration catalogue excludes personal passwords and all secret values',async()=>{
-  const constants=await vaultConstants(db,owner);assert.equal(constants.length,1);assert.equal(constants[0].label,'Chaves públicas e privadas · DEPLOY_TOKEN');assert(!JSON.stringify(constants).includes('test-value'));
+test('integration catalogue excludes credentials without an environment variable and all secret values',async()=>{
+  const constants=await vaultConstants(db,owner);assert.equal(constants.length,1);assert.equal(constants[0].label,'Servidor · Token deploy');assert.equal(constants[0].constant,'DEPLOY_TOKEN');assert(!JSON.stringify(constants).includes('test-value'));
   assert.deepEqual(parseVaultReference(constants[0].reference),{owner,item,credential:id});
   assert.equal(await resolveVaultReference(db,constants[0].reference,owner),rows[0].value);
   await assert.rejects(()=>resolveVaultReference(db,constants[0].reference,randomUUID()),/não autorizada/);

@@ -35,10 +35,16 @@ test('index excludes secret paths and actual tokens, reuses unchanged chunks and
   context.track();
   const first = await execute('knowledge', ['index'], context);
   assert.equal(first.indexed, 3);
+  assert.equal(first.bank.status, 'available');
+  assert.equal(first.bank.documents, 3);
+  assert.equal(first.bank.newBodies, 3);
   const second = await execute('knowledge', ['index'], context);
   assert.equal(second.reused, 3);
+  assert.equal(second.bank.reused, 3);
+  assert.equal(second.bank.newBodies, 0);
   const result = await execute('knowledge', ['query', '--query', 'moonstone'], context);
   assert.equal(result.runtime, 'dev');
+  assert.equal(result.storage.backend, 'sqlite');
   assert.equal(result.results.length, 2);
   assert(result.results.every((item) => item.runtime === 'dev' || item.runtime === 'shared'));
   const course = await execute('knowledge', ['query', '--query', 'moonstone', '--runtime', 'rumo'], context);
@@ -65,6 +71,90 @@ test('query reports changed sources, bounds context and refuses overwrite or tra
   await assert.rejects(execute('knowledge', ['context', '--query', 'dependency', '--write', '--output', '.orbit/local/context/test.md'], context), /already exists/);
   await assert.rejects(execute('knowledge', ['context', '--query', 'dependency', '--write', '--output', '../escape.md'], context), /relative/);
   await assert.rejects(execute('knowledge', ['query', '--query', 'dependency', '--runtime', 'unknown'], context), /Unknown runtime/);
+});
+
+test('knowledge audit and snapshot preserve scoped, current source evidence without source bodies', async (t) => {
+  const context = fixture(t);
+  context.put('forge/app/notes.md', 'development reference moonstone');
+  context.put('products/rumo/app/notes.md', 'private product reference emerald');
+  context.track();
+  await execute('knowledge', ['index'], context);
+  const audit = await execute('knowledge', ['audit', '--runtime', 'dev'], context);
+  assert.deepEqual(audit.counts, { current: 1, changed: 0, unavailable: 0 });
+  assert(audit.documents.every((item) => !item.path.includes('rumo')));
+  const result = await execute('knowledge', ['snapshot', '--runtime', 'dev', '--output', '.orbit/local/knowledge/dev.json'], context);
+  const snapshot = JSON.parse(readFileSync(join(context.root, result.output), 'utf8'));
+  assert.equal(snapshot.approval, 'not-reviewed');
+  assert.equal(snapshot.documents.length, 1);
+  assert(!JSON.stringify(snapshot).includes('moonstone'));
+  await assert.rejects(execute('knowledge', ['snapshot', '--runtime', 'dev', '--output', result.output], context), /already exists/);
+  context.put('forge/app/notes.md', 'changed reference');
+  const changed = await execute('knowledge', ['audit', '--runtime', 'dev'], context);
+  assert.equal(changed.counts.changed, 1);
+  await assert.rejects(execute('knowledge', ['snapshot', '--runtime', 'dev', '--output', '.orbit/local/knowledge/stale.json'], context), /knowledge index/i);
+});
+
+test('knowledge reconciliation requires reviewed evidence, preserves history and retrieves only current scoped statements', async (t) => {
+  const context = fixture(t);
+  const source = 'forge/app/contract.ts', reference = 'docs/reference.md';
+  context.put(source, 'export const revision = 1;');
+  context.put(reference, 'Reviewed context reference.');
+  context.put('products/rumo/app/private.ts', 'export const privateProduct = true;');
+  context.track();
+  await execute('knowledge', ['index'], context);
+  const baseline = '.orbit/local/knowledge/before.json';
+  await execute('knowledge', ['snapshot', '--runtime', 'dev', '--output', baseline], context);
+  context.put(source, 'export const revision = 2;');
+
+  const prepare = async (milestone, statement) => {
+    await execute('delivery', ['init', '--milestone', milestone, '--runtime', 'dev', '--requirement', 'Check the change', '--change', statement], context);
+    for (const file of [source, reference]) await execute('delivery', ['evidence', '--milestone', milestone, '--requirement', 'R1', '--file', file], context);
+    await execute('delivery', ['check', '--milestone', milestone, '--name', 'contract', '--scope', source, '--scope', reference,
+      '--', process.execPath, '-e', 'process.exit(0)'], context);
+  };
+  const review = milestone => execute('delivery', ['review', '--milestone', milestone, '--reviewer', 'Test integrator', '--note', 'Reviewed the source and fixture.', '--write'], context);
+  const reconcile = (milestone, snapshot, extra = []) => execute('knowledge', ['reconcile', '--milestone', milestone, '--key', 'contract-revision',
+    '--baseline', snapshot, '--source', source, '--contract', source, '--context-source', reference, ...extra], context);
+  await prepare('first-knowledge', 'Moonstone reconciliation decision.');
+  await assert.rejects(reconcile('first-knowledge', baseline, ['--write']), /completed delivery/);
+  await review('first-knowledge');
+  await assert.rejects(reconcile('first-knowledge', baseline, ['--source', 'products/rumo/app/private.ts', '--write']), /outside the runtime/);
+  const preview = await reconcile('first-knowledge', baseline);
+  assert.equal(preview.written, false);
+  assert.equal(preview.record.sources[0].change, 'changed');
+  assert.equal(preview.record.sources[0].contract, true);
+  const first = await reconcile('first-knowledge', baseline, ['--write']);
+  assert.equal(first.record.revision, 1);
+  const repeated = await reconcile('first-knowledge', baseline, ['--write']);
+  assert.equal(repeated.idempotent, true);
+  assert.equal(repeated.output, first.output);
+  const query = value => execute('knowledge', ['query', '--query', value, '--runtime', 'dev'], context);
+  assert.equal((await query('moonstone')).results[0].authority, 'delivery-review-receipt');
+  assert.equal((await execute('knowledge', ['query', '--query', 'moonstone', '--runtime', 'rumo'], context)).results.length, 0);
+
+  await execute('knowledge', ['index'], context);
+  const secondBaseline = '.orbit/local/knowledge/before-second.json';
+  await execute('knowledge', ['snapshot', '--runtime', 'dev', '--output', secondBaseline], context);
+  context.put(source, 'export const revision = 3;');
+  assert.equal((await query('moonstone')).results.length, 0);
+  assert.equal((await execute('knowledge', ['records', '--runtime', 'dev'], context)).records[0].status, 'stale');
+  await assert.rejects(reconcile('first-knowledge', baseline, ['--write']), /completed delivery/);
+  await prepare('second-knowledge', 'Emerald reconciliation decision.');
+  await review('second-knowledge');
+  const second = await reconcile('second-knowledge', secondBaseline, ['--write']);
+  assert.equal(second.record.revision, 2);
+  assert.equal(second.record.previousDigest, first.record.digest);
+  assert.equal((await query('emerald')).results[0].recordRevision, 2);
+  assert.equal((await query('moonstone')).results.length, 0);
+  const history = await execute('knowledge', ['records', '--runtime', 'dev', '--history'], context);
+  assert.deepEqual(history.records.map(item => item.status), ['historical', 'current']);
+  context.track();
+  await execute('knowledge', ['index'], context);
+  const inventory = await execute('knowledge', ['audit', '--runtime', 'dev'], context);
+  assert(inventory.documents.every(item => !item.path.includes('Knowledge Records')));
+  assert.equal((await query('moonstone')).results.length, 0);
+  context.put(second.output, JSON.stringify({ ...second.record, statements: ['Unreviewed change'] }));
+  await assert.rejects(query('emerald'), /record integrity/);
 });
 
 test('query deduplicates exact chunks after scope filters and prefers canonical packages', async (t) => {
@@ -134,6 +224,19 @@ test('explicit includes reject symbolic-link sources and permit safe untracked c
   assert.equal(result.indexed, 2);
   symlinkSync(tmpdir(), join(context.root, 'escape'));
   await assert.rejects(execute('knowledge', ['index', '--include', 'escape'], context), /Symbolic links/);
+});
+
+test('efficiency comparison keeps deterministic counts and token scenarios separate', async t => {
+  const context=fixture(t);
+  context.put('docs/evidence.json','{}');
+  context.put('docs/efficiency.json',JSON.stringify({schemaVersion:1,measurements:[
+    {id:'catalog',scope:'same tool catalog',unit:'operations',basis:'deterministic-count',before:3,after:1,evidence:['docs/evidence.json']},
+    {id:'tokens',scope:'estimated remaining work',unit:'tokens',basis:'scenario',before:100,after:50,evidence:['docs/evidence.json']},
+  ]}));
+  const result=await execute('metrics',['efficiency','--spec','docs/efficiency.json'],context);
+  assert.deepEqual(result.measurements.map(item=>item.reductionPercent),[66.67,50]);
+  assert.deepEqual(result.observedTokenComparisons,[]);
+  assert.equal(result.readOnly,true);
 });
 
 test('metrics serializes competing writes, measures completed sessions and rejects duplicates', async (t) => {
@@ -357,4 +460,65 @@ test('read-only delivery explicitly declares verification not applicable and blo
   assert.equal(report.readyForReview, false);
   assert.equal(report.manifest.review, 'pending');
   await assert.rejects(execute('delivery', ['review', '--milestone', 'readonly', '--reviewer', 'integrator', '--note', 'Try to accept changed code.', '--write'], context), /Read-only sources changed/);
+});
+
+
+test('knowledge bank matches scoped JSON BM25, aliases, freshness and Unicode path filters', async (t) => {
+  const context = fixture(t);
+  const source = 'Arquitetura plugin permissões e conexão de API';
+  context.put('packages/orbit-core/src/conexao.ts', source);
+  context.put('forge/app/src/plugin.ts', source);
+  context.put('products/rumo/app/src/plugin.ts', source);
+  context.put('products/rumo/app/src/privado.ts', 'plugin autorização e credenciais de exemplo');
+  context.put('docs/🧭 guia/arquitetura.md', 'Arquitetura plugin conexão com autorização');
+  context.put('docs/guias/consulta.md', 'Permissões gerais e consulta de dados');
+  context.track();
+  const index = await execute('knowledge', ['index'], context);
+  assert.equal(index.bank.status, 'available');
+  assert.equal(index.bank.uniqueBodies, 4);
+  const status = await execute('knowledge', ['bank'], context);
+  assert.equal(status.status, 'available');
+  assert.equal(status.chunks, index.chunks);
+  assert(status.bodyPostings > 0);
+  const options = [
+    ['--query', 'plugin permissões'],
+    ['--query', 'conexao arquitetura', '--runtime', 'rumo'],
+    ['--query', 'plugin', '--all'],
+    ['--query', 'arquitetura', '--path', 'docs/🧭 guia'],
+    ['--query', 'plugin', '--tokens', '100'],
+  ];
+  const bankResults = [];
+  for (const args of options) {
+    const result = await execute('knowledge', ['query', ...args], context);
+    assert.equal(result.storage.backend, 'sqlite');
+    bankResults.push(result.results);
+  }
+  const bankAudit = await execute('knowledge', ['audit','--runtime','dev'], context);
+  const cachePath = '.orbit/cache/knowledge/index.json';
+  context.put(cachePath, readFileSync(join(context.root, cachePath), 'utf8') + '\n');
+  const jsonAudit = await execute('knowledge', ['audit','--runtime','dev'], context);
+  assert.deepEqual(jsonAudit,bankAudit);
+  for (let i = 0; i < options.length; i++) {
+    const result = await execute('knowledge', ['query', ...options[i]], context);
+    assert.equal(result.storage.backend, 'json');
+    assert.deepEqual(result.results, bankResults[i]);
+  }
+  await execute('knowledge', ['index'], context);
+  context.put('docs/🧭 guia/arquitetura.md', 'changed source');
+  const stale = await execute('knowledge', ['query', '--query', 'arquitetura', '--path', 'docs/🧭 guia'], context);
+  assert.equal(stale.storage.backend, 'sqlite');
+  assert.equal(stale.results[0].stale, true);
+  const fresh = await execute('knowledge', ['query', '--query', 'arquitetura', '--path', 'docs/🧭 guia', '--fresh'], context);
+  assert.deepEqual(fresh.results, []);
+  context.config.runtimes.push({ id: 'guide', app: 'docs/🧭 guia' });
+  const scoped = await execute('knowledge', ['query', '--query', 'arquitetura', '--runtime', 'dev'], context);
+  assert.equal(scoped.storage.backend, 'json');
+  assert(!scoped.results.some(row => row.path.startsWith('docs/🧭 guia/')));
+  const updated = await execute('knowledge', ['index'], context);
+  assert.equal(updated.bank.updated, 1);
+  const deletedPath = join(context.root, 'docs/guias/consulta.md');
+  rmSync(deletedPath);
+  const removed = await execute('knowledge', ['index'], context);
+  assert.equal(removed.bank.removed, 1);
+  assert.equal(removed.bank.documents, 5);
 });

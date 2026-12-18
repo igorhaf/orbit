@@ -200,6 +200,7 @@ test('enqueue replay binds the original actor, mode and technical revision',{ski
   assert.deepEqual(await service.enqueue('card','actor',request),{id:'original',status:'success'});
   await assert.rejects(service.enqueue('card','other',request),{status:409});
   await assert.rejects(service.enqueue('card','actor',{...request,expected_development_facet_revision:3}),{status:409});
+  await assert.rejects(service.enqueue('card','actor',{...request,model:'gpt-6.2-codex'}),{status:409});
 });
 
 test('repository locks the card, checks current facet hash and persists only the technical snapshot',async()=>{
@@ -249,4 +250,20 @@ test('Forge authorization rejects altered identity and current facet drift even 
   });
   await assert.rejects(service.authorizeForgeRun({...payload,developmentFacetHash:'b'.repeat(64)}),{status:409});
   await assert.rejects(service.authorizeForgeRun(payload),{status:409});
+});
+
+test('optional execution snapshots are captured transactionally and require their contributor for verification',async()=>{
+  const {CardExecutionService}=await import('./execution.service');
+  const service=Object.create(CardExecutionService.prototype) as InstanceType<typeof CardExecutionService>;
+  const calls:string[]=[];
+  Object.assign(service,{snapshotContributors:[{id:'dependency_graph',capture:async()=>({revision:2}),verify:async(_card:string,value:unknown)=>{
+    assert.deepEqual(value,{revision:2});calls.push('verified');
+  }}]});
+  const client={query:async(sql:string,params:unknown[])=>{calls.push(sql);if(sql.startsWith('UPDATE card_runs'))assert.deepEqual(JSON.parse(String(params[1])),{dependency_graph:{revision:2}});return {rows:[]}}};
+  const methods=service as unknown as {captureExecutionSnapshots:(client:unknown,runId:string,cardId:string)=>Promise<void>;verifyExecutionSnapshots:(cardId:string,snapshots:Record<string,unknown>)=>Promise<void>};
+  await methods.captureExecutionSnapshots(client,'run','card');
+  assert.ok(calls.some(sql=>sql.startsWith('UPDATE card_runs')));
+  await methods.verifyExecutionSnapshots('card',{dependency_graph:{revision:2}});
+  assert.ok(calls.includes('verified'));
+  await assert.rejects(methods.verifyExecutionSnapshots('card',{missing:{revision:1}}),{status:409});
 });

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "runtime": "shared",
+      "revision": 8,
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/67298048247965163f350d1ab614a82f7433ce6d9a42accd969c808c1bc68873.json"
+    },
+    {
+      "runtime": "rumo",
+      "revision": 2,
+      "path": "Data Doc/Knowledge Records/rumo/operational-agents/6aeda072daf94ebc7a4fc16e64d3187a27c791856db5d17517217f832d212d05.json"
+    }
+  ],
+  "technicalReview": "passed",
+  "historyPreserved": true
+}

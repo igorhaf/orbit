@@ -5,6 +5,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {scrub} from '../execution/security';
 
 export type CardFacet = 'management' | 'development';
+export type CardFacetOrigin = 'manual' | 'migration' | 'reconciliation' | 'forge-reconciliation';
 export type DevelopmentFacetSnapshot = {
  revision:number;
  content_hash:string;
@@ -66,7 +67,7 @@ export function validateFacetPatch(facet:string, body:Record<string,unknown>) {
   if(details!==undefined && (!details || typeof details!=='object' || Array.isArray(details) || Object.keys(details).some(k=>k!=='summary') || (details as Record<string,unknown>).summary!==undefined && (typeof (details as Record<string,unknown>).summary!=='string' || (details as Record<string,string>).summary.includes('\0') || Buffer.byteLength((details as Record<string,string>).summary,'utf8')>2000))) throw new HttpException('Proveniência inválida.',400);
   provenance={source_facet:r.source_facet,source_revision:r.source_revision,source_hash:r.source_hash,direction:`${r.source_facet}_to_${facet}`,details:details||{}};
  }
- return {facet:facet as CardFacet,content,expected:Number(body.expected_revision),key:body.request_key,origin:body.reconciliation===undefined?'manual':'reconciliation',provenance};
+ return {facet:facet as CardFacet,content,expected:Number(body.expected_revision),key:body.request_key,origin:(body.reconciliation===undefined?'manual':'reconciliation') as CardFacetOrigin,provenance};
 }
 export async function readCardFacets(db:Db,card:string) {
  const rows=await db.query<{facet:CardFacet;revision:string;content:Record<string,unknown>;actor_id:string|null;origin:string;provenance:Record<string,unknown>;request_key:string;updated_at:string}>('SELECT f.facet,f.revision,f.content,f.actor_id,f.origin,f.provenance,f.request_key,f.updated_at,r.content_hash FROM card_facets f JOIN card_facet_revisions r ON r.card_id=f.card_id AND r.facet=f.facet AND r.revision=f.revision WHERE f.card_id=$1',[card]);
@@ -89,6 +90,16 @@ export async function writeCardFacetInTransaction(client:PoolClient,card:string,
  return persistCardFacet(client,card,actor,validateFacetPatch(facet,body),options);
 }
 
+export async function writeForgeDevelopmentFacetInTransaction(client:PoolClient,card:string,actor:string,body:{content:Record<string,unknown>;expected_revision:number;request_key:string;run_id:string;source_hash:string;summary:string}) {
+ if(typeof body.run_id!=='string'||!/^[0-9a-f-]{36}$/i.test(body.run_id)||typeof body.source_hash!=='string'||!/^[a-f0-9]{64}$/.test(body.source_hash)||typeof body.summary!=='string'||!body.summary.trim()||body.summary.length>1000)throw new HttpException('Proveniência da conciliação Forge inválida.',400);
+ const input=validateFacetPatch('development',{content:body.content,expected_revision:body.expected_revision,request_key:body.request_key});
+ input.origin='forge-reconciliation';
+ input.provenance={run_id:body.run_id,source_facet:'development',source_revision:body.expected_revision,source_hash:body.source_hash,direction:'forge_to_development',details:{summary:body.summary}};
+ const run=await client.query(`SELECT r.board_id FROM codex_reconciliation_runs r JOIN cards c ON c.id=$2 JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id WHERE r.id=$1 AND r.actor_id=$3 AND r.status='applying' AND b.id=r.board_id`,[body.run_id,card,actor]);
+ if(!run.rows.length)throw new HttpException('A execução Forge não está autorizada para esta faceta.',409);
+ return persistCardFacet(client,card,actor,input,{allowReplacement:true});
+}
+
 async function persistCardFacet(client:PoolClient,card:string,actor:string,input:ReturnType<typeof validateFacetPatch>,options:{allowReplacement?:boolean}={}) {
   // The card lock serializes first writes as well as retries for either facet.
   const locked=await client.query('SELECT id FROM cards WHERE id=$1 FOR UPDATE',[card]);
@@ -99,7 +110,7 @@ async function persistCardFacet(client:PoolClient,card:string,actor:string,input
   if(Number(current.rows[0]?.revision||0)!==input.expected)throw new HttpException('A faceta mudou em outra edição.',409);
   // A proposal cannot silently replace an existing manual or migrated decision.
   // Until a reviewed merge is available, require an explicit manual edit instead.
-  if(!options.allowReplacement && input.origin==='reconciliation' && current.rows[0] && current.rows[0].origin!=='reconciliation' && Object.keys(current.rows[0].content||{}).length)throw new HttpException('A faceta contém conteúdo que exige revisão explícita antes da conciliação.',409);
+  if(!options.allowReplacement && ['reconciliation','forge-reconciliation'].includes(input.origin) && current.rows[0] && current.rows[0].origin!=='reconciliation' && current.rows[0].origin!=='forge-reconciliation' && Object.keys(current.rows[0].content||{}).length)throw new HttpException('A faceta contém conteúdo que exige revisão explícita antes da conciliação.',409);
   if(input.origin==='reconciliation'){
    const source=await client.query('SELECT f.revision,r.content_hash FROM card_facets f JOIN card_facet_revisions r ON r.card_id=f.card_id AND r.facet=f.facet AND r.revision=f.revision WHERE f.card_id=$1 AND f.facet=$2',[card,input.provenance.source_facet]);
    if(!source.rows.length || Number(source.rows[0].revision)!==input.provenance.source_revision || source.rows[0].content_hash!==input.provenance.source_hash) throw new HttpException('A faceta de origem mudou em outra edição.',409);

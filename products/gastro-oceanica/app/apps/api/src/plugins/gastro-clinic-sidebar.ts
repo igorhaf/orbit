@@ -198,7 +198,7 @@ const sidebarPlugin = (id: string, name: string, route: string): PluginDefinitio
     || id === 'gastro-recent-records' && path === '/gastro/sidebar/patient-duplicates',
   // ExtensionRecords rechecks each record against the actor and resource ACL.
   routePermission: () => null,
-  capabilities: [{ id: 'read', name: `Consultar ${name.toLocaleLowerCase('pt-BR')}`, permissions: ['plugin.gastro-clinic.read'] }],
+  capabilities: [{ id: 'read', name: 'Consultar dados clínicos', permissions: ['plugin.gastro-clinic.read'] }],
 });
 
 export const gastroRecentRecordsPlugin = sidebarPlugin('gastro-recent-records', 'Prontuários recentes', '/gastro/sidebar/recent-records');

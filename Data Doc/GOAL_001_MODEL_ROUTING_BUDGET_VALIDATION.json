@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T05:42:23.886723+00:00",
+  "git": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "versions": {
+    "core": "1.19.76",
+    "observability": "1.0.10"
+  },
+  "tests": {
+    "core": {
+      "status": "passed",
+      "commands": [
+        {
+          "id": "forge-plugin-reconciliation",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "forge-canonical-projection",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-host-registry-contract",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-only-tests",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-lint",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-build",
+          "status": "passed",
+          "exitCode": 0
+        }
+      ],
+      "passed": 513,
+      "failed": 0,
+      "skipped": 4,
+      "scaffoldPassed": 9
+    },
+    "targeted": {
+      "passed": 37,
+      "failed": 0,
+      "overlapsCore": true
+    },
+    "workspaceApiTypeScript": "passed",
+    "workspaceWebTypeScript": "passed",
+    "isolatedPostgresWorker": "passed",
+    "pluginCompatibility": "passed",
+    "architectureProjection": "passed",
+    "gitDiffCheck": "passed"
+  },
+  "projections": 2255,
+  "ownershipReviewed": 51,
+  "ownershipPending": 0,
+  "psr": "NOT_VERIFIED",
+  "dsr": "DESIRED_CHECKS_ALIGNED",
+  "liveCatalog": {
+    "status": "available",
+    "count": 9,
+    "models": [
+      {
+        "id": "gpt-6.3-astra",
+        "isDefault": true,
+        "version": "GPT-6.3",
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ]
+      },
+      {
+        "id": "gpt-6.2-astra",
+        "isDefault": false,
+        "version": "GPT-6.2",
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ]
+      },
+      {
+        "id": "gpt-6.2-sol",
+        "isDefault": false,
+        "version": "GPT-6.2",
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ]
+      },
+      {
+        "id": "gpt-6.1-terra",
+        "isDefault": false,
+        "version": "GPT-6.1",
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ]
+      },
+      {
+        "id": "gpt-6.1-sol",
+        "isDefault": false,
+        "version": "GPT-6.1",
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ]
+      },
+      {
+        "id": "gpt-6-astra",
+        "isDefault": false,
+        "version": "GPT-6",
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ]
+      },
+      {
+        "id": "gpt-6-sol",
+        "isDefault": false,
+        "version": "GPT-6",
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ]
+      },
+      {
+        "id": "gpt-6-luna",
+        "isDefault": false,
+        "version": "GPT-6",
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      {
+        "id": "gpt-5.6-luna",
+        "isDefault": false,
+        "version": "GPT-5.6",
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ]
+  },
+  "liveOAM": {
+    "ok": true,
+    "operation": "observability-verify",
+    "verifiedAt": "2026-12-18T05:40:02.642Z",
+    "hours": 24,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sampleEvents": 100,
+    "sampleLimit": 100,
+    "metricBuckets": 24,
+    "metricEvents": 138,
+    "countsAre": "events-in-window-not-unique-operations"
+  },
+  "limitations": [
+    "Catalog and four sources verified without inference. Model routing costs and provider consumption were exercised by an isolated synthetic catalog and executor.",
+    "PSR not globally verified; no claim of promotion readiness.",
+    "No user visual or external inference validation."
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "kind": "runtime-integration-gate-verification",
+  "recordedAt": "2026-12-18T03:15:18.666509+00:00",
+  "versions": {
+    "coreSource": "1.19.56",
+    "observabilitySource": "1.0.6",
+    "gitPlugin": "1.1.0",
+    "deliveryPlugin": "1.1.0"
+  },
+  "git": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "indexUnchanged": true,
+    "monorepoCommitted": false
+  },
+  "liveForge": {
+    "runtime": "forge",
+    "gitPluginVersion": "1.1.0",
+    "projectId": "ecb730cb-d04a-4942-9654-d75b5d069e49",
+    "repositoryId": "2b263058-3f9a-4e2a-afab-a6c4ba67afb3",
+    "registered": true,
+    "requestStatus": 400,
+    "headBefore": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "headAfter": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "indexUnchanged": true,
+    "ledger": {
+      "id": "1",
+      "event": "integration.gate",
+      "operation": "commit",
+      "status": "blocked",
+      "reasons": [
+        "no-staged-candidate"
+      ],
+      "created_at": "2026-12-18T03:07:12.548Z"
+    },
+    "oam": {
+      "httpStatus": 200,
+      "status": "available",
+      "event": {
+        "id": "forge_integration:1",
+        "component": "gate",
+        "phase": "commit",
+        "status": "blocked",
+        "product": "forge"
+      }
+    }
+  },
+  "managedFixture": {
+    "passed": true,
+    "isolatedPostgresqlSchema": true,
+    "isolatedLocalGitAndBareRemote": true,
+    "approvedIndexCommittedAndPushed": true,
+    "uncertifiedSuccessorBlockedBeforePush": true,
+    "remoteTipPreservedOnBlock": true
+  },
+  "workflow": {
+    "id": "goal001-gate-workflow-observation",
+    "status": "completed",
+    "mode": "read-only",
+    "changedFiles": [],
+    "verification": {
+      "ok": true,
+      "status": "not-applicable",
+      "reason": "Read-only execution with no source delta.",
+      "checks": []
+    },
+    "delivery": {
+      "path": ".orbit/local/deliveries/goal001-gate-workflow-observation.json",
+      "status": "completed"
+    }
+  },
+  "tests": {
+    "core": {
+      "passed": 454,
+      "failed": 0,
+      "skipped": 4,
+      "commands": [
+        {
+          "id": "forge-plugin-reconciliation",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "forge-canonical-projection",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-host-registry-contract",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-only-tests",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-lint",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-build",
+          "status": "passed",
+          "exitCode": 0
+        }
+      ]
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "gitDeliveryFocused": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "managedIntegration": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "observability": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "integrationGateCli": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "toolingVerificationKnowledge": {
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "includesEarlierThreeGateTests": true
+    },
+    "typecheck": {
+      "dev": "passed",
+      "prod": "passed",
+      "rumo": "passed",
+      "gastro-oceanica": "passed",
+      "workspaceWeb": "passed"
+    },
+    "architectureProjection": {
+      "views": 25,
+      "status": "passed"
+    }
+  },
+  "compatibility": {
+    "projectionCount": 2064,
+    "projectionDivergences": 0,
+    "psr": "NOT_VERIFIED",
+    "runtimeOwnedDifferences": 53,
+    "dsr": "DESIRED_CHECKS_ALIGNED",
+    "dsrDiscrepancies": 0,
+    "liveCatalogs": [
+      {
+        "runtime": "dev",
+        "status": "available"
+      },
+      {
+        "runtime": "prod",
+        "status": "available"
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "status": "available"
+      },
+      {
+        "runtime": "rumo",
+        "status": "available"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/git/integration-gate.ts",
+      "sha256": "1c60307e758d2543873fd26c4f55ea5772bd593f78e867353c3aaa9cd0b58231"
+    },
+    {
+      "path": "packages/orbit-core/src/git/git.plugin.ts",
+      "sha256": "ee7e150ccc265dabee48421e4957af3f40bfaaf74b7748235334c38e65091684"
+    },
+    {
+      "path": "packages/orbit-core/src/delivery/git-service.ts",
+      "sha256": "6b3ea33d63151e93b70524fd776a3dfb5cf9faacdca6f2a6f12f3720d398ea51"
+    },
+    {
+      "path": "packages/orbit-core/src/delivery/handlers.ts",
+      "sha256": "0ce60525a192ba8a40d62dbb9befd808050bfa60ecde5695a66c229ca11e7d03"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/workspace-root.ts",
+      "sha256": "9e7d03176ba9ef5fd3f3d4186c9bd2d7cad78089b68b4a82e7df9a6c8466db6b"
+    },
+    {
+      "path": "tools/orbit/integration-gate.mjs",
+      "sha256": "a36f8cc6af4ae90c53281784175969619e1038c26281dcd83e7f75dcf1210862"
+    },
+    {
+      "path": "tools/orbit/verify.mjs",
+      "sha256": "cdab32c8931480e1fbc28bbf7966c0194dd71fb8bdfdbf00823bf21e397fae1b"
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "sha256": "417dd07b5bf7603c63573ad49b4ff63ed2a9c6c92a085b50df346f267b46062a"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "sha256": "7482843d5d8ff1f3d86a2a9f161d00fdebfd45441c62e6c19ada85d4cefd1474"
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "sha256": "128a9adb00ca0082d489d8c7c71ca61ec6a68621581cb20f16194db00cf0c956"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "1c30d4ba29e51f1d0b6c668c1873f6402a71ea929a12452ebe733498c4dc4452"
+    },
+    {
+      "path": "packages/orbit-observability/src/product-native-observability.ts",
+      "sha256": "8f816852a35d44aa396fe9ea7c4060d0d9f9d70c7a64fa0ac17e129ae3fdc18a"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "sha256": "6c28b1eb1c47e30c6ed5d706783ea0c3870efa0225abacbc1519101349bac392"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "sha256": "2ebd7dd432856b1d4668faff4ea8c6998c744db83bec351581b9c107da47df45"
+    }
+  ],
+  "limitations": [
+    "The Git integration host adapter covers the actual Orbit monorepo and uses the local runtime database for commit certifications. Arbitrary external repositories retain their existing workflows. Remote SSH integration and non-fast-forward merges of the managed monorepo require separate verified policies.",
+    "Working-tree verification receipts must match every source relevant to the staged candidate: partially dirty verification scopes are blocked, preserving unrelated work.",
+    "Repository root is registered in Forge. Workspace consumes observed decisions by the existing signed gateway. Cross-runtime certification transfer, isolated checkout promotion and external pipeline provider revision pinning remain incomplete.",
+    "Global promotion remains blocked by runtime-owned source differences. No production deployment or actual monorepo commit was executed."
+  ]
+}

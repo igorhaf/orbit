@@ -6,9 +6,13 @@ Os comandos deste documento rodam no Node da máquina a partir da raiz do monore
 
 ```sh
 node tools/orbit/cli.mjs knowledge index
+node tools/orbit/cli.mjs knowledge bank
 node tools/orbit/cli.mjs knowledge query --runtime dev --query "plugin dependencies permissions"
 node tools/orbit/cli.mjs knowledge query --runtime suinda --path products/suinda/app/apps/api/src --query "matricula curso" --limit 4 --tokens 1800
 node tools/orbit/cli.mjs knowledge context --runtime dev --query "contratos plugins" --write
+node tools/orbit/cli.mjs knowledge audit --runtime dev
+node tools/orbit/cli.mjs knowledge audit --runtime dev --summary
+node tools/orbit/cli.mjs knowledge snapshot --runtime dev --output .orbit/local/knowledge/dev-snapshot.json
 ```
 
 O índice é lexical: os resultados são ordenados por BM25 sobre termos normalizados. Nenhum modelo gera respostas ou embeddings. O índice incremental reutiliza os trechos de arquivos cujo SHA256 não mudou. A saída oferece caminho, linhas, hash, escopo e indicação `stale`; `--fresh` elimina resultados cuja fonte mudou ou desapareceu. O limite de tokens é uma aproximação conservadora por caracteres para o conteúdo recuperado; instruções e cabeçalhos do artefato de contexto acrescentam texto.
@@ -17,11 +21,13 @@ Após aplicar os filtros de runtime e caminho, a consulta agrupa trechos de text
 
 Arquivos rastreados pelo Git são candidatos, assim como novos arquivos nas allowlists de ferramentas `tools/orbit`, pacotes `packages` e documentação `docs/acceleration`. `--include caminho` permite incluir explicitamente um rascunho local seguro. Os filtros continuam sendo aplicados: `.env` inclusive exemplos, dados, sessões, credenciais, segredos, caches, backups, binários e artefatos não são indexados. Arquivos com chaves privadas, tokens reconhecíveis, URLs de banco autenticadas ou valores literais suspeitos de senha/token também são excluídos. O filtro é conservador; não é um scanner completo de segredos. Arquivos com mais de 1 MB ou caminhos por links simbólicos são recusados.
 
-O cache em `.orbit/cache/knowledge/index.json` contém trechos de código e documentação e deve permanecer local e ignorado pelo Git. O índice organiza os seis runtimes, mas as consultas retornam por padrão somente DEV e fontes compartilhadas. `--runtime` seleciona outro produto. `--all` inclui deliberadamente todos os escopos; use isso somente em demandas de integração entre produtos. Não há leitura de registros de usuários, bases institucionais ou permissões de aplicações.
+O índice de compatibilidade em `.orbit/cache/knowledge/index.json` e o banco SQLite em `.orbit/cache/knowledge/bank.sqlite` contêm trechos de código e documentação e permanecem locais, com acesso restrito ao proprietário e fora do Git. O banco materializa corpos deduplicados, referências por fonte, comprimento dos documentos e frequências de termos. Atualizações são transacionais e reaproveitam corpos e postings vigentes. As consultas selecionam primeiro os escopos permitidos e calculam o mesmo BM25 do leitor JSON, buscando os corpos somente ao compor o resultado. Se o banco estiver indisponível ou sua geração divergir do índice ou configuração de produtos, a consulta usa o índice JSON e indica o backend retornado. `knowledge bank` apresenta o estado e as contagens do banco sem devolver conteúdo. A autoridade dos registros revisados continua nos arquivos JSON versionados, revalidados a cada recuperação. O índice organiza os runtimes registrados, mas as consultas retornam por padrão somente DEV e fontes compartilhadas. `--runtime` seleciona outro produto. `--all` inclui deliberadamente todos os escopos; use isso somente em demandas de integração entre produtos. Não há leitura de registros de usuários, bases institucionais ou permissões de aplicações.
 
 A classificação inclui toda a raiz do produto, não apenas `app/`: `products/suinda/README.md` e `products/suinda/product.profile.json` pertencem a Suindá. O prefixo vem de `runtime.root` quando declarado ou do diretório pai de um caminho terminado em `/app`. O mesmo vale para `products/nome/product.profile.json`. Documentação genérica na raiz e pacotes compartilhados mantêm escopo compartilhado. Cada consulta recalcula essa classificação com a configuração atual, inclusive em índices antigos; reindexar atualiza os metadados reutilizando os trechos cujo conteúdo não mudou.
 
 `knowledge context` retorna Markdown e referências; com `--write`, também grava um arquivo novo em `.orbit/local/context/`. Um `--output caminho` explícito é permitido dentro do repositório e nunca sobrescreve arquivos. O texto diz que conteúdo recuperado é dado de referência e não uma nova instrução. Um executor pode consumir o campo `markdown` de `execute('knowledge', ['context', ...], context)` e adicioná-lo ao contexto da demanda, preservando `context.write_scope`, permissões e verificações obrigatórias. A geração de contexto não altera a configuração nem o escopo de um cartão.
+
+`knowledge audit` compara os hashes do índice com as fontes atuais e classifica cada referência como `current`, `changed` ou `unavailable`, sem devolver corpos de arquivos. `--summary` limita a saída a contagens e até 20 caminhos alterados/indisponíveis por categoria. `knowledge snapshot` só grava um inventário quando todas as referências selecionadas estão atuais; exige `--output`, não sobrescreve arquivos e registra commit, hashes, escopos e horário. O snapshot é evidência de fontes para revisão, marcado `not-reviewed`; ele não aprova conhecimento nem substitui o manifesto de contexto de uma execução. Use `.orbit/local/` para exportações privadas e promova ao Git somente artefatos revisados.
 
 ## Relação com o RAG da aplicação
 
@@ -68,6 +74,30 @@ O relatório valida o hash do arquivo de evidência e sua ligação ao comando/s
 `delivery review` exige `--reviewer`, uma nota funcional não vazia e `--write`. Só conclui quando há pelo menos um requisito com evidência atual, todos os requisitos têm evidências atuais e os checks vigentes foram realmente executados, passaram e ainda correspondem às fontes. A revisão registra autoria, nota, horário e fingerprint do conjunto aceito. Não executa nem afirma validação de navegador. Antes da revisão válida, a entrega permanece pendente; depois, o relatório apresenta `completed`. Alterações que invalidem checks, evidências ou o conjunto revisado retiram esse estado automaticamente. Este manifesto não concede autorização de commit, deploy, início de serviços ou navegador.
 
 Uma demanda explicitamente criada com `delivery init --mode read-only` pode declarar verificação `not-applicable`, sem inventar um check aprovado. Nesse caso, o manifesto captura as fontes no início e exige o mesmo fingerprint ao revisar, além de todos os requisitos com evidências atuais e uma revisão explícita. Alterações de fonte bloqueiam a conclusão. O modo padrão `implementation` continua exigindo checks reais; ele não vira `read-only` por ausência de alterações. A autorização e o escopo de leitura continuam sendo impostos pelo executor do cartão, inclusive seus checks obrigatórios.
+
+## Reconciliação de conhecimento de engenharia
+
+Capture um `knowledge snapshot` antes da implementação e registre uma entrega com `delivery init`, incluindo afirmações objetivas em `--change`. Associe cada arquivo de fonte e de contexto às evidências dos requisitos e execute os checks nos escopos que os abrangem. Após a revisão funcional da entrega, execute a reconciliação:
+
+```sh
+node tools/orbit/cli.mjs knowledge reconcile --milestone marco --key contrato-plugin \
+  --category engineering --baseline caminho-do-snapshot.json \
+  --source tools/orbit/catalog.mjs --contract tools/orbit/catalog.mjs
+```
+
+Acrescente `--write` para persistir a revisão em `Data Doc/Knowledge Records/<runtime>/<key>/`. O registro vincula as afirmações revisadas ao SHA-256 das fontes, ao inventário anterior, aos requisitos, aos checks e ao HEAD observado. Os hashes dos requisitos e da revisão preservam a referência sem copiar prompts ou saídas de processos. `--context-source` aceita referências explícitas cobertas pelas mesmas verificações. A autoridade é `delivery-review-receipt` e o registro conserva a revisão anterior por digest. Repetir a mesma reconciliação é idempotente.
+
+`knowledge records --runtime dev --history` mostra revisões vigentes, obsoletas e históricas. `knowledge query` e `knowledge context` recuperam a revisão mais recente quando as fontes e referências de contexto ainda coincidem, dentro do runtime e do escopo compartilhado. O índice de fontes comum exclui o diretório de registros para evitar recuperação de versões históricas por outro caminho. A vigência verifica as fontes declaradas no registro. A revisão funcional e os checks correspondem ao instante da publicação do recibo.
+
+O Context Engine também pode recuperar registros por uma chave explícita no `orbit.yaml` do projeto autorizado:
+
+```yaml
+knowledge_retrieval:
+  records:
+    - shared/knowledge-reconciliation
+```
+
+O host requer `filesystem.read`, Context Compiler e recuperação lexical habilitados. A chave resolve o histórico dentro da raiz do projeto, em `Data Doc/Knowledge Records/`, e aceita o escopo compartilhado ou o runtime local. A seleção usa a última revisão com fontes vigentes, emite os trechos revisados e registra digest, revisão e autoridade no manifesto de contexto. A revalidação do manifesto e as consultas do Bridge verificam novamente a revisão atual. Uma revisão ausente ou obsoleta é omitida na preparação de um novo contexto opcional. A substituição ou perda de vigência de uma revisão previamente capturada invalida sua leitura. O limite de tamanho do documento de contexto permanece 64 KB. As referências verificadas somente por hash aceitam arquivos de até 1 MB, como no CLI. Configure as chaves desejadas por projeto; a ativação do motor continua sob a política do host.
 
 ## Verificação do módulo
 

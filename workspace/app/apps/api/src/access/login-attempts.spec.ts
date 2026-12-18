@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import * as bcrypt from 'bcryptjs';
 import {authenticateLoginAccount,loginBucketDigest,loginPasswordMatches,nextLoginBucketState} from './login-attempts';
+import {MfaService} from './mfa';
+import type {Db} from '../db';
 
 test('login bucket identifiers are keyed, scope-separated and never retain source values',()=>{
   const account=loginBucketDigest('account','person@example.test','pepper');
@@ -43,4 +45,8 @@ test('login account lookup is parameterized and treats invalid credentials unifo
   row={...row,disabled:true};assert.equal(await authenticateLoginAccount(db,'person@example.test','correct-password'),null);
   row={...row,disabled:false,email_verified:false};assert.equal(await authenticateLoginAccount(db,'person@example.test','correct-password'),null);
   row=null;assert.equal(await authenticateLoginAccount(db,'missing@example.test','correct-password'),null);
+});
+
+test('MFA invalid code commits the failed-attempt counter without attempting rollback after commit',async()=>{
+ let commits=0,rollbacks=0,releases=0,attemptUpdates=0;const row={id:'challenge',user_id:'account',purpose:'login',code_hash:'0'.repeat(64),attempts:0,expires_at:new Date(Date.now()+60_000),consumed_at:null,challenge_session_version:1,id_user:'account',name:'A',email:'person@example.test',avatar_url:null,preferences:{},is_root:false,disabled:false,email_verified:true,session_version:1,mfa_enabled:true};const client={async query(sql:string){if(sql==='COMMIT')commits++;if(sql==='ROLLBACK')rollbacks++;if(sql.includes('attempts=attempts+1'))attemptUpdates++;return{rows:sql.includes('SELECT c.id')?[row]:[]}},release(){releases++}};const db={pool:{async connect(){return client}}} as unknown as Db;const mfa=new MfaService(db,{send:async()=>undefined});await assert.rejects(()=>mfa.completeChallenge('00000000-0000-4000-8000-000000000001','123456','login'),/Código inválido/);assert.equal(attemptUpdates,1);assert.equal(commits,1);assert.equal(rollbacks,0);assert.equal(releases,1);
 });

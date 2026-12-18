@@ -44,13 +44,15 @@ export async function createContextBridgePeer(options:ContextBridgePeerOptions){
   let readyResolve!:()=>void,readyReject!:(e:Error)=>void,authResolve!:()=>void,authReject!:(e:Error)=>void;
   const ready=new Promise<void>((resolve,reject)=>{readyResolve=resolve;readyReject=reject});
   const authorized=new Promise<void>((resolve,reject)=>{authResolve=resolve;authReject=reject});void authorized.catch(()=>{});
+  let connectedResolve!:()=>void,connectedReject!:(e:Error)=>void;
+  const connected=new Promise<void>((resolve,reject)=>{connectedResolve=resolve;connectedReject=reject});void connected.catch(()=>{});
   let doneResolve!:()=>void;const done=new Promise<void>(resolve=>{doneResolve=resolve});
   let closed=false,pinned=false,buffer=Buffer.alloc(0),closing:Promise<void>|undefined;
   const send=(value:unknown)=>{if(closed||child.stdin?.destroyed)return;child.stdin!.write(JSON.stringify(value)+'\n',error=>{if(error)void close('host_pipe_failure')})};
   const close=(reason='host_closed'):Promise<void>=>{
     if(closing)return closing;
     closed=true;controller.abort(new Error(reason));abortInput?.removeEventListener('abort',onAbort);
-    readyReject(new Error('Context peer channel closed.'));authReject(new Error('Context peer channel closed.'));
+    readyReject(new Error('Context peer channel closed.'));authReject(new Error('Context peer channel closed.'));connectedReject(new Error('Context peer channel closed.'));
     if(!child.stdin?.destroyed){child.stdin?.end(JSON.stringify({type:'close'})+'\n')}
     const timer=setTimeout(()=>child.kill('SIGTERM'),1000);timer.unref();
     closing=done.finally(()=>clearTimeout(timer));return closing;
@@ -69,7 +71,7 @@ export async function createContextBridgePeer(options:ContextBridgePeerOptions){
       if(!isRecord(message)){void close('helper_protocol_failure');return}
       if(message.event==='ready'){readyResolve();continue}
       if(message.event==='authorized'){authResolve();continue}
-      if(message.event==='connected')continue;
+      if(message.event==='connected'){connectedResolve();continue};
       if(message.event!=='request'||!Number.isSafeInteger(message.id)){void close('helper_protocol_failure');return}
       const id=message.id;
       void Promise.resolve().then(()=>{if(closed)throw new Error('revoked');return options.exchange(message.request)}).then(response=>{
@@ -84,7 +86,7 @@ export async function createContextBridgePeer(options:ContextBridgePeerOptions){
   child.once('error',()=>{void close('helper_start_failure')});
   child.once('close',()=>{
     closed=true;controller.abort(new Error('Context peer channel ended.'));abortInput?.removeEventListener('abort',onAbort);
-    readyReject(new Error('Context peer helper ended.'));authReject(new Error('Context peer helper ended.'));
+    readyReject(new Error('Context peer helper ended.'));authReject(new Error('Context peer helper ended.'));connectedReject(new Error('Context peer helper ended.'));
     // Do not delete unknown replacement paths or recursively remove this folder.
     void (async()=>{try{await lstat(endpointPath)}catch(error:unknown){if(isRecord(error)&&error.code==='ENOENT')await rmdir(directory).catch(()=>{})}doneResolve()})();
   });
@@ -92,13 +94,20 @@ export async function createContextBridgePeer(options:ContextBridgePeerOptions){
   if(abortInput?.aborted)void close('host_revoked');
   const startupTimer=setTimeout(()=>{void close('helper_start_timeout')},limits.handshakeTimeoutMs);startupTimer.unref();
   try{await ready}catch(error){await close('helper_start_failure');throw error}finally{clearTimeout(startupTimer)}
-  return {endpointPath,publicKey,signal:controller.signal,done,close,
+  return {endpointPath,publicKey,signal:controller.signal,connected,done,close,
     async authorizePeer(identity:ContextBridgePeerIdentity){
       if(pinned||closed||abortInput?.aborted)throw new Error('Context peer authorization is closed.');
       pinned=true; // Claim this one-shot authorization before the asynchronous identity read.
       const current=await readContextBridgePeerIdentity(identity.pid);
       if(current.pid!==identity.pid||current.uid!==identity.uid||current.startTime!==identity.startTime||identity.uid!==process.getuid?.())throw new Error('Context peer identity changed.');
       send({type:'authorize',identity});await authorized;
+    },
+    async authorizeDescendant(identity:ContextBridgePeerIdentity,argv:string[]){
+      if(pinned||closed||abortInput?.aborted||argv.length<2||argv.length>8||argv.some(arg=>typeof arg!=='string'||!arg||arg.length>4096||arg.includes('\0')))throw new Error('Context descendant authorization invalid.');
+      pinned=true;
+      const current=await readContextBridgePeerIdentity(identity.pid);
+      if(current.startTime!==identity.startTime||current.uid!==identity.uid||identity.uid!==process.getuid?.())throw new Error('Context supervisor identity changed.');
+      send({type:'authorize_descendant',identity,argv});await authorized;
     },
   };
 }

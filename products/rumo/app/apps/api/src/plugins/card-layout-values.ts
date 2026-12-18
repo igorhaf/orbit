@@ -4,7 +4,7 @@ export function cardLayoutValues(plugins:PluginDefinition[],selected:string[],da
  for(const plugin of plugins.filter(plugin=>selected.includes(plugin.id)))for(const layout of plugin.contributions?.cardLayouts||[])for(const field of layout.fields||[]){
   const value=data[plugin.id]?.[field.key]||'',option=field.options?.find(option=>option.value===value);
   if(option?.blocksExecution)executionBlocked=true;
-  if(field.showOnCard)badges.push({pluginId:plugin.id,field:field.key,value,label:option?.label||'Não classificado',color:option?.color||'gray'});
+  if(field.showOnCard&&option)badges.push({pluginId:plugin.id,field:field.key,value,label:option.label,color:option.color||'gray'});
  }
  return {badges,executionBlocked};
 }

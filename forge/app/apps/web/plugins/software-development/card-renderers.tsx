@@ -2,21 +2,26 @@
 import {useEffect,useState} from 'react';
 import {Check,LoaderCircle,Sparkles} from 'lucide-react';
 import {api,send} from '@/lib/api';
+import type {CardFacets} from '@/lib/card-facets';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 import {GitActivity,GitCardSection} from './git-card-panel';
 import type {CardSlotContribution,CardSlotProps} from '../card-layouts/contract';
 function DevelopmentActivity(props:CardSlotProps){const {card,board}=props;return <><ForgeExecution {...props}/><GitActivity cardId={card.id}/><GitCardSection cardId={card.id} projectId={card.ai_project_id||board.ai_default_project_id||''}/></>}
 type RunLog={stage:string;message:string;created_at?:string};
-type RunDetail={status:string;stage:string;error?:string|null;freshness?:string;logs:RunLog[];logsCursor?:string;logsHasMore?:boolean};
+type RunDecision={cardRevision:number;model:{id:string|null;status:string}};
+type RunDetail={status:string;stage:string;error?:string|null;freshness?:string;input?:{execution_decision?:RunDecision};logs:RunLog[];logsCursor?:string;logsHasMore?:boolean};
+type ExecutionModel={id:string;name:string;version:string;isDefault?:boolean};
 type ImpactCard={id:string;title:string;state:string;reason:string;href:string;version?:{from:number|null;to:number|null};excerpt?:{before:string|null;after:string|null}};
 type PostRun={state?:string;impact?:string;reason?:string;summary?:string;reconciliationStatus?:string;cards?:ImpactCard[]};
-function ForgeExecution({card}:CardSlotProps){
+function ForgeExecution({card,board}:CardSlotProps){
  const availability=usePluginAvailability();const allowed=availability.enabled('codex-ide','codex.ide.write');
  const [runId,setRunId]=useState('');const [status,setStatus]=useState('');const [stage,setStage]=useState('');const [logs,setLogs]=useState<RunLog[]>([]);const [error,setError]=useState('');const [postRun,setPostRun]=useState<PostRun|null>(null);const [busy,setBusy]=useState(false);
+ const [models,setModels]=useState<ExecutionModel[]>([]);const [selectedModel,setSelectedModel]=useState('');const [modelCatalogError,setModelCatalogError]=useState('');const [decision,setDecision]=useState<RunDecision|null>(null);
+ useEffect(()=>{if(!allowed)return;let active=true;void api<ExecutionModel[]>('/ai/models').then(available=>{if(!active)return;setModels(available);setSelectedModel(current=>current&&available.some(model=>model.id===current)?current:available.find(model=>model.id===card.ai_model)?.id||available.find(model=>model.id===board.ai_default_model)?.id||available.find(model=>model.isDefault)?.id||'');setModelCatalogError('')}).catch(()=>{if(active)setModelCatalogError('Catálogo de modelos indisponível; o Codex usará o padrão sem identificação no recibo.')});return()=>{active=false}},[allowed,card.ai_model,board.ai_default_model]);
  useEffect(()=>{if(!runId||!allowed)return;let active=true;let timer:ReturnType<typeof setTimeout>|undefined;let cursor='0';let reconcileStarted=false;
   async function poll(){try{
    const detail=await api<RunDetail>(`/execution/runs/${encodeURIComponent(runId)}?after=${encodeURIComponent(cursor)}`);if(!active)return;
-   setStatus(detail.status);setStage(detail.stage);setLogs(previous=>[...previous,...(detail.logs||[])]);cursor=detail.logsCursor||cursor;if(detail.error)setError(detail.error);
+   setStatus(detail.status);setStage(detail.stage);setDecision(detail.input?.execution_decision??null);setLogs(previous=>[...previous,...(detail.logs||[])]);cursor=detail.logsCursor||cursor;if(detail.error)setError(detail.error);
    if(!['success','failed','cancelled'].includes(detail.status)||detail.logsHasMore){timer=setTimeout(poll,1500);return;}
    if(detail.status!=='success')return;
    if(detail.freshness!=='current'){setError('Reconciliação bloqueada: a execução não corresponde à revisão atual do cartão.');return;}
@@ -27,16 +32,18 @@ function ForgeExecution({card}:CardSlotProps){
   void poll();return()=>{active=false;if(timer)clearTimeout(timer)};
  },[runId,allowed]);
  async function start(){setBusy(true);setError('');setPostRun(null);try{
-  const [type,settings]=await Promise.all([api<{currentTypeId:string|null}>(`/cards/${card.id}/type`),api<{execution:{enabled:boolean;project_id:string|null}}>(`/cards/${card.id}/execution`)]);
-  if(type.currentTypeId!=='software-development')throw new Error('O cartão não está classificado como desenvolvimento.');
+  const [facets,settings]=await Promise.all([api<CardFacets>(`/cards/${card.id}/facets`),api<{execution:{enabled:boolean;project_id:string|null}}>(`/cards/${card.id}/execution`)]);
+  if(facets.development.revision<1)throw new Error('Preencha a aba Desenvolvimento antes de preparar a execução.');
   if(!settings.execution.enabled||!settings.execution.project_id)throw new Error('A execução precisa estar habilitada e vinculada a um projeto.');
   if(typeof card.card_revision!=='number'||!Number.isSafeInteger(card.card_revision)||card.card_revision<1)throw new Error('Revisão do cartão indisponível.');
-  const run=await send<{id:string;status:string}>(`/cards/${card.id}/runs`,'POST',{expected_card_revision:card.card_revision,request_key:`card-modal:${crypto.randomUUID()}`});setLogs([]);setStatus(run.status);setRunId(run.id);
+  const run=await send<{id:string;status:string}>(`/cards/${card.id}/runs`,'POST',{expected_card_revision:card.card_revision,expected_development_facet_revision:facets.development.revision,...(selectedModel?{model:selectedModel}:{}),request_key:`card-modal:${crypto.randomUUID()}`});setLogs([]);setDecision(null);setStatus(run.status);setRunId(run.id);
  }catch(failure){setError((failure as Error).message)}finally{setBusy(false)}}
  async function cancel(){setBusy(true);try{await send(`/execution/runs/${encodeURIComponent(runId)}/cancel`,'POST',{});setStatus('cancel_requested')}catch(failure){setError((failure as Error).message)}finally{setBusy(false)}}
  if(!allowed)return null;
  const running=Boolean(runId)&&!['success','failed','cancelled'].includes(status);
  return <section className="space-y-3 rounded-lg border border-[#b8c7e0] bg-[#f7faff] p-3 sm:p-4" aria-label="Execução no Forge"><div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-sm font-bold">Execução no Forge</h3><div className="flex gap-2"><button type="button" disabled={busy||running} onClick={()=>void start()} className="rounded bg-[#0c66e4] px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">Executar no Forge</button>{running&&<button type="button" disabled={busy||status==='cancel_requested'} onClick={()=>void cancel()} className="rounded border px-3 py-2 text-sm disabled:opacity-50">Cancelar</button>}</div></div>
+ <label className="block max-w-sm text-xs font-semibold">Modelo Codex nesta execução<select value={selectedModel} disabled={busy||running} onChange={event=>setSelectedModel(event.target.value)} className="mt-1 w-full rounded border border-[#8590a2] bg-white p-2 text-sm font-normal"><option value="">Padrão do Codex (modelo não verificado)</option>{models.map(model=><option key={model.id} value={model.id}>{model.version} · {model.name}</option>)}</select></label>
+ {modelCatalogError&&<p className="text-xs text-[#ae2a19]">{modelCatalogError}</p>}{decision&&<p className="text-xs text-[#44546f]">Recibo da revisão r{decision.cardRevision} · {decision.model.id?`Modelo selecionado para Codex: ${decision.model.id}`:'Modelo efetivo não verificado'}</p>}
  {status&&<p role="status" className="text-sm">Estado: {status}{stage?` · ${stage}`:''}</p>}{error&&<p role="alert" className="rounded bg-[#ffebe6] p-2 text-sm text-[#ae2a19]">{error}</p>}
  {logs.length>0&&<div aria-label="Logs da execução" className="max-h-48 overflow-auto rounded bg-white p-2 text-xs"><ol>{logs.map((log,index)=><li key={index}><strong>{log.stage}</strong> · {log.message}</li>)}</ol></div>}
  {postRun&&<div className="space-y-2 text-sm"><p>Reconciliação pós-run: {postRun.state==='pending'?'em andamento':postRun.state==='blocked'||(postRun.reconciliationStatus&&postRun.reconciliationStatus!=='completed')?'bloqueada':postRun.impact==='no-impact'?'sem impacto':'concluída'}</p>{postRun.reason&&<p role="alert">{postRun.reason}</p>}{postRun.summary&&<p>{postRun.summary}</p>}<div className="flex flex-wrap gap-2">{postRun.cards?.map(item=><a key={item.id} href={item.href} className="rounded-lg border border-[#b8c7e0] bg-white p-3"><strong>{item.title}</strong><span className="block">{({changed:'Alterado',created:'Novo card',reconciled:'Reconciliado',archived:'Excluído · arquivado',kept:'Mantido',failed:'Revisar'} as Record<string,string>)[item.state]||item.state}</span>{item.version&&<span className="block">v{item.version.from??'—'} → v{item.version.to??'—'}</span>}{item.excerpt?.before&&<span className="block">Antes: {item.excerpt.before}</span>}{item.excerpt?.after&&<span className="block">Depois: {item.excerpt.after}</span>}<span className="block">{item.reason}</span></a>)}</div></div>}

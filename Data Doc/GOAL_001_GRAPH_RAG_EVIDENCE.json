@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-18T04:49:20.193976+00:00",
+  "baseline": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "isolatedPostgres": {
+    "status": "PASS",
+    "database": "isolated-schema",
+    "cardId": "4293cc79-9496-455f-b1eb-901cbfe0de1a",
+    "runId": "cb81d14d-46c1-453c-9bbe-d7469a12e49f",
+    "manifestId": "0fa04d4f-8aa7-4a5a-b089-f8c0f635b7b7",
+    "algorithm": "orbit-bm25-graph/1",
+    "graphHash": "8605de7f74e2fd0449390e4bac88b80497d89be65847645382c105e21af18e68",
+    "related": {
+      "sourceId": "file:zinnia.md",
+      "seed": "file:api-guide.md",
+      "depth": 1,
+      "compiled": "included"
+    },
+    "impact": [
+      "file:api-guide.md"
+    ],
+    "telemetry": [
+      {
+        "phase": "related_recovered",
+        "status": "matched",
+        "product": "forge",
+        "runId": "cb81d14d-46c1-453c-9bbe-d7469a12e49f"
+      }
+    ],
+    "providerInvoked": false
+  },
+  "targetedTests": {
+    "pass": 85,
+    "fail": 0,
+    "skip": 4
+  },
+  "sourceProjections": 2239,
+  "review": {
+    "path": "apps/api/src/architecture-observability.ts",
+    "reason": "O Forge agrega eventos persistidos. O Workspace consulta o Forge e fornece fonte nativa assinada. A projeção de metadados GraphRAG foi adicionada ao contrato de eventos dos quatro runtimes, mantendo a fronteira entre agregação e consulta. A prova isolada capturou uma expansão relacional no manifesto, bloco compilado e evento GraphRAG correlacionado, usando a consulta real do Forge.",
+    "recordedAt": "2026-12-18T04:49:20.193976+00:00",
+    "copies": [
+      {
+        "runtime": "dev",
+        "sha256": "5c9469da65419e668190f6bd5333d79a7284f5d0ff5fffb5e20a596475acfe3b",
+        "role": "Coletor e agregador de telemetria Forge"
+      },
+      {
+        "runtime": "prod",
+        "sha256": "1c151eb7adbf1ecdfb85c6d5ea7fafe228f4ca6f6cb39c9383194eb468037f4b",
+        "role": "Gateway Workspace autenticado"
+      }
+    ],
+    "evidence": [
+      {
+        "path": "packages/orbit-observability/src/contract.ts",
+        "sha256": "f9da45dbc307ed738b212970c066104ca00d0d4b13404c8ee6f8a249ce1dbb03"
+      },
+      {
+        "path": "packages/orbit-observability/src/product-native-observability.ts",
+        "sha256": "8a0190838a373b0e15bcf9f8b1901e76a2397e1485698f75b2c94f5b85255eb3"
+      },
+      {
+        "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+        "sha256": "869ec1f49b6cd44832283f9dd3314812b55511f8fb08187aa9da909721f328ef"
+      },
+      {
+        "path": "packages/orbit-core/src/execution/knowledge-graph.ts",
+        "sha256": "e60c282e2aaf362d37ca2505fe80f8739f47a40229e4a4d409db31eb7c2e2114"
+      },
+      {
+        "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+        "sha256": "686d453ac67c0842b5bb2e40035b058fb5a293e5d73fc65e01f533f50ff16ec5"
+      },
+      {
+        "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+        "sha256": "7c4dfee254a509530be2bedc8ef690f57685ce1245bbc2e0aca8b5280455ffee"
+      }
+    ]
+  },
+  "limitations": [
+    "Relações declaradas no catálogo ou derivadas de registros revisados com ativação explícita. Não há descoberta automática completa de dependências do código e do domínio.",
+    "Expansão relacional usa até dois saltos e orçamento do recuperador; a consulta de impacto transita todo o conjunto autorizado de até 60 nós.",
+    "O impacto de conhecimento está disponível por demanda e não aplica automaticamente novas revisões de outros Cards.",
+    "Prova PostgreSQL em schema isolado, enfileiramento sem chamada de modelo; as interações MCP externas continuam dependentes da configuração de host."
+  ]
+}

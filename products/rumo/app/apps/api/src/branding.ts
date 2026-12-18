@@ -2,14 +2,15 @@ import { Body, Controller, Get, HttpException, Inject, Patch, Req } from '@nestj
 import { Request } from 'express';
 import { Db } from './db';
 import { FeaturesService } from './features';
-import { defaultRumoBranding, type RumoBranding } from './branding-defaults';
 
-type Brand = RumoBranding;
+import {defaultInstanceBranding} from './branding-defaults';
+import type {InstanceBranding} from './branding-seed';
+type Brand = InstanceBranding;
 
 @Controller('branding')
 export class BrandingController {
   constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService) {}
-  private async read():Promise<Brand>{return await this.db.one<Brand>('SELECT app_name,icon_kind,custom_icon_data,login_tagline,login_description,login_benefits FROM instance_branding WHERE id=true')||defaultRumoBranding}
+  private async read():Promise<Brand>{return await this.db.one<Brand>('SELECT app_name,icon_kind,custom_icon_data,login_tagline,login_description,login_benefits FROM instance_branding WHERE id=true')||defaultInstanceBranding}
   @Get()
   async publicBrand(){const brand=await this.read();return brand}
   @Patch()

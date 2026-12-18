@@ -24,6 +24,7 @@ import {
   setUser,
 } from "@/lib/api";
 import { remember } from "@/lib/history";
+import { loadBoardDirectory, toggleBoardFavorite, reorderBoardFavorites, selectBoardDirectory } from "@/lib/board-directory-flow";
 import {
   AppHeader,
   BoardTile,
@@ -49,12 +50,9 @@ export default function BoardsPage() {
   const [error, setError] = useState("");
   const load = useCallback(async () => {
     try {
-      const [list, closed] = await Promise.all([
-        api<Board[]>("/boards"),
-        api<Board[]>("/boards?status=closed"),
-      ]);
-      setBoards(list);
-      setClosedBoards(closed);
+      const { boards, closedBoards } = await loadBoardDirectory();
+      setBoards(boards);
+      setClosedBoards(closedBoards);
       setError("");
     } catch (err) {
       setError((err as Error).message);
@@ -100,24 +98,7 @@ export default function BoardsPage() {
   }
   async function toggleStar(board: Board) {
     try {
-      await send(`/boards/${board.id}`, "PATCH", { starred: !board.starred });
-      remember({
-        label: board.starred ? "remover favorito" : "favoritar quadro",
-        undo: [
-          {
-            path: `/boards/${board.id}`,
-            method: "PATCH",
-            body: { starred: board.starred },
-          },
-        ],
-        redo: [
-          {
-            path: `/boards/${board.id}`,
-            method: "PATCH",
-            body: { starred: !board.starred },
-          },
-        ],
-      });
+      await toggleBoardFavorite(board);
       await load();
     } catch (err) {
       setError((err as Error).message);
@@ -138,35 +119,8 @@ export default function BoardsPage() {
     );
   }
   async function moveFavorite(index: number, direction: -1 | 1) {
-    const favorites = boards.filter((board) => board.starred && !board.is_inbox && !board.is_collection);
-    const target = index + direction;
-    if (target < 0 || target >= favorites.length) return;
-    const previous = favorites.map((board) => board.id);
-    const reordered = [...previous];
-    [reordered[index], reordered[target]] = [
-      reordered[target],
-      reordered[index],
-    ];
     try {
-      await send("/favorites/reorder", "PATCH", { ids: reordered });
-      remember({
-        label: "reordenar favoritos",
-        undo: [
-          {
-            path: "/favorites/reorder",
-            method: "PATCH",
-            body: { ids: previous },
-          },
-        ],
-        redo: [
-          {
-            path: "/favorites/reorder",
-            method: "PATCH",
-            body: { ids: reordered },
-          },
-        ],
-      });
-      await load();
+      if (await reorderBoardFavorites(boards, index, direction)) await load();
     } catch (err) {
       setError((err as Error).message);
     }
@@ -181,18 +135,7 @@ export default function BoardsPage() {
     </div>
   );
   if (!user) return null;
-  const visibleBoards = boards.filter((board) => !board.is_inbox && !board.is_collection);
-  const filtered = visibleBoards.filter((board) =>
-    board.title.toLowerCase().includes(query.toLowerCase()),
-  );
-  const favorites = filtered.filter((board) => board.starred);
-  const recent = filtered
-    .filter((board) => board.visited_at)
-    .sort(
-      (a, b) =>
-        new Date(b.visited_at!).getTime() - new Date(a.visited_at!).getTime(),
-    )
-    .slice(0, 4);
+  const { visibleBoards, filtered, favorites, recent } = selectBoardDirectory(boards, query);
   return (
     <div className="flex min-h-screen flex-col bg-[#f7f8fa]">
       <AppHeader user={user} boards={boards} />

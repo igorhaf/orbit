@@ -29,8 +29,8 @@ test('uninstalling the optional Cofre blocks all routes and internal CRUD while 
   registry.setEnabled('vault',true);assert.equal(registry.isEnabled('vault'),false);
   const settings=new EnvironmentSettingsController(new FeaturesService(db),registry);await assert.rejects(()=>settings.pluginSettings({orbitUser:owner} as never,'vault'),/Plugin não encontrado/);
   assert.equal(access.resourceAvailable('vault'),false);assert.equal(access.resourceAvailable('notebooks'),true);
-  for(const action of [()=>service.vault(owner),()=>service.vaultCategories(owner),()=>service.createVaultItem(owner,{}),()=>service.vaultConstants(owner)])await assert.rejects(action,/não está disponível/);
-  for(const path of ['/vault','/vault/constants','/vault/categories','/vault/'+item,'/cards/'+item+'/vault','/backups/vault']){
+  for(const action of [()=>service.vault(owner),()=>service.createVaultItem(owner,{}),()=>service.vaultConstants(owner)])await assert.rejects(action,/não está disponível/);
+  for(const path of ['/vault','/vault/constants','/vault/'+item,'/backups/vault']){
    let status=0,next=false;const res={status(code:number){status=code;return this},json(){}};
    vaultFeatureAccess(registry)({path} as never,res as never,()=>{next=true});assert.equal(status,409);assert.equal(next,false);
   }
@@ -45,19 +45,12 @@ test('Vault privileges belong to the optional plugin and never to the core',asyn
  const catalog=await access.privilegeCatalog();assert.deepEqual(catalog.filter(item=>item.id.startsWith('vault.')).map(item=>item.source),['vault','vault']);
 });
 test('Cofre backup endpoints stop independently of database/configuration backup settings',async()=>{
- const service=new BackupService({one:async()=>null} as unknown as Db,{catalog:()=>[]} as unknown as BackupDestinationRegistry,{configured:()=>false,available:async()=>[]} as unknown as GoogleCredentials);
+ const service=new BackupService({one:async()=>null} as unknown as Db,{catalog:()=>[]} as unknown as BackupDestinationRegistry,{configured:()=>false,available:async()=>[]} as unknown as GoogleCredentials,'dev');
  service.setVaultAvailability(()=>false);
  for(const action of [()=>service.listVault('user'),()=>service.createVault('user'),()=>service.downloadVault('user','copy'),()=>service.restoreVault('user','archive'),()=>service.uploadExistingVault('user','archive','connection')])await assert.rejects(action,/não está disponível/);
  const options=await service.options('user');assert.equal(options.destinations[0].id,'local');assert.equal(options.automatic.enabled,false);
 });
-test('Cofre mutations lock a linked card before its vault row and reject link drift',async()=>{
- const itemId='00000000-0000-4000-8000-000000000041',userId='00000000-0000-4000-8000-000000000042',cardId='00000000-0000-4000-8000-000000000043';
- const calls:string[]=[],service=new VaultService({} as Db,{} as FeaturesService,{} as PluginRegistry);
- const client={async query(sql:string){calls.push(sql);if(sql.startsWith('SELECT card_id FROM vault_items'))return{rows:[{card_id:cardId}]};if(sql.startsWith('SELECT card_id,secret_data FROM vault_items'))return{rows:[{card_id:cardId,secret_data:'encrypted'}]};return{rows:[]}}};
- const access=service as unknown as {lockVaultItemForMutation(client:unknown,id:string,userId:string):Promise<{card_id:string|null;secret_data:string}>};
- const item=await access.lockVaultItemForMutation(client,itemId,userId);
- assert.equal(item.card_id,cardId);assert.deepEqual(calls,['SELECT card_id FROM vault_items WHERE id=$1 AND owner_id=$2','LOCK TABLE cards IN ROW EXCLUSIVE MODE','SELECT id FROM cards WHERE id=$1 FOR UPDATE','SELECT card_id,secret_data FROM vault_items WHERE id=$1 AND owner_id=$2 FOR UPDATE']);
- calls.length=0;
- const changedLink={async query(sql:string){calls.push(sql);if(sql.startsWith('SELECT card_id FROM vault_items'))return{rows:[{card_id:cardId}]};if(sql.startsWith('SELECT card_id,secret_data FROM vault_items'))return{rows:[{card_id:'00000000-0000-4000-8000-000000000044',secret_data:'encrypted'}]};return{rows:[]}}};
- await assert.rejects(()=>access.lockVaultItemForMutation(changedLink,itemId,userId),/O vínculo com o cartão mudou/);
+test('Cofre base não oferece categorias nem operações de cartão',()=>{
+ const service=new VaultService({} as Db,{} as FeaturesService,{} as PluginRegistry);
+ for(const operation of ['vaultCategories','createVaultCategory','copyVaultToCard','putCardInVault','restoreVaultCard'])assert.equal(operation in service,false,`${operation} não pertence ao plugin base Cofre`);
 });

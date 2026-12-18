@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T08:46:38.049724+00:00",
+  "git": {
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "branch": "main",
+    "workingTreeChangeCount": 1616
+  },
+  "versions": {
+    "core": "1.19.89",
+    "observability": "1.0.17"
+  },
+  "validation": {
+    "coreTests": {
+      "passed": 520,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffoldTests": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "graphAndMetricsTests": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "focusedPreFinalTests": {
+      "passed": 74,
+      "failed": 0,
+      "skipped": 3
+    },
+    "apiBuilds": {
+      "dev": "PASS",
+      "prod": "PASS",
+      "rumo": "PASS",
+      "gastro-oceanica": "PASS"
+    },
+    "workspaceWebTypecheck": "PASS",
+    "postgres": {
+      "engine": "18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+      "isolated": true,
+      "fixtureRuns": 10,
+      "authorizedHistorySelected": 2,
+      "excludedForeignOrIneligible": 7,
+      "verifiedMembershipRevocation": true,
+      "observedEvent": "history_included",
+      "noExternalCalls": true,
+      "ok": true
+    },
+    "sharedProjection": "PASS",
+    "coreSeal": {
+      "status": "passed",
+      "commands": [
+        {
+          "id": "forge-plugin-reconciliation",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "forge-canonical-projection",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-host-registry-contract",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-only-tests",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-lint",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-build",
+          "status": "passed",
+          "exitCode": 0
+        }
+      ],
+      "source": {
+        "package": "@orbit/core-source",
+        "packageVersion": "1.19.89",
+        "coreApiVersion": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      },
+      "scaffold": {
+        "fingerprint": "b63b1e7f7bc42f1bc508c05fddbe66cf89457f357db55bca4ec11cafdbbdc751",
+        "status": "passed"
+      }
+    }
+  },
+  "activation": {
+    "mode": "native-development-watcher",
+    "queuesChecked": {
+      "card_runs": 0,
+      "card_ai_runs": 0,
+      "delivery_runs": 0,
+      "workspace_codex_runs": 0,
+      "codex_autorun_queue": 0,
+      "rumo_sale_operations": 0
+    },
+    "health": {
+      "dev": "PASS",
+      "prod": "PASS",
+      "rumo": "PASS",
+      "gastro-oceanica": "PASS"
+    },
+    "recovery": "A tentativa manual de recarga do Forge atingiu o timeout de 20 s; o dist anterior foi restaurado e o watcher recompilou as fontes vigentes. Workspace foi recarregado pelo serviço nativo com prazo ampliado. Os quatro endpoints responderam após recuperação."
+  },
+  "liveOamMemoryFilter": {
+    "status": "available",
+    "component": "memory",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "memoryEvents": 0,
+    "metricBuckets": 0,
+    "allEventsMatch": true,
+    "allMetricsMatch": true,
+    "http": 200,
+    "observedAt": "2026-12-18T08:44:05.411Z"
+  },
+  "desiredReconciliation": {
+    "schemaVersion": 1,
+    "operation": "desired-state-execution",
+    "mode": "apply",
+    "written": false,
+    "dispatchRequested": false,
+    "readOnly": true,
+    "ok": true,
+    "before": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "readOnly": true,
+      "written": false,
+      "authority": "approved",
+      "desiredSource": "GOAL - 001, conciliação de memória operacional e política de ativação por capacidade",
+      "psrGit": {
+        "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+        "branch": "main",
+        "workingTreeChangeCount": 1616
+      },
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "independentDesiredState": true,
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-18T08:44:08.595Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:44:08.595Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:44:08.595Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:44:08.595Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:44:08.595Z"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "actions": [],
+      "actionOrder": [],
+      "actionGraphStatus": "ACYCLIC",
+      "limitations": [
+        "live-state-not-fully-verified",
+        "catalog-excludes-hidden-plugins",
+        "automatic-actions-require-a-verified-write-plan",
+        "other-actions-require-independent-review"
+      ]
+    },
+    "after": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "readOnly": true,
+      "written": false,
+      "authority": "approved",
+      "desiredSource": "GOAL - 001, conciliação de memória operacional e política de ativação por capacidade",
+      "psrGit": {
+        "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+        "branch": "main",
+        "workingTreeChangeCount": 1616
+      },
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "independentDesiredState": true,
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-18T08:44:08.595Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:44:08.595Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:44:08.595Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:44:08.595Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-18T08:44:08.595Z"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "actions": [],
+      "actionOrder": [],
+      "actionGraphStatus": "ACYCLIC",
+      "limitations": [
+        "live-state-not-fully-verified",
+        "catalog-excludes-hidden-plugins",
+        "automatic-actions-require-a-verified-write-plan",
+        "other-actions-require-independent-review"
+      ]
+    },
+    "batches": [],
+    "outstanding": [],
+    "handoffs": [],
+    "promotionReady": false
+  },
+  "limitations": [
+    "O resultado de recuperação e telemetria de memória foi exercitado em PostgreSQL isolado com dados sintéticos. O filtro autenticado em produção local respondeu HTTP 200 com todas as fontes disponíveis, sem eventos de memória registrados na janela de 24 h.",
+    "O histórico recuperado trata metadados de revisões anteriores de um Card e de seu ator. Memória transitória e conhecimento aprovado conservam seus mecanismos existentes; não há nova política global de expurgo ou recuperação semântica.",
+    "O primeiro Gate detectou seis fixtures incompatíveis com a recuperação implícita; corrigido na versão 1.19.89. O Gate seguinte aprovou todos os checks, mas detectou modificação de entradas devido aos diretórios temporários de build. A selagem final foi reexecutada após remover os diretórios temporários da árvore.",
+    "O PSR continua NOT_VERIFIED, e o estado desejado observado está alinhado. Nenhuma promoção, commit ou PR foi realizada."
+  ],
+  "files": [
+    {
+      "path": "packages/orbit-core/src/execution/operational-memory.ts",
+      "sha256": "f1399b6c5e845e0b3ea9baafe8baed9286e7e0192b8d55ce916d9742db209ee2"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/operational-memory.spec.ts",
+      "sha256": "b28e0f5ee35e2d22bbe0f6e6c6f59e70883fb0ce72f95c03fae5a3d2de3d0ecf"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-builder.ts",
+      "sha256": "127408e22ab26c8f541e6669a755b0cc4c69c03b83d61f5fc58b474911325df4"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "sha256": "564ad3e2cb50bf1eab143904636b6b7a0860b0b171329ae3b87977b3485fa5cd"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "3899d826bbf1d5f36c1e787da67becb90bef212a16bec32bb56c08f653050370"
+    },
+    {
+      "path": "packages/orbit-observability/src/product-native-observability.ts",
+      "sha256": "a0c6a5cea3fe97dc613311d914f20945cdaf6dff5b70413ee56b66b2818f09b5"
+    },
+    {
+      "path": "tools/orbit/operational-memory-postgres.mjs",
+      "sha256": "935abd14cdfd800afeeedc31394c7f814b09fe5633f38313a4c8d1059bfa15b8"
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "263c98729c77c52b141082ec6e7a45bca8b8948daf6f8ff2ff4906761ce288b3"
+    },
+    {
+      "path": "workspace/app/apps/web/public/architecture-registry.json",
+      "sha256": "30787afbd9fcb3153c29c39d92a37f824e04c3caaa0d6188099ecb32b4ba4aa1"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "sha256": "40a5dc18a8ac4a33db04a5385c68da5b2f5e93a90b78803ba490d94da65eb6bb"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "sha256": "599b7ea4d4ffcc2b06e70f0aca8f10b408066d893c59bd614255c3c1425fd0c2"
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "sha256": "65c9aeafd1ae70aabf4619f596afdf8690078937a392c8cec6ad2a430fd303c2"
+    },
+    {
+      "path": "Data Doc/ARCHITECTURE_DIAGRAMS.md",
+      "sha256": "d6358a1fc1344e3cf175de7019c1a8f54830cca201c65812b2c27e11777421ff"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V2.json",
+      "sha256": "9512fa82a573b4b7af908a16c2d39e991fe7be5f85f04946741d128d05a1870c"
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "sha256": "5a8c6791136e96355ff3f5b53c16e617e865257de3647a86ca61ca6c690be504"
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "sha256": "55c3a1836aab471e2f8d79e3b94ca8344ab284f5199b1c24b454819919f7c1e1"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "sha256": "02d06aa332fec05937e649814dd1d5e1c5c42a66f0151ebed6a5c9951a0bf75e"
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "sha256": "36cd69c63b704c0f41326abc1786367a3ebab6ecc866e56fae391e13b0c3934b"
+    }
+  ]
+}

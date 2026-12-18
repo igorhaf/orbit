@@ -8,13 +8,14 @@ import {safePath,redact,redactContext} from './security';
 import {ContextSource,hashContextText,hashContextValue} from './context-manifest';
 import {compileContext,compilationMetadata,type ContextCompileBlock,type ContextCompilerPolicy} from './context-compiler';
 import {contextCompilerPolicyFromHost} from './context-compiler-host';
-import {knowledgePolicyFromHost,prepareProjectKnowledge} from './knowledge-host';
+import {knowledgePolicyFromHost,prepareProjectKnowledge,semanticSelectionForManifest} from './knowledge-host';
 import {type KnowledgeRetrievalPolicy,knowledgeRetrievalMetadata} from './knowledge-retrieval';
 import {orbitArchitecturePrompt} from '../orbit-architecture';
+import {operationalMemorySelection,retrieveOperationalMemory} from './operational-memory';
 
 export class ContextBuilder {
   constructor(private db:Db,private projects:ProjectRegistry){}
-  async build(project:Project,config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,scope:ContextSelectionScope&{compilerPolicy?:ContextCompilerPolicy|null;knowledgePolicy?:KnowledgeRetrievalPolicy|null}={workspaceId:card.workspace_id}){
+  async build(project:Project,config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,scope:ContextSelectionScope&{compilerPolicy?:ContextCompilerPolicy|null;knowledgePolicy?:KnowledgeRetrievalPolicy|null;memorySelection?:ReturnType<typeof operationalMemorySelection>;semanticSelection?:ReturnType<typeof semanticSelectionForManifest>}={workspaceId:card.workspace_id}){
     const compilerPolicy=scope.compilerPolicy===undefined?contextCompilerPolicyFromHost():scope.compilerPolicy;
     const knowledgePolicy=scope.knowledgePolicy===undefined?knowledgePolicyFromHost(compilerPolicy):scope.knowledgePolicy;
     const redactMaterial=compilerPolicy?redactContext:redact;
@@ -24,7 +25,9 @@ export class ContextBuilder {
     const sources:ContextSource[]=[this.projects.contextSource(project,user,scope,{id:'host:architecture',type:'host_policy',origin:'host_architecture',resourceId:'orbitArchitecturePrompt',version:'1',contentHash:hashContextText(orbitArchitecturePrompt),availability:'available',required:true,selectionReason:'host_policy',dependencies:[],trust:'host_policy'}),this.projects.contextSource(project,user,scope,{id:`card:${card.id}`,type:'demand',origin:'card',resourceId:card.id,version:Number.isSafeInteger(card.card_revision)?String(card.card_revision):null,contentHash:hashContextValue({title:redactMaterial(card.title),description:redactMaterial(card.description)}),availability:Number.isSafeInteger(card.card_revision)?'available':'unverified',required:true,selectionReason:'execution_demand',dependencies:[],trust:'documental'}),await this.projects.configurationSource(project,user,scope)];
     const agent=config.agent?await new AgentRegistry(this.projects).resolve(project,config.agent):null;
     const execution=project.config.execution as Record<string,unknown>|undefined;
-    const skills=[...new Set([...stringList(project.config.skills,'skills'),...stringList(execution?.skills,'execution.skills'),...stringList(agent?.metadata.skills,'skills'),...config.skills])];
+    const resolvedExecutor=config.executor||String(agent?.metadata.executor||project.config.default_executor||'codex');
+    const projectSkills=resolvedExecutor==='plugin'?[]:[...stringList(project.config.skills,'skills'),...stringList(execution?.skills,'execution.skills')];
+    const skills=[...new Set([...projectSkills,...stringList(agent?.metadata.skills,'skills'),...config.skills])];
     const rules=[...new Set([...stringList(agent?.metadata.rules,'rules'),...(config.context.rules||[])])];
     const knowledge=[...new Set([...stringList(agent?.metadata.knowledge,'knowledge'),...(config.context.knowledge||[])])];
     const permitted=stringList(project.config.permissions,'permissions');
@@ -44,7 +47,11 @@ export class ContextBuilder {
     };
     if(agent){add('agent',agent.id,agent.body,agent.hash);sources.push(this.projects.documentSource(project,agent,user,scope,'configured_agent'))}
     for(const id of skills){const skill=await new SkillRegistry(this.projects).resolve(project,id);for(const permission of stringList(skill.metadata.permissions,'permissions'))if(!config.permissions.includes(permission))throw new Error(`Skill ${id} exige ${permission}.`);add('skill',id,skill.body,skill.hash);sources.push(this.projects.documentSource(project,skill,user,scope,'selected_skill'))}
-    for(const kind of ['rules','knowledge'] as const)for(const id of kind==='rules'?rules:knowledge){const doc=await this.projects.document(project,kind,id);add(kind,id,doc.body,doc.hash);sources.push(this.projects.documentSource(project,doc,user,scope,'selected_'+kind))}
+    for(const kind of ['rules','knowledge'] as const)for(const id of kind==='rules'?rules:knowledge){
+      const doc=await this.projects.document(project,kind,id);
+      for(const permission of stringList(doc.metadata.permissions,'permissions'))if(!config.permissions.includes(permission))throw new Error(`Recurso ${kind}/${id} exige ${permission}.`);
+      add(kind,id,doc.body,doc.hash);sources.push(this.projects.documentSource(project,doc,user,scope,'selected_'+kind));
+    }
     if(config.context.include_agents_md){
       const primaryPath=relative(project.root,join(project.resourcesRoot,'AGENTS.md')).replaceAll('\\','/');
       const primary=await this.projects.fileSource(project,primaryPath,user,scope,{required:false,type:'instructions',selectionReason:'optional_agents_md'});
@@ -84,13 +91,14 @@ export class ContextBuilder {
       const current=await this.db.one<CardContextReference>(`SELECT c.id,c.title,c.description,c.card_revision FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN authorized_board_members m ON m.board_id=b.id WHERE c.id=$1 AND m.user_id=$2 AND b.closed_at IS NULL AND c.archived_at IS NULL AND l.archived_at IS NULL AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[reference.id,user]);
       if(!current||current.card_revision!==reference.card_revision||current.title!==reference.title||current.description!==reference.description)throw new Error('Um cartão relacionado mudou durante a composição do contexto.');
     }
-    const resolvedExecutor=config.executor||String(agent?.metadata.executor||project.config.default_executor||'codex');
-    const retrieval=knowledgePolicy?await prepareProjectKnowledge({projects:this.projects,project,user,scope:{...sources[0].scope,queue:'card_runs',runId:'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},permissions:config.permissions,compilerPolicy,policy:knowledgePolicy,card}):null;
+    const retrieval=knowledgePolicy?await prepareProjectKnowledge({projects:this.projects,project,user,scope:{...sources[0].scope,queue:'card_runs',runId:'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},permissions:config.permissions,compilerPolicy,policy:knowledgePolicy,card,db:this.db,semanticSelection:scope.semanticSelection}):null;
     if(retrieval){for(const source of retrieval.sources){const existing=sources.find(s=>s.id===source.id);if(existing){if(existing.contentHash!==source.contentHash)throw new Error('Uma fonte recuperada divergiu do contexto explícito.');if(existing.version===null)existing.version=source.version;}else sources.push(source);}compileBlocks.push(...retrieval.blocks);}
     const configuration:Record<string,import('./context-manifest').ContextJson>={executionConfigHash:hashContextValue({...config,executor:resolvedExecutor}),projectConfigurationHash:hashContextValue(project.config),workingDirectory:config.working_directory,writeScope:config.context.write_scope??null,permissions:config.permissions,skills,rules,knowledge};
     sources.push(this.projects.contextSource(project,user,scope,{id:'execution:configuration',type:'configuration',origin:'execution_configuration',resourceId:card.id,version:'1',contentHash:hashContextValue(configuration),availability:'available',required:true,selectionReason:'effective_execution_configuration',dependencies:[],trust:'observation'}));
     let compilation:ReturnType<typeof compileContext>|undefined;
     if(compilerPolicy){
+      const memory=resolvedExecutor==='codex'?await retrieveOperationalMemory(this.db,{...sources[0].scope,queue:'card_runs',runId:'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},scope.memorySelection??null):null;
+      if(memory){sources.push(...memory.sources);compileBlocks.push(...memory.blocks);configuration.operationalMemory=memory.metadata;}
       compileBlocks.push({id:'technical:execution',section:'technical',sourceIds:[...(sources.find(source=>source.id==='project:configuration')?.availability==='available'?['project:configuration']:[]),'execution:configuration'],text:JSON.stringify({runtimeId:sources[0].scope.runtimeId,projectId:project.id,workspaceId:sources[0].scope.workspaceId,executor:resolvedExecutor,permissions:config.permissions,writeScope:config.context.write_scope??null}),required:true,priority:'direct',kind:'structured'});
       compilation=compileContext({identity:{...sources[0].scope,queue:'card_runs',runId:'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},sources,blocks:compileBlocks,policy:compilerPolicy});
       if(compilation.status!=='ready')throw new Error('O contexto obrigatório não cabe no orçamento de compilação; reconciliação necessária.');

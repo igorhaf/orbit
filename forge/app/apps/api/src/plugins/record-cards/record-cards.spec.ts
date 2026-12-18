@@ -9,7 +9,7 @@ import type {AccessService} from '../../access/access';
 import type {ExtensionRecords} from '../records/records.service';
 
 function fixture(){
- const registry=new PluginRegistry();registry.register({id:'versioned-records',name:'Records',version:'1.0.0'});registry.register(recordCardsPlugin);
+ const registry=new PluginRegistry();registry.register({id:'versioned-records',name:'Records',version:'1.0.0'});registry.register({id:'cards',name:'Cards',version:'1.0.0'});registry.register(recordCardsPlugin);
  registry.register({id:'sample-records',name:'Sample',version:'1.0.0',contributions:{recordCards:[{kind:'case',label:'Case',titleReference:{plugin:'sample-records',idField:'source_id',revisionField:'source_revision',titleField:'name'}}],recordKinds:{case:{label:'Case',schema:{type:'object'},initial:'draft',transitions:{draft:[]},example:{}}}}});
  let confidential=true;const providers:Array<(board:string,user:string,permission:string)=>Promise<boolean|null>>=[];const listings:Array<(board:string,user:string)=>Promise<boolean>>=[];
  const mapping={record_id:'00000000-0000-4000-8000-000000000001',card_id:'card',board_id:'protected',plugin_id:'sample-records',kind:'case'};
@@ -27,6 +27,18 @@ test('revoking a confidential reference or disabling the plugin immediately susp
  const {providers,registry,denySource}=fixture();assert.equal(await providers[0]('protected','root','boards.read'),true);
  registry.setEnabled('record-cards',false);assert.equal(await providers[0]('protected','root','boards.read'),false);
  registry.setEnabled('record-cards',true);denySource();assert.equal(await providers[0]('protected','root','boards.read'),false);
+});
+
+test('Cards dependency suspends record cards without deleting their state',async()=>{
+ const {providers,registry}=fixture();
+ assert.deepEqual(recordCardsPlugin.dependencies,['versioned-records','cards']);
+ registry.setEnabled('cards',false);
+ assert.equal(registry.isEnabled('record-cards'),false);
+ assert.deepEqual(registry.blockedBy('record-cards'),['cards']);
+ assert.equal(await providers[0]('protected','root','boards.read'),false);
+ registry.setEnabled('cards',true);
+ assert.equal(registry.isEnabled('record-cards'),true);
+ assert.equal(await providers[0]('protected','root','boards.read'),true);
 });
 
 test('fixed board definitions reject templates assigned to undeclared phases',()=>{

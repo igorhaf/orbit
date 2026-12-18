@@ -4,6 +4,7 @@ import {useCreationAvailability} from '@/plugins/project-boards/use-creation-ava
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { remember } from "@/lib/history";
+import { updateAccountProfile, updateAccountPreference, readAccountAvatar, changePushSubscription } from "@/lib/profile-account-flow";
 import { GitProjectSettings } from "@/components/git-project-settings";
 import { DeliveryProjectSettings } from "@/components/delivery-project-settings";
 import {
@@ -44,9 +45,11 @@ import {
   WorkspaceSidebar,
 } from "@/components/ui";
 import { useHydrated } from "@/lib/use-hydrated";
+import { usePluginAvailability } from '@/lib/plugin-availability';
 import { CalendarIntegrations } from "@/components/calendar-integrations";
 import { AiEffortField, AiModelFields } from "@/components/ai-model-fields";
 import { MfaSettings } from "@/components/mfa-settings";
+import {ConfigurationModules} from "@/components/configuration-modules";
 
 import {VaultConstantSelect} from '@/components/vault-constant-select';
 
@@ -55,6 +58,11 @@ type Tab = "profile" | "activity" | "cards" | "projects" | "integrations" | "set
 type LoginHistoryItem={id:number;logged_at:string;device_label:string};
 type SecurityActivityItem={id:string;label:string;created_at:string};
 type PushConfig = { enabled: boolean; public_key: string | null; subscribed: boolean };
+function productIdFromName(value:string){
+  const slug=value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48).replace(/-+$/g,'');
+  if(!slug)return '';
+  return /^[a-z]/.test(slug)?slug:`projeto-${slug}`.slice(0,48).replace(/-+$/g,'');
+}
 const tabs: { id: Tab; label: string; icon: React.ElementType }[] = [
   { id: "profile", label: "Perfil", icon: UserRound },
   { id: "activity", label: "Atividade", icon: ActivityIcon },
@@ -65,6 +73,8 @@ const tabs: { id: Tab; label: string; icon: React.ElementType }[] = [
 ];
 export default function ProfilePage() {
   const {canCreateBoard,canCreateProject}=useCreationAvailability();
+  const {enabled}=usePluginAvailability();
+  const canProvisionProject=enabled('environment-management','environments.manage');
   const router = useRouter();
   const { confirm, confirmationModal } = useConfirmModal();
   const [user, setCurrentUser] = useState<User | null>(null);
@@ -77,8 +87,6 @@ export default function ProfilePage() {
   const [models, setModels] = useState<AiModel[]>([]);
   const [aiAvailable, setAiAvailable] = useState(false);
   const [projectName, setProjectName] = useState("");
-  const [projectPath, setProjectPath] = useState("");
-  const [projectInternalOrbit, setProjectInternalOrbit] = useState(false);
   const [editingProjectPath, setEditingProjectPath] = useState<string | null>(null);
   const [projectPathDraft, setProjectPathDraft] = useState("");
   const [savingProjectPath, setSavingProjectPath] = useState(false);
@@ -184,7 +192,7 @@ export default function ProfilePage() {
   }
   async function updateProfile(body: Record<string, unknown>) {
     try {
-      const account = await send<User>("/account", "PATCH", body);
+      const account = await updateAccountProfile(body);
       setCurrentUser(account);
       setUser(account);
       setName(account.name);
@@ -195,17 +203,7 @@ export default function ProfilePage() {
     }
   }
   async function uploadAvatar(file: File | null) {
-    if (!file) return;
-    if (
-      !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
-      file.size > 250000
-    ) {
-      setError("Escolha uma imagem PNG, JPEG ou WebP de até 250 KB.");
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => updateProfile({ avatar_url: String(reader.result) });
-    reader.readAsDataURL(file);
+    readAccountAvatar(file, dataUrl => { void updateProfile({ avatar_url: dataUrl }); }, setError);
   }
   async function preference(
     key: keyof Preferences,
@@ -214,9 +212,7 @@ export default function ProfilePage() {
     const previousTheme = user?.preferences?.theme || "light";
     if (key === "theme") applyTheme(value as "light" | "dark" | "terroso");
     try {
-      const account = await send<User>("/account/preferences", "PATCH", {
-        [key]: value,
-      });
+      const account = await updateAccountPreference(key, value);
       setCurrentUser(account);
       setUser(account);
       setNotice("Preferências salvas.");
@@ -268,41 +264,15 @@ export default function ProfilePage() {
       await preference("browserNotifications", true);
     else setError("Permissão de notificações não concedida pelo navegador.");
   }
-  function vapidKeyBytes(value: string): ArrayBuffer {
-    const padding = "=".repeat((4 - value.length % 4) % 4);
-    const decoded = atob(value.replace(/-/g, "+").replace(/_/g, "/") + padding);
-    const bytes = new Uint8Array(decoded.length);
-    for (let index = 0; index < decoded.length; index += 1) bytes[index] = decoded.charCodeAt(index);
-    return bytes.buffer;
-  }
   async function togglePushNotifications(enabled: boolean) {
     setPushBusy(true);
     setError("");
     try {
-      if (!("serviceWorker" in navigator) || !("PushManager" in window) || typeof Notification === "undefined")
-        throw new Error("Este navegador não oferece notificações push.");
-      if (!window.isSecureContext) throw new Error("Notificações push exigem HTTPS ou localhost.");
-      if (enabled) {
-        const config = await api<PushConfig>("/notifications/push/config");
-        if (!config.enabled || !config.public_key) throw new Error("O serviço push ainda não está configurado neste ambiente.");
-        const registration = await navigator.serviceWorker.register("/push-worker.js", { scope: "/" });
-        const existing = await registration.pushManager.getSubscription();
-        const permission = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
-        if (permission !== "granted") throw new Error("Permissão de notificações não concedida pelo navegador.");
-        const subscription = existing || await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: vapidKeyBytes(config.public_key) });
-        await send("/notifications/push/subscription", "PUT", subscription.toJSON());
-        setPushSubscribed(true);
-        setNotice("Notificações push ativadas neste navegador.");
-      } else {
-        const registration = await navigator.serviceWorker.getRegistration("/");
-        const existing = await registration?.pushManager.getSubscription();
-        if (existing) {
-          await send("/notifications/push/subscription", "DELETE", { endpoint: existing.endpoint });
-          await existing.unsubscribe();
-        }
-        setPushSubscribed(false);
-        setNotice("Notificações push desativadas neste navegador.");
-      }
+      const subscribed = await changePushSubscription(enabled);
+      setPushSubscribed(subscribed);
+      setNotice(subscribed
+        ? "Notificações push ativadas neste navegador."
+        : "Notificações push desativadas neste navegador.");
     } catch (err) {
       setError((err as Error).message);
     } finally { setPushBusy(false); }
@@ -312,38 +282,13 @@ export default function ProfilePage() {
     setSavingProject(true);
     setError("");
     try {
-      const payload = {
-        name: projectName,
-        local_path: projectPath,
-        ...(user?.is_root ? {is_internal_orbit:projectInternalOrbit} : {}),
-      };
-      let project: AiProject;
-      try {
-        project = await send<AiProject>("/ai/projects", "POST", payload);
-      } catch (err) {
-        if ((err as Error & { code?:string }).code === "PROJECT_HOST_MOUNT_REQUIRED") {
-          setError((err as Error).message);
-          return;
-        }
-        if ((err as Error & { code?:string }).code !== "PROJECT_DIRECTORY_MISSING") throw err;
-        confirm({ title: "Criar pasta do projeto", description: `${(err as Error).message}\n\nDeseja criar essa pasta no servidor da Orbita e cadastrar o projeto?`, confirmLabel: "Criar pasta", destructive: false }, async () => {
-          const createdProject = await send<AiProject>("/ai/projects", "POST", { ...payload, create_directory:true });
-          setProjects(current => [...current, createdProject].sort((a, b) => a.name.localeCompare(b.name)));
-          setProjectName("");
-          setProjectPath("");
-          setProjectInternalOrbit(false);
-          setNotice("Projeto adicionado.");
-          setError("");
-        });
-        return;
-      }
-      setProjects(
-        [...projects, project].sort((a, b) => a.name.localeCompare(b.name)),
-      );
+      const projectId=productIdFromName(projectName);
+      const environment=await send<{ok:boolean}>('/environment-management/provision/environments','POST',{id:projectId,name:projectName.trim()});
+      if(!environment.ok)throw new Error('O scaffold do produto não foi concluído.');
+      const project=await send<AiProject>('/ai/projects','POST',{product_id:projectId,name:projectName.trim()});
+      setProjects(current=>[...current.filter(item=>item.id!==project.id),project].sort((a,b)=>a.name.localeCompare(b.name)));
       setProjectName("");
-      setProjectPath("");
-      setProjectInternalOrbit(false);
-      setNotice("Projeto adicionado.");
+      setNotice(`Projeto criado do ambiente limpo do Core em products/${projectId}/app.`);
       setError("");
     } catch (err) {
       setError((err as Error).message);
@@ -368,9 +313,9 @@ export default function ProfilePage() {
     setDirectoryPickerError("");
     try {
       const created = await send<{ path:string }>("/ai/projects/directories", "POST", { path: directoryPicker.path, name: name.trim() });
-      setProjectPath(created.path);
+      setProjectPathDraft(created.path);
       await browseProjectDirectory(directoryPicker.path);
-      setNotice("Pasta criada. Selecione-a para cadastrar o projeto.");
+      setNotice("Pasta criada. Selecione-a para atualizar o caminho do projeto.");
     } catch (err) { setDirectoryPickerError((err as Error).message); }
     finally { setDirectoryPickerLoading(false); }
   }
@@ -518,7 +463,7 @@ export default function ProfilePage() {
                   <input
                     id="profile-name"
                     required
-                    maxLength={120}
+                    maxLength={80}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className="mb-4 w-full rounded border border-[#8590a2] px-3 py-2 text-sm"
@@ -688,6 +633,11 @@ export default function ProfilePage() {
                               Orbita interno
                             </span>
                           )}
+                          {project.system_project && (
+                            <span className="text-xs font-semibold text-[#344563]">
+                              Sistema do pacote Orbit · {project.system_project} · não removível
+                            </span>
+                          )}
                           <code className="block truncate text-xs text-[#626f86]">
                             {project.local_path}
                           </code>
@@ -699,7 +649,7 @@ export default function ProfilePage() {
                               <button type="button" disabled={savingProjectPath} onClick={() => setEditingProjectPath(null)} className="rounded px-2 py-1 text-xs hover:bg-[#e9eaed]">Cancelar</button>
                             </form>
                           ) : (
-                            <button type="button" onClick={() => { setEditingProjectPath(project.id); setProjectPathDraft(project.local_path); setError(""); }} className="mt-1 text-xs font-semibold text-[#0c66e4] hover:underline">Alterar caminho</button>
+                            !project.system_project ? <button type="button" onClick={() => { setEditingProjectPath(project.id); setProjectPathDraft(project.local_path); setError(""); }} className="mt-1 text-xs font-semibold text-[#0c66e4] hover:underline">Alterar caminho</button> : null
                           )}
                           {aiAvailable && <details className="mt-3 max-w-2xl rounded-lg border border-[#dfe1e6] p-3">
                             <summary className="cursor-pointer text-xs font-semibold">Configuração de IA do projeto</summary>
@@ -712,17 +662,19 @@ export default function ProfilePage() {
                           <GitProjectSettings projectId={project.id} isInternalOrbit={project.is_internal_orbit} />
                           <DeliveryProjectSettings projectId={project.id} />
                         </div>
-                        <button onClick={() => void removeProject(project.id)} className="text-xs text-[#ae2a19]">Remover</button>
+                        {!project.system_project&&<button onClick={() => void removeProject(project.id)} className="text-xs text-[#ae2a19]">Remover</button>}
                       </div>
                     ))}
                   </div>
                 )}
               </section>
-{canCreateProject&&              <form
+{canCreateProject&&!canProvisionProject&&<p className="h-fit rounded-xl border border-[#f5cd47] bg-[#fff7d6] p-5 text-sm text-[#7f5f01]">Criar um projeto a partir do scaffold limpo exige também a permissão de provisionar ambientes.</p>}
+{canCreateProject&&canProvisionProject&&              <form
                 onSubmit={createProject}
                 className="h-fit rounded-xl border border-[#dfe1e6] bg-white p-6 shadow-sm"
               >
-                <h2 className="mb-4 text-lg font-bold">Adicionar projeto</h2>
+                <h2 className="mb-2 text-lg font-bold">Adicionar projeto</h2>
+                <p className="mb-4 text-sm text-[#626f86]">Todo projeto começa com uma cópia limpa do Core dentro de <code>products/</code>.</p>
                 <label className="mb-3 block text-sm font-semibold">
                   Nome
                   <input
@@ -734,20 +686,8 @@ export default function ProfilePage() {
                     placeholder="Meu projeto"
                   />
                 </label>
-                <label className="block text-sm font-semibold">
-                  Pasta local
-                  <input
-                    required
-                    value={projectPath}
-                    onChange={(event) => setProjectPath(event.target.value)}
-                    className="mt-1 w-full rounded border border-[#8590a2] px-3 py-2 text-sm font-normal"
-                    placeholder="/home/meada/projetos/exemplo"
-                  />
-                </label>
-                {user?.is_root&&<label className="mt-3 flex items-start gap-2 text-xs font-semibold"><input type="checkbox" checked={projectInternalOrbit} onChange={event=>setProjectInternalOrbit(event.target.checked)} className="mt-0.5"/><span>Este projeto é uma instância interna da Orbita<span className="mt-0.5 block font-normal text-[#626f86]">Classifique repositórios de outras instalações da Orbita para usá-los como referência arquitetural.</span></span></label>}
-                <button type="button" onClick={() => { setDirectoryPickerOpen(true); void browseProjectDirectory(); }} className="mt-2 rounded border border-[#c1c7d0] px-3 py-2 text-xs font-semibold text-[#344563] hover:bg-[#f7f8fa]">Navegar pelas pastas</button>
-                    <p className="mt-2 text-xs text-[#626f86]">Informe ou selecione um caminho absoluto acessível ao processo da API.</p>
-                <button disabled={savingProject || !projectName.trim() || !projectPath.trim()} className="mt-4 rounded bg-[#0c66e4] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+                <p className="mt-2 text-xs text-[#626f86]">Destino automático: <code>products/{productIdFromName(projectName)||'seu-projeto'}/app</code>. O identificador é derivado do nome e os arquivos vêm do scaffold Core.</p>
+                <button disabled={savingProject || !projectName.trim() || !productIdFromName(projectName)} className="mt-4 rounded bg-[#0c66e4] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
                   {savingProject ? "Salvando..." : "Adicionar"}
                 </button>
               </form>}
@@ -760,7 +700,7 @@ export default function ProfilePage() {
                     <div className="min-h-0 flex-1 overflow-y-auto">
                       {directoryPickerLoading ? <p className="p-5 text-sm text-[#626f86]">Carregando pastas…</p> : directoryPicker?.folders.length ? directoryPicker.folders.map(folder=><button key={folder.path} type="button" onClick={()=>void browseProjectDirectory(folder.path)} className="flex w-full items-center gap-3 border-b border-[#f1f2f4] px-5 py-3 text-left text-sm hover:bg-[#f7f8fa]"><Folder size={17} className="shrink-0 text-[#6554c0]"/><span className="truncate">{folder.name}</span></button>) : !directoryPickerError && <p className="p-5 text-sm text-[#626f86]">Nenhuma subpasta acessível.</p>}
                     </div>
-                    <footer className="flex flex-wrap justify-end gap-2 border-t border-[#dfe1e6] p-4"><button type="button" disabled={!directoryPicker || directoryPickerLoading} onClick={()=>void createProjectDirectory()} className="mr-auto rounded border border-[#c1c7d0] px-4 py-2 text-sm font-semibold text-[#344563] disabled:opacity-50">Criar nova pasta</button><button type="button" onClick={()=>setDirectoryPickerOpen(false)} className="rounded border border-[#c1c7d0] px-4 py-2 text-sm font-semibold">Cancelar</button><button type="button" disabled={!directoryPicker || directoryPickerLoading} onClick={()=>{if(directoryPicker){if(editingProjectPath)setProjectPathDraft(directoryPicker.path);else setProjectPath(directoryPicker.path);}setDirectoryPickerOpen(false);}} className="rounded bg-[#0c66e4] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Selecionar esta pasta</button></footer>
+                    <footer className="flex flex-wrap justify-end gap-2 border-t border-[#dfe1e6] p-4"><button type="button" disabled={!directoryPicker || directoryPickerLoading} onClick={()=>void createProjectDirectory()} className="mr-auto rounded border border-[#c1c7d0] px-4 py-2 text-sm font-semibold text-[#344563] disabled:opacity-50">Criar nova pasta</button><button type="button" onClick={()=>setDirectoryPickerOpen(false)} className="rounded border border-[#c1c7d0] px-4 py-2 text-sm font-semibold">Cancelar</button><button type="button" disabled={!directoryPicker || directoryPickerLoading || !editingProjectPath} onClick={()=>{if(directoryPicker&&editingProjectPath)setProjectPathDraft(directoryPicker.path);setDirectoryPickerOpen(false);}} className="rounded bg-[#0c66e4] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Selecionar esta pasta</button></footer>
                   </section>
                 </div>
               )}
@@ -818,6 +758,7 @@ export default function ProfilePage() {
           )}
           {tab === "settings" && (
             <div className="grid gap-6 md:grid-cols-2">
+              <div className="md:col-span-2"><ConfigurationModules/></div>
               {aiAvailable && <section className="rounded-xl border border-[#c3b6f7] bg-[#f7f5ff] p-6 shadow-sm">
                 <h2 className="mb-1 text-lg font-bold text-[#403294]">IA global</h2>
                 <p className="mb-5 text-sm text-[#626f86]">Base de modelo e esforço para projetos, quadros e cartões sem configuração própria. Sem escolha, o campo continua vazio.</p>

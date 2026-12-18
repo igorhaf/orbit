@@ -8,9 +8,14 @@ import {Executor,ExecutionInput} from './types';
 import {redact} from './security';
 import {prepareOrbitCodexHome} from '../codex-home';
 import {prepareContextDelivery} from './context-delivery';
+import {prepareCodexContextBridge} from './codex-context-bridge';
+import {TokenBudgetTracker,validateTokenBudget} from './token-budget';
 
 // Adapter-specific process details never enter the Card domain or UI.
-export const codexExecutionArgs=(isolated:boolean,writable:boolean,workingDirectory:string,output:string)=>['exec',...(isolated?isolatedCodexPolicy(writable):['--disable','plugins','--ignore-user-config','--dangerously-bypass-approvals-and-sandbox']),'--skip-git-repo-check','-c','mcp_servers={}','-C',workingDirectory,'--json','--output-last-message',output,'-'];
+export const codexExecutionArgs=(isolated:boolean,writable:boolean,workingDirectory:string,output:string,model?:string,mcpConfig?:string)=>{
+  if(model!==undefined&&!/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/.test(model))throw new Error('Modelo Codex inválido.');
+  return ['exec',...(isolated?isolatedCodexPolicy(writable):['--disable','plugins','--ignore-user-config','--dangerously-bypass-approvals-and-sandbox']),'--skip-git-repo-check',...(model?['--model',model]:[]),'-c',mcpConfig??'mcp_servers={}','-C',workingDirectory,'--json','--output-last-message',output,'-'];
+};
 export const codexExecutionEnvelope=(action:string,permissions:string[],prompt:string)=>`Action: ${action}\nConfigured action permissions: ${permissions.join(', ')}\nWork only inside the project root validated for this run while its Orbit Core write lease is active, and restrict changes to the authorized write scope. Never modify Git refs, the index, or worktree metadata. Never read credentials or contact external services.\n\n${prompt}`;
 
 export class CodexExecutor implements Executor {
@@ -22,7 +27,7 @@ export class CodexExecutor implements Executor {
   ];
   constructor(private available:()=>boolean=()=>true){}
   async execute(input:ExecutionInput){
-    if(input.contextBridge)throw new Error('Context Bridge Codex não homologado; configuração MCP vazia preservada.');
+    if(input.contextBridge&&(!input.contextBridge.codexMcp||currentIsolatedExecution()))throw new Error('Context Bridge Codex não homologado para este checkout.');
     const lease=currentWorkspaceWriteLease();
     if(!lease)throw new Error('Execução mutável sem proteção compartilhada do workspace.');
     await lease.assertActive();
@@ -30,19 +35,25 @@ export class CodexExecutor implements Executor {
     await assertIsolatedExecutionDirectory(input.workingDirectory);
     await assertWorkspaceWriteCoverage(input.workingDirectory);
     if(!this.available())throw new Error("O plugin de IA está desativado.");
+    const budget=input.usageBudget?validateTokenBudget(input.usageBudget):null;
     const directory=await mkdtemp(join(tmpdir(),'orbit-run-')),output=join(directory,'result.txt');
+    let mcp:Awaited<ReturnType<typeof prepareCodexContextBridge>>|undefined;
+    const usage=new TokenBudgetTracker(budget);
     try{
       const env:NodeJS.ProcessEnv={};
       for(const key of ['PATH','HOME','CODEX_HOME','TMPDIR','LANG','LC_ALL'])if(process.env[key])env[key]=process.env[key];
       env.CODEX_HOME=await prepareOrbitCodexHome();
       const childEnvironment=currentIsolatedExecution()?isolatedProcessEnvironment(env.CODEX_HOME):env;
       const envelope=codexExecutionEnvelope(input.action,input.permissions,input.prompt);
+      if(budget&&Buffer.byteLength(envelope,'utf8')>budget.inputEstimate)throw new Error('Envelope excede a estimativa autorizada pelo orçamento.');
       if(input.contextDelivery){const receipt=prepareContextDelivery(input.prompt,envelope,input.contextDelivery);await input.contextDelivery.onDelivery?.(receipt);}
+      if(input.contextBridge)mcp=await prepareCodexContextBridge(input.contextBridge,input.contextDelivery,input.signal,()=>input.onProgress?.('Context Bridge: catálogo MCP autorizado e consultado.'));
       let stdout='',assistantDelta='',progressFailure:unknown,progressTail=Promise.resolve();
       const report=(message:string)=>{const safe=redact(message.trim()).slice(0,1200);if(safe)progressTail=progressTail.then(()=>input.onProgress?.(safe)).then(()=>undefined).catch(error=>{progressFailure=error})};
       const consumeLine=(line:string)=>{
         try{
-          const event=JSON.parse(line) as {type?:string;delta?:string;item?:{type?:string;command?:string;status?:string;exit_code?:number;text?:string;changes?:Array<{path?:string;kind?:string}>}};
+          const event=JSON.parse(line) as {type?:string;delta?:string;item?:{type?:string;server?:string;tool?:string;command?:string;status?:string;exit_code?:number;text?:string;changes?:Array<{path?:string;kind?:string}>}};
+          usage.consume(event);
           const item=event.item;
           if(event.type==='thread.started')report('Sessão Codex iniciada no Forge.');
           else if(event.type==='turn.started')report('Codex começou a processar a demanda.');
@@ -52,29 +63,35 @@ export class CodexExecutor implements Executor {
           }else if(item?.type==='command_execution'&&(event.type==='item.started'||event.type==='item/started'))report(`Comando iniciado: ${(item.command||'comando').slice(0,500)}`);
           else if(item?.type==='command_execution'&&(event.type==='item.completed'||event.type==='item/completed'))report(`Comando ${item.status==='failed'?'falhou':'concluído'}${typeof item.exit_code==='number'?` (código ${item.exit_code})`:''}: ${(item.command||'comando').slice(0,500)}`);
           else if(item?.type==='file_change'&&Array.isArray(item.changes))for(const change of item.changes){if(typeof change.path==='string'&&['add','delete','update'].includes(change.kind||''))report(`Arquivo ${change.kind==='add'?'criado':change.kind==='delete'?'removido':'alterado'}: ${basename(change.path).slice(0,180)}`)}
+          else if(item?.type==='mcp_tool_call'&&item.server==='orbit_context_bridge'&&typeof item.tool==='string'&&/^[a-z_]{1,80}$/.test(item.tool))report(`Context Bridge: ${item.tool} ${event.type==='item.completed'?'concluída':'iniciada'}.`);
           else if(item?.type==='agent_message'&&typeof item.text==='string'&&(event.type==='item.completed'||event.type==='item/completed'))report(`Codex: ${item.text.slice(0,1000)}`);
           else if(event.type==='turn.completed')report('Codex concluiu a geração da resposta.');
           else if(event.type==='error')report('Codex reportou uma falha durante a execução.');
         }catch{/* Ignora linhas parciais ou diagnósticos que não sejam eventos Codex. */}
       };
       await new Promise<void>((resolve,reject)=>{
-        const child=spawnWorkspaceProcess(process.env.CODEX_BIN||'codex',codexExecutionArgs(!!currentIsolatedExecution(),input.action==='implement-feature'&&input.permissions.includes('filesystem.write'),input.workingDirectory,output),{env:childEnvironment,stdio:['pipe','pipe','pipe'],detached:process.platform!=='win32'});
-        let reason:string|undefined,stderr='';let hardStop:ReturnType<typeof setTimeout>|undefined;
-        const stop=()=>{reason=input.signal.aborted?'Execução cancelada.':'Tempo limite excedido.';try{process.kill(-child.pid!,'SIGTERM')}catch{child.kill('SIGTERM')}hardStop=setTimeout(()=>{try{process.kill(-child.pid!,'SIGKILL')}catch{child.kill('SIGKILL')}},2000);hardStop.unref()};
+        const child=spawnWorkspaceProcess(process.env.CODEX_BIN||'codex',codexExecutionArgs(!!currentIsolatedExecution(),input.action==='implement-feature'&&input.permissions.includes('filesystem.write'),input.workingDirectory,output,input.model,mcp?.config),{env:childEnvironment,stdio:['pipe','pipe','pipe'],detached:process.platform!=='win32'});
+        let reason:string|undefined,stderr='',bridgeFailure=false,finished=false;const mcpDiagnostics:string[]=[];let hardStop:ReturnType<typeof setTimeout>|undefined;
+        const stop=()=>{if(reason||finished)return;reason=usage.receipt().budgetStatus==='exceeded'?'Orçamento de IA excedido; intervenção necessária.':bridgeFailure?'Canal MCP não foi autenticado.':input.signal.aborted?'Execução cancelada.':'Tempo limite excedido.';try{process.kill(-child.pid!,'SIGTERM')}catch{child.kill('SIGTERM')}hardStop=setTimeout(()=>{try{process.kill(-child.pid!,'SIGKILL')}catch{child.kill('SIGKILL')}},2000);hardStop.unref()};
         input.signal.addEventListener('abort',stop,{once:true});
         const timer=setTimeout(stop,Math.min(Number(process.env.ORBIT_EXECUTION_TIMEOUT_MS)||300000,900000));
-        child.stderr?.on('data',(chunk:Buffer)=>{stderr=(stderr+chunk.toString()).slice(-2000)});
-        child.stdout?.on('data',(chunk:Buffer)=>{stdout+=chunk.toString();const lines=stdout.split(/\r?\n/);stdout=lines.pop()||'';for(const line of lines)consumeLine(line)});
+        const onBridgeRevoked=()=>{bridgeFailure=true;stop()};
+        if(mcp){mcp.signal.addEventListener('abort',onBridgeRevoked,{once:true});void mcp.authorize(child.pid).catch(onBridgeRevoked);if(mcp.signal.aborted)onBridgeRevoked();}
+        child.stderr?.on('data',(chunk:Buffer)=>{const text=chunk.toString();stderr=(stderr+text).slice(-2000);if(mcp)for(const line of text.split(/\r?\n/))if(mcpDiagnostics.length<6&&/MCP server|MCP startup|MCP client|Orbita MCP|tools\/list|MCP error/i.test(line))mcpDiagnostics.push(redact(line).slice(0,350))});
+        child.stdout?.on('data',(chunk:Buffer)=>{stdout+=chunk.toString();const lines=stdout.split(/\r?\n/);stdout=lines.pop()||'';for(const line of lines)consumeLine(line);if(usage.receipt().budgetStatus==='exceeded')stop()});
         child.stdin?.on('error',()=>{});
         child.stdin?.end(envelope);
-        const cleanup=()=>{clearTimeout(timer);if(hardStop)clearTimeout(hardStop);input.signal.removeEventListener('abort',stop)};
+        const cleanup=()=>{finished=true;clearTimeout(timer);if(hardStop)clearTimeout(hardStop);input.signal.removeEventListener('abort',stop);mcp?.signal.removeEventListener('abort',onBridgeRevoked)};
         child.on('error',error=>{cleanup();reject(new Error((error as NodeJS.ErrnoException).code==='ENOENT'?'Codex não encontrado no servidor.':'Não foi possível iniciar o executor.'))});
-        child.on('close',code=>{cleanup();if(stdout.trim())consumeLine(stdout);if(assistantDelta.trim())report(`Codex: ${assistantDelta.slice(0,1000)}`);void progressTail.then(()=>{if(reason)reject(new Error(reason));else if(progressFailure)reject(new Error('Não foi possível registrar o progresso real da execução no Workspace.'));else if(code!==0)reject(new Error(`Codex terminou com código ${code}: ${redact(stderr)}`));else resolve()})});
+        child.on('close',code=>{cleanup();if(stdout.trim())consumeLine(stdout);if(assistantDelta.trim())report(`Codex: ${assistantDelta.slice(0,1000)}`);for(const diagnostic of mcpDiagnostics)report(`Diagnóstico MCP: ${diagnostic}`);void progressTail.then(()=>{if(reason)reject(new Error(reason));else if(progressFailure)reject(new Error('Não foi possível registrar o progresso real da execução no Workspace.'));else if(code!==0)reject(new Error(`Codex terminou com código ${code}: ${redact(stderr)}`));else resolve()})});
         if(input.signal.aborted)stop();
       });
+      const receipt=usage.receipt();
+      if(receipt.budgetStatus==='exceeded'||receipt.budgetStatus==='unverified')throw new Error('Orçamento de IA requer intervenção: '+receipt.budgetStatus);
+      await mcp?.assertDiscovered();
       const text=redact((await readFile(output,'utf8')).trim());
       if(!text)throw new Error('O executor não retornou resultado.');
-      return {summary:text.slice(0,1000),outputs:[{type:'text',label:'Resposta',value:text}]};
-    }finally{await rm(directory,{recursive:true,force:true})}
+      return {summary:text.slice(0,1000),outputs:[{type:'text',label:'Resposta',value:text}],aiUsage:receipt};
+    }finally{input.onUsage?.(usage.receipt());try{await mcp?.close()}finally{await rm(directory,{recursive:true,force:true})}}
   }
 }

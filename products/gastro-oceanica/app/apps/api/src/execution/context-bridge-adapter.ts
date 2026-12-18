@@ -89,7 +89,7 @@ export class ContextBridgeAdapter {
    * socket or subprocess. Response writes are serialized with backpressure.
    */
   attach(readable:Readable,writable:Writable,signal?:AbortSignal):{close:()=>Promise<void>;done:Promise<void>}{
-    let buffer=Buffer.alloc(0),ended=false,finished=false,streamPending=0,queuedBytes=0;
+    let buffer=Buffer.alloc(0),ended=false,finished=false,streamPending=0,controlPending=0,queuedBytes=0;
     let writes=Promise.resolve();let resolveDone:()=>void=()=>{};
     const done=new Promise<void>(resolve=>{resolveDone=resolve});
     const detach=()=>{
@@ -113,7 +113,7 @@ export class ContextBridgeAdapter {
         writable.write(line,error=>{queuedBytes-=bytes;if(error)reject(error);else resolve()});
       })).catch(onError);
     };
-    const drain=()=>{if(ended&&streamPending===0)void writes.then(()=>this.close('transport_ended'));};
+    const drain=()=>{if(ended&&streamPending===0&&controlPending===0)void writes.then(()=>this.close('transport_ended'));};
     const onEnd=()=>{ended=true;if(buffer.length){emit(rpcError(null,-32700,'Incomplete Bridge frame.'));buffer=Buffer.alloc(0);}drain();};
     const onData=(chunk:Buffer|string)=>{
       if(finished||!this.active())return;
@@ -125,8 +125,17 @@ export class ContextBridgeAdapter {
       while((newline=buffer.indexOf(10))>=0){
         const frame=buffer.subarray(0,newline);buffer=buffer.subarray(newline+1);
         if(frame.length>this.maxFrameBytes){emit(rpcError(null,-32600,'Bridge frame exceeds the transport limit.'));continue;}
-        if(streamPending>=this.maxPendingRequests){emit(rpcError(null,-32003,'Bridge transport concurrency limit reached.'));continue;}
         let value:unknown;try{value=JSON.parse(frame.toString('utf8'))}catch{emit(rpcError(null,-32700,'Invalid Bridge JSON.'));continue;}
+        // Lifecycle notifications carry no request ID. Keep their bounded processing
+        // independent of query slots so initialized+list in one frame and cancellation
+        // during a pending call reach the protocol adapter.
+        const control=plain(value)&&value.id===undefined&&(value.method==='notifications/initialized'||value.method==='notifications/cancelled');
+        if(control){
+          controlPending++;
+          void this.handleJsonRpc(value).then(emit).finally(()=>{controlPending--;drain()});
+          continue;
+        }
+        if(streamPending>=this.maxPendingRequests){emit(rpcError(plain(value)&&idValid(value.id)?value.id:null,-32003,'Bridge transport concurrency limit reached.'));continue;}
         streamPending++;
         void this.handleJsonRpc(value).then(emit).finally(()=>{streamPending--;drain()});
       }

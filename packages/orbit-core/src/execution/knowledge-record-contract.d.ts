@@ -1,0 +1,17 @@
+export type KnowledgeRecordReference = { path: string; hash: string };
+export type KnowledgeRecordInput = {
+  runtime: string; key: string; category: 'demand' | 'functional' | 'architectural' | 'engineering';
+  delivery: unknown; baseline: unknown; sources: KnowledgeRecordReference[];
+  context: KnowledgeRecordReference[]; statements: string[];
+};
+export type KnowledgeRecord = KnowledgeRecordInput & {
+  schemaVersion: 1; kind: 'orbit-knowledge-reconciliation'; authority: 'delivery-review-receipt';
+  revision: number; previousDigest: string | null; capturedAt: string; contentHash: string; digest: string;
+};
+export function createKnowledgeRecordContract(hashValue: (value: unknown) => string): {
+  recordRoot: string;
+  recordDirectory(runtime: string, key: string): string;
+  verifyKnowledgeRecord(record: unknown, runtime: string, key: string, digest: string): KnowledgeRecord;
+  verifyKnowledgeHistory(records: readonly KnowledgeRecord[]): void;
+  buildKnowledgeRecord(input: KnowledgeRecordInput, previous: KnowledgeRecord | undefined, capturedAt: string): KnowledgeRecord;
+};

@@ -7,7 +7,7 @@ test('planning sessions are created through Forge and pinned to an authorized en
   const actor='actor-1',projectId='project-1',environmentId='gastro-oceanica',boardId='board-1';
   let saved:Record<string,unknown>={},forwarded:Record<string,unknown>|null=null;
   const db={
-    one:async(sql:string)=>sql.includes('project_environments')?{id:boardId,environment_id:environmentId,project_id:projectId}:null,
+    one:async(sql:string)=>sql.includes('SELECT email FROM users')?{email:'actor@example.test'}:sql.includes('project_environments')?{id:boardId,environment_id:environmentId,project_id:projectId}:null,
     query:async(sql:string,values:unknown[])=>{if(sql.includes("'{forgePlanningSessions}'"))saved=JSON.parse(String(values[1]));return [];},
   };
   const access={require:async()=>undefined,boardPermission:async()=>true};
@@ -18,7 +18,7 @@ test('planning sessions are created through Forge and pinned to an authorized en
   globalThis.fetch=async(input)=>{forwarded=JSON.parse(await (input as Request).text());return new Response(JSON.stringify({id:'thread-1',projectId,title:'Nova conversa',createdAt:'2026-12-07T12:00:00.000Z'}),{status:200});};
   try{
     const session=await service.create(actor,{environmentId});
-    assert.deepEqual(forwarded,{actorId:actor,projectId,operation:'create'});
+    assert.deepEqual(forwarded,{actorId:actor,actorEmail:'actor@example.test',projectId,operation:'create'});
     assert.equal(session.environmentId,environmentId);assert.equal(session.boardId,boardId);
     assert.equal((saved['thread-1'] as Record<string,unknown>).projectId,projectId);
   }finally{
@@ -35,7 +35,7 @@ test('planning session creation fails closed without an authorized project on th
 
 test('authorized conversation reads expose bounded redacted real items on reconnect',async()=>{
   const session={id:'thread-1',projectId:'project-1',environmentId:'workspace',boardId:'board-1',title:'Conversa',createdAt:'2026-12-07'};
-  const db={one:async(sql:string)=>sql.includes('forgePlanningSessions')?{sessions:{'thread-1':session}}:{id:'board-1',environment_id:'workspace',project_id:'project-1'}};
+  const db={one:async(sql:string)=>sql.includes('SELECT email FROM users')?{email:'actor@example.test'}:sql.includes('forgePlanningSessions')?{sessions:{'thread-1':session}}:{id:'board-1',environment_id:'workspace',project_id:'project-1'}};
   let allowed=true;
   const service=new CodexIdeService(db as never,{require:async()=>undefined,boardPermission:async()=>allowed} as never,{isEnabled:()=>true} as never,{get:async()=>({id:'project-1'})} as never);
   const oldFetch=globalThis.fetch,oldEnv={origin:process.env.ORBIT_FORGE_CODEX_ORIGIN,secret:process.env.ORBIT_FORGE_CODEX_SECRET,runtime:process.env.ORBIT_ENV,loopback:process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP};

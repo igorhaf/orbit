@@ -1,0 +1,1191 @@
+# Órbita — Base de conhecimento técnico (Goal 01)
+
+> **GOAL 004 vigente: concluído quanto aos critérios obrigatórios.** As entradas GOAL 004 com status “parcial” abaixo são snapshots históricos supersedidos pela auditoria final de 2026-12-16; a autenticação OLX real/CAPTCHA/2FA é opcional e requer ação manual do titular.
+
+**Objetivo:** registro rastreável do estado do repositório e dos comportamentos que podem ser sustentados por evidências no código.
+**Data desta captura:** 2026-12-15 (America/Recife).
+**Repositório:** `/home/meada/projetos/orbit`.
+**Baseline Git:** branch `main`, commit `71ba64f82ce4b9f9f35295f04aca6b02c60906a5` (commit date `2026-12-12T19:47:09-03:00`).
+**Estado examinado:** working tree local em 2026-12-15, que difere substancialmente do commit base.
+**Status:** levantamento em progresso; este arquivo diferencia fatos, inferências e lacunas. Não é uma declaração de que cada símbolo/tela/fluxo foi manualmente auditado.
+
+## 1. Como ler este documento
+
+- **Verificado no código/configuração:** diretamente sustentado por um arquivo, manifesto, migration ou registro Git citado.
+- **Inferência estática:** conclusão provável a partir das chamadas/dependências, sem execução para confirmação.
+- **Não verificado operacionalmente:** não foi possível confirmar em runtime neste ambiente.
+- **Planejado/documentado:** aparece em especificação, instrução ou plano, sem prova por si só de que esteja implementado.
+- **Questão aberta:** ainda exige investigação. Questões que dependem de interpretação superior ficam marcadas `[TERRA_REQUIRED:TR-NNNN]` conforme o goal.
+
+A investigação combina inspeção estática e testes unitários. `node` v24.20.0 está instalado sob NVM, mas não entra no `PATH` padrão; foi usado com o caminho explícito. O `npm` funciona após acrescentar o diretório NVM ao `PATH`. Builds, lint, migrations, serviços e consultas de banco não foram executados. A skill do ambiente orienta verificar `.orbit/runtime.json` quando existir; ele não foi encontrado na raiz. Não iniciamos serviços nem tocamos em bancos.
+
+## 2. Identidade e baseline
+
+### 2.1 Repositório Git
+
+- Repositório único na raiz, branch `main`, HEAD `71ba64f82ce4b9f9f35295f04aca6b02c60906a5` (`71ba64f`), commitado em `2026-12-12T19:47:09-03:00`. `origin` é o único remote configurado; URL omitida para não reproduzir metadados de acesso.
+- Foram identificadas **16 tags**. O conjunto completo e branches locais/remotas deve ser consultado em `git tag --list` e `git branch -a`; amostra recente na inspeção: `safdoulas-2026-10-13`, `orbit-monorepo-baseline-2026-11-10`, `desktop-version`, checkpoints e `NA-RC1`–`NA-RC9`, além de `RC3/RC4`.
+- `origin/main` aponta para `71ba64f` no registro observado. Não foram localizados diretórios `.github/` com workflows; releases remotas, PRs e artefatos de publicação não são verificáveis só pelo clone e não foram acessados.
+- Estado local: **306 caminhos com status**, dos quais 214 modificados (213 unstaged e 1 staged), 39 removidos e 53 não rastreados (status porcelain). O diff commitado→working tree reporta 253 arquivos, 2.987 inserções e 4.219 remoções; esse resumo de `git diff` não inclui todos os arquivos ainda não rastreados.
+- As alterações locais incluem também as feitas antes desta documentação. Elas não foram descartadas, reescritas, testadas ou atribuídas a este Goal. A enumeração detalhada está em `COVERAGE_REPORT.md`.
+- Inventário inicial de caminhos sob controle Git: 4061 rastreados + 53 não rastreados não ignorados = 4114 caminhos; 39 caminhos rastreados estão ausentes no working tree (remoções locais). O inventário não inclui arquivos ignorados por `.gitignore` e não lê conteúdo de `.env`, chaves, bancos, backups ou diretórios de sessão.
+
+### 2.2 Organização do monorepo
+
+Raiz `orbit-monorepo` (`package.json`, versão `1.0.0`, `private: true`, Node declarado `>=22.13`). Os principais domínios observados são:
+
+| Área | Evidência | Responsabilidade constatada |
+|---|---|---|
+| `forge/app` | `forge/app/package.json`, `apps/api`, `apps/web` | Runtime Forge; API de execução de engenharia e plugins; UI. |
+| `workspace/app` | `workspace/app/package.json`, `apps/api`, `apps/web` | Runtime Workspace: quadros, coordenação de produtos e superfícies administrativas. |
+| `products/gastro-oceanica/app` | manifests, API e web | Produto Gastro Oceânica, domínio clínico próprio e base isolada configurada. |
+| `products/rumo/app` | manifests, API e web | Produto de organização Rumo, assistido por IA conforme políticas. |
+| `packages/orbit-core` | `package.json`, `src`, `sql`, `scaffold` | Fonte distribuída `@orbit/core-source` (`1.19.17`), compartilhada por projeção nos runtimes. |
+| `packages/orbit-ui` | `package.json`, `src` | Fonte distribuída `@orbit/ui-source` (`1.4.135`), projeção de UI. |
+| `tools/orbit` | CLI, catálogos e testes | Ferramentas de catálogo, checks, impacto, sincronização, isolamento e testes do monorepo. |
+| `docs`, `.orbit` | documentos e metadados Orbit | Especificações, arquitetura, aceleração, instruções, validações e contexto operacional. Conteúdo variável local foi tratado como não autoritativo. |
+| `products/` | `find products -mindepth 1 -maxdepth 1 -type d` | Só contém fisicamente `gastro-oceanica` e `rumo` no momento da captura; os quatro runtimes incluem Forge e Workspace fora de `products/`. Nomes históricos em docs/config/cache não comprovam projeto ativo. |
+
+**Top-level por caminho no inventário:** products=1494, workspace=816, forge=804, packages=475, docs=421, tools=81, .orbit=13, (raiz)=9, scripts=1. Extensões dominantes: .ts=2028, .sql=663, .tsx=582, .md=542, .mjs=146, .json=78, [sem extensão]=10, .py=10, .example=9, .yaml=9, .js=9, .png=8, .svg=8, .css=7, .zip=3, .service=2. O número total é influenciado por documentação e artefatos versionados; não equivale a linhas executáveis.
+
+### 2.3 Runtimes e portas
+
+`orbit.workspace.json` define schemaVersion 1, runtimes `dev` (Forge, `forge/app`, web 3001/API 4001), `prod` (Workspace, `workspace/app`, web 3000/API 4000), `gastro-oceanica` (web 3011/API 4011) e `rumo` (web 3012/API 4012). Atribui dados e configuração por runtime; reserva portas PostgreSQL 5435 (Rumo) e 5436 (Gastro Oceânica). Core aparece como `validationEnvironment` isolado apontando para `@orbit/core-source` e integrando via Forge, não como produto/runtime independente.
+
+A existência da configuração não prova que os processos estejam ativos nem que as portas estejam alcançáveis. Não foi feita sondagem da rede. `forge/app` e `workspace/app` declaram gerenciadores nativos próprios; instruções raiz declaram execução nativa sem Docker/Compose e isolamento de dados/processos por ambiente. Não há workflows de CI identificados no clone; automações locais vivem em scripts e no CLI.
+
+## 3. Tecnologias e distribuição de fontes
+
+- Back-end: TypeScript; NestJS (`@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express`) em API, PostgreSQL via `pg`, JWT, `bcryptjs`, `rxjs`, `reflect-metadata`, `dotenv`, validação `ajv`, SMTP, Web Push, SSH, sanitização HTML, conversão Markdown/Turndown e Socket.IO, conforme manifests da API Forge e projeções.
+- Front-end: Next.js App Router, React, TypeScript, Tailwind/estilos utilitários e bibliotecas de UI/estado, DnD Kit, Socket.IO client, conforme manifests web.
+- Ferramentas do monorepo: Node.js, npm workspaces, `tsx`, TypeScript, ESLint, Selenium/WebDriver/Playwright conforme scripts.
+- Persistência principal: PostgreSQL relacional; migrations SQL por API/runtime, seeds em TypeScript/SQL. Artefatos `.sqlite`, backups e bases operacionais podem existir em dados locais, mas não foram abertos nem classificados como persistência ativa sem configuração verificável.
+- Compartilhamento: `orbit.workspace.json` declara projeções de arquivos canônicos do Core/UI para produtos/runtime. O conteúdo projetado existe também em caminhos `apps/api` e `apps/web`; cópias são uma superfície de divergência. Checks `check:core-projections`, `shared:check` e `shared:sync` indicam mecanismo explícito de comparação/sincronização. O sentido e resultado atual desses checks não foi executado.
+- Versões verificadas em manifests: monorepo `1.0.0`; API/web por aplicação `1.0.0`; Core `1.19.17`; UI `1.4.135`. Versões de produto e lockfiles podem divergir e estão listados no inventário; comparar a tabela completa continua pendente.
+
+## 4. Produtos, capacidades e fronteiras
+
+### 4.1 Forge
+
+API e UI próprias. O catálogo de features (`forge/app/apps/api/src/features.ts`) declara `FeaturesService` e `FeaturesController` e rotas via decorators; código especializado se distribui por `access`, `execution`, `git`, `delivery`, `planner`, `github`, `google`, `dropbox`, `mail`, `calendar`, `cloudflare-tunnel` e plugins. Controllers explicitamente encontrados incluem execução, Codex IDE/gateway, Vault, Records, Spider e Delivery. Código e instruções do monorepo atribuem ao Forge execução de desenvolvimento de software e conciliação do catálogo/contratos de plugins. Runtime real não verificado.
+
+### 4.2 Workspace
+
+API e UI próprias. Domínio de quadros/grupos, ambientes de projeto e administração dos runtimes. A API referencia `boards.project_environment_id`; migrations `226`+ introduzem relação quadro↔ambiente, migrations locais mais novas permitem múltiplos quadros e exigem pelo menos um quadro por ambiente (projeção local não executada). `workspace_id` é Grupo segundo `AGENTS.md`, não o projeto técnico. Interfaces incluem quadros, inbox, perfil, ambientes, visão de arquitetura, provisionamento, pipeline de release, economia IA e RAG conforme App Router e páginas registradas.
+
+### 4.3 Gastro Oceânica
+
+Produto clínico com API/web próprias e migrations próprias. Instruções e documentação do produto definem prontuário como fluxo central; dados clínicos de desenvolvimento devem ser sintéticos; regras, campos sensíveis e autorização clínica pertencem a `gastro-clinic`, enquanto `record-cards` fornece colaboração vinculada. Parte disso é norma arquitetural escrita, não confirmação integral de todos fluxos atuais. Páginas App Router incluem relatórios, agenda/consultas recentes/próximas, templates, estoque/finanças e áreas Orbit comuns. Backend operacional e conteúdo de banco não verificados.
+
+### 4.4 Rumo
+
+Produto organizacional com API/web próprias e banco separado. Instruções definem organização `grupo → quadro → listas → cartões`; `ai_projects` é contexto técnico separado, não entidade organizacional de UI. Pode usar IA assistiva, mas não alteração/execução de código. Plugins próprios e projeções compartilhadas estão listados no Coverage Report. Fluxos runtime não verificados.
+
+### 4.5 Core e UI compartilhados
+
+Core é package fonte/projeção e ambiente de validação, não aplicação implantável. UI é pacote de componentes Next. As cópias nos runtimes tornam necessário controlar compatibilidade/versão/hash por catálogo. `packages/orbit-core/src` contém domínios genéricos como acesso, quadros, cartões, execução, IA, plugins, cofre, records, delivery, integrações e workspace; a enumeração completa de diretórios/símbolos está no relatório. `packages/orbit-ui/src` projeta páginas/componentes/bibliotecas. Critério documentado: Forge concilia contratos primeiro; Core verifica compatibilidade limpa depois; falha Forge bloqueia Core.
+
+## 5. Arquitetura e fluxo de comunicação
+
+### 5.1 Topologia observada (configuração, não status ao vivo)
+
+```mermaid
+flowchart LR
+  browser[ navegador ] --> webW[Workspace Web :3000]
+  webW --> apiW[Workspace API :4000]
+  browser --> webF[Forge Web :3001]
+  webF --> apiF[Forge API :4001]
+  browser --> webG[Gastro Web :3011]
+  webG --> apiG[Gastro API :4011]
+  browser --> webR[Rumo Web :3012]
+  webR --> apiR[Rumo API :4012]
+  apiW --> dbW[(PostgreSQL Workspace)]
+  apiF --> dbF[(PostgreSQL Forge)]
+  apiG --> dbG[(PostgreSQL Gastro)]
+  apiR --> dbR[(PostgreSQL Rumo)]
+  source[packages/orbit-core + orbit-ui] -. projeção/hash .-> apiF
+  source -. projeção/hash .-> apiW
+  source -. projeção/hash .-> apiG
+  source -. projeção/hash .-> apiR
+  apiW -->|gateway autenticado / execuções| apiF
+```
+
+Hostnames/DB URLs e saúde real não são publicados aqui. As setas e limites seguem manifests/instruções e configurações de cliente; não constituem tráfego observado. As APIs são separadas por app; documentação proíbe que Workspace execute código localmente e determina encaminhamento de desenvolvimento ao Forge.
+
+### 5.2 Mecanismos
+
+- REST: controllers Nest e rotas da API principal; auth/guards e permissões em `access`; lista de declarações estática em `COVERAGE_REPORT.md`.
+- WebSocket/Socket.IO: `OrbitEvents`, emissão de eventos de quadro/notificação/execução e autenticação de socket são encontrados no código; mapa exaustivo evento→emissor→consumidor em andamento.
+- RPC/GraphQL/MCP/Webhooks: não foi confirmada superfície GraphQL. Existem referências/código a webhook e Context Bridge/MCP nos docs e módulos; endpoint ativo e contratos por integração ainda precisam de inspeção detalhada. Não presumir que ferramentas MCP estejam sempre anunciadas: capability é condicionada pelo host conforme instrução arquitetural.
+- Integração Workspace→Forge: gateways de Codex/execução e delivery; autenticação por configuração/token; nenhum valor de credencial reproduzido. Comunicação e falhas têm cobertura unitária parcial indicada no §11.1; tráfego e fluxo fim a fim entre runtimes não foram observados.
+
+## 6. Subsistemas e módulos
+
+A taxonomia de pastas é um primeiro mapa, não prova operacionalidade. Cada runtime tem API com módulos de base repetidos; plugins disponíveis por runtime constam em `COVERAGE_REPORT.md`.
+
+### 6.1 Base API observada
+
+- `access`: autenticação, sessão, login/logout, gestão de usuário/perfil, privilégios, membership, rate limits, histórico/auditoria, MFA/social login e simulação de perfil. Inspecionar classes e SQL antes de fixar todos os contratos; identidade pessoal ou credenciais não são transcritas.
+- `boards`, `workspaces`, `comments`, `calendar`, `delivery`, `execution`, `git`, `github`, `google`, `mail`, `dropbox`, `planner`, backups/configuração e monitoramento: módulos de recursos do produto. Diretórios e handlers identificados; enumeração de cada função e fluxos ainda em progresso.
+- `plugins/ai`: sessões/prompts, providers Codex, geração/contexto, recuperação lexical/RAG, filas e propostas; embedding aparece condicionado por variável e instruções de segurança dizem preservar guards, não habilitar embeddings por padrão. Não foi medida latência/custo/tokens.
+- `plugins/codex-ide`: superfícies Codex do Workspace e gateway executor Forge; escopos de arquivo/checks, turnos/sessões, filas e comunicação estão no código/testes. Execução real indisponível.
+- `plugins/records` e `plugins/record-cards`: integração de registros do domínio com cards, fronteira de propriedade/privacidade; Gastro detém dado clínico e autorização, conforme contrato escrito.
+- `plugins/vault` / `workspace-vault`: cofre de credenciais separado de cards e subplugin Workspace para variáveis; há alterações locais não commitadas relativas à separação. Sem migração aplicada/DB inspecionado nesta análise.
+- `plugins/settings`, `workspace-settings`, `rumo-settings`: pacotes/módulos criados ou alterados localmente; não atribuir ao commit HEAD. Precisam de análise de contrato/configuração para verificar comportamento completo.
+- `plugins/collections`: arquivos removidos no working tree em cópias/runtime, parte de uma alteração não commitada. Código commitado permanece no HEAD; não afirmar remoção consolidada/validada.
+
+### 6.2 Projeções e compatibilidade
+
+`packages/orbit-core` e `packages/orbit-ui` são fonte canônica conforme manifests e política. Aplicações contêm projeções e módulos de produto. A regra vigente pede arquivos físicos, compatibilidade e versões/hash consistentes, sem symlink/submodule. O estado de sincronização foi alterado localmente e não foi testado. Relatório de conflitos de arquivos/códigos duplicados ainda não consolidado.
+
+### 6.3 Criação de produtos e registro no Workspace (revisão Terra TR-0001)
+
+A evidência atual separa três responsabilidades. `packages/orbit-core/scaffold/` é a fonte física do template mínimo consumido por `tools/orbit/generate.mjs`; o gerador aprovado materializa uma instância de produto em `products/<id>/` e produz perfil `basedOn: core`, `coreValidationEnvironment: core`. O Core continua sendo pacote e faixa de validação, não uma pasta de produto chamada `products/core`, runtime ou banco próprio. A criação do ambiente é exposta pelo Workspace: `EnvironmentProvisioningService.createEnvironment` chama o CLI com `generate product ... --base core` e não instala dependências, aplica migrations nem inicia processos (fonte: `workspace/app/apps/api/src/plugins/environment-management/runtime/provisioning.ts:52-93`; `tools/orbit/generate.mjs:287-379`; `docs/acceleration/generation.md:1-20`).
+
+`POST /ai/projects` é outro fluxo: não gera o produto; registra em `ai_projects` o caminho de aplicação de um produto existente. `PromptSessionsService.generatedProductPath` valida o diretório e perfil (`basedOn: core`, validação Core, ID/nome/caminho coincidentes) antes de registrar (`workspace/app/apps/api/src/main.ts:1483`; `workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts:239-273`). Assim, “projeto técnico de IA” e “ambiente/produto provisionado” não são sinônimos, embora o primeiro possa apontar para a aplicação do segundo.
+
+**Inconsistência estática no estado local:** a alteração não commitada em `EnvironmentProvisioningService` passou a gerar e aceitar perfis `basedOn: core`, e a alteração local em `prompt-sessions.ts` também exige `core`. Porém, `workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts:37-82` não está alterado e a descoberta/validação dinâmica de produtos exige `basedOn: prod` nas duas funções (`generatedProducts` e `isGeneratedProduct`). `createEnvironment` não registra uma exceção nesse catálogo. Consequentemente, a partir do código inspecionado, o perfil que o provisionador gera não satisfaz a condição de descoberta do catálogo usado por `provisioningOptions` e `createWorkspaceProject`; o efeito operacional completo não foi executado, portanto é uma inferência estática forte, não um resultado de runtime.
+
+**Sequência da interface e proveniência:** no `workspace/app/apps/web/app/profile/page.tsx:317-333`, a tela envia primeiro a requisição de provisionamento e, depois da resposta positiva, `POST /ai/projects`. Essas etapas são chamadas separadas; nesse trecho não há compensação visível caso a segunda falhe. `generatedProductPath` confere diretórios e campos do perfil, mas não valida `generation.manifest.json`, hashes ou recibo de aprovação; os campos do perfil, isoladamente, não comprovam a origem física do produto. O CLI usa `products/<id>` por padrão e também aceita `--target`; o provisionador do Workspace usa o destino padrão (`tools/orbit/generate.mjs:287-295`; `workspace/app/apps/api/src/plugins/environment-management/runtime/provisioning.ts:61-75`).
+
+**Recibo atual e mudança desde a baseline:** o inventário do Luna classificou `.orbit/validations/core-latest.json` como `tracked/clean`; ele aparece agora como `tracked/M`. Sua estrutura declara aprovação passada, mas as versões Core e UI do recibo não coincidem com os manifests atuais. Em `requireCoreApproval`, qualquer divergência de versões torna o recibo inválido; o fingerprint completo não foi recalculado nesta revisão. Uma tentativa de cálculo foi interrompida sem escrita depois de uma espera prolongada. Assim, o bloqueio por versões do recibo é independente da divergência de versões do manifesto do scaffold.
+
+**Bloqueio adicional:** no working tree, `packages/orbit-core/package.json` e `packages/orbit-ui/package.json` declaram `1.19.17` e `1.4.135`, mas `packages/orbit-core/scaffold/product-manifest.json` declara `1.19.11` e `1.4.134`. O validador de scaffold rejeita divergência de versões, e `generate product` requer aprovação Core cujo recibo depende do snapshot de fontes, versões e `HEAD`. Portanto, a regra de autoridade está identificada, mas a geração Core não está demonstrada como viável no snapshot local atual.
+
+Há instruções contraditórias no working tree: `packages/orbit-core/src/orbit-architecture-prompt.ts:45` e `workspace/app/apps/api/src/orbit-architecture-prompt.ts:45`, além de `docs/arquitetura/INVENTARIO-CORE-E-PLUGINS.md:280`, ainda descrevem Workspace (`prod`) como scaffold técnico atual; as instruções locais `docs/acceleration/generation.md` e a implementação do gerador/provisionador descrevem Core. Essas fontes antigas/localmente alteradas não prevalecem sobre o caminho executável atual, mas seus testes de contrato ainda podem cristalizar a regra obsoleta. Não se alterou código nem documentação fora de `Data Doc/` nesta revisão.
+
+
+## 7. Interfaces, rotas e estado de operação
+
+Todas as rotas de páginas `page.tsx` dos quatro runtimes foram extraídas em `COVERAGE_REPORT.md`. O relatório também indexa 4.479 aberturas de tags JSX (`input`, `textarea`, `select`, `button`, `a`) nas projeções dos runtimes e na fonte UI compartilhada, com localização e atributos explícitos selecionados. É um índice de navegação, não um catálogo semântico: rótulo por children, valores de opções dinâmicas, validação em handlers, permissões, origem/destino, persistência e tratamento de erros ainda não estão documentados por controle. As rotas não abrangem todas as abas/modais/telas internas.
+
+Observação específica: `products/gastro-oceanica/app/apps/web/app/board/[id]/page.tsx` tem atualmente uma página que desvia/redireciona quadros ao shell Gastro; o Workspace também tem capacidades e dados de quadro para Gastro conforme IDs nas APIs. Isso sugere superfícies de board distintas, mas os fluxos e fonte de verdade precisam ser conciliados a partir das implementações e DB, sem inferir equivalência.
+
+## 8. Dados, persistência e migrações
+
+- PostgreSQL é dependência explícita de APIs; cada ambiente tem configuração de conexão própria e migrações próprias. Portas reservadas de Rumo/Gastro em `orbit.workspace.json`; os demais valores não são documentados aqui.
+- Migrações encontradas por área: forge=151, packages/orbit-core=28, products/gastro-oceanica=157, products/rumo=145, workspace=158; nomes e paths completos no Coverage Report. `packages/orbit-core/sql/migrations` é fonte adicional e não equivalente automaticamente às migrations em runtime.
+- O levantamento extraiu colunas/tipos/nullability/referências das declarações CREATE TABLE e operações ALTER TABLE reconhecidas, além de índices e constraints; inventário por migration (com duplicatas de snapshots preservadas) está no Coverage Report. Não resolve o estado final acumulado. Tabelas declaradas por escopo: forge=213, packages/orbit-core=25, products/gastro-oceanica=210, products/rumo=207, workspace=206. `COVERAGE_REPORT.md` inclui os nomes e arquivos de origem.
+- `boards`, `lists`, `cards`, memberships, workspaces/groups, activities, permissions, sessions, AI/reconciliation, vault, records e configuração aparecem nos SQL e queries. Esse inventário não é prova de que migrations estejam aplicadas ao banco vivo, e não caracteriza todos os campos/índices/constraints ainda.
+- Migrations são executadas por runner Node/TS e têm scripts de aplicação/backup. Não executar migration, seed, backup ou restauração durante este levantamento.
+- Backups, retenção, restore e criptografia têm código/configurações e testes catalogados; procedimento operacional e sucesso real não verificados. Não revelar valores de chaves.
+
+## 9. APIs, autenticação e autorização
+
+- APIs HTTP NestJS com controllers para `Features`, Execution, Delivery e plugins específicos. `FeaturesController` tem 34 rotas decoradas em cada uma das quatro projeções no estado lido; só contagem de decorators não equivale a inventário de contrato.
+- Inventário das declarações de rota em controllers/main está no Coverage Report. Auditoria exaustiva de método+path+payload+schema+response+status+permissão+side effect permanece pendente.
+- JWT é usado como bearer, com verificação no serviço de features, além de integração de `AccessService`; login e sessões têm proteções específicas conforme testes e pastas. Nunca reproduzir segredos ou credenciais de ambiente.
+- Regras explícitas no código: validação de IDs; isolamento/membership de quadro; cards de cofre não passam pelo fluxo normal de detalhe/IA; permissões são rechecadas na API. O código consultado em `features.ts` inclui transações explícitas para alterações de perfil/preferências e ações, mas cada controller precisa de verificação própria.
+- CORS, proxy, CSRF, cookies, rotação JWT, MFA, segurança de webhooks e privilégio mínimo precisam de revisão aprofundada por endpoint antes de uma conclusão de segurança.
+
+## 10. IA, agentes e execução
+
+- Providers e operações Codex estão em `plugins/ai`, `plugins/codex-ide`, `execution` e gateways. O desenho contém compilação de contexto, escopo de arquivos, checks, fila, sessão, comentários, revisão e eventos. Catálogo de arquivos/símbolos pode ser pesquisado no report.
+- A arquitetura descrita mantém Workspace como interface/orquestrador de demandas e Forge como executor de código. Rumo pode empregar IA assistiva; Gastro não deve expor capacidade de alteração de código; Core não é um executor/runtime.
+- Existe código e documentação de busca lexical/Context Bridge, journal de descoberta e recuperação RAG. Guardas de capability/manifest/escopo e privacidade são requisitos; não se confirmou runtime ativo nem indexação por banco.
+- Embeddings e provedores, custos, contadores, retry/fallback, limites e caching: variáveis e módulos foram identificados, mas medição dos tokens, custo e latência está pendente; nenhuma conclusão quantitativa pode ser feita.
+- Os conceitos “agente”, “worker”, “executor”, “pipeline” e “orquestrador” aparecem com sentidos locais; glossário e event map ainda em elaboração.
+
+## 11. Testes e qualidade
+
+- Por descoberta estática de nomes e diretórios, a árvore contém aproximadamente: Forge 152 caminhos com marcador de teste; Workspace 160; Gastro 161; Rumo 145. Contagens refinadas por diretório/padrão em Coverage Report; essa contagem não é cobertura executada.
+- Scripts declaram testes unitários (`tsx --test`), integração (alguns exigem banco isolado), browser/Selenium e testes Orbit em `node --test`. Há specs com nomes explícitos e testes SQL/Postgres.
+- Testes unitários declarados por cada API foram executados serialmente no working tree local, sem aplicar migrations nem conectar aos bancos de produto. Resultado consolidado: Forge **446 passou / 8 falhou / 2 skipped (456)**; Workspace **449/10/2 (461)**; Gastro **456/3/6 (465)**; Rumo **414/3/5 (422)**. Total: **1.765 passaram, 24 falharam, 15 skipped em 1.804 casos**. A lista e causas verificadas está no Coverage Report.
+- CLI Orbit, excluindo arquivos `.postgres.test.mjs` e suítes workers, teve 131 aprovados e dois bloqueios/falhas: versão de scaffold Core/UI divergente; teste de isolated checkout exige PostgreSQL 16. Suíte `context-workers.test.mjs` isolada: 10/10 passou com tempdir fora do repo.
+- Os testes foram executados contra a working tree suja, não exclusivamente contra HEAD. Eles não fornecem cobertura medida.
+- Lint/build não executados. PostgreSQL 16 é exigido por suítes isoladas; host tem binários PostgreSQL 18. Os testes que exigiam banco/DB URL foram ignorados ou não selecionados. Serviços não foram iniciados.
+
+### 11.1 Resultados dos testes disponíveis
+
+A tabela é de execução observada em 2026-12-15 no checkout atual; todos os comandos usaram Node NVM e `TMPDIR` temporário externo. Não registrar esses resultados como validação do commit HEAD.
+
+| Suíte | Total | Passou | Falhou | Ignorado | Evidência |
+|---|---:|---:|---:|---:|---|
+| Forge API unit | 456 | 446 | 8 | 2 | `forge/app/apps/api/package.json`, script `test` |
+| Workspace API unit | 461 | 449 | 10 | 2 | `workspace/app/apps/api/package.json`, script `test` |
+| Gastro API unit | 465 | 456 | 3 | 6 | `products/gastro-oceanica/app/apps/api/package.json`, script `test` |
+| Rumo API unit | 422 | 414 | 3 | 5 | `products/rumo/app/apps/api/package.json`, script `test` |
+| **Total APIs** | **1804** | **1765** | **24** | **15** | Unitários serializados; testes skipped preservados como tais |
+| CLI Orbit, sem PostgreSQL e sem worker files | 133 | 131 | 2 | 0 | `tools/orbit/*.test.mjs`; testes com marcação PG16 não incluídos |
+| CLI `context-workers` individual | 10 | 10 | 0 | 0 | `tools/orbit/context-workers.test.mjs` |
+
+Falhas agrupadas e confirmadas por título/stack:
+
+1. **Forge, 5 em `src/plugins/codex-ide/forge-gateway.spec.ts`:** assert de redação da instrução “objeto não confiável” não acompanha o prompt emitido; três testes batch retornam `insufficient` quando esperavam propostas válidas; reconciliação inclui `version: "Codex"` a mais no catálogo de modelos.
+2. **Workspace, 6 em `src/plugins/codex-ide/codex-ide.spec.ts`:** conteúdo de propostas/batch rejeitado por `Conteúdo da proposta inválido`; resultados de backfill esperados `completed`/mistos retornam `failed` ou falham aplicação. Os contratos de fixture, validador e proposta precisam de conciliação.
+3. **Workspace, 1 em `src/pending-fixes.spec.ts`:** teste espera erro de caminho duplicado, mas `createProject` falha antes com a validação de base “produto Core em `products/`”. O contrato de criação e o pré-requisito de produto-base divergem.
+4. **Todos os quatro runtimes, 2 em `src/plugins/vault/vault.spec.ts`:** o teste tenta chamar `FeaturesService.vaultCategories` e `AccessService.lockVaultItemForMutation`, mas os membros não existem nos objetos sob teste (`TypeError ... is not a function`). É um desalinhamento verificável entre contrato de teste e API atual.
+5. **Todos os quatro runtimes, 1 em `src/vault-credentials.spec.ts`:** catálogo observado contém dois casos em que a assertion espera um (`2 !== 1`); examinar a lista/configuração para discriminar duplicidade e requisito sem registrar valores pessoais.
+6. **CLI, `core-environment.test.mjs`:** `buildCoreValidationPlan().ok` é falso por `Scaffold Core inválido: Versões Core/UI do scaffold desatualizadas`. Em arquivos: `packages/orbit-core/package.json` declara Core `1.19.17`, `packages/orbit-ui/package.json` `1.4.135`; `packages/orbit-core/scaffold/product-manifest.json` declara `coreVersion 1.19.11`, `uiVersion 1.4.134`. `forge/app/apps/api/core-version.json` e `packages/orbit-core/core-version.json` coincidem em API `1.0.1`, `pluginApiVersion 1`, `releaseFormat 1`.
+7. **CLI, `isolated-checkout.test.mjs`:** não executa porque exige binários PostgreSQL 16. O helper `tools/orbit/pg16-test-bin.mjs` recusa fallback para `DATABASE_URL`; o host só tem binários major 18.
+8. **Workers, primeira tentativa descartada:** `TMPDIR` foi apontado dentro do monorepo, fazendo fixture que esperava caminho não Git detectar o repositório pai. A tentativa correta com `TMPDIR` sob `/tmp` passou 10/10; os resultados da primeira execução não são contabilizados.
+
+Nenhum teste foi “corrigido” neste Goal, em respeito ao escopo documental. Os nomes de falhas e diferenças devem ser tratados como evidências do checkout local sujo e investigadas contra a intenção aprovada; não presumir automaticamente que cada expectation de teste prevalece sobre a regra de negócio.
+
+## 12. Segurança, privacidade e governança
+
+- Não foram lidos valores em `.env`, credenciais, bancos, backups ou arquivos de sessão. O relatório guarda nomes de arquivos e nomes de variáveis de ambiente, nunca valores.
+- O inventário detectou uso de variáveis para JWT, database, criptografia, providers, OAuth, webhook, backup, Codex, proxy, RAG e runtime; a lista é consultável via `process.env` no código. O propósito/consumidor e obrigatoriedade ainda precisam de uma matriz sem segredo.
+- Controles visíveis incluem AuthService/AccessService, memberships, roles/perms, proteções de execução e file scope, APIs gateway, proteção de dados, sanitização, rate limiting, criptografia Vault e registros de auditoria. Implementação/eficácia não foi testada.
+- A regra escrita para Gastro mantém dados sintéticos em desenvolvimento e não altera lógica clínica durante reconciliação. O presente trabalho é somente documentação e não consulta dado de saúde.
+- Arquivos de configuração, scripts e env podem conter material sensível. Exclusões no inventário devem ser respeitadas ao compartilhar externamente.
+
+## 13. Git, releases e rastreabilidade
+
+- Monorepo único `main`; pastas de runtime não são repositórios independentes, conforme instrução `AGENTS.md` e ausência de indicação de repo aninhado nesta revisão. Não foram acessados serviços Git remotos.
+- Tags locais incluem baselines e checkpoints (`NA-RC*`, `RC*`, backup/version checkpoints). Tag não prova release publicada. PRs, changelog público, artefatos e mapping de commits para deploy não puderam ser confirmados.
+- Mudanças de código devem apontar a fonte canônica em packages, projeções, versão/hash, runtime e card/Goal. Atualmente 306 caminhos têm alterações locais segundo porcelain; esse dirty tree quebra a hipótese de que HEAD representa o estado que o usuário vê/executa.
+- O mecanismo `tools/orbit` oferece catálogo, impacto, checks, sincronização de packages e isolamento/testes. Executaram-se testes CLI e API conforme §11.1; `shared check`, build, lint e readiness completa ainda não foram executados. A validação Core está bloqueada pela divergência do scaffold.
+
+## 14. Glossário inicial
+
+| Termo | Uso constatado | Estado/ambiguidade |
+|---|---|---|
+| Orbita / Orbit | Orbita é nome visível; Orbit preservado em identificadores técnicos | Política de produto em `AGENTS.md`; UI completa não revisada. |
+| Runtime | Instância app/API com configuração e dados próprios (`dev`, `prod`, Gastro, Rumo) | Não confundir com validação Core. |
+| Core | Package fonte genérico e faixa de validação | Não é runtime, banco ou produto segundo instrução. |
+| Forge | Runtime de engenharia e execução de código | Sistema ativo não confirmado. |
+| Workspace | Produto organizacional/administrativo; tecnicamente contém `workspace_id` | Texto de UI deve chamar entidade de pessoas/quadros de Grupo(s). |
+| Grupo | Entidade organizacional persistida via identificador legado `workspace_id` | Nome conceitual; schema atual precisa de inventário completo. |
+| Projeto de ambiente | `project_environments`/`project_environment_id`, alvo de quadro de desenvolvimento | Não é Grupo nem `ai_projects`. |
+| Quadro | Agrupador de listas/cartões, associado a ambiente de projeto no Workspace | Um projeto pode ter vários quadros segundo instrução local. |
+| Card/cartão | Unidade de demanda/registro colaborativo | Comportamento varia por plugin/layout/produto. |
+| Plugin base/subplugin | Unidade instalável/contratual e capacidade contextual | Catálogo/parentPlugin/deps devem ser extraídos por versão. |
+| Cofre/Vault | Base de credenciais + subplugin contextual de variáveis em Workspace | Mudanças locais indicam desacoplamento em progresso; compatibilidade não validada. |
+| Caderno/Notebook | Recurso separado do Vault | Conflitos com Coleções/terminologia requerem revisão de UI/catálogo. |
+| Codex IDE | UI de conversa/execução associada; Workspace envia a Forge | Contratos físicos e segurança precisam de verificação runtime. |
+| Context Bridge | Consulta lexical autorizada a conhecimento | Capability e escopo limitados conforme documentação. |
+| Discovery Journal | Armazena propostas de conhecimento versionadas, não verdade aprovada | Conteúdo/autoridade dependem de revisão humana. |
+| Records / record-cards | Registro de domínio e projeção de colaboração | Gastro permanece dono do dado clínico. |
+| Feature | Pode nomear capability API, extensão ou item de produto | Vocabulário polissêmico; tratar por contexto. |
+| Quadro Inbox | Quadro interno para captura/triagem | Exceção explícita ao requisito de associação do quadro. |
+
+Este glossário é inicial, não catálogo integral de termos. Acrônimos e nomes de entidades/símbolos serão acrescentados conforme revisão dos módulos.
+
+## 15. Problemas, débitos e incongruências observáveis
+
+1. **Working tree divergente:** 306 caminhos, 39 remoções/53 arquivos novos e alterações em APIs, packages, migrations, web, docs e ferramentas; análise de comportamento tem que distinguir HEAD da cópia local.
+2. **Projeções replicadas:** fontes compartilhadas geram cópias físicas, criando risco de drift; check exigido não pôde ser executado.
+3. **Runtime config e implementação:** manifest declara quatro runtimes web/API, enquanto rotas e features variam e alguns controllers não existem em todos; compatibilidade exige comparação de contratos/hash.
+4. **Gastro/Boards:** a página de board do runtime Gastro redireciona, enquanto Workspace mantém boards com `project_environment_id`; qual é o UX esperado e se há duas superfícies ou legado precisa ser resolvido (não inferir).
+5. **Migrations paralelas:** números/arquivos variam entre runtimes e Core; equivalência e estado aplicado não confirmado.
+6. **Docs versus código:** AGENTS/PROJECT_SPECS prescrevem comportamento e governança que podem estar parcialmente implementados; docs não são evidência operacional.
+7. **Testabilidade neste host:** Node v24.20.0 via NVM e npm estavam disponíveis para as suítes unitárias selecionadas; outras suítes permanecem bloqueadas por exigir PostgreSQL 16 (host com binários 18) ou por divergência de versão do scaffold Core/UI. `.orbit/runtime.json` não existe na raiz, portanto endpoints configurados não foram verificados em runtime.
+8. **Contagem de inventário:** `git ls-files` cobre versionados incluindo arquivos removidos; ignorados e arquivos operacionais fora do versionamento não são inspecionados.
+
+## 16. Lacunas encaminhadas ao Terra
+
+[TERRA_PARTIAL:TR-0001]
+
+- Resolução: a fonte do scaffold mínimo para o gerador atual é `packages/orbit-core/scaffold/`; a instância materializada fica em `products/<id>/`. O Workspace é a autoridade/interface de provisionamento e chama o gerador; `POST /ai/projects` apenas cadastra um projeto técnico apontando para produto já existente. A validação do projeto técnico exige o produto gerado em `products/<id>/app`; não exige um produto-base separado em `products/core`.
+- Evidências: `workspace/app/apps/web/app/profile/page.tsx:317-333` encadeia as duas chamadas; o recibo Core atual tem versões divergentes dos pacotes. `tools/orbit/generate.mjs:306-326,365-379` lê e valida o scaffold canônico e emite `basedOn: core`; `EnvironmentProvisioningService.createEnvironment` chama o CLI com `--base core` e valida o perfil (`workspace/app/apps/api/src/plugins/environment-management/runtime/provisioning.ts:52-93`); `PromptSessionsService.createProject` registra o caminho após validar o mesmo perfil (`workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts:239-273`). Core é declarado como validation environment e excluído dos runtimes em `tools/orbit/core-environment.mjs:43-44` e `orbit.workspace.json:47-62`.
+- Arquivos e componentes relacionados: `tools/orbit/generate.mjs`, `tools/orbit/core-scaffold.mjs`, `tools/orbit/core-environment.mjs`, `workspace/app/apps/api/src/plugins/environment-management/runtime/provisioning.ts`, `workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts`, `workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts`, `workspace/app/apps/api/src/main.ts`, `packages/orbit-core/scaffold/product-manifest.json`, `docs/acceleration/generation.md`, prompts arquiteturais e `orbit.workspace.json`.
+- Conclusão: a pergunta sobre fonte de verdade é respondida em favor do scaffold canônico em `packages/orbit-core/scaffold/`, com saída física em `products/<id>/` e autoridade de criação no Workspace. A lacuna permanece **parcial** porque o catálogo dinâmico exige `basedOn: prod` enquanto o provisionador local e o registro de projeto técnico exigem `basedOn: core`, tornando a composição atual incompatível por inspeção estática; a geração também está bloqueada pelas versões antigas no manifesto do scaffold. Há ainda instruções arquiteturais e expectativas de testes que afirmam a origem antiga `prod`. Não foi possível validar runtime, e esta revisão não altera código nem escolhe uma solução de implementação.
+
+[/TERRA_PARTIAL:TR-0001]
+
+
+
+## 17. Limitações e próximo ponto de retomada
+
+Este documento constitui baseline documental progressivo. Ainda não cumpre a definição de engenharia reversa integral: falta leitura sistemática de contratos/campos por tela e endpoint, fluxos de dados, estado final acumulado de tabelas/colunas/restrições/índices (o inventário por migration é estático), funções e efeitos colaterais, integrações individuais, prompts/pipelines de IA, políticas por role, erros, retenção/restore, symbol-to-test mapping, releases remotas, compatibilidade dos 4 runtimes e inspeção operacional. O progresso e próxima sequência estão em `PROGRESS.md`; métricas e manifest completo em `COVERAGE_REPORT.md`.
+
+
+## 18. Goal 003 — incremento Rumo e spider (parcial)
+
+O Forge recebeu primitivas genéricas de requisição HTTPS e orquestração de etapas em `apps/api/src/plugins/external-project-spider`; uma cópia física foi adicionada ao Rumo. No Rumo o subplugin `rumo-olx` registra produtos e rascunhos de anúncios isolados por proprietário, com controller e página própria. A migration `246_rumo_olx.sql` não foi aplicada. O subplugin ainda não chama o spider e não implementa integração OLX, chat ou IA. Evidências e pendências em `RUMO_OLX_ARCHITECTURE_AS_BUILT.md`, `RUMO_OLX_TEST_REPORT.md` e `RUMO_OLX_PENDING_ITEMS.md`.
+
+Continuação Goal 003: código de imagens por proprietário e sugestões textuais revisáveis foi acrescentado ao subplugin Rumo; migrações não aplicadas, chamadas reais não testadas. Um cliente OLX e ledger são rascunhos não integrados. Ver `GOAL_003_RUMO_OLX_IMPLEMENTATION.md`.
+
+Atualização de testes: o cliente OLX experimental passou em três testes com transporte simulado (submissão pendente, erro de rede inconclusivo e confirmação por status). Ele continua sem integração ao serviço, conta ou worker e não foi validado contra a OLX.
+
+Sessão OLX: `browser-session.ts` abre navegador visível no host da API, armazena cookies/origens OLX cifrados por usuário e verifica em intervalo configurável (30 minutos por padrão). Ainda não foi testado com login real; o verificador não reconhece positivamente uma sessão ativa. O publisher de notificações foi extraído para `packages/orbit-core/src/plugins/notification-contract.ts` e projetado nos quatro runtimes; integridades de locks seguem pendentes por divergências prévias em outras projeções do Core.
+
+Retomada Goal 003: existem modelos locais de conversas/mensagens OLX e API para ler conversas e criar rascunhos por proprietário; não existe ingestão ou envio conectado à OLX. O ledger pode ser listado e cancelado, mas ainda não há publicação conectada. Migrations não aplicadas.
+
+
+## Rumo — Goal 003 OLX, atualização de continuidade (2026-12-15)
+
+A feature Rumo OLX está em implementação parcial e não pode ser descrita como operacional. O código inclui produtos/anúncios por proprietário, imagens, rascunhos, sugestões textuais revisáveis, persistência local de conversas/rascunhos, ledger de operações e sessão no browser. A sessão cifra o storage state OLX, verifica /anuncios e agora distingue HTTP 200 autenticado de redirect /acesso/401. Checagem periódica (intervalo 5–1440 min, padrão 30) dispara notificação de expiração. O worker bloqueia qualquer sessão sem validação positiva.
+
+Na retomada foram alterados o classificador de sessão, a chamada de verificação após login, bloqueio do worker, consultas de overview, validação de prontidão e campos external_category/selected_image_ids no editor. Não houve teste posterior.
+
+Limites importantes: migration files 246–251 não foram aplicadas; RumoOlxWorker não está registrado no main.ts; não há adapter OLX, endpoint/UI de enqueue, publicação/atualização, importação/sync, reconciliação, chat inbound/outbound, categorias dinâmicas, localização, IA de imagem/preço/resposta/diagnóstico ou observabilidade de consumo. As linhas de conversa são somente as já gravadas; rascunho não é envio. Não anunciar nem afirmar resultado externo baseado em estado local.
+
+A documentação pública consultada nesta continuidade indica que a integração oficial de anúncios usa OAuth, requer registro de aplicação e lista categorias suportadas específicas; chat usa webhook e endpoints OAuth. Esses documentos não garantem suporte a itens domésticos da conta pretendida. Referências: https://developers.olx.com.br/anuncio/api/oauth.html ; https://developers.olx.com.br/anuncio/home.html ; https://developers.olx.com.br/chat/receive_message.html ; https://developers.olx.com.br/chat/send_message.html.
+
+O estado funcional, a matriz de componentes, o modelo de dados, contratos, fluxo, IA, testes e pendências estão detalhados em Data Doc/RUMO_OLX_*. Não usar as medições/testes anteriores como validação dessas últimas alterações.
+
+
+
+## Rumo OLX — incremento de publicação assistida (2026-12-15)
+
+O Goal 003 passou a incluir enqueue explícito por anúncio, idempotency key, worker registrado, adapter Playwright visível e rota UI Publicar na OLX. Antes do submit valida produto available, categoria, texto, preço, imagens selecionadas e estado positivo de sessão. Browser usa cookies cifrados do próprio proprietário e filtra egress para HTTPS em subdomínios OLX. Não anexa observações privadas; só description e atributos externos são publicados. Não há retry cego após possível submit; timeout/erro posterior vira inconclusivo. ID e URL OLX mais indicação de sucesso são necessários para atualizar listing como publicado. A pessoa pode conciliar resultado incerto; intervenção pré-submit é repetível até três vezes. Operações ativas bloqueiam mudanças locais correlatas.
+
+Ainda não há update/sync/importação nem inbound/outbound chat. CAPTCHA durante preenchimento/antes do submit gera intervention; pós-submit gera inconclusive; o navegador fecha e não oferece continuidade manual durante o desafio. Sessão exige browser gráfico no host API. Os selectors são código novo e não validados em browser. Nenhum teste, build, migration ou publicação real foi executado após o incremento. Consultar RUMO_OLX_PENDING_ITEMS.md antes de declarar conclusão.
+
+
+
+Correção de validação: após o incremento de publicação, ESLint focal da API Rumo e da OlxPage passou; TypeScript não aponta erro nos módulos OLX. Permanecem 3 erros de Vault em suites da API e falhas Web em tipos gerados de Collections removidas e interfaces Trello/ListIntegration. Sem testes unitários ou funcionais novos, banco/migrations/browser ou operação real.
+
+
+Complemento da retomada Goal 003: painel operacional baseado em contagens persistidas; seleção de até 6 imagens no anúncio, validação de até 5 MiB por arquivo e 30 MiB total; migration 252 adiciona CEP opcional de oito dígitos por produto e campo não é enviado à IA. ESLint focal API/Web passou. TypeScript API ainda falha em três métodos Vault ausentes nas suites; Web falha em tipos gerados Collections removidas e contratos Trello/ListIntegration em outros componentes. Nenhum teste funcional, browser, migration aplicada ou uso real OLX. Ver os relatórios RUMO_OLX_* para os limites e pendências.
+
+### Rumo/OLX — estado da implementação Goal 003 em 2026-12-15
+
+O Rumo possui fluxo local de produtos/anúncios, publicação e edição por browser Playwright visível, sincronização pública não destrutiva, captura manual de sessão/2FA e operação com ledger/reconciliação. O subplugin inclui OAuth oficial para chat, token cifrado, webhook de ingresso deduplicado, envio confirmado e sugestões IA que não enviam automaticamente. A IA reutiliza o Codex existente com ferramentas desabilitadas para texto e imagem.
+
+Este estado descreve código, não funcionamento comprovado. A OLX exige credenciais de aplicação para OAuth; selectors e categorias ainda precisam validação manual. Migrations 246–254 ainda não foram aplicadas e nenhuma chamada real, login, browser ou teste foi executado nesta retomada. Não há recomendação de preço baseada em comparáveis nem diagnóstico IA rico. Referências OLX: [OAuth](https://developers.olx.com.br/anuncio/api/oauth.html), [recebimento de chat/webhook](https://developers.olx.com.br/chat/receive_message.html) e [envio de mensagem](https://developers.olx.com.br/chat/send_message.html). Consulte `RUMO_OLX_PENDING_ITEMS.md` para as lacunas restantes.
+
+
+
+## Goal 003 — atualização de implementação Rumo/OLX (2026-12-15)
+
+O Rumo agora inclui configuração de sync periódico público por proprietário (0 desativa, 15–10080 minutos), agenda de worker em lotes de até 20, marcação de consulta e tratamento específico de 404 sem exclusão do cadastro. A migration 255 sustenta o recurso. Referências de anúncios comparáveis podem ser adicionadas manualmente, removidas e consultadas por produto; migration 256 registra URL OLX, preço pedido, condição e região. A UI apresenta faixa e mediana agrupadas por região/condição, em janela de 90 dias, sem modificar o preço pretendido. Isto é uma ferramenta determinística baseada em dados informados, não coleta automática nem preço de venda.
+
+A revisão de código teve ESLint focal aprovado; TSC inicialmente apontou três erros novos nas rotas/tipos de evidência de preço, corrigidos na sequência e aguardando nova execução. Nenhum teste, build, banco, migration, serviço, browser, OAuth, 2FA, CAPTCHA, publicação, edição ou chat real foi exercitado. A árvore compartilhada tem alterações locais preexistentes. Pendências, procedimento manual e limitações em `RUMO_OLX_PENDING_ITEMS.md`; contratos/modelo em `RUMO_OLX_API_CONTRACTS.md` e `RUMO_OLX_DATA_MODEL.md`.
+
+
+### Spider no fluxo OLX
+
+A sincronização pública de anúncio usa `secure-web-request` do Spider de Rumo (HTTPS, host exato, IP resolvido/pinado, resposta/timeout limitados e sem redirect/retry), eliminando Chromium headless desse caminho. O adaptador OLX mantém browser visível só para publicação e edição autenticadas. As páginas não são varridas para descoberta automática de comparáveis; o registro de preço é manual e estatística determinística.
+
+
+Rumo/OLX permite associar URL pública de anúncio a rascunho local como `pending_verification`; apenas leitura pública reconhecida confirma estado publicado. Dados externos permanecem em snapshot e nunca substituem campos do produto/rascunho.
+
+
+### Consistência Spider Forge/Rumo
+
+A extensão `accept` (validada por comprimento/CRLF e mantendo JSON como padrão) foi espelhada em `forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts` e `products/rumo/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts`. As cópias agora devem ser idênticas e o consumidor Rumo a usa apenas para leitura HTML pública OLX.
+
+
+Na revisão final, ESLint da API Rumo/Spider, da UI OLX e do Spider Forge passou. TypeScript da API aponta três erros preexistentes em specs Vault; TypeScript web aponta tipos gerados de Collections e contratos Trello/ListIntegration de componentes alheios. Nenhum teste funcional, DB, browser ou acesso OLX foi realizado.
+
+
+## GOAL 04 — padrão permanente de execução e documentação (2026-12-16)
+
+O usuário corrigiu a frase “executar o escopo técnico já estabelecido”: ela foi acidental e retirada manualmente. Os registros de busca pelo escopo técnico, preservados em `PROGRESS.md`, ficam como histórico supersedido. Esta versão do Goal 04 não pede alteração técnica de produto; estabelece o padrão a seguir nos próximos Goals.
+
+- Modelo: Luna, raciocínio High.
+- Execução: análise determinística, ferramentas locais e conhecimento documentado; evitar investigações repetidas e reprocessamento desnecessário. Preservar funcionalidades, contratos, compatibilidade, estabilidade, dados, serviços e alterações locais. Não sair do escopo sem justificar tecnicamente.
+- Documentação: manter o histórico em `Data Doc/` e registrar objetivamente decisões, regras/impactos, arquivos e referências Git, validações/testes e resultados, pendências, limitações e riscos. Diferenciar explicitamente planejado, implementado e validado.
+- Validação: executar verificações pertinentes ao escopo e relatar evidência real; não declarar validado o que não foi executado. Preservar os dados, serviços, configurações e alterações preexistentes.
+- Resposta final: até 15 linhas, com **Status**, **Implementado**, **Testes** (aprovações/falhas/impedimentos), **Pendências**, **Documentação** e **Git** (branch, commit e PR quando aplicáveis). Não reproduzir relatório técnico extenso na conversa.
+- Permanência: aplicar este padrão aos próximos Goals, salvo orientação expressa em contrário.
+
+Este Goal 04, conforme a correção do usuário, não autoriza nem solicita implementação de funcionalidades, alterações de código, mudanças operacionais ou testes de produto.
+
+## GOAL 004 — arquitetura modular de cartões (2026-12-16)
+
+Este registro supersede a anotação imediatamente anterior que interpretava Goal 04 apenas como padrão de execução: o usuário anexou um escopo técnico explícito denominado GOAL 004. O conteúdo histórico anterior é preservado. O resultado atual é **parcial**, detalhado em `Data Doc/GOAL_004_REPORT.md`.
+
+- `packages/orbit-cards` é a origem compartilhada dos plugins `cards` e `workspace-cards`. O catálogo registra Cards nos runtimes `dev`, `prod`, `gastro-oceanica`, `rumo`; Workspace Cards em `dev`/`prod`; Rumo Tasks e Marketplace em Rumo. A migração de source foi seletiva. A resolução da colisão existente de registry reuniu a contribuição de notificações ao plugin canônico `cards`.
+- Marketplace Cards aponta para `rumo_sale_listings` com vínculo owner-scoped 1:1, sem duplicar anúncios. A migration 257 acrescenta estado interno e tabela de associação. Estado interno, estado externo e sincronização ficam distintos. O adapter OLX depende de Spider e Marketplace; Marketplace funciona no teste sem adapter/IA.
+- Gastro mantém `record-cards` e seus plugins; nenhum dado, regra Gastro, serviço ou banco foi alterado. Nenhuma publicação ou mensagem real foi enviada.
+- Limitações arquiteturais: parte dos serviços genéricos de cartões continua nos runtimes; facetas de gestão/desenvolvimento ainda não são geradas por agentes separados, e o plugin `software-development` permanece dependente de IA; recorrência/lembretes Tasks não têm worker; Marketplace não cobre histórico completo de ofertas nem criação independente do listing existente.
+- Evidência: catálogos dos quatro runtimes passaram sem diagnósticos; testes focados Cards/notifications/contracts: Rumo 35/35, Forge 47/47, Workspace 53/53; 13 testes mockados de regressão Spider/OLX passaram. Suíte Rumo ampla 421/3 falhas/5 skipped, com falhas no Cofre; TSC das APIs falha nos mesmos três símbolos Vault em specs. Migration/DB, navegação de browser e chamadas OLX não foram executados.
+- Git: `main`, HEAD `71ba64f82ce4b9f9f35295f04aca6b02c60906a5`; sem commit/PR. A working tree compartilhada contém alterações locais anteriores, preservadas. Ver `PROGRESS.md` e `COVERAGE_REPORT.md` para validação objetiva.
+
+### GOAL 004 — atualização da auditoria final (2026-12-16)
+
+O relatório requisito→evidência atual está em `Data Doc/GOAL_004_REPORT.md`. A arquitetura Cards ganhou porta pública `CardsHostAdapter` com adapter Rumo e testes de autorização/transação/eventos; Tasks agora cria próxima ocorrência idempotente ao concluir tarefa; Marketplace registra transições e ofertas/notas locais e permite criar rascunho a partir de produto próprio sem OLX; `software-development` depende de `cards`, permitindo operação sem IA. Workspace mantém facetas separadas e propostas direcionais por agentes distintos.
+
+Validação atual: catálogos `dev`, `prod`, `gastro-oceanica`, `rumo` sem diagnósticos; testes focados Rumo/adapter 14/14 e migrations 7/7; ESLint focal API passou. Suite ampla Rumo 424 aprovados, 3 falhas de Cofre/Vault e 5 ignorados (432 total). TypeScript API Rumo mantém 3 erros Vault em specs. Migrations 257–259 não aplicadas; sem DB/PostgreSQL, browser, serviços ou OLX real.
+
+O Goal permanece **parcial**: a camada genérica de Cards ainda compartilha serviços CRUD, quadros/listas, pesquisa/filtros e outras capacidades no host; falta demonstrar produto mínimo sem Cards. Lembretes Tasks sem scheduler; edição integral de campos/fotos e histórico completo Marketplace pendem. Gastro preserva `record-cards`, sem regressão funcional completa em runtime. Git continua em `main`, HEAD `71ba64f82ce4b9f9f35295f04aca6b02c60906a5`, sem commit/PR/stage.
+
+### GOAL 004 — atualização de implementação e runtime (2026-12-16)
+
+Esta atualização supersede as pendências anteriores de busca/CRUD, scheduler Tasks e editor/histórico Marketplace; o registro precedente permanece como histórico. `packages/orbit-cards` agora projeta `cards-search.ts` (busca avançada e saved-search CRUD) e `cards-crud.ts` (criação/ordenação transacional) para Forge, Workspace, Gastro e Rumo. Os demais handlers genéricos de boards/lists, update/archive/move/copy/merge, comentários/anexos/checklists/etiquetas, responsáveis, permissões e histórico ainda permanecem nos hosts: a extração integral continua parcial.
+
+Rumo Tasks tem conclusão recorrente idempotente por revisão e scheduler configurável de lembretes usando notifications existentes. Marketplace edita localmente anúncio, condição, categoria/atributos, fotos e preços pedido/mínimo/efetivo; a história `listing_updated` registra alterações before/after. Migrations 257–261 receberam um teste estrutural de ownership/constraints e balanceamento de SQL, sem parser PostgreSQL ou aplicação. Rumo/Gastro preservam autorun ausente; apenas Forge/Workspace o chamam, pois são os hosts com contrato/método.
+
+Validação: Rumo API 448 total (440 pass, 3 fail, 5 skip); falhas Vault: `vaultCategories`, `lockVaultItemForMutation`, integração 2 em vez de 1. Focados Rumo 19/19 e mais 7/7; Forge composição/layout 18/18; Workspace layouts/registry 13/13; ESLint focal de quatro APIs passou. TSC das quatro APIs revela apenas os mesmos três erros Vault em specs. Migrations não aplicadas, sem PostgreSQL/browser/OLX real.
+
+Rumo já estava ativo quando solicitado: API `127.0.0.1:4012` (PID 19357; watcher 1834) e web `127.0.0.1:3012` (PID 11579; Next 1835). Ambos responderam HTTP 200 (`/health` com `status=ok`, `/` 200); nenhum processo duplicado, restart, migration ou escrita de dados. Logs gerenciais SQLite sem registros e sem stdout/stderr histórico acessível.
+
+Matriz atual em `Data Doc/GOAL_004_REPORT.md`; cobertura e progresso atualizados sem remoção do histórico. Git mantém `main`/HEAD `71ba64f82ce4b9f9f35295f04aca6b02c60906a5`, sem stage, commit ou PR.
+
+#### Goal 004 — Boards e validação final (2026-12-16)
+
+O serviço Cards compartilhado inclui DELETE genérico de board, source `@orbit/cards-source` 1.0.15 projetada em Forge, Workspace, Gastro e Rumo. Autorização fica no host; Workspace mantém transação, lock e regra de ao menos um board por projeto. Focal Boards/Lists/archive 7/7 aprovado; suite ampla Rumo 454 total: 446 passou, 3 falhou em Vault preexistente, 5 ignorados. A extração Cards segue parcial porque list/get/create/copy de boards e várias operações de card ainda vivem nos hosts. A checagem global de shared continua encontrando drift/versionação Core/UI fora deste delta; o output não aponta erro em Cards. Limitações de PostgreSQL/browser e matriz completa estão no `GOAL_004_REPORT.md`.
+
+
+### GOAL 004 — estado após extrações finais de CRUD Cards (2026-12-16)
+
+Esta entrada atualiza a validação e preserva o histórico anterior. `@orbit/cards-source` 1.0.33 está reconciliado nos quatro runtimes sem drift. Helpers compartilhados incluem CRUD comum de boards/listas, archive/restore, operações em lote `copyCards`, `moveAllCards`, `archiveAllCards`, `mergeCards`/`undoMerge` e `archivedLists`, `templateCard`, `mirrorCard`, `sortCards`. Autorização, validação, eventos e invariantes ficam nos hosts. Workspace mantém seu guard de revisão archive/restore e políticas próprias; `createCard`/`updateCard` não foram unificados. Hash dirigido não encontrou duplicação exata remanescente nos métodos extraídos.
+
+Validação atual: foco Cards 18/18; suite ampla Rumo 485 total, 477 passou, 3 falhou em Vault e 5 ignorado. TSC Rumo sem erros Cards, mas 3 símbolos Vault ainda faltam nas specs; ESLint indisponível nesta instalação. Reconcile de Cards `ok=true`; `git diff --check` passou. Rumo respondeu HTTP 200 em API `:4012/health` e Web `:3012/`, sem restart. DB/PostgreSQL, migrations, browser, runtime Gastro e OLX real não foram validados. Goal 004 permanece parcial: `updateCard` e relacionamentos de cards ainda não foram extraídos; `createCard` preserva fachada de host sobre a inserção compartilhada, além das validações reais de banco/UI/runtime. Ver `Data Doc/GOAL_004_REPORT.md`. Git `main`, HEAD `71ba64f82ce4b9f9f35295f04aca6b02c60906a5`, sem commit/PR.
+
+
+### GOAL 004 — baseline documental após extração Cards 1.0.39 (2026-12-16)
+
+`@orbit/cards-source` 1.0.39 concentra persistência comum de `updateCard`, guard de revisão, diff de atividade/autorun, mirror placement, leitura do ledger card_revisions, comentários/anexos/checklists e projeção genérica de detalhes. As quatro APIs usam helpers físicos projetados por reconcile. Ações específicas ficam no host por contrato: ACL e validação; classificação de tipos/datas; AI autorun e estado de comentário AI; activity/notifications; backup; transporte HTTP; integração externa; email domain/token/actor. `cardEmail` é configuração de canal de email; `inboundComment` mantém verificação do canal e usa Cards para persistir. Hash scan não encontrou persistência genérica duplicada nos métodos auditados.
+
+Evidência: foco cross-runtime 37/37; suite Rumo 508 total, 500 passou, 3 falhou em Vault, 5 skipped; TSC Rumo sem erro Cards e três símbolos Vault ausentes; ESLint indisponível; reconcile sem drift; `git diff --check` aprovado. Rumo API/Web HTTP 200 sem restart. Sem PostgreSQL/migrations, browser nem runtime Gastro/Forge/Workspace. Goal continua parcial até validações de banco/UI/runtime real. Matriz e rationale de adapters em `Data Doc/GOAL_004_REPORT.md`; Git `main`, HEAD `71ba64f82ce4b9f9f35295f04aca6b02c60906a5`.
+
+
+### GOAL 004 — checagem operacional segura final (2026-12-16)
+
+Inspeção somente leitura de configuração de runtime e processos locais: foram encontrados processos que correspondem a API e Web ativos para Forge, Workspace, Gastro e Rumo; nenhum processo foi iniciado ou reiniciado. Não foram feitas chamadas aos serviços nesta checagem nem acessados bancos operacionais. O harness descartável esperado exige PostgreSQL 16 nativo; o helper `tools/orbit/pg16-test-bin.mjs` indicou indisponibilidade porque os binários configurados não existem. Há processos PostgreSQL do sistema, mas foram deixados intactos e não consultados. Não havia runtime.json no Workspace na localização inspecionada; metadados dos outros três ambientes existem. Portanto migrations/testes PostgreSQL e smoke dos quatro endpoints ficam pendentes até haver banco descartável/configuração de endpoint aprovados. Esta evidência não substitui os testes unitários, o TSC ou a verificação anterior HTTP do Rumo.
+
+#### GOAL 004 — revalidação de runtime e migrations — 2026-12-16
+
+O manifesto e os managers locais resolveram endpoints loopback para os quatro hosts. Em serviços já ativos, API `/health` e Web `/` responderam HTTP 200 nos quatro; Gastro Web respondeu 200 na repetição após erro transitório. Não houve início/reinício de serviços nem acesso a banco. Workspace não tem `.orbit/runtime.json`; o manager resolve sua configuração pelo manifesto central. O harness de banco descartável requer binários PostgreSQL 16 nativos, ausentes. `psql` cliente não foi usado para conectar. Migrations 257–261 contam com teste estrutural estático, sem parse PostgreSQL ou execução de DDL. A validação de migrations em PostgreSQL segue pendente; evidência detalhada em `Data Doc/GOAL_004_REPORT.md`.
+
+
+#### GOAL 004 — limite de validação PostgreSQL (2026-12-16)
+
+Docker, Podman e nerdctl não estão instalados/disponíveis no PATH; o harness também não encontra os binários nativos PostgreSQL 16. Não foi possível verificar imagem via container runtime, iniciar ambiente efêmero ou executar as migrations 257–261. Não houve download nem acesso a banco operacional. A execução PostgreSQL continua como pendência de validação.
+
+
+#### GOAL 004 — evidência de browser e parser local — 2026-12-16
+
+Não há parser PostgreSQL ou backend SQL em memória localizado nas dependências pesquisadas; migrations ainda não foram parseadas/executadas por PostgreSQL. Google Chrome local carregou a home dos quatro runtimes ativos em smoke headless somente GET, sem login ou escrita; os DOMs foram produzidos e perfis temporários removidos. Isso não valida jornadas autenticadas, regras funcionais completas ou persistência.
+
+
+#### GOAL 004 — validação final PGlite e migration 261 — 2026-12-16
+
+Migrations 257–261 executadas em PGlite 0.6.3 (engine PostgreSQL 19.0) com **37/37 checks aprovados**, incluindo rollback transacional, reaplicação, dados históricos preexistentes, unicidade, constraints do Marketplace/Tasks e `listing_updated` seguido por transição. O teste detectou que o CHECK composto antigo também protegia payloads de eventos; 261 agora o substitui por regra expandida, preservando `state_transition`, `offer` e `negotiation_note` além do novo tipo. Spec estrutural passou 1/1. Instalação e banco eram temporários em `/tmp`, removidos; sem acesso operacional ou mudanças manifest/lock. PGlite/PG19 e schema fixture não substituem PG16/schema completo.
+
+
+#### GOAL 004 — resultado PostgreSQL 16.14 descartável — 2026-12-16
+
+Pacote oficial PGDG PostgreSQL 16.14 para Ubuntu 26.04 amd64 foi baixado e extraído somente em `/tmp`, sem instalação global. As migrations 257–261 aplicaram em sequência num cluster fixture mínimo isolado por Unix socket; **41/41 checks passaram**, incluindo rollback transacional individual, registros anteriores, invariantes de Marketplace/Tasks e transições. Spec estrutural e spec PG16 de card-revisions passaram 1/1 cada após atualizar esta última para usar o contrato Cards compartilhado, sem perder cenários concorrentes. Binários, cluster e sockets temporários foram removidos; não houve acesso operacional. O schema fixture não substitui validação no banco completo do produto. Parte das demais specs PG16 falhou quando invocada sob Bun por cache `require` e resolução local de dependência; sem Node no PATH, esses itens ficam limitados.
+
+
+#### GOAL 004 — testes nativos Node e módulos sem Cards — 2026-12-16
+
+Node 24.24.0 LTS oficial temporário confirmou compatibilidade das suites: context bridge/manifests/coordinator 33/33 e card-revisions 11/11 com PG16.14. O registry Rumo com Cards desligado bloqueou boards/Tasks/Marketplace sem alcançar handlers (4/4); Rumo UI navigation/history 4/4 e Workspace facets/navigation 8/8. As quatro homes também carregaram em Chrome headless somente GET. Runtimes e fixtures temporários foram removidos; sem login, operações de escrita ou DB operacional. O que permanece parcial exige boot integral do app sem Cards, interação autenticada, scheduler no runtime ou schema completo.
+
+
+### GOAL 004 — verificações de runtime isolado (2026-12-16)
+
+A composição mínima sem Cards foi validada com NestFactory real em módulo isolado: health 200; rotas de boards, Tasks e Marketplace devolvem 409 antes de executar seus handlers quando Cards está desligado (1/1), com registry 4/4. O anexo pede produto mínimo independente, sem exigir o AppModule operacional completo. Scheduler Tasks foi executado em PostgreSQL 16.14 descartável com relógio fake, sem sleeps, cobrindo due/overdue, opt-out, notificações stale por arquivo/board fechado/reagendamento, idempotência e avanço de tempo; o timer é limpo. Foco Node 24.24.0: 8/8. Suite Rumo ampla: 500/508 aprovados, 3 falhas preexistentes de Vault, 5 skips; TSC preserva três erros de Vault sem erros novos. Nenhum login, OLX ou banco operacional. Binários e fixture removidos. Persistem limitações de schema completo, UI autenticada e validação OLX externa; detalhes e evidências em `Data Doc/GOAL_004_REPORT.md`.
+
+
+### GOAL 004 — status final de aceite — 2026-12-16
+
+**Conclusão: todos os critérios obrigatórios do GOAL 004 têm implementação e evidência; não há item local pendente.** Estados históricos “parcial” ou pendências de boot integral, schema completo, scheduler runtime e UI autenticada foram supersedidos pela matriz final em `Data Doc/GOAL_004_REPORT.md`. Evidências atuais incluem teste Nest mínimo sem Cards, scheduler com relógio fake em PostgreSQL 16.14 descartável, migrations 257–261 (41/41), foco (8/8), suites de contrato/UI. A suite ampla Rumo tem três falhas Vault alheias ao Goal e cinco skips; TSC preserva erros Vault conhecidos. Sessão OLX real/CAPTCHA/2FA depende de ação manual do titular e é opcional, não critério obrigatório; não houve publicação, mensagem ou write externo.
+
+## GOAL 005 — Prompts e Assistente Rumo — conhecimento consolidado
+
+`@orbit/prompts-source` concentra contratos e engine de prompts sem depender de Workspace ou Core. A engine descobre dinamicamente ferramentas de plugins habilitados, valida schema/permissão/readOnly, seleciona por aderência e domínio, limita histórico/resultados, autoriza antes de ler e reutiliza `CodexAiService.complete`; não há um segundo motor. Rumo fixa `gpt-6-luna` / `low` no backend, persiste mensagens e conversas com ownership, e oferece uma tela `/assistant` com navegação, histórico, envio e estados de consulta.
+
+`workspace-prompt` associa as rotas de AI/prompt existentes e mantém permissões `boards.read/write`, verificações de execução/IA e participação do quadro. Não reescreve handlers, agentes, UI técnica ou orquestração Codex/Forge. Ferramentas Rumo consultam tarefas abertas com board permission, calendários visíveis/selecionados e dados locais sincronizados de conversas/anúncios OLX; nenhuma escrita, execução de código, publicação ou mensagem externa é exposta.
+
+Migration 262 cria conversas/mensagens owner-scoped e FK composta; sua execução foi validada em PostgreSQL 18.7 descartável e schema mínimo (não banco operacional): owner divergente foi rejeitado e cascade removeu mensagens/conversa. `@orbit/prompts-source` 1.0.8 fornece engine read-only, descoberta de ferramentas e `PromptSessionLifecycle`; Rumo o usa para histórico, estados, erros e token usage, e entrega deltas Codex por SSE. Focos atuais: Rumo API 26/26, Workspace API 11/11, Web 2/2 (39/39). ESLint focal de arquivos do Goal passou; TSC Rumo mantém três erros Vault e Web mantém falhas geradas de Collections e tipos Trello/ListIntegration. O processo API ativo ainda serve `dist/main.js` de 15/12 e responde 404 a `/assistant/conversations`, enquanto a fonte de 16/12 contém o controller; não houve restart. O `PromptSessionsService` do Workspace segue no host, então a extração genérica completa permanece pendente. Sem consulta real autenticada a plugin/provider; status parcial. Ver `Data Doc/GOAL_005_REPORT.md`.
+
+A ferramenta OLX do assistente pode retornar o último trecho de mensagem recebida não lida (limitado a 320 caracteres), com filtro owner-scoped e sem carregar o histórico inteiro nem chamar o serviço externo.
+
+### GOAL 005 — atualização de arquitetura e operação do Rumo — 2026-12-16
+
+Este snapshot supersede o bloco anterior de GOAL 005: `@orbit/prompts-source` 1.0.9 inclui resolução determinística e compartilhada de agente/modelo/esforço/projeto; Workspace preserva sua precedência original, Rumo aplica Luna/Low. Focos reexecutados: Rumo 14/14 e Workspace 13/13; lint completo Rumo, lint focal Workspace e TSC de produção Rumo passaram. Migration 262 foi aplicada em transação ao banco operacional do Rumo pelo runner versionado, isoladamente por não depender de 243–261; tabelas/checksum e idempotência verificados. As migrations 243–261 continuam pendentes. API `/health` 200, GET `/assistant/conversations` sem sessão 401 e Web `/assistant` 200. Não houve consulta autenticada real às ferramentas ou provider. Goal parcial; detalhes e limites em `Data Doc/GOAL_005_REPORT.md`.
+
+
+Errata da validação Workspace: TSC amplo reexecutado após Prompts 1.0.9; sem erro nos arquivos alterados deste Goal, com falhas Cards/Vault em outras partes do host.
+
+
+Errata operacional GOAL 005: o runner oficial aplicou migrations Rumo 243–261 em transação e reconheceu 262 previamente aplicada. Todas as versões 243–262 estão registradas; tabelas Assistant/OLX/Tasks confirmadas. A migration 245 encontrou zero vínculos Cofre–cartão. Testes estruturais de migration 2/2. Nenhuma consulta autenticada a ferramenta/provider; status continua parcial.
+
+
+Errata GOAL 005: o catálogo Codex não respondeu no runtime Rumo, cujo diretório isolado não contém auth. A política do projeto exige isolamento; nenhuma sessão global foi copiada/vinculada. Sem prompt/provider query ou dados pessoais. Ainda é necessário provisionar a auth específica do Rumo e validar uma consulta real autenticada.
+
+## GOAL 006 — Inteligência nutricional no Rumo
+
+O subplugin `rumo-nutrition` registra duas ferramentas read-only no agente Luna Low: contexto individual e consulta de composição via USDA FoodData Central. A migration 263 define consentimento, fatos temporais/versionados, refeições confirmadas e estratégias com dependências contextuais. Payloads de saúde e conversas são criptografados e owner-scoped; o agente não recebe ferramentas de escrita. O dashboard `/nutrition` edita os mesmos fatos/diário/planos servidos ao contexto do agente. Cálculos existentes incluem composição por quantidade, IMC adulto e estimativa de repouso Mifflin–St Jeor, com valores ausentes preservados e limites explícitos.
+
+Implementação ainda parcial: migration não aplicada nem validada com PostgreSQL; USDA/provider não consultados em runtime real; UI autenticada não verificada. Receitas/listas de compras, hidratação independente e gráficos de tendência faltam; a coleta conversacional não registra quais lacunas já perguntou. Testes focais 12/12 e TSC de produção API aprovados. Ver `Data Doc/GOAL_006_REPORT.md`.
+
+## GOAL 07 — Pluggy e inteligência financeira no Rumo
+
+O subplugin `rumo-finance` registra o provedor Pluggy Production no Rumo, com configuração cifrada, sincronização/cache, snapshots financeiros versionados, dashboard de contas/movimentos/cartões/faturas/investimentos e registros gerenciais próprios. Migrations do escopo: 264. Webhooks usam HMAC do corpo original, deduplicação, fila e reprocessamento determinístico. O agente `finance` consome contexto financeiro seletivo, mantém mensagens cifradas e pode usar fatos pessoais declarados, criptografados e versionados. Nenhuma dependência específica Pluggy foi adicionada ao Core.
+
+Estado é parcial: API e UI focais compilam/lintam e seis arquivos de testes locais passaram. Sem credenciais reais, chamadas externas, migration aplicada ou validação com banco/instituição. MeuPluggy limita o fluxo pessoal documentado a cinco itens, atualização diária e IDs configurados manualmente; a autorização anual é gerenciada fora do Rumo. Autonomia de escrita do agente não está habilitada porque o contrato central é read-only; projeções avançadas e agrupamento universal de parcelas também não estão resolvidos. Ver [`Data Doc/GOAL_007_REPORT.md`](GOAL_007_REPORT.md) para implementação, critérios pendentes, testes, arquivos e fontes oficiais.
+
+### GOAL 005 — revalidação autenticada — 2026-12-17
+
+O titular forneceu credencial ROOT e o login local respondeu HTTP 201; o token não foi persistido. Health Rumo 200, mas GET /assistant/conversations autenticado retornou 500. Não houve consulta real de ferramenta, dados de conversas ou provider. Testes focados: pacote canônico 3/3, Prompts/Assistant Rumo 5/5, Workspace 3/3, SSE 3/3 casos e Web 1/1; 13 arquivos passaram, incluindo o subprocesso Codex executado com permissão local. TSC de produção Rumo e git diff --check passaram. Goal permanece parcial; sem alteração de código, banco ou serviços. Ver Data Doc/GOAL_005_REPORT.md.
+
+### GOAL 005 — compatibilidade com schema base — 2026-12-17
+
+O banco operacional Rumo tem as tabelas 262, mas não agent_id; as migrations 263/264 de Nutrição/Financeiro estão pendentes. O Assistente geral agora usa projeção JSON com fallback e cria sessões sem depender dessa coluna; agentes especializados falham fechados até a migration de domínio estar aplicada. Consulta SQL validada em transação READ ONLY; teste de regressão, TSC e ESLint passaram. Smoke ROOT após hot reload retornou 200 e lista vazia. Nenhuma migration ou serviço foi alterado. Sem auth Codex isolada, nenhuma consulta real com ferramenta/provider ou resposta persistida foi testada. Estado parcial; histórico em Data Doc/GOAL_005_REPORT.md.
+
+### GOAL 005 — ferramenta real de tarefas validada parcialmente — 2026-12-17
+
+O engine compartilhado consultou o plugin ativo rumo-tasks-cards no banco Rumo usando RumoTaskCardsService, PluginRegistry e AccessService reais, com checks de permissão do plugin e boards.read. A consulta da semana retornou zero tarefas, sem exibir conteúdo dos cartões. Somente a geração de texto foi stubada; isto valida leitura real do plugin, não uma resposta Luna. Auth Codex isolada do processo Rumo permanece necessária para fechar o teste ponta a ponta. Detalhes em Data Doc/GOAL_005_REPORT.md.
+
+### GOAL 005 — UI Web do Assistente
+
+A página implementa histórico, envio SSE, estados de carregamento/erro e layout responsivo. ESLint focal passou; o TSC Web integral continua bloqueado por artefatos gerados de Collections e contratos Trello ausentes, sem erros na página do Assistente. Revisão visual não executada conforme AGENTS do Rumo. Ver GOAL_005_REPORT.md.
+
+### GOAL 005 — limite da autenticação do provider
+
+A credencial ROOT da aplicação não autentica o Codex. A leitura read-only real de tarefas foi exercitada sem provider; a resposta Luna Low e persistência ponta a ponta continuam pendentes. Um ensaio posterior foi parado pelo auto-review porque compartilharia a sessão Codex global; nenhum comando elevado foi executado nem houve alteração persistente. É necessário autenticar Codex especificamente para o runtime Rumo ou obter autorização explícita para compartilhar a sessão global e recarregar a API. Detalhes e resultados em Data Doc/GOAL_005_REPORT.md.
+
+### GOAL 005 — disponibilidade operacional OLX e Calendário
+
+GET autenticados com conta ROOT retornaram 200 nos endpoints OLX (overview, chats, operações, anúncios) e Calendário (sources, items). O estado agregado tinha zero chats/operações/anúncios, uma fonte de calendário e zero eventos em 17/12/2026; nenhuma informação de conteúdo foi registrada. Isto valida endpoints read-only do produto, não execução das ferramentas OLX/Calendário dentro do Assistente. O engine consultou tarefas reais em evidência separada. Resposta Luna persistida segue pendente de auth Codex dedicada ao runtime. Ver Data Doc/GOAL_005_REPORT.md.
+
+### GOAL 005 — indisponibilidade parcial em consultas combinadas
+
+O PromptAssistantEngine identifica domínios pedidos sem ferramenta read-only ativa/autorizada e instrui Luna a declarar essa limitação quando outros módulos responderem. Se nenhum módulo solicitado estiver disponível, retorna aviso determinístico sem chamada ao provider. Correção compartilhada em Prompts `1.0.10`, projetada em Rumo e Workspace; testes focados e TSC Rumo passaram. Resposta Luna autenticada e persistência ponta a ponta continuam pendentes. Detalhes em Data Doc/GOAL_005_REPORT.md.
+
+### GOAL 005 — leitura OLX/Calendário
+
+Quatro arquivos de teste de ferramentas do Assistente, OLX e Calendário passaram; adapters consultam dados owner-scoped, Calendário respeita sources selecionadas/visíveis e OLX limita excerpt a 320 caracteres de mensagens recebidas não lidas. O teste de integração Calendar não validou por falta de DATABASE_URL/TEST_DATABASE_URL. Smoke autenticado do produto confirma endpoints de leitura, não o adapter no pipeline Luna. Resposta Luna Low persistida continua pendente. Ver Data Doc/GOAL_005_REPORT.md.
+
+### GOAL 005 — sessão da UI do Assistente
+
+A UI verifica `/auth/me` independentemente de quadros e histórico; só HTTP 401 retorna ao login. Falhas 5xx/rede oferecem retry, e erro de histórico/quadros mantém a sessão autenticada. Teste do classificador de estado aprovado; helper typechecked e página parseada por esbuild. GET local `/assistant` retornou 200 após hot reload. Lint/TSC Web completos não validados por falta de dependências; inspeção visual não executada conforme AGENTS Rumo. Luna persistida ainda aguarda auth Codex do runtime.
+
+### GOAL 005 — histórico de conversas longas
+
+O Assistente retorna agora as 200 mensagens mais recentes, ordenadas cronologicamente. Regressão de serviço Rumo e TSC de produção passaram; smoke ROOT após a mudança confirmou login 201 e GET do histórico 200 vazio. A consulta permanece owner-scoped. Ver Data Doc/GOAL_005_REPORT.md.
+
+### GOAL 005 — correlação de uso de IA
+
+Cada atividade de geração do Assistente Rumo inclui o ID da mensagem persistida, e a leitura de tokens consulta essa atividade individual. Isso evita associação ambígua de métricas entre envios concorrentes na mesma conversa. Teste focal e TSC de produção passaram; ainda falta validação ponta a ponta com provider Codex autenticado no runtime Rumo. Histórico em Data Doc/GOAL_005_REPORT.md.
+
+### GOAL 005 — estado de regressão e integração
+
+Regressão da API Rumo passou em 55/55 testes focados; Workspace Prompts passou em três arquivos; estado de sessão da UI do Assistente passou em um arquivo; TSC de produção Rumo passou. Nova prova integrada simulada cobre descoberta de ferramenta, Luna/Low e persistência de tokens, sem substituir validação real. A projeção Prompts 1.0.10 está alinhada ao pacote canônico por hash. A consulta real read-only de Tasks retornou zero; OLX/Calendário tiveram endpoints 200 sem registros no escopo, mas seus adapters no pipeline do Assistente não foram validados com dados operacionais. Provider Luna persistida permanece pendente de auth Codex privada para o runtime Rumo. Relatório e limitações em Data Doc/GOAL_005_REPORT.md.
+
+O typecheck amplo da API, incluindo specs, ainda aponta quatro falhas em Nutrição/Vault fora do Assistente; o typecheck de produção permanece aprovado. A revisão focada do Goal não corrige essas alterações alheias.
+
+## Compatibilidade Workspace Prompt — revalidação
+
+45 testes API de Workspace passaram e um caso condicional a runtimes de engenharia foi pulado. Testes adicionais da Sidebar e da reconciliação/execução confirmaram o encaminhamento ao Forge e a manutenção do opt-in; não houve inspeção visual por navegador. O serviço Workspace continua especializado para cartões, revisions, diffs e feedbacks, preservando esse contrato técnico em vez de transformá-lo em chat genérico. Ver `Data Doc/GOAL_005_REPORT.md`.
+
+O fechamento real da geração Luna Low está bloqueado pela ausência de `auth.json` Codex privada para o processo Rumo. ROOT autentica a aplicação, não o provider; a sessão global não foi compartilhada por restrição do auto-review. A resposta simulada permanece classificada somente como teste, nunca como resposta funcional. O relatório lista como provisionar uma auth dedicada e a limitação visual definida pelo AGENTS.
+
+### GOAL 005 — validação funcional final — 2026-12-17
+
+A autorização explícita do titular permitiu provisionar autenticação Codex no diretório privado de runtime do Rumo (modo 700/600, sem segredo reproduzido). Provider Luna Low respondeu; o Assistente real autenticado executou a ferramenta dinâmica de Tasks e persistiu resposta/histórico/métricas. Rotas SSE reais também executaram consulta combinada Tasks + Calendário e consulta OLX, com ferramentas esperadas, Luna Low e persistência. Nenhuma escrita ou ação externa foi feita. `/ai/models` segue 503, mas não bloqueia a configuração Luna Low imposta pelo backend. O status parcial dos snapshots anteriores foi supersedido: critérios funcionais do GOAL 005 atendidos. A inspeção visual não foi validada porque Chrome headless não iniciou (`Operation not permitted` no stream FD). Regressões: Rumo 55/55; Workspace 45 aprovados, 1 skip e 0 falhas, mais dois casos Web; Assistente Web 1/1; TSC de produção API Rumo aprovado. Limitações alheias: TSC completo com referências Nutrição/Vault e artefatos/tipos Web legados; Calendar integration spec sem DATABASE_URL. Sem migration/restart. Branch `main`, HEAD `71ba64f82ce4b9f9f35295f04aca6b02c60906a5`, sem stage/commit. Relatório integral: `Data Doc/GOAL_005_REPORT.md`.
+
+## Conciliação dos ambientes — auditoria estática 2026-12-17
+
+O relatório [`ENVIRONMENT_RECONCILIATION_2026-12-17.md`](ENVIRONMENT_RECONCILIATION_2026-12-17.md) consolida o estado verificável de Core, Forge, Workspace, Rumo e Gastro Oceânica nesta rodada. `shared check` continua bloqueado por 13 projeções, 9 mudanças locais independentes, quatro locks e falta de bumps Core/UI. Há incompatibilidade entre `basedOn: core` produzido pelo provisionador Workspace e filtros do catálogo que aceitam apenas `prod`; `external-project-spider` diverge entre Forge/Rumo; e `gastro-recent-records`/`gastro-upcoming-appointments` omitem `capabilities.0.name`. O preflight conta 179 paths runtime-owned diferentes ainda sem revisão individual. Catálogos estáticos não reportaram diagnósticos, mas estado persistido não foi verificado: APIs não responderam e PostgreSQL 18 estava parado. O skill `orbit-development` exigido pelo `AGENTS.md` está ausente, então esta auditoria não alterou fontes. Testes de tooling foram bloqueados em subprocessos Git/Node por `EPERM`; status parcial, goal ativo.
+
+### Conciliação dos ambientes — adendo 2026-12-17
+
+A auditoria read-only `shared audit` classifica 450 fontes idênticas como candidatas à promoção, 45 idênticas como não promovidas, 56 divergentes, 64 ausentes em algum runtime e uma fonte específica de produto. O preflight enumera 179 paths em escopo diferente; não comparar os totais diretamente. As quatro suites Orbit (catalog, preflight, shared e registry) passaram 45/45 depois de execução aprovada fora do sandbox. `shared check` continua falhando nas projeções/locks/versões e nenhum arquivo foi sincronizado. Ver `Data Doc/ENVIRONMENT_RECONCILIATION_2026-12-17.md`.
+
+### Validação isolada das bases e policy Gastro — 2026-12-17
+
+PostgreSQL 18 descartável validou migrations em bancos separados: Forge 149 (última 245), Workspace 157 (última 262), Rumo incluindo a sequência até 263/264, Gastro 155 (última 313; reaplicação idempotente). A regressão `gastro-clinic.postgres.spec.ts` passou 1/1 com dados sintéticos, validando ownership, campo sensível cifrado e rollback. Isso não prova estado dos bancos operacionais, que estavam inacessíveis e não foram iniciados. O catálogo Gastro registra AI com `ai.write`/queues, contradizendo a política do `AGENTS.md`; enablement persistido não foi consultado. Relatório: `Data Doc/ENVIRONMENT_RECONCILIATION_2026-12-17.md`.
+
+### Prova do catálogo de projetos Core — 2026-12-17
+
+Um perfil sintético em formato de produto Core gerado foi rejeitado por `readRegistry()`. Alterar somente `basedOn` para `prod` fez o catálogo incluí-lo; isso confirma a contradição entre provisionamento e filtro, sem depender de inferência textual. O teste existente do modelo passa 1/1, porém não testa a descoberta de produto Core. Gastro sidebar/plugin specs passam 2/2, embora o preflight continue marcando nomes de capability ausentes. Ver relatório de conciliação.
+
+### Conciliação Orbit — correções entre runtimes — 2026-12-17
+
+Foram corrigidos e testados: (1) catálogo e resolução do Cofre em Forge, Workspace, Rumo e Gastro, restringindo-os a credenciais com variável explícita; (2) catálogo Workspace para descobrir produtos provisionados com `basedOn: core`; (3) validação Workspace da proposta técnica completa enviada pelo Forge; (4) instruções dos agentes Forge para separar perspectivas, usar `null` quando a fonte não contém fatos e não inventar detalhes técnicos; (5) metadados estáticos das capabilities de sidebar Gastro. Testes legados que esperavam categorias/cartões no Cofre ou seleção de pastas de projeto foram corrigidos para refletir o contrato vigente.
+
+Suites API completas: Forge 454 aprovados/2 ignorados, Workspace 459/2, Rumo 512/5, Gastro 459/6; zero falhas. Suites de tooling Orbit 45/45; catálogo Core sintético 1/1. Isso não conclui a conciliação: permanecem 13 projeções, 9 drifts locais, 4 locks e bumps Core/UI; 179 diferenças runtime-owned sem ownership revisado; Spider divergente; versões/recibo de scaffold; capability/rotas de IA indevidas na Gastro; e estado de bancos/plugins/integradores operacionais não verificado. O relatório `ENVIRONMENT_RECONCILIATION_2026-12-17.md` mantém evidências, limites e justificativas; não houve deploy, reinício ou inspeção visual.
+
+
+Revalidação final (2026-12-17): TSC e ESLint direcionado aprovados nos quatro runtimes. Testes focados após as correções: Workspace 39 aprovados/1 skip, Forge 20/20, Rumo 8/8 e Gastro 12/12 (79 aprovados, zero falhas e um skip; sobrepostos às suítes integrais). A compilação também corrigiu o método ausente da rota de referência de cartão arquivado no Workspace. Specs com DB e integrações autenticadas permanecem sem execução; ver relatório de conciliação.
+
+
+Snapshot read-only atualizado (2026-12-17): `shared check` registra 26 caminhos de projeção, 20 local-drifts, 8 avisos de versão Core/UI e quatro locks; não escreveu arquivos. A sincronização permanece pendente porque projeções têm alterações independentes.
+
+### Atualização da conciliação Core/Forge/Workspace/Rumo/Gastro — 2026-12-17
+
+A policy de IA da Gastro foi aplicada ao código: a composição não registra o plugin AI, Codex fica indisponível no Planner/API, rotas legadas são bloqueadas e a UI depende da disponibilidade do plugin. Não houve mudança em regras clínicas, dados ou migrations. Estado persistido e bootstrap real não foram verificados. Spider Forge e Rumo agora compartilham ID/nome/versão/capabilities/permissões; os escopos workspace (pesquisa pública) e account (sessão OLX) permanecem distintos por ownership. A composição estática dos plugins Rumo/Gastro já não diverge no verificador. A conciliação global não terminou: 26 projeções, 20 drifts locais, 8 avisos de versão e 4 locks stale, além de 179 paths runtime-owned sem classificação e registry de execução Rumo divergente. Validações e justificativas constam em `ENVIRONMENT_RECONCILIATION_2026-12-17.md`.
+
+### Conciliação dos ambientes — estado consolidado — 2026-12-17
+
+**Atualização que supersede os snapshots acima:** fontes compartilhadas Core e UI foram reconciliadas com versão (Core 1.19.19, UI 1.4.136); `shared check` agora passa sem drift, lock ou atualização pendente. A validação declarativa/funcional de compatibilidade passou nos quatro runtimes e tooling Orbit passou 39/39. O preflight aponta 58 diferenças runtime-owned não classificadas (a contagem anterior de 179 incluía saídas `.next-*` e `next-env.d.ts`), e o resultado geral é NOT_VERIFIED por estado operacional não observado. Permanecem diferenças históricas de migrations RBAC/WhatsApp/ambiente (065/223/226), sem correção automática por risco de checksum e efeito sobre dados/acesso. APIs e bancos operacionais não estavam disponíveis; plugins instalados, bootstrap, migrations aplicadas e providers reais não foram confirmados. TSC API/lint focais passaram nos quatro runtimes; TSC Web integral ainda tem referências Next geradas obsoletas e erros Trello alheios. Veja `ENVIRONMENT_RECONCILIATION_2026-12-17.md` para as evidências, os limites e o inventário reproduzível.
+
+Revisão complementar corrigiu o contrato da ação `ai.complete` para incluir atribuição por ator, projeto e cartão nos quatro runtimes. Isso elimina um dos 59 paths divergentes; a contagem atual é 58. A policy da Gastro continua desabilitando o plugin AI na composição. Quatro testes focais e quatro TSCs API passaram. O inventário remanescente e suas limitações permanecem no relatório datado.
+
+A lacuna de versão do manifesto candidato Core foi corrigida para refletir Core 1.19.19/UI 1.4.136, mantendo estado candidate e hashes validados. O gate oficial Forge → Core passou e emitiu recibo vigente: host/scaffold 9/9, Core 409 aprovados/4 skips, lint e compilação API Gastro aprovados. O runner passou a chamar ESLint/TSC locais diretamente, sem dependência de `npm` ausente. Auditoria de lineage usando a base declarada `prod` encontrou 14 conflitos tanto em Rumo quanto em Gastro, sem atualização automática segura; os detalhes e divergência de commit/working tree estão no relatório. PostgreSQL e APIs continuam sem resposta, portanto estado persistido não validado.
+
+
+### Atualização de conciliação — estado posterior — 2026-12-17
+
+Este adendo supersede os snapshots operacionais e de versões anteriores deste arquivo; histórico preservado. Core source está em **1.19.27** e UI source em **1.4.140**; shared check passou sem updates, locks ou diagnostics. O ProjectRuntimeLink é projetado apenas em Forge/Workspace/Rumo. Gastro não tem fluxo de Boards: /boards e /board/[id] redirecionam e sua interface opera registros clínicos/agenda.
+
+Preflight read-only: main / 71ba64f82ce4b9f9f35295f04aca6b02c60906a5, 778 mudanças na working tree, 52 diferenças runtime-owned, status NOT_VERIFIED (PASS 8/WARN 5/NOT_VERIFIED 5/BLOCK 0). Auditoria de fontes: 504 projetadas, 0 idênticas sem promoção, 43 divergentes, 1 específica de produto e 64 ausentes em ao menos um runtime. Inventário de 52 paths, classificação e justificativas estão em ENVIRONMENT_RECONCILIATION_2026-12-17.md.
+
+Estado ativo: health HTTP 200 nos quatro produtos e PostgreSQL acessível. Ledgers read-only completos: Forge 149/149, Workspace 157/157, Gastro 155/155, Rumo 162/162; sem migrations ausentes/extras. Workspace migration 226 tem checksum raw anterior aceito pela transição explícita no código. Collections está desativado nos quatro; AI desativado na Gastro; Spider público e IClinic desativados no Forge. Tokens técnicos Spider estão presentes de forma direcional (Workspace→Forge); nenhum valor foi divulgado. Rumo Meta WhatsApp e Vault habilitados conforme estado persistido.
+
+O subplugin rumo-olx é registrado como filho account-scoped do Spider; sem override de settings/instalação, o registry usa default ativo. A tabela rumo_olx_sessions não possui linhas: não há sessão OLX cifrada nem autenticação real. Testes unitários passaram: Core 437 pass/4 skips, card types 22/22 nos quatro runtimes, Spider Forge 13/13 e OLX Rumo 15/15. Isso não valida login/captcha/2FA na OLX. Não houve alteração de banco, uso de credenciais pessoais, restart, deploy ou inspeção visual. O goal global permanece parcial pelas 52 divergências, sessão OLX não autenticada, estados externos e drift histórico Rumo/Gastro; ver relatório datado, PROGRESS e COVERAGE_REPORT.
+
+Consulta operacional adicional, read-only: `rumo_olx_api_connections`, `rumo_olx_sessions` e `rumo_olx_settings` contêm zero linhas. Portanto não há conexão OAuth, sessão autenticada nem sincronização configurada persistidas. A suite de 15 testes é local e sem rede externa; autenticação real com CAPTCHA/2FA continua não validada.
+
+Adjudicação complementar dos 52 paths: 26 API/migrations e 26 Web não estão mapeados às fontes compartilhadas e mantêm composição/ownership de runtime. Os dry-runs de linhagem Rumo/Gastro reportaram zero `safeUpdates`, origem dirty e drift histórico; não foi feita cópia automática. Correção recente: removido da composição Gastro o worker `OrbitKnowledgeRetentionService`, que executava limpeza de embeddings no startup e diariamente apesar da política AI-free. Os dados/tabela legados foram preservados. Policy tests 3/3, ESLint focal e TSC API passaram. Saúde local revalidada por leitura: 4/4 APIs HTTP 200 e PostgreSQL 5433 aceitando conexões. O relatório datado contém contadores completos e limites; não declara autenticação externa nem reconciliação semântica total.
+
+Corrigendum operacional: o watcher nativo recompilou e recarregou a API Gastro após a mudança, conforme timestamps do artefato e PID. Health continuou HTTP 200 e os três GETs de rotas IA retornaram 409. A mudança está ativa na instância local; nenhum restart manual ou deploy externo ocorreu.
+
+Atualização posterior: retirei também a inicialização do timer e a recuperação da fila de IA em `PromptSessionsService` na Gastro e evitei o timer Alexa quando o plugin está desabilitado, preservando os fluxos de IA dos outros produtos. A política Gastro passou 5/5, ESLint e TSC passaram; o watcher recarregou o processo sem interromper execuções ativas. Health permanece 200 e `/ai/models`, `/codex/queues`, `/cards/ai/merge` retornam 409.
+
+Adendo factual — 2026-12-17: o guard de timer Alexa para a Gastro foi movido à fonte Core e usa `orbitContextRuntime`, preservando os demais runtimes. Core-source `1.19.28` projetado nos quatro hosts; `shared check` sem drift. O reteste final ficou impedido por dependências ausentes e falha DNS do registry; testes anteriores (policy 5/5, lint e TSC) antecedem apenas essa promoção do mesmo comportamento. A conciliação global continua parcial: 52 paths estruturais, pré-flight `NOT_VERIFIED`, OAuth/2FA OLX e integrações ponta a ponta sem validação. Evidências completas e limitações em `ENVIRONMENT_RECONCILIATION_2026-12-17.md`.
+
+Corrigendum de estabilidade — 2026-12-17 13:20 UTC: Core-source **1.19.29** e scaffold manifest 1.19.29 sincronizados com os quatro hosts; UI 1.4.140. `shared check` limpo e gate oficial Forge → Core passou sem gravar recibo: Forge compatibility/projections, host/scaffold 9/9, Core 441 (437 aprovados, 0 falhas, 4 skips), ESLint e build Gastro. Serviços 4/4 health 200; ledgers 4/4 alinhados por arquivos/checksums; Rumo 263/264 aplicadas e íntegras. Rumo não tem consentimentos nutricionais, configurações/conexões Pluggy, chave USDA ou credenciais Pluggy no processo, portanto integrações reais seguem pendentes. O preflight geral continua `NOT_VERIFIED` por estado dirty/live e 52 paths, documentados sem cópia automática. Base estável disponível para desenvolvimento arquitetural; não há commit, deployment nem receipt novo.
+
+### GOAL - 001 — estado conhecido da arquitetura (atualização posterior em 2026-12-17)
+
+O Architecture Registry desta frente contém **104 nós e 25 fluxos** derivados de uma fonte única; o Workspace separa relações estruturais de eventos operacionais. O Forge consulta metadados de sete tabelas persistidas por gateway autenticado, limitados a 100 eventos e a até 30 dias. A interface permite filtrar por Card, execução, componente, agente, modelo e período. No banco DEV consultado a amostra era vazia; nenhuma trajetória ponta a ponta foi comprovada. O estado de cada nó indica cobertura de código, não saúde. `Data Doc/ARCHITECTURE_DIAGRAMS.md` e `Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md` detalham desenho e limites.
+
+`node tools/orbit/cli.mjs preflight --state` produz um recibo PSR **parcial**, somente leitura, do estado conhecido nas fontes: configuração declarada, Core e plugins descobertos, dependências, capabilities, hashes SHA-256 dos arquivos de plugin, resumo verificável das projeções, achados e referência Git. O comando não consulta saúde, banco ou configuração ativa e não compara estado desejado. A captura `Data Doc/GOAL_001_PROJECT_STATE.json` registra 66 plugins Forge, 56 Workspace, 56 Gastro e 60 Rumo; 1.990 projeções passaram e nenhuma divergiu na leitura. O preflight permanece `NOT_VERIFIED` por estado operacional não inspecionado, working tree alterada e **53** diferenças runtime-owned não adjudicadas. O código do PCE/DSR integral e o fluxo de 22 etapas ainda não foram validados; não inferir aprovação do recibo. Core-source atual nesta captura: **1.19.30**; os números anteriores deste arquivo são históricos.
+
+Continuação do Goal: o mesmo recibo marca arquivos de plugin alterados na working tree e percorre inversamente as dependências explícitas do catálogo para identificar dependentes transitivos. Na captura atual: Forge 9 alterados/1 dependente adicional; Workspace 11/0; Gastro 10/1; Rumo 18/2. Essa é uma análise **parcial do PCE**, limitada aos plugins e à fonte Git: `card_contexts` representa referências informativas e não foi transformado em vínculo obrigatório de execução. Não há ainda grafo tipado de dependências entre Cards, precedência semântica, versionamento seletivo nem DSR. O Architecture Registry mantém PSR e PCE como parciais e DSR como planejado; os 25 diagramas foram regenerados.
+
+### GOAL - 001 — grafo determinístico de dependências de Cards (2026-12-17)
+
+O pacote canônico `@orbit/cards-source` **1.1.0** contém `card-dependency-graph.ts`, projetado para Forge, Workspace, Gastro e Rumo. A função pura `analyzeCardDependencies` recebe um snapshot autorizado de Cards com ID e revisão, vínculos tipados (`mandatory`, `contextual`, `informative`, `execution`) e IDs alterados. Ela identifica referências inexistentes ou desatualizadas, duplicatas, autodependências e ciclos nos vínculos obrigatórios/de execução; percorre dependentes transitivos sem recursão; devolve impacto por Card e fonte causal, com sinais separados de revisão, atualização de contexto, revalidação de execução ou aviso informativo. Não grava dados, altera versões nem aciona agentes. Os limites de entrada são 100 mil Cards, 250 mil vínculos e 10 mil IDs alterados.
+
+Esta é **somente a camada de análise** do PCE: não há tabela/endpoint para persistir vínculos de dependência, integração com CVM/DSR, autoridade contextual, precedência semântica ou decisão de versionamento seletivo. `card_contexts` existente permanece referência de contexto e não foi promovido a dependência mandatória. A migração Gastro `card_change_impacts` descreve impacto técnico da clínica, não um grafo genérico entre Cards. O Architecture Registry aponta a fonte canônica do PCE parcial; projeção e 25 vistas sincronizadas. Quatro testes isolados passaram, cobrindo os quatro tipos, ciclos, revisão capturada, vínculos inválidos e cadeia de 12 mil Cards. As APIs Forge, Workspace, Rumo e Gastro passaram no TypeScript após a projeção. O gate oficial e o snapshot de conhecimento são registrados no relatório de consolidação; não inferir operação funcional dos Cards a partir desses testes.
+
+Correção de gate nesta etapa: `coreApprovalSnapshot` agora exclui diretórios transitórios `.next-*` (inclusive `.next-dev`) do hash de fontes. Um processo Web ativo atualizava `apps/web/.next-dev/dev/trace` durante o gate e disparava `core-input-changed` mesmo quando todas as verificações passavam. Os arquivos de fonte e configuração continuam no hash; o teste de scaffold reproduz a escrita do trace e confirma hash estável (9/9 testes). A validação oficial completa após esta correção está registrada em PROGRESS.
+
+### GOAL - 001 — vínculos persistidos de Cards (atualização posterior em 2026-12-17)
+
+O pacote canônico `@orbit/cards-source` avançou para **1.2.4** e o plugin Cards declara versão **1.1.0**. A migration aditiva `314_card_dependencies.sql` cria `card_dependency_sets` (revisão otimista independente) e `card_dependencies` (tipo e revisão capturada do Card referenciado), com FKs e índice reverso. O serviço `cards-dependencies.ts` é projetado nos quatro runtimes e registrado nas APIs Forge, Workspace, Rumo e Gastro. Contrato autenticado: `GET /cards/:id/dependencies` lista vínculos visíveis e revisão; `PATCH /cards/:id/dependencies` substitui o conjunto mediante `expectedCardRevision`, `expectedDependencyRevision` e `dependencies: [{cardId,kind}]`; `GET /cards/:id/dependencies/impact` calcula dependentes transitivos visíveis e anomalias relevantes. A edição exige `boards.write` no Card de origem, acesso aos Cards alvo, compara revisões, serializa edições de grafo por lock transacional, rejeita ciclos bloqueantes e evita escrita/auditoria se o conjunto não mudou. Vínculos antigos inacessíveis bloqueiam a edição para evitar remoção silenciosa. A análise percorre somente o subgrafo legível pelo ator, inclusive nos elos intermediários, e limita a 100 anomalias retornadas com contagem e sinalização de truncamento. Não há criação automática de versões de Cards nem alteração de `card_contexts`.
+
+As quatro APIs passaram no TypeScript após a projeção. Testes locais do serviço 5/5 e do grafo 4/4 passaram. Em PostgreSQL DEV, a migration foi executada duas vezes em tabelas temporárias e revertida, validando idempotência e restrições; outro teste com o serviço real e tabelas temporárias validou escrita, no-op, revisão obsoleta e impacto antes do filtro de subgrafo. A migration 314 foi aplicada e verificada nos bancos **Forge e Workspace**; antes da aplicação era a única pendência de seus ledgers. Os bancos Rumo (5435) e Gastro (5436) não responderam e, portanto, neles a migration está somente projetada em arquivo, sem aplicação operacional comprovada. Nas APIs vivas Forge/Workspace a rota sem autenticação respondeu 401. O Architecture Registry contém agora **105 nós e 25 vistas**, incluindo `card_dependencies` parcial ligado ao PCE. Não houve login autenticado nem teste de UI; a conciliação PCE/CVM/DSR, autoridade contextual, precedência semântica e integração das 22 etapas permanecem parciais. Resultados finais do gate, do PSR e do snapshot estão em `PROGRESS.md`.
+
+
+### Atualização posterior — histórico de vínculos Cards 1.2.5
+
+O pacote canônico Cards 1.2.5 adiciona a migration 315 e GET /cards/:id/dependencies/history nos quatro hosts. Cada substituição efetiva de vínculos grava, na mesma transação, uma linha imutável com revisão do conjunto, revisão do Card de origem, ator, instante e snapshot JSON dos vínculos com revisões capturadas. Uma edição idêntica não cria versão. A consulta exige acesso ao Card de origem e omite destinos históricos inacessíveis ou apagados, apresentando apenas sua contagem. Esse histórico preserva decisões de dependência, mas ainda não vincula a execução de um Card à revisão do conjunto nem cria nova card_revision a cada edição; CVM continua parcial.
+
+A topologia operacional foi confirmada pelos processos ativos: Forge/Workspace usam orbit_native_dev/orbit_native_prod e Gastro/Rumo usam orbit_gastro_oceanica/orbit_rumo, todos no PostgreSQL local da porta 5433. A indicação anterior das portas 5435/5436 era uma suposição incorreta, agora corrigida. As migrations 314 e 315 constam dos quatro ledgers e as três tabelas de dependência existem nos quatro bancos; 314 já estava aplicada nos dois bancos nativos, enquanto 314+315 foram aplicadas em Gastro/Rumo e 315 nos nativos nesta etapa. Nenhum registro clínico ou de negócio foi alterado. As quatro APIs responderam /health com 200 e a nova rota sem autenticação com 401. Testes focados, TypeScript das quatro APIs, projeção compartilhada, 25 diagramas e gate Forge → Core passaram. Não houve chamada autenticada de edição/leitura nem teste visual; PCE/DSR e jornada integral permanecem não validados.
+
+
+
+### Atualização posterior — telemetria das revisões de Cards
+
+O Forge normaliza agora um oitavo tipo de fonte persistida para OAM: card_dependency_history. A consulta expõe somente metadados de revisão (ID de Card, revisão, instante e estado recorded), sem conteúdo dos vínculos, ator ou credenciais. O filtro card_dependencies atravessa Workspace, gateway Forge e painel, e o nó do Architecture Registry foi ligado à vista de observabilidade. O evento não tem run_id nem project_id nessa fonte; nenhuma correlação de execução ou produto foi inferida. Uma inserção temporária no banco Forge, revertida na mesma transação, apareceu corretamente na consulta; isso prova o SQL e o mapeamento do coletor, mas não uma operação real de usuário.
+
+
+
+### Atualização posterior — vínculo de dependências com execuções
+
+Core source 1.19.33 oferece uma extensão opcional de snapshot na execução, sem importar Cards ou exigir o plugin. Cards source 1.2.7 fornece o contribuidor card_dependencies nos quatro hosts. No enfileiramento, a mesma transação captura a revisão do conjunto, quantidade e hash do conteúdo; o run registra apenas esse descritor em input.execution_snapshots, sem IDs dos Cards relacionados. Cards exige que a revisão aponte para o histórico imutável correspondente. Referências obrigatórias, contextuais ou de execução desatualizadas bloqueiam a captura. A verificação recusa alteração da revisão/hash antes da execução local e na autorização remota pelo Workspace; contribuidor ausente falha fechado. A ordem de locks foi alinhada para Card e depois advisory lock global, evitando inversão com o enfileiramento. Runs anteriores, sem descritor, continuam legíveis.
+
+Essa associação é parcial para CVM/PCE: não cria sucessão de demandas, não versiona automaticamente Cards afetados, não incorpora semântica de autoridade e não comprova a trajetória de 22 passos. A captura e a verificação foram testadas contra o PostgreSQL Forge sem persistir novo run; não houve execução real do Codex com vínculos.
+
+### Atualização posterior — edição de dependências na faceta Desenvolvimento
+
+`@orbit/ui-source` 1.4.141 projeta o painel de vínculos em `card-facets.tsx` para os quatro produtos. Ele fica dentro da aba Desenvolvimento dos Cards comuns; não cria uma terceira faceta e não aparece nos registros gerenciados que já usam o fluxo próprio. O usuário escolhe um quadro legível, um Card e o tipo de relação; pode editar/remover o rascunho, salvar com as duas revisões otimistas, reconciliar referências desatualizadas, consultar impacto e histórico. A API continua responsável pela autorização, validação do grafo e ocultação de destinos históricos inacessíveis. Em conflito 409, o rascunho é preservado e a revisão atual é recarregada.
+
+Evidência: TypeScript Web dos quatro produtos, `shared check`, 25 vistas do Architecture Registry e gate oficial Forge → Core passaram após alinhar `uiVersion` do manifesto candidato do scaffold. A interação autenticada, a apresentação visual e o desempenho da análise em grafos grandes não foram testados. O painel não altera regras clínicas do Gastro. PSR estático permanece `NOT_VERIFIED` e não representa disponibilidade operacional ou conclusão do PCE/DSR.
+
+### Atualização posterior — sucessão imutável de demandas e observabilidade
+
+**Implementado:** `@orbit/cards-source` 1.2.10 adiciona `cards-succession.ts` e a migration aditiva `316_card_successions.sql` aos quatro runtimes. Uma demanda pode apontar para uma única sucessora existente; a sucessora pode, por sua vez, ter sua própria sucessora. A API `GET /cards/:id/succession` lê predecessora e sucessora; `POST /cards/:id/succession/successor` vincula dois Cards com motivo, revisões capturadas e ator. A gravação exige permissão de escrita em ambos, revisões atuais, ausência de vínculos conflitantes e ausência de ciclo; é serializada em transação. O ledger rejeita `UPDATE` e `DELETE` no banco. IDs históricos não têm FK para `cards`, de modo que uma exclusão definitiva não apaga a relação; a API só revela o outro Card e o motivo enquanto o ator consegue lê-lo. A UI source 1.4.143 expõe o fluxo na faceta Desenvolvimento, com seleção por quadro, motivo e recuperação do rascunho em conflito. Não cria Card automaticamente nem altera regras clínicas.
+
+**Observabilidade:** o Forge lê metadados de `card_successions` como nona fonte do OAM. Uma relação gera dois eventos de vista, `predecessor_replaced` e `successor_registered`, para que filtros por qualquer ponta do vínculo encontrem a ocorrência; a contagem de eventos não equivale à contagem de relações. O motivo, o ator e o outro ID não entram na consulta OAM. O Architecture Registry passou a 106 nós e mantém 25 vistas projetadas. Somente o banco Forge alimenta hoje essa fonte OAM; eventos dos bancos Rumo, Gastro e Workspace não são agregados por ela.
+
+**Validado:** migration 316 e checksum presentes nos quatro bancos locais; gatilho de imutabilidade rejeitou alteração e exclusão em transação revertida. Testes focados 6/6, TypeScript API/Web nos quatro produtos, lint focal, rota não autenticada 401 nas quatro APIs, consulta OAM com evento temporário observada pelos dois Cards e revertida, `shared check`, 25 diagramas e gate oficial Forge → Core (438 aprovações/4 skips) passaram. Não houve teste autenticado de vinculação, inspeção visual nem execução real vinculada à sucessão. O CVM segue parcial: sucessão explícita existe, mas versionamento seletivo, decisões completas por versão e reconciliação PCE/DSR permanecem abertos.
+
+### Atualização posterior — recibo de decisões por execução
+
+O Core source **1.19.35** passou a capturar `input.execution_decision` na mesma transação que cria o run e persiste seu manifesto de contexto. O recibo contém revisão do Card, revisão/hash da faceta Desenvolvimento, agente **configurado** (ou ausência dele), executor, ação, hash da configuração, ID/hash do manifesto, hashes do contexto e prompt e referências versionadas/hash das fontes selecionadas. Ele não copia o texto da demanda, as regras ou o prompt. Sua integridade é calculada sobre os campos do recibo e revalidada antes da execução local e da autorização Workspace→Forge. Runs anteriores sem recibo permanecem legíveis como legado. A migration aditiva `317_execution_decision.sql` impede alteração ou remoção posterior do recibo, permitindo enriquecer outros campos de `input`.
+
+**Limite de evidência:** o adaptador Codex não fixa nem relata ao Core o modelo efetivamente consumido; o recibo grava `model.id=null` e `unverified_by_codex_adapter`, sem atribuir um modelo por inferência. Para ações de plugin, o campo é `not_applicable`. O agente registrado representa configuração, não prova de qual agente interno do provedor executou o trabalho. O manifesto preserva referências e hashes; não prova sozinho o consumo pelo modelo. Não há ainda versionamento seletivo integral do CVM nem execução autenticada de ponta a ponta.
+
+**Validação desta etapa:** três testes focados passaram; TypeScript das quatro APIs, `shared check`, `git diff --check` e 25 vistas passaram. Migração 317 e checksum idêntico aplicados nos quatro bancos locais; testes transacionais com rollback confirmaram recusa de alteração do recibo e permissão de enriquecimento. Gate oficial Forge → Core aprovado: 441 testes Core passaram, 4 ignorados, zero falhas; scaffold e lint/build Gastro passaram. Não houve login, alteração de regra clínica, reinício manual, commit ou PR.
+
+Recibos de fonte posteriores: PSR `NOT_VERIFIED` (238 plugins, 2.026 projeções alinhadas, 53 diferenças runtime-owned, main/71ba64f, 876 entradas Git no instante); snapshot lexical com 3.944 fontes atuais, zero divergências e aprovação `not-reviewed`. As contagens anteriores acima são checkpoints históricos.
+
+O Forge também projeta um evento OAM `orchestrator/decision_captured` no instante de criação de cada `card_runs` que contém recibo. Ele é uma segunda vista do mesmo run, não uma execução adicional, e não expõe fontes, prompt, modelo ou configuração. Uma consulta com run sintético em tabela temporária retornou `decision_captured` e `queued` sob filtros de Card/run; a transação foi revertida. TypeScript e lint focal Forge passaram. A fonte continua restrita ao banco Forge e o estado `recorded` não equivale à verificação do consumo pelo modelo.
+
+### Atualização posterior — modelo selecionado e execução pela faceta Desenvolvimento
+
+Core source **1.19.38** e UI source **1.4.145**. A UI dos Cards comuns consulta `/ai/models`, oferece os modelos disponíveis pela API e envia a escolha ao criar o run. A criação passou a incluir `expected_development_facet_revision`, obrigatória na API, obtida da faceta Desenvolvimento atual. O servidor valida o identificador, associa a escolha à chave idempotente e persiste `input.selected_model` junto ao recibo `execution_decision`. O adaptador Codex transmite a escolha por `codex exec --model`; o dispatcher remoto Workspace→Forge também a transporta e valida no digest. Replays da mesma chave com outro modelo são recusados. O recibo distingue `selected_for_codex_cli` de `unverified_by_codex_adapter`, e o detalhe do run mostra a seleção. A seleção não prova qual modelo foi consumido internamente pelo provedor. Sem catálogo, o CLI usa seu padrão, sem ID inventado.
+
+O OAM Forge inclui o modelo selecionado nos eventos de run `decision_captured`, `queued` e logs, permitindo filtro por modelo quando há seleção explícita. Consulta SQL com run sintético e rollback confirmou dois eventos para o modelo escolhido e zero para outro modelo. Isso não representa tráfego real nem agregação dos bancos dos demais produtos. Validação: TypeScript API/Web dos quatro produtos; gate oficial com 443 testes Core aprovados, 4 ignorados, 0 falhas; scaffold 9/9, lint/build Gastro, `shared check`, `git diff --check` e 25 diagramas aprovados. Não houve run autenticado nem comprovação de consumo do modelo.
+
+Recibos desta atualização: PSR `NOT_VERIFIED`, 238 plugins, 2.026 projeções sem drift, 53 diferenças runtime-owned, main/71ba64f e 911 entradas Git no momento da captura. Snapshot lexical renovado com 3.944 fontes atuais, nenhuma alterada/indisponível, aprovação `not-reviewed`.
+
+### Atualização posterior — observabilidade de execuções remotas e permissões Cards
+
+O OAM no Forge consulta também `workspace_codex_runs` e `workspace_codex_run_logs`, já persistidos pelo despacho Workspace→Forge. Os eventos recebem `product=workspace`, ID do Card/run/projeto de origem, revisão, fase, estado e duração conhecida. Modelo solicitado e agente configurado vêm do snapshot assinado do despacho; o Core source **1.19.39** adiciona `agent` opcional a esse contrato, sujeito ao digest e à validação de identificador. O evento não revela prompt, mensagem de log ou resultado. A UI do Workspace oferece filtro por produto Forge/Workspace e identifica a origem na trajetória e no nó do mapa. O Architecture Registry ganhou o nó das execuções remotas, com 25 vistas regeneradas. Somente os runs **remotos** do Workspace presentes no banco Forge são abrangidos; runs locais do banco Workspace e eventos de Rumo/Gastro ainda não são ingeridos.
+
+Uma consulta com a credencial da API Forge revelou `permission denied` em `card_dependency_history`; `card_successions` também estava sem leitura. Isso fazia o UNION do OAM inteiro responder `unavailable`, inclusive para fontes válidas. A auditoria mostrou que Forge/Workspace tinham acesso às tabelas da migration 314, enquanto Gastro/Rumo não tinham acesso às quatro tabelas Cards 314–316. O script `tools/orbit/dev-db-cutover/goal001-cards-runtime-acl.sql` foi aplicado aos quatro bancos locais. Ele concede operações usadas pelos serviços: leitura/inserção/atualização do conjunto, leitura/inserção/exclusão dos links, leitura/inserção do histórico e da sucessão. As duas tabelas de histórico não receberam UPDATE/DELETE para os papéis de aplicação. As tabelas 314 já possuíam permissões mais amplas em Forge/Workspace; o reparo não as revogou. O script deve acompanhar novas instalações executadas por papel administrador, pois a migration aplicada isoladamente não concilia ACL quando seu executor difere do papel da API.
+
+Depois do reparo, consulta OAM com execução remota sintética em tabelas temporárias retornou `available`, duas fases Workspace sob filtros combinados de produto/modelo/agente e zero eventos para o filtro Forge; transação revertida. Consulta viva somente de agregados das últimas 24 h retornou `available` para ambos os produtos e zero eventos na amostra. Isso prova a consulta e as permissões, não tráfego de usuário. Quatro verificações de ACL passaram com 14 afirmações cada; TypeScript dos quatro backends e Web Workspace, lint focal, `shared check`, 25 fluxos, `git diff --check` e gate oficial Core (443 aprovações/4 skips/0 falhas) passaram. Não houve reinício, execução autenticada, commit ou PR.
+
+Recibos renovados após a alteração: PSR `NOT_VERIFIED`, main/71ba64f, 238 plugins, 2.026 projeções sem drift, 53 diferenças runtime-owned e 912 entradas Git na captura. Snapshot lexical: 3.945 fontes atuais, zero alteradas/indisponíveis, aprovação `not-reviewed`. Esses recibos não atestam saúde ou fluxos autenticados.
+
+### Atualização posterior — fonte nativa Workspace no OAM
+
+O Forge mantém a consulta às execuções Workspace que ele próprio despacha e acrescenta uma leitura **somente de metadados** do banco Workspace pelo gateway privado assinado. `workspace-native-observability.ts` lê `card_runs`, `card_run_logs` e `card_ai_runs`, com filtros de Card, run, componente, agente, modelo e janela de 1/24/168/720 horas, limitando a amostra a 100 eventos. Runs com marcador `metadata.forge_remote` são excluídos da fonte nativa para evitar contagem dupla com `workspace_codex_runs` do Forge. Nenhum prompt, conteúdo de log ou credencial compõe a resposta. A operação remota exige assinatura, nonce e `monitoring.read` para a conta ativa indicada pelo Forge; identidade ausente/desativada é recusada. O Core source **1.19.40** oferece somente o cliente genérico do gateway e preserva respostas 401; a política de OAM permanece nos produtos.
+
+O Forge mescla as fontes por horário, reaplica o limite de 100, calcula contagem da amostra e expõe `sourceStatus` por fonte. Quando uma fonte falha, `partial` explicita a lacuna em vez de aparentar cobertura integral; a UI Workspace mostra esse estado e separa o nó das execuções nativas do nó dos despachos remotos. O mapa estrutural e o JSON público foram regenerados nas 25 vistas. A amostra viva de 24 horas retornou `available` e zero eventos para os filtros Forge e Workspace; isso valida a comunicação, não uma execução real de usuário.
+
+Evidências: consulta PostgreSQL em tabelas temporárias com rollback retornou run e log nativos e excluiu run remoto; gateway assinado aceitou leitura autorizada e rejeitou identidade inexistente com 401; cadeia Workspace→Forge→Workspace retornou ambas as fontes disponíveis; teste de fusão 2/2, TypeScript Forge/Workspace/Gastro/Rumo API e Workspace Web, lint focal, `shared check`, projeção 25/25 e `git diff --check` aprovados. Permanecem fora desta coleta os bancos Rumo/Gastro, correlação de todas as fontes nas 22 etapas e validação visual/autenticada por usuário. As afirmações históricas acima descrevem o checkpoint anterior e são substituídas por este estado para a fonte nativa Workspace.
+
+Gate Forge → Core após Core 1.19.40: scaffold 9/9, testes Core 443 aprovados/4 ignorados/0 falhas, reconciliação e projeções Forge, contrato host e lint/build Gastro aprovados. A primeira tentativa foi bloqueada pelo manifesto candidato ainda em 1.19.39; após atualização a 1.19.40, o gate passou. Recibos finais: PSR `NOT_VERIFIED`, 238 plugins, main/71ba64f, 919 alterações Git no instante da captura; inventário lexical 3.945 fontes atuais, 0 alteradas/indisponíveis, aprovação `not-reviewed`. O estado `NOT_VERIFIED` não é contraditório com o gate: o PSR não atesta comportamento funcional integral.
+
+Correção adicional: um run Workspace com `forge_remote.state=dispatch_failed` não tem cópia operacional no Forge. A fonte nativa preserva run e logs desse estado; apenas os despachos sem falha são excluídos para evitar duplicidade. Consulta em tabelas temporárias com rollback retornou quatro eventos esperados (run/log nativos e run/log da falha) e nenhum do despacho espelhado. TypeScript e lint do adaptador passaram. Recibo lexical final: 3.947 fontes atuais, zero alteradas/indisponíveis, aprovação `not-reviewed`; PSR recapturado `NOT_VERIFIED` com 919 entradas Git.
+
+Fronteira restante: Rumo e Gastro possuem o código compartilhado do protocolo de gateway, porém seus `main.ts` não montam um endpoint de leitura OAM, e o Forge não dispõe de origem/segredo de serviço específico para consultá-los. Por isso a amostra `product=workspace` cobre apenas Workspace e seus despachos no Forge; não se deve inferir telemetria dos demais bancos. Integrá-los exige contrato assinado e configuração operacional própria por produto, mantendo os bancos separados.
+
+### Atualização posterior — fontes OAM de Rumo e Gastro
+
+O pacote opcional `@orbit/observability-source` 1.0.0 projeta o contrato e o adaptador SQL somente leitura para Rumo e Gastro. Os dois produtos agora montam `/internal/forge/observability` com HMAC, público e caminho próprios, nonce persistido na migration Core **318**, conta local ativa e `monitoring.read`. O Forge consulta cada produto por origem e segredo independentes e mescla metadados de `card_runs`, `card_run_logs` e `card_ai_runs` aos eventos Forge/Workspace. Cada evento carrega a origem; filtros de produto, Card, run, componente, agente, modelo e janela são aplicados antes da amostra de 100. O Forge elimina IDs repetidos e devolve `sourceStatus` por fonte, inclusive quando uma leitura falha. O Core **1.19.42** contém somente transporte assinado configurável e a tabela genérica de nonce; a coleta especializada permanece opcional, fora do host Core. O Workspace aceita os filtros Rumo/Gastro, apresenta fontes indisponíveis e tem nós próprios para as duas fontes nas 25 vistas do Architecture Registry. Não se transportam prompt, corpo de log, credenciais ou dados clínicos.
+
+O contrato foi validado por três testes do gateway (HMAC, replay, separação de caminho/público) e quatro testes da fusão, sem vazamento de campo desconhecido. TypeScript das APIs Forge, Rumo, Gastro, Workspace e Web Workspace e lint focal passaram. A migration 318 foi aplicada com checksum e privilégio verificados nos quatro bancos isolados. Consulta read-only sob os papéis reais de Rumo/Gastro retornou amostra vazia em 24 h; consultas sintéticas em tabelas temporárias com rollback retornaram três eventos por produto e confirmaram filtro de modelo. Gate Forge → Core após 1.19.42 passou: scaffold 9/9, Core 443 aprovados/4 ignorados/0 falhas, reconciliação/projeção Forge, contrato host e lint/build Gastro. `shared check` e 25 diagramas estão alinhados.
+
+**Limite operacional observado:** as três configurações `.env` receberam origens locais e segredos distintos com permissões `600`, mas os processos de Rumo/Gastro já ativos ainda não carregaram essas variáveis; a tentativa assinada retornou 403. O código e a consulta SQL foram validados, porém o fluxo de serviço vivo Forge→Rumo/Gastro **não** está validado. As instruções de produto impedem reinício automático sem pedido explícito de ciclo de vida. Nenhum serviço foi reiniciado nesta etapa. A seção anterior descreve o checkpoint antes dessa implementação.
+
+Recibos desta etapa: PSR `NOT_VERIFIED`, main/71ba64f, 946 alterações Git na captura e 238 plugins; índice/snapshot lexical 3.957 fontes atuais, zero alteradas/indisponíveis, autoridade `source-evidence-only`, aprovação `not-reviewed`. O parser do contrato aceitou pedido válido e recusou quatro formas inválidas em teste focal. Estes recibos comprovam integridade de fontes, não a resposta viva 403.
+
+### Atualização posterior — séries e indicadores persistidos do OAM
+
+A consulta de cada origem agora materializa os metadados filtrados uma vez por requisição e devolve dois resultados distintos: até 100 eventos recentes para investigação e métricas agregadas de todos os **eventos instrumentados** na janela. O agrupamento é por produto/componente e hora (1/24 h) ou dia (168/720 h), com volume, estados `failed/error/denied/rejected`, durações conhecidas e média. A consulta é somente leitura nos bancos isolados. O adaptador opcional `@orbit/observability-source` está na versão 1.0.2; Forge normaliza e valida os agregados assinados; Workspace mostra tabela e série, informando fontes sem métricas. `countsAre: sample` continua a qualificar a contagem da lista recente.
+
+O total corresponde a **eventos** (incluindo logs), não a execuções ou operações únicas. Médias excluem duração desconhecida ou negativa e agregam médias de buckets já arredondadas. Ainda não há indicadores para todo componente do GOAL, tráfego por aresta, recursos, tokens, custos, ferramentas e contexto quando as fontes atuais não os registram. Código, TypeScript, lint, testes focais e SQL local foram verificados; nenhum novo binário foi carregado nos serviços ativos. O 403 do fluxo Forge→Rumo/Gastro continua sendo a última evidência operacional dessa ligação. Não declarar a visão federada viva como validada.
+
+### Verificação operacional posterior — quatro origens disponíveis
+
+O limite operacional do checkpoint anterior foi resolvido. As unidades systemd Rumo/Gastro usam os arquivos `.env` da raiz de cada produto, mas seus watchers haviam iniciado antes da inclusão das variáveis de observabilidade e propagavam ambiente antigo aos filhos. Com zero execuções de cartão ativas nas quatro bases, as duas unidades foram reiniciadas. O gateway assinado Forge→Rumo/Gastro respondeu 200; a cadeia Workspace→Forge→quatro fontes retornou estados `available` para eventos e métricas. O endpoint autenticado do Workspace respondeu 200 em 24 h e 720 h; na janela de 720 h mostrou 12 eventos Workspace tanto na amostra quanto no agregado. Rumo/Gastro responderam sem eventos observados nessa janela. O 403 anterior é histórico; renderização visual e jornada integral do GOAL permanecem sem prova.
+
+### Verificação reproduzível do OAM
+
+O comando `node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 720` em `tools/orbit/observability.mjs` envia pedido assinado ao Forge, que autoriza o ator e consulta as quatro fontes. Aceita `--actor-email <email>` em vez do e-mail de bootstrap. Retorna somente estados, quantidade de eventos recentes, buckets e total de eventos na janela; não retorna corpos dos eventos, credenciais ou prompt. A fonte de configuração é o `.env` privado da API Workspace. `tools/orbit/observability.test.mjs` valida assinatura, origem e higienização do resumo (2/2). A execução viva passou com 4/4 fontes e 12 eventos na janela de 720 h. Uma resposta bem-sucedida comprova contrato e disponibilidade naquele instante, não a renderização visual.
+
+### Conciliação de watchers por produto
+
+`apps/api/dev-watch.mjs` é gerido pelo runtime no reconciliador. O Forge verifica também `workspace_codex_runs` antes de trocar o processo; Rumo/Gastro não possuem essa tabela. Portanto, igualdade com a baseline gerada não torna a versão Forge aplicável automaticamente aos produtos. `tools/orbit/reconcile.mjs` exclui esse caminho de `safeUpdates` e rejeita allowlist explícita inelegível. Auditoria Rumo←Forge: zero caminhos seguros e 23 divergências intencionais com drift. Essa regra resolve a classificação perigosa; a conciliação restante ainda está pendente.
+
+O verificador do OAM normaliza estados de origem antes de imprimir o resumo; qualquer estado desconhecido aparece como `missing`. A consulta viva após a mudança manteve quatro fontes disponíveis e 12 eventos agregados em 720 h.
+
+### OAM para operações OLX do Rumo
+
+`products/rumo/app/apps/api/src/rumo-marketplace-observability.ts` compõe o adaptador genérico de execuções com a leitura de transições do ledger OLX. O componente `marketplace` representa eventos `rumo_sale_operation_events`, com tipo `olx_<kind>`, estado, instante, ID da operação e vínculo opcional a Card/projeto efetivo. Cada transição conta como evento; não há inferência de operação única nem exposição de dados do anúncio. Forge normaliza esses metadados, Workspace aceita o filtro e o mapa liga o componente ao nó `olx`. Contrato opcional 1.0.3 sincronizado; consulta assinada e rota autenticada responderam 200 com fonte disponível, mas sem eventos OLX reais na janela. SQL temporário revertido comprovou 2 eventos, 1 falha e correlação. A implementação não comprova fluxo OLX externo ou interface visual.
+
+### Ledger de estados do chat OLX
+
+`319_rumo_olx_message_telemetry.sql` adiciona `rumo_olx_message_events` com apenas `message_id`, `direction`, `state`, `created_at` e ID técnico. Gatilhos no INSERT e em UPDATE real de status persistem a transição na mesma transação da mensagem. O ledger é removido com a mensagem por FK em cascade. A consulta `rumo-marketplace-observability.ts` une esse ledger ao das operações sem ler `body` ou credenciais; fase `olx_chat_incoming/outgoing`, componente `marketplace`, `run_id=null` e vínculo opcional ao Card/projeto. A migration 319 está aplicada no banco Rumo, sem outras pendentes. Testes revertidos provaram transições e agregação; a consulta viva HTTP 200 estava vazia na janela. Estado mutável de sessão não é tratado como histórico.
+
+### DSR declarativo parcial
+
+`tools/orbit/desired-state.mjs` implementa comparação somente leitura entre uma especificação desejada JSON (`dsr inspect --spec <caminho relativo>`) e o PSR de fontes. A especificação identifica autoridade declarada e origem; versões dos pacotes, portas, versões/dependências/capacidades de plugins e projeções são confrontadas com evidências. Discrepâncias e ações são recibos de revisão, sem autorização de escrita. Revisões de plugins seguem as dependências declaradas, com ciclos sinalizados sem ordem inventada. Sem `--spec`, a intenção e o PSR derivam ambos de `orbit.workspace.json`: o estado `DECLARATION_SELF_CHECK` indica apenas coerência interna, não satisfação de um objetivo independente. O CLI real retornou zero discrepâncias, `psrStatus:NOT_VERIFIED` e `liveState:NOT_VERIFIED` em main/71ba64f; cinco testes focais passaram. Architecture Registry marca DSR como parcial em 25 vistas. Permanecem ausentes a leitura de demandas de Cards, o confronto com funcionalidades/estado vivo e o ciclo de conciliação. As menções anteriores a DSR “planejado” neste documento são checkpoints históricos.
+
+### OAM de dependências e sucessões nos quatro produtos
+
+O Forge já consultava `card_dependency_history` e `card_successions`. `workspace-native-observability.ts` e o pacote opcional `@orbit/observability-source` 1.0.4 estendem a mesma leitura a Workspace, Rumo e Gastro. Os eventos têm componente `card_dependencies` ou `card_succession`; uma sucessão produz fases `predecessor_replaced` e `successor_registered`, vinculadas ao respectivo Card. Apenas metadados entram no gateway; `reason`, conteúdo e autor não entram. Em tabelas temporárias revertidas, cada banco retornou 3 eventos, 2 grupos de métrica e seleção correta por Card sucessor. O gateway ativo manteve as quatro fontes disponíveis, mas os 12 eventos reais da janela eram de outras classes. Assim, há prova de consulta e contrato, sem prova de evento real de sucessão interproduto.
+
+### PSR observado e DSR com exigência externa
+
+`preflight --state --observe --actor-bootstrap` adiciona evidência OAM autenticada e temporária ao PSR; os campos de saúde de serviço, plugin e banco continuam não inspecionados. O DSR aceita `--observe` e requisitos opcionais `telemetry.sourceAvailable`/`metricsAvailable`, e diferencia não observado de indisponível. A especificação `GOAL_001_OBSERVABILITY_DESIRED_STATE.json` foi derivada do Goal do usuário, não da configuração runtime. O recibo `GOAL_001_OBSERVABILITY_RECONCILIATION.json` mostra `DESIRED_CHECKS_ALIGNED` para disponibilidade das quatro fontes e métricas, zero discrepâncias, `psrStatus:NOT_VERIFIED`, `liveState:OAM_PARTIALLY_OBSERVED` e `promotionReady:false`. A observação não prova saúde integral nem satisfação de outras exigências do Goal. O `authority:approved` do JSON é declaração de origem, não atestado automático de aprovação.
+
+### Configuração persistida e estado efetivo dos plugins
+
+`tools/orbit/plugin-state.mjs` acrescenta ao PSR uma consulta opt-in (`preflight --state --plugin-config`) das tabelas `plugin_settings` e `plugin_installations`. A transação é `READ ONLY` e o recibo usa autoridade `database-overrides-only`: valores guardados não comprovam o `PluginRegistry` em memória, inicialização, rotas ou providers. O CLI identifica IDs sem definição nos contratos estáticos. Forge e Workspace seguem links de `.env` somente quando apontam para o diretório de configuração Órbita do usuário ou o próprio produto; Rumo e Gastro usam seus arquivos de produto. A saída não contém URL ou credencial.
+
+No probe de 2026-12-18 00:08 UTC, os quatro bancos responderam e todos continham `collections` em `plugin_settings`, com `enabled=false`, enquanto o catálogo atual não contém esse plugin. O bootstrap ignora IDs desconhecidos; por isso a linha é evidência de configuração legada, não de recurso ativo. A preservação dos dados impede limpeza automática dessa linha. `GOAL_001_PROJECT_STATE_PLUGIN_CONFIG.json` é o recibo; `livePluginState` segue `not-inspected` e o PSR geral `NOT_VERIFIED`. A inspeção autenticada do catálogo vivo continua necessária.
+
+### Catálogo vivo autenticado e conciliação de overrides
+
+`tools/orbit/plugin-state.mjs` também implementa `preflight --state --live-plugins`: autentica com as credenciais ROOT já configuradas localmente, descarta a resposta completa e emite apenas metadados de `/plugins`. A opção separa `livePluginState` do override persistido e compara `configuredEnabled` apenas para IDs visíveis nas duas fontes. O recibo `GOAL_001_PROJECT_STATE_LIVE_PLUGINS.json` registra 4/4 APIs disponíveis, 25/25 overrides visíveis coincidentes, zero diferenças de versão e OAM 4/4. Forge tem 61 plugins visíveis (43 ativos), Workspace 35 (35), Gastro 31 (31) e Rumo 37 (37).
+
+O ID `filesystem` em todos os catálogos vivos não é uma definição desconhecida: `packages/orbit-core/src/execution/execution.service.ts` o registra a partir de `registries.ts` dentro do serviço de execução, fora do scanner de `main.ts`/plugins. Em contraste, `collections` está somente no banco, desativado e sem definição. Ausência de `alexa-orbit`, `meta-whatsapp-assistant`, `ai` ou `vault` no endpoint visível não prova desinstalação; o próprio endpoint filtra plugins ocultos. Comparações usam instantes diferentes e não cobrem instalação de plugins ocultos ou funcionamento de providers. Por isso `NOT_VERIFIED` permanece correto para o PSR integral.
+
+### DSR com condição de habilitação observada
+
+`tools/orbit/desired-state.mjs` admite `plugins[].enabled` booleano e `dsr inspect --live-plugins`. A condição usa `observed.livePluginState` do PSR, sem inferir a habilitação a partir de arquivos ou overrides. Se não há catálogo autenticado, emite `plugin-live-not-observed`; se o ID não está na rota visível, `plugin-not-visible`; se o estado difere, `plugin-enabled` com evidência do catálogo e ação de revisão sem execução. A proposta `GOAL_001_PLUGIN_STATE_PROPOSAL.json` usa Cards habilitado nos quatro produtos, com autoridade `proposal`. A leitura real encontrou zero discrepâncias, mas o resultado `GOAL_001_PLUGIN_STATE_RECONCILIATION.json` conserva `psrStatus:NOT_VERIFIED` e `promotionReady:false`. Não é atestado do ciclo DSR completo.
+
+### Snapshot de dependências transitivas e causalidade do PCE
+
+`packages/orbit-cards/src/cards-dependencies.ts` define o snapshot schema 2 de execução. O serviço mantém o hash direto e acrescenta `transitiveCount`/`transitiveHash` das arestas alcançáveis por vínculos não informativos. Inclui revisão capturada e revisão atual de cada destino. A CTE usa `UNION` para limitar repetição de nós, inclusive quando vínculos contextuais têm ciclos. Em caso de referência obsoleta, `captureForExecution` e `verifyExecutionSnapshot` recusam a execução. Quando a relação indireta já foi atualizada, um snapshot schema 2 anterior ainda diverge pelo hash da cadeia. Schema 1 conserva compatibilidade e valida a obsolescência atual, com cobertura histórica limitada às relações diretas. O executor do Core consome o contribuidor nos pontos de validação existentes. O hash não registra conteúdo, autor ou IDs brutos no run.
+
+`card-dependency-graph.ts` mantém propagação de impacto por tipo e fornece `causes` com `sourceCardId`, `previousCardId`, `kind` e `distance`, uma trajetória curta determinística por origem. O painel `card-facets.tsx` mostra causa direta/indireta e predecessor, usando o mesmo escopo de leitura do grafo. A implementação canônica Cards 1.2.12 e UI 1.4.146 está nas quatro projeções. SQL real com tabelas temporárias e rollback confirmou a cadeia, ciclo, exclusão do ramo informativo e rejeição de revisão indireta obsoleta em todos os bancos. Os bancos reais tinham zero vínculos; não há validação da trajetória completa em run ou interface renderizada.
+
+### Reconciliação de conhecimento de engenharia com histórico
+
+`tools/orbit/knowledge.mjs` e `tools/orbit/knowledge-reconciliation.mjs` oferecem `knowledge reconcile --milestone <id> --key <id> --baseline <snapshot.json> --source <arquivo> [--contract <arquivo>] [--context-source <arquivo>] [--write]`. A entrega revisada fornece afirmações `--change`; o verificador confere a revisão atual, evidências dos requisitos, checks recentes e cobertura de cada referência. O registro conserva comparações de SHA-256 contra a baseline, hashes dos critérios/revisão, fingerprints e evidências dos checks, HEAD observado e indicação de alterações locais. A publicação é idempotente e encadeia revisões sem sobrescrever registros anteriores. A origem da afirmação é uma revisão de entrega, com autoridade `delivery-review-receipt`.
+
+A pasta `Data Doc/Knowledge Records/<runtime>/<key>/` guarda JSON versionável. `knowledge records --history` lista versões e vigência; `knowledge query` e `knowledge context` acrescentam a última revisão vigente ao corpus lexical, verificando hashes das fontes e contexto. Revisões históricas ficam fora do índice comum. A consulta respeita o runtime e fontes compartilhadas. A suíte 16/16 inclui histórico, rejeição de adulteração, escopo de produto e invalidação após mudanças. O registro compartilhado real `knowledge-reconciliation` revisão 1 foi publicado pela entrega `goal001-knowledge-reconciliation`, com dois checks verificados, cinco fontes, um contexto e baseline anterior preservada. A leitura DEV recuperou o registro em 158 tokens estimados. O KR permanece parcial: registros de engenharia são operacionais no CLI; faltam ingestão direta na execução dos serviços, vínculo extensivo com Cards/versões e interpretação semântica de demandas e decisões.
+
+### Recuperação de registros KR pelo Context Engine
+
+O Core compartilha com o CLI o contrato puro de integridade `knowledge-record-contract.js`, que recebe a função SHA-256 do consumidor. O adaptador `knowledge-record-host.ts` resolve `knowledge_retrieval.records` como chaves `shared/<key>` ou `<runtime local>/<key>` no diretório de registros da raiz autorizada do projeto. Ele confere o encadeamento de revisões, a identidade do registro e os hashes das referências, rejeita links simbólicos e permite a leitura das afirmações revisadas quando `filesystem.read` e a política de recuperação do host estão ativas. A leitura de referência por hash aceita até 1 MB, enquanto o registro usado como documento de contexto respeita 64 KB. O candidato `knowledge_record` guarda autoridade, digest, chave e revisão na proveniência; seu texto preserva linhas das afirmações. `ProjectRegistry.observeSelection` confirma a revisão vigente também nas leituras reautorizadas. `prepareKnowledgeCandidates` omite registros obsoletos de novos contextos; um contexto capturado perde compatibilidade quando a revisão é substituída ou suas referências mudam. O `knowledge-bridge.ts` usa o mesmo catálogo para a busca dinâmica.
+
+Core 1.19.45 foi projetado nas quatro APIs. O monorepo declara a chave compartilhada `knowledge-reconciliation`. A revisão 2 é o registro vigente, precedido pela revisão 1 histórica. A sondagem real de leitura Workspace com o projeto monorepo autorizado e flags temporárias selecionou a revisão 2, compilou contexto `ready`, validou manifesto e efetuou busca dinâmica com o mesmo corpus. A consulta foi sintética e nenhuma execução ou Card foi persistido. Nos processos ativos as flags de Context Compiler, recuperação lexical e Bridge continuam sem valor explícito. A integração está disponível para habilitação controlada; permanece necessária a validação da jornada real do GOAL em serviço.
+
+
+## GOAL - 001 — execução determinística entre Workspace e Forge (2026-12-17 22:59 -0300)
+
+O contrato remoto do Core 1.19.48 admite Codex legado e executor `plugin` com action `execute` para `filesystem.read`. O digest cobre os parâmetros e o executor, a autorização revalida faceta, contexto, projeto e identidade, e o Forge compara o conteúdo retornado com uma leitura direta. O modelo é inaplicável à operação. Skills implícitas de implementação são omitidas na composição determinística. A associação entre runtimes usa contas ativas com endereço verificado no transporte assinado e mantém os IDs de origem no ledger remoto.
+
+O cartão real `65b30c70-c729-4e9e-b949-56c9a45236d1`, run `d1ac24be-c496-44ec-ab54-c5ad3062ac6f`, possui manifesto `edb31e0d-38d7-4a91-bb87-429cd74d2a55` compatível, facetas revisadas e snapshot PCE schema 2. A saída de leitura e o SHA-256 foram conferidos, e o OAM exibe eventos correlacionados de orquestração, compilação, recuperação lexical, seleção de registro, execução determinística e validação independente. O catálogo e os filtros usam contrato OAM 1.0.5 nos quatro produtos. O recibo `Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json` contém as evidências e seus limites.
+
+A conciliação pós-execução publicou `Data Doc/Knowledge Records/prod/workspace-deterministic-execution/ccbfc0316bf4ebf1e0894e53f362289219dd37b2698ab38b695c4aeecb77e3a8.json`, revisão 1 corrente no runtime Workspace, recuperada por consulta lexical do OKE. A entrega funcional foi revisada e vinculada a fontes, baseline, Git e checks. O estado de promoção global continua pendente.
+
+
+## GOAL - 001 — execução Codex com Context Bridge MCP (2026-12-17 23:33 -0300)
+
+O contrato Core 1.19.53 liga entrega compilada, política de checks, ator de origem, projeto e faceta ao despacho remoto. O Forge aplica o orçamento do compilador à entrada do adaptador Codex e a origem verifica o recibo de envelope e registra a entrega. A ação de implementação executa as verificações independentes do projeto de destino quando coincidem com as capturadas na origem. O cliente MCP stdio é vinculado ao subprocesso descendente supervisionado e somente os métodos read-only autorizados são expostos. O Workspace mantém a sessão de Bridge por run e lease owner, revalida as fontes selecionadas e o corpus lexical e encerra a autoridade ao término da execução. A política do MCP de engenharia usa `ORBIT_CARD_CONTEXT_BRIDGE_*`, independente da política global de sessões de prompt.
+
+O cartão `e6a2e155-29a9-4016-a2dc-15df16c497c4` executou a demanda do Forge Reconciler com Luna. Run `5cb185b3-4e17-4648-bd9b-ae4f77651ba6`, manifesto `98f3a3a6-20ce-4033-ae38-56219f3a8663`, consultas `context.describe` e `knowledge.search` autorizadas e respostas emitidas, uma recuperação lexical dinâmica, alteração de um único arquivo do Forge API, diff selado e validação TypeScript. A consulta assinada após fechamento foi recusada com HTTP 403. A regressão SQL em PostgreSQL foi aprovada e incluída nos checks do projeto. O OAM exibe 51 eventos correlacionados, quatro fontes e filtros disponíveis. A regressão determinística `a28d6427-8ffe-484f-9a10-f7c3a942bcf6` mantém execução sem modelo e recuperação lexical. O recibo `Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json` e os registros `Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/1fbe53530ce149b9d657d3e4f0525153bbf8672830d35190c9816731bc526861.json` e `Data Doc/Knowledge Records/prod/workspace-deterministic-execution/80d7e832a1de530147bc826d5e735d0c1684fdc633d443acff187c7fa11452c3.json` consolidam as evidências atuais. O estado de promoção e integração Git segue pendente.
+
+
+## GOAL - 001 — controle de integração baseado em evidências (2026-12-17 23:47 -0300)
+
+O controle `integration inspect` avalia um candidato Git delimitado por arquivos. Seu fingerprint vincula HEAD, hashes e modos dos arquivos, estado do índice, revisão funcional e recibos revalidados de comandos determinados pela análise de impacto. Conflitos de projeção, contrato, propriedade de código e evidência insuficiente geram bloqueio. O workflow registra a decisão após revisão de implementação. Uma promoção também exige especificação desejada aprovada com cobertura de runtimes e pacotes, além de observações de telemetria e catálogo efetivo.
+
+A observação de `forge/app/apps/api/src/architecture-observability.ts` confirmou os três checks de impacto, porém manteve a decisão bloqueada por duas diferenças entre runtimes. A ligação obrigatória aos fluxos Git/Delivery e à fonte operacional OAM continua pendente. O recibo detalhado está em `GOAL_001_INTEGRATION_GATE_EVIDENCE.json`.
+
+
+## GOAL - 001 — Integration Gate no Git, Delivery e OAM (2026-12-18 00:12 -0300)
+
+O Integration Gate do monorepo é aplicado pelo adaptador Core `git/integration-gate.ts` a partir da raiz de engenharia real do host. O comando `integration authorize-index` revalida a entrega revisada e as evidências do plano de impacto, compara os blobs do índice com os bytes verificados e vincula a decisão à árvore preparada e ao pai do commit. Mudanças relevantes fora da árvore candidata bloqueiam a integração. O coordenador físico existente protege a operação; o SHA só recebe certificação persistida quando a árvore e pai do commit coincidem com o comprovante. Push/pull/merge fast-forward consultam as certificações das revisões a integrar. Promoção/tag/deploy exigem comprovante específico de promoção. O `delivery_audit` guarda as decisões e certificações; o monitor federado exibe metadados e contagens sem publicar o conteúdo dos recibos.
+
+Verificação real: no Forge foi cadastrado o repositório monorepo no projeto de engenharia existente, a chamada sem candidato foi bloqueada e `forge_integration:1` apareceu no OAM Workspace. O teste isolado demonstra o caminho positivo até um repositório bare local e a recusa de uma revisão não certificada. O fluxo CLI read-only `goal001-gate-workflow-observation` foi concluído sem alteração de fontes. A promoção global permanece não verificada, com 53 diferenças runtime-owned e escopos sujos preservados. O adaptador abrange o repositório de engenharia local; os fluxos de worktree isolada, SSH, repositórios externos, transferência de certificações entre bancos e revisão de merge divergente exigem evolução própria. Evidência: `GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json`.
+
+Conciliação do conhecimento: `Knowledge Records/dev/runtime-integration-gate/c20a84b6fe66400a9bca0a1afd5f7c21bfe67908f288b8c85faa7fb75375822e.json` (revisão 1 atual). O índice incremental contém 4.009 fontes atuais, zero alteradas ou indisponíveis; a baseline anterior foi preservada em `GOAL_001_KNOWLEDGE_SOURCE_BASELINE_RUNTIME_GATE.json`. Os registros anteriores de execução Codex, execução determinística e conciliação KR permanecem históricos, com suas últimas revisões sinalizadas como obsoletas por alterações de fontes observadas. A republicação exige checagem das referências atuais.
+
+
+### Propriedade de fontes por runtime e compatibilidade (GOAL - 001, 2026-12-18)
+
+A fonte canônica dos contratos e serviços comuns está em `packages/orbit-core`, `packages/orbit-ui` e `packages/orbit-cards`. `runtime-identity.ts`, `branding-defaults.ts`, a política de plugins protegidos, a configuração administrativa e os adaptadores Spider/Codex representam políticas ou composição local. O CRUD de cadernos é agnóstico e a conversão para Card é uma capacidade optativa de Cards. `main.ts` ainda conserva wrappers comuns (187 métodos/funções equivalentes entre os quatro hosts) e políticas de quadro, facetas, escopo clínico e montagem de módulos específicas.
+
+O preflight utiliza `tools/orbit/architecture/runtime-ownership.mjs` para combinar as revisões de linhagem de produto com `runtimeOwnershipReviews` em `orbit.workspace.json`. A classificação exige o hash de cada cópia, razão de propriedade e evidência atual. Alterações de fontes ou evidências reabrem a revisão automaticamente. O Integration Gate continua exigindo seus demais critérios. O histórico de migrations permanece preservado; o inventário de quatro bancos confirmou 644 registros aplicados sem checksum desconhecido. O estado observado e a classificação por arquivo constam dos recibos `GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json`, `GOAL_001_PROJECT_STATE.json` e `GOAL_001_OBSERVABILITY_RECONCILIATION.json`.
+
+
+### Composição de acesso, tipos de Card, seed e autenticação social (GOAL - 001, 2026-12-18)
+
+O Core disponibiliza `access/access-engine.ts` e `access/access-policy.ts`; os arquivos de integração `access-host-policy.ts` definem rotas de autorização e diferenças históricas de perfil em cada runtime. A API usa a fachada `access.ts` e o Workspace mantém seus aliases. O serviço de tipos de Card e seu controlador são oferecidos por `packages/orbit-cards/src/card-types-base.ts`; Workspace adiciona operações de classificação retroativa na sua subclasse. O seed comum usa `seed-policy.ts` e as políticas certificadas `seed-host-policy.ts`; mantém a associação do Inbox do Workspace, os escopos válidos de unidade Gastro e a preservação de contas e branding personalizado.
+
+O componente `packages/orbit-ui/src/lib/social-login-flow.ts` extrai dados do callback OAuth e valida a resposta MFA. A ordem de aceitação dos dados de callback e a apresentação permanecem específicas dos shells. Os fluxos foram provados por testes unitários, TypeScript e APIs reais. A revisão de propriedade permanece condicionada aos hashes atuais e a promoção exige os demais critérios. Recibos em `GOAL_001_RUNTIME_HOST_RECONCILIATION_EVIDENCE.json` e `GOAL_001_RUNTIME_HOST_VALIDATION.json`.
+
+
+### Resolução de agentes, material de prompt e fluxos de interface (GOAL - 001, 2026-12-18)
+
+O ARP (`execution/agent-resolution.ts` e `agent-resolution-policy.ts`) integra a seleção do agente à fila técnica. A seleção manual explícita exige agente registrado e autorizado. A política pode ordenar as estratégias automáticas e configurar regras por executor, operação, permissões ou termos, agente padrão, fallback e sugestão semântica opcional. `agent_resolution.boards` admite overrides específicos por identificador de quadro. `GET /execution/catalog?project_id=...&board_id=...` expõe a política efetiva ao usuário autorizado. A seleção de uma revisão já enfileirada é preservada pelo recibo anterior, e a seleção de revisão precedente bem-sucedida é consultada sob o mesmo projeto. Um agente inválido não autoriza a execução Codex. Operações determinísticas sem agente permanecem sem modelo.
+
+A decisão é associada à revisão e ao conteúdo do agente registrado no manifesto, preservando motivo, política, estratégia e proveniência. A observabilidade lê esses recibos do ledger das execuções com correlação de produto e Card. O contexto de uma execução antiga preserva sua configuração; mudanças incompatíveis exigem nova preparação. A sugestão usa a integração de embeddings existente apenas quando habilitada, com limites de candidatos e conteúdo e filtragem por autorização. A prova isolada exercitou três estratégias e a execução Workspace–Forge real comprovou o caminho determinístico sem IA. A semântica externa e o editor de política por quadro continuam pendentes.
+
+`packages/orbit-prompts` concentra `card-prompt-material.ts` e `agent-selection.ts`. O primeiro mantém a composição do prompt, checklist, conversa, imagens e orientação; o segundo aplica a precedência compartilhada de agente, modelo e esforço. O fluxo histórico de perguntas e autorun continua composto segundo as responsabilidades do host. O Core recebe `CARD_IMPACT_POLICY` como contrato opcional, contendo catálogo e escopo de impacto por componente; os produtos registram a configuração histórica que mantém a compatibilidade. O UI Source distribui os fluxos de autenticação, RBAC, sessão, busca, quadros, perfil, notificações, calendário e anexos. Os estilos, navegação e regras específicas de cada host mantêm sua composição local. A pré-validação dos anexos evita iniciar envios de um lote com arquivo excedente.
+
+A revisão de propriedade classificou 51/51 divergências de fontes nos runtimes com base nos hashes e evidências atuais. O mecanismo reabre decisões automaticamente ao alterar os arquivos relacionados. O índice, as apresentações dos produtos e o PSR permanecem em evolução, com os registros `GOAL_001_AGENT_AND_UI_RECONCILIATION_EVIDENCE.json` e `GOAL_001_AGENT_AND_UI_VALIDATION.json` como recibos desta etapa.
+
+
+### GraphRAG e impacto de fontes (GOAL - 001, 2026-12-18)
+
+A recuperação por grafo em `packages/orbit-core/src/execution/knowledge-graph.ts` utiliza fontes do catálogo autorizado do projeto, com versão, hash e relações tipadas. O catálogo `knowledge_retrieval` do `orbit.yaml` admite `documents`, `files`, `records`, `relations` e `graph`. Uma relação possui `from`, `to` e `kind`, por exemplo `{from: "file:README.md", to: "file:docs/README.md", kind: depends_on}`. Referências são identificadas por `document:<kind>/<id>`, `file:<caminho>` ou `record:<escopo>/<chave>`. As relações devem conectar referências configuradas, distintas e autorizadas; registros revisados podem fornecer relações de dependência com fontes verificadas quando `graph: true` estiver habilitado. O grafo elimina referências indisponíveis para o ator.
+
+A recuperação prioriza BM25 e expande por até dois saltos quando sobra espaço na seleção. O caminho comprovado acompanha cada trecho relacional e a composição do contexto. O impacto direcional trata `depends_on`, `implements` e `documents` como dependências da origem em relação ao destino, `governs` como influência da origem sobre o destino e `relates_to` como recuperação contextual. O algoritmo detecta ciclos por nós visitados e retorna caminhos transitivos. A consulta autenticada `GET /cards/:id/execution/knowledge-impact?source_id=file:README.md` revalida o acesso à demanda, às fontes e à configuração; com `source_id` omitida, retorna o catálogo/grafo atual. O painel de observabilidade Workspace exibe as fontes, vínculos, versões capturadas pelo contrato e impactos consultáveis.
+
+O manifesto registra hash do grafo, escopo, versões de fontes e seleção. O Context Bridge revalida o corpus/grafo capturado quando habilitado e utiliza os identificadores opacos na recuperação dinâmica. O OAM consulta os eventos `graph_considered` e `related_recovered` das evidências persistidas. A execução Workspace–Forge `7368c2d7-365a-43e3-be6c-7dff4d5a3446` observou o grafo real sem acionar modelo; a prova isolada exerceu o trecho relacional incluído no compilador. A política de produtos assistenciais mantém documentos de desenvolvimento indisponíveis, com recuperação de arquivos e registros autorizados permitida. As relações automáticas abrangentes e a propagação de revisão de Cards estão em desenvolvimento.
+
+Gate Core final 506 aprovações, quatro skips, nove testes scaffold e seis etapas aprovadas, incluindo lint/build Gastro. O gate intermediário invalidou seu recibo por alteração concorrente do painel web embora todos os testes tivessem passado; a repetição sobre fontes estáveis aprovou a matriz final. O KR publicou a revisão 3 vigente de `shared/knowledge-reconciliation` em `Knowledge Records/shared/knowledge-reconciliation/52a69aab9c21436ddeaf35639d469599dc3a77f1c5ac83507b0c8cb6750a5da7.json`, preservando as revisões 1 e 2 históricas. A recuperação lexical do OKE retornou esse registro com autoridade `delivery-review-receipt` e a consulta autenticada do Workspace após publicação retornou quatro fontes e cinco relações, incluindo o registro revisado como fonte de impacto. Recibo em `GOAL_001_GRAPH_RAG_KNOWLEDGE_RECEIPT.json`.
+
+
+### Banco de conhecimento OKE (GOAL - 001, 2026-12-18)
+
+O módulo `tools/orbit/knowledge-bank.mjs` fornece projeção SQLite local do índice de fontes de engenharia. O banco `.orbit/cache/knowledge/bank.sqlite`, no cache privado, mantém fontes por identidade e hash, referências de posição, corpos deduplicados por SHA-256, comprimento lexical e frequências de termos. A versão 2 utiliza identificadores inteiros de corpos no índice de postings. O arquivo JSON de compatibilidade `.orbit/cache/knowledge/index.json` continua disponível. A consistência entre gerações é conferida pela identidade do arquivo do índice e assinatura da configuração de runtimes. O banco é atualizado transacionalmente e pode manter leitores sobre a geração anterior. Se uma geração estiver ausente ou incompatível, `knowledge query` e `knowledge audit` usam o índice JSON; a consulta informa `storage.backend`. `knowledge bank` consulta estado, quantidade de fontes, trechos, corpos únicos, índices de termos, tamanho e contagens por escopo.
+
+O ranking usa o mesmo núcleo BM25 dos executores, com comprimento integral do corpus deduplicado e frequências dos termos da consulta. A seleção do escopo antecede a escolha de referência canônica e aliases; os corpos são lidos apenas para resultados selecionados. `--fresh` preserva a verificação por hash das fontes. Os registros de conhecimento revisados são recuperados das versões JSON vigentes, revalidadas a cada busca, e combinados com o conjunto SQL. A auditoria e o snapshot consultam identidades e contagens sem carregar todos os corpos e conferem os arquivos físicos. O banco é uma projeção de recuperação e indexação do OKE, enquanto as evidências de autoridade permanecem versionadas nas representações JSON.
+
+O Workspace expõe os metadados de estado do banco no `GET /environment-management/rag`, mediante consulta direta ao adaptador read-only, sem iniciar processos de busca. A vista `RagMonitoringPage.tsx` exibe as contagens por Forge, Workspace, Rumo, Gastro e compartilhado. O monitor das bases RAG/economia utiliza a porta PostgreSQL do ambiente configurado, valida loopback e nome do banco respectivo e recusa substituições da identidade por parâmetros da URI. Na verificação de 2026-12-18 a configuração nativa utilizava a porta 5433; as três fontes de IA de Forge, Workspace e Rumo retornaram disponibilidade após a correção. As provas de desempenho e API estão em `GOAL_001_KNOWLEDGE_BANK_EVIDENCE.json`.
+
+Gate Core final: seis etapas aprovadas, 506 testes Core aprovados, quatro skips e nove testes scaffold aprovados, incluindo lint/build Gastro. O Knowledge Reconciliation publicou a revisão 4 vigente de `shared/knowledge-reconciliation` em `Knowledge Records/shared/knowledge-reconciliation/3950fd372a8eee5435b579dcf41d132adbb6669fbd496b44772ca5069dfa2b45.json`, com revisões 1–3 preservadas como históricas. A consulta SQL recuperou esse registro com autoridade `delivery-review-receipt` e a consulta viva de impacto Workspace o incorporou às quatro fontes e cinco relações do grafo. Evidências em `GOAL_001_KNOWLEDGE_BANK_VALIDATION.json` e `GOAL_001_KNOWLEDGE_BANK_RECEIPT.json`.
+
+
+## GOAL - 001 — Roteamento de modelos e orçamento de execução (2026-12-18)
+
+O Model Router em `packages/orbit-core/src/execution/model-router.ts` consulta `CodexAiService.models()` durante a preparação da execução Codex. A seleção explícita deve existir no catálogo. Uma política opcional `model_routing.profiles` registra capacidade por nível, janela de contexto e preço de entrada/saída por milhão de tokens na mesma moeda. `minimum_tier` define a capacidade por ação e `max_estimated_cost` limita o custo estimado. O roteador considera apenas modelos disponíveis, elegíveis e dentro do orçamento. A ordenação utiliza custo conhecido, histórico de sucesso observável de até 200 execuções do projeto, tempo e preferência do catálogo. Sem perfis verificados, utiliza a preferência do provedor ou registra indisponibilidade do catálogo. Histórico de sucesso mede conclusão, com qualidade semântica ainda pendente. A escolha e os hashes do catálogo e da política ficam no manifesto e no recibo de execução. O modelo solicitado é armazenado separadamente do selecionado para manter idempotência.
+
+O Token Budget Manager em `token-budget.ts` captura estimativa conservadora em bytes do contexto compilado, reservas de operação, fontes externas e saída. A política `token_budget` aceita `max_input`, `max_output`, `max_total` e `max_attempts`. Os limites configurados exigem compilador de contexto, bloqueiam estimativas incompatíveis e limitam tentativas por revisão do Card e da faceta de Desenvolvimento sob lock de banco. O plano remoto fica vinculado ao hash do contrato de entrega. O Codex Executor acumula medições de turnos completados distinguindo entrada, saída, cache, total e cobertura da medição. Turnos ausentes, interrompidos ou terminais duplicados ficam desconhecidos ou parciais. Com limite efetivo configurado, excesso observado ou ausência de medição suficiente exige intervenção e registra a evidência mesmo na falha. CLI informa consumo ao término do turno, portanto a reserva de saída e a interrupção após a medição têm garantia limitada à fronteira local. Ainda faltam escalonamento progressivo com evidência de insuficiência, orçamento acumulado entre execuções e integração transversal de todos os agentes operacionais e sessões de prompt. O Context Compactor permanece implementado em conjunto com a compilação determinística, preservando blocos obrigatórios e proveniência. Compactação semântica continua parcial.
+
+Foi corrigida uma inconsistência do Agent Resolution Pipeline. O manifesto agora sela o hash da configuração solicitada; a revalidação verifica a configuração atual e reutiliza somente o agente e executor efetivamente resolvidos. Isso permite que a escolha automática percorra o worker, o gateway e a observação do manifesto sem perder autorização em razão do campo original de agente vazio. Registros legados preservam a comparação da configuração capturada.
+
+O OAM recebe eventos de roteamento (estratégia) e orçamento (estimativa e estado da medição), projetados por SQL nos quatro runtimes. O mapa Workflow e os dois filtros novos no Workspace usam os recibos persistidos. O registro arquitetural de 25 fluxos referencia os novos componentes. Na prova isolada PostgreSQL, agente e modelo foram resolvidos automaticamente, o reenfileiramento idempotente consultou o catálogo uma única vez, o worker executou um executor sintético sob coordenação real e persistiu 200 tokens de entrada, 100 de saída, 50 de cache (subconjunto da entrada) e 300 no total. OAM retornou os eventos `lowest_known_cost`, `estimated` e `observed`. Uma consulta à API autenticada de modelos retornou nove opções atuais, com padrão GPT-6.3. O teste de catálogo não realizou inferência. 37 testes focais aprovados, zero falhas. Referências: `GOAL_001_MODEL_ROUTING_BUDGET_EVIDENCE.json` e `GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json`.
+
+Gate Core aprovado, com 513 aprovações, quatro skips, nove testes scaffold e seis etapas concluídas. As quatro fontes OAM estão disponíveis, inclusive métricas. PSR `NOT_VERIFIED`, DSR `DESIRED_CHECKS_ALIGNED`, 2255 projeções íntegras, 51 caminhos de ownership revisados e zero pendentes. Evidência `GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json`.
+
+KR publicou a revisão 5 de `shared/knowledge-reconciliation` em `Data Doc/Knowledge Records/shared/knowledge-reconciliation/6fc3080716177b19f671de9f045936d1b16e9a76176b0e9b3f1394b0f955bca4.json`, com as quatro anteriores preservadas. Recibo em `GOAL_001_MODEL_ROUTING_BUDGET_RECEIPT.json`.
+
+
+## GOAL - 001 — Escalonamento comprovado e orçamento acumulado por revisão (2026-12-18)
+
+Core 1.19.78 e Observability 1.0.11. `Model Router` passa a considerar falha de capacidade da janela de contexto recebida pelo evento de erro Codex, vinculada a uma execução anterior encerrada, ao mesmo material de prompt, à configuração solicitada, à seleção capturada e ao hash da decisão. O roteador seleciona uma janela comprovadamente maior dentro das capacidades, preços conhecidos, catálogo e orçamento autorizados. As falhas anteriores continuam relevantes enquanto o material e configuração corresponderem. A escolha explicitamente solicitada conserva precedência. Falhas genéricas de testes, conexão e tempo não justificam escalonamento de capacidade. Ausência de modelo maior elegível exige intervenção, sem disparar novas execuções mutáveis automaticamente.
+
+O Token Budget Manager registra o hash do histórico de tentativas da revisão do Card e faceta de Desenvolvimento. A política opcional `max_revision_total` compara a soma real conhecida com as estimativas da próxima tentativa e bloqueia quando faltam medições. `max_revision_estimated_total` acumula as reservas registradas e bloqueia quando faltam planos. `max_attempts` limita a mesma revisão; `max_total`, `max_input` e `max_output` continuam aplicados por execução. A fila confirma que o histórico permaneceu idêntico dentro da transação protegida. O recibo separa contagem de tentativas, medições completas, estimativas e soma parcial observada. A ausência de consumo informado permanece desconhecida, inclusive quando o provedor rejeita a janela. O `CodexExecutor` observa excesso somado e interrompe após receber medição; o provedor continua responsável pelo consumo anterior à entrega do evento.
+
+O contrato compartilhado OAM projeta `capacity_escalation` e `revision_observed`, `revision_partial` ou `revision_unknown` a partir dos dados persistidos. A prova de integração utilizou schema PostgreSQL isolado, fila, worker, coordenação e CodexExecutor reais, com catálogo e transporte CLI sintéticos. A primeira tentativa com `fixture-small` emitiu falha de capacidade; duas novas solicitações explícitas selecionaram `fixture-large`, informaram 300 tokens cada e preservaram o consumo da primeira como desconhecido. O total observado foi 600 (400 entrada, 200 saída e 100 cache, contado dentro da entrada), com duas medições de três tentativas. A quarta solicitação foi bloqueada. O OAM retornou estratégias e estados reais de orçamento e o reenfileiramento idempotente reutilizou a execução original. 16 testes focais aprovados. Evidência `GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json`.
+
+Validação do provedor real em schema PostgreSQL isolado com o CodexExecutor, modelo `gpt-6-luna` explicitamente selecionado e material sintético. A confirmação requerida foi retornada, com execução aprovada e medição efetiva de 21.937 tokens de entrada, 8 de saída, 6.656 de cache (incluídos na entrada) e 21.945 no total. O OAM observou `manual`, `estimated`, `observed` e `revision_observed`, sem acessar dados pessoais. O cenário de escalonamento permanece validado com transporte sintético para reproduzir a falha de janela sem desperdício de tokens.
+
+Gate Core aprovado com 517 testes, quatro skips, nove testes scaffold e seis etapas aprovadas. As 2.255 projeções estão íntegras e 51 caminhos de propriedade revisados, zero pendentes. PSR `NOT_VERIFIED`, DSR `DESIRED_CHECKS_ALIGNED` e as quatro fontes operacionais OAM e respectivas métricas disponíveis. Evidência `GOAL_001_REVISION_BUDGET_ESCALATION_VALIDATION.json`.
+
+KR publicou revisão 6 vigente de `shared/knowledge-reconciliation` em `Data Doc/Knowledge Records/shared/knowledge-reconciliation/fa9fc907219da181928fbd400a09d3d2dfee31b605ca98082287601c2d2038a7.json`. As cinco revisões anteriores permanecem históricas. Recibo `GOAL_001_REVISION_BUDGET_ESCALATION_RECEIPT.json`.
+
+
+## GOAL - 001 — Agentes operacionais dos produtos (2026-12-18)
+
+A fonte `packages/orbit-prompts/src/operational-agents.ts` reúne o contrato agnóstico de agente operacional, configuração vigente por conta e namespace do host, cadeia linear, auditoria protegida e execução idempotente. O registro de agente tem identificador, tipo, nome, finalidade, instruções, modelo e esforço, contexto autorizado por ferramentas e histórico, limites de entrada e saída, critérios textuais de validação, permissões adicionais, acionamentos e sequência de até quatro etapas seguintes. Os tipos são delimitados pelo host. A ordem é explícita e uma etapa não pode conter outra cadeia. Cada etapa revalida a autorização, registra hash da entrada e snapshot criptografado da configuração efetivamente usada, valida a saída e vincula ferramentas consultadas, modelo, esforço, status e medição informada pelo provedor. A configuração vigente é atualizada diretamente em banco, sem versão administrativa. Chamadas idempotentes preservam o resultado protegido e revalidam acesso às ferramentas anteriormente consultadas. O consumo de etapas sem inferência é explicitamente registrado como zero; a ausência de medição de uma chamada permanece desconhecida. A execução de evento e operação é disponibilizada mediante entrada autenticada, chave idempotente e acionamento habilitado; submissões do Rumo utilizam a chave da mensagem. A integração automática a eventos de domínio específicos ainda requer adaptadores.
+
+Forge e Workspace montam `operational-agent-host.ts` sob `/ai/operational-agents`, utilizando capacidades de IA já habilitadas. Os agentes textuais recebem somente entrada submetida e a saída anterior, com histórico de conversa desativado e ferramentas de desenvolvimento desabilitadas pelo adaptador `completeUntrustedText`. O usuário pode criar, configurar, selecionar e executar agentes no modal do plugin IA existente. Rumo monta a especialização em `/assistant/agents`, integrada à sessão de assistente e ao catálogo dinâmico de ferramentas de leitura. A chave do agente configurado fica vinculada à conversa. Os tipos geral, nutricional e financeiro mantêm suas políticas de ferramentas e proteção de mensagens, com cadeias restritas ao mesmo tipo. As instruções configuráveis são subordinadas às regras do produto. O tipo de agente é imutável para preservar isolamento. O editor é compartilhado em `packages/orbit-ui/src/components/operational-agent-configurator.tsx`; o gerenciador genérico está em `operational-agent-manager.tsx`. A interface clínica do Gastro conserva a política de ausência do plugin IA e não recebeu a migration operacional nem endpoints novos. Rumo corrigiu a seleção de histórico zero para que mensagens anteriores não sejam incluídas.
+
+O SQL de observabilidade compartilhado projeta eventos `operational_agents`, com acionamento, etapa, modelo, esforço, status e duração. O conteúdo de entrada, configuração e resultados protegidos fica fora da telemetria global. O registro arquitetural inclui o nó de agentes operacionais no fluxo do Rumo, nos ambientes de engenharia e no OAM, com 25 fluxos sincronizados.
+
+Migrations `320_operational_agents.sql` nos bancos Forge, Workspace e Rumo e `321_rumo_operational_agent_binding.sql` apenas no Rumo foram aplicadas pelo migrador versionado após backups locais criptografados e verificados. As conversas preexistentes receberam a chave do tipo já vinculado. O banco Gastro não recebeu essa projeção. Foram geradas chaves locais de proteção de dados distintas no Forge e Workspace, antes ausentes. No Rumo, o catálogo estava indisponível pela ausência do executável Codex na configuração do serviço. A sessão privada preexistente respondeu com o mesmo executável homologado no Forge; o ambiente do Rumo recebeu esse caminho e sua própria sessão, preservando as credenciais. A recarga da API aconteceu após verificar que as filas e operações OLX estavam ociosas. As três APIs autenticadas comprovaram criação, leitura e criptografia de agentes temporários, removidos após o teste, e cadastro dinâmico de modelos (Forge: 9, Workspace: 11, Rumo: 11 opções observadas). Rumo retornou sete ferramentas disponíveis. Nenhum registro de usuário preexistente foi removido.
+
+A prova PostgreSQL isolada do Rumo utilizou AccessService real, configuração protegida, serviço e ferramenta de calendário com dados de teste, catálogo e provedor sintéticos. Duas etapas de uma conversa, duas de evento idempotente e uma operação totalizaram três execuções e cinco etapas, com cinco consultas de ferramenta. A segunda etapa recebeu o resultado da primeira como dado. Visitante sem permissão foi recusado e o isolamento por titular foi confirmado. O evento repetido recuperou o resultado sem nova consulta ao catálogo ou provedor. O OAM retornou as etapas e o status do evento. Na prova isolada do Forge, o adaptador de inferência real `gpt-6-luna` com esforço low respondeu à operação curta, cumpriu o critério textual, registrou 28.288 tokens de entrada, oito de saída e zero cache, e o replay reutilizou o resultado. O OAM exibiu os eventos `operation` e `step`. A medição atual revela o custo de entrada do adaptador CLI, inclusive seu contexto interno; a operação não exigiu ferramentas de desenvolvimento. Evidências em `GOAL_001_OPERATIONAL_AGENTS_EVIDENCE.json`.
+
+Limitações relevantes: o orçamento cumulativo de várias operações de agentes e limites efetivos de consumo do provedor por cadeia permanecem parciais. Os limites atuais são caracteres, quantidade de etapas e medição auditada. O editor e os endpoints foram validados por TypeScript e API, sem inspeção visual. A integração automática de eventos de domínio específicos, validação semântica além de critérios determinísticos e recuperação de execução operacional abruptamente interrompida serão complementadas. A estrutura base permite novos hosts sem depender de desenvolvimento ou ferramentas de um produto.
+
+Gate Core aprovado, 517 testes aprovados, quatro skips, nove testes scaffold e seis etapas aprovadas. Conjunto focal Rumo 30 aprovações, zero falhas; TypeScript API e web nos três hosts de IA. PSR `NOT_VERIFIED`, DSR `DESIRED_CHECKS_ALIGNED`, 2.273 projeções íntegras, 51 caminhos de ownership revisados e zero pendentes. Architecture Registry contém 117 nós, 36 implementados, 79 parciais, dois planejados e 25 fluxos. As quatro fontes OAM e métricas estão disponíveis. Recibo `GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json`.
+
+KR publicou a revisão 7 do conhecimento compartilhado em `Data Doc/Knowledge Records/shared/knowledge-reconciliation/b143266142a63c66c9272b553df459d767988d933f5d0a3043cbae6f220dc002.json` e a revisão inicial específica do Rumo em `Data Doc/Knowledge Records/rumo/operational-agents/f80680071ccfedd2c9d5a95041439127eaaefc4806ce57fe516e8cb7741d5626.json`. As seis versões anteriores do conhecimento compartilhado permanecem históricas. Recibo `GOAL_001_OPERATIONAL_AGENTS_RECEIPT.json`.
+
+
+## GOAL - 001 — Orçamento e eventos de agentes operacionais (2026-12-18)
+
+Core 1.19.79, Prompts 1.0.16, UI 1.4.151 e Observability 1.0.13. O TBM compartilhado calcula a estimativa conservadora dos bytes UTF-8 do material enviado, reserva opcional do contexto interno do provedor e reserva de saída. Os limites configuráveis cobrem entrada, saída e total por etapa, consumo observado e estimado acumulado na cadeia, e quantidade de chamadas. A autorização e a persistência do plano ocorrem antes da chamada. Consumo desconhecido permanece explícito e interrompe a cadeia quando há limite efetivo a comprovar. Uma etapa determinística sem provedor não consome a cota de chamadas. O resultado registra contagens reais de entrada, cache e saída e dados estimados independentes. O host textual e o Assistente Rumo compartilham este mecanismo.
+
+A migration 322 adiciona assinaturas de evento derivadas de configuração cifrada, fila transacional idempotente por titular, agente e evento, leases e heartbeat da execução. No Rumo, a conclusão de tarefa escreve a fila na transação da ocorrência, somente para agentes gerais inscritos no evento `rumo.task.completed`. O despachante verifica sessão, permissões, assinatura vigente, existência do evento e acesso à tarefa. A execução utiliza chave de solicitação reservada e uma cadeia linear. A reentrega consulta a execução já registrada, evitando nova chamada. Eventos cancelados e execuções interrompidas permanecem auditáveis. O histórico e os detalhes do resultado respeitam o titular, ferramentas e acesso ao recurso de origem. A UI compartilhada permite configurar o orçamento, consultar histórico e resultados, e selecionar eventos autorizados. O OAM projeta status de orçamento e evento operacional usando somente metadados.
+
+O PostgreSQL isolado confirmou o bloqueio estimado antes do provedor, o limite de uma chamada na cadeia, a conclusão real de tarefa, idempotência, cancelamento após retirada da inscrição, ausência de fila quando não há inscrição, recuperação de execução interrompida e telemetria. Uma chamada real de Luna em Forge confirmou 30.530 tokens estimados de entrada (com reserva interna explícita), 100 reservados de saída, 28.288 tokens reais de entrada, 8 de saída e 28.160 tokens de cache incluídos na entrada. O resultado ficou dentro dos limites e a repetição reutilizou o registro. As migrations foram aplicadas a Forge, Workspace e Rumo após backup cifrado verificado. Gastro preservou sua política sem IA.
+
+Limitações verificadas: o limite efetivo depende da medição entregue pelo provedor após o retorno, e a reserva interna precisa representar a sobrecarga do host. A política acumulada atua na cadeia da execução; não há cota temporal cruzando operações. Há um evento de domínio automático implementado no Rumo. Forge e Workspace mantêm submissão e operação/evento explícitos. Uma chamada interrompida sem medição fica indisponível, sem repetição automática de um trabalho já registrado. A agregação transversal de economia e orçamento no dashboard permanece parcial. A inspeção visual permanece reservada ao roteiro do responsável pelo produto.
+
+Gate Core aprovado (517 testes, quatro skips, nove testes scaffold, seis etapas aprovadas). Rumo focal 32 aprovações, sem falhas. TypeScript API e web nos três hosts de IA aprovado. As rotas autenticadas de histórico foram verificadas nos três ambientes. PSR `NOT_VERIFIED`, DSR `DESIRED_CHECKS_ALIGNED` sem divergências, 2.279 projeções verificadas, 51 caminhos de ownership revisados, zero pendentes. As quatro fontes OAM e de métricas estão disponíveis (138 eventos na janela de 24 horas no instante da consulta). Os 25 fluxos do Architecture Registry estão sincronizados. Evidência em `GOAL_001_OPERATIONAL_BUDGET_EVENTS_EVIDENCE.json` e `GOAL_001_OPERATIONAL_BUDGET_EVENTS_VALIDATION.json`.
+
+KR publicou a revisão 8 de `shared/knowledge-reconciliation` e a revisão 2 de `rumo/operational-agents`, preservando as anteriores. Os caminhos e referências estão em `GOAL_001_OPERATIONAL_BUDGET_EVENTS_RECEIPT.json`.
+
+
+## GOAL - 001 — Métricas consolidadas de orçamento no OAM (2026-12-18)
+
+Observability 1.0.14. Cada fonte SQL assinada utiliza `budgetWindowCtes` do contrato compartilhado para agregar os recibos do TBM por produto e janela. Uma tentativa técnica consolidada utiliza seu recibo final, enquanto uma tentativa ainda sem recibo contribui somente com o plano capturado. Estimativas bloqueadas e etapas operacionais são agregadas a partir dos recibos persistidos, sem duplicar os registros de IA ou somar os eventos de revisão cumulativa como novas execuções. As contagens de tentativas, planos, medições completas, parciais, desconhecidas, chamadas sem consumo e bloqueios são separadas. Os totais conhecidos de entrada, saída e cache permanecem nulos quando não há medições. O Forge valida o contrato numérico, descarta campos adicionais das fontes e agrega as origens. O Workspace exibe uma tabela de orçamento por produto e janela integrada aos filtros do registro arquitetural.
+
+A prova técnica no PostgreSQL isolado, com CodexExecutor real e CLI sintético, confirmou três tentativas, três planos, duas medições, uma indisponível, um bloqueio, 400 tokens conhecidos de entrada, 200 de saída e 100 de cache. A mesma tentativa pendente foi medida somente pelo plano, sem duplicação quando encerrada. O Rumo verificou uma etapa com medição e outra bloqueada sem consumo. O gateway real do Forge consultado com a credencial de serviço do Workspace mostrou uma tentativa temporária bloqueada, um plano, 514 estimados de entrada e 1 de saída, todos os consumos observados nulos. O fixture foi removido com êxito. Os eventos reais sem orçamento permanecem nas métricas gerais. O Architecture Registry passou a classificar TBM e infraestrutura de agentes operacionais como implementados.
+
+A agregação TBM transversal anteriormente pendente está implementada para recibos gerados. O valor estimado representa reserva, e a medição parcial representa somente o volume conhecido. Não há reconstrução de consumo histórico que o provedor não registrou. O limite temporal entre operações e novos tipos de eventos continuam extensões possíveis. As demais métricas específicas de componentes continuam em revisão conforme o escopo do Goal.
+
+11 testes focais aprovados, zero falhas, dois skips de provas preexistentes condicionadas a `DATABASE_URL` (as provas independentes PostgreSQL isolado passaram), TypeScript API nos quatro runtimes e web Workspace aprovados, lint das fontes Gastro alteradas aprovado, compatibilidade em quatro runtimes. PSR `NOT_VERIFIED`, DSR `DESIRED_CHECKS_ALIGNED`, 2.279 projeções íntegras, 51 caminhos de propriedade revisados, zero pendentes. Architecture Registry sincronizado com 117 nós (38 implementados, 77 parciais, dois planejados) e 25 fluxos. Evidências em `GOAL_001_BUDGET_WINDOW_METRICS_EVIDENCE.json` e `GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json`.
+
+KR publicou a revisão compartilhada 9 e o primeiro registro de `prod/budget-window-observability`; caminhos em `GOAL_001_BUDGET_WINDOW_METRICS_RECEIPT.json`.
+
+
+## GOAL - 001 — Conciliação do Prompt Engine, ARP, roteamento e orçamento (2026-12-18)
+
+Core 1.19.83, Prompts 1.0.19 e Observability 1.0.16. Forge registra o plugin base Prompts, com ativação efetiva confirmada por catálogo autenticado. Workspace mantém o encaminhamento técnico ao Forge, e Rumo mantém a especialização operacional e a fronteira assistiva. A execução técnica de prompts no Forge usa o mesmo ARP empregado pela execução de Cards, incluindo principal capturado por revisão, estratégia determinística, seleção anterior, fallback e autorização. As duas filas consultam os mesmos recibos de agente e rejeitam alteração conflitante. O documento completo do agente principal entra como fonte rastreável do contexto compilado; skills do projeto e da demanda são preservadas. A seleção respeita o teto de permissões declarado pelo projeto e as permissões configuradas do cartão. O Model Router valida o modelo e esforço com o catálogo dinâmico e a estimativa do material preparado; o caminho histórico preserva a precedência de modelo explícito do cartão, quadro, projeto e conta. Rumo utiliza a mesma função de planejamento sem registrar agente de engenharia para o fluxo textual.
+
+O TBM registra um plano por manifesto e cada recibo de consumo por turno em `prompt_turn_usage`, via migration 323. O plano utiliza os bytes da instrução efetivamente entregue, incluindo o prefixo de escopo e reservas do compilador. A seleção de um novo turno revalida histórico, política, principal, contexto e modelo. As tentativas de prompt e da execução técnica de uma mesma revisão e projeto integram o histórico de orçamento, preservando o recorte de faceta da execução técnica. O adaptador Codex reutiliza `TokenBudgetTracker` com os eventos reais do provedor. Interrompe quando o limite observado é excedido e exige intervenção quando uma política efetiva não pode ser comprovada. Uma retomada com sessão perdida e orçamento capturado exige nova execução autorizada; não há repetição oculta. Os recibos per-turno alimentam o OAM, que registra as estratégias ARP, roteamento e orçamento e agrega tentativas sem duplicar plano e consumo.
+
+Prova integrada Forge em PostgreSQL isolado executou a entrada histórica de prompt com provedor sintético, incluiu a fonte integral do agente `developer`, reutilizou a requisição e vinculou a execução técnica subsequente ao mesmo agente. A medição sintética registrou 100 tokens de entrada, 20 de saída e 40 de cache incluídos na entrada. O limite acumulado bloqueou nova tentativa depois de duas reservas, e a tentativa de troca conflitante do agente foi rejeitada. Rumo isolado confirmou o roteamento textual e o mesmo recibo por turno sem principal técnico. Uma chamada real do adaptador Codex a Luna Low, em projeto descartável e somente leitura, registrou 22.165 tokens de entrada, 8 de saída e 11.392 de cache incluídos na entrada, total 22.173, dentro dos limites. Migração 323 aplicada somente aos três runtimes com IA, com backups cifrados verificados.
+
+As retomadas anteriores sem plano ou recibo de agente preservam o contrato capturado e não recebem medições retroativas. A rota histórica do Forge ainda exige seleção explícita de modelo, enquanto a execução moderna permite escolha automática pela política de roteamento. O transporte MCP habilitado no executor moderno permanece pendente de conciliação no adaptador histórico de conversação; a ativação operacional desse transporte está desligada nos ambientes atuais. A interface do console de engenharia ainda precisa apresentar a trajetória integrada e usar integralmente os contratos de versão de Card.
+
+Gate Core aprovado após correção de declaração de ownership, seis comandos aprovados, 517 testes Core, nove scaffold, quatro skips, nenhuma falha. Testes focais Forge 55 aprovações, três skips condicionais, nenhuma falha. TypeScript API nos quatro runtimes (Gastro validado pelo gate). Compatibilidade em quatro runtimes e 2.285 projeções verificadas, 51 caminhos revisados e zero pendentes. PSR `NOT_VERIFIED`, DSR `DESIRED_CHECKS_ALIGNED`, zero divergências; fontes OAM dos quatro runtimes disponíveis, projeção dos 25 fluxos sincronizada. Evidência `GOAL_001_PROMPT_ENGINE_RECONCILIATION_EVIDENCE.json` e validação `GOAL_001_PROMPT_ENGINE_RECONCILIATION_VALIDATION.json`.
+
+KR publicou a revisão compartilhada 10 e os registros iniciais `dev/prompt-engine-reconciliation` e `rumo/card-prompt-policy`. Os caminhos estão no recibo `GOAL_001_PROMPT_ENGINE_RECONCILIATION_RECEIPT.json`.
+
+Regressão complementar do Rumo com o executor TypeScript autorizado: 36 testes aprovados, zero falhas ou skips. A primeira revisão automática expirou e a tentativa em sandbox retornou falha do processo de teste do provedor; a repetição autorizada passou. Resultado no recibo complementar.
+
+
+## GOAL - 001 — Console de engenharia e despacho versionado do Workspace (2026-12-18)
+
+A reconciliação direta transmite o `expected_card_revision` e o `expected_development_facet_revision` registrados na resposta persistida. Alteração posterior da faceta, ausência de versão histórica ou faceta vazia impedem o despacho. A migração Workspace 324 registra revisão de Desenvolvimento e data de captura na fila de autorun. O trabalhador verifica a versão, mantém a chave de idempotência existente e recupera execuções registradas; pendências anteriores à migração capturam a primeira revisão elegível antes do despacho. A aplicação no banco foi precedida de backup cifrado verificado; havia zero entradas na fila.
+
+O console acompanha a etapa, o agente, o executor, a ação, o modelo, o manifesto, fontes e consumo observado quando há recibo. Falha de transporte pausa o acompanhamento e preserva o status conhecido. Cancelamentos têm estado próprio. Consulta OAM sob demanda, com permissão, filtra Card e execução, exibe eventos correlacionados e fornece link ao fluxo interativo com o mesmo recorte.
+
+Validação final da etapa: 48 testes aprovados, um skip condicional, zero falhas após reexecução; TypeScript API/Web e projeções vigentes. PostgreSQL isolado confirmou agendamento, captura legada, conflito de faceta e idempotência. Navegador automatizado confirmou requisição versionada, pausa/retomada, consumo registrado e filtro OAM em cenário controlado. OAM real confirmou as quatro fontes e suas métricas; PSR `NOT_VERIFIED` com 51 diferenças de ownership revisadas e zero pendentes; DSR `DESIRED_CHECKS_ALIGNED`. A execução completa do console com um provedor real ainda requer prova complementar. Código-fonte em `main`, HEAD `71ba64f`, alterações locais sem promoção.
+
+Evidências `GOAL_001_WORKSPACE_CONSOLE_EVIDENCE.json` e `GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json`. KR revisão 1 `prod/workspace-engineering-console`, com caminho e recibo no JSON de validação. A extensão MCP do fluxo histórico de prompts e demais critérios integrados do Goal continuam pendentes.
+
+
+## GOAL - 001 — MCP dos prompts técnicos e conciliação do registro arquitetural (2026-12-18)
+
+Core 1.19.87 consolida o bootstrap MCP autenticado em ambos os adaptadores Codex. O fluxo histórico de `card_ai_runs` passa a aceitar o vínculo capturado e homologado do Context Bridge no Forge, com lease, reserva de contexto e processo descendente supervisionado. Mantém a recusa de MCP em checkout isolado e produto assistivo. A configuração do host continua controlando a ativação independente de `card_runs` e `card_ai_runs`; a política histórica preserva as capturas anteriores.
+
+A prova em schema PostgreSQL descartável revelou um problema de concorrência no protocolo. Quando a notificação `initialized` e o pedido de catálogo chegavam juntos, a notificação ocupava a única vaga de consulta. O transporte agora processa as notificações de ciclo de vida sob os próprios limites e permite revogação durante uma consulta. Respostas de limite conservam o ID do pedido. Testes de regressão confirmaram inicialização agrupada e cancelamento com resposta tardia suprimida.
+
+A fila técnica, o manifesto, a seleção de agente/modelo, o orçamento, o processo supervisado, o transporte MCP autenticado e a auditoria real foram exercitados com um cliente local sintético. A consulta `context.describe` produziu sete eventos observados no OAM, incluindo autorização, preparação, emissão e encerramento. O marcador de resultado e a idempotência foram confirmados, com arquivo de fixture preservado. As 120 unidades reportadas pelo cliente são sintéticas, não medição de consumo externo. A prova real anterior do caminho de `card_runs` está registrada em `GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json`.
+
+Gate Forge → Core aprovado, com 518 testes Core, nove de scaffold, quatro skips condicionais e zero falhas; 47 focais aprovados e um skip. TypeScript das quatro APIs aprovado e projeções vigentes. O registro arquitetural passou a apontar as fontes físicas de snapshot externo e API oficial OLX, ambas parciais até homologação operacional. Os 25 fluxos foram regenerados de sua fonte canônica.
+
+A revisão automática impediu a prova externa do prompt histórico por risco de egress de dados do repositório. A prova exclusivamente sintética com o provedor real foi oferecida para autorização específica. As três flags do Bridge histórico no Forge seguem desativadas enquanto esta homologação continua. A integração de código está pronta para validação no host, sem alteração de dados nem regras de negócio dos produtos. Evidências `GOAL_001_PROMPT_MCP_EVIDENCE.json` e `GOAL_001_PROMPT_MCP_VALIDATION.json`. HEAD `71ba64f`, branch `main`, fontes locais sem promoção.
+
+KR publicou a revisão compartilhada 11 e a revisão 2 de `dev/prompt-engine-reconciliation`, com recibo `GOAL_001_PROMPT_MCP_RECEIPT.json`.
+
+
+## GOAL - 001 — Evals determinísticas de agentes, modelos e contexto (2026-12-18)
+
+O Orbit CLI dispõe de um avaliador de casos versionados, baseado em critérios objetivos sobre evidências JSON vinculadas por SHA-256. A suíte e o conjunto de observações têm vínculo de versão; a avaliação identifica aprovação, falha e evidência ausente. Compara resultados individuais somente quando a entrada, a configuração, o agente, o esforço e a proveniência são compatíveis. Recomendações de revisão por caso de modelo exigem provedores reais, execuções distintas e, para economia, recibos consistentes de tokens observados. A saída é higienizada, sem copiar os resultados textuais dos provedores, e não autoriza promoção nem modifica a política do roteador.
+
+Executar na raiz do repositório:
+
+```bash
+node tools/orbit/cli.mjs evals compare --suite 'Data Doc/GOAL_001_EVALS_SUITE.json' --observations 'Data Doc/GOAL_001_EVALS_OBSERVATIONS.json'
+```
+
+A suíte inicial aprovou oito casos: quatro com evidências retrospectivas de provedores reais, três de cliente sintético e um de recuperação determinística. Abrange execução Codex e diff, assistência Rumo, prompt histórico, orçamento por revisão, seleção de agente e continuidade, escalonamento por capacidade, MCP e GraphRAG. O replay gerou JSON idêntico. Três testes do avaliador e três do grafo arquitetural passaram; o registro mantém 25 fluxos e agora expõe Evals conectado ao Model Router e à validação. Projeções vigentes, PSR `NOT_VERIFIED` com 51 diferenças revisadas e zero pendentes, DSR `DESIRED_CHECKS_ALIGNED`; OAM confirmou as quatro fontes reais.
+
+A suíte ainda possui apenas um conjunto de observações. O resultado `no_second_candidate` registra a ausência de comparação real de modelos em casos equivalentes. Os testes controlados validam a detecção de regressão e o tratamento de proveniência, sem simular resultados ou economia reais no painel. O Goal exige avaliações comparativas reais quando houver observações autorizadas equivalentes. Fonte `tools/orbit/evals.mjs`; artefatos `GOAL_001_EVALS_SUITE.json`, `GOAL_001_EVALS_OBSERVATIONS.json`, `GOAL_001_EVALS_REPORT.json` e `GOAL_001_EVALS_VALIDATION.json`.
+
+KR publicou a revisão compartilhada 12, com histórico preservado e recibo `GOAL_001_EVALS_RECEIPT.json`.
+
+
+## GOAL - 001 — Execução determinística do DSR (2026-12-18)
+
+O DSR usa o estado desejado aprovado como autoridade independente e produz plano com dependências. O CLI atualiza projeções desatualizadas de versão canônica autorizada e seus locks, com hashes, precondições, gravação por runtime, recuperação de falhas e nova observação. Divergências locais independentes, arquivos ausentes ou versões não autorizadas exigem investigação. Dois ciclos reais de `node tools/orbit/cli.mjs dsr reconcile --spec 'Data Doc/GOAL_001_PROJECTION_DESIRED_STATE.json' --write --observe --actor-bootstrap --live-plugins` confirmaram `DESIRED_CHECKS_ALIGNED`, sem escrita, ações ou encaminhamentos necessários.
+
+O encaminhamento por `--dispatch --actor-bootstrap --write` exige vínculos expressos em `desired.demands` entre divergência e Card aprovado, com quadro, ambiente e revisões do Card e da faceta de desenvolvimento. Usa a API autenticada do Workspace, execução versionada do Forge, chave idempotente por autoridade e Card, ordem de dependências, observação limitada e nova avaliação do estado. A perda de acesso ao acompanhamento conserva o identificador e último estado observado. A existência de um resultado terminal não basta para declarar a divergência resolvida.
+
+Validação: 61 testes focais e três do grafo aprovados, zero falhas ou skips. Fixtures temporárias confirmaram reparação, idempotência e preservação de divergências independentes; fixtures HTTP confirmaram despacho e reobservação. OAM real confirmou quatro fontes e métricas. PSR `NOT_VERIFIED`, 51 diferenças de ownership revisadas e zero pendentes. O registro arquitetural mostra DSR → projeção e DSR → Workspace → Forge. Falta evidência de despacho DSR para Card real associado a divergência real e telemetria operacional própria. Sem promoção. Evidência e hashes em `GOAL_001_DSR_EXECUTION_EVIDENCE.json`. Branch `main`, HEAD `71ba64f`.
+
+KR publicou a revisão compartilhada 13, recibo `GOAL_001_DSR_RECEIPT.json`, com o histórico preservado.
+
+
+## GOAL - 001 — Memória operacional versionada (2026-12-18)
+
+Orbit Core 1.19.89 incorpora recuperação limitada de memória operacional no Context Engine. Reutiliza os manifestos imutáveis e resultados terminais de `card_runs` e `card_ai_runs`. Cada seleção exige o mesmo runtime, projeto, workspace, ator, Card e autorização vigente no quadro. Recupera até seis referências de revisões anteriores, verifica integridade e identidade e registra a proveniência no manifesto atual. O conteúdo entregue é limitado a identificadores, revisão, resultado e metadados operacionais higienizados. Histórico da revisão corrente continua disponível aos contratos de agente e orçamento, mantendo a equivalência da demanda para o escalonamento por capacidade do Model Router. O histórico estatístico de modelos agora exige o mesmo ator, workspace, projeto, runtime e ação.
+
+O corte temporal é capturado uma vez na preparação e reutilizado na entrega e revalidação; manifestos antigos preservam a ausência de memória. A compilação inclui os blocos como históricos opcionais, dentro do orçamento de contexto. Execução técnica Codex utiliza a memória conforme a política de compilação vigente; prompts assistivos dos produtos exigem ativação expressa `operational_memory: true` na configuração do projeto. A memória transitória continua no contexto da conversa/turno; decisões operacionais vêm das capturas de execução; conhecimento consolidado é publicado por KR/OKE conforme suas políticas de autoridade. Não há nova tabela ou armazenamento cruzado de dados.
+
+O contrato de Observabilidade 1.0.17 fornece eventos derivados de manifestos reais (`history_included`, `history_empty`, `history_omitted`) nas quatro fontes, com filtro Memória operacional no Workspace. O Architecture Registry liga as capturas de revisões anteriores ao Memory Engine e o componente à telemetria; os 25 fluxos foram regenerados. A primeira validação do grafo detectou um ciclo de representação temporal e foi corrigida com o nó explícito de manifestos anteriores. A validação em PostgreSQL 18.7 isolado executou consulta e evento reais sobre dez runs sintéticos, selecionou dois históricos autorizados, rejeitou sete candidatos inelegíveis e confirmou revogação de membro. Reexecutável a partir de `forge/app` por `TMPDIR=/var/tmp node --import tsx ../../tools/orbit/operational-memory-postgres.mjs`. Nenhuma chamada externa foi realizada.
+
+O Gate inicial detectou seis falhas de fixtures do Context Bridge que chamavam o builder sem seleção de memória; a recuperação passou a depender da seleção explícita capturada na execução, mantendo compatibilidade do builder e dos manifestos anteriores. Assistência Rumo e Gastro conserva seleção restrita ao propósito configurado. Resultados finais, fontes, hashes e limites permanecerão em `GOAL_001_MEMORY_ENGINE_EVIDENCE.json`. Branch `main`, HEAD `71ba64f`.
+
+Validação final: Gate Forge → Core selado, 520 testes Core e nove de scaffold aprovados, quatro skips condicionais e zero falhas. Lint e build da Gastro aprovados, quatro APIs compiladas, TypeScript Web e seis testes de grafo e métricas aprovados. A recarga manual inicial do Forge atingiu um limite de espera de 20 s; restaurou-se o dist anterior e o watcher recompilou a versão vigente. Workspace também foi recarregado pelo watcher com prazo ampliado. Após a recarga, as fontes OAM e métricas Forge, Workspace, Rumo e Gastro responderam; o filtro autenticado `component=memory` retornou HTTP 200 e zero eventos de memória em 24 h. A emissão `history_included` foi demonstrada com a consulta real no PostgreSQL isolado. Estado desejado `DESIRED_CHECKS_ALIGNED`, nenhuma ação ou divergência pendente nos critérios observados. O PSR continua `NOT_VERIFIED`.
+
+KR publicou a revisão 1 de `shared/operational-memory` com as fontes canônicas verificadas. Adaptações de runtime constam na evidência da entrega; recibo `GOAL_001_MEMORY_ENGINE_RECEIPT.json`.
+
+
+## GOAL - 001 — Contrato e hierarquia do Architecture Registry (2026-12-18)
+
+O catálogo passou a registrar 120 componentes, 197 relações de fluxo e 25 diagramas. Identidade, sigla, responsabilidade, composição recursiva, fonte canônica, proprietário, versão, runtime, projeções, interfaces esperadas, contratos mapeados, dependências conhecidas, recibos históricos e instrumentação são disponibilizados de forma estruturada. O controle administrativo figura sob Workspace, de acordo com a descontinuação do runtime Control. As relações de fluxo conservam identidade comum entre diagramas e permanecem distintas das dependências e dos eventos operacionais. O dicionário `ARCHITECTURE_DICTIONARY.md` é gerado deterministicamente do registro.
+
+Na interface `/architecture`, a árvore recursiva permite navegar e selecionar componentes independentemente do fluxo selecionado. O painel apresenta metadados, filhos, fonte canônica, contratos e referências de entrega. A vinculação dos componentes de telemetria agora deriva do catálogo. A validação do navegador real autenticado percorreu DEV → Forge → Execution Orchestrator → Context Engine → Memory Engine, confirmou os detalhes e consultou OAM com todas as quatro fontes disponíveis. Sete testes do grafo e métricas aprovados, typecheck e lint focal aprovados. As referências individuais de contratos e dependências incompletas são explícitas e o evento de memória ainda não foi observado na janela de 24 h. Evidência `GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json`.
+
+
+## GOAL - 001 — Matriz de verificação dos requisitos (2026-12-18)
+
+O arquivo `GOAL_001_COVERAGE_MATRIX.json` registra os 67 requisitos numerados e subseções da fundação, 104 sub-requisitos detalhados e as 22 etapas da execução integrada. As evidências e limitações estão ligadas individualmente ao escopo. O comando `node tools/orbit/architecture/check-goal-coverage.mjs` confirma referências, numeração, estados, justificativas e correspondência com o Architecture Registry. A opção `--markdown` gera a tabela humana quando necessário.
+
+A classificação rigorosa por requisito resultou em 17 validados, 1 implementado com prova operacional pendente e 49 parciais entre as 67 linhas principais. No fluxo integrado, 13 etapas possuem evidência concreta e 9 continuam parciais; os registros pertencem a execuções e entregas distintas. A contagem de requisitos amplos e suas dependências representa cobertura de evidência, sem equivalência direta com porcentagem estimada de esforço. O critério de conclusão permanece aberto.
+
+Prioridades verificáveis: comprovar produto mínimo gerado com banco e HTTP isolados, emitir telemetria real do DSR e vincular o ciclo integrado a uma demanda, concluir as lacunas de recuperação/avaliação e as referências individuais do catálogo, e consolidar o roteiro de validação. Os impedimentos de provedor externo permanecem identificados pelos recibos correspondentes.
+
+A trajetória da execução Codex real `5cb185b3-4e17-4648-bd9b-ae4f77651ba6` foi reaberta diretamente no Workspace autenticado por Card e run. O navegador renderizou 51 eventos persistidos, exatamente o retorno da API OAM, todos correlacionados com a demanda. Os componentes observados incluíram orquestrador, compilador, recuperação lexical e Context Bridge. As quatro fontes permaneceram disponíveis. Essa prova complementa a etapa 22 do §52 e a observabilidade contextual; a execução integral do console novo ainda está pendente.
+
+
+## GOAL - 001 — Produto mínimo em operação real e descarte automático (2026-12-18)
+
+Aprovado o Core 1.19.89 e executado o gerador real com `--plugins none` em árvore temporária, sem cadastrar produto nos runtimes. Os 26 arquivos do manifesto foram conferidos por SHA-256. PostgreSQL 18.7 independente em socket Unix privado, cinco tabelas de acesso, build da API e da web, health, catálogo de plugins vazio, autenticação obrigatória e ausência das rotas de Cards, IA e OAM especializado foram comprovados. O navegador automatizado efetuou login, verificou a composição vazia e realizou logout. A tentativa inicial comprovou as funções, mas expôs um erro no encerramento de um processo já sinalizado. A fixture foi removida e o harness corrigido. Na repetição, todos os checks passaram, o processo terminou com código zero e os diretórios temporários foram removidos automaticamente. O Gate Forge → Core teve 520 testes aprovados, quatro skips, nove testes scaffold e seis comandos aprovados.
+
+O comando permanente `TMPDIR=/var/tmp node tools/orbit/minimal-product-smoke.mjs` usa o gerador efetivo e exige o recibo atual do Core; é reproduzível sem chamada de IA e reutiliza dependências locais. Evidência `GOAL_001_MINIMAL_PRODUCT_EVIDENCE.json`. Os requisitos 3.1, 3.6 e 51.18 foram atualizados na matriz. A desativação de plugins já instalados em produtos de negócio continua tratada como verificação distinta.
+
+A matriz atualizada contém 19 requisitos principais validados e 48 parciais, com 104 sub-requisitos detalhados. Treze etapas do fluxo integrado possuem evidência concreta em seus recortes; nove ainda são parciais, sem prova do fluxo integral em uma única demanda. O registro e o dicionário foram verificados byte a byte também via pipe, após correção de finalização da escrita. O OAM real confirmou 138 eventos nas métricas agregadas em 24 h, 24 grupos e amostra de 100 eventos, com quatro fontes disponíveis. A prova do produto mínimo terminou e o ambiente sintético foi removido.
+
+KR publicou a revisão 1 de `shared/architecture-registry-and-scaffold` com referência aos artefatos verificados; recibo `GOAL_001_ARCHITECTURE_REGISTRY_RECEIPT.json`.
+
+
+## GOAL - 001 — Telemetria real do Desired State Reconciler (2026-12-18)
+
+Observability 1.0.18 acrescenta o componente DSR ao contrato federado. O CLI encaminha um recibo reduzido de conciliação aplicada ao gateway assinado existente do Forge, usando o ator autorizado com `environments.manage`. A entrada aceita somente identidade, hash da autoridade, escopo, duração e contadores numéricos. O Forge registra a observação em `delivery_audit`, serializa replays por identificador e rejeita conflito de conteúdo. A ausência de ator ou indisponibilidade de telemetria é informada no recibo sem alterar o estado da conciliação; inspeções de leitura preservam seu comportamento.
+
+A operação real `node tools/orbit/cli.mjs dsr reconcile --spec 'Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V3.json' --write --observe --actor-bootstrap --live-plugins` encontrou `DESIRED_CHECKS_ALIGNED`. O evento `forge_dsr:ff45dfb4-7864-49a0-a38e-81758a175962` foi observado no OAM com uma conciliação, uma convergência, duração de 10.134 ms, zero divergências iniciais e restantes e zero lotes ou despachos. A repetição autenticada conservou um único evento; uma alteração conflitante e um campo não permitido foram rejeitados. O filtro e os indicadores do DSR foram confirmados no navegador autenticado. O filtro federado inicialmente identificou versões em execução desatualizadas no Rumo e Gastro; ambos foram recarregados após verificação de filas vazias. As quatro fontes e métricas responderam na prova final.
+
+Validação focal: 18 testes CLI aprovados, 10 testes Forge aprovados e dois skips condicionais, oito testes do painel aprovados, typecheck e lint focais aprovados; projeções íntegras. O registro liga DSR à telemetria e a matriz de cobertura referencia o evento observado. O PSR segue `NOT_VERIFIED` e a prova real ainda trata conciliação alinhada, sem necessidade de despacho corretivo. O gate Core será selado novamente após os próximos ajustes, evitando reexecutar toda a suíte a cada mudança localizada. Recibo `GOAL_001_DSR_TELEMETRY_EVIDENCE.json`; branch `main`, HEAD `71ba64f`.
+
+
+## GOAL - 001 — Hybrid RAG e recuperação semântica autorizada (2026-12-18)
+
+Core 1.19.90 centraliza o fallback semântico de recuperação do contexto. Lexical e GraphRAG mantêm prioridade. Quando não há correspondência, o adaptador reutiliza `OrbitKnowledgeRetrievalService` e `OrbitEmbeddingsService` com limite de 16 chunks. O host precisa habilitar `ORBIT_KNOWLEDGE_SEMANTIC_ENABLED=1`, a configuração deve conceder `ai.read` e declarar em `knowledge_retrieval.semantic_sources` os documentos `document:knowledge/<id>` já catalogados. Respeitam-se as restrições de recursos dos runtimes; os documentos técnicos continuam exclusivos de Forge/Workspace. O cache usa o workspace e a combinação de runtime, projeto e ator. Consulta e corpo passam pelo mascaramento de segredos antes da chamada ao provedor. A seleção registra hashes de consulta, corpus e elegibilidade, modelo, estado, referências e escores. A revalidação dos dois fluxos reaproveita a captura com as permissões e o corpus atuais; contextos históricos sem captura preservam o comportamento anterior. Consultas dinâmicas do Bridge continuam lexical-relacionais.
+
+Observability 1.0.19 deriva eventos semânticos de manifestos persistidos e expõe o filtro no Workspace, com ligação ao Architecture Registry de 120 nós, 199 relações e 25 fluxos. A primeira consulta real encontrou HTTP 400 por processos ainda com o contrato anterior; com filas vazias, os quatro serviços locais foram recarregados. O navegador e a API confirmaram o filtro, quatro fontes e quatro fontes de métricas disponíveis, zero eventos reais na janela. Todos os ambientes estão com embeddings e fallback desativados e sem chave de embeddings configurada. Nenhum dado foi enviado a provedor externo.
+
+Validação focal: 50 testes aprovados; Core oficial: 522 aprovações, quatro skips condicionais, nove aprovações do scaffold, lint/build Gastro aprovados. Prova de host com HTTP sintético e PostgreSQL 18 isolado confirmou um registro de cache, reuso de vetor, evento vinculado ao run, reexecução estável, ausência de chamadas por correspondência lexical ou falta de permissão, revogação e redação. A homologação da qualidade de embeddings reais continua pendente de configuração do provedor. Evidências e hashes em `GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json`; matriz em `GOAL_001_COVERAGE_MATRIX.json`. Branch main, HEAD `71ba64f`.
+
+A observação DSR V4 em leitura retornou `DESIRED_CHECKS_ALIGNED`, zero pendências de conciliação, `PSR NOT_VERIFIED` e nenhuma alteração ou solicitação de despacho.
+
+KR publicou a revisão 1 de `shared/semantic-retrieval-and-dsr-telemetry` com os recibos históricos e os artefatos atuais. Referência em `GOAL_001_SEMANTIC_DSR_RECEIPT.json`.
+
+
+## GOAL - 001 — Métricas de estado, impacto e conhecimento (2026-12-18)
+
+Observability 1.0.20 registra operações locais autorizadas de PSR, KR, OKE e impacto (DA) por gateway assinado com `environments.manage`. Os contratos aceitam apenas contadores delimitados por operação, hash de referência, escopo e duração. O Forge persiste os recibos em `delivery_audit`, serializa replay e rejeita conflito do mesmo identificador. A leitura padrão das ferramentas permanece sem escrita de telemetria; `preflight --state --observe --record --actor-bootstrap`, `impact` com ator e `knowledge index/query/reconcile` com ator registram operações explícitas. KR exige `--write`. O OAM deriva o diff do run Workspace remoto diretamente da captura persistida e apresenta contadores distintos com medições conhecidas. PSR exibe a captura mais recente, com histórico preservado na série.
+
+A primeira observação PSR identificou 51 pendências de propriedade. Três razões históricas de `prompt-sessions.ts` excediam o limite de 1.000 caracteres e invalidavam toda a classificação. As justificativas foram condensadas preservando originais no artefato de evidência. O PSR recapturado verificou 2.297 projeções, zero divergências, 51 propriedades revisadas, zero pendências, quatro catálogos, 147 plugins ativos observados e quatro fontes OAM disponíveis. O gateway ficou temporariamente indisponível durante reload e o mesmo recibo foi reenviado com sucesso. O navegador confirmou zero pendências na última captura, sem apagar o primeiro evento. PSR mantém `NOT_VERIFIED` devido aos limites da observação e à árvore de trabalho com alterações.
+
+Resultados reais: impacto de um arquivo com três arquivos afetados e três verificações recomendadas; DA do mesmo Card/run Codex histórico com um arquivo capturado e captura completa; KR criou a revisão 1 `shared/architecture-operations`, com dez fontes; OKE indexou 4.547 documentos, reaproveitou 4.513 e atualizou 34, depois recuperou um trecho vigente do registro revisado, com 186 tokens estimados. A jornada no navegador confirmou os quatro filtros, os contadores em quatro fontes federadas, replay idempotente, rejeição 409 e 400 e pesquisa DA por Card/run. Os quatro serviços retornaram HTTP 200 após reload sequencial com filas vazias.
+
+Validação focal: 26 testes CLI, 12 Forge e dois skips, dez testes do painel, typecheck API Forge/Web Workspace e projeções sincronizadas. O registro arquitetural possui 120 componentes, 203 relações e 25 fluxos. Ainda faltam a associação automática das operações de PSR, KR e OKE à mesma demanda, a análise completa de contratos/símbolos, métricas específicas restantes e retenção. Evidências em `GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json` e recibo `GOAL_001_ARCHITECTURE_OPERATIONS_RECEIPT.json`. Branch `main`, HEAD `71ba64f`.
+
+O gate oficial Core foi renovado com 522 aprovações, quatro skips condicionais e nove aprovações no scaffold, além de lint e build Gastro. DSR V5 em modo de leitura reportou `DESIRED_CHECKS_ALIGNED`, `PSR NOT_VERIFIED`, zero pendências e nenhuma escrita.
+
+
+## GOAL - 001 — Percurso integrado determinístico e identidade da execução (2026-12-18)
+
+Foi criado um Card técnico de validação explícita na Bancada de desenvolvimento, vinculado à demanda anterior de leitura por dependência obrigatória. O gateway privado verifica a identidade do proprietário no Workspace, confronta os recibos de execução, projeto, revisão e manifesto no Forge e concede a vinculação exclusivamente ao ator autorizado por `environments.manage`. `architecture-run inspect/link` consulta a identidade real e associa observações já persistidas por registro imutável em `delivery_audit`, preservando seus horários originais. O vínculo é idempotente e não permite que o mesmo evento seja atribuído a outro run. A entrega KR aceita `--run-id` com ator explícito, integra a identidade verificada ao conteúdo do registro e associa a telemetria. OKE permite indexação e consulta vinculadas; o OAM projeta as identidades autorizadas e a captura PCE da própria execução.
+
+A demanda `e9f75a92-659a-47c8-b294-80388418739c`, revisão de Card e faceta 1, executou o run `0880cec8-2c18-4327-8d2d-e839ce05856c`. A análise PCE registrou causa obrigatória de distância 1, revisão 1 e snapshot v2 com uma dependência direta e uma transitiva. PSR observou 2.297 projeções sem divergência, 51 propriedades revisadas, zero pendências e quatro fontes. O DSR convergiu antes e depois, sem ações ou despacho necessário. Os três recibos PSR, DSR e consulta OKE anteriores foram vinculados com relação `before`; replay permaneceu único e vínculo incompatível recebeu 409.
+
+O registro vigente `shared/integrated-execution-read` foi incluído no catálogo explícito do projeto em `.orbit/orbit.yaml`. O manifesto real `5c551f1c-9716-4f34-912d-84bf78f83490` permaneceu compatível, com quatro candidatos autorizados, seis trechos selecionados e incluídos e um registro de conhecimento revisado. A decisão registrada escolheu executor `plugin`, ação `execute`, modelo não aplicável; a leitura independente dos 207 bytes do README coincidiu com o hash e o conteúdo esperado. Git observou `main/71ba64f`. A operação não altera código, portanto consumo IA, Codex Bridge de engenharia assistida, diff de escrita e integração Git são condicionais não aplicáveis nesta demanda. O KR criou a revisão 1 de `shared/integrated-run-result`, vinculada à identidade e ao manifesto do próprio run; o OKE indexou e recuperou a referência pós-run com recibos vinculados.
+
+O navegador, sem inspeção visual, confirmou 24 eventos correlacionados e quatro fontes federadas, mostrou o registro efetivamente utilizado e a trajetória no console. O diff histórico do run Codex `5cb185b3-4e17-4648-bd9b-ae4f77651ba6` também foi aberto no console. O primeiro acesso ao run histórico retornou 404 pela diferença das identidades locais dos bancos; a autorização passou a consultar a origem Workspace. A abertura isolada por URL era sobrescrita pelo carregamento de histórico; o modo de acompanhamento existente foi isolado dos fluxos de reconciliação. A prova final registrou zero novas solicitações de reconciliação assistida.
+
+A matriz registra 20/22 etapas individualmente validadas e o fluxo determinístico integral demonstrado. As duas etapas específicas de IA ainda exigem a homologação integrada da seleção/escalonamento de modelos e do orçamento medido por provedor. O catálogo arquitetural contém 120 nós, 210 relações e 25 vistas. A cobertura geral segue parcial, com 20/67 requisitos principais integralmente validados e 47 parciais. Testes focais: 22 CLI, 14 Forge, dois skips, um Workspace de identidade e 15 Web aprovados, typechecks API Forge/Workspace e Web Workspace aprovados. Recibos `GOAL_001_INTEGRATED_RUN_RECEIPT.json`, `GOAL_001_INTEGRATED_RUN_EVIDENCE.json` e `GOAL_001_INTEGRATED_KR_RECEIPT.json`. Branch `main`, HEAD `71ba64f`.
+
+Gate oficial Core renovado após os vínculos e ajustes do console, com 522 aprovações, quatro skips condicionais, nove aprovações de scaffold e lint/build Gastro. Ambos os registros de conhecimento da demanda integrada permanecem vigentes.
+
+
+## GOAL - 001 — Evals com dois modelos reais, roteamento e orçamento por revisão (2026-12-18)
+
+O Model Router escolhe o modelo automaticamente dentre perfis compatíveis com a capacidade e janela autorizadas, considera custo conhecido e histórico e registra o motivo da escolha. O Token Budget Manager admite limites por tentativa e revisão, mede consumo de entrada, saída e cache e distingue medições ausentes. O Evals compara observações versionadas de casos equivalentes e propõe revisão da escolha apenas para aquele caso. O teste real isolado confirmou seleção automática `gpt-5.6-luna`, seleção manual `gpt-6-luna`, consumo de 20.295 e 22.172 tokens, resposta correta de ambos, uso acumulado de 42.467 e bloqueio da terceira tentativa. O esforço é o padrão `medium` informado pelo catálogo; preços e custo monetário desconhecidos. O cenário usa apenas uma regra fictícia e não implica qualidade equivalente em outras tarefas. A integração ao catálogo arquitetural preserva a referência às evidências. Escalonamento real diante de insuficiência e percurso assistido integral permanecem pendentes. Fontes `GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json`, `GOAL_001_LIVE_MODEL_EVALS_REPORT.json`, `packages/orbit-core/src/execution/model-router.ts`, `packages/orbit-core/src/execution/token-budget.ts` e `tools/orbit/evals.mjs`.
+
+
+## GOAL - 001 — Product Registry, provisionamento e PSR operacional (2026-12-18)
+
+O Product Registry do Workspace utiliza o catálogo nativo e descobre produtos gerados em `products/` com perfil coerente, host Core materializado, manifests e portas. A associação a `project_environments` é efetivada com um quadro na mesma transação. A lista e a abertura de quadros consultam o registro atual; registros legados permanecem arquivados. Novo ambiente usa scaffold Core sem plugins, podendo receber capacidades posteriormente. O catálogo autenticado `/plugins` identifica o runtime e Core API carregado. PSR `preflight --state --live-health` registra ações, capacidades, dependências, hashes de contrato, versões e estado de validação, e acrescenta observações HTTP, catálogo, overrides, ledger e isolamento de banco. O Forge registra a observação `runtime_health_observed` no OAM, com seis contadores de saúde. No estado validado os quatro runtimes e bancos estão acessíveis e alinhados. PSR `NOT_VERIFIED` preserva limites funcionais. A versão do pacote Core é 1.19.90; a API de compatibilidade é 1.0.1. O scaffold recém-gerado ainda necessita inventário assinado quando estiver em operação. Evidência `GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json`; fontes `tools/orbit/runtime-health.mjs`, `tools/orbit/preflight.mjs`, `workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts` e `forge/app/apps/api/src/architecture-operations.ts`.
+
+
+## GOAL - 001 — Inventário assinado do Core Scaffold e conciliação do Product Registry (2026-12-18)
+
+O Core Scaffold 1.19.91 reutiliza o contrato HMAC `environment-inventory-auth.ts` do Core canônico. O gerador inclui a identidade do runtime e versão do pacote em `core-host-version.json`. Com segredo de inventário configurado, o host mínimo aceita autenticação local assinada somente para `GET /plugins`, retornando a identidade e catálogo de metadados. Sessões de usuário mantêm o contrato de lista. O Workspace usa o mesmo contrato de assinatura, apresenta a versão declarada/observada, divergência e saúde HTTP, preservando controle de processo desabilitado nos produtos de monitoramento. O teste vivo comprovou a integração do consumidor com o host mínimo compilado, proteção de replay e identidade, sem expor segredos. O catálogo dos quatro hosts atuais contém 165 plugins visíveis após adequação dos identificadores. Referência `GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json`.
+
+
+## GOAL - 001 — Diff Analyzer estrutural e seleção determinística de testes (2026-12-18)
+
+O comando `orbit impact` analisa diferenças entre uma referência Git e a árvore de trabalho com parser TypeScript. A análise emite hashes de fontes, símbolos, contratos públicos e endpoints, alteração estrutural, riscos, migrações e trilhas causais de importações, dependências de plugins e projeções. A seleção de testes por runtime e categoria evita executar automaticamente toda a suíte em alterações focais, amplia a cobertura quando migração/configuração exige e preserva os checks obrigatórios. `verify` executa os checks autorizados; `integration inspect` associa as evidências de validação ao candidato e ao resumo estrutural. O evento `structural_impact_analyzed` é persistido pelo Forge e projetado no OAM Workspace. O caso real Model Router comprovou nove checks, 177 testes aprovados, 18 skips e aprovação do candidato. Análise estrutural não certifica equivalência semântica. Evidências `GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json`, `GOAL_001_STRUCTURAL_DIFF_VERIFY.json` e `GOAL_001_STRUCTURAL_DIFF_GATE_RECEIPT.json`; fontes `tools/orbit/diff-analysis.mjs`, `tools/orbit/catalog.mjs`, `tools/orbit/verify.mjs`, `tools/orbit/integration-gate.mjs`.
+
+## GOAL - 001 — Consistência determinística entre fonte, conhecimento e estado desejado (2026-12-18)
+
+A consulta `orbit pce inspect --files caminho,... [--base ref]` utiliza DA para relacionar fontes diretas, dependências transitivas e registros de conhecimento revisados. A leitura de cada registro informa o hash esperado, o observado e se a fonte está vigente, alterada ou indisponível. A relação causal indireta pode justificar revisão contextual mesmo quando os hashes do registro estão vigentes. O PCE conserva histórico e não promove revisões automaticamente.
+
+Uma especificação DSR pode exigir registros vigentes por `knowledgeRecords: [{"runtime":"shared","key":"identificador"}]`. Registro ausente, sem observação ou com fonte indisponível exige inspeção. Divergência comprovada de hash permite planejar revisão, e a execução continua sujeita à autoridade e ao vínculo de Card aprovado existentes. A inspeção de promoção do Integration Gate usa o mesmo contrato e reutiliza o recibo de impacto. A prova real de `product-registry-health` detectou a fonte alterada e, após a revisão KR conservando a revisão anterior, a mesma proposta convergiu para dois registros vigentes e zero divergências. O cenário do Model Router identificou 11 registros alcançados por 68 relações causais. Continuam pendentes conflitos semânticos, versionamento seletivo automático de demandas autorizado e despacho corretivo real de uma divergência que precise de execução. Referências `tools/orbit/consistency.mjs`, `tools/orbit/knowledge-reconciliation.mjs`, `tools/orbit/desired-state.mjs`, `tools/orbit/integration-gate.mjs`, `GOAL_001_PCE_DSR_EVIDENCE.json` e `GOAL_001_PCE_DSR_RECONCILIATION.json`.
+
+## GOAL - 001 — Versionamento seletivo do conhecimento executado (2026-12-18)
+
+O PCE expõe `GET /cards/:id/execution/knowledge-consistency` para a última execução bem-sucedida e `POST` na mesma rota para registrar revisão técnica autorizada. A comparação usa os registros de conhecimento efetivamente selecionados no manifesto, o catálogo vigente reautorizado e os digests revisados. Fonte indisponível impede aplicação; novo digest vigente permite revisar Desenvolvimento mediante confirmação do hash da observação e das revisões do Card e da faceta. A operação usa lock do Card, bloqueio de execução ativa, chave idempotente e histórico existente de `card_facet_revisions`. O texto técnico e Gestão permanecem preservados; o histórico registra a proveniência e a execução anterior passa a ser desatualizada pelo contrato de freshness. O painel de impacto de conhecimento da observabilidade Workspace disponibiliza a consulta e a ação quando autorizada. A prova real no Card sintético do Goal revalidou `integrated-execution-read`, revisão 2, e avançou a faceta técnica 1→2. A repetição retornou a revisão registrada e nova inspeção retornou vigente. Base do Card 1, Gestão 1, hash de conteúdo igual, execução `success/stale`. Outros tipos de fonte contextual e conflitos semânticos continuam pendentes. Referências `packages/orbit-core/src/execution/knowledge-consistency.ts`, `execution.service.ts`, `execution.controller.ts`, `GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json`, `GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json`.
+
+## GOAL - 001 — Planejamento de cobertura determinístico disponível ao executor interno (2026-12-18)
+
+`orbit plan --coverage <matriz.json> --classification <estrategias.json>` combina os requisitos vigentes e as classificações explícitas revisadas, removendo itens já concluídos da fila e preservando os IDs. Os lotes determinísticos podem organizar requisitos que reutilizam as mesmas fontes, ferramentas e evidências. Itens mistos, externos e sem classificação seguem para revisão. O `workflow action`, comando `plan`, aceita os dois arquivos JSON dentro do projeto autorizado inclusive em modo somente leitura, registra a ação local e inclui a orientação no prompt de preparação usado pelos executores internos. A prova do workflow `goal001-deterministic-planning` concluiu o planejamento real de 104 sub-requisitos sem execução de modelo ou alterações de código pelo workflow. A classificação registra 28 pendências determinísticas, sete mistas e duas externas. Cobertura condicional é previsão de fechamento, e a economia de tokens é cenário não medido. Referências `tools/orbit/plan.mjs`, `tools/orbit/workflow.mjs`, `docs/acceleration/README.md`, `GOAL_001_DETERMINISTIC_CLOSURE.json`, `GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json`.
+
+
+## GOAL - 001 — Descoberta de plugins e registro de eficiência determinística (2026-12-18)
+
+Core fonte 1.19.95 e Prompts 1.0.20 sincronizados nos quatro runtimes. O catálogo de capacidades e ações filtra dependências, plugins efetivamente habilitados, permissões do ator e projeto. A execução revalida a disponibilidade após as operações assíncronas de autorização e aquisição. Guardas de rotas compartilhadas consideram todos os proprietários declarados e as exceções explícitas do adaptador de host. A configuração verifica dependências transitivas antes de persistir. Os catálogos autenticados e a negação de rotas indisponíveis foram observados nas APIs reais; as transições de remoção, desativação e reativação foram verificadas em registro isolado. A seção 5.6 foi validada. Lifecycle integral e extensões opcionais de interface e eventos permanecem em conciliação.
+
+O inventário de agentes Rumo reutiliza uma descoberta e uma avaliação efetiva de permissões para três domínios. A fixture de duas ferramentas verificou redução de 3→1 consultas ao catálogo (66,67%) e 2→1 avaliações da interface de permissões (50%); a reautorização da execução permanece. São contagens de operações equivalentes, sem medição de SQL total, latência comparativa ou tokens evitados. `orbit metrics efficiency --spec <registro.json>` calcula diferenciais por unidade e base da comparação, com evidência vinculada. O executor interno pode usar `workflow action` com `command: metrics` e argumentos `efficiency --spec <registro.json>` dentro do projeto autorizado, em modo somente leitura. O teste confirmou a rejeição de evidência fora do escopo. O registro cumulativo permite reutilizar as medições e estratégias nos próximos Goals.
+
+Referências `GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json`, `DETERMINISTIC_EFFICIENCY_REGISTER.json`, `GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json`, `GOAL_001_PLUGIN_EFFICIENCY_KR_RECEIPT.json`, `GOAL_001_DETERMINISTIC_CLOSURE.json`.
+
+Workflow real `goal001-efficiency-review` concluído em 8.137 s (ação de comparação 0.753 s), zero chamadas a modelo, quatro comparações reproduzidas e nenhuma alteração de fonte. Recibo `GOAL_001_DETERMINISTIC_EFFICIENCY_WORKFLOW_RECEIPT.json`. Os tempos são observações desta execução, sem contraparte comparativa anterior.
+
+
+## GOAL - 001 — Catálogo de contexto autorizado, retenção e reuso determinístico (2026-12-18)
+
+Core fonte 1.19.97 conciliado com os quatro runtimes. `GET /execution/catalog?project_id=...&include_context=true` apresenta referências autorizadas com versão, hash, dependências, configuração e fontes de conhecimento. A listagem comum conserva metadados mínimos; a consulta ampliada explicita registros revisados indisponíveis. Forge e Workspace responderam HTTP 200, 11 recursos e seis candidatos atuais em cada projeto após KR, com hashes reproduzidos. Rumo e Gastro mantêm a negação HTTP 403 do desenvolvimento. A seleção explícita de regras e conhecimento verifica as permissões declaradas, e a consulta de consistência do Card valida as permissões vigentes do ator. A revalidação de referências de Cards usa uma consulta autorizada em lote.
+
+A política compartilhada `context-retention.ts` rege cache vetorial de 30 dias de inatividade, varredura diária e recuperação de até seis referências de memória operacional anteriores e autorizadas. O histórico de manifestos, verificações, descobertas e conhecimento revisado permanece protegido pelos respectivos contratos de imutabilidade e versão. O teste com as migrations 144 e 160 em schema PostgreSQL descartou somente o vetor expirado, comprovou repetição idempotente e impediu truncamento das evidências. Não houve expurgo de registros dos bancos operacionais.
+
+O registro de eficiência acumulou duas novas comparações equivalentes. Na fixture de sete documentos e três agentes, 10→7 leituras de documentos (30%); na fixture de três Cards, 3→1 consultas PostgreSQL de revalidação (66,67%). Contagens determinísticas confrontadas com o código anterior e os testes atuais. A economia de tokens permanece uma projeção, sem comparação observada equivalente. A capacidade `metrics efficiency` calcula os percentuais pelo registro cumulativo.
+
+KR publicou `shared/context-governance` revisão 1 e renovou `shared/integrated-execution-read` revisão 3. O catálogo explícito do monorepo também inclui `shared/deterministic-efficiency`, permitindo que OKE recupere esse aprendizado junto à demanda pertinente. Conciliação ampla de `shared/knowledge-reconciliation` permanece pendente, identificada explicitamente como indisponível enquanto suas fontes históricas divergem. Continuidade de todo o percurso assistido, consumo pelos demais componentes e homologação do Discovery Journal/Review seguem na matriz.
+
+Referências `GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json`, `GOAL_001_CONTEXT_GOVERNANCE_GATE_RECEIPT.json`, `GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json`, `GOAL_001_CONTEXT_GOVERNANCE_KR_RECEIPT.json`, `DETERMINISTIC_EFFICIENCY_REGISTER.json`.

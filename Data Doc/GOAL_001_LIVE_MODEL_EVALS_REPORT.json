@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "suite": {
+    "id": "isolated-model-routing-comparison",
+    "version": 1,
+    "sha256": "857241b596ec2852660e0e40b1d0804466d09732f0e27b359848c8ec22092663"
+  },
+  "observationsSha256": "b824d33a4011ad8c0c144bfd624405bbc10e6327bd29da11443547449aa1d6c1",
+  "mode": "deterministic-evidence-evaluation",
+  "candidates": [
+    {
+      "id": "automatic",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0
+      },
+      "byProvenance": {
+        "real-provider": {
+          "passed": 1,
+          "failed": 0,
+          "unverified": 0
+        }
+      },
+      "cases": [
+        {
+          "caseId": "synthetic-approval-rule",
+          "operation": "Interpretar uma regra fictícia e produzir a decisão exata em JSON.",
+          "status": "passed",
+          "criteria": [
+            {
+              "id": "terminal-success",
+              "status": "passed"
+            },
+            {
+              "id": "decision-correct",
+              "status": "passed"
+            },
+            {
+              "id": "reason-correct",
+              "status": "passed"
+            },
+            {
+              "id": "usage-observed",
+              "status": "passed"
+            },
+            {
+              "id": "budget-respected",
+              "status": "passed"
+            },
+            {
+              "id": "source-preserved",
+              "status": "passed"
+            }
+          ],
+          "provenance": "real-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
+            "sha256": "7329a9f654267d87b658ae5accd121f00d933a2eed1bbe68a536f2f570753686",
+            "pointer": "/runs/0"
+          },
+          "inputFingerprint": "f3e90952dd87482f82e764c2039e7a976166f4d7abf8a3bc2b6cd5c21428e2ca",
+          "configurationFingerprint": "dc2b59c18fb0bb8e040b07137f0f700210dd61a0bddaf96e58627cb83e295471",
+          "runId": "a727d020-3b92-4d37-811b-6c0a9e1dbdcf",
+          "effort": "medium",
+          "agent": "reviewer",
+          "model": "gpt-5.6-luna",
+          "usage": {
+            "input": 20250,
+            "output": 45,
+            "cachedInput": 9856,
+            "total": 20295
+          }
+        }
+      ]
+    },
+    {
+      "id": "alternative",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0
+      },
+      "byProvenance": {
+        "real-provider": {
+          "passed": 1,
+          "failed": 0,
+          "unverified": 0
+        }
+      },
+      "cases": [
+        {
+          "caseId": "synthetic-approval-rule",
+          "operation": "Interpretar uma regra fictícia e produzir a decisão exata em JSON.",
+          "status": "passed",
+          "criteria": [
+            {
+              "id": "terminal-success",
+              "status": "passed"
+            },
+            {
+              "id": "decision-correct",
+              "status": "passed"
+            },
+            {
+              "id": "reason-correct",
+              "status": "passed"
+            },
+            {
+              "id": "usage-observed",
+              "status": "passed"
+            },
+            {
+              "id": "budget-respected",
+              "status": "passed"
+            },
+            {
+              "id": "source-preserved",
+              "status": "passed"
+            }
+          ],
+          "provenance": "real-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
+            "sha256": "7329a9f654267d87b658ae5accd121f00d933a2eed1bbe68a536f2f570753686",
+            "pointer": "/runs/1"
+          },
+          "inputFingerprint": "f3e90952dd87482f82e764c2039e7a976166f4d7abf8a3bc2b6cd5c21428e2ca",
+          "configurationFingerprint": "dc2b59c18fb0bb8e040b07137f0f700210dd61a0bddaf96e58627cb83e295471",
+          "runId": "56d0e2a8-1056-4c37-8ce3-94e8b9337497",
+          "effort": "medium",
+          "agent": "reviewer",
+          "model": "gpt-6-luna",
+          "usage": {
+            "input": 22135,
+            "output": 37,
+            "cachedInput": 11392,
+            "total": 22172
+          }
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "baseline": "automatic",
+      "candidate": "alternative",
+      "cases": [
+        {
+          "caseId": "synthetic-approval-rule",
+          "baselineStatus": "passed",
+          "candidateStatus": "passed",
+          "status": "unchanged",
+          "baselineModel": "gpt-5.6-luna",
+          "candidateModel": "gpt-6-luna",
+          "observedTokenDelta": 1877,
+          "modelGuidance": "review_baseline_lower_observed_tokens"
+        }
+      ]
+    }
+  ],
+  "comparisonStatus": "matched_cases_available",
+  "modelGuidanceScope": "matched_input_and_real_provider_only",
+  "promotionAuthorized": false
+}

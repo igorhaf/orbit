@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "rumo",
+  "key": "operational-agents",
+  "revision": 2,
+  "previousDigest": "f80680071ccfedd2c9d5a95041439127eaaefc4806ce57fe516e8cb7741d5626",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T06:45:08.435Z",
+  "contentHash": "ef04eb63cdc75ddf2c5c7457936be8613cdd93f8f67e7cbe39e3d1c4f6e19359",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-operational-budget-events-rumo",
+    "mode": "implementation",
+    "reviewFingerprint": "846f45fbc2fcc747001629715ba9113185ae5ffcd8308455ecdd21721d0555a8",
+    "reviewedAt": "2026-12-18T06:45:07.385Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "3e8b8c813873fef1570a8ae3129bb1ec8c0eda748560c5350c23bb4cf4ddb367",
+    "requirementsHash": "8edc0a64d9ceabcfc26b173d44be89e89d80bf627cce51849b735be62d5ab46a",
+    "acceptanceHash": "ab1b2a6b2ec34e7c06c160f8112cb52f8b51372a1194988f92aebd16fced0722",
+    "limitationsHash": "61f41f306247871237b40c05024dedbf2b9e471570f4682f6aa12b89ca77b7ca",
+    "checks": [
+      {
+        "id": "6c4ca36c-f775-4fdf-a1a7-844b5c380d89",
+        "evidenceHash": "aaaa877b512cf245a977c49968ea79af5abf5a786a2cd514f80ac360f96e2885",
+        "executedAt": "2026-12-18T06:45:04.981Z",
+        "sourceFingerprint": "01752938b2c44db89a257fe96c1b64e4e506c55ca8ea07ebf0a91ce5cfca18da",
+        "status": "passed"
+      },
+      {
+        "id": "ceb80118-b208-4feb-a9a4-43945e67a97f",
+        "evidenceHash": "33d8555d1f3e44a6a0c8389f845aa531d3ee447062ff19ac6ea05b51f3a829df",
+        "executedAt": "2026-12-18T06:45:07.294Z",
+        "sourceFingerprint": "01752938b2c44db89a257fe96c1b64e4e506c55ca8ea07ebf0a91ce5cfca18da",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_BASELINE_OPERATIONAL_BUDGET_EVENTS.json",
+    "hash": "49dcefd4ad9368a825802eaf9b2f46e1ae659b593a949bb7990cf16a2444ea4e",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T06:24:48.799Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-prompts/sql/migrations/322_operational_agent_domain_events.sql",
+      "hash": "26d8bbd32ed670d186c946f201e47834c14de4cd6c2c2700b5cc3202a2a0c6e4",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/assistant-engine.ts",
+      "hash": "7198a36b7dd544b7ed9154666d1b7a8db9252ae90d866f14506fadb6c6b8c0b2",
+      "previousHash": "7198a36b7dd544b7ed9154666d1b7a8db9252ae90d866f14506fadb6c6b8c0b2",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/operational-agent-events.ts",
+      "hash": "0274e131aec0d104acab8c9f9d9e030db115d4b8f9f71a1797b14d84a3d2a485",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/operational-agents.ts",
+      "hash": "1bfe9bfe5a6481fe4f4c6c4333d6bfebdfbca9e53fea52963f50605d6ee356f5",
+      "previousHash": "23731e25d732fa0da34b69dd119c7a4e5df160a0b695bb6238891e282a7170ec",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-ui/src/components/operational-agent-configurator.tsx",
+      "hash": "f1fc8954f501c0ff5e251d587bfa616e27f65d7dc316371696ebc56ac03d5beb",
+      "previousHash": "f129e21a396fb6fa6a4cff48438ab633fe34abe2fbc98fea47cd17677756f2bf",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/321_rumo_operational_agent_binding.sql",
+      "hash": "b5be4a80a32d4c7779d889a361575e37fc25ec7d9f833615714ce3a47f288f04",
+      "previousHash": "b5be4a80a32d4c7779d889a361575e37fc25ec7d9f833615714ce3a47f288f04",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.plugin.ts",
+      "hash": "ec44f059b96ea7363a111d21b4d26bf7db1cd4bf7d57fad7ff8ae75f1331cb02",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
+      "hash": "dd392d44ff15b8a6acad00654f5034b1085ca4f1ddc86de55cad4da0c8ac98e4",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-operational-events.ts",
+      "hash": "11f2471d9c3c302ed5a2e3c183ca8f178d1f55fc836ee89176691fed3dba136d",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts",
+      "hash": "323ac737dcb07a0deb63e68a56c0f662b5f63a4bd87dd9f5d3bb385e457ab419",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/web/app/assistant/agent-configurator.tsx",
+      "hash": "cdbbf8b59d73a9b1b53bf1cba1629217083f87e8f9bf5596dc4d7b7ff3d2133a",
+      "previousHash": "cdbbf8b59d73a9b1b53bf1cba1629217083f87e8f9bf5596dc4d7b7ff3d2133a",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/web/app/assistant/page.tsx",
+      "hash": "16130bb7688f8c85bd2d4dbd6db13a9ca12c61c6ea4f7259bfc6cd54b4ce2f0c",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    }
+  ],
+  "context": [],
+  "statements": [
+    "O assistente operacional do Rumo configura agentes gerais, nutricionais e financeiros por conta. Cada conversa mantém a chave configurada e tipo, com ferramentas de leitura restritas à autorização e à especialização. Os tipos nutricional e financeiro conservam proteção dos conteúdos. Cadeias lineares entre agentes do mesmo tipo são executadas em ordem com critérios determinísticos.",
+    "A API do Rumo utiliza o catálogo dinâmico de modelos, registra execução e etapa, permite evento ou operação autenticada com chave idempotente e entrega ao OAM metadados de execução. A prova PostgreSQL isolada confirmou três execuções, cinco etapas, ferramentas e replay protegido; a API ativa confirmou o cadastro e leitura criptografada.",
+    "Conclusão de tarefa no Rumo grava evento na própria transação, somente para agentes gerais habilitados e explicitamente inscritos. Worker com lease, reavaliação de autorização e chave de execução reservada impede nova chamada quando registro existente; retirada de assinatura cancela eventos pendentes. Resultados protegidos por titular, ferramentas e permissão atual do recurso. PostgreSQL isolado verificou fila, idempotência, orçamento, opt-out, cancelamento e recuperação de interrupção."
+  ],
+  "digest": "6aeda072daf94ebc7a4fc16e64d3187a27c791856db5d17517217f832d212d05"
+}

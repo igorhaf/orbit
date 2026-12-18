@@ -1,0 +1,147 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import type {Db} from './db';
+import {architectureSnapshot,mergeProductSnapshots,mergeWorkspaceNativeSnapshot} from './architecture-observability';
+
+const event={id:'forge:1',component:'orchestrator',phase:'queued',status:'queued',card_id:null,run_id:null,project_id:null,card_revision:1,agent:null,model:null,effort:null,observed_at:'2026-12-17T10:00:00.000Z',duration_ms:null,attempt:null,exit_code:null,step_id:null,product:'forge'};
+const metric={product:'forge',component:'orchestrator',bucket:'2026-12-17T10:00:00.000Z',events:123,failures:2,knownDurations:20,averageDurationMs:50};
+
+test('fusão preserva amostra local, aplica limite e elimina campos desconhecidos da fonte remota',async()=>{
+  const db={query:async()=>[{events:[event],metrics:[metric]}]} as unknown as Db;
+  const local=await architectureSnapshot(db,null,null,{hours:24,product:'workspace'});
+  const remote={schema:'orbit-observability-source/1',product:'workspace',events:[{...event,id:'workspace_native:2',product:'workspace',observed_at:'2026-12-17T11:00:00.000Z',prompt:'segredo que não pode ser encaminhado'}]};
+  const result=mergeWorkspaceNativeSnapshot(local,remote);
+  assert.equal(result.status,'available');
+  assert.deepEqual(result.events.map(item=>item.product),['workspace','forge']);
+  assert.equal('prompt' in result.events[0]!,false);
+  assert.deepEqual(result.counts,{orchestrator:2});
+  assert.deepEqual(result.metrics,[metric]);
+});
+
+test('falha ou resposta adulterada da fonte remota produz amostra parcial explícita',async()=>{
+  const db={query:async()=>[{events:[event],metrics:[metric]}]} as unknown as Db;
+  const local=await architectureSnapshot(db,null,null,{hours:24,product:'workspace'});
+  for(const remote of [null,{schema:'orbit-observability-source/1',product:'workspace',events:[{...event,id:'workspace_native:2',product:'forge'}]}]){
+    const result=mergeWorkspaceNativeSnapshot(local,remote);
+    assert.equal(result.status,'partial');
+    assert.deepEqual(result.events.map(item=>item.id),['forge:1']);
+    assert.equal(result.sourceStatus.workspaceNative,'unavailable');
+  }
+});
+
+test('fusão das três fontes de produto preserva origem e indica indisponibilidade individual',async()=>{
+  const db={query:async()=>[{events:[event],metrics:[metric]}]} as unknown as Db;
+  const local=await architectureSnapshot(db,null,null,{hours:24});
+  const source=(product:'workspace'|'rumo'|'gastro-oceanica')=>({schema:'orbit-observability-source/1',product,events:[{...event,id:`${product}_native:2`,product,observed_at:'2026-12-17T11:00:00.000Z',prompt:'não encaminhar'},{...event,id:`${product}_native:2`,product,observed_at:'2026-12-17T11:00:00.000Z'}]});
+  const full=mergeProductSnapshots(local,{workspace:source('workspace'),rumo:source('rumo'),'gastro-oceanica':source('gastro-oceanica')});
+  assert.equal(full.status,'available');
+  assert.equal(full.events.length,4);
+  assert.deepEqual(new Set(full.events.map(item=>item.product)),new Set(['forge','workspace','rumo','gastro-oceanica']));
+  assert.equal(full.events.some(item=>'prompt' in item),false);
+  const partial=mergeProductSnapshots(local,{workspace:source('workspace'),rumo:null,'gastro-oceanica':source('gastro-oceanica')});
+  assert.equal(partial.status,'partial');
+  assert.equal(partial.sourceStatus.rumoNative,'unavailable');
+  assert.equal(partial.events.length,3);
+});
+
+test('métricas persistidas remotas são normalizadas e permanecem separadas da amostra',async()=>{
+  const db={query:async()=>[{events:[event],metrics:[metric]}]} as unknown as Db;
+  const local=await architectureSnapshot(db,null,null,{hours:24,product:'rumo'});
+  const sourceMetric={...metric,product:'rumo',events:250,prompt:'segredo não pode atravessar a fronteira'};
+  const remote={schema:'orbit-observability-source/1',product:'rumo',events:[],metrics:[sourceMetric]};
+  const result=mergeProductSnapshots(local,{rumo:remote});
+  assert.equal(result.events.length,0);
+  assert.equal(result.metrics[0]?.events,250);
+  assert.equal('prompt' in result.metrics[0]!,false);
+  assert.equal(result.metricSourceStatus.rumoNative,'available');
+  const bad=mergeProductSnapshots(local,{rumo:{...remote,metrics:[{...sourceMetric,failures:251}]}});
+  assert.equal(bad.status,'unavailable');
+});
+
+test('filtro de produto externo consulta apenas a fonte solicitada',async()=>{
+  const db={query:async()=>{throw new Error('Forge DB não deve ser consultado')}} as unknown as Db;
+  const local=await architectureSnapshot(db,null,null,{hours:24,product:'rumo'});
+  const remote={schema:'orbit-observability-source/1',product:'rumo',events:[{...event,id:'rumo_native:1',product:'rumo'}]};
+  const result=mergeProductSnapshots(local,{rumo:remote});
+  assert.equal(result.status,'available');
+  assert.equal(result.sourceStatus.forge,undefined);
+  assert.equal(result.events[0]?.product,'rumo');
+});
+
+test('OAM aceita transições OLX do Rumo como componente marketplace sem conteúdo externo',async()=>{
+  const db={query:async()=>{throw new Error('Forge DB não deve ser consultado')}} as unknown as Db;
+  const local=await architectureSnapshot(db,null,null,{hours:24,product:'rumo',component:'marketplace'});
+  const remote={schema:'orbit-observability-source/1',product:'rumo',events:[{...event,id:'rumo_marketplace:42',product:'rumo',component:'marketplace',phase:'olx_publish',status:'completed',prompt:'privado'}],metrics:[{...metric,product:'rumo',component:'marketplace',events:1,failures:0,knownDurations:0,averageDurationMs:null}]};
+  const merged=mergeProductSnapshots(local,{rumo:remote});
+  assert.equal(merged.status,'available');
+  assert.equal(merged.events[0]?.component,'marketplace');
+  assert.equal(merged.metrics[0]?.events,1);
+  assert.equal('prompt' in merged.events[0]!,false);
+});
+
+
+test('OAM aceita dependências, sucessões e os eventos contextuais das fontes assinadas',async()=>{
+  const db={query:async()=>[{events:[],metrics:[]}]} as unknown as Db;
+  const local=await architectureSnapshot(db,null,null,{hours:24,product:'workspace'});
+  const components=['card_dependencies','card_succession','context-compiler','lexical','graph','knowledge_record_host','gate'];
+  const events=components.map((component,index)=>({...event,product:'workspace',id:`workspace_${index}`,component,privatePayload:'não deve atravessar'}));
+  const metrics=components.map(component=>({...metric,product:'workspace',component}));
+  const result=mergeWorkspaceNativeSnapshot(local,{schema:'orbit-observability-source/1',product:'workspace',events,metrics});
+  assert.equal(result.status,'available');
+  assert.equal(result.metricSourceStatus.workspaceNative,'available');
+  assert.deepEqual(result.events.map(item=>item.component).sort(),[...components].sort());
+  assert.ok(result.events.every(item=>!('privatePayload' in item)));
+  assert.equal(result.metrics.length,components.length);
+});
+
+
+test('OAM executa as uniões de metadados em PostgreSQL real com transação somente leitura',{skip:!process.env.DATABASE_URL},async()=>{
+  const {Pool}=await import('pg');
+  const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000});
+  const client=await pool.connect();
+  try{
+    await client.query('BEGIN READ ONLY');
+    await client.query("SET LOCAL statement_timeout='5s'");
+    const db={query:async(sql:string,params:unknown[]) => (await client.query(sql,params)).rows} as unknown as Db;
+    const snapshot=await architectureSnapshot(db,null,null,{hours:24,product:'forge'});
+    assert.equal(snapshot.status,'available');
+    for(const component of ['context-compiler','lexical','graph','knowledge_record_host','tools','independent_validation','gate']){
+      const filtered=await architectureSnapshot(db,null,null,{hours:24,component,product:'forge'});
+      assert.equal(filtered.status,'available',component);
+    }
+  }finally{await client.query('ROLLBACK');client.release();await pool.end()}
+});
+
+test('OAM projects persisted Integration Gate decisions and counts blocked decisions without exposing evidence payloads',{skip:!process.env.DATABASE_URL},async()=>{
+  const {Pool}=await import('pg');
+  const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000});
+  const client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    await client.query('CREATE TEMP TABLE delivery_audit(id bigint,run_id uuid,event text,details jsonb,created_at timestamptz) ON COMMIT DROP');
+    const card='e6a2e155-29a9-4016-a2dc-15df16c497c4',project='b2050cca-9403-47dd-a48a-1666896df26b';
+    await client.query("INSERT INTO delivery_audit VALUES (1,NULL,'integration.gate',$1,now()),(2,NULL,'integration.commit',$2,now())",[
+      {operation:'commit',status:'blocked',cardId:card,projectId:project,reasons:['fixture-private-reason']},
+      {operation:'commit',status:'approved',cardId:card,projectId:project,tree:'fixture-private-tree'},
+    ]);
+    const db={query:async(sql:string,params:unknown[]) => (await client.query(sql,params)).rows} as unknown as Db;
+    const snapshot=await architectureSnapshot(db,card,null,{hours:24,product:'forge',component:'gate'});
+    assert.equal(snapshot.status,'available');
+    assert.equal(snapshot.events.length,2);
+    assert.deepEqual(snapshot.events.map(event=>event.status).sort(),['approved','blocked']);
+    assert.equal(snapshot.metrics.reduce((sum,row)=>sum+row.failures,0),1);
+    assert.equal(JSON.stringify(snapshot).includes('fixture-private'),false);
+  }finally{await client.query('ROLLBACK');client.release();await pool.end()}
+});
+
+test('budget aggregates cross the signed source as numeric metadata and preserve unknown measurements',async()=>{
+  const db={query:async()=>[{events:[],metrics:[]}]} as unknown as Db;
+  const local=await architectureSnapshot(db,null,null,{hours:24,product:'rumo'});
+  const budget={attempts:2,planned:2,measured:1,partial:0,unknown:1,notUsed:0,blocked:0,estimatedInput:200,estimatedOutput:50,observedInput:70,observedOutput:10,observedCachedInput:40};
+  const row={...metric,product:'rumo',component:'budget',events:3,failures:0,knownDurations:0,averageDurationMs:null};
+  const source={schema:'orbit-observability-source/1',product:'rumo',events:[],metrics:[{...row,budget:{...budget,secret:'private'}}]};
+  const merged=mergeProductSnapshots(local,{rumo:source});
+  assert.deepEqual(merged.metrics[0]?.budget,budget);
+  const invalid=mergeProductSnapshots(local,{rumo:{...source,metrics:[{...row,budget:{...budget,unknown:0}}]}});
+  assert.equal(invalid.status,'unavailable');
+});

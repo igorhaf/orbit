@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T09:58:01.723257+00:00",
+  "git": {
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "branch": "main"
+  },
+  "observabilityVersion": "1.0.20",
+  "tests": {
+    "cli": {
+      "passed": 26,
+      "failed": 0
+    },
+    "api": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 2
+    },
+    "typecheck": {
+      "forgeApi": "passed",
+      "workspaceWeb": "passed"
+    },
+    "sharedCheck": "passed",
+    "web": {
+      "passed": 10,
+      "failed": 0
+    },
+    "core": {
+      "passed": 522,
+      "skipped": 4,
+      "failed": 0,
+      "scaffoldPassed": 9,
+      "gate": "passed",
+      "coreApiVersion": "1.0.1"
+    },
+    "scopedGitDiffCheck": "passed"
+  },
+  "actualCapturedDiff": {
+    "status": "available",
+    "event": {
+      "id": "workspace_diff:5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+      "component": "da",
+      "phase": "diff_captured",
+      "cardId": "e6a2e155-29a9-4016-a2dc-15df16c497c4",
+      "runId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+      "product": "workspace"
+    },
+    "metric": {
+      "filesObserved": {
+        "sum": 1,
+        "known": 1
+      },
+      "completeCaptures": {
+        "sum": 1,
+        "known": 1
+      },
+      "truncatedCaptures": {
+        "sum": 0,
+        "known": 1
+      }
+    }
+  },
+  "limitations": [
+    "DA capture metrics derive from actual terminal remote Forge receipts; structural impact is an explicit separate local operation.",
+    "PSR telemetry does not upgrade NOT_VERIFIED statuses.",
+    "Index/query counters are per operation; token count is estimated.",
+    "KR and DA do not assign a Card or run to local repository operations without a verified binding."
+  ],
+  "files": [
+    {
+      "path": "tools/orbit/architecture-observation.mjs",
+      "sha256": "7016f7c4c68dea6942ce087d7d98a9fe77834f950fa623b2fa460e1e35f4e0c0"
+    },
+    {
+      "path": "tools/orbit/architecture-observation.test.mjs",
+      "sha256": "ad707deee1ebaaff91ed7aab12ab411ae1676db7609ba1e9828cbee59d363b28"
+    },
+    {
+      "path": "tools/orbit/dsr-telemetry.mjs",
+      "sha256": "b1fb5a5af89431499e8c0f68e3b5bd7da1d922962cff7c90c98cd4a8a049daab"
+    },
+    {
+      "path": "tools/orbit/preflight.mjs",
+      "sha256": "6c860b8196ec353a92cd47df412ef637223b9fcd0b02dff2bcec89bb8feddade"
+    },
+    {
+      "path": "tools/orbit/knowledge.mjs",
+      "sha256": "39fdbc561f2c83d15f7fa41d25c68fc957077a372eb4a0fcd60b938dc74226e4"
+    },
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "sha256": "d18b9925fcaf963c4c7bb1f97699b8ec6985970a61f7165efe670b156bfa4054"
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "sha256": "6d32eab15c918c0d5d6cbec00ff5a4dfa6e38fb31028b42b2cc2f213b777204b"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-operations.ts",
+      "sha256": "8559bb9855ea6fcfe7bc994651d64703d0ae756e70ef84290f21a58acc0a5029"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-operations.spec.ts",
+      "sha256": "da549b2454b91081369b89157b69addcf01cb3200cd027815a61792ad4b9d2a2"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "sha256": "0d14bda0958a447e6d8116d8f560314cf9a221a2d2845710a8175834527f41bb"
+    },
+    {
+      "path": "forge/app/apps/api/src/dsr-observability.ts",
+      "sha256": "bf3a85a400f19a3c15b2585b5894b005c4baf89c3a27d8e038b16ef26a35406f"
+    },
+    {
+      "path": "forge/app/apps/api/src/main.ts",
+      "sha256": "5919d5213bfe4a9aa9ff49edd85bd710569ecfab4210587d69d33ab34e8ec176"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "de51a649d6193c4a5e1369d8164188fa965833b04f9358c377fed20260c35029"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "sha256": "b52d3f5f2a513b0bc1c2438971127b6b19cef6b6e78549a2979112ae96a7791e"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "sha256": "fee177bde8753c5e91da746eec1adb224f234d9891e8a0d7690db9f6ac217f78"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts",
+      "sha256": "768ebacb7e56c8bcc0306ab1fa697f1c4f656bfda2ce8b18b9ffc2d21e50db3a"
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "sha256": "98f6f29f6879a152d64fa200057d6215643c9d7601b024b17ee7009b5471375a"
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "9df7123a20388d367a9f96fdefe4c24f395748e9eb16a9cfa8a154575d2a42e4"
+    },
+    {
+      "path": "orbit.workspace.json",
+      "sha256": "469b4d94c10197f6c7e917af166f39d510e90d841d54bf064f2941b35f7ba8e7"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V5.json",
+      "sha256": "f1b6c13dad3cdd799a8a773c2b3e7c4b05e087d736b82cbf6c5ac4871b736fad"
+    },
+    {
+      "path": "workspace/app/apps/web/public/architecture-registry.json",
+      "sha256": "a0a6b71d53dcb35bafc09bb099da436c84803254dd7accc1055037ee26c1e7af"
+    },
+    {
+      "path": "Data Doc/ARCHITECTURE_DIAGRAMS.md",
+      "sha256": "b7c5007519a44a74d0a66ee845d7f1a8d413ea69c589cdb68f3314dea84bdf78"
+    },
+    {
+      "path": "Data Doc/ARCHITECTURE_DICTIONARY.md",
+      "sha256": "afbfb7cd5609100b8d47cfbd12a5bc4f820d85079b9a29f78adfde53f09a761f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+      "sha256": "1d7e9ac3f3d7b6791a4a216a43b7dcb6c63b75ce9a67186a476296060e979a6e"
+    }
+  ],
+  "actualImpact": {
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "cf453e92-eb44-45b7-b9a5-17cdb05e34e6",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "cf453e92-eb44-45b7-b9a5-17cdb05e34e6",
+        "durationMs": 4912,
+        "component": "da",
+        "phase": "impact_analyzed",
+        "status": "recorded",
+        "runtimeId": null,
+        "referenceHash": "464f74edb8897cdf69f19663c7363aee76717e5a52df3c6d41753fadcc81161b",
+        "counters": {
+          "changedFiles": 1,
+          "impactedFiles": 3,
+          "affectedRuntimes": 1,
+          "affectedPluginReferences": 0,
+          "recommendedChecks": 3,
+          "unknownFiles": 0
+        }
+      }
+    },
+    "files": 1,
+    "impactedFiles": 3,
+    "checks": 3
+  },
+  "ownershipReviewCorrection": {
+    "reason": "Três razões históricas excediam o limite validado de 1000 caracteres e invalidavam a classificação de todas as 51 cópias divergentes.",
+    "reviews": [
+      {
+        "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+        "recordedAt": "2026-12-18T08:35:39.326769+00:00",
+        "originalReason": "A montagem de material do prompt, regras de checklist, mensagens, imagens e resumo usa a fonte comum; todos usam a seleção compartilhada de agente, modelo e esforço. Workspace coordena execuções remotas, preserva vínculos a projetos e protege arquivamento; os outros hosts mantêm seus fluxos locais e disponibilidades configuradas. Forge injeta a política histórica de impacto. A extração da orquestração restante continua incremental. Forge usa o ARP comum, valida o agente principal com as permissões atuais, entrega o documento principal e compartilha histórico e orçamento com o executor técnico. Rumo conserva assistência textual, aplica o Model Router e TBM por turno. O plugin Prompts controla os dois fluxos. Revisão do console e autorun preserva a coordenação por revisão de Card e faceta e consulta OAM por execução. Todos os hosts reaproveitam a memória operacional de revisões anteriores com corte capturado e escopo autorizado; preservam políticas técnicas, assistência e papéis de coordenação locais.",
+        "originalReasonHash": "5078829da1316462316ef78f7d3cc7790f3cd206ea588778b82e6fdfcd6de03b",
+        "conciseReason": "Os hosts reaproveitam a montagem de prompts, regras de checklist, contexto, seleção de agente e modelo, esforço e orçamento. Forge mantém execução técnica local, Workspace coordena a execução remota e outros produtos conservam políticas assistivas. A revisão do console preserva histórico de Cards, facetas e consulta OAM por execução. O restante da orquestração continua específico de cada host."
+      },
+      {
+        "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+        "recordedAt": "2026-12-18T08:38:18.417110+00:00",
+        "originalReason": "A montagem de material do prompt, regras de checklist, mensagens, imagens e resumo usa a fonte comum; todos usam a seleção compartilhada de agente, modelo e esforço. Workspace coordena execuções remotas, preserva vínculos a projetos e protege arquivamento; os outros hosts mantêm seus fluxos locais e disponibilidades configuradas. Forge injeta a política histórica de impacto. A extração da orquestração restante continua incremental. Forge usa o ARP comum, valida o agente principal com as permissões atuais, entrega o documento principal e compartilha histórico e orçamento com o executor técnico. Rumo conserva assistência textual, aplica o Model Router e TBM por turno. O plugin Prompts controla os dois fluxos. Revisão do console e autorun preserva a coordenação por revisão de Card e faceta e consulta OAM por execução. Todos os hosts reaproveitam a memória operacional de revisões anteriores com corte capturado e escopo autorizado; preservam políticas técnicas, assistência e papéis de coordenação locais. A memória em assistência de produto é explícita por configuração operacional; a execução técnica utiliza o corte capturado.",
+        "originalReasonHash": "7f16bfa6c0264a9ea4cd835763a275e04a60cdf130d7f28323db08e59673cb18",
+        "conciseReason": "Os hosts reaproveitam montagem de prompts, ARP, Model Router e TBM. Forge executa código local, Workspace coordena o remoto e produtos preservam assistência local. Todos usam memória operacional por revisões do Card, corte capturado e autorização de escopo. A assistência de produto exige opção explícita de memória; execução técnica usa o corte capturado. Console e autorun preservam revisões, facetas e métricas OAM."
+      },
+      {
+        "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+        "recordedAt": "2026-12-18T09:33:28.670435+00:00",
+        "originalReason": "A montagem de material do prompt, regras de checklist, mensagens, imagens e resumo usa a fonte comum; todos usam a seleção compartilhada de agente, modelo e esforço. Workspace coordena execuções remotas, preserva vínculos a projetos e protege arquivamento; os outros hosts mantêm seus fluxos locais e disponibilidades configuradas. Forge injeta a política histórica de impacto. A extração da orquestração restante continua incremental. Forge usa o ARP comum, valida o agente principal com as permissões atuais, entrega o documento principal e compartilha histórico e orçamento com o executor técnico. Rumo conserva assistência textual, aplica o Model Router e TBM por turno. O plugin Prompts controla os dois fluxos. Revisão do console e autorun preserva a coordenação por revisão de Card e faceta e consulta OAM por execução. Todos os hosts reaproveitam a memória operacional de revisões anteriores com corte capturado e escopo autorizado; preservam políticas técnicas, assistência e papéis de coordenação locais. A memória em assistência de produto é explícita por configuração operacional; a execução técnica utiliza o corte capturado. Os quatro hosts preservam suas políticas e reutilizam a captura semântica do contexto durante as verificações e retomadas.",
+        "originalReasonHash": "d83929dbb35cc71253b765943ba9cf45dec782d525bda63174f0e4b0588f6172",
+        "conciseReason": "Os hosts reaproveitam montagem de prompts, ARP, Model Router e TBM e memória operacional por revisão de Card e corte autorizado. Forge mantém execução técnica local, Workspace coordena remoto e produtos conservam suas políticas assistivas. A recuperação semântica é explícita e limitada aos recursos autorizados de cada host, com seleção capturada para verificações e retomadas. Console e autorun preservam revisões, facetas e métricas OAM."
+      }
+    ]
+  },
+  "psr": {
+    "before": {
+      "status": "recorded",
+      "eventId": "a465b233-75cc-4acd-8055-1f26a140b870",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "a465b233-75cc-4acd-8055-1f26a140b870",
+        "durationMs": 6596,
+        "component": "psr",
+        "phase": "snapshot_observed",
+        "status": "not_verified",
+        "runtimeId": null,
+        "referenceHash": "9a1ea16510324c3550090cb0fc1ec619a14bf91cedd8541ac4861fb24ce217cb",
+        "counters": {
+          "runtimes": 4,
+          "projections": 2297,
+          "projectionDivergences": 0,
+          "ownershipPending": 51,
+          "ownershipReviewed": 0,
+          "workingTreeChanges": 1648,
+          "liveCatalogs": 4,
+          "activePlugins": 147,
+          "observedSources": 4
+        }
+      }
+    },
+    "after": {
+      "status": "unavailable",
+      "reason": "gateway-unreachable",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "e3fc21d4-8403-4542-98ec-8d4e61a134a0",
+        "durationMs": 7568,
+        "component": "psr",
+        "phase": "snapshot_observed",
+        "status": "not_verified",
+        "runtimeId": null,
+        "referenceHash": "c7739124ef91238631e008f715acfa7a4b88aedf81417b2e8b048964b2323c42",
+        "counters": {
+          "runtimes": 4,
+          "projections": 2297,
+          "projectionDivergences": 0,
+          "ownershipPending": 0,
+          "ownershipReviewed": 51,
+          "workingTreeChanges": 1648,
+          "liveCatalogs": 4,
+          "activePlugins": 147,
+          "observedSources": 4
+        }
+      }
+    },
+    "replayReceipt": {
+      "status": "recorded",
+      "eventId": "e3fc21d4-8403-4542-98ec-8d4e61a134a0"
+    },
+    "status": "NOT_VERIFIED",
+    "ownershipReviewed": 51,
+    "ownershipPending": 0,
+    "globalFindings": [
+      {
+        "status": "WARN",
+        "code": "working-tree",
+        "count": null
+      }
+    ]
+  },
+  "knowledgeReconciliation": {
+    "runtime": "shared",
+    "revision": 1,
+    "path": "Data Doc/Knowledge Records/shared/architecture-operations/eb78133be1ca3c63624810de296d3c17ccab04853d580332b25f5f03cb961c88.json",
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "896c35eb-497f-427b-aa21-8bce0cba806e",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "896c35eb-497f-427b-aa21-8bce0cba806e",
+        "durationMs": 65,
+        "component": "kr",
+        "phase": "record_reconciled",
+        "status": "recorded",
+        "runtimeId": "shared",
+        "referenceHash": "eb78133be1ca3c63624810de296d3c17ccab04853d580332b25f5f03cb961c88",
+        "counters": {
+          "createdRecords": 1,
+          "updatedRecords": 0,
+          "reusedRecords": 0,
+          "reviewedSources": 10,
+          "changedSources": 10
+        }
+      }
+    }
+  },
+  "knowledgeIndex": {
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "0768719d-39d1-4340-80e3-489393cec740",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "0768719d-39d1-4340-80e3-489393cec740",
+        "durationMs": 5019,
+        "component": "oke",
+        "phase": "index_updated",
+        "status": "recorded",
+        "runtimeId": null,
+        "referenceHash": "ebaba9a2a2bd5be43b60ecb7dcca7491861bb0c596690195b93b6ec03fdc4854",
+        "counters": {
+          "indexedDocuments": 4547,
+          "chunks": 11903,
+          "reusedDocuments": 4513,
+          "updatedDocuments": 34,
+          "skippedDocuments": 263
+        }
+      }
+    },
+    "storage": "available"
+  },
+  "knowledgeRetrieval": {
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "9591ecb0-894a-4c08-a8b5-511fd3479848",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "9591ecb0-894a-4c08-a8b5-511fd3479848",
+        "durationMs": 1092,
+        "component": "oke",
+        "phase": "knowledge_retrieved",
+        "status": "recorded",
+        "runtimeId": "shared",
+        "referenceHash": "0aaf859fe782f3461a17e6d9f1b2f71a33d8e32ef33ca0f839fd8b5499b1d9cb",
+        "counters": {
+          "retrievedChunks": 1,
+          "staleChunks": 0,
+          "reviewedChunks": 1,
+          "estimatedTokens": 186
+        }
+      }
+    },
+    "reviewedRecordVerified": true,
+    "storage": "sqlite"
+  },
+  "authenticatedBrowser": {
+    "observedAt": "2026-12-18T09:56:37.934Z",
+    "records": [
+      {
+        "component": "psr",
+        "events": [
+          {
+            "id": "forge_architecture:e3fc21d4-8403-4542-98ec-8d4e61a134a0",
+            "phase": "snapshot_observed",
+            "status": "not_verified",
+            "run_id": null,
+            "card_id": null
+          },
+          {
+            "id": "forge_architecture:a465b233-75cc-4acd-8055-1f26a140b870",
+            "phase": "snapshot_observed",
+            "status": "not_verified",
+            "run_id": null,
+            "card_id": null
+          }
+        ],
+        "metrics": [
+          {
+            "product": "forge",
+            "bucket": "2026-12-18T00:00:00-03:00",
+            "operationCounters": {
+              "runtimes": {
+                "sum": 8,
+                "known": 2,
+                "latest": 4,
+                "latestAt": "2026-12-18T06:55:48.913432-03:00"
+              },
+              "projections": {
+                "sum": 4594,
+                "known": 2,
+                "latest": 2297,
+                "latestAt": "2026-12-18T06:55:48.913432-03:00"
+              },
+              "liveCatalogs": {
+                "sum": 8,
+                "known": 2,
+                "latest": 4,
+                "latestAt": "2026-12-18T06:55:48.913432-03:00"
+              },
+              "activePlugins": {
+                "sum": 294,
+                "known": 2,
+                "latest": 147,
+                "latestAt": "2026-12-18T06:55:48.913432-03:00"
+              },
+              "observedSources": {
+                "sum": 8,
+                "known": 2,
+                "latest": 4,
+                "latestAt": "2026-12-18T06:55:48.913432-03:00"
+              },
+              "ownershipPending": {
+                "sum": 51,
+                "known": 2,
+                "latest": 0,
+                "latestAt": "2026-12-18T06:55:48.913432-03:00"
+              },
+              "ownershipReviewed": {
+                "sum": 51,
+                "known": 2,
+                "latest": 51,
+                "latestAt": "2026-12-18T06:55:48.913432-03:00"
+              },
+              "workingTreeChanges": {
+                "sum": 3296,
+                "known": 2,
+                "latest": 1648,
+                "latestAt": "2026-12-18T06:55:48.913432-03:00"
+              },
+              "projectionDivergences": {
+                "sum": 0,
+                "known": 2,
+                "latest": 0,
+                "latestAt": "2026-12-18T06:55:48.913432-03:00"
+              }
+            }
+          }
+        ],
+        "sourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        },
+        "metricSourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        }
+      },
+      {
+        "component": "kr",
+        "events": [
+          {
+            "id": "forge_architecture:896c35eb-497f-427b-aa21-8bce0cba806e",
+            "phase": "record_reconciled",
+            "status": "recorded",
+            "run_id": null,
+            "card_id": null
+          }
+        ],
+        "metrics": [
+          {
+            "product": "forge",
+            "bucket": "2026-12-18T00:00:00-03:00",
+            "operationCounters": {
+              "reusedRecords": {
+                "sum": 0,
+                "known": 1,
+                "latest": 0,
+                "latestAt": "2026-12-18T06:52:11.500271-03:00"
+              },
+              "changedSources": {
+                "sum": 10,
+                "known": 1,
+                "latest": 10,
+                "latestAt": "2026-12-18T06:52:11.500271-03:00"
+              },
+              "createdRecords": {
+                "sum": 1,
+                "known": 1,
+                "latest": 1,
+                "latestAt": "2026-12-18T06:52:11.500271-03:00"
+              },
+              "updatedRecords": {
+                "sum": 0,
+                "known": 1,
+                "latest": 0,
+                "latestAt": "2026-12-18T06:52:11.500271-03:00"
+              },
+              "reviewedSources": {
+                "sum": 10,
+                "known": 1,
+                "latest": 10,
+                "latestAt": "2026-12-18T06:52:11.500271-03:00"
+              }
+            }
+          }
+        ],
+        "sourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        },
+        "metricSourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        }
+      },
+      {
+        "component": "oke",
+        "events": [
+          {
+            "id": "forge_architecture:9591ecb0-894a-4c08-a8b5-511fd3479848",
+            "phase": "knowledge_retrieved",
+            "status": "recorded",
+            "run_id": null,
+            "card_id": null
+          },
+          {
+            "id": "forge_architecture:0768719d-39d1-4340-80e3-489393cec740",
+            "phase": "index_updated",
+            "status": "recorded",
+            "run_id": null,
+            "card_id": null
+          }
+        ],
+        "metrics": [
+          {
+            "product": "forge",
+            "bucket": "2026-12-18T00:00:00-03:00",
+            "operationCounters": {
+              "chunks": {
+                "sum": 11903,
+                "known": 1,
+                "latest": 11903,
+                "latestAt": "2026-12-18T06:52:47.780188-03:00"
+              },
+              "staleChunks": {
+                "sum": 0,
+                "known": 1,
+                "latest": 0,
+                "latestAt": "2026-12-18T06:53:07.442616-03:00"
+              },
+              "reviewedChunks": {
+                "sum": 1,
+                "known": 1,
+                "latest": 1,
+                "latestAt": "2026-12-18T06:53:07.442616-03:00"
+              },
+              "estimatedTokens": {
+                "sum": 186,
+                "known": 1,
+                "latest": 186,
+                "latestAt": "2026-12-18T06:53:07.442616-03:00"
+              },
+              "retrievedChunks": {
+                "sum": 1,
+                "known": 1,
+                "latest": 1,
+                "latestAt": "2026-12-18T06:53:07.442616-03:00"
+              },
+              "reusedDocuments": {
+                "sum": 4513,
+                "known": 1,
+                "latest": 4513,
+                "latestAt": "2026-12-18T06:52:47.780188-03:00"
+              },
+              "indexedDocuments": {
+                "sum": 4547,
+                "known": 1,
+                "latest": 4547,
+                "latestAt": "2026-12-18T06:52:47.780188-03:00"
+              },
+              "skippedDocuments": {
+                "sum": 263,
+                "known": 1,
+                "latest": 263,
+                "latestAt": "2026-12-18T06:52:47.780188-03:00"
+              },
+              "updatedDocuments": {
+                "sum": 34,
+                "known": 1,
+                "latest": 34,
+                "latestAt": "2026-12-18T06:52:47.780188-03:00"
+              }
+            }
+          }
+        ],
+        "sourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        },
+        "metricSourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        }
+      },
+      {
+        "component": "da",
+        "events": [
+          {
+            "id": "forge_architecture:cf453e92-eb44-45b7-b9a5-17cdb05e34e6",
+            "phase": "impact_analyzed",
+            "status": "recorded",
+            "run_id": null,
+            "card_id": null
+          },
+          {
+            "id": "workspace_diff:5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+            "phase": "diff_captured",
+            "status": "recorded",
+            "run_id": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+            "card_id": "e6a2e155-29a9-4016-a2dc-15df16c497c4"
+          },
+          {
+            "id": "workspace_diff:581ff38b-8e56-43f8-9c7f-57a7fcdba9ec",
+            "phase": "diff_captured",
+            "status": "recorded",
+            "run_id": "581ff38b-8e56-43f8-9c7f-57a7fcdba9ec",
+            "card_id": "e6a2e155-29a9-4016-a2dc-15df16c497c4"
+          }
+        ],
+        "metrics": [
+          {
+            "product": "workspace",
+            "bucket": "2026-12-17T00:00:00-03:00",
+            "operationCounters": {
+              "filesObserved": {
+                "sum": 1,
+                "known": 2,
+                "latest": 1,
+                "latestAt": "2026-12-17T23:22:25.916388-03:00"
+              },
+              "completeCaptures": {
+                "sum": 2,
+                "known": 2,
+                "latest": 1,
+                "latestAt": "2026-12-17T23:22:25.916388-03:00"
+              },
+              "truncatedCaptures": {
+                "sum": 0,
+                "known": 2,
+                "latest": 0,
+                "latestAt": "2026-12-17T23:22:25.916388-03:00"
+              }
+            }
+          },
+          {
+            "product": "forge",
+            "bucket": "2026-12-18T00:00:00-03:00",
+            "operationCounters": {
+              "changedFiles": {
+                "sum": 1,
+                "known": 1,
+                "latest": 1,
+                "latestAt": "2026-12-18T06:51:23.358616-03:00"
+              },
+              "unknownFiles": {
+                "sum": 0,
+                "known": 1,
+                "latest": 0,
+                "latestAt": "2026-12-18T06:51:23.358616-03:00"
+              },
+              "impactedFiles": {
+                "sum": 3,
+                "known": 1,
+                "latest": 3,
+                "latestAt": "2026-12-18T06:51:23.358616-03:00"
+              },
+              "affectedRuntimes": {
+                "sum": 1,
+                "known": 1,
+                "latest": 1,
+                "latestAt": "2026-12-18T06:51:23.358616-03:00"
+              },
+              "recommendedChecks": {
+                "sum": 3,
+                "known": 1,
+                "latest": 3,
+                "latestAt": "2026-12-18T06:51:23.358616-03:00"
+              },
+              "affectedPluginReferences": {
+                "sum": 0,
+                "known": 1,
+                "latest": 0,
+                "latestAt": "2026-12-18T06:51:23.358616-03:00"
+              }
+            }
+          }
+        ],
+        "sourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        },
+        "metricSourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        }
+      }
+    ],
+    "actualDiffFiltered": {
+      "cardId": "e6a2e155-29a9-4016-a2dc-15df16c497c4",
+      "runId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+      "eventId": "workspace_diff:5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+      "files": 1
+    },
+    "replayNoDuplicate": true,
+    "conflictRejected": true,
+    "unknownFieldRejected": true,
+    "browser": true,
+    "latestPsrPending": 0
+  },
+  "reloadedRuntimes": {
+    "dev": "200",
+    "prod": "200",
+    "rumo": "200",
+    "gastro-oceanica": "200",
+    "queueCountsBeforeReload": 0
+  },
+  "desiredState": {
+    "spec": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V5.json",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "psrStatus": "NOT_VERIFIED",
+    "outstanding": 0,
+    "written": false,
+    "promotionReady": false
+  }
+}

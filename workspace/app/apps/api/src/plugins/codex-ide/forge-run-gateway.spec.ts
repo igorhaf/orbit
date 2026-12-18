@@ -33,3 +33,21 @@ test('gateway responde a rejeição da autorização sem encerrar o processo',as
     assert.equal(response.status,409);assert.equal(await response.text(),'');
   }finally{await new Promise<void>((resolve,reject)=>server.close(error=>error?reject(error):resolve()))}
 });
+
+test('gateway configurável isola caminho e público do contrato padrão',async()=>{
+  const secret='test-product-observability-secret-with-thirty-two-bytes';
+  const path='/internal/forge/observability',audience='orbit-forge-observability';
+  let dispatched=0;
+  const server=createServer(forgeRunGatewayHandler({secret,path,audience,allowLoopbackHttp:true,consumeNonce:async()=>true,dispatch:async()=>{dispatched++;return {ok:true}}}));
+  await new Promise<void>(resolve=>server.listen(0,'127.0.0.1',resolve));
+  try{
+    const address=server.address();assert(address&&typeof address==='object');
+    const nonce=randomUUID(),requestId=randomUUID(),expires=String(Date.now()+20_000),body=JSON.stringify({operation:'observability_read'});
+    const signature=(targetPath:string,targetAudience:string)=>createHmac('sha256',secret).update(['orbit-service-v1','POST',targetPath,targetAudience,expires,nonce,requestId,createHash('sha256').update(body).digest('hex')].join('\n')).digest('hex');
+    const headers={'content-type':'application/json','x-orbit-audience':audience,'x-orbit-expires':expires,'x-orbit-nonce':nonce,'x-orbit-request-id':requestId,'x-orbit-signature':signature(path,audience)};
+    const origin=`http://127.0.0.1:${address.port}`;
+    assert.equal((await fetch(`${origin}/internal/forge/workspace-run`,{method:'POST',headers,body})).status,404);
+    assert.equal((await fetch(`${origin}${path}`,{method:'POST',headers:{...headers,'x-orbit-audience':'orbit-workspace-forge-run'},body})).status,401);
+    const accepted=await fetch(`${origin}${path}`,{method:'POST',headers,body});assert.equal(accepted.status,200);assert.deepEqual(await accepted.json(),{ok:true});assert.equal(dispatched,1);
+  }finally{await new Promise<void>((resolve,reject)=>server.close(error=>error?reject(error):resolve()))}
+});

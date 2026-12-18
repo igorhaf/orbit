@@ -62,23 +62,33 @@ export class DiscoveryJournal{
    const i=record.manifest.identity;if(i.runtimeId!==authority.runtimeId||i.queue!==record.queue||i.runId!==record.runId||!Number.isSafeInteger(i.cardRevision)||Number(i.cardRevision)<1)fail('discovery_binding_invalid');
    if(!logical.test(artifact.id)||artifact.id.includes('..'))fail('discovery_artifact_invalid');
    const envelope=validateDiscoveryEnvelope(artifact.value);if(!envelope.proposals.length)return receipt('empty');
-   if(!discoveryIngestionReviewed(i.projectId,hashContextValue(envelope)))fail('discovery_ingestion_review_required');
+   const artifactHash=hashContextValue(envelope);
+   if(!discoveryIngestionReviewed(i.projectId,artifactHash))fail('discovery_ingestion_review_required');
    await authority.authorize();alive();
+   const sources=new Map(record.manifest.sources.map(source=>[source.id,source]));
+   const observations=new Map<string,Promise<ContextSource|null>>();
    const evidence=async(e:DiscoveryProposalEnvelope['proposals'][number]['evidence'][number]):Promise<DiscoveryEvidenceRecord>=>{
     if(e.kind==='declared_reference')return {...e,hash:null,version:null,state:'unverified'};
-    if(e.kind==='artifact')return {...e,hash:e.reference===artifact.id?hashContextValue(envelope):null,version:'1',state:e.reference===artifact.id?'historical_reference':'unavailable'};
-    const source=record.manifest.sources.find(s=>s.id===e.reference);
+    if(e.kind==='artifact')return {...e,hash:e.reference===artifact.id?artifactHash:null,version:'1',state:e.reference===artifact.id?'historical_reference':'unavailable'};
+    const source=sources.get(e.reference);
     if(!source)return {...e,hash:null,version:null,state:'unavailable'};
     const scope=source.scope;if(scope.runtimeId!==i.runtimeId||scope.projectId!==i.projectId||scope.workspaceId!==i.workspaceId||scope.actorId!==i.actorId||source.ownerId!==i.actorId)fail('discovery_evidence_scope');
-    let observed:ContextSource|null=null;try{observed=await authority.observe(source)}catch{/* Unavailable is not verified and does not grant a read. */}alive();
+    // All references to a source in this capture share one observation. A new
+    // capture reauthorizes and observes again, even when the envelope repeats.
+    let observation=observations.get(source.id);
+    if(!observation){
+      observation=Promise.resolve().then(()=>authority.observe(source)).then(value=>value?JSON.parse(canonicalContextJson(value)) as ContextSource:null).catch(()=>null);
+      observations.set(source.id,observation);
+    }
+    const observed=await observation;alive();
     const sameIdentity=(a:ContextSource,b:ContextSource)=>{const omitObservation=(source:ContextSource)=>Object.fromEntries(Object.entries(source).filter(([key])=>key!=='observedAt'));return canonicalContextJson(omitObservation(a))===canonicalContextJson(omitObservation(b))};
     const matching=observed&&source.availability==='available'&&observed.availability==='available'&&typeof source.contentHash==='string'&&/^[0-9a-f]{64}$/.test(source.contentHash)&&sameIdentity(source,observed);
     return {...e,hash:source.contentHash,version:source.version,state:!observed||observed.availability!=='available'?'unavailable':!source.contentHash?'unverified':matching?'verified':'changed'};
    };
    const proposals=[];for(const p of envelope.proposals){const row={category:p.category,statement:p.statement,evidence:await Promise.all(p.evidence.map(evidence))};proposals.push({...row,proposalHash:discoveryProposalHash(row)})}
-   await authority.authorize();alive();discoveryPolicyForRecord(record);if(!discoveryIngestionReviewed(i.projectId,hashContextValue(envelope)))fail('discovery_ingestion_review_required');
+   await authority.authorize();alive();discoveryPolicyForRecord(record);if(!discoveryIngestionReviewed(i.projectId,artifactHash))fail('discovery_ingestion_review_required');
    const binding:DiscoveryBinding={runtimeId:i.runtimeId,projectId:i.projectId,workspaceId:i.workspaceId,actorId:i.actorId,cardId:i.cardId,cardRevision:i.cardRevision!,queue:record.queue,runId:record.runId,turn:record.turn,manifestId:record.id,contextFingerprint:record.manifest.fingerprint,workerId:authority.workerId};
-   const artifactHash=hashContextValue(envelope),submissionKey=hashContextValue({queue:record.queue,runId:record.runId,turn:record.turn,manifestId:record.id,artifactId:artifact.id,schemaVersion:1});
+   const submissionKey=hashContextValue({queue:record.queue,runId:record.runId,turn:record.turn,manifestId:record.id,artifactId:artifact.id,schemaVersion:1});
    const result=await this.store.capture(binding,{submissionKey,artifactId:artifact.id,artifactHash,origin:'structured_output',executor:i.executor,policy,proposals});
    return receipt(result.status,result.records.length);
   }catch(error){const conflict=error instanceof DiscoveryJournalStoreError&&error.code==='discovery_idempotency_conflict';const code=error instanceof DiscoveryJournalError||conflict?error.code:'discovery_capture_pending';return receipt(error instanceof DiscoveryJournalError||conflict?'rejected':'pending',0,code)}
@@ -87,10 +97,19 @@ export class DiscoveryJournal{
 /** Only a whole explicitly typed JSON document is eligible. Natural language,
  * fences and citations are not parsed as facts. No file is opened from output. */
 export function discoveryArtifacts(queue:'card_runs'|'card_ai_runs',output:unknown):Array<{id:string;value:unknown}>{
+ const parseEnvelope=(value:unknown):unknown=>{
+  if(typeof value!=='string'||Buffer.byteLength(value)>24000||!value.trimStart().startsWith('{'))return null;
+  try{const parsed=JSON.parse(value);return object(parsed)&&parsed.kind==='orbit.discovery.proposals'?parsed:null}catch{return null}
+ };
  if(queue==='card_runs'){
   if(!Array.isArray(output))return [];
-  return output.flatMap((o,index)=>object(o)&&o.type==='orbit.discovery.proposals'?[{id:'output:'+index,value:o.value}]:[]);
+  return output.flatMap((o,index)=>{
+   if(!object(o))return [];
+   if(o.type==='orbit.discovery.proposals')return [{id:'output:'+index,value:o.value}];
+   const envelope=o.type==='text'?parseEnvelope(o.value):null;
+   return envelope?[{id:'output:'+index,value:envelope}]:[];
+  });
  }
- if(typeof output!=='string'||Buffer.byteLength(output)>24000||!output.trimStart().startsWith('{'))return [];
- try{const value=JSON.parse(output);return object(value)&&value.kind==='orbit.discovery.proposals'?[{id:'output:structured',value}]:[]}catch{return []}
+ const envelope=parseEnvelope(output);
+ return envelope?[{id:'output:structured',value:envelope}]:[];
 }

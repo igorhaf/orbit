@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {PassThrough} from 'node:stream';
+import {once} from 'node:events';
 import {ContextBridge,type ContextBridgeOptions,type ContextBridgeLimits,type ContextBridgeRequest,type ContextBridgeAuditEvent} from './context-bridge';
 import {createContextManifest,hashContextText,type ContextSource,type ContextObject,type CurrentContextObservation} from './context-manifest';
 import {compileContext,compilationMetadata,defaultContextCompilerPolicy} from './context-compiler';
@@ -91,4 +93,40 @@ test('F14 text escaping cannot exceed the existing reservation',async()=>{
  const f=fixture();const a=new ContextBridgeMcpAdapter({query:async()=>({status:'ok',data:{text:'"'.repeat(1000)}}),close:r=>f.bridge.close(r)},{},'text');
  await a.handleJsonRpc(rpc(1,'initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'text-only',version:'1'}}));await a.handleJsonRpc({jsonrpc:'2.0',method:'notifications/initialized'});
  const response=await a.handleJsonRpc(rpc(2,'tools/call',{name:'orbit_context_describe'}));assert.equal(response!.error!.code,-32004);assert.equal(f.bridge.signal.aborted,true);
+});
+
+
+test('MCP metadata and an absent cursor preserve bounded tool discovery authorization',async()=>{
+  const f=fixture();let listed=0;
+  const a=new ContextBridgeMcpAdapter({query:r=>f.bridge.query(r),close:r=>f.bridge.close(r)}, {}, 'structured',async()=>{listed++});
+  const init=await a.handleJsonRpc(rpc(1,'initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'codex',version:'fixture'},_meta:{trace:'fixture'}}));
+  assert.ok(init?.result);await a.handleJsonRpc({jsonrpc:'2.0',method:'notifications/initialized',params:{_meta:{}}});
+  const reply=await a.handleJsonRpc(rpc(2,'tools/list',{cursor:null,_meta:{}}));assert.ok(reply?.result);assert.equal(listed,1);
+  const invalid=await a.handleJsonRpc(rpc(3,'tools/list',{cursor:'other'}));assert.ok(invalid?.error);assert.equal(listed,1);await a.close();
+});
+
+
+test('stdio coalesced initialization and list with one query slot, then cancel a pending read', {timeout:5000},async()=>{
+  let signalStarted!:()=>void;
+  const started=new Promise<void>(resolve=>{signalStarted=resolve});
+  const f=fixture();
+  let finishQuery!:(value:unknown)=>void;
+  const adapter=new ContextBridgeMcpAdapter({query:()=>{signalStarted();return new Promise(resolve=>{finishQuery=resolve})},close:reason=>f.bridge.close(reason),signal:f.bridge.signal},{maxPendingRequests:1});
+  const input=new PassThrough(),output=new PassThrough();
+  const attached=adapter.attach(input,output);
+  try{
+    const readResponse=()=>once(output,'data').then(([chunk])=>JSON.parse(String(chunk)));
+    let reply=readResponse();
+    input.write(JSON.stringify(rpc(1,'initialize',{protocolVersion:contextBridgeMcpVersion,capabilities:{},clientInfo:{name:'fixture',version:'1'}}))+'\n');
+    assert.equal((await reply).id,1);
+    reply=readResponse();
+    input.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n'+JSON.stringify(rpc(2,'tools/list'))+'\n');
+    const list=await reply;assert.equal(list.id,2);assert.equal(list.result.tools.length,5);
+    input.write(JSON.stringify(rpc(3,'tools/call',{name:'orbit_context_describe'}))+'\n');
+    await started;
+    input.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/cancelled',params:{requestId:3}})+'\n');
+    await attached.done;assert.equal(f.bridge.signal.aborted,true);
+    finishQuery({status:'ok',data:{text:'late'}});
+    assert.equal(output.read(),null);
+  }finally{await attached.close();input.destroy();output.destroy();}
 });

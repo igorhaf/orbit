@@ -106,7 +106,7 @@ test('Workspace autorun queues eligible revisions once without local provider ac
   let inserted = false;
   const query = t.mock.method(db, 'query', async (sql: string, args: unknown[]) => {
     assert.match(sql, /pref\.enabled/);
-    assert.match(sql, /card_type_id='software-development'/);
+    assert.match(sql, /card_facets[\s\S]*facet='development'/);
     assert.match(sql, /c\.card_revision=\$3/);
     assert.match(sql, /c\.archived_at IS NULL/);
     assert.match(sql, /ON CONFLICT\(user_id,card_id,card_revision\) DO NOTHING/);

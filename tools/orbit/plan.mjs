@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { safePath } from './shared.mjs';
 
 const finite = (value, label) => {
@@ -67,7 +67,66 @@ export function planDemand(spec) {
   };
 }
 
+const coverageStrategies = ['predominantly-deterministic', 'mixed', 'external-semantic'];
+const completeStatuses = new Set(['VALIDADO', 'NÃO APLICÁVEL']);
+const coverageStatuses = new Set([...completeStatuses, 'IMPLEMENTADO', 'PARCIAL', 'NÃO IMPLEMENTADO', 'BLOQUEADO', 'LEGADO']);
+
+/** Queue reviewed classifications without treating a proposed strategy as acceptance evidence. */
+export function planCoverage(matrix, classification) {
+  const requirements = matrix?.subRequirements ?? matrix?.requirements;
+  if (!Array.isArray(requirements) || !requirements.length || requirements.length > 1000 || !Array.isArray(classification?.items)) throw new Error('Coverage planning requires a bounded requirements matrix and explicit classifications.');
+  const rows = new Map();
+  for (const row of requirements) {
+    if (!row || typeof row.id !== 'string' || !row.id || rows.has(row.id) || typeof row.title !== 'string' || !coverageStatuses.has(row.status) || row.remaining != null && typeof row.remaining !== 'string') throw new Error('Invalid or duplicate coverage requirement.');
+    rows.set(row.id, row);
+  }
+  const strategies = new Map();
+  for (const item of classification.items) {
+    if (!item || !rows.has(item.id) || strategies.has(item.id) || !coverageStrategies.includes(item.classification) || item.batch !== undefined && (typeof item.batch !== 'string' || !/^[a-z0-9][a-z0-9_-]{0,79}$/.test(item.batch))) throw new Error('Invalid, unknown or duplicate coverage classification.');
+    strategies.set(item.id, item);
+  }
+  const pending = [], groups = new Map();
+  for (const row of requirements) {
+    if (completeStatuses.has(row.status)) continue;
+    const strategy = strategies.get(row.id), classification = strategy?.classification ?? 'unclassified';
+    const item = { id: row.id, title: row.title, status: row.status, remaining: row.remaining ?? null, classification };
+    pending.push(item);
+    if (classification === 'predominantly-deterministic') {
+      const batch = strategy.batch ?? 'deterministic';
+      const items = groups.get(batch) ?? [];
+      items.push(item.id);
+      groups.set(batch, items);
+    }
+  }
+  const counts = Object.fromEntries([...coverageStrategies, 'unclassified'].map(strategy => [strategy, pending.filter(item => item.classification === strategy).length]));
+  const complete = requirements.length - pending.length;
+  const validated = requirements.filter(item => item.status === 'VALIDADO').length;
+  const percent = (part, total) => total ? Math.round(1000 * part / total) / 10 : 0;
+  return { schemaVersion: 1, operation: 'coverage-plan', readOnly: true, total: requirements.length, complete, pending: pending.length,
+    classifications: counts, validatedPercent: percent(validated, requirements.length), completionPercent: percent(complete, requirements.length),
+    deterministicPendingPercent: percent(counts['predominantly-deterministic'], pending.length),
+    conditionalCoveragePercent: percent(complete + counts['predominantly-deterministic'], requirements.length),
+    deterministicBatches: [...groups].map(([id, requirements]) => ({ id, requirements })),
+    reviewQueue: pending.filter(item => item.classification !== 'predominantly-deterministic').map(({id,classification}) => ({id,classification})), pendingRequirements: pending,
+    resolvedSinceClassification: [...strategies.keys()].filter(id => completeStatuses.has(rows.get(id).status)),
+    measuredTokenSavings: null, limitations: ['Classifications are reviewed inputs, not inferred permissions or proof of completion.', 'Technical verification and acceptance remain required for each item.'] };
+}
+
 export async function execute(command, args, { root }) {
+  if (args.includes('--coverage')) {
+    if (args.length !== 4 || args.filter(arg => arg === '--coverage').length !== 1 || args.filter(arg => arg === '--classification').length !== 1) throw new Error('Use plan --coverage <matrix.json> --classification <classification.json>.');
+    const coveragePath = args[args.indexOf('--coverage') + 1], classificationPath = args[args.indexOf('--classification') + 1];
+    if (!coveragePath || !classificationPath || coveragePath.startsWith('--') || classificationPath.startsWith('--')) throw new Error('Both coverage and classification paths are required.');
+    const read = path => {
+      const file = safePath(root, path), stat = statSync(file);
+      if (!stat.isFile() || stat.size > 4_000_000) throw new Error('Coverage planning requires regular JSON files of at most 4 MB.');
+      return JSON.parse(readFileSync(file, 'utf8'));
+    };
+    const coverage = read(coveragePath);
+    const classification = read(classificationPath);
+    if (classification.matrix && safePath(root, classification.matrix) !== safePath(root, coveragePath)) throw new Error('Classification belongs to another coverage matrix.');
+    return planCoverage(coverage, classification);
+  }
   const index = args.indexOf('--spec');
   if (index < 0 || !args[index + 1]) throw new Error('Use plan --spec <relative-demand.json>. Estimates are supplied data, not measurements.');
   return planDemand(JSON.parse(readFileSync(safePath(root, args[index + 1]), 'utf8')));

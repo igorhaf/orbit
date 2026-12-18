@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {psrObservation,knowledgeObservation,impactObservation,observationActor} from './architecture-observation.mjs';
+
+test('PSR reports observed counts, preserving missing plugin observations and status',()=>{
+ const state={status:'NOT_VERIFIED',git:{workingTreeChangeCount:3},runtimes:[{id:'dev',projectionSummary:{total:5,divergent:1,digest:'a'},observed:{telemetry:{status:'available'}}}],runtimeOwnership:{pending:[],reviewed:[{}]},observabilityProbe:{}};
+ const result=psrObservation(state);assert.equal(result.status,'not_verified');assert.equal(result.counters.observedSources,1);assert.equal(result.counters.activePlugins,null);assert.equal(result.counters.projectionDivergences,1);
+});
+test('knowledge counters distinguish creation, revision, reuse and retrieval without raw material',()=>{
+ const record={revision:2,runtime:'shared',digest:'a'.repeat(64),sources:[{change:'changed'},{change:'unchanged'}],statements:['private']};
+ assert.deepEqual(knowledgeObservation('reconcile',{written:true,idempotent:false,record}).counters,{createdRecords:0,updatedRecords:1,reusedRecords:0,reviewedSources:2,changedSources:1});
+ const query=knowledgeObservation('query',{query:'secret query',runtime:'dev',indexedAt:'now',approximateTokens:12,results:[{hash:'a',text:'secret body',stale:false,authority:'delivery-review-receipt'}]});
+ assert.equal(query.counters.reviewedChunks,1);assert.ok(!JSON.stringify(query).includes('secret'));
+ const index=knowledgeObservation('index',{indexed:10,chunks:20,reused:8,updated:2,skipped:1,indexedAt:'now'});assert.equal(index.counters.reusedDocuments,8);
+});
+test('impact observations count technical references and explicit actor validation',()=>{
+ const result=impactObservation({files:['secret-path'],impactedFiles:['secret-path','other-path'],runtimes:[{plugins:['a']}],checks:[{}],unknownFiles:[],conservative:false});
+ assert.equal(result.counters.impactedFiles,2);assert.ok(!JSON.stringify(result).includes('secret-path'));assert.equal(observationActor({}),null);assert.throws(()=>observationActor({'actor-bootstrap':true,'actor-email':'test@example.invalid'}));
+});
+
+test('PSR health phase reports actual HTTP, ledger, identities and distinct database counts',()=>{
+ const state={status:'NOT_VERIFIED',git:{workingTreeChangeCount:3},runtimes:[{id:'dev',projectionSummary:{total:5,divergent:0,digest:'a'},observed:{livePluginState:{status:'available',activePluginCount:3},serviceHealth:{status:'available'},databaseState:{status:'available',migrations:{status:'aligned'},databaseFingerprint:'hash'},core:{status:'aligned'}}}],runtimeOwnership:{pending:[],reviewed:[{}]},runtimeHealth:{status:'aligned'},databaseIsolation:{status:'distinct'},productRegistry:{status:'aligned',entries:[{runtime:'dev',status:'aligned'}]}};
+ const result=psrObservation(state);assert.equal(result.phase,'runtime_health_observed');assert.equal(result.counters.healthyRuntimes,1);assert.equal(result.counters.alignedMigrationLedgers,1);assert.equal(result.counters.distinctDatabases,1);assert.ok(!JSON.stringify(result).includes('databaseFingerprint'));
+});
+
+test('DA structural observations count symbols and test candidates without recording source',()=>{
+ const result=impactObservation({files:['src/example.ts'],impactedFiles:['src/example.ts','src/example.spec.ts'],runtimes:[{plugins:['example']}],checks:[{}],unknownFiles:[],conservative:false,projectedFiles:[],testSelection:{unit:['src/example.spec.ts'],integration:[],browser:[],tooling:[]},structural:{status:'analyzed',summary:{changedSymbols:2,contractChanges:1,implementationChanges:2,unavailableFiles:0,migrations:0},files:[{symbols:[{name:'privateIdentifier'}]}]}});
+ assert.equal(result.phase,'structural_impact_analyzed');assert.equal(result.counters.changedSymbols,2);assert.equal(result.counters.unitTests,1);assert.ok(!JSON.stringify(result).includes('privateIdentifier'));
+});

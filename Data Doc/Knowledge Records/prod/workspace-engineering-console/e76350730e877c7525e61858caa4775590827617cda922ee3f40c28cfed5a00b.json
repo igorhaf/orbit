@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "prod",
+  "key": "workspace-engineering-console",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T07:42:33.580Z",
+  "contentHash": "9e1ec29838819687e40cf3ab51a94e75255a0467ddd6f44d977fcdc4e468b235",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-workspace-console",
+    "mode": "implementation",
+    "reviewFingerprint": "ebaf291e070da8da32203c8b6e694cd37632ed41eb6986dd8b5d3784f25ccd57",
+    "reviewedAt": "2026-12-18T07:42:32.890Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "1d7c465208eac32b2bae1bcb0ec787b2d9ce0f8e1bd97c47cc1ce661448ce3b8",
+    "requirementsHash": "f3b517f40ceda7f753e24197d610964012798dce6410b15b13d1f1848c8c0e77",
+    "acceptanceHash": "b6c1b4f98b97c2cbceac5b43703ca58ea6474f29d0a416df33427538b2e6891b",
+    "limitationsHash": "662e9c2fece4513a47804615f73e7a9dc08058709e025a7071f597025146d5d4",
+    "checks": [
+      {
+        "id": "ec97dd51-e23c-48ee-b3b4-cbc3c5d224d1",
+        "evidenceHash": "771e7e8bdd5a11237fe8a70f5eb113a982c1da42bf45ccf51bc887332414c714",
+        "executedAt": "2026-12-18T07:42:31.325Z",
+        "sourceFingerprint": "9d12d35505f08010f86c73f082a21e54099b1af2eaefa8994438718e9fc7ac18",
+        "status": "passed"
+      },
+      {
+        "id": "705189e8-324c-48b8-a41f-947600abe155",
+        "evidenceHash": "3de99b65438cec4126ff5f28085b60e51cd9b9eae9e068b5c06fb2bf69f8a158",
+        "executedAt": "2026-12-18T07:42:32.575Z",
+        "sourceFingerprint": "9d12d35505f08010f86c73f082a21e54099b1af2eaefa8994438718e9fc7ac18",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_BASELINE_WORKSPACE_CONSOLE.json",
+    "hash": "0fb1ca8cbe8a710429afe8e78fa0f7b710f3cc528ce590c59b3e039153a1cc65",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T07:29:42.753Z"
+  },
+  "sources": [
+    {
+      "path": "workspace/app/apps/api/sql/migrations/324_codex_autorun_facet_revision.sql",
+      "hash": "b6d1b3084a53be173770732d368e78269ee183b490146aaf769cd75e1c72b678",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/execution/codex-ide-diff.browser.spec.ts",
+      "hash": "7ff033a6275e5d3d0aadbf1279bef5fa26db73db5a6b309a1fb9fe8cb56990ff",
+      "previousHash": "40a7ee2a0eebadc90268af44b06a1df266d5536021455677b0c806a1c5a1f7a1",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "hash": "ae5c26b773ca5025a0e1c0bc661205013b8aad525e0dc22b12c2104c7ca4c962",
+      "previousHash": "0716fb9f603187105cd6a0c3aa700f6031ff480968bfc9f6f813c29ea5f21e3d",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "hash": "fa039bdbcd99d2cb77a9038af9088e356351ba8830e6200c3a74f4a025e900f3",
+      "previousHash": "cc82b9374e73be1621d11b63c04be065d0575224311042344d379d856fe7cfc3",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.integration.spec.ts",
+      "hash": "6006e6a3273a2d2d828347a8a2f09c0733df5225e6910076115f9495060fd809",
+      "previousHash": "dd3924b1b20e7ae03e52775776a7250a788141b1bac5dbe331f3a4c32aec851e",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/Sidebar.spec.tsx",
+      "hash": "4bcdd4ead0b6f4143dd291d5bcb5e58fc3bb87922f69686cc21bb567ff863e17",
+      "previousHash": "9193d1e42cd14fe18271661b1faeea01730b72efb504c148866d90db847c7388",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/Sidebar.tsx",
+      "hash": "539955d0be40376f212ebdb63e948777814c3f31048df17068fb179545d8035b",
+      "previousHash": "7b0db10cbec31c1a154272245c3405d28393ca7e2cfe942ace20cdc86f5f0139",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/reconciliation-execution.spec.ts",
+      "hash": "aa0217eb56be9838c8b4fd3a969d3279d9d1702cc6d1df8b1945a52afabd1661",
+      "previousHash": "696d0063a9eb3cdb0e261a887b310e02f2c6ccec1873e3ed5dadb6c9d469df20",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/reconciliation-execution.ts",
+      "hash": "c3ee44221fcb3adb2c42261020f62832a7a3e94f1ecbba5e144ef5f8065e2a71",
+      "previousHash": "39bc75562e8ce3a87ad2cadafb5560425910bc74596d5f8d9aa48dc43f942bea",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/sidebar.css",
+      "hash": "44542a67c59393ee9be59a5f0249f5dd4ca81d037c636f8b9ab439c71272d3b4",
+      "previousHash": "91d5ec7ec17c1f41dfb9267213714322e2061b47285330dc8e4cc7c1f1827fad",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "hash": "4aa3f9a49a56739cca7d73870b52a0e0ade964843d9df31ce07ccd042dbfed6e",
+      "previousHash": "cecb0f1a8704850585cd0ab25eda9b9cc533da8cd7dcec206c8f6294748db6c1",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [],
+  "statements": [
+    "A reconciliação direta usa versões do Card e da faceta Desenvolvimento. Autorun captura e valida a revisão na fila e mantém a idempotência.",
+    "O console apresenta decisões registradas, uso de tokens quando disponível, estado real de execução e eventos OAM filtrados. Erros de observação permitem retomar o acompanhamento."
+  ],
+  "digest": "e76350730e877c7525e61858caa4775590827617cda922ee3f40c28cfed5a00b"
+}

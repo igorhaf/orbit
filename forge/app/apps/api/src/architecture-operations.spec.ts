@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import type {Db} from './db';
+import type {AccessService} from './access/access';
+import {recordArchitectureObservation,validateArchitectureObservation} from './architecture-operations';
+const observation={schemaVersion:1,eventId:'00000000-0000-4000-8000-000000000001',durationMs:12,component:'kr',phase:'record_reconciled',status:'recorded',runtimeId:'shared',referenceHash:'a'.repeat(64),counters:{createdRecords:1,updatedRecords:0,reusedRecords:0,reviewedSources:2,changedSources:1}};
+test('operational receipt accepts fixed component counters and rejects arbitrary material and inconsistency',()=>{
+ assert.deepEqual(validateArchitectureObservation(observation),observation);
+ for(const invalid of [{...observation,raw:'private'},{...observation,component:'__proto__'},{...observation,phase:'constructor'},{...observation,counters:{...observation.counters,changedSources:3}},{...observation,counters:{...observation.counters,createdRecords:2}},{...observation,counters:{...observation.counters,reviewedSources:'private'}}])assert.throws(()=>validateArchitectureObservation(invalid));
+});
+test('operation record requires management permission and authentic replay is idempotent',async()=>{
+ const actorId='00000000-0000-4000-8000-000000000010';let prior:string|null=null,inserted=0;
+ const db={pool:{connect:async()=>({query:async(sql:string,args?:unknown[])=>{if(sql.includes('SELECT actor_id='))return {rows:prior?[{identical:prior===args?.[1]}]:[]};if(sql.startsWith('INSERT')){inserted++;prior=String(args?.[1]);}return {rows:[]}},release(){}})}} as unknown as Db;
+ const access={accountByEmail:async()=>({id:actorId}),require:async(id:string,permission:string)=>{assert.equal(id,actorId);assert.equal(permission,'environments.manage')}} as unknown as AccessService;
+ const payload={operation:'architecture_observation',actorEmail:'test@example.invalid',observation};
+ assert.equal((await recordArchitectureObservation(db,access,payload)).replayed,false);assert.equal((await recordArchitectureObservation(db,access,payload)).replayed,true);assert.equal(inserted,1);
+ await assert.rejects(()=>recordArchitectureObservation(db,access,{...payload,observation:{...observation,durationMs:13}}));assert.equal(inserted,1);
+ await assert.rejects(()=>recordArchitectureObservation(db,{accountByEmail:access.accountByEmail,require:async()=>{throw Error('denied')}},payload));assert.equal(inserted,1);
+});
+
+test('PSR health observations retain historical phase compatibility and bound counts to observed runtimes',()=>{
+ const base={...observation,component:'psr',phase:'snapshot_observed',status:'not_verified',counters:{runtimes:4,projections:20,projectionDivergences:0,ownershipPending:0,ownershipReviewed:2,workingTreeChanges:1,liveCatalogs:4,activePlugins:20,observedSources:4}};
+ assert.deepEqual(validateArchitectureObservation(base),base);
+ const health={...base,phase:'runtime_health_observed',counters:{...base.counters,healthyRuntimes:4,observedDatabases:4,alignedMigrationLedgers:4,verifiedCoreIdentities:4,distinctDatabases:4,alignedRegistryEntries:4}};
+ assert.deepEqual(validateArchitectureObservation(health),health);
+ assert.throws(()=>validateArchitectureObservation({...health,counters:{...health.counters,observedDatabases:2}}));
+});
+
+test('DA structural phase validates bounded counts while preserving previous receipt contracts',()=>{
+ const base={...observation,component:'da',phase:'impact_analyzed',counters:{changedFiles:2,impactedFiles:6,affectedRuntimes:1,affectedPluginReferences:2,recommendedChecks:3,unknownFiles:0}};
+ assert.deepEqual(validateArchitectureObservation(base),base);
+ const structural={...base,phase:'structural_impact_analyzed',counters:{...base.counters,changedSymbols:3,contractChanges:1,implementationChanges:2,structuralUnavailable:0,changedMigrations:1,projectedFiles:2,unitTests:2,integrationTests:1,browserTests:0,toolingTests:0}};
+ assert.deepEqual(validateArchitectureObservation(structural),structural);
+ assert.throws(()=>validateArchitectureObservation({...structural,counters:{...structural.counters,contractChanges:4}}));
+});

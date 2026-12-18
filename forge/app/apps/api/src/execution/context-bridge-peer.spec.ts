@@ -6,9 +6,9 @@ import {existsSync} from 'node:fs';
 import {createPublicKey,verify} from 'node:crypto';
 import {createContextBridgePeer,readContextBridgePeerIdentity} from './context-bridge-peer';
 
+const peerClientScript=`const net=require('node:net');const s=net.connect(process.argv[1]);s.on('error',()=>process.exit(4));s.on('close',()=>process.exit(0));s.on('data',b=>process.stdout.write(b));process.stdin.on('data',b=>s.write(b));process.stdin.on('end',()=>s.end());`;
 function client(path:string){
-  const script=`const net=require('node:net');const s=net.connect(process.argv[1]);s.on('error',()=>process.exit(4));s.on('close',()=>process.exit(0));s.on('data',b=>process.stdout.write(b));process.stdin.on('data',b=>s.write(b));process.stdin.on('end',()=>s.end());`;
-  return spawn(process.execPath,['-e',script,path],{env:{PATH:'/usr/bin:/bin'},stdio:['pipe','pipe','pipe']});
+  return spawn(process.execPath,['-e',peerClientScript,path],{env:{PATH:'/usr/bin:/bin'},stdio:['pipe','pipe','pipe']});
 }
 async function dispose(child:ChildProcess){if(child.exitCode===null&&child.signalCode===null){child.kill('SIGTERM');await once(child,'exit')}}
 type PeerReply={payload:unknown;signature:string};
@@ -44,4 +44,19 @@ test('F14 input frame limit and handshake timeout fail closed',{timeout:10000},a
  // startup refusal and a ready channel later timing out must fail closed.
  const idle=await createContextBridgePeer({exchange:async()=>({}),handshakeTimeoutMs:100}).catch(error=>{assert.match(String(error),/closed|ended/);return null});
  if(idle){await idle.done;assert.equal(idle.signal.aborted,true);assert.equal(existsSync(idle.endpointPath),false);}
+});
+
+
+test('MCP descendant authorization pins the actual supervised peer and rejects a matching unrelated process',{timeout:10000},async t=>{
+  const host=await createContextBridgePeer({exchange:async request=>({echo:request}),handshakeTimeoutMs:5000});
+  const argv=[process.execPath,'-e',peerClientScript,host.endpointPath];
+  const wrong=client(host.endpointPath);
+  const supervisor=spawn(process.execPath,['-e',`const {spawn}=require('node:child_process'); const a=JSON.parse(process.argv[1]); const child=spawn(a[0],a.slice(1),{stdio:'inherit'});child.on('exit',code=>process.exit(code??1));`,JSON.stringify(argv)],{stdio:['pipe','pipe','pipe']});
+  t.after(async()=>{await host.close();await dispose(wrong);await dispose(supervisor)});
+  await host.authorizeDescendant(await readContextBridgePeerIdentity(supervisor.pid!),argv);
+  const response=await reply(supervisor,{fixture:'authorized descendant'});
+  assert.deepEqual(response.payload,{echo:{fixture:'authorized descendant'}});
+  await host.connected;
+  if(wrong.exitCode===null&&wrong.signalCode===null)await once(wrong,'exit');
+  assert.equal(existsSync(host.endpointPath),false);
 });

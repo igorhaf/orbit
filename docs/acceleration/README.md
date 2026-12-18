@@ -33,7 +33,7 @@ O ponto de entrada é `npm run orbit -- <comando>` na raiz. As ferramentas usam 
 
 Cada `app/orbit.shared-lock.json` fixa versão, integridade do pacote e hashes por arquivo. `shared sync --write` faz preflight e recusa mudanças locais independentes, regressão de versão e publicação de conteúdo diferente sem atualizar a versão. `shared check` verifica os quatro runtimes ativos; `shared audit` lista oportunidades de promoção e diferenças preservadas. Exclusão de módulos exige migração explícita dos consumidores.
 
-O mapa atual controla 403 arquivos fonte: 295 no pacote de core (`@orbit/core-source` 1.17.163) e 108 no pacote de interface (`@orbit/ui-source` 1.4.106), projetados e verificados nos quatro runtimes ativos e nos produtos gerados registrados. São fontes genéricas comprovadamente idênticas, além da orientação de desenvolvimento integrada. Igualdade de arquivos não prova equivalência comportamental; diferenças futuras continuam sob responsabilidade dos runtimes e não são substituídas automaticamente. Compatibilidade de contratos e integração continua obrigatória.
+O mapa atual controla 504 arquivos fonte: 354 no Core (`@orbit/core-source` 1.19.30), 119 na UI (`@orbit/ui-source` 1.4.140), 23 em Cards (`@orbit/cards-source` 1.0.39) e 8 em Prompts (`@orbit/prompts-source` 1.0.10). O comando `shared check` verificou as projeções declaradas nos quatro runtimes ativos em 2026-12-17. Igualdade de arquivos não prova equivalência comportamental; diferenças próprias dos runtimes exigem revisão de propriedade e compatibilidade antes de qualquer cópia.
 
 Para uma mudança comum:
 
@@ -59,8 +59,8 @@ Por padrão, `core verify` é somente leitura. `--run` imprime os passos no term
 ## Criar um produto ou plugin
 
 ```sh
-npm run orbit -- generate product escola --name "Escola de Cuidados" --base prod --plugins board-view,workspaces
-npm run orbit -- generate product escola --name "Escola de Cuidados" --base prod --plugins board-view,workspaces --write
+npm run orbit -- generate product escola --name "Escola de Cuidados" --base core --plugins board-view,workspaces
+npm run orbit -- generate product escola --name "Escola de Cuidados" --base core --plugins board-view,workspaces --write
 npm run orbit -- catalog --runtime escola
 npm run orbit -- shared check --runtime escola
 npm run orbit -- generate plugin escola-notifications --runtime escola --extends notifications
@@ -103,6 +103,8 @@ npm run orbit -- check --files tools/orbit/plan.mjs
 npm run orbit -- check --files tools/orbit/plan.mjs --run
 npm run orbit -- check --milestone --runtime dev --run
 ```
+
+Quando houver uma matriz de cobertura e classificações revisadas, use `orbit plan --coverage <matriz.json> --classification <estrategias.json>`. Cada classificação referencia o identificador existente do requisito e pode indicar um lote de trabalho comum. O planejador recalcula a cobertura vigente, agrupa as pendências determinísticas e mantém os itens mistos, externos e ainda sem classificação na fila de revisão. O executor interno pode usar a ação somente leitura `plan` no `workflow` com os mesmos argumentos, desde que os arquivos pertençam ao projeto autorizado. Execute as ferramentas locais pertinentes aos lotes antes de pedir nova interpretação à IA. A cobertura condicional e qualquer projeção de consumo são estimativas; valide cada requisito e registre os tokens observados nas execuções que utilizarem modelo.
 
 ### Política de validação por impacto
 
@@ -153,11 +155,14 @@ npm run orbit -- knowledge context 'criar plugin filho' --runtime dev --write
 npm run orbit -- metrics start --milestone escola-primeiro-fluxo --phase implementation
 npm run orbit -- metrics stop --id <id-retornado>
 npm run orbit -- metrics report --milestone escola-primeiro-fluxo
+npm run orbit -- metrics efficiency --spec 'Data Doc/DETERMINISTIC_EFFICIENCY_REGISTER.json'
 npm run orbit -- delivery init --milestone escola-primeiro-fluxo --requirement 'Criar curso com perfil autorizado'
 npm run orbit -- delivery check --milestone escola-primeiro-fluxo --name testes -- npm test
 ```
 
 A recuperação local usa BM25 lexical. O RAG vetorial já existente no plugin de IA continua disponível no seu escopo de aplicação/workspace; não há chamada automática a embeddings, leitura de bancos ou mistura de dados dos produtos nesta ferramenta. Os contextos recuperados são dados com origem verificável, não novas instruções.
+
+Registre comparações de escopos equivalentes no JSON de eficiência, informando unidade, valores antes/depois, evidências e base da comparação (`observed`, `deterministic-count` ou `scenario`). O comando calcula reduções individuais e identifica comparações de tokens efetivamente observadas. O executor interno usa a ação `metrics` com argumentos `efficiency --spec <registro.json>` em modo somente leitura, com registro e evidências dentro do projeto autorizado. Reutilize medições e receitas validadas nas demandas seguintes.
 
 `delivery evidence` associa arquivos atuais ao requisito. `delivery review --reviewer <nome> --note <resultado> --write` registra revisão explícita somente após evidências atuais e checks aprovados. Alterar fontes ou evidências invalida resultados anteriores; reexecutar o mesmo nome de check preserva o histórico e substitui a tentativa anterior na avaliação.
 
@@ -170,11 +175,14 @@ Leia [knowledge.md](knowledge.md) para todos os argumentos e estados de entrega.
 ```sh
 node tools/orbit/cli.mjs preflight --runtime dev --format text
 node tools/orbit/cli.mjs preflight --format json
+node tools/orbit/cli.mjs preflight --summary
 ```
 
 O comando compõe o inspector de fontes compartilhadas e o catálogo estático existente, com cache desativado. Não sincroniza projeções, não executa os checks recomendados e não consulta banco, providers ou serviços. O JSON inclui HEAD/branch/alterações Git, hashes canônico/projeção/lock, contratos declarados, imports diretos para módulos internos de IA e comandos recomendados. A listagem de caminhos Git não lê o conteúdo de arquivos não rastreados.
 
 O preflight também inventaria arquivos TypeScript/JavaScript/CSS/SQL sob `apps/api/src`, migrations e `apps/web` que existem em mais de um runtime, não pertencem a um mapping compartilhado e têm hashes diferentes. A saída JSON expõe esses grupos em `unmappedSourceDifferences`; o texto lista até 20 caminhos. O inventário é somente informativo: mantém `runtime-owned-product-differences` como `NOT_VERIFIED`, não certifica ownership nem autoriza copiar/sincronizar diferenças.
+
+`--summary` devolve um recibo compacto do estado estático conhecido: Git, versões compartilhadas, contagem declarada de plugins, totais de achados e quantidade de fontes divergentes. Não lista caminhos nem trata estado desejado ou saúde operacional. Mantém o mesmo status e exit code do preflight integral.
 
 `PASS` confirma apenas a condição estática examinada; `WARN` exige revisão (por exemplo, árvore alterada ou imports diretos); `BLOCK` indica conflito detectável ou risco de sobrescrita; `NOT_VERIFIED` indica cobertura incompleta, metadado dinâmico ou estado operacional não consultado. A agregação prioriza `BLOCK`, depois `NOT_VERIFIED`, `WARN` e `PASS`. O exit code é 1 para `BLOCK` ou `NOT_VERIFIED`, 0 para os demais. `promotionReady` permanece falso: preflight estático não homologa uma promoção.
 

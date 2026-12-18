@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { planDemand } from './plan.mjs';
+import { planDemand, planCoverage } from './plan.mjs';
+import { execute as workflow } from './workflow.mjs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const task = (id, file, dependsOn = []) => ({ id, files: [file], dependsOn, minutes: 30, tokens: 100 });
 test('parallel recommendation requires savings in time and tokens, and honors the toggle', () => {
@@ -19,4 +23,57 @@ test('overlapping writes and dependencies prevent unsafe parallel editing', () =
   assert.throws(() => planDemand({ tasks: [task('a', 'a', ['b']), task('b', 'b', ['a'])] }), /cycle/);
   assert.throws(() => planDemand({ tasks: [task('a', 'src/a.ts')], writeScope: ['src/b.ts'] }), /write_scope/);
   assert.deepEqual(planDemand({ tasks: [task('child', 'child', ['parent']), task('parent', 'parent')], multipleAgents: false }).waves, [['parent'], ['child']]);
+});
+
+const coverage = { subRequirements: [
+  { id: '1', title: 'Local validation', status: 'PARCIAL', remaining: 'Run checks' },
+  { id: '2', title: 'Reviewed evidence', status: 'VALIDADO', remaining: null },
+  { id: '3', title: 'Provider evaluation', status: 'PARCIAL', remaining: 'Measure quality' },
+  { id: '4', title: 'New requirement', status: 'IMPLEMENTADO', remaining: 'Review' },
+] };
+const classification = { items: [
+  { id: '1', classification: 'predominantly-deterministic', batch: 'checks' },
+  { id: '2', classification: 'predominantly-deterministic', batch: 'checks' },
+  { id: '3', classification: 'external-semantic' },
+] };
+
+test('coverage planning uses the current matrix, explicit strategy and deterministic batches', () => {
+  const result = planCoverage(coverage, classification);
+  assert.equal(result.validatedPercent, 25);
+  assert.equal(result.deterministicPendingPercent, 33.3);
+  assert.equal(result.conditionalCoveragePercent, 50);
+  assert.equal(result.measuredTokenSavings, null);
+  assert.deepEqual(result.deterministicBatches, [{id:'checks',requirements:['1']}]);
+  assert.deepEqual(result.resolvedSinceClassification, ['2']);
+  assert.deepEqual(result.reviewQueue, [{id:'3',classification:'external-semantic'},{id:'4',classification:'unclassified'}]);
+  assert.throws(()=>planCoverage(coverage,{items:[{id:'unknown',classification:'predominantly-deterministic'}]}),/unknown/);
+});
+
+test('internal workflow can plan read-only coverage within its authorized project', async t => {
+  const root=mkdtempSync(join(tmpdir(),'orbit-coverage-plan-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  mkdirSync(join(root,'project'),{recursive:true});mkdirSync(join(root,'.orbit/local/workflows'),{recursive:true});
+  const matrixPath='project/coverage.json',strategyPath='project/classification.json';
+  writeFileSync(join(root,matrixPath),JSON.stringify(coverage));writeFileSync(join(root,strategyPath),JSON.stringify({...classification,matrix:matrixPath}));
+  writeFileSync(join(root,'outside.json'),JSON.stringify(coverage));
+  async function action(id,args,command='plan'){
+    const statePath=join(root,'.orbit/local/workflows',id+'.json');
+    writeFileSync(statePath,JSON.stringify({schemaVersion:1,id,status:'prepared',mode:'read-only',permissions:['filesystem.read'],projectPath:join(root,'project'),actions:[]}));
+    const inputFile=join(root,id+'.json');writeFileSync(inputFile,JSON.stringify({id,action:{command,args}}),{mode:0o600});
+    const result=await workflow('workflow',['action','--input-file',inputFile],{root,config:{runtimes:[]}});
+    return {result,state:JSON.parse(readFileSync(statePath,'utf8'))};
+  }
+  const allowed=await action('allowed',['--coverage',matrixPath,'--classification',strategyPath]);
+  assert.equal(allowed.result.ok,true);assert.deepEqual(allowed.result.changedFiles,[]);assert.equal(allowed.state.actions[0].status,'inspected');assert.equal(allowed.result.result.conditionalCoveragePercent,50);
+  const denied=await action('denied',['--coverage','outside.json','--classification',strategyPath]);
+  assert.equal(denied.result.ok,false);assert.equal(denied.result.code,'scope-denied');
+  const register='project/efficiency.json';
+  const measurement={id:'local',scope:'same operations',unit:'operations',basis:'deterministic-count',before:3,after:1,evidence:[matrixPath]};
+  writeFileSync(join(root,register),JSON.stringify({schemaVersion:1,measurements:[measurement]}));
+  const efficiency=await action('efficiency',['efficiency','--spec',register],'metrics');
+  assert.equal(efficiency.result.ok,true,JSON.stringify(efficiency.result));assert.equal(efficiency.result.result.measurements[0].reductionPercent,66.67);
+  assert.deepEqual(efficiency.result.changedFiles,[]);assert.equal(efficiency.state.actions[0].command,'metrics');
+  writeFileSync(join(root,register),JSON.stringify({schemaVersion:1,measurements:[{...measurement,evidence:['outside.json']}]}));
+  const forbidden=await action('efficiency-denied',['efficiency','--spec',register],'metrics');
+  assert.equal(forbidden.result.ok,false);assert.equal(forbidden.result.code,'scope-denied');
 });

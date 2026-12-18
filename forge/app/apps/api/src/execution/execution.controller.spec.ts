@@ -20,6 +20,7 @@ test('code execution HTTP routes reject product runtimes before actor or service
   const routes = [
     () => controller.catalog(request),
     () => controller.details(request, 'card'),
+    () => controller.knowledgeImpact(request, 'card'),
     () => controller.save(request, 'card', {}),
     () => controller.run(request, 'card', {}),
     () => controller.context(request, 'card_runs', 'run'),

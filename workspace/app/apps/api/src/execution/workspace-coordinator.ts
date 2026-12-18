@@ -16,7 +16,7 @@ const directory=()=>`/tmp/orbit-write-coordination-${process.getuid?.()}`;
 type Resource={path:string;dev:number;ino:number};
 type Client={query:(sql:string,params?:unknown[])=>Promise<{rows:Record<string,unknown>[]}>;on:(event:'error',listener:(error:Error)=>void)=>unknown;removeListener:(event:'error',listener:(error:Error)=>void)=>unknown;release:(destroy?:boolean)=>void};
 type Database={pool:{connect:()=>Promise<Client>}};
-export type WorkspaceWriteLeaseRequest={queue:string;runId:string;cardId:string;projectId:string;projectRoot:string;workingDirectory?:string;signal?:AbortSignal;onState?:(state:string)=>void};
+export type WorkspaceWriteLeaseRequest={queue:string;runId:string;cardId:string|null;projectId:string;projectRoot:string;workingDirectory?:string;signal?:AbortSignal;onState?:(state:string)=>void};
 export interface WorkspaceWriteLease {owner:string;resource:string;signal:AbortSignal;assertActive():Promise<void>;descriptors():number[];trackProcess(child:ChildProcess):void;poison(reason:string):void}
 export function currentWorkspaceWriteLease(){return storage.getStore()}
 export async function assertWorkspaceWriteCoverage(path:string){const lease=storage.getStore();if(!lease)throw new WorkspaceCoordinationError('Proteção compartilhada ausente.');await lease.assertActive();const target=await realpath(path);if(!(coverage.get(lease)||[]).some(root=>contains(root.path,target)))throw new WorkspaceCoordinationError('A operação está fora da área física protegida.');}

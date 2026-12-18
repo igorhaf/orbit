@@ -1,3 +1,4 @@
+import {protectedPluginSettings} from './plugin-settings-policy';
 import { Body, Controller, HttpException, Inject, Param, Patch, Req, type OnModuleDestroy } from '@nestjs/common';
 import type { Pool } from 'pg';
 import { AccessService, type AccessRequest } from '../access/access';
@@ -73,6 +74,7 @@ export class PluginSettingsService implements OnModuleDestroy {
   private async applyObservation(observation: Observation, publish: boolean) {
     const changed = this.registry.catalog()
       .filter(plugin => observation.get(plugin.id) !== undefined && plugin.configuredEnabled !== observation.get(plugin.id));
+    for (const plugin of changed) this.registry.assertCanSetEnabled(plugin.id, observation.get(plugin.id)!);
     for (const plugin of changed) this.registry.setEnabled(plugin.id, observation.get(plugin.id)!);
     // Apply all configured bits first so dependency visibility derives from the same observation.
     if (publish) for (const plugin of changed) await this.notify(plugin.id);
@@ -129,6 +131,7 @@ export class PluginSettingsService implements OnModuleDestroy {
       if (!this.registry.isInstalled(id)) reject(404, 'O plugin não está instalado nesta instância.');
       if (typeof enabled !== 'boolean') reject(400, 'Estado do plugin inválido.');
       assertAiCodeDevelopmentPluginCanBeEnabled(orbitContextRuntime, id, enabled);
+      this.registry.assertCanSetEnabled(id, enabled);
       if (this.mode === 'legacy') return this.legacyToggle(id, enabled);
       const repository = this.repository;
       if (!repository) reject(503, 'Configuração de plugins indisponível durante a transição.');
@@ -181,6 +184,7 @@ export class PluginSettingsController {
 
   @Patch(':id')
   toggle(@Req() request: AccessRequest, @Param('id') id: string, @Body() body?: { enabled?: unknown }) {
+    if (Object.hasOwn(protectedPluginSettings,id)) reject(409,protectedPluginSettings[id]);
     // The globally registered AccessGuard supplies the actor. Reauthenticate at
     // execution time in case a locally queued request outlives its session.
     const actor = request.orbitActor;

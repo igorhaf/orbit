@@ -8,9 +8,11 @@ import {parseVaultReference,resolveVaultReference} from '../credential-store';
 import {FeaturesService} from '../features';
 import type {PluginDefinition} from '../plugins/contract';
 import {defaults, parseConfiguration, PLUGIN_ID, ProcessIdentity, TunnelConfig} from './configuration';
+import {canExposeCentralIntegrationPlugin} from '../execution/runtime-code-policy';
 import {CloudflaredProcessManager} from './process-manager';
 
 type Stored = {id:string; owner_id:string; credentials_encrypted:string; metadata:{configuration?:TunnelConfig;runtime?:ProcessIdentity|null}};
+export function canRunCloudflareTunnel(runtimeId:string,installed=false){return canExposeCentralIntegrationPlugin(runtimeId,PLUGIN_ID,installed||runtimeId==='dev')}
 function validIdentity(input:unknown):ProcessIdentity|null {
   if(!input||typeof input!=='object')return null;
   const value=input as ProcessIdentity;
@@ -29,9 +31,10 @@ export class CloudflareTunnelPlugin implements OnModuleInit, OnModuleDestroy {
   private lockFailureListener:(()=>void)|null=null;
   private closing=false;
   private pending:Promise<unknown>=Promise.resolve();
-  constructor(@Inject(Db) private db:Db,@Inject(SecretVault) private vault:SecretVault) {}
+  constructor(@Inject(Db) private db:Db,@Inject(SecretVault) private vault:SecretVault,@Inject('ORBIT_RUNTIME_ID') private runtimeId:string) {}
   private run<T>(action:()=>Promise<T>) {const result=this.pending.then(action);this.pending=result.catch(()=>{});return result;}
   async onModuleInit() {
+    if(!canRunCloudflareTunnel(this.runtimeId))return;
     try{await this.run(()=>this.reconcile());}catch{this.manager.reportFailure(new Error('Não foi possível carregar o plugin. A Orbita continua disponível.'));}
     this.timer=setInterval(()=>{if(!this.closing)void this.run(()=>this.reconcile()).catch(()=>this.manager.reportFailure(new Error('Não foi possível reconciliar o plugin.')));},2000);
     this.timer.unref();
@@ -63,6 +66,7 @@ export class CloudflareTunnelPlugin implements OnModuleInit, OnModuleDestroy {
     this.row.metadata.runtime=identity;
   }
   private async reconcile() {
+    if(!canRunCloudflareTunnel(this.runtimeId))throw new HttpException('Cloudflare Tunnel não está disponível neste ambiente.',404);
     const enabled=(await this.db.one<{enabled:boolean}>('SELECT enabled FROM plugin_settings WHERE plugin_id=$1',[PLUGIN_ID]))?.enabled===true;
     if(!this.initialized){
       await this.load();

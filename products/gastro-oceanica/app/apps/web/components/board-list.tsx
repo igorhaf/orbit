@@ -17,7 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { api, send, Board, Card, List } from "@/lib/api";
-import { matchesCustomFieldFilter } from "@/plugins/board-views/custom-field-filter";
+import { filterBoardListCards } from "@/lib/board-list-filter";
 import { useConfirmModal } from "./ui";
 
 const colors: Record<string, string> = {
@@ -100,18 +100,7 @@ export function BoardList({
   );
   const cardsRef = useRef<HTMLDivElement>(null);
   const [actionError, setActionError] = useState("");
-  const visible = list.cards.filter((card) => {
-    const fieldMatch = matchesCustomFieldFilter(card.custom_values, fieldFilter);
-    // eslint-disable-next-line react-hooks/purity
-    const now=Date.now();const due=card.due_date?new Date(card.due_date).getTime():null;
-    const label=!labelFilter||card.labels.some(item=>item.id===labelFilter);
-    const dueMatch=dueFilter===''||dueFilter==='all'||(dueFilter==='overdue'?Boolean(due&&due<now):dueFilter==='week'?Boolean(due&&due>=now&&due<=now+7*86400000):due===null);
-    return (
-      fieldMatch && label && dueMatch &&
-      (card.title.toLowerCase().includes(query.toLowerCase()) ||
-        card.description?.toLowerCase().includes(query.toLowerCase()))
-    );
-  });
+  const visible = filterBoardListCards(list.cards, {query,fieldFilter,labelFilter,dueFilter});
   useEffect(() => {
     if (!pendingScroll || !list.cards.some((card) => card.id === pendingScroll.cardId)) return;
     const frame = window.requestAnimationFrame(() => {

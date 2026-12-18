@@ -1,5 +1,6 @@
-import { mkdtemp, readFile, realpath, rm, stat, writeFile } from 'node:fs/promises';
-import { dirname, join, relative, resolve } from 'node:path';
+import { mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
+import {findOrbitWorkspace} from './workspace-root';
+import { join, relative, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { captureFileScope } from './file-scope';
@@ -33,26 +34,7 @@ export interface OrbitAutomationDriver {
   close(): Promise<void>;
 }
 
-async function isFile(path: string) { try { return (await stat(path)).isFile(); } catch { return false; } }
-
-/** Locates the actual checkout from either its root or an individual product. */
-export async function findOrbitWorkspace(projectPath: string): Promise<string | null> {
-  const project = await realpath(projectPath);
-  let current = project;
-  while (true) {
-    if (await isFile(join(current, 'orbit.workspace.json')) && await isFile(join(current, 'tools/orbit/cli.mjs'))) return current;
-    const parent = dirname(current);
-    if (parent === current) break;
-    current = parent;
-  }
-  const configured = process.env.ORBIT_WORKSPACE_ROOT;
-  if (configured) {
-    const root = await realpath(configured);
-    const child = relative(root, project);
-    if (child !== '..' && !child.startsWith('../') && await isFile(join(root, 'orbit.workspace.json')) && await isFile(join(root, 'tools/orbit/cli.mjs'))) return root;
-  }
-  return null;
-}
+export {findOrbitWorkspace} from './workspace-root';
 
 export function automationReview(text: string): { output: string; review: AutomationReview | null } {
   const pattern = /\[\[ORBIT_AUTOMATION_REVIEW\]\]\s*([\s\S]*?)\s*\[\[\/ORBIT_AUTOMATION_REVIEW\]\]/g;

@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "id": "orbita-engineering-and-assistance",
+  "version": 1,
+  "cases": [
+    {
+      "id": "codex-mcp-code",
+      "operation": "Execução técnica real no Forge e aceitação objetiva de diff",
+      "criteria": [
+        {
+          "id": "executed",
+          "pointer": "/result/status",
+          "operator": "equals",
+          "expected": "success"
+        },
+        {
+          "id": "accepted",
+          "pointer": "/result/acceptanceVerified",
+          "operator": "equals",
+          "expected": true
+        },
+        {
+          "id": "manifest-bound",
+          "pointer": "/integrity/manifestMatches",
+          "operator": "equals",
+          "expected": true
+        },
+        {
+          "id": "dispatch-bound",
+          "pointer": "/integrity/dispatchMatches",
+          "operator": "equals",
+          "expected": true
+        },
+        {
+          "id": "input-record",
+          "pointer": "/forgeReceipt/prompt_hash",
+          "operator": "sha256"
+        },
+        {
+          "id": "diff-record",
+          "pointer": "/result/fileScopeEvidenceHash",
+          "operator": "sha256"
+        }
+      ]
+    },
+    {
+      "id": "historical-provider-text",
+      "operation": "Geração de texto real com confirmação de resultado e orçamento",
+      "criteria": [
+        {
+          "id": "confirmed",
+          "pointer": "/confirmation",
+          "operator": "equals",
+          "expected": true
+        },
+        {
+          "id": "measured",
+          "pointer": "/receipt/status",
+          "operator": "equals",
+          "expected": "observed"
+        },
+        {
+          "id": "budget",
+          "pointer": "/receipt/budgetStatus",
+          "operator": "equals",
+          "expected": "within_limit"
+        }
+      ]
+    },
+    {
+      "id": "rumo-assistant-result",
+      "operation": "Operação assistiva Rumo com provedor real e confirmação do objetivo",
+      "criteria": [
+        {
+          "id": "result",
+          "pointer": "/resultConfirmed",
+          "operator": "equals",
+          "expected": true
+        },
+        {
+          "id": "idempotency",
+          "pointer": "/idempotent",
+          "operator": "equals",
+          "expected": true
+        },
+        {
+          "id": "steps",
+          "pointer": "/completedSteps",
+          "operator": "atLeast",
+          "expected": 1
+        },
+        {
+          "id": "usage-reported",
+          "pointer": "/usage/measuredSteps",
+          "operator": "atLeast",
+          "expected": 1
+        },
+        {
+          "id": "telemetry",
+          "pointer": "/oamEvents",
+          "operator": "nonempty"
+        }
+      ]
+    },
+    {
+      "id": "revision-budget-real",
+      "operation": "Execução real com orçamento por revisão e recibo observado",
+      "criteria": [
+        {
+          "id": "confirmation",
+          "pointer": "/confirmation",
+          "operator": "equals",
+          "expected": true
+        },
+        {
+          "id": "completed",
+          "pointer": "/runStatus",
+          "operator": "equals",
+          "expected": "success"
+        },
+        {
+          "id": "measured",
+          "pointer": "/usage/status",
+          "operator": "equals",
+          "expected": "observed"
+        },
+        {
+          "id": "budget",
+          "pointer": "/usage/budgetStatus",
+          "operator": "equals",
+          "expected": "within_limit"
+        }
+      ]
+    },
+    {
+      "id": "principal-agent-selection",
+      "operation": "Seleção e continuidade do agente principal entre filas técnicas",
+      "criteria": [
+        {
+          "id": "agent",
+          "pointer": "/principal/agentId",
+          "operator": "equals",
+          "expected": "developer"
+        },
+        {
+          "id": "determinism",
+          "pointer": "/principal/strategy",
+          "operator": "equals",
+          "expected": "deterministic"
+        },
+        {
+          "id": "same-agent",
+          "pointer": "/crossQueue/selected",
+          "operator": "equals",
+          "expected": "developer"
+        },
+        {
+          "id": "pinned",
+          "pointer": "/crossQueue/strategy",
+          "operator": "equals",
+          "expected": "pinned"
+        },
+        {
+          "id": "source-match",
+          "pointer": "/crossQueue/sourceMatched",
+          "operator": "equals",
+          "expected": true
+        },
+        {
+          "id": "budget-block",
+          "pointer": "/crossBudgetBlocked",
+          "operator": "equals",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "explicit-capacity-escalation",
+      "operation": "Escalonamento apenas após falha de capacidade verificável e respeito ao teto de tentativas",
+      "criteria": [
+        {
+          "id": "capacity-failure",
+          "pointer": "/first/usage/capacityFailure/kind",
+          "operator": "equals",
+          "expected": "context_window_exceeded"
+        },
+        {
+          "id": "route",
+          "pointer": "/second/model/receipt/strategy",
+          "operator": "equals",
+          "expected": "capacity_escalation"
+        },
+        {
+          "id": "source-model",
+          "pointer": "/second/model/receipt/escalation/model",
+          "operator": "equals",
+          "expected": "fixture-small"
+        },
+        {
+          "id": "target-model",
+          "pointer": "/second/model/id",
+          "operator": "equals",
+          "expected": "fixture-large"
+        },
+        {
+          "id": "budget",
+          "pointer": "/second/usage/budgetStatus",
+          "operator": "equals",
+          "expected": "within_limit"
+        },
+        {
+          "id": "attempt-ceiling",
+          "pointer": "/fourth",
+          "operator": "equals",
+          "expected": "blocked by attempt ceiling"
+        }
+      ]
+    },
+    {
+      "id": "historical-mcp-context",
+      "operation": "Prompt histórico, consulta MCP autenticada e preservação do arquivo autorizado",
+      "criteria": [
+        {
+          "id": "binding",
+          "pointer": "/bridge",
+          "operator": "equals",
+          "expected": "stdio_peer_bound"
+        },
+        {
+          "id": "preserved",
+          "pointer": "/filePreserved",
+          "operator": "equals",
+          "expected": true
+        },
+        {
+          "id": "idempotency",
+          "pointer": "/idempotencyVerified",
+          "operator": "equals",
+          "expected": true
+        },
+        {
+          "id": "audited",
+          "pointer": "/oam/status",
+          "operator": "equals",
+          "expected": "available"
+        },
+        {
+          "id": "emitted",
+          "pointer": "/events/5/status",
+          "operator": "equals",
+          "expected": "ok"
+        },
+        {
+          "id": "phase",
+          "pointer": "/events/5/phase",
+          "operator": "equals",
+          "expected": "response_emitted"
+        },
+        {
+          "id": "terminal",
+          "pointer": "/events/6/phase",
+          "operator": "equals",
+          "expected": "closed"
+        }
+      ]
+    },
+    {
+      "id": "graph-context-no-provider",
+      "operation": "Recuperação relacional determinística e análise de impacto sem chamada de IA",
+      "criteria": [
+        {
+          "id": "graph-provenance",
+          "pointer": "/graphHash",
+          "operator": "sha256"
+        },
+        {
+          "id": "related",
+          "pointer": "/related",
+          "operator": "nonempty"
+        },
+        {
+          "id": "impact",
+          "pointer": "/impact",
+          "operator": "nonempty"
+        },
+        {
+          "id": "without-ai",
+          "pointer": "/providerInvoked",
+          "operator": "equals",
+          "expected": false
+        },
+        {
+          "id": "telemetry",
+          "pointer": "/telemetry",
+          "operator": "nonempty"
+        }
+      ]
+    }
+  ]
+}

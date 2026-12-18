@@ -4,9 +4,8 @@ import Link from 'next/link';
 import { ArrowRight, Code2, Eye, EyeOff } from 'lucide-react';
 import { api, send, setSession, User } from '@/lib/api';
 import { useBranding } from '@/components/branding';
+import { loadSocialProviders, resolveLoginResponse, startSocialLogin, submitLogin, type SocialProvider } from '@/lib/auth-login-flow';
 
-type LoginResult={user?:User;token?:string;mfa_required?:boolean;challenge_id?:string;email_hint?:string};
-type SocialProvider={id:string;name:string};
 
 export function AuthScreen({ onDone }: { onDone: (user: User) => void }) {
   const brand=useBranding();
@@ -19,21 +18,20 @@ export function AuthScreen({ onDone }: { onDone: (user: User) => void }) {
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
 
-  useEffect(()=>{let active=true;void api<{providers:SocialProvider[]}>('/auth/social/providers').then(result=>{if(active)setProviders(result.providers)}).catch(()=>undefined);return()=>{active=false}},[]);
+  useEffect(()=>{let active=true;void loadSocialProviders(api).then(result=>{if(active)setProviders(result)}).catch(()=>undefined);return()=>{active=false}},[]);
 
   async function submit(event:React.FormEvent){
     event.preventDefault();setBusy(true);setError('');
     try{
-      const data=await send<LoginResult>('/auth/login','POST',mfaChallenge?{email,mfa_challenge_id:mfaChallenge.id,mfa_code:mfaCode}:{email,password});
-      if(data.mfa_required&&data.challenge_id){setMfaChallenge({id:data.challenge_id,hint:data.email_hint||email});setMfaCode('');return;}
-      if(!data.user||!data.token)throw new Error('A API não retornou uma sessão válida.');
-      setSession(data.token,data.user);onDone(data.user);
+      const result=resolveLoginResponse(await submitLogin<User>(send,email,password,mfaChallenge?.id,mfaCode),email,'A API não retornou uma sessão válida.');
+      if(result.kind==='mfa'){setMfaChallenge({id:result.challengeId,hint:result.hint});setMfaCode('');return;}
+      setSession(result.token,result.user);onDone(result.user);
     }catch(cause){setError((cause as Error).message)}finally{setBusy(false)}
   }
 
   async function socialLogin(provider:string){
     setBusy(true);setError('');
-    try{const result=await send<{url:string}>('/auth/social/'+encodeURIComponent(provider)+'/start','POST',{});window.location.assign(result.url)}
+    try{window.location.assign(await startSocialLogin(send,provider))}
     catch(cause){setError((cause as Error).message);setBusy(false)}
   }
 

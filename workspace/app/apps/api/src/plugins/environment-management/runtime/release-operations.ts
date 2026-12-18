@@ -27,6 +27,7 @@ export const releaseOperationsCapabilities = Object.freeze({
 type Item = Record<string, unknown>;
 const object = (value: unknown): Item => value && typeof value === 'object' && !Array.isArray(value) ? value as Item : {};
 const identifier = (value: unknown): string => typeof value === 'string' && /^[a-z][a-z0-9-]{0,79}$/.test(value) ? value : '';
+const pluginIdentifier = (value: unknown): value is string => typeof value === 'string' && /^[a-z][a-z0-9._-]{0,159}$/.test(value);
 const stamp = (value: unknown): string | undefined => typeof value === 'string' && /^\d{4}-\d\d-\d\dT[\d:.+-]+Z?$/.test(value) ? value : undefined;
 const revision = (value: unknown): string | undefined => typeof value === 'string' && /^[a-f0-9]{7,64}$/i.test(value) ? value : undefined;
 const safeText = (value: unknown, fallback: string): string => typeof value === 'string' && /^[\p{L}\p{N} ._/-]{1,100}$/u.test(value) ? value : fallback;
@@ -87,7 +88,22 @@ export class ReleaseOperationsService {
     } catch { return { name: unit, state: 'unavailable', health: health === 'healthy' ? health : 'unknown', runtime: 'native' }; }
   }
 
-  private async livePluginInventory(apiUrl: unknown, runtime: string): Promise<{ plugins: Item[] } | { error: string } | null> {
+  private async monitoringComponent(kind: 'api'|'web', endpoint: unknown) {
+    let health: 'healthy'|'unhealthy'|'unknown' = 'unknown';
+    if (typeof endpoint === 'string') {
+      try {
+        const url = new URL(endpoint);
+        if (url.protocol === 'http:' && url.hostname === '127.0.0.1' && !url.username && !url.password) {
+          const response = await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(1800)});
+          health = response.status === 200 ? 'healthy' : 'unhealthy';
+          await response.body?.cancel();
+        }
+      } catch { health = 'unhealthy'; }
+    }
+    return {name:kind,state:'unmanaged',health,runtime:'monitoring-only'};
+  }
+
+  private async livePluginInventory(apiUrl: unknown, runtime: string): Promise<{ plugins: Item[]; core?: { version: string; pluginApiVersion: number }; sourcePackageVersion?: string } | { error: string } | null> {
     if (typeof apiUrl !== 'string') return { error: 'Endpoint da API não cadastrado.' };
     if (!process.env.ORBIT_RUNTIME_INVENTORY_SECRET || process.env.ORBIT_RUNTIME_INVENTORY_SECRET.trim().length < 32) return { error: 'Segredo de inventário ORBIT_RUNTIME_INVENTORY_SECRET ausente ou inválido.' };
     try {
@@ -101,17 +117,26 @@ export class ReleaseOperationsService {
       if (raw.length > 2_000_000) return { error: 'A resposta da API excedeu o limite permitido.' };
       const catalog = object(JSON.parse(raw));
       if (!Array.isArray(catalog.plugins)) return { error: 'A API respondeu sem um catálogo de plugins válido.' };
-      return { plugins: catalog.plugins.flatMap(value => {
+      const identity = object(catalog.runtime), core = object(identity.core);
+      if (catalog.runtime !== undefined && (identity.id !== runtime || typeof core.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(core.version) || !Number.isSafeInteger(core.pluginApiVersion) || Number(core.pluginApiVersion) < 1)) {
+        return { error: 'A identidade ou versão informada pela API diverge do ambiente consultado.' };
+      }
+      const observedCore = typeof core.version === 'string' ? { version: core.version, pluginApiVersion: Number(core.pluginApiVersion) } : undefined;
+      const sourcePackageVersion = identity.sourcePackageVersion;
+      if (sourcePackageVersion !== undefined && (typeof sourcePackageVersion !== 'string' || !/^\d+\.\d+\.\d+$/.test(sourcePackageVersion))) return { error: 'A API informou uma versão de pacote Core inválida.' };
+      return { ...(observedCore ? { core: observedCore } : {}), ...(typeof sourcePackageVersion === 'string' ? { sourcePackageVersion } : {}), plugins: catalog.plugins.flatMap(value => {
         const plugin = object(value);
-        if (typeof plugin.id !== 'string' || !/^[a-z][a-z0-9-]{0,79}$/.test(plugin.id) || typeof plugin.version !== 'string') return [];
+        if (!pluginIdentifier(plugin.id) || typeof plugin.version !== 'string') return [];
         return [{
           id: plugin.id,
           name: safeText(plugin.name, plugin.id),
           version: safeText(plugin.version, 'unknown'),
-          parentPlugin: typeof plugin.parentPlugin === 'string' && /^[a-z][a-z0-9-]{0,79}$/.test(plugin.parentPlugin) ? plugin.parentPlugin : null,
+          parentPlugin: pluginIdentifier(plugin.parentPlugin) ? plugin.parentPlugin : null,
+          ...(plugin.kind === 'metadata' ? {kind:'metadata'} : {}),
           enabled: typeof plugin.enabled === 'boolean' ? plugin.enabled : null,
           status: ['active', 'disabled', 'blocked'].includes(String(plugin.status)) ? plugin.status : 'unknown',
-          dependencies: Array.isArray(plugin.dependencies) ? plugin.dependencies.filter((dependency): dependency is string => typeof dependency === 'string' && /^[a-z][a-z0-9-]{0,79}$/.test(dependency)) : [],
+          dependencies: Array.isArray(plugin.dependencies) ? plugin.dependencies.filter(pluginIdentifier) : [],
+          capabilities: Array.isArray(plugin.capabilities) ? plugin.capabilities.map(value => object(value).id).filter((id): id is string => typeof id === 'string' && /^[a-z][a-z0-9._:-]{0,159}$/.test(id)) : [],
         }];
       }) };
     } catch { return { error: 'Não foi possível consultar a API do ambiente.' }; }
@@ -128,8 +153,21 @@ export class ReleaseOperationsService {
       mode: 'development', executionMode: 'native', capabilities: this.capabilities, installed: null, services: [],
     };
     if (value.monitoringOnly === true) {
-      const inventory = await this.livePluginInventory(value.apiUrl, id);
-      return { ...result, processManagementAvailable: false, monitoringOnly: true, services: [], runtime: inventory && 'plugins' in inventory ? { core: null, plugins: inventory.plugins, pluginInventorySource: 'live', pluginInventoryObservedAt: new Date().toISOString() } : inventory ? { core: null, pluginInventoryError: inventory.error } : undefined };
+      const manifest = object(value.coreManifest);
+      const [inventory, services] = await Promise.all([
+        this.livePluginInventory(value.apiUrl, id),
+        Promise.all([this.monitoringComponent('api',value.apiUrl), this.monitoringComponent('web',value.webUrl)]),
+      ]);
+      const sourceCore = typeof manifest.version === 'string' ? { version: manifest.version, pluginApiVersion: manifest.pluginApiVersion } : null;
+      const sourcePackageVersion = typeof manifest.sourcePackageVersion === 'string' ? manifest.sourcePackageVersion : undefined;
+      const current = inventory && 'plugins' in inventory ? inventory : null;
+      const coreVersionAligned = current?.core && sourceCore ? current.core.version === sourceCore.version && current.core.pluginApiVersion === sourceCore.pluginApiVersion && (sourcePackageVersion === undefined || current.sourcePackageVersion === sourcePackageVersion) : null;
+      return { ...result, processManagementAvailable: false, monitoringOnly: true, port:value.webPort, services,
+        runtime: { core: current?.core ?? sourceCore, coreVersionSource: current?.core ? 'live' : sourceCore ? 'source' : undefined,
+          sourcePackageVersion: current?.sourcePackageVersion ?? sourcePackageVersion, coreVersionAligned,
+          ...(current ? {plugins:current.plugins,pluginInventorySource:'live',pluginInventoryObservedAt:new Date().toISOString()} : {pluginInventoryError:inventory&&'error' in inventory?inventory.error:undefined}),
+        },
+      };
     }
     if (!path.startsWith(projectsRoot)) return { ...result, error: 'Diretório fora do catálogo autorizado.' };
     if (id === 'prod') {
@@ -156,22 +194,22 @@ export class ReleaseOperationsService {
         const core = object(report.core);
         const snapshotPlugins = Array.isArray(report.plugins) ? report.plugins.flatMap(value => {
           const plugin = object(value);
-          if (typeof plugin.id !== 'string' || !/^[a-z][a-z0-9-]{0,79}$/.test(plugin.id) || typeof plugin.version !== 'string') return [];
-          return [{ id: plugin.id, name: safeText(plugin.name, plugin.id), version: safeText(plugin.version, 'unknown'), parentPlugin: typeof plugin.parentPlugin === 'string' && /^[a-z][a-z0-9-]{0,79}$/.test(plugin.parentPlugin) ? plugin.parentPlugin : null, enabled: typeof plugin.enabled === 'boolean' ? plugin.enabled : null, status: typeof plugin.enabled === 'boolean' ? plugin.enabled ? 'active' : 'disabled' : 'unknown', dependencies: Array.isArray(plugin.dependencies) ? plugin.dependencies.filter((dependency): dependency is string => typeof dependency === 'string' && /^[a-z][a-z0-9-]{0,79}$/.test(dependency)) : [] }];
+          if (!pluginIdentifier(plugin.id) || typeof plugin.version !== 'string') return [];
+          return [{ id: plugin.id, name: safeText(plugin.name, plugin.id), version: safeText(plugin.version, 'unknown'), parentPlugin: pluginIdentifier(plugin.parentPlugin) ? plugin.parentPlugin : null, enabled: typeof plugin.enabled === 'boolean' ? plugin.enabled : null, status: typeof plugin.enabled === 'boolean' ? plugin.enabled ? 'active' : 'disabled' : 'unknown', dependencies: Array.isArray(plugin.dependencies) ? plugin.dependencies.filter(pluginIdentifier) : [] }];
         }) : [];
         result.runtime = { core: typeof report.core === 'string' ? { version: safeText(report.core, 'unknown') } : {
           version: safeText(core.version, 'unknown'), pluginApiVersion: typeof core.pluginApiVersion === 'number' ? core.pluginApiVersion : undefined,
-        }, plugins: snapshotPlugins, compatibilityGeneratedAt: stamp(report.generatedAt), pluginInventorySource: 'snapshot', pendingBootstrap: false };
+        }, coreVersionSource: 'snapshot', plugins: snapshotPlugins, compatibilityGeneratedAt: stamp(report.generatedAt), pluginInventorySource: 'snapshot', pendingBootstrap: false };
       } catch { result.runtime = { core: null, pendingBootstrap: true }; }
     }
     const inventory = await this.livePluginInventory(value.apiUrl, id);
-    if (inventory && 'plugins' in inventory) result.runtime = { ...object(result.runtime), plugins: inventory.plugins, pluginInventorySource: 'live', pluginInventoryObservedAt: new Date().toISOString(), pluginInventoryError: undefined };
+    if (inventory && 'plugins' in inventory) result.runtime = { ...object(result.runtime), ...(inventory.core ? { core: inventory.core, coreVersionSource: 'live' } : {}), plugins: inventory.plugins, pluginInventorySource: 'live', pluginInventoryObservedAt: new Date().toISOString(), pluginInventoryError: undefined };
     else if (inventory) result.runtime = { ...object(result.runtime), pluginInventoryError: inventory.error };
     if (!object(result.runtime).core) {
       try {
         const manifest = object(await json(join(path, 'apps/api/core-version.json')));
         if (typeof manifest.version === 'string' && /^\d+\.\d+\.\d+$/.test(manifest.version)) {
-          result.runtime = { ...object(result.runtime), core: { version: manifest.version, pluginApiVersion: typeof manifest.pluginApiVersion === 'number' ? manifest.pluginApiVersion : undefined }, pendingBootstrap: false };
+          result.runtime = { ...object(result.runtime), core: { version: manifest.version, pluginApiVersion: typeof manifest.pluginApiVersion === 'number' ? manifest.pluginApiVersion : undefined }, coreVersionSource: 'source', pendingBootstrap: false };
         }
       } catch { /* Version remains unavailable when no versioned Core manifest exists. */ }
     }

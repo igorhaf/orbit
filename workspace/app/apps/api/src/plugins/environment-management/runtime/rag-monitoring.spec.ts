@@ -97,3 +97,28 @@ test('normalizes aggregated provider usage without presenting unmeasured actions
     {measuredActions: 0, unmeasuredActions: 2, inputTokens: null, cachedInputTokens: null, outputTokens: null, totalTokens: null});
   assert.equal(normalizeProviderUsage(null), null);
 });
+
+
+test('knowledge bank monitoring fails closed when the local OKE cache is unavailable', async () => {
+  const { inspectKnowledgeBank } = await import('./rag-monitoring');
+  assert.deepEqual(inspectKnowledgeBank('/nonexistent/orbit-knowledge-bank'),{status:'unavailable'});
+});
+
+
+test('monitoring accepts the configured native PostgreSQL port while rejecting a different endpoint or database', async () => {
+  const { inspectRuntime } = await import('./rag-monitoring');
+  for (const [url,allowed] of [
+    ['postgres://test:test@127.0.0.1:5433/orbit_native_dev',true],
+    ['postgres://test:test@127.0.0.1:5433/orbit_native_prod',false],
+    ['postgres://test:test@example.invalid:5433/orbit_native_dev',false],
+    ['postgres://test:test@127.0.0.1:5433/orbit_native_dev?host=example.invalid',false],
+    ['postgres://test:test@127.0.0.1:5433/orbit_native_dev?port=5432',false],
+  ] as const) {
+    let pools=0;
+    const result=await inspectRuntime('dev',{
+      readFile:(async()=>`DATABASE_URL=${url}`) as never,
+      createPool:((options:{connectionString:string})=>{pools++;assert.equal(options.connectionString,url);return {connect:async()=>({query:async()=>({rows:[{}]}),release(){}}),end:async()=>{}}}) as never,
+    });
+    assert.equal(pools,allowed?1:0);assert.equal(result.databaseConnected,allowed);
+  }
+});

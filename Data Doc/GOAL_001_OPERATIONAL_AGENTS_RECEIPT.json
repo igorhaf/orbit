@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T06:24:17.102099+00:00",
+  "records": [
+    {
+      "runtime": "shared",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/b143266142a63c66c9272b553df459d767988d933f5d0a3043cbae6f220dc002.json",
+      "key": "knowledge-reconciliation",
+      "revision": 7,
+      "digest": "b143266142a63c66c9272b553df459d767988d933f5d0a3043cbae6f220dc002",
+      "sha256": "d5bcea2a17f9e63c5a5e9b446cb14d953baca56b7a8e482ef5f535c09d40a62c",
+      "authority": "delivery-review-receipt",
+      "review": {
+        "milestone": "goal001-operational-agents-shared",
+        "status": "completed",
+        "current": true
+      },
+      "queryMatch": {
+        "backend": "sqlite",
+        "authority": "delivery-review-receipt",
+        "stale": false
+      },
+      "history": [
+        {
+          "revision": 1,
+          "status": "historical"
+        },
+        {
+          "revision": 2,
+          "status": "historical"
+        },
+        {
+          "revision": 3,
+          "status": "historical"
+        },
+        {
+          "revision": 4,
+          "status": "historical"
+        },
+        {
+          "revision": 5,
+          "status": "historical"
+        },
+        {
+          "revision": 6,
+          "status": "historical"
+        },
+        {
+          "revision": 7,
+          "status": "current"
+        }
+      ]
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/operational-agents/f80680071ccfedd2c9d5a95041439127eaaefc4806ce57fe516e8cb7741d5626.json",
+      "key": "operational-agents",
+      "revision": 1,
+      "digest": "f80680071ccfedd2c9d5a95041439127eaaefc4806ce57fe516e8cb7741d5626",
+      "sha256": "a93710117c6ba10b9761f61149f1a39fd084bc9a80fd1a5bc955c86d67476d41",
+      "authority": "delivery-review-receipt",
+      "review": {
+        "milestone": "goal001-operational-agents-rumo",
+        "status": "completed",
+        "current": true
+      },
+      "queryMatch": {
+        "backend": "sqlite",
+        "authority": "delivery-review-receipt",
+        "stale": false
+      },
+      "history": [
+        {
+          "revision": 1,
+          "status": "current"
+        }
+      ]
+    }
+  ],
+  "indexBeforeSeal": {
+    "indexed": 4459,
+    "chunks": 11322,
+    "reused": 4398,
+    "updated": 61,
+    "skipped": 269,
+    "index": ".orbit/cache/knowledge/index.json",
+    "indexedAt": "2026-12-18T06:24:19.631Z",
+    "bank": {
+      "path": ".orbit/cache/knowledge/bank.sqlite",
+      "status": "available",
+      "schemaVersion": 2,
+      "documents": 4459,
+      "chunks": 11322,
+      "uniqueBodies": 4645,
+      "bodyPostings": 724200,
+      "labelPostings": 33951,
+      "reused": 4398,
+      "updated": 61,
+      "removed": 0,
+      "reclassified": 0,
+      "newBodies": 203,
+      "migrated": false,
+      "compacted": false
+    }
+  }
+}

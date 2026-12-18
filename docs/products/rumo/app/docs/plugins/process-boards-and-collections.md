@@ -1,4 +1,4 @@
-# Gestão de processos e Coleções como plugins
+# Gestão de processos e quadros
 
 `process-board` oferece o componente de grupos e fases em Gestão estruturada e depende de `structured-view` e `versioned-records`.
 Um adaptador declara `contributions.processBoards` com `id`, `name`, `href` interno e `permission`; os identificadores não podem se repetir no plugin.
@@ -7,18 +7,9 @@ A API de cada adaptador exige os privilégios `views.structured.use` e `plugin.p
 Os grupos e fases são projeções dos dados originais; o domínio mantém suas transições e seus formulários sem criar cópias de registros em cartões.
 O componente `ProcessBoard` recebe grupos e carrega as fases por demanda, com pesquisa, filtro de fase, expansão e links para os registros.
 
-`collections` controla a organização de cartões reutilizáveis, sem depender de IA.
-Os privilégios são `plugin.collections.read` e `plugin.collections.write`, combinados com os privilégios e o compartilhamento dos quadros.
-Ao desativar o plugin, os dados continuam armazenados, o seed deixa de criar categorias, os atalhos desaparecem e o acesso direto aos quadros de Coleções fica bloqueado inclusive para root.
-A política de quadros e a view `authorized_board_members` aplicam os bloqueios também às consultas compartilhadas, como pesquisa e calendário.
-A migration 132 preserva a ativação e os privilégios equivalentes dos ambientes existentes; um cliente pode desativar o plugin nas próprias configurações.
-A disponibilidade do cliente é atualizada por eventos autenticados de plugins, com preservação das preferências de navegação.
+## Coleções retiradas
 
-No Rumo, `rumo-collections` é um subplugin de `collections` e é dono da página `/rumo/collections` e de sua entrada declarativa de navegação. O endereço legado `/collections` redireciona para a página do subplugin. O shell compartilhado não renderiza a coleção como aba do Inbox nem inclui Coleções nos atalhos fixos do sidebar. A capability, os dados, o seed, as permissões e a proteção dos quadros continuam no plugin base compartilhado.
-
-O plugin filho de apresentação é exclusivo do Rumo. Forge, Workspace, Safdoulas, Suindá e Gastro Oceânica continuam usando o plugin base e a composição compartilhada existente; o produto legado Adope também registra o base. Alterações ao contrato de quadros internos ou ao acesso do plugin base continuam sendo mudanças comuns e precisam preservar todos esses runtimes.
-
-Valide sem navegador: testes `collections.spec.ts`, integração de registros em banco descartável e builds de API/web.
+O recurso Coleções foi removido da interface, das rotas, dos plugins e dos seeds em 2026-12-14. O aplicativo não cria novos quadros ou categorias de Coleções e não oferece acesso às antigas telas. Registros e estrutura já persistidos foram mantidos sem exposição pela aplicação; migrations históricas e os campos de compatibilidade permanecem para que a remoção do código não reescreva o histórico do banco.
 
 ## Criação de projetos e quadros
 
@@ -26,6 +17,6 @@ O plugin independente `project-boards` controla o menu Criar, os atalhos da pág
 
 ## Composição no Rumo
 
-No Rumo, workspace é o escopo de colaboração e quadro é a unidade de projeto de trabalho, organizada em listas e cartões. O menu principal oferece criação de quadros e contribuições de domínio; ele não apresenta `ai_projects` como se fossem projetos de gestão. O cadastro técnico de contextos de IA continua sendo uma capacidade Orbit separada, acessível pelas configurações do perfil quando autorizada.
+O ponto de partida do Rumo usa plugins base para quadros, grupos, visualizações estruturadas, registros versionados, documentos, formulários, fluxos de trabalho, prazos, histórico e planejamento. Integrações externas permanecem como plugins independentes e são ativadas conforme a composição do produto. O subplugin `rumo-collections` foi removido junto com a capability base de Coleções.
 
-A API bloqueia POST /boards, POST /boards/:id/copy, POST /ai/projects e POST /ai/projects/directories quando o plugin está desativado, inclusive para ROOT. Consulta e edição de recursos existentes e criação de registros de domínio permanecem independentes. Desativar não remove dados. A configuração é persistida em plugin_settings; uma reativação restaura os controles em tempo real.
+No Rumo, workspace é o escopo de colaboração e quadro é a unidade de projeto de trabalho, organizada em listas e cartões. O cadastro técnico de contextos de IA continua separado e acessível nas configurações do perfil quando autorizado.

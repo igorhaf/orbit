@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T05:21:55.855655+00:00",
+  "baseline": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "benchmark": {
+    "scope": "dev",
+    "fresh": true,
+    "limit": 6,
+    "method": "Processos CLI em consultas sequenciais ao mesmo índice de 4399 fontes e 11121 trechos; valores de tempo de parede e RSS máximo de /usr/bin/time. Houve carga normal dos serviços e testes locais durante a rodada compacta.",
+    "comparisons": [
+      {
+        "query": "projeção contratos plugins",
+        "results": 2,
+        "resultsDigest": "e4118cae7e80a92f1e9c1d72aa9d63f8336ff42e1fe42d25f201e54511e580e8",
+        "identical": true,
+        "json": {
+          "seconds": 1.01,
+          "peakRSSKiB": 240380
+        },
+        "sqlite": {
+          "seconds": 0.35,
+          "peakRSSKiB": 101044
+        }
+      },
+      {
+        "query": "GraphRAG expansão determinística relações fontes autorizadas",
+        "results": 4,
+        "resultsDigest": "508b85bf37cdbe9cfe49351cd150a528d863e260a1f354f9981ca0e97699ddf6",
+        "identical": true,
+        "json": {
+          "seconds": 0.98,
+          "peakRSSKiB": 239772
+        },
+        "sqlite": {
+          "seconds": 0.35,
+          "peakRSSKiB": 99292
+        }
+      },
+      {
+        "query": "agent resolution pipeline",
+        "results": 3,
+        "resultsDigest": "bfbcc8ada6aa50e2e74cef253c17735c901d4dd288caf7152d91598c2fde967b",
+        "identical": true,
+        "json": {
+          "seconds": 0.99,
+          "peakRSSKiB": 239104
+        },
+        "sqlite": {
+          "seconds": 0.33,
+          "peakRSSKiB": 95192
+        }
+      }
+    ],
+    "legacyBeforeRefactor": {
+      "seconds": [
+        2.08,
+        1.17,
+        1.17
+      ],
+      "peakRSSKiB": [
+        321340,
+        323068,
+        321664
+      ]
+    },
+    "migrationSeconds": 15.34,
+    "compactMigrationSeconds": 10.96,
+    "sqliteInitialBytes": 236109824,
+    "sqliteCompactBytes": 53235712
+  },
+  "migration": {
+    "status": "available",
+    "schemaVersion": 2,
+    "documents": 4399,
+    "chunks": 11121,
+    "uniqueBodies": 4544,
+    "bodyPostings": 714487,
+    "labelPostings": 33520,
+    "reused": 0,
+    "updated": 4399,
+    "removed": 0,
+    "reclassified": 0,
+    "newBodies": 4544,
+    "migrated": true,
+    "compacted": true
+  },
+  "liveBeforePortFix": {
+    "status": "PASS",
+    "observedAt": "2026-12-18T05:17:58.432Z",
+    "bank": {
+      "status": "available",
+      "indexedAt": "2026-12-18T05:03:24.886Z",
+      "schemaVersion": 2,
+      "documents": 4399,
+      "chunks": 11121,
+      "uniqueBodies": 4544,
+      "bodyPostings": 714487,
+      "labelPostings": 33520,
+      "databaseBytes": 53235712,
+      "scopes": [
+        {
+          "runtime": "dev",
+          "documents": 815,
+          "chunks": 1946
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "documents": 830,
+          "chunks": 2216
+        },
+        {
+          "runtime": "prod",
+          "documents": 831,
+          "chunks": 2016
+        },
+        {
+          "runtime": "rumo",
+          "documents": 784,
+          "chunks": 1973
+        },
+        {
+          "runtime": "shared",
+          "documents": 1139,
+          "chunks": 2970
+        }
+      ]
+    },
+    "environments": [
+      {
+        "id": "dev",
+        "status": "unavailable"
+      },
+      {
+        "id": "prod",
+        "status": "unavailable"
+      },
+      {
+        "id": "rumo",
+        "status": "unavailable"
+      }
+    ]
+  },
+  "liveAfterPortFix": {
+    "status": "PASS",
+    "observedAt": "2026-12-18T05:19:53.438Z",
+    "bank": {
+      "status": "available",
+      "indexedAt": "2026-12-18T05:03:24.886Z",
+      "schemaVersion": 2,
+      "documents": 4399,
+      "chunks": 11121,
+      "uniqueBodies": 4544,
+      "bodyPostings": 714487,
+      "labelPostings": 33520,
+      "databaseBytes": 53235712,
+      "scopes": [
+        {
+          "runtime": "dev",
+          "documents": 815,
+          "chunks": 1946
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "documents": 830,
+          "chunks": 2216
+        },
+        {
+          "runtime": "prod",
+          "documents": 831,
+          "chunks": 2016
+        },
+        {
+          "runtime": "rumo",
+          "documents": 784,
+          "chunks": 1973
+        },
+        {
+          "runtime": "shared",
+          "documents": 1139,
+          "chunks": 2970
+        }
+      ]
+    },
+    "environments": [
+      {
+        "id": "dev",
+        "status": "available",
+        "databaseConnected": true,
+        "retrieval": "available",
+        "dynamicSearch": "available",
+        "assistant": "available"
+      },
+      {
+        "id": "prod",
+        "status": "available",
+        "databaseConnected": true,
+        "retrieval": "available",
+        "dynamicSearch": "available",
+        "assistant": "available"
+      },
+      {
+        "id": "rumo",
+        "status": "available",
+        "databaseConnected": true,
+        "retrieval": "available",
+        "dynamicSearch": "available",
+        "assistant": "available"
+      }
+    ],
+    "economy": {
+      "availableEnvironments": 3,
+      "environmentCount": 3,
+      "environmentStatuses": [
+        {
+          "id": "dev",
+          "status": "available"
+        },
+        {
+          "id": "prod",
+          "status": "available"
+        },
+        {
+          "id": "rumo",
+          "status": "available"
+        }
+      ]
+    }
+  },
+  "workspaceTests": {
+    "pass": 51,
+    "fail": 0,
+    "skip": 0
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/knowledge-bank.mjs",
+      "sha256": "e73785574d22db4fdac93a7be9c9587e98cb6af6dc97f07f51a5a59107d5237d"
+    },
+    {
+      "path": "tools/orbit/knowledge.mjs",
+      "sha256": "ef6633e3576b2bb077d28fbd446546ffb24c2a8fc6177221304ebf68faa7983a"
+    },
+    {
+      "path": "tools/orbit/workspace-config.mjs",
+      "sha256": "a4679ca61ed6005e6009d70f2ed5882254096c02da37ea70cbaa177020046ed8"
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "sha256": "a13a419d7d37b9418a3c6a3d882f53aad2c6046abfa59aeb8a7b455f910b024e"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-lexical.js",
+      "sha256": "37b74548b46bddbff95cf2ca4443cd2d7145bde32576dead20782ec8fbbd7eee"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-lexical.d.ts",
+      "sha256": "ae5ba911e5e9ef5ce5b01da1e0bd5fa7a00365e28adb1ea6da9e77c1775040c5"
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/environment-management/runtime/rag-monitoring.ts",
+      "sha256": "5499e038078dc4d9f3cd90d06ae1f12b570618f9523e42aaaf197808d5aa8bc2"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/RagMonitoringPage.tsx",
+      "sha256": "097d80eca04f105b068589dc97331f769d69fce8ff8ef25679aa43d9f6ccde73"
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "78e459fc593ff0a073a8f40223456414994e2bcbf290e0d6e16a60f4e7c123f9"
+    }
+  ],
+  "limitations": [
+    "O ganho medido é de tempo e memória do processo de recuperação, sem medição de tokens faturados.",
+    "A projeção SQLite local é adicional ao índice JSON de compatibilidade. A primeira construção e migração custam espaço temporário e processamento.",
+    "O banco indexa fontes de engenharia autorizadas pelo CLI. Registros revisados continuam JSON canônico e são revalidados em cada consulta.",
+    "O painel RAG mantém a política de produtos sem IA; o banco compartilhado apresenta contagens de fontes dos quatro runtimes.",
+    "Não houve inspeção visual, conforme orientação do usuário."
+  ]
+}

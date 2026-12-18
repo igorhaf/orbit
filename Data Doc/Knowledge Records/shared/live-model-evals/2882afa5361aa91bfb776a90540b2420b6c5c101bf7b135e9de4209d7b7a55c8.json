@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "live-model-evals",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T10:37:17.917Z",
+  "contentHash": "aead7cd811ae2211c771bec453ca3422f1e9114a6169e46646b69e8687a779a1",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-live-model-evals",
+    "mode": "implementation",
+    "reviewFingerprint": "31605699359e5b124121c8d800378c28a69f0bca4fec781183146196be57c937",
+    "reviewedAt": "2026-12-18T10:36:56.164Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "d8dd414d043c5f9b98a2701f246e40d29987763e89c0960911cdddb4fbc24e61",
+    "requirementsHash": "d8365c9e1b9e92bea1cb1fc6dfb2e226f68d90555a625cffe957425071ce8f94",
+    "acceptanceHash": "659f7cf28c464741137960b1d92b772f98c6c141a63795227062a74c2be197a4",
+    "limitationsHash": "4ab73518b3b05d81ec919053d3a3c5b4cfaedf67c44d2f34588a34dd11a00956",
+    "checks": [
+      {
+        "id": "3425b120-3762-4d6c-89b3-0d9406df432d",
+        "evidenceHash": "99752f1d409c7bedc1a25ec8a3593e0a47a613f0a62a01f50b8533185f9dfed8",
+        "executedAt": "2026-12-18T10:36:56.158Z",
+        "sourceFingerprint": "69ab02353ce8da4866a00d51d5607d7f7a98d1ac13c78b9f3a6581f3ec4ecb99",
+        "status": "passed"
+      }
+    ],
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "f8c58abf782a0ff15351b6ba824a0bd8ed1cd75676ff3fe85374acb24e72b71c",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T10:25:33.127Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "d2185d5977a433664625e0d4d0bbcf8e77f34dfafca311b5279d69c41860a63b",
+      "previousHash": "d2185d5977a433664625e0d4d0bbcf8e77f34dfafca311b5279d69c41860a63b",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/model-router.ts",
+      "hash": "e81a17de191651e8e53655b31c0237f71efbad392c0adde399c9eb881b2d6072",
+      "previousHash": "e81a17de191651e8e53655b31c0237f71efbad392c0adde399c9eb881b2d6072",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/token-budget.ts",
+      "hash": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c",
+      "previousHash": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c",
+      "change": "unchanged",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/evals.mjs",
+      "hash": "003744053ea853d3fd3d58e5ff94e26319a6d24251e76f26660cd7ab7dd1a3b3",
+      "previousHash": "003744053ea853d3fd3d58e5ff94e26319a6d24251e76f26660cd7ab7dd1a3b3",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
+      "hash": "7329a9f654267d87b658ae5accd121f00d933a2eed1bbe68a536f2f570753686"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LIVE_MODEL_EVALS_REPORT.json",
+      "hash": "e8016642f07051d2da25c974fba5dea6210ddf9e671c69e8bc5093c2ac69fbb5"
+    }
+  ],
+  "statements": [
+    "A execução automática por capacidade selecionou gpt-5.6-luna, e o segundo run selecionou gpt-6-luna manualmente. Ambos passaram os seis critérios da regra fictícia e a origem Git foi preservada.",
+    "Os recibos reais registraram 20.295 e 22.172 tokens totais, 42.467 acumulados na revisão. O máximo de duas tentativas bloqueou o terceiro enfileiramento antes do provedor. O Evals indicou revisão da escolha de menor consumo unicamente para o caso observado."
+  ],
+  "digest": "2882afa5361aa91bfb776a90540b2420b6c5c101bf7b135e9de4209d7b7a55c8"
+}

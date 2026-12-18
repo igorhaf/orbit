@@ -61,10 +61,18 @@ export class EnvironmentProvisioningService {
       const cli = await this.repositoryReady();
       const destination = resolve(this.root, 'products', id);
       if (!destination.startsWith(`${resolve(this.root, 'products')}/`)) throw new HttpException('Destino inválido.', 400);
-      try { await lstat(destination); throw new ConflictException('Já existe um produto com este identificador.'); }
-      catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+      let alreadyGenerated=false;
+      try {
+        const destinationInfo=await lstat(destination);
+        if(destinationInfo.isSymbolicLink()||!destinationInfo.isDirectory())throw new ConflictException('O destino do produto já existe e não é uma pasta gerada pela Orbita.');
+        const profilePath=resolve(destination,'product.profile.json'),profileInfo=await lstat(profilePath);
+        if(profileInfo.isSymbolicLink()||!profileInfo.isFile()||profileInfo.size>100_000)throw new ConflictException('O manifesto do produto não é válido.');
+        const existingProfile=JSON.parse(await readFile(profilePath,'utf8')) as ProductProfile;
+        if(existingProfile.id!==id||existingProfile.name!==name||existingProfile.app!==`products/${id}/app`||existingProfile.basedOn!=='core')throw new ConflictException('Já existe um produto diferente com este identificador.');
+        alreadyGenerated=true;
+      } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
 
-      await execute(process.execPath, [cli, 'generate', 'product', id, '--name', name, '--base', 'prod', '--plugins', 'board-view,workspaces,project-boards', '--write'], {
+      if(!alreadyGenerated)await execute(process.execPath, [cli, 'generate', 'product', id, '--name', name, '--base', 'core', '--plugins', 'none', '--write'], {
         cwd: this.root,
         timeout: 120_000,
         maxBuffer: 8 * 1024 * 1024,
@@ -73,13 +81,15 @@ export class EnvironmentProvisioningService {
 
       const profileFile = resolve(destination, 'product.profile.json');
       const profile = JSON.parse(await readFile(profileFile, 'utf8')) as ProductProfile;
-      if (profile.id !== id || profile.name !== name || profile.app !== `products/${id}/app` || profile.coreValidationEnvironment !== 'core' || profile.plugins?.enabled?.includes('ai') || profile.plugins?.enabled?.includes('codex-ide')) {
+      if (profile.id !== id || profile.name !== name || profile.app !== `products/${id}/app` || profile.basedOn !== 'core' || profile.coreValidationEnvironment !== 'core' || profile.plugins?.enabled?.includes('ai') || profile.plugins?.enabled?.includes('codex-ide')) {
         throw new ConflictException('Perfil gerado não corresponde ao produto assistivo solicitado; cadastro interrompido.');
       }
-      return { ok: true, environment: { id, name, path: profile.app, ports: profile.ports, status: 'created-not-started', monitoringOnly: true, enabledPlugins: profile.plugins.enabled } };
+      if (!readRegistry(this.root).applications.some(app => app.id === id && app.path === profile.app && app.monitoringOnly)) throw new ConflictException('A instância física do produto está incompleta; o cadastro não foi disponibilizado.');
+      return { ok: true, environment: { id, name, path: profile.app, ports: profile.ports, status: alreadyGenerated?'already-generated':'created-not-started', monitoringOnly: true, enabledPlugins: profile.plugins.enabled } };
     } catch (error) {
       if (error instanceof HttpException) throw error;
       const code = (error as NodeJS.ErrnoException).code;
+      if(error instanceof Error&&/Evidência de aprovação Core/.test(error.message))throw new ConflictException('A aprovação do scaffold Core está ausente ou desatualizada. Atualize a validação Core antes de criar novos produtos.');
       throw new HttpException(code === 'ETIMEDOUT' ? 'A geração do produto excedeu o tempo permitido.' : 'Não foi possível gerar e cadastrar o ambiente. Consulte os registros de operação do Workspace.', 409);
     } finally { this.pending.delete(id); }
   }

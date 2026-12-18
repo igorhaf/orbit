@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T04:35:57.911615+00:00",
+  "git": {
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "branch": "main",
+    "workingTreeChangeCount": 1401
+  },
+  "sourceVersions": {
+    "@orbit/core-source": "1.19.67",
+    "@orbit/ui-source": "1.4.149",
+    "@orbit/cards-source": "1.2.14",
+    "@orbit/observability-source": "1.0.8",
+    "@orbit/prompts-source": "1.0.11"
+  },
+  "projectionSummary": {
+    "dev": {
+      "total": 561,
+      "passed": 561,
+      "divergent": 0,
+      "digest": "a52547b8f6d53bd167e841ad9f5e6084023683e324359de9b93f511820612db9"
+    },
+    "prod": {
+      "total": 559,
+      "passed": 559,
+      "divergent": 0,
+      "digest": "5929419e3ea3df2f4e0b77a9554afe39c1cef513de8e220b2bac6e11877b184e"
+    },
+    "gastro-oceanica": {
+      "total": 550,
+      "passed": 550,
+      "divergent": 0,
+      "digest": "1e0568efc5e61d3b765325c7d6af48b6b8adca1851d54d2126619a6933139a8b"
+    },
+    "rumo": {
+      "total": 565,
+      "passed": 565,
+      "divergent": 0,
+      "digest": "cd28f820613fd04748be60f417da0c11b8274a2cbd39db3b784e7edb77cf2cbf"
+    }
+  },
+  "ownership": {
+    "reviewed": 51,
+    "pending": 0
+  },
+  "registry": {
+    "implemented": 34,
+    "partial": 76,
+    "planned": 4
+  },
+  "diagramCount": 25,
+  "typeChecks": {
+    "forge": {
+      "api": "PASS",
+      "web": "PASS"
+    },
+    "workspace": {
+      "api": "PASS",
+      "web": "PASS"
+    },
+    "rumo": {
+      "api": "PASS",
+      "web": "PASS"
+    },
+    "gastro": {
+      "api": "PASS",
+      "web": "PASS"
+    }
+  },
+  "targetedTests": {
+    "forge": {
+      "api": {
+        "tests": 74,
+        "pass": 72,
+        "fail": 0,
+        "skipped": 2
+      },
+      "ui": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    "workspace": {
+      "api": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "skipped": 0
+      },
+      "ui": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    "rumo": {
+      "api": {
+        "tests": 31,
+        "pass": 31,
+        "fail": 0,
+        "skipped": 0
+      },
+      "ui": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    "gastro": {
+      "api": {
+        "tests": 31,
+        "pass": 31,
+        "fail": 0,
+        "skipped": 0
+      },
+      "ui": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "psrStatus": "NOT_VERIFIED",
+  "dsrStatus": "DESIRED_CHECKS_ALIGNED",
+  "dsrDiscrepancies": 0,
+  "live": {
+    "dev": {
+      "serviceHealth": "not-inspected",
+      "livePluginState": "available",
+      "databaseState": "not-inspected",
+      "telemetry": "available",
+      "persistedPluginConfiguration": "available"
+    },
+    "prod": {
+      "serviceHealth": "not-inspected",
+      "livePluginState": "available",
+      "databaseState": "not-inspected",
+      "telemetry": "available",
+      "persistedPluginConfiguration": "available"
+    },
+    "gastro-oceanica": {
+      "serviceHealth": "not-inspected",
+      "livePluginState": "available",
+      "databaseState": "not-inspected",
+      "telemetry": "available",
+      "persistedPluginConfiguration": "available"
+    },
+    "rumo": {
+      "serviceHealth": "not-inspected",
+      "livePluginState": "available",
+      "databaseState": "not-inspected",
+      "telemetry": "available",
+      "persistedPluginConfiguration": "available"
+    }
+  },
+  "isolatedDatabaseRevalidation": {
+    "status": "PASS",
+    "strategies": [
+      "deterministic",
+      "previous",
+      "pinned"
+    ],
+    "integrityHashes": [
+      "c38ad89797971deac0f9f9e2a9863ea8e67160b4caa9e1812af576d619c96f64",
+      "c7ee31eed0fd0263c91bf861ee9549579c4b95dce2839bb280c0b9638f1c31e5",
+      "bd04db61229ce56c5c76797218c979a121e89015f201406680ae02050ab21ccd"
+    ],
+    "conflictingAgentRejected": true,
+    "telemetryEvents": 3,
+    "terminalResults": "synthetic-fixture"
+  },
+  "coreGate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "coreSuite": {
+      "pass": 498,
+      "fail": 0,
+      "skipped": 4
+    },
+    "scaffoldSuite": {
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "limitations": [
+    "Teste semântico com provedor externo pendente.",
+    "Seleção de agente para ferramentas de prompts históricas ainda usa precedência compartilhada, com integração ARP parcial.",
+    "Catálogo de impacto histórico injetado pelos hosts, com associação fixa legada preservada.",
+    "CSS e partes de grandes shells e serviços continuam com dívida de extração.",
+    "O inventário registra a propriedade de 51 divergências sem declarar a promoção global.",
+    "Não houve inspeção visual por orientação do usuário."
+  ]
+}

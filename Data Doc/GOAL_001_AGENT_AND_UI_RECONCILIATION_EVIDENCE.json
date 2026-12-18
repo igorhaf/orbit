@@ -1,0 +1,668 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+  "baseline": {
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "branch": "main",
+    "workingTreeEntryCount": 1400
+  },
+  "method": "Comparação de fontes, extração de material dos prompts e rotinas UI, injeção opcional de política de impacto, revisão de responsabilidades específicas. Revisão de propriedade registra a razão da divergência e não representa eliminação integral de duplicações, nem aprovação para promoção.",
+  "agentResolution": {
+    "isolatedDatabaseProof": {
+      "status": "PASS",
+      "database": "isolated-schema",
+      "revisionBefore": 1,
+      "selection": [
+        {
+          "revision": 1,
+          "agent": "developer",
+          "strategy": "deterministic",
+          "sourceCardRevision": null,
+          "manifestBound": true,
+          "integrityHash": "6d1dfa8015830e750a25a8dded009f4f3aec39038ecec93737708634734356b3"
+        },
+        {
+          "revision": 2,
+          "agent": "developer",
+          "strategy": "previous",
+          "sourceCardRevision": 1,
+          "manifestBound": true,
+          "integrityHash": "e5e3f29b4e8b178cf5ef362423156f7b67ce6def31b53ce2d34f2ac271598c50"
+        },
+        {
+          "revision": 2,
+          "agent": "developer",
+          "strategy": "pinned",
+          "sourceCardRevision": 2,
+          "manifestBound": true,
+          "integrityHash": "cb5d8771d92ed020ee549d1e6038fc3196a5a89ab76a8f7e2da42791047a2086"
+        }
+      ],
+      "conflictingAgentRejected": true,
+      "terminalResults": "synthetic-fixture",
+      "semanticProviderUsed": false,
+      "telemetry": {
+        "status": "available",
+        "events": [
+          {
+            "phase": "pinned",
+            "status": "selected",
+            "agent": "developer",
+            "product": "forge"
+          },
+          {
+            "phase": "previous",
+            "status": "selected",
+            "agent": "developer",
+            "product": "forge"
+          },
+          {
+            "phase": "deterministic",
+            "status": "selected",
+            "agent": "developer",
+            "product": "forge"
+          }
+        ]
+      }
+    },
+    "realWorkspaceForgeProof": {
+      "status": "PASS",
+      "cardId": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+      "runId": "9cf216a6-5a34-4b7c-beab-a68aa31c2aed",
+      "revision": 1,
+      "agent": null,
+      "strategy": "unassigned",
+      "reason": "deterministic_executor",
+      "executionStatus": "success",
+      "selectedModel": null,
+      "manifestId": "09d64a90-1437-4149-a5d9-08f03ad306d2",
+      "integrityHash": "46359034e28d7bd4e9679cb51a120ee20b45997a411a47ddd36692f602804d01",
+      "readHash": "9140229529d1cc50509da206929809fad71c848e81849fb515129c5e91f3b039",
+      "observability": [
+        {
+          "id": "workspace_agent_resolution:9cf216a6-5a34-4b7c-beab-a68aa31c2aed",
+          "component": "arp",
+          "phase": "unassigned",
+          "status": "unassigned",
+          "product": "workspace"
+        }
+      ]
+    },
+    "limitations": [
+      "A prova SQL atribuiu resultados terminais sintéticos às execuções anteriores; o caminho sem modelo foi executado realmente no Forge.",
+      "Semântica opcional com provedor ainda não exercitada externamente.",
+      "Política de seleção por quadro configurada no YAML, sem editor visual.",
+      "O fluxo histórico de prompts usa a seleção compartilhada, com orquestração ARP de execução técnica ainda em conciliação."
+    ]
+  },
+  "projections": 2235,
+  "ownershipReviews": [
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "reason": "Forge coleta, agrega e correlaciona eventos, inclusive as decisões ARP persistidas; Workspace consulta o motor através do gateway privado. A prova real correlaciona execução determinística Workspace–Forge e evento ARP. O contrato compartilhado também delimita a fonte nativa de cada produto.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "cd440e83afcc6a7ae1cd09c69c4c99bf41b8da2e73498dfd80ba1af0c39038bc",
+          "role": "Coletor e agregador"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "1c151eb7adbf1ecdfb85c6d5ea7fafe228f4ca6f6cb39c9383194eb468037f4b",
+          "role": "Gateway autorizado de leitura"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "sha256": "9ec1e53933355d06d9323ad55f0982c3448810bc7caad4a00ed21235e66dcb7a"
+        },
+        {
+          "path": "packages/orbit-observability/src/product-native-observability.ts",
+          "sha256": "1708918009cbaaf22680a6194354287e0e8146abf366d039befbed3e29092df7"
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+          "sha256": "bba90ffb2ef509fbdabd4a1b99da399c9acd3404901253e2304bca3b553f740d"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "Raízes de composição preservam políticas de produto, rotas e serviços locais. A alteração atual injeta catálogo de impacto histórico pelo token CARD_IMPACT_POLICY, opcional na base. Permanece a dívida de extração dos métodos comuns já identificada na auditoria AST anterior.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "542ef7dcf2383d32f1ed205237c07a6f3d144f41a583c6c834cb8a69ec12500c",
+          "role": "Composição e execução Forge"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "9ff75d00f0a84d8d096609f68aa2c837200271bfe5c0893431e69900577335af",
+          "role": "Composição clínica e unidades"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "47b487e51562ff90d4d6acf6df5a43cdad2a07c78a63ef6c4d553a8238ee3f67",
+          "role": "Coordenação, facetas e ambientes"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "dd453fa1b626a085cbb75f1b60907a4dbf1bdac0ef6a1863e29ec3a7f400d9aa",
+          "role": "Organização e integrações"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/plugins/card-impact-policy.ts",
+          "sha256": "af0a1b0edb53efd3ce9335d30764b70d0fb0e9444adb79808d48ee51ff7c97fd"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/card-layouts.ts",
+          "sha256": "a07e9c680b3d2167e3df7912f8ded99912be76f6b669d6539ade8db9efd494e3"
+        },
+        {
+          "path": "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
+          "sha256": "2aa27932f4d5a6b7c45cf63ff00c7bcc484c8f92f05e55731dc9cb0168bdedc4"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+      "reason": "A montagem de material do prompt, regras de checklist, mensagens, imagens e resumo usa a fonte comum; todos usam a seleção compartilhada de agente, modelo e esforço. Workspace coordena execuções remotas, preserva vínculos a projetos e protege arquivamento; os outros hosts mantêm seus fluxos locais e disponibilidades configuradas. Forge injeta a política histórica de impacto. A extração da orquestração restante continua incremental.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "459863435ce30309abbee2346bf33b9cd6de8b8c40f657284ca451c0b0add31a",
+          "role": "Execução técnica local, autorun e impacto histórico"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "eb86dfb00d7b0b5184b4c4b2b062746aa2e9b00769357e890fed233676f55e52",
+          "role": "Assistência local com trabalhadores desativados por configuração"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "0716fb9f603187105cd6a0c3aa700f6031ff480968bfc9f6f813c29ea5f21e3d",
+          "role": "Coordenação e vínculo de projeto, autorun remoto"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "b5450135c55fbcd129fe557ddba73d2528fe7860fc9e24c7537e5cad5d146027",
+          "role": "Assistência local sem autorun"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-material.ts",
+          "sha256": "6e5388399242dd89ebec890abb8c5e38bb1dcb2669057d61cb7dedab1a8dcd92"
+        },
+        {
+          "path": "packages/orbit-prompts/src/agent-selection.ts",
+          "sha256": "c352a50fc7fa4400f5723ebb408c9e92793f6f07bd7adb452880ac8ff998e0cf"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/card-impact-policy.ts",
+          "sha256": "af0a1b0edb53efd3ce9335d30764b70d0fb0e9444adb79808d48ee51ff7c97fd"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/prompt-question.spec.ts",
+      "reason": "As suítes cobrem o contrato de perguntas com casos locais específicos. Workspace exercita o despacho remoto e rejeições pertinentes ao autorun. Forge, Rumo e Gastro exercitam o ciclo de perguntas e regras de fluxo local. Material comum e seleção têm testes próprios projetados.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "ad78d4664fef8ce61f1ccca3629c91e069438bfccc32594171b5c0fc4241dd0b",
+          "role": "Ciclo local de execução técnica"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "ed747416924d95295bb292f044501ba70e60b886b3b5931835b50ee47ac2f374",
+          "role": "Ciclo local de assistência"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "a08361956cf437b0fcfd4391cc55ad082afab71a5d21968aef7f5ce7e07e35c5",
+          "role": "Coordenação e autorização remota"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "ed747416924d95295bb292f044501ba70e60b886b3b5931835b50ee47ac2f374",
+          "role": "Ciclo local de assistência"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-material.spec.ts",
+          "sha256": "a95d771718a27b32c810d69a085b1a2f9c98960bb26fee2f6625cc45dfa1a3d7"
+        },
+        {
+          "path": "packages/orbit-prompts/src/agent-selection.spec.ts",
+          "sha256": "a5bdcb89a8dcc704ea44ec3cb1a84bce693350c00c581eeae3d4617186a4faf5"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/access/page.tsx",
+      "reason": "Consultas e mutações RBAC foram extraídas para access-rbac-flow. O host clínico mantém escopo de unidades e ROOT; Workspace preserva sua simulação e nomenclatura. Os shells conservam os controles locais.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "314574c89a8879ef53cc085fcfd1d6230c4b2610260cb9106e4d8c3511aaf2cb",
+          "role": "Administração Forge"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "cd1b16efc2d77b6912be5d9ef6c07c2b542768d5f6d261564f46a78399979ba9",
+          "role": "Administração por unidade e ROOT Gastro"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "f779045fecff2b71287303a0a89b1b71aed34a84da8c44a3684c51171ba9acf5",
+          "role": "Administração e simulação Workspace"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "f779045fecff2b71287303a0a89b1b71aed34a84da8c44a3684c51171ba9acf5",
+          "role": "Administração Rumo"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-ui/src/lib/access-rbac-flow.ts",
+          "sha256": "32d0e4f56f7c9e905a4011c6a804eec959e848f215669eb39eb5addf3cfcd2ac"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/board/[id]/page.tsx",
+      "reason": "O carregamento de quadros, catálogos, tipos, visualizações e links passou à rotina compartilhada nos três produtos com quadro geral. Gastro conserva sua composição clínica, sem adoção da navegação de quadro administrativo. Workspace mantém facetas e execução remota; Rumo mantém integrações de organização.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "2fffcae4e51dc3e7b13b13854a0193241ef0ee5419208f9be2cd86fd99831c06",
+          "role": "Quadro técnico"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "5ffadf7c41b30da38cff92060333acaae77c6e19b3583bb6ea065eb542564372",
+          "role": "Composição clínica"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "ae40b3003f433c1ee3574b2135d5ccdc81f5d5acec40a1f30b851705a2501d51",
+          "role": "Quadro administrativo com facetas"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "4e42e05edb0a1f3e93997370510242f1511ed5164cb1c0c53dd15d7f87d04aa9",
+          "role": "Quadro de organização"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-ui/src/lib/board-page-flow.ts",
+          "sha256": "e71a7eca25c17cc17dddaa519712422f03170b6d972595d2d7acc29bc596aa59"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/boards/page.tsx",
+      "reason": "O fluxo compartilhado resolve carregamento de quadros, favoritos, filtros e ordenação nos hosts com diretório de quadros. A navegação e estrutura clínica Gastro permanecem específicas. Workspace preserva associação a ambientes.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "e8c276a1daf5c28d44d9e718fae2a294b079edde8684ab2b6b59f5ca8be7361c",
+          "role": "Diretório Forge"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "82a1d24fbf0aac25818a65c90cdc4517634c1814f2c87b4959b605bdcfbf09f4",
+          "role": "Composição clínica"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "2d748c4d93bf3a06f80c7f76d7d21eca51ba3331554f5afa8c21e555f591382d",
+          "role": "Diretório com vínculo a projeto"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "e8c276a1daf5c28d44d9e718fae2a294b079edde8684ab2b6b59f5ca8be7361c",
+          "role": "Diretório Rumo"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-ui/src/lib/board-directory-flow.ts",
+          "sha256": "18dd1d505220808c5af75a4cba52449eed77f21d51e19837e6d4553591820d83"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/globals.css",
+      "reason": "Comparação estática: 199 linhas Forge, 235 Workspace, 230 Rumo e 211 Gastro; variantes intercaladas no cascade, regras de contraste Workspace, mapeamentos de cores Rumo e regras de impressão e espaçamento Gastro. A ordem de cascade faz parte da aparência de cada produto. A extração dos segmentos comuns de CSS continua pendente de uma transformação que preserve a ordem e especificidade.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "0d892cb3e308884ed7367581c9ae04037203f5653539020df538749ea743d76b",
+          "role": "Tema de engenharia"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "d725f8e71c3cb8485d19fddc9bc3fd7015ed341788821244bed65849ef8a56d7",
+          "role": "Tema clínico e impressão"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "46794bc50eed172eaafd8d1ebe8412723206b889022989b9d8d291d0b0c3c111",
+          "role": "Contraste e tema Workspace"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "70d2b4bead0310ce42507c7c8c91c62becdeccad224ba7cf7ff04a93acee8c1a",
+          "role": "Cores e tema Rumo"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-ui/src/lib/shell-ui-flow.ts",
+          "sha256": "f198dbcf13115f13a56b731cfbb675761e5f1fde3969abde54c55a6a9d1c6c05"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/page.tsx",
+      "reason": "Sessão, recuperação de auth/me e recarga comuns via home-session. Busca de quadros com debounce compartilhada nos três hosts com navegação geral. O painel Workspace coordena projetos; Gastro conserva registros e agenda clínica.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "e8d71b751ddf37d2334e4eb11841c7f48034bc5975101e2d330cb1ed0b75b8ee",
+          "role": "Painel engenharia"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "0599d10b1eb484ac99c2357739cefc900ab3759c88631fcc5e401e22fdaf4416",
+          "role": "Painel clínico"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "3f435971fe5f63920cba7a7aeb986618547f626b78e2ec617075f5a019568813",
+          "role": "Painel projetos"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "badbc62ef9a91890caa64651f81981cd7ca06c6716b2831bd76aa11bce7386bb",
+          "role": "Painel organização"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-ui/src/lib/home-session.ts",
+          "sha256": "5c7aea207f34f3569dc7c2d4e1135928af670bf11d4d7f91ff45d47ae1b3e5b6"
+        },
+        {
+          "path": "packages/orbit-ui/src/lib/home-board-search.ts",
+          "sha256": "37f90ca4a8bd0bd18c23673d164e55f7be33b5cf15f610b6f9690b0c6437b442"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/profile/page.tsx",
+      "reason": "Preferências, perfil, avatar e push foram agrupados no fluxo comum. Workspace mantém o componente MfaSettings que já implementava a configuração de MFA via contrato de API. Cada host conserva opções e apresentação de perfil.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "f2f106012472f6091548d981a9d070d644cc12c372bff9c531542190d4b1746d",
+          "role": "Perfil Forge"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "96ca8ecde87a04b0fb3e344728779759de5ace0ef68d6992f6b9fd5b5ad41399",
+          "role": "Perfil Gastro"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "85cf2be24db671d0f3bd35d63f5dc4bbd3e1f4242b9db05736a4a63933264283",
+          "role": "Perfil e MfaSettings"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "e4bfa74adc99386bcc30c5ff3ce32a82b5643d025d8a250ad8457dc021977bb6",
+          "role": "Perfil Rumo"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-ui/src/lib/profile-account-flow.ts",
+          "sha256": "6d7771c5a3a064a540b34a3d8dd82bd450aa8ffe2d4ce8a0c47bf60925c002d4"
+        },
+        {
+          "path": "workspace/app/apps/web/components/mfa-settings.tsx",
+          "sha256": "0df7fca4b64ddc95926630cb276f03a26682d169e9170165bb3675313e1cb15d"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/auth-screen.tsx",
+      "reason": "Descoberta de provedores, login, desafio MFA e início OIDC usam o fluxo compartilhado. Variações de marca, shell e textos locais preservadas. Teste comprova que a segunda etapa MFA envia o desafio e código sem repetir a senha.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "2a0147bea642b5d1324a265dec6a9c352005a28f649cce33d15945de1ef85248",
+          "role": "Marca Forge"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "02cdd83e76c384d675d7b94d1622df8862c494312a45750f46b02b29e08da493",
+          "role": "Marca Gastro"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "f8d671302113a47f6e61f90405c815fded1a2e887ddb3f49b5bc12dd893e7eb6",
+          "role": "Shell Workspace"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "849bb4be309bdb0db680b03edf1a4232fbb6bddbec7902d1612389b40f3cb9b4",
+          "role": "Marca Rumo"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-ui/src/lib/auth-login-flow.ts",
+          "sha256": "9bb38b16438272c7f7e6f43d6dae2e042a76019edc012db7de735fcf05b37798"
+        },
+        {
+          "path": "packages/orbit-ui/src/lib/shared-host-flows.spec.ts",
+          "sha256": "88565a8796d4e34d3640e91649f3bfd4db45426ba9cd9dd7315eda7c4e394766"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/board-list.tsx",
+      "reason": "Filtro textual, etiqueta, campo personalizado e vencimento usam o mesmo predicado com relógio capturado uma vez. Composições da lista preservam os controles técnicos, facetas, Trello de Rumo e campos específicos clínicos.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "a60d34796378caa008ba3a10462715f5364023bc8c468a027d81bfb5d2fc863d",
+          "role": "Lista técnica"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "a60d34796378caa008ba3a10462715f5364023bc8c468a027d81bfb5d2fc863d",
+          "role": "Lista com contexto clínico"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "ecd6b3a18fd887071590c2603197eee0f2d8650e241b82df1aa923b339e634c5",
+          "role": "Lista com facetas"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "3d3ac6f5507c51431136ad677ac60628fa00694d316f8c2cd8f309de0253b307",
+          "role": "Lista organizacional e Trello"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-ui/src/lib/board-list-filter.ts",
+          "sha256": "18de9f99cb366572ecdf09d7cb96638632a2d373770648945abe7de3d662b502"
+        },
+        {
+          "path": "packages/orbit-ui/src/lib/shared-host-flows.spec.ts",
+          "sha256": "88565a8796d4e34d3640e91649f3bfd4db45426ba9cd9dd7315eda7c4e394766"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/board-tools.tsx",
+      "reason": "Operações comuns de atividade, modelo, catálogos, histórico e fundo usam board-tools-flow. Os controles específicos de coordenação, integração Trello e áreas de produto permanecem nos shells.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "35d92b223014b529f4131c0215eda4e8966db66f87cfdfa1e80617aad3496b12",
+          "role": "Ferramentas técnicas"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "ce2fd9b34fab55d6d217ff01256ef4d557c448b7c0e7190033767b879f8bac85",
+          "role": "Ferramentas clínicas"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "63954a0a4475ba08cada9fce324b0db7267527ba9a8ae7b8cdbfbd9a783917a6",
+          "role": "Ferramentas de projeto e coordenação"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "1772577af7b77eb5f9359d10ab35e85b9314facde1d6dcf279f6c4ed372f1212",
+          "role": "Ferramentas organizacionais e Trello"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-ui/src/lib/board-tools-flow.ts",
+          "sha256": "29f24962ac2ceedc9871c61dff96617958b570e7a9962f1e267255dfbc5ea7ba"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/calendar-integrations.tsx",
+      "reason": "A base compartilhada implementa carga e mutações das integrações de calendário. Os wrappers conservam a apresentação e disponibilidade de providers próprias de cada host.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "e2db624e497f8cad82c753b0932e50b8d6156650f1179a9958d73120f27633f9",
+          "role": "Wrapper Forge"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "e2db624e497f8cad82c753b0932e50b8d6156650f1179a9958d73120f27633f9",
+          "role": "Wrapper Gastro"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "674207545a6a9013ac0ce236bae8bc488b22f1b42e74fb736e58bd89b220450a",
+          "role": "Wrapper Workspace"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "e2db624e497f8cad82c753b0932e50b8d6156650f1179a9958d73120f27633f9",
+          "role": "Wrapper Rumo"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-ui/src/components/calendar-integrations-base.tsx",
+          "sha256": "04b946b276eee6e39f6a68172e604f5cf804f38160adcce3df2343da9e08d289"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/card-dialog.tsx",
+      "reason": "Envio de anexos no editor da descrição passou ao serviço compartilhado, com pré-validação do lote antes de qualquer upload. Os diálogos mantêm regras específicas de registros, facetas de engenharia e gestão e ações de organização; a extração das demais partes continua incremental.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "07f04b772e983d8d325a06070171f902b261c7fdd102548a69bc940dd56dbcb2",
+          "role": "Diálogo técnico"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "3651579cf023edeba4d7da953e5dbef3df9c8410736f19a2b79a2979e73c2f5a",
+          "role": "Diálogo com registros clínicos"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "31120a53975d64d68f1e2fb726ce8842390a2e8df57df5fc7c30685a3df989c8",
+          "role": "Diálogo de facetas e execução"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "f72b3082a577b6bdf84d38b48b9b32f63acbfe95a2de5856abc1376bba2244a9",
+          "role": "Diálogo de tarefas e marketplace"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-ui/src/lib/card-description-upload.ts",
+          "sha256": "7044a3ce8ff8f13abcc4281111d72709fd09e5c5fe18d1ea4b75bdf2c626a2bd"
+        },
+        {
+          "path": "packages/orbit-ui/src/lib/shared-host-flows.spec.ts",
+          "sha256": "88565a8796d4e34d3640e91649f3bfd4db45426ba9cd9dd7315eda7c4e394766"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/orbit-shell-ui.tsx",
+      "reason": "Snapshots de conta, favoritos, contagem e leitura de notificações, busca/filtro e tema de perfil usam funções comuns. Os shells mantêm navegação, marca e menus próprios, inclusive escopo de unidade clínica, projetos Workspace e integrações Rumo.",
+      "recordedAt": "2026-12-18T04:34:04.496519+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "cfdb1ebe991344c7daa89df5957ef3a25fe722705487c7f1690450ad58d53441",
+          "role": "Shell engenharia"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "120fe68c18308d8a43999b45f67cf0a4fc22092a2ad5515da08c7eb3f0c6f731",
+          "role": "Shell clínico e unidades"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "c8f54e3d0fb861e6f57490ca3ef1d2eeb5034bf0109d9c081a511fc0e1066dd5",
+          "role": "Shell coordenação"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "0e6080618d35cc5c2e45cf18c329eb0629c30d791d8b8cd27db310ed72fd9b14",
+          "role": "Shell organização"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-ui/src/lib/shell-ui-flow.ts",
+          "sha256": "f198dbcf13115f13a56b731cfbb675761e5f1fde3969abde54c55a6a9d1c6c05"
+        }
+      ]
+    }
+  ],
+  "remainingOwnershipPaths": []
+}

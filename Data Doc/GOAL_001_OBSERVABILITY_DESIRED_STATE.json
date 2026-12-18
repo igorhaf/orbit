@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "authority": "approved",
+  "source": "GOAL - 001, seções 41–44: observabilidade real e interproduto",
+  "sharedPackages": [],
+  "runtimes": [
+    { "id": "dev", "telemetry": { "sourceAvailable": true, "metricsAvailable": true } },
+    { "id": "prod", "telemetry": { "sourceAvailable": true, "metricsAvailable": true } },
+    { "id": "rumo", "telemetry": { "sourceAvailable": true, "metricsAvailable": true } },
+    { "id": "gastro-oceanica", "telemetry": { "sourceAvailable": true, "metricsAvailable": true } }
+  ]
+}

@@ -1,16 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,writeFile,rm,unlink,symlink} from 'node:fs/promises';
+import {mkdtemp,mkdir,writeFile,readFile,rm,unlink,symlink} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {ProjectRegistry} from './project-registry';
-import {prepareKnowledgeCandidates,revalidateKnowledgeCandidates,knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge} from './knowledge-host';
+import {inspectKnowledgeGraph,prepareKnowledgeCandidates,revalidateKnowledgeCandidates,knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge} from './knowledge-host';
 import {defaultKnowledgeRetrievalPolicy} from './knowledge-retrieval';
 import {defaultContextCompilerPolicy,compileContext} from './context-compiler';
 import {createContextManifest,hashContextText} from './context-manifest';
 import type {Db} from '../db';
+import {knowledgeRecordContract} from './knowledge-record-host';
+import type {KnowledgeRecord} from './knowledge-record-contract';
+import {orbitContextRuntime} from '../orbit-architecture';
+import {canExposeProjectResourceKind} from './runtime-code-policy';
+import {compareKnowledgeSelection,reviewedKnowledgeProvenance,priorKnowledgeReview} from './knowledge-consistency';
 
-const configured='knowledge_retrieval:\n  documents: [knowledge/search, knowledge/private]\n  files: [docs/reference.md]\n';
+const developmentDocuments=canExposeProjectResourceKind(orbitContextRuntime,'knowledge');
+const searchRef=developmentDocuments?'document:knowledge/search':'file:docs/search.md';
+const configured=developmentDocuments?'knowledge_retrieval:\n  documents: [knowledge/search, knowledge/private]\n  files: [docs/reference.md]\n':'knowledge_retrieval:\n  files: [docs/reference.md, docs/search.md]\n';
 async function fixture(config=configured){
  const root=await mkdtemp(join(tmpdir(),'orbit07a-host-'));await mkdir(join(root,'.orbit/knowledge'),{recursive:true});await mkdir(join(root,'docs'));
  await writeFile(join(root,'.orbit/orbit.yaml'),'permissions: [filesystem.read]\n'+config);
@@ -18,6 +25,7 @@ async function fixture(config=configured){
  await writeFile(join(root,'.orbit/knowledge/private.md'),'---\npermissions: [filesystem.write]\n---\n# Restrito\nDocumento privado de administração.');
  await writeFile(join(root,'.orbit/knowledge/unselected.md'),'Não deve entrar no corpus sem seleção explícita.');
  await writeFile(join(root,'docs/reference.md'),'# Referência\n\nCalendário das turmas e encontros.');
+ await writeFile(join(root,'docs/search.md'),'# Agenda\n\nCalendário institucional. api_key=fixturesecret');
  const state={authorized:true};const db={one:async(_sql:string,p:string[])=>state.authorized&&p[1]==='actor'?{id:'project',name:'Fixture',local_path:root}:null} as unknown as Db;
  const projects=new ProjectRegistry(db),project=await projects.get('project','actor');
  const options={projects,project,user:'actor',workspaceId:'workspace',permissions:['filesystem.read']};
@@ -54,4 +62,113 @@ test('host opt-in requires compiler and captured policy cannot change or retroac
  const identity={runtimeId:'dev',projectId:'project',workspaceId:'workspace',actorId:'actor',queue:'card_runs' as const,runId:'run',cardId:'card',cardRevision:1,executor:'fixture',executionType:'card_execution'};
  const manifest=createContextManifest({identity,sources:[],configuration:{contextCompilation:{policy:JSON.parse(JSON.stringify(compiler))},knowledgeRetrieval:{schemaVersion:1,policy:JSON.parse(JSON.stringify(defaultKnowledgeRetrievalPolicy()))}},git:null,checkout:null,assemblyPolicy:'orbit-context-compiler/1',material:{contextHash:hashContextText('x'),promptHash:hashContextText('x')}});
  assert.deepEqual(knowledgePolicyForManifest(manifest,{ORBIT_CONTEXT_COMPILER_ENABLED:'1',ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED:'1'}),defaultKnowledgeRetrievalPolicy());assert.throws(()=>knowledgePolicyForManifest(manifest,{ORBIT_CONTEXT_COMPILER_ENABLED:'1'}),/mudou/);
+});
+
+test('reviewed records enter the compiler and revalidation follows current source and revision',async t=>{
+ const enabled=process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED;process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED='1';
+ t.after(()=>{if(enabled===undefined)delete process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED;else process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED=enabled});
+ const f=await fixture('knowledge_retrieval:\n  records: [shared/agenda]\n');
+ try{
+  const directory=join(f.root,knowledgeRecordContract.recordDirectory('shared','agenda'));
+  await mkdir(directory,{recursive:true});
+  const source='docs/reference.md';
+  const publish=async(statement:string,previous?:KnowledgeRecord)=>{
+   const record=knowledgeRecordContract.buildKnowledgeRecord({runtime:'shared',key:'agenda',category:'engineering',
+    delivery:{milestone:'fixture'},baseline:{},sources:[{path:source,hash:hashContextText(await readFile(join(f.root,source),'utf8'))}],context:[],statements:[statement]},previous,'2026-12-17T00:00:00Z');
+   await writeFile(join(directory,record.digest+'.json'),JSON.stringify(record,null,2)+'\n');
+   return record;
+  };
+  const first=await publish('Calendário de recuperação revisado para turmas.');
+  const catalog=await prepareKnowledgeCandidates(f.options);
+  assert.equal(catalog.candidates.length,1);
+  assert.equal(catalog.candidates[0].source.type,'knowledge_record');
+  assert.equal(catalog.candidates[0].source.provenance?.knowledgeRecordDigest,first.digest);
+  assert.ok(!catalog.candidates[0].text.includes('milestone'));
+  assert.equal((await prepareKnowledgeCandidates({...f.options,permissions:[]})).candidates.length,0);
+  const compiler=defaultContextCompilerPolicy();
+  const prepared=await prepareProjectKnowledge({...f.options,scope:f.identity,compilerPolicy:compiler,policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',title:'Calendário',description:'Recuperação de turmas',card_revision:1}});
+  assert.equal(prepared.sources[0].type,'knowledge_record');
+  assert.ok(compileContext({identity:f.identity,sources:prepared.sources,blocks:prepared.blocks,policy:compiler}).text.includes('Calendário de recuperação revisado'));
+  const hash=hashContextText('fixture');
+  const manifest=createContextManifest({identity:f.identity,sources:prepared.sources,configuration:{},git:null,checkout:null,assemblyPolicy:{},material:{contextHash:hash,promptHash:hash}});
+  const reviewInput={manifest,manifestId:'captured',cardRevision:1,developmentFacetRevision:1,developmentFacetHash:hash};
+  const initialReview=compareKnowledgeSelection({...reviewInput,currentSources:catalog.candidates.map(item=>item.source)});
+  assert.equal(initialReview.status,'current');
+  assert.throws(()=>reviewedKnowledgeProvenance(initialReview,1),/comprovada/);
+  await writeFile(join(f.root,source),'Referência atualizada.\n'.repeat(4000));
+  assert.equal((await prepareKnowledgeCandidates(f.options)).candidates.length,0);
+  const pendingReview=compareKnowledgeSelection({...reviewInput,currentSources:[]});
+  assert.equal(pendingReview.status,'unavailable');
+  assert.throws(()=>reviewedKnowledgeProvenance(pendingReview,1),/comprovada/);
+  await assert.rejects(()=>revalidateKnowledgeCandidates(f.options,catalog),/mudou/);
+  await assert.rejects(()=>f.projects.revalidateSelection(f.project,'actor',prepared.sources,{workspaceId:'workspace'}),/obsoleto/);
+  const second=await publish('Calendário atualizado após reconciliação.',first);
+  const latest=await prepareKnowledgeCandidates(f.options);
+  assert.equal(latest.candidates[0].source.provenance?.knowledgeRecordDigest,second.digest);
+  const latestSources=latest.candidates.map(item=>item.source);
+  const review=compareKnowledgeSelection({...reviewInput,currentSources:latestSources});
+  assert.equal(review.status,'changed');
+  assert.deepEqual(review.records,[{reference:'shared/agenda',capturedDigest:first.digest,baselineDigest:first.digest,observedDigest:second.digest,status:'changed'}]);
+  const previous=priorKnowledgeReview(reviewedKnowledgeProvenance(review,1));
+  assert.ok(previous);
+  const repeat=compareKnowledgeSelection({...reviewInput,developmentFacetRevision:2,currentSources:latestSources,previous});
+  assert.equal(repeat.status,'current');
+  assert.equal(repeat.records[0].baselineDigest,second.digest);
+  assert.throws(()=>compareKnowledgeSelection({...reviewInput,currentSources:[{...latestSources[0],scope:{...latestSources[0].scope,actorId:'other'}}]}),/escopo/);
+  const selectedNone=createContextManifest({identity:f.identity,sources:[],configuration:{},git:null,checkout:null,assemblyPolicy:{},material:{contextHash:hash,promptHash:hash}});
+  assert.equal(compareKnowledgeSelection({...reviewInput,manifest:selectedNone,currentSources:latestSources}).records.length,0);
+  assert.ok(!latest.candidates[0].text.includes('recuperação revisado'));
+  await assert.rejects(()=>f.projects.revalidateSelection(f.project,'actor',prepared.sources,{workspaceId:'workspace'}),/obsoleto/);
+  await writeFile(join(directory,first.digest+'.json'),JSON.stringify({...first,statements:['alterado']}));
+  await assert.rejects(()=>prepareKnowledgeCandidates(f.options),/record integrity/);
+ }finally{await f.cleanup();}
+});
+
+test('record configuration excludes other runtime scopes and direct historical JSON paths',async()=>{
+ for(const config of [
+  'knowledge_retrieval:\n  records: [unrelated-product/agenda]\n',
+  'knowledge_retrieval:\n  files: ["Data Doc/Knowledge Records/shared/agenda/old.json"]\n',
+ ]){const f=await fixture(config);try{await assert.rejects(()=>prepareKnowledgeCandidates(f.options),/inválid|reservado/)}finally{await f.cleanup();}}
+});
+
+
+test('Graph configuration resolves authorized references, excludes restricted nodes and exposes transitive impact',async()=>{
+ const graphConfig=configured+`  relations:\n    - {from: "${searchRef}", to: "file:docs/reference.md", kind: depends_on}\n`+(developmentDocuments?'    - {from: "document:knowledge/private", to: "document:knowledge/search", kind: depends_on}\n':'');
+ const f=await fixture(graphConfig);
+ try{
+  const catalog=await prepareKnowledgeCandidates(f.options);assert.equal(catalog.graph?.edges.length,1);assert.ok(!JSON.stringify(catalog.graph).includes('private'));
+  const query=await inspectKnowledgeGraph(f.options,'file:docs/reference.md');assert.deepEqual(query.impact.map(row=>row.sourceId),[searchRef]);
+  await assert.rejects(()=>inspectKnowledgeGraph(f.options,'document:knowledge/private'),/não disponível/);
+  if(!developmentDocuments){const restricted=await prepareKnowledgeCandidates({...f.options,permissions:[]});assert.equal(restricted.candidates.length,0);assert.equal(restricted.graph,undefined);}
+  await writeFile(join(f.root,'.orbit/orbit.yaml'),'permissions: [filesystem.read]\n'+configured);
+  await assert.rejects(()=>revalidateKnowledgeCandidates(f.options,catalog),/mudou/);
+ }finally{await f.cleanup()}
+});
+
+test('Graph declarations reject out-of-catalog nodes and duplicate relations',async()=>{
+ for(const suffix of [
+  `  relations: [{from: "${searchRef}", to: "file:hidden.md", kind: depends_on}]\n`,
+  `  relations: [{from: "${searchRef}", to: "file:docs/reference.md", kind: depends_on}, {from: "${searchRef}", to: "file:docs/reference.md", kind: depends_on}]\n`,
+ ]){const f=await fixture(configured+suffix);try{await assert.rejects(()=>prepareKnowledgeCandidates(f.options),/Relação/)}finally{await f.cleanup()}}
+});
+
+
+test('reviewed knowledge record relations follow verified source hashes only with graph enabled',async()=>{
+ const f=await fixture('knowledge_retrieval:\n  graph: true\n  records: [shared/agenda]\n  files: [docs/reference.md]\n');
+ try{
+  const directory=join(f.root,knowledgeRecordContract.recordDirectory('shared','agenda'));await mkdir(directory,{recursive:true});
+  const path='docs/reference.md',record=knowledgeRecordContract.buildKnowledgeRecord({runtime:'shared',key:'agenda',category:'engineering',delivery:{milestone:'fixture'},baseline:{},sources:[{path,hash:hashContextText(await readFile(join(f.root,path),'utf8'))}],context:[],statements:['Repasses aprovados.']},undefined,'2026-12-17T00:00:00Z');
+  await writeFile(join(directory,record.digest+'.json'),JSON.stringify(record,null,2)+'\n');
+  const catalog=await prepareKnowledgeCandidates(f.options);assert.equal(catalog.graph?.edges[0].origin,'reviewed_record');assert.equal(catalog.graph?.edges[0].to,'file:docs/reference.md');
+  const impact=await inspectKnowledgeGraph(f.options,'file:docs/reference.md');assert.equal(impact.impact[0].sourceId,catalog.graph?.edges[0].from);
+  await writeFile(join(f.root,path),'modified source');const updated=await prepareKnowledgeCandidates(f.options);assert.equal(updated.graph,undefined);assert.equal(updated.candidates.length,1);
+  assert.deepEqual((await inspectKnowledgeGraph(f.options)).unavailableReviewedRecords,['shared/agenda']);
+  assert.deepEqual((await inspectKnowledgeGraph({...f.options,permissions:[]})).unavailableReviewedRecords,[]);
+ }finally{await f.cleanup()}
+});
+
+
+test('development document access remains restricted by runtime policy',async()=>{
+ const f=await fixture('knowledge_retrieval:\n  documents: [knowledge/search]\n');
+ try{if(developmentDocuments)assert.equal((await prepareKnowledgeCandidates(f.options)).candidates.length,1);else await assert.rejects(()=>prepareKnowledgeCandidates(f.options),/recurso search não encontrado/)}finally{await f.cleanup()}
 });

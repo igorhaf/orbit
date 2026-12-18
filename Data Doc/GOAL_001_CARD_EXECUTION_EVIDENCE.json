@@ -1,0 +1,502 @@
+{
+  "schemaVersion": 1,
+  "kind": "authenticated-card-execution-observation",
+  "capturedAt": "2026-12-18T01:54:58.149563+00:00",
+  "versions": {
+    "coreSource": "1.19.48",
+    "observabilitySource": "1.0.5",
+    "cardsSource": "1.2.12"
+  },
+  "card": {
+    "id": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+    "revision": 1,
+    "developmentFacetRevision": 1,
+    "board": "Bancada de desenvolvimento",
+    "list": "testando",
+    "title": "[Validação GOAL 001] Leitura determinística Workspace → Forge"
+  },
+  "runId": "d1ac24be-c496-44ec-ab54-c5ad3062ac6f",
+  "result": {
+    "status": "success",
+    "stage": "success",
+    "error": null,
+    "executor": "plugin",
+    "action": "execute",
+    "model": null,
+    "cardRevision": 1,
+    "logs": [
+      {
+        "stage": "queued"
+      },
+      {
+        "stage": "queued"
+      },
+      {
+        "stage": "started"
+      },
+      {
+        "stage": "authorization"
+      },
+      {
+        "stage": "context"
+      },
+      {
+        "stage": "executor"
+      },
+      {
+        "stage": "verification"
+      },
+      {
+        "stage": "success"
+      }
+    ],
+    "verificationMatches": true,
+    "verificationBytes": 207,
+    "outputMatches": true,
+    "fileScopeEvidence": {
+      "reason": "read_only_action_no_diff_capture",
+      "status": "unavailable",
+      "version": 1
+    }
+  },
+  "sourceReceipt": {
+    "card_revision": 1,
+    "executor": "plugin",
+    "action": "execute",
+    "status": "success",
+    "snapshots": {
+      "card_dependencies": {
+        "revision": 0,
+        "contentHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "schemaVersion": 2,
+        "transitiveHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyCount": 0,
+        "transitiveCount": 0
+      }
+    },
+    "model": {
+      "id": null,
+      "status": "not_applicable"
+    },
+    "decision_hash": "db36f9d6ab58a2388d1f7ef6b8fa8f33f22346b12c0427ed46024b8b245d965f",
+    "digest": "ef42b1dac92147f38651bd45ac6f4ad6cf7dd060f072862dba846983fb6da70c"
+  },
+  "facetRevisions": [
+    {
+      "facet": "development",
+      "revision": "1",
+      "content_hash": "8f2aab065f56795d67dcbb27bc3d33b21832c0e306818222a339011a37447742"
+    },
+    {
+      "facet": "management",
+      "revision": "1",
+      "content_hash": "c1a62b4ef325911f6311aba068462e61635ebae83ea3aff90c783c54a16f5e98"
+    }
+  ],
+  "forgeReceipt": {
+    "status": "success",
+    "stage": "success",
+    "card_revision": 1,
+    "dispatch_digest": "ef42b1dac92147f38651bd45ac6f4ad6cf7dd060f072862dba846983fb6da70c",
+    "context_manifest_hash": "4aa481bc4066c0e17d7a41333748aeddd835147ab3aae989b006019e7cc5edee",
+    "prompt_hash": "138d8cba7da45735429dc233f52425fc26eab2845a0b164d2e036c6e9fbee456",
+    "started_at": "2026-12-18T01:43:12.548Z",
+    "finished_at": "2026-12-18T01:43:14.972Z",
+    "executor": "plugin",
+    "model": null
+  },
+  "integrity": {
+    "dispatchMatches": true,
+    "manifestMatches": true,
+    "contextManifestCount": 1
+  },
+  "context": {
+    "id": "edb31e0d-38d7-4a91-bb87-429cd74d2a55",
+    "integrityHash": "4aa481bc4066c0e17d7a41333748aeddd835147ab3aae989b006019e7cc5edee",
+    "contextStatus": "compatible",
+    "compilation": {
+      "schema_version": 1,
+      "policy_version": "orbit-context-compiler/1",
+      "budget": {
+        "safetyMarginRatio": 0.1,
+        "maxEstimatedTokens": 120000,
+        "reservedExternalTokens": 20000,
+        "reservedResponseTokens": 16000,
+        "reservedOperationTokens": 8000,
+        "historyMaxEstimatedTokens": 12000,
+        "documentMaxEstimatedTokens": 32000,
+        "perResourceMaxEstimatedTokens": 24000
+      },
+      "compiled_hash": "138d8cba7da45735429dc233f52425fc26eab2845a0b164d2e036c6e9fbee456",
+      "fingerprint": "9d41613bd50c26c1f413ef05ff7390c124aa1090377e65efe216a17b73276039",
+      "metrics": {
+        "estimated": true,
+        "estimator": "utf8-bytes-upper-bound/1",
+        "omittedBlocks": 0,
+        "partialBlocks": 0,
+        "includedBlocks": 6,
+        "deduplicatedBlocks": 0,
+        "omittedSourceCount": 0,
+        "billableTokensKnown": false,
+        "includedSourceCount": 6,
+        "originalSourceCount": 6,
+        "omittedEstimatedTokens": 0,
+        "compiledEstimatedTokens": 42997,
+        "metadataOnlySourceCount": 0,
+        "availableEstimatedTokens": 90000,
+        "mandatoryEstimatedTokens": 41358,
+        "deduplicatedEstimatedTokens": 0,
+        "configuredMaxEstimatedTokens": 120000,
+        "originalEligibleEstimatedTokens": 42997
+      },
+      "sections": [
+        "task",
+        "rules",
+        "technical",
+        "dependencies",
+        "operations"
+      ],
+      "absent_sections": [
+        "history"
+      ],
+      "warning_count": 3
+    },
+    "knowledgeRetrieval": {
+      "schema_version": 1,
+      "algorithm": "orbit-bm25-lexical/1",
+      "policy_id": "orbit-lexical-retrieval/1",
+      "corpus_hash": "46901c9b064e6cf22cc23b2754f7d5cba659c54aaff97f25cf5b44b059f448ff",
+      "query_hash": "5fc2542756ada3d8409621fadf38d7d5ed4773415f3000671e8dfa68ed062bc9",
+      "selection_fingerprint": "a8c7610fa84d05f2b356342aeceb3a3a5f1bf58f993532535de2f95b4c896018",
+      "status": "matched",
+      "authorized_candidates": 1,
+      "selected_chunks": 1,
+      "included_chunks": 1,
+      "omitted_chunks": 0,
+      "warning_count": 0
+    },
+    "git": {
+      "status": "observed",
+      "base_commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+      "reference": "refs/heads/main"
+    },
+    "sources": [
+      {
+        "id": "host:architecture",
+        "type": "host_policy",
+        "version": "1",
+        "availability": "available"
+      },
+      {
+        "id": "card:65b30c70-c729-4e9e-b949-56c9a45236d1",
+        "type": "demand",
+        "version": "1",
+        "availability": "available"
+      },
+      {
+        "id": "project:configuration",
+        "type": "configuration",
+        "version": null,
+        "availability": "available"
+      },
+      {
+        "id": "file:README.md",
+        "type": "file",
+        "version": null,
+        "availability": "available"
+      },
+      {
+        "id": "file:Data Doc/Knowledge Records/shared/knowledge-reconciliation/1616656882c9fdab840fcfc8b84e95a7bc0c6317dac435c19808b679bb7144d8.json",
+        "type": "knowledge_record",
+        "version": "sha256:30b19993eb0ccf422096923509fbe1f421239ed73f1c02a8b14a381d4e4d03b6",
+        "availability": "available"
+      },
+      {
+        "id": "execution:configuration",
+        "type": "configuration",
+        "version": "1",
+        "availability": "available"
+      },
+      {
+        "id": "plugin:filesystem",
+        "type": "plugin_contract",
+        "version": "1.0.0",
+        "availability": "available"
+      }
+    ]
+  },
+  "observability": {
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "events": [
+      {
+        "id": "workspace:d1ac24be-c496-44ec-ab54-c5ad3062ac6f",
+        "component": "orchestrator",
+        "phase": "workspace_success",
+        "status": "success",
+        "product": "workspace",
+        "duration_ms": 2424,
+        "model": null
+      },
+      {
+        "id": "workspace_validation:d1ac24be-c496-44ec-ab54-c5ad3062ac6f",
+        "component": "independent_validation",
+        "phase": "filesystem_read_verified",
+        "status": "success",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_log:7",
+        "component": "orchestrator",
+        "phase": "workspace_success",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_log:6",
+        "component": "orchestrator",
+        "phase": "workspace_verification",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_tool:5",
+        "component": "tools",
+        "phase": "deterministic_filesystem_read",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_log:5",
+        "component": "orchestrator",
+        "phase": "workspace_executor",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_log:4",
+        "component": "orchestrator",
+        "phase": "workspace_context",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_log:3",
+        "component": "orchestrator",
+        "phase": "workspace_authorization",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_log:2",
+        "component": "orchestrator",
+        "phase": "workspace_started",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_log:1",
+        "component": "orchestrator",
+        "phase": "workspace_queued",
+        "status": "observed",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_lexical:edb31e0d-38d7-4a91-bb87-429cd74d2a55",
+        "component": "lexical",
+        "phase": "retrieval_matched",
+        "status": "recorded",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_knowledge_record:edb31e0d-38d7-4a91-bb87-429cd74d2a55",
+        "component": "knowledge_record_host",
+        "phase": "record_selected",
+        "status": "recorded",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_decision:d1ac24be-c496-44ec-ab54-c5ad3062ac6f",
+        "component": "orchestrator",
+        "phase": "decision_captured",
+        "status": "recorded",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      },
+      {
+        "id": "workspace_compiler:edb31e0d-38d7-4a91-bb87-429cd74d2a55",
+        "component": "context-compiler",
+        "phase": "compiled_manifest",
+        "status": "recorded",
+        "product": "workspace",
+        "duration_ms": null,
+        "model": null
+      }
+    ],
+    "metrics": [
+      {
+        "product": "workspace",
+        "component": "independent_validation",
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "orchestrator",
+        "events": 8,
+        "failures": 0,
+        "knownDurations": 1,
+        "averageDurationMs": 2424
+      },
+      {
+        "product": "workspace",
+        "component": "tools",
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-compiler",
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "knowledge_record_host",
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "lexical",
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "orchestrator",
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      }
+    ]
+  },
+  "observabilityFilters": {
+    "context-compiler": {
+      "status": "available",
+      "events": 1,
+      "metricCount": 1,
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      }
+    },
+    "lexical": {
+      "status": "available",
+      "events": 1,
+      "metricCount": 1,
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      }
+    },
+    "knowledge_record_host": {
+      "status": "available",
+      "events": 1,
+      "metricCount": 1,
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      }
+    },
+    "tools": {
+      "status": "available",
+      "events": 1,
+      "metricCount": 1,
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      }
+    },
+    "independent_validation": {
+      "status": "available",
+      "events": 1,
+      "metricCount": 1,
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      }
+    }
+  },
+  "validation": {
+    "coreGate": "passed",
+    "coreTestsPassed": 448,
+    "coreTestsSkipped": 4,
+    "scaffoldTestsPassed": 9,
+    "oamFocusedTestsPassed": 7,
+    "apiTypecheckAndLint": "forge, workspace, rumo, gastro-oceanica",
+    "workspaceWebTypecheck": "passed",
+    "visualInspection": "not_executed"
+  },
+  "limitations": [
+    "The read-only action did not invoke an AI model or write source files. No full repository diff capture was performed.",
+    "The Card has no dependency links. The transitive dependency snapshot was captured and revalidated, but nonempty graph behavior is covered by earlier focused validation.",
+    "Context Bridge, model routing and integration approval are conditional and were not used by this deterministic run.",
+    "PSR is not promotion-ready because the working tree remains dirty and product-specific differences are retained."
+  ]
+}

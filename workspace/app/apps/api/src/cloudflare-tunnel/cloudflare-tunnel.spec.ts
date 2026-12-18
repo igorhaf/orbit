@@ -10,7 +10,7 @@ import {defaults,parseConfiguration,validateOrigin,ProcessIdentity} from './conf
 import {CloudflaredAdapter,parseVersion,ProcessAdapter} from './cloudflared-adapter';
 import {CloudflaredProcessManager} from './process-manager';
 import {redact} from './redaction';
-import {CloudflareTunnelPlugin} from './cloudflare-tunnel.plugin';
+import {CloudflareTunnelPlugin,canRunCloudflareTunnel} from './cloudflare-tunnel.plugin';
 import type {Db} from '../db';
 import type {SecretVault} from '../secrets';
 const secret='canary-private-token-ABC123';
@@ -103,7 +103,7 @@ test('split logs redact tokens, credentials and auth while enforcing retention',
  const safe=redact('TunnelSecret=abc AccountTag=def https://user:pass@host/path?api_key=key&token=xyz#private');for(const sensitive of ['abc','def','user','pass','xyz','private'])assert.ok(!safe.includes(sensitive));
 });
 test('plugin lifecycle resolves even when persistence is unavailable',async()=>{
- const plugin=new CloudflareTunnelPlugin({one:async()=>{throw new Error('database unavailable');}} as unknown as Db,{} as SecretVault);
+ const plugin=new CloudflareTunnelPlugin({one:async()=>{throw new Error('database unavailable');}} as unknown as Db,{} as SecretVault,'dev');
  await plugin.onModuleInit();await plugin.onModuleDestroy();
 });
 test('stored token uses SecretVault and is never returned by configuration, save or status',async()=>{
@@ -111,7 +111,7 @@ test('stored token uses SecretVault and is never returned by configuration, save
  let row:{id:string;owner_id:string;credentials_encrypted:string;metadata:unknown}|null=null;
  const client=Object.assign(new EventEmitter(),{query:async()=>({rows:[{locked:true}]}),release:()=>{}});
  const db={pool:{connect:async()=>client},one:async(sql:string,params:unknown[])=>{if(sql.startsWith('SELECT enabled'))return null;if(sql.startsWith('SELECT id'))return row;if(sql.startsWith('INSERT')){row={id:'connection',owner_id:String(params[0]),credentials_encrypted:String(params[2]),metadata:JSON.parse(String(params[3]))};return row;}throw new Error('Unexpected query');}};
- const vault=new Vault();const plugin=new CloudflareTunnelPlugin(db as unknown as Db,vault);
+ const vault=new Vault();const plugin=new CloudflareTunnelPlugin(db as unknown as Db,vault,'dev');
  try{
  const saved=await plugin.save('owner',{configuration:config(),token:secret});const stored=row as {credentials_encrypted:string}|null;assert.ok(stored);assert.ok(!stored.credentials_encrypted.includes(secret));assert.deepEqual(vault.open(stored.credentials_encrypted),{token:secret});
  for(const value of [saved,await plugin.configuration('owner'),await plugin.status('owner')])assert.ok(!JSON.stringify(value).includes(secret));
@@ -126,7 +126,7 @@ test('isolated Nest application starts without plugin and with every optional tu
  const manager=new CloudflaredProcessManager(fake);
  const client=Object.assign(new EventEmitter(),{query:async()=>({rows:[{locked:true}]}),release:()=>{}});
  const db={one:async(sql:string)=>sql.startsWith('SELECT enabled')?{enabled:scenario!=='disabled'}:{id:'local',owner_id:'owner',credentials_encrypted:'sealed',metadata:{configuration:config({autoStart:['offline','connected'].includes(scenario)}),runtime:null}},pool:{connect:async()=>client},query:async()=>[{id:'local'}]};
- const plugin=new CloudflareTunnelPlugin(db as unknown as Db,{open:()=>({token:scenario==='incomplete'?'':secret})} as unknown as SecretVault);
+ const plugin=new CloudflareTunnelPlugin(db as unknown as Db,{open:()=>({token:scenario==='incomplete'?'':secret})} as unknown as SecretVault,'dev');
  // Use the real plugin lifecycle and persistence contract with mocked OS and database boundaries.
  Object.assign(plugin,{manager});
  class FixtureModule{}
@@ -156,3 +156,6 @@ test('system ownership never adopts even a previously valid saved identity',asyn
 test('tunnel identity and hostname are saved as reference without accepting URLs or invalid UUIDs',()=>{
  const identity={tunnelName:'Orbita Dev',tunnelId:'204a6bd0-1b1e-408c-a01f-b04359867c6e',publicHostname:'orbit.meadadigital.com'};assert.equal(parseConfiguration(identity).publicHostname,identity.publicHostname);assert.throws(()=>parseConfiguration({publicHostname:'https://orbit.meadadigital.com'}));assert.throws(()=>parseConfiguration({tunnelId:'invalid'}));assert.throws(()=>parseConfiguration({publicHostname:'bad-.example.com'}));
 });
+
+test('Cloudflare Tunnel runtime policy keeps host integration out of Workspace and non-host products',()=>{assert.equal(canRunCloudflareTunnel('dev'),true);assert.equal(canRunCloudflareTunnel('prod'),false);assert.equal(canRunCloudflareTunnel('rumo',true),true);assert.equal(canRunCloudflareTunnel('rumo',false),false);assert.equal(canRunCloudflareTunnel('gastro-oceanica',true),false);assert.equal(canRunCloudflareTunnel('unknown',true),false)});
+test('Cloudflare Tunnel does not initialize polling or read configuration in Workspace',async()=>{let queries=0;const plugin=new CloudflareTunnelPlugin({one:async()=>{queries++;throw new Error('should not read database')}} as unknown as Db,{} as SecretVault,'prod');await plugin.onModuleInit();assert.equal(queries,0);await assert.rejects(plugin.status('root'),/não está disponível neste ambiente/);assert.equal(queries,0);await plugin.onModuleDestroy()});

@@ -4,6 +4,7 @@ import {useCreationAvailability} from '@/plugins/project-boards/use-creation-ava
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { remember } from "@/lib/history";
+import { updateAccountProfile, updateAccountPreference, requestAccountMfaChange, confirmAccountMfaChange, readAccountAvatar, changePushSubscription } from "@/lib/profile-account-flow";
 import { GitProjectSettings } from "@/components/git-project-settings";
 import { DeliveryProjectSettings } from "@/components/delivery-project-settings";
 import {
@@ -199,7 +200,7 @@ export default function ProfilePage() {
   }
   async function updateProfile(body: Record<string, unknown>) {
     try {
-      const account = await send<User>("/account", "PATCH", body);
+      const account = await updateAccountProfile(body);
       setCurrentUser(account);
       setUser(account);
       setName(account.name);
@@ -211,26 +212,16 @@ export default function ProfilePage() {
   }
   async function requestMfaChange(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setMfaBusy(true); setMfaError(""); setMfaMessage("");
-    try { const result=await send<{challenge_id:string;email_hint:string}>("/account/mfa/challenge","POST",{action:mfaEnabled?"disable":"enable",current_password:mfaPassword});setMfaPassword("");setMfaChallengeId(result.challenge_id);setMfaMessage(`Enviamos um código de confirmação para ${result.email_hint}.`); }
+    try { const result=await requestAccountMfaChange(mfaEnabled, mfaPassword);setMfaPassword("");setMfaChallengeId(result.challenge_id);setMfaMessage(`Enviamos um código de confirmação para ${result.email_hint}.`); }
     catch(reason) { setMfaError((reason as Error).message); } finally { setMfaBusy(false); }
   }
   async function confirmMfaChange(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setMfaBusy(true); setMfaError("");
-    try { const result=await send<{enabled:boolean}>("/account/mfa/confirm","POST",{challenge_id:mfaChallengeId,code:mfaCode});setMfaEnabled(result.enabled);setMfaChallengeId("");setMfaCode("");setMfaMessage(result.enabled?"Verificação em duas etapas ativada. A cada login, enviaremos um código para seu e-mail.":"Verificação em duas etapas desativada."); }
+    try { const result=await confirmAccountMfaChange(mfaChallengeId, mfaCode);setMfaEnabled(result.enabled);setMfaChallengeId("");setMfaCode("");setMfaMessage(result.enabled?"Verificação em duas etapas ativada. A cada login, enviaremos um código para seu e-mail.":"Verificação em duas etapas desativada."); }
     catch(reason) { setMfaError((reason as Error).message); } finally { setMfaBusy(false); }
   }
   async function uploadAvatar(file: File | null) {
-    if (!file) return;
-    if (
-      !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
-      file.size > 250000
-    ) {
-      setError("Escolha uma imagem PNG, JPEG ou WebP de até 250 KB.");
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => updateProfile({ avatar_url: String(reader.result) });
-    reader.readAsDataURL(file);
+    readAccountAvatar(file, dataUrl => { void updateProfile({ avatar_url: dataUrl }); }, setError);
   }
   async function uploadBrandIcon(file:File|null){
     if(!file)return;
@@ -249,9 +240,7 @@ export default function ProfilePage() {
     const previousTheme = user?.preferences?.theme || "light";
     if (key === "theme") applyTheme(value as "light" | "dark" | "terroso");
     try {
-      const account = await send<User>("/account/preferences", "PATCH", {
-        [key]: value,
-      });
+      const account = await updateAccountPreference(key, value);
       setCurrentUser(account);
       setUser(account);
       setNotice("Preferências salvas.");
@@ -303,41 +292,15 @@ export default function ProfilePage() {
       await preference("browserNotifications", true);
     else setError("Permissão de notificações não concedida pelo navegador.");
   }
-  function vapidKeyBytes(value: string): ArrayBuffer {
-    const padding = "=".repeat((4 - value.length % 4) % 4);
-    const decoded = atob(value.replace(/-/g, "+").replace(/_/g, "/") + padding);
-    const bytes = new Uint8Array(decoded.length);
-    for (let index = 0; index < decoded.length; index += 1) bytes[index] = decoded.charCodeAt(index);
-    return bytes.buffer;
-  }
   async function togglePushNotifications(enabled: boolean) {
     setPushBusy(true);
     setError("");
     try {
-      if (!("serviceWorker" in navigator) || !("PushManager" in window) || typeof Notification === "undefined")
-        throw new Error("Este navegador não oferece notificações push.");
-      if (!window.isSecureContext) throw new Error("Notificações push exigem HTTPS ou localhost.");
-      if (enabled) {
-        const config = await api<PushConfig>("/notifications/push/config");
-        if (!config.enabled || !config.public_key) throw new Error("O serviço push ainda não está configurado neste ambiente.");
-        const registration = await navigator.serviceWorker.register("/push-worker.js", { scope: "/" });
-        const existing = await registration.pushManager.getSubscription();
-        const permission = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
-        if (permission !== "granted") throw new Error("Permissão de notificações não concedida pelo navegador.");
-        const subscription = existing || await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: vapidKeyBytes(config.public_key) });
-        await send("/notifications/push/subscription", "PUT", subscription.toJSON());
-        setPushSubscribed(true);
-        setNotice("Notificações push ativadas neste navegador.");
-      } else {
-        const registration = await navigator.serviceWorker.getRegistration("/");
-        const existing = await registration?.pushManager.getSubscription();
-        if (existing) {
-          await send("/notifications/push/subscription", "DELETE", { endpoint: existing.endpoint });
-          await existing.unsubscribe();
-        }
-        setPushSubscribed(false);
-        setNotice("Notificações push desativadas neste navegador.");
-      }
+      const subscribed = await changePushSubscription(enabled);
+      setPushSubscribed(subscribed);
+      setNotice(subscribed
+        ? "Notificações push ativadas neste navegador."
+        : "Notificações push desativadas neste navegador.");
     } catch (err) {
       setError((err as Error).message);
     } finally { setPushBusy(false); }

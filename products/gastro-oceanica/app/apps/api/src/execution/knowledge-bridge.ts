@@ -1,6 +1,6 @@
-import {assertContextManifestIntegrity,canonicalContextJson,hashContextValue,hashContextText,type ContextJson,type ContextObject,type ContextSource,type StoredContextManifest} from './context-manifest';
+import {assertContextManifestIntegrity,canonicalContextJson,hashContextText,type ContextJson,type ContextObject,type ContextSource,type StoredContextManifest} from './context-manifest';
 import {prepareKnowledgeCandidates,revalidateKnowledgeCandidates,knowledgePolicyForManifest,projectKnowledgeRetriever} from './knowledge-host';
-import {knowledgeCandidateEvidence,type KnowledgeResult,type KnowledgeRetrievalPolicy} from './knowledge-retrieval';
+import {knowledgeCandidateEvidence,knowledgeCorpusHash,type KnowledgeResult,type KnowledgeRetrievalPolicy} from './knowledge-retrieval';
 import {ProjectRegistry,type Project} from './project-registry';
 
 export type KnowledgeBridgePolicy={schemaVersion:1;maxQueryBytes:number;maxResults:number};
@@ -29,15 +29,15 @@ export async function createKnowledgeBridgeCallback(options:{record:StoredContex
   alive(signal);await options.authorize(signal);alive(signal);currentPolicy();
   const host={projects,project,user:identity.actorId,workspaceId:identity.workspaceId,permissions:options.permissions,signal};
   const catalog=await prepareKnowledgeCandidates(host);alive(signal);
-  const considered=catalog.candidates.map(knowledgeCandidateEvidence),corpusHash=hashContextValue({scope,policy,sources:considered});
-  if(catalog.catalogHash!==captured.catalogHash||catalog.policyHash!==captured.catalogPolicyHash||canonicalContextJson(considered)!==canonicalContextJson(captured.considered)||corpusHash!==captured.corpusHash)throw new Error('O corpus lexical capturado mudou ou perdeu autorização.');
+  const considered=catalog.candidates.map(knowledgeCandidateEvidence),corpusHash=knowledgeCorpusHash(scope,policy,considered,catalog.graph);
+  if(catalog.catalogHash!==captured.catalogHash||catalog.policyHash!==captured.catalogPolicyHash||canonicalContextJson(considered)!==canonicalContextJson(captured.considered)||corpusHash!==captured.corpusHash||canonicalContextJson(catalog.graph??null)!==canonicalContextJson(captured.graph??null))throw new Error('O corpus lexical capturado mudou ou perdeu autorização.');
   await options.authorize(signal);alive(signal);return {catalog,host};
  };
  const initialController=new AbortController(),initial=await compatible(initialController.signal);
  return {candidates:initial.catalog.candidates.map(c=>clone(c.source)),async search(query,limit,signal){
   if(typeof query!=='string'||!query.trim()||Buffer.byteLength(query)>1024||!Number.isSafeInteger(limit)||limit<1||limit>3)throw new Error('Parâmetros de consulta lexical inválidos.');
   const {catalog,host}=await compatible(signal);
-  const result=await retrieval.retrieve({identity,checkout:{approvedRootHash:hashContextText(project.root)},query:{text:query,fields:['dynamic_query'],cardId:identity.cardId,cardRevision:identity.cardRevision},candidates:catalog.candidates,policy:policy as KnowledgeRetrievalPolicy,signal,authorize:async candidate=>{
+  const result=await retrieval.retrieve({identity,checkout:{approvedRootHash:hashContextText(project.root)},query:{text:query,fields:['dynamic_query'],cardId:identity.cardId,cardRevision:identity.cardRevision},candidates:catalog.candidates,relations:catalog.graph?.edges,policy:policy as KnowledgeRetrievalPolicy,signal,authorize:async candidate=>{
    alive(signal);await options.authorize(signal);alive(signal);
    const observed=await projects.revalidateSelection(project,identity.actorId,[candidate.source],{workspaceId:identity.workspaceId});alive(signal);
    const current=observed[0];if(!current)return false;

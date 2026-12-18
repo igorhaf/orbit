@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T09:11:30.519760+00:00",
+  "git": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "method": "Gerador canônico aprovado, links para dependências locais instaladas, PostgreSQL privado 18.7 por socket Unix, build real da API e web, navegação browser real em host sintético.",
+  "firstAttempt": {
+    "observations": {
+      "schemaVersion": 1,
+      "observedAt": "2026-12-18T09:06:39.029Z",
+      "syntheticProduct": true,
+      "sourceVersion": "1.19.89",
+      "sourceCommit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+      "approvalFingerprint": "07fe6d504baeed2a8b997e6e063d1e60d3ab0da11374a05879838d6523f2dad7",
+      "manifestFilesVerified": 26,
+      "enabledPlugins": [],
+      "postgresVersion": "18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+      "isolatedTables": [
+        "host_role_permissions",
+        "host_roles",
+        "host_sessions",
+        "host_user_roles",
+        "host_users"
+      ],
+      "apiBuild": "PASS",
+      "webBuild": "PASS",
+      "checks": {
+        "health": true,
+        "authentication": true,
+        "authorizedRegistryEmpty": true,
+        "unauthenticatedRegistryDenied": true,
+        "optionalRoutesAbsent": true,
+        "browserLogin": true,
+        "browserCompositionEmpty": true,
+        "browserLogout": true
+      },
+      "registered": false
+    },
+    "cleanup": "O encerramento inicial do processo web deixou uma espera por evento já concluído. O PostgreSQL sintético foi encerrado e os dois diretórios temporários foram removidos, e o harness teve sua finalização corrigida."
+  },
+  "final": {
+    "schemaVersion": 1,
+    "observedAt": "2026-12-18T09:10:42.488Z",
+    "syntheticProduct": true,
+    "sourceVersion": "1.19.89",
+    "sourceCommit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "approvalFingerprint": "c636e05b924ac2d086875a30ced1eb04510fe0c180fb3ca7795ba5f99c3f0e44",
+    "manifestFilesVerified": 26,
+    "enabledPlugins": [],
+    "postgresVersion": "18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+    "isolatedTables": [
+      "host_role_permissions",
+      "host_roles",
+      "host_sessions",
+      "host_user_roles",
+      "host_users"
+    ],
+    "apiBuild": "PASS",
+    "webBuild": "PASS",
+    "checks": {
+      "health": true,
+      "authentication": true,
+      "authorizedRegistryEmpty": true,
+      "unauthenticatedRegistryDenied": true,
+      "optionalRoutesAbsent": true,
+      "browserLogin": true,
+      "browserCompositionEmpty": true,
+      "browserLogout": true
+    },
+    "registered": false
+  },
+  "cleanupVerified": true,
+  "coreGate": {
+    "verificationStatus": "passed",
+    "source": {
+      "package": "@orbit/core-source",
+      "packageVersion": "1.19.89",
+      "coreApiVersion": "1.0.1",
+      "pluginApiVersion": 1,
+      "releaseFormat": 1
+    },
+    "scaffold": {
+      "fingerprint": "b63b1e7f7bc42f1bc508c05fddbe66cf89457f357db55bca4ec11cafdbbdc751",
+      "status": "passed"
+    },
+    "commandResults": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "coreTestsPassed": 520,
+    "coreTestsSkipped": 4,
+    "scaffoldTestsPassed": 9
+  },
+  "limitations": [
+    "A prova não registra produto permanente, nem comprova desativação de plugins já ativos em um produto de negócio. O produto gerado contém somente o host de acesso e metadados mínimos.",
+    "As dependências já instaladas foram reutilizadas via link local, sem instalação de rede."
+  ],
+  "files": [
+    {
+      "path": "tools/orbit/minimal-product-smoke.mjs",
+      "sha256": "aaf058e875e150445e282cca5eb1b85db02156a11be8b565be219ec032e7c11e"
+    },
+    {
+      "path": "tools/orbit/generate.mjs",
+      "sha256": "17c41eac66eccd6ddcc0a929b5a94b97629f927a449f41d6826fd5d7164cf108"
+    },
+    {
+      "path": "packages/orbit-core/scaffold/product-manifest.json",
+      "sha256": "1222f4b2b4f19138604c887e72b1bf4e056c06d81fb014d87deff10ac67a60a4"
+    }
+  ]
+}

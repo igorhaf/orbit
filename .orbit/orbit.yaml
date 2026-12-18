@@ -18,6 +18,24 @@ rules:
   - git
 knowledge:
   - architecture
+knowledge_retrieval:
+  graph: true
+  files:
+    - README.md
+    - docs/README.md
+    - docs/project/overview.md
+  relations:
+    - from: file:README.md
+      to: file:docs/README.md
+      kind: depends_on
+    - from: file:README.md
+      to: file:docs/project/overview.md
+      kind: depends_on
+  records:
+    - shared/knowledge-reconciliation
+    - shared/integrated-execution-read
+    - shared/context-governance
+    - shared/deterministic-efficiency
 plugins:
   - filesystem
 permissions:

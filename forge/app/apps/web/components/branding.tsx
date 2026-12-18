@@ -5,7 +5,7 @@ import {api} from '@/lib/api';
 import {NavigationAnnouncer} from './navigation-announcer';
 
 export type AppBrand={app_name:string;icon_kind:'orbit'|'tree_of_life'|'custom';custom_icon_data:string|null;login_tagline:string;login_description:string;login_benefits:string[]};
-const defaultBrand:AppBrand={app_name:"Orbita Forge",icon_kind:'orbit',custom_icon_data:null,login_tagline:"Construir, integrar e validar a plataforma.",login_description:"Engenharia Orbita para core, plugins, contratos e compatibilidade.",login_benefits:["Core e plugins em inspeção", "Contratos e versões visíveis", "Integração entre runtimes"]};
+import {defaultBrand,defaultBrandIcon} from './branding-defaults';
 const BrandContext=createContext<AppBrand>(defaultBrand);
 export function BrandProvider({children}:{children:ReactNode}){
   const [brand,setBrand]=useState<AppBrand>(defaultBrand);
@@ -40,5 +40,6 @@ export function BrandMark({className='h-8 w-8'}:{className?:string}){
     <path d="M11 13c-3-2-2-5 0-5 2 0 3 2 3 4m6 1c-3-3-1-7 1-7s4 4 1 7m7 1c0-3 2-5 4-4 1 2-1 4-4 5M13 20c-3-2-5 0-4 2 1 2 4 1 6 0m12-1c3-3 6-2 6 0-1 2-4 3-7 2" fill="#b30a50"/>
     <path d="M17 12c-3-3-6-2-5 0 1 2 3 3 6 3m9 1c3-3 6-2 5 0-1 2-3 3-6 4m-12 5-5 3m21-3 4 3" fill="#59623b"/>
   </svg>;
+  if(brand.icon_kind==='orbit'&&defaultBrandIcon)return <Image src={defaultBrandIcon} alt="" width={64} height={64} unoptimized className={`${className} rounded object-contain`} />;
   return <span className={`${className} flex items-center justify-center rounded bg-[#0c66e4] text-white`}><svg viewBox="0 0 24 24" aria-hidden="true" className="h-[72%] w-[72%] fill-none stroke-current" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg></span>;
 }

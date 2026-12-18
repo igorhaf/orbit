@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T07:58:23.344597+00:00",
+  "git": {
+    "branch": "main",
+    "head": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+  },
+  "coreSource": "1.19.87",
+  "changes": [
+    "Bootstrap e descoberta MCP unificados para CodexExecutor e CodexAiService, com mesma identidade de processo descendente supervisionado, autenticação de peer e orçamento compilado.",
+    "A execução de prompt técnico só ativa MCP quando host Forge, lease, política homologada e contexto compilado estão presentes, mantendo o bloqueio de checkout isolado e de produto assistivo. Reutilização de sessão não reinicia silenciosamente sem o vínculo.",
+    "Corrige processamento das notificações de inicialização/cancelamento no transporte quando há uma vaga de consulta. O ID do pedido concorrente é preservado na resposta de limite.",
+    "Architecture Registry registra fontes existentes do snapshot externo e cliente HTTP oficial OLX como parciais, refletindo a necessidade de validação externa."
+  ],
+  "isolatedPostgres": {
+    "status": "PASS",
+    "database": "isolated PostgreSQL schema",
+    "provider": "synthetic CLI, real authenticated MCP transport",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "providerCalls": 1,
+    "bridge": "stdio_peer_bound",
+    "usage": {
+      "plan": {
+        "limits": {
+          "input": 160000,
+          "total": 200000,
+          "output": 40000,
+          "attempts": null
+        },
+        "revision": {
+          "attempts": 0,
+          "maxActual": null,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "maxEstimated": null,
+          "priorObserved": null,
+          "priorEstimated": null,
+          "plannedAttempts": 0,
+          "measuredAttempts": 0
+        },
+        "inputEstimate": 72405,
+        "outputReserve": 16000,
+        "schemaVersion": 1
+      },
+      "unit": "provider_tokens",
+      "status": "observed",
+      "observed": {
+        "input": 100,
+        "total": 120,
+        "output": 20,
+        "cachedInput": 40
+      },
+      "budgetStatus": "within_limit",
+      "measuredTurns": 1,
+      "schemaVersion": 1,
+      "completedTurns": 1,
+      "revisionObserved": {
+        "known": {
+          "input": 100,
+          "total": 120,
+          "output": 20,
+          "cachedInput": 40
+        },
+        "status": "observed",
+        "attempts": 1,
+        "measuredAttempts": 1
+      }
+    },
+    "events": [
+      {
+        "phase": "bridge_created",
+        "capability": null,
+        "status": "active",
+        "returned_bytes": 0,
+        "charged_bytes": 0
+      },
+      {
+        "phase": "request_received",
+        "capability": "context.describe",
+        "status": "received",
+        "returned_bytes": 0,
+        "charged_bytes": 0
+      },
+      {
+        "phase": "authorized",
+        "capability": "context.describe",
+        "status": "authorized",
+        "returned_bytes": 0,
+        "charged_bytes": 0
+      },
+      {
+        "phase": "response_prepared",
+        "capability": "context.describe",
+        "status": "ok",
+        "returned_bytes": 1311,
+        "charged_bytes": 1567
+      },
+      {
+        "phase": "delivery_unverified",
+        "capability": "context.describe",
+        "status": "unverified",
+        "returned_bytes": 0,
+        "charged_bytes": 0
+      },
+      {
+        "phase": "response_emitted",
+        "capability": "context.describe",
+        "status": "ok",
+        "returned_bytes": 1311,
+        "charged_bytes": 1567
+      },
+      {
+        "phase": "closed",
+        "capability": null,
+        "status": "closed",
+        "returned_bytes": 0,
+        "charged_bytes": 0
+      }
+    ],
+    "oam": {
+      "status": "available",
+      "events": [
+        {
+          "phase": "closed",
+          "status": "closed",
+          "component": "context-bridge"
+        },
+        {
+          "phase": "response_emitted",
+          "status": "ok",
+          "component": "context-bridge"
+        },
+        {
+          "phase": "delivery_unverified",
+          "status": "unverified",
+          "component": "context-bridge"
+        },
+        {
+          "phase": "response_prepared",
+          "status": "ok",
+          "component": "context-bridge"
+        },
+        {
+          "phase": "authorized",
+          "status": "authorized",
+          "component": "context-bridge"
+        },
+        {
+          "phase": "request_received",
+          "status": "received",
+          "component": "context-bridge"
+        },
+        {
+          "phase": "bridge_created",
+          "status": "active",
+          "component": "context-bridge"
+        }
+      ]
+    },
+    "filePreserved": true,
+    "idempotencyVerified": true,
+    "modelConfirmed": true
+  },
+  "focusedTests": {
+    "passed": 47,
+    "failed": 0,
+    "skipped": 1
+  },
+  "coreGate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "coreTestsPassed": 518,
+    "coreTestsSkipped": 4,
+    "scaffoldTestsPassed": 9
+  },
+  "restrictions": [
+    "A prova integrada usa CLI sintético local; transporte MCP, processos supervisores, worker, manifesto, orçamento, consulta e auditoria SQL reais em schema descartável. Os 120 tokens são valores do cliente sintético, e não consumo externo.",
+    "A revisão automática bloqueou o teste com provedor real devido ao risco de egress de contexto do repositório. A execução histórica permanece em opt-in do host; flags Forge para prompts históricos estavam 0 durante esta etapa. O fluxo Card moderno já teve prova externa anterior.",
+    "Nenhum arquivo, credencial ou dado de produto foi alterado pela prova. Sem alteração de regra de negócio Gastro ou conexão real OLX."
+  ],
+  "files": [
+    {
+      "path": "packages/orbit-core/src/execution/codex-context-bridge.ts",
+      "sha256": "278fca23e50e39cdb4ed9a6351d290199606227750b5e342947f1602d0b3abe9"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/codex-executor.ts",
+      "sha256": "82c106ae97d2e2cee4b5b57b83367571f4ae069d83d7bb58c06aa97104cb7cdd"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-adapter.ts",
+      "sha256": "16f7c81c380631d2172b91bb3a16feba48ec35433cb0ed86529110594b0ec7dd"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-mcp.spec.ts",
+      "sha256": "78fd6d63e395cbd324ce7d95c3ea6560c9a099199c6c3b67a1794e68d4d23791"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "sha256": "e6e0309f27387483c6c8458505ac9ef6a8715e062b0069fe695c327693dbc243"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/codex-provider.policy.spec.ts",
+      "sha256": "3c34213f59b1cdc07623f2c475cf037fc503da2e2d4a3892a349fb4e27bd6990"
+    },
+    {
+      "path": "packages/orbit-core/package.json",
+      "sha256": "cc3bd3bd754eb14bb95058009b871fd6a79fab11445b0c5eabd8712e7bb53cf4"
+    },
+    {
+      "path": "packages/orbit-core/scaffold/product-manifest.json",
+      "sha256": "82ac78d84f93801ee946c572652c2798eea8d62ac75f4132a1becf0da0b7e2e2"
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "b8c317ec7559cc89c90b21aafc6957b35958c5bd2aede2e7b9cd12a1a95bee99"
+    },
+    {
+      "path": "workspace/app/apps/web/public/architecture-registry.json",
+      "sha256": "0e87205b6d87be3f0347a010cf10cd693d461d3806f4da1581327c6771197bd1"
+    },
+    {
+      "path": "Data Doc/ARCHITECTURE_DIAGRAMS.md",
+      "sha256": "4d372c3b2774879ab986a43cba4c0f5632961ff0e8df8f30cedee531dc6771ca"
+    }
+  ]
+}

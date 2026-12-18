@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "suiteSha256": "a02d65cb35d80454fc08b7561b5c503c98f8df3a688707df425d11a909625284",
+  "baseline": "observed-v1",
+  "candidates": [
+    {
+      "id": "observed-v1",
+      "cases": [
+        {
+          "caseId": "codex-mcp-code",
+          "provenance": "real-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+            "sha256": "59bfec837b5b04056f1c17aa0e991157db1256a1a4d71d438d396f5604bf57ee",
+            "pointer": ""
+          },
+          "modelPointer": "/result/model",
+          "agentPointer": "/card/agent",
+          "inputFingerprintPointer": "/forgeReceipt/prompt_hash",
+          "runIdPointer": "/runId"
+        },
+        {
+          "caseId": "historical-provider-text",
+          "provenance": "real-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_PROMPT_ENGINE_RECONCILIATION_EVIDENCE.json",
+            "sha256": "fcebceaed0172a6263d383ece1ee9b8487858d5669340acdce19cd4b54462926",
+            "pointer": "/liveProvider"
+          },
+          "modelPointer": "/model",
+          "effortPointer": "/effort",
+          "usagePointer": "/receipt"
+        },
+        {
+          "caseId": "rumo-assistant-result",
+          "provenance": "real-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_OPERATIONAL_AGENTS_EVIDENCE.json",
+            "sha256": "5bef1e70c277d51ceeabcb272f962559660d2e43fb5bd13502ea6b623e4c54e0",
+            "pointer": "/isolatedActualProvider"
+          },
+          "modelPointer": "/model",
+          "effortPointer": "/effort"
+        },
+        {
+          "caseId": "revision-budget-real",
+          "provenance": "real-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json",
+            "sha256": "39785fc03a2328aa452d19a1f274631a425872c1a9b51ebaf04828a86f95282a",
+            "pointer": "/liveProviderExecution"
+          },
+          "modelPointer": "/model",
+          "usagePointer": "/usage"
+        },
+        {
+          "caseId": "principal-agent-selection",
+          "provenance": "synthetic-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_PROMPT_ENGINE_RECONCILIATION_EVIDENCE.json",
+            "sha256": "fcebceaed0172a6263d383ece1ee9b8487858d5669340acdce19cd4b54462926",
+            "pointer": "/isolatedForge"
+          },
+          "agentPointer": "/principal/agentId",
+          "modelPointer": "/model/selected",
+          "usagePointer": "/usage"
+        },
+        {
+          "caseId": "explicit-capacity-escalation",
+          "provenance": "synthetic-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json",
+            "sha256": "39785fc03a2328aa452d19a1f274631a425872c1a9b51ebaf04828a86f95282a",
+            "pointer": "/isolatedExecution"
+          },
+          "modelPointer": "/second/model/id",
+          "usagePointer": "/second/usage"
+        },
+        {
+          "caseId": "historical-mcp-context",
+          "provenance": "synthetic-provider",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_PROMPT_MCP_EVIDENCE.json",
+            "sha256": "6477e87ecf1c9583fd3d9f45bfff3fdf7cded9e7aef8f1609ee827c46ed0e9f3",
+            "pointer": "/isolatedPostgres"
+          },
+          "modelPointer": "/model",
+          "effortPointer": "/effort",
+          "usagePointer": "/usage"
+        },
+        {
+          "caseId": "graph-context-no-provider",
+          "provenance": "deterministic",
+          "evidence": {
+            "path": "Data Doc/GOAL_001_GRAPH_RAG_EVIDENCE.json",
+            "sha256": "8062785b2f799f339a0872e6ef0177f6be12ee4f542f18964574d58a396d15e9",
+            "pointer": "/isolatedPostgres"
+          },
+          "runIdPointer": "/runId"
+        }
+      ]
+    }
+  ]
+}
