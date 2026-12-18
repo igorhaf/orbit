@@ -17,6 +17,11 @@ agent_resolution:
       knowledge:
         reference: shared/context-governance
         terms: [Bridge, autorização]
+execution_recovery:
+  max_attempts: 4
+  specialists:
+    review-code: [qa, forge-reviewer]
+    implement-feature: [developer, forge-reconciler]
 skills:
   - implement-feature
   - create-tests

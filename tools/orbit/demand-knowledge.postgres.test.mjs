@@ -27,7 +27,7 @@ test('Cards dependency knowledge is scoped, versioned and recovered by OKE and B
     const bin = process.env.ORBIT_TEST_PG16_BIN || execFileSync('pg_config', ['--bindir'], { encoding: 'utf8', timeout: 5000 }).trim(), pg = (name, args) => execFileSync(join(bin, name), args, { cwd: dir, env: { PATH: '/usr/bin:/bin', HOME: dir, LC_ALL: 'C', TZ: 'UTC' }, encoding: 'utf8', timeout: 30000, stdio: 'pipe' });
     let pool, started = false;
     try {
-        pg('initdb', ['-D', data, '-U', 'fixture', '-A', 'trust', '--encoding=UTF8', '--locale=C', '--no-instructions']);
+        pg('initdb', ['-D', data, '-U', 'fixture', '-A', 'trust', '--encoding=UTF8', '--locale=C', '--no-instructions', '--no-sync']);
         pg('pg_ctl', ['-D', data, '-l', join(dir, 'server.log'), '-w', '-t', '20', '-o', '-k ' + socket + ' -p ' + port + " -c listen_addresses='' -c fsync=off", 'start']);
         started = true;
         pool = new Pool({ host: socket, port, user: 'fixture', database: 'postgres', password: 'fixture-unused', ssl: false, max: 4, connectionTimeoutMillis: 3000, options: '-c statement_timeout=5000' });

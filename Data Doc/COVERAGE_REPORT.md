@@ -87097,3 +87097,8 @@ Cobertura de sub-requisitos **93/104 (89,4%)**, 11 parciais. Sete são predomina
 ## GOAL - 001 — Reutilização operacional do OKE (2026-12-18)
 
 Fechados 15.7 (Knowledge Bridge) e 39.7 (consumo operacional do OKE), com evidência real de seleção, geração, impacto, validação e atualização arquitetural. A matriz comprova 95/104 sub-requisitos, 25/67 seções principais e 22/22 etapas integradas. Cinco de nove sub-requisitos pendentes são predominantemente determinísticos. Cobertura condicional 96,2%; 16 registros OKE precisam de revisão das fontes. [Recibo operacional](<GOAL_001_OPERATIONAL_KNOWLEDGE_RUNTIME_RECEIPT.json>) · [Gate](<GOAL_001_OPERATIONAL_KNOWLEDGE_GATE_RECEIPT.json>).
+
+
+## Grafo funcional e observabilidade por Card e produto — 2026-12-18
+
+Sub-requisitos 16.6, 44.3 e 44.4 validados com registros funcionais vigentes, consulta real de impacto no Workspace, agregados dos quatro bancos operacionais, trajetória real assistida e fixtures PostgreSQL de recibos conhecidos e desconhecidos. O gate Core 1.19.142 aprovou 548 testes, quatro skips, zero falhas; UI 1.4.154 verificou os quatro typechecks Web. O Registry possui 124 componentes, 243 relações e 25 fluxos. A cobertura é 98/104 (94,2%), 27/67 seções, 22/22 etapas integradas. Restam regressão integral, recuperação progressiva e fechamento documental. [Evidência](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>) · [Gate](<GOAL_001_FUNCTIONAL_GRAPH_GATE_RECEIPT.json>) · [Registros funcionais](<GOAL_001_FUNCTIONAL_GRAPH_FUNCTIONAL_KR_RECEIPT.json>).

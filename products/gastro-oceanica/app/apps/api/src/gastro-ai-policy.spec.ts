@@ -66,7 +66,7 @@ test('Gastro production composition enforces the AI-free registry, Planner and r
   assert.match(source, /assertGastroAiRegistryPolicy\(registry\)/);
   assert.match(source, /new PlannerPlugin\(db,features,undefined,projects\)/);
   assert.match(source, /app\.get\(CodexAiService\)\.setAvailability\(\(\)=>false\)/);
-  assert.match(source, /isGastroAiRoute\(path\)\?'ai':plugins\.routePlugin\(path\)/);
+  assert.match(source, /resolveHostPluginRoute\(plugins,path,\{override:isGastroAiRoute\(path\)\?'ai':undefined\}\)/);
   assert.match(promptSessions, /async onModuleInit\(\)\{\s*if\(String\(orbitContextRuntime\)==='gastro-oceanica'\)return;/);
   assert.match(promptSessions, /private async maintainAiQueues\(\)\{\s*if\(String\(orbitContextRuntime\)==='gastro-oceanica'\)return;/);
 });

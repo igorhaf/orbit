@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "81d7e64acfdac3b8b521a963a90cf932993dd0b2",
-  "coreSourceVersion": "1.19.139",
+  "sourceCommit": "1357b7c31389101c7d700b53afe295fc1bc6b863",
+  "coreSourceVersion": "1.19.142",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -5955,8 +5955,65 @@
         }
       ],
       "status": "current"
+    },
+    {
+      "id": "grafo-funcional-revisado",
+      "pluginIds": [
+        "cards",
+        "ai"
+      ],
+      "statement": "O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-record-contract.js",
+          "line": 101,
+          "sha256": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "line": 207,
+          "sha256": "231eaa16fb330c93cfdbaa6301fa403a37c7bc815dfff86b618c6e9a44722405",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+          "line": 132,
+          "sha256": "e9f0540c6c07c71def787c6fb6b09d58ff48b35a2709f601b88b1c87862bf06c",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "monitoramento-agregados-ia",
+      "pluginIds": [
+        "ai"
+      ],
+      "statement": "O monitoramento de produto apresenta contagens de filas por rota de execução conhecida, operações do diário de IA, falhas, tokens efetivamente medidos e execuções de agentes, com dados agregados do próprio ambiente. O plugin de IA governa a disponibilidade das métricas assistivas; fontes indisponíveis e modo desconhecido mantêm indicação explícita.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/monitoring.ts",
+          "line": 114,
+          "sha256": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/monitoring.ts",
+          "line": 121,
+          "sha256": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-ui/src/components/product-operations-panel.tsx",
+          "line": 27,
+          "sha256": "ceb976a7262256b62aa01fc38599bbba13541e969bb8a67f50b03798bcbf2b11",
+          "status": "current"
+        }
+      ],
+      "status": "current"
     }
   ],
-  "fingerprint": "e162bfc3b0de0c55084cd8fb372d09855476ad752f635b45c5b69fe66e6972c6",
-  "capturedAt": "2026-12-18T19:00:31.740Z"
+  "fingerprint": "7b9c653992660e9f271d90df570359204e919a6817fff35d05ceff97408051c3",
+  "capturedAt": "2026-12-18T19:39:49.762Z"
 }

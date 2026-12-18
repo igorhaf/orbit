@@ -9,7 +9,7 @@ import {PoolClient} from 'pg';
 import {Db} from '../db';
 import {ExecutionConfig,ExecutionResult,Output} from './types';
 import {redact,scrub} from './security';
-export type Run={worker_id?:string|null;card_revision?:number|null;id:string;card_id:string;project_id:string;user_id:string;agent:string|null;executor:string;action:string;status:string;stage:string;input:{config:ExecutionConfig;card:{id:string;title:string;description?:string;card_revision?:number};development_facet?:DevelopmentFacetSnapshot;resources?:unknown;checkout_request?:IsolatedCheckoutRequest;context_manifest_id?:string;selected_model?:string|null;execution_decision?:unknown;execution_snapshots?:Record<string,unknown>};cancel_requested:boolean};
+export type Run={worker_id?:string|null;card_revision?:number|null;id:string;card_id:string;project_id:string;user_id:string;agent:string|null;executor:string;action:string;status:string;stage:string;input:{config:ExecutionConfig;card:{id:string;title:string;description?:string;card_revision?:number};development_facet?:DevelopmentFacetSnapshot;resources?:unknown;checkout_request?:IsolatedCheckoutRequest;context_manifest_id?:string;selected_model?:string|null;requested_model?:string|null;execution_decision?:unknown;execution_snapshots?:Record<string,unknown>;execution_recovery?:import('./execution-recovery').RecoveryAttempt;recovery_policy?:import('./execution-recovery').RecoveryPolicy};cancel_requested:boolean};
 
 export class RunRepository {
   readonly workerId=`orbit-core:${process.pid}:${randomUUID()}`;

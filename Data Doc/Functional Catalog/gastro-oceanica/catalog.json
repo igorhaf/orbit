@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "gastro-oceanica",
   "directory": "Data Doc/Functional Catalog/gastro-oceanica",
-  "sourceCommit": "81d7e64acfdac3b8b521a963a90cf932993dd0b2",
-  "coreSourceVersion": "1.19.139",
+  "sourceCommit": "1357b7c31389101c7d700b53afe295fc1bc6b863",
+  "coreSourceVersion": "1.19.142",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -7265,8 +7265,36 @@
         }
       ],
       "status": "current"
+    },
+    {
+      "id": "grafo-funcional-revisado",
+      "pluginIds": [
+        "cards"
+      ],
+      "statement": "O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-record-contract.js",
+          "line": 101,
+          "sha256": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "line": 207,
+          "sha256": "231eaa16fb330c93cfdbaa6301fa403a37c7bc815dfff86b618c6e9a44722405",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+          "line": 132,
+          "sha256": "e9f0540c6c07c71def787c6fb6b09d58ff48b35a2709f601b88b1c87862bf06c",
+          "status": "current"
+        }
+      ],
+      "status": "current"
     }
   ],
-  "fingerprint": "bb75d003f041bc78c530fee42dae7f15d9b7f3ebb230202e86556a5747115053",
-  "capturedAt": "2026-12-18T19:00:31.614Z"
+  "fingerprint": "6dcd73e9efcf41fdaaad1a9fdc6e8677af1a67d640ed2adb5e94fb08d21614cd",
+  "capturedAt": "2026-12-18T19:39:49.690Z"
 }

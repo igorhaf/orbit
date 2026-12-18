@@ -1,6 +1,6 @@
 # Catálogo funcional · rumo
 
-Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.139. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.142. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/rumo/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -337,4 +337,12 @@ A promoção de uma descoberta de execução exige política editorial vigente, 
 ### embeddings-locais-assistivos
 
 O provedor semântico configurado como local aceita apenas endpoint loopback autenticado, usa modelo e dimensão fixados, aplica limiares de confiança e mantém o cache de vetores segregado por Grupo, plugin e coleção. A seleção semântica de agentes exige margem de confiança. Fontes packages/orbit-core/src/plugins/ai/embeddings.ts:10; packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts:100; packages/orbit-core/src/plugins/ai/agent-suggestion.ts:30.
+
+### grafo-funcional-revisado
+
+O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:207; packages/orbit-core/src/execution/knowledge-retrieval.ts:132.
+
+### monitoramento-agregados-ia
+
+O monitoramento de produto apresenta contagens de filas por rota de execução conhecida, operações do diário de IA, falhas, tokens efetivamente medidos e execuções de agentes, com dados agregados do próprio ambiente. O plugin de IA governa a disponibilidade das métricas assistivas; fontes indisponíveis e modo desconhecido mantêm indicação explícita. Fontes packages/orbit-core/src/monitoring.ts:114; packages/orbit-core/src/monitoring.ts:121; packages/orbit-ui/src/components/product-operations-panel.tsx:27.
 

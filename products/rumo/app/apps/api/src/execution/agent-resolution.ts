@@ -9,12 +9,12 @@ export type SemanticAgentCandidate={id:string;text:string};
 export type SemanticAgentSuggestion={id:string;score:number;margin:number};
 export interface AgentSemanticSuggester {suggest(demand:string,candidates:readonly SemanticAgentCandidate[]):Promise<SemanticAgentSuggestion|null>}
 export type AgentHistory={runId:string;projectId:string;agent:string;cardRevision:number};
-export type AgentResolutionAttempt={strategy:AgentResolutionStrategy|'pinned';outcome:'selected'|'no_match'|'unavailable'|'rejected'|'not_applicable'};
+export type AgentResolutionAttempt={strategy:AgentResolutionStrategy|'pinned'|'recovery_specialist';outcome:'selected'|'no_match'|'unavailable'|'rejected'|'not_applicable'};
 export type AgentKnowledgeEvidence={reference:string;revision:number;digest:string;recordHash:string;catalogPolicyHash:string};
 export type AgentResolutionReceipt={
   schemaVersion:1;
   agentId:string|null;
-  strategy:AgentResolutionStrategy|'pinned'|'unassigned';
+  strategy:AgentResolutionStrategy|'pinned'|'unassigned'|'recovery_specialist';
   reason:string;
   policyHash:string;
   documentHash:string|null;
@@ -32,7 +32,7 @@ export function principalAgentHistorySql(mode:'pinned'|'previous'){
   const filter=mode==='pinned'?'card_revision=$2':'project_id=$2 AND card_revision<$3';
   const order=mode==='pinned'?'created_at,id':'card_revision DESC,finished_at DESC NULLS LAST,id DESC';
   return `WITH candidates AS (
-    SELECT id,project_id,agent,card_revision,created_at,finished_at,status FROM card_runs
+    SELECT id,project_id,COALESCE(input #>> '{execution_recovery,principalAgent}',agent) AS agent,card_revision,created_at,finished_at,status FROM card_runs
     WHERE card_id=$1 AND agent IS NOT NULL AND ${filter}
       ${mode==='pinned'?"AND (input->'execution_decision'->'principalAgent') ? 'strategy'":"AND status='success'"}
     UNION ALL
@@ -146,4 +146,19 @@ export async function resolveExecutionAgent(input:{
     attempts.push({strategy,outcome:ids.length?'rejected':'no_match'});
   }
   return selected('unassigned',executor==='codex'?'no_authorized_agent':'deterministic_executor',null);
+}
+
+/** A recovery specialist must be a registered, action-compatible agent with
+ * authority for the complete existing demand scope. The principal remains pinned. */
+export async function authorizedRecoverySpecialist(project:Project,config:ExecutionConfig,id:string,document:(id:string)=>Promise<DocumentResource>):Promise<DocumentResource|null>{
+  if(!identifier(id)||!project.resources.some(resource=>resource.kind==='agents'&&resource.id===id))return null;
+  let agent:DocumentResource;
+  try{agent=await document(id);}catch{return null;}
+  const permissions=agent.metadata.permissions;
+  if(agent.id!==id||agent.kind!=='agents'||!Array.isArray(permissions)||config.permissions.some(permission=>!permissions.includes(permission))||agent.metadata.executor!=='codex'||agent.metadata.action!==config.action)return null;
+  return agent;
+}
+
+export function specialistRecoveryResolution(project:Project,boardId:string,agent:DocumentResource,previous:AgentHistory):AgentResolutionReceipt{
+  return {schemaVersion:1,agentId:agent.id,strategy:'recovery_specialist',reason:'authorized_recovery_specialist',policyHash:hashContextValue(agentResolutionPolicy(project.config,boardId)),documentHash:agent.hash,sourceRunId:previous.runId,sourceCardRevision:previous.cardRevision,semanticScore:null,semanticMargin:null,attempts:[{strategy:'recovery_specialist',outcome:'selected'}]};
 }

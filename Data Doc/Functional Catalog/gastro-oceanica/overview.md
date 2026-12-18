@@ -1,6 +1,6 @@
 # Catálogo funcional · gastro-oceanica
 
-Identidade gastro-oceanica, contrato Core 1.0.1, fonte compartilhada 1.19.139. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade gastro-oceanica, contrato Core 1.0.1, fonte compartilhada 1.19.142. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/gastro-oceanica/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -316,4 +316,8 @@ O lançamento financeiro é administrativo interno. A liquidação controla a li
 ### relatorios-agenda
 
 O relatório de consultas realizadas agrega estados completed; o relatório de ausências utiliza no_show e agrupamento por paciente. As consultas de relatório trabalham com Grupo não arquivado e intervalo validado. Fontes products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts:100; products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts:104; products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts:394.
+
+### grafo-funcional-revisado
+
+O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:207; packages/orbit-core/src/execution/knowledge-retrieval.ts:132.
 

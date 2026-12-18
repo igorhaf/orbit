@@ -29,7 +29,7 @@ type MonitoringSnapshot = {
     aiEnabled?: boolean;
     aiActivity?: ProductMonitoringSummary['aiActivity'];
     agentOperations?: ProductMonitoringSummary['agentOperations'];
-    queues: { status: string; byKindAndStatus: Array<{ kind: string; status: string; count: number; average_duration_ms: number }> };
+    queues: { status: string; byKindAndStatus: Array<{ kind: string; status: string; count: number; average_duration_ms: number; deterministic?: number; assisted?: number; unknown?: number }> };
     backups: { status: string; byKindAndStatus: Array<{ kind: string; status: string; count: number }> };
     blindedAccesses: { status: string; count: number };
     documentEvents: { status: string; count: number };

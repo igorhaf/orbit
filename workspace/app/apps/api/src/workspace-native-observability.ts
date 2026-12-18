@@ -1,5 +1,5 @@
 import type {Db} from './db';
-import {contextTransferEventsSql,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,modelCostReceiptsCtes,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
+import {contextTransferEventsSql,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 
 export type NativeObservabilityFilters={cardId?:string;runId?:string;component?:string;agent?:string;model?:string;hours:number;cardScope?:string[];operationMode?:ObservabilityOperationMode;subsystem?:ObservabilitySubsystem};
 
@@ -20,6 +20,8 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
         ${agentResolutionEventsSql('workspace')}
         UNION ALL
         ${modelBudgetEventsSql('workspace')}
+        UNION ALL
+        ${recoveryEventsSql('workspace')}
         UNION ALL
         ${operationalAgentEventsSql('workspace')}
         UNION ALL

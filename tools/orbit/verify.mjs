@@ -52,7 +52,7 @@ export function milestoneChecks(impactChecks, runtimes, { focused = false } = {}
   return [...new Map(checks.map(check => [check.id, check])).values()];
 }
 
-function run(command, cwd, timeout = 300_000, environment = {}) {
+export function run(command, cwd, timeout = 300_000, environment = {}) {
   return new Promise(done => {
     const start = Date.now();
     const child = spawn(command[0], command.slice(1), { cwd, shell: false, env: { ...process.env, ...environment }, stdio: ['ignore', 'pipe', 'pipe'], detached: process.platform !== 'win32' });

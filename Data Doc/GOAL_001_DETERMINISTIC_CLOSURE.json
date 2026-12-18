@@ -1,43 +1,19 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-18T19:06:00.004789+00:00",
+  "capturedAt": "2026-12-18T19:46:57.868380+00:00",
   "matrix": "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
   "assessment": "Classificação de estratégia para fechamento de sub-requisitos, não estimativa ponderada de esforço nem garantia de consumo de tokens. A revisão técnica ainda é necessária nos itens determinísticos; resultados somente serão validados por evidência real. As seções principais podem conter outras condições que não se reduzem aos sub-requisitos.",
   "totalSubRequirements": 104,
-  "alreadyValidated": 95,
-  "remaining": 9,
+  "alreadyValidated": 98,
+  "remaining": 6,
   "counts": {
     "predominantly-deterministic": 5,
     "external-semantic": 0,
-    "mixed": 4
+    "mixed": 1
   },
-  "remainingDeterministicPercent": 55.6,
-  "conditionalValidatedPercent": 96.2,
+  "remainingDeterministicPercent": 83.3,
+  "conditionalValidatedPercent": 99.0,
   "items": [
-    {
-      "id": "16.6",
-      "title": "Context Graph",
-      "status": "PARCIAL",
-      "classification": "mixed",
-      "reason": "Relações estáticas podem ser extraídas; relações de domínio exigem interpretação.",
-      "remaining": "Integrar relações semânticas e demais domínios ainda não declarados; dependências dinâmicas e eventos externos requerem outras evidências."
-    },
-    {
-      "id": "44.3",
-      "title": "Observabilidade por Card",
-      "status": "PARCIAL",
-      "classification": "mixed",
-      "reason": "Métricas e filtros determinísticos; custo e variantes assistidas dependem de execução real.",
-      "remaining": "Completar custos e testes ao vivo para o percurso assistido e todas as variantes."
-    },
-    {
-      "id": "44.4",
-      "title": "Dashboards de produto",
-      "status": "PARCIAL",
-      "classification": "mixed",
-      "reason": "Componentes e integração local determinísticos; algumas integrações externas exigem validação específica.",
-      "remaining": "Integrações e telas assistivas restantes quando pertinentes."
-    },
     {
       "id": "50.15",
       "title": "Regressão integral",

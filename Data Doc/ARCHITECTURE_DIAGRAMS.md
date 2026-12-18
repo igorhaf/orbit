@@ -194,7 +194,7 @@ flowchart LR
   dependency_snapshot["Snapshot transitivo de dependências\n(implemented)"]
   orchestrator["Execution Orchestrator\n(partial)"]
   card_succession["Sucessão de demandas\n(partial)"]
-  context_graph["Context Graph\n(partial)"]
+  context_graph["Context Graph\n(implemented)"]
   knowledge_impact["Impacto de fontes de conhecimento\n(implemented)"]
   pcr["Project Context Registry\n(partial)"]
   diff["Diff Analyzer\n(partial)"]
@@ -215,6 +215,7 @@ flowchart LR
   cvm --> card_succession
   card_succession --> pce
   context_graph --> knowledge_impact
+  context_graph --> pce
   card_dependencies --> pcr
   pcr --> context_graph
   diff --> pce
@@ -238,7 +239,7 @@ flowchart LR
   class dependency_snapshot implemented
   class orchestrator partial
   class card_succession partial
-  class context_graph partial
+  class context_graph implemented
   class knowledge_impact implemented
   class pcr partial
   class diff partial
@@ -311,10 +312,12 @@ flowchart LR
   semantic["Semantic Retrieval\n(implemented)"]
   manifest["Context Manifest\n(implemented)"]
   versioned["Versioned RAG\n(implemented)"]
-  context_graph["Context Graph\n(partial)"]
-  graph["GraphRAG\n(partial)"]
+  context_graph["Context Graph\n(implemented)"]
+  graph["GraphRAG\n(implemented)"]
   card_dependencies["Cards Dependency Store\n(partial)"]
   pcr["Project Context Registry\n(partial)"]
+  knowledge_records["Registros versionados de conhecimento\n(implemented)"]
+  plugins["Plugins\n(implemented)"]
   index --> lexical
   lexical --> hybrid
   hybrid --> ce
@@ -324,8 +327,12 @@ flowchart LR
   versioned --> ce
   context_graph --> graph
   graph --> hybrid
+  semantic --> graph
+  graph --> ce
   card_dependencies --> pcr
   pcr --> context_graph
+  knowledge_records --> context_graph
+  plugins --> context_graph
   classDef implemented fill:#dcfff1,stroke:#22a06b,color:#172b4d
   classDef partial fill:#fff7d6,stroke:#f5cd47,color:#172b4d
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
@@ -336,10 +343,12 @@ flowchart LR
   class semantic implemented
   class manifest implemented
   class versioned implemented
-  class context_graph partial
-  class graph partial
+  class context_graph implemented
+  class graph implemented
   class card_dependencies partial
   class pcr partial
+  class knowledge_records implemented
+  class plugins implemented
 ```
 
 ## Agent Registry e resolução
@@ -554,7 +563,7 @@ flowchart LR
   tests_evidence["Testes e evidências\n(implemented)"]
   card_dependencies["Cards Dependency Store\n(partial)"]
   pcr["Project Context Registry\n(partial)"]
-  context_graph["Context Graph\n(partial)"]
+  context_graph["Context Graph\n(implemented)"]
   discovery_journal["Discovery Journal\n(implemented)"]
   discovery_review["Discovery Review\n(implemented)"]
   scaffold["Core Scaffold\n(implemented)"]
@@ -596,7 +605,7 @@ flowchart LR
   class tests_evidence implemented
   class card_dependencies partial
   class pcr partial
-  class context_graph partial
+  class context_graph implemented
   class discovery_journal implemented
   class discovery_review implemented
   class scaffold implemented
@@ -619,6 +628,7 @@ flowchart LR
   rumo_native_runs["Execuções locais do Rumo\n(partial)"]
   gastro_native_runs["Execuções locais do Gastro\n(partial)"]
   orchestrator["Execution Orchestrator\n(partial)"]
+  controlled_recovery["Recuperação controlada\n(implemented)"]
   prompt_engine["Prompt Engine\n(partial)"]
   delivery["Delivery Pipeline\n(partial)"]
   card_dependencies["Cards Dependency Store\n(partial)"]
@@ -635,7 +645,9 @@ flowchart LR
   oke["Orbita Knowledge Engine\n(partial)"]
   diff["Diff Analyzer\n(partial)"]
   architecture["Architecture Registry\n(partial)"]
-  dashboard["Dashboard\n(partial)"]
+  dashboard["Dashboard\n(implemented)"]
+  rumo["Rumo\n(implemented)"]
+  gastro["Gastro Oceânica\n(implemented)"]
   core --> forge
   forge --> telemetry
   telemetry --> oam
@@ -645,6 +657,7 @@ flowchart LR
   rumo_native_runs --> telemetry
   gastro_native_runs --> telemetry
   orchestrator --> telemetry
+  controlled_recovery --> telemetry
   prompt_engine --> telemetry
   delivery --> telemetry
   card_dependencies --> telemetry
@@ -662,6 +675,10 @@ flowchart LR
   diff --> telemetry
   architecture --> oam
   oam --> dashboard
+  forge --> dashboard
+  rumo --> dashboard
+  workspace --> dashboard
+  gastro --> dashboard
   classDef implemented fill:#dcfff1,stroke:#22a06b,color:#172b4d
   classDef partial fill:#fff7d6,stroke:#f5cd47,color:#172b4d
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
@@ -675,6 +692,7 @@ flowchart LR
   class rumo_native_runs partial
   class gastro_native_runs partial
   class orchestrator partial
+  class controlled_recovery implemented
   class prompt_engine partial
   class delivery partial
   class card_dependencies partial
@@ -691,7 +709,9 @@ flowchart LR
   class oke partial
   class diff partial
   class architecture partial
-  class dashboard partial
+  class dashboard implemented
+  class rumo implemented
+  class gastro implemented
 ```
 
 ## Demanda ao conhecimento
@@ -724,8 +744,8 @@ flowchart LR
   workspace["Workspace\n(implemented)"]
   card_dependencies["Cards Dependency Store\n(partial)"]
   dependency_snapshot["Snapshot transitivo de dependências\n(implemented)"]
-  context_graph["Context Graph\n(partial)"]
-  graph["GraphRAG\n(partial)"]
+  context_graph["Context Graph\n(implemented)"]
+  graph["GraphRAG\n(implemented)"]
   workspace_cards --> cvm
   cvm --> psr
   psr --> pce
@@ -786,8 +806,8 @@ flowchart LR
   class workspace implemented
   class card_dependencies partial
   class dependency_snapshot implemented
-  class context_graph partial
-  class graph partial
+  class context_graph implemented
+  class graph implemented
 ```
 
 ## Fluxo anexo 1 · Camadas
@@ -841,8 +861,8 @@ flowchart LR
   index["Indexing Engine\n(partial)"]
   lexical["Lexical Retrieval\n(implemented)"]
   versioned["Versioned RAG\n(implemented)"]
-  context_graph["Context Graph\n(partial)"]
-  graph["GraphRAG\n(partial)"]
+  context_graph["Context Graph\n(implemented)"]
+  graph["GraphRAG\n(implemented)"]
   pcr["Project Context Registry\n(partial)"]
   knowledge_records["Registros versionados de conhecimento\n(implemented)"]
   knowledge_record_host["Recuperação de registros no contexto\n(implemented)"]
@@ -886,8 +906,8 @@ flowchart LR
   class index partial
   class lexical implemented
   class versioned implemented
-  class context_graph partial
-  class graph partial
+  class context_graph implemented
+  class graph implemented
   class pcr partial
   class knowledge_records implemented
   class knowledge_record_host implemented
@@ -913,7 +933,8 @@ flowchart LR
   prior_agent["Agente da versão anterior\n(partial)"]
   default_agent["Padrão da plataforma / quadro\n(partial)"]
   fallback["Fallback ou intervenção\n(partial)"]
-  controlled_recovery["Recuperação controlada\n(partial)"]
+  controlled_recovery["Recuperação controlada\n(implemented)"]
+  agent_registry["Agent Registry\n(partial)"]
   acceptance --> arp
   arp --> agent_authorization
   agent_authorization --> orchestrator
@@ -929,6 +950,8 @@ flowchart LR
   agent_authorization --> fallback
   independent_validation --> controlled_recovery
   controlled_recovery --> orchestrator
+  controlled_recovery --> router
+  controlled_recovery --> agent_registry
   classDef implemented fill:#dcfff1,stroke:#22a06b,color:#172b4d
   classDef partial fill:#fff7d6,stroke:#f5cd47,color:#172b4d
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
@@ -946,7 +969,8 @@ flowchart LR
   class prior_agent partial
   class default_agent partial
   class fallback partial
-  class controlled_recovery partial
+  class controlled_recovery implemented
+  class agent_registry partial
 ```
 
 ## Fluxo anexo 4 · Reconciliação de conhecimento

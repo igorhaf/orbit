@@ -54,11 +54,11 @@ async function physicalPath(root: string, path: string, kind: 'file' | 'director
   return target;
 }
 
-async function referenceHash(root: string, path: string, runtime:string) {
+async function readKnowledgeReference(root: string, path: string, runtime:string) {
   assertFunctionalCatalogScope(path,runtime);
   if (!isKnowledgeReferencePath(path)) throw new Error('Referência de conhecimento reservada ou inválida.');
-  // References contribute only a digest. Match the CLI's source size limit,
-  // while record bodies themselves retain the existing context file limit.
+  // Match the CLI source size limit while retaining the ordinary context
+  // resource limit for all agent-readable files.
   const expected = resolve(await realpath(root), path), actual = await realpath(expected);
   if (actual !== expected) throw new Error('Referência de conhecimento por link simbólico.');
   assertFunctionalCatalogScope(actual,runtime);
@@ -66,7 +66,20 @@ async function referenceHash(root: string, path: string, runtime:string) {
   if (!info.isFile() || info.size > 1_000_000) throw new Error('Referência de conhecimento excede o limite de leitura.');
   const raw = await readFile(actual, 'utf8');
   if (Buffer.byteLength(raw) > 1_000_000) throw new Error('Referência de conhecimento excede o limite de leitura.');
-  return hashContextText(raw);
+  return raw;
+}
+
+async function referenceHash(root:string,path:string,runtime:string){
+  return hashContextText(await readKnowledgeReference(root,path,runtime));
+}
+
+/** The reviewed structured catalog can exceed 64 KB. Its body is consumed only
+ * by the graph projection after exact scope and digest validation. */
+export async function readReviewedFunctionalCatalog(root:string,runtime:string,expectedHash:string){
+  const path=`${functionalCatalogDirectory(runtime)}/catalog.json`;
+  const raw=await readKnowledgeReference(root,path,runtime);
+  if(hashContextText(raw)!==expectedHash)throw new Error('O grafo funcional mudou durante a preparação.');
+  return raw;
 }
 
 type CurrentKnowledgeRecord = { record: KnowledgeRecord; path: string; rawHash: string; text: string };

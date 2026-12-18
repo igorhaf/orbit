@@ -79,7 +79,7 @@ async function isolatedPostgres(t) {
       }
     }
   });
-  pg('initdb', ['-D', data, '-U', 'orbit_bridge_fixture', '-A', 'trust', '--encoding=UTF8', '--locale=C', '--no-instructions']);
+  pg('initdb', ['-D', data, '-U', 'orbit_bridge_fixture', '-A', 'trust', '--encoding=UTF8', '--locale=C', '--no-instructions', '--no-sync']);
   pg('pg_ctl', ['-D', data, '-l', join(directory, 'postgres.log'), '-w', '-t', '20', '-o', `-k ${quote(socket)} -p ${port} -c listen_addresses='' -c unix_socket_permissions=0700 -c fsync=off`, 'start']);
   started = true;
   // Every JS socket opened by the suite must address this exact private Unix socket.

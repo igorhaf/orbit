@@ -1,0 +1,30 @@
+{
+  "status": "partial",
+  "capturedAt": "2026-12-18T20:24:32.457953+00:00",
+  "core": "1.19.149",
+  "ui": "1.4.156",
+  "observability": "1.0.31",
+  "localPostgresChain": {
+    "status": "passed",
+    "test": "a failed Card advances through a sealed recovery chain and stops for intervention",
+    "logSha256": "02b4dac262668a2198b7e827518abc9b06aa97b2c933983ef6c1a7e54c298639",
+    "result": "Quatro runs encadeados: verificações, nova tentativa com orientação, capacidade do modelo, escalonamento do modelo e especialista autorizado; limite de tentativas com intervenção e sem alteração do agente principal."
+  },
+  "remoteOwner": {
+    "status": "passed",
+    "test": "Workspace persiste despacho, falha, sincronização e cancelamento remoto",
+    "logSha256": "80d2ca3b7892ad01e81bde355a8f3568fbb10c5fe4cdc4191005ef97b1adaa36",
+    "result": "Gateway simulado assinado, despacho do filho e limite de intervenção comprovados em PostgreSQL isolado."
+  },
+  "testSource": "packages/orbit-core/src/execution/execution.integration.spec.ts",
+  "observabilitySource": "packages/orbit-observability/src/contract.ts",
+  "remaining": [
+    "Validação OAM com o novo componente de recuperação",
+    "Regressão e gate do estado final",
+    "Reconciliação documental e catálogo vigente"
+  ],
+  "limitations": [
+    "Execução com executor e catálogo controlados; nenhuma chamada paga ou intervenção humana operacional foi exercitada.",
+    "Recuperação automática exige política ativa, evidências seladas e workspace íntegro."
+  ]
+}

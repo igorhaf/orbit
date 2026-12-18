@@ -1,4 +1,4 @@
-import {contextTransferEventsSql,connectionMeasurements,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,normalizeConnectionWindow,budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,modelCostReceiptsCtes,normalizeModelCostReceipt,type ModelCostReceipt,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
+import {contextTransferEventsSql,connectionMeasurements,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,normalizeConnectionWindow,budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,normalizeModelCostReceipt,type ModelCostReceipt,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 import type { Db } from './db';
 import {architectureOperationEventsSql,operationWindowCtes,type OperationCounters} from './architecture-operations';
 import {dsrEventsSql,dsrWindowCtes,type ReconciliationWindow} from './dsr-observability';
@@ -32,6 +32,8 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
         ${agentResolutionEventsSql('forge')}
         UNION ALL
         ${modelBudgetEventsSql('forge')}
+        UNION ALL
+        ${recoveryEventsSql('forge')}
         UNION ALL
         ${operationalAgentEventsSql('forge')}
         UNION ALL

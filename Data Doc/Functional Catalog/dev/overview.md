@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.139. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.142. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -509,17 +509,25 @@ A promoção de uma descoberta de execução exige política editorial vigente, 
 
 ### observabilidade-trafego-conexoes
 
-Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. Fontes packages/orbit-observability/src/contract.ts:333; forge/app/apps/api/src/architecture-observability.ts:183.
+Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. Fontes packages/orbit-observability/src/contract.ts:366; forge/app/apps/api/src/architecture-observability.ts:193.
 
 ### recuperacao-semantica-autorizada
 
-A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo. Fontes packages/orbit-core/src/plugins/ai/embeddings.ts:10; packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts:100; packages/orbit-core/src/execution/knowledge-host.ts:227; packages/orbit-core/src/execution/knowledge-bridge.ts:53.
+A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo. Fontes packages/orbit-core/src/plugins/ai/embeddings.ts:10; packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts:100; packages/orbit-core/src/execution/knowledge-host.ts:261; packages/orbit-core/src/execution/knowledge-bridge.ts:67.
 
 ### historico-conhecimento-versionado
 
-O histórico de conhecimento técnico exige referência autorizada e revisão ou digest exato. A API do Card admite recuperar a versão capturada por execução do próprio ator, incluindo Cards arquivados, com associação ao projeto e revisão. O Bridge exige concessão histórica capturada, reautorização e limites de resposta. As declarações revisadas mantêm proveniência e validade atual não reavaliada; a recuperação vigente conserva seus próprios critérios. Fontes packages/orbit-core/src/execution/knowledge-host.ts:185; packages/orbit-core/src/execution/execution.service.ts:182; packages/orbit-core/src/execution/execution.controller.ts:15; packages/orbit-core/src/execution/context-bridge-mcp.ts:21.
+O histórico de conhecimento técnico exige referência autorizada e revisão ou digest exato. A API do Card admite recuperar a versão capturada por execução do próprio ator, incluindo Cards arquivados, com associação ao projeto e revisão. O Bridge exige concessão histórica capturada, reautorização e limites de resposta. As declarações revisadas mantêm proveniência e validade atual não reavaliada; a recuperação vigente conserva seus próprios critérios. Fontes packages/orbit-core/src/execution/knowledge-host.ts:219; packages/orbit-core/src/execution/execution.service.ts:182; packages/orbit-core/src/execution/execution.controller.ts:15; packages/orbit-core/src/execution/context-bridge-mcp.ts:21.
 
 ### resolucao-agente-conhecimento-revisado
 
-Uma regra determinística de seleção de agente pode exigir registro OKE vigente, expressamente autorizado pelo projeto, e termos das declarações revisadas. Seleção manual e agente já vinculado à revisão mantêm precedência. O registro não concede permissões nem seleciona agentes não registrados. A escolha captura identidade, revisão, hashes e fonte obrigatória; mudanças durante a preparação ou execução exigem reconciliação. Fontes packages/orbit-core/src/execution/agent-resolution-policy.ts:6; packages/orbit-core/src/execution/agent-resolution.ts:112; packages/orbit-core/src/execution/knowledge-host.ts:72; packages/orbit-core/src/execution/execution-decision.ts:26.
+Uma regra determinística de seleção de agente pode exigir registro OKE vigente, expressamente autorizado pelo projeto, e termos das declarações revisadas. Seleção manual e agente já vinculado à revisão mantêm precedência. O registro não concede permissões nem seleciona agentes não registrados. A escolha captura identidade, revisão, hashes e fonte obrigatória; mudanças durante a preparação ou execução exigem reconciliação. Fontes packages/orbit-core/src/execution/agent-resolution-policy.ts:6; packages/orbit-core/src/execution/agent-resolution.ts:112; packages/orbit-core/src/execution/knowledge-host.ts:89; packages/orbit-core/src/execution/execution-decision.ts:26.
+
+### grafo-funcional-revisado
+
+O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:207; packages/orbit-core/src/execution/knowledge-retrieval.ts:132.
+
+### monitoramento-agregados-ia
+
+O monitoramento de produto apresenta contagens de filas por rota de execução conhecida, operações do diário de IA, falhas, tokens efetivamente medidos e execuções de agentes, com dados agregados do próprio ambiente. O plugin de IA governa a disponibilidade das métricas assistivas; fontes indisponíveis e modo desconhecido mantêm indicação explícita. Fontes packages/orbit-core/src/monitoring.ts:114; packages/orbit-core/src/monitoring.ts:121; packages/orbit-ui/src/components/product-operations-panel.tsx:27.
 

@@ -1,12 +1,13 @@
 {
-  "status": "implemented-focused-validation",
-  "baseline": "81d7e64",
-  "core": "1.19.140",
-  "ui": "1.4.153",
+  "status": "validated",
+  "baseline": "1357b7c",
+  "core": "1.19.142",
+  "ui": "1.4.154",
   "tests": {
     "forgeFocused": {
       "passed": 80,
-      "failed": 0
+      "failed": 0,
+      "scope": "earlier 1.19.140 pre-correction; final gate supersedes overlapping API tests"
     },
     "cli": {
       "passed": 29,
@@ -14,9 +15,62 @@
     },
     "webFocused": {
       "passed": 1,
-      "failed": 0
+      "failed": 0,
+      "scope": "UI 1.4.154 queue classification and aggregate availability"
     },
-    "forgeApiTypecheck": "passed"
+    "forgeApiTypecheck": "passed",
+    "coreGate": {
+      "forgePassed": 548,
+      "forgeFailed": 0,
+      "forgeSkipped": 4,
+      "scaffoldPassed": 9,
+      "gastroLint": "passed",
+      "gastroBuild": "passed"
+    },
+    "webTypechecks": {
+      "dev": "passed",
+      "prod": "passed",
+      "rumo": "passed",
+      "gastro-oceanica": "passed"
+    },
+    "observationCostFixture": {
+      "passed": true,
+      "fixture": "PostgreSQL temporary tables, rolled back",
+      "results": [
+        {
+          "product": "forge",
+          "known": true,
+          "unknown": true,
+          "runFilter": true,
+          "foreignScopeDenied": true,
+          "privateBodyOmitted": true
+        },
+        {
+          "product": "workspace",
+          "known": true,
+          "unknown": true,
+          "runFilter": true,
+          "foreignScopeDenied": true,
+          "privateBodyOmitted": true
+        },
+        {
+          "product": "rumo",
+          "known": true,
+          "unknown": true,
+          "runFilter": true,
+          "foreignScopeDenied": true,
+          "privateBodyOmitted": true
+        },
+        {
+          "product": "gastro-oceanica",
+          "known": true,
+          "unknown": true,
+          "runFilter": true,
+          "foreignScopeDenied": true,
+          "privateBodyOmitted": true
+        }
+      ]
+    }
   },
   "runtimeMonitoring": [
     {
@@ -39,7 +93,13 @@
         "failures": 0
       },
       "queues": "available",
-      "databaseMatches": true
+      "databaseMatches": true,
+      "queueModes": {
+        "deterministic": 0,
+        "assisted": 0,
+        "unknown": 0
+      },
+      "queueModesMatch": true
     },
     {
       "runtime": "prod",
@@ -61,7 +121,13 @@
         "failures": 0
       },
       "queues": "available",
-      "databaseMatches": true
+      "databaseMatches": true,
+      "queueModes": {
+        "deterministic": 5,
+        "assisted": 328,
+        "unknown": 0
+      },
+      "queueModesMatch": true
     },
     {
       "runtime": "gastro-oceanica",
@@ -82,7 +148,13 @@
         "runs": null,
         "failures": null
       },
-      "queues": "available"
+      "queues": "available",
+      "queueModes": {
+        "deterministic": 0,
+        "assisted": 0,
+        "unknown": 0
+      },
+      "queueModesMatch": true
     },
     {
       "runtime": "rumo",
@@ -104,12 +176,19 @@
         "failures": 0
       },
       "queues": "available",
-      "databaseMatches": true
+      "databaseMatches": true,
+      "queueModes": {
+        "deterministic": 0,
+        "assisted": 0,
+        "unknown": 0
+      },
+      "queueModesMatch": true
     }
   ],
   "remaining": [
-    "Atualizar Rules e registros revisados do catálogo, provar grafo vigente por produto e consumo no Workspace.",
-    "Verificar gate integral para as versões atuais e conciliar Registry e matriz."
+    "A avaliação monetária de faturamento real depende de recibos de fornecedor; o histórico operacional atual não contém recibos de custo conhecidos. O sistema exibe ausência e preserva unidade desconhecida. Os quatro adaptadores validaram valores conhecidos e nulos em transação revertida.",
+    "Relações dinâmicas não declaradas e eventos externos exigem evidência adicional para inclusão futura; a aproximação relacional não é usada para imputar causalidade.",
+    "Regressão global e recuperação progressiva permanecem no fechamento do Goal."
   ],
   "sources": [
     "packages/orbit-core/src/execution/knowledge-record-contract.js",
@@ -119,5 +198,150 @@
     "packages/orbit-core/src/monitoring.ts",
     "packages/orbit-ui/src/components/product-operations-panel.tsx",
     "tools/orbit/knowledge.mjs"
-  ]
+  ],
+  "observability": "1.0.30",
+  "runtimeGraph": {
+    "runtime": "prod",
+    "http": 200,
+    "foreignRejected": 404,
+    "functionalGraph": {
+      "status": "current",
+      "recordDigest": "4bc59b63ada5ac1d7c80bb5d247be63f16ea565ebc9dd93308889dfceaad4d0b",
+      "entities": 48,
+      "relations": 101
+    },
+    "nodes": 53,
+    "relations": 106,
+    "rule": "functional:prod:rule:resolucao-agente-conhecimento-revisado",
+    "plugin": "functional:prod:plugin:ai",
+    "impactPaths": 8,
+    "relatedPaths": 49
+  },
+  "runtimeOam": [
+    {
+      "http": 200,
+      "status": "available",
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "events": 100,
+      "receipts": 0,
+      "cardRunFilter": false,
+      "receiptAvailability": "no-sealed-estimates-in-operational-history"
+    },
+    {
+      "http": 200,
+      "status": "available",
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available"
+      },
+      "events": 17,
+      "receipts": 0,
+      "cardRunFilter": true,
+      "receiptAvailability": "no-sealed-estimates-in-operational-history"
+    }
+  ],
+  "functionalGraphs": [
+    {
+      "runtime": "dev",
+      "status": "current",
+      "record": {
+        "reference": "dev/functional-catalog",
+        "revision": 13,
+        "digest": "4c7c8e28aa2bc0250621fd7a8a40c68f3b5aa5d0c8169fcf646ac8c2967c1ee7",
+        "recordHash": "ed2f7944a9aa503a5bd8cf6224de49e8d2a7825ada417e0eae67f2ed78fa7cd8",
+        "catalogHash": "052bb065ae9ac20e1674477564ca2f8043ea44e7290b44d105e4284189cb5b89"
+      },
+      "hash": "8913aba42a6e850c03671911a17899b1031e27fbbe9b293532ce0a8eff086119",
+      "entities": 74,
+      "relations": 151,
+      "relationKinds": {
+        "documents": 74,
+        "depends_on": 52,
+        "governs": 25
+      }
+    },
+    {
+      "runtime": "prod",
+      "status": "current",
+      "record": {
+        "reference": "prod/functional-catalog",
+        "revision": 13,
+        "digest": "4bc59b63ada5ac1d7c80bb5d247be63f16ea565ebc9dd93308889dfceaad4d0b",
+        "recordHash": "b8e34900b17c2a45b4cadb9900566fabc2628c5f2a15ef9d6f692a873dc76c45",
+        "catalogHash": "52ac1d37fa1deda2d872465524e46d110ba5685f2b6889e816f8397e742684f0"
+      },
+      "hash": "48840ac6d0dedf23a45c797162237ed251f40cb876a05f5b51f0c2fc2364e162",
+      "entities": 48,
+      "relations": 101,
+      "relationKinds": {
+        "documents": 48,
+        "depends_on": 25,
+        "governs": 28
+      }
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "status": "current",
+      "record": {
+        "reference": "gastro-oceanica/functional-catalog",
+        "revision": 13,
+        "digest": "ba760e094153cbc4ccd223c4308d82a9adef672c9e6cfbf38d5b0c2b775a6b4b",
+        "recordHash": "db1a0148ffceaf16fbb6757f7141ea21e6265d0caaa386bd7ccd53e4d58e8ec1",
+        "catalogHash": "f9ec3f1388194b6247423482abbe74ca037504b166d22c7a3a4ffa3b03436857"
+      },
+      "hash": "4b00e49ee0d3eaa626da5b81531e6bee189cd60a648d54a87ca7d6945e855a6b",
+      "entities": 38,
+      "relations": 74,
+      "relationKinds": {
+        "documents": 38,
+        "depends_on": 27,
+        "governs": 9
+      }
+    },
+    {
+      "runtime": "rumo",
+      "status": "current",
+      "record": {
+        "reference": "rumo/functional-catalog",
+        "revision": 13,
+        "digest": "7d62a032a5ffbdaf394ccefe5c08560a8ea62ab516f43f5f12feb6f7f1a17f3c",
+        "recordHash": "36a9fe7361624cb2197f22db1e096bf85d0ab81a1f0f4e4a81699188d55e389a",
+        "catalogHash": "f6443acf0cf7c00180c1b78cda6e19b56469ff010d2c7eeb3c30f8d14d75060d"
+      },
+      "hash": "9cb953fa0da216df718a368a1bb67c83e2a13dc4b446b758d1cf04356ab5b19b",
+      "entities": 47,
+      "relations": 98,
+      "relationKinds": {
+        "documents": 47,
+        "depends_on": 31,
+        "governs": 20
+      }
+    }
+  ],
+  "functionalCatalog": {
+    "rules": 42,
+    "staleRules": 0,
+    "revisions": 13,
+    "receipt": "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_FUNCTIONAL_KR_RECEIPT.json",
+    "sourceObservations": {
+      "references": 284,
+      "uniqueReads": 145,
+      "reused": 139
+    }
+  },
+  "registry": {
+    "components": 124,
+    "relations": 243,
+    "views": 25
+  },
+  "corrections": [
+    "O acesso inicial ao catálogo publicado excedeu 64 KB (HTTP 500). O leitor especializado exige caminho físico e escopo revisados, hash esperado e limite de 1 MB igual ao CLI. A fixture de 140 KB e a consulta real confirmaram a correção. O limite de recursos comuns continua vigente.",
+    "O modo de execução dos dashboards é calculado na mesma consulta agrupada de filas; rota desconhecida não é inferida pela existência de um registro de IA."
+  ],
+  "gateReceipt": "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_GATE_RECEIPT.json"
 }

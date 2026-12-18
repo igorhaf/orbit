@@ -37,7 +37,7 @@ export function verifiedRunOutput(value:unknown){
 export function validateWorkspaceRunInput(value:unknown):WorkspaceRunInput{
   if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Snapshot de execução inválido.');
   const input=value as Record<string,unknown>;
-  const keys=['sourceRuntime','sourceRunId','sourceCardId','sourceProjectId','actorId','cardRevision','developmentFacetRevision','developmentFacetHash','contextManifestId','contextManifestHash','promptHash','dispatchDigest','title','prompt','workingDirectory','action','permissions','writeScope','model','agent','executor','integrations','contextDeliveryHash','projectChecksHash'];
+  const keys=['sourceRuntime','sourceRunId','sourceCardId','sourceProjectId','actorId','cardRevision','developmentFacetRevision','developmentFacetHash','contextManifestId','contextManifestHash','promptHash','dispatchDigest','title','prompt','workingDirectory','action','permissions','writeScope','model','agent','executor','integrations','contextDeliveryHash','projectChecksHash','recoveryEnabled'];
   if(Object.keys(input).some(key=>!keys.includes(key))||input.sourceRuntime!=='prod'||
     ![input.sourceRunId,input.sourceCardId,input.sourceProjectId,input.actorId,input.contextManifestId].every(item=>typeof item==='string'&&uuid.test(item))||
     !Number.isSafeInteger(input.cardRevision)||Number(input.cardRevision)<1||
@@ -48,6 +48,7 @@ export function validateWorkspaceRunInput(value:unknown):WorkspaceRunInput{
     (input.model!==undefined&&(typeof input.model!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/.test(input.model)))||
     (input.agent!==undefined&&(typeof input.agent!=='string'||!/^[a-z][a-z0-9_-]{0,79}$/.test(input.agent)))||
     [input.contextDeliveryHash,input.projectChecksHash].some(hash=>hash!==undefined&&(typeof hash!=='string'||!sha256.test(hash)))||
+    (input.recoveryEnabled!==undefined&&(input.recoveryEnabled!==true||input.executor==='plugin'))||
     (input.executor==='plugin'&&input.contextDeliveryHash!==undefined)||
     (input.executor!==undefined&&input.executor!=='codex'&&input.executor!=='plugin')||
     (input.integrations!==undefined&&!Array.isArray(input.integrations))||!Array.isArray(input.permissions)||input.permissions.length>10||input.permissions.some(permission=>typeof permission!=='string'||!permissions.has(permission))||

@@ -130,8 +130,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 161,
-          "sha256": "799d17f09c1b4b4254b0d81eba9f755b5eb87d3ae9da97d74a464d1c902e24e1"
+          "line": 180,
+          "sha256": "231eaa16fb330c93cfdbaa6301fa403a37c7bc815dfff86b618c6e9a44722405"
         }
       ]
     },
@@ -181,8 +181,8 @@
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 333,
-          "sha256": "8e5907d7cbc03525a47c178e45d8b5e682d9d9c07baec408e5cc282148653f76"
+          "line": 366,
+          "sha256": "a12e02bb4c5e26b45b6fc6c5a6272f2c25101999125eddd3d6e5a2bb3bc942d8"
         },
         {
           "path": "workspace/app/apps/api/src/architecture-observability.ts",
@@ -191,8 +191,8 @@
         },
         {
           "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
-          "line": 66,
-          "sha256": "3cced80054c9a3b6af58e8d02ef82cb42996879b6a7ef3b6050d73786d4eb1ac"
+          "line": 67,
+          "sha256": "98d2fae2f90874e5ba25e0b2a15d55cf775646d903a0877c29d73b6f9dd251a3"
         }
       ]
     },
@@ -216,13 +216,13 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 227,
-          "sha256": "799d17f09c1b4b4254b0d81eba9f755b5eb87d3ae9da97d74a464d1c902e24e1"
+          "line": 261,
+          "sha256": "231eaa16fb330c93cfdbaa6301fa403a37c7bc815dfff86b618c6e9a44722405"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-bridge.ts",
-          "line": 53,
-          "sha256": "97e1c2073b25c31efc67d7ab441777a7ee4d36fe343b66175177cc5b89242a75"
+          "line": 67,
+          "sha256": "1ed352a379d89928a58976ca292ff314a17a181f1e477b3e8bc86bbba59a4a9f"
         }
       ]
     },
@@ -236,8 +236,8 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 185,
-          "sha256": "799d17f09c1b4b4254b0d81eba9f755b5eb87d3ae9da97d74a464d1c902e24e1"
+          "line": 219,
+          "sha256": "231eaa16fb330c93cfdbaa6301fa403a37c7bc815dfff86b618c6e9a44722405"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
@@ -276,13 +276,62 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 72,
-          "sha256": "799d17f09c1b4b4254b0d81eba9f755b5eb87d3ae9da97d74a464d1c902e24e1"
+          "line": 89,
+          "sha256": "231eaa16fb330c93cfdbaa6301fa403a37c7bc815dfff86b618c6e9a44722405"
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
           "line": 26,
           "sha256": "d48d27c7ad4f9c623bdeae1c6790c1951ede28371f5b69ae65100cc134a4792e"
+        }
+      ]
+    },
+    {
+      "id": "grafo-funcional-revisado",
+      "pluginIds": [
+        "cards",
+        "ai"
+      ],
+      "statement": "O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-record-contract.js",
+          "line": 101,
+          "sha256": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "line": 207,
+          "sha256": "231eaa16fb330c93cfdbaa6301fa403a37c7bc815dfff86b618c6e9a44722405"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+          "line": 132,
+          "sha256": "e9f0540c6c07c71def787c6fb6b09d58ff48b35a2709f601b88b1c87862bf06c"
+        }
+      ]
+    },
+    {
+      "id": "monitoramento-agregados-ia",
+      "pluginIds": [
+        "ai"
+      ],
+      "statement": "O monitoramento de produto apresenta contagens de filas por rota de execução conhecida, operações do diário de IA, falhas, tokens efetivamente medidos e execuções de agentes, com dados agregados do próprio ambiente. O plugin de IA governa a disponibilidade das métricas assistivas; fontes indisponíveis e modo desconhecido mantêm indicação explícita.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/monitoring.ts",
+          "line": 114,
+          "sha256": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8"
+        },
+        {
+          "path": "packages/orbit-core/src/monitoring.ts",
+          "line": 121,
+          "sha256": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8"
+        },
+        {
+          "path": "packages/orbit-ui/src/components/product-operations-panel.tsx",
+          "line": 27,
+          "sha256": "ceb976a7262256b62aa01fc38599bbba13541e969bb8a67f50b03798bcbf2b11"
         }
       ]
     }

@@ -93,7 +93,7 @@ test('monitoring snapshot aggregates queues, backups, blinded access, documents,
   const db = {
     async query(sql: string) {
       if (sql === 'SELECT 1') return [];
-      if (sql.includes(usesDeliveryQueue ? 'FROM delivery_runs' : 'FROM card_ai_runs')) return [{ kind: usesDeliveryQueue ? 'delivery' : 'prompt', status: 'error', count: 2, average_duration_ms: 425 }];
+      if (sql.includes(usesDeliveryQueue ? 'FROM delivery_runs' : 'FROM card_ai_runs')) return [{ kind: usesDeliveryQueue ? 'delivery' : 'prompt', status: 'error', count: 2, average_duration_ms: 425, deterministic: 1, assisted: 0, unknown: 1 }];
       if (sql.includes('FROM backup_cloud_copies')) return [{ kind: 'database', status: 'failed', count: 1 }];
       if (sql.includes('FROM access_audit')) return [{ blinded_accesses: 3, document_events: 4, document_generation_successes: 2, document_generation_failures: 1, mail_delivery_attempts: 5, mail_delivery_failures: 1 }];
       throw new Error('unexpected query');
@@ -101,7 +101,7 @@ test('monitoring snapshot aggregates queues, backups, blinded access, documents,
   };
   const service = new MonitoringService(db as never);
   const snapshot = await service.snapshot();
-  assert.deepEqual(snapshot.operationalMetrics.queues.byKindAndStatus, [{ kind: usesDeliveryQueue ? 'delivery' : 'prompt', status: 'error', count: 2, average_duration_ms: 425 }]);
+  assert.deepEqual(snapshot.operationalMetrics.queues.byKindAndStatus, [{ kind: usesDeliveryQueue ? 'delivery' : 'prompt', status: 'error', count: 2, average_duration_ms: 425, deterministic: 1, assisted: 0, unknown: 1 }]);
   assert.deepEqual(snapshot.operationalMetrics.backups.byKindAndStatus, [{ kind: 'database', status: 'failed', count: 1 }]);
   assert.equal(snapshot.operationalMetrics.blindedAccesses.count, 3);
   assert.equal(snapshot.operationalMetrics.documentEvents.count, 4);

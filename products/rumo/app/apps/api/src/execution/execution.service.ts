@@ -12,8 +12,9 @@ import {cardContextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeCon
 import {ContextBridgeRepository} from './context-bridge-repository';
 import {ContextManifestRepository,compareContextManifest,ContextManifest,createContextManifest,hashContextText,hashContextValue,assertContextManifestIntegrity,type ContextObject} from './context-manifest';
 import {assertExecutionDecision,executionDecision,revalidateExecutionConfiguration} from './execution-decision';
-import {AGENT_SEMANTIC_SUGGESTER,principalAgentHistorySql,resolveExecutionAgent,type AgentHistory,type AgentResolutionReceipt,type AgentSemanticSuggester} from './agent-resolution';
+import {AGENT_SEMANTIC_SUGGESTER,principalAgentHistorySql,resolveExecutionAgent,authorizedRecoverySpecialist,specialistRecoveryResolution,type AgentHistory,type AgentResolutionReceipt,type AgentSemanticSuggester} from './agent-resolution';
 import {agentResolutionPolicy} from './agent-resolution-policy';
+import {applyRecoveryGuidance,capturedRecoveryAttempt,diagnoseRecoveryFailure,planExecutionRecovery,projectRecoveryPolicy,recoveryDiagnostic,type RecoveryAttempt,type RecoveryDiagnostic,type RecoveryPolicy} from './execution-recovery';
 import {modelRoutingPolicy,resolveExecutionModel,priorModelCapacityEvidence,type ModelRoutingReceipt,type ModelHistory,type ModelCapacityAttempt} from './model-router';
 import {CodexAiService} from '../plugins/ai/codex-provider';
 import {capturedTokenBudget,planTokenBudget,recordedPromptBudgetHistorySql,revisionBudgetHistory,type TokenBudgetPlan,type ExecutionUsage} from './token-budget';
@@ -93,7 +94,7 @@ export type ExecutionSnapshotContributor={id:string;capture:(client:PoolClient,c
 @Injectable()
 export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
   readonly contextManifests:ContextManifestRepository;readonly executors=new ExecutorRegistry();readonly plugins:PluginRegistry;readonly runs:RunRepository;readonly workspaceRuns:WorkspaceRunRepository;readonly context:ContextBuilder;
-  private timer?:ReturnType<typeof setInterval>;private active=false;private stopping=false;
+  private timer?:ReturnType<typeof setInterval>;private active=false;private stopping=false;private nextRecoveryPollAt=0;
   private controllers=new Map<string,AbortController>();
   private workspaceRunControllers=new Map<string,AbortController>();
   private remoteContextBridges=new Map<string,{actorId:string;dispatchDigest:string;owner:string;bridge:Awaited<ReturnType<typeof openContextBridge>>;controller:AbortController;expiry:ReturnType<typeof setTimeout>}>();
@@ -126,7 +127,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     }
   }
   onModuleInit(){
-    if(!canExecuteCodeLocally(orbitContextRuntime))return;
+    if(!canExecuteCodeLocally(orbitContextRuntime)&&String(orbitContextRuntime)!=='prod')return;
     this.timer=setInterval(()=>void this.tick(),2000);this.timer.unref();
   }
   onModuleDestroy(){this.stopping=true;if(this.timer)clearInterval(this.timer);for(const controller of this.controllers.values())controller.abort();for(const controller of this.workspaceRunControllers.values())controller.abort();for(const id of this.remoteContextBridges.keys())void this.closeRemoteContextBridge(id,'host_shutdown').catch(()=>undefined)}
@@ -477,7 +478,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       await client.query('COMMIT');this.events.boardChanged(card.board_id,'orbit');return config;
     }catch(e){await client.query('ROLLBACK');throw e}finally{client.release()}
   }
-  private async preparedContextManifest(runId:string,project:Project,context:Awaited<ReturnType<ContextBuilder['build']>>,config:ExecutionConfig,card:{id:string;card_revision?:number|null;workspace_id?:string|null},user:string,request?:IsolatedCheckoutRequest,technical?:Awaited<ReturnType<typeof contextTechnicalState>>,bridgeManifest?:ContextManifest|null,agentResolution?:AgentResolutionReceipt,modelRouting?:ModelRoutingReceipt,tokenBudget?:TokenBudgetPlan,requestedConfigHash?:string):Promise<ContextManifest>{
+  private async preparedContextManifest(runId:string,project:Project,context:Awaited<ReturnType<ContextBuilder['build']>>,config:ExecutionConfig,card:{id:string;card_revision?:number|null;workspace_id?:string|null},user:string,request?:IsolatedCheckoutRequest,technical?:Awaited<ReturnType<typeof contextTechnicalState>>,bridgeManifest?:ContextManifest|null,agentResolution?:AgentResolutionReceipt,modelRouting?:ModelRoutingReceipt,tokenBudget?:TokenBudgetPlan,requestedConfigHash?:string,recovery?:RecoveryAttempt):Promise<ContextManifest>{
     const identity=executionContextIdentity('card_runs',runId,card,project.id,user,config.executor||context.executor,'card_execution');
     const plugins=relevantPluginSources(identity,this.plugins,[...config.integrations.map(item=>item.plugin),...(config.executor==='codex'?['ai']:[])]);
     const bridgePolicy=bridgeManifest===undefined?(identity.executor==='codex'?cardContextBridgePolicyFromHost(context.configuration.contextCompilation,undefined,context.configuration.knowledgeRetrieval):null):contextBridgePolicyForManifest(bridgeManifest);
@@ -490,6 +491,10 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(capturedBudget)configuration.tokenBudget=contextJson(capturedBudget);
     const capturedRequest=requestedConfigHash??bridgeManifest?.configuration.requestedConfigHash;
     if(capturedRequest)configuration.requestedConfigHash=capturedRequest;
+    const recoveryPolicy=bridgeManifest===undefined?projectRecoveryPolicy(project.config):bridgeManifest?.configuration.executionRecoveryPolicy;
+    if(recoveryPolicy)configuration.executionRecoveryPolicy=contextJson(recoveryPolicy);
+    const capturedRecovery=recovery??bridgeManifest?.configuration.executionRecovery;
+    if(capturedRecovery)configuration.executionRecovery=contextJson(capturedRecovery);
     const sources=await withAgentKnowledgeSource({projects:this.projects,project,user,workspaceId:card.workspace_id,permissions:config.permissions},context.sources.map(source=>capturedAgent&&typeof capturedAgent==='object'&&!Array.isArray(capturedAgent)&&source.id===`document:agents/${capturedAgent.agentId}`?{...source,selectionReason:`agent_resolution:${capturedAgent.strategy}`}:source),capturedAgent?.knowledge);
     return manifestForExecution(identity,{...context,configuration,sources:[...sources,...plugins]},technical??await contextTechnicalState(project.root,request));
   }
@@ -555,7 +560,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const prompts=client?(await client.query<ModelCapacityAttempt>(recordedPromptBudgetHistorySql,promptParams)).rows:await this.db.query<ModelCapacityAttempt>(recordedPromptBudgetHistorySql,promptParams);
     return [...technical,...prompts];
   }
-  async enqueue(id:string,user:string,body:{request_key?:string;workspace_mode?:'isolated';expected_card_revision?:number;expected_development_facet_revision?:number;model?:string}){
+  async enqueue(id:string,user:string,body:{request_key?:string;workspace_mode?:'isolated';expected_card_revision?:number;expected_development_facet_revision?:number;model?:string},recovery?:RecoveryAttempt){
     assertAiCodeDevelopmentAllowed(orbitContextRuntime);
     const remote=String(orbitContextRuntime)==='prod';
     if(!remote)assertLocalCodeExecutionAllowed(orbitContextRuntime);
@@ -584,7 +589,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const facet=await readDevelopmentSnapshot(this.db,id);
     assertDevelopmentSnapshot(facet,revision);
     if(body.expected_card_revision!==undefined&&card.card_revision!==body.expected_card_revision)throw new HttpException('O cartão mudou desde a revisão solicitada.',409);
-    const initialConfig=await this.config(id),config=structuredClone(initialConfig);
+    const initialConfig=await this.config(id),config=applyRecoveryGuidance(structuredClone(initialConfig),recovery??null);
     if(!config.enabled)throw new HttpException('Habilite a execução neste cartão.',409);
     assertExecutionWriteScope(config);
     const technicalCard={...card,title:redact(card.title),description:developmentDemand(facet)};
@@ -596,6 +601,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     let modelRouting:ModelRoutingReceipt|undefined;
     let tokenBudget:TokenBudgetPlan|undefined;
     let pinnedAtPreparation:AgentHistory|null=null;
+    let recoveryPolicy:RecoveryPolicy|null=null;
     try{
       if(body.workspace_mode==='isolated'){
         if(!config.project_id)throw new Error('Selecione um projeto.');
@@ -605,7 +611,15 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if(!config.project_id)throw new Error('Selecione um projeto.');
       const sourceProject=await this.projects.get(config.project_id,user);
       if(config.agent||(config.executor||sourceProject.config.default_executor||'codex')==='codex')pinnedAtPreparation=await this.pinnedAgent(id,card.card_revision);
-      agentResolution=await resolveExecutionAgent({project:sourceProject,config,boardId:card.board_id,title:technicalCard.title,description:technicalCard.description,cardRevision:card.card_revision,pinned:pinnedAtPreparation,previous:()=>this.previousAgent(id,sourceProject.id,card.card_revision),document:agentId=>this.projects.document(sourceProject,'agents',agentId),semantic:this.plugins.isEnabled('ai')?this.semanticAgentSuggester:undefined,knowledge:selector=>reviewedAgentKnowledge({projects:this.projects,project:sourceProject,user,workspaceId:card.workspace_id,permissions:config.permissions},selector)});
+      recoveryPolicy=projectRecoveryPolicy(sourceProject.config);
+      if(recovery&&(!recoveryPolicy||hashContextValue(recoveryPolicy)!==recovery.policyHash||pinnedAtPreparation?.agent!==recovery.principalAgent||pinnedAtPreparation?.projectId!==sourceProject.id))throw new Error('A política ou o agente principal da recuperação mudou.');
+      if(recovery?.strategy==='specialist_recovery'){
+        if(!recoveryPolicy?.specialists[config.action??'']?.includes(recovery.agent))throw new Error('Especialista não autorizado pela política de recuperação.');
+        const specialist=await authorizedRecoverySpecialist(sourceProject,config,recovery.agent,agentId=>this.projects.document(sourceProject,'agents',agentId));
+        if(!specialist)throw new Error('Especialista de recuperação não autorizado para o escopo.');
+        agentResolution=specialistRecoveryResolution(sourceProject,card.board_id,specialist,{runId:recovery.parentRunId,agent:recovery.principalAgent,cardRevision:card.card_revision,projectId:sourceProject.id});
+      }else agentResolution=await resolveExecutionAgent({project:sourceProject,config,boardId:card.board_id,title:technicalCard.title,description:technicalCard.description,cardRevision:card.card_revision,pinned:pinnedAtPreparation,previous:()=>this.previousAgent(id,sourceProject.id,card.card_revision),document:agentId=>this.projects.document(sourceProject,'agents',agentId),semantic:this.plugins.isEnabled('ai')?this.semanticAgentSuggester:undefined,knowledge:selector=>reviewedAgentKnowledge({projects:this.projects,project:sourceProject,user,workspaceId:card.workspace_id,permissions:config.permissions},selector)});
+      if(recovery&&agentResolution.agentId!==recovery.agent)throw new Error('A resolução do agente diverge do recibo de recuperação.');
       config.agent=agentResolution.agentId;
       const technicalBefore=await contextTechnicalState(sourceProject.root,checkoutRequest);
       prepared=await this.resolved(config,technicalCard,user,undefined,undefined,newOperationalMemorySelection());
@@ -630,17 +644,20 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
           const history=policy.profiles.length?await this.db.query<ModelHistory>(`SELECT model AS id,count(*)::int AS attempts,count(*) FILTER (WHERE status='success')::int AS successes,avg(seconds)::float8 AS "meanSeconds" FROM (
             SELECT r.input->>'selected_model' AS model,r.status,extract(epoch FROM r.finished_at-r.started_at) AS seconds FROM card_runs r JOIN context_run_manifests m ON m.queue='card_runs' AND m.run_id=r.id AND m.turn=0 WHERE r.project_id=$1 AND r.user_id=$2 AND m.workspace_id=$3 AND m.actor_id=$2 AND m.project_id=$1 AND m.card_id=r.card_id AND m.runtime_id=$5 AND r.action=$4 AND r.executor='codex' AND r.status IN ('success','failed') AND r.finished_at IS NOT NULL AND r.input->>'selected_model' IS NOT NULL ORDER BY r.created_at DESC LIMIT 200
           ) AS recent GROUP BY model`,[prepared.project.id,user,card.workspace_id??null,config.action,orbitContextRuntime]):[];
-          modelRouting=resolveExecutionModel({requested:requestedModel,policy,catalog,estimatedInput,estimatedOutput:budget?.reservedResponseTokens??0,history,capacityEvidence:priorModelCapacityEvidence(priorAttempts,hashContextText(prepared.context.prompt),hashContextValue(initialConfig))});
+          try{modelRouting=resolveExecutionModel({requested:requestedModel,policy,catalog,estimatedInput,estimatedOutput:budget?.reservedResponseTokens??0,history,capacityEvidence:priorModelCapacityEvidence(priorAttempts,hashContextText(prepared.context.prompt),hashContextValue(initialConfig))});}
+          catch(error){if(recovery?.strategy==='model_escalation')throw new HttpException({code:'recovery_model_unavailable',message:'Nenhum modelo autorizado com capacidade comprovadamente superior foi selecionado.'},409);throw error;}
           selectedModel=modelRouting.selected;
         }
       }
 
-      preparedManifest=await this.preparedContextManifest('pending',prepared.project,prepared.context,config,card,user,checkoutRequest,technicalBefore,undefined,agentResolution,modelRouting,tokenBudget,hashContextValue(initialConfig));
+      if(recovery?.strategy==='model_escalation'&&modelRouting?.strategy!=='capacity_escalation')throw new HttpException({code:'recovery_model_unavailable',message:'Nenhum modelo autorizado com capacidade comprovadamente superior foi selecionado.'},409);
+      if(recoveryPolicy&&hashContextValue(projectRecoveryPolicy(prepared.project.config))!==hashContextValue(recoveryPolicy))throw new Error('A política de recuperação mudou durante a preparação.');
+      preparedManifest=await this.preparedContextManifest('pending',prepared.project,prepared.context,config,card,user,checkoutRequest,technicalBefore,undefined,agentResolution,modelRouting,tokenBudget,hashContextValue(initialConfig),recovery);
       const checked=await this.resolved(config,technicalCard,user,undefined,undefined,operationalMemorySelection(preparedManifest),semanticSelectionForManifest(preparedManifest));
-      const confirmed=await this.preparedContextManifest('pending',checked.project,checked.context,config,card,user,checkoutRequest,undefined,undefined,agentResolution,modelRouting,tokenBudget,hashContextValue(initialConfig));
+      const confirmed=await this.preparedContextManifest('pending',checked.project,checked.context,config,card,user,checkoutRequest,undefined,undefined,agentResolution,modelRouting,tokenBudget,hashContextValue(initialConfig),recovery);
       if(compareContextManifest(preparedManifest,currentContext(confirmed)).status!=='compatible')throw new Error('O contexto mudou durante a preparação; reconciliação necessária.');
       if(checkoutRequest)await validateIsolationRequest({...prepared.project,workspace_id:card.workspace_id},checkoutRequest);
-    }catch(error){throw new HttpException({message:redact((error as Error).message)},400)}
+    }catch(error){if(recovery&&error instanceof HttpException)throw error;throw new HttpException({message:redact((error as Error).message)},400)}
     assertDevelopmentSnapshot(await readDevelopmentSnapshot(this.db,id),revision,facet);
     const client=await this.db.pool.connect();let remoteDispatch:ForgeRunDispatch|undefined,committed=false;try{
       await client.query('BEGIN');
@@ -658,17 +675,25 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         const currentAttempts=await this.previousBudgetAttempts(id,card.card_revision,revision,prepared.project.id,client);
         if(revisionBudgetHistory(currentAttempts).historyHash!==tokenBudget.revision.historyHash)throw new HttpException('O histórico de consumo ou tentativas mudou durante a preparação. Recarregue a demanda.',409);
       }
+      if(recovery){
+        const parent=(await client.query<{id:string;status:string;user_id:string;project_id:string;card_revision:number;decision_hash:string;recovery_state:unknown}>(`SELECT id,status,user_id,project_id,card_revision,input #>> '{execution_decision,integrityHash}' AS decision_hash,metadata->'recovery' AS recovery_state FROM card_runs WHERE card_id=$1 ORDER BY created_at DESC,id DESC LIMIT 1 FOR UPDATE`,[id])).rows[0];
+        if(!parent||parent.id!==recovery.parentRunId||parent.status!=='failed'||parent.user_id!==user||parent.project_id!==prepared.project.id||parent.card_revision!==card.card_revision||parent.decision_hash!==recovery.parentDecisionHash||parent.recovery_state!=null)throw new HttpException('A tentativa anterior mudou ou já foi conciliada.',409);
+      }
       const run=await this.runs.enqueue(client,technicalCard,user,config,key,facet,checkoutRequest,async(client,inserted)=>{
         await this.captureExecutionSnapshots(client,inserted.id,id);
         const manifest=createContextManifest({identity:{...preparedManifest.identity,runId:inserted.id},sources:preparedManifest.sources,configuration:preparedManifest.configuration,git:preparedManifest.git,checkout:preparedManifest.checkout,assemblyPolicy:preparedManifest.assemblyPolicy,material:preparedManifest.material,capturedAt:preparedManifest.capturedAt});
         const record=await this.contextManifests.store(client,manifest);
         const decision=executionDecision({runId:inserted.id,cardRevision:card.card_revision,facet,config,manifestId:record.id,manifest:record.manifest,selectedModel});
-        await client.query("UPDATE card_runs SET input=input||jsonb_build_object('context_manifest_id',$2::text,'execution_decision',$3::jsonb,'selected_model',$4::text,'requested_model',$5::text) WHERE id=$1",[inserted.id,record.id,JSON.stringify(decision),selectedModel,requestedModel]);
+        await client.query("UPDATE card_runs SET input=input||jsonb_build_object('context_manifest_id',$2::text,'execution_decision',$3::jsonb,'selected_model',$4::text,'requested_model',$5::text)||$6::jsonb WHERE id=$1",[inserted.id,record.id,JSON.stringify(decision),selectedModel,requestedModel,JSON.stringify({...(recoveryPolicy&&config.executor==='codex'?{recovery_policy:recoveryPolicy}:{}),...(recovery?{execution_recovery:recovery}:{})})]);
+        if(recovery){
+          await client.query("UPDATE card_runs SET metadata=COALESCE(metadata,'{}'::jsonb)||jsonb_build_object('recovery',$2::jsonb) WHERE id=$1",[recovery.parentRunId,JSON.stringify({status:'queued',strategy:recovery.strategy,childRunId:inserted.id,attempt:recovery.attempt})]);
+          await this.runs.log(client,recovery.parentRunId,'recovery',`Recuperação ${recovery.strategy}: tentativa ${recovery.attempt} criada.`);
+        }
         if(remote){
           const workingDirectory=relative(prepared.project.root,prepared.context.workingDirectory).split('\\').join('/')||'.';
           const delivery=contextDeliveryDescriptor(record.manifest,compilerPolicyForManifest(record.manifest),contextBridgePolicyForManifest(record.manifest)?.limits.maxTotalBytes);
           const projectChecks=validateProjectChecks(prepared.project.config.post_execution_checks);
-          const dispatchBase:Omit<ForgeRunDispatch,'dispatchDigest'>={sourceRuntime:'prod',sourceRunId:inserted.id,sourceCardId:card.id,sourceProjectId:prepared.project.id,actorId:user,cardRevision:card.card_revision,developmentFacetRevision:facet.revision,developmentFacetHash:facet.content_hash,contextManifestId:record.id,contextManifestHash:record.manifest.integrityHash,promptHash:hashContextText(prepared.context.prompt),title:technicalCard.title,prompt:prepared.context.prompt,workingDirectory,action:config.action as ForgeRunDispatch['action'],permissions:config.permissions,...(config.executor==='plugin'?{executor:'plugin' as const,integrations:config.integrations}:{}),...(config.agent?{agent:config.agent}:{}),...(selectedModel?{model:selectedModel}:{}),...(config.context.write_scope?{writeScope:config.context.write_scope}:{}),...(delivery?{contextDeliveryHash:hashContextValue(delivery)}:{}),projectChecksHash:hashContextValue(projectChecks)};
+          const dispatchBase:Omit<ForgeRunDispatch,'dispatchDigest'>={sourceRuntime:'prod',sourceRunId:inserted.id,sourceCardId:card.id,sourceProjectId:prepared.project.id,actorId:user,cardRevision:card.card_revision,developmentFacetRevision:facet.revision,developmentFacetHash:facet.content_hash,contextManifestId:record.id,contextManifestHash:record.manifest.integrityHash,promptHash:hashContextText(prepared.context.prompt),title:technicalCard.title,prompt:prepared.context.prompt,workingDirectory,action:config.action as ForgeRunDispatch['action'],permissions:config.permissions,...(config.executor==='plugin'?{executor:'plugin' as const,integrations:config.integrations}:{}),...(config.agent?{agent:config.agent}:{}),...(selectedModel?{model:selectedModel}:{}),...(config.context.write_scope?{writeScope:config.context.write_scope}:{}),...(delivery?{contextDeliveryHash:hashContextValue(delivery)}:{}),projectChecksHash:hashContextValue(projectChecks),...(recoveryPolicy&&config.executor==='codex'?{recoveryEnabled:true as const}:{})};
           remoteDispatch={...dispatchBase,dispatchDigest:''};remoteDispatch.dispatchDigest=forgeRunDispatchDigest(remoteDispatch);
           validateWorkspaceRunInput(remoteDispatch);
           await client.query("UPDATE card_runs SET metadata=jsonb_set(COALESCE(metadata,'{}'::jsonb),'{forge_remote}',$2::jsonb,true) WHERE id=$1",[inserted.id,JSON.stringify({dispatch_digest:remoteDispatch.dispatchDigest,context_manifest_id:record.id,context_manifest_hash:record.manifest.integrityHash,prompt_hash:remoteDispatch.promptHash,development_facet_revision:facet.revision,development_facet_hash:facet.content_hash,state:'queued'})]);
@@ -717,6 +742,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     assertLocalCodeExecutionAllowed(orbitContextRuntime);
     const controller=new AbortController();this.controllers.set(run.id,controller);
     let aiUsage:ExecutionUsage|undefined;
+    let recoveryWorkspaceState:RecoveryDiagnostic['workspaceState']='unverified';
     const userCancelled=()=>controller.signal.aborted&&controller.signal.reason?.name==='AbortError';
     const heartbeat=setInterval(()=>void this.db.query("UPDATE card_runs SET heartbeat_at=now() WHERE id=$1 AND status='running' AND worker_id=$2 RETURNING cancel_requested",[run.id,this.runs.workerId]).then(rows=>{if(!rows.length)controller.abort(new Error('A execução deixou de pertencer ao worker.'));else if(rows[0].cancel_requested)controller.abort()}).catch(()=>controller.abort(new Error('A comunicação de ownership do worker foi interrompida.'))),2000);
     try{
@@ -800,8 +826,8 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         if(verifyScope)await verifyScope();
       }catch(error){
         if(verifyScope){
-          if(checks.length){const restored=await verifyScope.rollback();if(restored.length)await this.runs.stage(run.id,'verification','As alterações da execução reprovada foram restauradas.');}
-          else await verifyScope();
+          if(checks.length){const restored=await verifyScope.rollback();recoveryWorkspaceState=restored.length?'changed':'unchanged';if(restored.length)await this.runs.stage(run.id,'verification','As alterações da execução reprovada foram restauradas.');}
+          else {const changed=await verifyScope();recoveryWorkspaceState=changed.length?'changed':'unchanged';}
         }
         throw error;
       }finally{if(activeBridge)await activeBridge.close().catch(()=>console.error('Context Bridge close audit unavailable.'));}
@@ -842,7 +868,10 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       await this.runs.finish(run,userCancelled()?'cancelled':'success',completedResult);
       if(!controller.signal.aborted)await this.features.notify(run.user_id,card.board_id,run.card_id,'card_execution','Execução concluída',`A execução do cartão “${run.input.card.title}” foi concluída.`);
     }catch(error){
-      await this.runs.finish(run,userCancelled()?'cancelled':'failed',aiUsage?{summary:'Consumo observado na execução encerrada.',outputs:[],aiUsage}:undefined,redact((error as Error).message));
+      const cancelled=userCancelled();
+      const diagnostic=diagnoseRecoveryFailure(error,aiUsage,recoveryWorkspaceState);
+      const failureOutput=aiUsage?{summary:'Consumo observado na execução encerrada.',outputs:[],aiUsage}:undefined;
+      await this.runs.finish(run,cancelled?'cancelled':'failed',!cancelled&&run.input.recovery_policy?{...(failureOutput??{summary:'Falha diagnosticada pelo host de execução.',outputs:[]}),recoveryDiagnostic:diagnostic}:failureOutput,redact((error as Error).message));
       if(!controller.signal.aborted){const card=await this.card(run.card_id,run.user_id).catch(()=>null);if(card)await this.features.notify(run.user_id,card.board_id,run.card_id,'card_execution','Falha na execução',`A execução do cartão “${run.input.card.title}” falhou: ${redact((error as Error).message)}`)}
     }finally{clearInterval(heartbeat);this.controllers.delete(run.id);const row=await this.db.one('SELECT board_id FROM lists WHERE id=(SELECT list_id FROM cards WHERE id=$1)',[run.card_id]);if(row)this.events.boardChanged(row.board_id,'orbit')}
   }
@@ -857,11 +886,83 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     this.workspaceRunControllers.get(sourceRunId)?.abort(new Error('Execução cancelada pelo Workspace.'));
     return {id:sourceRunId,status:cancelled.status};
   }
-  async tick(){
-    if(!canExecuteCodeLocally(orbitContextRuntime)||this.active||this.stopping)return;this.active=true;
+  /** A durable terminal parent remains eligible after worker restart. Child
+   * insertion and the parent link share the Card transaction; a stable key
+   * prevents duplicate attempts even if more than one process observes it. */
+  private async advanceRecovery(){
+    const parent=await this.db.one<Run&{output:ExecutionResult|null}>(`SELECT r.* FROM card_runs r JOIN users u ON u.id=r.user_id
+      WHERE r.status='failed' AND r.input ? 'recovery_policy' AND NOT COALESCE(r.metadata,'{}'::jsonb) ? 'recovery'
+      AND NOT u.disabled AND COALESCE(u.preferences->>'codexQueuePaused','false')<>'true'
+      ORDER BY r.created_at,r.id LIMIT 1`);
+    if(!parent)return;
+    const intervention=async(reason:string)=>{
+      const client=await this.db.pool.connect();let updated=false;
+      try{
+        await client.query('BEGIN');
+        const result=await client.query(`UPDATE card_runs SET metadata=COALESCE(metadata,'{}'::jsonb)||jsonb_build_object('recovery',$2::jsonb)
+          WHERE id=$1 AND status='failed' AND NOT COALESCE(metadata,'{}'::jsonb) ? 'recovery' RETURNING id`,[parent.id,JSON.stringify({status:'intervention',reason})]);
+        updated=!!result.rowCount;
+        if(updated)await this.runs.log(client,parent.id,'recovery',`Recuperação encaminhada para intervenção: ${reason}.`);
+        await client.query('COMMIT');
+      }catch(error){await client.query('ROLLBACK').catch(()=>undefined);throw error;}finally{client.release();}
+      if(!updated)return;
+      const card=await this.card(parent.card_id,parent.user_id).catch(()=>null);
+      if(card){this.events.boardChanged(card.board_id,'orbit');await this.features.notify(parent.user_id,card.board_id,parent.card_id,'card_execution','Recuperação requer intervenção','A execução não pode prosseguir automaticamente. Revise os recibos e a demanda.');}
+    };
     try{
+      const card=await this.card(parent.card_id,parent.user_id,true),facet=await readDevelopmentSnapshot(this.db,parent.card_id);
+      if(!parent.input.development_facet||card.card_revision!==parent.card_revision){await intervention('revision_changed');return;}
+      assertDevelopmentSnapshot(facet,parent.input.development_facet.revision,parent.input.development_facet);
+      const record=parent.input.context_manifest_id?await this.contextManifests.get(parent.input.context_manifest_id):null;
+      if(!record||record.manifest.identity.actorId!==parent.user_id||record.manifest.identity.projectId!==parent.project_id||record.manifest.identity.cardId!==parent.card_id||record.manifest.identity.workspaceId!==(card.workspace_id??null)){await intervention('missing_execution_authority');return;}
+      assertExecutionDecision(parent.input.execution_decision,{runId:parent.id,cardRevision:card.card_revision,facet,config:parent.input.config,manifestId:record.id,manifest:record.manifest,selectedModel:parent.input.selected_model});
+      const decisionHash=(parent.input.execution_decision as {integrityHash?:unknown}|undefined)?.integrityHash;
+      if(typeof decisionHash!=='string'){await intervention('missing_execution_authority');return;}
+      const config=await this.config(card.id);revalidateExecutionConfiguration(config,parent.input.config,record.manifest);
+      const project=await this.projects.get(parent.project_id,parent.user_id),policy=projectRecoveryPolicy(project.config);
+      if(!policy||hashContextValue(policy)!==hashContextValue(parent.input.recovery_policy)||hashContextValue(policy)!==hashContextValue(record.manifest.configuration.executionRecoveryPolicy)||record.manifest.configuration.projectConfigurationHash!==hashContextValue(project.config)){await intervention('policy_changed');return;}
+      const diagnostic=recoveryDiagnostic(parent.output?.recoveryDiagnostic),prior=capturedRecoveryAttempt(record.manifest);
+      if(hashContextValue(prior)!==hashContextValue(parent.input.execution_recovery??null)){await intervention('recovery_binding_changed');return;}
+      const requestedHash=record.manifest.configuration.requestedConfigHash;
+      const capacityEvidence=diagnostic?.kind==='model_capacity'&&!parent.input.requested_model&&typeof requestedHash==='string'
+        ?priorModelCapacityEvidence((await this.previousBudgetAttempts(card.id,card.card_revision,facet.revision,project.id)).filter(row=>row.id===parent.id),record.manifest.material.promptHash,requestedHash):undefined;
+      const planInput={policy,parentRunId:parent.id,decisionHash,agent:parent.agent,action:parent.action,executor:parent.executor,integrations:config.integrations,diagnostic,prior,capacityVerified:!!capacityEvidence,specialist:null as string|null};
+      const findSpecialist=async()=>{
+        for(const candidate of policy.specialists[parent.action]??[]){
+          if(candidate===parent.agent||candidate===prior?.principalAgent)continue;
+          if(await authorizedRecoverySpecialist(project,config,candidate,id=>this.projects.document(project,'agents',id)))return candidate;
+        }
+        return null;
+      };
+      let plan=planExecutionRecovery(planInput);
+      if(plan.status==='intervention'&&['capacity_unavailable','no_eligible_specialist'].includes(plan.reason))plan=planExecutionRecovery({...planInput,specialist:await findSpecialist()});
+      if(plan.status==='intervention'){await intervention(plan.reason);return;}
+      const request={request_key:`orbit-recovery:${parent.id}`,expected_card_revision:card.card_revision,expected_development_facet_revision:facet.revision,...(parent.input.checkout_request?{workspace_mode:'isolated' as const}:{}),...(parent.input.requested_model?{model:parent.input.requested_model}:{})};
+      try{await this.enqueue(card.id,parent.user_id,request,plan.attempt);}
+      catch(error){
+        const response=error instanceof HttpException?error.getResponse():null;
+        if(plan.attempt.strategy!=='model_escalation'||!response||typeof response!=='object'||(response as {code?:unknown}).code!=='recovery_model_unavailable')throw error;
+        const fallback=planExecutionRecovery({...planInput,capacityVerified:false,specialist:await findSpecialist()});
+        if(fallback.status==='intervention'){await intervention(fallback.reason);return;}
+        await this.enqueue(card.id,parent.user_id,request,fallback.attempt);
+      }
+    }catch{await intervention('preparation_rejected');}
+  }
+  async tick(){
+    if((!canExecuteCodeLocally(orbitContextRuntime)&&String(orbitContextRuntime)!=='prod')||this.active||this.stopping)return;this.active=true;
+    try{
+      if(String(orbitContextRuntime)==='prod'){
+        if(Date.now()<this.nextRecoveryPollAt)return;
+        this.nextRecoveryPollAt=Date.now()+10_000;
+        const remote=await this.db.one<{id:string;user_id:string;card_id:string}>(`SELECT id,user_id,card_id FROM card_runs WHERE input ? 'recovery_policy'
+          AND status IN ('queued','running') AND metadata #>> '{forge_remote,state}' IN ('dispatched','queued','running') AND metadata #>> '{forge_remote,dispatch_digest}' IS NOT NULL
+          ORDER BY heartbeat_at NULLS FIRST,created_at LIMIT 1`);
+        if(remote)await this.card(remote.card_id,remote.user_id,false,true).then(()=>this.syncForgeRun(remote.id,remote.user_id)).catch(()=>undefined);
+        await this.advanceRecovery();return;
+      }
       await this.db.query("UPDATE card_runs SET status='failed',error='Worker interrompido. O workspace pode exigir revisão de quarentena.',finished_at=now() WHERE status='running' AND heartbeat_at<now()-interval '2 minutes'");
       const run=await this.runs.claim();if(run)await this.processRun(run);else{const remote=await this.workspaceRuns.claim();if(remote)await this.processWorkspaceRun(remote)}
+      await this.advanceRecovery();
     }catch(error){console.error('Execution worker:',redact((error as Error).message))}finally{this.active=false}
   }
   private async processWorkspaceRun(run:WorkspaceRun){
@@ -871,9 +972,10 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const heartbeat=setInterval(()=>void this.workspaceRuns.heartbeat(id,controller).catch(()=>controller.abort(new Error('A comunicação de ownership da execução remota foi interrompida.'))),2000);heartbeat.unref();
     let output:(ExecutionResult&{fileScopeEvidence?:unknown})|undefined;
     let aiUsage:ExecutionUsage|undefined;
-    let deterministic=false;
+    let recoveryWorkspaceState:RecoveryDiagnostic['workspaceState']='unverified';
+    let deterministic=false,recoveryEnabled=false;
     try{
-      const input=validateWorkspaceRunInput(run.input);
+      const input=validateWorkspaceRunInput(run.input);recoveryEnabled=input.recoveryEnabled===true;
       deterministic=input.executor==='plugin';
       if(input.sourceRunId!==id||input.actorId!==run.actor_id||input.sourceCardId!==run.source_card_id||input.sourceProjectId!==run.source_project_id||input.cardRevision!==run.card_revision||input.contextManifestId!==run.context_manifest_id||input.contextManifestHash!==run.context_manifest_hash||input.promptHash!==run.prompt_hash||input.dispatchDigest!==run.dispatch_digest)throw new Error('Snapshot persistido diverge do contrato da execução.');
       if(input.action==='implement-feature'&&(!input.permissions.includes('filesystem.write')||!input.permissions.includes('process.execute')))throw new Error('Permissões insuficientes para implementar código.');
@@ -910,6 +1012,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       await withWorkspaceWriteLease(this.db,{queue:'workspace_remote_runs',runId:id,cardId:input.sourceCardId,projectId:project.id,projectRoot:project.root,workingDirectory,signal:controller.signal},async lease=>{
         await this.workspaceRuns.stage(id,'executor',deterministic?'Executando leitura determinística na raiz validada do Forge.':'Executando Codex na raiz validada do Forge.');
         const verifyScope=!deterministic&&input.writeScope?.length?await captureFileScope(project.root,input.writeScope):null;
+        try{
         await lease.assertActive();await reauthorize();await lease.assertActive();
         controller.signal.throwIfAborted();
         let remoteBridge:ContextBridgeExecutorHandle|undefined;
@@ -947,9 +1050,18 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         }catch{output.fileScopeEvidence={version:1,status:'unavailable',reason:'capture_failed'}}
         if(verifyScope)await verifyScope();
         await lease.assertActive();
+        }catch(error){
+          if(recoveryEnabled&&verifyScope&&!controller.signal.aborted){const changed=await verifyScope();recoveryWorkspaceState=changed.length?'changed':'unchanged';}
+          throw error;
+        }
       });
       await this.workspaceRuns.finish(id,'success',output);
-    }catch(error){await this.workspaceRuns.finish(id,controller.signal.aborted?'cancelled':'failed',deterministic?undefined:output??(aiUsage?{summary:'Consumo observado na execução encerrada.',outputs:[],aiUsage}:undefined),redact((error as Error).message));}
+    }catch(error){
+      const diagnostic=diagnoseRecoveryFailure(error,aiUsage,recoveryWorkspaceState);
+      const existingOutput=output??(aiUsage?{summary:'Consumo observado na execução encerrada.',outputs:[],aiUsage}:undefined);
+      const failureOutput=deterministic?undefined:!recoveryEnabled||controller.signal.aborted?existingOutput:{...(existingOutput??{summary:'Falha diagnosticada pelo host de execução.',outputs:[]}),...(aiUsage?{aiUsage}:{}),recoveryDiagnostic:diagnostic};
+      await this.workspaceRuns.finish(id,controller.signal.aborted?'cancelled':'failed',failureOutput,redact((error as Error).message));
+    }
     finally{clearInterval(heartbeat);this.workspaceRunControllers.delete(id)}
   }
 }

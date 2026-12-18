@@ -10,7 +10,7 @@ const modules = {
   knowledge: './knowledge.mjs', metrics: './knowledge.mjs', delivery: './knowledge.mjs',
   preflight: './preflight.mjs', shared: './shared.mjs', plan: './plan.mjs', check: './verify.mjs', verify: './verify.mjs', observability: './observability.mjs', embeddings: './local-embeddings.mjs', 'architecture-run': './architecture-run.mjs',
   pce: './consistency.mjs', dsr: './desired-state.mjs', evals: './evals.mjs',
-  integration: './integration-gate.mjs', workflow: './workflow.mjs',
+  integration: './integration-gate.mjs', workflow: './workflow.mjs', regression: './regression.mjs',
 };
 
 if (command === 'help' || command === '--help') {
@@ -27,6 +27,8 @@ if (command === 'help' || command === '--help') {
   catalog --functional [--runtime id] [--routes delta.json] [--write|--verify]  Observe signed functional manifests and generate product-scoped knowledge
   catalog --dependencies [--runtime id] [--path file] [--details] [--architecture]  Inventory code, layers and declared dependencies
   core verify [--run]                    Validate Forge plugins against the latest isolated Core
+  regression [--run] [--only tooling|core|products] [--runtime id]
+                                          Regressão versionada com PostgreSQL descartável e recibos locais
   impact [--files path,...] [--base ref] Compare structural Git changes, affected files, symbols and tests
   pce inspect --files path,... [--base ref] Inspect reviewed knowledge affected by structural changes
   shared audit                           Find identical sources and preserved differences

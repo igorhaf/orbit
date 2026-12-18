@@ -30,7 +30,9 @@ test('four runtimes declare isolated database examples, matching endpoints and h
   for (const runtime of workspace.runtimes) {
     const values = parseExample(runtime);
     const architecture = readFileSync(resolve(root, runtime.app, 'apps/api/src/orbit-architecture.ts'), 'utf8');
-    const runtimeIdentity = architecture.match(/export\s+const\s+orbitContextRuntime\s*=\s*['"]([^'"]+)['"]/);
+    assert.match(architecture, /export\s*\{[^}]*\borbitContextRuntime\b[^}]*\}\s*from\s*['"]\.\/runtime-identity['"]/);
+    const identitySource = readFileSync(resolve(root, runtime.app, 'apps/api/src/runtime-identity.ts'), 'utf8');
+    const runtimeIdentity = identitySource.match(/export\s+const\s+orbitContextRuntime\s*=\s*['"]([^'"]+)['"]/);
     assert.ok(runtimeIdentity, `${runtime.id} must declare orbitContextRuntime in host code`);
     assert.equal(runtimeIdentity[1], runtime.id, `${runtime.id} must not inherit another runtime identity`);
 

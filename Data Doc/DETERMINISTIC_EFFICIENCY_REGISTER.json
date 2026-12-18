@@ -285,6 +285,18 @@
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
         "packages/orbit-core/src/execution/agent-resolution.spec.ts"
       ]
+    },
+    {
+      "id": "functional-graph-catalog-source-reuse",
+      "scope": "Regeração funcional dos quatro produtos, 284 referências e 145 observações únicas de fonte. O grafo usa a mesma autoridade e preserva a verificação de escopo.",
+      "unit": "source observations",
+      "basis": "observed-count",
+      "before": 284,
+      "after": 145,
+      "evidence": [
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_FUNCTIONAL_KR_RECEIPT.json"
+      ]
     }
   ]
 }

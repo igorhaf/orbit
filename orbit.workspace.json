@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.140",
+      "version": "1.19.149",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -99,6 +99,14 @@
         {
           "source": "src/execution/execution-decision.ts",
           "target": "apps/api/src/execution/execution-decision.ts"
+        },
+        {
+          "source": "src/execution/execution-recovery.ts",
+          "target": "apps/api/src/execution/execution-recovery.ts"
+        },
+        {
+          "source": "src/execution/execution-recovery.spec.ts",
+          "target": "apps/api/src/execution/execution-recovery.spec.ts"
         },
         {
           "source": "src/execution/execution-decision.spec.ts",
@@ -1801,7 +1809,7 @@
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.4.153",
+      "version": "1.4.156",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",
@@ -2590,7 +2598,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.30",
+      "version": "1.0.31",
       "files": [
         {
           "source": "src/contract.ts",

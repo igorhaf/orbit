@@ -1,0 +1,95 @@
+{
+  "status": "partial",
+  "capturedAt": "2026-12-18T20:24:32.457953+00:00",
+  "database": "PostgreSQL 18 temporário em socket Unix privado, bancos separados; sem banco operacional",
+  "apiSuites": [
+    {
+      "suite": "dev-integration",
+      "tests": 34,
+      "pass": 26,
+      "fail": 7,
+      "cancelled": 0,
+      "skipped": 1,
+      "logSha256": "e9a172e22acbdc21ba7e1c30dedf263c739f546d8a0b798cc80965131355cc25"
+    },
+    {
+      "suite": "dev-unit",
+      "tests": 479,
+      "pass": 478,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "logSha256": "1e297e0d0e57039aa7193fed5f97f65e6d58a1f133eaba5bbf594019ec51980e"
+    },
+    {
+      "suite": "gastro-oceanica-integration",
+      "tests": 22,
+      "pass": 18,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 4,
+      "logSha256": "718f287b0f041084bafc3e9ff4220d63b32b3f7c7dfe05d0a16ca66934fb48e8"
+    },
+    {
+      "suite": "gastro-oceanica-unit",
+      "tests": 487,
+      "pass": 481,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 6,
+      "logSha256": "3e857387d5d75cd1b90500661138fa803d276e2f684d4c7d966e47dd4a072eac"
+    },
+    {
+      "suite": "prod-integration",
+      "tests": 23,
+      "pass": 19,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 3,
+      "logSha256": "e82cc242b897a7dfd748f1a3e5967b2072f47535f1056e1b34eb2a20be803265"
+    },
+    {
+      "suite": "prod-unit",
+      "tests": 477,
+      "pass": 475,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 2,
+      "logSha256": "90f7a2cde05ddb7121ad8fa5d4c50f0533ba7274e17e968805ce8a9116ef1b27"
+    },
+    {
+      "suite": "rumo-integration",
+      "tests": 22,
+      "pass": 18,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 4,
+      "logSha256": "7753ff72668398fdeb93013c0b2c15cbc0ae515073ba5ac787d62b96c66586fd"
+    },
+    {
+      "suite": "rumo-unit",
+      "tests": 560,
+      "pass": 555,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 5,
+      "logSha256": "e1f9112459cc0fd4911759a297d0b3857d781ccd6c965d48047c499b10ecf5cb"
+    }
+  ],
+  "totals": {
+    "tests": 2104,
+    "pass": 2070,
+    "fail": 8,
+    "cancelled": 0,
+    "skipped": 26
+  },
+  "scope": "Execução anterior às últimas correções de fixtures. Resultados históricos desta etapa; não homologam o fingerprint final.",
+  "corrections": "Fixture de revisão atual e rótulo do Cofre sincronizados; fixture Workspace registra o projeto e o quadro atomicamente segundo a restrição da migration 246.",
+  "pending": [
+    "Reteste Forge e Workspace",
+    "OAM recuperação",
+    "Gate Core e compilação dos produtos no fingerprint final",
+    "Executar utilitário CLI de regressão no estado corrigido"
+  ],
+  "regressionTool": "tools/orbit/regression.mjs"
+}

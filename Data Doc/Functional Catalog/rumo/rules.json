@@ -198,6 +198,55 @@
           "sha256": "c6f91210692b1af7d32eca6a56c6de75a39e46774432e0220c953415afbf5b8a"
         }
       ]
+    },
+    {
+      "id": "grafo-funcional-revisado",
+      "pluginIds": [
+        "cards",
+        "ai"
+      ],
+      "statement": "O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-record-contract.js",
+          "line": 101,
+          "sha256": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "line": 207,
+          "sha256": "231eaa16fb330c93cfdbaa6301fa403a37c7bc815dfff86b618c6e9a44722405"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+          "line": 132,
+          "sha256": "e9f0540c6c07c71def787c6fb6b09d58ff48b35a2709f601b88b1c87862bf06c"
+        }
+      ]
+    },
+    {
+      "id": "monitoramento-agregados-ia",
+      "pluginIds": [
+        "ai"
+      ],
+      "statement": "O monitoramento de produto apresenta contagens de filas por rota de execução conhecida, operações do diário de IA, falhas, tokens efetivamente medidos e execuções de agentes, com dados agregados do próprio ambiente. O plugin de IA governa a disponibilidade das métricas assistivas; fontes indisponíveis e modo desconhecido mantêm indicação explícita.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/monitoring.ts",
+          "line": 114,
+          "sha256": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8"
+        },
+        {
+          "path": "packages/orbit-core/src/monitoring.ts",
+          "line": 121,
+          "sha256": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8"
+        },
+        {
+          "path": "packages/orbit-ui/src/components/product-operations-panel.tsx",
+          "line": 27,
+          "sha256": "ceb976a7262256b62aa01fc38599bbba13541e969bb8a67f50b03798bcbf2b11"
+        }
+      ]
     }
   ]
 }

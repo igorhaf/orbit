@@ -1,5 +1,5 @@
 import type {QueryResultRow} from 'pg';
-import {contextTransferEventsSql,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,modelCostReceiptsCtes,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
+import {contextTransferEventsSql,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 
 export type SourceProduct='rumo'|'gastro-oceanica';
 export type SourceFilters={cardId?:string;runId?:string;component?:string;agent?:string;model?:string;hours:number;cardScope?:string[];operationMode?:ObservabilityOperationMode;subsystem?:ObservabilitySubsystem};
@@ -24,6 +24,8 @@ export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filt
         ${agentResolutionEventsSql('product')}
         UNION ALL
         ${modelBudgetEventsSql('product',product==='rumo')}
+        UNION ALL
+        ${recoveryEventsSql('product')}
         ${product==='rumo'?`UNION ALL ${operationalAgentEventsSql('product')}`:''}
         ${product==='rumo'?`UNION ALL ${discoveryEventsSql('product',includeDiscoveryReview,discoveryAvailability?.publication_available===true)}`:''}
         UNION ALL

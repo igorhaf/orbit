@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "objective": "GOAL - 001 — Implementação, refatoração e conciliação arquitetural integral do Órbita",
   "originalSpecificationSha256": "e3f119cf59c194f82b0339bb6a40392f723f6d8e7fc0065b5b5bf836280f47",
-  "capturedAt": "2026-12-18T19:06:00.004789+00:00",
+  "capturedAt": "2026-12-18T19:44:53.751880+00:00",
   "git": {
     "branch": "main",
     "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
@@ -469,8 +469,8 @@
     {
       "id": "16",
       "title": "RAG",
-      "status": "PARCIAL",
-      "scope": "Lexical, Versioned RAG, GraphRAG e índice incremental conciliados; fallback semântico integrado aos contextos e comprovado com vetores sintéticos e PostgreSQL isolado. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo. Integração do grafo de dependências de demandas como fonte de conhecimento autorizada do Workspace, consumida pelo Context Engine e Bridge. Publicação editorial, recuperação vigente e metadados OAM verificados em ambiente isolado e schemas aditivos provisionados nos hosts com IA. Revisão editorial autenticada e recuperação de publicações foram compostas nos hosts de IA com prova integral isolada e confirmação de rotas reais. O provedor semântico local real e a recuperação progressiva no Bridge foram homologados no escopo descrito em 16.2 e 16.3. Consulta histórica explícita de declarações revisadas por revisão, digest ou registro capturado em execução autorizada do Card. O Bridge/MCP exige concessão capturada e reautorização. A API Workspace comprovou HTTP 200 com revisão 1 e validade não reavaliada; Forge foi validado em PostgreSQL descartável. Rumo e Gastro recusaram acesso às rotas de engenharia.",
+      "status": "VALIDADO",
+      "scope": "Lexical, Versioned RAG, GraphRAG e índice incremental conciliados; fallback semântico integrado aos contextos e comprovado com vetores sintéticos e PostgreSQL isolado. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo. Integração do grafo de dependências de demandas como fonte de conhecimento autorizada do Workspace, consumida pelo Context Engine e Bridge. Publicação editorial, recuperação vigente e metadados OAM verificados em ambiente isolado e schemas aditivos provisionados nos hosts com IA. Revisão editorial autenticada e recuperação de publicações foram compostas nos hosts de IA com prova integral isolada e confirmação de rotas reais. O provedor semântico local real e a recuperação progressiva no Bridge foram homologados no escopo descrito em 16.2 e 16.3. Consulta histórica explícita de declarações revisadas por revisão, digest ou registro capturado em execução autorizada do Card. O Bridge/MCP exige concessão capturada e reautorização. A API Workspace comprovou HTTP 200 com revisão 1 e validade não reavaliada; Forge foi validado em PostgreSQL descartável. Rumo e Gastro recusaram acesso às rotas de engenharia. Grafo funcional revisado e autorizado, com expansão relacional sem inferência adicional, confirmado nos quatro catálogos e no Workspace.",
       "evidence": [
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
@@ -490,9 +490,12 @@
         "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_GATE_RECEIPT.json",
         "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_SHARED_KR_RECEIPT.json",
-        "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json"
+        "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_FUNCTIONAL_KR_RECEIPT.json"
       ],
-      "remaining": "Completar Context Graph nas relações semânticas e domínios restantes.",
+      "remaining": "",
       "components": [
         "lexical",
         "semantic",
@@ -1027,8 +1030,8 @@
     {
       "id": "44",
       "title": "Interfaces de monitoramento",
-      "status": "PARCIAL",
-      "scope": "Mapa, árvore, dashboard, filtro DSR, métricas persistidas e trajetória real por Card/run no navegador. Filtro de recuperação semântica autenticado; quatro fontes disponíveis. Navegador confirmou filtros PSR, KR, OKE e DA, captura PSR mais recente e filtro de diff por Card/run. Vínculo de 24 eventos da mesma demanda e abertura por run no console real. Navegador confirmou seis contadores adicionais de saúde do PSR e quatro fontes disponíveis. Navegador confirmou evento e métricas da fase structural_impact_analyzed. O painel de impacto do Card no Workspace passou a consultar e registrar revisão de consistência da última execução. API, projeção de diagramas e comportamento de versionamento foram verificados no ambiente ativo. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. Dashboard consolidado com filtros federados validados por consulta real, séries históricas e navegação por componente e execução. Publicação editorial, recuperação vigente e metadados OAM verificados em ambiente isolado e schemas aditivos provisionados nos hosts com IA. Revisão editorial autenticada e recuperação de publicações foram compostas nos hosts de IA com prova integral isolada e confirmação de rotas reais. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação.",
+      "status": "VALIDADO",
+      "scope": "Mapa, árvore, dashboard, filtro DSR, métricas persistidas e trajetória real por Card/run no navegador. Filtro de recuperação semântica autenticado; quatro fontes disponíveis. Navegador confirmou filtros PSR, KR, OKE e DA, captura PSR mais recente e filtro de diff por Card/run. Vínculo de 24 eventos da mesma demanda e abertura por run no console real. Navegador confirmou seis contadores adicionais de saúde do PSR e quatro fontes disponíveis. Navegador confirmou evento e métricas da fase structural_impact_analyzed. O painel de impacto do Card no Workspace passou a consultar e registrar revisão de consistência da última execução. API, projeção de diagramas e comportamento de versionamento foram verificados no ambiente ativo. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. Dashboard consolidado com filtros federados validados por consulta real, séries históricas e navegação por componente e execução. Publicação editorial, recuperação vigente e metadados OAM verificados em ambiente isolado e schemas aditivos provisionados nos hosts com IA. Revisão editorial autenticada e recuperação de publicações foram compostas nos hosts de IA com prova integral isolada e confirmação de rotas reais. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Dashboards locais e recibos de estimativa por Card/run validados com API operacional e fixtures PostgreSQL de quatro origens. Os custos conhecidos são condicionados à existência de recibo capturado.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
@@ -1051,9 +1054,11 @@
         "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
-        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_GATE_RECEIPT.json"
       ],
-      "remaining": "Completar custos, variantes assistidas por Card e dashboards de produto pertinentes; as demais fronteiras de telemetria permanecem nos requisitos 42–43.",
+      "remaining": "",
       "components": [
         "structural_view",
         "operational_view",
@@ -1608,7 +1613,7 @@
   "registry": {
     "source": "workspace/app/apps/web/public/architecture-registry.json",
     "nodeCount": 124,
-    "relationCount": 235,
+    "relationCount": 243,
     "viewCount": 25
   },
   "subRequirements": [
@@ -1982,8 +1987,8 @@
     {
       "id": "16.6",
       "title": "Context Graph",
-      "status": "PARCIAL",
-      "scope": "Relações declaradas, impacto e proveniência. Inventário estático resolve 209 imports canônicos por projeção e expõe dependências do código no workflow e no Registry. Inventário estático resolve 212 imports canônicos por projeção. O grafo incorpora aresta de revisão entre registro funcional e overview do produto. Relações de domínio do grafo de dependências Cards incorporadas ao Context Graph, com impacto inverso, ciclos contextuais e relações informativas. O Registry inclui o novo percurso.",
+      "status": "VALIDADO",
+      "scope": "Relações declaradas, impacto e proveniência. Inventário estático resolve 209 imports canônicos por projeção e expõe dependências do código no workflow e no Registry. Inventário estático resolve 212 imports canônicos por projeção. O grafo incorpora aresta de revisão entre registro funcional e overview do produto. Relações de domínio do grafo de dependências Cards incorporadas ao Context Graph, com impacto inverso, ciclos contextuais e relações informativas. O Registry inclui o novo percurso. O catálogo funcional revisado gera entidades de plugin e regra com vínculos de dependência, autoridade e documentação. A expansão semântica reautoriza a âncora sem nova inferência. Revisão 13 vigente nos quatro produtos, 207 entidades e 424 relações; consulta real do Workspace confirmou impacto e rejeitou escopo estrangeiro.",
       "evidence": [
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
@@ -1994,9 +1999,12 @@
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json",
         "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_GATE_RECEIPT.json",
-        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json"
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_FUNCTIONAL_KR_RECEIPT.json"
       ],
-      "remaining": "Integrar relações semânticas e demais domínios ainda não declarados; dependências dinâmicas e eventos externos requerem outras evidências."
+      "remaining": ""
     },
     {
       "id": "16.7",
@@ -2171,8 +2179,8 @@
     {
       "id": "44.3",
       "title": "Observabilidade por Card",
-      "status": "PARCIAL",
-      "scope": "Trajetória de 51 eventos reais do mesmo Card/run confirmada em navegador autenticado; API e UI concordaram integralmente. O console real apresentou fonte revisada, 24 eventos correlacionados e diff histórico. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas. Eventos do Journal correlacionados ao Card e run, incluindo recibo terminal e categoria da proposta. OAM observa o recibo de publicação editorial no teste PostgreSQL real; consulta de disponibilidade e eventos nos três bancos operacionais passou sem conteúdo privado. Os hosts IA atuais compõem a revisão autenticamente autorizada e o provedor de publicações vigentes; a prova positiva com o host real foi feita em banco descartável e as rotas reais foram observadas. O gateway retorna medições por conexão e histórico de componente das quatro origens, com prova real no Workspace.",
+      "status": "VALIDADO",
+      "scope": "Trajetória de 51 eventos reais do mesmo Card/run confirmada em navegador autenticado; API e UI concordaram integralmente. O console real apresentou fonte revisada, 24 eventos correlacionados e diff histórico. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas. Eventos do Journal correlacionados ao Card e run, incluindo recibo terminal e categoria da proposta. OAM observa o recibo de publicação editorial no teste PostgreSQL real; consulta de disponibilidade e eventos nos três bancos operacionais passou sem conteúdo privado. Os hosts IA atuais compõem a revisão autenticamente autorizada e o provedor de publicações vigentes; a prova positiva com o host real foi feita em banco descartável e as rotas reais foram observadas. O gateway retorna medições por conexão e histórico de componente das quatro origens, com prova real no Workspace. A trajetória assistida real retornou 17 eventos por Card/run e não continha recibos de custo disponíveis. Quatro adaptadores PostgreSQL provaram estimativa conhecida e desconhecida, isolamento de Card/run e omissão de conteúdo. A UI exibe recibo individual, unidade não declarada e ausência explícita, sem inferência de cobrança; os testes anteriores comprovam as restantes dimensões da trajetória.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
@@ -2190,15 +2198,17 @@
         "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
-        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_GATE_RECEIPT.json"
       ],
-      "remaining": "Completar custos e testes ao vivo para o percurso assistido e todas as variantes."
+      "remaining": ""
     },
     {
       "id": "44.4",
       "title": "Dashboards de produto",
-      "status": "PARCIAL",
-      "scope": "Coleta nativa dos quatro produtos disponível; Rumo recuperado após recarga do supervisor e consulta federada real com as quatro fontes disponíveis. O gateway retorna medições por conexão e histórico de componente das quatro origens, com prova real no Workspace.",
+      "status": "VALIDADO",
+      "scope": "Coleta nativa dos quatro produtos disponível; Rumo recuperado após recarga do supervisor e consulta federada real com as quatro fontes disponíveis. O gateway retorna medições por conexão e histórico de componente das quatro origens, com prova real no Workspace. Os dashboards dos quatro runtimes usam os agregados do próprio banco e a capacidade de IA do plugin. A API autenticada e saúde retornaram HTTP 200, e contagens de operação, falha, tokens medidos e modos conferidas com SQL independente. Gastro conserva IA desabilitada. Quatro typechecks Web aprovaram os componentes.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
@@ -2207,9 +2217,11 @@
         "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
-        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_GATE_RECEIPT.json"
       ],
-      "remaining": "Integrações e telas assistivas restantes quando pertinentes."
+      "remaining": ""
     },
     {
       "id": "45.1",

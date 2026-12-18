@@ -3,7 +3,7 @@
 export type ProductMonitoringSummary = {
   window: string;
   aiEnabled?: boolean;
-  queues: { status: string; byKindAndStatus: { kind: string; status: string; count: number }[] };
+  queues: { status: string; byKindAndStatus: { kind: string; status: string; count: number; deterministic?: number; assisted?: number; unknown?: number }[] };
   backups: { status: string; byKindAndStatus: { kind: string; status: string; count: number }[] };
   rag: { domainAssistant: { status: string; lexical_searches: number; vector_searches: number }; dynamicSearch: { status: string; searches: number; failures: number } };
   aiActivity?: { status: string; operations: number|null; failures: number|null; measured: number|null; inputTokens: number|null; outputTokens: number|null };
@@ -13,7 +13,11 @@ export type ProductMonitoringSummary = {
 export function summarizeProductOperations(monitoring:ProductMonitoringSummary){
   const queues=monitoring.queues.status==='available'?monitoring.queues.byKindAndStatus:null;
   const backups=monitoring.backups.status==='available'?monitoring.backups.byKindAndStatus:null;
-  return {queued:queues?.reduce((total,row)=>total+row.count,0)??null,queueFailures:queues?.filter(row=>['error','failed'].includes(row.status)).reduce((total,row)=>total+row.count,0)??null,backupCopies:backups?.reduce((total,row)=>total+row.count,0)??null};
+  const modes=queues?.every(({deterministic,assisted,unknown,count})=>
+    [deterministic,assisted,unknown].every(value=>typeof value==='number'&&Number.isSafeInteger(value)&&value>=0)&&
+    Number(deterministic)+Number(assisted)+Number(unknown)===count)
+    ?queues.reduce((total,row)=>({deterministic:total.deterministic+Number(row.deterministic),assisted:total.assisted+Number(row.assisted),unknown:total.unknown+Number(row.unknown)}),{deterministic:0,assisted:0,unknown:0}):null;
+  return {queued:queues?.reduce((total,row)=>total+row.count,0)??null,queueFailures:queues?.filter(row=>['error','failed'].includes(row.status)).reduce((total,row)=>total+row.count,0)??null,backupCopies:backups?.reduce((total,row)=>total+row.count,0)??null,modes};
 }
 
 function Counter({ label, value, detail }: { label: string; value: number | string | null | undefined; detail: string }) {
@@ -22,7 +26,7 @@ function Counter({ label, value, detail }: { label: string; value: number | stri
 
 export function ProductOperationsPanel({ monitoring }: { monitoring: ProductMonitoringSummary }) {
   const aiEnabled=monitoring.aiEnabled===true;
-  const {queued,queueFailures,backupCopies}=summarizeProductOperations(monitoring);
+  const {queued,queueFailures,backupCopies,modes}=summarizeProductOperations(monitoring);
   const activity=monitoring.aiActivity?.status==='available'?monitoring.aiActivity:null;
   const agents=monitoring.agentOperations?.status==='available'?monitoring.agentOperations:null;
   return <section aria-label="Resumo de operações do produto" className="rounded-xl border border-[#dfe1e6] bg-white p-4 sm:p-5">
@@ -38,6 +42,9 @@ export function ProductOperationsPanel({ monitoring }: { monitoring: ProductMoni
       <h3 className="text-sm font-bold">Tráfego de IA e agentes operacionais</h3>
       <p className="mt-1 text-xs text-[#626f86]">Registros retidos no diário de atividade do ambiente durante a janela. Tokens somente de operações com entrada e saída medidas.</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <Counter label="Execuções determinísticas" value={modes?.deterministic} detail="Rota local de leitura com decisão registrada"/>
+        <Counter label="Execuções assistidas" value={modes?.assisted} detail="Rota Codex ou prompt com modelo associado"/>
+        <Counter label="Modo desconhecido" value={modes?.unknown} detail="Execuções sem classificação comprovada"/>
         <Counter label="Atividades de IA" value={activity?.operations} detail="Total registrado no diário"/>
         <Counter label="Falhas de IA" value={activity?.failures} detail="Atividades encerradas com erro"/>
         <Counter label="Tokens de entrada" value={activity?.inputTokens} detail={`${activity?.measured??'—'} atividades com medição`}/>

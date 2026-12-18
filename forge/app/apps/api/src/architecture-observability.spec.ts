@@ -258,3 +258,23 @@ test('connection I/O aggregates precise receipts under the same Card and run fil
     const denied=await architectureSnapshot(db,card,run,{hours:24,product:'forge',cardScope:[foreign]});assert.deepEqual(denied.connections,[]);
   }finally{await client.query('ROLLBACK');client.release();await pool.end()}
 });
+
+test('OAM projects the recovery parent, specialist attempt and intervention without diagnostic content',{skip:!process.env.DATABASE_URL},async()=>{
+  const {Pool}=await import('pg'),{randomUUID}=await import('node:crypto');
+  const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000}),client=await pool.connect();
+  try{
+    await client.query('BEGIN');await client.query('CREATE TEMP TABLE card_runs ON COMMIT DROP AS SELECT * FROM public.card_runs WHERE false');
+    const [card,foreign,project,parent,child]=Array.from({length:5},()=>randomUUID());
+    await client.query(`INSERT INTO card_runs(id,card_id,project_id,card_revision,agent,executor,action,status,stage,input,metadata,created_at,finished_at) VALUES
+      ($1,$3,$4,1,'principal','codex','review-code','failed','verification',$5,$6,now(),now()),
+      ($2,$3,$4,1,'specialist','codex','review-code','failed','verification',$7,$8,now(),now())`,[parent,child,card,project,{selected_model:'fixture-model',privateBody:'fixture-private-recovery'},{recovery:{status:'queued',strategy:'specialist_recovery',childRunId:child,attempt:2}},{execution_recovery:{schemaVersion:1,strategy:'specialist_recovery',parentRunId:parent,principalAgent:'principal',agent:'specialist'}},{recovery:{status:'intervention',reason:'private-fixture-reason'}}]);
+    const db={query:async(sql:string,params:unknown[])=>(await client.query(sql,params)).rows} as unknown as Db;
+    const filters={hours:24,product:'forge' as const,component:'recovery',subsystem:'execution' as const,cardScope:[card],operationMode:'assisted' as const};
+    const snapshot=await architectureSnapshot(db,card,null,filters);assert.equal(snapshot.status,'available');assert.equal(snapshot.events.length,3);
+    assert.ok(snapshot.events.some(row=>row.run_id===parent&&row.phase==='specialist_recovery'&&row.status==='recorded'));
+    assert.ok(snapshot.events.some(row=>row.run_id===child&&row.phase==='intervention'&&row.status==='blocked'));
+    assert.doesNotMatch(JSON.stringify(snapshot),/fixture-private-recovery|private-fixture-reason/);
+    assert.equal((await architectureSnapshot(db,card,parent,filters)).events.length,1);
+    assert.equal((await architectureSnapshot(db,card,null,{...filters,cardScope:[foreign]})).events.length,0);
+  }finally{await client.query('ROLLBACK');client.release();await pool.end()}
+});

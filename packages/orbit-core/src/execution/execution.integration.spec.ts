@@ -219,9 +219,10 @@ test('executable cards preserve normal cards and persist audited runs',async t=>
       return {summary:'Done',outputs:[{type:'json',value:{ok:true,token:'do-not-expose'}}]};
     }});
     plugins.register(definePlugin({id:'fixture-plugin',name:'Fixture plugin',version:'1.0.0',capabilities:[defineCapability({id:'project.read',name:'Read project',permissions:['filesystem.read']})],actions:[defineAction({id:'inspect',name:'Inspect',requiredCapabilities:['project.read'],inputSchema:{type:'object',properties:{subject:{type:'string'}},required:['subject'],additionalProperties:false},outputSchema:{type:'object',required:['type','value']},async execute(input,context){return {type:'json',label:'Plugin result',value:{subject:input.subject,userId:context.userId,projectId:context.projectId,cardId:context.cardId}}}})]}));
-    service.onModuleInit();
-    const config={...emptyConfig(),enabled:true,project_id:project,agent:'developer',executor:'fixture',action:'analyze',permissions:['filesystem.read'],context:{files:['selected.txt']},integrations:[{plugin:'filesystem',action:'read',config:{path:'selected.txt'}}]};
+    const config={...emptyConfig(),enabled:true,project_id:project,agent:'developer',executor:'fixture',action:'analyze',permissions:['filesystem.read'],context:{files:['selected.txt'],write_scope:['selected.txt']},integrations:[{plugin:'filesystem',action:'read',config:{path:'selected.txt'}}]};
     await t.test('normal card needs no execution configuration',async()=>{const data=await service.details(card,user);assert.equal(data.execution.enabled,false);assert.equal(data.result.status,'idle');assert.deepEqual(data.runs,[]);await assert.rejects(()=>service.enqueue(card,user,{}));assert.equal((await db.one('SELECT title FROM cards WHERE id=$1',[card]))?.title,'Card')});
+    await writeCardFacet(db,card,user,'development',{content:{objective:'Description',expected_result:'Verified fixture output',acceptance_criteria:['Verify fixture output']},expected_revision:0,request_key:'execution-fixture-development'});
+    const enqueueFixture=async(body:{request_key?:string}={})=>{const current=await db.one<{card_revision:number}>('SELECT card_revision FROM cards WHERE id=$1',[card]);return service.enqueue(card,user,{...body,expected_card_revision:current!.card_revision,expected_development_facet_revision:1})};
     await t.test('permissions and paths are validated before persistence',async()=>{
       await assert.rejects(()=>service.save(card,user,{...config,permissions:['filesystem.write']}));
       await assert.rejects(()=>service.save(card,user,{...config,context:{files:['/etc/passwd']}}));
@@ -230,9 +231,9 @@ test('executable cards preserve normal cards and persist audited runs',async t=>
       await service.save(card,user,config);
     });
     await t.test('concurrent clicks create one active run and identical keys are idempotent',async()=>{
-      const results=await Promise.allSettled([service.enqueue(card,user,{request_key:'one'}),service.enqueue(card,user,{request_key:'two'})]);assert.equal(results.filter(x=>x.status==='fulfilled').length,1);
+      const results=await Promise.allSettled([enqueueFixture({request_key:'one'}),enqueueFixture({request_key:'two'})]);assert.equal(results.filter(x=>x.status==='fulfilled').length,1);
       const run=(await db.one("SELECT id,request_key FROM card_runs WHERE status='queued'"))!;
-      assert.equal((await service.enqueue(card,user,{request_key:run.request_key})).id,run.id);
+      assert.equal((await enqueueFixture({request_key:run.request_key})).id,run.id);
       await service.tick();await db.query("INSERT INTO card_run_logs(run_id,stage,message) SELECT $1,'executor','fixture event '||n FROM generate_series(1,501) n",[run.id]);const firstPage=await service.runDetail(run.id,user,'0');assert.equal(firstPage.status,'success');assert.equal(firstPage.logs.length,500);assert.equal(firstPage.logsHasMore,true);assert.ok(firstPage.logs.some(x=>x.stage==='resources'));assert.ok(firstPage.logsCursor&&/^\d+$/.test(firstPage.logsCursor));const secondPage=await service.runDetail(run.id,user,firstPage.logsCursor);assert.ok(secondPage.logs.length>0&&secondPage.logs.length<500);assert.equal(secondPage.logsHasMore,false);const expected=await db.one<{count:string}>('SELECT count(*)::text AS count FROM card_run_logs WHERE run_id=$1',[run.id]);assert.equal(firstPage.logs.length+secondPage.logs.length,Number(expected!.count));const tail=await service.runDetail(run.id,user,secondPage.logsCursor);assert.deepEqual(tail.logs,[]);assert.equal(tail.logsCursor,secondPage.logsCursor);
       const result=(await service.details(card,user)).result;assert.ok(result.outputs.some((x:{type:string})=>x.type==='text'));assert.ok(!JSON.stringify(result).includes('do-not-expose'));
       const outputs=await db.query('SELECT type,value FROM card_outputs WHERE run_id=$1 ORDER BY position',[run.id]);assert.equal(outputs.length,2);assert.ok(!JSON.stringify(outputs).includes('do-not-expose'));
@@ -260,20 +261,20 @@ test('executable cards preserve normal cards and persist audited runs',async t=>
     });
     await t.test('plugin actions execute through the registry with normalized context and outputs',async()=>{
       await service.save(card,user,{...config,executor:'plugin',action:'execute',integrations:[{plugin:'fixture-plugin',action:'inspect',config:{subject:'card'}}]});
-      const run=await service.enqueue(card,user,{});await service.tick();const detail=await service.runDetail(run.id,user);
+      const run=await enqueueFixture();await service.tick();const detail=await service.runDetail(run.id,user);
       assert.equal(detail.status,'success');assert.equal(detail.outputs.length,1);assert.equal(detail.outputs[0].value.cardId,card);assert.equal(detail.outputs[0].value.userId,user);
       assert.equal((detail as unknown as {metadata:{outputCount:number}}).metadata.outputCount,1);
     });
-    await t.test('failures preserve history, error and stage',async()=>{await service.save(card,user,{...config,action:'fail'});const run=await service.enqueue(card,user,{});await service.tick();const data=await service.runDetail(run.id,user);assert.equal(data.status,'failed');assert.equal(data.stage,'executor');assert.match(String((data as unknown as {error:string}).error),/Expected executor failure/);assert.equal((await service.details(card,user)).runs.length,3)});
+    await t.test('failures preserve history, error and stage',async()=>{await service.save(card,user,{...config,action:'fail'});const run=await enqueueFixture();await service.tick();const data=await service.runDetail(run.id,user);assert.equal(data.status,'failed');assert.equal(data.stage,'executor');assert.match(String((data as unknown as {error:string}).error),/Expected executor failure/);assert.equal((await service.details(card,user)).runs.length,3)});
     await t.test('queued and running cancellation persist terminal state',async()=>{
-      await service.save(card,user,config);const queued=await service.enqueue(card,user,{});await service.cancel(queued.id,user);assert.equal((await service.runDetail(queued.id,user)).status,'cancelled');
-      await service.save(card,user,{...config,action:'wait'});const running=await service.enqueue(card,user,{}),task=service.tick();
+      await service.save(card,user,config);const queued=await enqueueFixture();await service.cancel(queued.id,user);assert.equal((await service.runDetail(queued.id,user)).status,'cancelled');
+      await service.save(card,user,{...config,action:'wait'});const running=await enqueueFixture(),task=service.tick();
       for(let i=0;i<100;i++){if((await db.one('SELECT stage FROM card_runs WHERE id=$1',[running.id]))?.stage==='executor')break;await new Promise(r=>setTimeout(r,10))}
       await service.cancel(running.id,user);await task;assert.equal((await service.runDetail(running.id,user)).status,'cancelled');
     });
     await t.test('unattributed custom executor changes quarantine the project without destructive rollback',async()=>{
-      await service.save(card,user,{...config,action:'tamper',context:{files:['selected.txt'],write_scope:[]},integrations:[]});
-      const run=await service.enqueue(card,user,{});await service.tick();const detail=await service.runDetail(run.id,user);
+      await service.save(card,user,{...config,action:'tamper',context:{files:['selected.txt'],write_scope:['allowed.txt']},integrations:[]});
+      const run=await enqueueFixture();await service.tick();const detail=await service.runDetail(run.id,user);
       assert.equal(detail.status,'failed');assert.match(String((detail as unknown as {error:string}).error),/Conflito de autoria|Proteção de escrita/);
       assert.equal(await readFile(join(root,'selected.txt'),'utf8'),'unauthorized');
     });
@@ -283,7 +284,7 @@ test('executable cards preserve normal cards and persist audited runs',async t=>
       await writeFile(join(projectRoot,'orbit.yaml'),'default_executor: fixture\npermissions: [filesystem.read, filesystem.write, process.execute]\npost_execution_checks:\n  - [node, -e, "process.exit(1)"]\n');
       await db.query('UPDATE ai_projects SET local_path=$1 WHERE id=$2',[projectRoot,project]);
       await service.save(card,user,{...config,agent:null,action:'tamper',permissions:['filesystem.read','filesystem.write','process.execute'],context:{write_scope:['selected.txt']},integrations:[]});
-      const run=await service.enqueue(card,user,{});await service.tick();const detail=await service.runDetail(run.id,user);
+      const run=await enqueueFixture();await service.tick();const detail=await service.runDetail(run.id,user);
       assert.equal(detail.status,'failed');assert.match(String((detail as unknown as {error:string}).error),/Conflito de autoria|Proteção de escrita/);
       assert.equal(await readFile(join(projectRoot,'selected.txt'),'utf8'),'unauthorized');
       assert.ok(!detail.logs.some(log=>log.message.includes('restauradas')));
@@ -314,7 +315,7 @@ test('Workspace persiste despacho, falha, sincronização e cancelamento remoto'
   const root=await mkdtemp(join('/dev/shm','orbit-remote-fixture-'));const db=new Db();let created=false;
   const plugins=new PluginRegistry();plugins.register(definePlugin({id:'ai',name:'Synthetic AI',version:'1.0.0',capabilities:[],actions:[]}));
   const service=new CardExecutionService(db,new FeaturesService(db),new ProjectRegistry(db),new OrbitEvents(),plugins);
-  let remoteStatus='running',failure=false,enqueueCalls=0;const operations:string[]=[];let localCalls=0;
+  let remoteStatus='running',failure=false,enqueueCalls=0;const recoveryDispatches:boolean[]=[];const operations:string[]=[];let localCalls=0;
   try{
     await db.query(`CREATE SCHEMA ${schema}`);created=true;await db.pool.end();db.pool=new Pool({connectionString:process.env.DATABASE_URL,options:`-c search_path=${schema},public`});
     await db.query(await readFile(resolve(__dirname,'../../sql/schema.sql'),'utf8'));await db.query(await readFile(resolve(__dirname,'../../sql/pre-022-compat.sql'),'utf8'));await migrateVersions(db.pool);
@@ -324,26 +325,106 @@ test('Workspace persiste despacho, falha, sincronização e cancelamento remoto'
     const card=(await db.one("INSERT INTO cards(list_id,title,description) VALUES($1,'Card','Description') RETURNING id",[list]))!.id;
     const project=(await db.one("INSERT INTO ai_projects(owner_id,name,local_path) VALUES($1,'Project',$2) RETURNING id",[user,root]))!.id;
     await writeFile(join(root,'orbit.yaml'),'default_executor: codex\npermissions: [filesystem.read, process.execute]\n');
+    await mkdir(join(root,'agents'));await writeFile(join(root,'agents/reviewer.md'),'---\nid: reviewer\nexecutor: codex\naction: analyze\npermissions: [filesystem.read, process.execute]\n---\nSynthetic reviewer.');
+    await writeCardFacet(db,card,user,'development',{content:{objective:'Description',expected_result:'Verified fixture dispatch',acceptance_criteria:['Verify fixture dispatch']},expected_revision:0,request_key:'remote-fixture-development'});
+    const enqueueFixture=(request_key:string)=>service.enqueue(card,user,{request_key,expected_card_revision:1,expected_development_facet_revision:1});
     process.env.ORBIT_FORGE_CODEX_SECRET=secret;process.env.ORBIT_FORGE_CODEX_ORIGIN='http://127.0.0.1:12345';process.env.ORBIT_ENV='development';process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP='1';
     globalThis.fetch=async input=>{
       assert.ok(input instanceof Request);const body=await input.text(),headers=input.headers,url=new URL(input.url);
       const signature=createHmac('sha256',secret).update(['orbit-service-v1','POST',url.pathname,headers.get('x-orbit-audience'),headers.get('x-orbit-expires'),headers.get('x-orbit-nonce'),headers.get('x-orbit-request-id'),createHash('sha256').update(body).digest('hex')].join('\n')).digest('hex');
       assert.equal(headers.get('x-orbit-signature'),signature);const payload=JSON.parse(body);operations.push(payload.operation);
-      if(payload.operation==='run_enqueue'){enqueueCalls++;if(failure)return new Response('{}',{status:503});return Response.json({id:payload.run.sourceRunId,status:'queued'})}
+      if(payload.operation==='run_enqueue'){enqueueCalls++;recoveryDispatches.push(payload.run.recoveryEnabled===true);if(failure)return new Response('{}',{status:503});return Response.json({id:payload.run.sourceRunId,status:'queued'})}
       if(payload.operation==='run_cancel'){remoteStatus='cancelled';return Response.json({id:payload.sourceRunId})}
-      return Response.json({id:payload.sourceRunId,status:remoteStatus,stage:remoteStatus,logs:Number(payload.afterLogId)===0?[{id:'1',stage:'executor',message:'synthetic event'}]:[]});
+      return Response.json({id:payload.sourceRunId,status:remoteStatus,stage:remoteStatus,logs:Number(payload.afterLogId)===0?[{id:'1',stage:'executor',message:'synthetic event'}]:[],...(remoteStatus==='failed'?{output:{summary:'Synthetic remote verification failure',outputs:[],recoveryDiagnostic:{schemaVersion:1,kind:'verification_failed',workspaceState:'unchanged',checkIndex:0}}}:{})});
     };
     const executor=service.executors.get('codex');executor.execute=async()=>{localCalls++;throw new Error('executor local não deve ser chamado')};
-    await service.save(card,user,{...emptyConfig(),enabled:true,project_id:project,executor:'codex',action:'analyze',permissions:['filesystem.read','process.execute']});
-    const run=await service.enqueue(card,user,{request_key:'accepted'});assert.equal((await service.enqueue(card,user,{request_key:'accepted'})).id,run.id);assert.equal(enqueueCalls,1);
+    await service.save(card,user,{...emptyConfig(),enabled:true,project_id:project,executor:'codex',agent:'reviewer',action:'analyze',permissions:['filesystem.read','process.execute'],context:{write_scope:['allowed.txt']}});
+    const run=await enqueueFixture('accepted');assert.equal((await enqueueFixture('accepted')).id,run.id);assert.equal(enqueueCalls,1);
     await service.tick();assert.equal(localCalls,0);
     const detail=await service.runDetail(run.id,user);assert.equal(detail.status,'running');assert.equal(detail.logs.filter(log=>log.message==='synthetic event').length,1);
     await service.runDetail(run.id,user);assert.equal((await db.one('SELECT count(*)::int n FROM card_run_logs WHERE run_id=$1 AND message=$2',[run.id,'synthetic event']))?.n,1);
     await service.cancel(run.id,user);assert.equal((await service.runDetail(run.id,user)).status,'cancelled');assert.ok(operations.includes('run_cancel'));
-    failure=true;await assert.rejects(service.enqueue(card,user,{request_key:'failed'}));
+    failure=true;await assert.rejects(enqueueFixture('failed'));
     const failed=await db.one("SELECT status,stage FROM card_runs WHERE card_id=$1 AND request_key='failed'",[card]);assert.equal(failed?.status,'failed');assert.equal(failed?.stage,'dispatch');assert.equal(localCalls,0);
+    await writeFile(join(root,'orbit.yaml'),'default_executor: codex\npermissions: [filesystem.read, process.execute]\nexecution_recovery:\n  max_attempts: 2\n');
+    failure=false;remoteStatus='failed';
+    const recoveryParent=await enqueueFixture('remote-recovery-parent');
+    Reflect.set(service,'nextRecoveryPollAt',0);await service.tick();
+    const linked=await db.one<{metadata:{recovery:{status:string;childRunId:string}}}>('SELECT metadata FROM card_runs WHERE id=$1',[recoveryParent.id]);
+    assert.equal(linked?.metadata.recovery.status,'queued');assert.ok(linked?.metadata.recovery.childRunId);
+    const child=await db.one<{input:{execution_recovery:{strategy:string;parentRunId:string}}}>('SELECT input FROM card_runs WHERE id=$1',[linked.metadata.recovery.childRunId]);
+    assert.equal(child?.input.execution_recovery.strategy,'same_agent_retry');assert.equal(child?.input.execution_recovery.parentRunId,recoveryParent.id);
+    assert.deepEqual(recoveryDispatches,[false,false,true,true]);
+    Reflect.set(service,'nextRecoveryPollAt',0);await service.tick();
+    const terminal=await db.one<{status:string;metadata:{recovery:{status:string;reason:string}}}>('SELECT status,metadata FROM card_runs WHERE id=$1',[linked.metadata.recovery.childRunId]);
+    assert.equal(terminal?.status,'failed');assert.deepEqual(terminal?.metadata.recovery,{status:'intervention',reason:'attempt_limit'});assert.equal(localCalls,0);
+
   }finally{
     globalThis.fetch=originalFetch;for(const key of keys){if(previous[key]===undefined)delete process.env[key];else process.env[key]=previous[key]}
     service.onModuleDestroy();try{if(created)await db.query(`DROP SCHEMA ${schema} CASCADE`)}finally{await db.onModuleDestroy();await rm(root,{recursive:true,force:true})}
+  }
+});
+
+test('a failed Card advances through a sealed recovery chain and stops for intervention',async t=>{
+  if(!process.env.DATABASE_URL||!canExecuteCodeLocally(orbitContextRuntime)){t.skip('Forge e PostgreSQL necessários para a recuperação isolada');return;}
+  const schema='execution_recovery_test_'+randomUUID().replaceAll('-',''),root=await mkdtemp(join('/dev/shm','orbit-recovery-fixture-'));
+  const db=new Db();let service:CardExecutionService|undefined;
+  const flags=['ORBIT_CONTEXT_COMPILER_ENABLED','ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED',...['ENABLED','KNOWLEDGE_ENABLED','CODEX_ENABLED','HISTORY_ENABLED'].flatMap(suffix=>[`ORBIT_CONTEXT_BRIDGE_${suffix}`,`ORBIT_CARD_CONTEXT_BRIDGE_${suffix}`])];
+  const previous=Object.fromEntries(flags.map(key=>[key,process.env[key]]));
+  try{
+    for(const flag of flags)process.env[flag]='0';process.env.ORBIT_CONTEXT_COMPILER_ENABLED='1';
+    await db.query(`CREATE SCHEMA ${schema}`);await db.pool.end();db.pool=new Pool({connectionString:process.env.DATABASE_URL,options:`-c search_path=${schema},public`});
+    await db.query(await readFile(resolve(__dirname,'../../sql/schema.sql'),'utf8'));await db.query(await readFile(resolve(__dirname,'../../sql/pre-022-compat.sql'),'utf8'));await migrateVersions(db.pool);
+    const user=(await db.one("INSERT INTO users(name,email,password_hash) VALUES('Synthetic',$1,'fixture') RETURNING id",[randomUUID()+'@example.invalid']))!.id;
+    const board=await createBoardFixture(db,'Recovery fixture',user);await db.query("INSERT INTO board_members(board_id,user_id,role) VALUES($1,$2,'owner')",[board,user]);
+    const list=(await db.one("INSERT INTO lists(board_id,title,position) VALUES($1,'Ready',0) RETURNING id",[board]))!.id;
+    const card=(await db.one("INSERT INTO cards(list_id,title,description) VALUES($1,'Verify fixture','Synthetic demand') RETURNING id",[list]))!.id;
+    const project=(await db.one("INSERT INTO ai_projects(owner_id,name,local_path) VALUES($1,'Recovery fixture',$2) RETURNING id",[user,root]))!.id;
+    await writeCardFacet(db,card,user,'development',{content:{objective:'Verify the synthetic fixture.',expected_result:'Verified check result',acceptance_criteria:['Check without changes']},expected_revision:0,request_key:'controlled-recovery-development'});
+    await mkdir(join(root,'agents'));await writeFile(join(root,'fixture.txt'),'preserve this file');
+    for(const id of ['reviewer','specialist'])await writeFile(join(root,`agents/${id}.md`),`---\nid: ${id}\nexecutor: codex\naction: review-code\npermissions: [filesystem.read, process.execute]\n---\nReview the synthetic fixture.`);
+    await writeFile(join(root,'orbit.yaml'),`default_executor: codex
+permissions: [filesystem.read, process.execute]
+agents: [reviewer, specialist]
+post_execution_checks:
+  - [node, -e, "process.exit(1)"]
+execution_recovery:
+  max_attempts: 4
+  specialists:
+    review-code: [specialist]
+model_routing:
+  profiles:
+    - {id: fixture-small, tier: 1, context_window: 2000000, input_cost_per_million: 1, output_cost_per_million: 1}
+    - {id: fixture-large, tier: 2, context_window: 4000000, input_cost_per_million: 2, output_cost_per_million: 2}
+`);
+    const plugins=new PluginRegistry(),models={models:async()=>['fixture-small','fixture-large'].map(id=>({id,name:id,version:'fixture',reasoningEfforts:['medium'],defaultReasoningEffort:'medium',isDefault:id==='fixture-small'}))};
+    plugins.register(definePlugin({id:'ai',name:'Synthetic AI',version:'1.0.0',capabilities:[],actions:[]}));
+    service=new CardExecutionService(db,new FeaturesService(db),new ProjectRegistry(db),new OrbitEvents(),plugins,undefined,undefined,undefined,undefined,models as never);
+    const calls:{model?:string;prompt:string}[]=[];
+    service.executors.get('codex').execute=async input=>{
+      calls.push({model:input.model,prompt:input.prompt});
+      if(calls.length===2){input.onUsage?.({schemaVersion:1,unit:'provider_tokens',status:'unknown',observed:null,completedTurns:0,measuredTurns:0,budgetStatus:'unlimited',plan:input.usageBudget??null,capacityFailure:{kind:'context_window_exceeded',source:'codex_error_event',evidence:'provider_code'}});throw new Error('Synthetic model capacity failure');}
+      return {summary:'Synthetic verification candidate',outputs:[]};
+    };
+    const config={...emptyConfig(),enabled:true,project_id:project,agent:'reviewer',executor:'codex',action:'review-code',permissions:['filesystem.read','process.execute'],context:{write_scope:['fixture.txt']}};
+    await service.save(card,user,config);
+    const first=await service.enqueue(card,user,{request_key:'recovery-fixture',expected_card_revision:1,expected_development_facet_revision:1});
+    for(let i=0;i<5;i++)await service.tick();
+    const rows=await db.query<{id:string;agent:string;status:string;input:Record<string,any>;metadata:Record<string,any>;output:Record<string,any>}>('SELECT id,agent,status,input,metadata,output FROM card_runs WHERE card_id=$1 ORDER BY created_at,id',[card]);
+    assert.equal(rows.length,4,JSON.stringify(rows.map(row=>({status:row.status,recovery:row.metadata.recovery,diagnostic:row.output?.recoveryDiagnostic}))));
+    assert.equal(rows[0].id,first.id);assert.deepEqual(rows.map(row=>row.status),['failed','failed','failed','failed']);
+    assert.deepEqual(rows.map(row=>row.input.execution_recovery?.strategy??'initial'),['initial','same_agent_retry','model_escalation','specialist_recovery']);
+    assert.deepEqual(rows.map(row=>row.agent),['reviewer','reviewer','reviewer','specialist']);
+    assert.deepEqual(calls.map(call=>call.model),['fixture-small','fixture-small','fixture-large','fixture-small']);
+    assert.equal(calls[1].prompt,calls[2].prompt);assert.match(calls[1].prompt,/verificação obrigatória 1/);
+    for(let index=0;index<3;index++){assert.equal(rows[index].metadata.recovery.childRunId,rows[index+1].id);assert.equal(rows[index+1].input.execution_recovery.parentRunId,rows[index].id);assert.equal(rows[index+1].input.execution_recovery.rootRunId,first.id);}
+    assert.equal(rows[2].input.execution_decision.model.receipt.strategy,'capacity_escalation');
+    assert.equal(rows[3].input.execution_decision.principalAgent.id,'reviewer');assert.equal(rows[3].input.execution_decision.collaborator.id,'specialist');
+    assert.deepEqual(rows[3].metadata.recovery,{status:'intervention',reason:'attempt_limit'});
+    assert.equal((await service.config(card)).agent,'reviewer');assert.equal(await readFile(join(root,'fixture.txt'),'utf8'),'preserve this file');
+    await service.tick();assert.equal((await db.one('SELECT count(*)::int AS n FROM card_runs WHERE card_id=$1',[card]))?.n,4);
+  }finally{
+    service?.onModuleDestroy();try{await db.query(`DROP SCHEMA ${schema} CASCADE`)}finally{await db.onModuleDestroy();await cleanSyntheticProjectRoots([root]);}
+    for(const key of flags){if(previous[key]===undefined)delete process.env[key];else process.env[key]=previous[key];}
   }
 });

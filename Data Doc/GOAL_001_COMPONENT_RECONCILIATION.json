@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-18T19:06:54.394225+00:00",
+  "capturedAt": "2026-12-18T19:46:58.491897+00:00",
   "baselineCommit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
-  "currentHead": "81d7e64acfdac3b8b521a963a90cf932993dd0b2",
+  "currentHead": "1357b7c31389101c7d700b53afe295fc1bc6b863",
   "scope": "Comparação de blobs versionados do commit inicial com arquivos relevantes atuais, incluindo itens não rastreados no checkout. A working tree inicial já continha 696 entradas, logo a diferença de blobs não permite atribuir toda alteração exclusivamente ao Goal. Estados operacionais anteriores são documentados no relatório inicial e nos recibos históricos. A classificação IMPLEMENTADO indica código identificado, não uma certificação de todas as operações.",
   "classificationSummary": {
-    "IMPLEMENTADO": 49,
-    "PARCIAL": 75
+    "IMPLEMENTADO": 52,
+    "PARCIAL": 72
   },
   "components": [
     {
@@ -23,9 +23,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 101,
-        "modified": 87,
+        "modified": 89,
         "removed": 3,
-        "unchanged": 216
+        "unchanged": 214
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -58,13 +58,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 115,
       "baselineProjectionFiles": 434,
-      "currentFiles": 138,
+      "currentFiles": 140,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 25,
-        "modified": 10,
+        "added": 27,
+        "modified": 11,
         "removed": 2,
-        "unchanged": 103
+        "unchanged": 102
       },
       "status": "IMPLEMENTADO",
       "contracts": [],
@@ -153,6 +153,7 @@
         "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
       ]
@@ -197,6 +198,7 @@
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
       ]
@@ -459,13 +461,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 783,
       "baselineProjectionFiles": 0,
-      "currentFiles": 929,
+      "currentFiles": 931,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 158,
-        "modified": 143,
+        "added": 160,
+        "modified": 147,
         "removed": 12,
-        "unchanged": 628
+        "unchanged": 624
       },
       "status": "IMPLEMENTADO",
       "contracts": [],
@@ -490,13 +492,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 792,
       "baselineProjectionFiles": 0,
-      "currentFiles": 940,
+      "currentFiles": 941,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 156,
-        "modified": 165,
+        "added": 157,
+        "modified": 169,
         "removed": 8,
-        "unchanged": 619
+        "unchanged": 615
       },
       "status": "IMPLEMENTADO",
       "contracts": [],
@@ -560,13 +562,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 463,
       "baselineProjectionFiles": 1859,
-      "currentFiles": 656,
+      "currentFiles": 658,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 198,
-        "modified": 103,
+        "added": 200,
+        "modified": 106,
         "removed": 5,
-        "unchanged": 355
+        "unchanged": 352
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -660,13 +662,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 689,
       "baselineProjectionFiles": 0,
-      "currentFiles": 933,
+      "currentFiles": 934,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 253,
-        "modified": 138,
+        "added": 254,
+        "modified": 142,
         "removed": 9,
-        "unchanged": 542
+        "unchanged": 538
       },
       "status": "PARCIAL",
       "contracts": [],
@@ -689,13 +691,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 689,
       "baselineProjectionFiles": 0,
-      "currentFiles": 933,
+      "currentFiles": 934,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 253,
-        "modified": 138,
+        "added": 254,
+        "modified": 142,
         "removed": 9,
-        "unchanged": 542
+        "unchanged": 538
       },
       "status": "PARCIAL",
       "contracts": [],
@@ -1066,6 +1068,7 @@
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
         "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json"
       ]
     },
@@ -1398,6 +1401,7 @@
       "evidence": [
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
         "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json"
       ]
     },
@@ -1458,8 +1462,12 @@
         "removed": 0,
         "unchanged": 0
       },
-      "status": "PARCIAL",
-      "contracts": [],
+      "status": "IMPLEMENTADO",
+      "contracts": [
+        "packages/orbit-core/src/execution/knowledge-graph.ts",
+        "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+        "packages/orbit-core/src/execution/knowledge-bridge.ts"
+      ],
       "observedContracts": {
         "declarations": 8,
         "types": 4,
@@ -1470,6 +1478,7 @@
       "evidence": [
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json"
       ]
     },
@@ -1478,7 +1487,7 @@
       "name": "Context Graph",
       "acronym": null,
       "owner": "@orbit/core-source",
-      "responsibility": "Representar relações contextuais declaradas.",
+      "responsibility": "Representar relações contextuais autorizadas de plugins, regras, fontes e dependências.",
       "source": "packages/orbit-core/src/execution/knowledge-host.ts",
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 1,
@@ -1491,8 +1500,13 @@
         "removed": 0,
         "unchanged": 0
       },
-      "status": "PARCIAL",
-      "contracts": [],
+      "status": "IMPLEMENTADO",
+      "contracts": [
+        "packages/orbit-core/src/execution/knowledge-graph.ts",
+        "packages/orbit-core/src/execution/knowledge-record-contract.js",
+        "packages/orbit-core/src/execution/knowledge-host.ts",
+        "tools/orbit/knowledge.mjs"
+      ],
       "observedContracts": {
         "declarations": 11,
         "types": 2,
@@ -1506,6 +1520,7 @@
         "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
         "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json"
       ]
     },
@@ -1538,6 +1553,7 @@
       },
       "evidence": [
         "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json"
       ]
     },
@@ -1860,9 +1876,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 30,
-        "modified": 40,
+        "modified": 41,
         "removed": 0,
-        "unchanged": 41
+        "unchanged": 40
       },
       "status": "PARCIAL",
       "contracts": [],
@@ -1993,9 +2009,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 30,
-        "modified": 40,
+        "modified": 41,
         "removed": 0,
-        "unchanged": 41
+        "unchanged": 40
       },
       "status": "PARCIAL",
       "contracts": [],
@@ -2227,6 +2243,7 @@
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
         "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json"
       ]
     },
@@ -2534,20 +2551,24 @@
       "acronym": null,
       "owner": "@orbit/ui-source",
       "responsibility": "Apresentar indicadores agregados, períodos e filtros.",
-      "source": "packages/orbit-ui/src/app/monitoring/page.tsx",
-      "baselineSource": "Fonte no commit inicial",
-      "baselineFiles": 1,
-      "baselineProjectionFiles": 4,
+      "source": "packages/orbit-ui/src/components/product-operations-panel.tsx",
+      "baselineSource": "Fonte atual ausente no commit inicial",
+      "baselineFiles": 0,
+      "baselineProjectionFiles": 0,
       "currentFiles": 1,
-      "change": "Fonte idêntica ao commit inicial",
+      "change": "Fonte canônica introduzida desde o commit inicial",
       "diff": {
-        "added": 0,
+        "added": 1,
         "modified": 0,
         "removed": 0,
-        "unchanged": 1
+        "unchanged": 0
       },
-      "status": "PARCIAL",
-      "contracts": [],
+      "status": "IMPLEMENTADO",
+      "contracts": [
+        "packages/orbit-core/src/monitoring.ts",
+        "packages/orbit-ui/src/components/product-operations-panel.tsx",
+        "packages/orbit-ui/src/app/monitoring/page.tsx"
+      ],
       "observedContracts": {
         "declarations": 1,
         "types": 0,
@@ -2557,6 +2578,7 @@
       },
       "evidence": [
         "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json"
       ]
     },
@@ -2570,13 +2592,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 749,
       "baselineProjectionFiles": 0,
-      "currentFiles": 865,
+      "currentFiles": 866,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 122,
-        "modified": 134,
+        "added": 123,
+        "modified": 138,
         "removed": 6,
-        "unchanged": 609
+        "unchanged": 605
       },
       "status": "IMPLEMENTADO",
       "contracts": [],
@@ -2593,6 +2615,7 @@
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
       ]
     },
@@ -2606,13 +2629,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 689,
       "baselineProjectionFiles": 0,
-      "currentFiles": 933,
+      "currentFiles": 934,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 253,
-        "modified": 138,
+        "added": 254,
+        "modified": 142,
         "removed": 9,
-        "unchanged": 542
+        "unchanged": 538
       },
       "status": "IMPLEMENTADO",
       "contracts": [],
@@ -2629,6 +2652,7 @@
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json",
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
       ]
@@ -2643,13 +2667,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 689,
       "baselineProjectionFiles": 0,
-      "currentFiles": 933,
+      "currentFiles": 934,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 253,
-        "modified": 138,
+        "added": 254,
+        "modified": 142,
         "removed": 9,
-        "unchanged": 542
+        "unchanged": 538
       },
       "status": "PARCIAL",
       "contracts": [],
@@ -2736,9 +2760,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 0,
-        "modified": 7,
+        "modified": 8,
         "removed": 1,
-        "unchanged": 32
+        "unchanged": 31
       },
       "status": "PARCIAL",
       "contracts": [],
@@ -2800,9 +2824,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 107,
-        "modified": 118,
+        "modified": 121,
         "removed": 4,
-        "unchanged": 254
+        "unchanged": 251
       },
       "status": "PARCIAL",
       "contracts": [],
@@ -2831,9 +2855,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 95,
-        "modified": 104,
+        "modified": 107,
         "removed": 3,
-        "unchanged": 276
+        "unchanged": 273
       },
       "status": "PARCIAL",
       "contracts": [],
@@ -2893,9 +2917,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 118,
-        "modified": 109,
+        "modified": 112,
         "removed": 8,
-        "unchanged": 272
+        "unchanged": 269
       },
       "status": "PARCIAL",
       "contracts": [],
@@ -3140,9 +3164,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 30,
-        "modified": 40,
+        "modified": 41,
         "removed": 0,
-        "unchanged": 41
+        "unchanged": 40
       },
       "status": "PARCIAL",
       "contracts": [],
@@ -3202,9 +3226,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 30,
-        "modified": 40,
+        "modified": 41,
         "removed": 0,
-        "unchanged": 41
+        "unchanged": 40
       },
       "status": "PARCIAL",
       "contracts": [],
@@ -3353,9 +3377,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 118,
-        "modified": 109,
+        "modified": 112,
         "removed": 8,
-        "unchanged": 272
+        "unchanged": 269
       },
       "status": "PARCIAL",
       "contracts": [],

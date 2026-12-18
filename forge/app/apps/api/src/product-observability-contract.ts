@@ -1,10 +1,10 @@
 export const productObservabilityPath='/internal/forge/observability';
 export const productObservabilityAudience='orbit-forge-observability';
 export const productObservabilitySchema='orbit-observability-source/1';
-const observabilityComponents=['orchestrator','arp','router','budget','operational_agents','prompt_engine','marketplace','delivery','gate','context-bridge','context-compiler','card_dependencies','card_succession','tools','independent_validation','lexical','graph','knowledge_record_host','memory','discovery_journal','discovery_review','dsr','semantic','psr','kr','oke','da'];
+const observabilityComponents=['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','marketplace','delivery','gate','context-bridge','context-compiler','card_dependencies','card_succession','tools','independent_validation','lexical','graph','knowledge_record_host','memory','discovery_journal','discovery_review','dsr','semantic','psr','kr','oke','da'];
 export function isObservabilityComponent(value:unknown):value is string{return typeof value==='string'&&observabilityComponents.includes(value)}
 export const observabilitySubsystems={
-  execution:['orchestrator','arp','router','budget','operational_agents','prompt_engine','tools','independent_validation','card_dependencies','card_succession'],
+  execution:['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','tools','independent_validation','card_dependencies','card_succession'],
   knowledge:['context-bridge','context-compiler','lexical','semantic','graph','memory','discovery_journal','discovery_review','kr','oke','knowledge_record_host'],
   reconciliation:['delivery','gate','psr','dsr','da'],
   marketplace:['marketplace'],
@@ -96,6 +96,22 @@ export function agentResolutionEventsSql(source:'forge'|'workspace'|'product'){
     WHERE m.queue='card_ai_runs' AND m.turn=0 AND m.manifest #>> '{configuration,principalAgent,schemaVersion}'='1'
       AND m.manifest #>> '{configuration,principalAgent,strategy}' IN ('manual','deterministic','previous','default','semantic','fallback','pinned','unassigned')
       AND m.created_at>=now()-($6::int * interval '1 hour')`;
+}
+
+/** A terminal parent decision and the corresponding captured child are separate
+ * observations. No diagnostic text, instructions or file content is exported. */
+export function recoveryEventsSql(source:'forge'|'workspace'|'product'){
+  const product=source==='product'?'$7::text':source==='forge'?"'forge'::text":"'workspace'::text";
+  const cutoff="now()-($6::int * interval '1 hour')";
+  return `SELECT (${product}||'_recovery:'||r.id)::text,'recovery',
+    CASE WHEN r.metadata #>> '{recovery,status}'='intervention' THEN 'intervention' ELSE r.metadata #>> '{recovery,strategy}' END,
+    CASE WHEN r.metadata #>> '{recovery,status}'='intervention' THEN 'blocked' ELSE 'recorded' END,
+    r.card_id,r.id,r.project_id,r.card_revision,r.agent,r.input->>'selected_model',NULL::text,r.finished_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    FROM card_runs r WHERE r.status='failed' AND r.finished_at>=${cutoff} AND (r.metadata #>> '{recovery,status}'='intervention' OR (r.metadata #>> '{recovery,status}'='queued' AND r.metadata #>> '{recovery,strategy}' IN ('same_agent_retry','model_escalation','specialist_recovery')))
+    UNION ALL
+    SELECT (${product}||'_recovery_attempt:'||r.id)::text,'recovery',r.input #>> '{execution_recovery,strategy}',
+    r.status,r.card_id,r.id,r.project_id,r.card_revision,r.agent,r.input->>'selected_model',NULL::text,r.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    FROM card_runs r WHERE r.created_at>=${cutoff} AND r.input #>> '{execution_recovery,schemaVersion}'='1' AND r.input #>> '{execution_recovery,strategy}' IN ('same_agent_retry','model_escalation','specialist_recovery')`;
 }
 
 /** Model selection and budget observations originate in the sealed decision and actual run output. */

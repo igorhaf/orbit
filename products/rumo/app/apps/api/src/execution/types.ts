@@ -7,7 +7,7 @@ export type Integration={plugin:string;action:string;connection_id?:string;confi
 export type ExecutionConfig={project_id:string|null;enabled:boolean;agent:string|null;executor:string|null;action:string|null;skills:string[];working_directory:string;mode:'manual';permissions:string[];context:CardContext;integrations:Integration[]};
 export type ExecutionDefaults=Omit<ExecutionConfig,'project_id'|'enabled'>;
 export type Output={type:string;label?:string;value:unknown};
-export type ExecutionResult={summary:string;outputs:Output[];aiUsage?:import('./token-budget').ExecutionUsage};
+export type ExecutionResult={summary:string;outputs:Output[];aiUsage?:import('./token-budget').ExecutionUsage;recoveryDiagnostic?:import('./execution-recovery').RecoveryDiagnostic};
 export type ExecutionInput={runId:string;cardId:string;userId:string;projectId:string;title:string;prompt:string;workingDirectory:string;projectRoot:string;permissions:string[];action:string;integrations:Integration[];signal:AbortSignal;model?:string;usageBudget?:import('./token-budget').TokenBudgetPlan;onUsage?:(receipt:import('./token-budget').ExecutionUsage)=>void;writeScope?:string[];contextDelivery?:import('./context-delivery').ContextDeliveryContract;contextBridge?:import('./context-bridge-host').ContextBridgeExecutorHandle;onProgress?:(message:string)=>Promise<void>|void};
 export type Capability={id:string;name:string;permissions:string[]};
 export interface Executor {id:string;name:string;actions:Capability[];execute(input:ExecutionInput):Promise<ExecutionResult>}

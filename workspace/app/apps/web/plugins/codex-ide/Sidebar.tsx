@@ -27,9 +27,12 @@ type FileScopeEvidence={version:number;status:string;reason?:string;observation?
 type RunStatus='queued'|'running'|'success'|'failed'|'cancelled';
 type RunDecision={schemaVersion:number;cardRevision:number;developmentFacet:{revision:number};principalAgent:{id:string|null;status:string;strategy?:string};executor:string;action:string;context:{manifestId:string};sources:Array<{availability:string;id?:string;type?:string;version?:string|null}>;model:{id:string|null;status:string;receipt?:{strategy:string}}};
 type RunUsage={status:string;observed:{input:number;output:number;cachedInput:number;total:number}|null;budgetStatus:string};
-type RunDetail={card_id?:string;status:string;stage:string;error?:string|null;logs:Array<{stage:string;message:string;created_at?:string}>;logsCursor?:string;logsHasMore?:boolean;input?:{execution_decision?:RunDecision};output?:{fileScopeEvidence?:FileScopeEvidence|null;aiUsage?:RunUsage}|null};
+type RunRecovery={status:'queued'|'intervention';strategy?:string;childRunId?:string;reason?:string;attempt?:number};
+type RunRecoveryAttempt={strategy:string;attempt:number;principalAgent:string;agent:string};
+const recoveryLabels:Record<string,string>={same_agent_retry:'Correção pelo mesmo agente',model_escalation:'Escalonamento do modelo',specialist_recovery:'Colaborador especializado'};
+type RunDetail={card_id?:string;status:string;stage:string;error?:string|null;logs:Array<{stage:string;message:string;created_at?:string}>;logsCursor?:string;logsHasMore?:boolean;input?:{execution_decision?:RunDecision;recovery_policy?:{maxAttempts:number};execution_recovery?:RunRecoveryAttempt};metadata?:{recovery?:RunRecovery};output?:{fileScopeEvidence?:FileScopeEvidence|null;aiUsage?:RunUsage}|null};
 function runStatus(status:string):RunStatus{return status==='success'||status==='failed'||status==='cancelled'||status==='running'?status:'queued';}
-type ConsoleExecution={existing?:boolean;status:'preparing'|'choose'|'blocked'|RunStatus;stage?:string;decision?:RunDecision;usage?:RunUsage;observationPaused?:boolean;observationError?:string;candidates?:ReconciliationExecutionTarget[];cardId?:string;runId?:string;detail?:string;evidence?:FileScopeEvidence|null;postRun?:PostRunResult;postRunError?:string;logsCursor?:string;logs?:Array<{stage:string;message:string;created_at?:string}>};
+type ConsoleExecution={existing?:boolean;recovery?:RunRecovery;recoveryAttempt?:RunRecoveryAttempt;recoveryPending?:boolean;status:'preparing'|'choose'|'blocked'|RunStatus;stage?:string;decision?:RunDecision;usage?:RunUsage;observationPaused?:boolean;observationError?:string;candidates?:ReconciliationExecutionTarget[];cardId?:string;runId?:string;detail?:string;evidence?:FileScopeEvidence|null;postRun?:PostRunResult;postRunError?:string;logsCursor?:string;logs?:Array<{stage:string;message:string;created_at?:string}>};
 type Message={id:string;role:'user'|'assistant';text:string;environmentId:string;result?:ReconciliationResult;execute?:boolean;execution?:ConsoleExecution};
 
 type TrajectoryEvent={id:string;product:string;component:string;phase:string;status:string;observed_at:string;card_id:string|null;run_id:string|null};
@@ -128,27 +131,34 @@ export function CodexIdeSidebar(){
     const active=()=>isActive()&&watchers.current.get(key)===active;
     watchers.current.set(key,active);
     let last:ConsoleExecution={existing,status:runStatus(queued.status),cardId,runId:queued.id,logs:[],logsCursor:'0'};
+    let activeRunId=queued.id;const followed=new Set([queued.id]);
     try{
       updateExecution(messageId,last);
       for(let attempt=0;attempt<600;attempt++){
         if(attempt)await new Promise(resolve=>window.setTimeout(resolve,1500));
         if(!active())return;
-        const detail=await api<RunDetail>(`/execution/runs/${queued.id}?after=${encodeURIComponent(last.logsCursor||'0')}`);
+        const detail=await api<RunDetail>(`/execution/runs/${encodeURIComponent(activeRunId)}?after=${encodeURIComponent(last.logsCursor||'0')}`);
         if(!active())return;
         const status=runStatus(detail.status);
-        last={...last,status,stage:detail.stage,detail:detail.error||undefined,decision:detail.input?.execution_decision||last.decision,usage:detail.output?.aiUsage||last.usage,evidence:detail.output?.fileScopeEvidence||last.evidence,logs:[...(last.logs||[]),...(detail.logs||[])],logsCursor:detail.logsCursor||last.logsCursor};
+        const recovery=detail.metadata?.recovery,recoveryPending=status==='failed'&&!!detail.input?.recovery_policy&&!recovery;
+        last={...last,status,stage:detail.stage,detail:detail.error||undefined,decision:detail.input?.execution_decision||last.decision,usage:detail.output?.aiUsage||last.usage,evidence:detail.output?.fileScopeEvidence||last.evidence,recovery,recoveryPending,recoveryAttempt:detail.input?.execution_recovery,logs:[...(last.logs||[]),...(detail.logs||[])],logsCursor:detail.logsCursor||last.logsCursor};
         updateExecution(messageId,last);
         if((status==='success'||status==='failed'||status==='cancelled')&&!detail.logsHasMore){
+          if(!existing&&recoveryPending)continue;
+          if(!existing&&recovery?.status==='queued'&&recovery.childRunId&&!followed.has(recovery.childRunId)){
+            followed.add(recovery.childRunId);activeRunId=recovery.childRunId;
+            last={...last,runId:activeRunId,status:'queued',stage:'recovery',detail:undefined,decision:undefined,usage:undefined,evidence:undefined,recoveryPending:false,logsCursor:'0'};updateExecution(messageId,last);continue;
+          }
           if(status==='success'){
             try{
               let postRun:PostRunResult|undefined;
-              if(existing){try{postRun=await api<PostRunResult>(`/codex-ide/reconcile-run/${encodeURIComponent(queued.id)}`);}catch(failure){if((failure as {status?:number}).status!==404)throw failure;}}
-              else postRun=await reconcileRun(queued.id,active);
+              if(existing){try{postRun=await api<PostRunResult>(`/codex-ide/reconcile-run/${encodeURIComponent(activeRunId)}`);}catch(failure){if((failure as {status?:number}).status!==404)throw failure;}}
+              else postRun=await reconcileRun(activeRunId,active);
               for(let poll=0;postRun?.state==='pending'&&poll<40&&active();poll++){
                 updateExecution(messageId,{...last,postRun});
                 await new Promise(resolve=>window.setTimeout(resolve,1500));
                 if(!active())return;
-                postRun=await api<PostRunResult>(`/codex-ide/reconcile-run/${encodeURIComponent(queued.id)}`);
+                postRun=await api<PostRunResult>(`/codex-ide/reconcile-run/${encodeURIComponent(activeRunId)}`);
               }
               if(active()&&postRun)updateExecution(messageId,{...last,postRun});
             }catch(failure){if(active())updateExecution(messageId,{...last,postRunError:(failure as Error).message});}
@@ -364,6 +374,9 @@ export function CodexIdeSidebar(){
                   {message.execution.observationPaused&&message.execution.cardId&&message.execution.runId&&<><p role="status">{message.execution.observationError}</p><button type="button" onClick={()=>void followExecution(message.id,message.execution!.cardId!,{id:message.execution!.runId!,status:message.execution!.status},()=>true,Boolean(message.execution!.existing))}>Retomar acompanhamento</button></>}
 
                   {message.execution.status==='choose'&&message.execution.candidates&&<div className="ci-console-run-choice"><select aria-label="Cartão de desenvolvimento para executar" value={executionTargets[message.id]||''} onChange={event=>setExecutionTargets(current=>({...current,[message.id]:event.target.value}))}>{message.execution.candidates.map(card=><option key={card.id} value={card.id}>{card.title}</option>)}</select><button type="button" disabled={!executionTargets[message.id]} onClick={()=>{const target=message.execution?.candidates?.find(card=>card.id===executionTargets[message.id]);if(target)void startExecution(message.id,target,message.result?.reconciliationId);}}>Executar no Forge</button></div>}
+                  {message.execution.recoveryPending&&<p role="status">Recuperação em análise pelo Forge.</p>}
+                  {message.execution.recoveryAttempt&&<p>Tentativa {message.execution.recoveryAttempt.attempt} · {recoveryLabels[message.execution.recoveryAttempt.strategy]??message.execution.recoveryAttempt.strategy} · {message.execution.recoveryAttempt.agent}</p>}
+                  {message.execution.recovery?.status==='intervention'&&<p role="status">Recuperação requer intervenção. Consulte os recibos e a demanda.</p>}
                   {!message.execution.existing&&write&&(message.execution.status==='queued'||message.execution.status==='running')&&message.execution.runId&&<button type="button" className="ci-console-cancel" onClick={()=>void send(`/execution/runs/${message.execution!.runId}/cancel`,'POST',{}).then(()=>updateExecution(message.id,{...message.execution!,detail:'Cancelamento solicitado ao Forge.'})).catch(failure=>updateExecution(message.id,{...message.execution!,detail:(failure as Error).message}))}>Cancelar execução</button>}
                   {(message.execution.status==='success'||message.execution.status==='failed'||message.execution.status==='cancelled')&&message.execution.runId&&<div className="ci-evidence-status">{message.execution.evidence?.status==='available'?<><span>Diff disponível{message.execution.evidence.truncated?' · truncado':''}</span> <button type="button" onClick={()=>setReview(message.execution!.evidence!)}>Revisar diff</button></>:<span>{message.execution.evidence?.status==='unavailable'?`Diff indisponível: ${({result_limit:'limite do resultado',write_scope_missing:'escopo de escrita ausente',capture_failed:'falha na captura'} as Record<string,string>)[message.execution.evidence.reason||'']||'motivo não informado'}.`:'Diff indisponível: execução legada ou sem artefato de captura.'}</span>}</div>}
                   {(message.execution.status==='queued'||message.execution.status==='running'||message.execution.status==='success'||message.execution.status==='failed'||message.execution.status==='cancelled')&&<pre className="ci-console-run-log">{(message.execution.logs||[]).map(log=>`[${log.stage}] ${log.message}`).join('\n')}{message.execution.detail?`\n${message.execution.detail}`:''}</pre>}

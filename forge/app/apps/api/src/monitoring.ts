@@ -117,12 +117,24 @@ export class MonitoringService {
     // conversation bodies, identities, per-run lists or estimated bills cross this API.
     const [queues, backups, privacyAndDocuments, ragRuns, ragBridge, ragAssistant, ragVectors, configuredAlerts, aiActivity, agentOperations] = database === 'ok' ? await Promise.all([
       safeAggregate(`SELECT kind,status,count(*)::int AS count,
-        COALESCE(round(avg(EXTRACT(epoch FROM (finished_at-started_at))*1000) FILTER(WHERE started_at IS NOT NULL AND finished_at IS NOT NULL))::int,0) AS average_duration_ms
+        COALESCE(round(avg(EXTRACT(epoch FROM (finished_at-started_at))*1000) FILTER(WHERE started_at IS NOT NULL AND finished_at IS NOT NULL))::int,0) AS average_duration_ms,
+        count(*) FILTER(WHERE mode='deterministic')::int AS deterministic,
+        count(*) FILTER(WHERE mode='assisted')::int AS assisted,
+        count(*) FILTER(WHERE mode='unknown')::int AS unknown
         FROM (
-          SELECT 'prompt'::text AS kind,status,started_at,finished_at FROM card_ai_runs WHERE created_at>=now()-interval '30 days'
-          UNION ALL SELECT 'comment',status,started_at,finished_at FROM card_ai_comment_jobs WHERE created_at>=now()-interval '30 days'
-          UNION ALL SELECT 'execution',status,started_at,finished_at FROM card_runs WHERE created_at>=now()-interval '30 days'
-          UNION ALL SELECT 'delivery',status,started_at,finished_at FROM delivery_runs WHERE created_at>=now()-interval '30 days'
+          SELECT 'prompt'::text AS kind,status,started_at,finished_at,
+            CASE WHEN model IS NOT NULL THEN 'assisted' ELSE 'unknown' END AS mode
+          FROM card_ai_runs WHERE created_at>=now()-interval '30 days'
+          UNION ALL SELECT 'comment',status,started_at,finished_at,'unknown' FROM card_ai_comment_jobs WHERE created_at>=now()-interval '30 days'
+          UNION ALL SELECT 'execution',status,started_at,finished_at,
+            CASE WHEN executor='codex' THEN 'assisted'
+              WHEN executor='plugin' AND input #>> '{config,action}'='execute'
+                AND input #>> '{execution_decision,model,status}'='not_applicable'
+                AND jsonb_array_length(CASE WHEN jsonb_typeof(input #> '{config,integrations}')='array' THEN input #> '{config,integrations}' ELSE '[]'::jsonb END)>0
+                AND NOT EXISTS(SELECT 1 FROM jsonb_array_elements(CASE WHEN jsonb_typeof(input #> '{config,integrations}')='array' THEN input #> '{config,integrations}' ELSE '[]'::jsonb END) integration WHERE integration->>'plugin' IS DISTINCT FROM 'filesystem' OR integration->>'action' IS DISTINCT FROM 'read') THEN 'deterministic'
+              ELSE 'unknown' END
+          FROM card_runs WHERE created_at>=now()-interval '30 days'
+          UNION ALL SELECT 'delivery',status,started_at,finished_at,'unknown' FROM delivery_runs WHERE created_at>=now()-interval '30 days'
         ) runs GROUP BY kind,status ORDER BY kind,status`),
       safeAggregate(`SELECT kind,status,count(*)::int AS count FROM (
           SELECT 'database'::text AS kind,status FROM backup_cloud_copies WHERE created_at>=now()-interval '30 days'

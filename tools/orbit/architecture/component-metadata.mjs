@@ -43,7 +43,7 @@ export const componentMetadata = [
  ['hybrid','ce','Combinar estratégias de recuperação progressivamente.','Consulta, filtros e fontes','Resultados selecionados'],
  ['versioned','hybrid','Preservar versão e vigência das referências recuperadas.','Consulta e metadados de versão','Referências com proveniência'],
  ['graph','hybrid','Recuperar conhecimento pelas relações entre entidades.','Grafo autorizado e consulta','Resultados relacionais'],
- ['context_graph','graph','Representar relações contextuais declaradas.','Entidades e vínculos','Grafo navegável'],
+ ['context_graph','graph','Representar relações contextuais autorizadas de plugins, regras, fontes e dependências.','Catálogo funcional revisado, referências explícitas e dependências de Card','Grafo navegável com proveniência e âncoras de autorização'],
  ['knowledge_impact','context_graph','Consultar relações e impactos de fontes de conhecimento.','Identificador de fonte e escopo','Relações e caminhos de impacto'],
  ['index','oke','Indexar fontes e invalidar conteúdo alterado.','Fontes versionadas e hashes','Índice recuperável'],
  ['manifest','ce','Registrar material selecionado, versão e autorização.','Referências, configuração e hashes','Manifesto persistido'],
@@ -94,7 +94,7 @@ export const componentMetadata = [
  ['agent_authorization','arp','Validar identidade e autorização do agente.','Candidato e escopo','Agente autorizado ou rejeição'],
  ['fallback','arp','Aplicar fallback elegível ou encaminhar intervenção.','Falha de resolução','Escolha ou bloqueio'],
  ['independent_validation','delivery','Verificar resultados por critérios objetivos.','Resultado, testes e contratos','Evidências de aprovação ou falha'],
- ['controlled_recovery','orchestrator','Controlar recuperação e tentativas de execução.','Estado de falha e política','Tentativa ou intervenção'],
+ ['controlled_recovery','orchestrator','Diagnosticar falhas verificadas, encadear tentativas limitadas e encaminhar intervenção.','Recibo do run, política projetada e diagnóstico de efeitos','Tentativa selada com agente, modelo e linhagem ou intervenção'],
  ['acceptance','cvm','Associar critérios à revisão executada.','Card, facetas e critérios','Critérios versionados'],
  ['tests_evidence','delivery','Registrar resultados das verificações.','Comandos e resultados','Evidências verificáveis'],
  ['knowledge_bank','oke','Persistir índice estruturado para consulta local.','Fontes e hashes','Índice SQLite e estatísticas'],
@@ -146,6 +146,9 @@ export const contractReferences = {
  ce:['packages/orbit-core/src/execution/context-builder.ts'],
  cc:['packages/orbit-core/src/execution/context-compiler.ts'],
  semantic:['packages/orbit-core/src/execution/knowledge-host.ts','packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts','packages/orbit-core/src/plugins/ai/embeddings.ts','packages/orbit-core/sql/migrations/326_embedding_model_identity.sql','tools/orbit/local-embeddings.mjs'],
+ context_graph:['packages/orbit-core/src/execution/knowledge-graph.ts','packages/orbit-core/src/execution/knowledge-record-contract.js','packages/orbit-core/src/execution/knowledge-host.ts','tools/orbit/knowledge.mjs'],
+ graph:['packages/orbit-core/src/execution/knowledge-graph.ts','packages/orbit-core/src/execution/knowledge-retrieval.ts','packages/orbit-core/src/execution/knowledge-bridge.ts'],
+ dashboard:['packages/orbit-core/src/monitoring.ts','packages/orbit-ui/src/components/product-operations-panel.tsx','packages/orbit-ui/src/app/monitoring/page.tsx'],
  hybrid:['packages/orbit-core/src/execution/knowledge-retrieval.ts','packages/orbit-core/src/execution/knowledge-host.ts','packages/orbit-core/src/execution/knowledge-bridge.ts','packages/orbit-core/src/execution/context-bridge.ts'],
  versioned:['packages/orbit-core/src/execution/knowledge-history-contract.ts','packages/orbit-core/src/execution/knowledge-record-host.ts','packages/orbit-core/src/execution/knowledge-record-contract.js','packages/orbit-core/src/execution/execution.service.ts','packages/orbit-core/src/execution/execution.controller.ts','tools/orbit/knowledge.mjs'],
  memory:['packages/orbit-core/src/execution/operational-memory.ts','packages/orbit-core/sql/migrations/160_context_manifests.sql'],
@@ -159,6 +162,7 @@ export const contractReferences = {
  diff:['tools/orbit/catalog.mjs','tools/orbit/consistency.mjs'],
  architecture:['tools/orbit/architecture/generate-diagrams.mjs','tools/orbit/knowledge-reconciliation.mjs'],
  router:['packages/orbit-core/src/execution/model-router.ts'],
+ controlled_recovery:['packages/orbit-core/src/execution/execution-recovery.ts','packages/orbit-core/src/execution/execution.service.ts','packages/orbit-core/src/execution/execution-decision.ts','packages/orbit-core/src/execution/forge-run-contract.ts','packages/orbit-observability/src/contract.ts'],
  budget:['packages/orbit-core/src/execution/token-budget.ts'],
  prompt_engine:['packages/orbit-prompts/src/operational-agents.ts'],
  gate:['packages/orbit-core/src/git/integration-gate.ts','tools/orbit/integration-gate.mjs'],
@@ -202,6 +206,8 @@ export const validationGroups = [
  [['semantic','hybrid','ce','telemetry'], 'GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json'],
  [['versioned','knowledge_record_host','bridge','mcp','oke','pce'], 'GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json'],
  [['knowledge_record_host','arp','oke','scaffold','diff','validation','gate','architecture'], 'GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json'],
+ [['context_graph','graph','ce','hybrid','knowledge_record_host','knowledge_impact','dashboard','workspace','forge','rumo','gastro'], 'GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json'],
+ [['controlled_recovery','orchestrator','arp','router','telemetry','workspace','forge'], 'GOAL_001_RECOVERY_EVIDENCE.json'],
  [['dsr','telemetry','metrics','oam'], 'GOAL_001_DSR_TELEMETRY_EVIDENCE.json'],
  [['architecture','structural_view','operational_view','oam','control'], 'GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json'],
  [['core','scaffold','validation','projection','plugin_sdk','plugins','record_cards','vault','settings','notifications','memory','historical_manifest','cc','compactor'], 'GOAL_001_MEMORY_ENGINE_EVIDENCE.json'],
@@ -222,7 +228,7 @@ export const validationGroups = [
 // indicates instrumentation exists; an empty result does not prove an operation occurred.
 export const telemetryBindings = {
  discovery_journal:['discovery_journal'], discovery_review:['discovery_review'],
- psr:['psr'], dsr:['dsr'], kr:['kr'], oke:['oke'], diff:['da'], orchestrator:['orchestrator'], arp:['arp'], router:['router'], budget:['budget'], operational_agents:['operational_agents'], prompt_engine:['prompt_engine'], olx:['marketplace'], delivery:['delivery'], gate:['gate'], bridge:['context-bridge'], cc:['context-compiler'], card_dependencies:['card_dependencies'], dependency_snapshot:['card_dependencies'], card_succession:['card_succession'], tools:['tools'], independent_validation:['independent_validation'], lexical:['lexical'], semantic:['semantic'], graph:['graph'], knowledge_record_host:['knowledge_record_host'], memory:['memory'],
+ psr:['psr'], dsr:['dsr'], kr:['kr'], oke:['oke'], diff:['da'], orchestrator:['orchestrator'], controlled_recovery:['recovery'], arp:['arp'], router:['router'], budget:['budget'], operational_agents:['operational_agents'], prompt_engine:['prompt_engine'], olx:['marketplace'], delivery:['delivery'], gate:['gate'], bridge:['context-bridge'], cc:['context-compiler'], card_dependencies:['card_dependencies'], dependency_snapshot:['card_dependencies'], card_succession:['card_succession'], tools:['tools'], independent_validation:['independent_validation'], lexical:['lexical'], semantic:['semantic'], graph:['graph'], knowledge_record_host:['knowledge_record_host'], memory:['memory'],
 };
 
 // Inherited architectural invariants from the approved Goal. Keep them distinct

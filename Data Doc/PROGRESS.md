@@ -1330,3 +1330,30 @@ Core 1.19.140 e UI 1.4.153 implementam entidades e relações de catálogo funci
 [Evidência parcial](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>).
 
 A revisão complementar dos recibos estimados de custo do Model Router corrigiu a tipagem do contrato compartilhado de observabilidade (1.0.30). O typecheck estrito isolado do contrato e o check de projeções passaram. A moeda e a cobrança real permanecem desconhecidas; a aprovação integral do OAM por Card/run ainda depende de evidência operacional.
+
+
+## GOAL - 001 — Grafo funcional e observabilidade contextual (2026-12-18)
+
+Core 1.19.142, UI 1.4.154 e Observability 1.0.30. O grafo vigente de quatro produtos reúne 207 entidades e 424 relações (Forge 74/151, Workspace 48/101, Gastro 38/74 e Rumo 47/98) com fontes, regras e dependências revisadas. A consulta real do Workspace comprovou 53 nós e 106 arestas após composição com as fontes autorizadas, oito caminhos de impacto e rejeição de identificador estrangeiro (404). O catálogo estruturado exigiu leitura especializada de até 1 MB vinculada ao hash revisado e sem aumento do limite de leitura agentiva. Revisões funcionais 13, 42 regras vigentes, zero obsoletas. A recuperação semântica expande por arestas com revalidação de âncora e uma única consulta ao mecanismo semântico.
+
+Os quatro endpoints de monitoramento e saúde responderam HTTP 200. O Workspace registrou 5 execuções determinísticas e 328 assistidas na janela observada, e Rumo apresentou 3 operações de IA com tokens medidos. Os agregados coincidiram com consultas independentes por banco. Gastro apresentou IA desabilitada. O OAM federado apresentou as quatro origens disponíveis, 17 eventos reais no recorte assistido e ausência explícita de estimativas capturadas no histórico operacional. Teste com tabelas temporárias PostgreSQL e rollback comprovou os recibos conhecidos e nulos, filtro por execução e negação de escopo externo nos quatro adaptadores. A unidade e moeda permanecem indeterminadas quando não declaradas.
+
+Gate Core aprovado com 548 testes Forge, zero falhas, quatro skips, nove testes de scaffold, lint e build Gastro. Quatro typechecks Web e o teste focal de agregados Web aprovados. A projeção Registry reúne 124 componentes, 243 relações e 25 fluxos. A regeneração do catálogo observou 284 referências e 145 leituras únicas, poupando 139 observações (48,9%); a contagem refere-se a operações de fonte. O monitoramento classifica modos na consulta de filas existente.
+
+Cobertura **98/104 (94,2%)**, 6 parciais, dos quais cinco predominantemente determinísticos (83,3%). A conclusão condicional dos cinco alcançaria 99,0%. 27/67 seções principais plenamente validadas, 22/22 etapas integradas. Restam regressão global, recuperação progressiva e documentação de fechamento. A revisão das fontes mutáveis do OKE continua; limites de histórico e de integrações externas permanecem documentados.
+
+[Evidência](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>) · [Gate](<GOAL_001_FUNCTIONAL_GRAPH_GATE_RECEIPT.json>) · [Registros funcionais](<GOAL_001_FUNCTIONAL_GRAPH_FUNCTIONAL_KR_RECEIPT.json>).
+
+A conciliação compartilhada deste marco publicou sete revisões, inclusive `shared/architecture-registry-and-scaffold` revisão 16 vigente. O inventário de 29 registros contém 14 vigentes e 15 com fontes alteradas a revisar. [Recibos compartilhados](<GOAL_001_FUNCTIONAL_GRAPH_SHARED_KR_RECEIPT.json>).
+
+### Início da regressão integral
+
+A primeira execução global do CLI registrou 195 aprovações, 26 falhas, dois cancelamentos e um skip. Diagnóstico: ausência de binários PostgreSQL 16 no host, Node sem carregador TS e diretório temporário incompatível com as provas de coordenação física Git. O teste de identidade também esperava a antiga declaração inline e foi atualizado para verificar a declaração no módulo `runtime-identity.ts` e sua reexportação. O reteste usa Node 24, TSX, `/var/tmp` e PGDG 16.14 extraído temporariamente. Em duas inicializações descartáveis comparáveis, `initdb` levou 18,43 s e `initdb --no-sync` 0,77 s (95,8% de redução observada em uma comparação; sujeito à carga de disco). O parâmetro foi aplicado exclusivamente a sete harnesses temporários que já utilizavam `fsync=off`. As suites CLI e API/integração dos quatro produtos estão em execução. A segunda usa cluster PostgreSQL 18 descartável em socket Unix exclusivo, com bases separadas por produto e tipo de teste. O gate anterior permanece como evidência do marco 1.19.142; após as alterações de harness e fechamento da recuperação progressiva ocorrerá validação final do fingerprint.
+
+### Recuperação progressiva e publicação intermediária (2026-12-18)
+
+Core 1.19.149, UI 1.4.156 e Observability 1.0.31. A fila pode criar novas tentativas correlacionadas, partir de diagnóstico tipado, escalar modelo ou especialista autorizado e encerrar no limite com intervenção. A prova PostgreSQL local de quatro tentativas e a prova do proprietário remoto passaram isoladamente. A interface acompanha o run filho. O componente de recuperação foi integrado ao contrato e às projeções de observabilidade.
+
+A regressão API anterior às últimas correções contou 2.070 aprovações, oito falhas e 26 skips em 2.104 testes; as suites Rumo e Gastro Oceânica passaram. As fixtures Forge e Workspace foram ajustadas e aguardam reteste. O CLI de regressão oferece planejamento determinístico, isolamento de bancos descartáveis, execução sequencial e recibos por etapa. O check de projeções compartilhadas passou. O gate Core 1.19.142 permanece histórico. A matriz conserva 98/104 até concluir as evidências restantes.
+
+[Evidência de recuperação](<GOAL_001_RECOVERY_EVIDENCE.json>) · [Regressão](<GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json>).

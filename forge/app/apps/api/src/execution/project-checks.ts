@@ -8,14 +8,18 @@ export function validateProjectChecks(value:unknown):string[][] {
   return value.map(command=>[...command]);
 }
 
+export class ProjectCheckFailure extends Error {
+  constructor(readonly index:number,message:string){super(message);this.name='ProjectCheckFailure';}
+}
+
 export async function runProjectChecks(root:string,checks:string[][],timeout=90000,signal?:AbortSignal){
   assertIsolatedChecks(checks);
-  for(const [executable,...args] of validateProjectChecks(checks)){
+  for(const [index,[executable,...args]] of validateProjectChecks(checks).entries()){
     try{
       const result=await runManagedProcess(executable,args,{cwd:root,timeoutMs:timeout,maxOutputBytes:256*1024,signal});
       if(result.code!==0)throw new Error(result.stderr||result.stdout||`terminou com código ${result.code}`);
     }catch(error){
-      throw new Error(`Verificação obrigatória falhou: ${executable} ${args.join(' ')}. ${redact((error instanceof Error?error.message:String(error)).slice(-2000))}`);
+      throw new ProjectCheckFailure(index,`Verificação obrigatória falhou: ${executable} ${args.join(' ')}. ${redact((error instanceof Error?error.message:String(error)).slice(-2000))}`);
     }
   }
 }

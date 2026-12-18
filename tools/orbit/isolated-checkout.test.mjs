@@ -74,7 +74,7 @@ async function isolatedPostgres(t) {
       assertOwnedPath(directory, directory); rmSync(directory, { recursive: true, force: true });
     }
   });
-  pg('initdb', ['-D', data, '-U', 'orbit_fixture', '-A', 'trust', '--encoding=UTF8', '--locale=C', '--no-instructions']);
+  pg('initdb', ['-D', data, '-U', 'orbit_fixture', '-A', 'trust', '--encoding=UTF8', '--locale=C', '--no-instructions', '--no-sync']);
   pg('pg_ctl', ['-D', data, '-l', join(directory, 'postgres.log'), '-w', '-t', '20', '-o', `-k ${quote(socket)} -p ${port} -c listen_addresses='' -c fsync=off`, 'start']);
   const database = { host: socket, port, user: 'orbit_fixture', database: 'postgres', password: 'synthetic-unused', ssl: false, connectionTimeoutMillis: 3000, options: '-c statement_timeout=5000' };
   const { Pool } = require('pg'); pool = new Pool({ ...database, max: 8 });

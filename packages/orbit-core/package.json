@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.140",
+  "version": "1.19.149",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -46,6 +46,14 @@
       {
         "source": "src/execution/execution-decision.ts",
         "target": "apps/api/src/execution/execution-decision.ts"
+      },
+      {
+        "source": "src/execution/execution-recovery.ts",
+        "target": "apps/api/src/execution/execution-recovery.ts"
+      },
+      {
+        "source": "src/execution/execution-recovery.spec.ts",
+        "target": "apps/api/src/execution/execution-recovery.spec.ts"
       },
       {
         "source": "src/execution/execution-decision.spec.ts",

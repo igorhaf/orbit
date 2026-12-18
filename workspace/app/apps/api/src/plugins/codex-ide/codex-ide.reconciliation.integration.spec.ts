@@ -32,7 +32,8 @@ test('reconciliation reads current relational candidates, expands an omitted arc
   await pool.query(await readFile(resolve(__dirname,'../../../sql/pre-022-compat.sql'),'utf8'));
   await migrateVersions(pool);
   await pool.query('INSERT INTO users(id,name,email,password_hash) VALUES($1,$2,$3,$4)',[owner,'Fixture','codex-'+owner+'@example.test','not-a-login']);
-  await pool.query('INSERT INTO boards(id,title,owner_id,project_environment_id) VALUES($1,$2,$3,$4)',[board,'Reconciliation fixture',owner,'gastro-oceanica']);
+  await pool.query(`WITH environment AS (INSERT INTO project_environments(id,name) VALUES($4,'Gastro Oceânica') RETURNING id)
+    INSERT INTO boards(id,title,owner_id,project_environment_id) SELECT $1,$2,$3,id FROM environment`,[board,'Reconciliation fixture',owner,'gastro-oceanica']);
   await pool.query('INSERT INTO lists(id,board_id,title,position) VALUES($1,$2,$3,0)',[list,board,'Backlog']);
   const relevant=randomUUID(),related=randomUUID(),irrelevant=randomUUID();
   for(const [id,title,position] of [[relevant,'Agenda consultas',0],[related,'Vínculo estrutural',1],[irrelevant,'Faturamento',2]] as const){
@@ -54,7 +55,8 @@ test('reconciliation reads current relational candidates, expands an omitted arc
   await pool.query("INSERT INTO cards(id,list_id,title,description,position,kind) VALUES($1,$2,'Corrigir flag incompatível do Codex CLI','Falha ao iniciar o agente',3,'normal'),($3,$2,'Gateway autenticado Workspace → Forge',$4,4,'normal')",[explicitlyNamed,list,keywordDistractor,'valide estado cartão corrigir flag incompatível codex cli quadro workspace código verificações concluídos demanda mantida']);
   await pool.query("INSERT INTO card_plugin_layouts(card_id,card_type_id) VALUES($1,'software-development'),($2,'software-development')",[explicitlyNamed,keywordDistractor]);
   const otherBoard=randomUUID(),otherList=randomUUID(),otherCard=randomUUID(),businessNamed=randomUUID();
-  await pool.query("INSERT INTO boards(id,title,owner_id,project_environment_id) VALUES($1,'Outro', $2, 'orbit')",[otherBoard,owner]);
+  await pool.query(`WITH environment AS (INSERT INTO project_environments(id,name) VALUES('orbit','Workspace') RETURNING id)
+    INSERT INTO boards(id,title,owner_id,project_environment_id) SELECT $1,'Outro',$2,id FROM environment`,[otherBoard,owner]);
   await pool.query("INSERT INTO lists(id,board_id,title,position) VALUES($1,$2,'Backlog',0)",[otherList,otherBoard]);
   await pool.query("INSERT INTO cards(id,list_id,title,description,position,kind) VALUES($1,$2,'Corrigir flag incompatível do Codex CLI','',0,'normal'),($3,$4,'Corrigir flag incompatível do Codex CLI','',5,'normal')",[otherCard,otherList,businessNamed,list]);
   await pool.query("INSERT INTO card_plugin_layouts(card_id,card_type_id) VALUES($1,'software-development'),($2,'business-management')",[otherCard,businessNamed]);

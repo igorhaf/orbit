@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "runtime": "shared",
+      "key": "context-governance",
+      "path": "Data Doc/Knowledge Records/shared/context-governance/525ff2bdf31efd4e6b71b3914b2d180c0aa644ddf4a6c606d5234edf61d136f0.json",
+      "revision": 10,
+      "digest": "525ff2bdf31efd4e6b71b3914b2d180c0aa644ddf4a6c606d5234edf61d136f0"
+    },
+    {
+      "runtime": "shared",
+      "key": "scaffold-inventory",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/4eacce5f880a8ac1f9494116ba3822c0c0b9251c6427c65b758eef225f077619.json",
+      "revision": 11,
+      "digest": "4eacce5f880a8ac1f9494116ba3822c0c0b9251c6427c65b758eef225f077619"
+    },
+    {
+      "runtime": "shared",
+      "key": "architecture-registry-and-scaffold",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/e65927cd849399a6c131907ccb495a585018f5a52035f71fe6d5fea22314092a.json",
+      "revision": 16,
+      "digest": "e65927cd849399a6c131907ccb495a585018f5a52035f71fe6d5fea22314092a"
+    },
+    {
+      "runtime": "shared",
+      "key": "knowledge-reconciliation",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/3670c2442cb02a2e1ce5eceb978a46a6775a077488fd3a8ea06140dfb0dcd484.json",
+      "revision": 15,
+      "digest": "3670c2442cb02a2e1ce5eceb978a46a6775a077488fd3a8ea06140dfb0dcd484"
+    },
+    {
+      "runtime": "shared",
+      "key": "deterministic-efficiency",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/822ce0db492fdc8dc9bd27257f3d3f7e502a4513d4f64a12897da4b130b81d5d.json",
+      "revision": 16,
+      "digest": "822ce0db492fdc8dc9bd27257f3d3f7e502a4513d4f64a12897da4b130b81d5d"
+    },
+    {
+      "runtime": "shared",
+      "key": "integrated-execution-read",
+      "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/73c935ff20f0495bbd3c043ca4d4f61e7501f4212726a4ea6d08c47f935cc629.json",
+      "revision": 5,
+      "digest": "73c935ff20f0495bbd3c043ca4d4f61e7501f4212726a4ea6d08c47f935cc629"
+    },
+    {
+      "runtime": "shared",
+      "key": "semantic-retrieval-and-dsr-telemetry",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/632c7be766005b352193b6158dc35311364a04e5a88f361f6edc38d966442fb0.json",
+      "revision": 4,
+      "digest": "632c7be766005b352193b6158dc35311364a04e5a88f361f6edc38d966442fb0"
+    }
+  ],
+  "check": "passed"
+}

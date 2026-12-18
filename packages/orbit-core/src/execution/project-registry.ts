@@ -11,6 +11,7 @@ import {orbitContextRuntime,orbitArchitecturePrompt} from '../orbit-architecture
 import {canExposeProjectResourceKind} from './runtime-code-policy';
 import {assertCurrentKnowledgeRecordSource,readScopedKnowledgeResource} from './knowledge-record-host';
 import {agentResolutionPolicy} from './agent-resolution-policy';
+import {projectRecoveryPolicy} from './execution-recovery';
 import type {KnowledgeRelation} from './knowledge-graph';
 
 export function parseYaml(text:string):Record<string,unknown>{
@@ -62,6 +63,7 @@ export class ProjectRegistry {
       for(const key of ['agents','skills','rules','knowledge','plugins','permissions'])stringList(config[key],key);
       if(config.default_executor!==undefined&&!identifier(config.default_executor))throw new Error('Executor padrão inválido.');
       agentResolutionPolicy(config);
+      projectRecoveryPolicy(config);
       if(config.permissions&&stringList(config.permissions,'permissions').some(x=>!permissions.includes(x as typeof permissions[number])))throw new Error('Permissão de projeto desconhecida.');
     }catch(error){warnings.push((error as Error).message);config={}}
     const contextWarnings=[...warnings];

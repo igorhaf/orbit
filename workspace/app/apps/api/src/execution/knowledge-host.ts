@@ -4,7 +4,7 @@ import {redactContext} from './security';
 import {compilerPolicyForManifest} from './context-compiler-host';
 import type {ContextCompilerPolicy} from './context-compiler';
 import {defaultKnowledgeRetrievalPolicy,type KnowledgeCandidate,type KnowledgeRetrievalPolicy,type SemanticSelection,type SemanticRanker,ProjectKnowledgeRetriever,knowledgeQueryFromCard,knowledgeCompileInputs,knowledgeRetrievalMetadata} from './knowledge-retrieval';
-import {assertFunctionalCatalogScope,assertKnowledgeRecordReference,functionalCatalogDirectory,functionalKnowledgeGraph,isKnowledgeReferencePath,readCurrentKnowledgeRecord,readScopedKnowledgeResource,searchHistoricalKnowledgeRecord,HistoricalKnowledgeUnavailable} from './knowledge-record-host';
+import {assertFunctionalCatalogScope,assertKnowledgeRecordReference,functionalCatalogDirectory,functionalKnowledgeGraph,isKnowledgeReferencePath,readCurrentKnowledgeRecord,readReviewedFunctionalCatalog,searchHistoricalKnowledgeRecord,HistoricalKnowledgeUnavailable} from './knowledge-record-host';
 import {historicalKnowledgeRequest,type HistoricalKnowledgeRequest,type HistoricalKnowledgeContextResult} from './knowledge-history-contract';
 import type {Db} from '../db';
 import {embeddingModelKnown,OrbitEmbeddingsService} from '../plugins/ai/embeddings';
@@ -196,8 +196,7 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
    const path=`${functionalCatalogDirectory(orbitContextRuntime)}/catalog.json`,expected=functionalRecord?.current.record.context.find(item=>item.path===path);
    functionalGraph={status:'unavailable'};
    if(functionalRecord&&expected){
-    const raw=await readScopedKnowledgeResource(project.root,path,orbitContextRuntime);active(signal);
-    if(hashContextText(raw)!==expected.hash)throw new Error('O grafo funcional mudou durante a preparação.');
+    const raw=await readReviewedFunctionalCatalog(project.root,orbitContextRuntime,expected.hash);active(signal);
     const relatedSources=ordered.map(({source})=>({id:source.id,paths:reviewedSources.get(source.id)??(source.logicalPath?[source.logicalPath]:[])}));
     const record=functionalRecord.current.record,projection=functionalKnowledgeGraph(JSON.parse(raw),orbitContextRuntime,functionalRecord.sourceId,[...record.sources,...record.context],relatedSources,hashContextText);
     entities=projection.entities;relations.push(...projection.relations);
