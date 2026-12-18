@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "runtime": "dev",
+  "authority": "source-reviewed-functional-rules",
+  "rules": [
+    {
+      "id": "execucao-local-forge",
+      "pluginIds": [
+        "software-development",
+        "filesystem"
+      ],
+      "statement": "A execução local de código é exclusiva do Forge. A política de runtime recusa execução de código nos demais hosts e a permissão de desenvolvimento exige o runtime autorizado.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+          "line": 30,
+          "sha256": "8430237123911581273c1097a8fd61004b7b86546a8642572a93a51a5300441d"
+        }
+      ]
+    },
+    {
+      "id": "fila-remota-e-idempotencia",
+      "pluginIds": [
+        "workspace-cards",
+        "software-development"
+      ],
+      "statement": "O Forge conserva a identidade source_run_id da execução recebida. Uma submissão repetida é recuperada da fila por essa identidade; o claim do trabalho usa bloqueio transacional e SKIP LOCKED para concorrência.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+          "line": 69,
+          "sha256": "8b318f526eb8608d8734cd3fd1f69470722538399a55c4d39f733430498fd485"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+          "line": 92,
+          "sha256": "8b318f526eb8608d8734cd3fd1f69470722538399a55c4d39f733430498fd485"
+        }
+      ]
+    },
+    {
+      "id": "orcamento-de-execucao",
+      "pluginIds": [
+        "ai",
+        "software-development"
+      ],
+      "statement": "O planejamento versionado do orçamento admite estimativa de entrada, reserva de saída e limites de entrada, saída, total e tentativas; os limites acumulados são associados à revisão e ao histórico medido.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/token-budget.ts",
+          "line": 67,
+          "sha256": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/token-budget.ts",
+          "line": 74,
+          "sha256": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c"
+        }
+      ]
+    },
+    {
+      "id": "instalacao-por-host",
+      "pluginIds": [
+        "cards",
+        "board-view",
+        "structured-view"
+      ],
+      "statement": "A instalação é limitada a código declarado e permitido pela composição do host; instala a cadeia de dependências, preserva ativação/configuração e impede remover a última visualização ativa. Uma confirmação incerta é observada no banco sem nova mutação.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+          "line": 130,
+          "sha256": "2bb370382263e99de3f77d23f0089a750eab205e92516548f063139006146da4"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/registries.ts",
+          "line": 187,
+          "sha256": "8dbc7e0bb4e5c820c8a6a9c620c6cac26a1cb2b369aae723044f93cefe92bf95"
+        }
+      ]
+    },
+    {
+      "id": "conectores-exclusivos",
+      "pluginIds": [
+        "git",
+        "delivery",
+        "google_drive"
+      ],
+      "statement": "Forge é o host de integração central. A política prevê conectores pessoais explicitamente instalados no Rumo e veda a exposição desses conectores em Workspace e Gastro, mesmo com uma flag histórica.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+          "line": 48,
+          "sha256": "8430237123911581273c1097a8fd61004b7b86546a8642572a93a51a5300441d"
+        }
+      ]
+    }
+  ]
+}

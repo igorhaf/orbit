@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T14:03:21.233855+00:00",
+  "baseline": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+  "verificationStatus": "passed",
+  "approval": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-18T14:02:52.469Z",
+    "fingerprint": "00b171351b721491e8dddbef152effc24e1965eba48d9aeccfbc2364cde05b8d",
+    "versions": {
+      "core": "1.19.101",
+      "ui": "1.4.151",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7"
+  },
+  "counts": {
+    "forge": {
+      "passed": 530,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "tooling": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "commandResults": [
+    {
+      "id": "forge-plugin-reconciliation",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "forge-canonical-projection",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-host-registry-contract",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-only-tests",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-lint",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-build",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "workspaceWebTypecheck": "passed",
+  "registryProjection": "passed"
+}

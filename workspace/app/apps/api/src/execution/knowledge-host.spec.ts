@@ -172,3 +172,31 @@ test('development document access remains restricted by runtime policy',async()=
  const f=await fixture('knowledge_retrieval:\n  documents: [knowledge/search]\n');
  try{if(developmentDocuments)assert.equal((await prepareKnowledgeCandidates(f.options)).candidates.length,1);else await assert.rejects(()=>prepareKnowledgeCandidates(f.options),/recurso search não encontrado/)}finally{await f.cleanup()}
 });
+
+
+test('functional catalog is retrieved only from the reviewed record of the current product and loses validity with the source',async()=>{
+ const f=await fixture('knowledge_retrieval:\n  graph: true\n  functional_catalog: true\n');
+ try{
+  const runtime=orbitContextRuntime,other=['dev','rumo'].find(id=>id!==runtime)!;
+  const path=`Data Doc/Functional Catalog/${runtime}/overview.md`,foreign=`Data Doc/Functional Catalog/${other}/overview.md`;
+  await mkdir(join(f.root,`Data Doc/Functional Catalog/${runtime}`),{recursive:true});
+  await mkdir(join(f.root,`Data Doc/Functional Catalog/${other}`),{recursive:true});
+  const body='# Capacidade funcional\n\nRegra verificável ferrugemvioleta de instalação modular.';
+  await writeFile(join(f.root,path),body);await writeFile(join(f.root,foreign),'Regra de outro produto.');
+  const directory=join(f.root,knowledgeRecordContract.recordDirectory(runtime,'functional-catalog'));await mkdir(directory,{recursive:true});
+  const source='docs/reference.md';
+  const record=knowledgeRecordContract.buildKnowledgeRecord({runtime,key:'functional-catalog',category:'functional',delivery:{milestone:'fixture'},baseline:{},sources:[{path:source,hash:hashContextText(await readFile(join(f.root,source),'utf8'))}],context:[{path,hash:hashContextText(body)}],statements:['Capacidade funcional revisada.']},undefined,'2026-12-18T00:00:00Z');
+  await writeFile(join(directory,record.digest+'.json'),JSON.stringify(record,null,2)+'\n');
+  const catalog=await prepareKnowledgeCandidates(f.options);
+  assert.equal(catalog.candidates.length,2);
+  const overview=catalog.candidates.find(item=>item.source.type==='functional_catalog')!;
+  assert.equal(overview.source.logicalPath,path);assert.ok(overview.text.includes('ferrugemvioleta'));
+  assert.equal(overview.source.provenance?.knowledgeRecordDigest,record.digest);
+  assert.ok(catalog.graph?.edges.some(relation=>relation.origin==='reviewed_record'));
+  await assert.rejects(()=>f.projects.fileSource(f.project,foreign,'actor',{workspaceId:'workspace'}),/outro produto/);
+  await revalidateKnowledgeCandidates(f.options,catalog);
+  await writeFile(join(f.root,source),'Fonte revisada posteriormente.');
+  assert.equal((await prepareKnowledgeCandidates(f.options)).candidates.length,0);
+  await assert.rejects(()=>f.projects.revalidateSelection(f.project,'actor',[overview.source],{workspaceId:'workspace'}),/obsoleto/);
+ }finally{await f.cleanup()}
+});

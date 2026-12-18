@@ -1,18 +1,18 @@
-import {budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql} from './product-observability-contract';
+import {budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 import type { Db } from './db';
 import {architectureOperationEventsSql,operationWindowCtes,type OperationCounters} from './architecture-operations';
 import {dsrEventsSql,dsrWindowCtes,type ReconciliationWindow} from './dsr-observability';
 
 export type ArchitectureProduct='forge'|'workspace'|'rumo'|'gastro-oceanica';
-export type ArchitectureFilters = { component?: string | null; agent?: string | null; model?: string | null; product?: ArchitectureProduct | null; hours?: number };
+export type ArchitectureFilters = { component?: string | null; agent?: string | null; model?: string | null; product?: ArchitectureProduct | null; hours?: number; boardId?:string|null; cardScope?:string[]; operationMode?:ObservabilityOperationMode;subsystem?:ObservabilitySubsystem };
 
 /** Forge-owned, bounded metadata view of persisted execution evidence. */
 export async function architectureSnapshot(db: Db, cardId: string | null = null, runId: string | null = null, filters: ArchitectureFilters = {}) {
   const observedAt = new Date().toISOString();
-  const {component = null, agent = null, model = null, product = null, hours = 720} = filters;
+  const {component = null, agent = null, model = null, product = null, hours = 720,boardId=null,cardScope=null,operationMode=null,subsystem=null} = filters;
   const window = hours === 1 ? '1 hour' : `${hours} hours`;
   if (![1, 24, 168, 720].includes(hours) || (product && !['forge','workspace','rumo','gastro-oceanica'].includes(product)) || (component && !isObservabilityComponent(component)) || (agent && (agent.length > 100 || !/^[\w.:/+-]+$/.test(agent))) || (model && (model.length > 100 || !/^[\w.:/+-]+$/.test(model)))) throw new Error('Filtro de observabilidade inválido.');
-  if(product==='rumo'||product==='gastro-oceanica')return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,events:[] as SourceEvent[],metrics:[] as SourceMetric[],counts:{} as Record<string,number>,source:'remote-product-only',countsAre:'sample' as const};
+  if(product==='rumo'||product==='gastro-oceanica')return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events:[] as SourceEvent[],metrics:[] as SourceMetric[],counts:{} as Record<string,number>,source:'remote-product-only',countsAre:'sample' as const};
   const since = "now()-($6::int * interval '1 hour')";
   try {
     const includeDiscoveryReview=(!component||component==='discovery_review')&&(await db.query<{available:boolean}>(discoveryReviewAvailabilitySql))[0]?.available===true;
@@ -108,6 +108,7 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
         ) observed_card(card_id,card_revision,phase) WHERE s.created_at>=${since}
       ) observed WHERE ($1::uuid IS NULL OR card_id=$1::uuid) AND ($2::uuid IS NULL OR run_id=$2::uuid)
         AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text)
+        ${observabilityScopeSql('forge',8,9,10)}
         AND ($7::text IS NULL OR product=$7::text)
     `;
     const rows=await db.query<{events:SourceEvent[];metrics:SourceMetric[]}>(`
@@ -126,12 +127,12 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
       )
       SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM recent) AS events,
         (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END||CASE WHEN dsr_buckets.reconciliation IS NOT NULL THEN jsonb_build_object('reconciliation',dsr_buckets.reconciliation) ELSE '{}'::jsonb END||CASE WHEN operation_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',operation_buckets.counters) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket LEFT JOIN dsr_buckets ON bucketed.component='dsr' AND bucketed.product='forge' AND dsr_buckets.bucket=bucketed.bucket LEFT JOIN operation_buckets ON operation_buckets.product=bucketed.product AND operation_buckets.component=bucketed.component AND operation_buckets.bucket=bucketed.bucket) AS metrics
-    `,[cardId,runId,component,agent,model,hours,product]);
+    `,[cardId,runId,component,agent,model,hours,product,cardScope,operationMode,subsystem?observabilitySubsystems[subsystem]:null]);
     const {events,metrics}=rows[0]??{events:[],metrics:[]};
     const counts = events.reduce<Record<string,number>>((result,event)=>{result[event.component]=(result[event.component]||0)+1;return result},{});
-    return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,events,metrics,counts,source:'forge-db',countsAre:'sample' as const};
+    return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events,metrics,counts,source:'forge-db',countsAre:'sample' as const};
   } catch {
-    return {schema:'orbit-observability/1',status:'unavailable' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,events:[],metrics:[] as SourceMetric[],counts:{},source:'forge-db',countsAre:'sample' as const};
+    return {schema:'orbit-observability/1',status:'unavailable' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events:[],metrics:[] as SourceMetric[],counts:{},source:'forge-db',countsAre:'sample' as const};
   }
 }
 

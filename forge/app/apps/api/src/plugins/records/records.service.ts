@@ -1268,9 +1268,9 @@ export class ExtensionRecords implements OnModuleInit {
       ],
     );
     await enqueueWebhookEvent(client, record, record.revision === 1 ? "record.created" : "record.updated");
-    for (const plugin of this.registry.list()) {
+    for (const plugin of this.registry.activePlugins()) {
       const contribution = plugin.recordEvents;
-      if (!contribution || contribution.sourcePluginId !== record.plugin_id || !this.registry.isEnabled(plugin.id)) continue;
+      if (!contribution || contribution.sourcePluginId !== record.plugin_id) continue;
       const declaredEvents = new Map(contribution.events.map((event) => [event.type, event]));
       const events = contribution.onSnapshot(record, previousState);
       for (const eventType of events) {

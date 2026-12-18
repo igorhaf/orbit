@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "scaffold-inventory",
+  "revision": 4,
+  "previousDigest": "fed98dd5c421abad072b3079bef771a97ef97ed043e6559617b083baff985261",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T15:16:09.313Z",
+  "contentHash": "b2d00fadd561fbc0e30abad164a5a3fbe768e6678f6f81eb2239ab7dbb093d0f",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-plugin-installation-scaffold-inventory",
+    "mode": "implementation",
+    "reviewFingerprint": "bd718f4b03d2938c6ed4ed9213c36a39bfb92dd12bac31b7e471a44405df84d4",
+    "reviewedAt": "2026-12-18T15:16:08.101Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "e7c22a3d919a4f60b95a0717734085782447acb52fab16602af92871bb8352d7",
+    "requirementsHash": "9eca21261fec300c2a3ef73fb371c4f22a9df5ed67ac9dfc14a6bf8de33e4c60",
+    "acceptanceHash": "76f36da15e8adb790145faa1d48ab1f0aad76489b7befadc04046258ad634491",
+    "limitationsHash": "b93fa3b44975dd98fa7694d522f099f2b3e6a626d64e2d0a08274084afc06a65",
+    "checks": [
+      {
+        "id": "0d54d62d-7b70-420c-ac5e-728849b47fc2",
+        "evidenceHash": "622b6a4bc643039ece7986b3206038468d60c01b80ff6ac5f88ac868bb380a10",
+        "executedAt": "2026-12-18T15:16:08.097Z",
+        "sourceFingerprint": "31fb8431f3260b656a69d5be49ef1f9103a58cd69f0f5cbeb081b2f4158ffbed",
+        "status": "passed"
+      }
+    ],
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "a4e37231b6923526cfd400235c4dfae4b4147519950ba5fa3c6dfff64dc324ef",
+    "runtime": "all-explicit",
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "capturedAt": "2026-12-18T14:55:56.034Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/scaffold/api/src/main.ts",
+      "hash": "2dacb7224839fe6612f6b25d895be20688e5217d44ee6b1c496ae155159d25e4",
+      "previousHash": "2dacb7224839fe6612f6b25d895be20688e5217d44ee6b1c496ae155159d25e4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/scaffold/product-manifest.json",
+      "hash": "b88a44446d5f85210b4a4db7dcabf84a95781c30547ac7b356b6c14b9177b194",
+      "previousHash": "425063769ad33425525d17decf7fb94205610b3101d67b05a5125c60e2003efd",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/access/environment-inventory-auth.ts",
+      "hash": "634ca1d4ade2e833c1e50f0bf8b20ff18ee8485be0e5060456802b0c08dd01dc",
+      "previousHash": "634ca1d4ade2e833c1e50f0bf8b20ff18ee8485be0e5060456802b0c08dd01dc",
+      "change": "unchanged",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/minimal-product-smoke.mjs",
+      "hash": "a7c1f7cdbce244e29f4949a2975ed004fc573590d0c843a2e01a01fa111cda6d",
+      "previousHash": "a7c1f7cdbce244e29f4949a2975ed004fc573590d0c843a2e01a01fa111cda6d",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json",
+      "hash": "a277905d28681d48eabe75d075e7d40fd191d0dc943850f9ebcd9b571e31557e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_GATE_RECEIPT.json",
+      "hash": "a8a323824c3f2b644d7be7167a21e6a99844233c8250ef1988ff599f02aacba8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json",
+      "hash": "a85648d40784f0f5cc0cfcc4e62b891d761e5eb98135501980daaf2d4e301c11"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ROUTE_POLICY_GATE_RECEIPT.json",
+      "hash": "18f9da6a9b1ad6b381af4f9476726037868b63c08a15da4e7b9fae696d886d43"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json",
+      "hash": "04b8b23dce1aadd048694ccb1da91b441d3dd5a01e8af3ac7003e561f70de295"
+    }
+  ],
+  "statements": [
+    "Registro histórico: Core 1.19.91 reutiliza o contrato de inventário HMAC no scaffold, preserva o catálogo de sessões de usuário e identifica runtime e pacote Core na consulta de serviço.",
+    "Registro histórico: Workspace comprovou o inventário real e saúde HTTP do host mínimo, com tratamento de versão declarada e observada. O filtro aceita os identificadores de plugin previstos no registry, corrigindo cinco omissões do Forge.",
+    "O predicado reutilizável isInventoryRoute detecta apenas GET /plugins. A verificação HMAC continua exigindo loopback, runtime, assinatura, ausência de sessão, timestamp e nonce único. O manifesto Core 1.19.108 incorpora o hash atual do módulo; os testes de assinatura, scaffold e projeção passaram. O preflight autenticado observou quatro catálogos alinhados e bancos distintos.",
+    "Matrizes preservadas em JSON com duas linhas por especialização para recuperação seletiva OKE.",
+    "O scaffold validado pelo gate usa Core 1.19.110 e UI 1.4.152. A observação HMAC do catálogo retornou as identidades registradas nos quatro hosts, mantendo isolamento de ambiente e sem criar sessão de usuário. As capacidades de instalação no host existente acompanham o código composto pela distribuição versionada."
+  ],
+  "digest": "c3a3b719a0f92c0308c4c3b8f4e479f929125dbd0dc16ff2e97d340849f1bcc4"
+}

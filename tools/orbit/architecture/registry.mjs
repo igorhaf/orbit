@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {componentMetadata,contractReferences,validationGroups,telemetryBindings} from './component-metadata.mjs';
+import {componentMetadata,contractReferences,validationGroups,telemetryBindings,fundamentalRules} from './component-metadata.mjs';
 
 // Structural inventory for the Orbita architecture. A node is "implemented" only
 // when its evidence points at a concrete source file; diagrams are not runtime health.
@@ -10,11 +10,12 @@ const entries = [
   ['forge','Forge','implemented','forge/app/apps/api/src/main.ts'],
   ['workspace','Workspace','implemented','workspace/app/apps/api/src/main.ts'],
   ['scaffold','Core Scaffold','implemented','packages/orbit-core/scaffold'],
-  ['validation','Core Validation','implemented','tools/orbit/cli.mjs'],
+  ['validation','Core Validation','implemented','tools/orbit/core-environment.mjs'],
   ['evals','Evals de agentes, modelos e contexto','partial','tools/orbit/evals.mjs'],
   ['control','Controle administrativo (Workspace)','implemented','workspace/app/apps/api/src/plugins/environment-management'],
   ['products','Product Registry','implemented','workspace/app/apps/api/src/plugins/environment-management'],
-  ['projection','Source Projection','implemented','tools/orbit/cli.mjs'],
+  ['projection','Source Projection','implemented','tools/orbit/shared.mjs'],
+  ['api_supervisor','Supervisor de APIs de desenvolvimento','implemented','packages/orbit-core/src/dev-watch-core.mjs'],
   ['dev','DEV','implemented','forge/app'],['prod','PROD','implemented','workspace/app'],
   ['plugin_sdk','Plugin SDK / Registry','implemented','packages/orbit-core/src/plugins'],
   ['plugins','Plugins','implemented','packages'],
@@ -138,7 +139,7 @@ export const views = [
  view('execution','Orquestração e Codex Bridge',['workspace_cards>workspace>forge>orchestrator>codex>tools','card_dependencies>dependency_snapshot>orchestrator']),
  view('tools_mcp','Ferramentas, adapters e MCP',['orchestrator>tools>external','cc>manifest>bridge>mcp>codex']),
  view('code','MDD, Diff Analyzer e conciliação',['workspace_cards>forge>tools>diff>gate','plugin_sdk>projection>diff']),
- view('integration','Validação, gate, Git e releases',['diff>validation>gate>git>projection>products','validation>evals']),
+ view('integration','Validação, gate, Git e releases',['diff>validation>gate>git>projection>products','validation>evals','projection>api_supervisor>dev','api_supervisor>prod']),
  view('knowledge','KR, OKE e Architecture Registry',['workspace_cards>kr>knowledge_records>oke>architecture','knowledge_records>knowledge_record_host>ce','git>kr','manifest>oke','tests_evidence>kr']),
  view('observability','OAM e telemetria',['core>forge>telemetry>oam>workspace','workspace_remote_runs>telemetry','workspace_native_runs>telemetry','rumo_native_runs>telemetry','gastro_native_runs>telemetry','orchestrator>telemetry','prompt_engine>telemetry','delivery>telemetry','card_dependencies>telemetry','card_succession>telemetry','bridge>telemetry','cc>telemetry','memory>telemetry','discovery_journal>telemetry','discovery_review>telemetry','dsr>telemetry','semantic>telemetry','psr>telemetry','kr>telemetry','oke>telemetry','diff>telemetry','architecture>oam>dashboard']),
  view('integrated','Demanda ao conhecimento',['workspace_cards>cvm>psr>pce>dsr>pcr>ce>hybrid>cc>arp>router>budget>orchestrator>tools>codex>diff>validation>gate>git>kr>oke>architecture>oam>workspace','cc>orchestrator>tools>validation>kr','card_dependencies>dependency_snapshot>orchestrator']),
@@ -155,7 +156,18 @@ export const views = [
 const root = new URL('../../../', import.meta.url);
 const readJson = path => JSON.parse(readFileSync(new URL(path,root),'utf8'));
 const workspace = readJson('orbit.workspace.json');
+const codeDependencies = readJson('Data Doc/GOAL_001_FUNCTIONAL_CATALOG_CONTRACT_INVENTORY_EVIDENCE.json');
 const metadata = new Map(componentMetadata.map(([id,parent,responsibility,input,output])=>[id,{parent,responsibility,interface:{input,output}}]));
+function rulesFor(id){
+ const rules=[],visited=new Set();
+ for(let current=id;current;current=metadata.get(current)?.parent){
+  if(visited.has(current))throw new Error('Ciclo de hierarquia no componente '+current);
+  visited.add(current);
+  rules.push(...(fundamentalRules[current]||[]));
+ }
+ return [...new Set(rules)];
+}
+
 const acronyms={cli:'CLI',ui:'UI',cvm:'CVM',psr:'PSR',pce:'PCE',dsr:'DSR',pcr:'PCR',ce:'CE',cc:'CC',memory:'ME',hybrid:'RAG',graph:'GraphRAG',arp:'ARP',router:'MR',budget:'TBM',compactor:'CP',codex:'CB',tools:'LTE',diff:'DA',gate:'IG',kr:'KR',oke:'OKE',oam:'OAM',mcp:'MCP'};
 const knownDependencies = {
  memory:['manifest','context_retention'], context_retention:[], semantic:['context_retention'], knowledge_record_host:['knowledge_records'], discovery_journal:['manifest','context_retention'], discovery_review:['discovery_journal'],
@@ -197,7 +209,9 @@ export const nodes=Object.fromEntries(entries.map(([id,label,status,evidence])=>
   children:componentMetadata.filter(([,parent])=>parent===id).map(([child])=>child),
   ownership:ownership(evidence),
   contracts:contractReferences[id]||[],
+  fundamentalRules:rulesFor(id),
   dependencyCoverage,dependencies:knownDependencies[id]||[],
+  codeDependencyEvidence:codeDependencies.components[id] ? {...codeDependencies.components[id],capturedAt:codeDependencies.capturedAt,sourceFingerprint:codeDependencies.sourceFingerprint} : null,
   incoming:[...new Set(incoming)],outgoing:[...new Set(outgoing)],
   validationEvidence:relatedEvidence,
   history:relatedEvidence.map(reference=>({kind:'delivery-evidence',reference})),

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {readFile} from 'node:fs/promises';
+import {readFile,mkdtemp,writeFile,rename,rm} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {tmpdir} from 'node:os';
 import {randomUUID} from 'node:crypto';
 import {CodexIdeService} from './src/plugins/codex-ide/codex-ide.controller';
 
@@ -24,7 +25,28 @@ test('gateway aceita cursor decimal apenas em run_read e o encaminha',async()=>{
 });
 
 test('watcher protege fila remota e heartbeat recente nas duas verificações',async()=>{
-  const source=await readFile(resolve(__dirname,'dev-watch.mjs'),'utf8');
+  const wrapper=await readFile(resolve(__dirname,'dev-watch.mjs'),'utf8');
+  assert.match(wrapper,/includeRemoteRuns:\s*true/);
+  const source=await readFile(resolve(__dirname,'dev-watch-core.mjs'),'utf8');
   assert.match(source,/FROM workspace_codex_runs\s+WHERE status = 'queued' OR \(status = 'running' AND heartbeat_at >= now\(\) - interval '2 minutes'\)/);
   assert.equal((source.match(/await hasActiveCardWork\(\)/g)||[]).length,2);
+});
+
+test('watcher detects atomic replacement of the projection lock without scanning the source tree',async()=>{
+  const directory=await mkdtemp(resolve(tmpdir(),'orbit-watch-lock-'));
+  const path=resolve(directory,'orbit.shared-lock.json');
+  const replacement=resolve(directory,'replacement.json');
+  const {watchSharedProjectionLock}=await import('./dev-watch-core.mjs');
+  await writeFile(path,'{"version":1}');
+  let stop:()=>void=()=>{};
+  let timeout:ReturnType<typeof setTimeout>|undefined;
+  try{
+    const changed=new Promise<void>((resolveChange,reject)=>{
+      timeout=setTimeout(()=>reject(new Error('Projection replacement was not observed')),3000);
+      stop=watchSharedProjectionLock(path,resolveChange,50);
+    });
+    await writeFile(replacement,'{"version":2}');
+    await rename(replacement,path);
+    await changed;
+  }finally{clearTimeout(timeout);stop();await rm(directory,{recursive:true,force:true});}
 });

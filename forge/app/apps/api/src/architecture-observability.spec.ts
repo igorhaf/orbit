@@ -118,14 +118,14 @@ test('OAM projects persisted Integration Gate decisions and counts blocked decis
   const client=await pool.connect();
   try{
     await client.query('BEGIN');
-    await client.query('CREATE TEMP TABLE delivery_audit(id bigint,run_id uuid,event text,details jsonb,created_at timestamptz) ON COMMIT DROP');
+    await client.query('CREATE TEMP TABLE delivery_audit(id bigint,run_id uuid,event text,details jsonb,created_at timestamptz,actor_id uuid) ON COMMIT DROP');
     const card='e6a2e155-29a9-4016-a2dc-15df16c497c4',project='b2050cca-9403-47dd-a48a-1666896df26b';
-    await client.query("INSERT INTO delivery_audit VALUES (1,NULL,'integration.gate',$1,now()),(2,NULL,'integration.commit',$2,now())",[
+    await client.query("INSERT INTO delivery_audit(id,run_id,event,details,created_at) VALUES (1,NULL,'integration.gate',$1,now()),(2,NULL,'integration.commit',$2,now())",[
       {operation:'commit',status:'blocked',cardId:card,projectId:project,reasons:['fixture-private-reason']},
       {operation:'commit',status:'approved',cardId:card,projectId:project,tree:'fixture-private-tree'},
     ]);
     const db={query:async(sql:string,params:unknown[]) => (await client.query(sql,params)).rows} as unknown as Db;
-    const snapshot=await architectureSnapshot(db,card,null,{hours:24,product:'forge',component:'gate'});
+    const snapshot=await architectureSnapshot(db,card,null,{hours:24,product:'forge',component:'gate',subsystem:'reconciliation',cardScope:[card],operationMode:'unknown'});
     assert.equal(snapshot.status,'available');
     assert.equal(snapshot.events.length,2);
     assert.deepEqual(snapshot.events.map(event=>event.status).sort(),['approved','blocked']);
@@ -167,4 +167,40 @@ test('budget aggregates cross the signed source as numeric metadata and preserve
   assert.deepEqual(merged.metrics[0]?.budget,budget);
   const invalid=mergeProductSnapshots(local,{rumo:{...source,metrics:[{...row,budget:{...budget,unknown:0}}]}});
   assert.equal(invalid.status,'unavailable');
+});
+
+test('OAM restringe os eventos ao quadro e classifica a rota persistida da execução',{skip:!process.env.DATABASE_URL},async()=>{
+  const {observabilityScopeSql,parseProductObservabilityRequest}=await import('./product-observability-contract');
+  const {Pool}=await import('pg');
+  const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000});
+  const client=await pool.connect();
+  const card='e6a2e155-29a9-4016-a2dc-15df16c497c4',other='b2050cca-9403-47dd-a48a-1666896df26b';
+  const ids=Array.from({length:5},(_,i)=>`10000000-0000-4000-8000-00000000000${i}`);
+  const integrations=[{plugin:'filesystem',action:'read'}];
+  try{
+    await client.query('BEGIN');
+    await client.query('CREATE TEMP TABLE card_runs(id uuid,executor text,input jsonb) ON COMMIT DROP');
+    await client.query('CREATE TEMP TABLE card_ai_runs(id uuid,model text) ON COMMIT DROP');
+    await client.query('CREATE TEMP TABLE workspace_codex_runs(source_run_id uuid,input jsonb) ON COMMIT DROP');
+    await client.query('INSERT INTO card_runs VALUES ($1,\'plugin\',$2),($3,\'codex\',NULL)',[ids[0],{config:{action:'execute',integrations},execution_decision:{model:{status:'not_applicable'}}},ids[1]]);
+    await client.query('INSERT INTO card_ai_runs VALUES ($1,\'test-model\')',[ids[2]]);
+    await client.query('INSERT INTO workspace_codex_runs VALUES ($1,$2)',[ids[3],{executor:'plugin',action:'execute',integrations}]);
+    const select=async(scope:string[]|null,mode:string|null,source:'forge'|'workspace'='forge')=>{
+      const result=await client.query(`SELECT run_id FROM unnest($3::uuid[],$4::uuid[]) observed(card_id,run_id) WHERE TRUE ${observabilityScopeSql(source,1,2)} ORDER BY run_id`,[scope,mode,[card,card,other,card,card],ids]);
+      return result.rows.map(row=>row.run_id);
+    };
+    assert.deepEqual(await select([card],'deterministic'),[ids[0],ids[3]]);
+    assert.deepEqual(await select([card],'assisted'),[ids[1]]);
+    assert.deepEqual(await select(null,'assisted'),[ids[1],ids[2]]);
+    assert.deepEqual(await select([card],'unknown'),[ids[4]]);
+    assert.deepEqual(await select([] ,null),[]);
+    assert.deepEqual(await select([other],null),[ids[2]]);
+    assert.deepEqual(await select([card],'deterministic','workspace'),[ids[0]]);
+    const payload={operation:'observability_read',actorEmail:'test@example.invalid',hours:24,operationMode:'deterministic',cardScope:[card,card]};
+    assert.deepEqual(parseProductObservabilityRequest(payload)?.filters.cardScope,[card]);
+    assert.equal(parseProductObservabilityRequest({...payload,operationMode:'invalid'}),null);
+    assert.equal(parseProductObservabilityRequest({...payload,subsystem:'invalid'}),null);
+    assert.equal(parseProductObservabilityRequest({...payload,subsystem:'knowledge'})?.filters.subsystem,'knowledge');
+    assert.equal(parseProductObservabilityRequest({...payload,cardScope:['invalid']}),null);
+  }finally{await client.query('ROLLBACK');client.release();await pool.end()}
 });

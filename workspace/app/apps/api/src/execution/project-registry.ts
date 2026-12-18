@@ -9,7 +9,7 @@ import {identifier,readResource,safePath,redact,noSecrets} from './security';
 import {ContextSource,hashContextText,hashContextValue} from './context-manifest';
 import {orbitContextRuntime,orbitArchitecturePrompt} from '../orbit-architecture';
 import {canExposeProjectResourceKind} from './runtime-code-policy';
-import {assertCurrentKnowledgeRecordSource} from './knowledge-record-host';
+import {assertCurrentKnowledgeRecordSource,readScopedKnowledgeResource} from './knowledge-record-host';
 import {agentResolutionPolicy} from './agent-resolution-policy';
 
 export function parseYaml(text:string):Record<string,unknown>{
@@ -103,7 +103,7 @@ export class ProjectRegistry {
     const matches=project.resources.filter(item=>item.id===id&&item.kind===kind);
     if(matches.length!==1)throw new Error(`${kind}/${id}: identidade de recurso ambígua.`);
     const resource=matches[0];
-    const text=await readResource(project.resourcesRoot,`${kind}/${resource.file||id+(kind==='plugins'?'.yaml':'.md')}`);
+    const text=await readScopedKnowledgeResource(project.resourcesRoot,`${kind}/${resource.file||id+(kind==='plugins'?'.yaml':'.md')}`,orbitContextRuntime);
     const parsed=/\.ya?ml$/.test(resource.file||'')||kind==='plugins'?{metadata:parseYaml(text),body:''}:parseMarkdown(text);
     if(parsed.metadata.id!==undefined&&parsed.metadata.id!==id)throw new Error(`${kind}/${id}: ID não corresponde ao arquivo.`);
     for(const field of ['skills','rules','knowledge','permissions'])stringList(parsed.metadata[field],field);
@@ -126,7 +126,7 @@ export class ProjectRegistry {
     if(logicalPath==='..'||logicalPath.startsWith('..'+sep)||isAbsolute(logicalPath))throw new Error('Caminho de contexto fora do projeto.');
     path=logicalPath.replaceAll('\\','/');
     let text:string|null=null;
-    try{text=await readResource(project.root,path)}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error}
+    try{text=await readScopedKnowledgeResource(project.root,path,orbitContextRuntime)}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error}
     return {text,source:this.contextSource(project,user,scope,{id:`file:${path}`,type:options.type||'file',origin:'project_file',logicalPath:path,resourceId:path,version:null,contentHash:text===null?null:hashContextText(redact(text)),availability:text===null?'missing':'available',required:options.required!==false,selectionReason:options.selectionReason||'explicit_selection',dependencies:[],trust:'documental',provenance:{rawHash:text===null?null:hashContextText(text)}})};
   }
   async configurationSource(project:Project,user:string,scope:ContextSelectionScope={}):Promise<ContextSource>{
@@ -160,8 +160,8 @@ export class ProjectRegistry {
       if(source.origin!=='project_file'&&source.origin!=='project_document'){observed.push(source);continue}
       if(!source.logicalPath)throw new Error('Fonte de contexto sem caminho lógico.');
       try{
-        if(source.type==='knowledge_record')await assertCurrentKnowledgeRecordSource(project.root,source);
-        const raw=await readResource(project.root,source.logicalPath);
+        if(source.type==='knowledge_record'||source.type==='functional_catalog')await assertCurrentKnowledgeRecordSource(project.root,source);
+        const raw=await readScopedKnowledgeResource(project.root,source.logicalPath,orbitContextRuntime);
         const body=source.origin==='project_document'?(/\.ya?ml$/.test(source.logicalPath)?'':parseMarkdown(raw).body):raw;
         observed.push({...source,contentHash:source.id==='project:configuration'?hashContextValue(parseYaml(raw)):source.provenance?.selectionOnly?hashContextValue({skills:stringList(parseMarkdown(raw).metadata.skills,'skills')}):hashContextText(redact(body)),availability:'available',provenance:{...source.provenance,rawHash:hashContextText(raw)},observedAt:new Date().toISOString()});
       }catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;observed.push({...source,availability:'missing',contentHash:null,provenance:{...source.provenance,rawHash:null},observedAt:new Date().toISOString()})}

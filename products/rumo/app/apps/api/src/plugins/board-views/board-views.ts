@@ -14,7 +14,7 @@ export class BoardViewsService {
   private async authorize(board:string,user:string){await this.access.require(user,'boards.read');await this.features.member(board,user);}
   async available(board:string,user:string){
     await this.authorize(board,user);
-    const declarations=this.registry.list().filter(plugin=>this.registry.isEnabled(plugin.id)).flatMap(plugin=>(plugin.contributions?.boardViews||[]).map(view=>({...view,pluginId:plugin.id})));
+    const declarations=this.registry.activePlugins().flatMap(plugin=>(plugin.contributions?.boardViews||[]).map(view=>({...view,pluginId:plugin.id})));
     const views=(await Promise.all(declarations.map(async view=>await this.access.has(user,view.permission)?view:null))).filter(view=>view!==null);
     const preferences=await this.db.one<{view_id:string;saved_filters:SavedBoardFilter[]}>('SELECT view_id,saved_filters FROM board_view_preferences WHERE user_id=$1 AND board_id=$2',[user,board]);
     return {views,canWrite:await this.access.boardPermission(board,user,'boards.write'),preferredViewId:views.find(view=>view.id===preferences?.view_id)?.id||views[0]?.id||null,savedFilters:preferences?.saved_filters||[]};

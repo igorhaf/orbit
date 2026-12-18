@@ -10,6 +10,7 @@ export interface AccessHostPolicy {
   recoverMissingProfileOnAuthMe?: boolean;
   additionalPublicRoute?: (path:string,method:string)=>boolean;
   authorizeServiceRequest?: (request:Request)=>boolean;
+  serviceRoutePolicy?: (path:string,method:string)=>{admission:string;configured:boolean}|null;
 }
 
 export const defaultAccessHostPolicy:AccessHostPolicy={

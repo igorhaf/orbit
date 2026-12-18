@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { catalogRuntime, diagnosePlugins, buildCatalog, analyzeImpact, execute } from './catalog.mjs';
+import { catalogRuntime, diagnosePlugins, buildCatalog, analyzeImpact, dependencyInventory, execute } from './catalog.mjs';
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'orbit-catalog-'));
@@ -210,4 +210,71 @@ test('tooling impact follows import consumers and Data Doc updates stay passive'
  write('tools/orbit/helper.mjs','export const x=1;');write('tools/orbit/consumer.mjs',"export {x} from './helper.mjs';");write('tools/orbit/consumer.test.mjs',"import './consumer.mjs';");write('tools/orbit/other.test.mjs','');
  const impact=analyzeImpact(root,{runtimes:[dev]},['tools/orbit/helper.mjs','Data Doc/report.md']);
  assert.deepEqual(impact.testSelection.tooling,['tools/orbit/consumer.test.mjs']);assert.deepEqual(impact.runtimes,[]);
+});
+
+test('dependency inventory reuses identical source parses, resolves layers and keeps project boundaries',t=>{
+  const {root,write,runtime}=fixture(t),dev=runtime(),prod=runtime('prod');
+  const canonical='packages/core/src/domain/rule.ts',source='export const rule=1;';
+  write(canonical,source);
+  for(const item of [dev,prod]){
+    write(`${item.app}/apps/api/src/domain/rule.ts`,source);
+    write(`${item.app}/apps/api/src/application/use.ts`,"import {rule} from '../domain/rule'; import './missing'; export const use=rule;");
+    write(`${item.app}/apps/web/lib/view.ts`,"export const view='view';");
+    write(`${item.app}/apps/web/app/page.tsx`,"import {view} from '@/lib/view'; export const page=view;");
+  }
+  write('workspace/app/apps/api/src/application/outside.ts',"import '../../../../../../forge/app/apps/api/src/domain/rule';");
+  const config={runtimes:[dev,prod],sharedPackages:[{id:'core',path:'packages/core',files:[{source:'src/domain/rule.ts',target:'apps/api/src/domain/rule.ts'}]}]};
+  const all=dependencyInventory(root,config,{path:canonical,details:true});
+  assert.equal(all.scan.files,10);
+  assert.ok(all.scan.reused>=4);
+  assert.equal(all.scan.files,all.scan.parsed+all.scan.reused);
+  assert.equal(all.neighborhood.incomingCount,2);
+  assert.equal(all.edgeCounts.projection,2);
+  assert.ok(all.layerEdges.some(edge=>edge.from==='application'&&edge.to==='domain'&&edge.kind==='import'));
+  assert.ok(all.edgeInventory.some(edge=>edge.from.endsWith('page.tsx')&&edge.to.endsWith('lib/view.ts')));
+  assert.equal(all.unresolvedLocalCount,2);
+  const scoped=dependencyInventory(root,config,{projectRoot:join(root,prod.app),path:'workspace/app/apps/api/src/application/use.ts',details:true});
+  assert.ok(scoped.nodeInventory.every(node=>node.path.startsWith(prod.app)));
+  assert.equal(scoped.edgeCounts.projection,undefined);
+  assert.equal(scoped.outsideProjectCount,1);
+  assert.throws(()=>dependencyInventory(root,config,{projectRoot:join(root,prod.app),path:canonical}),/escapes/);
+});
+
+test('canonical imports are reconciled through byte-identical projected copies only',t=>{
+  const {root,write,runtime}=fixture(t),dev=runtime(),prod=runtime('prod');
+  const canonical='packages/core/src/rule.ts',source="import {db} from './db'; export const rule=db;";
+  write(canonical,source);
+  for(const item of [dev,prod]){
+    write(`${item.app}/apps/api/src/rule.ts`,source);
+    write(`${item.app}/apps/api/src/db.ts`,'export const db=1;');
+  }
+  const config={runtimes:[dev,prod],sharedPackages:[{id:'core',path:'packages/core',files:[{source:'src/rule.ts',target:'apps/api/src/rule.ts'}]}]};
+  const before=dependencyInventory(root,config,{path:canonical,details:true});
+  assert.equal(before.resolvedThroughProjection,1);
+  assert.equal(before.unresolvedLocalCount,0);
+  assert.equal(before.neighborhood.outgoingCount,2);
+  assert.ok(before.neighborhood.outgoing.every(edge=>edge.kind==='projected-import'));
+  write('workspace/app/apps/api/src/rule.ts',source+'\n// local divergence');
+  const changed=dependencyInventory(root,config,{path:canonical,details:true});
+  assert.equal(changed.neighborhood.outgoingCount,1);
+  assert.deepEqual(changed.unresolvedLocal[0].unresolvedRuntimes,['prod']);
+});
+
+test('architecture inventory records exported declarations, literal route contracts and migration DDL',t=>{
+  const {root,write,runtime}=fixture(t),dev=runtime(),api=dev.app+'/apps/api';
+  const file=api+'/src/sample.ts';
+  write(file,"export interface Output { id: string }\nconst ITEM=':id';\n@Controller('records') class Records { @Get(ITEM) get() {} @Post(resolvePath()) create() {} }");
+  write(api+'/src/other.ts','export type Policy = { allowed: boolean };');
+  write(api+'/sql/migrations/001_records.sql','CREATE TABLE IF NOT EXISTS records(id uuid);\nALTER TABLE records ADD COLUMN name text;');
+  const architecture=[{id:'sample',ownership:{source:file},contracts:[api+'/src/other.ts',api+'/sql/migrations/001_records.sql']}];
+  const inventory=dependencyInventory(root,{runtimes:[dev]},{architecture,details:true});
+  const observed=inventory.components.sample.publicContracts;
+  assert.equal(observed.types,2);
+  assert.equal(observed.routes,2);
+  assert.equal(observed.routeSample[0].path,'/records/:id');
+  assert.equal(observed.routeSample[1].path,null);
+  assert.equal(observed.schemaDeclarations,2);
+  assert.equal(inventory.contractInventory.unresolvedRoutePaths,1);
+  assert.equal(inventory.contractInventory.schemaFiles,1);
+  assert.match(inventory.contractInventory.schemaFingerprint,/^[a-f0-9]{64}$/);
 });

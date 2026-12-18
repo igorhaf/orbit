@@ -3,6 +3,39 @@ export const productObservabilityAudience='orbit-forge-observability';
 export const productObservabilitySchema='orbit-observability-source/1';
 const observabilityComponents=['orchestrator','arp','router','budget','operational_agents','prompt_engine','marketplace','delivery','gate','context-bridge','context-compiler','card_dependencies','card_succession','tools','independent_validation','lexical','graph','knowledge_record_host','memory','discovery_journal','discovery_review','dsr','semantic','psr','kr','oke','da'];
 export function isObservabilityComponent(value:unknown):value is string{return typeof value==='string'&&observabilityComponents.includes(value)}
+export const observabilitySubsystems={
+  execution:['orchestrator','arp','router','budget','operational_agents','prompt_engine','tools','independent_validation','card_dependencies','card_succession'],
+  knowledge:['context-bridge','context-compiler','lexical','semantic','graph','memory','discovery_journal','discovery_review','kr','oke','knowledge_record_host'],
+  reconciliation:['delivery','gate','psr','dsr','da'],
+  marketplace:['marketplace'],
+} as const;
+export type ObservabilitySubsystem=keyof typeof observabilitySubsystems;
+export function isObservabilitySubsystem(value:unknown):value is ObservabilitySubsystem{
+  return typeof value==='string'&&Object.hasOwn(observabilitySubsystems,value);
+}
+export type ObservabilityOperationMode='deterministic'|'assisted'|'unknown';
+export function isObservabilityOperationMode(value:unknown):value is ObservabilityOperationMode{return value==='deterministic'||value==='assisted'||value==='unknown'}
+const observabilityUuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+export function isObservabilityCardScope(value:unknown):value is string[]{return Array.isArray(value)&&value.every(id=>typeof id==='string'&&observabilityUuid.test(id))}
+
+/** Classify the persisted execution route. Other operations and legacy runs
+ * remain unknown; a model name alone does not prove token consumption. */
+export function observabilityScopeSql(source:'forge'|'workspace'|'product',cardScopeParameter:number,modeParameter:number,componentScopeParameter?:number){
+  const cardScope=`$${cardScopeParameter}::uuid[]`,mode=`$${modeParameter}::text`;
+  const reads=(expression:string)=>{
+    const values=`CASE WHEN jsonb_typeof(${expression})='array' THEN ${expression} ELSE '[]'::jsonb END`;
+    return `jsonb_array_length(${values})>0 AND NOT EXISTS(SELECT 1 FROM jsonb_array_elements(${values}) integration WHERE integration->>'plugin' IS DISTINCT FROM 'filesystem' OR integration->>'action' IS DISTINCT FROM 'read')`;
+  };
+  const remoteAssisted=source==='forge'?" OR EXISTS(SELECT 1 FROM workspace_codex_runs remote WHERE remote.source_run_id=observed.run_id AND remote.input->>'executor'='codex')":'';
+  const remoteDeterministic=source==='forge'?` OR EXISTS(SELECT 1 FROM workspace_codex_runs remote WHERE remote.source_run_id=observed.run_id AND remote.input->>'executor'='plugin' AND remote.input->>'action'='execute' AND ${reads("remote.input->'integrations'")})`:'';
+  const componentScope=componentScopeParameter===undefined?'':`AND ($${componentScopeParameter}::text[] IS NULL OR observed.component=ANY($${componentScopeParameter}::text[]))`;
+  return `${componentScope} AND (${cardScope} IS NULL OR observed.card_id=ANY(${cardScope}))
+    AND (${mode} IS NULL OR ${mode}=CASE
+      WHEN EXISTS(SELECT 1 FROM card_runs run WHERE run.id=observed.run_id AND run.executor='codex')
+        OR EXISTS(SELECT 1 FROM card_ai_runs prompt WHERE prompt.id=observed.run_id AND prompt.model IS NOT NULL)${remoteAssisted} THEN 'assisted'
+      WHEN EXISTS(SELECT 1 FROM card_runs run WHERE run.id=observed.run_id AND run.executor='plugin' AND run.input #>> '{config,action}'='execute' AND run.input #>> '{execution_decision,model,status}'='not_applicable' AND ${reads("run.input #> '{config,integrations}'")})${remoteDeterministic} THEN 'deterministic'
+      ELSE 'unknown' END)`;
+}
 
 /** Journal proposals, review decisions and latest terminal receipts are distinct
  * observations. Only bounded classifications and correlation IDs cross OAM. */
@@ -217,14 +250,14 @@ export function knowledgeGraphEventsSql(source:'forge'|'workspace'|'product'){
 }
 
 export function parseProductObservabilityRequest(payload:Record<string,unknown>){
-  const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-  if(Object.keys(payload).some(key=>!['operation','actorEmail','cardId','runId','component','agent','model','hours'].includes(key))||
+  if(Object.keys(payload).some(key=>!['operation','actorEmail','cardId','runId','component','agent','model','hours','cardScope','operationMode','subsystem'].includes(key))||
     payload.operation!=='observability_read'||typeof payload.actorEmail!=='string'||payload.actorEmail.length>254||
-    ['cardId','runId'].some(key=>payload[key]!==undefined&&(typeof payload[key]!=='string'||!uuid.test(payload[key])))||
-    payload.component!==undefined&&!isObservabilityComponent(payload.component)||
+    ['cardId','runId'].some(key=>payload[key]!==undefined&&(typeof payload[key]!=='string'||!observabilityUuid.test(payload[key])))||
+    payload.cardScope!==undefined&&!isObservabilityCardScope(payload.cardScope)||payload.operationMode!==undefined&&!isObservabilityOperationMode(payload.operationMode)||
+    payload.component!==undefined&&!isObservabilityComponent(payload.component)||payload.subsystem!==undefined&&!isObservabilitySubsystem(payload.subsystem)||
     ['agent','model'].some(key=>payload[key]!==undefined&&(typeof payload[key]!=='string'||payload[key].length>100||!(/^[\w.:/+-]+$/).test(payload[key])))||
     typeof payload.hours!=='number'||![1,24,168,720].includes(payload.hours))return null;
-  return {actorEmail:payload.actorEmail,filters:{cardId:typeof payload.cardId==='string'?payload.cardId:undefined,runId:typeof payload.runId==='string'?payload.runId:undefined,component:typeof payload.component==='string'?payload.component:undefined,agent:typeof payload.agent==='string'?payload.agent:undefined,model:typeof payload.model==='string'?payload.model:undefined,hours:payload.hours}};
+  return {actorEmail:payload.actorEmail,filters:{cardId:typeof payload.cardId==='string'?payload.cardId:undefined,runId:typeof payload.runId==='string'?payload.runId:undefined,component:typeof payload.component==='string'?payload.component:undefined,agent:typeof payload.agent==='string'?payload.agent:undefined,model:typeof payload.model==='string'?payload.model:undefined,hours:payload.hours,subsystem:isObservabilitySubsystem(payload.subsystem)?payload.subsystem:undefined,cardScope:isObservabilityCardScope(payload.cardScope)?[...new Set(payload.cardScope.map(id=>id.toLowerCase()))]:undefined,operationMode:isObservabilityOperationMode(payload.operationMode)?payload.operationMode:undefined}};
 }
 
 /** A persisted compilation records consideration and actual inclusion of prior revision memory. */

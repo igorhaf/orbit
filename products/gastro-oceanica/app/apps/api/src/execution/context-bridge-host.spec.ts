@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,writeFile,rm,unlink,symlink,rename} from 'node:fs/promises';
+import {mkdtemp,mkdir,readFile,writeFile,rm,unlink,symlink,rename} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {randomUUID} from 'node:crypto';
@@ -14,13 +14,22 @@ import {validateConfig} from './config';
 import {executionContextIdentity,manifestForExecution,relevantPluginSources,contextTechnicalState} from './context-runtime';
 import {defaultContextCompilerPolicy} from './context-compiler';
 import {hashContextText,type StoredContextManifest} from './context-manifest';
+import {knowledgeRecordContract,functionalCatalogDirectory} from './knowledge-record-host';
+import {orbitContextRuntime} from '../orbit-architecture';
 import type {Db} from '../db';
 import type {WorkspaceWriteLease} from './workspace-coordinator';
 
 const record=(value:unknown):Record<string,unknown>=>{if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Context Bridge fixture returned a non-object value.');return value as Record<string,unknown>};
-async function fixture(ai=false,knowledge=false){
+async function fixture(ai=false,knowledge=false,functional=false){
  const directory=await mkdtemp(join(tmpdir(),'orbit06-host-')),root=join(directory,'project');await mkdir(join(root,'.orbit'),{recursive:true});
- await writeFile(join(root,'.orbit/orbit.yaml'),'permissions: [filesystem.read]\n'+(knowledge?'knowledge_retrieval:\n  files: [guide.txt]\n':''));await writeFile(join(root,'guide.txt'),(knowledge?'Fixture ':'')+'Reference api_key=fixturesecret');
+ await writeFile(join(root,'.orbit/orbit.yaml'),'permissions: [filesystem.read]\n'+(knowledge?'knowledge_retrieval:\n  files: [guide.txt]\n'+(functional?'  functional_catalog: true\n':''):''));await writeFile(join(root,'guide.txt'),(knowledge?'Fixture ':'')+'Reference api_key=fixturesecret');
+ if(functional){
+  const path=`${functionalCatalogDirectory(orbitContextRuntime)}/overview.md`,body='# Fixture funcional\n\nFixture regra de instalação modular revisada.';
+  await mkdir(join(root,functionalCatalogDirectory(orbitContextRuntime)),{recursive:true});await writeFile(join(root,path),body);
+  const directory=join(root,knowledgeRecordContract.recordDirectory(orbitContextRuntime,'functional-catalog'));await mkdir(directory,{recursive:true});
+  const source='guide.txt',record=knowledgeRecordContract.buildKnowledgeRecord({runtime:orbitContextRuntime,key:'functional-catalog',category:'functional',delivery:{milestone:'fixture'},baseline:{},sources:[{path:source,hash:hashContextText(await readFile(join(root,source),'utf8'))}],context:[{path,hash:hashContextText(body)}],statements:['Fixture regra funcional revisada.']},undefined,'2026-12-18T00:00:00Z');
+  await writeFile(join(directory,record.digest+'.json'),JSON.stringify(record,null,2)+'\n');
+ }
  const saved={compiler:process.env.ORBIT_CONTEXT_COMPILER_ENABLED,bridge:process.env.ORBIT_CONTEXT_BRIDGE_ENABLED,knowledge:process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED,dynamic:process.env.ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED};process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED=knowledge?'1':'0';process.env.ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED='0';process.env.ORBIT_CONTEXT_COMPILER_ENABLED='1';process.env.ORBIT_CONTEXT_BRIDGE_ENABLED='1';
  const user=randomUUID(),projectId=randomUUID(),workspace=randomUUID(),card={id:randomUUID(),title:'Fixture',description:'Current demand',card_revision:1,workspace_id:workspace};
  const config=validateConfig({...emptyConfig(),project_id:projectId,enabled:true,executor:'fixture',action:'run',permissions:['filesystem.read'],context:{files:knowledge?[]:['guide.txt']}});
@@ -95,4 +104,20 @@ test('card-only MCP opt-in preserves prompt session policy and captured card pol
   const env={ORBIT_CONTEXT_BRIDGE_ENABLED:'0',ORBIT_CONTEXT_BRIDGE_CODEX_ENABLED:'0',ORBIT_CARD_CONTEXT_BRIDGE_ENABLED:'1',ORBIT_CARD_CONTEXT_BRIDGE_CODEX_ENABLED:'1'};
   assert.equal(contextBridgePolicyFromHost(compilation as unknown as import('./context-manifest').ContextJson,env),null);
   assert.equal(cardContextBridgePolicyFromHost(compilation as unknown as import('./context-manifest').ContextJson,env)?.codexIntegration,'stdio_peer_bound');
+});
+
+
+test('the Bridge reads the reviewed functional overview and rejects a stale underlying source',async()=>{
+ const f=await fixture(false,true,true);
+ try{
+  const captured=f.record.manifest.sources.find(source=>source.type==='functional_catalog');assert.ok(captured);
+  const listing=await f.ask('sources.list',{offset:0,limit:16});
+  assert.equal(listing.result?.status,'ok');const sources=listing.result?.data?.sources as Array<{id:string;type:string}>;
+  const id=sources.find(source=>source.type==='functional_catalog')?.id;assert.ok(id);
+  const read=await f.ask('sources.read',{sourceId:id,maxBytes:256});
+  assert.equal(read.result?.status,'ok',JSON.stringify(read));assert.ok(String(read.result?.data?.text).includes('instalação modular revisada'));
+  await writeFile(join(f.root,'guide.txt'),'Stale evidence');
+  const rejected=await f.ask('sources.read',{sourceId:id,maxBytes:256});
+  assert.ok(rejected.error||rejected.result?.status!=='ok');assert.ok(!JSON.stringify(rejected).includes('instalação modular revisada'));
+ }finally{await f.cleanup()}
 });

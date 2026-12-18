@@ -9,6 +9,7 @@ import {CloudflareTunnelPanel} from "@/plugins/cloudflare-tunnel/CloudflareTunne
 import {AlexaOrbitPanel} from '@/plugins/alexa-orbit/AlexaOrbitPanel';
 import {MetaWhatsAppAssistantPanel} from '@/plugins/meta-whatsapp-assistant/MetaWhatsAppAssistantPanel';
 import { PluginConfiguration } from "@/components/plugin-configuration";
+import { PluginInstallationManager } from "@/components/plugin-installation-manager";
 import { OperationalAgentManager } from "@/components/operational-agent-manager";
 
 const boardViewPluginIds=["board-view","structured-view"];
@@ -77,6 +78,7 @@ export default function PluginsPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2"><div className="flex items-center gap-2 rounded-lg border border-[#cce0ff] bg-[#e9f2ff] px-3 py-2 text-xs font-semibold text-[#0c66e4]"><ShieldCheck size={16}/> Catálogo seguro do sistema</div>{user?.is_root&&<button type="button" onClick={()=>router.push('/card-types')} className="min-h-11 rounded-lg bg-[#403294] px-3 py-2 text-sm font-semibold text-white">Tipos de cartão</button>}</div>
       </div>
+      {(user?.is_root||user?.permissions?.includes("plugins.manage")||user?.permissions?.includes("*"))&&<PluginInstallationManager dark={dark}/>}
       {error && <div role="alert" className="mb-5 flex items-center gap-2 rounded-lg bg-[#ffebe6] p-3 text-sm text-[#ae2a19]"><span className="flex-1">{error}</span><button onClick={() => window.location.reload()} className="font-semibold underline">Tentar novamente</button></div>}
       {loading ? <div className="flex items-center justify-center rounded-xl border border-[#dfe1e6] bg-white p-16 text-sm text-[#626f86]"><RefreshCw className="mr-2 animate-spin" size={17}/> Carregando catálogo...</div> : plugins.length === 0 ? <div className="rounded-xl border border-dashed border-[#c1c7d0] bg-white p-16 text-center"><Boxes className="mx-auto mb-3 text-[#0c66e4]" size={32}/><h2 className="font-bold text-[#172b4d]">Nenhum plugin disponível</h2><p className="mt-1 text-sm text-[#626f86]">Os plugins registrados no servidor aparecerão aqui.</p></div> : <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{plugins.map(plugin => <article key={plugin.id} data-plugin-id={plugin.id} data-plugin-status={plugin.status} className="min-w-0 flex flex-col rounded-xl border border-[#dfe1e6] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
         <div className="flex items-start justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e9f2ff] text-[#0c66e4]"><Boxes size={23}/></span><span className={`rounded-full px-2 py-1 text-[11px] font-bold ${plugin.enabled?'bg-[#e3fcef] text-[#216e4e]':'bg-[#f1f2f4] text-[#626f86]'}`}>{plugin.status==='blocked'?'Aguardando dependência':plugin.enabled?'Ativo':'Desativado'} · v{plugin.version}</span></div>

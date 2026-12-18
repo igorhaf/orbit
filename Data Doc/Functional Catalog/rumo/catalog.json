@@ -1,0 +1,5885 @@
+{
+  "schemaVersion": 1,
+  "runtime": "rumo",
+  "directory": "Data Doc/Functional Catalog/rumo",
+  "sourceCommit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+  "coreSourceVersion": "1.19.113",
+  "coreApi": {
+    "version": "1.0.1",
+    "pluginApiVersion": 1,
+    "releaseFormat": 1
+  },
+  "authority": "signed-runtime-catalog-and-source-declarations",
+  "routes": {
+    "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_ROUTE_DELTA.json",
+    "sha256": "cb5a3fe7f284c7a9cd8753e58b9106fae7022e6dd5198ff6a3501ddcedef5b65",
+    "baseline": "Data Doc/GOAL_001_ROUTE_POLICY_RUMO.json",
+    "baselineSha256": "e281e8035b950f53b7cad1a0f64051f25302091d21eb23d872f7b7922f9291bc",
+    "observedAt": "2026-12-18T15:11:37.162047+00:00",
+    "authority": "reviewed-mounted-route-observation",
+    "mountedMethods": 709,
+    "specializations": 1558
+  },
+  "coreRouteFamilies": [
+    {
+      "family": "access",
+      "methods": 38
+    },
+    {
+      "family": "account",
+      "methods": 18
+    },
+    {
+      "family": "ai",
+      "methods": 10
+    },
+    {
+      "family": "architecture",
+      "methods": 2
+    },
+    {
+      "family": "auth",
+      "methods": 13
+    },
+    {
+      "family": "backups",
+      "methods": 19
+    },
+    {
+      "family": "branding",
+      "methods": 3
+    },
+    {
+      "family": "calendar",
+      "methods": 16
+    },
+    {
+      "family": "card-attachments",
+      "methods": 2
+    },
+    {
+      "family": "card-merges",
+      "methods": 1
+    },
+    {
+      "family": "card-types",
+      "methods": 3
+    },
+    {
+      "family": "checklist",
+      "methods": 2
+    },
+    {
+      "family": "checklist-items",
+      "methods": 3
+    },
+    {
+      "family": "comment-attachments",
+      "methods": 2
+    },
+    {
+      "family": "email",
+      "methods": 3
+    },
+    {
+      "family": "execution",
+      "methods": 9
+    },
+    {
+      "family": "favorites",
+      "methods": 1
+    },
+    {
+      "family": "health",
+      "methods": 2
+    },
+    {
+      "family": "home",
+      "methods": 2
+    },
+    {
+      "family": "inbox",
+      "methods": 3
+    },
+    {
+      "family": "mail",
+      "methods": 15
+    },
+    {
+      "family": "monitoring",
+      "methods": 5
+    },
+    {
+      "family": "notebooks",
+      "methods": 6
+    },
+    {
+      "family": "notifications",
+      "methods": 9
+    },
+    {
+      "family": "plugins",
+      "methods": 16
+    },
+    {
+      "family": "settings",
+      "methods": 6
+    },
+    {
+      "family": "trash",
+      "methods": 2
+    }
+  ],
+  "plugins": [
+    {
+      "id": "ai",
+      "name": "Inteligência artificial",
+      "version": "1.0.0",
+      "description": "Assistência de texto, diálogo, busca semântica e execução com provedores de IA.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [
+        "meta-whatsapp-assistant"
+      ],
+      "dependents": [
+        "rumo-assistant",
+        "rumo-nutrition",
+        "rumo-finance",
+        "alexa-orbit",
+        "meta-whatsapp-assistant"
+      ],
+      "blockedBy": [],
+      "configurable": true,
+      "capabilities": [
+        {
+          "id": "ai.settings",
+          "name": "Configurações e filas de IA",
+          "permissions": [
+            "ai.read",
+            "queues.read",
+            "queues.write"
+          ]
+        },
+        {
+          "id": "ai.assistance",
+          "name": "Assistência de IA",
+          "permissions": [
+            "ai.write"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "complete",
+          "name": "Gerar resposta de IA",
+          "permissions": [
+            "ai.write"
+          ],
+          "requiredCapabilities": [
+            "ai.assistance"
+          ],
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "model": {
+                "type": "string"
+              },
+              "effort": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ]
+              }
+            },
+            "required": [
+              "instruction"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "contributions": {
+        "cardLayouts": [
+          {
+            "id": "ai.assistant",
+            "name": "Assistente de IA",
+            "slots": [
+              "ai.controls",
+              "ai.comments",
+              "ai.prompt",
+              "ai.execution"
+            ]
+          }
+        ]
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/ai/ai.plugin.ts",
+        "line": 20,
+        "sha256": "468c90200e2f5951c3be842fea4f946fe05052ca206a33036ba860d1db6d1feb"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/ai/models",
+          "availability": "available",
+          "permission": "ai.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/codex/queue",
+          "availability": "available",
+          "permission": "queues.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/codex/queues",
+          "availability": "available",
+          "permission": "queues.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/tools/diagnostics",
+          "availability": "available",
+          "permission": "ai.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/ai/models",
+          "availability": "available",
+          "permission": "ai.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex/queue",
+          "availability": "available",
+          "permission": "queues.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex/queues",
+          "availability": "available",
+          "permission": "queues.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/tools/diagnostics",
+          "availability": "available",
+          "permission": "ai.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/ai/settings",
+          "availability": "available",
+          "permission": "ai.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/codex/queue",
+          "availability": "available",
+          "permission": "queues.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/ai/email-summary",
+          "availability": "available",
+          "permission": "ai.write",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "alexa-orbit",
+      "name": "Alexa · Orbita por voz",
+      "version": "1.0.0",
+      "description": "Custom Skill privada Orbita: criar tarefas, compras e compromissos.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "ai"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": true,
+      "capabilities": [
+        {
+          "id": "voice.create",
+          "name": "Criar por voz"
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "settings": [
+          {
+            "id": "alexa-orbit",
+            "label": "Alexa · Orbita",
+            "href": "/plugins?configure=alexa-orbit"
+          }
+        ]
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/alexa-orbit/alexa-orbit.plugin.ts",
+        "line": 11,
+        "sha256": "229d2ff495c044c15f11cd361647b5810a9cb58d3e5e21f7f90292cdf4a07d4a"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/plugins/alexa-orbit/ai-jobs",
+          "availability": "available",
+          "permission": "plugin.alexa-orbit.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/plugins/alexa-orbit/configuration",
+          "availability": "available",
+          "permission": "plugin.alexa-orbit.manage",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/plugins/alexa-orbit/health",
+          "availability": "available",
+          "permission": "plugin.alexa-orbit.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/plugins/alexa-orbit/interaction-model",
+          "availability": "available",
+          "permission": "plugin.alexa-orbit.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/plugins/alexa-orbit/options",
+          "availability": "available",
+          "permission": "plugin.alexa-orbit.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/plugins/alexa-orbit/ai-jobs",
+          "availability": "available",
+          "permission": "plugin.alexa-orbit.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/plugins/alexa-orbit/configuration",
+          "availability": "available",
+          "permission": "plugin.alexa-orbit.manage",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/plugins/alexa-orbit/health",
+          "availability": "available",
+          "permission": "plugin.alexa-orbit.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/plugins/alexa-orbit/interaction-model",
+          "availability": "available",
+          "permission": "plugin.alexa-orbit.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/plugins/alexa-orbit/options",
+          "availability": "available",
+          "permission": "plugin.alexa-orbit.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/plugins/alexa-orbit/configuration",
+          "availability": "available",
+          "permission": "plugin.alexa-orbit.manage",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/integrations/alexa/orbit",
+          "availability": "available",
+          "permission": null,
+          "admission": "public"
+        },
+        {
+          "method": "POST",
+          "path": "/plugins/alexa-orbit/simulate",
+          "availability": "available",
+          "permission": "plugin.alexa-orbit.write",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "assessments",
+      "name": "Matrizes de avaliação",
+      "version": "1.0.0",
+      "description": "Dimensões, critérios e resultados configuráveis.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.assessments.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.assessments.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.assessments.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "assessments",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "matrix": {
+            "label": "Matriz",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "outcomes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "maxItems": 100,
+                  "uniqueItems": true
+                },
+                "dimensions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 240
+                      },
+                      "criteria": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 200,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "source_reference": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 1000
+                            },
+                            "evidence_required": {
+                              "type": "boolean"
+                            },
+                            "justification_required": {
+                              "type": "boolean"
+                            },
+                            "outcomes": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 240
+                              },
+                              "maxItems": 100,
+                              "uniqueItems": true
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "title",
+                            "outcomes"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "title",
+                      "criteria"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "outcomes",
+                "dimensions"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "audit-history",
+      "name": "Auditoria verificável",
+      "version": "1.0.0",
+      "description": "Verificação de integridade da cadeia de eventos auditados da Orbita.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar integridade da auditoria",
+          "permissions": [
+            "access.audit.read"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "audit-history",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ]
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/records/audit.ts",
+        "line": 8,
+        "sha256": "74b12049c9971fddbc18d23148f14d14929b7846d3c385eae381d7e8e3b33fd5"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "board-view",
+      "name": "Quadro visual",
+      "version": "1.0.0",
+      "description": "Visualização de quadros em colunas e cartões.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [],
+      "actions": [],
+      "contributions": {
+        "boardViews": [
+          {
+            "id": "board",
+            "name": "Quadro visual",
+            "renderer": "board",
+            "permission": "views.board.use"
+          }
+        ],
+        "cardLayouts": [],
+        "cardTypes": []
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/board-views/board-view.plugins.ts",
+        "line": 3,
+        "sha256": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "cards",
+      "name": "Cartões",
+      "version": "1.1.0",
+      "description": "Quadros, listas, cartões, movimentação e colaboração genérica. Não depende de IA nem de regras de domínio.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [
+        "rumo-tasks-cards",
+        "rumo-marketplace-cards"
+      ],
+      "dependents": [
+        "rumo-tasks-cards",
+        "rumo-marketplace-cards",
+        "rumo-olx",
+        "record-cards"
+      ],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar cartões",
+          "permissions": [
+            "boards.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Editar cartões",
+          "permissions": [
+            "boards.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "cardTypes": [
+          {
+            "id": "business-management",
+            "name": "Gestão de negócio",
+            "description": "Demanda operacional ou de negócio; não inicia execução de código.",
+            "slots": []
+          }
+        ],
+        "notifications": [
+          {
+            "id": "assignment",
+            "label": "Atribuições"
+          },
+          {
+            "id": "comment",
+            "label": "Comentários"
+          },
+          {
+            "id": "mention",
+            "label": "Menções"
+          },
+          {
+            "id": "card_updated",
+            "label": "Atualizações de cartão"
+          },
+          {
+            "id": "card_execution",
+            "label": "Execuções de cartão"
+          }
+        ]
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/cards.plugin.ts",
+        "line": 21,
+        "sha256": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "DELETE",
+          "path": "/boards/:boardId/custom-fields/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/boards/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/boards/:id/background",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/boards/:id/labels/:labelId",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/boards/:id/members/:memberId",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/boards/:id/trello/:connectionId",
+          "availability": "plugin-disabled",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/cards/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/checklists/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/comments/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/lists/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/saved-searches/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:boardId/checklists/catalog",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:boardId/custom-fields",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/activity",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/card-types",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/lists/archived",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/trello",
+          "availability": "plugin-disabled",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/trello/available",
+          "availability": "plugin-disabled",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/views",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/views/:viewId/relations",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:cardId/contexts",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:cardId/extensions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/comment-email",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/dependencies",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/dependencies/history",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/dependencies/impact",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/details",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/execution",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/execution/knowledge-consistency",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/execution/knowledge-impact",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/facets",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/plugins",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/prompt-runs",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/revisions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/succession",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/type",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/watches",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/lists/:id/cards/archived",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/lists/:id/trello",
+          "availability": "plugin-disabled",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/saved-searches",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/search",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/search/advanced",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:boardId/checklists/catalog",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:boardId/custom-fields",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/activity",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/card-types",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/lists/archived",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/trello",
+          "availability": "plugin-disabled",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/trello/available",
+          "availability": "plugin-disabled",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/views",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/views/:viewId/relations",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:cardId/contexts",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:cardId/extensions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/comment-email",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/dependencies",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/dependencies/history",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/dependencies/impact",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/details",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/execution",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/execution/knowledge-consistency",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/execution/knowledge-impact",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/facets",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/plugins",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/prompt-runs",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/revisions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/succession",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/type",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/watches",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/lists/:id/cards/archived",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/lists/:id/trello",
+          "availability": "plugin-disabled",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/saved-searches",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/search",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/search/advanced",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:boardId/custom-fields/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:id/close",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:id/labels/:labelId",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:id/prompt-settings",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:id/reopen",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:id/views",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:id/views/structured/cards/:cardId/parent",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:cardId/contexts",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/dependencies",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/execution",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/facets/:facet",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/plugins",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/plugins/:pluginId/fields",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/prompt-notifications/read",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/prompt-settings",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/template",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/type",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/checklists/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/comments/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/lists/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/lists/:id/trello",
+          "availability": "plugin-disabled",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:boardId/custom-fields",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/background",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/copy",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/labels",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/lists",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/members",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/trello",
+          "availability": "plugin-disabled",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/trello/sync",
+          "availability": "plugin-disabled",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/watch/toggle",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:cardId/checklists",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:cardId/custom-fields/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:cardId/labels/:labelId/toggle",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/ai",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/archive",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/assignee/toggle",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/assignees/:userId/toggle",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/attachments",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/checklist",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/comments",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/comments/ai",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/execution/knowledge-consistency",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/mirror",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/prompt-runs",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/prompt-runs/:runId/answer",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/prompt-runs/:runId/cancel",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/restore",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/runs",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/succession/successor",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/watch/toggle",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/ai/merge",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/copy",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/merge",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/move",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/checklists/:id/items",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/comments/:id/execute",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/archive",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/cards",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/cards/archive-all",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/cards/move-all",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/cards/sort",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/copy",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/move",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/restore",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/watch/toggle",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/saved-searches",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        }
+      ]
+    },
+    {
+      "id": "compliance",
+      "name": "Declarações e conflitos",
+      "version": "1.0.0",
+      "description": "Declarações de relações e tratamento de conflitos de interesse.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.compliance.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.compliance.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.compliance.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "compliance",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "disclosure": {
+            "label": "Declaração",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "relationship_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "related_resource_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "related_resource_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "expires_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "relationship_type",
+                "statement"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          },
+          "case": {
+            "label": "Caso de conformidade",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "resolution": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "decision_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "disclosure_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                }
+              },
+              "required": [
+                "reason"
+              ]
+            },
+            "initial": "open",
+            "transitions": {
+              "open": [
+                "in_review"
+              ],
+              "in_review": [
+                "resolved",
+                "dismissed"
+              ]
+            },
+            "immutable": [
+              "resolved",
+              "dismissed"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "deadlines",
+      "name": "Prazos e SLA",
+      "version": "1.0.0",
+      "description": "Relógios configuráveis com pausa, retomada e prorrogação.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.deadlines.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.deadlines.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.deadlines.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "deadlines",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "clock": {
+            "label": "Prazo",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "duration_days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3660
+                },
+                "started_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "due_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "paused_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "target_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "target_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                }
+              },
+              "required": [
+                "duration_days"
+              ]
+            },
+            "initial": "running",
+            "transitions": {
+              "running": [
+                "paused",
+                "completed"
+              ],
+              "paused": [
+                "running",
+                "completed"
+              ]
+            },
+            "immutable": [
+              "completed"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "documents",
+      "name": "Documentos versionados",
+      "version": "1.0.0",
+      "description": "Arquivos, verificações de integridade e revisão de anonimização.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": true,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.documents.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.documents.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.documents.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "documents",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "document": {
+            "label": "Documento",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "file_name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "mime_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "size_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8388608
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "variant": {
+                  "enum": [
+                    "original",
+                    "anonymized"
+                  ]
+                },
+                "source_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "source_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "related_record_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "related_record_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "file_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "scan_status": {
+                  "enum": [
+                    "clean",
+                    "not_configured"
+                  ]
+                }
+              },
+              "required": [
+                "file_name",
+                "mime_type",
+                "size_bytes",
+                "sha256",
+                "variant",
+                "file_revision",
+                "scan_status"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ],
+            "sensitiveAttachments": true,
+            "resourceScoped": true,
+            "managePermission": "plugin.documents.manage"
+          },
+          "review": {
+            "label": "Revisão independente",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "document_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "document_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "decision": {
+                  "enum": [
+                    "approved",
+                    "rejected"
+                  ]
+                },
+                "checks": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "boolean"
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                }
+              },
+              "required": [
+                "document_id",
+                "document_revision",
+                "decision",
+                "checks",
+                "reason"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ],
+            "resourceScoped": true,
+            "managePermission": "plugin.documents.manage"
+          }
+        }
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "external-project-spider",
+      "name": "Rastreio de projetos externos",
+      "version": "1.0.0",
+      "description": "Componente base de interação web limitada; subplugins declaram os fluxos e o escopo de autorização próprios.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [
+        "rumo-olx"
+      ],
+      "dependents": [
+        "rumo-olx"
+      ],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "spider.read",
+          "name": "Consultar rastreios",
+          "permissions": [
+            "plugin.external-project-spider.read"
+          ]
+        },
+        {
+          "id": "spider.write",
+          "name": "Criar rastreios e revisar evidências",
+          "permissions": [
+            "plugin.external-project-spider.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/external-project-spider/definition.ts",
+        "line": 10,
+        "sha256": "a6634d65e0675187f6ddc5efa829b5c32ac3cfb10bfd2a098b0c33bb5f478185"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "filesystem",
+      "name": "Arquivos do projeto",
+      "version": "1.0.0",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "filesystem.read",
+          "name": "Ler arquivos",
+          "permissions": [
+            "filesystem.read"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "read",
+          "name": "Ler arquivo",
+          "permissions": [
+            "filesystem.read"
+          ],
+          "requiredCapabilities": [
+            "filesystem.read"
+          ],
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "contributions": {},
+      "source": {
+        "path": "products/rumo/app/apps/api/src/execution/registries.ts",
+        "line": 337,
+        "sha256": "8dbc7e0bb4e5c820c8a6a9c620c6cac26a1cb2b369aae723044f93cefe92bf95"
+      },
+      "sourceKind": "registered-factory",
+      "routePolicies": []
+    },
+    {
+      "id": "forms",
+      "name": "Formulários",
+      "version": "1.0.0",
+      "description": "Definições configuráveis, rascunhos e submissões versionadas.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.forms.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.forms.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.forms.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "forms",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "form": {
+            "label": "Formulário",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "schema": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "schema"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ],
+            "resourceScoped": true,
+            "managePermission": "plugin.forms.manage"
+          },
+          "submission": {
+            "label": "Resposta",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "form_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "form_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "answers": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "form_id",
+                "form_revision",
+                "answers"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "submitted"
+              ]
+            },
+            "immutable": [
+              "submitted"
+            ],
+            "resourceScoped": true,
+            "managePermission": "plugin.forms.manage"
+          }
+        }
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "labels",
+      "name": "Etiquetas de cartões",
+      "version": "1.0.0",
+      "description": "CRUD base de etiquetas reutilizável para identificar alterações e classificar cartões de projetos.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "labels.read",
+          "name": "Consultar etiquetas de cartões",
+          "permissions": [
+            "boards.read"
+          ]
+        },
+        {
+          "id": "labels.manage",
+          "name": "Gerenciar etiquetas de cartões",
+          "permissions": [
+            "boards.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/labels/labels.plugin.ts",
+        "line": 3,
+        "sha256": "f6a936067f1c8ec7f31ca134c4d3126a4011e38afef9073dfd4b5725b2e93236"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "meta-whatsapp-assistant",
+      "name": "WhatsApp · Assistente do Rumo",
+      "version": "1.0.0",
+      "description": "Conversa assistiva e ações organizacionais do Rumo por WhatsApp Cloud API.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "parentPlugin": "ai",
+      "dependencies": [
+        "ai"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": true,
+      "capabilities": [
+        {
+          "id": "whatsapp.assistance",
+          "name": "Assistência do Rumo por WhatsApp",
+          "permissions": [
+            "ai.write",
+            "boards.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "settings": [
+          {
+            "id": "meta-whatsapp-assistant",
+            "label": "WhatsApp · Assistente do Rumo",
+            "href": "/plugins?configure=meta-whatsapp-assistant"
+          }
+        ]
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
+        "line": 23,
+        "sha256": "1aa162e522f20c9c8f3327402fe3f120ff6154ec7d4af62575a3060a6e1708b6"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/plugins/meta-whatsapp-assistant/configuration",
+          "availability": "available",
+          "permission": "plugins.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/plugins/meta-whatsapp-assistant/options",
+          "availability": "available",
+          "permission": "plugins.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/public/integrations/meta/whatsapp/webhook",
+          "availability": "available",
+          "permission": null,
+          "admission": "public"
+        },
+        {
+          "method": "HEAD",
+          "path": "/plugins/meta-whatsapp-assistant/configuration",
+          "availability": "available",
+          "permission": "plugins.manage",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/plugins/meta-whatsapp-assistant/options",
+          "availability": "available",
+          "permission": "plugins.manage",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/public/integrations/meta/whatsapp/webhook",
+          "availability": "available",
+          "permission": null,
+          "admission": "public"
+        },
+        {
+          "method": "PATCH",
+          "path": "/plugins/meta-whatsapp-assistant/configuration",
+          "availability": "available",
+          "permission": "plugins.manage",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/public/integrations/meta/whatsapp/webhook",
+          "availability": "available",
+          "permission": null,
+          "admission": "public"
+        }
+      ]
+    },
+    {
+      "id": "notebooks",
+      "name": "Cadernos",
+      "version": "1.0.0",
+      "description": "Anotações pessoais e compartilháveis; o armazenamento e as permissões permanecem no Core.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar cadernos",
+          "permissions": [
+            "notebooks.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Gerenciar cadernos",
+          "permissions": [
+            "notebooks.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/notebooks.ts",
+        "line": 4,
+        "sha256": "728eea82c6d791773d4a556cca643ecc3814077b5211809b3dd5c6a54bae3d8d"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "policy-parameters",
+      "name": "Parâmetros versionados",
+      "version": "1.0.0",
+      "description": "Conjuntos de parâmetros publicados e referências congeladas.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.policy-parameters.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.policy-parameters.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.policy-parameters.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "policy-parameters",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "policy": {
+            "label": "Política de parâmetros",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "parameters": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "value": {},
+                      "minimum": {
+                        "type": "number"
+                      },
+                      "maximum": {
+                        "type": "number"
+                      },
+                      "source_reference": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "value"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "source_reference",
+                "parameters"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "privacy",
+      "name": "Privacidade",
+      "version": "1.0.0",
+      "description": "Inventário de tratamentos e acompanhamento de solicitações.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.privacy.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.privacy.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.privacy.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "privacy",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "activity": {
+            "label": "Atividade de tratamento",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "purpose": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "data_categories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "maxItems": 100,
+                  "uniqueItems": true
+                },
+                "subject_categories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "maxItems": 100,
+                  "uniqueItems": true
+                },
+                "legal_basis_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "retention_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "source_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "purpose",
+                "data_categories",
+                "subject_categories",
+                "legal_basis_reference",
+                "retention_reference"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          },
+          "request": {
+            "label": "Solicitação de titular",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "request_type": {
+                  "enum": [
+                    "access",
+                    "correction",
+                    "elimination",
+                    "portability",
+                    "revocation",
+                    "objection",
+                    "other"
+                  ]
+                },
+                "opaque_reference": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{2,10}-[0-9]{4,12}$"
+                },
+                "response_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                }
+              },
+              "required": [
+                "request_type",
+                "opaque_reference"
+              ]
+            },
+            "initial": "received",
+            "transitions": {
+              "received": [
+                "identity_verification",
+                "triage",
+                "blocked"
+              ],
+              "identity_verification": [
+                "triage",
+                "blocked"
+              ],
+              "triage": [
+                "in_review",
+                "blocked"
+              ],
+              "in_review": [
+                "response_ready",
+                "blocked"
+              ],
+              "response_ready": [
+                "in_review",
+                "completed",
+                "blocked"
+              ],
+              "blocked": [
+                "triage"
+              ]
+            },
+            "immutable": [
+              "completed"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "process-board",
+      "name": "Gestão de processos",
+      "version": "1.0.0",
+      "description": "Quadro único com grupos, fases e registros de processos fornecidos por plugins, sem duplicar dados de negócio.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records",
+        "structured-view"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar quadros de processos",
+          "permissions": [
+            "plugin.process-board.read",
+            "views.structured.use"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/process-board/process-board.plugin.ts",
+        "line": 4,
+        "sha256": "62888ebc28efd33b9d717b7af674df091dd50eeb8b83c1e95f004d73e4b0521c"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "project-boards",
+      "name": "Criação de projetos e quadros",
+      "version": "1.1.0",
+      "description": "Criação e cópia de quadros e cadastro de projetos, independente da IA e dos quadros fornecidos por outros plugins.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "boards",
+          "name": "Criar quadros",
+          "permissions": [
+            "boards.write"
+          ]
+        },
+        {
+          "id": "projects",
+          "name": "Cadastrar projetos",
+          "permissions": [
+            "projects.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/project-boards/project-boards.plugin.ts",
+        "line": 5,
+        "sha256": "59ccf51f1c66920afeab2b2de7c7148ade012106030c780b2e2e1c61c91d8bd3"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "prompts",
+      "name": "Prompts",
+      "version": "1.0.0",
+      "description": "Base reutilizável de sessões, histórico, contexto, ferramentas, streaming e métricas de prompts.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [
+        "rumo-assistant"
+      ],
+      "dependents": [
+        "rumo-assistant",
+        "rumo-nutrition",
+        "rumo-finance"
+      ],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar sessões de prompts",
+          "permissions": [
+            "plugin.prompts.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Enviar prompts",
+          "permissions": [
+            "plugin.prompts.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/prompts/prompts.plugin.ts",
+        "line": 1,
+        "sha256": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "record-cards",
+      "name": "Cartões de registros",
+      "version": "1.0.0",
+      "description": "Comentários, anexos, checklist e datas nativos para registros de plugins, com acesso validado no registro original.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records",
+        "cards"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar cartões de registros",
+          "permissions": [
+            "plugin.record-cards.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Colaborar nos cartões de registros",
+          "permissions": [
+            "plugin.record-cards.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
+        "line": 10,
+        "sha256": "196fe8815da3c41f6db3c3ffbd1fcf3f41b04de3c149206670838f2bd500afc2"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/record-cards/:plugin/records/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/record-cards/boards/:board",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/record-cards/mine",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/record-cards/:plugin/records/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/record-cards/boards/:board",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/record-cards/mine",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/record-cards/:plugin/records/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/record-cards/boards/:board/templates/:template",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        }
+      ]
+    },
+    {
+      "id": "reference-library",
+      "name": "Biblioteca de referências",
+      "version": "1.0.0",
+      "description": "Documentos, diretrizes e taxonomias com publicação versionada.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.reference-library.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.reference-library.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.reference-library.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "reference-library",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "document": {
+            "label": "Documento",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000
+                },
+                "source_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "authority": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "topics": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "maxItems": 100,
+                  "uniqueItems": true
+                },
+                "valid_from": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "valid_until": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "content",
+                "source_reference"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          },
+          "guideline": {
+            "label": "Diretriz",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000
+                },
+                "source_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "topics": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "maxItems": 100,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "content",
+                "source_reference"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "rumo-assistant",
+      "name": "Rumo Assistant",
+      "version": "1.0.0",
+      "description": "Conversa read-only com ferramentas de consulta dos plugins ativos e autorizados do Rumo.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "parentPlugin": "prompts",
+      "dependencies": [
+        "prompts",
+        "ai"
+      ],
+      "children": [
+        "rumo-nutrition",
+        "rumo-finance"
+      ],
+      "dependents": [
+        "rumo-nutrition",
+        "rumo-finance"
+      ],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar o assistente",
+          "permissions": [
+            "plugin.rumo-assistant.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Enviar mensagens ao assistente",
+          "permissions": [
+            "plugin.rumo-assistant.write"
+          ]
+        },
+        {
+          "id": "calendar-read",
+          "name": "Consultar calendários autorizados",
+          "permissions": [
+            "calendar.read"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "rumo-assistant",
+            "label": "Assistente",
+            "href": "/assistant",
+            "permission": "plugin.rumo-assistant.read",
+            "order": 35,
+            "group": {
+              "id": "personal",
+              "label": "Pessoal",
+              "order": 15
+            }
+          }
+        ]
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.plugin.ts",
+        "line": 3,
+        "sha256": "ec44f059b96ea7363a111d21b4d26bf7db1cd4bf7d57fad7ff8ae75f1331cb02"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/assistant/agents",
+          "availability": "available",
+          "permission": "plugin.rumo-assistant.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/assistant/agents/runs",
+          "availability": "available",
+          "permission": "plugin.rumo-assistant.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/assistant/agents/runs/:id",
+          "availability": "available",
+          "permission": "plugin.rumo-assistant.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/assistant/conversations",
+          "availability": "available",
+          "permission": "plugin.rumo-assistant.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/assistant/conversations/:id",
+          "availability": "available",
+          "permission": "plugin.rumo-assistant.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/assistant/agents",
+          "availability": "available",
+          "permission": "plugin.rumo-assistant.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/assistant/agents/runs",
+          "availability": "available",
+          "permission": "plugin.rumo-assistant.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/assistant/agents/runs/:id",
+          "availability": "available",
+          "permission": "plugin.rumo-assistant.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/assistant/conversations",
+          "availability": "available",
+          "permission": "plugin.rumo-assistant.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/assistant/conversations/:id",
+          "availability": "available",
+          "permission": "plugin.rumo-assistant.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/assistant/agents/:key/run",
+          "availability": "available",
+          "permission": "plugin.rumo-assistant.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/assistant/messages",
+          "availability": "available",
+          "permission": "plugin.rumo-assistant.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/assistant/stream",
+          "availability": "available",
+          "permission": "plugin.rumo-assistant.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PUT",
+          "path": "/assistant/agents/:key",
+          "availability": "available",
+          "permission": "plugin.rumo-assistant.write",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "rumo-finance",
+      "name": "Inteligência financeira",
+      "version": "1.0.0",
+      "description": "Integração pessoal consultiva Pluggy, painel financeiro e contexto individual de finanças.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "parentPlugin": "rumo-assistant",
+      "dependencies": [
+        "rumo-assistant",
+        "prompts",
+        "ai"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar dados financeiros próprios",
+          "permissions": [
+            "plugin.rumo-finance.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Gerenciar dados e planejamento financeiros próprios",
+          "permissions": [
+            "plugin.rumo-finance.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "rumo-finance",
+            "label": "Finanças",
+            "href": "/finance",
+            "permission": "plugin.rumo-finance.read",
+            "order": 37,
+            "group": {
+              "id": "personal",
+              "label": "Pessoal",
+              "order": 15
+            }
+          }
+        ]
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
+        "line": 385,
+        "sha256": "284fc4199f69ffac07a0579398336a7e5f7077d74ae4ffaadd4f062873a45dd1"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/finance/dashboard",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/finance/events",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/finance/knowledge",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/finance/settings",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/finance/dashboard",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/finance/events",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/finance/knowledge",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/finance/settings",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/finance/transactions/:id/classification",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/finance/budgets",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/finance/categories",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/finance/data/delete",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/finance/events/:id/retry",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/finance/goals",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/finance/knowledge",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/finance/ledger",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/finance/pluggy/webhooks",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/finance/settings/test",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/finance/sync",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PUT",
+          "path": "/finance/settings",
+          "availability": "available",
+          "permission": "plugin.rumo-finance.write",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "rumo-marketplace-cards",
+      "name": "Anúncios do Rumo",
+      "version": "1.0.0",
+      "description": "Cards de anúncios que referenciam os anúncios locais do Rumo; publicação externa permanece no adaptador OLX.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "parentPlugin": "cards",
+      "dependencies": [
+        "cards"
+      ],
+      "children": [],
+      "dependents": [
+        "rumo-olx"
+      ],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar anúncios",
+          "permissions": [
+            "plugin.rumo-marketplace-cards.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Editar anúncios",
+          "permissions": [
+            "plugin.rumo-marketplace-cards.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar anúncios",
+          "permissions": [
+            "plugin.rumo-marketplace-cards.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "cardTypes": [
+          {
+            "id": "rumo-marketplace-listing",
+            "name": "Anúncio",
+            "slots": [
+              "rumo.marketplace.listing"
+            ]
+          }
+        ],
+        "cardLayouts": [
+          {
+            "id": "rumo-marketplace-listing.link",
+            "name": "Anúncio vinculado",
+            "slots": [
+              "rumo.marketplace.listing"
+            ]
+          }
+        ]
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/rumo-cards.ts",
+        "line": 62,
+        "sha256": "d449e7d1a3913e2e0250553f58aaae0cf14ce4e2306838604aaffa364c2b1d3b"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "DELETE",
+          "path": "/cards/:cardId/marketplace",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:cardId/marketplace",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:cardId/marketplace/history",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/marketplace-cards/listings",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/marketplace-cards/products",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/marketplace-cards/products/:productId/images",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:cardId/marketplace",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:cardId/marketplace/history",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/marketplace-cards/listings",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/marketplace-cards/products",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/marketplace-cards/products/:productId/images",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:cardId/marketplace",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:cardId/marketplace/details",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:cardId/marketplace/negotiations",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/marketplace-cards/listings",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PUT",
+          "path": "/cards/:cardId/marketplace",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        }
+      ]
+    },
+    {
+      "id": "rumo-nutrition",
+      "name": "Inteligência nutricional",
+      "version": "1.0.0",
+      "description": "Perfil nutricional pessoal, diário alimentar, indicadores determinísticos e estratégias versionadas.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "parentPlugin": "rumo-assistant",
+      "dependencies": [
+        "rumo-assistant",
+        "prompts",
+        "ai"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar dados nutricionais próprios",
+          "permissions": [
+            "plugin.rumo-nutrition.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Gerenciar dados nutricionais próprios",
+          "permissions": [
+            "plugin.rumo-nutrition.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "rumo-nutrition",
+            "label": "Saúde alimentar",
+            "href": "/nutrition",
+            "permission": "plugin.rumo-nutrition.read",
+            "order": 36,
+            "group": {
+              "id": "personal",
+              "label": "Pessoal",
+              "order": 15
+            }
+          }
+        ]
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.plugin.ts",
+        "line": 3,
+        "sha256": "00806f06e0164395b0ccd2f7a54adc1f8cf5df01f3aabfbe8a0369761aabadae"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/nutrition/dashboard",
+          "availability": "available",
+          "permission": "plugin.rumo-nutrition.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/nutrition/foods",
+          "availability": "available",
+          "permission": "plugin.rumo-nutrition.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/nutrition/dashboard",
+          "availability": "available",
+          "permission": "plugin.rumo-nutrition.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/nutrition/foods",
+          "availability": "available",
+          "permission": "plugin.rumo-nutrition.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/nutrition/plans/:id/activate",
+          "availability": "available",
+          "permission": "plugin.rumo-nutrition.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/nutrition/consent",
+          "availability": "available",
+          "permission": "plugin.rumo-nutrition.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/nutrition/data/deletion",
+          "availability": "available",
+          "permission": "plugin.rumo-nutrition.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/nutrition/hydration",
+          "availability": "available",
+          "permission": "plugin.rumo-nutrition.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/nutrition/knowledge",
+          "availability": "available",
+          "permission": "plugin.rumo-nutrition.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/nutrition/meals",
+          "availability": "available",
+          "permission": "plugin.rumo-nutrition.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/nutrition/plans",
+          "availability": "available",
+          "permission": "plugin.rumo-nutrition.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/nutrition/recipes",
+          "availability": "available",
+          "permission": "plugin.rumo-nutrition.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/nutrition/shopping-lists",
+          "availability": "available",
+          "permission": "plugin.rumo-nutrition.write",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "rumo-olx",
+      "name": "Anúncios OLX",
+      "version": "1.0.0",
+      "description": "Cadastro privado de produtos e rascunhos de anúncios no Rumo.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "parentPlugin": "external-project-spider",
+      "dependencies": [
+        "external-project-spider",
+        "rumo-marketplace-cards"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar anúncios",
+          "permissions": [
+            "plugin.rumo-olx.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Editar anúncios",
+          "permissions": [
+            "plugin.rumo-olx.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "rumo-olx",
+            "label": "Anúncios",
+            "href": "/olx",
+            "permission": "plugin.rumo-olx.read",
+            "group": {
+              "id": "marketplace",
+              "label": "Anúncios",
+              "order": 70
+            }
+          }
+        ]
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.plugin.ts",
+        "line": 4,
+        "sha256": "e58edbb93bb613e2638af774330239d8e4e43466eca96b27597e224eddde00b3"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "DELETE",
+          "path": "/olx/api-connection",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "DELETE",
+          "path": "/olx/images/:id",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "DELETE",
+          "path": "/olx/price-observations/:id",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "DELETE",
+          "path": "/olx/session",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/olx/api-connection",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/olx/chats",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/olx/chats/:id/messages",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/olx/images/:id",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/olx/listings",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/olx/oauth/callback",
+          "availability": "available",
+          "permission": null,
+          "admission": "public"
+        },
+        {
+          "method": "GET",
+          "path": "/olx/operations",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/olx/overview",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/olx/products",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/olx/products/:id/images",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/olx/products/:id/price-observations",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/olx/session",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/olx/settings",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/olx/api-connection",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/olx/chats",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/olx/chats/:id/messages",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/olx/images/:id",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/olx/listings",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/olx/oauth/callback",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/olx/operations",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/olx/overview",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/olx/products",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/olx/products/:id/images",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/olx/products/:id/price-observations",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/olx/session",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/olx/settings",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/olx/listings/:id",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/olx/products/:id",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/olx/session/settings",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/olx/settings",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/api-connection/connect",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/api-connection/webhook",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/chats/:id/drafts",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/chats/:id/messages/:messageId/reconcile",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/chats/:id/messages/:messageId/send",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/chats/:id/read",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/chats/:id/suggestions",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/inbound/:secret",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/listings",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/listings/:id/link",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/listings/:id/operations",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/operations/:id/cancel",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/operations/:id/diagnostic",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/operations/:id/reconcile",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/operations/:id/retry",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/products",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/products/:id/images",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/products/:id/price-observations",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/products/:id/suggestions",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/session/complete",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/session/connect",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/olx/suggestions",
+          "availability": "available",
+          "permission": "plugin.rumo-olx.write",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "rumo-settings",
+      "name": "Configurações do Rumo",
+      "version": "1.0.0",
+      "description": "Configurações próprias da plataforma Rumo, desacopladas das preferências compartilhadas do Core.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "parentPlugin": "settings",
+      "dependencies": [
+        "settings"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [],
+      "actions": [],
+      "contributions": {
+        "settings": [
+          {
+            "id": "rumo-identity",
+            "label": "Identidade do Rumo",
+            "description": "Marca, login e identidade visual da plataforma.",
+            "scope": "instance",
+            "href": "/profile?tab=branding"
+          },
+          {
+            "id": "rumo-assistants",
+            "label": "Assistentes do Rumo",
+            "description": "Assistentes e canais específicos do Rumo.",
+            "scope": "plugin",
+            "href": "/plugins"
+          }
+        ]
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/rumo-settings.ts",
+        "line": 3,
+        "sha256": "ec7241cfd181983a46989e6d3307dd5f5a2418d249ff0d747b76666d75c8099e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "rumo-tasks-cards",
+      "name": "Tarefas do Rumo",
+      "version": "1.0.0",
+      "description": "Especialização pessoal de tarefas; não contém execução de código nem exige IA.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "parentPlugin": "cards",
+      "dependencies": [
+        "cards"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": true,
+      "capabilities": [
+        {
+          "id": "assistant-read",
+          "name": "Consultar tarefas no assistente",
+          "permissions": [
+            "plugin.rumo-tasks-cards.read"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "cardTypes": [
+          {
+            "id": "rumo-task",
+            "name": "Tarefa",
+            "slots": [
+              "rumo.task"
+            ]
+          }
+        ],
+        "cardLayouts": [
+          {
+            "id": "rumo-task.fields",
+            "name": "Tarefa do Rumo",
+            "slots": [
+              "rumo.task"
+            ],
+            "fields": [
+              {
+                "key": "status",
+                "label": "Estado da tarefa",
+                "type": "select",
+                "maxLength": 20,
+                "showOnCard": true,
+                "options": [
+                  {
+                    "value": "open",
+                    "label": "Em aberto"
+                  },
+                  {
+                    "value": "completed",
+                    "label": "Concluída"
+                  }
+                ]
+              },
+              {
+                "key": "category",
+                "label": "Categoria",
+                "type": "text",
+                "maxLength": 120,
+                "showOnCard": true
+              },
+              {
+                "key": "recurrence",
+                "label": "Recorrência",
+                "type": "select",
+                "maxLength": 20,
+                "options": [
+                  {
+                    "value": "none",
+                    "label": "Não se repete"
+                  },
+                  {
+                    "value": "daily",
+                    "label": "Diária"
+                  },
+                  {
+                    "value": "weekly",
+                    "label": "Semanal"
+                  },
+                  {
+                    "value": "monthly",
+                    "label": "Mensal"
+                  }
+                ]
+              },
+              {
+                "key": "reminder_note",
+                "label": "Lembrete",
+                "type": "text",
+                "maxLength": 500
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/rumo-cards.ts",
+        "line": 5,
+        "sha256": "d449e7d1a3913e2e0250553f58aaae0cf14ce4e2306838604aaffa364c2b1d3b"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/cards/:cardId/tasks",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:cardId/tasks",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:cardId/tasks/complete",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "name": "Configurações",
+      "version": "1.0.0",
+      "description": "Base agnóstica para descobrir e apresentar configurações compartilhadas e módulos de configuração dos produtos.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [
+        "rumo-settings"
+      ],
+      "dependents": [
+        "rumo-settings"
+      ],
+      "blockedBy": [],
+      "configurable": true,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar configurações",
+          "permissions": [
+            "settings.read"
+          ]
+        },
+        {
+          "id": "manage",
+          "name": "Administrar configurações",
+          "permissions": [
+            "settings.manage"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "settings": [
+          {
+            "id": "shared",
+            "label": "Configurações compartilhadas",
+            "scope": "account",
+            "host": "/profile"
+          }
+        ]
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/settings.ts",
+        "line": 4,
+        "sha256": "ae1e0e54f5301d8a166d8f2ffd584ac519de20613b65b4507f8634d3080d0b54"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "structured-view",
+      "name": "Gestão estruturada",
+      "version": "1.0.0",
+      "description": "Lista de demandas, filtros salvos, hierarquia de contextos e detalhes em modal centralizado.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [
+        "process-board"
+      ],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [],
+      "actions": [],
+      "contributions": {
+        "boardViews": [
+          {
+            "id": "structured",
+            "name": "Gestão estruturada",
+            "renderer": "structured",
+            "permission": "views.structured.use"
+          }
+        ],
+        "cardLayouts": [],
+        "cardTypes": []
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/board-views/board-view.plugins.ts",
+        "line": 8,
+        "sha256": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "terms",
+      "name": "Termos e aceites",
+      "version": "1.0.0",
+      "description": "Publicação de termos e histórico de aceite por usuário.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.terms.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.terms.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.terms.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "terms",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "term": {
+            "label": "Termo",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000
+                },
+                "source_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "content"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "vault",
+      "name": "Cofre",
+      "version": "1.1.0",
+      "description": "Credenciais privadas criptografadas, organizadas por nome. Anotações pertencem ao plugin Caderno; variáveis de ambiente pertencem ao subplugin Cofre do Workspace.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar o Cofre",
+          "permissions": [
+            "vault.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Editar o Cofre",
+          "permissions": [
+            "vault.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/vault/vault.plugin.ts",
+        "line": 6,
+        "sha256": "faaeea9872be62c1edb7b49e7d5a9df17685c9d3d9a332d9fdf1e047ad972814"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "DELETE",
+          "path": "/vault/:id",
+          "availability": "available",
+          "permission": "vault.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/backups/vault",
+          "availability": "available",
+          "permission": "backups.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/vault",
+          "availability": "available",
+          "permission": "vault.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/vault/:id",
+          "availability": "available",
+          "permission": "vault.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/vault/constants",
+          "availability": "available",
+          "permission": "vault.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/backups/vault",
+          "availability": "available",
+          "permission": "backups.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/vault",
+          "availability": "available",
+          "permission": "vault.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/vault/:id",
+          "availability": "available",
+          "permission": "vault.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/vault/constants",
+          "availability": "available",
+          "permission": "vault.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/vault/:id",
+          "availability": "available",
+          "permission": "vault.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/backups/vault",
+          "availability": "available",
+          "permission": "backups.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/backups/vault/:archive/restore",
+          "availability": "available",
+          "permission": "backups.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/backups/vault/:archive/upload",
+          "availability": "available",
+          "permission": "backups.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/backups/vault/cloud/:copyId/download",
+          "availability": "available",
+          "permission": "backups.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/vault",
+          "availability": "available",
+          "permission": "vault.write",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "versioned-records",
+      "name": "Registros versionados",
+      "version": "1.0.0",
+      "description": "Histórico imutável, referências a versões e operações idempotentes para extensões.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "workspaces"
+      ],
+      "children": [],
+      "dependents": [
+        "process-board",
+        "record-cards",
+        "reference-library",
+        "policy-parameters",
+        "terms",
+        "assessments",
+        "privacy",
+        "compliance",
+        "forms",
+        "workflows",
+        "deadlines",
+        "documents",
+        "audit-history"
+      ],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 88,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/extensions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/:plugin/me/records/:kind",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/:plugin/records/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/:plugin/records/:id/attachments/:revision/:attachmentId",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/:plugin/records/:id/versions/:revision/snapshot",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/:plugin/workspaces/:workspace/access",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/:plugin/workspaces/:workspace/records",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/:plugin/workspaces/:workspace/summary",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/audit-history",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/documents/records/:id/files/:revision",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/:plugin/me/records/:kind",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/:plugin/records/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/:plugin/records/:id/attachments/:revision/:attachmentId",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/:plugin/records/:id/versions/:revision/snapshot",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/:plugin/workspaces/:workspace/access",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/:plugin/workspaces/:workspace/records",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/:plugin/workspaces/:workspace/summary",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/audit-history",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/documents/records/:id/files/:revision",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/extensions/:plugin/records/:id/links",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/extensions/:plugin/records/:id/transitions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/extensions/:plugin/records/:id/versions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/extensions/:plugin/workspaces/:workspace/records",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/extensions/documents/workspaces/:workspace/files",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/extensions/terms/records/:id/acceptances",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        }
+      ]
+    },
+    {
+      "id": "workflows",
+      "name": "Processos e triagem",
+      "version": "1.0.0",
+      "description": "Fluxos configuráveis, protocolos, revisões e pedidos de complemento.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.workflows.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.workflows.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.workflows.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "workflows",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "definition": {
+            "label": "Definição de fluxo",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "states": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "maxItems": 100,
+                  "uniqueItems": true
+                },
+                "initial_state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "transitions": {
+                  "type": "array",
+                  "maxItems": 500,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "to": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      }
+                    },
+                    "required": [
+                      "from",
+                      "to"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "states",
+                "initial_state",
+                "transitions"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          },
+          "process": {
+            "label": "Processo",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "definition_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "definition_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "current_state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "protocol": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "target_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "target_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                }
+              },
+              "required": [
+                "definition_id",
+                "definition_revision"
+              ]
+            },
+            "initial": "active",
+            "transitions": {
+              "active": [
+                "completed"
+              ]
+            },
+            "immutable": [
+              "completed"
+            ]
+          },
+          "review": {
+            "label": "Revisão de triagem",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "process_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "outcome": {
+                  "enum": [
+                    "pending",
+                    "ready",
+                    "human_review"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "checks": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "required": [
+                "process_id",
+                "outcome",
+                "reason",
+                "checks"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          },
+          "followup": {
+            "label": "Pedido de complemento",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "process_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "responsible_user_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "due_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "response": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                }
+              },
+              "required": [
+                "process_id",
+                "reason",
+                "responsible_user_id",
+                "due_at"
+              ]
+            },
+            "initial": "open",
+            "transitions": {
+              "open": [
+                "responded"
+              ],
+              "responded": [
+                "returned",
+                "resolved"
+              ],
+              "returned": [
+                "responded"
+              ]
+            },
+            "immutable": [
+              "resolved"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "workspace-branding",
+      "name": "Identidade visual de workspace",
+      "version": "1.0.0",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+        "line": 12,
+        "sha256": "1947a501ed5738b9135478ac87bf05c0aac4866a73d509e2d8e24e29738b7eed"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/public/workspace-branding/host",
+          "availability": "available",
+          "permission": null,
+          "admission": "public"
+        },
+        {
+          "method": "HEAD",
+          "path": "/public/workspace-branding/host",
+          "availability": "available",
+          "permission": "root.only",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "workspaces",
+      "name": "Grupos",
+      "version": "1.0.0",
+      "description": "Grupos organizam quadros e membros com permissões do RBAC central.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [
+        "process-board",
+        "record-cards",
+        "versioned-records",
+        "reference-library",
+        "policy-parameters",
+        "terms",
+        "assessments",
+        "privacy",
+        "compliance",
+        "forms",
+        "workflows",
+        "deadlines",
+        "documents",
+        "audit-history"
+      ],
+      "blockedBy": [],
+      "configurable": true,
+      "capabilities": [
+        {
+          "id": "workspaces.read",
+          "name": "Visualizar grupos",
+          "permissions": [
+            "workspaces.read"
+          ]
+        },
+        {
+          "id": "workspaces.write",
+          "name": "Criar grupos",
+          "permissions": [
+            "workspaces.write"
+          ]
+        },
+        {
+          "id": "workspaces.manage",
+          "name": "Administrar compartilhamento",
+          "permissions": [
+            "workspaces.manage"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "workspaces",
+            "label": "Grupos",
+            "href": "/workspaces"
+          }
+        ],
+        "settings": [
+          {
+            "id": "workspaces",
+            "label": "Configurar grupos",
+            "href": "/workspaces"
+          }
+        ]
+      },
+      "source": {
+        "path": "products/rumo/app/apps/api/src/workspaces/workspaces.plugin.ts",
+        "line": 6,
+        "sha256": "c60642b1ab057943f67c67bfe55a2b0ad8722422f64fa18f31fa9eaa20e325b5"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "DELETE",
+          "path": "/workspaces/:id/members/:user",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/workspaces/:id/resources/:type/:resource",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/workspaces",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/workspaces/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/workspaces/:id/resource-options",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/workspaces/:id/resources",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/workspaces/:workspace/branding",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/workspaces/options",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/workspaces",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/workspaces/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/workspaces/:id/resource-options",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/workspaces/:id/resources",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/workspaces/:workspace/branding",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/workspaces/options",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/workspaces/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/workspaces",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/workspaces/:id/boards",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/workspaces/:id/members",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/workspaces/:id/resources",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/workspaces/:workspace/branding/domain/verify",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PUT",
+          "path": "/workspaces/:workspace/branding",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "consentimento-nutricao",
+      "pluginIds": [
+        "rumo-nutrition",
+        "rumo-assistant"
+      ],
+      "statement": "A consulta nutricional sem consentimento ativo devolve coleções vazias. Escritas verificam autorização e consentimento do proprietário. Concessão e revogação de consentimento mantêm política versionada e auditoria.",
+      "sources": [
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts",
+          "line": 55,
+          "sha256": "f83f45381fad3016660df6b27f0d007e687bcab8d652161579d824a8d04b5637",
+          "status": "current"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts",
+          "line": 99,
+          "sha256": "f83f45381fad3016660df6b27f0d007e687bcab8d652161579d824a8d04b5637",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "financas-consultivas",
+      "pluginIds": [
+        "rumo-finance",
+        "rumo-assistant"
+      ],
+      "statement": "A configuração financeira pertence ao proprietário e guarda credenciais cifradas. A classificação de transação é vinculada ao proprietário e identificador de item e transação. O agente financeiro é consultivo e recebe resultados autorizados das ferramentas.",
+      "sources": [
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
+          "line": 48,
+          "sha256": "284fc4199f69ffac07a0579398336a7e5f7077d74ae4ffaadd4f062873a45dd1",
+          "status": "current"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
+          "line": 273,
+          "sha256": "284fc4199f69ffac07a0579398336a7e5f7077d74ae4ffaadd4f062873a45dd1",
+          "status": "current"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
+          "line": 195,
+          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "olx-sessao-e-notificacao",
+      "pluginIds": [
+        "rumo-olx",
+        "external-project-spider"
+      ],
+      "statement": "A sessão OLX é persistida cifrada por proprietário, com intervalo configurável de verificação. O probe utiliza contexto HTTP sem executar scripts, classifica respostas desconhecidas como unknown e notifica quando a sessão passa a expirada.",
+      "sources": [
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
+          "line": 45,
+          "sha256": "845331d90379d9323fe63bcb25b9beb9c9830872e1b71fa192e0886c3055f89f",
+          "status": "current"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
+          "line": 60,
+          "sha256": "845331d90379d9323fe63bcb25b9beb9c9830872e1b71fa192e0886c3055f89f",
+          "status": "current"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
+          "line": 65,
+          "sha256": "845331d90379d9323fe63bcb25b9beb9c9830872e1b71fa192e0886c3055f89f",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "olx-operacoes-idempotentes",
+      "pluginIds": [
+        "rumo-marketplace-cards",
+        "rumo-olx"
+      ],
+      "statement": "A fila de operações OLX exige confirmação explícita e identidade do proprietário; a chave request_id recupera a mesma operação e impede reaproveitamento para outro anúncio ou tipo. O anúncio deve pertencer ao proprietário.",
+      "sources": [
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts",
+          "line": 22,
+          "sha256": "d1a539db05275a2767cc3fc95eec297c40ae54df165498ded90a70932a6cfaff",
+          "status": "current"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts",
+          "line": 24,
+          "sha256": "d1a539db05275a2767cc3fc95eec297c40ae54df165498ded90a70932a6cfaff",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "mercado-e-comparaveis",
+      "pluginIds": [
+        "rumo-marketplace-cards",
+        "rumo-olx"
+      ],
+      "statement": "O serviço organiza produtos e anúncios por proprietário e disponibiliza observações de preço com agregados regionais, incluindo mínimo, mediana e máximo. A prontidão de publicação é uma operação específica do anúncio.",
+      "sources": [
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts",
+          "line": 54,
+          "sha256": "8562c87d454362ddf631a53dd3328582e64053f70cb316854547e0e127bab55a",
+          "status": "current"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts",
+          "line": 103,
+          "sha256": "8562c87d454362ddf631a53dd3328582e64053f70cb316854547e0e127bab55a",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "assistente-contexto-protegido",
+      "pluginIds": [
+        "rumo-assistant",
+        "rumo-nutrition",
+        "rumo-finance"
+      ],
+      "statement": "As conversas nutricionais e financeiras usam envelopes protegidos por campo. A sessão do assistente e o acesso ao agente especializado são autorizados antes de disponibilizar as ferramentas apropriadas.",
+      "sources": [
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
+          "line": 42,
+          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29",
+          "status": "current"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
+          "line": 44,
+          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29",
+          "status": "current"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
+          "line": 146,
+          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    }
+  ],
+  "fingerprint": "fbca9c8215d737b8887411ba73240ab0cf42c2997fb47f64379204844561c7ce",
+  "capturedAt": "2026-12-18T15:45:56.532Z"
+}

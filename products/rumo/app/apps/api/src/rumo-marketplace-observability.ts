@@ -4,9 +4,9 @@ import { productNativeSnapshot, type SourceEvent, type SourceFilters, type Sourc
 /** Rumo-owned metadata extension. The shared product source stays independent of OLX. */
 export async function rumoNativeSnapshot(db: Db, filters: SourceFilters): Promise<{ events: SourceEvent[]; metrics: SourceMetric[] }> {
   const base = await productNativeSnapshot(db, 'rumo', filters);
-  if (filters.component && filters.component !== 'marketplace' || filters.agent || filters.model) return base;
+  if (filters.component && filters.component !== 'marketplace' || filters.agent || filters.model || filters.operationMode && filters.operationMode !== 'unknown' || filters.subsystem && filters.subsystem !== 'marketplace') return base;
 
-  const { cardId = null, runId = null, hours } = filters;
+  const { cardId = null, runId = null, hours,cardScope=null } = filters;
   const rows = await db.query<{ events: SourceEvent[]; metrics: SourceMetric[] }>(`
     WITH filtered AS MATERIALIZED (
       SELECT ('rumo_marketplace:' || e.id)::text AS id, 'marketplace'::text AS component,
@@ -25,6 +25,7 @@ export async function rumoNativeSnapshot(db: Db, filters: SourceFilters): Promis
       LEFT JOIN boards board ON board.id = list.board_id
       WHERE e.created_at >= now() - ($3::int * interval '1 hour')
         AND ($1::uuid IS NULL OR link.card_id = $1::uuid)
+        AND ($4::uuid[] IS NULL OR link.card_id=ANY($4::uuid[]))
         AND ($2::uuid IS NULL OR o.id = $2::uuid)
       UNION ALL
       SELECT ('rumo_marketplace_chat:' || e.id)::text, 'marketplace'::text,
@@ -42,6 +43,7 @@ export async function rumoNativeSnapshot(db: Db, filters: SourceFilters): Promis
       LEFT JOIN boards board ON board.id = list.board_id
       WHERE e.created_at >= now() - ($3::int * interval '1 hour')
         AND ($1::uuid IS NULL OR link.card_id = $1::uuid)
+        AND ($4::uuid[] IS NULL OR link.card_id=ANY($4::uuid[]))
         AND $2::uuid IS NULL
     ),
     recent AS (SELECT * FROM filtered ORDER BY observed_at DESC, id DESC LIMIT 100),
@@ -54,7 +56,7 @@ export async function rumoNativeSnapshot(db: Db, filters: SourceFilters): Promis
     )
     SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC, id DESC), '[]'::jsonb) FROM recent) AS events,
       (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed) ORDER BY bucket, product, component), '[]'::jsonb) FROM bucketed) AS metrics
-  `, [cardId, runId, hours]);
+  `, [cardId, runId, hours,cardScope]);
   const extra = rows[0] ?? { events: [], metrics: [] };
   return {
     events: [...base.events, ...extra.events].sort((a, b) => Date.parse(String(b.observed_at)) - Date.parse(String(a.observed_at)) || b.id.localeCompare(a.id)).slice(0, 100),

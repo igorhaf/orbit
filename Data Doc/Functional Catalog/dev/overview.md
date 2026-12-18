@@ -1,0 +1,505 @@
+# Catálogo funcional · dev
+
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.113. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+
+Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
+
+Capacidades de plataforma por família de rota observada: access (38), account (18), ai (10), architecture (2), auth (13), backups (19), branding (3), calendar (16), card-attachments (2), card-merges (1), card-types (3), checklist (2), checklist-items (3), comment-attachments (2), email (3), favorites (1), health (2), home (2), inbox (3), mail (15), monitoring (5), notebooks (6), notifications (9), plugins (16), record-cards (3), settings (6), trash (2).
+
+## adope-courses · Formação e cursos Adope
+
+Versão 1.0.0 · blocked. Cursos, chamadas, tópicos, status e conteúdo da seção de formação.
+Dependências adope-site, cms-content. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:21.
+Capacidades Consultar cursos da Adope (content.read) [adope.courses.read]; Editar cursos da Adope (content.write) [adope.courses.write].
+Interfaces declaradas Formação e cursos Adope /site?section=courses.
+
+## adope-events · Agenda de eventos Adope
+
+Versão 1.0.0 · blocked. Cadastro e publicação dos eventos exibidos na agenda pública da Adope, com datas próprias e estado editorial.
+Dependências adope-site. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts:76.
+Capacidades Consultar a agenda de eventos (events.read) [adope.events.read]; Editar a agenda de eventos (events.write) [adope.events.write].
+Interfaces declaradas Agenda /site/events.
+
+## adope-faq · Dúvidas e privacidade Adope
+
+Versão 1.0.0 · blocked. Perguntas frequentes e informações de privacidade exibidas no site.
+Dependências adope-site, cms-content. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:21.
+Capacidades Consultar dúvidas e privacidade da Adope (content.read) [adope.faq.read]; Editar dúvidas e privacidade da Adope (content.write) [adope.faq.write].
+Interfaces declaradas Dúvidas e privacidade Adope /site?section=faq.
+
+## adope-homepage · Apresentação e identidade Adope
+
+Versão 1.0.0 · blocked. Textos institucionais, chamada principal, apresentação, percurso e rodapé da home.
+Dependências adope-site, cms-content. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:21.
+Capacidades Consultar apresentação e identidade da home (content.read) [adope.homepage.read]; Editar apresentação e identidade da home (content.write) [adope.homepage.write].
+Interfaces declaradas Apresentação e identidade Adope /site?section=homepage.
+
+## adope-membership · Associação Adope
+
+Versão 1.0.0 · blocked. Apresentação da associação, benefícios e chamada para participação.
+Dependências adope-site, cms-content. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:21.
+Capacidades Consultar conteúdo de associação da Adope (content.read) [adope.membership.read]; Editar conteúdo de associação da Adope (content.write) [adope.membership.write].
+Interfaces declaradas Associação Adope /site?section=membership.
+
+## adope-site · Site Adope
+
+Versão 1.1.0 · disabled. Composição e identidade editorial do site Adope sobre os plugins CMS base.
+Dependências cms-toolkit, cms-content, cms-media, cms-taxonomy, cms-navigation, cms-templates, crm-toolkit, crm-leads. Bloqueado por cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-site.plugin.ts:6.
+Interfaces declaradas Site /site.
+
+## adope-site-assets · Imagens do site Adope
+
+Versão 1.0.0 · blocked. Vínculos de imagens da home com a biblioteca de mídia do CMS.
+Dependências adope-site, cms-content, cms-media. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:21.
+Capacidades Consultar imagens do site Adope (content.read) [adope.assets.read]; Editar imagens do site Adope (content.write) [adope.assets.write].
+Interfaces declaradas Imagens do site Adope /site?section=assets.
+
+## ai · Inteligência artificial
+
+Versão 1.0.0 · active. Assistência de texto, diálogo, busca semântica e execução com provedores de IA.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/ai/ai.plugin.ts:20.
+Capacidades Configurações e filas de IA (ai.settings) [ai.read, queues.read, queues.write]; Assistência de IA (ai.assistance) [ai.write].
+Ações Gerar resposta de IA (complete) [ai.write].
+Interfaces declaradas Assistente de IA.
+Rotas de propriedade declarada observadas 30; exemplos GET /ai/models; GET /ai/operational-agents; GET /ai/operational-agents/runs; GET /ai/operational-agents/runs/:id. As decisões detalhadas pertencem ao inventário de rota.
+
+## annotations · Anotações
+
+Versão 1.0.0 · active. Extensão nominal de Cadernos na Gastro Oceânica. Mantém as permissões, rotas e dados do plugin pai.
+Dependências notebooks.  Fonte forge/app/apps/api/src/plugins/annotations/definition.ts:3.
+
+## assessments · Matrizes de avaliação
+
+Versão 1.0.0 · active. Dimensões, critérios e resultados configuráveis.
+Dependências versioned-records.  Fonte forge/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.assessments.read]; Criar e revisar registros (write) [plugin.assessments.write]; Publicar e concluir registros (publish) [plugin.assessments.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro assessments/matrix. matrix (Matriz): estado inicial draft. Transições draft → published. Campos outcomes, dimensions. Obrigatórios outcomes, dimensions.
+
+## audit-history · Auditoria verificável
+
+Versão 1.0.0 · active. Verificação de integridade da cadeia de eventos auditados da Orbita.
+Dependências versioned-records.  Fonte forge/app/apps/api/src/plugins/records/audit.ts:8.
+Capacidades Consultar integridade da auditoria (read) [access.audit.read].
+Interfaces declaradas Extensões /extensions.
+
+## board-view · Quadro visual
+
+Versão 1.0.0 · active. Visualização de quadros em colunas e cartões.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/board-views/board-view.plugins.ts:3.
+Interfaces declaradas Quadro visual.
+
+## cards · Cartões
+
+Versão 1.1.0 · active. Quadros, listas, cartões, movimentação e colaboração genérica. Não depende de IA nem de regras de domínio.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/cards.plugin.ts:21.
+Capacidades Consultar cartões (read) [boards.read]; Editar cartões (write) [boards.write].
+Interfaces declaradas Gestão de negócio.
+Rotas de propriedade declarada observadas 124; exemplos DELETE /boards/:boardId/custom-fields/:id; DELETE /boards/:id; DELETE /boards/:id/background; DELETE /boards/:id/members/:memberId. As decisões detalhadas pertencem ao inventário de rota.
+
+## cloudflare-tunnel · Cloudflare Tunnel
+
+Versão 1.0.0 · disabled. Administração opcional do binário oficial cloudflared.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/cloudflare-tunnel/cloudflare-tunnel.plugin.ts:113.
+Capacidades Consultar tunnel (tunnel.read); Administrar tunnel (tunnel.manage) [process.execute].
+Ações Consultar estado (status); Detectar cloudflared (detect); Validar configuração (validate); Iniciar tunnel (start); Parar tunnel (stop); Reiniciar tunnel (restart).
+Interfaces declaradas Cloudflare Tunnel /plugins?configure=cloudflare-tunnel.
+
+## cms-content · Conteúdo e páginas
+
+Versão 1.0.0 · blocked. Páginas, artigos, estados de publicação, links permanentes e revisões.
+Dependências cms-toolkit. Bloqueado por cms-toolkit. Fonte forge/app/apps/api/src/plugins/cms/cms.plugin.ts:32.
+Capacidades content (content.read) [cms.content.read]; content (content.write) [cms.content.write].
+Rotas de propriedade declarada observadas 26; exemplos DELETE /site/entries/:id; GET /site/entries; GET /site/entries/:id; GET /site/entries/:id/revisions. As decisões detalhadas pertencem ao inventário de rota.
+
+## cms-media · Biblioteca de mídia
+
+Versão 1.0.0 · blocked. Biblioteca de mídia e imagens destacadas.
+Dependências cms-toolkit. Bloqueado por cms-toolkit. Fonte forge/app/apps/api/src/plugins/cms/cms.plugin.ts:33.
+Capacidades media (media.read) [cms.media.read]; media (media.write) [cms.media.write].
+
+## cms-navigation · Menus de navegação
+
+Versão 1.0.0 · blocked. Menus compostos por links internos e externos.
+Dependências cms-toolkit, cms-content. Bloqueado por cms-toolkit. Fonte forge/app/apps/api/src/plugins/cms/cms.plugin.ts:35.
+Capacidades navigation (navigation.read) [cms.navigation.read]; navigation (navigation.write) [cms.navigation.write].
+
+## cms-taxonomy · Categorias e tags
+
+Versão 1.0.0 · blocked. Taxonomias reutilizáveis para classificar páginas e artigos.
+Dependências cms-toolkit, cms-content. Bloqueado por cms-toolkit. Fonte forge/app/apps/api/src/plugins/cms/cms.plugin.ts:34.
+Capacidades taxonomy (taxonomy.read) [cms.taxonomy.read]; taxonomy (taxonomy.write) [cms.taxonomy.write].
+
+## cms-templates · Templates do site
+
+Versão 1.0.0 · blocked. Templates e opções de apresentação do site.
+Dependências cms-toolkit, cms-content. Bloqueado por cms-toolkit. Fonte forge/app/apps/api/src/plugins/cms/cms.plugin.ts:36.
+Capacidades templates (templates.read) [cms.templates.read]; templates (templates.write) [cms.templates.write].
+
+## cms-toolkit · Toolkit de CMS
+
+Versão 2.0.0 · disabled. Plugin base agnóstico para composição de CMS; sem subplugins não registra rotas, permissões nem recursos de produto.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/cms/cms.plugin.ts:31.
+
+## compliance · Declarações e conflitos
+
+Versão 1.0.0 · active. Declarações de relações e tratamento de conflitos de interesse.
+Dependências versioned-records.  Fonte forge/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.compliance.read]; Criar e revisar registros (write) [plugin.compliance.write]; Publicar e concluir registros (publish) [plugin.compliance.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro compliance/disclosure. disclosure (Declaração): estado inicial draft. Transições draft → published. Campos relationship_type, related_resource_type, related_resource_id, statement, expires_at. Obrigatórios relationship_type, statement.
+
+Registro compliance/case. case (Caso de conformidade): estado inicial open. Transições open → in_review; in_review → resolved, dismissed. Campos reason, resolution, decision_reference, disclosure_id. Obrigatórios reason.
+
+## crm-leads · Contatos e oportunidades
+
+Versão 1.0.0 · disabled. Recebe contatos consentidos e oferece uma caixa de entrada protegida para acompanhamento.
+Dependências crm-toolkit. Bloqueado por crm-toolkit. Fonte forge/app/apps/api/src/plugins/crm/crm.plugin.ts:24.
+Capacidades Ler contatos (leads.read) [crm.leads.read]; Acompanhar contatos (leads.write) [crm.leads.write].
+Interfaces declaradas Contatos /crm/leads.
+
+## crm-toolkit · Toolkit de CRM
+
+Versão 1.0.0 · disabled. Base agnóstica para composição de CRM. Sem subplugins não registra rotas nem recursos de produto.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/crm/crm.plugin.ts:19.
+
+## deadlines · Prazos e SLA
+
+Versão 1.0.0 · active. Relógios configuráveis com pausa, retomada e prorrogação.
+Dependências versioned-records.  Fonte forge/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.deadlines.read]; Criar e revisar registros (write) [plugin.deadlines.write]; Publicar e concluir registros (publish) [plugin.deadlines.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro deadlines/clock. clock (Prazo): estado inicial running. Transições running → paused, completed; paused → running, completed. Campos duration_days, started_at, due_at, paused_at, target_type, target_id. Obrigatórios duration_days.
+
+## delivery · Delivery Pipelines
+
+Versão 1.1.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/delivery/controller.ts:45.
+Capacidades Executar Delivery Pipeline (pipeline.run) [process.execute].
+Ações Executar pipeline do card (run).
+Rotas de propriedade declarada observadas 26; exemplos DELETE /delivery/pipelines/:id; GET /delivery/catalog; GET /delivery/pipelines/:id/steps; GET /delivery/projects/:id. As decisões detalhadas pertencem ao inventário de rota.
+
+## documents · Documentos versionados
+
+Versão 1.0.0 · active. Arquivos, verificações de integridade e revisão de anonimização.
+Dependências versioned-records.  Fonte forge/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.documents.read]; Criar e revisar registros (write) [plugin.documents.write]; Publicar e concluir registros (publish) [plugin.documents.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro documents/document. document (Documento): estado inicial draft. Transições draft → published. Campos file_name, mime_type, size_bytes, sha256, variant, source_id, source_revision, related_record_id, related_record_revision, file_revision, scan_status. Obrigatórios file_name, mime_type, size_bytes, sha256, variant, file_revision, scan_status. Escopo individual do registro. Permissão plugin.documents.manage.
+
+Registro documents/review. review (Revisão independente): estado inicial draft. Transições draft → published. Campos document_id, document_revision, decision, checks, reason. Obrigatórios document_id, document_revision, decision, checks, reason. Escopo individual do registro. Permissão plugin.documents.manage.
+
+## dropbox · Dropbox
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/dropbox/dropbox.plugin.ts:65.
+Capacidades Ler arquivos (files.read) [files.read]; Criar links compartilháveis (sharing.write) [sharing.write].
+Ações Listar pasta (list_folder) [files.read]; Buscar arquivos (search_files) [files.read]; Obter detalhes do arquivo (get_metadata) [files.read]; Criar link compartilhável (create_shared_link) [sharing.write].
+Interfaces declaradas Dropbox /plugins?configure=dropbox.
+Rotas de propriedade declarada observadas 11; exemplos GET /dropbox/files; GET /dropbox/oauth/callback; GET /dropbox/oauth/start; GET /dropbox/search. As decisões detalhadas pertencem ao inventário de rota.
+
+## external-project-spider · Rastreio de projetos externos
+
+Versão 1.0.0 · disabled. Rastreia somente páginas públicas autorizadas, preserva evidências limitadas e mantém demandas em revisão humana.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/external-project-spider/definition.ts:7.
+Capacidades Consultar rastreios (spider.read) [plugin.external-project-spider.read]; Criar rastreios e revisar evidências (spider.write) [plugin.external-project-spider.write].
+Rotas de propriedade declarada observadas 17; exemplos GET /external-project-spider/jobs; GET /external-project-spider/jobs/:id; GET /spider-operations/jobs; GET /spider-operations/jobs/:id/demands. As decisões detalhadas pertencem ao inventário de rota.
+
+## filesystem · Arquivos do projeto
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/execution/registries.ts:337.
+Capacidades Ler arquivos (filesystem.read) [filesystem.read].
+Ações Ler arquivo (read) [filesystem.read].
+
+## forms · Formulários
+
+Versão 1.0.0 · active. Definições configuráveis, rascunhos e submissões versionadas.
+Dependências versioned-records.  Fonte forge/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.forms.read]; Criar e revisar registros (write) [plugin.forms.write]; Publicar e concluir registros (publish) [plugin.forms.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro forms/form. form (Formulário): estado inicial draft. Transições draft → published. Campos description, schema. Obrigatórios schema. Escopo individual do registro. Permissão plugin.forms.manage.
+
+Registro forms/submission. submission (Resposta): estado inicial draft. Transições draft → submitted. Campos form_id, form_revision, answers. Obrigatórios form_id, form_revision, answers. Escopo individual do registro. Permissão plugin.forms.manage.
+
+## git · Git
+
+Versão 1.1.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/git/git.plugin.ts:307.
+Capacidades Ler histórico Git (history.read) [repository.read]; Criar commits (commit.write) [repository.write]; Executar pipelines (pipeline.run) [process.execute].
+Ações Consultar commits do card (history); Criar commit Conventional Commits (commit); Executar add, push ou pull (operation); Operações Git de Delivery (repository_operation); Executar pipeline do projeto (deploy).
+Interfaces declaradas Git e deploy /profile?tab=projects.
+Rotas de propriedade declarada observadas 32; exemplos DELETE /git/columns/:listId/stages/:targetId; DELETE /git/repositories/:id; DELETE /git/targets/:id; GET /git/cards/:id. As decisões detalhadas pertencem ao inventário de rota.
+
+## github · GitHub
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/github/github.plugin.ts:86.
+Capacidades Ler repositórios (repository.read) [repository.read]; Alterar repositórios (repository.write) [repository.write]; Ler issues (issues.read) [issues.read]; Alterar issues (issues.write) [issues.write]; Ler pull requests (pull_requests.read) [pull_requests.read]; Alterar pull requests (pull_requests.write) [pull_requests.write]; Ler branches (branches.read) [branches.read]; Criar branches (branches.write) [branches.write].
+Ações Listar repositórios (list_repositories) [repository.read]; Obter issue (get_issue) [issues.read]; Criar issue (create_issue) [issues.write]; Atualizar issue (update_issue) [issues.write]; Criar branch (create_branch) [branches.write]; Obter pull request (get_pull_request) [pull_requests.read]; Criar pull request (create_pull_request) [pull_requests.write]; Comentar pull request (comment_pull_request) [pull_requests.write]; Listar arquivos do pull request (list_pull_request_files) [pull_requests.read]; Obter diff do pull request (get_pull_request_diff) [pull_requests.read].
+Interfaces declaradas GitHub /plugins?configure=github.
+Rotas de propriedade declarada observadas 12; exemplos GET /github/oauth/callback; GET /github/oauth/start; GET /github/repositories; GET /github/status. As decisões detalhadas pertencem ao inventário de rota.
+
+## gmail · Gmail
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/mail/mail.service.ts:171.
+Capacidades Ler e pesquisar mensagens (mail.read) [mail.read]; Criar rascunhos (mail.draft) [mail.draft]; Enviar e responder mensagens (mail.send) [mail.send].
+Ações Pesquisar e-mail (search) [mail.read]; Obter conversa (get_thread) [mail.read]; Obter mensagem (get_message) [mail.read]; Criar rascunho (create_draft) [mail.draft]; Enviar e-mail (send) [mail.send]; Responder e-mail (reply) [mail.send].
+Interfaces declaradas Gmail /plugins?configure=gmail.
+Rotas de propriedade declarada observadas 13; exemplos GET /mail/:provider/messages/:id; GET /mail/:provider/threads; GET /mail/:provider/threads/:id; GET /mail/gmail/oauth/callback. As decisões detalhadas pertencem ao inventário de rota.
+
+## google_calendar · Google Calendar
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/calendar/google-calendar.plugin.ts:1061.
+Capacidades Ler eventos (calendar.events.read); Alterar eventos (calendar.events.write); Consultar disponibilidade (calendar.availability.read).
+Ações Listar calendários (google_calendar.list_calendars) [calendar.events.read]; Listar eventos (google_calendar.list_events) [calendar.events.read]; Obter evento (google_calendar.get_event) [calendar.events.read]; Criar evento (google_calendar.create_event) [calendar.events.write]; Atualizar evento (google_calendar.update_event) [calendar.events.write]; Excluir evento (google_calendar.delete_event) [calendar.events.write]; Consultar disponibilidade (google_calendar.get_availability) [calendar.availability.read].
+Interfaces declaradas Calendar /calendar; Google Calendar /calendar?settings=google_calendar.
+Rotas de propriedade declarada observadas 9; exemplos GET /calendar/google/oauth/callback; GET /calendar/google/oauth/start; GET /calendar/google/status; HEAD /calendar/google/oauth/callback. As decisões detalhadas pertencem ao inventário de rota.
+
+## google_drive · Google Drive
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/google/drive-backup.plugin.ts:158.
+Capacidades Salvar backup criptografado (backup.upload) [backup.write].
+Ações Enviar backup existente (upload_existing).
+Interfaces declaradas Backup no Google Drive /backups.
+Rotas de propriedade declarada observadas 4; exemplos GET /google/drive/oauth/callback; GET /google/drive/oauth/start; HEAD /google/drive/oauth/callback; HEAD /google/drive/oauth/start. As decisões detalhadas pertencem ao inventário de rota.
+
+## iclinic-project-spider · Rastreio de referência iClinic
+
+Versão 1.0.0 · disabled. Subplugin de domínio iClinic; agrupa demandas pelos componentes documentados no projeto Gastro e conserva a classificação de evidência.
+Dependências external-project-spider, ai. Bloqueado por external-project-spider. Fonte forge/app/apps/api/src/plugins/external-project-spider/saas/iclinic.ts:21.
+Capacidades Mapear referência iClinic (iclinic.map) [plugin.iclinic-project-spider.read, plugin.iclinic-project-spider.write].
+Interfaces declaradas Rastreio externo /external-project-spider.
+
+## labels · Etiquetas de cartões
+
+Versão 1.0.0 · active. CRUD base de etiquetas reutilizável para identificar alterações e classificar cartões de projetos.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/labels/labels.plugin.ts:3.
+Capacidades Consultar etiquetas de cartões (labels.read) [boards.read]; Gerenciar etiquetas de cartões (labels.manage) [boards.write].
+Rotas de propriedade declarada observadas 4; exemplos DELETE /boards/:id/labels/:labelId; PATCH /boards/:id/labels/:labelId; POST /boards/:id/labels; POST /cards/:cardId/labels/:labelId/toggle. As decisões detalhadas pertencem ao inventário de rota.
+
+## microsoft_teams · Microsoft Teams
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/calendar/microsoft-teams.plugin.ts:201.
+Capacidades Ler reuniões Teams (online_meetings.read); Criar e alterar reuniões Teams (online_meetings.write).
+Ações Criar reunião Teams standalone (create_online_meeting); Obter reunião Teams (get_online_meeting); Atualizar reunião Teams (update_online_meeting).
+Interfaces declaradas Microsoft Teams /calendar?settings=microsoft_teams.
+
+## notebooks · Cadernos
+
+Versão 1.0.0 · active. Anotações pessoais e compartilháveis; o armazenamento e as permissões permanecem no Core.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/notebooks.ts:4.
+Capacidades Consultar cadernos (read) [notebooks.read]; Gerenciar cadernos (write) [notebooks.write].
+
+## outlook_calendar · Outlook Calendar
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/calendar/outlook-calendar.plugin.ts:972.
+Capacidades Ler eventos Outlook (calendar.events.read); Alterar eventos Outlook (calendar.events.write); Consultar disponibilidade Microsoft (calendar.availability.read).
+Ações Listar calendários Outlook (list_calendars); Listar eventos Outlook (list_events); Obter evento Outlook (get_event); Criar evento Outlook (create_event); Atualizar evento Outlook (update_event); Excluir evento Outlook (delete_event); Consultar disponibilidade Microsoft (get_availability).
+Interfaces declaradas Outlook Calendar /calendar?settings=outlook_calendar.
+Rotas de propriedade declarada observadas 9; exemplos DELETE /calendar/microsoft/connections/:id; GET /calendar/microsoft/oauth/callback; GET /calendar/microsoft/oauth/start; GET /calendar/microsoft/status. As decisões detalhadas pertencem ao inventário de rota.
+
+## outlook_mail · Outlook Mail
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/mail/mail.service.ts:171.
+Capacidades Ler e pesquisar mensagens (mail.read) [mail.read]; Criar rascunhos (mail.draft) [mail.draft]; Enviar e responder mensagens (mail.send) [mail.send].
+Ações Pesquisar e-mail (search) [mail.read]; Obter conversa (get_thread) [mail.read]; Obter mensagem (get_message) [mail.read]; Criar rascunho (create_draft) [mail.draft]; Enviar e-mail (send) [mail.send]; Responder e-mail (reply) [mail.send].
+Interfaces declaradas Outlook Mail /plugins?configure=outlook_mail.
+Rotas de propriedade declarada observadas 9; exemplos GET /mail/:provider/messages/:id; GET /mail/:provider/threads; GET /mail/:provider/threads/:id; HEAD /mail/:provider/messages/:id. As decisões detalhadas pertencem ao inventário de rota.
+
+## planner · Planner
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/planner/planner.plugin.ts:213.
+Capacidades Consultar planejamento (plan.read) [plan.read]; Reservar tempo (plan.write) [plan.write]; Sugerir horários (plan.suggest) [plan.suggest].
+Ações Listar blocos (list_blocks); Criar bloco de foco (create_block); Sugerir planejamento (suggest_schedule).
+Rotas de propriedade declarada observadas 12; exemplos DELETE /planner/focus-events/:id/cards/:cardId; DELETE /planner/rules/:id; GET /planner; HEAD /planner. As decisões detalhadas pertencem ao inventário de rota.
+
+## policy-parameters · Parâmetros versionados
+
+Versão 1.0.0 · active. Conjuntos de parâmetros publicados e referências congeladas.
+Dependências versioned-records.  Fonte forge/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.policy-parameters.read]; Criar e revisar registros (write) [plugin.policy-parameters.write]; Publicar e concluir registros (publish) [plugin.policy-parameters.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro policy-parameters/policy. policy (Política de parâmetros): estado inicial draft. Transições draft → published. Campos source_reference, parameters. Obrigatórios source_reference, parameters.
+
+## privacy · Privacidade
+
+Versão 1.0.0 · active. Inventário de tratamentos e acompanhamento de solicitações.
+Dependências versioned-records.  Fonte forge/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.privacy.read]; Criar e revisar registros (write) [plugin.privacy.write]; Publicar e concluir registros (publish) [plugin.privacy.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro privacy/activity. activity (Atividade de tratamento): estado inicial draft. Transições draft → published. Campos purpose, data_categories, subject_categories, legal_basis_reference, retention_reference, source_reference. Obrigatórios purpose, data_categories, subject_categories, legal_basis_reference, retention_reference.
+
+Registro privacy/request. request (Solicitação de titular): estado inicial received. Transições received → identity_verification, triage, blocked; identity_verification → triage, blocked; triage → in_review, blocked; in_review → response_ready, blocked; response_ready → in_review, completed, blocked; blocked → triage. Campos request_type, opaque_reference, response_reference. Obrigatórios request_type, opaque_reference.
+
+## process-board · Gestão de processos
+
+Versão 1.0.0 · active. Quadro único com grupos, fases e registros de processos fornecidos por plugins, sem duplicar dados de negócio.
+Dependências versioned-records, structured-view.  Fonte forge/app/apps/api/src/plugins/process-board/process-board.plugin.ts:4.
+Capacidades Consultar quadros de processos (read) [plugin.process-board.read, views.structured.use].
+
+## project-boards · Criação de projetos e quadros
+
+Versão 1.1.0 · active. Criação e cópia de quadros e cadastro de projetos, independente da IA e dos quadros fornecidos por outros plugins.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/project-boards/project-boards.plugin.ts:5.
+Capacidades Criar quadros (boards) [boards.write]; Cadastrar projetos (projects) [projects.write].
+
+## prompts · Prompts
+
+Versão 1.0.0 · active. Base reutilizável de sessões, histórico, contexto, ferramentas, streaming e métricas de prompts.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/prompts/prompts.plugin.ts:1.
+Capacidades Consultar sessões de prompts (read) [plugin.prompts.read]; Enviar prompts (write) [plugin.prompts.write].
+
+## record-cards · Cartões de registros
+
+Versão 1.0.0 · active. Comentários, anexos, checklist e datas nativos para registros de plugins, com acesso validado no registro original.
+Dependências versioned-records, cards.  Fonte forge/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts:10.
+Capacidades Consultar cartões de registros (read) [plugin.record-cards.read]; Colaborar nos cartões de registros (write) [plugin.record-cards.write].
+Rotas de propriedade declarada observadas 8; exemplos GET /record-cards/:plugin/records/:id; GET /record-cards/boards/:board; GET /record-cards/mine; HEAD /record-cards/:plugin/records/:id. As decisões detalhadas pertencem ao inventário de rota.
+
+## reference-library · Biblioteca de referências
+
+Versão 1.0.0 · active. Documentos, diretrizes e taxonomias com publicação versionada.
+Dependências versioned-records.  Fonte forge/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.reference-library.read]; Criar e revisar registros (write) [plugin.reference-library.write]; Publicar e concluir registros (publish) [plugin.reference-library.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro reference-library/document. document (Documento): estado inicial draft. Transições draft → published. Campos content, source_reference, authority, topics, valid_from, valid_until. Obrigatórios content, source_reference.
+
+Registro reference-library/guideline. guideline (Diretriz): estado inicial draft. Transições draft → published. Campos content, source_reference, topics. Obrigatórios content, source_reference.
+
+## software-development · Desenvolvimento de software
+
+Versão 1.0.0 · active. Tipo de cartão para demandas de software, com execução e versionamento.
+Dependências cards.  Fonte forge/app/apps/api/src/plugins/software-development/software-development.plugin.ts:2.
+Interfaces declaradas Desenvolvimento de software; Desenvolvimento de software.
+Rotas de propriedade declarada observadas 9; exemplos GET /execution/catalog; GET /execution/context/:queue/:id; GET /execution/discoveries/:queue/:id; GET /execution/runs/:id. As decisões detalhadas pertencem ao inventário de rota.
+
+## ssh · SSH
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/delivery/controller.ts:44.
+Capacidades Testar conexão SSH (connection.test) [process.execute]; Executar comando SSH (command.execute) [process.execute].
+Ações Testar servidor (test); Executar comando remoto (execute).
+
+## structured-view · Gestão estruturada
+
+Versão 1.0.0 · active. Lista de demandas, filtros salvos, hierarquia de contextos e detalhes em modal centralizado.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/board-views/board-view.plugins.ts:8.
+Interfaces declaradas Gestão estruturada.
+
+## terms · Termos e aceites
+
+Versão 1.0.0 · active. Publicação de termos e histórico de aceite por usuário.
+Dependências versioned-records.  Fonte forge/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.terms.read]; Criar e revisar registros (write) [plugin.terms.write]; Publicar e concluir registros (publish) [plugin.terms.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro terms/term. term (Termo): estado inicial draft. Transições draft → published. Campos content, source_reference. Obrigatórios content.
+
+## trello · Trello
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/trello-sync.ts:10.
+Capacidades Ler Cards externos (cards.external.read); Gravar Cards externos (cards.external.write).
+Interfaces declaradas trello-board-settings.
+
+## vault · Cofre
+
+Versão 1.1.0 · active. Credenciais privadas criptografadas, organizadas por nome. Anotações pertencem ao plugin Caderno; variáveis de ambiente pertencem ao subplugin Cofre do Workspace.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/vault/vault.plugin.ts:6.
+Capacidades Consultar o Cofre (read) [vault.read]; Editar o Cofre (write) [vault.write].
+Rotas de propriedade declarada observadas 15; exemplos DELETE /vault/:id; GET /backups/vault; GET /vault; GET /vault/:id. As decisões detalhadas pertencem ao inventário de rota.
+
+## versioned-records · Registros versionados
+
+Versão 1.0.0 · active. Histórico imutável, referências a versões e operações idempotentes para extensões.
+Dependências workspaces.  Fonte forge/app/apps/api/src/plugins/records/catalog.ts:88.
+Rotas de propriedade declarada observadas 26; exemplos GET /extensions; GET /extensions/:plugin/me/records/:kind; GET /extensions/:plugin/records/:id; GET /extensions/:plugin/records/:id/attachments/:revision/:attachmentId. As decisões detalhadas pertencem ao inventário de rota.
+
+## webhooks · Webhooks
+
+Versão 1.0.0 · active. Assinaturas HTTPS para eventos genéricos da Orbita e eventos de domínio declarados por plugins.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/webhooks.ts:46.
+Capacidades Administrar webhooks (webhooks.manage) [webhooks.manage].
+Rotas de propriedade declarada observadas 7; exemplos DELETE /workspaces/:workspace/webhooks/:id; GET /workspaces/:workspace/webhooks; GET /workspaces/:workspace/webhooks/event-types; HEAD /workspaces/:workspace/webhooks. As decisões detalhadas pertencem ao inventário de rota.
+
+## workflows · Processos e triagem
+
+Versão 1.0.0 · active. Fluxos configuráveis, protocolos, revisões e pedidos de complemento.
+Dependências versioned-records.  Fonte forge/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.workflows.read]; Criar e revisar registros (write) [plugin.workflows.write]; Publicar e concluir registros (publish) [plugin.workflows.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro workflows/definition. definition (Definição de fluxo): estado inicial draft. Transições draft → published. Campos states, initial_state, transitions. Obrigatórios states, initial_state, transitions.
+
+Registro workflows/process. process (Processo): estado inicial active. Transições active → completed. Campos definition_id, definition_revision, current_state, protocol, target_type, target_id. Obrigatórios definition_id, definition_revision.
+
+Registro workflows/review. review (Revisão de triagem): estado inicial draft. Transições draft → published. Campos process_id, outcome, reason, checks. Obrigatórios process_id, outcome, reason, checks.
+
+Registro workflows/followup. followup (Pedido de complemento): estado inicial open. Transições open → responded; responded → returned, resolved; returned → responded. Campos process_id, reason, responsible_user_id, due_at, response. Obrigatórios process_id, reason, responsible_user_id, due_at.
+
+## workspace-branding · Identidade visual de workspace
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/workspaces/workspace-branding.ts:12.
+Rotas de propriedade declarada observadas 2; exemplos GET /public/workspace-branding/host; HEAD /public/workspace-branding/host. As decisões detalhadas pertencem ao inventário de rota.
+
+## workspace-cards · Cartões do Workspace
+
+Versão 1.0.0 · active. Especialização de gestão e desenvolvimento de demandas, com despacho de execução ao Forge.
+Dependências cards.  Fonte forge/app/apps/api/src/plugins/workspace-cards.plugin.ts:21.
+Interfaces declaradas Demanda do Workspace; Demanda do Workspace.
+
+## workspace-vault · Cofre do Workspace
+
+Versão 1.0.0 · active. Vincula credenciais do Cofre a nomes de variáveis de ambiente isoladas por Workspace.
+Dependências workspaces, vault.  Fonte forge/app/apps/api/src/plugins/workspace-vault.ts:3.
+Capacidades Consultar variáveis do Workspace (read) [plugin.workspace-vault.read]; Configurar variáveis do Workspace (write) [plugin.workspace-vault.write].
+
+## workspaces · Grupos
+
+Versão 1.0.0 · active. Grupos organizam quadros e membros com permissões do RBAC central.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/workspaces/workspaces.plugin.ts:6.
+Capacidades Visualizar grupos (workspaces.read) [workspaces.read]; Criar grupos (workspaces.write) [workspaces.write]; Administrar compartilhamento (workspaces.manage) [workspaces.manage].
+Interfaces declaradas Grupos /workspaces; Configurar grupos /workspaces.
+Rotas de propriedade declarada observadas 21; exemplos DELETE /workspaces/:id/members/:user; DELETE /workspaces/:id/resources/:type/:resource; GET /workspaces; GET /workspaces/:id. As decisões detalhadas pertencem ao inventário de rota.
+
+## Regras distribuídas revisadas
+
+As regras abaixo são incluídas quando os hashes de suas fontes permanecem vigentes.
+
+### execucao-local-forge
+
+A execução local de código é exclusiva do Forge. A política de runtime recusa execução de código nos demais hosts e a permissão de desenvolvimento exige o runtime autorizado. Fontes packages/orbit-core/src/execution/runtime-code-policy.ts:30.
+
+### fila-remota-e-idempotencia
+
+O Forge conserva a identidade source_run_id da execução recebida. Uma submissão repetida é recuperada da fila por essa identidade; o claim do trabalho usa bloqueio transacional e SKIP LOCKED para concorrência. Fontes packages/orbit-core/src/execution/workspace-run-repository.ts:69; packages/orbit-core/src/execution/workspace-run-repository.ts:92.
+
+### orcamento-de-execucao
+
+O planejamento versionado do orçamento admite estimativa de entrada, reserva de saída e limites de entrada, saída, total e tentativas; os limites acumulados são associados à revisão e ao histórico medido. Fontes packages/orbit-core/src/execution/token-budget.ts:67; packages/orbit-core/src/execution/token-budget.ts:74.
+
+### instalacao-por-host
+
+A instalação é limitada a código declarado e permitido pela composição do host; instala a cadeia de dependências, preserva ativação/configuração e impede remover a última visualização ativa. Uma confirmação incerta é observada no banco sem nova mutação. Fontes packages/orbit-core/src/plugins/plugin-lifecycle.ts:130; packages/orbit-core/src/execution/registries.ts:187.
+
+### conectores-exclusivos
+
+Forge é o host de integração central. A política prevê conectores pessoais explicitamente instalados no Rumo e veda a exposição desses conectores em Workspace e Gastro, mesmo com uma flag histórica. Fontes packages/orbit-core/src/execution/runtime-code-policy.ts:48.
+

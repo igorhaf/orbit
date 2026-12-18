@@ -24,6 +24,8 @@ if (command === 'help' || command === '--help') {
   dsr inspect [--spec relative.json] [--runtime id] [--observe --actor-bootstrap|--actor-email email] [--live-plugins]  Compare desired contracts with PSR
   dsr reconcile --spec relative.json [--runtime id] [--write] [--dispatch --actor-bootstrap]  Apply approved projections or dispatch bound Cards
   catalog [--runtime id]                 Discover real plugin definitions and contracts
+  catalog --functional [--runtime id] [--routes delta.json] [--write|--verify]  Observe signed functional manifests and generate product-scoped knowledge
+  catalog --dependencies [--runtime id] [--path file] [--details] [--architecture]  Inventory code, layers and declared dependencies
   core verify [--run]                    Validate Forge plugins against the latest isolated Core
   impact [--files path,...] [--base ref] Compare structural Git changes, affected files, symbols and tests
   pce inspect --files path,... [--base ref] Inspect reviewed knowledge affected by structural changes

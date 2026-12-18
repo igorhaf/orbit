@@ -1,0 +1,5260 @@
+{
+  "schemaVersion": 1,
+  "runtime": "prod",
+  "directory": "Data Doc/Functional Catalog/prod",
+  "sourceCommit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+  "coreSourceVersion": "1.19.113",
+  "coreApi": {
+    "version": "1.0.1",
+    "pluginApiVersion": 1,
+    "releaseFormat": 1
+  },
+  "authority": "signed-runtime-catalog-and-source-declarations",
+  "routes": {
+    "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_ROUTE_DELTA.json",
+    "sha256": "cb5a3fe7f284c7a9cd8753e58b9106fae7022e6dd5198ff6a3501ddcedef5b65",
+    "baseline": "Data Doc/GOAL_001_ROUTE_POLICY_PROD.json",
+    "baselineSha256": "d743e440a82a8630f12535c561ec903a4021fe47be6eea21a11acd917ab52cdc",
+    "observedAt": "2026-12-18T15:11:37.162047+00:00",
+    "authority": "reviewed-mounted-route-observation",
+    "mountedMethods": 667,
+    "specializations": 1474
+  },
+  "coreRouteFamilies": [
+    {
+      "family": "access",
+      "methods": 42
+    },
+    {
+      "family": "account",
+      "methods": 18
+    },
+    {
+      "family": "ai",
+      "methods": 10
+    },
+    {
+      "family": "architecture",
+      "methods": 2
+    },
+    {
+      "family": "architecture-observability",
+      "methods": 2
+    },
+    {
+      "family": "auth",
+      "methods": 13
+    },
+    {
+      "family": "backups",
+      "methods": 19
+    },
+    {
+      "family": "calendar",
+      "methods": 16
+    },
+    {
+      "family": "card-attachments",
+      "methods": 2
+    },
+    {
+      "family": "card-merges",
+      "methods": 1
+    },
+    {
+      "family": "card-types",
+      "methods": 7
+    },
+    {
+      "family": "checklist",
+      "methods": 2
+    },
+    {
+      "family": "checklist-items",
+      "methods": 3
+    },
+    {
+      "family": "comment-attachments",
+      "methods": 2
+    },
+    {
+      "family": "email",
+      "methods": 3
+    },
+    {
+      "family": "favorites",
+      "methods": 1
+    },
+    {
+      "family": "health",
+      "methods": 2
+    },
+    {
+      "family": "home",
+      "methods": 2
+    },
+    {
+      "family": "inbox",
+      "methods": 3
+    },
+    {
+      "family": "mail",
+      "methods": 15
+    },
+    {
+      "family": "monitoring",
+      "methods": 5
+    },
+    {
+      "family": "notebooks",
+      "methods": 6
+    },
+    {
+      "family": "notifications",
+      "methods": 9
+    },
+    {
+      "family": "plugin-store",
+      "methods": 3
+    },
+    {
+      "family": "plugins",
+      "methods": 16
+    },
+    {
+      "family": "project-environments",
+      "methods": 2
+    },
+    {
+      "family": "settings",
+      "methods": 6
+    },
+    {
+      "family": "trash",
+      "methods": 2
+    }
+  ],
+  "plugins": [
+    {
+      "id": "ai",
+      "name": "Inteligência artificial",
+      "version": "1.0.0",
+      "description": "Assistência de texto, diálogo, busca semântica e execução com provedores de IA.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [
+        "workspace-prompt",
+        "codex-ide"
+      ],
+      "blockedBy": [],
+      "configurable": true,
+      "capabilities": [
+        {
+          "id": "ai.settings",
+          "name": "Configurações e filas de IA",
+          "permissions": [
+            "ai.read",
+            "queues.read",
+            "queues.write"
+          ]
+        },
+        {
+          "id": "ai.assistance",
+          "name": "Assistência de IA",
+          "permissions": [
+            "ai.write"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "complete",
+          "name": "Gerar resposta de IA",
+          "permissions": [
+            "ai.write"
+          ],
+          "requiredCapabilities": [
+            "ai.assistance"
+          ],
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "model": {
+                "type": "string"
+              },
+              "effort": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ]
+              }
+            },
+            "required": [
+              "instruction"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "contributions": {
+        "cardLayouts": [
+          {
+            "id": "ai.assistant",
+            "name": "Assistente de IA",
+            "slots": [
+              "ai.controls",
+              "ai.comments",
+              "ai.prompt",
+              "ai.execution"
+            ]
+          }
+        ]
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/ai/ai.plugin.ts",
+        "line": 20,
+        "sha256": "468c90200e2f5951c3be842fea4f946fe05052ca206a33036ba860d1db6d1feb"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/ai/models",
+          "availability": "available",
+          "permission": "ai.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/ai/operational-agents",
+          "availability": "available",
+          "permission": "ai.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/ai/operational-agents/runs",
+          "availability": "available",
+          "permission": "ai.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/ai/operational-agents/runs/:id",
+          "availability": "available",
+          "permission": "ai.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/codex/queue",
+          "availability": "available",
+          "permission": "queues.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/codex/queues",
+          "availability": "available",
+          "permission": "queues.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/tools/diagnostics",
+          "availability": "available",
+          "permission": "ai.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/ai/models",
+          "availability": "available",
+          "permission": "ai.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/ai/operational-agents",
+          "availability": "available",
+          "permission": "ai.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/ai/operational-agents/runs",
+          "availability": "available",
+          "permission": "ai.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/ai/operational-agents/runs/:id",
+          "availability": "available",
+          "permission": "ai.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex/queue",
+          "availability": "available",
+          "permission": "queues.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex/queues",
+          "availability": "available",
+          "permission": "queues.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/tools/diagnostics",
+          "availability": "available",
+          "permission": "ai.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/ai/settings",
+          "availability": "available",
+          "permission": "ai.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/codex/queue",
+          "availability": "available",
+          "permission": "queues.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/ai/email-summary",
+          "availability": "available",
+          "permission": "ai.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/ai/operational-agents/:key/run",
+          "availability": "available",
+          "permission": "ai.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/ai",
+          "availability": "available",
+          "permission": "ai.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/comments/ai",
+          "availability": "available",
+          "permission": "ai.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/ai/merge",
+          "availability": "available",
+          "permission": "ai.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/comments/:id/execute",
+          "availability": "available",
+          "permission": "ai.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PUT",
+          "path": "/ai/operational-agents/:key",
+          "availability": "available",
+          "permission": "ai.write",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "assessments",
+      "name": "Matrizes de avaliação",
+      "version": "1.0.0",
+      "description": "Dimensões, critérios e resultados configuráveis.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.assessments.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.assessments.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.assessments.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "assessments",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "matrix": {
+            "label": "Matriz",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "outcomes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "maxItems": 100,
+                  "uniqueItems": true
+                },
+                "dimensions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 240
+                      },
+                      "criteria": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 200,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "source_reference": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 1000
+                            },
+                            "evidence_required": {
+                              "type": "boolean"
+                            },
+                            "justification_required": {
+                              "type": "boolean"
+                            },
+                            "outcomes": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 240
+                              },
+                              "maxItems": 100,
+                              "uniqueItems": true
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "title",
+                            "outcomes"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "title",
+                      "criteria"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "outcomes",
+                "dimensions"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "audit-history",
+      "name": "Auditoria verificável",
+      "version": "1.0.0",
+      "description": "Verificação de integridade da cadeia de eventos auditados da Orbita.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar integridade da auditoria",
+          "permissions": [
+            "access.audit.read"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "audit-history",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ]
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/records/audit.ts",
+        "line": 8,
+        "sha256": "74b12049c9971fddbc18d23148f14d14929b7846d3c385eae381d7e8e3b33fd5"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "board-view",
+      "name": "Quadro visual",
+      "version": "1.0.0",
+      "description": "Visualização de quadros em colunas e cartões.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [],
+      "actions": [],
+      "contributions": {
+        "boardViews": [
+          {
+            "id": "board",
+            "name": "Quadro visual",
+            "renderer": "board",
+            "permission": "views.board.use"
+          }
+        ],
+        "cardLayouts": [],
+        "cardTypes": []
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/board-views/board-view.plugins.ts",
+        "line": 3,
+        "sha256": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "cards",
+      "name": "Cartões",
+      "version": "1.1.0",
+      "description": "Quadros, listas, cartões, movimentação e colaboração genérica. Não depende de IA nem de regras de domínio.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [
+        "workspace-cards"
+      ],
+      "dependents": [
+        "workspace-cards",
+        "software-development",
+        "record-cards"
+      ],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar cartões",
+          "permissions": [
+            "boards.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Editar cartões",
+          "permissions": [
+            "boards.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "cardTypes": [
+          {
+            "id": "business-management",
+            "name": "Gestão de negócio",
+            "description": "Demanda operacional ou de negócio; não inicia execução de código.",
+            "slots": []
+          }
+        ],
+        "notifications": [
+          {
+            "id": "assignment",
+            "label": "Atribuições"
+          },
+          {
+            "id": "comment",
+            "label": "Comentários"
+          },
+          {
+            "id": "mention",
+            "label": "Menções"
+          },
+          {
+            "id": "card_updated",
+            "label": "Atualizações de cartão"
+          },
+          {
+            "id": "card_execution",
+            "label": "Execuções de cartão"
+          }
+        ]
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/cards.plugin.ts",
+        "line": 21,
+        "sha256": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "DELETE",
+          "path": "/boards/:boardId/custom-fields/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/boards/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/boards/:id/background",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/boards/:id/members/:memberId",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/cards/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/checklists/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/comments/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/lists/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/saved-searches/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:boardId/checklists/catalog",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:boardId/custom-fields",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/activity",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/card-types",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/lists/archived",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/views",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/views/:viewId/relations",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:cardId/contexts",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:cardId/extensions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/archive-reference",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/comment-email",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/dependencies",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/dependencies/history",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/dependencies/impact",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/details",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/execution",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/execution/knowledge-consistency",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/execution/knowledge-impact",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/facets",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/impact",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/plugins",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/revisions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/succession",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/type",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/cards/:id/watches",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/lists/:id/cards/archived",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/saved-searches",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/search",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/search/advanced",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:boardId/checklists/catalog",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:boardId/custom-fields",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/activity",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/card-types",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/lists/archived",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/views",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/views/:viewId/relations",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:cardId/contexts",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:cardId/extensions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/archive-reference",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/comment-email",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/dependencies",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/dependencies/history",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/dependencies/impact",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/details",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/execution",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/execution/knowledge-consistency",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/execution/knowledge-impact",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/facets",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/impact",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/plugins",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/revisions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/succession",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/type",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/watches",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/lists/:id/cards/archived",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/saved-searches",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/search",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/search/advanced",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:boardId/custom-fields/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:id/close",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:id/reopen",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:id/views",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:id/views/structured/cards/:cardId/parent",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:cardId/contexts",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/dependencies",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/execution",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/facets/:facet",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/impact",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/plugins",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/plugins/:pluginId/fields",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/prompt-notifications/read",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/template",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/type",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/checklists/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/comments/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/lists/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:boardId/custom-fields",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/background",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/copy",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/lists",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/members",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/watch/toggle",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:cardId/checklists",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:cardId/custom-fields/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/archive",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/assignee/toggle",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/assignees/:userId/toggle",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/attachments",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/checklist",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/comments",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/execution/knowledge-consistency",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/mirror",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/restore",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/runs",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/succession/successor",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/watch/toggle",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/copy",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/merge",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/move",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/checklists/:id/items",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/archive",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/cards",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/cards/archive-all",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/cards/move-all",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/cards/sort",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/copy",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/move",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/restore",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/lists/:id/watch/toggle",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/saved-searches",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        }
+      ]
+    },
+    {
+      "id": "codex-ide",
+      "name": "Codex na Orbita",
+      "version": "2.4.0",
+      "description": "Reconciliação de demandas e contexto, histórico de cards e execução de código pelo Forge a partir do card.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "ai"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "codex.ide",
+          "name": "Conversar com Codex",
+          "permissions": [
+            "codex.ide.read",
+            "codex.ide.write"
+          ]
+        },
+        {
+          "id": "codex.ide.full",
+          "name": "Permitir acesso completo do Codex ao servidor",
+          "permissions": [
+            "codex.ide.full"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.plugin.ts",
+        "line": 2,
+        "sha256": "13d2c111d291b845ceaf4ca3e54e8fbea27cf6b89c528f717094b67489fb4eb1"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/codex-ide/activity",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/codex-ide/autorun",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/codex-ide/card-autorun-queue",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/codex-ide/cards/:id/facet-proposals",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/codex-ide/catalog",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/codex-ide/facet-backfill",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/codex-ide/reconcile-run/:runId",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/codex-ide/reconciliation-models",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/codex-ide/reconciliations",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/codex-ide/sessions",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/codex-ide/sessions/:id",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex-ide/activity",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex-ide/autorun",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex-ide/card-autorun-queue",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex-ide/cards/:id/facet-proposals",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex-ide/catalog",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex-ide/facet-backfill",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex-ide/reconcile-run/:runId",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex-ide/reconciliation-models",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex-ide/reconciliations",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex-ide/sessions",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/codex-ide/sessions/:id",
+          "availability": "available",
+          "permission": "codex.ide.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/codex-ide/autorun",
+          "availability": "available",
+          "permission": "codex.ide.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/codex-ide/cards/:id/facet-proposal",
+          "availability": "available",
+          "permission": "codex.ide.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/codex-ide/cards/:id/facet-proposals/:proposalId/accept",
+          "availability": "available",
+          "permission": "codex.ide.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/codex-ide/cards/:id/facet-proposals/:proposalId/reject",
+          "availability": "available",
+          "permission": "codex.ide.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/codex-ide/facet-backfill/apply",
+          "availability": "available",
+          "permission": "codex.ide.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/codex-ide/facet-backfill/generate",
+          "availability": "available",
+          "permission": "codex.ide.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/codex-ide/reconcile-cards",
+          "availability": "available",
+          "permission": "codex.ide.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/codex-ide/reconcile-run",
+          "availability": "available",
+          "permission": "codex.ide.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/codex-ide/sessions",
+          "availability": "available",
+          "permission": "codex.ide.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/codex-ide/sessions/:id/action",
+          "availability": "available",
+          "permission": "codex.ide.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/codex-ide/sessions/:id/turn",
+          "availability": "available",
+          "permission": "codex.ide.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PUT",
+          "path": "/codex-ide/reconciliation-models",
+          "availability": "available",
+          "permission": "codex.ide.write",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "compliance",
+      "name": "Declarações e conflitos",
+      "version": "1.0.0",
+      "description": "Declarações de relações e tratamento de conflitos de interesse.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.compliance.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.compliance.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.compliance.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "compliance",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "disclosure": {
+            "label": "Declaração",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "relationship_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "related_resource_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "related_resource_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "expires_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "relationship_type",
+                "statement"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          },
+          "case": {
+            "label": "Caso de conformidade",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "resolution": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "decision_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "disclosure_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                }
+              },
+              "required": [
+                "reason"
+              ]
+            },
+            "initial": "open",
+            "transitions": {
+              "open": [
+                "in_review"
+              ],
+              "in_review": [
+                "resolved",
+                "dismissed"
+              ]
+            },
+            "immutable": [
+              "resolved",
+              "dismissed"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "deadlines",
+      "name": "Prazos e SLA",
+      "version": "1.0.0",
+      "description": "Relógios configuráveis com pausa, retomada e prorrogação.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.deadlines.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.deadlines.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.deadlines.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "deadlines",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "clock": {
+            "label": "Prazo",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "duration_days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3660
+                },
+                "started_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "due_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "paused_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "target_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "target_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                }
+              },
+              "required": [
+                "duration_days"
+              ]
+            },
+            "initial": "running",
+            "transitions": {
+              "running": [
+                "paused",
+                "completed"
+              ],
+              "paused": [
+                "running",
+                "completed"
+              ]
+            },
+            "immutable": [
+              "completed"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "documents",
+      "name": "Documentos versionados",
+      "version": "1.0.0",
+      "description": "Arquivos, verificações de integridade e revisão de anonimização.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": true,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.documents.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.documents.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.documents.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "documents",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "document": {
+            "label": "Documento",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "file_name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "mime_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "size_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8388608
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "variant": {
+                  "enum": [
+                    "original",
+                    "anonymized"
+                  ]
+                },
+                "source_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "source_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "related_record_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "related_record_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "file_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "scan_status": {
+                  "enum": [
+                    "clean",
+                    "not_configured"
+                  ]
+                }
+              },
+              "required": [
+                "file_name",
+                "mime_type",
+                "size_bytes",
+                "sha256",
+                "variant",
+                "file_revision",
+                "scan_status"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ],
+            "sensitiveAttachments": true,
+            "resourceScoped": true,
+            "managePermission": "plugin.documents.manage"
+          },
+          "review": {
+            "label": "Revisão independente",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "document_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "document_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "decision": {
+                  "enum": [
+                    "approved",
+                    "rejected"
+                  ]
+                },
+                "checks": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "boolean"
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                }
+              },
+              "required": [
+                "document_id",
+                "document_revision",
+                "decision",
+                "checks",
+                "reason"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ],
+            "resourceScoped": true,
+            "managePermission": "plugin.documents.manage"
+          }
+        }
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "environment-management",
+      "name": "Operações da plataforma",
+      "version": "1.1.0",
+      "description": "Inventário, monitoramento, provisionamento e pipeline no runtime Workspace.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [
+        "platform-operations"
+      ],
+      "dependents": [
+        "platform-operations"
+      ],
+      "blockedBy": [],
+      "configurable": true,
+      "capabilities": [
+        {
+          "id": "environments.read",
+          "name": "Consultar ambientes e compatibilidade",
+          "permissions": [
+            "environments.read"
+          ]
+        },
+        {
+          "id": "environments.manage",
+          "name": "Preparar, validar e publicar atualizações de ambientes",
+          "permissions": [
+            "environments.manage"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/environment-management/environment-management.plugin.ts",
+        "line": 5,
+        "sha256": "a78385d5e1a9fad5838a990a9160db694a7b3b6eb55e28055880244c85e7590e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/environment-management",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/environment-management/ai-metrics",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/environment-management/jobs/:id",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/environment-management/jobs/:id/log",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/environment-management/overview",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/environment-management/provision/options",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/environment-management/provision/workspaces",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/environment-management/rag",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/environment-management/runtime",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/spider-operations",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/spider-operations/jobs/:id/demands",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/spider-operations/jobs/:id/logs",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/environment-management",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/environment-management/ai-metrics",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/environment-management/jobs/:id",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/environment-management/jobs/:id/log",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/environment-management/overview",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/environment-management/provision/options",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/environment-management/provision/workspaces",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/environment-management/rag",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/environment-management/runtime",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/spider-operations",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/spider-operations/jobs/:id/demands",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/spider-operations/jobs/:id/logs",
+          "availability": "available",
+          "permission": "environments.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/environment-management/applications/:id/actions",
+          "availability": "available",
+          "permission": "environments.manage",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/environment-management/jobs",
+          "availability": "available",
+          "permission": "environments.manage",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/environment-management/plans",
+          "availability": "available",
+          "permission": "environments.manage",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/environment-management/provision/environments",
+          "availability": "available",
+          "permission": "environments.manage",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/environment-management/provision/workspace-project",
+          "availability": "available",
+          "permission": "environments.manage",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/spider-operations/jobs/:id/actions",
+          "availability": "available",
+          "permission": "environments.manage",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/spider-operations/jobs/:id/demands/:demandId/approve",
+          "availability": "available",
+          "permission": "environments.manage",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "filesystem",
+      "name": "Arquivos do projeto",
+      "version": "1.0.0",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "filesystem.read",
+          "name": "Ler arquivos",
+          "permissions": [
+            "filesystem.read"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "read",
+          "name": "Ler arquivo",
+          "permissions": [
+            "filesystem.read"
+          ],
+          "requiredCapabilities": [
+            "filesystem.read"
+          ],
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/execution/registries.ts",
+        "line": 337,
+        "sha256": "8dbc7e0bb4e5c820c8a6a9c620c6cac26a1cb2b369aae723044f93cefe92bf95"
+      },
+      "sourceKind": "registered-factory",
+      "routePolicies": []
+    },
+    {
+      "id": "forms",
+      "name": "Formulários",
+      "version": "1.0.0",
+      "description": "Definições configuráveis, rascunhos e submissões versionadas.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.forms.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.forms.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.forms.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "forms",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "form": {
+            "label": "Formulário",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "schema": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "schema"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ],
+            "resourceScoped": true,
+            "managePermission": "plugin.forms.manage"
+          },
+          "submission": {
+            "label": "Resposta",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "form_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "form_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "answers": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "form_id",
+                "form_revision",
+                "answers"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "submitted"
+              ]
+            },
+            "immutable": [
+              "submitted"
+            ],
+            "resourceScoped": true,
+            "managePermission": "plugin.forms.manage"
+          }
+        }
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "labels",
+      "name": "Etiquetas de cartões",
+      "version": "1.0.0",
+      "description": "CRUD base de etiquetas reutilizável para identificar alterações e classificar cartões de projetos.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "labels.read",
+          "name": "Consultar etiquetas de cartões",
+          "permissions": [
+            "boards.read"
+          ]
+        },
+        {
+          "id": "labels.manage",
+          "name": "Gerenciar etiquetas de cartões",
+          "permissions": [
+            "boards.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/labels/labels.plugin.ts",
+        "line": 3,
+        "sha256": "f6a936067f1c8ec7f31ca134c4d3126a4011e38afef9073dfd4b5725b2e93236"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "DELETE",
+          "path": "/boards/:id/labels/:labelId",
+          "availability": "available",
+          "permission": "boards.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:id/labels/:labelId",
+          "availability": "available",
+          "permission": "boards.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/labels",
+          "availability": "available",
+          "permission": "boards.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:cardId/labels/:labelId/toggle",
+          "availability": "available",
+          "permission": "boards.write",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "notebooks",
+      "name": "Cadernos",
+      "version": "1.0.0",
+      "description": "Anotações pessoais e compartilháveis; o armazenamento e as permissões permanecem no Core.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar cadernos",
+          "permissions": [
+            "notebooks.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Gerenciar cadernos",
+          "permissions": [
+            "notebooks.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/notebooks.ts",
+        "line": 4,
+        "sha256": "728eea82c6d791773d4a556cca643ecc3814077b5211809b3dd5c6a54bae3d8d"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "platform-operations",
+      "name": "Operações da plataforma",
+      "version": "1.1.0",
+      "description": "Painéis administrativos nativos do Workspace para saúde, ambientes, RAG, economia de IA e publicação.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "parentPlugin": "environment-management",
+      "dependencies": [
+        "environment-management"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "platform-overview",
+            "label": "Visão da plataforma",
+            "href": "/overview",
+            "permission": "environments.read",
+            "group": {
+              "id": "platform",
+              "label": "Plataforma",
+              "order": 89
+            }
+          },
+          {
+            "id": "environments",
+            "label": "Ambientes",
+            "href": "/environments",
+            "permission": "environments.read",
+            "group": {
+              "id": "platform",
+              "label": "Plataforma",
+              "order": 90
+            }
+          },
+          {
+            "id": "environment-provisioning",
+            "label": "Provisionamento",
+            "href": "/provisioning",
+            "permission": "environments.manage",
+            "group": {
+              "id": "platform",
+              "label": "Plataforma",
+              "order": 91
+            }
+          },
+          {
+            "id": "rag-monitoring",
+            "label": "Monitoramento RAG",
+            "href": "/rag-monitoring",
+            "permission": "environments.read",
+            "group": {
+              "id": "platform",
+              "label": "Plataforma",
+              "order": 92
+            }
+          },
+          {
+            "id": "production-pipeline",
+            "label": "Pipeline Forge → Workspace",
+            "href": "/release-pipeline",
+            "permission": "environments.manage",
+            "group": {
+              "id": "platform",
+              "label": "Plataforma",
+              "order": 93
+            }
+          },
+          {
+            "id": "ai-economy",
+            "label": "Economia de IA",
+            "href": "/ai-economy",
+            "permission": "environments.read",
+            "group": {
+              "id": "platform",
+              "label": "Plataforma",
+              "order": 94
+            }
+          },
+          {
+            "id": "spider-operations",
+            "label": "Rastreios externos",
+            "href": "/spider-operations",
+            "permission": "environments.read",
+            "group": {
+              "id": "platform",
+              "label": "Plataforma",
+              "order": 95
+            }
+          },
+          {
+            "id": "architecture",
+            "label": "Arquitetura em tempo real",
+            "href": "/architecture",
+            "permission": "environments.read",
+            "group": {
+              "id": "platform",
+              "label": "Plataforma",
+              "order": 96
+            }
+          }
+        ]
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/environment-management/ai-economy.plugin.ts",
+        "line": 4,
+        "sha256": "51621634c9867d83f50b8a9c940ce2b44b907cef273a693efab327dd7b402a6c"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "policy-parameters",
+      "name": "Parâmetros versionados",
+      "version": "1.0.0",
+      "description": "Conjuntos de parâmetros publicados e referências congeladas.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.policy-parameters.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.policy-parameters.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.policy-parameters.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "policy-parameters",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "policy": {
+            "label": "Política de parâmetros",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "parameters": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "value": {},
+                      "minimum": {
+                        "type": "number"
+                      },
+                      "maximum": {
+                        "type": "number"
+                      },
+                      "source_reference": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "value"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "source_reference",
+                "parameters"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "privacy",
+      "name": "Privacidade",
+      "version": "1.0.0",
+      "description": "Inventário de tratamentos e acompanhamento de solicitações.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.privacy.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.privacy.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.privacy.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "privacy",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "activity": {
+            "label": "Atividade de tratamento",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "purpose": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "data_categories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "maxItems": 100,
+                  "uniqueItems": true
+                },
+                "subject_categories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "maxItems": 100,
+                  "uniqueItems": true
+                },
+                "legal_basis_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "retention_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "source_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "purpose",
+                "data_categories",
+                "subject_categories",
+                "legal_basis_reference",
+                "retention_reference"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          },
+          "request": {
+            "label": "Solicitação de titular",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "request_type": {
+                  "enum": [
+                    "access",
+                    "correction",
+                    "elimination",
+                    "portability",
+                    "revocation",
+                    "objection",
+                    "other"
+                  ]
+                },
+                "opaque_reference": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{2,10}-[0-9]{4,12}$"
+                },
+                "response_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                }
+              },
+              "required": [
+                "request_type",
+                "opaque_reference"
+              ]
+            },
+            "initial": "received",
+            "transitions": {
+              "received": [
+                "identity_verification",
+                "triage",
+                "blocked"
+              ],
+              "identity_verification": [
+                "triage",
+                "blocked"
+              ],
+              "triage": [
+                "in_review",
+                "blocked"
+              ],
+              "in_review": [
+                "response_ready",
+                "blocked"
+              ],
+              "response_ready": [
+                "in_review",
+                "completed",
+                "blocked"
+              ],
+              "blocked": [
+                "triage"
+              ]
+            },
+            "immutable": [
+              "completed"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "process-board",
+      "name": "Gestão de processos",
+      "version": "1.0.0",
+      "description": "Quadro único com grupos, fases e registros de processos fornecidos por plugins, sem duplicar dados de negócio.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records",
+        "structured-view"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar quadros de processos",
+          "permissions": [
+            "plugin.process-board.read",
+            "views.structured.use"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/process-board/process-board.plugin.ts",
+        "line": 4,
+        "sha256": "62888ebc28efd33b9d717b7af674df091dd50eeb8b83c1e95f004d73e4b0521c"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "project-boards",
+      "name": "Criação de projetos e quadros",
+      "version": "1.1.0",
+      "description": "Criação e cópia de quadros e cadastro de projetos, independente da IA e dos quadros fornecidos por outros plugins.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "boards",
+          "name": "Criar quadros",
+          "permissions": [
+            "boards.write"
+          ]
+        },
+        {
+          "id": "projects",
+          "name": "Cadastrar projetos",
+          "permissions": [
+            "projects.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/project-boards/project-boards.plugin.ts",
+        "line": 5,
+        "sha256": "59ccf51f1c66920afeab2b2de7c7148ade012106030c780b2e2e1c61c91d8bd3"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "prompts",
+      "name": "Prompts",
+      "version": "1.0.0",
+      "description": "Base reutilizável de sessões, histórico, contexto, ferramentas, streaming e métricas de prompts.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [
+        "workspace-prompt"
+      ],
+      "dependents": [
+        "workspace-prompt"
+      ],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar sessões de prompts",
+          "permissions": [
+            "plugin.prompts.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Enviar prompts",
+          "permissions": [
+            "plugin.prompts.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/prompts/prompts.plugin.ts",
+        "line": 1,
+        "sha256": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/cards/:id/prompt-runs",
+          "availability": "available",
+          "permission": "boards.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/cards/:id/prompt-runs",
+          "availability": "available",
+          "permission": "boards.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/boards/:id/prompt-settings",
+          "availability": "available",
+          "permission": "boards.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/cards/:id/prompt-settings",
+          "availability": "available",
+          "permission": "boards.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/prompt-runs",
+          "availability": "available",
+          "permission": "boards.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/prompt-runs/:runId/answer",
+          "availability": "available",
+          "permission": "boards.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/prompt-runs/:runId/cancel",
+          "availability": "available",
+          "permission": "boards.write",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "record-cards",
+      "name": "Cartões de registros",
+      "version": "1.0.0",
+      "description": "Comentários, anexos, checklist e datas nativos para registros de plugins, com acesso validado no registro original.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records",
+        "cards"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar cartões de registros",
+          "permissions": [
+            "plugin.record-cards.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Colaborar nos cartões de registros",
+          "permissions": [
+            "plugin.record-cards.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
+        "line": 10,
+        "sha256": "196fe8815da3c41f6db3c3ffbd1fcf3f41b04de3c149206670838f2bd500afc2"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/record-cards/:plugin/records/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/record-cards/boards/:board",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/record-cards/mine",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/record-cards/:plugin/records/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/record-cards/boards/:board",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/record-cards/mine",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/record-cards/:plugin/records/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/record-cards/boards/:board/templates/:template",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        }
+      ]
+    },
+    {
+      "id": "reference-library",
+      "name": "Biblioteca de referências",
+      "version": "1.0.0",
+      "description": "Documentos, diretrizes e taxonomias com publicação versionada.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.reference-library.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.reference-library.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.reference-library.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "reference-library",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "document": {
+            "label": "Documento",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000
+                },
+                "source_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "authority": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "topics": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "maxItems": 100,
+                  "uniqueItems": true
+                },
+                "valid_from": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "valid_until": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "content",
+                "source_reference"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          },
+          "guideline": {
+            "label": "Diretriz",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000
+                },
+                "source_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "topics": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "maxItems": 100,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "content",
+                "source_reference"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "settings",
+      "name": "Configurações",
+      "version": "1.0.0",
+      "description": "Base agnóstica para descobrir e apresentar configurações compartilhadas e módulos de configuração dos produtos.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [
+        "workspace-settings"
+      ],
+      "dependents": [
+        "workspace-settings"
+      ],
+      "blockedBy": [],
+      "configurable": true,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar configurações",
+          "permissions": [
+            "settings.read"
+          ]
+        },
+        {
+          "id": "manage",
+          "name": "Administrar configurações",
+          "permissions": [
+            "settings.manage"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "settings": [
+          {
+            "id": "shared",
+            "label": "Configurações compartilhadas",
+            "scope": "account",
+            "host": "/profile"
+          }
+        ]
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/settings.ts",
+        "line": 4,
+        "sha256": "ae1e0e54f5301d8a166d8f2ffd584ac519de20613b65b4507f8634d3080d0b54"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "software-development",
+      "name": "Desenvolvimento de software",
+      "version": "1.0.0",
+      "description": "Tipo de cartão para demandas de software, com execução e versionamento.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "cards"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [],
+      "actions": [],
+      "contributions": {
+        "cardTypes": [
+          {
+            "id": "software-development",
+            "name": "Desenvolvimento de software",
+            "description": "Demandas de desenvolvimento, execução e versionamento.",
+            "slots": [
+              "development.git",
+              "development.template"
+            ]
+          }
+        ],
+        "cardLayouts": [
+          {
+            "id": "software-development.card",
+            "name": "Desenvolvimento de software",
+            "slots": [
+              "development.git",
+              "development.template"
+            ],
+            "fields": [
+              {
+                "key": "role",
+                "label": "Função do cartão",
+                "type": "select",
+                "maxLength": 10,
+                "showOnCard": true,
+                "childDefault": "executable",
+                "options": [
+                  {
+                    "value": "executable",
+                    "label": "Executável",
+                    "color": "blue"
+                  },
+                  {
+                    "value": "context",
+                    "label": "Contexto",
+                    "color": "purple",
+                    "blocksExecution": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/software-development/software-development.plugin.ts",
+        "line": 2,
+        "sha256": "ce9ba633a788a18088f20a413201b1ffe5700ff9312fd83abb65ed3fbf6524de"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/execution/catalog",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/execution/context/:queue/:id",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/execution/discoveries/:queue/:id",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/execution/runs/:id",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/execution/catalog",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/execution/context/:queue/:id",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/execution/discoveries/:queue/:id",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/execution/runs/:id",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/execution/runs/:id/cancel",
+          "availability": "available",
+          "permission": "execution.write",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "structured-view",
+      "name": "Gestão estruturada",
+      "version": "1.0.0",
+      "description": "Lista de demandas, filtros salvos, hierarquia de contextos e detalhes em modal centralizado.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [
+        "process-board"
+      ],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [],
+      "actions": [],
+      "contributions": {
+        "boardViews": [
+          {
+            "id": "structured",
+            "name": "Gestão estruturada",
+            "renderer": "structured",
+            "permission": "views.structured.use"
+          }
+        ],
+        "cardLayouts": [],
+        "cardTypes": []
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/board-views/board-view.plugins.ts",
+        "line": 8,
+        "sha256": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "terms",
+      "name": "Termos e aceites",
+      "version": "1.0.0",
+      "description": "Publicação de termos e histórico de aceite por usuário.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.terms.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.terms.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.terms.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "terms",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "term": {
+            "label": "Termo",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000
+                },
+                "source_reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "content"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "vault",
+      "name": "Cofre",
+      "version": "1.1.0",
+      "description": "Credenciais privadas criptografadas, organizadas por nome. Anotações pertencem ao plugin Caderno; variáveis de ambiente pertencem ao subplugin Cofre do Workspace.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [
+        "workspace-vault"
+      ],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar o Cofre",
+          "permissions": [
+            "vault.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Editar o Cofre",
+          "permissions": [
+            "vault.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/vault/vault.plugin.ts",
+        "line": 6,
+        "sha256": "faaeea9872be62c1edb7b49e7d5a9df17685c9d3d9a332d9fdf1e047ad972814"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "DELETE",
+          "path": "/vault/:id",
+          "availability": "available",
+          "permission": "vault.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/backups/vault",
+          "availability": "available",
+          "permission": "backups.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/vault",
+          "availability": "available",
+          "permission": "vault.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/vault/:id",
+          "availability": "available",
+          "permission": "vault.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/vault/constants",
+          "availability": "available",
+          "permission": "vault.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/backups/vault",
+          "availability": "available",
+          "permission": "backups.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/vault",
+          "availability": "available",
+          "permission": "vault.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/vault/:id",
+          "availability": "available",
+          "permission": "vault.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/vault/constants",
+          "availability": "available",
+          "permission": "vault.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "PATCH",
+          "path": "/vault/:id",
+          "availability": "available",
+          "permission": "vault.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/backups/vault",
+          "availability": "available",
+          "permission": "backups.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/backups/vault/:archive/restore",
+          "availability": "available",
+          "permission": "backups.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/backups/vault/:archive/upload",
+          "availability": "available",
+          "permission": "backups.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/backups/vault/cloud/:copyId/download",
+          "availability": "available",
+          "permission": "backups.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/vault",
+          "availability": "available",
+          "permission": "vault.write",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "versioned-records",
+      "name": "Registros versionados",
+      "version": "1.0.0",
+      "description": "Histórico imutável, referências a versões e operações idempotentes para extensões.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "workspaces"
+      ],
+      "children": [],
+      "dependents": [
+        "process-board",
+        "record-cards",
+        "reference-library",
+        "policy-parameters",
+        "terms",
+        "assessments",
+        "privacy",
+        "compliance",
+        "forms",
+        "workflows",
+        "deadlines",
+        "documents",
+        "audit-history"
+      ],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 88,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/extensions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/:plugin/me/records/:kind",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/:plugin/records/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/:plugin/records/:id/attachments/:revision/:attachmentId",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/:plugin/records/:id/versions/:revision/snapshot",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/:plugin/workspaces/:workspace/access",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/:plugin/workspaces/:workspace/records",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/:plugin/workspaces/:workspace/summary",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/audit-history",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/extensions/documents/records/:id/files/:revision",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/:plugin/me/records/:kind",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/:plugin/records/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/:plugin/records/:id/attachments/:revision/:attachmentId",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/:plugin/records/:id/versions/:revision/snapshot",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/:plugin/workspaces/:workspace/access",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/:plugin/workspaces/:workspace/records",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/:plugin/workspaces/:workspace/summary",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/audit-history",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/extensions/documents/records/:id/files/:revision",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/extensions/:plugin/records/:id/links",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/extensions/:plugin/records/:id/transitions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/extensions/:plugin/records/:id/versions",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/extensions/:plugin/workspaces/:workspace/records",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/extensions/documents/workspaces/:workspace/files",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/extensions/terms/records/:id/acceptances",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        }
+      ]
+    },
+    {
+      "id": "workflows",
+      "name": "Processos e triagem",
+      "version": "1.0.0",
+      "description": "Fluxos configuráveis, protocolos, revisões e pedidos de complemento.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [
+        "versioned-records"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar registros",
+          "permissions": [
+            "plugin.workflows.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Criar e revisar registros",
+          "permissions": [
+            "plugin.workflows.write"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publicar e concluir registros",
+          "permissions": [
+            "plugin.workflows.publish"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "workflows",
+            "href": "/extensions",
+            "label": "Extensões"
+          }
+        ],
+        "recordKinds": {
+          "definition": {
+            "label": "Definição de fluxo",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "states": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "maxItems": 100,
+                  "uniqueItems": true
+                },
+                "initial_state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "transitions": {
+                  "type": "array",
+                  "maxItems": 500,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "to": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      }
+                    },
+                    "required": [
+                      "from",
+                      "to"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "states",
+                "initial_state",
+                "transitions"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          },
+          "process": {
+            "label": "Processo",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "definition_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "definition_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "current_state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "protocol": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "target_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "target_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                }
+              },
+              "required": [
+                "definition_id",
+                "definition_revision"
+              ]
+            },
+            "initial": "active",
+            "transitions": {
+              "active": [
+                "completed"
+              ]
+            },
+            "immutable": [
+              "completed"
+            ]
+          },
+          "review": {
+            "label": "Revisão de triagem",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "process_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "outcome": {
+                  "enum": [
+                    "pending",
+                    "ready",
+                    "human_review"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "checks": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "required": [
+                "process_id",
+                "outcome",
+                "reason",
+                "checks"
+              ]
+            },
+            "initial": "draft",
+            "transitions": {
+              "draft": [
+                "published"
+              ]
+            },
+            "immutable": [
+              "published"
+            ]
+          },
+          "followup": {
+            "label": "Pedido de complemento",
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "process_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "responsible_user_id": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                },
+                "due_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "response": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                }
+              },
+              "required": [
+                "process_id",
+                "reason",
+                "responsible_user_id",
+                "due_at"
+              ]
+            },
+            "initial": "open",
+            "transitions": {
+              "open": [
+                "responded"
+              ],
+              "responded": [
+                "returned",
+                "resolved"
+              ],
+              "returned": [
+                "responded"
+              ]
+            },
+            "immutable": [
+              "resolved"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/records/catalog.ts",
+        "line": 62,
+        "sha256": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "workspace-branding",
+      "name": "Identidade visual de workspace",
+      "version": "1.0.0",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+        "line": 12,
+        "sha256": "1947a501ed5738b9135478ac87bf05c0aac4866a73d509e2d8e24e29738b7eed"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "GET",
+          "path": "/public/workspace-branding/host",
+          "availability": "available",
+          "permission": null,
+          "admission": "public"
+        },
+        {
+          "method": "HEAD",
+          "path": "/public/workspace-branding/host",
+          "availability": "available",
+          "permission": "root.only",
+          "admission": "session-and-permission"
+        }
+      ]
+    },
+    {
+      "id": "workspace-cards",
+      "name": "Cartões do Workspace",
+      "version": "1.0.0",
+      "description": "Especialização de gestão e desenvolvimento de demandas, com despacho de execução ao Forge.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "parentPlugin": "cards",
+      "dependencies": [
+        "cards"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [],
+      "actions": [],
+      "contributions": {
+        "cardTypes": [
+          {
+            "id": "workspace-demand",
+            "name": "Demanda do Workspace",
+            "description": "Demanda com facetas de gestão e desenvolvimento no mesmo cartão.",
+            "slots": [
+              "workspace.management",
+              "workspace.development",
+              "workspace.forge"
+            ]
+          }
+        ],
+        "cardLayouts": [
+          {
+            "id": "workspace-demand.facets",
+            "name": "Demanda do Workspace",
+            "slots": [
+              "workspace.management",
+              "workspace.development",
+              "workspace.forge"
+            ],
+            "fields": [
+              {
+                "key": "goal",
+                "label": "Objetivo",
+                "type": "textarea",
+                "maxLength": 4000,
+                "showOnCard": true
+              },
+              {
+                "key": "requirements",
+                "label": "Requisitos e critérios de aceite",
+                "type": "textarea",
+                "maxLength": 12000
+              },
+              {
+                "key": "forge_execution_id",
+                "label": "Execução Forge vinculada",
+                "type": "text",
+                "maxLength": 200
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/workspace-cards.plugin.ts",
+        "line": 21,
+        "sha256": "deb020535330374c1dfa3824308f3fa203b7174f681b1ec85776446e0b189dc0"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "workspace-prompt",
+      "name": "Workspace Prompt",
+      "version": "1.0.0",
+      "description": "Especialização de codificação, goals, contexto técnico, execuções e feedbacks do Workspace.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "parentPlugin": "prompts",
+      "dependencies": [
+        "prompts",
+        "ai"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [
+        {
+          "id": "workspace.read",
+          "name": "Consultar prompts técnicos",
+          "permissions": [
+            "ai.read"
+          ]
+        },
+        {
+          "id": "workspace.write",
+          "name": "Executar prompts técnicos",
+          "permissions": [
+            "ai.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/prompts/prompts.plugin.ts",
+        "line": 16,
+        "sha256": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "workspace-settings",
+      "name": "Configurações do Workspace",
+      "version": "1.0.0",
+      "description": "Configurações do ambiente de desenvolvimento, predição e execução do produto Workspace.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "parentPlugin": "settings",
+      "dependencies": [
+        "settings"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": false,
+      "capabilities": [],
+      "actions": [],
+      "contributions": {
+        "settings": [
+          {
+            "id": "workspace-runtime",
+            "label": "Ambiente Workspace",
+            "description": "Controles de predição e execução desta instalação.",
+            "scope": "instance",
+            "href": "/profile?tab=integrations"
+          },
+          {
+            "id": "workspace-preferences",
+            "label": "Preferências Workspace",
+            "description": "Preferências de IA e interface da conta.",
+            "scope": "account",
+            "href": "/profile?tab=settings"
+          }
+        ]
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/workspace-settings.ts",
+        "line": 3,
+        "sha256": "a4699a57659cef778e304b303788245aba2ce1d7a5c3b7948f216b876f204309"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "workspace-vault",
+      "name": "Cofre do Workspace",
+      "version": "1.0.0",
+      "description": "Vincula credenciais do Cofre a nomes de variáveis de ambiente isoladas por Workspace.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "parentPlugin": "workspaces",
+      "dependencies": [
+        "workspaces",
+        "vault"
+      ],
+      "children": [],
+      "dependents": [],
+      "blockedBy": [],
+      "configurable": true,
+      "capabilities": [
+        {
+          "id": "read",
+          "name": "Consultar variáveis do Workspace",
+          "permissions": [
+            "plugin.workspace-vault.read"
+          ]
+        },
+        {
+          "id": "write",
+          "name": "Configurar variáveis do Workspace",
+          "permissions": [
+            "plugin.workspace-vault.write"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {},
+      "source": {
+        "path": "workspace/app/apps/api/src/plugins/workspace-vault.ts",
+        "line": 3,
+        "sha256": "1278cc3e481880dd963eac88a9b9df8b6182188962ad586a37a7a4fbda601fc8"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": []
+    },
+    {
+      "id": "workspaces",
+      "name": "Grupos",
+      "version": "1.0.0",
+      "description": "Grupos organizam quadros e membros com permissões do RBAC central.",
+      "status": "active",
+      "enabled": true,
+      "configuredEnabled": true,
+      "dependencies": [],
+      "children": [
+        "workspace-vault"
+      ],
+      "dependents": [
+        "process-board",
+        "record-cards",
+        "workspace-vault",
+        "versioned-records",
+        "reference-library",
+        "policy-parameters",
+        "terms",
+        "assessments",
+        "privacy",
+        "compliance",
+        "forms",
+        "workflows",
+        "deadlines",
+        "documents",
+        "audit-history"
+      ],
+      "blockedBy": [],
+      "configurable": true,
+      "capabilities": [
+        {
+          "id": "workspaces.read",
+          "name": "Visualizar grupos",
+          "permissions": [
+            "workspaces.read"
+          ]
+        },
+        {
+          "id": "workspaces.write",
+          "name": "Criar grupos",
+          "permissions": [
+            "workspaces.write"
+          ]
+        },
+        {
+          "id": "workspaces.manage",
+          "name": "Administrar compartilhamento",
+          "permissions": [
+            "workspaces.manage"
+          ]
+        }
+      ],
+      "actions": [],
+      "contributions": {
+        "navigation": [
+          {
+            "id": "workspaces",
+            "label": "Grupos",
+            "href": "/workspaces"
+          }
+        ],
+        "settings": [
+          {
+            "id": "workspaces",
+            "label": "Configurar grupos",
+            "href": "/workspaces"
+          }
+        ]
+      },
+      "source": {
+        "path": "workspace/app/apps/api/src/workspaces/workspaces.plugin.ts",
+        "line": 6,
+        "sha256": "c60642b1ab057943f67c67bfe55a2b0ad8722422f64fa18f31fa9eaa20e325b5"
+      },
+      "sourceKind": "static-declaration",
+      "routePolicies": [
+        {
+          "method": "DELETE",
+          "path": "/workspaces/:id/members/:user",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "DELETE",
+          "path": "/workspaces/:id/resources/:type/:resource",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/workspaces",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/workspaces/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/workspaces/:id/resource-options",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/workspaces/:id/resources",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/workspaces/:workspace/branding",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/workspaces/options",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/workspaces",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/workspaces/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/workspaces/:id/resource-options",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/workspaces/:id/resources",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/workspaces/:workspace/branding",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/workspaces/options",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/workspaces/:id",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/workspaces",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/workspaces/:id/boards",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/workspaces/:id/members",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/workspaces/:id/resources",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/workspaces/:workspace/branding/domain/verify",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PUT",
+          "path": "/workspaces/:workspace/branding",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "quadros-vinculados",
+      "pluginIds": [
+        "cards",
+        "project-boards",
+        "environment-management"
+      ],
+      "statement": "A criação de quadro exige project_environment_id de ambiente cadastrado e a permissão projects.write, além da autorização de quadro e do Grupo aplicável. A associação pertence ao projeto de ambiente.",
+      "sources": [
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "line": 282,
+          "sha256": "74700d092bbb4cea2ae682cd40cede46eff32270244d4981741cfa700d3dc237",
+          "status": "current"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "line": 287,
+          "sha256": "74700d092bbb4cea2ae682cd40cede46eff32270244d4981741cfa700d3dc237",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "ultimo-quadro-do-projeto",
+      "pluginIds": [
+        "cards",
+        "project-boards"
+      ],
+      "statement": "A exclusão de quadro exige o proprietário. A linha do projeto é bloqueada durante a contagem de quadros restantes, e o último quadro não pode ser excluído.",
+      "sources": [
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "line": 361,
+          "sha256": "74700d092bbb4cea2ae682cd40cede46eff32270244d4981741cfa700d3dc237",
+          "status": "current"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "line": 370,
+          "sha256": "74700d092bbb4cea2ae682cd40cede46eff32270244d4981741cfa700d3dc237",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "facetas-card-versionadas",
+      "pluginIds": [
+        "workspace-cards",
+        "cards"
+      ],
+      "statement": "Gestão e desenvolvimento são facetas independentes do mesmo cartão. A escrita exige revisão esperada e chave de solicitação, valida o conteúdo JSON, registra origem e preserva proveniência da reconciliação entre facetas.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/plugins/card-facet-store.ts",
+          "line": 56,
+          "sha256": "6b6413cb0629987fc349171b6978d91e1f9c0b1c13eac7bc61d7d76e32f88e46",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/card-facet-store.ts",
+          "line": 76,
+          "sha256": "6b6413cb0629987fc349171b6978d91e1f9c0b1c13eac7bc61d7d76e32f88e46",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "execucao-delegada-ao-forge",
+      "pluginIds": [
+        "software-development",
+        "codex-ide",
+        "workspace-cards"
+      ],
+      "statement": "Workspace coordena demandas de engenharia. A política permite o contexto de desenvolvimento ao Forge e Workspace, reservando a execução local de código ao Forge. A fila remota conserva a identidade da execução recebida.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+          "line": 4,
+          "sha256": "8430237123911581273c1097a8fd61004b7b86546a8642572a93a51a5300441d",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+          "line": 30,
+          "sha256": "8430237123911581273c1097a8fd61004b7b86546a8642572a93a51a5300441d",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+          "line": 69,
+          "sha256": "8b318f526eb8608d8734cd3fd1f69470722538399a55c4d39f733430498fd485",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "provisionamento-com-quadro",
+      "pluginIds": [
+        "environment-management",
+        "platform-operations"
+      ],
+      "statement": "A operação de provisionamento consulta a API de Workspace e recebe o identificador de quadro e projeto de ambiente. A identidade do ambiente é preservada na composição e controle dos projetos.",
+      "sources": [
+        {
+          "path": "workspace/app/apps/api/src/plugins/environment-management/runtime/provisioning.ts",
+          "line": 156,
+          "sha256": "eeab1db59430aa6daf24858c67d8261167db2518a44a0e47daaeb85e4b98ed04",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    }
+  ],
+  "fingerprint": "5581f3a25cacdebec87514b025071bf24c428fac03386a4c01e58ad5d44916f2",
+  "capturedAt": "2026-12-18T15:45:56.247Z"
+}

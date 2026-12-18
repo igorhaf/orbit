@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "architecture-registry-and-scaffold",
+  "revision": 2,
+  "previousDigest": "c4aaaf39126ba9798b8ddb4098ae5a4b5ee511d08da3aee3db8c493b848e6138",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T14:04:51.258Z",
+  "contentHash": "c78e0cf288055360d56dbee6ab41c8693a28a14db64f654a0bd9bc273eba047a",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-dependency-architecture-registry-and-scaffold",
+    "mode": "implementation",
+    "reviewFingerprint": "73ecaf6124e85436b604a9ddf50cf4413f26ddeedc79fe899b86de88b1d6ec2a",
+    "reviewedAt": "2026-12-18T14:04:50.342Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "0f811bc0981339ae566d9ef754885524957f3b2b412846d72fa2c3538c197777",
+    "requirementsHash": "2c8350d761e00b9d62621512b90acc44fe8471116b06917f2a32c4da94436f3d",
+    "acceptanceHash": "f21564864881cd3274f708e04bc95bb7f348cabb85fcf45d48ba950f6e5b532a",
+    "limitationsHash": "1848cce7d9632f5a0720d0bcf3348ae46f4a69dc7fb28b37e41fae973de831ee",
+    "checks": [
+      {
+        "id": "afa15f3d-6bd6-4c46-af69-67a43378fe8b",
+        "evidenceHash": "58b90ed2df9721b8d09d28763376502116e61f9e97133abe16c782d967e60033",
+        "executedAt": "2026-12-18T14:04:50.336Z",
+        "sourceFingerprint": "d470e4b10a6f3272a87dec866caca359be9af771fc4c41548eeb349baf4773e6",
+        "status": "passed"
+      }
+    ],
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "df072bd2652ec287b5cbb08ab4c89158db500389ac5b159eea23e333c3f37d7c",
+    "runtime": "all-explicit",
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "capturedAt": "2026-12-18T13:53:07.453Z"
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/architecture/check-goal-coverage.mjs",
+      "hash": "bf1a2f94245b0937e2723d0e67a2671836270469a6d31a531327b681671584b8",
+      "previousHash": "bf1a2f94245b0937e2723d0e67a2671836270469a6d31a531327b681671584b8",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "hash": "d6929500896a61028ef0c15eb92c4bcce74b01a845fe314af66b17269cc50603",
+      "previousHash": "d799618c9bac0a3c3ed5c7fc39c5cc6f901e605dc28453b16f59b1d11aee91cc",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/generate-diagrams.mjs",
+      "hash": "a62cc884cae91f63f535790b98296802a547b04d323bf0d1d621793dd098b80f",
+      "previousHash": "a62cc884cae91f63f535790b98296802a547b04d323bf0d1d621793dd098b80f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "hash": "7384e70f6db6d5b1fa9187e7a7396bc8821e1458bba1e16ac3243f2cb513a46f",
+      "previousHash": "cf6e73091ead9f36e0fe0a01e1b1e6ab71783dbdf7ac3bfa11caf2917c888c7e",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "hash": "a32ea5af03baaf96ff6c360ad858e99e400a23b0c1322d9567b314cef61692d5",
+      "previousHash": "bf2631d8ce32758449cc6e37bfaecd866b58b855680a289a05e47fa4a9cb169e",
+      "change": "changed",
+      "contract": true
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
+      "hash": "8607d34ef02451b906e89748a0c379ecd5f72efc49ef074fa41fb239ff9ffb49"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_GATE_RECEIPT.json",
+      "hash": "fcaecc91b4cc38532c04d234afef1ac8ff140a1022ec1cb911fb891ee18c8aa2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_WORKFLOW_RECEIPT.json",
+      "hash": "0bb6b05e04b7a9aa418b7dc9a21a41c012dbd5a6610a6adc2a2ad62184a521f7"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
+      "hash": "dc23f7ab35e0b074a5987be8c045762685f43db9d1c232a4bb7a72dc39e43b52"
+    }
+  ],
+  "statements": [
+    "O Registry atual registra 124 componentes, 226 relações entre componentes e 25 vistas, incluindo os oito fluxos anexados. Os próprios componentes têm metadados de responsabilidade, interface, projeção, estado e evidência. A interface Workspace integra métricas federadas e observações de dependências do código por escopo de fonte.",
+    "O inventário determinístico associa 3329 nós de arquivo e 9080 arestas de imports, projeções e dependências declaradas. As 209 referências inicialmente não resolvidas na fonte canônica foram verificadas nas cópias projetadas com bytes idênticos. A matriz mantém os 67 requisitos e subseções, 104 sub-requisitos e 22 etapas integradas, com validações e pendências explícitas."
+  ],
+  "digest": "bb5c025a47e711f93a12c855bf40e710090cd3345adb97a9cef42db4e5bfe512"
+}

@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "runtime": "rumo",
+  "authority": "source-reviewed-functional-rules",
+  "rules": [
+    {
+      "id": "consentimento-nutricao",
+      "pluginIds": [
+        "rumo-nutrition",
+        "rumo-assistant"
+      ],
+      "statement": "A consulta nutricional sem consentimento ativo devolve coleções vazias. Escritas verificam autorização e consentimento do proprietário. Concessão e revogação de consentimento mantêm política versionada e auditoria.",
+      "sources": [
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts",
+          "line": 55,
+          "sha256": "f83f45381fad3016660df6b27f0d007e687bcab8d652161579d824a8d04b5637"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts",
+          "line": 99,
+          "sha256": "f83f45381fad3016660df6b27f0d007e687bcab8d652161579d824a8d04b5637"
+        }
+      ]
+    },
+    {
+      "id": "financas-consultivas",
+      "pluginIds": [
+        "rumo-finance",
+        "rumo-assistant"
+      ],
+      "statement": "A configuração financeira pertence ao proprietário e guarda credenciais cifradas. A classificação de transação é vinculada ao proprietário e identificador de item e transação. O agente financeiro é consultivo e recebe resultados autorizados das ferramentas.",
+      "sources": [
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
+          "line": 48,
+          "sha256": "284fc4199f69ffac07a0579398336a7e5f7077d74ae4ffaadd4f062873a45dd1"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
+          "line": 273,
+          "sha256": "284fc4199f69ffac07a0579398336a7e5f7077d74ae4ffaadd4f062873a45dd1"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
+          "line": 195,
+          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29"
+        }
+      ]
+    },
+    {
+      "id": "olx-sessao-e-notificacao",
+      "pluginIds": [
+        "rumo-olx",
+        "external-project-spider"
+      ],
+      "statement": "A sessão OLX é persistida cifrada por proprietário, com intervalo configurável de verificação. O probe utiliza contexto HTTP sem executar scripts, classifica respostas desconhecidas como unknown e notifica quando a sessão passa a expirada.",
+      "sources": [
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
+          "line": 45,
+          "sha256": "845331d90379d9323fe63bcb25b9beb9c9830872e1b71fa192e0886c3055f89f"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
+          "line": 60,
+          "sha256": "845331d90379d9323fe63bcb25b9beb9c9830872e1b71fa192e0886c3055f89f"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
+          "line": 65,
+          "sha256": "845331d90379d9323fe63bcb25b9beb9c9830872e1b71fa192e0886c3055f89f"
+        }
+      ]
+    },
+    {
+      "id": "olx-operacoes-idempotentes",
+      "pluginIds": [
+        "rumo-marketplace-cards",
+        "rumo-olx"
+      ],
+      "statement": "A fila de operações OLX exige confirmação explícita e identidade do proprietário; a chave request_id recupera a mesma operação e impede reaproveitamento para outro anúncio ou tipo. O anúncio deve pertencer ao proprietário.",
+      "sources": [
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts",
+          "line": 22,
+          "sha256": "d1a539db05275a2767cc3fc95eec297c40ae54df165498ded90a70932a6cfaff"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts",
+          "line": 24,
+          "sha256": "d1a539db05275a2767cc3fc95eec297c40ae54df165498ded90a70932a6cfaff"
+        }
+      ]
+    },
+    {
+      "id": "mercado-e-comparaveis",
+      "pluginIds": [
+        "rumo-marketplace-cards",
+        "rumo-olx"
+      ],
+      "statement": "O serviço organiza produtos e anúncios por proprietário e disponibiliza observações de preço com agregados regionais, incluindo mínimo, mediana e máximo. A prontidão de publicação é uma operação específica do anúncio.",
+      "sources": [
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts",
+          "line": 54,
+          "sha256": "8562c87d454362ddf631a53dd3328582e64053f70cb316854547e0e127bab55a"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts",
+          "line": 103,
+          "sha256": "8562c87d454362ddf631a53dd3328582e64053f70cb316854547e0e127bab55a"
+        }
+      ]
+    },
+    {
+      "id": "assistente-contexto-protegido",
+      "pluginIds": [
+        "rumo-assistant",
+        "rumo-nutrition",
+        "rumo-finance"
+      ],
+      "statement": "As conversas nutricionais e financeiras usam envelopes protegidos por campo. A sessão do assistente e o acesso ao agente especializado são autorizados antes de disponibilizar as ferramentas apropriadas.",
+      "sources": [
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
+          "line": 42,
+          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
+          "line": 44,
+          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
+          "line": 146,
+          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29"
+        }
+      ]
+    }
+  ]
+}

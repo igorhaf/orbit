@@ -39,6 +39,27 @@ if(process.argv.includes('--dictionary')){
   const detail=`${indent}  `;
   lines.push(`${detail}- Responsabilidade: ${node.responsibility}\n${detail}- Entrada esperada: ${node.interface.input}\n${detail}- Saída esperada: ${node.interface.output}\n${detail}- Proprietário: \`${node.ownership.module}\`${node.ownership.version?` (${node.ownership.version})`:''}; runtime ${node.ownership.runtime||'fonte compartilhada ou conceito de engenharia'}.\n${detail}- Implementação: \`${node.ownership.source}\`\n`);
   lines.push(`${detail}- Caminho hierárquico: ${title}\n${detail}- Contratos referenciados: ${node.contracts.length?node.contracts.map(x=>`\`${x}\``).join(', '):'ainda sem mapeamento individual'}\n${detail}- Dependências mapeadas: ${node.dependencies.length?node.dependencies.map(label).join(', '):'sem dependências individuais registradas'} (${node.dependencyCoverage})\n${detail}- Relações de entrada: ${node.incoming.map(label).join(', ')||'ausentes no fluxo registrado'}\n${detail}- Relações de saída e consumidores previstos: ${node.outgoing.map(label).join(', ')||'ausentes no fluxo registrado'}\n${detail}- Evidências e histórico de entregas: ${node.validationEvidence.length?node.validationEvidence.map(x=>`[${x.split('/').at(-1)}](<${x.replace('Data Doc/','')}>)`).join(', '):'ainda sem referência individual'}\n${detail}- Componentes de telemetria: ${node.instrumentation.components.join(', ')||'sem vínculo direto mapeado'}\n`);
+  lines.push(`${detail}- Composição: ${node.children.length?node.children.map(label).join(', '):'componente folha'}\n`);
+  lines.push(`${detail}- Regras arquiteturais aprovadas: ${node.fundamentalRules.join(' ')}\n`);
+  const code=node.codeDependencyEvidence;
+  if(code){
+    lines.push(`${detail}- Dependências de código observadas: ${code.files} arquivos no escopo, ${code.incoming} entradas, ${code.outgoing} saídas e ${code.internal} relações internas.\n`);
+    for(const edge of [...code.outgoingSample,...code.incomingSample])lines.push(`${detail}  - \`${edge.from}\` → \`${edge.to}\` (${edge.kind}).\n`);
+    const contracts=code.publicContracts;
+    if(contracts){
+      lines.push(`${detail}- Declarações de fonte: ${contracts.declarations} símbolos, ${contracts.types} interfaces/tipos, ${contracts.routes} rotas declaradas, ${contracts.schemaDeclarations} declarações de schema e ${contracts.plugins} definições de plugin no escopo.\n`);
+      for(const item of [...contracts.declarationSample,...contracts.routeSample,...contracts.schemaSample]){
+        const label=item.kind==='route'?`${item.method} ${item.path??'caminho dinâmico'}`:`${item.kind} ${item.name}`;
+        lines.push(`${detail}  - ${label} · \`${item.file}:${item.line}\`.\n`);
+      }
+      for(const plugin of contracts.pluginSample){
+        lines.push(`${detail}  - Plugin \`${plugin.id}\` ${plugin.version} em ${plugin.runtime} · \`${plugin.path}\`.\n`);
+        lines.push(`${detail}    - Dependências declaradas: ${plugin.dependencies?.join(', ')||'ausentes'}; permissões amostrais: ${plugin.permissions.join(', ')||'ausentes'}; capacidades: ${plugin.capabilities.join(', ')||'ausentes'}; ações: ${plugin.actions.map(action=>action.id).join(', ')||'ausentes'}; eventos: ${plugin.events.map(event=>event.type).join(', ')||'ausentes'}.\n`);
+      }
+      lines.push(`${detail}- Restrições observadas nas declarações: ${contracts.plugins?'As definições observadas registram dependências, permissões, schemas e eventos quando declarados; a disponibilidade efetiva usa o registry e as políticas do host.':'As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.'}\n`);
+    }
+  }
+  lines.push(`${detail}- Métricas disponíveis: ${node.instrumentation.components.length?'OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.':'Sem vínculo de telemetria individual registrado.'}\n`);
   for(const child of node.children)render(nodes[child],[...ancestors,node.label]);
  };
  for(const node of registry.nodes.filter(item=>item.parent===null))render(node);

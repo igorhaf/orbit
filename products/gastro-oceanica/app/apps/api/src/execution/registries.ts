@@ -158,6 +158,7 @@ export class PluginRegistry {
   getById(id:string){const plugin=this.items.get(id);if(!plugin)throw new Error(`Plugin não registrado: ${id}`);return plugin}
   private uninstalled=new Set<string>();
   private installationOverrides=new Map<string,boolean>();
+  private restrictedInstallations=new Set<string>();
   private assertCodeDevelopmentChainCanBeEnabled(id:string,enabled:boolean){
     if(!enabled)return;
     const visited=new Set<string>();
@@ -168,9 +169,31 @@ export class PluginRegistry {
     };
     visit(id);
   }
-  setInstalled(id:string,installed:boolean){this.getById(id);this.assertCodeDevelopmentChainCanBeEnabled(id,installed);this.installationOverrides.set(id,installed);if(installed)this.uninstalled.delete(id);else this.uninstalled.add(id)}
-  isInstalled(id:string){return this.items.has(id)&&!this.isHidden(id)}
-  private isHidden(id:string){const explicitlyInstalled=this.installationOverrides.get(id);return this.uninstalled.has(id)||!canExposeAiCodeDevelopmentPlugin(this.runtimeId,id)||!canExposeAssistiveAiPlugin(this.runtimeId,id)||!canExposeCentralIntegrationPlugin(this.runtimeId,id,explicitlyInstalled??(this.runtimeId==='dev'))||new Set((process.env.ORBIT_HIDDEN_PLUGINS||'').split(',').map(value=>value.trim()).filter(Boolean)).has(id)}
+  /** Host composition may register a plugin for compatibility without permitting installation. */
+  restrictInstallation(id:string){this.getById(id);this.restrictedInstallations.add(id);this.setInstalled(id,false)}
+  setInstalled(id:string,installed:boolean){
+    this.getById(id);
+    this.assertCodeDevelopmentChainCanBeEnabled(id,installed);
+    if(installed&&this.restrictedInstallations.has(id))throw new Error('Instalação indisponível neste ambiente.');
+    this.installationOverrides.set(id,installed);
+    if(installed)this.uninstalled.delete(id);else this.uninstalled.add(id);
+  }
+  private installationAllowed(id:string,explicitlyInstalled:boolean){
+    return !this.restrictedInstallations.has(id)&&canExposeAiCodeDevelopmentPlugin(this.runtimeId,id)&&
+      canExposeAssistiveAiPlugin(this.runtimeId,id)&&canExposeCentralIntegrationPlugin(this.runtimeId,id,explicitlyInstalled)&&
+      !(process.env.ORBIT_HIDDEN_PLUGINS||'').split(',').some(value=>value.trim()===id);
+  }
+  /** Declared code permitted by the host, including optional plugins not installed yet. */
+  installationCandidates(){return [...this.items.values()].filter(plugin=>this.installationAllowed(plugin.id,true))}
+  isInstalled(id:string,observed?:boolean){
+    if(!this.items.has(id))return false;
+    if(observed!==undefined)return observed&&this.installationAllowed(id,true);
+    return !this.isHidden(id);
+  }
+  isConfiguredEnabled(id:string){this.getById(id);return !this.disabled.has(id)}
+  private isHidden(id:string){
+    return this.uninstalled.has(id)||!this.installationAllowed(id,this.installationOverrides.get(id)??(this.runtimeId==='dev'));
+  }
   routePlugins(path:string){return [...this.items.values()].filter(plugin=>plugin.handlesRoute?.(path)).map(plugin=>plugin.id)}
   routePlugin(path:string){return this.routePlugins(path)[0]}
   dependencyChain(id:string,requireRegistered=true,trail:string[]=[]):string[]{
@@ -201,6 +224,7 @@ export class PluginRegistry {
     if(enabled)this.disabled.delete(id);else this.disabled.add(id)
   }
   list(){return [...this.items.values()].filter(plugin=>!this.isHidden(plugin.id))}
+  activePlugins(){return this.list().filter(plugin=>this.isEnabled(plugin.id))}
   recordAccessPolicies(targetPluginId:string,targetKind:string){
     return this.list().flatMap(plugin=>(plugin.recordAccessPolicies||[])
       .filter(policy=>(this.isEnabled(plugin.id)||policy.enforceWhenDisabled===true)
@@ -208,7 +232,7 @@ export class PluginRegistry {
   }
   getAction(pluginId:string,actionId:string):ActionDefinition{if(!this.isEnabled(pluginId))throw new Error(`O plugin ${pluginId} está desativado.`);const action=(this.getById(pluginId).actions||[]).find(item=>item.id===actionId);if(!action)throw new Error(`Action não registrada: ${pluginId}.${actionId}`);return action}
   getCapability(pluginId:string,capabilityId:string):CapabilityDefinition{if(!this.isEnabled(pluginId))throw new Error(`O plugin ${pluginId} está desativado.`);const capability=(this.getById(pluginId).capabilities||[]).find(item=>item.id===capabilityId);if(!capability)throw new Error(`Capability não registrada: ${pluginId}.${capabilityId}`);return capability}
-  connectionProviders(){return this.list().filter(plugin=>this.isEnabled(plugin.id)).flatMap(plugin=>plugin.connectionProvider?[{pluginId:plugin.id,...plugin.connectionProvider}]:[])}
+  connectionProviders(){return this.activePlugins().flatMap(plugin=>plugin.connectionProvider?[{pluginId:plugin.id,...plugin.connectionProvider}]:[])}
   validate(integration:Integration,permissions:string[]):PluginAction{
     noSecrets(integration.config);
     if(!this.isEnabled(integration.plugin))throw new Error(`O plugin ${integration.plugin} está desativado.`);
@@ -242,7 +266,7 @@ export class PluginRegistry {
   discover(permissions:readonly string[],allowedPlugins?:readonly string[]){
     const grants=new Set(permissions),allowed=allowedPlugins===undefined?null:new Set(allowedPlugins);
     const permits=(required:readonly string[]=[])=>grants.has('*')||required.every(permission=>grants.has(permission));
-    return this.list().filter(plugin=>this.isEnabled(plugin.id)&&(!allowed||allowed.has(plugin.id))).flatMap(plugin=>{
+    return this.activePlugins().filter(plugin=>!allowed||allowed.has(plugin.id)).flatMap(plugin=>{
       const capabilities=(plugin.capabilities||[]).filter(capability=>permits(capability.permissions));
       const accessible=new Set(capabilities.map(capability=>capability.id));
       const actions=(plugin.actions||[]).filter(action=>Boolean(action.execute)&&permits(action.permissions)&&(action.requiredCapabilities||[]).every(id=>accessible.has(id)))
@@ -252,7 +276,36 @@ export class PluginRegistry {
       return [{id,name,version,description,parentPlugin,dependencies:dependencies||[],capabilities,actions}];
     });
   }
-  catalog(){return this.list().map(p=>({id:p.id,name:p.name,version:p.version,description:p.description,parentPlugin:p.parentPlugin,children:this.list().filter(child=>child.parentPlugin===p.id).map(child=>child.id),blockedBy:this.blockedBy(p.id),dependents:this.dependents(p.id),status:this.disabled.has(p.id)?"disabled":this.isEnabled(p.id)?"active":"blocked",dependencies:p.dependencies||[],configuredEnabled:!this.disabled.has(p.id),enabled:this.isEnabled(p.id),configurable:Boolean(p.configurable||p.configuration?.length),capabilities:p.capabilities,actions:(p.actions||[]).map(({id,name,permissions,requiredCapabilities,inputSchema,outputSchema})=>({id,name,permissions,requiredCapabilities,inputSchema,outputSchema})),connectionProvider:p.connectionProvider,contributions:p.contributions||{}}))}
+  catalog(){
+    const plugins=this.list();
+    const children=new Map<string,string[]>();
+    const dependents=new Map<string,string[]>();
+    for(const plugin of plugins){
+      if(plugin.parentPlugin){
+        const values=children.get(plugin.parentPlugin)||[];
+        values.push(plugin.id);
+        children.set(plugin.parentPlugin,values);
+      }
+      for(const dependency of this.dependencyChain(plugin.id,false)){
+        if(dependency===plugin.id)continue;
+        const values=dependents.get(dependency)||[];
+        values.push(plugin.id);
+        dependents.set(dependency,values);
+      }
+    }
+    return plugins.map(plugin=>{
+      const enabled=this.isEnabled(plugin.id);
+      const configuredEnabled=!this.disabled.has(plugin.id);
+      return {
+        id:plugin.id,name:plugin.name,version:plugin.version,description:plugin.description,parentPlugin:plugin.parentPlugin,
+        children:children.get(plugin.id)||[],blockedBy:this.blockedBy(plugin.id),dependents:dependents.get(plugin.id)||[],
+        status:!configuredEnabled?'disabled':enabled?'active':'blocked',dependencies:plugin.dependencies||[],configuredEnabled,enabled,
+        configurable:Boolean(plugin.configurable||plugin.configuration?.length),capabilities:plugin.capabilities,
+        actions:(plugin.actions||[]).map(({id,name,permissions,requiredCapabilities,inputSchema,outputSchema})=>({id,name,permissions,requiredCapabilities,inputSchema,outputSchema})),
+        connectionProvider:plugin.connectionProvider,contributions:plugin.contributions||{},
+      };
+    });
+  }
 }
 
 export function resolvePluginRoute(registry: Pick<PluginRegistry, 'routePlugins' | 'isEnabled'>, path: string, hostOwner?:string) {

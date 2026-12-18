@@ -76,3 +76,15 @@ test('voice effort defaults to low and validates plugin-specific overrides',()=>
  for(const effort of ['low','medium','high'])assert.equal(configuration({...config,aiEffort:effort}).aiEffort,effort);
  assert.throws(()=>configuration({...config,aiEffort:'unsupported'}));
 });
+
+test('configuration ownership is enforced in the upsert when two accounts race to initialize',async()=>{
+ const statements:string[]=[];
+ const db={one:async(sql:string)=>{
+   statements.push(sql);
+   // The initial read sees no configuration; another account wins before the write.
+   return null;
+ }} as never;
+ const service=new AlexaOrbitService(db,{isEnabled:()=>true} as never,{} as never,{} as never);
+ await assert.rejects(service.save(owner,emptyConfiguration),/Configuração de outro usuário/);
+ assert.ok(statements.some(sql=>sql.includes('WHERE alexa_orbit_configuration.owner_id=excluded.owner_id RETURNING owner_id')));
+});

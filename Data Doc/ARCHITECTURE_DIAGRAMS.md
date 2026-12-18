@@ -494,12 +494,18 @@ flowchart LR
   projection["Source Projection\n(implemented)"]
   products["Product Registry\n(implemented)"]
   evals["Evals de agentes, modelos e contexto\n(partial)"]
+  api_supervisor["Supervisor de APIs de desenvolvimento\n(implemented)"]
+  dev["DEV\n(implemented)"]
+  prod["PROD\n(implemented)"]
   diff --> validation
   validation --> gate
   gate --> git
   git --> projection
   projection --> products
   validation --> evals
+  projection --> api_supervisor
+  api_supervisor --> dev
+  api_supervisor --> prod
   classDef implemented fill:#dcfff1,stroke:#22a06b,color:#172b4d
   classDef partial fill:#fff7d6,stroke:#f5cd47,color:#172b4d
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
@@ -510,6 +516,9 @@ flowchart LR
   class projection implemented
   class products implemented
   class evals partial
+  class api_supervisor implemented
+  class dev implemented
+  class prod implemented
 ```
 
 ## KR, OKE e Architecture Registry

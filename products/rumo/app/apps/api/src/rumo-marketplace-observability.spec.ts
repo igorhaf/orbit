@@ -10,7 +10,7 @@ test('Rumo agrega somente metadados do ledger OLX, respeita filtro e limita amos
   const db={query:async(sql:string,params:unknown[])=>{queries.push(sql);parameters.push(params);return queries.length===1?[{events:[],metrics:[]}]:[{events:[event],metrics:[metric]}]}} as unknown as Db;
   const result=await rumoNativeSnapshot(db,{component:'marketplace',hours:24});
   assert.equal(queries.length,2);
-  assert.deepEqual(parameters[1],[null,null,24]);
+  assert.deepEqual(parameters[1],[null,null,24,null]);
   assert.match(queries[1]!,/FROM rumo_sale_operation_events/);
   assert.match(queries[1]!,/FROM rumo_olx_message_events/);
   assert.match(queries[1]!,/LEFT JOIN rumo_marketplace_card_links/);

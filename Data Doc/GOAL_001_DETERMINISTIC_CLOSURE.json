@@ -1,73 +1,19 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-18T12:05:05.329236+00:00",
+  "capturedAt": "2026-12-18T14:26:57.256089+00:00",
   "matrix": "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
   "assessment": "Classificação de estratégia para fechamento de sub-requisitos, não estimativa ponderada de esforço nem garantia de consumo de tokens. A revisão técnica ainda é necessária nos itens determinísticos; resultados somente serão validados por evidência real. As seções principais podem conter outras condições que não se reduzem aos sub-requisitos.",
   "totalSubRequirements": 104,
-  "alreadyValidated": 71,
-  "remaining": 33,
+  "alreadyValidated": 85,
+  "remaining": 19,
   "counts": {
-    "predominantly-deterministic": 25,
-    "mixed": 6,
+    "predominantly-deterministic": 12,
+    "mixed": 5,
     "external-semantic": 2
   },
-  "remainingDeterministicPercent": 75.8,
-  "conditionalValidatedPercent": 92.3,
+  "remainingDeterministicPercent": 63.2,
+  "conditionalValidatedPercent": 93.3,
   "items": [
-    {
-      "id": "5.4",
-      "title": "Plugin Lifecycle",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Homologar instalação, inicialização, configuração e atualização completas por capacidade.",
-      "batch": "plugin-lifecycle"
-    },
-    {
-      "id": "5.6",
-      "title": "Capability Registry",
-      "status": "VALIDADO",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "",
-      "batch": "plugin-lifecycle"
-    },
-    {
-      "id": "5.7",
-      "title": "Host Adapter",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Completar fronteiras dos demais wrappers específicos.",
-      "batch": "plugin-lifecycle"
-    },
-    {
-      "id": "5.8",
-      "title": "Extension Points",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Homologar extensões opcionais de interface e eventos restantes.",
-      "batch": "plugin-lifecycle"
-    },
-    {
-      "id": "15.1",
-      "title": "Context Registry",
-      "status": "VALIDADO",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "",
-      "batch": "context-governance"
-    },
-    {
-      "id": "15.5",
-      "title": "Context Runtime",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Continuar a homologação de recuperação de todos os hosts autorizados.",
-      "batch": "context-governance"
-    },
     {
       "id": "15.7",
       "title": "Knowledge Bridge",
@@ -76,23 +22,6 @@
       "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
       "remaining": "Consumo pelos demais componentes.",
       "batch": "context-governance"
-    },
-    {
-      "id": "15.9",
-      "title": "Knowledge Retention",
-      "status": "VALIDADO",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "",
-      "batch": "context-governance"
-    },
-    {
-      "id": "15.10",
-      "title": "Discovery Journal",
-      "status": "VALIDADO",
-      "classification": "mixed",
-      "reason": "Descoberta em operação real, com revisão do conteúdo produzido.",
-      "remaining": ""
     },
     {
       "id": "15.11",
@@ -133,7 +62,7 @@
       "status": "PARCIAL",
       "classification": "mixed",
       "reason": "Relações estáticas podem ser extraídas; relações de domínio exigem interpretação.",
-      "remaining": "Descoberta e conciliação das dependências restantes de código/domínio."
+      "remaining": "Integrar relações semânticas e de domínio ainda não declaradas; dependências dinâmicas e eventos externos requerem outras evidências."
     },
     {
       "id": "39.1",
@@ -142,23 +71,6 @@
       "classification": "predominantly-deterministic",
       "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
       "remaining": "Consumo completo das dependências de demandas por OKE.",
-      "batch": "knowledge-governance"
-    },
-    {
-      "id": "39.2",
-      "title": "Conhecimento funcional",
-      "status": "PARCIAL",
-      "classification": "mixed",
-      "reason": "Extração de código e regras é automática; autoridade e significado de negócio exigem revisão.",
-      "remaining": "Catálogo funcional vigente por produto com regras e autoridade."
-    },
-    {
-      "id": "39.3",
-      "title": "Conhecimento arquitetural",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Completar estados, contratos e referências individuais.",
       "batch": "knowledge-governance"
     },
     {
@@ -180,15 +92,6 @@
       "batch": "observability"
     },
     {
-      "id": "44.2",
-      "title": "Dashboard consolidado",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Séries históricas, filtro quadro e tipo de operação, e navegação completa de indicadores.",
-      "batch": "observability"
-    },
-    {
       "id": "44.3",
       "title": "Observabilidade por Card",
       "status": "PARCIAL",
@@ -203,24 +106,6 @@
       "classification": "mixed",
       "reason": "Componentes e integração local determinísticos; algumas integrações externas exigem validação específica.",
       "remaining": "Integrações e telas assistivas restantes quando pertinentes."
-    },
-    {
-      "id": "50.3",
-      "title": "Análise de dependências",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Cobertura de dependências de código e camada.",
-      "batch": "local-tooling"
-    },
-    {
-      "id": "50.7",
-      "title": "Conciliação de código",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Extração e conciliação dos wrappers restantes.",
-      "batch": "local-tooling"
     },
     {
       "id": "50.13",
@@ -241,30 +126,12 @@
       "batch": "local-tooling"
     },
     {
-      "id": "51.7",
-      "title": "Migrations",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Comprovar universo de migrations de todos os produtos na revisão final.",
-      "batch": "regression-security"
-    },
-    {
       "id": "51.11",
       "title": "Regressão",
       "status": "PARCIAL",
       "classification": "predominantly-deterministic",
       "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
       "remaining": "Regressão final global pertinente.",
-      "batch": "regression-security"
-    },
-    {
-      "id": "51.12",
-      "title": "Segurança e permissões",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Matriz completa de rotas/especializações após evolução.",
       "batch": "regression-security"
     },
     {
@@ -282,33 +149,6 @@
       "classification": "predominantly-deterministic",
       "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
       "remaining": "Atualizar síntese de estado final.",
-      "batch": "delivery-evidence"
-    },
-    {
-      "id": "54.2",
-      "title": "Inventário arquitetural",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Completar estados, alterações e validação por componente.",
-      "batch": "delivery-evidence"
-    },
-    {
-      "id": "54.3",
-      "title": "Dicionário completo",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Completar contratos e dependências individuais.",
-      "batch": "delivery-evidence"
-    },
-    {
-      "id": "54.5",
-      "title": "Matriz de conciliação",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Consolidar todos os itens e justificativas finais.",
       "batch": "delivery-evidence"
     },
     {
@@ -339,5 +179,5 @@
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-18T13:20:54.031641+00:00"
+  "updatedAt": "2026-12-18T15:49:03.439965+00:00"
 }

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "runtime": "gastro-oceanica",
+  "authority": "source-reviewed-functional-rules",
+  "rules": [
+    {
+      "id": "unidade-escopo-administracao",
+      "pluginIds": [
+        "gastro-units",
+        "workspaces"
+      ],
+      "statement": "A administração de unidades exige ROOT. O contexto de unidade para usuário comum exige a associação de proprietário ou membro; a ausência de acesso resulta em rejeição.",
+      "sources": [
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/units-api.ts",
+          "line": 224,
+          "sha256": "d2b4eca3f1ae6a5241c9f26513fe6680dcfd192dfb756ac7e765d87f6978aebf"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/units-api.ts",
+          "line": 218,
+          "sha256": "d2b4eca3f1ae6a5241c9f26513fe6680dcfd192dfb756ac7e765d87f6978aebf"
+        }
+      ]
+    },
+    {
+      "id": "agenda-profissional-servico",
+      "pluginIds": [
+        "gastro-clinic",
+        "gastro-upcoming-appointments"
+      ],
+      "statement": "A sugestão de agenda verifica serviço ativo do mesmo Grupo, determina a duração pela disponibilidade profissional ou pelo serviço e recusa dados de intervalos inválidos; considera consultas ocupadas e bloqueios ativos durante a janela de busca de 31 dias.",
+      "sources": [
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/gastro-clinic-scheduling.ts",
+          "line": 111,
+          "sha256": "c483317e14f4e0df5c4f46de3271585507897324716ad72e3bfad7b676f3f945"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/gastro-clinic-scheduling.ts",
+          "line": 130,
+          "sha256": "c483317e14f4e0df5c4f46de3271585507897324716ad72e3bfad7b676f3f945"
+        }
+      ]
+    },
+    {
+      "id": "dados-clinicos-protegidos",
+      "pluginIds": [
+        "gastro-clinic"
+      ],
+      "statement": "Os antecedentes de saúde têm permissões clínicas próprias de consulta e edição, declaradas separadamente das demais operações do plugin. Os tipos clínicos incluem paciente, atendimento, agenda, cobertura, lista de espera e bloqueios de horário.",
+      "sources": [
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts",
+          "line": 358,
+          "sha256": "a48220c2c05ee1338b7ab24821a6aeeba04b6ecd8969656f85d97995a78d1c63"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts",
+          "line": 720,
+          "sha256": "a48220c2c05ee1338b7ab24821a6aeeba04b6ecd8969656f85d97995a78d1c63"
+        }
+      ]
+    },
+    {
+      "id": "estoque-saldo-e-lotes",
+      "pluginIds": [
+        "gastro-inventory"
+      ],
+      "statement": "Movimentos de estoque exigem quantidade inteira positiva e bloqueiam transacionalmente o produto. A saída não pode exceder o saldo do produto nem o saldo do lote selecionado. O arquivamento do produto exige saldo zero.",
+      "sources": [
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts",
+          "line": 182,
+          "sha256": "c01c74928e3ce1e73dacda8114fc3c3e0d177b685a14d6ba3f949fb1d3e3fe6e"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts",
+          "line": 218,
+          "sha256": "c01c74928e3ce1e73dacda8114fc3c3e0d177b685a14d6ba3f949fb1d3e3fe6e"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts",
+          "line": 148,
+          "sha256": "c01c74928e3ce1e73dacda8114fc3c3e0d177b685a14d6ba3f949fb1d3e3fe6e"
+        }
+      ]
+    },
+    {
+      "id": "liquidacoes-financeiras",
+      "pluginIds": [
+        "gastro-finance"
+      ],
+      "statement": "O lançamento financeiro é administrativo interno. A liquidação controla a linha sob bloqueio, rejeita valor acima do saldo aberto e registra o movimento com chave de operação, hash da requisição e ator.",
+      "sources": [
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts",
+          "line": 516,
+          "sha256": "14e7c5f9f3d02c4428ac895d53889560546f5c03852c30b77ab8367a26fc97b3"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts",
+          "line": 73,
+          "sha256": "14e7c5f9f3d02c4428ac895d53889560546f5c03852c30b77ab8367a26fc97b3"
+        }
+      ]
+    },
+    {
+      "id": "relatorios-agenda",
+      "pluginIds": [
+        "gastro-reports"
+      ],
+      "statement": "O relatório de consultas realizadas agrega estados completed; o relatório de ausências utiliza no_show e agrupamento por paciente. As consultas de relatório trabalham com Grupo não arquivado e intervalo validado.",
+      "sources": [
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts",
+          "line": 100,
+          "sha256": "f55421664ceead14ada58e8558ca0bf09c2bd9a8f7bea67b09dd23914a431e2f"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts",
+          "line": 104,
+          "sha256": "f55421664ceead14ada58e8558ca0bf09c2bd9a8f7bea67b09dd23914a431e2f"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts",
+          "line": 394,
+          "sha256": "f55421664ceead14ada58e8558ca0bf09c2bd9a8f7bea67b09dd23914a431e2f"
+        }
+      ]
+    }
+  ]
+}

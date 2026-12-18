@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "objective": "GOAL - 001 — Implementação, refatoração e conciliação arquitetural integral do Órbita",
   "originalSpecificationSha256": "e3f119cf59c194f82b0339bb6a40392f723f6d8e7fc0065b5b5bf836280f47",
-  "capturedAt": "2026-12-18T13:20:54.031641+00:00",
+  "capturedAt": "2026-12-18T15:49:03.439965+00:00",
   "git": {
     "branch": "main",
     "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
@@ -27,7 +27,7 @@
       "id": "2",
       "title": "Estratégia determinística",
       "status": "VALIDADO",
-      "scope": "CLI, cache incremental, conciliação e automações reutilizáveis, com referências e evidências. Planejamento de cobertura determinístico e agrupamento de estratégias comprovados no workflow interno somente leitura, com autorização de escopo e revisão final local. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado.",
+      "scope": "CLI, cache incremental, conciliação e automações reutilizáveis, com referências e evidências. Planejamento de cobertura determinístico e agrupamento de estratégias comprovados no workflow interno somente leitura, com autorização de escopo e revisão final local. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. Supervisor de compilação comum reduz de quatro para um os locais de alteração manual da lógica de build. Análise estática reutiliza parsing dos bytes idênticos, reduzindo 2387 para 745 chamadas de parsing de imports. Uma observação SQL por bootstrap; catálogo e inventário de declarações públicas reutilizam operações determinísticas.",
       "evidence": [
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
@@ -37,7 +37,12 @@
         "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json",
         "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json",
-        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json"
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json"
       ],
       "remaining": null,
       "components": []
@@ -239,12 +244,15 @@
       "id": "5",
       "title": "Plugins",
       "status": "PARCIAL",
-      "scope": "Manifests, SDK, registry, catálogo efetivo e composição por produto conciliados. Descoberta autorizada de capacidades e ações; rotas multi-proprietário e guardas de quatro hosts conciliados.",
+      "scope": "Manifests, SDK, registry, catálogo efetivo e composição por produto conciliados. Descoberta autorizada de capacidades e ações; rotas multi-proprietário e guardas de quatro hosts conciliados. Lifecycle compartilhado, adaptadores e pontos de extensão reconciliados e verificados. Instalação física por capacidade permanece pendente.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_STATE_RECONCILIATION.json",
         "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
-        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json"
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json"
       ],
       "remaining": "Homologar lifecycle integral por capacidade e as extensões opcionais restantes.",
       "components": [
@@ -419,16 +427,19 @@
       "id": "15",
       "title": "Contexto auxiliar",
       "status": "PARCIAL",
-      "scope": "Builder, Manifest, Bridge, journal, revisão e recuperação versionada existentes. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo. Discovery Journal validado no worker real; revisão editorial e publicação operacional ainda pendentes.",
+      "scope": "Builder, Manifest, Bridge, journal, revisão e recuperação versionada existentes. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo. Discovery Journal validado no worker real; revisão editorial e publicação operacional ainda pendentes. Context Runtime inclui recuperação versionada nos hosts autorizados e testes de escopo nas quatro projeções.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json",
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
-        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json"
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json"
       ],
-      "remaining": "Completar continuidade dos hosts, consumo do Knowledge Bridge e fluxo operacional de Discovery Review.",
+      "remaining": "Completar consumo do Knowledge Bridge e fluxo operacional de Discovery Review.",
       "components": [
         "bridge",
         "manifest",
@@ -445,7 +456,8 @@
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
-        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json"
       ],
       "remaining": "Provedor externo desativado nos quatro ambientes; medir qualidade e seletividade com embeddings reais quando configurados. Faltam evidências integradas de vigência e recuperação histórica.",
       "components": [
@@ -807,7 +819,7 @@
       "id": "39",
       "title": "OKE",
       "status": "PARCIAL",
-      "scope": "Índice SQLite incremental, 4524 documentos na última captura, registros versionados consumidos pelo Context Engine e exportação de snapshot. Índice e consulta real registrados no OAM; recuperação do novo registro revisado em SQLite com uma referência vigente. Registro revisado incluído no manifesto real; indexação e recuperação posteriores ligadas ao mesmo run. PCE e DSR passaram a consultar registros de conhecimento revisados e hashes observados durante a conciliação; a revisão real de saúde convergiu e preservou história. Conhecimento revisado consumido também na inspeção de consistência da última execução no Workspace. A revisão seletiva técnica foi efetivamente realizada e registrada.",
+      "scope": "Índice SQLite incremental, 4524 documentos na última captura, registros versionados consumidos pelo Context Engine e exportação de snapshot. Índice e consulta real registrados no OAM; recuperação do novo registro revisado em SQLite com uma referência vigente. Registro revisado incluído no manifesto real; indexação e recuperação posteriores ligadas ao mesmo run. PCE e DSR passaram a consultar registros de conhecimento revisados e hashes observados durante a conciliação; a revisão real de saúde convergiu e preservou história. Conhecimento revisado consumido também na inspeção de consistência da última execução no Workspace. A revisão seletiva técnica foi efetivamente realizada e registrada. Dicionário com declarações públicas e regras arquiteturais individualizadas para os 124 componentes. Catálogo funcional de quatro produtos registrado com autoridade revisada e recuperação seletiva.",
       "evidence": [
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
@@ -818,7 +830,14 @@
         "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
         "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
-        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json"
       ],
       "remaining": "Completar consumidores ARP e geração, validação transversal e governança de vigência histórica.",
       "components": [
@@ -909,7 +928,7 @@
       "id": "44",
       "title": "Interfaces de monitoramento",
       "status": "PARCIAL",
-      "scope": "Mapa, árvore, dashboard, filtro DSR, métricas persistidas e trajetória real por Card/run no navegador. Filtro de recuperação semântica autenticado; quatro fontes disponíveis. Navegador confirmou filtros PSR, KR, OKE e DA, captura PSR mais recente e filtro de diff por Card/run. Vínculo de 24 eventos da mesma demanda e abertura por run no console real. Navegador confirmou seis contadores adicionais de saúde do PSR e quatro fontes disponíveis. Navegador confirmou evento e métricas da fase structural_impact_analyzed. O painel de impacto do Card no Workspace passou a consultar e registrar revisão de consistência da última execução. API, projeção de diagramas e comportamento de versionamento foram verificados no ambiente ativo. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado.",
+      "scope": "Mapa, árvore, dashboard, filtro DSR, métricas persistidas e trajetória real por Card/run no navegador. Filtro de recuperação semântica autenticado; quatro fontes disponíveis. Navegador confirmou filtros PSR, KR, OKE e DA, captura PSR mais recente e filtro de diff por Card/run. Vínculo de 24 eventos da mesma demanda e abertura por run no console real. Navegador confirmou seis contadores adicionais de saúde do PSR e quatro fontes disponíveis. Navegador confirmou evento e métricas da fase structural_impact_analyzed. O painel de impacto do Card no Workspace passou a consultar e registrar revisão de consistência da última execução. API, projeção de diagramas e comportamento de versionamento foram verificados no ambiente ativo. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. Dashboard consolidado com filtros federados validados por consulta real, séries históricas e navegação por componente e execução.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
@@ -922,9 +941,10 @@
         "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json",
-        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json"
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json"
       ],
-      "remaining": "Completar filtros de quadro/tipo de operação, séries e todos os cenários assistidos.",
+      "remaining": "Completar variantes do percurso assistido, custos e dashboards de produtos conforme sub-requisitos 44.1, 44.3 e 44.4.",
       "components": [
         "structural_view",
         "operational_view",
@@ -1020,7 +1040,7 @@
       "id": "50",
       "title": "Automações determinísticas",
       "status": "PARCIAL",
-      "scope": "CLI, geração, testes, OKE, DSR, catálogo, arquitetura e verificação reutilizáveis. Verificação repetível PSR com `--live-health` e geração limpa pelo endpoint de provisionamento. Seleção determinística por grafo de dependências, categorias de teste e fallback conservador; execução real em quatro consumidores. Planejamento de cobertura determinístico e agrupamento de estratégias comprovados no workflow interno somente leitura, com autorização de escopo e revisão final local. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado.",
+      "scope": "CLI, geração, testes, OKE, DSR, catálogo, arquitetura e verificação reutilizáveis. Verificação repetível PSR com `--live-health` e geração limpa pelo endpoint de provisionamento. Seleção determinística por grafo de dependências, categorias de teste e fallback conservador; execução real em quatro consumidores. Planejamento de cobertura determinístico e agrupamento de estratégias comprovados no workflow interno somente leitura, com autorização de escopo e revisão final local. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. Conciliação de responsabilidades sem pendências de ownership e supervisor de API comum. Inventário estático de código, camadas, projeções e dependências de plugins integrado ao CLI e workflow.",
       "evidence": [
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
@@ -1032,7 +1052,9 @@
         "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json",
         "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json",
-        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json"
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json"
       ],
       "remaining": "Comprovar automações restantes de seleção de testes afetados e regressão integral a partir dos impactos.",
       "components": []
@@ -1041,7 +1063,7 @@
       "id": "51",
       "title": "Estratégia de testes",
       "status": "PARCIAL",
-      "scope": "Testes Core e de scaffold, PostgreSQL isolado, build real e browser do produto mínimo, além das validações por runtime e execuções reais.",
+      "scope": "Testes Core e de scaffold, PostgreSQL isolado, build real e browser do produto mínimo, além das validações por runtime e execuções reais. Ledger de todas as 655 ocorrências de migrations dos quatro bancos confirmado, sem falta ou incompatibilidade.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
@@ -1051,7 +1073,11 @@
         "Data Doc/GOAL_001_MINIMAL_PRODUCT_EVIDENCE.json",
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json",
-        "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json"
+        "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json"
       ],
       "remaining": "Consolidar regressão e segurança globais pertinentes por produto sem somar suítes sobrepostas.",
       "components": []
@@ -1092,11 +1118,15 @@
       "id": "54",
       "title": "Relatório principal",
       "status": "PARCIAL",
-      "scope": "Relatório histórico e dicionário estrutural disponíveis; matriz explicitamente vinculada ao Goal.",
+      "scope": "Relatório histórico e dicionário estrutural disponíveis; matriz explicitamente vinculada ao Goal. Inventário e matriz de conciliação por componente, incluindo fonte inicial comprovada e alteração atual.",
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
-        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+        "Data Doc/ARCHITECTURE_DICTIONARY.md",
+        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json"
       ],
       "remaining": "Consolidar resumo final, validação visual por cenário e pendências finais.",
       "components": []
@@ -1450,8 +1480,8 @@
   },
   "registry": {
     "source": "workspace/app/apps/web/public/architecture-registry.json",
-    "nodeCount": 123,
-    "relationCount": 223,
+    "nodeCount": 124,
+    "relationCount": 226,
     "viewCount": 25
   },
   "subRequirements": [
@@ -1494,15 +1524,18 @@
     {
       "id": "5.4",
       "title": "Plugin Lifecycle",
-      "status": "PARCIAL",
-      "scope": "Instalação e estado habilitado registrados. Ativação valida dependências transitivas antes da persistência, remoção e reativação exercitadas no registro real isolado.",
+      "status": "VALIDADO",
+      "scope": "Ciclo de instalação dos pacotes registrados e permitidos pelo host, incluindo catálogo autenticado, resolução determinística de dependências, versão esperada, persistência idempotente, ativação e configuração separadas, remoção lógica com preservação de dados, recuperação de confirmação incerta e atualização de código pela distribuição versionada validada Forge/Core. Administração integrada nos quatro hosts. Cenários positivos e de concorrência PostgreSQL isolados; rejeições e catálogo HTTP reais.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_STATE_RECONCILIATION.json",
         "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
-        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json"
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_INSTALLATION_GATE_RECEIPT.json"
       ],
-      "remaining": "Homologar instalação, inicialização, configuração e atualização completas por capacidade."
+      "remaining": ""
     },
     {
       "id": "5.5",
@@ -1532,28 +1565,31 @@
     {
       "id": "5.7",
       "title": "Host Adapter",
-      "status": "PARCIAL",
-      "scope": "Adaptadores e projeções revisados. Adaptador comum de rotas com aliases e sobreposições explícitas do host nos quatro runtimes.",
+      "status": "VALIDADO",
+      "scope": "Fronteiras de host mapeadas, rotas multi-proprietário e compatibilidade declarada. Restauração e validação compartilhadas nos quatro hosts; Workspace usa o adaptador legado e os participantes mantêm políticas editoriais e de produto. 51 divergências intencionais revisadas, quatro catálogos ativos e bancos distintos.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_STATE_RECONCILIATION.json",
         "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
-        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json"
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json"
       ],
-      "remaining": "Completar fronteiras dos demais wrappers específicos."
+      "remaining": null
     },
     {
       "id": "5.8",
       "title": "Extension Points",
-      "status": "PARCIAL",
-      "scope": "Contratos e componentes de extensão existentes. Rotas compartilhadas com todos os proprietários declarados, inclusive desinstalados. Negação operacional comprovada em amostras de Forge e Gastro.",
+      "status": "VALIDADO",
+      "scope": "Pontos de extensão de navegação, visualizações, ferramentas, eventos, regras e operações registrados pelo SDK e registry. Descoberta efetivamente ativa compartilhada por visualizações, conexões, ações e eventos. Testes de extensão desabilitada, dependência removida, navegação e rotas especializadas, com preservação de histórico e preferências.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_STATE_RECONCILIATION.json",
         "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
-        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json"
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json"
       ],
-      "remaining": "Homologar extensões opcionais de interface e eventos restantes."
+      "remaining": null
     },
     {
       "id": "15.1",
@@ -1612,16 +1648,19 @@
     {
       "id": "15.5",
       "title": "Context Runtime",
-      "status": "PARCIAL",
-      "scope": "Sessões, versões e revalidação. Revalidação em lote preserva autorização, revisão e indisponibilidade de Cards, com teste de três referências.",
+      "status": "VALIDADO",
+      "scope": "Sessões, versões e revalidação. Revalidação em lote preserva autorização, revisão e indisponibilidade de Cards, com teste de três referências. Recuperação de fontes reais dos catálogos revisados nos quatro produtos; política ativa e compilação pelo host no Forge e Workspace. As projeções Gastro e Rumo passaram nos testes isolados. O Bridge preserva autoridade e rejeita fonte alterada.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
-        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json"
       ],
-      "remaining": "Continuar a homologação de recuperação de todos os hosts autorizados."
+      "remaining": ""
     },
     {
       "id": "15.6",
@@ -1640,12 +1679,15 @@
       "id": "15.7",
       "title": "Knowledge Bridge",
       "status": "PARCIAL",
-      "scope": "Recuperação autorizada de registros.",
+      "scope": "Recuperação autorizada de registros. Recuperação autorizada de catálogos funcionais por produto, com proveniência preservada no Bridge.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
-        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json"
       ],
       "remaining": "Consumo pelos demais componentes."
     },
@@ -1750,12 +1792,15 @@
       "id": "16.4",
       "title": "Versioned RAG",
       "status": "PARCIAL",
-      "scope": "Versões e hashes de referências registrados. Catálogo autorizado informa candidatos vigentes e registros revisados indisponíveis.",
+      "scope": "Versões e hashes de referências registrados. Catálogo autorizado informa candidatos vigentes e registros revisados indisponíveis. Consulta lexical e SQLite recupera catálogo vigente em cada produto, rejeitando escopo estrangeiro e versão obsoleta.",
       "evidence": [
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
-        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json"
       ],
       "remaining": "Consulta explícita de histórico e vigência em todos os consumidores."
     },
@@ -1775,13 +1820,17 @@
       "id": "16.6",
       "title": "Context Graph",
       "status": "PARCIAL",
-      "scope": "Relações declaradas, impacto e proveniência.",
+      "scope": "Relações declaradas, impacto e proveniência. Inventário estático resolve 209 imports canônicos por projeção e expõe dependências do código no workflow e no Registry. Inventário estático resolve 212 imports canônicos por projeção. O grafo incorpora aresta de revisão entre registro funcional e overview do produto.",
       "evidence": [
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
-        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json"
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json"
       ],
-      "remaining": "Descoberta e conciliação das dependências restantes de código/domínio."
+      "remaining": "Integrar relações semânticas e de domínio ainda não declaradas; dependências dinâmicas e eventos externos requerem outras evidências."
     },
     {
       "id": "16.7",
@@ -1813,28 +1862,34 @@
     {
       "id": "39.2",
       "title": "Conhecimento funcional",
-      "status": "PARCIAL",
-      "scope": "Documentação e fontes indexadas.",
+      "status": "VALIDADO",
+      "scope": "Documentação e fontes indexadas. Quatro catálogos funcionais vigentes com identidade, features declaradas, contratos, dependências, ações, limitações, 89 tipos de registros e 22 regras de fonte revisadas. OKE consulta artefatos versionados no escopo autorizado do produto, com prova de revisão e hashes atuais.",
       "evidence": [
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
-        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json"
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json"
       ],
-      "remaining": "Catálogo funcional vigente por produto com regras e autoridade."
+      "remaining": ""
     },
     {
       "id": "39.3",
       "title": "Conhecimento arquitetural",
-      "status": "PARCIAL",
-      "scope": "Architecture Registry, documentos e registros versionados.",
+      "status": "VALIDADO",
+      "scope": "Registry e dicionário de 124 componentes com responsabilidade, interface, localização, proprietário, estado, relações, contratos referenciados e evidência de declarações públicas, regras arquiteturais herdadas e metadados de disponibilidade. Inventário estático de 10876 declarações, 2270 rotas declaradas resolvidas, 3235 declarações de schema e 240 ocorrências de plugins. A semântica funcional e autorização efetiva permanecem em seus respectivos requisitos.",
       "evidence": [
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
-        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json"
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json"
       ],
-      "remaining": "Completar estados, contratos e referências individuais."
+      "remaining": null
     },
     {
       "id": "39.4",
@@ -1879,7 +1934,7 @@
       "id": "39.7",
       "title": "Reutilização operacional",
       "status": "PARCIAL",
-      "scope": "Recuperação pelo contexto real e fixtures. PCE e DSR consultam registros revisados no fluxo real; gate reutiliza impacto em promoção. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas.",
+      "scope": "Recuperação pelo contexto real e fixtures. PCE e DSR consultam registros revisados no fluxo real; gate reutiliza impacto em promoção. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas. Recuperação funcional ativa no Forge e Workspace, com compatibilidade isolada comprovada nas demais projeções.",
       "evidence": [
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
@@ -1888,7 +1943,10 @@
         "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
         "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
-        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json"
       ],
       "remaining": "Completar consumo efetivo pelos demais componentes enumerados."
     },
@@ -1908,15 +1966,16 @@
     {
       "id": "44.2",
       "title": "Dashboard consolidado",
-      "status": "PARCIAL",
-      "scope": "Janela, métricas agregadas, filtros por produto/componente/agente/modelo/Card/run.",
+      "status": "VALIDADO",
+      "scope": "Painel com séries agregadas históricas e filtro por produto, componente, subsistema, agente, modelo, quadro autorizado, Card, execução, período e modalidade da rota comprovada. Indicador abre componente e eventos correlacionados com navegação à execução. API real confirmou 24 eventos determinísticos na execução do quadro; outro quadro e modo assistido vazios. Validação de interface por código e typecheck.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
-        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json"
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json"
       ],
-      "remaining": "Séries históricas, filtro quadro e tipo de operação, e navegação completa de indicadores."
+      "remaining": null
     },
     {
       "id": "44.3",
@@ -1939,12 +1998,13 @@
       "id": "44.4",
       "title": "Dashboards de produto",
       "status": "PARCIAL",
-      "scope": "Consumo e eventos de produto disponíveis pela coleta nativa.",
+      "scope": "Coleta nativa dos quatro produtos disponível; Rumo recuperado após recarga do supervisor e consulta federada real com as quatro fontes disponíveis.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
-        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json"
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json"
       ],
       "remaining": "Integrações e telas assistivas restantes quando pertinentes."
     },
@@ -2183,8 +2243,8 @@
     {
       "id": "50.3",
       "title": "Análise de dependências",
-      "status": "PARCIAL",
-      "scope": "Grafo de Cards e relações declaradas. Grafo de importações, dependências declaradas e projeções com trilha causal; módulo removido mantém consumidor identificável. DA→PCE comprovou 68 relações causais do Model Router em 11 registros de conhecimento.",
+      "status": "VALIDADO",
+      "scope": "Orbit CLI e workflow interno inventariam importações, bindings canônicos por projeção com bytes idênticos, dependências declaradas de plugins e camadas observadas; vizinhança por arquivo e trilha de impacto reutilizam parser por conteúdo. 2387 arquivos, 9080 relações, 209 imports canônicos conciliados e nenhum local não resolvido no inventário integral atual. 124 escopos de componentes associados ao código.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
@@ -2193,9 +2253,10 @@
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
         "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
         "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
-        "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json"
+        "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json",
+        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json"
       ],
-      "remaining": "Cobertura de dependências de código e camada."
+      "remaining": null
     },
     {
       "id": "50.4",
@@ -2243,16 +2304,17 @@
     {
       "id": "50.7",
       "title": "Conciliação de código",
-      "status": "PARCIAL",
-      "scope": "Reparação automática de projeções autorizadas.",
+      "status": "VALIDADO",
+      "scope": "Conciliação segura de projeções e 51 divergências de responsabilidade com revisão explícita; supervisor de desenvolvimento extraído em fonte comum projetada para os quatro hosts. Regressão comprova substituição atômica de lock; preflight sem divergência de responsabilidade pendente.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
-        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json"
       ],
-      "remaining": "Extração e conciliação dos wrappers restantes."
+      "remaining": null
     },
     {
       "id": "50.8",
@@ -2507,17 +2569,18 @@
     {
       "id": "51.7",
       "title": "Migrations",
-      "status": "PARCIAL",
-      "scope": "Migrações do escopo aplicadas/testadas e schemas isolados.",
+      "status": "VALIDADO",
+      "scope": "Ledger PostgreSQL real verificou todas as 655 ocorrências de migrations esperadas/aplicadas nos quatro runtimes isolados: Forge 157, Workspace 166, Gastro 160 e Rumo 172. Nenhuma pendente, extra ou hash incompatível; uma substituição histórica aceita pelo contrato de equivalência Workspace. Testes anteriores cobrem migrations afetadas em schemas isolados. Instalação integral do zero não repetida nesta etapa.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
-        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json"
       ],
-      "remaining": "Comprovar universo de migrations de todos os produtos na revisão final."
+      "remaining": null
     },
     {
       "id": "51.8",
@@ -2582,17 +2645,26 @@
     {
       "id": "51.12",
       "title": "Segurança e permissões",
-      "status": "PARCIAL",
-      "scope": "ACL, autenticação, isolamento e checks focais.",
+      "status": "VALIDADO",
+      "scope": "Inventário estático vigente de 2285 ocorrências de rota sem caminho não resolvido. Auditoria HTTP nos quatro hosts com 2635 métodos montados e 6422 especializações, zero caminhos pendentes ou tipos não suportados. Rejeições de instalação sem sessão, pacote ausente e versão divergente reais, além do guarda de remoção Gastro. Rotas assinadas, autorização de recurso e isolamento representativo verificados por testes focais e jornadas em PostgreSQL. O delta reproduz integralmente a matriz anterior com 12 novas especializações e três políticas Alexa atualizadas.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
-        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json",
+        "Data Doc/GOAL_001_ROUTE_POLICY_CONTRACT_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_ROUTE_POLICY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_PLUGIN_INSTALLATION_ROUTE_DELTA.json",
+        "Data Doc/GOAL_001_PLUGIN_INSTALLATION_CONTRACT_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_PLUGIN_INSTALLATION_GATE_RECEIPT.json"
       ],
-      "remaining": "Matriz completa de rotas/especializações após evolução."
+      "remaining": ""
     },
     {
       "id": "51.13",
@@ -2703,30 +2775,34 @@
     {
       "id": "54.2",
       "title": "Inventário arquitetural",
-      "status": "PARCIAL",
-      "scope": "Catálogo e matriz estruturados.",
+      "status": "VALIDADO",
+      "scope": "Tabela de 124 componentes com identificação, proprietário, responsabilidades, fonte no commit inicial ou ausência conhecida, deltas de arquivos, estado conservador, contratos e evidências. A working tree inicial continha 696 entradas preexistentes; comparação de blobs é explicitamente limitada à baseline Git.",
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
-        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+        "Data Doc/ARCHITECTURE_DICTIONARY.md",
+        "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json",
+        "Data Doc/ARCHITECTURE_INVENTORY.md"
       ],
-      "remaining": "Completar estados, alterações e validação por componente."
+      "remaining": null
     },
     {
       "id": "54.3",
       "title": "Dicionário completo",
-      "status": "PARCIAL",
-      "scope": "Dicionário hierárquico gerado.",
+      "status": "VALIDADO",
+      "scope": "Dicionário de 124 componentes gerado da hierarquia com nome, sigla, composição, interfaces, contratos referenciados, regras aprovadas, declarações públicas observadas, dependências, consumidores, implementação, estado e instrumentação. Distinção explícita entre contratos declarados, observação estática e validação operacional.",
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
-        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+        "Data Doc/ARCHITECTURE_DICTIONARY.md",
+        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json"
       ],
-      "remaining": "Completar contratos e dependências individuais."
+      "remaining": null
     },
     {
       "id": "54.4",
@@ -2745,8 +2821,8 @@
     {
       "id": "54.5",
       "title": "Matriz de conciliação",
-      "status": "PARCIAL",
-      "scope": "Revisões de ownership e fontes, matrizes por marco.",
+      "status": "VALIDADO",
+      "scope": "Matriz consolidada por componente e categoria no relatório principal, com comparação da baseline Git, evidências das alterações relevantes, reutilização, refatorações, fontes novas, duplicações eliminadas, contratos e projeções reconciliados, dependências, incompatibilidades e decisões. Limitação histórica da árvore inicial explícita.",
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
@@ -2754,9 +2830,12 @@
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/ARCHITECTURE_DICTIONARY.md",
         "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
-        "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json"
+        "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json",
+        "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json",
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json"
       ],
-      "remaining": "Consolidar todos os itens e justificativas finais."
+      "remaining": null
     },
     {
       "id": "54.6",

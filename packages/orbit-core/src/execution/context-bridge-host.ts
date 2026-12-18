@@ -192,6 +192,7 @@ export async function openContextBridge(input:OpenContextBridgeInput){
     if(source.origin==='project_file'&&source.logicalPath&&source.type!=='configuration'){
       const file=await projects.fileSource(selectedProject(),source.logicalPath,identity.actorId,scope,{required:source.required,type:source.type,selectionReason:source.selectionReason});
       if(file.text===null)throw new Error('Fonte indisponível.');observed=file.source;text=redactContext(file.text);
+      if(source.type==='knowledge_record'||source.type==='functional_catalog')observed={...observed,provenance:{...source.provenance,...observed.provenance}};
     }else if(source.origin==='project_document'&&['agents','skills','rules','knowledge'].includes(source.type)){
       const prefix=source.type+'/',id=source.resourceId.startsWith(prefix)?source.resourceId.slice(prefix.length):'';
       const document=await projects.document(selectedProject(),source.type as 'skills',id);

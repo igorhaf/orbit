@@ -78,6 +78,116 @@
       "evidence": [
         "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "runtime-supervisor-manual-build-edit-sites",
+      "scope": "Locais de edição manual da lógica de compilação do supervisor: quatro implementações por runtime na baseline e uma fonte canônica projetada",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 4,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "dependency-import-parser-invocations",
+      "scope": "Inventário de dependências sobre os mesmos 2387 arquivos atuais. Antes: uma análise sintática de imports por arquivo; depois: uma por conteúdo distinto, preservando resolução local por cópia.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2387,
+      "after": 745,
+      "evidence": [
+        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "plugin-startup-state-query",
+      "scope": "Restauração das mesmas dimensões instalação e ativação no bootstrap de um runtime; duas consultas anteriores e uma observação SQL atual.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "plugin-catalog-registrations-inspections",
+      "scope": "Fixture equivalente de quatro plugins com dependência efetiva; contagens de chamadas a list() na construção do catálogo antes e depois.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 9,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "architecture-public-declaration-parser-invocations",
+      "scope": "Inventário dos mesmos 2392 arquivos atuais; uma AST por arquivo versus AST reutilizada por conteúdo e extensão idênticos para extrair declarações públicas.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2392,
+      "after": 746,
+      "evidence": [
+        "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "route-policy-contract-parser-invocations",
+      "scope": "A mesma árvore de 2397 arquivos, uma análise por arquivo versus reutilização por conteúdo idêntico durante a extração de contratos após a auditoria de rotas.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2397,
+      "after": 747,
+      "evidence": [
+        "Data Doc/GOAL_001_ROUTE_POLICY_CONTRACT_INVENTORY_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "plugin-installation-contract-parser-invocations",
+      "scope": "Mesma árvore de 2402 arquivos após o ciclo de instalação, AST única por conteúdo e extensão idênticos.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2402,
+      "after": 748,
+      "evidence": [
+        "Data Doc/GOAL_001_PLUGIN_INSTALLATION_CONTRACT_INVENTORY_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "plugin-installation-dependency-bulk-write",
+      "scope": "Plano de instalação da fixture de dois pacotes dependentes; comparação aritmética de DML por pacote com DML em lote verificado, não baseline histórica medida.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "functional-catalog-source-hash-reads",
+      "scope": "Mesma captura de quatro catálogos. Referências de fonte versus leituras únicas por caminho.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 212,
+      "after": 121,
+      "evidence": [
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "functional-catalog-idempotent-file-write",
+      "scope": "Repetição da captura com fingerprints idênticos, comparação com regravação incondicional de oito artefatos de catálogo e resumo.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 8,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json"
+      ]
     }
   ]
 }

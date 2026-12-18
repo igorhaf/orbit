@@ -18,7 +18,7 @@ export const GENERIC_WEBHOOK_EVENTS = [
   { type: "record.updated", label: "Registro atualizado", version: 0 },
 ] as const;
 export function webhookEventOptions(registry: PluginRegistry): Array<{ type: string; label: string; version: number }> {
-  const options = [...GENERIC_WEBHOOK_EVENTS, ...registry.list().filter(plugin => registry.isEnabled(plugin.id)).flatMap(plugin => plugin.recordEvents?.events || [])];
+  const options = [...GENERIC_WEBHOOK_EVENTS, ...registry.activePlugins().flatMap(plugin => plugin.recordEvents?.events || [])];
   if (new Set(options.map(event => event.type)).size !== options.length) throw new Error("Tipo de webhook declarado por mais de um plugin.");
   return options;
 }

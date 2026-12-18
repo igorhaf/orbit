@@ -15,6 +15,7 @@ export const componentMetadata = [
  ['evals','cli','Comparar evidências de casos de IA com critérios objetivos.','Suíte e observações versionadas','Avaliações e comparações elegíveis'],
  ['products','control','Descobrir e registrar produtos, ambientes e capacidades.','Manifestos e instâncias descobertas','Catálogo de produtos'],
  ['projection','cli','Distribuir fontes canônicas e conferir versões e hashes.','Pacotes, mappings e locks','Projeções e diagnóstico de drift'],
+ ['api_supervisor','infrastructure','Recompilar e recarregar APIs após mudanças de fonte e projeção com fila livre.','Revisão do código, lock de projeções e estados das filas','API compilada e recarregada'],
  ['plugin_sdk','core','Definir contratos, registro, descoberta e composição de plugins.','Manifestos e capacidades','Registro e contratos públicos'],
  ['plugins',null,'Organizar as capacidades opcionais do ecossistema.','Plugins declarados e configuração','Composição de capacidades'],
  ['cards','plugins','Oferecer colaboração genérica de quadros, listas e cartões.','Operações de Cards e permissões','Cartões e histórico'],
@@ -131,8 +132,11 @@ export const componentMetadata = [
 export const contractReferences = {
  cli:['tools/orbit/cli.mjs','tools/orbit/plan.mjs','tools/orbit/workflow.mjs','tools/orbit/knowledge.mjs'],
  core:['packages/orbit-core/src/plugins/contract.ts'],
+ api_supervisor:['packages/orbit-core/src/dev-watch-core.mjs'],
+ validation:['tools/orbit/core-environment.mjs','tools/orbit/core-scaffold.mjs','tools/orbit/verify.mjs'],
+ projection:['tools/orbit/shared.mjs','orbit.workspace.json'],
  plugin_sdk:['packages/orbit-core/src/plugins/contract.ts','packages/orbit-core/src/execution/registries.ts'],
- plugins:['packages/orbit-core/src/execution/registries.ts','packages/orbit-core/src/plugins/plugin-settings.ts'],
+ plugins:['packages/orbit-core/src/execution/registries.ts','packages/orbit-core/src/plugins/plugin-settings.ts','packages/orbit-core/src/plugins/plugin-lifecycle.ts'],
  cards:['packages/orbit-cards/src/cards.plugin.ts'],
  cvm:['packages/orbit-core/src/card-versions.ts','packages/orbit-core/src/plugins/card-facet-store.ts'],
  pce:['packages/orbit-cards/src/card-dependency-graph.ts','tools/orbit/consistency.mjs','tools/orbit/knowledge-reconciliation.mjs','packages/orbit-core/src/execution/knowledge-consistency.ts'],
@@ -163,6 +167,13 @@ export const contractReferences = {
 
 // These are references to specific recorded checks, not blanket validation of each component.
 export const validationGroups = [
+ [['oke','index','lexical','knowledge_records','knowledge_record_host','pcr','ce','cc','context_graph','bridge','core'],'GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json'],
+ [['plugins','plugin_sdk','core','forge','workspace','rumo','gastro','api_layer','projection'],'GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json'],
+ [['core','api_layer','validation','agent_authorization','plugins','plugin_sdk','forge','workspace','rumo','gastro'],'GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json'],
+ [['plugins','plugin_sdk','core','forge','workspace','rumo','gastro','projection','api_supervisor'],'GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json'],
+ [['architecture','cli','validation','projection','plugin_sdk','context_graph'],'GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json'],
+ [['architecture','cli','diff','projection','pce','context_graph'],'GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json'],
+ [['api_supervisor','projection','dashboard','telemetry','oam','metrics','workspace_native_runs','rumo_native_runs','gastro_native_runs','forge','workspace'],'GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json'],
  [['discovery_journal','discovery_review','oam','telemetry'],'GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json'],
  [['discovery_journal','metrics','tools'],'GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json'],
  [['pcr','ce','context_graph','memory','context_retention','historical_manifest'],'GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json'],
@@ -202,4 +213,33 @@ export const validationGroups = [
 export const telemetryBindings = {
  discovery_journal:['discovery_journal'], discovery_review:['discovery_review'],
  psr:['psr'], dsr:['dsr'], kr:['kr'], oke:['oke'], diff:['da'], orchestrator:['orchestrator'], arp:['arp'], router:['router'], budget:['budget'], operational_agents:['operational_agents'], prompt_engine:['prompt_engine'], olx:['marketplace'], delivery:['delivery'], gate:['gate'], bridge:['context-bridge'], cc:['context-compiler'], card_dependencies:['card_dependencies'], dependency_snapshot:['card_dependencies'], card_succession:['card_succession'], tools:['tools'], independent_validation:['independent_validation'], lexical:['lexical'], semantic:['semantic'], graph:['graph'], knowledge_record_host:['knowledge_record_host'], memory:['memory'],
+};
+
+// Inherited architectural invariants from the approved Goal. Keep them distinct
+// from source declarations and evidence of operational compliance.
+export const fundamentalRules = {
+ core:['Preservar contratos agnósticos de produto e regras de negócio nos módulos proprietários.','Usar versões e fronteiras compartilhadas com compatibilidade explícita.'],
+ ui:['Apresentar os recursos efetivamente disponíveis e respeitar autorização e contratos do host.','Preservar os campos, fluxos e regras do produto.'],
+ cli:['Priorizar automações determinísticas, escopos explícitos e evidências reprodutíveis.','Preservar alterações existentes; operações de escrita exigem escopo autorizado.'],
+ dev:['Isolar execução, configuração, banco e validação de desenvolvimento.'],
+ prod:['Preservar estabilidade, dados e isolamento perante DEV; coordenar engenharia pelos contratos autorizados.'],
+ plugins:['Subplugins dependem de contratos dos plugins base; a disponibilidade efetiva depende da instalação, ativação, dependências e política do host.','Operações, eventos e interfaces opcionais exigem capacidades e permissões aplicáveis.'],
+ gastro:['Preservar as regras clínicas, os campos e a lógica de negócio preexistentes; isolar dados e autorização por produto.'],
+ rumo:['Manter organização pessoal e Marketplace independentes de integrações externas e IA obrigatórias.'],
+ postgres:['Preservar isolamento dos bancos, integridade transacional, histórico e rastreabilidade de migrations.'],
+ external:['Usar adaptadores e contratos explícitos, autorização e estado externo verificado antes de conciliar.'],
+ cards:['Preservar identidade e conteúdo dos Cards, associação com quadros e especializações de negócio.'],
+ cvm:['Versões executadas preservam decisões e contexto; uma nova revisão não sobrescreve o histórico anterior.'],
+ pce:['Identificar inconsistências e impactos causalmente, preservando dependências e autoridade das regras.'],
+ psr:['Separar estado conhecido, desejado e saúde observada, com evidência datada.'],
+ dsr:['Reconciliar somente divergências autorizadas; preservar dados e mudanças existentes.'],
+ ce:['Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada.'],
+ hybrid:['Recuperar de forma seletiva, versionada e escopada; preservar proveniência e limitações.'],
+ oke:['Manter conhecimento versionado e isolado por projeto, compatível com a fonte vigente e autoridade declarada.'],
+ arp:['Resolver agente por critérios e permissões explícitos, registrar a decisão e aplicar fallback controlado.'],
+ orchestrator:['Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação.'],
+ delivery:['Registrar evidências de execução, verificação, integração e recuperação antes de concluir a entrega.'],
+ telemetry:['Registrar somente observações reais, preservando a distinção entre estimativas e medições.'],
+ oam:['Vincular métricas a componentes e execuções realmente observados, explicitando indisponibilidade e limites de amostragem.'],
+ olx:['Conciliar operações assentadas no ledger com estado externo observado, respeitando autenticação e escopo.'],
 };

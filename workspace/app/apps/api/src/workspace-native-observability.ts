@@ -1,11 +1,11 @@
 import type {Db} from './db';
-import {budgetWindowCtes,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql} from './product-observability-contract';
+import {budgetWindowCtes,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 
-export type NativeObservabilityFilters={cardId?:string;runId?:string;component?:string;agent?:string;model?:string;hours:number};
+export type NativeObservabilityFilters={cardId?:string;runId?:string;component?:string;agent?:string;model?:string;hours:number;cardScope?:string[];operationMode?:ObservabilityOperationMode;subsystem?:ObservabilitySubsystem};
 
 /** Read-only Workspace source adapter. Forge owns the merged OAM view. */
 export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityFilters){
-  const {cardId=null,runId=null,component=null,agent=null,model=null,hours}=filters;
+  const {cardId=null,runId=null,component=null,agent=null,model=null,hours,cardScope=null,operationMode=null,subsystem=null}=filters;
   const includeDiscoveryReview=(!component||component==='discovery_review')&&(await db.query<{available:boolean}>(discoveryReviewAvailabilitySql))[0]?.available===true;
   const since="now()-($6::int * interval '1 hour')";
   const observedSql=`
@@ -76,6 +76,7 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
       ) observed_card(card_id,card_revision,phase) WHERE s.created_at>=${since}
     ) observed WHERE ($1::uuid IS NULL OR card_id=$1::uuid) AND ($2::uuid IS NULL OR run_id=$2::uuid)
       AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text)
+      ${observabilityScopeSql('workspace',7,8,9)}
   `;
   const rows=await db.query<{events:unknown[];metrics:unknown[]}>(`
     WITH filtered AS MATERIALIZED (${observedSql}),
@@ -91,6 +92,6 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
     )
     SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM recent) AS events,
       (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket) AS metrics
-  `,[cardId,runId,component,agent,model,hours]);
+  `,[cardId,runId,component,agent,model,hours,cardScope,operationMode,subsystem?observabilitySubsystems[subsystem]:null]);
   return rows[0]??{events:[],metrics:[]};
 }

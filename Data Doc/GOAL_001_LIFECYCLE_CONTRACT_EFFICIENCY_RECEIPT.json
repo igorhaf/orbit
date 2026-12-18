@@ -1,0 +1,152 @@
+{
+  "operation": "efficiency",
+  "readOnly": true,
+  "measurements": [
+    {
+      "id": "rumo-agent-catalog-scans",
+      "scope": "Inventário de agentes Rumo em três domínios, fixture de duas ferramentas",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 3,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json"
+      ],
+      "reductionPercent": 66.67
+    },
+    {
+      "id": "rumo-agent-permission-lookups",
+      "scope": "Avaliações na interface de permissões na listagem Rumo, fixture de duas ferramentas",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json"
+      ],
+      "reductionPercent": 50
+    },
+    {
+      "id": "goal-001-remaining-tokens-low",
+      "scope": "Cenário histórico de 100 tokens hipotéticos restantes, com 28/37 lacunas determinísticas e redução de 50% nesse grupo",
+      "unit": "tokens",
+      "basis": "scenario",
+      "before": 100,
+      "after": 62.2,
+      "evidence": [
+        "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json"
+      ],
+      "reductionPercent": 37.8
+    },
+    {
+      "id": "goal-001-remaining-tokens-high",
+      "scope": "Cenário histórico de 100 tokens hipotéticos restantes, com 28/37 lacunas determinísticas e redução de 70% nesse grupo",
+      "unit": "tokens",
+      "basis": "scenario",
+      "before": 100,
+      "after": 47,
+      "evidence": [
+        "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json"
+      ],
+      "reductionPercent": 53
+    },
+    {
+      "id": "project-document-observations",
+      "scope": "Mesma fixture de sete documentos de projeto, três agentes, inspeção do catálogo",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 10,
+      "after": 7,
+      "evidence": [
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+      ],
+      "reductionPercent": 30
+    },
+    {
+      "id": "context-card-validation-queries",
+      "scope": "Mesma fixture de três cartões selecionados, autorização e vigência",
+      "unit": "queries",
+      "basis": "deterministic-count",
+      "before": 3,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+      ],
+      "reductionPercent": 66.67
+    },
+    {
+      "id": "discovery-envelope-observations",
+      "scope": "Envelope revisado com três referências de evidência à mesma fonte capturada",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 3,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json"
+      ],
+      "reductionPercent": 66.67
+    },
+    {
+      "id": "runtime-supervisor-manual-build-edit-sites",
+      "scope": "Locais de edição manual da lógica de compilação do supervisor: quatro implementações por runtime na baseline e uma fonte canônica projetada",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 4,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json"
+      ],
+      "reductionPercent": 75
+    },
+    {
+      "id": "dependency-import-parser-invocations",
+      "scope": "Inventário de dependências sobre os mesmos 2387 arquivos atuais. Antes: uma análise sintática de imports por arquivo; depois: uma por conteúdo distinto, preservando resolução local por cópia.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2387,
+      "after": 745,
+      "evidence": [
+        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json"
+      ],
+      "reductionPercent": 68.79
+    },
+    {
+      "id": "plugin-startup-state-query",
+      "scope": "Restauração das mesmas dimensões instalação e ativação no bootstrap de um runtime; duas consultas anteriores e uma observação SQL atual.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json"
+      ],
+      "reductionPercent": 50
+    },
+    {
+      "id": "plugin-catalog-registrations-inspections",
+      "scope": "Fixture equivalente de quatro plugins com dependência efetiva; contagens de chamadas a list() na construção do catálogo antes e depois.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 9,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json"
+      ],
+      "reductionPercent": 88.89
+    },
+    {
+      "id": "architecture-public-declaration-parser-invocations",
+      "scope": "Inventário dos mesmos 2392 arquivos atuais; uma AST por arquivo versus AST reutilizada por conteúdo e extensão idênticos para extrair declarações públicas.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2392,
+      "after": 746,
+      "evidence": [
+        "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json"
+      ],
+      "reductionPercent": 68.81
+    }
+  ],
+  "observedTokenComparisons": [],
+  "note": "Compare equivalent scopes and keep measured observations, deterministic operation counts and scenarios separate."
+}

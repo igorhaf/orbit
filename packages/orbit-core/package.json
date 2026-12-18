@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.99",
+  "version": "1.19.113",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -13,6 +13,10 @@
     "format": 1,
     "distribution": "source-projection",
     "files": [
+      {
+        "source": "src/dev-watch-core.mjs",
+        "target": "apps/api/dev-watch-core.mjs"
+      },
       {
         "source": "sql/migrations/318_private_service_nonces.sql",
         "target": "apps/api/sql/migrations/318_private_service_nonces.sql"
@@ -1524,6 +1528,17 @@
         "target": "apps/api/src/plugins/notebooks-service.ts"
       },
       {
+        "source": "src/plugins/plugin-lifecycle.ts",
+        "target": "apps/api/src/plugins/plugin-lifecycle.ts"
+      },
+      {
+        "source": "src/plugins/plugin-lifecycle.spec.ts",
+        "target": "apps/api/src/plugins/plugin-lifecycle.spec.ts",
+        "runtimes": [
+          "dev"
+        ]
+      },
+      {
         "source": "src/plugins/plugin-settings.ts",
         "target": "apps/api/src/plugins/plugin-settings.ts",
         "runtimes": [
@@ -1559,6 +1574,17 @@
       {
         "source": "src/access/access-engine.ts",
         "target": "apps/api/src/access/access-engine.ts"
+      },
+      {
+        "source": "src/access/route-policy-audit.ts",
+        "target": "apps/api/src/access/route-policy-audit.ts"
+      },
+      {
+        "source": "src/access/route-policy-audit.spec.ts",
+        "target": "apps/api/src/access/route-policy-audit.spec.ts",
+        "runtimes": [
+          "dev"
+        ]
       },
       {
         "source": "src/access/access-policy.ts",

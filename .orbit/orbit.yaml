@@ -20,6 +20,7 @@ knowledge:
   - architecture
 knowledge_retrieval:
   graph: true
+  functional_catalog: true
   files:
     - README.md
     - docs/README.md

@@ -48,6 +48,91 @@ function resolveImport(file, specifier, root, knownPaths) {
   return candidates.find(candidate => knownPaths?.has(slash(relative(root,candidate)))) ?? null;
 }
 
+/** Record public declarations and literal Nest route decorators without running source. */
+function publicDeclarations(ts,file,content){
+  const source=ts.createSourceFile(file,content,ts.ScriptTarget.Latest,true);
+  const declarations=[],literals=new Map();
+  for(const statement of source.statements){
+    if(ts.isVariableStatement(statement)&&(statement.declarationList.flags&ts.NodeFlags.Const)){
+      for(const item of statement.declarationList.declarations){
+        if(ts.isIdentifier(item.name)&&item.initializer&&ts.isStringLiteralLike(item.initializer))literals.set(item.name.text,item.initializer.text);
+      }
+    }
+  }
+  const add=(node,kind,name,extra={})=>declarations.push({
+    kind,name,line:source.getLineAndCharacterOfPosition(node.getStart(source)).line+1,...extra,
+  });
+  const decorator=(node,names)=>ts.canHaveDecorators(node)?(ts.getDecorators(node)||[]).flatMap(item=>{
+    const expression=item.expression;
+    if(!ts.isCallExpression(expression)||!ts.isIdentifier(expression.expression)||!names.includes(expression.expression.text))return [];
+    const value=expression.arguments[0];
+    return [{name:expression.expression.text,path:value===undefined?'':ts.isStringLiteralLike(value)?value.text:ts.isIdentifier(value)?literals.get(value.text)??null:null}];
+  }):[];
+  const methods=['Get','Post','Put','Patch','Delete','Options','Head','All','Sse'];
+  for(const statement of source.statements){
+    const exported=ts.canHaveModifiers(statement)&&(ts.getModifiers(statement)||[]).some(item=>item.kind===ts.SyntaxKind.ExportKeyword);
+    if(exported){
+      const kind=ts.isInterfaceDeclaration(statement)?'interface':ts.isTypeAliasDeclaration(statement)?'type':
+        ts.isClassDeclaration(statement)?'class':ts.isFunctionDeclaration(statement)?'function':ts.isEnumDeclaration(statement)?'enum':null;
+      if(kind)add(statement,kind,statement.name?.text||'default');
+      if(ts.isVariableStatement(statement))for(const declaration of statement.declarationList.declarations){
+        if(ts.isIdentifier(declaration.name))add(declaration,'variable',declaration.name.text);
+      }
+    }
+    if(ts.isExportDeclaration(statement)){
+      if(statement.exportClause&&ts.isNamedExports(statement.exportClause)){
+        for(const item of statement.exportClause.elements)add(item,'reexport',item.name.text);
+      } else if(statement.moduleSpecifier&&ts.isStringLiteralLike(statement.moduleSpecifier)){
+        add(statement,'reexport-all','*',{specifier:statement.moduleSpecifier.text});
+      }
+    }
+    if(ts.isExportAssignment(statement))add(statement,'default','default');
+    if(ts.isClassDeclaration(statement)){
+      const controller=decorator(statement,['Controller'])[0];
+      if(!controller)continue;
+      for(const member of statement.members){
+        if(!ts.isMethodDeclaration(member))continue;
+        for(const route of decorator(member,methods)){
+          const path=controller.path===null||route.path===null?null:'/'+[controller.path,route.path].join('/').split('/').filter(Boolean).join('/');
+          add(member,'route',member.name.getText(source),{method:route.name.toUpperCase(),path});
+        }
+      }
+    }
+  }
+  return declarations;
+}
+
+/** Imports depend on source bytes, while path resolution depends on each copy.
+ * Reuse parsing in the same observation across identical shared projections. */
+function importScanner(root, knownPaths, collectDeclarations=false) {
+  const ts=parser(root), parsed=new Map(),digests=new Map(),declarationCache=new Map(),declarationsByFile=new Map();
+  let files=0,reused=0;
+  return {
+    inspect(file){
+      const content=readFileSync(file,'utf8'),digest=createHash('sha256').update(content).digest('hex');
+      digests.set(file,digest);
+      if(collectDeclarations===true||collectDeclarations===file){
+        const key=digest+':'+extname(file);
+        if(!declarationCache.has(key))declarationCache.set(key,publicDeclarations(ts,file,content));
+        declarationsByFile.set(file,declarationCache.get(key));
+      }
+
+      let imports=parsed.get(digest);
+      files++;
+      if(imports===undefined){
+        imports=unique(ts.preProcessFile(content,true,true).importedFiles.map(item=>item.fileName)).sort();
+        parsed.set(digest,imports);
+      }else reused++;
+      return imports.map(specifier=>({specifier,to:resolveImport(file,specifier,root,knownPaths)}));
+    },
+    digest(file){return digests.get(file);},
+    declarations(file){return declarationsByFile.get(file)||[];},
+    declarationCounts(){return {files:declarationsByFile.size,parsed:declarationCache.size};},
+    fingerprint(){return createHash('sha256').update(JSON.stringify([...digests].map(([file,digest])=>[slash(relative(root,file)),digest]).sort(([a],[b])=>a.localeCompare(b)))).digest('hex');},
+    counts(){return {files,parsed:parsed.size,reused};},
+  };
+}
+
 /** A bounded TypeScript AST interpreter for metadata. It never evaluates source JavaScript. */
 function scanner(root) {
   const ts = parser(root), modules = new Map();
@@ -519,7 +604,7 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
     if (files.some(path => path.startsWith('tools/orbit/')) && tests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', '--test-concurrency=1', ...tests], 'Development tooling changed.', { env: { ORBIT_TEST_RUNTIME: 'dev' } }));
     return {files, impactedFiles:files, runtimes:[], checks, ...structuralReceipt, projectedFiles:[], dependencyTrace:[], testSelection:{tooling:tests,unit:[],integration:[],browser:[]}, unknownFiles:[], conservative:false, requiresMilestone:files.length>0, notes:['Tooling/documentation fast path: application ASTs are not loaded.', 'Existing mandatory card checks still apply.']};
   }
-  const ts = parser(root), reverse = new Map(), edgeKinds=new Map(), sourceFiles = [];
+  const scanImports=importScanner(root,knownPaths), reverse = new Map(), edgeKinds=new Map(), sourceFiles = [];
   function addEdge(from,to,kind){
     if(!reverse.has(from))reverse.set(from,new Set());reverse.get(from).add(to);
     const key=`${from}\0${to}`;if(!edgeKinds.has(key))edgeKinds.set(key,new Set());edgeKinds.get(key).add(kind);
@@ -530,14 +615,8 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
     if (typeof sharedPath === 'string') sourceFiles.push(...walk(resolve(root, sharedPath), path => /\.[cm]?[jt]sx?$/.test(path)));
   }
   for (const file of unique(sourceFiles)) {
-    // preProcessFile scans imports without allocating or retaining a full syntax tree.
-    const imports = ts.preProcessFile(readFileSync(file, 'utf8'), true, true).importedFiles;
-    for (const specifier of imports) {
-      const target = resolveImport(file, specifier.fileName, root, knownPaths);
-      if (target) {
-        const key = slash(relative(root, target));
-        addEdge(key,slash(relative(root,file)),'import');
-      }
+    for (const {to:target} of scanImports.inspect(file)) {
+      if (target) addEdge(slash(relative(root,target)),slash(relative(root,file)),'import');
     }
   }
   const pluginCatalogs = new Map();
@@ -606,11 +685,27 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
   }
   const toolTests = toolingTests(files);testSelection.tooling=toolTests;
   if (files.some(path => /^(?:tools\/orbit\/|orbit\.workspace\.json|package\.json)/.test(path)) && toolTests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', '--test-concurrency=1', ...toolTests], 'Development tooling changed.', { timeout: 900_000, env: { ORBIT_TEST_RUNTIME: 'dev' } }));
-  return { files, impactedFiles: [...impacted].sort(), runtimes, checks, ...structuralReceipt, projectedFiles, dependencyTrace, testSelection, unknownFiles: unknown, conservative: unknown.length > 0 || runtimes.some(runtime=>runtime.conservative), requiresMilestone: files.length > 0, notes: ['Checks are recommendations only; no process is executed.', 'Existing card write_scope and post_execution_checks remain mandatory.', 'The milestone broadens functional and integration coverage; service lifecycle and browser execution follow project authorization rules.'] };
+  return { files, impactedFiles: [...impacted].sort(), runtimes, checks, ...structuralReceipt, projectedFiles, dependencyTrace, importScan:scanImports.counts(), testSelection, unknownFiles: unknown, conservative: unknown.length > 0 || runtimes.some(runtime=>runtime.conservative), requiresMilestone: files.length > 0, notes: ['Checks are recommendations only; no process is executed.', 'Existing card write_scope and post_execution_checks remain mandatory.', 'The milestone broadens functional and integration coverage; service lifecycle and browser execution follow project authorization rules.'] };
 }
 
 export async function execute(command, args, context) {
-  if (command === 'catalog') return buildCatalog(context.root, context.config, option(args, '--runtime'));
+  if (command === 'catalog') {
+    if(args.includes('--functional')){
+      const {captureFunctionalCatalog,verifyFunctionalCatalog}=await import('./functional-catalog.mjs');
+      const runtime=option(args,'--runtime'),routeEvidence=option(args,'--routes');
+      if((args.includes('--runtime')&&!runtime)||(args.includes('--routes')&&!routeEvidence))throw new Error('Functional catalog options require explicit values.');
+      if(args.includes('--verify'))return verifyFunctionalCatalog(context,runtime);
+      return captureFunctionalCatalog(context,buildCatalog(context.root,context.config,runtime),{runtimeId:runtime,write:args.includes('--write'),routeEvidence});
+    }
+    if(args.includes('--dependencies')){
+      const runtime=option(args,'--runtime'),path=option(args,'--path');
+      if(args.includes('--path')&&!path||args.includes('--runtime')&&!runtime)throw new Error('Dependency inventory requires an explicit option value.');
+      const architecture=args.includes('--architecture')
+        ? JSON.parse(readFileSync(resolve(context.root,'workspace/app/apps/web/public/architecture-registry.json'),'utf8')).nodes : undefined;
+      return dependencyInventory(context.root,context.config,{runtime,path,details:args.includes('--details'),architecture});
+    }
+    return buildCatalog(context.root, context.config, option(args, '--runtime'));
+  }
   if (command === 'impact') {
     if(args.includes('--actor-email')&&!option(args,'--actor-email'))throw new Error('--actor-email exige um valor.');
     const actor=observationActor({'actor-bootstrap':args.includes('--actor-bootstrap')?true:undefined,'actor-email':option(args,'--actor-email')});
@@ -622,10 +717,208 @@ export async function execute(command, args, context) {
 
 /** Static import edges only; never imports application modules or writes catalog caches. */
 export function runtimeImports(root, runtime) {
-  const ts = parser(root);
-  return walk(resolve(root, runtime.app, 'apps/api/src'), path => /\.[cm]?[jt]sx?$/.test(path) && !/\.(?:spec|test)\.[jt]sx?$/.test(path)).flatMap(file =>
-    ts.preProcessFile(readFileSync(file, 'utf8'), true, true).importedFiles.map(item => ({
-      from: slash(relative(root, file)), specifier: item.fileName,
-      to: resolveImport(file, item.fileName, root),
-    })).filter(edge => edge.to).map(edge => ({ ...edge, to: slash(relative(root, edge.to)) })));
+  const scan=importScanner(root);
+  return walk(resolve(root,runtime.app,'apps/api/src'),path=>/\.[cm]?[jt]sx?$/.test(path)&&!/\.(?:spec|test)\.[jt]sx?$/.test(path)).flatMap(file=>
+    scan.inspect(file).filter(edge=>edge.to).map(edge=>({from:slash(relative(root,file)),specifier:edge.specifier,to:slash(relative(root,edge.to))})));
+}
+
+/** Inventory compile-time, projection and declared plugin dependencies with
+ * physical ownership and an optional bounded file-level neighborhood. */
+export function dependencyInventory(root,config,{runtime,path,details=false,projectRoot=root,architecture}={}){
+  const selected=config.runtimes.filter(item=>!runtime||item.id===runtime);
+  if(runtime&&!selected.length)throw new Error('Unknown runtime for dependency inventory.');
+  if(!inside(root,projectRoot)||path&&!inside(projectRoot,resolve(root,path)))throw new Error('Dependency inventory path escapes the authorized project.');
+  const include=filename=>/\.[cm]?[jt]sx?$/.test(filename)&&!/\.(?:spec|test)\.[cm]?[jt]sx?$/.test(filename);
+  const within=filename=>inside(projectRoot,filename);
+  const scopes=[
+    ...selected.map(item=>({directory:resolve(root,item.app,'apps'),owner:item.id})),
+    ...(config.sharedPackages||[]).map(item=>({directory:resolve(root,item.path),owner:item.id||item.path})),
+  ];
+  if(!runtime)scopes.push({directory:resolve(root,'tools/orbit'),owner:'Orbit CLI'},{directory:resolve(root,'scripts'),owner:'scripts'});
+  const nodes=new Map(),edges=[],unresolved=[],external=new Map(),boundaries=[],pluginCatalogsOmitted=[];
+  const projections=new Map(),canonicalForTarget=new Map(),observedImports=new Map();
+  const scan=importScanner(root,undefined,architecture?true:path?resolve(root,path):false);
+  const pluginContracts=[];
+  function layer(file){
+    if(file.includes('/apps/web/')||file.startsWith('packages/orbit-ui/'))return 'presentation';
+    if(file.includes('/src/domain/'))return 'domain';
+    if(file.includes('/src/application/')||file.includes('/src/use-cases/'))return 'application';
+    if(file.includes('/src/ports/'))return 'ports';
+    if(file.includes('/src/adapters/'))return 'adapters';
+    if(file.includes('/src/infrastructure/')||/\/src\/(?:db|migrate)\.[jt]s$/.test(file)||file.endsWith('/dev-watch-core.mjs'))return 'infrastructure';
+    if(file.includes('/src/plugins/')||/\.plugin\.[jt]sx?$/.test(file))return 'plugins';
+    if(file.includes('/src/execution/'))return 'execution';
+    if(file.includes('/apps/api/'))return 'api';
+    if(file.startsWith('tools/orbit/')||file.startsWith('scripts/'))return 'engineering';
+    return 'shared';
+  }
+  function addNode(file,owner){
+    if(!nodes.has(file))nodes.set(file,{path:file,owner,layer:layer(file)});
+  }
+  function ownerOf(file){
+    return scopes.find(scope=>inside(scope.directory,resolve(root,file)))?.owner||'repository';
+  }
+  function addEdge(from,to,kind,specifier){
+    if(!within(resolve(root,from))||!within(resolve(root,to)))return;
+    addNode(from,ownerOf(from));addNode(to,ownerOf(to));
+    const edge={from,to,kind,...(specifier?{specifier}:{})};
+    edges.push(edge);
+    return edge;
+  }
+  const files=unique(scopes.flatMap(scope=>{
+    if(!within(scope.directory)&&!inside(scope.directory,projectRoot))return [];
+    const base=within(scope.directory)?scope.directory:projectRoot;
+    return walk(base,include);
+  })).sort();
+  for(const absolute of files){
+    const file=slash(relative(root,absolute));
+    addNode(file,ownerOf(file));
+    for(const {specifier,to} of scan.inspect(absolute)){
+      if(to){
+        if(within(to)){
+          const target=slash(relative(root,to));
+          addEdge(file,target,'import',specifier);
+          observedImports.set(file+'\0'+specifier,target);
+        }
+        else boundaries.push({from:file,kind:'outside-project'});
+      }else if(specifier.startsWith('.')||specifier.startsWith('@/')){
+        unresolved.push({from:file,specifier});
+      }else{
+        const name=specifier.startsWith('@')?specifier.split('/').slice(0,2).join('/'):specifier.split('/')[0];
+        const key=/^(?:node:)?(?:@[\w.-]+\/)?[\w.-]+$/.test(name)?name:'other';
+        external.set(key,(external.get(key)||0)+1);
+      }
+    }
+  }
+  for(const pkg of config.sharedPackages||[])for(const mapping of pkg.files||[]){
+    const source=slash(join(pkg.path,mapping.source));
+    for(const item of selected){
+      if(mapping.runtimes&&!mapping.runtimes.includes(item.id))continue;
+      const target=slash(join(item.app,mapping.target));
+      if(!within(resolve(root,source))||!within(resolve(root,target)))continue;
+      if(existsSync(resolve(root,source))&&existsSync(resolve(root,target))){
+        addEdge(target,source,'projection');
+        canonicalForTarget.set(target,source);
+        const copies=projections.get(source)||[];
+        copies.push({target,runtime:item.id});
+        projections.set(source,copies);
+      }
+    }
+  }
+  const unresolvedAfterProjection=[];
+  let resolvedThroughProjection=0;
+  for(const item of unresolved){
+    const candidates=projections.get(item.from)||[],resolvedTargets=new Map();
+    for(const copy of candidates){
+      const observed=observedImports.get(copy.target+'\0'+item.specifier);
+      if(!observed||!scan.digest(resolve(root,copy.target))||scan.digest(resolve(root,copy.target))!==scan.digest(resolve(root,item.from)))continue;
+      const target=canonicalForTarget.get(observed)||observed;
+      const runtimes=resolvedTargets.get(target)||[];
+      runtimes.push(copy.runtime);
+      resolvedTargets.set(target,runtimes);
+    }
+    if(!resolvedTargets.size){unresolvedAfterProjection.push(item);continue;}
+    resolvedThroughProjection++;
+    for(const [target,runtimes] of resolvedTargets){
+      addNode(target,ownerOf(target));
+      edges.push({from:item.from,to:target,kind:'projected-import',specifier:item.specifier,runtimes:runtimes.sort()});
+    }
+    if([...resolvedTargets.values()].flat().length!==candidates.length)unresolvedAfterProjection.push({...item,unresolvedRuntimes:candidates.map(copy=>copy.runtime).filter(id=>![...resolvedTargets.values()].flat().includes(id))});
+  }
+  for(const item of selected){
+    if(!within(resolve(root,item.app)))continue;
+    if(boundaries.some(edge=>edge.from.startsWith(item.app+'/'))){
+      pluginCatalogsOmitted.push(item.id);
+      continue;
+    }
+    const catalog=catalogRuntime(root,item,undefined,{cache:false}),byId=new Map(catalog.plugins.map(plugin=>[plugin.id,plugin]));
+    for(const plugin of catalog.plugins){
+      pluginContracts.push({
+        runtime:item.id,id:plugin.id,version:plugin.version,path:plugin.path,canonicalSource:canonicalForTarget.get(plugin.path)||plugin.path,
+        dependencies:plugin.dependencies,permissions:plugin.permissions,
+        capabilities:(Array.isArray(plugin.capabilities)?plugin.capabilities:[]).map(capability=>capability.id),
+        actions:(Array.isArray(plugin.actions)?plugin.actions:[]).map(action=>({id:action.id,permissions:action.permissions||[],requiredCapabilities:action.requiredCapabilities||[],inputSchema:!!action.inputSchema,outputSchema:!!action.outputSchema})),
+        events:(Array.isArray(plugin.events)?plugin.events:[]).map(event=>({type:event.type,version:event.version})),
+        recordKinds:Object.keys(plugin.contributions?.recordKinds||{}),unresolvedContracts:plugin.unresolvedContracts,
+      });
+    }
+    for(const plugin of catalog.plugins)for(const dependency of Array.isArray(plugin.dependencies)?plugin.dependencies:[]){
+      const required=byId.get(dependency);
+      if(required){
+        const edge=addEdge(plugin.path,required.path,'plugin-dependency');
+        if(edge)Object.assign(edge,{pluginId:plugin.id,requiredPluginId:dependency});
+      }
+    }
+  }
+  const schemaDeclarations=[],schemaSources=[];
+  if(architecture){
+    const migrations=unique(scopes.flatMap(scope=>{
+      if(!within(scope.directory)&&!inside(scope.directory,projectRoot))return [];
+      return walk(within(scope.directory)?scope.directory:projectRoot,file=>file.endsWith('.sql'));
+    })).sort();
+    const ddlCache=new Map();
+    for(const absolute of migrations){
+      const file=slash(relative(root,absolute)),content=readFileSync(absolute,'utf8');
+      addNode(file,ownerOf(file));
+      const digest=createHash('sha256').update(content).digest('hex');
+      schemaSources.push([file,digest]);
+      if(!ddlCache.has(digest)){
+        const declarations=[];
+        for(const [index,line] of content.split(/\r?\n/).entries()){
+          const match=/^\s*(CREATE(?:\s+OR\s+REPLACE)?\s+(?:TABLE|(?:MATERIALIZED\s+)?VIEW|TYPE|FUNCTION|PROCEDURE|(?:UNIQUE\s+)?INDEX|SCHEMA|TRIGGER|POLICY)|ALTER\s+TABLE)\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-z_][a-z0-9_.]*)/i.exec(line);
+          if(match)declarations.push({kind:match[1].toUpperCase(),name:match[2],line:index+1});
+        }
+        ddlCache.set(digest,declarations);
+      }
+      for(const declaration of ddlCache.get(digest))schemaDeclarations.push({file,...declaration});
+    }
+  }
+  const declarations=architecture?files.flatMap(absolute=>scan.declarations(absolute).map(declaration=>({file:slash(relative(root,absolute)),...declaration}))):[];
+  const grouped=new Map(),ownerGroups=new Map(),edgeCounts={};
+  for(const edge of edges){
+    const from=nodes.get(edge.from),to=nodes.get(edge.to);
+    const key=JSON.stringify([from.layer,to.layer,edge.kind]),ownerKey=JSON.stringify([from.owner,to.owner,edge.kind]);
+    grouped.set(key,(grouped.get(key)||0)+1);
+    ownerGroups.set(ownerKey,(ownerGroups.get(ownerKey)||0)+1);
+    edgeCounts[edge.kind]=(edgeCounts[edge.kind]||0)+1;
+  }
+  const aggregate=groups=>[...groups.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([key,count])=>{const [from,to,kind]=JSON.parse(key);return {from,to,kind,count};});
+  const result={schemaVersion:1,operation:'dependency-inventory',readOnly:true,runtime:runtime||'all',scan:scan.counts(),sourceFingerprint:scan.fingerprint(),nodes:nodes.size,edges:edges.length,edgeCounts,layerEdges:aggregate(grouped),ownerEdges:aggregate(ownerGroups),unresolvedLocalCount:unresolvedAfterProjection.length,resolvedThroughProjection,outsideProjectCount:boundaries.length,pluginCatalogsOmitted,externalImports:Object.fromEntries([...external.entries()].sort(([a],[b])=>a.localeCompare(b))),limitations:['Static import references and declared plugin dependencies; computed imports, database and remote runtime interactions require separate evidence.','Layer labels reflect observed file paths. Only declared modules are identified as domain, application, ports or adapters.']};
+  if(path){
+    const file=slash(relative(root,resolve(root,path)));
+    if(!nodes.has(file))throw new Error('Requested path is outside the inventoried source graph.');
+    const outgoing=edges.filter(edge=>edge.from===file),incoming=edges.filter(edge=>edge.to===file);
+    result.neighborhood={node:nodes.get(file),outgoing:outgoing.slice(0,100),incoming:incoming.slice(0,100),outgoingCount:outgoing.length,incomingCount:incoming.length,publicDeclarations:scan.declarations(resolve(root,file)).slice(0,100),pluginContracts:pluginContracts.filter(contract=>contract.path===file||contract.canonicalSource===file).slice(0,20),unresolved:unresolvedAfterProjection.filter(edge=>edge.from===file).slice(0,100)};
+  }
+  if(architecture){
+    result.contractInventory={
+      declarationScan:scan.declarationCounts(),declarations:declarations.length,routes:declarations.filter(item=>item.kind==='route').length,
+      unresolvedRoutePaths:declarations.filter(item=>item.kind==='route'&&item.path===null).length,
+      schemaDeclarations:schemaDeclarations.length,schemaFiles:schemaSources.length,schemaFingerprint:createHash('sha256').update(JSON.stringify(schemaSources)).digest('hex'),pluginDefinitions:pluginContracts.length,
+      limitations:['Exported declarations and literal controller decorators and immutable local string constants are source evidence. They do not assert semantic compatibility or runtime authorization.','DDL recognition is limited to explicit literal CREATE and ALTER TABLE statements.']
+    };
+    if(details)result.contractInventory.details={declarations,schemaDeclarations,pluginContracts};
+    result.components=Object.fromEntries(architecture.map(component=>{
+      const source=component.ownership?.source;
+      if(typeof source!=='string')return [component.id,null];
+      const scope=new Set([...nodes.keys()].filter(file=>file===source||file.startsWith(source+'/')));
+      if(!scope.size)return [component.id,null];
+      const outgoing=edges.filter(edge=>scope.has(edge.from)&&!scope.has(edge.to));
+      const incoming=edges.filter(edge=>scope.has(edge.to)&&!scope.has(edge.from));
+      const sample=items=>items.slice().sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.kind.localeCompare(b.kind)).slice(0,5);
+      const references=component.contracts||[],referenced=new Set(references);
+      const contractScope=file=>scope.has(file)||referenced.has(file)||references.some(reference=>file.startsWith(reference+'/'));
+      const symbols=declarations.filter(item=>contractScope(item.file));
+      const routes=symbols.filter(item=>item.kind==='route');
+      const schema=schemaDeclarations.filter(item=>contractScope(item.file));
+      const plugins=pluginContracts.filter(item=>contractScope(item.path)||contractScope(item.canonicalSource));
+      const publicContracts={declarations:symbols.length,types:symbols.filter(item=>item.kind==='type'||item.kind==='interface').length,
+        routes:routes.length,schemaDeclarations:schema.length,plugins:plugins.length,
+        declarationSample:symbols.filter(item=>item.kind!=='route').slice(0,5),routeSample:routes.slice(0,5),schemaSample:schema.slice(0,5),
+        pluginSample:plugins.slice(0,3).map(item=>({...item,permissions:item.permissions.slice(0,12),actions:item.actions.slice(0,8),capabilities:item.capabilities.slice(0,8),events:item.events.slice(0,8)}))};
+      return [component.id,{source,files:scope.size,outgoing:outgoing.length,incoming:incoming.length,internal:edges.filter(edge=>scope.has(edge.from)&&scope.has(edge.to)).length,outgoingSample:sample(outgoing),incomingSample:sample(incoming),publicContracts}];
+    }));
+  }
+  if(details)return {...result,nodeInventory:[...nodes.values()],edgeInventory:edges,unresolvedLocal:unresolvedAfterProjection};
+  return result;
 }

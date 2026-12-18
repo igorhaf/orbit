@@ -4,7 +4,7 @@ import {redactContext} from './security';
 import {compilerPolicyForManifest} from './context-compiler-host';
 import type {ContextCompilerPolicy} from './context-compiler';
 import {defaultKnowledgeRetrievalPolicy,type KnowledgeCandidate,type KnowledgeRetrievalPolicy,type SemanticSelection,type SemanticRanker,ProjectKnowledgeRetriever,knowledgeQueryFromCard,knowledgeCompileInputs,knowledgeRetrievalMetadata} from './knowledge-retrieval';
-import {assertKnowledgeRecordReference,isKnowledgeReferencePath,readCurrentKnowledgeRecord} from './knowledge-record-host';
+import {assertFunctionalCatalogScope,assertKnowledgeRecordReference,functionalCatalogDirectory,isKnowledgeReferencePath,readCurrentKnowledgeRecord} from './knowledge-record-host';
 import type {Db} from '../db';
 import {ORBIT_EMBEDDING_MODEL,OrbitEmbeddingsService} from '../plugins/ai/embeddings';
 import {OrbitKnowledgeRetrievalService} from '../plugins/ai/knowledge-retrieval';
@@ -18,13 +18,17 @@ const semantic=(source:ContextSource)=>Object.fromEntries(Object.entries(source)
 function policy(project:Project){
  const raw=project.config.knowledge_retrieval;
  if(raw===undefined)return {schemaVersion:1,id:'orbit-knowledge-catalog/1',documents:[] as string[],files:[] as string[]};
- if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(k=>!['documents','files','records','relations','graph','semantic_sources'].includes(k)))throw new Error('Catálogo de conhecimento inválido.');
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(k=>!['documents','files','records','relations','graph','semantic_sources','functional_catalog'].includes(k)))throw new Error('Catálogo de conhecimento inválido.');
  const value=raw as Record<string,unknown>,documents=stringList(value.documents,'knowledge_retrieval.documents').sort(),files=stringList(value.files,'knowledge_retrieval.files').sort(),records=stringList(value.records,'knowledge_retrieval.records').sort();
+ if(value.functional_catalog!==undefined&&typeof value.functional_catalog!=='boolean')throw new Error('Ativação do catálogo funcional inválida.');
+ const functionalRecord=value.functional_catalog===true?`${orbitContextRuntime}/functional-catalog`:undefined;
+ const functionalOverview=functionalRecord?`${functionalCatalogDirectory(orbitContextRuntime)}/overview.md`:undefined;
+ if(functionalRecord&&!records.includes(functionalRecord)){records.push(functionalRecord);records.sort();}
  for(const document of documents)if(!/^(knowledge|rules|skills)\/[a-z][a-z0-9_-]{0,79}$/.test(document))throw new Error('Documento de recuperação inválido.');
- for(const file of files)if(!isKnowledgeReferencePath(file))throw new Error('Arquivo de recuperação reservado ou inválido.');
+ for(const file of files){if(!isKnowledgeReferencePath(file))throw new Error('Arquivo de recuperação reservado ou inválido.');assertFunctionalCatalogScope(file,orbitContextRuntime);}
  for(const reference of records)assertKnowledgeRecordReference(reference,orbitContextRuntime);
  if(value.graph!==undefined&&typeof value.graph!=='boolean')throw new Error('Ativação do grafo de conhecimento inválida.');
- const refs=new Set([...documents.map(ref=>'document:'+ref),...files.map(ref=>'file:'+ref),...records.map(ref=>'record:'+ref)]);
+ const refs=new Set([...documents.map(ref=>'document:'+ref),...files.map(ref=>'file:'+ref),...records.map(ref=>'record:'+ref),...(functionalOverview?['file:'+functionalOverview]:[])]);
  const semanticSources=stringList(value.semantic_sources,'knowledge_retrieval.semantic_sources').sort();
  if(semanticSources.length>16||new Set(semanticSources).size!==semanticSources.length||semanticSources.some(ref=>!ref.startsWith('document:knowledge/')||!refs.has(ref)))throw new Error('Fontes semânticas exigem documentos de conhecimento declarados no catálogo.');
  const rawRelations=value.relations??[];
@@ -38,7 +42,7 @@ function policy(project:Project){
   return {from,to,kind,origin:'project_configuration'};
  }).sort((left,right)=>canonicalContextJson(left)<canonicalContextJson(right)?-1:1);
  // Preserve historical catalog hashes for configurations without graph declarations.
- return {schemaVersion:1,id:'orbit-knowledge-catalog/1',documents,files,...(records.length?{records}:{}),...(relations.length?{relations}:{}),...(value.graph===true?{graph:true as const}:{}),...(semanticSources.length?{semanticSources}:{})};
+ return {schemaVersion:1,id:'orbit-knowledge-catalog/1',documents,files,...(records.length?{records}:{}),...(functionalRecord?{functionalRecord,functionalOverview}:{}),...(relations.length?{relations}:{}),...(value.graph===true?{graph:true as const}:{}),...(semanticSources.length?{semanticSources}:{})};
 }
 
 /** Host configuration only. A project file or request cannot opt the service in. */
@@ -93,6 +97,18 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
   candidates.push({source,text:current.text,authorizationPolicy:configured.id+':'+policyHash});
   references.set('record:'+reference,source.id);
   reviewedSources.set(source.id,[...new Set([...current.record.sources,...current.record.context].map(item=>item.path))]);
+  if(reference===configured.functionalRecord&&configured.functionalOverview){
+   const path=configured.functionalOverview, expected=current.record.context.find(item=>item.path===path);
+   if(!expected)throw new Error('O catálogo funcional revisado não referencia o resumo do produto.');
+   const selectedOverview=await projects.fileSource(project,path,user,scope,{required:false,type:'functional_catalog',selectionReason:'functional_catalog_candidate'});
+   if(selectedOverview.text===null||selectedOverview.source.provenance?.rawHash!==expected.hash)throw new Error('O catálogo funcional mudou durante a preparação.');
+   const overviewSource={...selectedOverview.source,version:'sha256:'+expected.hash,provenance:{...selectedOverview.source.provenance,
+    knowledgeRecordReference:reference,knowledgeRecordDigest:current.record.digest,knowledgeRecordRevision:current.record.revision,knowledgeRecordAuthority:current.record.authority}};
+   const previous=candidates.findIndex(candidate=>candidate.source.id===overviewSource.id);
+   const candidate={source:overviewSource,text:redactContext(selectedOverview.text),authorizationPolicy:configured.id+':'+policyHash};
+   if(previous>=0)candidates[previous]=candidate;else candidates.push(candidate);
+   references.set('file:'+path,overviewSource.id);
+  }
  }
  const ordered=candidates.sort((a,b)=>a.source.id<b.source.id?-1:a.source.id>b.source.id?1:0);
  if(new Set(ordered.map(c=>c.source.id)).size!==ordered.length)throw new Error('Candidato de conhecimento ambíguo.');

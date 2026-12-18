@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T15:14:51.556850+00:00",
+  "verificationStatus": "passed",
+  "approval": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-18T15:14:06.295Z",
+    "fingerprint": "fc00e9362b4d5b4e97fc3f0a7afa58055a026ccdaea1bee5491f8fd7b79fa767",
+    "versions": {
+      "core": "1.19.110",
+      "ui": "1.4.152",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7"
+  },
+  "counts": {
+    "forge": {
+      "passed": 536,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0
+    },
+    "focused": {
+      "passed": 64,
+      "failed": 0
+    },
+    "postgresIsolated": {
+      "passed": 7,
+      "failed": 0
+    },
+    "tooling": {
+      "passed": 18,
+      "failed": 0
+    }
+  },
+  "commandResults": [
+    {
+      "id": "forge-plugin-reconciliation",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "forge-canonical-projection",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-host-registry-contract",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-only-tests",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-lint",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-build",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "webTypecheck": "passed-four-hosts",
+  "webFocusedLint": "passed-four-hosts",
+  "limitation": "Suítes potencialmente sobrepostas. A primeira execução aprovou todas as etapas, mas foi invalidada porque o Registry foi atualizado durante a validação; o gate selado foi reexecutado sobre os insumos estabilizados."
+}

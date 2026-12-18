@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "deterministic-efficiency",
+  "revision": 5,
+  "previousDigest": "8cd2d297535cbfbef5d7cae4c81e57d844b362ab360e2e22c4cac32bfdea3e09",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T14:54:05.317Z",
+  "contentHash": "c099f1e674a5dbfb8e3af0c6242aa3ad8f2c5c88535ff597b8cfcea05b81203b",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-route-policy-deterministic-efficiency",
+    "mode": "implementation",
+    "reviewFingerprint": "cde6a45bb5c87c1a8311f43e310f4484e66b3d8bed7ff7d3a38ee8fb08f29cd6",
+    "reviewedAt": "2026-12-18T14:54:04.080Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "5b330e979048c997a5fcdf2e8d8dbdafca8d96cf8d5a30cb9d88c40e8f7c9f76",
+    "requirementsHash": "4b651d55aa5926a26f15744ed46a17b38bec5cec487e37f4892aad52eedd8704",
+    "acceptanceHash": "c93c38657395509b057dba365c5503afab9da92c846a931a98dcf3b5f9617ea8",
+    "limitationsHash": "5f74f73afe68f3a02b8bc53b49d390a3dc7c1bdeb7bee0dee2cb76414c7d8e36",
+    "checks": [
+      {
+        "id": "21a0a975-2524-4319-8bf4-42a8090f5701",
+        "evidenceHash": "77c6af766c5fa50f17641932e3dd0b3ef7f15ac23933ac434a725d34937926e3",
+        "executedAt": "2026-12-18T14:54:04.062Z",
+        "sourceFingerprint": "ad5f77330f9cadb0e7e8af23a935dd83e9873de2849a6bcc6e99c2f5f2a3969f",
+        "status": "passed"
+      }
+    ],
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "23650d5225b34f2626dd9b5e4dd27d4f418118986ade5b64082d7f2130da8f50",
+    "runtime": "all-explicit",
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "capturedAt": "2026-12-18T14:29:55.748Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/access/access-engine.ts",
+      "hash": "3af7a46cbb70371678dce6e4a8cddf2d86fdfef44a90ca08dff2b5964011e7e6",
+      "previousHash": "c714e713e0711dc2c790badce87ed941f43baa1163f272c3ea670832f57f42d5",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/access/route-policy-audit.ts",
+      "hash": "9e6437412bdc403f0a7a1f83730709f563e138186322563498314efca45160b4",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/dev-watch-core.mjs",
+      "hash": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
+      "previousHash": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/registries.ts",
+      "hash": "6eb4fd1506b3c0fe989a5c6d8bb48f46492be61fe35ab3a09c0efcc3e27e6334",
+      "previousHash": "6eb4fd1506b3c0fe989a5c6d8bb48f46492be61fe35ab3a09c0efcc3e27e6334",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+      "hash": "d7529355710c56cbb0c865f1cface2dbef5d1829679fd56c7c2d538ccc65239f",
+      "previousHash": "d7529355710c56cbb0c865f1cface2dbef5d1829679fd56c7c2d538ccc65239f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "10812ef7288b939b4bb5350c37d9027fd6ccdc80eed358c69d8b69a6352727c8",
+      "previousHash": "10812ef7288b939b4bb5350c37d9027fd6ccdc80eed358c69d8b69a6352727c8",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "hash": "0b368a764dba93bb6e6aea702b59dd5c20b7dd0aa7506961eeaf320369ac6d34",
+      "previousHash": "0b368a764dba93bb6e6aea702b59dd5c20b7dd0aa7506961eeaf320369ac6d34",
+      "change": "unchanged",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "hash": "e6605a264c707018410647f073243678bc5fba1fd2668afcc30f8de52b0470d3",
+      "previousHash": "e6605a264c707018410647f073243678bc5fba1fd2668afcc30f8de52b0470d3",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge.mjs",
+      "hash": "24552b6650cb2e66d753d9e505140a5db88d16a1ea16e54703d073607d7b8ec8",
+      "previousHash": "24552b6650cb2e66d753d9e505140a5db88d16a1ea16e54703d073607d7b8ec8",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/workflow.mjs",
+      "hash": "46d741d0502944e6c33b80d6873f0624b27f5f0f7ce7e8e52f152dd8f8bc7223",
+      "previousHash": "46d741d0502944e6c33b80d6873f0624b27f5f0f7ce7e8e52f152dd8f8bc7223",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/DETERMINISTIC_EFFICIENCY_REGISTER.json",
+      "hash": "17ee2ce0fabff1cc6c6229e31bd9519829e4e35b1655eeace53fd84c4eb7f73e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EFFICIENCY_RECEIPT.json",
+      "hash": "d44602e6e09dd39538c893b8ade9a37bbbac8e69e06890724d5749e0b39dd435"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
+      "hash": "8607d34ef02451b906e89748a0c379ecd5f72efc49ef074fa41fb239ff9ffb49"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_GATE_RECEIPT.json",
+      "hash": "fcaecc91b4cc38532c04d234afef1ac8ff140a1022ec1cb911fb891ee18c8aa2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_WORKFLOW_RECEIPT.json",
+      "hash": "0bb6b05e04b7a9aa418b7dc9a21a41c012dbd5a6610a6adc2a2ad62184a521f7"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
+      "hash": "71fa901d5dd5c4bb421af6d2d9f8e633f935c1a427053f08fde16c7fe915db4f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LIFECYCLE_CONTRACT_EFFICIENCY_RECEIPT.json",
+      "hash": "ce68a6336ca17fbaafa374125dec8eda1ca866b9cf1d6a686964ad26d0d3e20f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LIFECYCLE_CONTRACT_GATE_RECEIPT.json",
+      "hash": "db7f980cc7d3c7ad11bf3d5d43c2d92174c55010c5f8e2fab418f5da6157f43c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EFFICIENCY_RECEIPT.json",
+      "hash": "325c4ac9de6d1411133af0f40410f6a54128388e983235d22d14c416e9c155e7"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
+      "hash": "dc23f7ab35e0b074a5987be8c045762685f43db9d1c232a4bb7a72dc39e43b52"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_GATE_RECEIPT.json",
+      "hash": "5333c0cfc0c45db05d23ae7975c83bd691b6ba5a0ed60c8eb01b0b84deda4555"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+      "hash": "fccfd0b3a2f3ddf47327d0a66dde120f91e6f3fe36d484afc54c47f7e1943e7f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
+      "hash": "760a8069c7c01b84177a2b177e11e49d6a9b2d9c80b6f8d5ad708f298d8f338f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "a7ddac0100813f1ae3bbb73c74aebfee0d2d4b94205e01db61041cebbcc64e43"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_WORKFLOW_RECEIPT.json",
+      "hash": "a22f3db848ac75b0aa5c505a76b91a1e313cabac9be098bfe021d6e4607285ef"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json",
+      "hash": "dd7aa420012b2d101eacabd649d5f2e8915b8771079b6b6e3d10e9b6035ffabf"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ROUTE_POLICY_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "2e065cae84355a54d55b461f816d4c4b167742f0c1836799b2eb9afcb2635575"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ROUTE_POLICY_GATE_RECEIPT.json",
+      "hash": "18f9da6a9b1ad6b381af4f9476726037868b63c08a15da4e7b9fae696d886d43"
+    }
+  ],
+  "statements": [
+    "Registro histórico: A listagem Rumo consulta um catálogo e reutiliza um snapshot de permissões entre os três domínios. A execução real continua reautorizada. A fixture comprovou três para uma consultas de catálogo e duas para uma avaliações da interface de permissões.",
+    "Registro histórico: O comando metrics efficiency calcula reduções por unidade e base explícita, com evidência regular. O workflow interno autoriza registro e evidências dentro do projeto e mantém a ação somente leitura. Os cenários de tokens ficam distintos das medições observadas.",
+    "Registro histórico: A lógica de build do supervisor de desenvolvimento estava em quatro wrappers de runtime e foi extraída para uma única fonte canônica, projetada deterministicamente. O lock de projeções é observado para substituição atômica e a revisão compilada é reaproveitada quando a fila adia a recarga. A verificação da quantidade de locais manuais de edição registra redução de 75%.",
+    "Registro histórico: Filtros de quadro, subsistema e modalidade operam sobre IDs autorizados e rotas persistidas antes da agregação. A consulta de uma execução existente reproduziu 24 eventos determinísticos e zero no quadro distinto; não requer inferência por IA.",
+    "Registro histórico: O inventário de dependências reutilizou a análise de imports de arquivos com bytes idênticos: 2387 caminhos, 745 análises únicas e 1642 reutilizações, redução de 68,79% na quantidade de chamadas. A resolução continua específica de cada caminho físico. A consulta de vizinhança em workflow aprovado é somente leitura e reproduz o fingerprint do inventário.",
+    "Registro histórico: A restauração de instalação e ativação do plugin passou de duas consultas SQL para uma única observação coerente. O catálogo usa um índice reverso de dependências e, na fixture de quatro plugins, reduziu nove chamadas a list() para uma, preservando os resultados.",
+    "Registro histórico: O inventário público extrai interfaces, tipos, rotas declaradas, schemas e manifestos de plugin, reutilizando AST por conteúdo e extensão idênticos. Em 2392 caminhos realizou 746 análises únicas (68,81% de operações evitadas), preservando a resolução por caminho e a separação entre evidência estática e autorização observada.",
+    "A auditoria de políticas produz 6410 observações em quatro consultas autenticadas, sem modelo nem mutação. A comparação com uma consulta por especialização é um cenário aritmético, sem baseline operacional medida. A extração vigente de contratos reutilizou 1650 análises entre 2397 arquivos, efetuando 747 análises únicas. Não foi medido consumo de tokens nem economia de CPU."
+  ],
+  "digest": "9bf3301e8597cb681f428ff4cf14dc4ac71f1ebd2c927f0a460e4eaeb4915960"
+}

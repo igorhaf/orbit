@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T14:50:17.420567+00:00",
+  "head": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+  "coreSourceVersion": "1.19.107",
+  "status": "passed",
+  "runtimes": [
+    {
+      "runtime": "dev",
+      "http": 200,
+      "unauthorized": 401,
+      "routeCount": 628,
+      "caseCount": 2002,
+      "unsupported": 0,
+      "unresolved": 0,
+      "admission": {
+        "session-and-permission": 541,
+        "session-self-service": 8,
+        "public": 27,
+        "session-handler-policy": 1418,
+        "host-service-credential": 8
+      },
+      "availability": {
+        "available": 1927,
+        "plugin-disabled": 64,
+        "integration-unavailable": 11
+      },
+      "scope": {
+        "none": 1973,
+        "projects": 2,
+        "board-or-request-body": 20,
+        "notebooks": 3,
+        "vault": 4
+      },
+      "permissionSource": {
+        "core": 517,
+        "declared": 66,
+        "explicit-handler": 1398,
+        "registered-handler": 21
+      },
+      "signed": [
+        {
+          "path": "/internal/workspace/codex",
+          "method": "POST",
+          "missingSignature": 401
+        }
+      ],
+      "observedAt": "2026-12-18T14:48:17.356Z",
+      "matrix": "Data Doc/GOAL_001_ROUTE_POLICY_DEV.json",
+      "sha256": "022f618ecf4a0f7c7cc7263f231bd621e513ed5aaea2225e879b3d2b5990d7d9",
+      "alternativeInventoryRoutes": 1,
+      "hostServiceCredentialConfigured": 8
+    },
+    {
+      "runtime": "prod",
+      "http": 200,
+      "unauthorized": 401,
+      "routeCount": 664,
+      "caseCount": 1471,
+      "unsupported": 0,
+      "unresolved": 0,
+      "admission": {
+        "session-and-permission": 540,
+        "session-self-service": 8,
+        "public": 21,
+        "session-handler-policy": 902
+      },
+      "availability": {
+        "available": 1263,
+        "plugin-disabled": 198,
+        "integration-unavailable": 10
+      },
+      "scope": {
+        "none": 1435,
+        "projects": 2,
+        "board-or-request-body": 27,
+        "notebooks": 3,
+        "vault": 4
+      },
+      "permissionSource": {
+        "core": 444,
+        "declared": 124,
+        "explicit-handler": 875,
+        "registered-handler": 28
+      },
+      "signed": [
+        {
+          "path": "/internal/forge/workspace-run",
+          "method": "POST",
+          "missingSignature": 401
+        }
+      ],
+      "observedAt": "2026-12-18T14:48:18.504Z",
+      "matrix": "Data Doc/GOAL_001_ROUTE_POLICY_PROD.json",
+      "sha256": "d743e440a82a8630f12535c561ec903a4021fe47be6eea21a11acd917ab52cdc",
+      "alternativeInventoryRoutes": 1,
+      "hostServiceCredentialConfigured": 0
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "http": 200,
+      "unauthorized": 401,
+      "routeCount": 625,
+      "caseCount": 1382,
+      "unsupported": 0,
+      "unresolved": 0,
+      "admission": {
+        "session-and-permission": 418,
+        "session-self-service": 8,
+        "public": 22,
+        "session-handler-policy": 934
+      },
+      "availability": {
+        "available": 1148,
+        "plugin-disabled": 224,
+        "integration-unavailable": 10
+      },
+      "scope": {
+        "none": 1357,
+        "projects": 2,
+        "board-or-request-body": 20,
+        "notebooks": 3
+      },
+      "permissionSource": {
+        "core": 442,
+        "explicit-handler": 907,
+        "declared": 5,
+        "registered-handler": 28
+      },
+      "signed": [
+        {
+          "path": "/internal/forge/observability",
+          "method": "POST",
+          "missingSignature": 401
+        }
+      ],
+      "observedAt": "2026-12-18T14:48:19.652Z",
+      "matrix": "Data Doc/GOAL_001_ROUTE_POLICY_GASTRO.json",
+      "sha256": "bbeeff9d3714c3744446b6d10eb9d8ab0535b248e16d60455d00e0da0d7a530b",
+      "alternativeInventoryRoutes": 1,
+      "hostServiceCredentialConfigured": 0
+    },
+    {
+      "runtime": "rumo",
+      "http": 200,
+      "unauthorized": 401,
+      "routeCount": 706,
+      "caseCount": 1555,
+      "unsupported": 0,
+      "unresolved": 0,
+      "admission": {
+        "session-and-permission": 538,
+        "session-self-service": 8,
+        "public": 27,
+        "session-handler-policy": 982
+      },
+      "availability": {
+        "available": 1358,
+        "plugin-disabled": 187,
+        "integration-unavailable": 10
+      },
+      "scope": {
+        "none": 1530,
+        "projects": 2,
+        "board-or-request-body": 16,
+        "notebooks": 3,
+        "vault": 4
+      },
+      "permissionSource": {
+        "core": 422,
+        "declared": 146,
+        "explicit-handler": 959,
+        "registered-handler": 28
+      },
+      "signed": [
+        {
+          "path": "/internal/forge/observability",
+          "method": "POST",
+          "missingSignature": 401
+        }
+      ],
+      "observedAt": "2026-12-18T14:49:58.488Z",
+      "matrix": "Data Doc/GOAL_001_ROUTE_POLICY_RUMO.json",
+      "sha256": "e281e8035b950f53b7cad1a0f64051f25302091d21eb23d872f7b7922f9291bc",
+      "alternativeInventoryRoutes": 1,
+      "hostServiceCredentialConfigured": 0
+    }
+  ],
+  "totals": {
+    "routeCount": 2623,
+    "caseCount": 6410,
+    "unsupported": 0,
+    "unresolved": 0
+  },
+  "sourceHashes": {
+    "packages/orbit-core/src/access/access-engine.ts": "3af7a46cbb70371678dce6e4a8cddf2d86fdfef44a90ca08dff2b5964011e7e6",
+    "packages/orbit-core/src/access/access-policy.ts": "492e269c3eac10800b7ff3bfc40ef832f5eab8ed61fd5277d91f5fdab5ba067d",
+    "packages/orbit-core/src/access/route-policy-audit.ts": "9e6437412bdc403f0a7a1f83730709f563e138186322563498314efca45160b4",
+    "packages/orbit-core/src/access/route-policy-audit.spec.ts": "433daf14d0d202fc1309f9cebe179e11c275760097df67ba3cd3728e6bc9eb61",
+    "packages/orbit-core/src/alexa-orbit/alexa-orbit.plugin.ts": "229d2ff495c044c15f11cd361647b5810a9cb58d3e5e21f7f90292cdf4a07d4a",
+    "packages/orbit-core/src/alexa-orbit/alexa-orbit.service.ts": "1589c5181c93340ccec5fa3c865d6b10cf2f5fe46b9fd40f8285dd3e89e12f5a",
+    "forge/app/apps/api/src/plugins/external-project-spider/operations-auth.ts": "ca52d5a20f4c3c8ca964ff9d7d7527657f7efefbae636177633c6d01b43a9904",
+    "products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/definition.ts": "7d0822648e75f16961c76f956010092177c4b32fcc6409df16b3d75622772148"
+  },
+  "validation": {
+    "focused": {
+      "passed": 67,
+      "failed": 0,
+      "skipped": 0
+    },
+    "isolatedPostgres": {
+      "passed": 2,
+      "failed": 0,
+      "scenarios": [
+        "Records: migrations, grants, record isolation, audit and transactional idempotency",
+        "Vault: credential persistence, workspace sharing and optional lifecycle"
+      ]
+    },
+    "initialFixtureFailure": "Fixture inicial não registrava o plugin Cofre; corrigida a configuração do teste e reexecutado o conjunto com 67 aprovações."
+  },
+  "scope": "Inventário de todos os métodos montados vistos no Express, inclusive HEAD implícito, e especializações por catálogo de plugins, tipos de registro, escopos e provedores. Políticas da sessão, middleware, guard e delegação de handler são observadas sem chamar os efeitos de negócio. O ROOT-only do controlador de auditoria foi conferido em teste focal. As jornadas concretas são verificações representativas, com fixtures isoladas e políticas de recurso. Não corresponde à execução de milhares de mutações nem a homologação de todos os estados condicionais de negócio.",
+  "corrections": [
+    "Rota sem privilégio explicitamente declarado passa a usar a permissão genérica do plugin; delegações explícitas preservadas.",
+    "Gastro: /units declara proprietário gastro-units; controles e lógica clínica dos handlers preservados.",
+    "Rumo: Alexa exige permissões read/write/manage e o UPSERT de configuração verifica propriedade atomicamente; entrada Alexa pública mantém validação da assinatura.",
+    "Forge: política de credencial Spider extraída dos predicados reais; GET /plugins registra via alternativa de inventário HMAC local."
+  ],
+  "environmentOptimization": {
+    "before": [
+      {
+        "unit": "native-adope-api.service",
+        "directoryAbsent": true,
+        "restarts": 26071,
+        "unitFileState": "enabled",
+        "state": "activating/auto-restart"
+      },
+      {
+        "unit": "native-adope-web.service",
+        "directoryAbsent": true,
+        "restarts": 26071,
+        "unitFileState": "enabled",
+        "state": "activating/auto-restart"
+      },
+      {
+        "unit": "native-safdoulas-api.service",
+        "directoryAbsent": true,
+        "restarts": 26043,
+        "unitFileState": "enabled",
+        "state": "activating/auto-restart"
+      },
+      {
+        "unit": "native-safdoulas-web.service",
+        "directoryAbsent": true,
+        "restarts": 26043,
+        "unitFileState": "enabled",
+        "state": "activating/auto-restart"
+      },
+      {
+        "unit": "native-suinda-api.service",
+        "directoryAbsent": true,
+        "restarts": 26043,
+        "unitFileState": "enabled",
+        "state": "activating/auto-restart"
+      },
+      {
+        "unit": "native-suinda-web.service",
+        "directoryAbsent": true,
+        "restarts": 26043,
+        "unitFileState": "enabled",
+        "state": "activating/auto-restart"
+      }
+    ],
+    "after": [
+      {
+        "unit": "native-adope-api.service",
+        "state": "inactive",
+        "unitFileState": "disabled",
+        "unitFilePreserved": true
+      },
+      {
+        "unit": "native-adope-web.service",
+        "state": "inactive",
+        "unitFileState": "disabled",
+        "unitFilePreserved": true
+      },
+      {
+        "unit": "native-safdoulas-api.service",
+        "state": "inactive",
+        "unitFileState": "disabled",
+        "unitFilePreserved": true
+      },
+      {
+        "unit": "native-safdoulas-web.service",
+        "state": "inactive",
+        "unitFileState": "disabled",
+        "unitFilePreserved": true
+      },
+      {
+        "unit": "native-suinda-api.service",
+        "state": "inactive",
+        "unitFileState": "disabled",
+        "unitFilePreserved": true
+      },
+      {
+        "unit": "native-suinda-web.service",
+        "state": "inactive",
+        "unitFileState": "disabled",
+        "unitFilePreserved": true
+      }
+    ],
+    "historicalRestartAttempts": 156314,
+    "measuredCpuOrTokenSavings": null,
+    "scope": "Unidades de projetos ausentes desativadas por systemd --user disable --now; arquivos preservados, sem manipulação de dados."
+  },
+  "staticInventory": "Data Doc/GOAL_001_ROUTE_POLICY_CONTRACT_INVENTORY_EVIDENCE.json",
+  "gateReceipt": "Data Doc/GOAL_001_ROUTE_POLICY_GATE_RECEIPT.json",
+  "projectedCoreVersion": "1.19.108",
+  "versionNote": "Observações realizadas com código da 1.19.107. A 1.19.108 atualiza somente a versão e o hash do módulo no manifesto de scaffold; os arquivos de política observados permanecem idênticos.",
+  "preflight": {
+    "overall": "NOT_VERIFIED",
+    "runtimeHealth": "aligned",
+    "productRegistry": "aligned",
+    "databaseIsolation": "distinct",
+    "runtimeOwnership": {
+      "reviewed": 51,
+      "pending": 0
+    },
+    "globalFindings": [
+      {
+        "code": "working-tree",
+        "status": "WARN"
+      }
+    ]
+  },
+  "deterministicEfficiency": {
+    "actualPolicyObservations": 6410,
+    "actualHttpInventoryRequests": 4,
+    "referenceScenario": "Uma requisição por especialização (6410 requisições de observação), cenário aritmético comparativo, não medição de baseline operacional.",
+    "observedParserInvocations": 747,
+    "identicalFileParsesReused": 1650,
+    "estimatedTokenReduction": null
+  },
+  "matrixFormat": "Duas linhas por especialização conservam o conteúdo JSON e evitam truncamento do documento por linha longa na indexação OKE."
+}

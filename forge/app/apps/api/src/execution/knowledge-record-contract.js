@@ -1,9 +1,25 @@
 'use strict';
 
 const recordRoot = 'Data Doc/Knowledge Records';
+const functionalCatalogRoot = 'Data Doc/Functional Catalog';
 const identifier = /^[a-z0-9][a-z0-9_-]{0,79}$/;
 const sha = /^[a-f0-9]{64}$/;
 const categories = new Set(['demand', 'functional', 'architectural', 'engineering']);
+
+/** The reserved catalog namespace is product-scoped, including absolute paths.
+ * Undefined denotes an ordinary path; null denotes a malformed reserved path. */
+function functionalCatalogScope(path) {
+  if (typeof path !== 'string') return undefined;
+  const match = /(?:^|\/)Data Doc\/Functional Catalog(?:\/|$)/.exec(path.replaceAll('\\','/'));
+  if (!match) return undefined;
+  const [runtime, ...segments] = path.replaceAll('\\','/').slice(match.index + match[0].length).split('/');
+  return identifier.test(runtime) && runtime !== 'shared' && segments.length && segments.every(part => part && part !== '.' && part !== '..') ? runtime : null;
+}
+
+function functionalCatalogDirectory(runtime) {
+  if (typeof runtime !== 'string' || !identifier.test(runtime) || runtime === 'shared') throw new Error('Invalid functional catalog runtime.');
+  return `${functionalCatalogRoot}/${runtime}`;
+}
 
 function recordDirectory(runtime, key) {
   if (typeof runtime !== 'string' || typeof key !== 'string' || !identifier.test(runtime) || !identifier.test(key)) {
@@ -68,4 +84,4 @@ function createKnowledgeRecordContract(hashValue) {
   };
 }
 
-module.exports = { createKnowledgeRecordContract };
+module.exports = { createKnowledgeRecordContract, functionalCatalogRoot, functionalCatalogScope, functionalCatalogDirectory };

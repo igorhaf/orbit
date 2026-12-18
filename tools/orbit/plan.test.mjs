@@ -56,11 +56,11 @@ test('internal workflow can plan read-only coverage within its authorized projec
   const matrixPath='project/coverage.json',strategyPath='project/classification.json';
   writeFileSync(join(root,matrixPath),JSON.stringify(coverage));writeFileSync(join(root,strategyPath),JSON.stringify({...classification,matrix:matrixPath}));
   writeFileSync(join(root,'outside.json'),JSON.stringify(coverage));
-  async function action(id,args,command='plan'){
+  async function action(id,args,command='plan',config={runtimes:[]}){
     const statePath=join(root,'.orbit/local/workflows',id+'.json');
     writeFileSync(statePath,JSON.stringify({schemaVersion:1,id,status:'prepared',mode:'read-only',permissions:['filesystem.read'],projectPath:join(root,'project'),actions:[]}));
     const inputFile=join(root,id+'.json');writeFileSync(inputFile,JSON.stringify({id,action:{command,args}}),{mode:0o600});
-    const result=await workflow('workflow',['action','--input-file',inputFile],{root,config:{runtimes:[]}});
+    const result=await workflow('workflow',['action','--input-file',inputFile],{root,config});
     return {result,state:JSON.parse(readFileSync(statePath,'utf8'))};
   }
   const allowed=await action('allowed',['--coverage',matrixPath,'--classification',strategyPath]);
@@ -76,4 +76,17 @@ test('internal workflow can plan read-only coverage within its authorized projec
   writeFileSync(join(root,register),JSON.stringify({schemaVersion:1,measurements:[{...measurement,evidence:['outside.json']}]}));
   const forbidden=await action('efficiency-denied',['efficiency','--spec',register],'metrics');
   assert.equal(forbidden.result.ok,false);assert.equal(forbidden.result.code,'scope-denied');
+  const apiPath='project/apps/api/src',target=apiPath+'/rule.ts';
+  mkdirSync(join(root,apiPath),{recursive:true});
+  writeFileSync(join(root,target),'export const rule=1;');
+  writeFileSync(join(root,apiPath,'consumer.ts'),"import {rule} from './rule'; export const value=rule;");
+  const config={runtimes:[{id:'prod',app:'project'}]};
+  const dependencies=await action('dependencies',['--dependencies','--path',target],'catalog',config);
+  assert.equal(dependencies.result.ok,true,JSON.stringify(dependencies.result));
+  assert.equal(dependencies.result.result.neighborhood.incomingCount,1);
+  assert.deepEqual(dependencies.result.changedFiles,[]);
+  assert.equal(dependencies.state.actions[0].command,'catalog');
+  const dependencyDenied=await action('dependencies-denied',['--dependencies','--path','outside.json'],'catalog',config);
+  assert.equal(dependencyDenied.result.ok,false);assert.equal(dependencyDenied.result.code,'scope-denied');
+
 });

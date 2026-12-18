@@ -1,0 +1,305 @@
+# Catálogo funcional · prod
+
+Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.113. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+
+Manifesto estruturado: Data Doc/Functional Catalog/prod/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
+
+Capacidades de plataforma por família de rota observada: access (42), account (18), ai (10), architecture (2), architecture-observability (2), auth (13), backups (19), calendar (16), card-attachments (2), card-merges (1), card-types (7), checklist (2), checklist-items (3), comment-attachments (2), email (3), favorites (1), health (2), home (2), inbox (3), mail (15), monitoring (5), notebooks (6), notifications (9), plugin-store (3), plugins (16), project-environments (2), settings (6), trash (2).
+
+## ai · Inteligência artificial
+
+Versão 1.0.0 · active. Assistência de texto, diálogo, busca semântica e execução com provedores de IA.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/ai/ai.plugin.ts:20.
+Capacidades Configurações e filas de IA (ai.settings) [ai.read, queues.read, queues.write]; Assistência de IA (ai.assistance) [ai.write].
+Ações Gerar resposta de IA (complete) [ai.write].
+Interfaces declaradas Assistente de IA.
+Rotas de propriedade declarada observadas 23; exemplos GET /ai/models; GET /ai/operational-agents; GET /ai/operational-agents/runs; GET /ai/operational-agents/runs/:id. As decisões detalhadas pertencem ao inventário de rota.
+
+## assessments · Matrizes de avaliação
+
+Versão 1.0.0 · active. Dimensões, critérios e resultados configuráveis.
+Dependências versioned-records.  Fonte workspace/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.assessments.read]; Criar e revisar registros (write) [plugin.assessments.write]; Publicar e concluir registros (publish) [plugin.assessments.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro assessments/matrix. matrix (Matriz): estado inicial draft. Transições draft → published. Campos outcomes, dimensions. Obrigatórios outcomes, dimensions.
+
+## audit-history · Auditoria verificável
+
+Versão 1.0.0 · active. Verificação de integridade da cadeia de eventos auditados da Orbita.
+Dependências versioned-records.  Fonte workspace/app/apps/api/src/plugins/records/audit.ts:8.
+Capacidades Consultar integridade da auditoria (read) [access.audit.read].
+Interfaces declaradas Extensões /extensions.
+
+## board-view · Quadro visual
+
+Versão 1.0.0 · active. Visualização de quadros em colunas e cartões.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/board-views/board-view.plugins.ts:3.
+Interfaces declaradas Quadro visual.
+
+## cards · Cartões
+
+Versão 1.1.0 · active. Quadros, listas, cartões, movimentação e colaboração genérica. Não depende de IA nem de regras de domínio.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/cards.plugin.ts:21.
+Capacidades Consultar cartões (read) [boards.read]; Editar cartões (write) [boards.write].
+Interfaces declaradas Gestão de negócio.
+Rotas de propriedade declarada observadas 126; exemplos DELETE /boards/:boardId/custom-fields/:id; DELETE /boards/:id; DELETE /boards/:id/background; DELETE /boards/:id/members/:memberId. As decisões detalhadas pertencem ao inventário de rota.
+
+## codex-ide · Codex na Orbita
+
+Versão 2.4.0 · active. Reconciliação de demandas e contexto, histórico de cards e execução de código pelo Forge a partir do card.
+Dependências ai.  Fonte workspace/app/apps/api/src/plugins/codex-ide/codex-ide.plugin.ts:2.
+Capacidades Conversar com Codex (codex.ide) [codex.ide.read, codex.ide.write]; Permitir acesso completo do Codex ao servidor (codex.ide.full) [codex.ide.full].
+Rotas de propriedade declarada observadas 34; exemplos GET /codex-ide/activity; GET /codex-ide/autorun; GET /codex-ide/card-autorun-queue; GET /codex-ide/cards/:id/facet-proposals. As decisões detalhadas pertencem ao inventário de rota.
+
+## compliance · Declarações e conflitos
+
+Versão 1.0.0 · active. Declarações de relações e tratamento de conflitos de interesse.
+Dependências versioned-records.  Fonte workspace/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.compliance.read]; Criar e revisar registros (write) [plugin.compliance.write]; Publicar e concluir registros (publish) [plugin.compliance.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro compliance/disclosure. disclosure (Declaração): estado inicial draft. Transições draft → published. Campos relationship_type, related_resource_type, related_resource_id, statement, expires_at. Obrigatórios relationship_type, statement.
+
+Registro compliance/case. case (Caso de conformidade): estado inicial open. Transições open → in_review; in_review → resolved, dismissed. Campos reason, resolution, decision_reference, disclosure_id. Obrigatórios reason.
+
+## deadlines · Prazos e SLA
+
+Versão 1.0.0 · active. Relógios configuráveis com pausa, retomada e prorrogação.
+Dependências versioned-records.  Fonte workspace/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.deadlines.read]; Criar e revisar registros (write) [plugin.deadlines.write]; Publicar e concluir registros (publish) [plugin.deadlines.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro deadlines/clock. clock (Prazo): estado inicial running. Transições running → paused, completed; paused → running, completed. Campos duration_days, started_at, due_at, paused_at, target_type, target_id. Obrigatórios duration_days.
+
+## documents · Documentos versionados
+
+Versão 1.0.0 · active. Arquivos, verificações de integridade e revisão de anonimização.
+Dependências versioned-records.  Fonte workspace/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.documents.read]; Criar e revisar registros (write) [plugin.documents.write]; Publicar e concluir registros (publish) [plugin.documents.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro documents/document. document (Documento): estado inicial draft. Transições draft → published. Campos file_name, mime_type, size_bytes, sha256, variant, source_id, source_revision, related_record_id, related_record_revision, file_revision, scan_status. Obrigatórios file_name, mime_type, size_bytes, sha256, variant, file_revision, scan_status. Escopo individual do registro. Permissão plugin.documents.manage.
+
+Registro documents/review. review (Revisão independente): estado inicial draft. Transições draft → published. Campos document_id, document_revision, decision, checks, reason. Obrigatórios document_id, document_revision, decision, checks, reason. Escopo individual do registro. Permissão plugin.documents.manage.
+
+## environment-management · Operações da plataforma
+
+Versão 1.1.0 · active. Inventário, monitoramento, provisionamento e pipeline no runtime Workspace.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/environment-management/environment-management.plugin.ts:5.
+Capacidades Consultar ambientes e compatibilidade (environments.read) [environments.read]; Preparar, validar e publicar atualizações de ambientes (environments.manage) [environments.manage].
+Rotas de propriedade declarada observadas 31; exemplos GET /environment-management; GET /environment-management/ai-metrics; GET /environment-management/jobs/:id; GET /environment-management/jobs/:id/log. As decisões detalhadas pertencem ao inventário de rota.
+
+## filesystem · Arquivos do projeto
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/execution/registries.ts:337.
+Capacidades Ler arquivos (filesystem.read) [filesystem.read].
+Ações Ler arquivo (read) [filesystem.read].
+
+## forms · Formulários
+
+Versão 1.0.0 · active. Definições configuráveis, rascunhos e submissões versionadas.
+Dependências versioned-records.  Fonte workspace/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.forms.read]; Criar e revisar registros (write) [plugin.forms.write]; Publicar e concluir registros (publish) [plugin.forms.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro forms/form. form (Formulário): estado inicial draft. Transições draft → published. Campos description, schema. Obrigatórios schema. Escopo individual do registro. Permissão plugin.forms.manage.
+
+Registro forms/submission. submission (Resposta): estado inicial draft. Transições draft → submitted. Campos form_id, form_revision, answers. Obrigatórios form_id, form_revision, answers. Escopo individual do registro. Permissão plugin.forms.manage.
+
+## labels · Etiquetas de cartões
+
+Versão 1.0.0 · active. CRUD base de etiquetas reutilizável para identificar alterações e classificar cartões de projetos.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/labels/labels.plugin.ts:3.
+Capacidades Consultar etiquetas de cartões (labels.read) [boards.read]; Gerenciar etiquetas de cartões (labels.manage) [boards.write].
+Rotas de propriedade declarada observadas 4; exemplos DELETE /boards/:id/labels/:labelId; PATCH /boards/:id/labels/:labelId; POST /boards/:id/labels; POST /cards/:cardId/labels/:labelId/toggle. As decisões detalhadas pertencem ao inventário de rota.
+
+## notebooks · Cadernos
+
+Versão 1.0.0 · active. Anotações pessoais e compartilháveis; o armazenamento e as permissões permanecem no Core.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/notebooks.ts:4.
+Capacidades Consultar cadernos (read) [notebooks.read]; Gerenciar cadernos (write) [notebooks.write].
+
+## platform-operations · Operações da plataforma
+
+Versão 1.1.0 · active. Painéis administrativos nativos do Workspace para saúde, ambientes, RAG, economia de IA e publicação.
+Dependências environment-management.  Fonte workspace/app/apps/api/src/plugins/environment-management/ai-economy.plugin.ts:4.
+Interfaces declaradas Visão da plataforma /overview; Ambientes /environments; Provisionamento /provisioning; Monitoramento RAG /rag-monitoring; Pipeline Forge → Workspace /release-pipeline; Economia de IA /ai-economy; Rastreios externos /spider-operations; Arquitetura em tempo real /architecture.
+
+## policy-parameters · Parâmetros versionados
+
+Versão 1.0.0 · active. Conjuntos de parâmetros publicados e referências congeladas.
+Dependências versioned-records.  Fonte workspace/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.policy-parameters.read]; Criar e revisar registros (write) [plugin.policy-parameters.write]; Publicar e concluir registros (publish) [plugin.policy-parameters.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro policy-parameters/policy. policy (Política de parâmetros): estado inicial draft. Transições draft → published. Campos source_reference, parameters. Obrigatórios source_reference, parameters.
+
+## privacy · Privacidade
+
+Versão 1.0.0 · active. Inventário de tratamentos e acompanhamento de solicitações.
+Dependências versioned-records.  Fonte workspace/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.privacy.read]; Criar e revisar registros (write) [plugin.privacy.write]; Publicar e concluir registros (publish) [plugin.privacy.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro privacy/activity. activity (Atividade de tratamento): estado inicial draft. Transições draft → published. Campos purpose, data_categories, subject_categories, legal_basis_reference, retention_reference, source_reference. Obrigatórios purpose, data_categories, subject_categories, legal_basis_reference, retention_reference.
+
+Registro privacy/request. request (Solicitação de titular): estado inicial received. Transições received → identity_verification, triage, blocked; identity_verification → triage, blocked; triage → in_review, blocked; in_review → response_ready, blocked; response_ready → in_review, completed, blocked; blocked → triage. Campos request_type, opaque_reference, response_reference. Obrigatórios request_type, opaque_reference.
+
+## process-board · Gestão de processos
+
+Versão 1.0.0 · active. Quadro único com grupos, fases e registros de processos fornecidos por plugins, sem duplicar dados de negócio.
+Dependências versioned-records, structured-view.  Fonte workspace/app/apps/api/src/plugins/process-board/process-board.plugin.ts:4.
+Capacidades Consultar quadros de processos (read) [plugin.process-board.read, views.structured.use].
+
+## project-boards · Criação de projetos e quadros
+
+Versão 1.1.0 · active. Criação e cópia de quadros e cadastro de projetos, independente da IA e dos quadros fornecidos por outros plugins.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/project-boards/project-boards.plugin.ts:5.
+Capacidades Criar quadros (boards) [boards.write]; Cadastrar projetos (projects) [projects.write].
+
+## prompts · Prompts
+
+Versão 1.0.0 · active. Base reutilizável de sessões, histórico, contexto, ferramentas, streaming e métricas de prompts.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/prompts/prompts.plugin.ts:1.
+Capacidades Consultar sessões de prompts (read) [plugin.prompts.read]; Enviar prompts (write) [plugin.prompts.write].
+Rotas de propriedade declarada observadas 7; exemplos GET /cards/:id/prompt-runs; HEAD /cards/:id/prompt-runs; PATCH /boards/:id/prompt-settings; PATCH /cards/:id/prompt-settings. As decisões detalhadas pertencem ao inventário de rota.
+
+## record-cards · Cartões de registros
+
+Versão 1.0.0 · active. Comentários, anexos, checklist e datas nativos para registros de plugins, com acesso validado no registro original.
+Dependências versioned-records, cards.  Fonte workspace/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts:10.
+Capacidades Consultar cartões de registros (read) [plugin.record-cards.read]; Colaborar nos cartões de registros (write) [plugin.record-cards.write].
+Rotas de propriedade declarada observadas 8; exemplos GET /record-cards/:plugin/records/:id; GET /record-cards/boards/:board; GET /record-cards/mine; HEAD /record-cards/:plugin/records/:id. As decisões detalhadas pertencem ao inventário de rota.
+
+## reference-library · Biblioteca de referências
+
+Versão 1.0.0 · active. Documentos, diretrizes e taxonomias com publicação versionada.
+Dependências versioned-records.  Fonte workspace/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.reference-library.read]; Criar e revisar registros (write) [plugin.reference-library.write]; Publicar e concluir registros (publish) [plugin.reference-library.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro reference-library/document. document (Documento): estado inicial draft. Transições draft → published. Campos content, source_reference, authority, topics, valid_from, valid_until. Obrigatórios content, source_reference.
+
+Registro reference-library/guideline. guideline (Diretriz): estado inicial draft. Transições draft → published. Campos content, source_reference, topics. Obrigatórios content, source_reference.
+
+## settings · Configurações
+
+Versão 1.0.0 · active. Base agnóstica para descobrir e apresentar configurações compartilhadas e módulos de configuração dos produtos.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/settings.ts:4.
+Capacidades Consultar configurações (read) [settings.read]; Administrar configurações (manage) [settings.manage].
+Interfaces declaradas Configurações compartilhadas.
+
+## software-development · Desenvolvimento de software
+
+Versão 1.0.0 · active. Tipo de cartão para demandas de software, com execução e versionamento.
+Dependências cards.  Fonte workspace/app/apps/api/src/plugins/software-development/software-development.plugin.ts:2.
+Interfaces declaradas Desenvolvimento de software; Desenvolvimento de software.
+Rotas de propriedade declarada observadas 9; exemplos GET /execution/catalog; GET /execution/context/:queue/:id; GET /execution/discoveries/:queue/:id; GET /execution/runs/:id. As decisões detalhadas pertencem ao inventário de rota.
+
+## structured-view · Gestão estruturada
+
+Versão 1.0.0 · active. Lista de demandas, filtros salvos, hierarquia de contextos e detalhes em modal centralizado.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/board-views/board-view.plugins.ts:8.
+Interfaces declaradas Gestão estruturada.
+
+## terms · Termos e aceites
+
+Versão 1.0.0 · active. Publicação de termos e histórico de aceite por usuário.
+Dependências versioned-records.  Fonte workspace/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.terms.read]; Criar e revisar registros (write) [plugin.terms.write]; Publicar e concluir registros (publish) [plugin.terms.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro terms/term. term (Termo): estado inicial draft. Transições draft → published. Campos content, source_reference. Obrigatórios content.
+
+## vault · Cofre
+
+Versão 1.1.0 · active. Credenciais privadas criptografadas, organizadas por nome. Anotações pertencem ao plugin Caderno; variáveis de ambiente pertencem ao subplugin Cofre do Workspace.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/vault/vault.plugin.ts:6.
+Capacidades Consultar o Cofre (read) [vault.read]; Editar o Cofre (write) [vault.write].
+Rotas de propriedade declarada observadas 15; exemplos DELETE /vault/:id; GET /backups/vault; GET /vault; GET /vault/:id. As decisões detalhadas pertencem ao inventário de rota.
+
+## versioned-records · Registros versionados
+
+Versão 1.0.0 · active. Histórico imutável, referências a versões e operações idempotentes para extensões.
+Dependências workspaces.  Fonte workspace/app/apps/api/src/plugins/records/catalog.ts:88.
+Rotas de propriedade declarada observadas 26; exemplos GET /extensions; GET /extensions/:plugin/me/records/:kind; GET /extensions/:plugin/records/:id; GET /extensions/:plugin/records/:id/attachments/:revision/:attachmentId. As decisões detalhadas pertencem ao inventário de rota.
+
+## workflows · Processos e triagem
+
+Versão 1.0.0 · active. Fluxos configuráveis, protocolos, revisões e pedidos de complemento.
+Dependências versioned-records.  Fonte workspace/app/apps/api/src/plugins/records/catalog.ts:62.
+Capacidades Consultar registros (read) [plugin.workflows.read]; Criar e revisar registros (write) [plugin.workflows.write]; Publicar e concluir registros (publish) [plugin.workflows.publish].
+Interfaces declaradas Extensões /extensions.
+
+Registro workflows/definition. definition (Definição de fluxo): estado inicial draft. Transições draft → published. Campos states, initial_state, transitions. Obrigatórios states, initial_state, transitions.
+
+Registro workflows/process. process (Processo): estado inicial active. Transições active → completed. Campos definition_id, definition_revision, current_state, protocol, target_type, target_id. Obrigatórios definition_id, definition_revision.
+
+Registro workflows/review. review (Revisão de triagem): estado inicial draft. Transições draft → published. Campos process_id, outcome, reason, checks. Obrigatórios process_id, outcome, reason, checks.
+
+Registro workflows/followup. followup (Pedido de complemento): estado inicial open. Transições open → responded; responded → returned, resolved; returned → responded. Campos process_id, reason, responsible_user_id, due_at, response. Obrigatórios process_id, reason, responsible_user_id, due_at.
+
+## workspace-branding · Identidade visual de workspace
+
+Versão 1.0.0 · active. Descrição não declarada.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/workspaces/workspace-branding.ts:12.
+Rotas de propriedade declarada observadas 2; exemplos GET /public/workspace-branding/host; HEAD /public/workspace-branding/host. As decisões detalhadas pertencem ao inventário de rota.
+
+## workspace-cards · Cartões do Workspace
+
+Versão 1.0.0 · active. Especialização de gestão e desenvolvimento de demandas, com despacho de execução ao Forge.
+Dependências cards.  Fonte workspace/app/apps/api/src/plugins/workspace-cards.plugin.ts:21.
+Interfaces declaradas Demanda do Workspace; Demanda do Workspace.
+
+## workspace-prompt · Workspace Prompt
+
+Versão 1.0.0 · active. Especialização de codificação, goals, contexto técnico, execuções e feedbacks do Workspace.
+Dependências prompts, ai.  Fonte workspace/app/apps/api/src/plugins/prompts/prompts.plugin.ts:16.
+Capacidades Consultar prompts técnicos (workspace.read) [ai.read]; Executar prompts técnicos (workspace.write) [ai.write].
+
+## workspace-settings · Configurações do Workspace
+
+Versão 1.0.0 · active. Configurações do ambiente de desenvolvimento, predição e execução do produto Workspace.
+Dependências settings.  Fonte workspace/app/apps/api/src/plugins/workspace-settings.ts:3.
+Interfaces declaradas Ambiente Workspace /profile?tab=integrations; Preferências Workspace /profile?tab=settings.
+
+## workspace-vault · Cofre do Workspace
+
+Versão 1.0.0 · active. Vincula credenciais do Cofre a nomes de variáveis de ambiente isoladas por Workspace.
+Dependências workspaces, vault.  Fonte workspace/app/apps/api/src/plugins/workspace-vault.ts:3.
+Capacidades Consultar variáveis do Workspace (read) [plugin.workspace-vault.read]; Configurar variáveis do Workspace (write) [plugin.workspace-vault.write].
+
+## workspaces · Grupos
+
+Versão 1.0.0 · active. Grupos organizam quadros e membros com permissões do RBAC central.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/workspaces/workspaces.plugin.ts:6.
+Capacidades Visualizar grupos (workspaces.read) [workspaces.read]; Criar grupos (workspaces.write) [workspaces.write]; Administrar compartilhamento (workspaces.manage) [workspaces.manage].
+Interfaces declaradas Grupos /workspaces; Configurar grupos /workspaces.
+Rotas de propriedade declarada observadas 21; exemplos DELETE /workspaces/:id/members/:user; DELETE /workspaces/:id/resources/:type/:resource; GET /workspaces; GET /workspaces/:id. As decisões detalhadas pertencem ao inventário de rota.
+
+## Regras distribuídas revisadas
+
+As regras abaixo são incluídas quando os hashes de suas fontes permanecem vigentes.
+
+### quadros-vinculados
+
+A criação de quadro exige project_environment_id de ambiente cadastrado e a permissão projects.write, além da autorização de quadro e do Grupo aplicável. A associação pertence ao projeto de ambiente. Fontes workspace/app/apps/api/src/main.ts:282; workspace/app/apps/api/src/main.ts:287.
+
+### ultimo-quadro-do-projeto
+
+A exclusão de quadro exige o proprietário. A linha do projeto é bloqueada durante a contagem de quadros restantes, e o último quadro não pode ser excluído. Fontes workspace/app/apps/api/src/main.ts:361; workspace/app/apps/api/src/main.ts:370.
+
+### facetas-card-versionadas
+
+Gestão e desenvolvimento são facetas independentes do mesmo cartão. A escrita exige revisão esperada e chave de solicitação, valida o conteúdo JSON, registra origem e preserva proveniência da reconciliação entre facetas. Fontes packages/orbit-core/src/plugins/card-facet-store.ts:56; packages/orbit-core/src/plugins/card-facet-store.ts:76.
+
+### execucao-delegada-ao-forge
+
+Workspace coordena demandas de engenharia. A política permite o contexto de desenvolvimento ao Forge e Workspace, reservando a execução local de código ao Forge. A fila remota conserva a identidade da execução recebida. Fontes packages/orbit-core/src/execution/runtime-code-policy.ts:4; packages/orbit-core/src/execution/runtime-code-policy.ts:30; packages/orbit-core/src/execution/workspace-run-repository.ts:69.
+
+### provisionamento-com-quadro
+
+A operação de provisionamento consulta a API de Workspace e recebe o identificador de quadro e projeto de ambiente. A identidade do ambiente é preservada na composição e controle dos projetos. Fontes workspace/app/apps/api/src/plugins/environment-management/runtime/provisioning.ts:156.
+

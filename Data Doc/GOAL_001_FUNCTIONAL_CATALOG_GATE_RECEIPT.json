@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T15:49:03.413051+00:00",
+  "verificationStatus": "passed",
+  "approval": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-18T15:48:51.319Z",
+    "fingerprint": "93bb36a4cfd7689d9b8b76f291dbe529fe25ad5fb04655d6c3b320ac6ed3bd30",
+    "versions": {
+      "core": "1.19.113",
+      "ui": "1.4.152",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7"
+  },
+  "counts": {
+    "forge": {
+      "passed": 538,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "focusedCanonical": {
+      "passed": 90,
+      "failed": 0
+    },
+    "focusedProjections": {
+      "passed": 90,
+      "failed": 0
+    },
+    "tooling": {
+      "passed": 41,
+      "failed": 0
+    }
+  },
+  "commandResults": [
+    {
+      "id": "forge-plugin-reconciliation",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "forge-canonical-projection",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-host-registry-contract",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-only-tests",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-lint",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-build",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "limitation": "Suítes podem se sobrepor. O gate registra a árvore do commit-base anterior ao push. A primeira execução em 1.19.112 revelou TS2367 no teste compartilhado; a versão 1.19.113 corrigiu e passou no gate completo."
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "plugin-lifecycle-discovery",
+  "revision": 2,
+  "previousDigest": "11991cdd10513222df79022665eae018dd77353b1829053828b2bdcf58b515eb",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T14:29:13.129Z",
+  "contentHash": "4318a6225fd308d708b4b69311286de5edf388f1c3a01e713a9964fc10b4b17b",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-lifecycle-contract-plugin-lifecycle-discovery",
+    "mode": "implementation",
+    "reviewFingerprint": "ee77528986600940be7db4287db693e01c1bc7b0161f7821b793e5d8da3b701a",
+    "reviewedAt": "2026-12-18T14:29:13.080Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "24b6bb920c5cb04ffc2e481f8d53857cb6188411c99458c3f52dd22e525b58db",
+    "requirementsHash": "774de419ec304df5364e776caa567443106c242934d8c8c363166c20e0676b43",
+    "acceptanceHash": "37a02c8ead023b03da046713221024eeea0bf670b3375e3b9b2de270f7d563d1",
+    "limitationsHash": "ee835efda3b30737c3ba8e19b22828887d94531860c444c37771d4a39c2b6ead",
+    "checks": [
+      {
+        "id": "dd1ec7e2-205b-469d-be47-982c7e89417c",
+        "evidenceHash": "05fd9ec302a52739a012c52c32b49f67e8ff60360aad73e71bc4026269169e2b",
+        "executedAt": "2026-12-18T14:29:13.074Z",
+        "sourceFingerprint": "d6806fda890cc4c446a516b83ecf988cec45303aa3f5cd5580684fafc68d6025",
+        "status": "passed"
+      }
+    ],
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "19f30edd5b0f79f0bc9ca13933ec304682086b884097ba3a6d660b3b73613350",
+    "runtime": "all-explicit",
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "capturedAt": "2026-12-18T14:05:45.741Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "b1e8922f7a80b5e1e76edc9149ba3edec3ffb2bb5688935030e79f7fb5e9a6b1",
+      "previousHash": "b1e8922f7a80b5e1e76edc9149ba3edec3ffb2bb5688935030e79f7fb5e9a6b1",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/registries.ts",
+      "hash": "6eb4fd1506b3c0fe989a5c6d8bb48f46492be61fe35ab3a09c0efcc3e27e6334",
+      "previousHash": "6f863f5de891c4b87993384ed868457e279a73bdc96ce2b97c9c19b5fe1bcf4c",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/board-views/board-views.ts",
+      "hash": "49ac7b22514006c967cc0bf592bacf0ed39ea7ef7f9012b70369cdc1a37ca165",
+      "previousHash": "aeca6cd21dd3c37400c342dc5360226c26142e6c5e4706cbc56075233fa2feb7",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+      "hash": "d7529355710c56cbb0c865f1cface2dbef5d1829679fd56c7c2d538ccc65239f",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/plugin-settings.ts",
+      "hash": "f896f7f63d7c02dfee63b0077e6f80f90de280906bf1a2a6cfa4b7ecdeb7a30b",
+      "previousHash": "02d2adfe15095e1b3a194d56133627da99a48b22e0c7f4c1eb4b683bcbebe652",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/software-development/software-development.plugin.ts",
+      "hash": "ce9ba633a788a18088f20a413201b1ffe5700ff9312fd83abb65ed3fbf6524de",
+      "previousHash": "ce9ba633a788a18088f20a413201b1ffe5700ff9312fd83abb65ed3fbf6524de",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/webhooks.ts",
+      "hash": "23db8ebe0634f10e393c92ee282b29204ed0ddc1fcb40f94983ce618fc13b798",
+      "previousHash": "5aa363a45ce92ca03903b9d64a2cc7b37415e09be048dc0d24a6a825f0eda546",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/prompts.plugin.ts",
+      "hash": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4",
+      "previousHash": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_LIFECYCLE_CONTRACT_GATE_RECEIPT.json",
+      "hash": "db7f980cc7d3c7ad11bf3d5d43c2d92174c55010c5f8e2fab418f5da6157f43c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+      "hash": "fccfd0b3a2f3ddf47327d0a66dde120f91e6f3fe36d484afc54c47f7e1943e7f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
+      "hash": "760a8069c7c01b84177a2b177e11e49d6a9b2d9c80b6f8d5ad708f298d8f338f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_WORKFLOW_RECEIPT.json",
+      "hash": "a22f3db848ac75b0aa5c505a76b91a1e313cabac9be098bfe021d6e4607285ef"
+    }
+  ],
+  "statements": [
+    "O registro filtra capacidades e ações por plugin efetivamente habilitado, dependências, permissões e seleção do projeto. O executor revalida a disponibilidade após autorizar e adquirir a execução.",
+    "A decisão de rota compartilhada exige os proprietários declarados; as exceções de adaptador são explícitas. O serviço valida restrições transitivas antes de alterar configurações persistidas.",
+    "A restauração de estado lê instalação e ativação numa observação SQL comum em quatro hosts. O Workspace utiliza o adaptador legado compartilhado; a política editorial e as proteções próprias dos demais hosts permanecem preservadas. A autorização é revalidada antes do comando e a última visualização instalada é protegida transacionalmente.",
+    "A descoberta de ações, visualizações e eventos reutiliza o conjunto ativo do registry. A dependência desabilitada ou desinstalada retira a extensão da disponibilidade operacional e conserva sua configuração."
+  ],
+  "digest": "206299132847052311440b6a912b3249dd5fe1b91907154a26dd3dc9bc4ff55c"
+}

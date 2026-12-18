@@ -1,5 +1,5 @@
 import {protectedPluginSettings} from './plugin-settings-policy';
-import { Body, Controller, HttpException, Inject, Param, Patch, Req, type OnModuleDestroy } from '@nestjs/common';
+import { Body, Controller, Get, HttpException, Inject, Param, Patch, Post, Req, type OnModuleDestroy } from '@nestjs/common';
 import type { Pool } from 'pg';
 import { AccessService, type AccessRequest } from '../access/access';
 import { Db } from '../db';
@@ -7,9 +7,8 @@ import { EditorialAuthorizationGenerationRepository } from '../execution/editori
 import { reconcileEditorialPluginSetting, type PluginSettingReconciliationResult } from '../execution/editorial-plugin-settings-orchestration';
 import { recoverEditorialPluginSetting } from '../execution/editorial-plugin-settings-recovery';
 import { PluginRegistry } from '../execution/registries';
-import { assertAiCodeDevelopmentPluginCanBeEnabled } from '../execution/runtime-code-policy';
 import { orbitContextRuntime } from '../orbit-architecture';
-import { hasBoardViewAfterChange, REQUIRED_BOARD_VIEW_PLUGIN_IDS } from './board-views/required-views';
+import { pluginInstallationCatalog, pluginSettingsAuthorizer, setLegacyPluginEnabled, setLegacyPluginInstallation, validatePluginToggle, type PluginInstallationRequest } from './plugin-lifecycle';
 import { assertPluginSettingsDatabaseBoundary, type PluginSettingsApproval } from './plugin-settings-boundary';
 
 type Notify = (id: string) => void | Promise<void>;
@@ -92,47 +91,12 @@ export class PluginSettingsService implements OnModuleDestroy {
     });
   }
 
-  private async legacyToggle(id: string, enabled: boolean) {
-    const guard = await this.db.one<{ generation: string | null }>(
-      "SELECT to_regclass('public.editorial_authorization_generation')::text AS generation",
-    );
-    if (!guard || guard.generation) reject(503, 'Configuração de plugins indisponível durante a transição.');
-    const command = `INSERT INTO public.plugin_settings(plugin_id,enabled) VALUES($1,$2)
-      ON CONFLICT(plugin_id) DO UPDATE SET enabled=EXCLUDED.enabled,updated_at=now()`;
-    if (!enabled && (REQUIRED_BOARD_VIEW_PLUGIN_IDS as readonly string[]).includes(id)) {
-      const client = await this.db.pool.connect();
-      try {
-        await client.query('BEGIN');
-        await client.query("SELECT pg_advisory_xact_lock(hashtextextended('orbit.required-board-view',0))");
-        const rows = await client.query<{plugin_id: string; enabled: boolean}>(
-          'SELECT plugin_id,enabled FROM public.plugin_settings WHERE plugin_id=ANY($1::text[])', [REQUIRED_BOARD_VIEW_PLUGIN_IDS],
-        );
-        if (!hasBoardViewAfterChange(new Map(rows.rows.map(row => [row.plugin_id, row.enabled])), id, enabled)) {
-          reject(409, 'Mantenha ativo pelo menos um modo de quadro: Quadro visual ou Gestão estruturada.');
-        }
-        await client.query(command, [id, enabled]);
-        await client.query('COMMIT');
-      } catch (error) {
-        await client.query('ROLLBACK');
-        throw error;
-      } finally { client.release(); }
-    } else {
-      await this.db.query(command, [id, enabled]);
-    }
-    this.registry.setEnabled(id, enabled);
-    await this.notify(id);
-    return { id, enabled };
-  }
-
   async toggle(id: string, enabled: unknown, authorize: () => Promise<void>) {
     return this.serialize(async () => {
       if (this.closed) reject(503, 'Configuração de plugins indisponível.');
       await authorize();
-      if (!this.registry.isInstalled(id)) reject(404, 'O plugin não está instalado nesta instância.');
-      if (typeof enabled !== 'boolean') reject(400, 'Estado do plugin inválido.');
-      assertAiCodeDevelopmentPluginCanBeEnabled(orbitContextRuntime, id, enabled);
-      this.registry.assertCanSetEnabled(id, enabled);
-      if (this.mode === 'legacy') return this.legacyToggle(id, enabled);
+      validatePluginToggle(this.registry,orbitContextRuntime,id,enabled);
+      if (this.mode === 'legacy') return setLegacyPluginEnabled(this.db,this.registry,this.notify,id,enabled);
       const repository = this.repository;
       if (!repository) reject(503, 'Configuração de plugins indisponível durante a transição.');
 
@@ -148,6 +112,20 @@ export class PluginSettingsService implements OnModuleDestroy {
         }
       }
       return this.response(id, enabled, result);
+    });
+  }
+
+  installationCatalog(protectedPlugins:Readonly<Record<string,string>>={}){
+    return pluginInstallationCatalog(this.registry,protectedPlugins,this.mode==='legacy'&&!this.closed);
+  }
+
+  changeInstallation(request:PluginInstallationRequest,authorize:()=>Promise<void>,protectedPlugins:Readonly<Record<string,string>>={}){
+    return this.serialize(async()=>{
+      if(this.closed)reject(503,'Configuração de plugins indisponível.');
+      await authorize();
+      // The editorial writer's approved ACL covers activation, not installation rows.
+      if(this.mode!=='legacy')reject(503,'A instalação depende do mecanismo autorizado de configuração deste ambiente.');
+      return setLegacyPluginInstallation(this.db,this.registry,this.notify,request,protectedPlugins);
     });
   }
 
@@ -182,18 +160,20 @@ export class PluginSettingsController {
     @Inject(AccessService) private readonly access: AccessService,
   ) {}
 
+  @Get('lifecycle')
+  async installationCatalog(@Req() request:AccessRequest){
+    await pluginSettingsAuthorizer(this.access,request)();
+    return this.settings.installationCatalog(protectedPluginSettings);
+  }
+
+  @Post('lifecycle')
+  changeInstallation(@Req() request:AccessRequest,@Body() body:PluginInstallationRequest={}){
+    return this.settings.changeInstallation(body,pluginSettingsAuthorizer(this.access,request),protectedPluginSettings);
+  }
+
   @Patch(':id')
   toggle(@Req() request: AccessRequest, @Param('id') id: string, @Body() body?: { enabled?: unknown }) {
     if (Object.hasOwn(protectedPluginSettings,id)) reject(409,protectedPluginSettings[id]);
-    // The globally registered AccessGuard supplies the actor. Reauthenticate at
-    // execution time in case a locally queued request outlives its session.
-    const actor = request.orbitActor;
-    if (!actor) reject(401, 'Faça login para continuar.');
-    const token = request.headers.authorization?.replace(/^Bearer /i, '');
-    if (!token) reject(401, 'Faça login para continuar.');
-    return this.settings.toggle(id, body?.enabled, async () => {
-      if ((await this.access.authenticate(token)).id !== actor) reject(403, 'Acesso não autorizado.');
-      await this.access.require(actor, 'plugins.manage');
-    });
+    return this.settings.toggle(id,body?.enabled,pluginSettingsAuthorizer(this.access,request));
   }
 }

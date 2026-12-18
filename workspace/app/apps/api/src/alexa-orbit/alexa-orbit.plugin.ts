@@ -8,7 +8,11 @@ import {PluginDefinition} from '../plugins/contract';
 import {AlexaOrbitService} from './alexa-orbit.service';
 import {AlexaSecurity} from './security';
 import {Envelope,PLUGIN_ID} from './model';
-export const alexaOrbitPluginDefinition:PluginDefinition={id:PLUGIN_ID,dependencies:['ai'],name:'Alexa · Orbita por voz',version:'1.0.0',scope:'account',configurable:true,description:'Custom Skill privada Orbita: criar tarefas, compras e compromissos.',handlesRoute:path=>path==='/integrations/alexa/orbit'||path.startsWith('/plugins/alexa-orbit/'),capabilities:[{id:'voice.create',name:'Criar por voz'}],contributions:{settings:[{id:PLUGIN_ID,label:'Alexa · Orbita',href:'/plugins?configure=alexa-orbit'}]}};
+export const alexaOrbitPluginDefinition:PluginDefinition={id:PLUGIN_ID,dependencies:['ai'],name:'Alexa · Orbita por voz',version:'1.0.0',scope:'account',configurable:true,description:'Custom Skill privada Orbita: criar tarefas, compras e compromissos.',handlesRoute:path=>path==='/integrations/alexa/orbit'||path.startsWith('/plugins/alexa-orbit/'),routePermission:(path,method)=>{
+ if(path==='/integrations/alexa/orbit')return null;
+ if(path.endsWith('/configuration'))return 'plugin.alexa-orbit.manage';
+ return ['GET','HEAD'].includes(method)?'plugin.alexa-orbit.read':'plugin.alexa-orbit.write';
+},capabilities:[{id:'voice.create',name:'Criar por voz'}],contributions:{settings:[{id:PLUGIN_ID,label:'Alexa · Orbita',href:'/plugins?configure=alexa-orbit'}]}};
 @Controller()
 export class AlexaOrbitController{
  private logger=new Logger('AlexaOrbitEndpoint');

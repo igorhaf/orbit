@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "architecture-registry-and-scaffold",
+  "revision": 3,
+  "previousDigest": "bb5c025a47e711f93a12c855bf40e710090cd3345adb97a9cef42db4e5bfe512",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T14:29:13.439Z",
+  "contentHash": "2df0edf80230c36f0f08f3707c66edb0e8f49a7ca35fdafbea8d3acac285b47c",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-lifecycle-contract-architecture-registry-and-scaffold",
+    "mode": "implementation",
+    "reviewFingerprint": "dd48c8aa618a51b9c5d82efa310dba72b7210b23acfd891223534f1050358dac",
+    "reviewedAt": "2026-12-18T14:29:13.376Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "d12d61cb4d3defde809966453c91eadf4871db50cae83ac0e886af6af0aabf76",
+    "requirementsHash": "25547dc79a04d6631563d43def9dd6e6c245f5d32d9a139e32a6f04c98b5fe6a",
+    "acceptanceHash": "0644ae3c59fd5867e6bb2ec409280872b9ea2aaf77deb8ce6c8405be8bb31e1a",
+    "limitationsHash": "545e47fa95ffd51e00e08fac7946e6f6c0dc49ee0bd3cd35cafefbb2ea5bf85c",
+    "checks": [
+      {
+        "id": "6e132ce8-1c73-4b91-81b8-eea8e45e16d4",
+        "evidenceHash": "a8cd6977e37ae8b58b8d24ac07ea0898cc1083897acbb8fb8567585ded680d0b",
+        "executedAt": "2026-12-18T14:29:13.368Z",
+        "sourceFingerprint": "d81e5efca7a8504d725a9c1898aefe41cd2d35488141143d7f98886dd21bb8c6",
+        "status": "passed"
+      }
+    ],
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "19f30edd5b0f79f0bc9ca13933ec304682086b884097ba3a6d660b3b73613350",
+    "runtime": "all-explicit",
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "capturedAt": "2026-12-18T14:05:45.741Z"
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/architecture/check-goal-coverage.mjs",
+      "hash": "bf1a2f94245b0937e2723d0e67a2671836270469a6d31a531327b681671584b8",
+      "previousHash": "bf1a2f94245b0937e2723d0e67a2671836270469a6d31a531327b681671584b8",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "hash": "19642fd381a76eb29bc115b8c59047b3125a9f79e57bc6d402d260a6be23dedc",
+      "previousHash": "d6929500896a61028ef0c15eb92c4bcce74b01a845fe314af66b17269cc50603",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/generate-diagrams.mjs",
+      "hash": "df6db054cbadced8c491e2a2abf73000036a7102b02461473aaae7dc431d1322",
+      "previousHash": "a62cc884cae91f63f535790b98296802a547b04d323bf0d1d621793dd098b80f",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "hash": "5215b0f07229bbd2d25a8715b73d6f0a558d45f47df1d5d94840e6564894772c",
+      "previousHash": "7384e70f6db6d5b1fa9187e7a7396bc8821e1458bba1e16ac3243f2cb513a46f",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "hash": "0b368a764dba93bb6e6aea702b59dd5c20b7dd0aa7506961eeaf320369ac6d34",
+      "previousHash": "a32ea5af03baaf96ff6c360ad858e99e400a23b0c1322d9567b314cef61692d5",
+      "change": "changed",
+      "contract": true
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json",
+      "hash": "40b665eb7d55dbcfda68f245b223a5db3ae60515b27405aefb05acb0750099f7"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LIFECYCLE_CONTRACT_GATE_RECEIPT.json",
+      "hash": "db7f980cc7d3c7ad11bf3d5d43c2d92174c55010c5f8e2fab418f5da6157f43c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+      "hash": "fccfd0b3a2f3ddf47327d0a66dde120f91e6f3fe36d484afc54c47f7e1943e7f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "a7ddac0100813f1ae3bbb73c74aebfee0d2d4b94205e01db61041cebbcc64e43"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_WORKFLOW_RECEIPT.json",
+      "hash": "a22f3db848ac75b0aa5c505a76b91a1e313cabac9be098bfe021d6e4607285ef"
+    }
+  ],
+  "statements": [
+    "O Registry contém 124 componentes, 226 relações estruturais e 25 vistas, com observações de código, declarações de contrato, metadados de responsabilidade, interfaces, fonte, estado e instrumentação. As regras arquiteturais aprovadas são herdadas pela hierarquia e mantidas separadas das declarações observadas.",
+    "O inventário de fonte registra 10876 declarações, 2270 ocorrências de rota resolvidas estaticamente, 3235 declarações de schema e 240 ocorrências de definições de plugins. Há 124 escopos com contratos públicos observados. A matriz consolidada apresenta os componentes, a presença no commit inicial, as alterações de fonte atuais e as evidências; os deltas não atribuem autoria das alterações iniciais não commitadas."
+  ],
+  "digest": "b3ca5ddb3a67d4dbeef5f82fff675f95aa593e09a6468b11933503024349ebd3"
+}

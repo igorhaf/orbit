@@ -1,4 +1,4 @@
-import {verifyInventoryRequest} from './environment-inventory-auth';
+import {verifyInventoryRequest,isInventoryRoute} from './environment-inventory-auth';
 import {isCentralIntegrationPlugin} from '../execution/runtime-code-policy';
 import {orbitContextRuntime} from '../orbit-architecture';
 import {discoveryEditorialPermissions} from './editorial-permissions';
@@ -88,8 +88,69 @@ export class AccessService {
 
  async pluginRequest(user:string,pluginId:string,mode:string,path:string){if((await this.account(user)).is_root&&!this.simulation(user))return true;const granted=await this.effective(user);if(mode==='manage')return granted.includes(`plugin.${pluginId}.manage`);const plugin=this.pluginDefinitions.get(pluginId);const declared=[...new Set([...(plugin?.capabilities||[]).flatMap(cap=>cap.permissions||[]),...(plugin?.actions||[]).flatMap(action=>action.permissions||[])])];const kind=declared.filter(permission=>mode==='read'?permission.endsWith('.read'):!permission.endsWith('.read'));const normalize=(value:string)=>value.toLowerCase().replace(/ies$/,'y').replace(/s$/,'').replace(/[._-]/g,'');const segments=path.split('/').map(normalize);const action=plugin?.actions?.find(action=>segments.includes(normalize(action.id)));const required=action?[...action.permissions||[],...(plugin?.capabilities||[]).filter(cap=>(action.requiredCapabilities||[]).includes(cap.id)).flatMap(cap=>cap.permissions||[])]:kind.filter(permission=>segments.includes(normalize(permission.split('.')[0])));const explicitDenied=await this.db.query<{permission_id:string}>("SELECT permission_id FROM access_user_exceptions WHERE user_id=$1 AND effect='deny' UNION SELECT permission_id FROM access_permission_settings WHERE NOT enabled",[user]);if(required.some(permission=>explicitDenied.some(row=>row.permission_id===permission)))return false;if(granted.includes(`plugin.${pluginId}.${mode}`))return true;return required.length>0?required.every(permission=>granted.includes(permission)):kind.some(permission=>granted.includes(permission))}
  registerRoutes(prefix:string){this.pluginRoutes.add(prefix)}
- pluginRoute(path:string){return [...this.pluginDefinitions.values()].filter(plugin=>this.simulationPluginIsEnabled(plugin.id)).some(plugin=>plugin.handlesRoute?.(path))||[...this.pluginRoutes].some(prefix=>path===prefix||path.startsWith(prefix+'/'))}
+ registeredHandlerRoute(path:string){return [...this.pluginRoutes].some(prefix=>path===prefix||path.startsWith(prefix+'/'))}
+ pluginRoute(path:string){return [...this.pluginDefinitions.values()].filter(plugin=>this.simulationPluginIsEnabled(plugin.id)).some(plugin=>plugin.handlesRoute?.(path))||this.registeredHandlerRoute(path)}
  integrationRouteUnavailable(path:string){const definition=[...this.pluginDefinitions.values()].find(plugin=>plugin.handlesRoute?.(path));if(definition&&isCentralIntegrationPlugin(definition.id))return !this.simulationPluginIsEnabled(definition.id);for(const [prefix,pluginId] of this.routePlugins)if((path===prefix||path.startsWith(prefix+'/'))&&isCentralIntegrationPlugin(pluginId))return !this.simulationPluginIsEnabled(pluginId);if(/^\/workspaces\/[^/]+\/webhooks(?:\/|$)/.test(path))return !this.simulationPluginIsEnabled('webhooks');return false}
+ private signedMiddlewareRoutes=new Set<string>();
+ registerSignedMiddlewareRoute(path:string){this.signedMiddlewareRoutes.add(path)}
+ signedRouteInventory(){return [...this.signedMiddlewareRoutes].sort().map(path=>({path,method:'POST',admission:'signed-service',requiresActorAuthorization:true}))}
+ routePolicyScopeTypes(){return [...this.scopes.keys()].sort()}
+ private hostRouteAvailability?: (path:string)=>{pluginId?:string;enabled:boolean};
+ setHostRouteAvailability(resolve:(path:string)=>{pluginId?:string;enabled:boolean}){this.hostRouteAvailability=resolve}
+ publicRoute(path:string,method:string){
+  const socialStart=/^\/auth\/social\/[a-z][a-z0-9_-]{1,39}\/start$/.test(path)&&method==='POST';
+  const socialCallback=/^\/auth\/social\/[a-z][a-z0-9_-]{1,39}\/callback$/.test(path)&&['GET','POST'].includes(method);
+  return path==='/health'||(path==='/auth/social/providers'&&method==='GET')||socialStart||socialCallback
+   ||(method==='POST'&&['/auth/login','/auth/register','/auth/recovery','/auth/complete','/auth/email-change/complete','/email/comments','/email/inbox','/integrations/alexa/orbit'].includes(path))
+   ||(/^\/(calendar\/(google|microsoft)|google\/drive|dropbox|mail\/(gmail|outlook_mail))\/oauth\/callback$/.test(path)&&method==='GET')
+   ||Boolean(accessHostPolicy.additionalPublicRoute?.(path,method))
+   ||((path.startsWith('/public/')||path.startsWith('/.well-known/'))&&this.pluginRoute(path)&&this.pluginPermission(path,method)===null);
+ }
+ resourceRoute(path:string){
+  return path.match(/^\/(vault|notebooks)\/([0-9a-f-]{36})(?:\/|$)/i)||path.match(/^\/ai\/(projects)\/([0-9a-f-]{36})(?:\/|$)/i);
+ }
+ effectiveRoutePermission(path:string,method:string,resource=this.resourceRoute(path)){
+  if(resource&&path.endsWith('/copy-to-card'))return resource[1]+'.read';
+  const declared=this.pluginPermission(path,method);
+  if(declared===null)return null;
+  if(declared)return declared;
+  // Registered prefixes explicitly delegate resource checks to their handlers.
+  if(this.registeredHandlerRoute(path))return null;
+  return this.permission(path,method);
+ }
+ boardRoutePermissions(path:string,method:string){
+  const action=['GET','HEAD'].includes(method)?'read':'write';
+  const extra:string[]=[];
+  if(/\/(execute|execution|prompt|prompt-runs|prompts)(\/|$)/.test(path))extra.push('execution.'+action);
+  if(/\/(git|commits)(\/|$)/.test(path))extra.push('plugin.git.'+action);
+  if(/\/ai(?:\/|$)/.test(path))extra.push('ai.write');
+  return extra;
+ }
+ /** Policy observation only: no controller action, account lookup or resource access is executed. */
+ observeRoutePolicy(path:string,method:string){
+  if(!this.hostRouteAvailability)throw new Error('Host route policy is not initialized.');
+  const availability=this.hostRouteAvailability(path);
+  const servicePolicy=accessHostPolicy.serviceRoutePolicy?.(path,method);
+  const integrationUnavailable=this.integrationRouteUnavailable(path);
+  const resource=this.resourceRoute(path);
+  const publicAccess=!integrationUnavailable&&this.publicRoute(path,method);
+  const pluginRoute=this.pluginRoute(path);
+  const pluginPermission=this.pluginPermission(path,method);
+  const permission=publicAccess||servicePolicy?null:this.effectiveRoutePermission(path,method,resource);
+  const additional=permission?.startsWith('boards.')?this.boardRoutePermissions(path,method):permission&&path.startsWith('/search')?['boards.read']:[];
+  return {
+   availability:!availability.enabled?'plugin-disabled':integrationUnavailable?'integration-unavailable':'available',
+   pluginId:availability.pluginId??null,
+   admission:servicePolicy?.admission??(publicAccess?'public':permission?'session-and-permission':pluginRoute?'session-handler-policy':'session-self-service'),
+   serviceCredentialConfigured:servicePolicy?.configured??null,
+   alternativeAdmissions:isInventoryRoute(method,path)?['signed-local-inventory']:[],
+   permission:permission??null,additionalPermissions:additional,
+   resourceScope:resource?resource[1]:permission?.startsWith('boards.')?'board-or-request-body':null,
+   pluginPermissionSource:pluginRoute?(pluginPermission===null?'explicit-handler':pluginPermission===undefined?(this.registeredHandlerRoute(path)?'registered-handler':'default-plugin-permission'):'declared'):null,
+   resourceAuthorizationRequired:Boolean(resource||permission?.startsWith('boards.')),
+   handlerPolicyRequired:!servicePolicy&&pluginRoute&&permission===null,
+  };
+ }
  private revokeListeners:Array<(user:string)=>void>=[];
  onRevoke(listener:(user:string)=>void){this.revokeListeners.push(listener)}
  revoke(user:string){for(const listener of this.revokeListeners)listener(user)}
@@ -227,10 +288,7 @@ export class AccessGuard implements CanActivate {
   const simulationRead=req.method==='GET'&&simulationReadPaths.includes(path);
   const simulationWrite=req.method==='POST'&&path==='/access/profile-simulation';
   if(req.headers['x-orbit-profile-simulation']!==undefined&&!simulationRead&&!simulationWrite)deny('A simulação de perfil não pode acessar esta rota.',409);
-  const socialStart=/^\/auth\/social\/[a-z][a-z0-9_-]{1,39}\/start$/.test(path)&&req.method==='POST';
-  const socialCallback=/^\/auth\/social\/[a-z][a-z0-9_-]{1,39}\/callback$/.test(path)&&['GET','POST'].includes(req.method);
-  if(path==='/health'||(path==='/auth/social/providers'&&req.method==='GET')||socialStart||socialCallback||(req.method==='POST'&&['/auth/login','/auth/register','/auth/recovery','/auth/complete','/auth/email-change/complete','/email/comments','/email/inbox','/integrations/alexa/orbit'].includes(path))||(/^\/(calendar\/(google|microsoft)|google\/drive|dropbox|mail\/(gmail|outlook_mail))\/oauth\/callback$/.test(path)&&req.method==='GET')||accessHostPolicy.additionalPublicRoute?.(path,req.method))return true;
-  if((path.startsWith('/public/')||path.startsWith('/.well-known/'))&&this.access.pluginRoute(path)&&this.access.pluginPermission(path,req.method)===null)return true;
+  if(this.access.publicRoute(path,req.method))return true;
   const token=req.headers.authorization?.replace(/^Bearer /i,'');if(!token)deny('Faça login para continuar.',401);const account=await this.access.authenticate(token!);req.orbitActor=account.id;req.orbitUser=account.id;
   const requestedProfile=req.headers['x-orbit-profile-simulation'],as=req.headers['x-orbit-act-as'];
   if(as!==undefined&&requestedProfile!==undefined)deny('Não combine x-orbit-act-as com simulação de perfil.',400);
@@ -251,19 +309,17 @@ export class AccessGuard implements CanActivate {
    if(simulationRead||simulationWrite)return true;
    deny('O contexto demonstrativo é somente leitura e esta rota ainda não oferece dados isolados.',409);
   }
-  const resource=path.match(/^\/(vault|notebooks)\/([0-9a-f-]{36})(?:\/|$)/i)||path.match(/^\/ai\/(projects)\/([0-9a-f-]{36})(?:\/|$)/i);
+  const resource=this.access.resourceRoute(path);
   if(resource){const copying=path.endsWith('/copy-to-card'),reading=['GET','HEAD'].includes(req.method)||copying;const kind=resource[1],key=id(resource[2]),table=({vault:'vault_items',notebooks:'notebooks',projects:'ai_projects'} as Record<string,string>)[kind];const row=await this.db.one(`SELECT owner_id FROM ${table} WHERE id=$1`,[key]);if(!row)deny('Recurso não encontrado.',404);if(!account.is_root||simulated){await this.access.require(account.id,kind+'.'+(reading?'read':'write'));if(!reading)await this.access.require(account.id,kind+'.read');if(row.owner_id!==account.id&&!await this.access.sharedResource(account.id,kind,key,!reading))deny('Este recurso não está compartilhado com você.')}if(row.owner_id!==account.id)await this.access.audit(account.id,'shared.resource.request',req.method+' '+path);req.orbitUser=row.owner_id;
    if((!account.is_root||simulated)&&path.endsWith('/restore-card')){await this.access.require(account.id,'boards.write');const target=await this.db.one('SELECT l.board_id FROM vault_items v JOIN cards c ON c.id=v.card_id JOIN lists l ON l.id=c.list_id WHERE v.id=$1',[key]);if(!target||!await this.access.boardPermission(target.board_id,account.id,'boards.write'))deny()}
    if((!account.is_root||simulated)&&resource[1]==='projects'&&req.body?.local_path!==undefined)await this.access.require(account.id,'projects.filesystem');
    if((!account.is_root||simulated)&&path.endsWith('/copy-to-card')){await this.access.require(account.id,'boards.write');const target=await this.db.one('SELECT board_id FROM lists WHERE id=$1',[id(req.body.list_id)]);if(!target||!await this.access.boardPermission(target.board_id,account.id,'boards.write'))deny()}
   }
   if(account.is_root&&!simulated){if(!['GET','HEAD'].includes(req.method))await this.access.audit(account.id,'root.request.attempt',req.method+' '+path);return true}
-  const permission=resource&&path.endsWith('/copy-to-card')?resource[1]+'.read':this.access.pluginPermission(path,req.method)||(this.access.pluginRoute(path)?null:this.access.permission(path,req.method));if(!permission)return true;
+  const permission=this.access.effectiveRoutePermission(path,req.method,resource);if(!permission)return true;
   if(permission.startsWith('boards.')){
    await this.access.require(account.id,permission);
-   if(/\/(execute|execution|prompt|prompt-runs|prompts)(\/|$)/.test(path))await this.access.require(account.id,'execution.'+(['GET','HEAD'].includes(req.method)?'read':'write'));
-   if(/\/(git|commits)(\/|$)/.test(path))await this.access.require(account.id,'plugin.git.'+(['GET','HEAD'].includes(req.method)?'read':'write'));
-   if(/\/ai(?:\/|$)/.test(path))await this.access.require(account.id,'ai.write');
+   for(const extra of this.access.boardRoutePermissions(path,req.method))await this.access.require(account.id,extra);
    const match=path.match(/^\/([^/]+)\/([0-9a-f-]{36})(?:\/|$)/i);let board:string|undefined;
    if(match){const [ ,kind,key]=match;id(key);if(kind==='boards')board=key;else{
     const tables:Record<string,string>={cards:'cards',comments:'comments',checklist:'checklist_items','checklists':'checklists','checklist-items':'checklist_items','card-attachments':'attachments','comment-attachments':'comment_attachments'};

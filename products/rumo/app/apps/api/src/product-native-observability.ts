@@ -1,15 +1,15 @@
 import type {QueryResultRow} from 'pg';
-import {budgetWindowCtes,type BudgetWindowMetric,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql} from './product-observability-contract';
+import {budgetWindowCtes,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 
 export type SourceProduct='rumo'|'gastro-oceanica';
-export type SourceFilters={cardId?:string;runId?:string;component?:string;agent?:string;model?:string;hours:number};
+export type SourceFilters={cardId?:string;runId?:string;component?:string;agent?:string;model?:string;hours:number;cardScope?:string[];operationMode?:ObservabilityOperationMode;subsystem?:ObservabilitySubsystem};
 type ReadDb={query<T extends QueryResultRow=QueryResultRow>(sql:string,params?:unknown[]):Promise<T[]>};
 export type SourceEvent={id:string;component:string;phase:string;status:string;card_id:string|null;run_id:string|null;project_id:string|null;card_revision:number|null;agent:string|null;model:string|null;effort:string|null;observed_at:string;duration_ms:number|null;attempt:number|null;exit_code:number|null;step_id:string|null;product:SourceProduct};
 export type SourceMetric={product:SourceProduct;component:string;bucket:string;events:number;failures:number;knownDurations:number;averageDurationMs:number|null;budget?:BudgetWindowMetric};
 
 /** Optional product adapter. Only fixed metadata columns cross the signed service boundary. */
 export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filters:SourceFilters):Promise<{events:SourceEvent[];metrics:SourceMetric[]}>{
-  const {cardId=null,runId=null,component=null,agent=null,model=null,hours}=filters;
+  const {cardId=null,runId=null,component=null,agent=null,model=null,hours,cardScope=null,operationMode=null,subsystem=null}=filters;
   const includeDiscoveryReview=product==='rumo'&&(!component||component==='discovery_review')&&(await db.query<{available:boolean}>(discoveryReviewAvailabilitySql))[0]?.available===true;
   const since="now()-($6::int * interval '1 hour')";
   const observedSql=`
@@ -51,6 +51,7 @@ export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filt
       ) observed_card(card_id,card_revision,phase) WHERE s.created_at>=${since}
     ) observed WHERE ($1::uuid IS NULL OR card_id=$1::uuid) AND ($2::uuid IS NULL OR run_id=$2::uuid)
       AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text)
+      ${observabilityScopeSql('product',8,9,10)}
   `;
   const rows=await db.query<{events:SourceEvent[];metrics:SourceMetric[]}>(`
     WITH filtered AS MATERIALIZED (${observedSql}),
@@ -66,6 +67,6 @@ export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filt
     )
     SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM recent) AS events,
       (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket) AS metrics
-  `,[cardId,runId,component,agent,model,hours,product]);
+  `,[cardId,runId,component,agent,model,hours,product,cardScope,operationMode,subsystem?observabilitySubsystems[subsystem]:null]);
   return rows[0]??{events:[],metrics:[]};
 }

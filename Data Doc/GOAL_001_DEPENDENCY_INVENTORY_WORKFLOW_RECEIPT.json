@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "goal001-dependency-inventory-review",
+  "mode": "read-only",
+  "stages": [
+    {
+      "stage": "prepare",
+      "seconds": 7.388026537000001
+    },
+    {
+      "stage": "action",
+      "seconds": 2.9471552180000007
+    },
+    {
+      "stage": "finish",
+      "seconds": 1.7913683010000003
+    }
+  ],
+  "sourceFingerprint": "992370db9644838e07833b28255473de7c3e99e00ec4734eaaf80f32f9f90c5e",
+  "scan": {
+    "files": 2387,
+    "parsed": 745,
+    "reused": 1642
+  },
+  "neighborhood": {
+    "node": {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "owner": "@orbit/observability-source",
+      "layer": "shared"
+    },
+    "outgoing": [],
+    "incoming": [
+      {
+        "from": "forge/app/apps/api/src/product-observability-contract.ts",
+        "to": "packages/orbit-observability/src/contract.ts",
+        "kind": "projection"
+      },
+      {
+        "from": "workspace/app/apps/api/src/product-observability-contract.ts",
+        "to": "packages/orbit-observability/src/contract.ts",
+        "kind": "projection"
+      },
+      {
+        "from": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+        "to": "packages/orbit-observability/src/contract.ts",
+        "kind": "projection"
+      },
+      {
+        "from": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+        "to": "packages/orbit-observability/src/contract.ts",
+        "kind": "projection"
+      },
+      {
+        "from": "packages/orbit-observability/src/product-native-observability.ts",
+        "to": "packages/orbit-observability/src/contract.ts",
+        "kind": "projected-import",
+        "specifier": "./product-observability-contract",
+        "runtimes": [
+          "gastro-oceanica",
+          "rumo"
+        ]
+      }
+    ],
+    "outgoingCount": 0,
+    "incomingCount": 5,
+    "unresolved": []
+  },
+  "unresolvedLocal": 0,
+  "completed": "completed",
+  "changedFiles": [],
+  "modelCalls": 0
+}

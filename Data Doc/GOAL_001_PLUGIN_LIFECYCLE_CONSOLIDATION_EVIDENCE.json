@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T14:20:48.942907+00:00",
+  "baseline": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+  "coreVersion": "1.19.103",
+  "sourceHashes": {
+    "packages/orbit-core/src/plugins/plugin-lifecycle.ts": "d7529355710c56cbb0c865f1cface2dbef5d1829679fd56c7c2d538ccc65239f",
+    "packages/orbit-core/src/plugins/plugin-lifecycle.spec.ts": "79aa9dd95b2057418050e1e44e7ec9596b231202338d17487dd9411a7beeb902",
+    "packages/orbit-core/src/plugins/plugin-settings.ts": "f896f7f63d7c02dfee63b0077e6f80f90de280906bf1a2a6cfa4b7ecdeb7a30b",
+    "packages/orbit-core/src/execution/registries.ts": "6eb4fd1506b3c0fe989a5c6d8bb48f46492be61fe35ab3a09c0efcc3e27e6334",
+    "packages/orbit-core/src/plugins/webhooks.ts": "23db8ebe0634f10e393c92ee282b29204ed0ddc1fcb40f94983ce618fc13b798",
+    "packages/orbit-core/src/plugins/records/records.service.ts": "472256f7b3f3bbc65a303841440de84c64828cfff6566506fa44beef5d71bd5c",
+    "packages/orbit-core/src/plugins/board-views/board-views.ts": "49ac7b22514006c967cc0bf592bacf0ed39ea7ef7f9012b70369cdc1a37ca165",
+    "forge/app/apps/api/src/main.ts": "89dd1c0147678b6ade0c9a26083bb0df98c132144183c3052e54cb15e8fa9b2f",
+    "workspace/app/apps/api/src/main.ts": "64cc435d6ee0d47a0f158d56c8d0c41046595b8f4476394011b615f39a050b0a",
+    "products/rumo/app/apps/api/src/main.ts": "dacd5632bf68843c8f999fdff0065817fac6d5e8328b0c723bcf62a945779b9e",
+    "products/gastro-oceanica/app/apps/api/src/main.ts": "edf32cde977af8532770acbf5ab599736b8074b475c4bdde3bb1d1f876d608d1"
+  },
+  "changes": [
+    "Estado de instalação e ativação restaurado por uma única consulta consistente nos quatro hosts.",
+    "Adaptador legado compartilhado para configuração e autenticação, com proteção transacional da última visualização efetivamente instalada. Workspace mantém o banco local, demais hosts mantêm os respectivos adaptadores editoriais.",
+    "Catálogo compartilha o índice reverso de dependências e lista os plugins uma vez. Extensões de visualização, eventos de registro, descoberta e conexões reutilizam o conjunto efetivamente ativo."
+  ],
+  "tests": {
+    "focused": {
+      "passed": 21,
+      "failed": 0
+    },
+    "postgres": {
+      "passed": 4,
+      "isolatedSchema": true,
+      "operationalDataChanged": false,
+      "checks": [
+        "restore, activation, last-installed-view",
+        "installed version upgrade and recovery",
+        "concurrent last-view guard",
+        "editorial transition guard"
+      ]
+    },
+    "runtimeLive": [
+      {
+        "runtime": "dev",
+        "pluginCount": 62,
+        "pluginId": "board-view",
+        "catalog": 200,
+        "invalidSetting": 400,
+        "unauthenticated": 401,
+        "unchanged": true
+      },
+      {
+        "runtime": "prod",
+        "pluginCount": 35,
+        "pluginId": "board-view",
+        "catalog": 200,
+        "invalidSetting": 400,
+        "unauthenticated": 401,
+        "unchanged": true
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "pluginCount": 31,
+        "pluginId": "board-view",
+        "catalog": 200,
+        "invalidSetting": 400,
+        "unauthenticated": 401,
+        "unchanged": true
+      },
+      {
+        "runtime": "rumo",
+        "pluginCount": 37,
+        "pluginId": "board-view",
+        "catalog": 200,
+        "invalidSetting": 400,
+        "unauthenticated": 401,
+        "unchanged": true
+      }
+    ],
+    "workspaceNavigation": {
+      "passed": 3,
+      "failed": 0
+    },
+    "coreGate": "passed",
+    "gateReceipt": "Data Doc/GOAL_001_LIFECYCLE_CONTRACT_GATE_RECEIPT.json"
+  },
+  "runtimeHealth": {
+    "status": "aligned",
+    "databaseIsolation": "distinct",
+    "runtimes": [
+      {
+        "id": "dev",
+        "service": "available",
+        "pluginCatalog": "available",
+        "migrationLedger": "aligned",
+        "versionDifferences": 0
+      },
+      {
+        "id": "prod",
+        "service": "available",
+        "pluginCatalog": "available",
+        "migrationLedger": "aligned",
+        "versionDifferences": 0
+      },
+      {
+        "id": "gastro-oceanica",
+        "service": "available",
+        "pluginCatalog": "available",
+        "migrationLedger": "aligned",
+        "versionDifferences": 0
+      },
+      {
+        "id": "rumo",
+        "service": "available",
+        "pluginCatalog": "available",
+        "migrationLedger": "aligned",
+        "versionDifferences": 0
+      }
+    ]
+  },
+  "runtimeOwnership": {
+    "reviewed": 51,
+    "pending": 0
+  },
+  "efficiency": {
+    "bootstrapDatabaseQueries": {
+      "before": 2,
+      "after": 1
+    },
+    "catalogListInspections": {
+      "fixturePlugins": 4,
+      "before": 9,
+      "after": 1
+    }
+  },
+  "remaining": [
+    "Instalação física, remoção de pacote e atualização de versão de cada capacidade dependem dos contratos de distribuição e manifesto do produto. A prova PostgreSQL demonstrou atualização do host composto e recuperação da configuração persistida."
+  ]
+}

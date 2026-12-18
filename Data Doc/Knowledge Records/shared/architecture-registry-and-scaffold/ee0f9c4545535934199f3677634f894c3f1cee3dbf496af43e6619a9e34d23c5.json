@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "architecture-registry-and-scaffold",
+  "revision": 6,
+  "previousDigest": "9c829c771a1d2870dcdb4695d2830386fc0292f29d2ff6818a0818740e74cb14",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T15:16:06.586Z",
+  "contentHash": "daed37a4dd5f4bdef674df2041ffa0b724fabb97147daf4eb1ab02ef10d5b43e",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-plugin-installation-architecture-registry-and-scaffold",
+    "mode": "implementation",
+    "reviewFingerprint": "b6d2a8ba100e60507a5ff9fffcf3027a6376818b803dfab8f578aa93c72169f9",
+    "reviewedAt": "2026-12-18T15:16:05.431Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "e7c22a3d919a4f60b95a0717734085782447acb52fab16602af92871bb8352d7",
+    "requirementsHash": "c6fb97da446e1661f0922aabe2dd496b13099de31dff7ea0825b2e70afa8c3f8",
+    "acceptanceHash": "76f36da15e8adb790145faa1d48ab1f0aad76489b7befadc04046258ad634491",
+    "limitationsHash": "b93fa3b44975dd98fa7694d522f099f2b3e6a626d64e2d0a08274084afc06a65",
+    "checks": [
+      {
+        "id": "147572be-5d68-48c0-ac28-4faf2a79ad95",
+        "evidenceHash": "8318a8a14aab5e82336a34c20de2f008acc14fbb9d9bf70be8ffcd8df5c4065f",
+        "executedAt": "2026-12-18T15:16:05.413Z",
+        "sourceFingerprint": "ca45e92b493c9772ec7ea20b5ab8d78308fece0b88e8499aa20445538d0c28f7",
+        "status": "passed"
+      }
+    ],
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "a4e37231b6923526cfd400235c4dfae4b4147519950ba5fa3c6dfff64dc324ef",
+    "runtime": "all-explicit",
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "capturedAt": "2026-12-18T14:55:56.034Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/access/access-engine.ts",
+      "hash": "3af7a46cbb70371678dce6e4a8cddf2d86fdfef44a90ca08dff2b5964011e7e6",
+      "previousHash": "3af7a46cbb70371678dce6e4a8cddf2d86fdfef44a90ca08dff2b5964011e7e6",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/access/route-policy-audit.ts",
+      "hash": "9e6437412bdc403f0a7a1f83730709f563e138186322563498314efca45160b4",
+      "previousHash": "9e6437412bdc403f0a7a1f83730709f563e138186322563498314efca45160b4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+      "hash": "2bb370382263e99de3f77d23f0089a750eab205e92516548f063139006146da4",
+      "previousHash": "d7529355710c56cbb0c865f1cface2dbef5d1829679fd56c7c2d538ccc65239f",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-ui/src/components/plugin-installation-manager.tsx",
+      "hash": "7593a2f337f3aa59868475e9cdd3672b25845fc3042929752035325606d5c16f",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/check-goal-coverage.mjs",
+      "hash": "bf1a2f94245b0937e2723d0e67a2671836270469a6d31a531327b681671584b8",
+      "previousHash": "bf1a2f94245b0937e2723d0e67a2671836270469a6d31a531327b681671584b8",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "hash": "ed84c5003a739319486c8f28a2a6d63013db2c847cb286689eee1d27228cb4ef",
+      "previousHash": "d7f3b58edd8572830dced1e7835b1f7830358607304b7ebd98bfab6f2de1f7ee",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/generate-diagrams.mjs",
+      "hash": "df6db054cbadced8c491e2a2abf73000036a7102b02461473aaae7dc431d1322",
+      "previousHash": "df6db054cbadced8c491e2a2abf73000036a7102b02461473aaae7dc431d1322",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "hash": "3413fdb51c072c7d5bea836a117d0cd2c6c55304bc3fc1ff8b1067d257ec5a0a",
+      "previousHash": "250b460718c776aee52816e07a56ce8b2259be54924727068d0770c6819d4f78",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "hash": "0b368a764dba93bb6e6aea702b59dd5c20b7dd0aa7506961eeaf320369ac6d34",
+      "previousHash": "0b368a764dba93bb6e6aea702b59dd5c20b7dd0aa7506961eeaf320369ac6d34",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json",
+      "hash": "d379e41bdefefc9a765b8b10055289941220f98045aec077b580d599a0d93bb4"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LIFECYCLE_CONTRACT_GATE_RECEIPT.json",
+      "hash": "db7f980cc7d3c7ad11bf3d5d43c2d92174c55010c5f8e2fab418f5da6157f43c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "a86f89df9ab52b212391fa14d97ed4859a157f330a6d6676f5714134ad87fec8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json",
+      "hash": "a277905d28681d48eabe75d075e7d40fd191d0dc943850f9ebcd9b571e31557e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_GATE_RECEIPT.json",
+      "hash": "a8a323824c3f2b644d7be7167a21e6a99844233c8250ef1988ff599f02aacba8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_ROUTE_DELTA.json",
+      "hash": "cb5a3fe7f284c7a9cd8753e58b9106fae7022e6dd5198ff6a3501ddcedef5b65"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+      "hash": "fccfd0b3a2f3ddf47327d0a66dde120f91e6f3fe36d484afc54c47f7e1943e7f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "a7ddac0100813f1ae3bbb73c74aebfee0d2d4b94205e01db61041cebbcc64e43"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_WORKFLOW_RECEIPT.json",
+      "hash": "a22f3db848ac75b0aa5c505a76b91a1e313cabac9be098bfe021d6e4607285ef"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json",
+      "hash": "a85648d40784f0f5cc0cfcc4e62b891d761e5eb98135501980daaf2d4e301c11"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ROUTE_POLICY_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "2e065cae84355a54d55b461f816d4c4b167742f0c1836799b2eb9afcb2635575"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ROUTE_POLICY_GATE_RECEIPT.json",
+      "hash": "18f9da6a9b1ad6b381af4f9476726037868b63c08a15da4e7b9fae696d886d43"
+    }
+  ],
+  "statements": [
+    "Registro histórico: O Registry contém 124 componentes, 226 relações estruturais e 25 vistas, com observações de código, declarações de contrato, metadados de responsabilidade, interfaces, fonte, estado e instrumentação. As regras arquiteturais aprovadas são herdadas pela hierarquia e mantidas separadas das declarações observadas.",
+    "Registro histórico: O inventário de fonte registra 10876 declarações, 2270 ocorrências de rota resolvidas estaticamente, 3235 declarações de schema e 240 ocorrências de definições de plugins. Há 124 escopos com contratos públicos observados. A matriz consolidada apresenta os componentes, a presença no commit inicial, as alterações de fonte atuais e as evidências; os deltas não atribuem autoria das alterações iniciais não commitadas.",
+    "A observação vigente do código registra 2275 declarações de rota resolvidas e 124 componentes com contratos. O endpoint ROOT de auditoria lê a montagem HTTP e reutiliza os classificadores da autorização, da disponibilidade declarada e dos transportes alternativos. Nos quatro hosts foram observados 2623 métodos e 6410 especializações, sem caminhos não resolvidos. O inventário estático, o acesso real ao endpoint e os cenários de autorização concretos têm escopos próprios.",
+    "Matrizes preservadas em JSON com duas linhas por especialização para recuperação seletiva OKE.",
+    "A evidência vigente do Core 1.19.110 e UI 1.4.152 contempla 124 componentes, 2285 declarações estáticas de rota e 2635 métodos HTTP montados. O delta verificado preserva a matriz anterior e altera somente 12 novas especializações e três decisões Alexa. O pacote de UI compartilhado expõe o gerenciamento de instalação nas quatro composições."
+  ],
+  "digest": "ee0f9c4545535934199f3677634f894c3f1cee3dbf496af43e6619a9e34d23c5"
+}

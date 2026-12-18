@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "deterministic-efficiency",
+  "revision": 4,
+  "previousDigest": "2744b658081045154b5dc36ad18717b172ee612eb81fbe867927e77bf7eb4de7",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T14:29:12.890Z",
+  "contentHash": "68deed3df58263fa9dee942f60cfa0c3f49805af9e28e25706962d72e0465832",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-lifecycle-contract-deterministic-efficiency",
+    "mode": "implementation",
+    "reviewFingerprint": "14fee6da5ae8c3230e01321ea58d61dad835715810481e0de6c549b3bd309708",
+    "reviewedAt": "2026-12-18T14:29:11.845Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "48c4d35b8ac85e86829297e73f69e6aa9e795675a1fa2a5c2b29507e93469b08",
+    "requirementsHash": "d544a6170cdb465516dbebfc744c4d7b4fc8eb858a5f3e247b75a5e6c42dc87d",
+    "acceptanceHash": "5f8f25f3e38d786bb6ba809b5bcfc201a640e74ea50c9dcda5f6a6132f15a652",
+    "limitationsHash": "71bb764ff135bf34111d17202b2a868172d2a3d62af7ffda3fd53f78084d4d0d",
+    "checks": [
+      {
+        "id": "ba916ab3-c0f2-4411-ba7e-a9157dea5745",
+        "evidenceHash": "0f187b96e8aa0fd05f260f74a8892caf5f76d1ad05d73857114cb03ff16e208f",
+        "executedAt": "2026-12-18T14:29:11.828Z",
+        "sourceFingerprint": "ea49366a5de691a82994b6db0d3ec140dce4e9785b590205b854b290e47a604d",
+        "status": "passed"
+      }
+    ],
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "19f30edd5b0f79f0bc9ca13933ec304682086b884097ba3a6d660b3b73613350",
+    "runtime": "all-explicit",
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "capturedAt": "2026-12-18T14:05:45.741Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/dev-watch-core.mjs",
+      "hash": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
+      "previousHash": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/registries.ts",
+      "hash": "6eb4fd1506b3c0fe989a5c6d8bb48f46492be61fe35ab3a09c0efcc3e27e6334",
+      "previousHash": "6f863f5de891c4b87993384ed868457e279a73bdc96ce2b97c9c19b5fe1bcf4c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+      "hash": "d7529355710c56cbb0c865f1cface2dbef5d1829679fd56c7c2d538ccc65239f",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "10812ef7288b939b4bb5350c37d9027fd6ccdc80eed358c69d8b69a6352727c8",
+      "previousHash": "10812ef7288b939b4bb5350c37d9027fd6ccdc80eed358c69d8b69a6352727c8",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "hash": "0b368a764dba93bb6e6aea702b59dd5c20b7dd0aa7506961eeaf320369ac6d34",
+      "previousHash": "a32ea5af03baaf96ff6c360ad858e99e400a23b0c1322d9567b314cef61692d5",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "hash": "e6605a264c707018410647f073243678bc5fba1fd2668afcc30f8de52b0470d3",
+      "previousHash": "e6605a264c707018410647f073243678bc5fba1fd2668afcc30f8de52b0470d3",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge.mjs",
+      "hash": "24552b6650cb2e66d753d9e505140a5db88d16a1ea16e54703d073607d7b8ec8",
+      "previousHash": "24552b6650cb2e66d753d9e505140a5db88d16a1ea16e54703d073607d7b8ec8",
+      "change": "unchanged",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/workflow.mjs",
+      "hash": "46d741d0502944e6c33b80d6873f0624b27f5f0f7ce7e8e52f152dd8f8bc7223",
+      "previousHash": "46d741d0502944e6c33b80d6873f0624b27f5f0f7ce7e8e52f152dd8f8bc7223",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/DETERMINISTIC_EFFICIENCY_REGISTER.json",
+      "hash": "9ca58597b4c92ee4d7353dc302b7a4a0ae5b5a20d644d5755c7ec46dae25f681"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EFFICIENCY_RECEIPT.json",
+      "hash": "d44602e6e09dd39538c893b8ade9a37bbbac8e69e06890724d5749e0b39dd435"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
+      "hash": "8607d34ef02451b906e89748a0c379ecd5f72efc49ef074fa41fb239ff9ffb49"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_GATE_RECEIPT.json",
+      "hash": "fcaecc91b4cc38532c04d234afef1ac8ff140a1022ec1cb911fb891ee18c8aa2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_WORKFLOW_RECEIPT.json",
+      "hash": "0bb6b05e04b7a9aa418b7dc9a21a41c012dbd5a6610a6adc2a2ad62184a521f7"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
+      "hash": "71fa901d5dd5c4bb421af6d2d9f8e633f935c1a427053f08fde16c7fe915db4f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LIFECYCLE_CONTRACT_EFFICIENCY_RECEIPT.json",
+      "hash": "ce68a6336ca17fbaafa374125dec8eda1ca866b9cf1d6a686964ad26d0d3e20f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LIFECYCLE_CONTRACT_GATE_RECEIPT.json",
+      "hash": "db7f980cc7d3c7ad11bf3d5d43c2d92174c55010c5f8e2fab418f5da6157f43c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EFFICIENCY_RECEIPT.json",
+      "hash": "325c4ac9de6d1411133af0f40410f6a54128388e983235d22d14c416e9c155e7"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
+      "hash": "dc23f7ab35e0b074a5987be8c045762685f43db9d1c232a4bb7a72dc39e43b52"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_GATE_RECEIPT.json",
+      "hash": "5333c0cfc0c45db05d23ae7975c83bd691b6ba5a0ed60c8eb01b0b84deda4555"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+      "hash": "fccfd0b3a2f3ddf47327d0a66dde120f91e6f3fe36d484afc54c47f7e1943e7f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
+      "hash": "760a8069c7c01b84177a2b177e11e49d6a9b2d9c80b6f8d5ad708f298d8f338f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "a7ddac0100813f1ae3bbb73c74aebfee0d2d4b94205e01db61041cebbcc64e43"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_WORKFLOW_RECEIPT.json",
+      "hash": "a22f3db848ac75b0aa5c505a76b91a1e313cabac9be098bfe021d6e4607285ef"
+    }
+  ],
+  "statements": [
+    "A listagem Rumo consulta um catálogo e reutiliza um snapshot de permissões entre os três domínios. A execução real continua reautorizada. A fixture comprovou três para uma consultas de catálogo e duas para uma avaliações da interface de permissões.",
+    "O comando metrics efficiency calcula reduções por unidade e base explícita, com evidência regular. O workflow interno autoriza registro e evidências dentro do projeto e mantém a ação somente leitura. Os cenários de tokens ficam distintos das medições observadas.",
+    "A lógica de build do supervisor de desenvolvimento estava em quatro wrappers de runtime e foi extraída para uma única fonte canônica, projetada deterministicamente. O lock de projeções é observado para substituição atômica e a revisão compilada é reaproveitada quando a fila adia a recarga. A verificação da quantidade de locais manuais de edição registra redução de 75%.",
+    "Filtros de quadro, subsistema e modalidade operam sobre IDs autorizados e rotas persistidas antes da agregação. A consulta de uma execução existente reproduziu 24 eventos determinísticos e zero no quadro distinto; não requer inferência por IA.",
+    "O inventário de dependências reutilizou a análise de imports de arquivos com bytes idênticos: 2387 caminhos, 745 análises únicas e 1642 reutilizações, redução de 68,79% na quantidade de chamadas. A resolução continua específica de cada caminho físico. A consulta de vizinhança em workflow aprovado é somente leitura e reproduz o fingerprint do inventário.",
+    "A restauração de instalação e ativação do plugin passou de duas consultas SQL para uma única observação coerente. O catálogo usa um índice reverso de dependências e, na fixture de quatro plugins, reduziu nove chamadas a list() para uma, preservando os resultados.",
+    "O inventário público extrai interfaces, tipos, rotas declaradas, schemas e manifestos de plugin, reutilizando AST por conteúdo e extensão idênticos. Em 2392 caminhos realizou 746 análises únicas (68,81% de operações evitadas), preservando a resolução por caminho e a separação entre evidência estática e autorização observada."
+  ],
+  "digest": "8cd2d297535cbfbef5d7cae4c81e57d844b362ab360e2e22c4cac32bfdea3e09"
+}

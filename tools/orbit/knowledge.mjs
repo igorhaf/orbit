@@ -3,6 +3,7 @@ import { knowledgeObservation, observationActor, observeArchitecture } from './a
 import { createHash, randomUUID } from 'node:crypto';
 import lexical from '../../packages/orbit-core/src/execution/knowledge-lexical.js';
 const {lexicalWords: words, rankLexical} = lexical;
+import knowledgeContract from '../../packages/orbit-core/src/execution/knowledge-record-contract.js';
 import { execFileSync, spawn } from 'node:child_process';
 import { accessSync, constants, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync, openSync, closeSync } from 'node:fs';
 import { delimiter, dirname, extname, isAbsolute, relative, resolve, sep } from 'node:path';
@@ -109,6 +110,8 @@ async function locked(root, path, fn) {
 }
 
 function runtimeFor(path, config) {
+  const functionalScope=knowledgeContract.functionalCatalogScope(path);
+  if(functionalScope!==undefined)return config.runtimes.some(runtime=>runtime.id===functionalScope)?functionalScope:null;
   const candidates = config.runtimes.map((runtime) => {
     const app = slash(runtime.app).replace(/\/$/, '');
     const productRoot = typeof runtime.root === 'string' && runtime.root ? slash(runtime.root).replace(/\/$/, '') : app.endsWith('/app') ? app.slice(0, -4) : app;
@@ -196,6 +199,7 @@ function indexKnowledge(options, { root, config }) {
     } catch { skipped++; continue; }
     if (!safeSource(path, text)) { skipped++; continue; }
     const digest = hash(text), runtime = runtimeFor(path, config);
+    if(runtime===null){skipped++;continue;}
     if (old.get(path)?.hash === digest) { documents.push({ ...old.get(path), runtime }); reused++; }
     else documents.push({ path, hash: digest, runtime, chunks: chunksFor(path, text) });
   }
@@ -216,7 +220,7 @@ function reviewedKnowledgeDocuments(options, { root, config }) {
     const end = lines.findIndex((line, index) => index > start && line === '  ],');
     if (start < 0 || end < 0) continue;
     const references = [...item.record.sources, ...item.record.context].map(({ path, hash }) => ({ path, hash }));
-    records.push({ path: item.path, runtime: item.record.runtime, hash: item.hash, chunks: [{
+    records.push({ path: item.path, runtime: item.record.runtime, key:item.record.key, hash: item.hash, chunks: [{
       path: item.path, start: start + 1, end: end + 1, text: lines.slice(start, end + 1).join('\n'),
       authority: item.record.authority, recordRevision: item.record.revision, recordReferences: references,
     }] });
@@ -224,10 +228,10 @@ function reviewedKnowledgeDocuments(options, { root, config }) {
   return records;
 }
 
-function rankLegacyKnowledge(index, recordDocuments, query, runtime, pathPrefix, all, config) {
+function rankLegacyKnowledge(index, recordDocuments, query, runtime, pathPrefix, all, config, functionalReviews) {
   // Reclassify legacy cached paths against the current registered products.
   const documents = [...index.documents.filter(doc => !isKnowledgeRecord(doc.path)).map(doc => ({ ...doc, runtime: runtimeFor(doc.path, config) })), ...recordDocuments];
-  const scopedDocuments = documents.filter((doc) => (all || doc.runtime === runtime || doc.runtime === 'shared') && (!pathPrefix || doc.path === pathPrefix || doc.path.startsWith(`${pathPrefix}/`)));
+  const scopedDocuments = documents.filter((doc) => doc.runtime!==null && (knowledgeContract.functionalCatalogScope(doc.path)===undefined||functionalReviews.has(doc.path)) && (all || doc.runtime === runtime || doc.runtime === 'shared') && (!pathPrefix || doc.path === pathPrefix || doc.path.startsWith(`${pathPrefix}/`)));
   // Scope filtering precedes deduplication: aliases must never reveal another product's references.
   const equivalent = new Map();
   for (const doc of scopedDocuments) for (const chunk of doc.chunks) {
@@ -252,11 +256,19 @@ function queryKnowledge(options, { root, config }) {
   const source = safePath(root, indexPath);
   if (!existsSync(source)) throw new Error('Build the local index first: knowledge index.');
   const recordDocuments = reviewedKnowledgeDocuments(options, { root, config });
+  const functionalReviews=new Map();
+  for(const record of recordDocuments.filter(item=>item.key==='functional-catalog')){
+    const chunk=record.chunks[0];
+    for(const source of chunk.recordReferences){
+      const scope=knowledgeContract.functionalCatalogScope(source.path);
+      if(scope===record.runtime&&/\/(catalog\.json|overview\.md)$/.test(source.path))functionalReviews.set(source.path,{record,chunk,source});
+    }
+  }
   let bank = null, ranked, indexedAt, storage;
   try {
     bank = openKnowledgeBank(safePath(root, bankPath), source, knowledgeScopeSignature(config));
     if (bank) {
-      ranked = rankKnowledgeBank(bank, query, { runtime, all: options.all === true, pathPrefix, recordDocuments });
+      ranked = rankKnowledgeBank(bank, query, { runtime, all: options.all === true, pathPrefix, recordDocuments, functionalReviews });
       indexedAt = bank.indexedAt;
       storage = { backend: 'sqlite', path: bankPath };
     }
@@ -267,29 +279,39 @@ function queryKnowledge(options, { root, config }) {
   if (!bank) {
     const index = load(root, indexPath, null);
     if (!index || index.schema !== SCHEMA) throw new Error('Build the local index first: knowledge index.');
-    ranked = rankLegacyKnowledge(index, recordDocuments, query, runtime, pathPrefix, options.all === true, config);
+    ranked = rankLegacyKnowledge(index, recordDocuments, query, runtime, pathPrefix, options.all === true, config, functionalReviews);
     indexedAt = index.indexedAt;
     storage ??= { backend: 'json', reason: 'missing-or-stale-bank' };
   }
   try {
-    const stale = new Map();
+    const stale = new Map(), functionalChecks=new Map();
     let remaining = tokenBudget * 4;
     const results = [];
     for (const item of ranked) {
       if (results.length >= limit || remaining < 64) break;
       if (item.recordReferences?.some(source => observeKnowledgeSource(root, config, item.runtime, source.path) !== source.hash)) continue;
+      const functionalScope=knowledgeContract.functionalCatalogScope(item.path);
+      let functionalAuthority;
+      if(functionalScope!==undefined){
+        const review=functionalReviews.get(item.path);
+        if(!review||review.source.hash!==item.hash)continue;
+        if(!functionalChecks.has(review.record.path))functionalChecks.set(review.record.path,
+          review.chunk.recordReferences.every(source=>observeKnowledgeSource(root,config,functionalScope,source.path)===source.hash));
+        if(!functionalChecks.get(review.record.path))continue;
+        functionalAuthority={authority:review.chunk.authority,recordRevision:review.chunk.recordRevision,reviewRecord:review.record.path};
+      }
       if (!stale.has(item.path)) {
         try { stale.set(item.path, hash(readFileSync(safePath(root, item.path), 'utf8')) !== item.hash); }
         catch { stale.set(item.path, true); }
       }
-      if ((options.fresh === true || item.authority === 'delivery-review-receipt') && stale.get(item.path)) continue;
+      if ((options.fresh === true || item.authority === 'delivery-review-receipt' || functionalAuthority) && stale.get(item.path)) continue;
       const overhead = item.path.length + item.hash.length + 100;
       if (remaining <= overhead + 32) break;
       const { bodyHash, ...metadata } = item;
       const body = item.text ?? bank.text(bodyHash);
       const text = body.slice(0, remaining - overhead);
       const end = Math.min(item.end, item.start + text.split('\n').length - 1);
-      results.push({ ...metadata, text, end, stale: stale.get(item.path), truncated: text.length < body.length });
+      results.push({ ...metadata, ...functionalAuthority, text, end, stale: stale.get(item.path), truncated: text.length < body.length });
       remaining -= text.length + overhead;
     }
     return { query, runtime: options.all === true ? 'all-explicit' : runtime, algorithm: 'bm25-lexical', indexedAt, storage, tokenBudget, approximateTokens: Math.ceil((tokenBudget * 4 - remaining) / 4), results };
@@ -316,7 +338,7 @@ function knowledgeInventory(options, { root, config }) {
     const index = load(root, indexPath, null);
     if (!index || index.schema !== SCHEMA) throw new Error('Build the local index first: knowledge index.');
     indexedAt = index.indexedAt;
-    inventory = index.documents.map(doc => ({ path: doc.path, hash: doc.hash, runtime: runtimeFor(doc.path, config), chunkCount: doc.chunks.length })).filter(doc => all || doc.runtime === runtime || doc.runtime === 'shared');
+    inventory = index.documents.map(doc => ({ path: doc.path, hash: doc.hash, runtime: runtimeFor(doc.path, config), chunkCount: doc.chunks.length })).filter(doc => doc.runtime!==null && (all || doc.runtime === runtime || doc.runtime === 'shared'));
   }
   const documents = inventory.map((doc) => {
     const scope = runtimeFor(doc.path, config);

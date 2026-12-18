@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T15:11:37.162047+00:00",
+  "baseline": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+  "projectedVersions": {
+    "core": "1.19.110",
+    "ui": "1.4.152"
+  },
+  "status": "passed",
+  "sourceHashes": {
+    "packages/orbit-core/src/execution/registries.ts": "8dbc7e0bb4e5c820c8a6a9c620c6cac26a1cb2b369aae723044f93cefe92bf95",
+    "packages/orbit-core/src/plugins/plugin-lifecycle.ts": "2bb370382263e99de3f77d23f0089a750eab205e92516548f063139006146da4",
+    "packages/orbit-core/src/plugins/plugin-settings.ts": "a9e9f7fbe678f83c40e9ae1a7c9fc00fdf5a9b4f3797071734d47efc44fde9a9",
+    "packages/orbit-core/src/plugins/plugin-lifecycle.spec.ts": "d760825f5b1c4b4c49003ea3de3cd798e303a7b8f9caa523829430f9def36a1f",
+    "packages/orbit-ui/src/components/plugin-installation-manager.tsx": "7593a2f337f3aa59868475e9cdd3672b25845fc3042929752035325606d5c16f",
+    "forge/app/apps/api/src/main.ts": "527f65534f20ba89b554c0394828535296f2f7ea2c9bf82eb6c55be1391ef2dc",
+    "workspace/app/apps/api/src/main.ts": "74700d092bbb4cea2ae682cd40cede46eff32270244d4981741cfa700d3dc237",
+    "products/rumo/app/apps/api/src/main.ts": "48626cf40879c4ac4fd0058127bddf2fd51ed51d91a4e8d30b111ac6fd706377",
+    "products/gastro-oceanica/app/apps/api/src/main.ts": "d891079a5600a6f563a9a6d414fc17c63459a4de45a4ce657b5da070b24163ed"
+  },
+  "runtimes": [
+    {
+      "routeAudit": {
+        "routes": 631,
+        "cases": 2005,
+        "unsupported": 0,
+        "unresolved": 0,
+        "newRoutes": [
+          "GET",
+          "HEAD",
+          "POST"
+        ],
+        "anonymous": 401,
+        "signed": [
+          {
+            "method": "POST",
+            "path": "/internal/workspace/codex",
+            "missingSignature": 401
+          }
+        ]
+      },
+      "runtime": "dev",
+      "http": 200,
+      "anonymous": 401,
+      "unknownPackage": 404,
+      "staleVersion": 409,
+      "invalidBody": 400,
+      "protectedRemoval": null,
+      "population": 63,
+      "installed": 62,
+      "available": 1,
+      "filtered": [
+        "platform-operations",
+        "environment-management",
+        "meta-whatsapp-assistant"
+      ],
+      "unchanged": true
+    },
+    {
+      "routeAudit": {
+        "routes": 667,
+        "cases": 1474,
+        "unsupported": 0,
+        "unresolved": 0,
+        "newRoutes": [
+          "GET",
+          "HEAD",
+          "POST"
+        ],
+        "anonymous": 401,
+        "signed": [
+          {
+            "method": "POST",
+            "path": "/internal/forge/workspace-run",
+            "missingSignature": 401
+          }
+        ]
+      },
+      "runtime": "prod",
+      "http": 200,
+      "anonymous": 401,
+      "unknownPackage": 404,
+      "staleVersion": 409,
+      "invalidBody": 400,
+      "protectedRemoval": null,
+      "population": 35,
+      "installed": 35,
+      "available": 0,
+      "filtered": [
+        "meta-whatsapp-assistant"
+      ],
+      "unchanged": true
+    },
+    {
+      "routeAudit": {
+        "routes": 628,
+        "cases": 1385,
+        "unsupported": 0,
+        "unresolved": 0,
+        "newRoutes": [
+          "GET",
+          "HEAD",
+          "POST"
+        ],
+        "anonymous": 401,
+        "signed": [
+          {
+            "method": "POST",
+            "path": "/internal/forge/observability",
+            "missingSignature": 401
+          }
+        ]
+      },
+      "runtime": "gastro-oceanica",
+      "http": 200,
+      "anonymous": 401,
+      "unknownPackage": 404,
+      "staleVersion": 409,
+      "invalidBody": 400,
+      "protectedRemoval": 409,
+      "population": 31,
+      "installed": 31,
+      "available": 0,
+      "filtered": [
+        "platform-operations",
+        "environment-management",
+        "meta-whatsapp-assistant"
+      ],
+      "unchanged": true
+    },
+    {
+      "routeAudit": {
+        "routes": 709,
+        "cases": 1558,
+        "unsupported": 0,
+        "unresolved": 0,
+        "newRoutes": [
+          "GET",
+          "HEAD",
+          "POST"
+        ],
+        "anonymous": 401,
+        "signed": [
+          {
+            "method": "POST",
+            "path": "/internal/forge/observability",
+            "missingSignature": 401
+          }
+        ]
+      },
+      "runtime": "rumo",
+      "http": 200,
+      "anonymous": 401,
+      "unknownPackage": 404,
+      "staleVersion": 409,
+      "invalidBody": 400,
+      "protectedRemoval": null,
+      "population": 52,
+      "installed": 37,
+      "available": 15,
+      "filtered": [
+        "platform-operations",
+        "environment-management"
+      ],
+      "unchanged": true
+    }
+  ],
+  "catalogTotals": {
+    "eligible": 181,
+    "installed": 165,
+    "available": 16
+  },
+  "tests": {
+    "focused": {
+      "passed": 64,
+      "failed": 0
+    },
+    "postgresIsolated": {
+      "passed": 7,
+      "results": [
+        "restore, activation, last-installed-view",
+        "installed version upgrade and recovery",
+        "concurrent last-view guard",
+        "install dependency chain, version conflict, idempotence, uninstall and preserved configuration across version change",
+        "concurrent removal and disable preserve an active board presentation",
+        "central integration installation scoped to eligible Rumo host",
+        "editorial transition guard"
+      ],
+      "isolatedSchema": true,
+      "operationalDataChanged": false
+    },
+    "webTypecheck": {
+      "dev": "passed",
+      "prod": "passed",
+      "gastro-oceanica": "passed",
+      "rumo": "passed"
+    },
+    "tooling": {
+      "passed": 18,
+      "failed": 0
+    },
+    "webFocusedLint": "passed-four-hosts"
+  },
+  "scope": "Instalação lógica de código já composto e validado pelo host, com resolução de dependências, versão observada, persistência do estado, ativação separada, atualização pelo fluxo de distribuição compartilhada e remoção preservando dados. Catálogo de administração e API disponíveis nos quatro runtimes. Não há mecanismo de carregamento arbitrário de código de terceiros; atualização dos pacotes fonte continua no fluxo Forge/Core/projeções. O modo editorial experimental tem ACL autorizada apenas para ativação; os quatro ambientes observados utilizam o modo legado.",
+  "routeDelta": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_ROUTE_DELTA.json",
+  "gateReceipt": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_GATE_RECEIPT.json",
+  "deterministicEfficiency": {
+    "singleBulkInsertForDependencyChain": true,
+    "fixtureDependencyCount": 2,
+    "referencePerDependencyStatements": 2,
+    "actualBulkStatements": 1,
+    "comparison": "Contagem de operações do plano equivalente, cenário determinístico; não medição de uma implementação histórica. O retry idêntico não altera updated_at. Quatro logins autenticados permitiram obter catálogo, teste de rejeições, observação de segurança e comparação de estado; evitação de quatro logins no cenário de duas sondagens separadas."
+  },
+  "preflight": {
+    "overall": "NOT_VERIFIED",
+    "runtimeHealth": "aligned",
+    "databaseIsolation": "distinct",
+    "productRegistry": "aligned",
+    "runtimeOwnership": {
+      "reviewed": 51,
+      "pending": 0
+    },
+    "workingTree": "modified"
+  },
+  "functionalCatalogObservation": [
+    {
+      "runtime": "dev",
+      "observedAt": "2026-12-18T15:13:59.085Z",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      },
+      "plugins": 62,
+      "active": 44,
+      "recordKinds": 18,
+      "actions": 63
+    },
+    {
+      "runtime": "prod",
+      "observedAt": "2026-12-18T15:13:59.105Z",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      },
+      "plugins": 35,
+      "active": 35,
+      "recordKinds": 18,
+      "actions": 2
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "observedAt": "2026-12-18T15:13:59.117Z",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      },
+      "plugins": 31,
+      "active": 31,
+      "recordKinds": 35,
+      "actions": 1
+    },
+    {
+      "runtime": "rumo",
+      "observedAt": "2026-12-18T15:13:59.139Z",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      },
+      "plugins": 37,
+      "active": 37,
+      "recordKinds": 18,
+      "actions": 2
+    }
+  ],
+  "limitations": [
+    "Os quatro runtimes atuais utilizam o adaptador legado. O writer editorial experimental mantém sua ACL restrita, sem instalação por esse canal.",
+    "A configuração de ativação é preservada em instalações e remoções. A atualização versionada de código usa a distribuição de fontes e o gate Forge/Core.",
+    "A captura autenticada verificou o catálogo e rejeições reais sem alterar instalações operacionais. As mutações positivas e concorrência foram validadas em PostgreSQL isolado."
+  ]
+}

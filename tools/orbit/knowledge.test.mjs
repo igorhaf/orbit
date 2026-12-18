@@ -522,3 +522,28 @@ test('knowledge bank matches scoped JSON BM25, aliases, freshness and Unicode pa
   assert.equal(removed.bank.removed, 1);
   assert.equal(removed.bank.documents, 5);
 });
+
+
+test('functional catalogs require a current reviewed product record and do not cross scopes',async t=>{
+  const context=fixture(t);
+  const source='products/rumo/app/rule.ts',overview='Data Doc/Functional Catalog/rumo/overview.md',foreign='Data Doc/Functional Catalog/dev/overview.md';
+  context.put(source,'export const threshold=12;');
+  context.put(overview,'# ferrugemvioleta\n\ncurrent product installation rule');
+  context.put(foreign,'# ferrugemvioleta\n\nother product installation rule');
+  context.put('Data Doc/Functional Catalog/unregistered/overview.md','ferrugemvioleta invalid scope');
+  context.track();
+  await execute('knowledge',['index'],context);
+  const query=()=>execute('knowledge',['query','--query','ferrugemvioleta','--runtime','rumo','--fresh'],context);
+  assert.equal((await query()).results.length,0);
+  const {createHash}=await import('node:crypto');const {buildKnowledgeRecord,persistKnowledgeRecord}=await import('./knowledge-reconciliation.mjs');
+  const hash=path=>createHash('sha256').update(readFileSync(join(context.root,path))).digest('hex');
+  const record=buildKnowledgeRecord({runtime:'rumo',key:'functional-catalog',category:'functional',delivery:{milestone:'fixture'},baseline:{},sources:[{path:source,hash:hash(source)}],context:[{path:overview,hash:hash(overview)}],statements:['Functional product rules reviewed.']},undefined,'2026-12-18T00:00:00Z');
+  persistKnowledgeRecord(context.root,record);
+  const results=(await query()).results;
+  assert.ok(results.some(item=>item.path===overview&&item.runtime==='rumo'&&item.authority==='delivery-review-receipt'));
+  assert.ok(results.every(item=>item.runtime==='rumo'||item.runtime==='shared'));
+  const other=await execute('knowledge',['query','--query','ferrugemvioleta','--runtime','dev','--fresh'],context);
+  assert.equal(other.results.length,0);
+  context.put(source,'export const threshold=13;');
+  assert.equal((await query()).results.length,0);
+});

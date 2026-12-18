@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T13:51:30.095245+00:00",
+  "baseline": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+  "coreVersion": "1.19.101",
+  "observabilityVersion": "1.0.23",
+  "verificationStatus": "passed",
+  "approval": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-18T13:49:48.836Z",
+    "fingerprint": "b3425b1eb96cf778b684064d24faa00b0d777e6a09669a48ec98f4d377e0ca74",
+    "versions": {
+      "core": "1.19.101",
+      "ui": "1.4.151",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7"
+  },
+  "counts": {
+    "forge": {
+      "passed": 530,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "focused": {
+      "passed": 22,
+      "failed": 0,
+      "note": "15 Forge, 1 Rumo e 6 Workspace Web; sobreposição possível com gate, não somar ao total do gate."
+    }
+  },
+  "commandResults": [
+    {
+      "id": "forge-plugin-reconciliation",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "forge-canonical-projection",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-host-registry-contract",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-only-tests",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-lint",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-build",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "workspaceWebTypecheck": "passed",
+  "runtimeBuilds": {
+    "rumo": "active, signed HTTP 200",
+    "gastro-oceanica": "active, compilation current",
+    "dev": "active, shared supervisor",
+    "prod": "active, shared supervisor"
+  },
+  "runtimeHealth": {
+    "status": "aligned",
+    "databaseIsolation": "distinct",
+    "preflightOverall": "NOT_VERIFIED",
+    "preflightFindings": [
+      "direct-ai-imports",
+      "live-plugin-state",
+      "working-tree"
+    ],
+    "runtimes": [
+      {
+        "id": "dev",
+        "serviceHealth": "available",
+        "core": "aligned",
+        "migrations": {
+          "status": "aligned",
+          "expectedCount": 157,
+          "appliedCount": 157,
+          "missing": 0,
+          "mismatches": 0,
+          "acceptedReplacements": 0,
+          "extraApplied": 0
+        }
+      },
+      {
+        "id": "prod",
+        "serviceHealth": "available",
+        "core": "aligned",
+        "migrations": {
+          "status": "aligned",
+          "expectedCount": 166,
+          "appliedCount": 166,
+          "missing": 0,
+          "mismatches": 0,
+          "acceptedReplacements": 1,
+          "extraApplied": 0
+        }
+      },
+      {
+        "id": "gastro-oceanica",
+        "serviceHealth": "available",
+        "core": "aligned",
+        "migrations": {
+          "status": "aligned",
+          "expectedCount": 160,
+          "appliedCount": 160,
+          "missing": 0,
+          "mismatches": 0,
+          "acceptedReplacements": 0,
+          "extraApplied": 0
+        }
+      },
+      {
+        "id": "rumo",
+        "serviceHealth": "available",
+        "core": "aligned",
+        "migrations": {
+          "status": "aligned",
+          "expectedCount": 172,
+          "appliedCount": 172,
+          "missing": 0,
+          "mismatches": 0,
+          "acceptedReplacements": 0,
+          "extraApplied": 0
+        }
+      }
+    ]
+  }
+}

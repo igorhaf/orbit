@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T14:26:57.256089+00:00",
+  "verificationStatus": "passed",
+  "approval": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-18T14:25:26.321Z",
+    "fingerprint": "4dea46ef0a2e43da8d6a1538749cab3940be7e3fdcc3b1fde37773d876869261",
+    "versions": {
+      "core": "1.19.103",
+      "ui": "1.4.151",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7"
+  },
+  "counts": {
+    "forge": {
+      "passed": 530,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0
+    },
+    "lifecycleFocused": {
+      "passed": 21,
+      "failed": 0
+    },
+    "postgresIsolated": {
+      "passed": 4,
+      "failed": 0
+    },
+    "tooling": {
+      "passed": 18,
+      "failed": 0
+    },
+    "workspaceNavigation": {
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "commandResults": [
+    {
+      "id": "forge-plugin-reconciliation",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "forge-canonical-projection",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-host-registry-contract",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-only-tests",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-lint",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-build",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "workspaceWebTypecheck": "passed",
+  "registryProjection": "passed",
+  "liveHealth": "aligned, four distinct databases",
+  "countNote": "Focused suites and Core gate are reported separately; possible overlap is preserved."
+}

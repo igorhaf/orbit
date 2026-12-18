@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "plugin-lifecycle-discovery",
+  "revision": 3,
+  "previousDigest": "206299132847052311440b6a912b3249dd5fe1b91907154a26dd3dc9bc4ff55c",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T15:16:05.194Z",
+  "contentHash": "e8da35d00b859c574b5b2de6c914444258ff8d165661f1aa2672f0a8351dadf6",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-plugin-installation-plugin-lifecycle-discovery",
+    "mode": "implementation",
+    "reviewFingerprint": "b1d045908a790f2134c5fdbdd07eca0871e9ba0417cbfea14b188e007e6ce41a",
+    "reviewedAt": "2026-12-18T15:16:04.021Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "e7c22a3d919a4f60b95a0717734085782447acb52fab16602af92871bb8352d7",
+    "requirementsHash": "fa95147ae487ad56632106f8ca59263b7839a75c252b3a0434726d3a1314d86e",
+    "acceptanceHash": "76f36da15e8adb790145faa1d48ab1f0aad76489b7befadc04046258ad634491",
+    "limitationsHash": "b93fa3b44975dd98fa7694d522f099f2b3e6a626d64e2d0a08274084afc06a65",
+    "checks": [
+      {
+        "id": "7dd1ab3f-7c90-495c-8b22-14d1982b26c0",
+        "evidenceHash": "94005ca04bc38853a14b3f5b75694858c5f31ade803a2831d7038b6061a8f8fb",
+        "executedAt": "2026-12-18T15:16:04.013Z",
+        "sourceFingerprint": "010b4bfd25115041c28593798d6a38600c58975eaa5e545f46a7c237d213f58b",
+        "status": "passed"
+      }
+    ],
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "a4e37231b6923526cfd400235c4dfae4b4147519950ba5fa3c6dfff64dc324ef",
+    "runtime": "all-explicit",
+    "commit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+    "capturedAt": "2026-12-18T14:55:56.034Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "b1e8922f7a80b5e1e76edc9149ba3edec3ffb2bb5688935030e79f7fb5e9a6b1",
+      "previousHash": "b1e8922f7a80b5e1e76edc9149ba3edec3ffb2bb5688935030e79f7fb5e9a6b1",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/registries.ts",
+      "hash": "8dbc7e0bb4e5c820c8a6a9c620c6cac26a1cb2b369aae723044f93cefe92bf95",
+      "previousHash": "6eb4fd1506b3c0fe989a5c6d8bb48f46492be61fe35ab3a09c0efcc3e27e6334",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/board-views/board-views.ts",
+      "hash": "49ac7b22514006c967cc0bf592bacf0ed39ea7ef7f9012b70369cdc1a37ca165",
+      "previousHash": "49ac7b22514006c967cc0bf592bacf0ed39ea7ef7f9012b70369cdc1a37ca165",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+      "hash": "2bb370382263e99de3f77d23f0089a750eab205e92516548f063139006146da4",
+      "previousHash": "d7529355710c56cbb0c865f1cface2dbef5d1829679fd56c7c2d538ccc65239f",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/plugin-settings.ts",
+      "hash": "a9e9f7fbe678f83c40e9ae1a7c9fc00fdf5a9b4f3797071734d47efc44fde9a9",
+      "previousHash": "f896f7f63d7c02dfee63b0077e6f80f90de280906bf1a2a6cfa4b7ecdeb7a30b",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/software-development/software-development.plugin.ts",
+      "hash": "ce9ba633a788a18088f20a413201b1ffe5700ff9312fd83abb65ed3fbf6524de",
+      "previousHash": "ce9ba633a788a18088f20a413201b1ffe5700ff9312fd83abb65ed3fbf6524de",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/webhooks.ts",
+      "hash": "23db8ebe0634f10e393c92ee282b29204ed0ddc1fcb40f94983ce618fc13b798",
+      "previousHash": "23db8ebe0634f10e393c92ee282b29204ed0ddc1fcb40f94983ce618fc13b798",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/prompts.plugin.ts",
+      "hash": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4",
+      "previousHash": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-ui/src/components/plugin-installation-manager.tsx",
+      "hash": "7593a2f337f3aa59868475e9cdd3672b25845fc3042929752035325606d5c16f",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_LIFECYCLE_CONTRACT_GATE_RECEIPT.json",
+      "hash": "db7f980cc7d3c7ad11bf3d5d43c2d92174c55010c5f8e2fab418f5da6157f43c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json",
+      "hash": "a277905d28681d48eabe75d075e7d40fd191d0dc943850f9ebcd9b571e31557e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_GATE_RECEIPT.json",
+      "hash": "a8a323824c3f2b644d7be7167a21e6a99844233c8250ef1988ff599f02aacba8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_ROUTE_DELTA.json",
+      "hash": "cb5a3fe7f284c7a9cd8753e58b9106fae7022e6dd5198ff6a3501ddcedef5b65"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+      "hash": "fccfd0b3a2f3ddf47327d0a66dde120f91e6f3fe36d484afc54c47f7e1943e7f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
+      "hash": "760a8069c7c01b84177a2b177e11e49d6a9b2d9c80b6f8d5ad708f298d8f338f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_WORKFLOW_RECEIPT.json",
+      "hash": "a22f3db848ac75b0aa5c505a76b91a1e313cabac9be098bfe021d6e4607285ef"
+    }
+  ],
+  "statements": [
+    "O registro filtra capacidades e ações por plugin efetivamente habilitado, dependências, permissões e seleção do projeto. O executor revalida a disponibilidade após autorizar e adquirir a execução.",
+    "A decisão de rota compartilhada exige os proprietários declarados; as exceções de adaptador são explícitas. O serviço valida restrições transitivas antes de alterar configurações persistidas.",
+    "A restauração de estado lê instalação e ativação numa observação SQL comum em quatro hosts. O Workspace utiliza o adaptador legado compartilhado; a política editorial e as proteções próprias dos demais hosts permanecem preservadas. A autorização é revalidada antes do comando e a última visualização instalada é protegida transacionalmente.",
+    "A descoberta de ações, visualizações e eventos reutiliza o conjunto ativo do registry. A dependência desabilitada ou desinstalada retira a extensão da disponibilidade operacional e conserva sua configuração.",
+    "A instalação gerenciada nos quatro hosts utiliza apenas os pacotes compostos e autorizados pelo host. O catálogo administrativo, a expectativa de versão, as dependências e os estados de ativação e instalação têm contrato compartilhado. O DML em lote preserva configurações e bloqueia dependentes pela política efetiva; o commit incerto é reconciliado por observação. A atualização de código usa o fluxo versionado Forge/Core. Os catálogos HTTP reais e as sete jornadas PostgreSQL isoladas foram aprovados. O writer editorial experimental continua restrito à sua autorização de ativação."
+  ],
+  "digest": "cceba787896057995d22c144249d51210fdde5ecf1c5ca83b0a3f5041aae88a7"
+}

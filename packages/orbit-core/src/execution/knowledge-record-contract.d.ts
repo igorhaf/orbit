@@ -15,3 +15,7 @@ export function createKnowledgeRecordContract(hashValue: (value: unknown) => str
   verifyKnowledgeHistory(records: readonly KnowledgeRecord[]): void;
   buildKnowledgeRecord(input: KnowledgeRecordInput, previous: KnowledgeRecord | undefined, capturedAt: string): KnowledgeRecord;
 };
+
+export const functionalCatalogRoot: string;
+export function functionalCatalogScope(path: string): string | null | undefined;
+export function functionalCatalogDirectory(runtime: string): string;

@@ -1,3 +1,4 @@
+import knowledgeContract from '../../packages/orbit-core/src/execution/knowledge-record-contract.js';
 import { createHash } from 'node:crypto';
 import { closeSync, existsSync, lstatSync, mkdirSync, openSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -202,7 +203,7 @@ export function openKnowledgeBank(path, sourceIndexPath, scopeSignature) {
 }
 
 export function knowledgeScopeSignature(config) {
-  return digest(JSON.stringify(config.runtimes.map(({ id, app, root }) => [id, app, root ?? null])));
+  return digest(JSON.stringify({policy:'functional-catalog-scope/1',runtimes:config.runtimes.map(({ id, app, root }) => [id, app, root ?? null])}));
 }
 
 export function knowledgeBankStatus(path, sourceIndexPath, scopeSignature) {
@@ -250,7 +251,7 @@ function canonicalOrder(a, b) {
 
 /** The same scoped aliases, term frequencies, corpus length and ranking as the
  * JSON reader. Bodies are fetched only as candidates enter the output budget. */
-export function rankKnowledgeBank(bank, query, { runtime, all, pathPrefix, recordDocuments }) {
+export function rankKnowledgeBank(bank, query, { runtime, all, pathPrefix, recordDocuments, functionalReviews=new Map() }) {
   const { db } = bank;
   const groups = new Map();
   const include = alias => {
@@ -266,7 +267,7 @@ export function rankKnowledgeBank(bank, query, { runtime, all, pathPrefix, recor
       FROM chunks c JOIN documents d ON d.path=c.path JOIN bodies b ON b.id=c.body_id
       ${clauses.length ? `WHERE ${clauses.join(' AND ')}` : ''} ORDER BY c.path,c.start_line,c.end_line`).all(...params);
   selected.sort((a,b)=>(a.path<b.path?-1:a.path>b.path?1:0)||a.start-b.start||a.end-b.end);
-  for (const alias of selected) include(alias);
+  for (const alias of selected) if(knowledgeContract.functionalCatalogScope(alias.path)===undefined||functionalReviews.has(alias.path))include(alias);
   for (const document of recordDocuments) {
     if ((!all && document.runtime !== runtime && document.runtime !== 'shared') || (pathPrefix && document.path !== pathPrefix && !document.path.startsWith(`${pathPrefix}/`))) continue;
     const label = frequencies(document.path);

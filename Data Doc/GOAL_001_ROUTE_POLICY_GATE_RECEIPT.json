@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T14:54:02.193587+00:00",
+  "verificationStatus": "passed",
+  "approval": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-18T14:53:12.686Z",
+    "fingerprint": "3e7e5617f10850787fcb2d4a5f5d9dc8cef4b94e47762698d0e08063bed6da7e",
+    "versions": {
+      "core": "1.19.108",
+      "ui": "1.4.151",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7"
+  },
+  "counts": {
+    "forge": {
+      "passed": 536,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "focused": {
+      "passed": 67,
+      "failed": 0
+    },
+    "postgresIsolated": {
+      "passed": 2,
+      "failed": 0
+    },
+    "tooling": {
+      "passed": 18,
+      "failed": 0
+    }
+  },
+  "commandResults": [
+    {
+      "id": "forge-plugin-reconciliation",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "forge-canonical-projection",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-host-registry-contract",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-only-tests",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-lint",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-build",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "limitations": "Suítes focais e Core têm sobreposições potenciais. Quatro skips condicionais no conjunto Core. Lint e build Gastro aprovados. A primeira tentativa de gate foi bloqueada por hash antigo do módulo compartilhado no manifesto scaffold, corrigido na 1.19.108."
+}

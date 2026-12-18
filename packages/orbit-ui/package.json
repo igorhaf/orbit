@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.4.151",
+  "version": "1.4.152",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -215,6 +215,10 @@
       {
         "source": "src/components/plugin-configuration.tsx",
         "target": "apps/web/components/plugin-configuration.tsx"
+      },
+      {
+        "source": "src/components/plugin-installation-manager.tsx",
+        "target": "apps/web/components/plugin-installation-manager.tsx"
       },
       {
         "source": "src/components/plugin-navigation.tsx",

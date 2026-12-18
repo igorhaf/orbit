@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "runtime": "prod",
+  "authority": "source-reviewed-functional-rules",
+  "rules": [
+    {
+      "id": "quadros-vinculados",
+      "pluginIds": [
+        "cards",
+        "project-boards",
+        "environment-management"
+      ],
+      "statement": "A criação de quadro exige project_environment_id de ambiente cadastrado e a permissão projects.write, além da autorização de quadro e do Grupo aplicável. A associação pertence ao projeto de ambiente.",
+      "sources": [
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "line": 282,
+          "sha256": "74700d092bbb4cea2ae682cd40cede46eff32270244d4981741cfa700d3dc237"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "line": 287,
+          "sha256": "74700d092bbb4cea2ae682cd40cede46eff32270244d4981741cfa700d3dc237"
+        }
+      ]
+    },
+    {
+      "id": "ultimo-quadro-do-projeto",
+      "pluginIds": [
+        "cards",
+        "project-boards"
+      ],
+      "statement": "A exclusão de quadro exige o proprietário. A linha do projeto é bloqueada durante a contagem de quadros restantes, e o último quadro não pode ser excluído.",
+      "sources": [
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "line": 361,
+          "sha256": "74700d092bbb4cea2ae682cd40cede46eff32270244d4981741cfa700d3dc237"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "line": 370,
+          "sha256": "74700d092bbb4cea2ae682cd40cede46eff32270244d4981741cfa700d3dc237"
+        }
+      ]
+    },
+    {
+      "id": "facetas-card-versionadas",
+      "pluginIds": [
+        "workspace-cards",
+        "cards"
+      ],
+      "statement": "Gestão e desenvolvimento são facetas independentes do mesmo cartão. A escrita exige revisão esperada e chave de solicitação, valida o conteúdo JSON, registra origem e preserva proveniência da reconciliação entre facetas.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/plugins/card-facet-store.ts",
+          "line": 56,
+          "sha256": "6b6413cb0629987fc349171b6978d91e1f9c0b1c13eac7bc61d7d76e32f88e46"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/card-facet-store.ts",
+          "line": 76,
+          "sha256": "6b6413cb0629987fc349171b6978d91e1f9c0b1c13eac7bc61d7d76e32f88e46"
+        }
+      ]
+    },
+    {
+      "id": "execucao-delegada-ao-forge",
+      "pluginIds": [
+        "software-development",
+        "codex-ide",
+        "workspace-cards"
+      ],
+      "statement": "Workspace coordena demandas de engenharia. A política permite o contexto de desenvolvimento ao Forge e Workspace, reservando a execução local de código ao Forge. A fila remota conserva a identidade da execução recebida.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+          "line": 4,
+          "sha256": "8430237123911581273c1097a8fd61004b7b86546a8642572a93a51a5300441d"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+          "line": 30,
+          "sha256": "8430237123911581273c1097a8fd61004b7b86546a8642572a93a51a5300441d"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+          "line": 69,
+          "sha256": "8b318f526eb8608d8734cd3fd1f69470722538399a55c4d39f733430498fd485"
+        }
+      ]
+    },
+    {
+      "id": "provisionamento-com-quadro",
+      "pluginIds": [
+        "environment-management",
+        "platform-operations"
+      ],
+      "statement": "A operação de provisionamento consulta a API de Workspace e recebe o identificador de quadro e projeto de ambiente. A identidade do ambiente é preservada na composição e controle dos projetos.",
+      "sources": [
+        {
+          "path": "workspace/app/apps/api/src/plugins/environment-management/runtime/provisioning.ts",
+          "line": 156,
+          "sha256": "eeab1db59430aa6daf24858c67d8261167db2518a44a0e47daaeb85e4b98ed04"
+        }
+      ]
+    }
+  ]
+}

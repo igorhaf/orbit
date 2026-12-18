@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "goal001-public-contract-review",
+  "mode": "read-only",
+  "stages": [
+    {
+      "stage": "prepare",
+      "seconds": 4.805348303000001
+    },
+    {
+      "stage": "action",
+      "seconds": 3.158069931
+    },
+    {
+      "stage": "finish",
+      "seconds": 2.0883827680000002
+    }
+  ],
+  "sourceFingerprint": "cabc33e9e74ee7ea8b74f88626a3ead7a059196a0ea5e25c204c0d987a088824",
+  "scan": {
+    "files": 2392,
+    "parsed": 746,
+    "reused": 1646
+  },
+  "neighborhood": {
+    "node": {
+      "path": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+      "owner": "@orbit/core-source",
+      "layer": "plugins"
+    },
+    "outgoing": [
+      {
+        "from": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+        "to": "packages/orbit-core/src/db.ts",
+        "kind": "import",
+        "specifier": "../db"
+      },
+      {
+        "from": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+        "to": "packages/orbit-core/src/execution/registries.ts",
+        "kind": "import",
+        "specifier": "../execution/registries"
+      },
+      {
+        "from": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+        "to": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+        "kind": "import",
+        "specifier": "../execution/runtime-code-policy"
+      },
+      {
+        "from": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+        "to": "packages/orbit-core/src/plugins/board-views/required-views.ts",
+        "kind": "import",
+        "specifier": "./board-views/required-views"
+      },
+      {
+        "from": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+        "to": "forge/app/apps/api/src/access/access.ts",
+        "kind": "projected-import",
+        "specifier": "../access/access",
+        "runtimes": [
+          "dev"
+        ]
+      },
+      {
+        "from": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+        "to": "workspace/app/apps/api/src/access/access.ts",
+        "kind": "projected-import",
+        "specifier": "../access/access",
+        "runtimes": [
+          "prod"
+        ]
+      },
+      {
+        "from": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+        "to": "products/gastro-oceanica/app/apps/api/src/access/access.ts",
+        "kind": "projected-import",
+        "specifier": "../access/access",
+        "runtimes": [
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "from": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+        "to": "products/rumo/app/apps/api/src/access/access.ts",
+        "kind": "projected-import",
+        "specifier": "../access/access",
+        "runtimes": [
+          "rumo"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "from": "packages/orbit-core/src/plugins/plugin-settings.ts",
+        "to": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+        "kind": "import",
+        "specifier": "./plugin-lifecycle"
+      },
+      {
+        "from": "forge/app/apps/api/src/plugins/plugin-lifecycle.ts",
+        "to": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+        "kind": "projection"
+      },
+      {
+        "from": "workspace/app/apps/api/src/plugins/plugin-lifecycle.ts",
+        "to": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+        "kind": "projection"
+      },
+      {
+        "from": "products/gastro-oceanica/app/apps/api/src/plugins/plugin-lifecycle.ts",
+        "to": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+        "kind": "projection"
+      },
+      {
+        "from": "products/rumo/app/apps/api/src/plugins/plugin-lifecycle.ts",
+        "to": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+        "kind": "projection"
+      }
+    ],
+    "outgoingCount": 8,
+    "incomingCount": 5,
+    "publicDeclarations": [
+      {
+        "kind": "function",
+        "name": "rejectPluginSetting",
+        "line": 11
+      },
+      {
+        "kind": "function",
+        "name": "restorePluginLifecycle",
+        "line": 17
+      },
+      {
+        "kind": "function",
+        "name": "validatePluginToggle",
+        "line": 39
+      },
+      {
+        "kind": "function",
+        "name": "pluginSettingsAuthorizer",
+        "line": 46
+      },
+      {
+        "kind": "function",
+        "name": "setLegacyPluginEnabled",
+        "line": 59
+      },
+      {
+        "kind": "class",
+        "name": "LegacyPluginSettingsService",
+        "line": 96
+      }
+    ],
+    "pluginContracts": [],
+    "unresolved": []
+  },
+  "unresolvedLocal": 0,
+  "completed": "completed",
+  "changedFiles": [],
+  "modelCalls": 0
+}

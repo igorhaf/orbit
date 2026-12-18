@@ -21,6 +21,20 @@ export function isKnowledgeReferencePath(path: string) {
     path !== recordRoot && !path.startsWith(`${recordRoot}/`);
 }
 
+export const functionalCatalogDirectory = recordContractModule.functionalCatalogDirectory;
+
+export function assertFunctionalCatalogScope(path:string,runtime:string){
+  const scope=recordContractModule.functionalCatalogScope(path);
+  if(scope!==undefined&&scope!==runtime)throw new Error('Catálogo funcional de outro produto ou escopo inválido.');
+}
+
+export async function readScopedKnowledgeResource(root:string,path:string,runtime:string){
+  assertFunctionalCatalogScope(path,runtime);
+  const actual=await safePath(root,path);
+  assertFunctionalCatalogScope(actual,runtime);
+  return readFile(actual,'utf8');
+}
+
 function recordIdentity(reference: string, runtime: string) {
   const parts = reference.split('/');
   if (parts.length !== 2 || (parts[0] !== 'shared' && parts[0] !== runtime)) throw new Error('Escopo de registro de conhecimento inválido.');
@@ -37,12 +51,14 @@ async function physicalPath(root: string, path: string, kind: 'file' | 'director
   return target;
 }
 
-async function referenceHash(root: string, path: string) {
+async function referenceHash(root: string, path: string, runtime:string) {
+  assertFunctionalCatalogScope(path,runtime);
   if (!isKnowledgeReferencePath(path)) throw new Error('Referência de conhecimento reservada ou inválida.');
   // References contribute only a digest. Match the CLI's source size limit,
   // while record bodies themselves retain the existing context file limit.
   const expected = resolve(await realpath(root), path), actual = await realpath(expected);
   if (actual !== expected) throw new Error('Referência de conhecimento por link simbólico.');
+  assertFunctionalCatalogScope(actual,runtime);
   const info = await stat(actual);
   if (!info.isFile() || info.size > 1_000_000) throw new Error('Referência de conhecimento excede o limite de leitura.');
   const raw = await readFile(actual, 'utf8');
@@ -73,7 +89,7 @@ export async function readCurrentKnowledgeRecord(root: string, reference: string
     const latest = history.at(-1);
     if (!latest) return null;
     for (const source of [...latest.record.sources, ...latest.record.context]) {
-      if (await referenceHash(root, source.path) !== source.hash) return null;
+      if (await referenceHash(root, source.path,scope) !== source.hash) return null;
     }
     // Preserve logical file line positions while exposing only the reviewed statements.
     const lines = latest.raw.split('\n');
@@ -94,7 +110,9 @@ export async function assertCurrentKnowledgeRecordSource(root: string, source: C
   const digest = source.provenance?.knowledgeRecordDigest;
   if (source.origin !== 'project_file' || typeof reference !== 'string' || typeof digest !== 'string') throw new Error('Identidade de registro de conhecimento inválida.');
   const current = await readCurrentKnowledgeRecord(root, reference, source.scope.runtimeId);
-  if (!current || current.record.digest !== digest || current.path !== source.logicalPath || current.rawHash !== source.provenance?.rawHash ||
+  const linkedOverview=source.type==='functional_catalog'&&source.logicalPath===`${functionalCatalogDirectory(source.scope.runtimeId)}/overview.md`;
+  const expectedHash=linkedOverview?current?.record.context.find(item=>item.path===source.logicalPath)?.hash:current?.rawHash;
+  if (!current || current.record.digest !== digest || (!linkedOverview&&current.path !== source.logicalPath) || !expectedHash || expectedHash !== source.provenance?.rawHash ||
       current.record.revision !== source.provenance?.knowledgeRecordRevision || current.record.authority !== source.provenance?.knowledgeRecordAuthority) {
     throw new Error('O registro de conhecimento mudou ou está obsoleto.');
   }

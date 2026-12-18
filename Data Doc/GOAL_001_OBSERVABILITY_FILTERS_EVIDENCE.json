@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T13:46:39.032424+00:00",
+  "gitBaseline": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+  "sourceVersions": {
+    "core": "1.19.101",
+    "observability": "1.0.23"
+  },
+  "sourceHashes": {
+    "packages/orbit-core/src/dev-watch-core.mjs": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
+    "packages/orbit-observability/src/contract.ts": "10812ef7288b939b4bb5350c37d9027fd6ccdc80eed358c69d8b69a6352727c8",
+    "packages/orbit-observability/src/product-native-observability.ts": "123d038ecf46ca6a970fefa7eb846b7a5862e40fe2fa74aa48fe5a5a1530f53d",
+    "workspace/app/apps/api/src/architecture-observability.ts": "171f4a1485ceee6074254208b4026ee85ddb68486ac566e04bee99ca789e4ffc",
+    "workspace/app/apps/api/src/workspace-native-observability.ts": "fca7276dd791ffb816cb4ad45f58d3ef8dd3f7d6349e873a6487a7d43a82dfcd",
+    "forge/app/apps/api/src/architecture-observability.ts": "0bbf4395fdb2ce66cea4c42178720282f6250443f56b4e0b1bd65fb9e7955f7b",
+    "forge/app/apps/api/src/architecture-observability.spec.ts": "63d927def67b253cfb7607fda79801daa1db2372dfcad3aa190885a6224f803a",
+    "forge/app/apps/api/dev-watch.spec.ts": "5d338b6e419ebd51b24580d107acf925044d08d95910a4d72d1998130c6b2589",
+    "products/rumo/app/apps/api/src/rumo-marketplace-observability.ts": "fe314ef00cbd22038d097133918d02614253e644328726a5595018216a4d4a52",
+    "products/rumo/app/apps/api/src/rumo-marketplace-observability.spec.ts": "d3ef6c89ab9a0629b716133f6c7febb3e57ccf9442349cb956930de8c2ce343a",
+    "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx": "a3b9269a10dbc6c2a7fdf0e1e2fdeb832251dc8347d4763814512ba16c8bc7a7",
+    "forge/app/apps/api/dev-watch.mjs": "2e054cda94c5bea6325a3944c3b6a640ec2ece6ae3c73c5675b8e6db85fe6a97",
+    "workspace/app/apps/api/dev-watch.mjs": "82e272b589a4d28d886e4c02eadbd4563b41451ab90dc16f2669ffc68a1f62c4",
+    "products/gastro-oceanica/app/apps/api/dev-watch.mjs": "82e272b589a4d28d886e4c02eadbd4563b41451ab90dc16f2669ffc68a1f62c4",
+    "products/rumo/app/apps/api/dev-watch.mjs": "82e272b589a4d28d886e4c02eadbd4563b41451ab90dc16f2669ffc68a1f62c4"
+  },
+  "supervisor": {
+    "cause": "Rumo possuía fonte atualizada e dist anterior. A autenticação assinada já consumia nonce e a consulta isolada tinha êxito; o endpoint retornava 503. A recarga com versão atual devolveu HTTP 200. O watcher antigo observava src, sem verificar substituição do lock de shared sync.",
+    "fix": "Supervisor canônico, observação de inode/mtime/tamanho de um lock, preflight serializado, revisão compilada reutilizável após deferimento, preservação de alteração durante o build e fila remota Forge.",
+    "atomicReplacementRegression": "passed",
+    "manualBuildLogicLocationsBefore": {
+      "forge/app/apps/api/dev-watch.mjs": 1,
+      "workspace/app/apps/api/dev-watch.mjs": 1,
+      "products/gastro-oceanica/app/apps/api/dev-watch.mjs": 1,
+      "products/rumo/app/apps/api/dev-watch.mjs": 1
+    },
+    "manualBuildLogicLocationsAfter": {
+      "forge/app/apps/api/dev-watch.mjs": 0,
+      "workspace/app/apps/api/dev-watch.mjs": 0,
+      "products/gastro-oceanica/app/apps/api/dev-watch.mjs": 0,
+      "products/rumo/app/apps/api/dev-watch.mjs": 0,
+      "packages/orbit-core/src/dev-watch-core.mjs": 1
+    },
+    "observedReductionPercent": 75.0,
+    "tokenSavingsMeasured": null,
+    "runtimeReloads": {
+      "rumo": "active, signed HTTP 200",
+      "gastro-oceanica": "active, compilation current",
+      "dev": "active, shared supervisor",
+      "prod": "active, shared supervisor"
+    }
+  },
+  "filters": {
+    "classification": "Rota persistida de execução. Leitura filesystem plugin execute com decisão sem modelo aplicável ou integração de leitura remota. Codex e prompts com modelo classificados como assistidos. Outros eventos sem rota comprovada ficam desconhecidos.",
+    "subsystems": [
+      "execution",
+      "knowledge",
+      "reconciliation",
+      "marketplace"
+    ],
+    "scope": "Quadro autorizado no Workspace; IDs de Cards do quadro excluem itens do cofre. Aplicação do escopo, modo e subsistema antes da agregação.",
+    "history": "Buckets horário/diário e seleção de produto/componente para acessar eventos e execução.",
+    "live": {
+      "boardId": "f4b95709-9f83-428a-9fda-7ddfedf189f8",
+      "otherBoard": "046c6642-5b22-41fc-a764-a33407dbcdb3",
+      "cardId": "e9f75a92-659a-47c8-b294-80388418739c",
+      "runId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+      "checks": [
+        {
+          "name": "scope_deterministic",
+          "http": 200,
+          "status": "available",
+          "boardMatches": true,
+          "modeMatches": true,
+          "sources": {
+            "forge": "available",
+            "workspaceNative": "available",
+            "rumoNative": "available",
+            "gastroNative": "available"
+          },
+          "metrics": 14,
+          "events": 24,
+          "components": [
+            "dsr",
+            "oke",
+            "kr",
+            "orchestrator",
+            "independent_validation",
+            "tools",
+            "lexical",
+            "knowledge_record_host",
+            "graph",
+            "card_dependencies",
+            "context-compiler",
+            "arp",
+            "psr"
+          ],
+          "cardMatches": true,
+          "runMatches": true
+        },
+        {
+          "name": "scope_assisted",
+          "http": 200,
+          "status": "available",
+          "boardMatches": true,
+          "modeMatches": true,
+          "sources": {
+            "forge": "available",
+            "workspaceNative": "available",
+            "rumoNative": "available",
+            "gastroNative": "available"
+          },
+          "metrics": 0,
+          "events": 0,
+          "components": [],
+          "cardMatches": true,
+          "runMatches": true
+        },
+        {
+          "name": "different_board",
+          "http": 200,
+          "status": "available",
+          "boardMatches": true,
+          "modeMatches": true,
+          "sources": {
+            "forge": "available",
+            "workspaceNative": "available",
+            "rumoNative": "available",
+            "gastroNative": "available"
+          },
+          "metrics": 0,
+          "events": 0,
+          "components": [],
+          "cardMatches": true,
+          "runMatches": true
+        },
+        {
+          "name": "subsystem",
+          "http": 200,
+          "status": "available",
+          "boardMatches": true,
+          "modeMatches": true,
+          "sources": {
+            "forge": "available",
+            "workspaceNative": "available",
+            "rumoNative": "available",
+            "gastroNative": "available"
+          },
+          "metrics": 6,
+          "events": 13,
+          "components": [
+            "orchestrator",
+            "independent_validation",
+            "tools",
+            "card_dependencies",
+            "arp"
+          ],
+          "cardMatches": true,
+          "runMatches": true
+        },
+        {
+          "name": "invalid_mode",
+          "http": 400,
+          "boardMatches": true,
+          "modeMatches": false,
+          "components": [],
+          "cardMatches": true,
+          "runMatches": true
+        },
+        {
+          "name": "missing_board",
+          "http": 404,
+          "boardMatches": false,
+          "modeMatches": true,
+          "components": [],
+          "cardMatches": true,
+          "runMatches": true
+        },
+        {
+          "name": "all_sources",
+          "http": 200,
+          "status": "available",
+          "boardMatches": true,
+          "modeMatches": true,
+          "sources": {
+            "forge": "available",
+            "workspaceNative": "available",
+            "rumoNative": "available",
+            "gastroNative": "available"
+          },
+          "metrics": 27,
+          "events": 100,
+          "components": [
+            "da",
+            "psr",
+            "dsr",
+            "oke",
+            "kr",
+            "orchestrator",
+            "independent_validation",
+            "tools",
+            "lexical",
+            "knowledge_record_host",
+            "graph",
+            "card_dependencies",
+            "context-compiler",
+            "arp",
+            "gate",
+            "context-bridge"
+          ],
+          "cardMatches": false,
+          "runMatches": false
+        }
+      ]
+    },
+    "liveAfterAllRestarts": {
+      "boardId": "f4b95709-9f83-428a-9fda-7ddfedf189f8",
+      "otherBoard": "046c6642-5b22-41fc-a764-a33407dbcdb3",
+      "cardId": "e9f75a92-659a-47c8-b294-80388418739c",
+      "runId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+      "checks": [
+        {
+          "name": "scope_deterministic",
+          "http": 200,
+          "status": "available",
+          "boardMatches": true,
+          "modeMatches": true,
+          "sources": {
+            "forge": "available",
+            "workspaceNative": "available",
+            "rumoNative": "available",
+            "gastroNative": "available"
+          },
+          "metrics": 14,
+          "events": 24,
+          "components": [
+            "dsr",
+            "oke",
+            "kr",
+            "orchestrator",
+            "independent_validation",
+            "tools",
+            "lexical",
+            "knowledge_record_host",
+            "graph",
+            "card_dependencies",
+            "context-compiler",
+            "arp",
+            "psr"
+          ],
+          "cardMatches": true,
+          "runMatches": true
+        },
+        {
+          "name": "scope_assisted",
+          "http": 200,
+          "status": "available",
+          "boardMatches": true,
+          "modeMatches": true,
+          "sources": {
+            "forge": "available",
+            "workspaceNative": "available",
+            "rumoNative": "available",
+            "gastroNative": "available"
+          },
+          "metrics": 0,
+          "events": 0,
+          "components": [],
+          "cardMatches": true,
+          "runMatches": true
+        },
+        {
+          "name": "different_board",
+          "http": 200,
+          "status": "available",
+          "boardMatches": true,
+          "modeMatches": true,
+          "sources": {
+            "forge": "available",
+            "workspaceNative": "available",
+            "rumoNative": "available",
+            "gastroNative": "available"
+          },
+          "metrics": 0,
+          "events": 0,
+          "components": [],
+          "cardMatches": true,
+          "runMatches": true
+        },
+        {
+          "name": "subsystem",
+          "http": 200,
+          "status": "available",
+          "boardMatches": true,
+          "modeMatches": true,
+          "sources": {
+            "forge": "available",
+            "workspaceNative": "available",
+            "rumoNative": "available",
+            "gastroNative": "available"
+          },
+          "metrics": 6,
+          "events": 13,
+          "components": [
+            "orchestrator",
+            "independent_validation",
+            "tools",
+            "card_dependencies",
+            "arp"
+          ],
+          "cardMatches": true,
+          "runMatches": true
+        },
+        {
+          "name": "invalid_mode",
+          "http": 400,
+          "boardMatches": true,
+          "modeMatches": false,
+          "components": [],
+          "cardMatches": true,
+          "runMatches": true
+        },
+        {
+          "name": "missing_board",
+          "http": 404,
+          "boardMatches": false,
+          "modeMatches": true,
+          "components": [],
+          "cardMatches": true,
+          "runMatches": true
+        },
+        {
+          "name": "all_sources",
+          "http": 200,
+          "status": "available",
+          "boardMatches": true,
+          "modeMatches": true,
+          "sources": {
+            "forge": "available",
+            "workspaceNative": "available",
+            "rumoNative": "available",
+            "gastroNative": "available"
+          },
+          "metrics": 27,
+          "events": 100,
+          "components": [
+            "da",
+            "psr",
+            "dsr",
+            "oke",
+            "kr",
+            "orchestrator",
+            "independent_validation",
+            "tools",
+            "lexical",
+            "knowledge_record_host",
+            "graph",
+            "card_dependencies",
+            "context-compiler",
+            "arp",
+            "gate",
+            "context-bridge"
+          ],
+          "cardMatches": false,
+          "runMatches": false
+        }
+      ]
+    }
+  },
+  "validation": {
+    "focusedForge": {
+      "passed": 15,
+      "failed": 0
+    },
+    "rumoMarketplace": {
+      "passed": 1,
+      "failed": 0
+    },
+    "sharedCheck": true,
+    "runtimeOwnership": {
+      "reviewed": 51,
+      "pending": 0
+    },
+    "initialFixtureFailure": "Fixture legada de delivery_audit omitia actor_id exigido pela junção atual; corrigida e regressão reaprovada.",
+    "browserVisual": "Não executada conforme orientação do usuário.",
+    "coverage": {
+      "validated": 74,
+      "total": 104,
+      "remaining": 30,
+      "predominantlyDeterministic": 22,
+      "conditionalCoveragePercent": 92.3
+    },
+    "gate": "passed",
+    "liveRuntimeHealth": {
+      "status": "aligned",
+      "databaseIsolation": "distinct",
+      "preflightOverall": "NOT_VERIFIED",
+      "preflightFindings": [
+        "direct-ai-imports",
+        "live-plugin-state",
+        "working-tree"
+      ],
+      "runtimes": [
+        {
+          "id": "dev",
+          "serviceHealth": "available",
+          "core": "aligned",
+          "migrations": {
+            "status": "aligned",
+            "expectedCount": 157,
+            "appliedCount": 157,
+            "missing": 0,
+            "mismatches": 0,
+            "acceptedReplacements": 0,
+            "extraApplied": 0
+          }
+        },
+        {
+          "id": "prod",
+          "serviceHealth": "available",
+          "core": "aligned",
+          "migrations": {
+            "status": "aligned",
+            "expectedCount": 166,
+            "appliedCount": 166,
+            "missing": 0,
+            "mismatches": 0,
+            "acceptedReplacements": 1,
+            "extraApplied": 0
+          }
+        },
+        {
+          "id": "gastro-oceanica",
+          "serviceHealth": "available",
+          "core": "aligned",
+          "migrations": {
+            "status": "aligned",
+            "expectedCount": 160,
+            "appliedCount": 160,
+            "missing": 0,
+            "mismatches": 0,
+            "acceptedReplacements": 0,
+            "extraApplied": 0
+          }
+        },
+        {
+          "id": "rumo",
+          "serviceHealth": "available",
+          "core": "aligned",
+          "migrations": {
+            "status": "aligned",
+            "expectedCount": 172,
+            "appliedCount": 172,
+            "missing": 0,
+            "mismatches": 0,
+            "acceptedReplacements": 0,
+            "extraApplied": 0
+          }
+        }
+      ]
+    },
+    "workspaceWebTypecheck": "passed",
+    "workspaceMetrics": {
+      "passed": 6,
+      "failed": 0
+    }
+  },
+  "remaining": [
+    "Classificação sem rota verificável permanece desconhecida, inclusive eventos externos sem ligação com execução.",
+    "Métricas quantitativas de consumo real e homologação de todas as variantes assistidas continuam na matriz."
+  ]
+}
