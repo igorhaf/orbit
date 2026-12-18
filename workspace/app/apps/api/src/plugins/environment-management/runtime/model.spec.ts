@@ -8,7 +8,7 @@ test('active catalog and native allowlist exclude archived products', () => {
   const previousRoot = process.env.ORBIT_ROOT_DIR, previousCatalog = process.env.ORBIT_ENVIRONMENT_CATALOG;
   const root = mkdtempSync(join(process.cwd(), 'orbit-catalog-test-'));
   try {
-    const catalogPath = resolve('apps/api/config/environment-catalog.json');
+    const catalogPath = resolve(__dirname,'../../../../config/environment-catalog.json');
     const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
     process.env.ORBIT_ROOT_DIR = root;
     process.env.ORBIT_ENVIRONMENT_CATALOG = join(root, 'catalog.json');

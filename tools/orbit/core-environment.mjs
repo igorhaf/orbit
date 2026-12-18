@@ -3,7 +3,7 @@ import { resolve, dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { buildCatalog } from './catalog.mjs';
-import { validateScaffoldManifest, coreApprovalSnapshot, clearCoreApproval, writeCoreApproval } from './core-scaffold.mjs';
+import { validateScaffoldManifest, refreshScaffoldManifest, writeScaffoldManifest, coreApprovalSnapshot, clearCoreApproval, writeCoreApproval } from './core-scaffold.mjs';
 
 const forbiddenTestSegments = new Set(['plugins']);
 const forbiddenTestMarkers = ['.postgres.', '.integration.', '.browser.'];
@@ -197,7 +197,23 @@ function run(commandPlan, root, fixtureDirectory) {
 }
 
 export async function execute(_command, args, { root, config }) {
-  if (args[0] !== 'verify') throw new Error('Use: npm run orbit -- core verify [--run].');
+  if (args[0] === 'refresh-scaffold') {
+    if (args.slice(1).some(arg => arg !== '--write')) throw new Error('Use: core refresh-scaffold [--write].');
+    const core = packageFor(config);
+    const ui = config.sharedPackages.find(pkg => pkg.id === '@orbit/ui-source');
+    if (!ui) throw new Error('Fonte canônica UI ausente.');
+    const metadata = pkg => JSON.parse(readFileSync(resolve(root, pkg.path, 'package.json'), 'utf8'));
+    if (metadata(core).version !== core.version || metadata(ui).version !== ui.version) throw new Error('As versões canônicas de Core/UI divergem do workspace.');
+    const directory = resolve(root, core.path, 'scaffold');
+    const manifest = JSON.parse(readFileSync(resolve(directory, 'product-manifest.json'), 'utf8'));
+    const versions = { coreVersion: core.version, uiVersion: ui.version, coreApiVersion: JSON.parse(readFileSync(resolve(root, core.path, 'core-version.json'), 'utf8')) };
+    const refreshed = refreshScaffoldManifest(directory, manifest, versions);
+    const changed = JSON.stringify(manifest) !== JSON.stringify(refreshed);
+    const written = changed && args.includes('--write');
+    if (written) writeScaffoldManifest(directory, refreshed);
+    return { ok: true, operation: 'refresh-scaffold', status: 'candidate', changed, written, versions, manifest: `${core.path}/scaffold/product-manifest.json` };
+  }
+  if (args[0] !== 'verify') throw new Error('Use: core verify [--run] ou core refresh-scaffold [--write].');
   const unsupported = args.filter(arg => !['verify', '--run', '--no-receipt'].includes(arg));
   if (unsupported.length) throw new Error(`Argumentos não suportados: ${unsupported.join(', ')}.`);
   const shouldRun = args.includes('--run');

@@ -1,4 +1,4 @@
-import {readFileSync} from 'node:fs';
+import {readFileSync,statSync} from 'node:fs';
 import {componentMetadata,contractReferences,validationGroups,telemetryBindings,fundamentalRules} from './component-metadata.mjs';
 
 // Structural inventory for the Orbita architecture. A node is "implemented" only
@@ -21,8 +21,8 @@ const entries = [
   ['plugins','Plugins','implemented','packages'],
   ['cards','Cards Base','implemented','packages/orbit-cards/src/cards.plugin.ts'],
   ['workspace_cards','Workspace Cards','implemented','packages/orbit-cards/src/workspace-cards.plugin.ts'],
-  ['task_cards','Rumo Tasks Cards','partial','products/rumo/app'],
-  ['market_cards','Rumo Marketplace Cards','partial','products/rumo/app'],
+  ['task_cards','Rumo Tasks Cards','partial','products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts'],
+  ['market_cards','Rumo Marketplace Cards','partial','products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts'],
   ['record_cards','Record Cards','implemented','packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts'],
   ['cvm','Card Version Manager','partial','forge/app/apps/api/src/card-versions.ts'],
   ['psr','Project State Registry','implemented','tools/orbit/preflight.mjs'],['pce','Project Consistency Engine','partial','packages/orbit-cards/src/card-dependency-graph.ts'],['dsr','Desired State Reconciler','partial','tools/orbit/desired-state.mjs'],
@@ -50,14 +50,14 @@ const entries = [
   ['router','Model Router','partial','packages/orbit-core/src/execution/model-router.ts'],
   ['budget','Token Budget Manager','implemented','packages/orbit-core/src/execution/token-budget.ts'],
   ['compactor','Context Compactor','partial','forge/app/apps/api/src/execution/context-compiler.ts'],
-  ['orchestrator','Execution Orchestrator','partial','forge/app/apps/api/src/execution'],
+  ['orchestrator','Execution Orchestrator','partial','packages/orbit-core/src/execution/execution.service.ts'],
   ['prompt_engine','Prompt Engine','partial','forge/app/apps/api/src/plugins/ai/prompt-sessions.ts'],
   ['delivery','Delivery Pipeline','partial','forge/app/apps/api/src/delivery/runner.ts'],
   ['codex','Codex Bridge','implemented','forge/app/apps/api/src/plugins/codex-ide'],
-  ['tools','Local Tool Executor','partial','forge/app/apps/api/src/execution'],
-  ['diff','Diff Analyzer','partial','tools/orbit'],
+  ['tools','Local Tool Executor','partial','packages/orbit-core/src/execution/plugin-action-executor.ts'],
+  ['diff','Diff Analyzer','partial','tools/orbit/diff-analysis.mjs'],
   ['gate','Integration Gate','partial','packages/orbit-core/src/git/integration-gate.ts'],
-  ['git','Git / Releases','partial','tools/orbit'],
+  ['git','Git / Releases','partial','packages/orbit-core/src/git/git.plugin.ts'],
   ['kr','Knowledge Reconciliation','partial','tools/orbit/knowledge-reconciliation.mjs'],
   ['knowledge_records','Registros versionados de conhecimento','implemented','tools/orbit/knowledge-reconciliation.mjs'],
   ['knowledge_record_host','Recuperação de registros no contexto','implemented','packages/orbit-core/src/execution/knowledge-record-host.ts'],
@@ -72,7 +72,7 @@ const entries = [
   ['dashboard','Dashboard','implemented','packages/orbit-ui/src/components/product-operations-panel.tsx'],
   ['gastro','Gastro Oceânica','implemented','products/gastro-oceanica/app'],
   ['rumo','Rumo','implemented','products/rumo/app'],
-  ['olx','Rumo OLX','partial','products/rumo/app'],
+  ['olx','Rumo OLX','partial','products/rumo/app/apps/api/src/plugins/rumo-olx'],
   ['postgres','PostgreSQL','implemented','forge/app/apps/api/sql/migrations'],
   ['external','Serviços externos','implemented','forge/app/apps/api/src/plugins'],
   ['presentation','Apresentação Next.js / React','partial','workspace/app/apps/web/app'],
@@ -88,7 +88,7 @@ const entries = [
   ['prior_agent','Agente da versão anterior','partial','packages/orbit-core/src/execution/execution.service.ts'],
   ['default_agent','Padrão da plataforma / quadro','partial','packages/orbit-core/src/execution/agent-resolution-policy.ts'],
   ['agent_authorization','Agente cadastrado e autorizado','partial','packages/orbit-core/src/execution/agent-resolution.ts'],
-  ['fallback','Fallback ou intervenção','partial','forge/app/apps/api/src/execution'],
+  ['fallback','Fallback ou intervenção','partial','packages/orbit-core/src/execution/execution-recovery.ts'],
   ['independent_validation','Validação independente','partial','tools/orbit/verify.mjs'],
   ['controlled_recovery','Recuperação controlada','implemented','packages/orbit-core/src/execution/execution-recovery.ts'],
   ['acceptance','Card e critérios de aceite','partial','packages/orbit-core/src/card-versions.ts'],
@@ -156,7 +156,8 @@ export const views = [
 const root = new URL('../../../', import.meta.url);
 const readJson = path => JSON.parse(readFileSync(new URL(path,root),'utf8'));
 const workspace = readJson('orbit.workspace.json');
-const codeDependencies = readJson('Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_CONTRACT_INVENTORY_EVIDENCE.json');
+const inventoryReference='Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json';
+const codeDependencies = readJson(inventoryReference);
 const metadata = new Map(componentMetadata.map(([id,parent,responsibility,input,output])=>[id,{parent,responsibility,interface:{input,output}}]));
 function rulesFor(id){
  const rules=[],visited=new Set();
@@ -179,6 +180,7 @@ const knownDependencies = {
 };
 
 function ownership(path){
+ if(path==='packages')return {module:'Pacotes Órbita',source:path,version:`manifesto v${workspace.schemaVersion}`,runtime:null,projectedTo:workspace.runtimes.map(item=>item.id),packageVersions:workspace.sharedPackages.map(pkg=>({id:pkg.id,version:pkg.version}))};
  const pkg=workspace.sharedPackages.find(item=>path===item.path||path.startsWith(`${item.path}/`));
  const runtime=workspace.runtimes.find(item=>path===item.app||path.startsWith(`${item.app}/`));
  if(pkg) return {module:pkg.id,source:path,version:pkg.version,runtime:null,projectedTo:workspace.runtimes.filter(item=>pkg.files.some(file=>!file.runtimes||file.runtimes.includes(item.id))).map(item=>item.id)};
@@ -206,17 +208,19 @@ export const nodes=Object.fromEntries(entries.map(([id,label,status,evidence])=>
  const relatedEvidence=validationGroups.filter(([ids])=>ids.includes(id)).map(([,file])=>`Data Doc/${file}`);
  const incoming=relations.filter(item=>item.to===id).map(item=>item.from);
  const outgoing=relations.filter(item=>item.from===id).map(item=>item.to);
- const dependencyCoverage=Object.hasOwn(knownDependencies,id)?'declared-subset':'not-mapped';
+ const owner=ownership(evidence),observed=codeDependencies.components[id];
+ const contracts=contractReferences[id]||(statSync(new URL(owner.source,root)).isFile()?[owner.source]:[]);
+ const dependencyCoverage=Object.hasOwn(knownDependencies,id)?'declared-and-observed':'observed-static';
  return [id,{id,label,acronym:acronyms[id]||null,status,evidence:evidence||null,...details,
   children:componentMetadata.filter(([,parent])=>parent===id).map(([child])=>child),
-  ownership:ownership(evidence),
-  contracts:contractReferences[id]||[],
+  ownership:owner,
+  contracts,
   fundamentalRules:rulesFor(id),
   dependencyCoverage,dependencies:knownDependencies[id]||[],
-  codeDependencyEvidence:codeDependencies.components[id] ? {...codeDependencies.components[id],capturedAt:codeDependencies.capturedAt,sourceFingerprint:codeDependencies.sourceFingerprint} : null,
+  codeDependencyEvidence:observed ? {...observed,componentDependencies:(observed.componentDependencies||[]).map(({kind,componentIds,count})=>({kind,componentIds,count})),capturedAt:codeDependencies.capturedAt,sourceFingerprint:codeDependencies.sourceFingerprint} : null,
   incoming:[...new Set(incoming)],outgoing:[...new Set(outgoing)],
   validationEvidence:relatedEvidence,
-  history:relatedEvidence.map(reference=>({kind:'delivery-evidence',reference})),
+  history:[{kind:'source-inventory',reference:inventoryReference},...relatedEvidence.map(reference=>({kind:'delivery-evidence',reference}))],
   instrumentation:{components:telemetryBindings[id]||[],mode:telemetryBindings[id]?'observed-events':'not-directly-mapped'},
  }];
 }));

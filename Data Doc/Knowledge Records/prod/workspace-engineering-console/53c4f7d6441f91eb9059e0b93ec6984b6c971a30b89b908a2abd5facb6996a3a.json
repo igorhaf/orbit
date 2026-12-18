@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "prod",
+  "key": "workspace-engineering-console",
+  "revision": 2,
+  "previousDigest": "e76350730e877c7525e61858caa4775590827617cda922ee3f40c28cfed5a00b",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T21:01:01.913Z",
+  "contentHash": "075c0427320099bf66d7507c78bd7f62a8ede2909b0af5b728a08e20c8fd0a3e",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-current-review-prod-workspace-engineering-console",
+    "mode": "implementation",
+    "reviewFingerprint": "9fb0cbc57da5b0e2a009bf0464562088234b2ebcc52dd26e5ffd6f47547a172c",
+    "reviewedAt": "2026-12-18T21:01:01.766Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "14d91588f04814d2b84af493300fc8976c06e623d53b36b3d8bf5cd619fa3614",
+    "requirementsHash": "d1cd07921fa01a0a4f930bb0129105aa9cc6d024def6db294307dcf5581f348b",
+    "acceptanceHash": "3f57c34827e154a776c9e85354d748ce1c69991c4cbdf2b091a5857840877971",
+    "limitationsHash": "7060d69ffd5dd097f97b64613c322430fc6b55f86aa4040bc16439bb2a77c6c5",
+    "checks": [
+      {
+        "id": "cfe6dc5b-98dd-497f-acf3-168857f61cbf",
+        "evidenceHash": "ef9cbc5e4fdf94512ceeae0793ff9827c0156505c028137c0500610718dd15d3",
+        "executedAt": "2026-12-18T21:01:01.760Z",
+        "sourceFingerprint": "de55403dd3b48650b68b4909efc4fe520afc1f254aa874586552eb7b0ab2de69",
+        "status": "passed"
+      }
+    ],
+    "commit": "a60c067e99ac83d3316324c686bbdb1c6dd55195",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "7529998202f7d2823b68ead12a9ecde133f696ad724830514dabbf9e9bb0f3ee",
+    "runtime": "all-explicit",
+    "commit": "1357b7c31389101c7d700b53afe295fc1bc6b863",
+    "capturedAt": "2026-12-18T19:51:09.322Z"
+  },
+  "sources": [
+    {
+      "path": "workspace/app/apps/api/sql/migrations/324_codex_autorun_facet_revision.sql",
+      "hash": "b6d1b3084a53be173770732d368e78269ee183b490146aaf769cd75e1c72b678",
+      "previousHash": "b6d1b3084a53be173770732d368e78269ee183b490146aaf769cd75e1c72b678",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/execution/codex-ide-diff.browser.spec.ts",
+      "hash": "7ff033a6275e5d3d0aadbf1279bef5fa26db73db5a6b309a1fb9fe8cb56990ff",
+      "previousHash": "7ff033a6275e5d3d0aadbf1279bef5fa26db73db5a6b309a1fb9fe8cb56990ff",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "hash": "a70acefdf66632b97d557726a9b915ebda54854b46e658b1e83698a02a197c23",
+      "previousHash": "a70acefdf66632b97d557726a9b915ebda54854b46e658b1e83698a02a197c23",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "hash": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef",
+      "previousHash": "fa039bdbcd99d2cb77a9038af9088e356351ba8830e6200c3a74f4a025e900f3",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.integration.spec.ts",
+      "hash": "6006e6a3273a2d2d828347a8a2f09c0733df5225e6910076115f9495060fd809",
+      "previousHash": "6006e6a3273a2d2d828347a8a2f09c0733df5225e6910076115f9495060fd809",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/Sidebar.spec.tsx",
+      "hash": "4bcdd4ead0b6f4143dd291d5bcb5e58fc3bb87922f69686cc21bb567ff863e17",
+      "previousHash": "4bcdd4ead0b6f4143dd291d5bcb5e58fc3bb87922f69686cc21bb567ff863e17",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/Sidebar.tsx",
+      "hash": "f2f8ff558a8b991c3e799f55c797b3b93a9c7c6c5260ef8e56146fff76f58ee2",
+      "previousHash": "7ea25ee39d25238ed8ca2658413f98478abc3e80e7bb1e86bc52d442a835f17e",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/reconciliation-execution.spec.ts",
+      "hash": "aa0217eb56be9838c8b4fd3a969d3279d9d1702cc6d1df8b1945a52afabd1661",
+      "previousHash": "aa0217eb56be9838c8b4fd3a969d3279d9d1702cc6d1df8b1945a52afabd1661",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/reconciliation-execution.ts",
+      "hash": "c3ee44221fcb3adb2c42261020f62832a7a3e94f1ecbba5e144ef5f8065e2a71",
+      "previousHash": "c3ee44221fcb3adb2c42261020f62832a7a3e94f1ecbba5e144ef5f8065e2a71",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/sidebar.css",
+      "hash": "44542a67c59393ee9be59a5f0249f5dd4ca81d037c636f8b9ab439c71272d3b4",
+      "previousHash": "44542a67c59393ee9be59a5f0249f5dd4ca81d037c636f8b9ab439c71272d3b4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "hash": "e46bf5002f9df6f28762e24da7055e94f204609a4455c267c2405d99d55480f0",
+      "previousHash": "98d2fae2f90874e5ba25e0b2a15d55cf775646d903a0877c29d73b6f9dd251a3",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "O console reconcilia apenas snapshots técnicos vigentes de Desenvolvimento, autorizados por quadro e revisão. Exclui arquivados, itens de Cofre e cartões que possuem apenas Gestão; registra expansão dos candidatos, revisão e manifesto. A prova PostgreSQL atual validou a expansão de um Card ativo omitido e a preservação de arquivados/Gestão. O console acompanha os runs correlacionados e abre histórico após consultar sua identidade.",
+    "A revisão 1 (e76350730e877c7525e61858caa4775590827617cda922ee3f40c28cfed5a00b) preserva integralmente as afirmações e evidências anteriores, com as versões, condições e limitações de cada marco. Os resultados históricos continuam recuperáveis pelo digest e não constituem nova homologação operacional."
+  ],
+  "digest": "53c4f7d6441f91eb9059e0b93ec6984b6c971a30b89b908a2abd5facb6996a3a"
+}

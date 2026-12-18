@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.149",
-      "integrity": "d6094cd40e6131637f1941aaebd0e1607f5de932a08f2de60e9059e05ff7a3e4",
+      "version": "1.19.153",
+      "integrity": "78f53846279e607e417703ba09fef3c0b19d75ca580a50ddd1eda672dbb39486",
       "files": {
         "apps/api/dev-watch-core.mjs": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
         "apps/api/sql/migrations/318_private_service_nonces.sql": "99e6d7c29c919b12a6bcee85bfec36dda5592ae2b9c3c3e555150758496fc167",
@@ -60,8 +60,8 @@
         "apps/api/src/access/profile-simulation-core.ts": "15d63709ad4150ef3b9f9517822fb42e4e13e7f34dbe4aec79ae5fa232452820",
         "apps/api/src/access/profile-simulation-plugins.spec.ts": "b3ee3fffa1186c22cb2129497f51bc756539d32ad9eba8d5e60701f7d7704af5",
         "apps/api/src/access/profile-simulation-plugins.ts": "a76c4b88c8fc0644e4ead0c783d6c77700001c1638a466791cc005dc8d22c01a",
-        "apps/api/src/access/request-rate-limits.spec.ts": "472ce28506f6a420d3dee42a6c75bac22b3a763ebf3710501ca780c3b9173ae1",
-        "apps/api/src/access/request-rate-limits.ts": "140b39ea32e1f76932dfac5c38f9bd24218f47b35f8a31d6ccef336707606589",
+        "apps/api/src/access/request-rate-limits.spec.ts": "15ab27416b532a1f08ab66531974a503e37bdb05e5582a61c4b01518d912a396",
+        "apps/api/src/access/request-rate-limits.ts": "6e8150f486fb8982070b3ec5a42d957e08ebe21ddc9c2930a37a4785434ae2ee",
         "apps/api/src/access/social-login.spec.ts": "0ccd54468ea71016c32219aac4d6d61112dbcf49cf950161e63066ec0a0495c8",
         "apps/api/src/access/social-login.ts": "5c59bb72842d4140ac14a683e06b868a8dc8dfa88307696e64aed31f52fe5304",
         "apps/api/src/alexa-orbit/alexa-orbit.plugin.ts": "229d2ff495c044c15f11cd361647b5810a9cb58d3e5e21f7f90292cdf4a07d4a",
@@ -154,7 +154,7 @@
         "apps/api/src/execution/context-delivery.ts": "ac734ed4307c78935e6ff22698c7ea2273fb68c82610fdda5f0ff32fc018855f",
         "apps/api/src/execution/context-manifest.spec.ts": "e63a92f1e4bbcb07e0cf1d013c3d3ab4d1380eac9c481f08a932766153086a05",
         "apps/api/src/execution/context-manifest.ts": "a6497de47834d62f514cb0f17833452ccae5c1ce07ba5f5da2b1e0293095f25b",
-        "apps/api/src/execution/context-registry.spec.ts": "69738ad447e38fa3e137ad6ea0b45ff143679fd2db7c42b1da493cbacd0c4645",
+        "apps/api/src/execution/context-registry.spec.ts": "494386196b3cb87694b8659cb431bfb8293d8bfea2456c2a94bb12024e814a6b",
         "apps/api/src/execution/context-retention.ts": "3083af82527ebbe16909643c6dc7d4ff92c733a3ae620737e2541af9114507ae",
         "apps/api/src/execution/context-runtime.spec.ts": "fb6e0007d0e66b60d5b972e46f9bd765830b80a64b224b857de19e9118e3c7bf",
         "apps/api/src/execution/context-runtime.ts": "4b9724418f51a8a8981b69835006204da775229b0e6f48efb8091421f7272273",
@@ -177,8 +177,8 @@
         "apps/api/src/execution/execution.browser.spec.ts": "59f5d882a72c12e00cd0446aa831abbe108dc70ed32d1e2bc2a97fa672cabb8d",
         "apps/api/src/execution/execution.controller.spec.ts": "7f8eadaaf8da52750b12d6a7eb8d9906525070f96ae68ad7c9ac307837d5e91d",
         "apps/api/src/execution/execution.controller.ts": "32f80d5a4ff9b32a2fa1f17547b4f4537c4b6c2ca46f2aaf77f260828e704dc6",
-        "apps/api/src/execution/execution.integration.spec.ts": "f88d77f465d76a30a704e34969194f90cc9cbb550d3f96afc4f02ca61d441701",
-        "apps/api/src/execution/execution.service.ts": "77cf2078fcc6566ed8f4ea7e57d2d79f834ca251a3a9fd4957f90faa00b67b18",
+        "apps/api/src/execution/execution.integration.spec.ts": "98aa5b719ab932be4bd4fde7feaee4572398be1b0cdf582802816fbdcbea245d",
+        "apps/api/src/execution/execution.service.ts": "73fc49f3a9d02891d179f91321bb37ced764fff232be7e83a0876d918cded38d",
         "apps/api/src/execution/execution.spec.ts": "2c0d9be846fbfe49d6ae209b7068c7767fc6692edf0cd4a95e2975fda3741806",
         "apps/api/src/execution/file-scope.spec.ts": "2f42126992b6902d58a96a520e5fbad66172574c355d273322e81af881ba77d7",
         "apps/api/src/execution/file-scope.ts": "45e4863dccc70990c196ea47c33a64bc74a9a5dc10a2cf41d569efef10a4766d",
@@ -205,7 +205,7 @@
         "apps/api/src/execution/plugin-action-executor.ts": "8c920c19c2a16f2e397e07e8385203c16f57cb38dba227ec2abdb565f8aee9a3",
         "apps/api/src/execution/project-checks.spec.ts": "f91d0cd05ffa50d4cf59a0d1c1c390b46553fc5162feebd0e78ca54e682c33e7",
         "apps/api/src/execution/project-checks.ts": "a6629c0f83aaf822602adb688918df2f2c0735d3167d89205c97fec6f4161f76",
-        "apps/api/src/execution/project-registry.ts": "b5a69fe0c21503bca3f7f3501874b63770ec336c247bbcfa3530b89a40c22ce8",
+        "apps/api/src/execution/project-registry.ts": "67632d30dc5eaff99ed6c8c052ac4cd7f5f4429c9722cfedd71998548137b102",
         "apps/api/src/execution/prompt-run-mode.ts": "f8fb39a18ee074836f2ef44cf71b0e889191efb4daf17a6a85ac50df92933cf0",
         "apps/api/src/execution/registries-navigation.spec.ts": "c49112fbf23b158d84f0409e7c8e9c854678aacb6eb6b684cb40da5abe5cfc7c",
         "apps/api/src/execution/registries.ts": "8dbc7e0bb4e5c820c8a6a9c620c6cac26a1cb2b369aae723044f93cefe92bf95",
@@ -213,7 +213,7 @@
         "apps/api/src/execution/runtime-code-policy.spec.ts": "73623c4c6bf364c94e3647f84dcac8258b167667fc95c26956a2d2fe2816117e",
         "apps/api/src/execution/runtime-code-policy.ts": "8430237123911581273c1097a8fd61004b7b86546a8642572a93a51a5300441d",
         "apps/api/src/execution/security.ts": "cf9536c6a185cc6115696f816e3ec364459360b93e5361a57fbdde1c807db5f8",
-        "apps/api/src/execution/types.ts": "f45179af454ba922810813c894238b289ae5089716236b0bccbed9637ea9e147",
+        "apps/api/src/execution/types.ts": "12b431e0ac55f0d1b5a32582b20a2cd580deaefcc3972173618eed2c675460b2",
         "apps/api/src/execution/workspace-coordinator.spec.ts": "fe676d981d78ce8f7303fea07d2ef5afcad1457f34ca65f4d2ce119babec267f",
         "apps/api/src/execution/workspace-coordinator.ts": "6b3c44906fd54d7314bba9110aec4a64c94375fd3bd9a507c5e2a492d32d13de",
         "apps/api/src/execution/workspace-process.spec.ts": "0fdad05f27431938f0821616134107ca62ee9d520cb527ac536928c0f880c541",
@@ -427,8 +427,8 @@
     },
     {
       "id": "@orbit/ui-source",
-      "version": "1.4.156",
-      "integrity": "0d59887e36b379be62a684d52f8e9814e235352ac785dbb200bf3356a3153ed6",
+      "version": "1.4.158",
+      "integrity": "69818b08d2aa866d0c5bb80da9140ceac7655acc7b98be268a9529463a78472a",
       "files": {
         "apps/web/app/board/[id]/print/page.tsx": "7803adacf4e63de3eb6b845ab419613ae4409e2be0d0f3494fd541f6d64359f9",
         "apps/web/app/card-types/page.tsx": "2bd0a6ceed95c93152723f2fe80c8f144e599bc4be4cb5c6952553bca5c127f7",
@@ -486,7 +486,7 @@
         "apps/web/components/skip-to-main.tsx": "6cac6977c46ee85e99c436e078cb3c4c54fb9caf3865792ea276245810868908",
         "apps/web/components/vault-constant-select.tsx": "265073eed5cc089e52d40ba60b6ef6e8ca71600518bb502e266f50f1bbc8d68a",
         "apps/web/components/vault-credential-fields.tsx": "b026e642a9813ae002e32cf7870e3a78220f128bdac5dba685214da46fc98538",
-        "apps/web/lib/board-drag.spec.ts": "968bc48d9080601e8f4a185b44323ad9b41c8a99793c2247b285898b0eb1799c",
+        "apps/web/lib/board-drag.spec.ts": "3c995b1df509208ffbbf653784258a0d42cff0292778da4c45659b44f7c95484",
         "apps/web/lib/board-drag.ts": "7207000bc2939811a9140d25bf1f3a28749991943c8c1192bd68c9e2f2b0736b",
         "apps/web/lib/card-description.spec.ts": "f33dfc455b2eeb58c555180b87d753be0dcce5b5fc2062b94a73885f745957a8",
         "apps/web/lib/card-description.ts": "3efa99324b82050442fb435e9c8009ea4ab17b5f0a20ed2883ec546d5a942032",
@@ -569,7 +569,7 @@
         "apps/web/lib/shell-ui-flow.ts": "f198dbcf13115f13a56b731cfbb675761e5f1fde3969abde54c55a6a9d1c6c05",
         "apps/web/lib/shared-host-flows.spec.ts": "88565a8796d4e34d3640e91649f3bfd4db45426ba9cd9dd7315eda7c4e394766",
         "apps/web/components/product-operations-panel.tsx": "ceb976a7262256b62aa01fc38599bbba13541e969bb8a67f50b03798bcbf2b11",
-        "apps/web/components/operational-agent-configurator.tsx": "f1fc8954f501c0ff5e251d587bfa616e27f65d7dc316371696ebc56ac03d5beb"
+        "apps/web/components/operational-agent-configurator.tsx": "2dcc07f6824e76f9341fd2057b58b09d77823f4ac11172eac70f98f55c002edc"
       }
     },
     {

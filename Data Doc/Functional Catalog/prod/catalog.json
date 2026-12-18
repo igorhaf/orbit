@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "prod",
   "directory": "Data Doc/Functional Catalog/prod",
-  "sourceCommit": "1357b7c31389101c7d700b53afe295fc1bc6b863",
-  "coreSourceVersion": "1.19.142",
+  "sourceCommit": "a60c067e99ac83d3316324c686bbdb1c6dd55195",
+  "coreSourceVersion": "1.19.153",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -5328,8 +5328,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/workspace-run-repository.ts",
-          "line": 69,
-          "sha256": "8b318f526eb8608d8734cd3fd1f69470722538399a55c4d39f733430498fd485",
+          "line": 70,
+          "sha256": "6f663906ce726258d4d795485e2a704bb3c88af7e806597682c6fa83677039c4",
           "status": "current"
         }
       ],
@@ -5374,8 +5374,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 152,
-          "sha256": "26c36a331c1d4b003611db4534a916349d1eca78ab0dbef170dc95cab4a58995",
+          "line": 162,
+          "sha256": "67632d30dc5eaff99ed6c8c052ac4cd7f5f4429c9722cfedd71998548137b102",
           "status": "current"
         },
         {
@@ -5439,8 +5439,8 @@
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 366,
-          "sha256": "a12e02bb4c5e26b45b6fc6c5a6272f2c25101999125eddd3d6e5a2bb3bc942d8",
+          "line": 382,
+          "sha256": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
           "status": "current"
         },
         {
@@ -5452,7 +5452,7 @@
         {
           "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
           "line": 67,
-          "sha256": "98d2fae2f90874e5ba25e0b2a15d55cf775646d903a0877c29d73b6f9dd251a3",
+          "sha256": "e46bf5002f9df6f28762e24da7055e94f204609a4455c267c2405d99d55480f0",
           "status": "current"
         }
       ],
@@ -5509,8 +5509,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 182,
-          "sha256": "cdf7f3cc067d98ee630ca800eaa6a6ba4de85c75b8e60021e9f2833686e01f88",
+          "line": 191,
+          "sha256": "73fc49f3a9d02891d179f91321bb37ced764fff232be7e83a0876d918cded38d",
           "status": "current"
         },
         {
@@ -5545,7 +5545,7 @@
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
           "line": 112,
-          "sha256": "0219614cd59c89f6ca0626da6bffdbb00a36d6134e8e1da82a99d08a399dace2",
+          "sha256": "8a424972fe48137445ea4b38880d456f604b08df1004f9bf4f683f3cc896f7d2",
           "status": "current"
         },
         {
@@ -5556,8 +5556,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
-          "line": 26,
-          "sha256": "d48d27c7ad4f9c623bdeae1c6790c1951ede28371f5b69ae65100cc134a4792e",
+          "line": 27,
+          "sha256": "fc95b9dfe9954c9b9e3d6339daf31517a7fbde69561a98eb3e014d2c70cd85ee",
           "status": "current"
         }
       ],
@@ -5619,8 +5619,72 @@
         }
       ],
       "status": "current"
+    },
+    {
+      "id": "recuperacao-progressiva-controlada",
+      "pluginIds": [
+        "ai",
+        "software-development"
+      ],
+      "statement": "A recuperação de engenharia usa política explícita do projeto, diagnóstico tipado, limites de tentativas e um run filho idempotente. O agente principal da versão é preservado; o orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada. Efeitos de checkout não verificados, divergências e ações externas encaminham intervenção. A observabilidade correlaciona tentativa e decisão sem corpo do diagnóstico.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/execution-recovery.ts",
+          "line": 58,
+          "sha256": "81c0226bf45f3f284ee18c8fff7574509eaf03d3cc24e00aa441944dd0a5e784",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/execution.service.ts",
+          "line": 900,
+          "sha256": "73fc49f3a9d02891d179f91321bb37ced764fff232be7e83a0876d918cded38d",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/execution-decision.ts",
+          "line": 43,
+          "sha256": "fc95b9dfe9954c9b9e3d6339daf31517a7fbde69561a98eb3e014d2c70cd85ee",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "line": 103,
+          "sha256": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "catalogo-agentes-desenvolvimento",
+      "pluginIds": [
+        "ai",
+        "software-development"
+      ],
+      "statement": "O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/project-registry.ts",
+          "line": 118,
+          "sha256": "67632d30dc5eaff99ed6c8c052ac4cd7f5f4429c9722cfedd71998548137b102",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/execution.service.ts",
+          "line": 162,
+          "sha256": "73fc49f3a9d02891d179f91321bb37ced764fff232be7e83a0876d918cded38d",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/agent-resolution.ts",
+          "line": 75,
+          "sha256": "8a424972fe48137445ea4b38880d456f604b08df1004f9bf4f683f3cc896f7d2",
+          "status": "current"
+        }
+      ],
+      "status": "current"
     }
   ],
-  "fingerprint": "8d7a9b3c71c89723332c2875e6e66cbc2b8a700dc919f848c2ce21fc015ab50a",
-  "capturedAt": "2026-12-18T19:39:49.588Z"
+  "fingerprint": "5f393c579745659d6d5d9eb9b57d5f0b0050e585ec54511ecae7221d5bbff1c3",
+  "capturedAt": "2026-12-18T21:27:53.506Z"
 }

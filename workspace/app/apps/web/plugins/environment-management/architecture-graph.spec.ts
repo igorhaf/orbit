@@ -7,7 +7,8 @@ test('all registered flows render every structural node once with bounded coordi
   for (const view of registry.views) {
     const graph = architectureGraph(view.paths);
     const expected = new Set(view.paths.flat());
-    assert.equal(graph.cyclic, view.id === 'attached_agents', view.id);
+    // These approved flows include revision, knowledge and recovery feedback.
+    assert.equal(graph.cyclic, ['consistency','context','attached_agents'].includes(view.id), view.id);
     assert.equal(graph.nodes.length, expected.size, view.id);
     assert.equal(new Set(graph.edges.map(edge => edge.id)).size, graph.edges.length, view.id);
     for (const point of graph.nodes) {

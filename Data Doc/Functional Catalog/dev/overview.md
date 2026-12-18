@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.142. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.153. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -489,7 +489,7 @@ A execução local de código é exclusiva do Forge. A política de runtime recu
 
 ### fila-remota-e-idempotencia
 
-O Forge conserva a identidade source_run_id da execução recebida. Uma submissão repetida é recuperada da fila por essa identidade; o claim do trabalho usa bloqueio transacional e SKIP LOCKED para concorrência. Fontes packages/orbit-core/src/execution/workspace-run-repository.ts:69; packages/orbit-core/src/execution/workspace-run-repository.ts:92.
+O Forge conserva a identidade source_run_id da execução recebida. Uma submissão repetida é recuperada da fila por essa identidade; o claim do trabalho usa bloqueio transacional e SKIP LOCKED para concorrência. Fontes packages/orbit-core/src/execution/workspace-run-repository.ts:70; packages/orbit-core/src/execution/workspace-run-repository.ts:93.
 
 ### orcamento-de-execucao
 
@@ -509,7 +509,7 @@ A promoção de uma descoberta de execução exige política editorial vigente, 
 
 ### observabilidade-trafego-conexoes
 
-Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. Fontes packages/orbit-observability/src/contract.ts:366; forge/app/apps/api/src/architecture-observability.ts:193.
+Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. Fontes packages/orbit-observability/src/contract.ts:382; forge/app/apps/api/src/architecture-observability.ts:167.
 
 ### recuperacao-semantica-autorizada
 
@@ -517,11 +517,11 @@ A recuperação semântica local é opcional e exige ai.read, fonte documental e
 
 ### historico-conhecimento-versionado
 
-O histórico de conhecimento técnico exige referência autorizada e revisão ou digest exato. A API do Card admite recuperar a versão capturada por execução do próprio ator, incluindo Cards arquivados, com associação ao projeto e revisão. O Bridge exige concessão histórica capturada, reautorização e limites de resposta. As declarações revisadas mantêm proveniência e validade atual não reavaliada; a recuperação vigente conserva seus próprios critérios. Fontes packages/orbit-core/src/execution/knowledge-host.ts:219; packages/orbit-core/src/execution/execution.service.ts:182; packages/orbit-core/src/execution/execution.controller.ts:15; packages/orbit-core/src/execution/context-bridge-mcp.ts:21.
+O histórico de conhecimento técnico exige referência autorizada e revisão ou digest exato. A API do Card admite recuperar a versão capturada por execução do próprio ator, incluindo Cards arquivados, com associação ao projeto e revisão. O Bridge exige concessão histórica capturada, reautorização e limites de resposta. As declarações revisadas mantêm proveniência e validade atual não reavaliada; a recuperação vigente conserva seus próprios critérios. Fontes packages/orbit-core/src/execution/knowledge-host.ts:219; packages/orbit-core/src/execution/execution.service.ts:191; packages/orbit-core/src/execution/execution.controller.ts:15; packages/orbit-core/src/execution/context-bridge-mcp.ts:21.
 
 ### resolucao-agente-conhecimento-revisado
 
-Uma regra determinística de seleção de agente pode exigir registro OKE vigente, expressamente autorizado pelo projeto, e termos das declarações revisadas. Seleção manual e agente já vinculado à revisão mantêm precedência. O registro não concede permissões nem seleciona agentes não registrados. A escolha captura identidade, revisão, hashes e fonte obrigatória; mudanças durante a preparação ou execução exigem reconciliação. Fontes packages/orbit-core/src/execution/agent-resolution-policy.ts:6; packages/orbit-core/src/execution/agent-resolution.ts:112; packages/orbit-core/src/execution/knowledge-host.ts:89; packages/orbit-core/src/execution/execution-decision.ts:26.
+Uma regra determinística de seleção de agente pode exigir registro OKE vigente, expressamente autorizado pelo projeto, e termos das declarações revisadas. Seleção manual e agente já vinculado à revisão mantêm precedência. O registro não concede permissões nem seleciona agentes não registrados. A escolha captura identidade, revisão, hashes e fonte obrigatória; mudanças durante a preparação ou execução exigem reconciliação. Fontes packages/orbit-core/src/execution/agent-resolution-policy.ts:6; packages/orbit-core/src/execution/agent-resolution.ts:112; packages/orbit-core/src/execution/knowledge-host.ts:89; packages/orbit-core/src/execution/execution-decision.ts:27.
 
 ### grafo-funcional-revisado
 
@@ -530,4 +530,12 @@ O catálogo funcional revisado e vigente permite projetar entidades de plugins e
 ### monitoramento-agregados-ia
 
 O monitoramento de produto apresenta contagens de filas por rota de execução conhecida, operações do diário de IA, falhas, tokens efetivamente medidos e execuções de agentes, com dados agregados do próprio ambiente. O plugin de IA governa a disponibilidade das métricas assistivas; fontes indisponíveis e modo desconhecido mantêm indicação explícita. Fontes packages/orbit-core/src/monitoring.ts:114; packages/orbit-core/src/monitoring.ts:121; packages/orbit-ui/src/components/product-operations-panel.tsx:27.
+
+### recuperacao-progressiva-controlada
+
+A recuperação de engenharia usa política explícita do projeto, diagnóstico tipado, limites de tentativas e um run filho idempotente. O agente principal da versão é preservado; o orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada. Efeitos de checkout não verificados, divergências e ações externas encaminham intervenção. A observabilidade correlaciona tentativa e decisão sem corpo do diagnóstico. Fontes packages/orbit-core/src/execution/execution-recovery.ts:58; packages/orbit-core/src/execution/execution.service.ts:900; packages/orbit-core/src/execution/execution-decision.ts:43; packages/orbit-observability/src/contract.ts:103.
+
+### catalogo-agentes-desenvolvimento
+
+O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões. Fontes packages/orbit-core/src/execution/project-registry.ts:118; packages/orbit-core/src/execution/execution.service.ts:162; packages/orbit-core/src/execution/agent-resolution.ts:75.
 

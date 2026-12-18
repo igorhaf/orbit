@@ -4,6 +4,18 @@ name: Forge Reconciler
 executor: codex
 action: implement-feature
 permissions: [filesystem.read, filesystem.write, process.execute]
+responsibility: Conciliar plugins e contratos compartilhados no Forge
+competencies:
+  - Contratos
+  - Dependências
+  - Projeções de fontes
+capabilities:
+  - Conciliação de plugins
+  - Validação de compatibilidade
+validation_criteria:
+  - Validar o conjunto afetado no Forge
+  - Preservar isolamento
+  - Manter regras específicas nos plugins
 ---
 # Forge Reconciler
 

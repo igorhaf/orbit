@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "prod",
+  "key": "budget-window-observability",
+  "revision": 2,
+  "previousDigest": "a8c318868a1658d9c0aa44ebb6801b7e41d9879b786f70aae461c02a4a22fa94",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T21:01:01.201Z",
+  "contentHash": "e3bbe58b4a3922ceeb27a3572e95b43312866490e70c74ff6eec80f7d9a88715",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-current-review-prod-budget-window-observability",
+    "mode": "implementation",
+    "reviewFingerprint": "345a03e95961dd17f6372acc931589eea9ad83791bb9ba9ede6e6f3e9fa6e3ed",
+    "reviewedAt": "2026-12-18T21:01:01.049Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "14d91588f04814d2b84af493300fc8976c06e623d53b36b3d8bf5cd619fa3614",
+    "requirementsHash": "bbff7b77a7e8d74c42bf3674f720977520f8ef42bbc3ac1ecccad9c4b2ff5140",
+    "acceptanceHash": "3f57c34827e154a776c9e85354d748ce1c69991c4cbdf2b091a5857840877971",
+    "limitationsHash": "7060d69ffd5dd097f97b64613c322430fc6b55f86aa4040bc16439bb2a77c6c5",
+    "checks": [
+      {
+        "id": "a9701664-1a20-443f-9999-11b3f3c2ec5f",
+        "evidenceHash": "16c8ade047b3f375381ddfbc313a1e6874e3566ebad7ba31a5618bf5fef13186",
+        "executedAt": "2026-12-18T21:01:01.045Z",
+        "sourceFingerprint": "555584e9dd6dec51f110d5ea02a569310a06ec3038136ed86f5dfebee964920b",
+        "status": "passed"
+      }
+    ],
+    "commit": "a60c067e99ac83d3316324c686bbdb1c6dd55195",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "7529998202f7d2823b68ead12a9ecde133f696ad724830514dabbf9e9bb0f3ee",
+    "runtime": "all-explicit",
+    "commit": "1357b7c31389101c7d700b53afe295fc1bc6b863",
+    "capturedAt": "2026-12-18T19:51:09.322Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "previousHash": "a12e02bb4c5e26b45b6fc6c5a6272f2c25101999125eddd3d6e5a2bb3bc942d8",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "hash": "598cc8ea9d7b9380697df26744acf96d77ff540f760ea133f637ba2067b31efc",
+      "previousHash": "133ac9b74536c7b4af7b8b7642418b64273517708c5dc5e30b6d8012551d9507",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "hash": "e46bf5002f9df6f28762e24da7055e94f204609a4455c267c2405d99d55480f0",
+      "previousHash": "98d2fae2f90874e5ba25e0b2a15d55cf775646d903a0877c29d73b6f9dd251a3",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "hash": "d1c159ca6e1989cd2aa7480025ba15c01c90050f74099eb7dff7ab7ce7f97a13",
+      "previousHash": "d1c159ca6e1989cd2aa7480025ba15c01c90050f74099eb7dff7ab7ce7f97a13",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "Workspace consulta agregados de orçamento, estimativas, medições conhecidas, ausências e bloqueios através da fronteira assinada. As métricas e os eventos de recuperação conservam filtros de Card, execução, produto e janela. A projeção atual foi recompilada e as quatro origens responderam; valores monetários desconhecidos continuam desconhecidos.",
+    "A revisão 1 (a8c318868a1658d9c0aa44ebb6801b7e41d9879b786f70aae461c02a4a22fa94) preserva integralmente as afirmações e evidências anteriores, com as versões, condições e limitações de cada marco. Os resultados históricos continuam recuperáveis pelo digest e não constituem nova homologação operacional."
+  ],
+  "digest": "b1611e7e69cbedb7d575578321a0ab509d38c8f63f84940b9c28cc3772738d53"
+}

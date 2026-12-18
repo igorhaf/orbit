@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { LoaderCircle, Settings2, X } from 'lucide-react';
 import { api, send } from '../lib/api';
 
@@ -86,6 +86,11 @@ function normalizedKey(value: string) {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64);
 }
 
+function runKey() {
+  const browserCrypto = globalThis.crypto;
+  return browserCrypto.randomUUID?.() ?? `rumo-${Array.from(browserCrypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('')}`;
+}
+
 function reachesAgent(catalog: AgentCatalog, start: string, target: string, visited = new Set<string>()): boolean {
   if (start === target) return true;
   if (visited.has(start)) return false;
@@ -131,11 +136,6 @@ export function AgentConfigurator({ catalog, selectedKey, currentKind, onSelect,
   const availableChain = catalog?.agents.filter(agent => allowedKinds.includes(agent.kind) && agent.enabled && agent.kind === draft.kind && agent.key !== draft.key && agent.chain.length === 0 && !reachesAgent(catalog, agent.key, draft.key)) || [];
   const selectedModel = catalog?.models.find(model => model.id === draft.model);
   const modelOptions = useMemo(() => catalog?.models || [], [catalog]);
-
-  useEffect(() => {
-    if (editing) return;
-    setDraft(selectedAgent ? structuredClone(selectedAgent) : freshAgent(generic ? 'general' : currentKind, generic));
-  }, [selectedAgent, currentKind, editing, generic]);
 
   function beginEdit() {
     setCreating(false);
@@ -232,7 +232,7 @@ export function AgentConfigurator({ catalog, selectedKey, currentKind, onSelect,
     if (!saved.triggers.includes(runTrigger)) { setRunError('Este gatilho não está habilitado no agente salvo.'); return; }
     const message = runMessage.trim();
     if (!message || message.length > runInputLimit) { setRunError(`Informe uma mensagem de até ${runInputLimit} caracteres.`); return; }
-    const requestKey = runRequestKey || (globalThis.crypto?.randomUUID?.() ?? `rumo-${Date.now()}`);
+    const requestKey = runRequestKey || runKey();
     setRunRequestKey(requestKey); setRunBusy(true); setRunError(''); setRunNotice(''); setRunResult(null);
     try {
       const result = await send<AgentRunResult>(`${apiBase}/${encodeURIComponent(saved.key)}/run`, 'POST', { trigger: runTrigger, requestKey, message });

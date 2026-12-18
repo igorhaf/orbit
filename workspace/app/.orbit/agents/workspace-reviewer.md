@@ -4,6 +4,18 @@ name: Workspace Product Reviewer
 executor: codex
 action: review-code
 permissions: [filesystem.read, process.execute]
+responsibility: Revisar mudanças de Workspace e sua compatibilidade com plugins
+competencies:
+  - Governança de ambientes
+  - Histórico de Cards
+  - Autorização
+capabilities:
+  - Revisão de produto
+  - Validação de contratos
+validation_criteria:
+  - Verificar vínculo de ambiente e isolamento
+  - Registrar evidências e lacunas
+  - Preservar fontes
 ---
 # Workspace Product Reviewer
 

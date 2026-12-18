@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {Db} from '../db';
 import {ProjectRegistry} from './project-registry';
 import {ContextBuilder} from './context-builder';
+import {CardExecutionService} from './execution.service';
 import {emptyConfig} from './types';
 import {hashContextValue} from './context-manifest';
 import {defaultContextCompilerPolicy} from './context-compiler';
@@ -56,6 +57,7 @@ test('project catalog observes each document once, retains versions and filters 
   const f=await fixture();try{
     for(const directory of ['agents','rules','knowledge'])await mkdir(join(f.root,'.orbit',directory));
     for(const id of ['developer','reviewer','tester'])await writeFile(join(f.root,'.orbit/agents',id+'.md'),'---\nskills: [selected]\nrules: [private]\n---\nAgent body');
+    await writeFile(join(f.root,'.orbit/agents/developer.md'),'---\nexecutor: codex\naction: implement-feature\nskills: [selected]\nrules: [private]\npermissions: [filesystem.read]\nresponsibility: Implement the approved demand\ncompetencies: [TypeScript, testing]\ncapabilities: [implementation]\nvalidation_criteria: [Run affected checks]\n---\nAgent body');
     await writeFile(join(f.root,'.orbit/rules/private.md'),'---\npermissions: [filesystem.write]\n---\nPRIVATE RULE BODY');
     await writeFile(join(f.root,'.orbit/knowledge/guide.md'),'Guide body');
     const reads:string[]=[];
@@ -69,6 +71,8 @@ test('project catalog observes each document once, retains versions and filters 
     assert.equal(catalog.resources.some(item=>item.resource.id==='private'),false);
     const developer=catalog.resources.find(item=>item.resource.id==='developer')!;
     assert.deepEqual(developer.reference.dependencies,['document:skills/selected']);
+    assert.deepEqual(developer.resource.agentProfile,{responsibility:'Implement the approved demand',competencies:['TypeScript','testing'],capabilities:['implementation'],validationCriteria:['Run affected checks'],executor:'codex',action:'implement-feature',permissions:['filesystem.read']});
+    assert.equal(catalog.resources.find(item=>item.resource.id==='reviewer')?.resource.agentProfile?.responsibility,null);
     assert.equal(developer.reference.scope.workspaceId,'workspace');
     assert.match(developer.reference.version,/^sha256:[a-f0-9]{64}$/);
     assert.doesNotMatch(JSON.stringify(catalog),/PRIVATE RULE BODY|Agent body|Guide body/);
@@ -76,9 +80,22 @@ test('project catalog observes each document once, retains versions and filters 
     assert.equal(reads.length,7);
     assert.throws(()=>f.registry.contextCatalog(project,'another-actor',['filesystem.read']),/escopo/);
     assert.equal(f.registry.contextCatalog(project,'actor',[]).resources.length,0);
+    const service:CardExecutionService=Object.assign(Object.create(CardExecutionService.prototype),{
+      projects:f.registry,features:{access:{effective:async()=>['filesystem.read']}},
+      plugins:{discover:()=>[],isEnabled:()=>true},
+      executors:{catalog:()=>[{id:'codex',name:'Codex',actions:[{id:'implement-feature',name:'Implement',permissions:['filesystem.read']},{id:'review-code',name:'Review',permissions:['filesystem.read']},{id:'write',name:'Write',permissions:['filesystem.write']}]}]},
+    });
+    const executableCatalog=await service.catalog('actor','00000000-0000-4000-8000-000000000001');
+    const selected=executableCatalog.project?.resources.find(resource=>resource.id==='developer');
+    assert.ok(selected&&'authorizedActions' in selected);
+    assert.deepEqual(selected.authorizedActions,[{executor:'codex',action:'implement-feature',permissions:['filesystem.read']}]);
     await writeFile(join(f.root,'.orbit/knowledge/guide.md'),'Revised guide');
     const updated=await f.registry.get('project','actor');
     assert.notEqual(f.registry.contextCatalog(updated,'actor',['filesystem.read'],{workspaceId:'workspace'}).catalogHash,catalog.catalogHash);
+    await writeFile(join(f.root,'.orbit/agents/developer.md'),'---\nvalidation_criteria: false\n---\nInvalid profile');
+    const invalid=await f.registry.get('project','actor');
+    assert.ok(invalid.warnings.some(warning=>warning.includes('validation_criteria')));
+    assert.equal(f.registry.contextCatalog(invalid,'actor',['filesystem.read']).resources.some(item=>item.resource.id==='developer'),false);
   }finally{await f.cleanup()}
 });
 

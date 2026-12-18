@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "deterministic-coverage-planning",
+  "revision": 3,
+  "previousDigest": "119a3bb336a616e0922dc46dcd9e47a8de0369eb17fd106a0a7ebcbafc677ded",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T21:42:56.202Z",
+  "contentHash": "9fa423c5794db00c6a1b3269ed7b51140f9629b0eb71cbbf7644ca3596cc33f9",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-agent-catalog-review-shared-deterministic-coverage-planning",
+    "mode": "implementation",
+    "reviewFingerprint": "8f130e2e98e7e7f2f82dd37ed07b3d0d3e0f632bcc38dcb88d7260710ba325ef",
+    "reviewedAt": "2026-12-18T21:42:56.061Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "14d91588f04814d2b84af493300fc8976c06e623d53b36b3d8bf5cd619fa3614",
+    "requirementsHash": "eb6e4ad5359e6e68accae9bcc00a3f44d87c6ba24d6fa1ec5e186901d0854890",
+    "acceptanceHash": "3f57c34827e154a776c9e85354d748ce1c69991c4cbdf2b091a5857840877971",
+    "limitationsHash": "bcd18afc1b62dbeb32f7c53ca59ecaad54f5db29b1bbb0c2bbb29faf8ac7dc2a",
+    "checks": [
+      {
+        "id": "84d8c7da-1a5c-4ba3-bcae-bbf942cc83b6",
+        "evidenceHash": "bfbc8fe0b8dcf21db6a11efff7893d4a1a55925151036ea6b53d81cdcd3f23e8",
+        "executedAt": "2026-12-18T21:42:56.059Z",
+        "sourceFingerprint": "95e3285e57b2bf39453b484549a86fc360fff032f94fd438a471ee857c035fb6",
+        "status": "passed"
+      }
+    ],
+    "commit": "a60c067e99ac83d3316324c686bbdb1c6dd55195",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "7529998202f7d2823b68ead12a9ecde133f696ad724830514dabbf9e9bb0f3ee",
+    "runtime": "all-explicit",
+    "commit": "1357b7c31389101c7d700b53afe295fc1bc6b863",
+    "capturedAt": "2026-12-18T19:51:09.322Z"
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/cli.mjs",
+      "hash": "3360d6645be041133f1315132c9549ad593c6bebf0e9e839f972b70731e69277",
+      "previousHash": "3fcfc5d4781768bf183ba27a187f8b4d4ba052b7173d5f65af00699cd41aa5f2",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/plan.mjs",
+      "hash": "04dffcbfdffa88bcce8991996974e90f96169b4aa711a4ffb3d3fff87150d513",
+      "previousHash": "04dffcbfdffa88bcce8991996974e90f96169b4aa711a4ffb3d3fff87150d513",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/workflow.mjs",
+      "hash": "c3768a1b46e5c3437c6f2ec5cdb978c99f94cf453676b19f6c20dd2b93605d84",
+      "previousHash": "46d741d0502944e6c33b80d6873f0624b27f5f0f7ce7e8e52f152dd8f8bc7223",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json",
+      "hash": "7f9b672fc3659319cc76927fac3284ac048822bd79c68e13330afd0eba5ed1f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
+      "hash": "865f7f1d421b7e7dabb18f21f6d5b29c50c3a6ea7548e239e079cfad7717c42d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "O CLI agrupa requisitos por classificação revisada, preserva os identificadores, recalcula a cobertura e separa revisão humana de ações determinísticas. O workflow pode executar planejamento e eficiência somente leitura respeitando escopo. A regressão permanente fornece plano e recibos de testes sequenciais em ambiente PostgreSQL descartável.",
+    "A revisão 2 (119a3bb336a616e0922dc46dcd9e47a8de0369eb17fd106a0a7ebcbafc677ded) preserva integralmente as afirmações e evidências anteriores, com as versões, condições e limitações de cada marco. Os resultados históricos continuam recuperáveis pelo digest e não constituem nova homologação operacional."
+  ],
+  "digest": "3de3925621e242c65d75e7ff454cd6d5aac31d9d748aee2b2c4769476709714f"
+}

@@ -27,7 +27,8 @@ if (command === 'help' || command === '--help') {
   catalog --functional [--runtime id] [--routes delta.json] [--write|--verify]  Observe signed functional manifests and generate product-scoped knowledge
   catalog --dependencies [--runtime id] [--path file] [--details] [--architecture]  Inventory code, layers and declared dependencies
   core verify [--run]                    Validate Forge plugins against the latest isolated Core
-  regression [--run] [--only tooling|core|products] [--runtime id]
+  core refresh-scaffold [--write]         Refresh the existing scaffold candidate's source hashes and versions
+  regression [--run] [--only tooling|core|products|web|supplemental] [--runtime id]
                                           Regressão versionada com PostgreSQL descartável e recibos locais
   impact [--files path,...] [--base ref] Compare structural Git changes, affected files, symbols and tests
   pce inspect --files path,... [--base ref] Inspect reviewed knowledge affected by structural changes

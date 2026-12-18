@@ -7,6 +7,18 @@ skills: [implement-feature]
 rules: [coding, git]
 knowledge: [architecture]
 permissions: [filesystem.read, filesystem.write, process.execute]
+responsibility: Implementar a demanda aprovada dentro do escopo autorizado
+competencies:
+  - Análise de código
+  - Implementação
+  - Testes
+capabilities:
+  - Implementação de funcionalidades
+  - Correção de defeitos
+validation_criteria:
+  - Preservar alterações alheias
+  - Executar verificações pertinentes
+  - Relatar arquivos e resultados
 ---
 # Developer
 

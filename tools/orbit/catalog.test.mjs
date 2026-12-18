@@ -280,10 +280,10 @@ test('canonical imports are reconciled through byte-identical projected copies o
 test('architecture inventory records exported declarations, literal route contracts and migration DDL',t=>{
   const {root,write,runtime}=fixture(t),dev=runtime(),api=dev.app+'/apps/api';
   const file=api+'/src/sample.ts';
-  write(file,"export interface Output { id: string }\nconst ITEM=':id';\n@Controller('records') class Records { @Get(ITEM) get() {} @Post(resolvePath()) create() {} }");
+  write(file,"import type { Policy } from './other';\nexport interface Output { id: string; policy?: Policy }\nconst ITEM=':id';\n@Controller('records') class Records { @Get(ITEM) get() {} @Post(resolvePath()) create() {} }");
   write(api+'/src/other.ts','export type Policy = { allowed: boolean };');
   write(api+'/sql/migrations/001_records.sql','CREATE TABLE IF NOT EXISTS records(id uuid);\nALTER TABLE records ADD COLUMN name text;');
-  const architecture=[{id:'sample',ownership:{source:file},contracts:[api+'/src/other.ts',api+'/sql/migrations/001_records.sql']}];
+  const architecture=[{id:'sample',ownership:{source:file},contracts:[api+'/src/other.ts',api+'/sql/migrations/001_records.sql']},{id:'broad',ownership:{source:api+'/src'}},{id:'policy',ownership:{source:api+'/src/other.ts'}},{id:'policy-alias',ownership:{source:api+'/src/other.ts'}}];
   const inventory=dependencyInventory(root,{runtimes:[dev]},{architecture,details:true});
   const observed=inventory.components.sample.publicContracts;
   assert.equal(observed.types,2);
@@ -291,6 +291,8 @@ test('architecture inventory records exported declarations, literal route contra
   assert.equal(observed.routeSample[0].path,'/records/:id');
   assert.equal(observed.routeSample[1].path,null);
   assert.equal(observed.schemaDeclarations,2);
+  assert.equal(inventory.components.sample.unmappedDependencies,0);
+  assert.deepEqual(inventory.components.sample.componentDependencies.map(item=>({kind:item.kind,componentIds:item.componentIds,count:item.count})),[{kind:'import',componentIds:['policy','policy-alias'],count:1}]);
   assert.equal(inventory.contractInventory.unresolvedRoutePaths,1);
   assert.equal(inventory.contractInventory.schemaFiles,1);
   assert.match(inventory.contractInventory.schemaFingerprint,/^[a-f0-9]{64}$/);

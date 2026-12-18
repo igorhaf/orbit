@@ -26,6 +26,8 @@ import {prepareKnowledgeCandidates} from './knowledge-host';
 import {knowledgeRecordContract} from './knowledge-record-host';
 import {ContextManifestRepository,createContextManifest,hashContextText,hashContextValue} from './context-manifest';
 import type {KnowledgeRecord} from './knowledge-record-contract';
+import type {executionDecision} from './execution-decision';
+import type {RecoveryAttempt,RecoveryDiagnostic} from './execution-recovery';
 
 test('gateway assina as operações remotas mesmo com transporte simulado',async()=>{
   const keys=['ORBIT_FORGE_CODEX_SECRET','ORBIT_FORGE_CODEX_ORIGIN','ORBIT_ENV','ORBIT_FORGE_CODEX_LOOPBACK_HTTP'] as const;
@@ -410,16 +412,16 @@ model_routing:
     await service.save(card,user,config);
     const first=await service.enqueue(card,user,{request_key:'recovery-fixture',expected_card_revision:1,expected_development_facet_revision:1});
     for(let i=0;i<5;i++)await service.tick();
-    const rows=await db.query<{id:string;agent:string;status:string;input:Record<string,any>;metadata:Record<string,any>;output:Record<string,any>}>('SELECT id,agent,status,input,metadata,output FROM card_runs WHERE card_id=$1 ORDER BY created_at,id',[card]);
+    const rows=await db.query<{id:string;agent:string;status:string;input:{execution_recovery?:RecoveryAttempt;execution_decision:ReturnType<typeof executionDecision>};metadata:{recovery:{childRunId?:string;status?:string;reason?:string}};output:{recoveryDiagnostic?:RecoveryDiagnostic}|null}>('SELECT id,agent,status,input,metadata,output FROM card_runs WHERE card_id=$1 ORDER BY created_at,id',[card]);
     assert.equal(rows.length,4,JSON.stringify(rows.map(row=>({status:row.status,recovery:row.metadata.recovery,diagnostic:row.output?.recoveryDiagnostic}))));
     assert.equal(rows[0].id,first.id);assert.deepEqual(rows.map(row=>row.status),['failed','failed','failed','failed']);
     assert.deepEqual(rows.map(row=>row.input.execution_recovery?.strategy??'initial'),['initial','same_agent_retry','model_escalation','specialist_recovery']);
     assert.deepEqual(rows.map(row=>row.agent),['reviewer','reviewer','reviewer','specialist']);
     assert.deepEqual(calls.map(call=>call.model),['fixture-small','fixture-small','fixture-large','fixture-small']);
     assert.equal(calls[1].prompt,calls[2].prompt);assert.match(calls[1].prompt,/verificação obrigatória 1/);
-    for(let index=0;index<3;index++){assert.equal(rows[index].metadata.recovery.childRunId,rows[index+1].id);assert.equal(rows[index+1].input.execution_recovery.parentRunId,rows[index].id);assert.equal(rows[index+1].input.execution_recovery.rootRunId,first.id);}
-    assert.equal(rows[2].input.execution_decision.model.receipt.strategy,'capacity_escalation');
-    assert.equal(rows[3].input.execution_decision.principalAgent.id,'reviewer');assert.equal(rows[3].input.execution_decision.collaborator.id,'specialist');
+    for(let index=0;index<3;index++){assert.equal(rows[index].metadata.recovery.childRunId,rows[index+1].id);assert.equal(rows[index+1].input.execution_recovery?.parentRunId,rows[index].id);assert.equal(rows[index+1].input.execution_recovery?.rootRunId,first.id);}
+    assert.equal(rows[2].input.execution_decision.model.receipt?.strategy,'capacity_escalation');
+    assert.equal(rows[3].input.execution_decision.principalAgent.id,'reviewer');assert.equal(rows[3].input.execution_decision.collaborator?.id,'specialist');
     assert.deepEqual(rows[3].metadata.recovery,{status:'intervention',reason:'attempt_limit'});
     assert.equal((await service.config(card)).agent,'reviewer');assert.equal(await readFile(join(root,'fixture.txt'),'utf8'),'preserve this file');
     await service.tick();assert.equal((await db.one('SELECT count(*)::int AS n FROM card_runs WHERE card_id=$1',[card]))?.n,4);

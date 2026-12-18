@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "architecture-operations",
+  "revision": 3,
+  "previousDigest": "46e691ce2656e737b32068d2e173d9d7f136ef80a1f66b6fcc852a7813da8d67",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T21:42:54.009Z",
+  "contentHash": "62976973dbab35c6f5bcfe058143df4e00ec95b87d327b69c3ec1a80caf6b486",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-agent-catalog-review-shared-architecture-operations",
+    "mode": "implementation",
+    "reviewFingerprint": "60545656c59e343c524767f29203c26ded70bc832cc4252d997457c2bed60fe2",
+    "reviewedAt": "2026-12-18T21:42:53.850Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "14d91588f04814d2b84af493300fc8976c06e623d53b36b3d8bf5cd619fa3614",
+    "requirementsHash": "068f190b3bba61e698d42def2bc355d19f682772f42e0518697996562bb8fbd2",
+    "acceptanceHash": "3f57c34827e154a776c9e85354d748ce1c69991c4cbdf2b091a5857840877971",
+    "limitationsHash": "bcd18afc1b62dbeb32f7c53ca59ecaad54f5db29b1bbb0c2bbb29faf8ac7dc2a",
+    "checks": [
+      {
+        "id": "fb6f9a95-7b82-4e52-bf6b-fa906bb81653",
+        "evidenceHash": "51588dd66486519a50bbe01db4f65b2ada4b50cfa8ccc978b1c6abe200a9ff04",
+        "executedAt": "2026-12-18T21:42:53.844Z",
+        "sourceFingerprint": "a4650278d3a003f34750d1f637cdeeb61a6d8704c9031847bf514e49c5366604",
+        "status": "passed"
+      }
+    ],
+    "commit": "a60c067e99ac83d3316324c686bbdb1c6dd55195",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "7529998202f7d2823b68ead12a9ecde133f696ad724830514dabbf9e9bb0f3ee",
+    "runtime": "all-explicit",
+    "commit": "1357b7c31389101c7d700b53afe295fc1bc6b863",
+    "capturedAt": "2026-12-18T19:51:09.322Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "previousHash": "a12e02bb4c5e26b45b6fc6c5a6272f2c25101999125eddd3d6e5a2bb3bc942d8",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture-observation.mjs",
+      "hash": "86e0256a49d07ff56f6f0e03218769323d192811859e8bc59f1e1f5ce78efafc",
+      "previousHash": "86e0256a49d07ff56f6f0e03218769323d192811859e8bc59f1e1f5ce78efafc",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture-observation.test.mjs",
+      "hash": "d20c75d478005c4d47f1df8d5aded2d21bbd6c73c406dd7e6d783466edae9d1e",
+      "previousHash": "d20c75d478005c4d47f1df8d5aded2d21bbd6c73c406dd7e6d783466edae9d1e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "hash": "8e931ae51c4dd042c67d50800b871d77074639d9c5a4d68f6f606fc4be67ff2d",
+      "previousHash": "59302320df38ace6c74e3a8c912aa7432c05996b1c27ca3aa4e64f1bb9a3c1f3",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "hash": "12c15a21269d7d8875a95ef5866a96933ac50138506a10da0d0abc34b13c4ccd",
+      "previousHash": "4f1b7429a329e12073d603cb5d0f94fadde25d17eb0745d993b435e6bdd55d12",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "hash": "51f22b9220d6e4b2613d31a5a6e63a1ef9ddf6116e7084d7fe6c1fa3c7e273b4",
+      "previousHash": "219cee48c4748d527eefad9d779ee4cf05e4402aa5de092fec6731a39f4bcaf9",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "hash": "3360d6645be041133f1315132c9549ad593c6bebf0e9e839f972b70731e69277",
+      "previousHash": "3fcfc5d4781768bf183ba27a187f8b4d4ba052b7173d5f65af00699cd41aa5f2",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/dsr-telemetry.mjs",
+      "hash": "455b3bc3564c3a31d6b30fefca103ace4ebfc740762546e635c915222286cd75",
+      "previousHash": "455b3bc3564c3a31d6b30fefca103ace4ebfc740762546e635c915222286cd75",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge.mjs",
+      "hash": "76b4dde2ada1e02a8e91b7816e1881d3610ce83891ab06a33e6b9b4c8e97a4bd",
+      "previousHash": "2e1b36aadbe90a4455b6bce3417c24911d97dbe24dc84e86f64ab7682bb3c7b7",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/preflight.mjs",
+      "hash": "8b7ce74c326329f513c0920792d705f4873c7c6a6d725208612577648095218e",
+      "previousHash": "8b7ce74c326329f513c0920792d705f4873c7c6a6d725208612577648095218e",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json",
+      "hash": "7f9b672fc3659319cc76927fac3284ac048822bd79c68e13330afd0eba5ed1f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "PSR, DSR, KR, OKE e DA possuem recibos de observação, reconciliação, recuperação ou impacto, conforme a fonte. O Registry atual tem 124 componentes, 246 relações e 25 fluxos, com referências de contratos, versões e histórico; a leitura autenticada verificou as quatro origens operacionais. Relações estruturais e observações de execução possuem evidências distintas.",
+    "A revisão 2 (46e691ce2656e737b32068d2e173d9d7f136ef80a1f66b6fcc852a7813da8d67) preserva integralmente as afirmações e evidências anteriores, com as versões, condições e limitações de cada marco. Os resultados históricos continuam recuperáveis pelo digest e não constituem nova homologação operacional."
+  ],
+  "digest": "0a640147d2ed33963c0c655f3abf8ef02fdc4fb6562588656118a38702b88b1f"
+}

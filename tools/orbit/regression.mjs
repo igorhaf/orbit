@@ -1,6 +1,6 @@
 import {createHash,randomBytes,randomUUID,randomInt} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {existsSync,mkdirSync,mkdtempSync,readdirSync,rmSync,writeFileSync,realpathSync} from 'node:fs';
+import {existsSync,mkdirSync,mkdtempSync,readdirSync,rmSync,readFileSync,writeFileSync,realpathSync} from 'node:fs';
 import {resolve,join,relative,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {run,getVerificationSnapshot} from './verify.mjs';
@@ -8,6 +8,7 @@ import {pg16TestBin,assertPostgres16TestBin} from './pg16-test-bin.mjs';
 
 const digest=value=>createHash('sha256').update(value).digest('hex');
 const groups=['tooling','core','products'];
+const selectableGroups=[...groups,'web','supplemental'];
 const flag=(args,key)=>{const i=args.indexOf(key);return i<0?null:args[i+1];};
 export function regressionPlan(config,args=[]){
   for(let i=0;i<args.length;i++){
@@ -16,10 +17,10 @@ export function regressionPlan(config,args=[]){
     throw new Error('Argumento de regressão inválido.');
   }
   const only=flag(args,'--only'),runtime=flag(args,'--runtime');
-  if(args.includes('--only')&&!groups.includes(only)||args.includes('--runtime')&&!runtime)throw new Error('Escopo de regressão inválido.');
+  if(args.includes('--only')&&!selectableGroups.includes(only)||args.includes('--runtime')&&!runtime)throw new Error('Escopo de regressão inválido.');
   const runtimes=config.runtimes.filter(item=>!runtime||item.id===runtime);
   if(!runtimes.length)throw new Error('Runtime de regressão desconhecido.');
-  if(runtime&&only&&only!=='products')throw new Error('A seleção de runtime aplica-se aos checks de produto.');
+  if(runtime&&only&&!['products','web','supplemental'].includes(only))throw new Error('A seleção de runtime aplica-se aos checks de produto.');
   const selected=only?[only]:runtime?['products']:groups;
   return {groups:selected,runtimes:runtimes.map(({id,app})=>({id,app})),database:'ephemeral-postgresql-unix-socket',concurrency:1};
 }
@@ -36,6 +37,16 @@ export function reportedTestCounts(output){
   return counts;
 }
 
+/** Product-owned units not already covered by npm scripts or the canonical Core gate. */
+export function supplementalApiTests(config,runtime,files,scripts){
+  const prefix=`${runtime.app}/apps/api/`;
+  const declared=new Set(['test','test:integration','test:browser'].flatMap(key=>(scripts[key]??'').match(/src\/[^\s]+\.spec\.ts/g)??[]));
+  const core=config.sharedPackages?.find(item=>item.id==='@orbit/core-source');
+  const canonical=new Set((core?.files??[]).map(file=>file.target.replace(/^apps\/api\//,'')));
+  return [...new Set(files.filter(path=>path.startsWith(prefix)).map(path=>path.slice(prefix.length)))].filter(path=>
+    /^src\/.*\.spec\.ts$/.test(path)&&!/\.(?:postgres|integration|browser)\./.test(path)&&!declared.has(path)&&!canonical.has(path)&&!(runtime.id==='dev'&&path==='src/architecture-observability.spec.ts')).sort();
+}
+
 const bootstrap=`const fs=require('node:fs');const {Pool}=require('pg');const {migrateVersions}=require('./src/migrations.ts');const pool=new Pool({connectionString:process.env.DATABASE_URL});(async()=>{const r=(await pool.query("SELECT current_setting('data_directory') AS data,current_setting('listen_addresses') AS listen,inet_server_addr() AS inet")).rows[0];if(r.data!==process.env.ORBIT_REGRESSION_DATA_DIRECTORY||r.listen!==''||r.inet!==null)throw Error('Ephemeral database identity mismatch');await pool.query(fs.readFileSync('./sql/schema.sql','utf8'));await pool.query(fs.readFileSync('./sql/pre-022-compat.sql','utf8'));await migrateVersions(pool);console.log('Migrations applied',(await pool.query('SELECT count(*)::int n FROM schema_migrations')).rows[0].n);})().then(()=>pool.end()).catch(async e=>{console.error(e.message);await pool.end();process.exitCode=1;});`;
 
 export async function execute(_command,args,{root,config}){
@@ -47,7 +58,10 @@ export async function execute(_command,args,{root,config}){
   const logDirectory=join(root,'.orbit/cache/regression',randomUUID());mkdirSync(logDirectory,{recursive:true,mode:0o700});
   const socket=join(directory,'socket'),data=join(directory,'database');mkdirSync(socket,{mode:0o700});
   const env={PATH:`${dirname(process.execPath)}:${process.env.PATH??'/usr/bin:/bin'}`,TMPDIR:dirname(directory),NODE_ENV:'test',DATABASE_URL:'',ORBIT_TEST_DB_ADMIN_URL:'',DOTENV_CONFIG_PATH:join(directory,'fixture.env'),ORBIT_API_ENV_FILE:join(directory,'fixture.env'),ORBIT_BACKUP_DIR:join(directory,'backups'),ORBIT_SECRET_KEY:randomBytes(32).toString('hex'),JWT_SECRET:randomBytes(32).toString('hex'),ORBIT_SECRET_KEY_PREVIOUS:'',ORBIT_CONTEXT_COMPILER_ENABLED:'0',ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED:'0',ORBIT_KNOWLEDGE_SEMANTIC_ENABLED:'0',ORBIT_DISCOVERY_JOURNAL_ENABLED:'0',ORBIT_AI_EMBEDDINGS_ENABLED:'false',ORBIT_TEST_DB_HOST:'localhost',ORBIT_SELENIUM_DB_HOST:'localhost'};
-  writeFileSync(env.DOTENV_CONFIG_PATH,'',{mode:0o600});
+  env.ORBIT_WEB_ENV_FILE=join(directory,'fixture-web.env');
+  env.ORBIT_TEST_PG_BINDIR=process.env.ORBIT_TEST_PG_BINDIR||pg16TestBin();
+  env.ORBIT_CONFIG_BACKUP_PATHS='';
+  for(const file of [env.DOTENV_CONFIG_PATH,env.ORBIT_WEB_ENV_FILE])writeFileSync(file,'',{mode:0o600});
   for(const prefix of ['ORBIT_CONTEXT_BRIDGE_','ORBIT_CARD_CONTEXT_BRIDGE_'])for(const suffix of ['ENABLED','KNOWLEDGE_ENABLED','CODEX_ENABLED','HISTORY_ENABLED'])env[prefix+suffix]='0';
   let pgBin,started=false;const steps=[];
   const record=(id,status,reason)=>{steps.push({id,status,reason});};
@@ -58,6 +72,19 @@ export async function execute(_command,args,{root,config}){
     steps.push({id,status:result.exitCode===0&&!result.timedOut?'passed':'failed',exitCode:result.exitCode,elapsedMs:result.elapsedMs,timedOut:result.timedOut,counts:reportedTestCounts(result.output),log:relative(root,log),outputHash:digest(result.output)});
     return result.exitCode===0&&!result.timedOut;
   };
+  const webUnit=async runtime=>{
+    const app=join(root,runtime.app);
+    const files=execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z','--',`${runtime.app}/apps/web`],{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024});
+    const tests=[...new Set(files.split('\0').filter(path=>/\.spec\.tsx?$/.test(path)&&existsSync(join(root,path))).map(path=>relative(app,join(root,path))))].sort();
+    if(tests.length)await step(`${runtime.id}-web-unit`,[process.execPath,'--import','tsx','--test','--test-concurrency=1',...tests],app,{ORBIT_TEST_RUNTIME:runtime.id,TSX_TSCONFIG_PATH:'apps/web/tsconfig.json'});
+  };
+  const apiSupplemental=async(runtime,overrides={})=>{
+    const api=join(root,runtime.app,'apps/api');
+    const files=execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z','--',`${runtime.app}/apps/api/src`],{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024}).split('\0').filter(path=>path&&existsSync(join(root,path)));
+    const scripts=JSON.parse(readFileSync(join(api,'package.json'),'utf8')).scripts??{};
+    const tests=supplementalApiTests(config,runtime,files,scripts);
+    if(tests.length)await step(`${runtime.id}-api-supplemental`,[process.execPath,'--import','tsx','--test','--test-concurrency=1',...tests],api,{...overrides,ORBIT_TEST_RUNTIME:runtime.id});
+  };
   const forge=config.runtimes.find(item=>item.id==='dev');
   try{
     if(plan.groups.includes('tooling')){
@@ -65,7 +92,14 @@ export async function execute(_command,args,{root,config}){
         await step('tooling',[process.execPath,'--import',join(root,forge.app,'node_modules/tsx/dist/loader.mjs'),'--test','--test-concurrency=1',...tests],root,{ORBIT_TEST_RUNTIME:'dev',ORBIT_TEST_PG16_BIN:bin},900_000);
       }catch(error){record('tooling','blocked',error.message);}
     }
-    if(plan.groups.includes('core'))await step('core',[process.execPath,'tools/orbit/cli.mjs','core','verify','--run'],root,{},900_000);
+    if(plan.groups.includes('core')){
+      // Core fixtures configure the legacy bridge flags themselves. Remove the
+      // more specific overrides so the tested fallback path is reachable.
+      const bridgeOverrides=Object.fromEntries(['ENABLED','KNOWLEDGE_ENABLED','CODEX_ENABLED','HISTORY_ENABLED'].map(suffix=>['ORBIT_CARD_CONTEXT_BRIDGE_'+suffix,undefined]));
+      await step('core',[process.execPath,'tools/orbit/cli.mjs','core','verify','--run'],root,bridgeOverrides,900_000);
+    }
+    if(plan.groups.includes('web'))for(const runtime of plan.runtimes)await webUnit(runtime);
+    if(plan.groups.includes('supplemental'))for(const runtime of plan.runtimes)await apiSupplemental(runtime);
     if(plan.groups.includes('products')){
       try{
         pgBin=realpathSync(process.env.ORBIT_TEST_PG_NATIVE_BIN||execFileSync('pg_config',['--bindir'],{encoding:'utf8',timeout:5000}).trim());
@@ -84,15 +118,19 @@ export async function execute(_command,args,{root,config}){
             if(!await step(`${runtime.id}-${suite}-migrations`,[process.execPath,'--import','tsx','-e',bootstrap],api,testEnv,150_000)){record(`${runtime.id}-${suite}`,'blocked','Disposable schema initialization failed.');continue;}
             await step(`${runtime.id}-${suite}`,suite==='unit'?['npm','test']:['npm','run','test:integration'],api,testEnv);
             if(suite==='unit'&&runtime.id==='dev'&&existsSync(join(api,'src/architecture-observability.spec.ts')))await step('forge-oam',[process.execPath,'--import','tsx','--test','--test-concurrency=1','src/architecture-observability.spec.ts'],api,testEnv);
+            if(suite==='unit')await apiSupplemental(runtime,testEnv);
           }
+          await webUnit(runtime);
           for(const part of ['api','web'])await step(`${runtime.id}-${part}-typecheck`,[process.execPath,join(app,'node_modules/typescript/bin/tsc'),'--noEmit','--incremental','false','-p','tsconfig.json'],join(app,`apps/${part}`),{ORBIT_TEST_RUNTIME:runtime.id});
           await step(`${runtime.id}-lint`,['npm','run','lint'],app,{ORBIT_TEST_RUNTIME:runtime.id});
         }
       }catch(error){record('products','blocked',String(error.message??error).split('\n')[0]);}
     }
   }finally{
-    if(pgBin&&(started||existsSync(join(data,'postmaster.pid'))))execFileSync(join(pgBin,'pg_ctl'),['-D',data,'-w','stop','-m','fast'],{cwd:directory,stdio:'pipe',timeout:60000});
-    rmSync(directory,{recursive:true,force:true});
+    try{
+      if(pgBin&&(started||existsSync(join(data,'postmaster.pid'))))execFileSync(join(pgBin,'pg_ctl'),['-D',data,'-w','stop','-m','fast'],{cwd:directory,stdio:'pipe',timeout:60000});
+      rmSync(directory,{recursive:true,force:true});
+    }catch{record('fixture-cleanup','failed',`Disposable PostgreSQL cleanup failed; inspect ${directory}`);}
   }
   const after=getVerificationSnapshot(root,scopes);
   const receipt={schemaVersion:1,operation:'regression',...plan,sourceBefore:before,sourceAfter:after,sourcesStable:before===after,steps,ok:before===after&&steps.every(item=>item.status==='passed'),finishedAt:new Date().toISOString()};

@@ -1,0 +1,79 @@
+{
+  "status": "implemented-and-tested",
+  "capturedAt": "2026-12-18T21:04:25.324378+00:00",
+  "policyTests": {
+    "pass": 20,
+    "fail": 0,
+    "skipped": 0
+  },
+  "logSha256": {
+    "policy": "7c30701e4755a374e8d73b8e125601a7baf523c32a683ddf2a4f77f30b5079e4",
+    "queue": "8f4e1f1aa8891006c6cf36767ca0ab48d9dbfab8f57fd2c8cd7fd1419f43a23c",
+    "tooling": "9ca88be9806c6a02bb1b7c64812cb718914f5c0f784ff6366593c724f30c3c84"
+  },
+  "executionEvidence": [
+    "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+    "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+    "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+    "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
+    "Data Doc/GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json"
+  ],
+  "items": [
+    {
+      "id": "18",
+      "contract": "ARP",
+      "evidence": [
+        "packages/orbit-core/src/execution/agent-resolution.spec.ts",
+        "packages/orbit-core/src/execution/agent-resolution-policy.ts",
+        "packages/orbit-core/src/execution/agent-resolution.ts",
+        "packages/orbit-core/src/execution/execution-decision.ts",
+        "packages/orbit-core/src/execution/execution.service.ts"
+      ],
+      "verified": "Estratégias manual, regra determinística autorizada, semântica opcional, anterior, padrão e fallback; precedência e interrupção, configuração por quadro, agente principal fixado e recibos de decisão. A recuperação real em fila isolada convoca especialista autorizado linearmente.",
+      "limitations": "Sugestão semântica testada com adaptador controlado; o provedor local foi avaliado em provas separadas."
+    },
+    {
+      "id": "19",
+      "contract": "Model Router",
+      "evidence": [
+        "packages/orbit-core/src/execution/model-router.ts",
+        "packages/orbit-core/src/execution/model-router.spec.ts",
+        "packages/orbit-core/src/execution/token-budget.ts",
+        "packages/orbit-core/src/execution/execution-decision.ts",
+        "packages/orbit-core/src/execution/execution-recovery.ts"
+      ],
+      "verified": "Catálogo dinâmico, capacidade por ação, janela, preços conhecidos, teto de custo e histórico como desempate; escolha manual independente do agente. Insuficiência exige evidência de capacidade vinculada a material e configuração; o teste persistido confirmou escalonamento sem alteração do principal.",
+      "limitations": "Duas execuções reais comparáveis registradas em marco anterior. A falha de capacidade nova é controlada na fixture; nenhum preço desconhecido foi inventado."
+    },
+    {
+      "id": "23",
+      "contract": "Execution Orchestrator",
+      "evidence": [
+        "packages/orbit-core/src/execution/execution.service.ts",
+        "packages/orbit-core/src/execution/execution-decision.ts",
+        "packages/orbit-core/src/execution/run-repository.ts",
+        "packages/orbit-core/src/execution/execution.integration.spec.ts",
+        "packages/orbit-core/src/execution/execution-recovery.ts"
+      ],
+      "verified": "O ciclo combina decisão de planejamento selada antes do despacho, status queued/running/success/failed/cancelled, etapas de contexto, recursos, espera física, executor, verification e result, e estado de intervenção persistido no recibo de recuperação. Lock, revisão, condição de proprietário, chave idempotente e transações garantem rastreio e controle de concorrência. A fila PostgreSQL executou quatro tentativas e encerrou no limite.",
+      "limitations": "A máquina conserva status e etapa originais compatíveis; intervenção agrega o estado de recuperação à falha terminal e usa novo run para retomar, sem sobrescrever o anterior."
+    },
+    {
+      "id": "30",
+      "contract": "Infraestrutura de execução",
+      "evidence": [
+        "packages/orbit-core/src/execution/workspace-run-repository.ts",
+        "packages/orbit-core/src/execution/workspace-coordinator.ts",
+        "packages/orbit-core/src/execution/isolated-checkout.ts",
+        "packages/orbit-core/src/execution/workspace-process.ts",
+        "packages/orbit-core/src/execution/run-repository.ts",
+        "packages/orbit-core/src/execution/context-manifest.ts",
+        "packages/orbit-core/src/execution/codex-executor.ts",
+        "packages/orbit-core/src/execution/execution-recovery.ts",
+        "packages/orbit-core/src/execution/token-budget.ts"
+      ],
+      "verified": "Filas e workers, Git/worktrees e exclusividade física, subprocessos supervisionados, progresso e logs com cursor, cancelamento, checkpoints de manifestos/etapas persistidos, limites de orçamento/tempo, recuperação por nova tentativa a partir de evidência selada, idempotência e auditoria. A regressão anterior comprovou worktrees e coordenação em PostgreSQL e repositórios sintéticos; o teste da recuperação percorreu diagnóstico, retry, escalonamento, especialista e intervenção.",
+      "limitations": "Checkpoints são evidência imutável de contexto e estado de execução; não retomam arbitrariamente um processo morto no meio da etapa. Efeitos não verificados, conflitos e falhas desconhecidas encaminham intervenção."
+    }
+  ]
+}

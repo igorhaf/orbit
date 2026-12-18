@@ -56,6 +56,8 @@ if(process.argv.includes('--dictionary')){
   const code=node.codeDependencyEvidence;
   if(code){
     lines.push(`${detail}- Dependências de código observadas: ${code.files} arquivos no escopo, ${code.incoming} entradas, ${code.outgoing} saídas e ${code.internal} relações internas.\n`);
+    for(const group of code.componentDependencies||[])lines.push(`${detail}  - ${group.componentIds.map(label).join(' / ')} (${group.kind}): ${group.count} referências${group.componentIds.length>1?' com mais de um componente possível':''}.\n`);
+    lines.push(`${detail}  - Referências sem componente individual associado: ${code.unmappedDependencies??'indisponível'}.\n`);
     for(const edge of [...code.outgoingSample,...code.incomingSample])lines.push(`${detail}  - \`${edge.from}\` → \`${edge.to}\` (${edge.kind}).\n`);
     const contracts=code.publicContracts;
     if(contracts){
@@ -71,6 +73,7 @@ if(process.argv.includes('--dictionary')){
       lines.push(`${detail}- Restrições observadas nas declarações: ${contracts.plugins?'As definições observadas registram dependências, permissões, schemas e eventos quando declarados; a disponibilidade efetiva usa o registry e as políticas do host.':'As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.'}\n`);
     }
   }
+  lines.push(`${detail}- Inventário de fontes: \`${node.history.find(item=>item.kind==='source-inventory')?.reference||'indisponível'}\`.\n`);
   lines.push(`${detail}- Métricas disponíveis: ${node.instrumentation.components.length?'OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.':'Sem vínculo de telemetria individual registrado.'}\n`);
   for(const child of node.children)render(nodes[child],[...ancestors,node.label]);
  };

@@ -411,7 +411,8 @@ export async function execute(command, args, context) {
     pkg.version = parts.join('.'); metadata.version = pkg.version;
     const written = args.includes('--write');
     if (written) { atomic(path, json(metadata)); atomic(configPath, json(config)); }
-    return { ok: true, package: id, previous, next: pkg.version, written, nextStep: 'shared sync --write, then shared check and impact' };
+    const refresh = ['@orbit/core-source','@orbit/ui-source'].includes(id) ? ', core refresh-scaffold --write' : '';
+    return { ok: true, package: id, previous, next: pkg.version, written, nextStep: `shared sync --write${refresh}, then shared check and impact` };
   }
   if (!['check', 'sync'].includes(operation)) throw new Error('Use shared audit, check, sync or bump; run shared --help for usage.');
   const selectedIndex = args.indexOf('--runtime');

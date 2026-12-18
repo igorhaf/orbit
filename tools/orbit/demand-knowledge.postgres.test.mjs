@@ -107,7 +107,7 @@ test('Cards dependency knowledge is scoped, versioned and recovered by OKE and B
         assert.ok(impact.impact.some((r) => r.sourceId === 'demand-dependency:' + cards.root));
         assert.ok(!impact.impact.some((r) => r.sourceId === 'demand-dependency:' + cards.informative));
         const identity = { runtimeId: catalog.candidates[0].source.scope.runtimeId, projectId, workspaceId: group, actorId: actor, queue: 'card_runs', runId: 'fixture-run', cardId: cards.root, cardRevision: 2, executor: 'codex', executionType: 'card_execution' };
-        const flags = ['ORBIT_CONTEXT_COMPILER_ENABLED', 'ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED', 'ORBIT_CONTEXT_BRIDGE_ENABLED', 'ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED', 'ORBIT_CONTEXT_BRIDGE_CODEX_ENABLED', 'ORBIT_KNOWLEDGE_SEMANTIC_ENABLED'];
+        const flags = ['ORBIT_CONTEXT_COMPILER_ENABLED', 'ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED', 'ORBIT_CONTEXT_BRIDGE_ENABLED', 'ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED', 'ORBIT_CONTEXT_BRIDGE_CODEX_ENABLED', 'ORBIT_CARD_CONTEXT_BRIDGE_ENABLED', 'ORBIT_CARD_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED', 'ORBIT_CARD_CONTEXT_BRIDGE_CODEX_ENABLED', 'ORBIT_KNOWLEDGE_SEMANTIC_ENABLED'];
         const saved = Object.fromEntries(flags.map(key => [key, process.env[key]]));
         t.after(() => { for (const [key, value] of Object.entries(saved)) {
             if (value === undefined)
@@ -115,7 +115,7 @@ test('Cards dependency knowledge is scoped, versioned and recovered by OKE and B
             else
                 process.env[key] = value;
         } });
-        Object.assign(process.env, { ORBIT_CONTEXT_COMPILER_ENABLED: '1', ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED: '1', ORBIT_CONTEXT_BRIDGE_ENABLED: '1', ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED: '1', ORBIT_CONTEXT_BRIDGE_CODEX_ENABLED: '0', ORBIT_KNOWLEDGE_SEMANTIC_ENABLED: '0' });
+        Object.assign(process.env, { ORBIT_CONTEXT_COMPILER_ENABLED: '1', ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED: '1', ORBIT_CONTEXT_BRIDGE_ENABLED: '1', ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED: '1', ORBIT_CONTEXT_BRIDGE_CODEX_ENABLED: '0', ORBIT_CARD_CONTEXT_BRIDGE_ENABLED: '1', ORBIT_CARD_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED: '1', ORBIT_CARD_CONTEXT_BRIDGE_CODEX_ENABLED: '0', ORBIT_KNOWLEDGE_SEMANTIC_ENABLED: '0' });
         const retrievalBefore = captureCount;
         const compiler = defaultContextCompilerPolicy(), retrieval = await prepareProjectKnowledge({ ...options, scope: identity, compilerPolicy: compiler, policy: defaultKnowledgeRetrievalPolicy(), card: { id: cards.root, card_revision: 2, title: 'Calendário', description: 'ferrugemvioleta' } });
         assert.ok(retrieval.sources.some((s) => s.resourceId === cards.transitive));

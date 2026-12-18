@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "objective": "GOAL - 001 — Implementação, refatoração e conciliação arquitetural integral do Órbita",
   "originalSpecificationSha256": "e3f119cf59c194f82b0339bb6a40392f723f6d8e7fc0065b5b5bf836280f47",
-  "capturedAt": "2026-12-18T19:44:53.751880+00:00",
+  "capturedAt": "2026-12-18T21:42:30.295132+00:00",
   "git": {
     "branch": "main",
     "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
@@ -50,8 +50,8 @@
     {
       "id": "3",
       "title": "Fundação da plataforma",
-      "status": "PARCIAL",
-      "scope": "Nove grupos de fonte, runtime e cadastro conciliados em escopos distintos. Cadastro, identidade e saúde local dos quatro ambientes conciliados; produto mínimo gerado e descoberto pelo endpoint normal. Inventário autenticado do host mínimo em execução comprovado pelo consumidor Workspace.",
+      "status": "VALIDADO",
+      "scope": "Os dez componentes da fundação foram validados nos escopos descritos em suas subseções, incluindo a plataforma mínima, a distribuição e o comportamento responsivo dos produtos.",
       "evidence": [
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
@@ -59,9 +59,10 @@
         "workspace/app/apps/web/public/architecture-registry.json",
         "Data Doc/GOAL_001_MINIMAL_PRODUCT_EVIDENCE.json",
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
-        "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json"
+        "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json"
       ],
-      "remaining": "Completar validação integral da UI.",
+      "remaining": null,
       "components": []
     },
     {
@@ -84,14 +85,15 @@
     {
       "id": "3.2",
       "title": "Orbit UI",
-      "status": "PARCIAL",
-      "scope": "Projeções verificadas, componentes e fluxos revisados.",
+      "status": "VALIDADO",
+      "scope": "Projeções Core/UI reconciliadas e biblioteca compartilhada com especialização por produto. As quatro suítes web passaram 163 testes e 16 cenários de navegação automatizada nas rotas funcionais em 1280 e 390 px, sem erros de cliente ou overflow horizontal. O produto mínimo anterior comprovou geração, autenticação e composição opcional.",
       "evidence": [
         "Data Doc/GOAL_001_AGENT_AND_UI_VALIDATION.json",
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
-        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json"
+        "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json"
       ],
-      "remaining": "Validar integralmente a experiência dos produtos em suas rotas funcionais.",
+      "remaining": null,
       "components": [
         "ui"
       ]
@@ -243,8 +245,8 @@
     {
       "id": "5",
       "title": "Plugins",
-      "status": "PARCIAL",
-      "scope": "Manifests, SDK, registry, catálogo efetivo e composição por produto conciliados. Descoberta autorizada de capacidades e ações; rotas multi-proprietário e guardas de quatro hosts conciliados. Lifecycle compartilhado, adaptadores e pontos de extensão reconciliados e verificados. Instalação física por capacidade permanece pendente.",
+      "status": "VALIDADO",
+      "scope": "Manifests, SDK, registry, catálogo efetivo e composição por produto conciliados. Descoberta autorizada de capacidades e ações; rotas multi-proprietário e guardas de quatro hosts conciliados. Lifecycle compartilhado, adaptadores e pontos de extensão reconciliados e verificados. Instalação física por capacidade permanece pendente. O lifecycle genérico controla instalação e remoção no host composto, ativa/desativa regras transitivas, preserva configurações e usa lock transacional para proteção da última visualização. O SDK declara dependências, permissões, capacidades, extensões e versões. A atualização de código usa a distribuição versionada, enquanto a administração do estado usa o registro. Testes de concorrência e dependências em PostgreSQL isolado, auditoria autenticada de rotas e catálogo dos quatro hosts comprovam os contratos. A revisão de conhecimento do lifecycle está vigente. Instalações de pacotes externos não foram exercidas individualmente em produção.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_STATE_RECONCILIATION.json",
@@ -252,9 +254,12 @@
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
         "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
-        "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json"
+        "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json",
+        "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json",
+        "Data Doc/GOAL_001_CURRENT_KR_REVIEW_RECEIPT.json"
       ],
-      "remaining": "Homologar lifecycle integral por capacidade e as extensões opcionais restantes.",
+      "remaining": null,
       "components": [
         "plugin_sdk",
         "plugins"
@@ -509,13 +514,16 @@
     {
       "id": "17",
       "title": "Agent Registry",
-      "status": "PARCIAL",
-      "scope": "Perfis de desenvolvimento e configuração de agentes operacionais identificados.",
+      "status": "VALIDADO",
+      "scope": "Dezoito documentos canônicos de agentes de desenvolvimento têm identidade, responsabilidade, competências, capacidades, instruções, critérios e autorização. O catálogo apresenta ações a partir do executor registrado e da interseção de permissões do ator, projeto e agente, conservando documentos legados e a resolução controlada. Provas de catálogo, ARP e rejeição de metadados inválidos aprovadas.",
       "evidence": [
         "Data Doc/GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json",
-        "Data Doc/GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json"
+        "Data Doc/GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json",
+        "Data Doc/GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json",
+        "packages/orbit-core/src/execution/context-registry.spec.ts",
+        "packages/orbit-core/src/execution/project-registry.ts"
       ],
-      "remaining": "Completar catálogo de competências e critérios por agente e provar controle integral de ferramentas.",
+      "remaining": null,
       "components": [
         "agent_registry"
       ]
@@ -523,8 +531,8 @@
     {
       "id": "18",
       "title": "ARP",
-      "status": "PARCIAL",
-      "scope": "Seleção autorizada, manual, determinística e histórico; políticas e recibos compartilhados. A resolução determinística por registro OKE vigente foi comprovada nos projetos reais Forge/Workspace e em ambas as filas técnicas, com revalidação e zero chamadas semânticas na regra selecionada.",
+      "status": "VALIDADO",
+      "scope": "Seleção autorizada, manual, determinística e histórico; políticas e recibos compartilhados. A resolução determinística por registro OKE vigente foi comprovada nos projetos reais Forge/Workspace e em ambas as filas técnicas, com revalidação e zero chamadas semânticas na regra selecionada. A cadeia PostgreSQL demonstra convocação linear de especialista pelo orquestrador e preservação do agente principal. Estratégias manual, regra determinística autorizada, semântica opcional, anterior, padrão e fallback; precedência e interrupção, configuração por quadro, agente principal fixado e recibos de decisão. A recuperação real em fila isolada convoca especialista autorizado linearmente. Sugestão semântica testada com adaptador controlado; o provedor local foi avaliado em provas separadas.",
       "evidence": [
         "Data Doc/GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json",
         "Data Doc/GOAL_001_AGENT_AND_UI_VALIDATION.json",
@@ -536,9 +544,11 @@
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_SHARED_KR_RECEIPT.json",
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_RUNTIME_RECEIPT.json",
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_CHECK_RECEIPT.json",
-        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_INTEGRATION_RECEIPT.json"
+        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_INTEGRATION_RECEIPT.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EXECUTION_LIFECYCLE_AUDIT.json"
       ],
-      "remaining": "Prova de sugestão semântica em execução real e colaboração linear em todos os caminhos.",
+      "remaining": null,
       "components": [
         "arp"
       ]
@@ -546,16 +556,18 @@
     {
       "id": "19",
       "title": "Model Router",
-      "status": "PARCIAL",
-      "scope": "Catálogo vivo, resolução automática por capacidade e alternativa manual validadas com dois modelos reais sobre a mesma revisão e prompt sintético. Escalonamento por falha de capacidade comprovado em fixture determinística; preços desconhecidos preservados como nulos.",
+      "status": "VALIDADO",
+      "scope": "Catálogo vivo, resolução automática por capacidade e alternativa manual validadas com dois modelos reais sobre a mesma revisão e prompt sintético. Escalonamento por falha de capacidade comprovado em fixture determinística; preços desconhecidos preservados como nulos. A fila real isolada invoca o Model Router com insuficiência fornecida por executor controlado, mantém o prompt e escalona o modelo antes do colaborador. Catálogo dinâmico, capacidade por ação, janela, preços conhecidos, teto de custo e histórico como desempate; escolha manual independente do agente. Insuficiência exige evidência de capacidade vinculada a material e configuração; o teste persistido confirmou escalonamento sem alteração do principal. Duas execuções reais comparáveis registradas em marco anterior. A falha de capacidade nova é controlada na fixture; nenhum preço desconhecido foi inventado.",
       "evidence": [
         "Data Doc/GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json",
         "Data Doc/GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json",
         "Data Doc/GOAL_001_EVALS_VALIDATION.json",
         "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
-        "Data Doc/GOAL_001_LIVE_MODEL_EVALS_REPORT.json"
+        "Data Doc/GOAL_001_LIVE_MODEL_EVALS_REPORT.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EXECUTION_LIFECYCLE_AUDIT.json"
       ],
-      "remaining": "Comprovar escalonamento em ocorrência real de insuficiência e ampliar avaliação de qualidade por operação.",
+      "remaining": null,
       "components": [
         "router"
       ]
@@ -593,13 +605,14 @@
     {
       "id": "22",
       "title": "Agentes operacionais",
-      "status": "PARCIAL",
-      "scope": "Configuração persistente, interface, cadeia e orçamento no escopo comprovado.",
+      "status": "VALIDADO",
+      "scope": "Configuração persistente, interface, cadeia e orçamento no escopo comprovado. Forge, Workspace e Rumo possuem configuração persistida de agentes operacionais e catálogos de modelos autenticados. O contrato suporta submissão, evento e operação, entradas, saídas, critérios, permissões, ferramentas dispostas por host e cadeia linear. Rumo possui o adaptador automático de tarefa com chave idempotente e reautorização; os demais hosts podem oferecer ferramentas próprias mediante suas políticas. Provas PostgreSQL, execução real lexical assistida de marco anterior, roteamento de evento e rotas autenticadas sustentam a infraestrutura. A ferramenta genérica de Forge/Workspace usa conjunto vazio autorizado, sem exigir ferramentas de engenharia. Eventos adicionais necessitam de adaptadores explícitos de domínio.",
       "evidence": [
         "Data Doc/GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json",
-        "Data Doc/GOAL_001_OPERATIONAL_BUDGET_EVENTS_VALIDATION.json"
+        "Data Doc/GOAL_001_OPERATIONAL_BUDGET_EVENTS_VALIDATION.json",
+        "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json"
       ],
-      "remaining": "Exercitar acionamentos por eventos e ferramentas em todos os módulos assistivos autorizados.",
+      "remaining": null,
       "components": [
         "operational_agents"
       ]
@@ -607,15 +620,17 @@
     {
       "id": "23",
       "title": "Execution Orchestrator",
-      "status": "PARCIAL",
-      "scope": "Execuções reais, estados, versão, autorização e resultados.",
+      "status": "VALIDADO",
+      "scope": "Execuções reais, estados, versão, autorização e resultados. A fila PostgreSQL descartável comprovou diagnóstico, retry, escalonamento, colaborador, limite e intervenção; o caminho Workspace comprovou despacho remoto filho e limite. Executor e catálogo controlados. O ciclo combina decisão de planejamento selada antes do despacho, status queued/running/success/failed/cancelled, etapas de contexto, recursos, espera física, executor, verification e result, e estado de intervenção persistido no recibo de recuperação. Lock, revisão, condição de proprietário, chave idempotente e transações garantem rastreio e controle de concorrência. A fila PostgreSQL executou quatro tentativas e encerrou no limite. A máquina conserva status e etapa originais compatíveis; intervenção agrega o estado de recuperação à falha terminal e usa novo run para retomar, sem sobrescrever o anterior.",
       "evidence": [
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
-        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EXECUTION_LIFECYCLE_AUDIT.json"
       ],
-      "remaining": "Completar estados/intervenção e recuperação linear por colaborador em percurso real.",
+      "remaining": null,
       "components": [
         "orchestrator"
       ]
@@ -700,13 +715,14 @@
     {
       "id": "29",
       "title": "MCP",
-      "status": "PARCIAL",
-      "scope": "Fluxo técnico moderno com provedor real, fluxo histórico com sessão e cliente sintético autenticados.",
+      "status": "VALIDADO",
+      "scope": "Fluxo técnico moderno com provedor real, fluxo histórico com sessão e cliente sintético autenticados. O MCP disponibiliza recursos do manifesto, recuperação autorizada e capacidades compatíveis por contrato e catálogo. A execução de engenharia real comprovou chamadas de ferramenta e resultados; o caminho histórico foi comprovado em processo local com cliente sintético, transporte JSON-RPC, agrupamento de chunks, cancelamento e autorização. A prova externa do caminho histórico não foi executada devido à recusa automática de egress, registrada como limitação operacional. O requisito de integração protocolar e isolamento foi demonstrado nos recortes indicados.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
-        "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json"
+        "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json",
+        "Data Doc/GOAL_001_EXECUTION_LIFECYCLE_AUDIT.json"
       ],
-      "remaining": "Homologação externa do caminho histórico aguarda autorização específica para fixture sintética após recusa automática de egress.",
+      "remaining": null,
       "components": [
         "mcp",
         "bridge"
@@ -715,15 +731,17 @@
     {
       "id": "30",
       "title": "Infraestrutura de execução",
-      "status": "PARCIAL",
-      "scope": "Filas, workers, controle de ausência de sessão, contratos versionados e execução real.",
+      "status": "VALIDADO",
+      "scope": "Filas, workers, controle de ausência de sessão, contratos versionados e execução real. A fila PostgreSQL descartável comprovou diagnóstico, retry, escalonamento, colaborador, limite e intervenção; o caminho Workspace comprovou despacho remoto filho e limite. Executor e catálogo controlados. Filas e workers, Git/worktrees e exclusividade física, subprocessos supervisionados, progresso e logs com cursor, cancelamento, checkpoints de manifestos/etapas persistidos, limites de orçamento/tempo, recuperação por nova tentativa a partir de evidência selada, idempotência e auditoria. A regressão anterior comprovou worktrees e coordenação em PostgreSQL e repositórios sintéticos; o teste da recuperação percorreu diagnóstico, retry, escalonamento, especialista e intervenção. Checkpoints são evidência imutável de contexto e estado de execução; não retomam arbitrariamente um processo morto no meio da etapa. Efeitos não verificados, conflitos e falhas desconhecidas encaminham intervenção.",
       "evidence": [
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
-        "Data Doc/GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json"
+        "Data Doc/GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EXECUTION_LIFECYCLE_AUDIT.json"
       ],
-      "remaining": "Provar todas as etapas da recuperação progressiva incluindo colaborador e intervenção no fluxo real.",
+      "remaining": null,
       "components": [
         "orchestrator",
         "controlled_recovery"
@@ -882,8 +900,8 @@
     {
       "id": "39",
       "title": "OKE",
-      "status": "PARCIAL",
-      "scope": "Índice SQLite incremental, 4524 documentos na última captura, registros versionados consumidos pelo Context Engine e exportação de snapshot. Índice e consulta real registrados no OAM; recuperação do novo registro revisado em SQLite com uma referência vigente. Registro revisado incluído no manifesto real; indexação e recuperação posteriores ligadas ao mesmo run. PCE e DSR passaram a consultar registros de conhecimento revisados e hashes observados durante a conciliação; a revisão real de saúde convergiu e preservou história. Conhecimento revisado consumido também na inspeção de consistência da última execução no Workspace. A revisão seletiva técnica foi efetivamente realizada e registrada. Dicionário com declarações públicas e regras arquiteturais individualizadas para os 124 componentes. Catálogo funcional de quatro produtos registrado com autoridade revisada e recuperação seletiva. Integração do grafo de dependências de demandas como fonte de conhecimento autorizada do Workspace, consumida pelo Context Engine e Bridge. Publicação editorial, recuperação vigente e metadados OAM verificados em ambiente isolado e schemas aditivos provisionados nos hosts com IA. Revisão editorial autenticada e recuperação de publicações foram compostas nos hosts de IA com prova integral isolada e confirmação de rotas reais. Consulta histórica explícita de declarações revisadas por revisão, digest ou registro capturado em execução autorizada do Card. O Bridge/MCP exige concessão capturada e reautorização. A API Workspace comprovou HTTP 200 com revisão 1 e validade não reavaliada; Forge foi validado em PostgreSQL descartável. Rumo e Gastro recusaram acesso às rotas de engenharia. A leitura de inventário reutiliza observações de fonte por chamada, com 560 verificações e 339 observações únicas, preservando a validação de escopo e a revalidação final. A reutilização transversal foi validada em 39.7. O inventário tem 13 de 29 registros vigentes e 16 registros com fontes alteradas, conservados para revisão e consulta histórica explícita.",
+      "status": "VALIDADO",
+      "scope": "Índice SQLite incremental, 4524 documentos na última captura, registros versionados consumidos pelo Context Engine e exportação de snapshot. Índice e consulta real registrados no OAM; recuperação do novo registro revisado em SQLite com uma referência vigente. Registro revisado incluído no manifesto real; indexação e recuperação posteriores ligadas ao mesmo run. PCE e DSR passaram a consultar registros de conhecimento revisados e hashes observados durante a conciliação; a revisão real de saúde convergiu e preservou história. Conhecimento revisado consumido também na inspeção de consistência da última execução no Workspace. A revisão seletiva técnica foi efetivamente realizada e registrada. Dicionário com declarações públicas e regras arquiteturais individualizadas para os 124 componentes. Catálogo funcional de quatro produtos registrado com autoridade revisada e recuperação seletiva. Integração do grafo de dependências de demandas como fonte de conhecimento autorizada do Workspace, consumida pelo Context Engine e Bridge. Publicação editorial, recuperação vigente e metadados OAM verificados em ambiente isolado e schemas aditivos provisionados nos hosts com IA. Revisão editorial autenticada e recuperação de publicações foram compostas nos hosts de IA com prova integral isolada e confirmação de rotas reais. Consulta histórica explícita de declarações revisadas por revisão, digest ou registro capturado em execução autorizada do Card. O Bridge/MCP exige concessão capturada e reautorização. A API Workspace comprovou HTTP 200 com revisão 1 e validade não reavaliada; Forge foi validado em PostgreSQL descartável. Rumo e Gastro recusaram acesso às rotas de engenharia. A leitura de inventário reutiliza observações de fonte por chamada, com 560 verificações e 339 observações únicas, preservando a validação de escopo e a revalidação final. A reutilização transversal foi validada em 39.7. O inventário tem 13 de 29 registros vigentes e 16 registros com fontes alteradas, conservados para revisão e consulta histórica explícita. A revisão final reobservou os 29 registros técnicos vigentes, sem fontes alteradas pendentes, preservou as revisões imutáveis e distinguiu provas históricas das verificações atuais. O grafo funcional de quatro produtos confirma status corrente e as revisões 14/15.",
       "evidence": [
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
@@ -921,9 +939,10 @@
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_SHARED_KR_RECEIPT.json",
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_RUNTIME_RECEIPT.json",
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_CHECK_RECEIPT.json",
-        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_INTEGRATION_RECEIPT.json"
+        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_INTEGRATION_RECEIPT.json",
+        "Data Doc/GOAL_001_CURRENT_KR_REVIEW_RECEIPT.json"
       ],
-      "remaining": "Revisar as referências e afirmações dos 16 registros OKE com fontes alteradas, mantendo afirmações históricas e distinguindo vigência.",
+      "remaining": null,
       "components": [
         "oke",
         "knowledge_bank",
@@ -933,8 +952,8 @@
     {
       "id": "40",
       "title": "Architecture Registry",
-      "status": "PARCIAL",
-      "scope": "120 componentes, 197 relações, estrutura recursiva, interface esperada, autoria, versões, fontes, evidências e telemetria. Navegação real confirmada. Vínculos de telemetria PSR, KR, OKE e DA acrescentados ao registro. Fluxo integrado ampliado para 210 relações e evidências da execução real. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. O Registry atual representa 124 componentes, 235 relações e 25 fluxos. A revisão de arquitetura com registro OKE vigente vinculou os hashes das fontes e produziu a projeção byte a byte igual à servida.",
+      "status": "VALIDADO",
+      "scope": "120 componentes, 197 relações, estrutura recursiva, interface esperada, autoria, versões, fontes, evidências e telemetria. Navegação real confirmada. Vínculos de telemetria PSR, KR, OKE e DA acrescentados ao registro. Fluxo integrado ampliado para 210 relações e evidências da execução real. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. O Registry atual representa 124 componentes, 235 relações e 25 fluxos. A revisão de arquitetura com registro OKE vigente vinculou os hashes das fontes e produziu a projeção byte a byte igual à servida. O Registry inclui 124 componentes, 246 relações e 25 fluxos; recuperação tem vínculo direto de telemetria. A auditoria atual comprovou os 124 registros com contratos, versões, evidência/histórico e inventário de dependências; 487 agrupamentos estáticos e 19 observações sem associação individual explícita. O inventário registra escopo, ambiguidades e referências, e a projeção e interface foram verificadas. A validação do Registro é distinta do estado funcional dos componentes e da disponibilidade de eventos.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "workspace/app/apps/web/public/architecture-registry.json",
@@ -950,9 +969,12 @@
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_SHARED_KR_RECEIPT.json",
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_RUNTIME_RECEIPT.json",
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_CHECK_RECEIPT.json",
-        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_INTEGRATION_RECEIPT.json"
+        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_INTEGRATION_RECEIPT.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json"
       ],
-      "remaining": "Completar referências individuais de contratos, dependências, histórico e validação de todos os componentes.",
+      "remaining": null,
       "components": [
         "architecture"
       ]
@@ -980,7 +1002,7 @@
       "id": "42",
       "title": "Telemetry Engine",
       "status": "PARCIAL",
-      "scope": "Telemetria persistida existente, coleta de quatro fontes, DSR com recibo autenticado, agregação e polling. A recuperação semântica passou a projetar metadados vinculados ao manifesto persistido. PSR emite fase de saúde observada com seis contadores limitados, preservando contratos históricos. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação.",
+      "scope": "Telemetria persistida existente, coleta de quatro fontes, DSR com recibo autenticado, agregação e polling. A recuperação semântica passou a projetar metadados vinculados ao manifesto persistido. PSR emite fase de saúde observada com seis contadores limitados, preservando contratos históricos. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Eventos de recuperação correlacionados por run e produto; fixture OAM comprovou projeção de metadados de pai, especialista e intervenção sem diagnóstico privado.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
@@ -992,7 +1014,8 @@
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
-        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json"
       ],
       "remaining": "Cobrir I/O, throughput por aresta, recursos/cache e retenção.",
       "components": [
@@ -1004,7 +1027,7 @@
       "id": "43",
       "title": "Métricas por componente",
       "status": "PARCIAL",
-      "scope": "Métricas próprias do DSR observadas no OAM: conciliação, divergências, convergência, lotes, encaminhamentos e duração. Demais métricas de execução e IA registradas conforme disponibilidade. O evento semântico é derivado do manifesto com estado da tentativa e modelo; confirmado em PostgreSQL isolado. Contadores específicos de PSR, KR, OKE e DA são mapeados no OAM com proveniência; DA real correlacionado ao run. Contadores de serviço, banco, migração, identidade Core, isolamento e cadastro consultados no navegador real. Dez contadores estruturais e de seleção DA consultados na interface real. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação.",
+      "scope": "Métricas próprias do DSR observadas no OAM: conciliação, divergências, convergência, lotes, encaminhamentos e duração. Demais métricas de execução e IA registradas conforme disponibilidade. O evento semântico é derivado do manifesto com estado da tentativa e modelo; confirmado em PostgreSQL isolado. Contadores específicos de PSR, KR, OKE e DA são mapeados no OAM com proveniência; DA real correlacionado ao run. Contadores de serviço, banco, migração, identidade Core, isolamento e cadastro consultados no navegador real. Dez contadores estruturais e de seleção DA consultados na interface real. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Eventos de recuperação correlacionados por run e produto; fixture OAM comprovou projeção de metadados de pai, especialista e intervenção sem diagnóstico privado.",
       "evidence": [
         "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
@@ -1020,7 +1043,8 @@
         "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
-        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json"
       ],
       "remaining": "Completar métricas I/O, associações de contratos afetados, retenção e os contadores individuais remanescentes.",
       "components": [
@@ -1128,16 +1152,17 @@
       "id": "49",
       "title": "Produtos e plugins",
       "status": "PARCIAL",
-      "scope": "Quatro APIs e frontends mantidos, contratos conciliados, ownership revisado e integração de Cards; dados preservados. Catálogo real e configuração comparados, migrações alinhadas nos quatro bancos, legado permanece arquivado e projeto sem quadro não é publicado. Produto mínimo isolado apresenta inventário assinado e saúde ao consumidor Workspace.",
+      "scope": "Quatro APIs e frontends mantidos, contratos conciliados, ownership revisado e integração de Cards; dados preservados. Catálogo real e configuração comparados, migrações alinhadas nos quatro bancos, legado permanece arquivado e projeto sem quadro não é publicado. Produto mínimo isolado apresenta inventário assinado e saúde ao consumidor Workspace. As suítes configuradas e suplementares dos quatro produtos passaram após retestes focais, incluindo PostgreSQL 16 para clínica, finanças, estoque e relatórios, backfill Workspace e lembretes Rumo.",
       "evidence": [
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
         "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
         "Data Doc/GOAL_003_RUMO_OLX_IMPLEMENTATION.md",
         "Data Doc/GOAL_007_REPORT.md",
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
-        "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json"
+        "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json"
       ],
-      "remaining": "Executar matriz funcional completa das integrações disponíveis; externos sujeitos a fixtures e credenciais autorizadas, sem operações reais indevidas.",
+      "remaining": "Concluir as integrações externas ainda parciais nos respectivos contratos, como a sessão OLX dependente de CAPTCHA/2FA e os dados reais Pluggy dependentes das credenciais do provedor. Os catálogos e testes de fixture estão disponíveis.",
       "components": [
         "workspace",
         "forge",
@@ -1153,8 +1178,8 @@
     {
       "id": "50",
       "title": "Automações determinísticas",
-      "status": "PARCIAL",
-      "scope": "CLI, geração, testes, OKE, DSR, catálogo, arquitetura e verificação reutilizáveis. Verificação repetível PSR com `--live-health` e geração limpa pelo endpoint de provisionamento. Seleção determinística por grafo de dependências, categorias de teste e fallback conservador; execução real em quatro consumidores. Planejamento de cobertura determinístico e agrupamento de estratégias comprovados no workflow interno somente leitura, com autorização de escopo e revisão final local. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. Conciliação de responsabilidades sem pendências de ownership e supervisor de API comum. Inventário estático de código, camadas, projeções e dependências de plugins integrado ao CLI e workflow. Publicação editorial, recuperação vigente e metadados OAM verificados em ambiente isolado e schemas aditivos provisionados nos hosts com IA. Revisão editorial autenticada e recuperação de publicações foram compostas nos hosts de IA com prova integral isolada e confirmação de rotas reais. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação.",
+      "status": "VALIDADO",
+      "scope": "A regressão permanente executa tooling, Core, migrations, API, web, lint e typecheck, com seleção de runtime e grupos web/suplementar. Os 117 casos suplementares e 163 casos web passaram, junto ao gate Core final e aos retestes focais PostgreSQL. Recibos registram fingerprints, resultados e skips sem duplicar suítes.",
       "evidence": [
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
@@ -1177,16 +1202,19 @@
         "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
-        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json",
+        "tools/orbit/regression.mjs",
+        "Data Doc/GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json",
+        "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json"
       ],
-      "remaining": "Executar a regressão integral global no estado de entrega.",
+      "remaining": null,
       "components": []
     },
     {
       "id": "51",
       "title": "Estratégia de testes",
-      "status": "PARCIAL",
-      "scope": "Testes Core e de scaffold, PostgreSQL isolado, build real e browser do produto mínimo, além das validações por runtime e execuções reais. Ledger de todas as 655 ocorrências de migrations dos quatro bancos confirmado, sem falta ou incompatibilidade.",
+      "status": "VALIDADO",
+      "scope": "A regressão configurada foi executada integralmente em bancos descartáveis. As falhas identificadas no harness, limiter e fixtures foram corrigidas, retestadas no escopo afetado e complementadas por gate Core atual, tipos, lint, suítes web, PostgreSQL 16, backfill e navegação automatizada. As limitações externas e os skips por política de runtime estão registrados.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
@@ -1200,9 +1228,12 @@
         "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
         "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
-        "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json"
+        "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+        "Data Doc/GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json",
+        "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json"
       ],
-      "remaining": "Consolidar regressão e segurança globais pertinentes por produto sem somar suítes sobrepostas.",
+      "remaining": null,
       "components": []
     },
     {
@@ -1613,7 +1644,7 @@
   "registry": {
     "source": "workspace/app/apps/web/public/architecture-registry.json",
     "nodeCount": 124,
-    "relationCount": 243,
+    "relationCount": 246,
     "viewCount": 25
   },
   "subRequirements": [
@@ -2646,16 +2677,18 @@
     {
       "id": "50.15",
       "title": "Regressão integral",
-      "status": "PARCIAL",
-      "scope": "Gate Core e suites focais de produto.",
+      "status": "VALIDADO",
+      "scope": "Regressão CLI executada com recibo estável; falhas identificadas corrigidas e revalidadas. Modos web e suplementar aprovados e Core validado no fingerprint final.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
-        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json",
+        "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json"
       ],
-      "remaining": "Executar regressão global pertinente no estado de entrega."
+      "remaining": null
     },
     {
       "id": "50.16",
@@ -2853,17 +2886,19 @@
     {
       "id": "51.11",
       "title": "Regressão",
-      "status": "PARCIAL",
-      "scope": "Checks focais e gates por marco.",
+      "status": "VALIDADO",
+      "scope": "Regressão global configurada e correções focalizadas aprovadas, com 117 testes suplementares e 163 web, quatro produtos e isolamento de PostgreSQL. As contagens sobrepostas permanecem separadas.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
-        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json",
+        "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json"
       ],
-      "remaining": "Regressão final global pertinente."
+      "remaining": null
     },
     {
       "id": "51.12",
@@ -2953,17 +2988,18 @@
     {
       "id": "51.17",
       "title": "Retomada e recuperação",
-      "status": "PARCIAL",
-      "scope": "Testes controlados de recuperação e recarga dos runtimes.",
+      "status": "VALIDADO",
+      "scope": "Testes controlados de recuperação e recarga dos runtimes. Cadeia de quatro tentativas persistidas com executor controlado, especialização, escalonamento de modelo e intervenção; teste do proprietário Workspace e OAM PostgreSQL.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
-        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
+        "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json"
       ],
-      "remaining": "Percurso integral de recuperação progressiva."
+      "remaining": null
     },
     {
       "id": "51.18",

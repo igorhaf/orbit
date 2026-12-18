@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-18T19:46:58.491897+00:00",
+  "capturedAt": "2026-12-18T21:42:31.761668+00:00",
   "baselineCommit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
-  "currentHead": "1357b7c31389101c7d700b53afe295fc1bc6b863",
+  "currentHead": "a60c067e99ac83d3316324c686bbdb1c6dd55195",
   "scope": "Comparação de blobs versionados do commit inicial com arquivos relevantes atuais, incluindo itens não rastreados no checkout. A working tree inicial já continha 696 entradas, logo a diferença de blobs não permite atribuir toda alteração exclusivamente ao Goal. Estados operacionais anteriores são documentados no relatório inicial e nos recibos históricos. A classificação IMPLEMENTADO indica código identificado, não uma certificação de todas as operações.",
   "classificationSummary": {
-    "IMPLEMENTADO": 52,
-    "PARCIAL": 72
+    "IMPLEMENTADO": 53,
+    "PARCIAL": 71
   },
   "components": [
     {
@@ -19,22 +19,22 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 306,
       "baselineProjectionFiles": 1309,
-      "currentFiles": 404,
+      "currentFiles": 406,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 101,
-        "modified": 89,
+        "added": 103,
+        "modified": 92,
         "removed": 3,
-        "unchanged": 214
+        "unchanged": 211
       },
       "status": "IMPLEMENTADO",
       "contracts": [
         "packages/orbit-core/src/plugins/contract.ts"
       ],
       "observedContracts": {
-        "declarations": 1419,
-        "types": 344,
-        "routes": 299,
+        "declarations": 1465,
+        "types": 360,
+        "routes": 300,
         "schemaDeclarations": 0,
         "plugins": 192
       },
@@ -62,15 +62,18 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 27,
-        "modified": 11,
+        "modified": 12,
         "removed": 2,
-        "unchanged": 102
+        "unchanged": 101
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-ui/src/lib/api.ts",
+        "packages/orbit-ui/src/components/card-facets.tsx"
+      ],
       "observedContracts": {
-        "declarations": 340,
-        "types": 109,
+        "declarations": 343,
+        "types": 110,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -138,7 +141,9 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "forge/app/apps/api/src/main.ts"
+      ],
       "observedContracts": {
         "declarations": 115,
         "types": 0,
@@ -154,6 +159,7 @@
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
       ]
@@ -177,7 +183,9 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "workspace/app/apps/api/src/main.ts"
+      ],
       "observedContracts": {
         "declarations": 126,
         "types": 0,
@@ -199,6 +207,7 @@
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
         "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
       ]
@@ -228,7 +237,7 @@
         "tools/orbit/knowledge-reconciliation.mjs"
       ],
       "observedContracts": {
-        "declarations": 11,
+        "declarations": 25,
         "types": 1,
         "routes": 0,
         "schemaDeclarations": 5,
@@ -265,7 +274,7 @@
         "tools/orbit/verify.mjs"
       ],
       "observedContracts": {
-        "declarations": 15,
+        "declarations": 18,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -298,7 +307,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "tools/orbit/evals.mjs"
+      ],
       "observedContracts": {
         "declarations": 3,
         "types": 0,
@@ -331,7 +342,10 @@
         "unchanged": 5
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "workspace/app/apps/api/src/plugins/environment-management/environment-management.plugin.ts",
+        "workspace/app/apps/api/src/plugins/environment-management/environment-management.ts"
+      ],
       "observedContracts": {
         "declarations": 52,
         "types": 8,
@@ -363,7 +377,10 @@
         "unchanged": 5
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts",
+        "workspace/app/apps/api/src/plugins/environment-management/runtime/provisioning.ts"
+      ],
       "observedContracts": {
         "declarations": 52,
         "types": 8,
@@ -388,12 +405,12 @@
       "baselineFiles": 1,
       "baselineProjectionFiles": 0,
       "currentFiles": 1,
-      "change": "Fonte idêntica ao commit inicial",
+      "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 0,
-        "modified": 0,
+        "modified": 1,
         "removed": 0,
-        "unchanged": 1
+        "unchanged": 0
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -461,21 +478,24 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 783,
       "baselineProjectionFiles": 0,
-      "currentFiles": 931,
+      "currentFiles": 933,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 160,
-        "modified": 147,
+        "added": 162,
+        "modified": 157,
         "removed": 12,
-        "unchanged": 624
+        "unchanged": 614
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "forge/app/apps/api/src/main.ts",
+        "forge/app/apps/api/src/orbit-architecture.ts"
+      ],
       "observedContracts": {
-        "declarations": 2282,
-        "types": 531,
-        "routes": 484,
-        "schemaDeclarations": 769,
+        "declarations": 2335,
+        "types": 549,
+        "routes": 485,
+        "schemaDeclarations": 771,
         "plugins": 68
       },
       "evidence": [
@@ -492,21 +512,24 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 792,
       "baselineProjectionFiles": 0,
-      "currentFiles": 941,
+      "currentFiles": 943,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 157,
-        "modified": 169,
+        "added": 159,
+        "modified": 179,
         "removed": 8,
-        "unchanged": 615
+        "unchanged": 605
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "workspace/app/apps/api/src/main.ts",
+        "workspace/app/apps/api/src/orbit-architecture.ts"
+      ],
       "observedContracts": {
-        "declarations": 2312,
-        "types": 540,
-        "routes": 499,
-        "schemaDeclarations": 768,
+        "declarations": 2365,
+        "types": 558,
+        "routes": 500,
+        "schemaDeclarations": 770,
         "plugins": 56
       },
       "evidence": [
@@ -537,8 +560,8 @@
         "packages/orbit-core/src/execution/registries.ts"
       ],
       "observedContracts": {
-        "declarations": 287,
-        "types": 54,
+        "declarations": 294,
+        "types": 56,
         "routes": 72,
         "schemaDeclarations": 0,
         "plugins": 128
@@ -556,19 +579,19 @@
       "id": "plugins",
       "name": "Plugins",
       "acronym": null,
-      "owner": "Ecossistema Órbita",
+      "owner": "Pacotes Órbita",
       "responsibility": "Organizar as capacidades opcionais do ecossistema.",
       "source": "packages",
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 463,
       "baselineProjectionFiles": 1859,
-      "currentFiles": 658,
+      "currentFiles": 660,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 200,
-        "modified": 106,
+        "added": 202,
+        "modified": 110,
         "removed": 5,
-        "unchanged": 352
+        "unchanged": 348
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -577,10 +600,10 @@
         "packages/orbit-core/src/plugins/plugin-lifecycle.ts"
       ],
       "observedContracts": {
-        "declarations": 2001,
-        "types": 531,
-        "routes": 315,
-        "schemaDeclarations": 180,
+        "declarations": 2054,
+        "types": 549,
+        "routes": 316,
+        "schemaDeclarations": 182,
         "plugins": 204
       },
       "evidence": [
@@ -621,7 +644,9 @@
         "schemaDeclarations": 0,
         "plugins": 4
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/GOAL_004_REPORT.md"
+      ]
     },
     {
       "id": "workspace_cards",
@@ -642,7 +667,9 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-cards/src/workspace-cards.plugin.ts"
+      ],
       "observedContracts": {
         "declarations": 1,
         "types": 0,
@@ -650,7 +677,9 @@
         "schemaDeclarations": 0,
         "plugins": 2
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/GOAL_004_REPORT.md"
+      ]
     },
     {
       "id": "task_cards",
@@ -658,28 +687,32 @@
       "acronym": null,
       "owner": "rumo/api",
       "responsibility": "Especializar Cards para tarefas pessoais e recorrência.",
-      "source": "products/rumo/app",
-      "baselineSource": "Fonte no commit inicial",
-      "baselineFiles": 689,
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts",
+      "baselineSource": "Fonte atual ausente no commit inicial",
+      "baselineFiles": 0,
       "baselineProjectionFiles": 0,
-      "currentFiles": 934,
-      "change": "Fonte alterada desde o commit inicial",
+      "currentFiles": 1,
+      "change": "Fonte canônica introduzida desde o commit inicial",
       "diff": {
-        "added": 254,
-        "modified": 142,
-        "removed": 9,
-        "unchanged": 538
+        "added": 1,
+        "modified": 0,
+        "removed": 0,
+        "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts"
+      ],
       "observedContracts": {
-        "declarations": 2393,
-        "types": 560,
-        "routes": 543,
-        "schemaDeclarations": 845,
-        "plugins": 60
+        "declarations": 4,
+        "types": 0,
+        "routes": 2,
+        "schemaDeclarations": 0,
+        "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/GOAL_004_REPORT.md"
+      ]
     },
     {
       "id": "market_cards",
@@ -687,28 +720,32 @@
       "acronym": null,
       "owner": "rumo/api",
       "responsibility": "Especializar Cards para anúncios e negociação.",
-      "source": "products/rumo/app",
-      "baselineSource": "Fonte no commit inicial",
-      "baselineFiles": 689,
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts",
+      "baselineSource": "Fonte atual ausente no commit inicial",
+      "baselineFiles": 0,
       "baselineProjectionFiles": 0,
-      "currentFiles": 934,
-      "change": "Fonte alterada desde o commit inicial",
+      "currentFiles": 1,
+      "change": "Fonte canônica introduzida desde o commit inicial",
       "diff": {
-        "added": 254,
-        "modified": 142,
-        "removed": 9,
-        "unchanged": 538
+        "added": 1,
+        "modified": 0,
+        "removed": 0,
+        "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts"
+      ],
       "observedContracts": {
-        "declarations": 2393,
-        "types": 560,
-        "routes": 543,
-        "schemaDeclarations": 845,
-        "plugins": 60
+        "declarations": 14,
+        "types": 0,
+        "routes": 11,
+        "schemaDeclarations": 0,
+        "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/GOAL_004_REPORT.md"
+      ]
     },
     {
       "id": "record_cards",
@@ -729,7 +766,9 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts"
+      ],
       "observedContracts": {
         "declarations": 8,
         "types": 0,
@@ -841,7 +880,7 @@
         "packages/orbit-core/src/execution/knowledge-consistency.ts"
       ],
       "observedContracts": {
-        "declarations": 22,
+        "declarations": 25,
         "types": 9,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -914,7 +953,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-cards/src/cards-dependencies.ts"
+      ],
       "observedContracts": {
         "declarations": 6,
         "types": 0,
@@ -945,7 +986,9 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-cards/src/cards-dependencies.ts"
+      ],
       "observedContracts": {
         "declarations": 6,
         "types": 0,
@@ -978,7 +1021,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-cards/src/cards-succession.ts"
+      ],
       "observedContracts": {
         "declarations": 5,
         "types": 0,
@@ -986,7 +1031,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json"
+      ]
     },
     {
       "id": "pcr",
@@ -1013,7 +1060,7 @@
         "packages/orbit-core/src/execution/context-manifest.ts"
       ],
       "observedContracts": {
-        "declarations": 52,
+        "declarations": 56,
         "types": 27,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -1281,7 +1328,9 @@
         "unchanged": 1
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/sql/migrations/160_context_manifests.sql"
+      ],
       "observedContracts": {
         "declarations": 0,
         "types": 0,
@@ -1313,9 +1362,11 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/knowledge-retrieval.ts"
+      ],
       "observedContracts": {
-        "declarations": 14,
+        "declarations": 15,
         "types": 7,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -1356,10 +1407,10 @@
         "tools/orbit/local-embeddings.mjs"
       ],
       "observedContracts": {
-        "declarations": 31,
-        "types": 11,
+        "declarations": 33,
+        "types": 6,
         "routes": 0,
-        "schemaDeclarations": 0,
+        "schemaDeclarations": 2,
         "plugins": 0
       },
       "evidence": [
@@ -1392,8 +1443,8 @@
         "packages/orbit-core/src/execution/context-bridge.ts"
       ],
       "observedContracts": {
-        "declarations": 14,
-        "types": 7,
+        "declarations": 50,
+        "types": 20,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -1433,9 +1484,9 @@
         "tools/orbit/knowledge.mjs"
       ],
       "observedContracts": {
-        "declarations": 29,
-        "types": 20,
-        "routes": 0,
+        "declarations": 36,
+        "types": 5,
+        "routes": 12,
         "schemaDeclarations": 0,
         "plugins": 0
       },
@@ -1469,8 +1520,8 @@
         "packages/orbit-core/src/execution/knowledge-bridge.ts"
       ],
       "observedContracts": {
-        "declarations": 8,
-        "types": 4,
+        "declarations": 30,
+        "types": 15,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -1508,8 +1559,8 @@
         "tools/orbit/knowledge.mjs"
       ],
       "observedContracts": {
-        "declarations": 11,
-        "types": 2,
+        "declarations": 28,
+        "types": 8,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -1543,10 +1594,12 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/knowledge-graph.ts"
+      ],
       "observedContracts": {
-        "declarations": 8,
-        "types": 4,
+        "declarations": 11,
+        "types": 6,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -1576,9 +1629,11 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/knowledge-retrieval.ts"
+      ],
       "observedContracts": {
-        "declarations": 14,
+        "declarations": 15,
         "types": 7,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -1608,7 +1663,9 @@
         "unchanged": 1
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/context-manifest.ts"
+      ],
       "observedContracts": {
         "declarations": 29,
         "types": 20,
@@ -1647,8 +1704,8 @@
         "packages/orbit-core/src/execution/context-bridge-mcp.ts"
       ],
       "observedContracts": {
-        "declarations": 15,
-        "types": 9,
+        "declarations": 33,
+        "types": 14,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -1714,7 +1771,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/project-registry.ts"
+      ],
       "observedContracts": {
         "declarations": 12,
         "types": 5,
@@ -1723,6 +1782,7 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_AGENT_AND_UI_VALIDATION.json",
         "Data Doc/GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json"
       ]
     },
@@ -1751,8 +1811,8 @@
         "packages/orbit-core/src/execution/knowledge-host.ts"
       ],
       "observedContracts": {
-        "declarations": 9,
-        "types": 6,
+        "declarations": 33,
+        "types": 13,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -1760,6 +1820,7 @@
       "evidence": [
         "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
         "Data Doc/GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json"
       ]
     },
@@ -1794,6 +1855,7 @@
       },
       "evidence": [
         "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
         "Data Doc/GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json"
       ]
     },
@@ -1850,7 +1912,9 @@
         "unchanged": 1
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/context-compiler.ts"
+      ],
       "observedContracts": {
         "declarations": 14,
         "types": 9,
@@ -1866,26 +1930,30 @@
       "id": "orchestrator",
       "name": "Execution Orchestrator",
       "acronym": null,
-      "owner": "dev/api",
+      "owner": "@orbit/core-source",
       "responsibility": "Coordenar ciclo autorizado de execução e recuperação.",
-      "source": "forge/app/apps/api/src/execution",
+      "source": "packages/orbit-core/src/execution/execution.service.ts",
       "baselineSource": "Fonte no commit inicial",
-      "baselineFiles": 81,
-      "baselineProjectionFiles": 0,
-      "currentFiles": 111,
+      "baselineFiles": 1,
+      "baselineProjectionFiles": 4,
+      "currentFiles": 1,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 30,
-        "modified": 41,
+        "added": 0,
+        "modified": 1,
         "removed": 0,
-        "unchanged": 40
+        "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/execution.service.ts",
+        "packages/orbit-core/src/execution/run-repository.ts",
+        "packages/orbit-core/src/execution/types.ts"
+      ],
       "observedContracts": {
-        "declarations": 489,
-        "types": 193,
-        "routes": 20,
+        "declarations": 25,
+        "types": 18,
+        "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
       },
@@ -1895,6 +1963,7 @@
         "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
         "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json"
       ]
     },
@@ -1951,7 +2020,9 @@
         "unchanged": 1
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/delivery/runner.ts"
+      ],
       "observedContracts": {
         "declarations": 1,
         "types": 0,
@@ -1982,10 +2053,13 @@
         "unchanged": 5
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+        "packages/orbit-core/src/execution/forge-run-contract.ts"
+      ],
       "observedContracts": {
-        "declarations": 14,
-        "types": 1,
+        "declarations": 17,
+        "types": 2,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 1
@@ -1999,26 +2073,29 @@
       "id": "tools",
       "name": "Local Tool Executor",
       "acronym": "LTE",
-      "owner": "dev/api",
+      "owner": "@orbit/core-source",
       "responsibility": "Executar ferramentas locais conforme autorização.",
-      "source": "forge/app/apps/api/src/execution",
+      "source": "packages/orbit-core/src/execution/plugin-action-executor.ts",
       "baselineSource": "Fonte no commit inicial",
-      "baselineFiles": 81,
-      "baselineProjectionFiles": 0,
-      "currentFiles": 111,
-      "change": "Fonte alterada desde o commit inicial",
+      "baselineFiles": 1,
+      "baselineProjectionFiles": 4,
+      "currentFiles": 1,
+      "change": "Fonte idêntica ao commit inicial",
       "diff": {
-        "added": 30,
-        "modified": 41,
+        "added": 0,
+        "modified": 0,
         "removed": 0,
-        "unchanged": 40
+        "unchanged": 1
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/plugin-action-executor.ts",
+        "packages/orbit-core/src/execution/registries.ts"
+      ],
       "observedContracts": {
-        "declarations": 489,
-        "types": 193,
-        "routes": 20,
+        "declarations": 6,
+        "types": 0,
+        "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
       },
@@ -2037,17 +2114,17 @@
       "acronym": "DA",
       "owner": "Orbit CLI",
       "responsibility": "Identificar alterações e impactos no código.",
-      "source": "tools/orbit",
-      "baselineSource": "Fonte no commit inicial",
-      "baselineFiles": 80,
+      "source": "tools/orbit/diff-analysis.mjs",
+      "baselineSource": "Fonte atual ausente no commit inicial",
+      "baselineFiles": 0,
       "baselineProjectionFiles": 0,
-      "currentFiles": 123,
-      "change": "Fonte alterada desde o commit inicial",
+      "currentFiles": 1,
+      "change": "Fonte canônica introduzida desde o commit inicial",
       "diff": {
-        "added": 43,
-        "modified": 31,
+        "added": 1,
+        "modified": 0,
         "removed": 0,
-        "unchanged": 49
+        "unchanged": 0
       },
       "status": "PARCIAL",
       "contracts": [
@@ -2055,10 +2132,10 @@
         "tools/orbit/consistency.mjs"
       ],
       "observedContracts": {
-        "declarations": 131,
+        "declarations": 14,
         "types": 0,
         "routes": 0,
-        "schemaDeclarations": 3,
+        "schemaDeclarations": 0,
         "plugins": 0
       },
       "evidence": [
@@ -2095,7 +2172,7 @@
         "tools/orbit/integration-gate.mjs"
       ],
       "observedContracts": {
-        "declarations": 4,
+        "declarations": 10,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -2112,28 +2189,32 @@
       "id": "git",
       "name": "Git / Releases",
       "acronym": null,
-      "owner": "Orbit CLI",
+      "owner": "@orbit/core-source",
       "responsibility": "Registrar operações Git e vínculos de entrega.",
-      "source": "tools/orbit",
+      "source": "packages/orbit-core/src/git/git.plugin.ts",
       "baselineSource": "Fonte no commit inicial",
-      "baselineFiles": 80,
-      "baselineProjectionFiles": 0,
-      "currentFiles": 123,
+      "baselineFiles": 1,
+      "baselineProjectionFiles": 4,
+      "currentFiles": 1,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 43,
-        "modified": 31,
+        "added": 0,
+        "modified": 1,
         "removed": 0,
-        "unchanged": 49
+        "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/git/git.plugin.ts",
+        "packages/orbit-core/src/git/integration-gate.ts",
+        "tools/orbit/integration-gate.mjs"
+      ],
       "observedContracts": {
-        "declarations": 131,
+        "declarations": 37,
         "types": 0,
-        "routes": 0,
-        "schemaDeclarations": 3,
-        "plugins": 0
+        "routes": 24,
+        "schemaDeclarations": 0,
+        "plugins": 4
       },
       "evidence": [
         "Data Doc/GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json"
@@ -2163,7 +2244,7 @@
         "tools/orbit/architecture-run.mjs"
       ],
       "observedContracts": {
-        "declarations": 11,
+        "declarations": 12,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -2199,7 +2280,7 @@
         "packages/orbit-core/src/execution/knowledge-record-contract.js"
       ],
       "observedContracts": {
-        "declarations": 6,
+        "declarations": 7,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -2230,9 +2311,11 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/knowledge-record-host.ts"
+      ],
       "observedContracts": {
-        "declarations": 8,
+        "declarations": 12,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -2266,7 +2349,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "tools/orbit/knowledge.mjs"
+      ],
       "observedContracts": {
         "declarations": 2,
         "types": 0,
@@ -2311,7 +2396,7 @@
         "tools/orbit/knowledge-reconciliation.mjs"
       ],
       "observedContracts": {
-        "declarations": 3,
+        "declarations": 10,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -2352,8 +2437,8 @@
         "workspace/app/apps/api/src/architecture-run-owner.ts"
       ],
       "observedContracts": {
-        "declarations": 43,
-        "types": 8,
+        "declarations": 47,
+        "types": 9,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -2368,6 +2453,7 @@
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
         "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
         "Data Doc/GOAL_001_DSR_TELEMETRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json"
       ]
@@ -2391,7 +2477,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/workspace-run-repository.ts"
+      ],
       "observedContracts": {
         "declarations": 7,
         "types": 2,
@@ -2422,7 +2510,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "workspace/app/apps/api/src/workspace-native-observability.ts"
+      ],
       "observedContracts": {
         "declarations": 2,
         "types": 1,
@@ -2454,7 +2544,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-observability/src/product-native-observability.ts"
+      ],
       "observedContracts": {
         "declarations": 5,
         "types": 4,
@@ -2486,7 +2578,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-observability/src/product-native-observability.ts"
+      ],
       "observedContracts": {
         "declarations": 5,
         "types": 4,
@@ -2570,9 +2664,9 @@
         "packages/orbit-ui/src/app/monitoring/page.tsx"
       ],
       "observedContracts": {
-        "declarations": 1,
-        "types": 0,
-        "routes": 0,
+        "declarations": 9,
+        "types": 1,
+        "routes": 3,
         "schemaDeclarations": 0,
         "plugins": 0
       },
@@ -2592,20 +2686,23 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 749,
       "baselineProjectionFiles": 0,
-      "currentFiles": 866,
+      "currentFiles": 868,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 123,
-        "modified": 138,
+        "added": 125,
+        "modified": 147,
         "removed": 6,
-        "unchanged": 605
+        "unchanged": 596
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "products/gastro-oceanica/app/apps/api/src/main.ts",
+        "products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts"
+      ],
       "observedContracts": {
-        "declarations": 2226,
-        "types": 518,
-        "routes": 489,
+        "declarations": 2279,
+        "types": 536,
+        "routes": 490,
         "schemaDeclarations": 763,
         "plugins": 56
       },
@@ -2629,21 +2726,24 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 689,
       "baselineProjectionFiles": 0,
-      "currentFiles": 934,
+      "currentFiles": 936,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 254,
-        "modified": 142,
+        "added": 256,
+        "modified": 149,
         "removed": 9,
-        "unchanged": 538
+        "unchanged": 531
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/main.ts",
+        "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts"
+      ],
       "observedContracts": {
-        "declarations": 2393,
-        "types": 560,
-        "routes": 543,
-        "schemaDeclarations": 845,
+        "declarations": 2446,
+        "types": 578,
+        "routes": 544,
+        "schemaDeclarations": 847,
         "plugins": 60
       },
       "evidence": [
@@ -2663,28 +2763,33 @@
       "acronym": null,
       "owner": "rumo/api",
       "responsibility": "Integrar anúncios e operações OLX sob autorização.",
-      "source": "products/rumo/app",
-      "baselineSource": "Fonte no commit inicial",
-      "baselineFiles": 689,
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-olx",
+      "baselineSource": "Fonte atual ausente no commit inicial",
+      "baselineFiles": 0,
       "baselineProjectionFiles": 0,
-      "currentFiles": 934,
-      "change": "Fonte alterada desde o commit inicial",
+      "currentFiles": 16,
+      "change": "Fonte canônica introduzida desde o commit inicial",
       "diff": {
-        "added": 254,
-        "modified": 142,
-        "removed": 9,
-        "unchanged": 538
+        "added": 16,
+        "modified": 0,
+        "removed": 0,
+        "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.controller.ts",
+        "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts"
+      ],
       "observedContracts": {
-        "declarations": 2393,
-        "types": 560,
-        "routes": 543,
-        "schemaDeclarations": 845,
-        "plugins": 60
+        "declarations": 72,
+        "types": 10,
+        "routes": 43,
+        "schemaDeclarations": 0,
+        "plugins": 1
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/RUMO_OLX_TEST_REPORT.md"
+      ]
     },
     {
       "id": "postgres",
@@ -2705,12 +2810,15 @@
         "unchanged": 146
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "forge/app/apps/api/sql/schema.sql",
+        "packages/orbit-core/src/db.ts"
+      ],
       "observedContracts": {
-        "declarations": 0,
+        "declarations": 1,
         "types": 0,
         "routes": 0,
-        "schemaDeclarations": 556,
+        "schemaDeclarations": 767,
         "plugins": 0
       },
       "evidence": [
@@ -2736,15 +2844,20 @@
         "unchanged": 64
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "forge/app/apps/api/src/plugins/external-project-spider/spider-contract.ts",
+        "forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts"
+      ],
       "observedContracts": {
-        "declarations": 558,
-        "types": 119,
+        "declarations": 565,
+        "types": 121,
         "routes": 121,
         "schemaDeclarations": 0,
         "plugins": 51
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json"
+      ]
     },
     {
       "id": "presentation",
@@ -2765,10 +2878,13 @@
         "unchanged": 31
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "workspace/app/apps/web/app/layout.tsx",
+        "packages/orbit-ui/src/lib/api.ts"
+      ],
       "observedContracts": {
-        "declarations": 47,
-        "types": 0,
+        "declarations": 126,
+        "types": 50,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -2796,7 +2912,9 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "workspace/app/apps/api/src/main.ts"
+      ],
       "observedContracts": {
         "declarations": 126,
         "types": 0,
@@ -2820,20 +2938,23 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 376,
       "baselineProjectionFiles": 0,
-      "currentFiles": 479,
+      "currentFiles": 481,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 107,
-        "modified": 121,
+        "added": 109,
+        "modified": 126,
         "removed": 4,
-        "unchanged": 251
+        "unchanged": 246
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+        "packages/orbit-core/src/execution/execution.service.ts"
+      ],
       "observedContracts": {
-        "declarations": 1861,
-        "types": 418,
-        "routes": 499,
+        "declarations": 1915,
+        "types": 436,
+        "routes": 500,
         "schemaDeclarations": 0,
         "plugins": 56
       },
@@ -2851,20 +2972,23 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 383,
       "baselineProjectionFiles": 0,
-      "currentFiles": 475,
+      "currentFiles": 477,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 95,
-        "modified": 107,
+        "added": 97,
+        "modified": 113,
         "removed": 3,
-        "unchanged": 273
+        "unchanged": 267
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/gastro-oceanica/app/apps/api/src/gastro-clinic-scheduling.ts",
+        "products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts"
+      ],
       "observedContracts": {
-        "declarations": 1815,
-        "types": 402,
-        "routes": 489,
+        "declarations": 1865,
+        "types": 419,
+        "routes": 490,
         "schemaDeclarations": 0,
         "plugins": 56
       },
@@ -2891,7 +3015,9 @@
         "unchanged": 1
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/plugins/contract.ts"
+      ],
       "observedContracts": {
         "declarations": 26,
         "types": 26,
@@ -2913,20 +3039,23 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 389,
       "baselineProjectionFiles": 0,
-      "currentFiles": 499,
+      "currentFiles": 501,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 118,
-        "modified": 112,
+        "added": 120,
+        "modified": 116,
         "removed": 8,
-        "unchanged": 269
+        "unchanged": 265
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/plugin-action-executor.ts",
+        "packages/orbit-core/src/execution/codex-executor.ts"
+      ],
       "observedContracts": {
-        "declarations": 1878,
-        "types": 416,
-        "routes": 484,
+        "declarations": 1932,
+        "types": 433,
+        "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 68
       },
@@ -2953,7 +3082,9 @@
         "unchanged": 1
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/db.ts"
+      ],
       "observedContracts": {
         "declarations": 1,
         "types": 0,
@@ -2984,10 +3115,12 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/agent-resolution.ts"
+      ],
       "observedContracts": {
-        "declarations": 9,
-        "types": 6,
+        "declarations": 12,
+        "types": 7,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -3015,10 +3148,12 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/agent-resolution-policy.ts"
+      ],
       "observedContracts": {
-        "declarations": 5,
-        "types": 3,
+        "declarations": 6,
+        "types": 4,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -3046,7 +3181,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/plugins/ai/agent-suggestion.ts"
+      ],
       "observedContracts": {
         "declarations": 1,
         "types": 0,
@@ -3054,7 +3191,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/GOAL_001_AGENT_AND_UI_VALIDATION.json"
+      ]
     },
     {
       "id": "prior_agent",
@@ -3075,7 +3214,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/execution.service.ts"
+      ],
       "observedContracts": {
         "declarations": 4,
         "types": 1,
@@ -3106,10 +3247,12 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/agent-resolution-policy.ts"
+      ],
       "observedContracts": {
-        "declarations": 5,
-        "types": 3,
+        "declarations": 6,
+        "types": 4,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -3137,10 +3280,12 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/agent-resolution.ts"
+      ],
       "observedContracts": {
-        "declarations": 9,
-        "types": 6,
+        "declarations": 12,
+        "types": 7,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -3154,26 +3299,28 @@
       "id": "fallback",
       "name": "Fallback ou intervenção",
       "acronym": null,
-      "owner": "dev/api",
+      "owner": "@orbit/core-source",
       "responsibility": "Aplicar fallback elegível ou encaminhar intervenção.",
-      "source": "forge/app/apps/api/src/execution",
-      "baselineSource": "Fonte no commit inicial",
-      "baselineFiles": 81,
+      "source": "packages/orbit-core/src/execution/execution-recovery.ts",
+      "baselineSource": "Fonte atual ausente no commit inicial",
+      "baselineFiles": 0,
       "baselineProjectionFiles": 0,
-      "currentFiles": 111,
-      "change": "Fonte alterada desde o commit inicial",
+      "currentFiles": 1,
+      "change": "Fonte canônica introduzida desde o commit inicial",
       "diff": {
-        "added": 30,
-        "modified": 41,
+        "added": 1,
+        "modified": 0,
         "removed": 0,
-        "unchanged": 40
+        "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/execution-recovery.ts"
+      ],
       "observedContracts": {
-        "declarations": 489,
-        "types": 193,
-        "routes": 20,
+        "declarations": 12,
+        "types": 5,
+        "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
       },
@@ -3200,9 +3347,11 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "tools/orbit/verify.mjs"
+      ],
       "observedContracts": {
-        "declarations": 6,
+        "declarations": 7,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -3216,30 +3365,38 @@
       "id": "controlled_recovery",
       "name": "Recuperação controlada",
       "acronym": null,
-      "owner": "dev/api",
-      "responsibility": "Controlar recuperação e tentativas de execução.",
-      "source": "forge/app/apps/api/src/execution",
-      "baselineSource": "Fonte no commit inicial",
-      "baselineFiles": 81,
+      "owner": "@orbit/core-source",
+      "responsibility": "Diagnosticar falhas verificadas, encadear tentativas limitadas e encaminhar intervenção.",
+      "source": "packages/orbit-core/src/execution/execution-recovery.ts",
+      "baselineSource": "Fonte atual ausente no commit inicial",
+      "baselineFiles": 0,
       "baselineProjectionFiles": 0,
-      "currentFiles": 111,
-      "change": "Fonte alterada desde o commit inicial",
+      "currentFiles": 1,
+      "change": "Fonte canônica introduzida desde o commit inicial",
       "diff": {
-        "added": 30,
-        "modified": 41,
+        "added": 1,
+        "modified": 0,
         "removed": 0,
-        "unchanged": 40
+        "unchanged": 0
       },
-      "status": "PARCIAL",
-      "contracts": [],
+      "status": "IMPLEMENTADO",
+      "contracts": [
+        "packages/orbit-core/src/execution/execution-recovery.ts",
+        "packages/orbit-core/src/execution/execution.service.ts",
+        "packages/orbit-core/src/execution/execution-decision.ts",
+        "packages/orbit-core/src/execution/forge-run-contract.ts",
+        "packages/orbit-observability/src/contract.ts"
+      ],
       "observedContracts": {
-        "declarations": 489,
-        "types": 193,
-        "routes": 20,
+        "declarations": 57,
+        "types": 13,
+        "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json"
+      ]
     },
     {
       "id": "acceptance",
@@ -3260,7 +3417,9 @@
         "unchanged": 1
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/card-versions.ts"
+      ],
       "observedContracts": {
         "declarations": 10,
         "types": 3,
@@ -3291,9 +3450,11 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "tools/orbit/verify.mjs"
+      ],
       "observedContracts": {
-        "declarations": 6,
+        "declarations": 7,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -3322,7 +3483,9 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "tools/orbit/knowledge-bank.mjs"
+      ],
       "observedContracts": {
         "declarations": 7,
         "types": 0,
@@ -3353,7 +3516,9 @@
         "unchanged": 1
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/plugins/contract.ts"
+      ],
       "observedContracts": {
         "declarations": 26,
         "types": 26,
@@ -3361,7 +3526,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json"
+      ]
     },
     {
       "id": "monitored_components",
@@ -3373,24 +3540,29 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 389,
       "baselineProjectionFiles": 0,
-      "currentFiles": 499,
+      "currentFiles": 501,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 118,
-        "modified": 112,
+        "added": 120,
+        "modified": 116,
         "removed": 8,
-        "unchanged": 269
+        "unchanged": 265
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-observability/src/contract.ts",
+        "forge/app/apps/api/src/architecture-observability.ts"
+      ],
       "observedContracts": {
-        "declarations": 1878,
-        "types": 416,
-        "routes": 484,
+        "declarations": 1963,
+        "types": 439,
+        "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 68
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json"
+      ]
     },
     {
       "id": "metrics",
@@ -3411,7 +3583,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "forge/app/apps/api/src/architecture-observability.ts"
+      ],
       "observedContracts": {
         "declarations": 5,
         "types": 2,
@@ -3448,7 +3622,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx"
+      ],
       "observedContracts": {
         "declarations": 1,
         "types": 0,
@@ -3481,7 +3657,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx"
+      ],
       "observedContracts": {
         "declarations": 1,
         "types": 0,
@@ -3514,7 +3692,9 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/plugins/vault/vault.plugin.ts"
+      ],
       "observedContracts": {
         "declarations": 4,
         "types": 0,
@@ -3545,7 +3725,9 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/plugins/settings.ts"
+      ],
       "observedContracts": {
         "declarations": 1,
         "types": 0,
@@ -3576,7 +3758,9 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/plugins/notifications.ts"
+      ],
       "observedContracts": {
         "declarations": 3,
         "types": 1,
@@ -3607,7 +3791,10 @@
         "unchanged": 7
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "forge/app/apps/api/src/plugins/external-project-spider/spider-contract.ts",
+        "forge/app/apps/api/src/plugins/external-project-spider/spider.controller.ts"
+      ],
       "observedContracts": {
         "declarations": 50,
         "types": 8,
@@ -3615,7 +3802,9 @@
         "schemaDeclarations": 0,
         "plugins": 2
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/RUMO_OLX_TEST_REPORT.md"
+      ]
     },
     {
       "id": "rumo_calendar",
@@ -3636,7 +3825,9 @@
         "unchanged": 0
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/calendar/calendar.service.ts"
+      ],
       "observedContracts": {
         "declarations": 14,
         "types": 0,
@@ -3644,7 +3835,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/ENVIRONMENT_RECONCILIATION_2026-12-17.md"
+      ]
     },
     {
       "id": "rumo_notebooks",
@@ -3665,7 +3858,9 @@
         "unchanged": 1
       },
       "status": "IMPLEMENTADO",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/plugins/notebooks.ts"
+      ],
       "observedContracts": {
         "declarations": 1,
         "types": 0,
@@ -3673,7 +3868,9 @@
         "schemaDeclarations": 0,
         "plugins": 4
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/ENVIRONMENT_RECONCILIATION_2026-12-17.md"
+      ]
     },
     {
       "id": "rumo_planner",
@@ -3694,7 +3891,9 @@
         "unchanged": 1
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/planner/planner.plugin.ts"
+      ],
       "observedContracts": {
         "declarations": 13,
         "types": 0,
@@ -3702,7 +3901,9 @@
         "schemaDeclarations": 0,
         "plugins": 4
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/ENVIRONMENT_RECONCILIATION_2026-12-17.md"
+      ]
     },
     {
       "id": "rumo_tasks",
@@ -3723,7 +3924,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts"
+      ],
       "observedContracts": {
         "declarations": 4,
         "types": 0,
@@ -3731,7 +3934,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/ENVIRONMENT_RECONCILIATION_2026-12-17.md"
+      ]
     },
     {
       "id": "rumo_marketplace",
@@ -3752,7 +3957,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts"
+      ],
       "observedContracts": {
         "declarations": 14,
         "types": 0,
@@ -3760,7 +3967,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/ENVIRONMENT_RECONCILIATION_2026-12-17.md"
+      ]
     },
     {
       "id": "operational_agents",
@@ -3814,7 +4023,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts"
+      ],
       "observedContracts": {
         "declarations": 14,
         "types": 0,
@@ -3822,7 +4033,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/GOAL_006_REPORT.md"
+      ]
     },
     {
       "id": "rumo_finance",
@@ -3843,7 +4056,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/pluggy-client.ts"
+      ],
       "observedContracts": {
         "declarations": 3,
         "types": 0,
@@ -3851,7 +4066,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/GOAL_007_REPORT.md"
+      ]
     },
     {
       "id": "olx_controller",
@@ -3872,7 +4089,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.controller.ts"
+      ],
       "observedContracts": {
         "declarations": 45,
         "types": 0,
@@ -3880,7 +4099,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/RUMO_OLX_TEST_REPORT.md"
+      ]
     },
     {
       "id": "olx_ledger",
@@ -3901,7 +4122,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts"
+      ],
       "observedContracts": {
         "declarations": 4,
         "types": 3,
@@ -3909,7 +4132,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/RUMO_OLX_TEST_REPORT.md"
+      ]
     },
     {
       "id": "olx_worker",
@@ -3930,7 +4155,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-olx/worker.ts"
+      ],
       "observedContracts": {
         "declarations": 5,
         "types": 2,
@@ -3938,7 +4165,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/RUMO_OLX_TEST_REPORT.md"
+      ]
     },
     {
       "id": "olx_browser",
@@ -3959,7 +4188,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts"
+      ],
       "observedContracts": {
         "declarations": 1,
         "types": 0,
@@ -3967,7 +4198,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/RUMO_OLX_TEST_REPORT.md"
+      ]
     },
     {
       "id": "olx_session",
@@ -3988,7 +4221,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts"
+      ],
       "observedContracts": {
         "declarations": 2,
         "types": 0,
@@ -3996,7 +4231,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/RUMO_OLX_TEST_REPORT.md"
+      ]
     },
     {
       "id": "olx_https",
@@ -4017,7 +4254,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts"
+      ],
       "observedContracts": {
         "declarations": 3,
         "types": 2,
@@ -4025,7 +4264,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/RUMO_OLX_TEST_REPORT.md"
+      ]
     },
     {
       "id": "olx_snapshot",
@@ -4046,7 +4287,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts"
+      ],
       "observedContracts": {
         "declarations": 4,
         "types": 3,
@@ -4054,7 +4297,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/RUMO_OLX_TEST_REPORT.md"
+      ]
     },
     {
       "id": "olx_chat",
@@ -4075,7 +4320,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts"
+      ],
       "observedContracts": {
         "declarations": 1,
         "types": 0,
@@ -4083,7 +4330,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/RUMO_OLX_TEST_REPORT.md"
+      ]
     },
     {
       "id": "olx_oauth",
@@ -4104,7 +4353,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts"
+      ],
       "observedContracts": {
         "declarations": 1,
         "types": 0,
@@ -4112,7 +4363,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/RUMO_OLX_TEST_REPORT.md"
+      ]
     },
     {
       "id": "olx_webhook",
@@ -4133,7 +4386,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts"
+      ],
       "observedContracts": {
         "declarations": 1,
         "types": 0,
@@ -4141,7 +4396,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/RUMO_OLX_TEST_REPORT.md"
+      ]
     },
     {
       "id": "olx_official",
@@ -4162,7 +4419,9 @@
         "unchanged": 0
       },
       "status": "PARCIAL",
-      "contracts": [],
+      "contracts": [
+        "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts"
+      ],
       "observedContracts": {
         "declarations": 6,
         "types": 4,
@@ -4170,7 +4429,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/RUMO_OLX_TEST_REPORT.md"
+      ]
     }
   ]
 }

@@ -21,7 +21,7 @@ export function requestRateBucket(operation:string,scope:RequestRateScope,pepper
 export function requestRateDecision(states:Array<{state:RequestRateState|null;limit:number}>,now:number,windowMs:number):RequestRateDecision{
   const denied=states.filter(({state,limit})=>state&&now-new Date(state.window_started_at).getTime()<windowMs&&state.request_count>=limit);
   if(!denied.length)return {allowed:true,retryAfterSeconds:0};
-  const resetAt=Math.min(...denied.map(({state})=>new Date(state!.window_started_at).getTime()+windowMs));
+  const resetAt=Math.max(...denied.map(({state})=>new Date(state!.window_started_at).getTime()+windowMs));
   return {allowed:false,retryAfterSeconds:Math.max(1,Math.ceil((resetAt-now)/1000))};
 }
 
@@ -39,13 +39,14 @@ export class RequestRateLimiter{
     try{
       await client.query('BEGIN');
       await client.query("SET LOCAL lock_timeout='2s'; SET LOCAL statement_timeout='5s'");
-      const now=new Date((await client.query<{now:Date}>('SELECT clock_timestamp() AS now')).rows[0].now).getTime();
       for(const bucket of buckets)await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[bucket.hash]);
       const states=[] as Array<{state:RequestRateState|null;limit:number}>;
       for(const bucket of buckets){
         const state=(await client.query<RequestRateState>('SELECT request_count,window_started_at FROM request_rate_limits WHERE bucket_hash=$1 FOR UPDATE',[bucket.hash])).rows[0]||null;
         states.push({state,limit:bucket.limit});
       }
+      // Measure the window after acquiring all locks and reading current state.
+      const now=new Date((await client.query<{now:Date}>('SELECT clock_timestamp() AS now')).rows[0].now).getTime();
       const decision=requestRateDecision(states,now,windowMs);
       if(!decision.allowed){await client.query('ROLLBACK');return decision;}
       for(let index=0;index<buckets.length;index++){

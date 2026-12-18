@@ -4,7 +4,7 @@ import {isAbsolute,join,relative,resolve,sep,parse as parsePath} from 'node:path
 import {createHash,randomUUID} from 'node:crypto';
 import {parseDocument,stringify} from 'yaml';
 import {Db} from '../db';
-import {DocumentResource,Resource,ResourceKind,permissions} from './types';
+import {AgentProfile,DocumentResource,Resource,ResourceKind,permissions} from './types';
 import {identifier,readResource,safePath,redact,noSecrets} from './security';
 import {ContextSource,hashContextText,hashContextValue} from './context-manifest';
 import {orbitContextRuntime,orbitArchitecturePrompt} from '../orbit-architecture';
@@ -87,6 +87,7 @@ export class ProjectRegistry {
       try{
         const document=await this.document(project,resource.kind,resource.id);
         resource.name=document.name;
+        if(document.agentProfile)resource.agentProfile=document.agentProfile;
         const dependencies=(['skills','rules','knowledge'] as const).flatMap(kind=>stringList(document.metadata[kind],kind).map(id=>`document:${kind}/${id}`));
         const logicalPath=relative(root,join(resourcesRoot,resource.kind,resource.file!)).replaceAll('\\','/');
         observations.push({resource,rawHash:document.hash,logicalPath,permissions:stringList(document.metadata.permissions,'permissions'),dependencies});
@@ -127,7 +128,16 @@ export class ProjectRegistry {
     if(parsed.metadata.action!==undefined&&!identifier(parsed.metadata.action))throw new Error('Action do agente inválida.');
     if(parsed.metadata.name!==undefined&&(typeof parsed.metadata.name!=='string'||parsed.metadata.name.length>200))throw new Error('Nome do recurso inválido.');
     if(stringList(parsed.metadata.permissions,'permissions').some(value=>!permissions.includes(value as typeof permissions[number])))throw new Error('Permissão do recurso desconhecida.');
-    return {id,kind,name:typeof parsed.metadata.name==='string'?parsed.metadata.name:id,...parsed,hash:createHash('sha256').update(text).digest('hex')};
+    let agentProfile:AgentProfile|undefined;
+    if(kind==='agents'){
+      const {responsibility,executor,action}=parsed.metadata;
+      if(responsibility!==undefined&&(typeof responsibility!=='string'||!responsibility.trim()||responsibility.length>1000))throw new Error('Responsabilidade do agente inválida.');
+      const profileList=(field:string)=>stringList(parsed.metadata[field],field).map(redact);
+      agentProfile={responsibility:typeof responsibility==='string'?redact(responsibility):null,
+        competencies:profileList('competencies'),capabilities:profileList('capabilities'),validationCriteria:profileList('validation_criteria'),
+        executor:typeof executor==='string'?executor:null,action:typeof action==='string'?action:null,permissions:stringList(parsed.metadata.permissions,'permissions')};
+    }
+    return {id,kind,name:typeof parsed.metadata.name==='string'?parsed.metadata.name:id,...parsed,...(agentProfile?{agentProfile}:{}),hash:createHash('sha256').update(text).digest('hex')};
   }
   contextSource(project:Project,user:string,scope:ContextSelectionScope,source:Omit<ContextSource,'schemaVersion'|'scope'|'ownerId'|'observedAt'>):ContextSource{
     return {schemaVersion:1,...source,ownerId:user,scope:{runtimeId:orbitContextRuntime,projectId:project.id,workspaceId:scope.workspaceId??null,actorId:user},observedAt:new Date().toISOString()};

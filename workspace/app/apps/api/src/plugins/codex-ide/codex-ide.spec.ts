@@ -282,7 +282,7 @@ test('reconciliation expands missing card candidates, replans and requires indep
   excludeMissing=false;calls.length=0;payloads.length=0;planCalls=0;reviewCalls=0;
   const result=await service.reconcileCards(actor,{environmentId:'gastro',prompt:'Atualizar agenda e consultas'});
   assert.deepEqual(calls,['reconcile_cards','review_reconciliation','reconcile_cards','review_reconciliation']);
-  assert.equal(planCalls,2);assert.equal(reviewCalls,2);assert.equal(result.candidates.length,2);assert.equal(result.candidates[0].description,base.description);assert.equal(result.truncated,false);assert.equal(result.context.reviewed,true);assert.equal(result.context.expanded,false);assert.equal(result.context.indexMode,'lexical-relational');
+  assert.equal(planCalls,2);assert.equal(reviewCalls,2);assert.equal(result.candidates.length,2);assert.equal(result.candidates[0].description,base.description);assert.equal(result.truncated,false);assert.equal(result.context.reviewed,true);assert.equal(result.context.expanded,true);assert.equal(result.context.indexMode,'lexical-relational');
   calls.length=0;planCalls=0;reviewCalls=0;rejectReview=true;
   await assert.rejects(()=>service.reconcileCards(actor,{environmentId:'gastro',prompt:'Atualizar agenda e consultas'}),error=>error instanceof HttpException&&error.getStatus()===409);
   assert.deepEqual(calls,['reconcile_cards','review_reconciliation']);

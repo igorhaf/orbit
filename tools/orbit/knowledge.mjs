@@ -490,7 +490,8 @@ async function metrics(options, { root, config, authorizeEfficiencyPath }) {
     if(ledger?.schemaVersion!==1||!Array.isArray(ledger.measurements)||ledger.measurements.length>1000)throw new Error('Efficiency register requires a versioned measurements array.');
     const ids=new Set();
     const measurements=ledger.measurements.map(item=>{
-      if(!item||typeof item.id!=='string'||!item.id||ids.has(item.id)||typeof item.scope!=='string'||!item.scope.trim()||!['seconds','tokens','operations','queries'].includes(item.unit)||!['observed','deterministic-count','scenario'].includes(item.basis)||!Number.isFinite(item.before)||item.before<=0||!Number.isFinite(item.after)||item.after<0||!Array.isArray(item.evidence)||!item.evidence.length)throw new Error('Invalid or duplicate efficiency measurement.');
+      const units=['seconds','tokens','operations','queries','embedding inputs','source observations','environment-caused test failures','additional database round trips','record lookup calls'];
+      if(!item||typeof item.id!=='string'||!item.id||ids.has(item.id)||typeof item.scope!=='string'||!item.scope.trim()||!units.includes(item.unit)||!['observed','observed-count','deterministic-count','scenario'].includes(item.basis)||!Number.isFinite(item.before)||item.before<0||!Number.isFinite(item.after)||item.after<0||!Array.isArray(item.evidence)||!item.evidence.length)throw new Error('Invalid or duplicate efficiency measurement.');
       ids.add(item.id);
       for(const evidence of item.evidence){
         if(typeof evidence!=='string'||knowledgeExcluded(evidence))throw new Error('Efficiency evidence must reference an eligible workspace file.');
@@ -498,7 +499,7 @@ async function metrics(options, { root, config, authorizeEfficiencyPath }) {
         if(!lstatSync(safePath(root,evidence)).isFile())throw new Error('Efficiency evidence must reference a workspace file.');
       }
       const {id,scope,unit,basis,before,after,evidence}=item;
-      return {id,scope,unit,basis,before,after,evidence,reductionPercent:Math.round((1-after/before)*10000)/100};
+      return {id,scope,unit,basis,before,after,evidence,reductionPercent:before===0?null:Math.round((1-after/before)*10000)/100};
     });
     return {operation:'efficiency',readOnly:true,measurements,observedTokenComparisons:measurements.filter(item=>item.unit==='tokens'&&item.basis==='observed'),note:'Compare equivalent scopes and keep measured observations, deterministic operation counts and scenarios separate.'};
   }

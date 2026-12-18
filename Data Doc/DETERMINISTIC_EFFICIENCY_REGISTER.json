@@ -297,6 +297,54 @@
         "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_FUNCTIONAL_KR_RECEIPT.json"
       ]
+    },
+    {
+      "id": "isolated-postgresql-initialization",
+      "scope": "Uma comparação da inicialização de cluster PostgreSQL descartável: 18,43 s com sincronização de disco e 0,77 s com --no-sync; somente harnesses que já executavam fsync=off. A carga do disco pode variar.",
+      "unit": "seconds",
+      "basis": "observed",
+      "before": 18.43,
+      "after": 0.77,
+      "evidence": [
+        "Data Doc/PROGRESS.md",
+        "tools/orbit/card-revisions.postgres.test.mjs"
+      ]
+    },
+    {
+      "id": "current-architecture-import-declaration-reuse",
+      "scope": "Inventário arquitetural atual de 2.464 caminhos com 758 análises únicas dos bytes e 1.706 reutilizações. Resolução de caminhos e seleção de componentes permanecem específicas por origem.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 2464,
+      "after": 758,
+      "evidence": [
+        "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json",
+        "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "supplemental-api-test-deduplication",
+      "scope": "A seleção complementar ad hoc enumerou 145 casos, incluindo testes do Core e OAM já validados em suítes próprias. O modo permanente supplemental selecionou 117 casos adicionais e aprovou todos, preservando o resultado das demais suítes. A comparação mede escopo de testes repetidos.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 145,
+      "after": 117,
+      "evidence": [
+        "Data Doc/GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json",
+        "tools/orbit/regression.mjs"
+      ]
+    },
+    {
+      "id": "workspace-web-targeted-retry-scope",
+      "scope": "Cenário de reteste de uma falha local do Workspace, mantendo os recibos bem-sucedidos dos outros três produtos. A suíte web completa possui 163 casos observados e o reteste exclusivo executou 53. A redução representa casos evitados numa repetição integral hipotética.",
+      "unit": "operations",
+      "basis": "scenario",
+      "before": 163,
+      "after": 53,
+      "evidence": [
+        "Data Doc/GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json",
+        "tools/orbit/regression.mjs"
+      ]
     }
   ]
 }

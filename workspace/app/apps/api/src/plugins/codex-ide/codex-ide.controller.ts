@@ -753,7 +753,7 @@ export class CodexIdeService {
     const validatePlan=()=>{if(excludedIds.length&&JSON.stringify(plan).toLowerCase().match(new RegExp(excludedIds.join('|'))))throw new HttpException('O plano referenciou cartão excluído. Nenhuma alteração foi aplicada.',409)};
     validatePlan();
     const risky=()=>Array.isArray(plan.changes)&&plan.changes.length>0||candidateOverflow;
-    let reviewed=false,reviewedCandidates=0,reviewIndexFingerprint='';
+    let reviewed=false,expanded=false,reviewedCandidates=0,reviewIndexFingerprint='';
     let candidateIndex:Awaited<ReturnType<typeof snapshotCards>>=[];
     if(risky()||body.excludeCardIds!==undefined){
       const indexRows=await this.db.query<{id:string;revision:number;title:string;description:string;list:string;archived:boolean;has_successful_run:boolean}>(`WITH eligible AS MATERIALIZED (
@@ -779,10 +779,12 @@ export class CodexIdeService {
       const missing=Array.isArray(review.missingCardIds)?[...new Set(review.missingCardIds.filter((id):id is string=>typeof id==='string'))]:[];
       if(missing.some(id=>excludedIds.includes(id.toLowerCase())))throw new HttpException('A revisão solicitou cartão excluído. Nenhuma alteração foi aplicada.',409);
       if(missing.some(id=>!candidateIndex.some(card=>card.id===id)))throw new HttpException('A revisão solicitou cartão fora do índice autorizado. Nenhuma alteração foi aplicada.',409);
+      if(missing.some(id=>candidates.some(card=>card.id===id)))throw new HttpException('A revisão solicitou cartão já presente no contexto. Nenhuma alteração foi aplicada.',409);
       if(missing.length){
-        const additions=await this.db.query<{id:string;revision:number;title:string;description:string;list:string;archived:boolean;has_successful_run:boolean}>(`SELECT c.id,c.card_revision AS revision,c.title,c.description,l.title AS list,(c.archived_at IS NOT NULL) AS archived,EXISTS(SELECT 1 FROM card_runs r WHERE r.card_id=c.id AND r.status='success') AS has_successful_run FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_facets development_facet ON development_facet.card_id=c.id AND development_facet.facet='development' WHERE c.id=ANY($1::uuid[]) AND l.board_id=$2 AND NOT (c.id=ANY($3::uuid[])) AND l.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[missing,board.id,excludedIds]);
+        const additions=await this.db.query<{id:string;revision:number;title:string;description:string;list:string;archived:boolean;has_successful_run:boolean}>(`SELECT c.id,c.card_revision AS revision,c.title,''::text AS description,l.title AS list,(c.archived_at IS NOT NULL) AS archived,EXISTS(SELECT 1 FROM card_runs r WHERE r.card_id=c.id AND r.status='success') AS has_successful_run FROM cards c JOIN lists l ON l.id=c.list_id JOIN card_facets development_facet ON development_facet.card_id=c.id AND development_facet.facet='development' WHERE c.id=ANY($1::uuid[]) AND l.board_id=$2 AND NOT (c.id=ANY($3::uuid[])) AND l.archived_at IS NULL AND c.archived_at IS NULL AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[missing,board.id,excludedIds]);
         if(additions.length!==missing.length||candidates.length+additions.length>80)throw new HttpException('A revisão apontou cards adicionais que não puderam ser carregados integralmente. Nenhuma alteração foi aplicada.',409);
         candidates=[...candidates,...await snapshotCards(additions)];
+        expanded=true;
         plan=await this.requestReconciliation({...selection,actorId:user,operation:'reconcile_cards',environmentId:board.project_environment_id,boardTitle:board.title,request:body.prompt,history:relevantHistory,cards:candidates.map(forgeCard)},Boolean(selection),220_000);
         validatePlan();
         review=await this.requestReconciliation({...selection,actorId:user,operation:'review_reconciliation',environmentId:board.project_environment_id,request:body.prompt,cards:candidates.map(forgeCard),candidateIndex:candidateIndex.map(forgeCard),proposal:plan},Boolean(selection),150_000);
@@ -791,7 +793,7 @@ export class CodexIdeService {
         if(body.excludeCardIds===undefined)throw new HttpException('A revisão automática não confirmou cobertura suficiente. Nenhuma alteração foi aplicada.',409);
       }else reviewed=true;
     }
-    const context={algorithm,indexMode,candidateCount:candidates.length,indexedCount:reviewedCandidates,expanded:false,reviewed,manifestHash:createHash('sha256').update(JSON.stringify({policy:algorithm,indexMode,actor:user,environmentId:board.project_environment_id,boardId:board.id,requestHash:createHash('sha256').update(body.prompt).digest('hex'),cards:candidates.map(card=>[card.id,card.revision,card.developmentSnapshot.revision,card.developmentSnapshot.content_hash]),...(selection?{selection}:{}),reviewIndexFingerprint,candidateOverflow})).digest('hex')};
+    const context={algorithm,indexMode,candidateCount:candidates.length,indexedCount:reviewedCandidates,expanded,reviewed,manifestHash:createHash('sha256').update(JSON.stringify({policy:algorithm,indexMode,actor:user,environmentId:board.project_environment_id,boardId:board.id,requestHash:createHash('sha256').update(body.prompt).digest('hex'),cards:candidates.map(card=>[card.id,card.revision,card.developmentSnapshot.revision,card.developmentSnapshot.content_hash]),...(selection?{selection}:{}),reviewIndexFingerprint,candidateOverflow})).digest('hex')};
     return {environment:{id:board.project_environment_id,name:board.project_environment_name},boardId:board.id,boardTitle:board.title,targetListId:targetList.id,...(body.excludeCardIds!==undefined?{excludedCardIds:excludedIds}:{}),candidates,truncated:candidateOverflow||false,context,plan};
   }
 

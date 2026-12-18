@@ -156,7 +156,15 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         knowledge=await inspectKnowledgeGraph({projects:this.projects,project,user,workspaceId,permissions:[...allowed]});
       }
     }else if(includeContext)throw new HttpException('Selecione um projeto com configuração válida.',409);
-    return {projects:await this.projects.list(user),project:project?{id:project.id,name:project.name,config:project.config,resources:contextRegistry?.resources.map(item=>item.resource)??[],warnings:project.warnings,...(includeContext?{contextRegistry,knowledge,retention:contextRetentionPolicy}: {})}:null,agentResolution:agentResolutionPolicy(project?.contextWarnings?.length?{}:project?.config??{},boardId),executors,plugins:availablePlugins,permissions:[...allowed]};
+    const resources=contextRegistry?.resources.map(({resource})=>{
+      const profile=resource.agentProfile;
+      if(!profile)return resource;
+      const authorizedActions=executors.filter(executor=>!profile.executor||executor.id===profile.executor).flatMap(executor=>executor.actions
+        .filter(action=>(!profile.action||action.id===profile.action)&&action.permissions.every(permission=>profile.permissions.includes(permission)))
+        .map(action=>({executor:executor.id,action:action.id,permissions:action.permissions})));
+      return {...resource,authorizedActions};
+    })??[];
+    return {projects:await this.projects.list(user),project:project?{id:project.id,name:project.name,config:project.config,resources,warnings:project.warnings,...(includeContext?{contextRegistry,knowledge,retention:contextRetentionPolicy}: {})}:null,agentResolution:agentResolutionPolicy(project?.contextWarnings?.length?{}:project?.config??{},boardId),executors,plugins:availablePlugins,permissions:[...allowed]};
   }
   private async authorizedKnowledgeContext(id:string,user:string,allowArchivedHistory=false){
     const card=await this.card(id,user,false,allowArchivedHistory),config=await this.config(id);

@@ -175,14 +175,14 @@ export function CodexIdeSidebar(){
     const runId=new URLSearchParams(window.location.search).get('consoleRun');
     if(!runId||!(/^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i).test(runId))return;
     let active=true;
-    setExistingRunId(runId);setOpen(true);setView('codex');
     void api<RunDetail>(`/execution/runs/${encodeURIComponent(runId)}`).then(detail=>{
       if(!active)return;
       if(!detail.card_id)throw new Error('A identidade do Card da execução está indisponível.');
+      setExistingRunId(runId);setOpen(true);setView('codex');
       const messageId=`existing-run:${runId}`;
       setMessages(items=>items.some(item=>item.id===messageId)?items:[...items,{id:messageId,role:'assistant',text:'Acompanhamento da execução registrada.',environmentId:'',execute:true,execution:{existing:true,cardId:detail.card_id,runId,status:runStatus(detail.status)}}]);
       void followExecution(messageId,detail.card_id,{id:runId,status:detail.status},()=>active,true);
-    }).catch(failure=>{if(active)setError((failure as Error).message);});
+    }).catch(failure=>{if(active){setExistingRunId(runId);setOpen(true);setView('codex');setError((failure as Error).message);}});
     return()=>{active=false;};
   },[allowed,followExecution]);
 

@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T21:42:30.295132+00:00",
+  "sourceVersions": {
+    "core": "1.19.153",
+    "ui": "1.4.158"
+  },
+  "git": {
+    "branch": "main",
+    "commitBase": "a60c067e99ac83d3316324c686bbdb1c6dd55195"
+  },
+  "agentProfiles": 18,
+  "agentRegistry": {
+    "profiles": [
+      {
+        "id": "developer",
+        "path": ".orbit/agents/developer.md",
+        "sha256": "c83bc2a57cd65784ef46e523953ddc3ba839ef6d4b8b622b91b41b9ecbe8af79",
+        "executor": "codex",
+        "action": "implement-feature",
+        "permissions": [
+          "filesystem.read",
+          "filesystem.write",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "forge-reconciler",
+        "path": ".orbit/agents/forge-reconciler.md",
+        "sha256": "cda0987d8f3a1a1cd7521845b6d1f263ad84088bbb916bf1532901297cb30d04",
+        "executor": "codex",
+        "action": "implement-feature",
+        "permissions": [
+          "filesystem.read",
+          "filesystem.write",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "forge-reviewer",
+        "path": ".orbit/agents/forge-reviewer.md",
+        "sha256": "a42227d6dc12e2cb1d7629d97afc233a893ca9bc06116dc044a9422db1c0cf88",
+        "executor": "codex",
+        "action": "review-code",
+        "permissions": [
+          "filesystem.read",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "qa",
+        "path": ".orbit/agents/qa.md",
+        "sha256": "32e0ea5ba40f0c9e41a64262694f9d53cf2323c4b417294d0215e282bc6db23e",
+        "executor": "codex",
+        "action": "review-code",
+        "permissions": [
+          "filesystem.read",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "workspace-orchestrator",
+        "path": ".orbit/agents/workspace-orchestrator.md",
+        "sha256": "a8daca6848afefd7f5b1d6d37025492fc1a3887f51bd148110e240309c948ee3",
+        "executor": "codex",
+        "action": "implement-feature",
+        "permissions": [
+          "filesystem.read",
+          "filesystem.write",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "developer",
+        "path": "forge/app/.orbit/agents/developer.md",
+        "sha256": "c83bc2a57cd65784ef46e523953ddc3ba839ef6d4b8b622b91b41b9ecbe8af79",
+        "executor": "codex",
+        "action": "implement-feature",
+        "permissions": [
+          "filesystem.read",
+          "filesystem.write",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "forge-reconciler",
+        "path": "forge/app/.orbit/agents/forge-reconciler.md",
+        "sha256": "cda0987d8f3a1a1cd7521845b6d1f263ad84088bbb916bf1532901297cb30d04",
+        "executor": "codex",
+        "action": "implement-feature",
+        "permissions": [
+          "filesystem.read",
+          "filesystem.write",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "forge-reviewer",
+        "path": "forge/app/.orbit/agents/forge-reviewer.md",
+        "sha256": "a42227d6dc12e2cb1d7629d97afc233a893ca9bc06116dc044a9422db1c0cf88",
+        "executor": "codex",
+        "action": "review-code",
+        "permissions": [
+          "filesystem.read",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "qa",
+        "path": "forge/app/.orbit/agents/qa.md",
+        "sha256": "32e0ea5ba40f0c9e41a64262694f9d53cf2323c4b417294d0215e282bc6db23e",
+        "executor": "codex",
+        "action": "review-code",
+        "permissions": [
+          "filesystem.read",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "workspace-orchestrator",
+        "path": "forge/app/.orbit/agents/workspace-orchestrator.md",
+        "sha256": "0f3870f528b4beb51fd01343a6801638056275015ba341b9a787c4f2491f3b87",
+        "executor": "codex",
+        "action": "implement-feature",
+        "permissions": [
+          "filesystem.read",
+          "filesystem.write",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "developer",
+        "path": "products/gastro-oceanica/app/.orbit/agents/developer.md",
+        "sha256": "c83bc2a57cd65784ef46e523953ddc3ba839ef6d4b8b622b91b41b9ecbe8af79",
+        "executor": "codex",
+        "action": "implement-feature",
+        "permissions": [
+          "filesystem.read",
+          "filesystem.write",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "qa",
+        "path": "products/gastro-oceanica/app/.orbit/agents/qa.md",
+        "sha256": "32e0ea5ba40f0c9e41a64262694f9d53cf2323c4b417294d0215e282bc6db23e",
+        "executor": "codex",
+        "action": "review-code",
+        "permissions": [
+          "filesystem.read",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "developer",
+        "path": "products/rumo/app/.orbit/agents/developer.md",
+        "sha256": "c83bc2a57cd65784ef46e523953ddc3ba839ef6d4b8b622b91b41b9ecbe8af79",
+        "executor": "codex",
+        "action": "implement-feature",
+        "permissions": [
+          "filesystem.read",
+          "filesystem.write",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "qa",
+        "path": "products/rumo/app/.orbit/agents/qa.md",
+        "sha256": "32e0ea5ba40f0c9e41a64262694f9d53cf2323c4b417294d0215e282bc6db23e",
+        "executor": "codex",
+        "action": "review-code",
+        "permissions": [
+          "filesystem.read",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "developer",
+        "path": "workspace/app/.orbit/agents/developer.md",
+        "sha256": "c83bc2a57cd65784ef46e523953ddc3ba839ef6d4b8b622b91b41b9ecbe8af79",
+        "executor": "codex",
+        "action": "implement-feature",
+        "permissions": [
+          "filesystem.read",
+          "filesystem.write",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "qa",
+        "path": "workspace/app/.orbit/agents/qa.md",
+        "sha256": "32e0ea5ba40f0c9e41a64262694f9d53cf2323c4b417294d0215e282bc6db23e",
+        "executor": "codex",
+        "action": "review-code",
+        "permissions": [
+          "filesystem.read",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "workspace-orchestrator",
+        "path": "workspace/app/.orbit/agents/workspace-orchestrator.md",
+        "sha256": "09c374b5e08063c3bc6ee1b876c537761203fcfce9c5abd764a037b18ce118ff",
+        "executor": "codex",
+        "action": "implement-feature",
+        "permissions": [
+          "filesystem.read",
+          "filesystem.write",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      },
+      {
+        "id": "workspace-reviewer",
+        "path": "workspace/app/.orbit/agents/workspace-reviewer.md",
+        "sha256": "46ffc29fc49d9148ed93e9769b0784909e9710ade04eeea57b61db9e3ed20121",
+        "executor": "codex",
+        "action": "review-code",
+        "permissions": [
+          "filesystem.read",
+          "process.execute"
+        ],
+        "competencies": 3,
+        "validationCriteria": 3
+      }
+    ],
+    "scope": "Catálogo de documentos de desenvolvimento; a ação autorizada é derivada dos contratos de executor e permissões existentes. Perfis legados continuam legíveis.",
+    "tests": 28,
+    "pass": 28,
+    "fail": 0,
+    "evidence": [
+      "packages/orbit-core/src/execution/context-registry.spec.ts",
+      "packages/orbit-core/src/execution/agent-resolution.spec.ts",
+      "packages/orbit-core/src/execution/project-registry.ts",
+      "packages/orbit-core/src/execution/execution.service.ts"
+    ],
+    "status": "validated"
+  },
+  "coreGate": {
+    "schemaVersion": 1,
+    "operation": "regression",
+    "groups": [
+      "core"
+    ],
+    "runtimes": [
+      {
+        "id": "dev",
+        "app": "forge/app"
+      },
+      {
+        "id": "prod",
+        "app": "workspace/app"
+      },
+      {
+        "id": "gastro-oceanica",
+        "app": "products/gastro-oceanica/app"
+      },
+      {
+        "id": "rumo",
+        "app": "products/rumo/app"
+      }
+    ],
+    "database": "ephemeral-postgresql-unix-socket",
+    "concurrency": 1,
+    "sourceBefore": "29f4efd3eb0f3b3c36ca88f0676342ed969a393a36a86b7d0e5c100ca6ed276c",
+    "sourceAfter": "29f4efd3eb0f3b3c36ca88f0676342ed969a393a36a86b7d0e5c100ca6ed276c",
+    "sourcesStable": true,
+    "steps": [
+      {
+        "id": "core",
+        "status": "passed",
+        "exitCode": 0,
+        "elapsedMs": 71113,
+        "timedOut": false,
+        "counts": [
+          {
+            "tests": 9,
+            "pass": 9,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          },
+          {
+            "tests": 556,
+            "pass": 552,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 4
+          }
+        ],
+        "log": ".orbit/cache/regression/eb3a2fbd-800d-4232-94b1-8803b3c05ede/core.log",
+        "outputHash": "cf31294458421c305565cc000acd15fae39b344ffc85d5c54a82078eabcb1688"
+      }
+    ],
+    "ok": true,
+    "finishedAt": "2026-12-18T21:41:10.802Z",
+    "receipt": ".orbit/cache/regression/eb3a2fbd-800d-4232-94b1-8803b3c05ede/receipt.json"
+  },
+  "web": {
+    "tests": 163,
+    "pass": 163,
+    "fail": 0,
+    "note": "33 Forge + 53 Workspace no reteste exclusivo + 44 Gastro + 33 Rumo; exclui a tentativa interrompida e sobreposições."
+  },
+  "browser": {
+    "tests": 16,
+    "pass": 16,
+    "fail": 0,
+    "scope": "Rotas efetivas de Forge, Workspace, Gastro e Rumo em 1280 e 390 px, sem screenshots, sem erros de cliente e sem overflow horizontal."
+  },
+  "apiSupplemental": {
+    "tests": 117,
+    "pass": 117,
+    "fail": 0
+  },
+  "functionalCatalog": {
+    "runtimes": 4,
+    "rules": 46,
+    "staleRules": 0,
+    "receipt": "Data Doc/GOAL_001_REGISTRY_FUNCTIONAL_KR_RECEIPT.json"
+  },
+  "additionalValidation": {
+    "rateLimiter": 4,
+    "gastroPostgres16": 4,
+    "workspaceBackfill": 4,
+    "rumoReminders": 1
+  },
+  "sourceInventory": {
+    "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json",
+    "sha256": "b2e84fd0a5e44b301428418b8933d0de285e673ec7866465290ae7c4d38e7198",
+    "fingerprint": "fdf3b950a07ecb7785dc7e9fe3a496abd890ac1cec082659217fd37a42102c30"
+  },
+  "architectureProjectionSha256": "f1bf934209a27215ca1c9a335038915164723dd11150d5500d95110ea377635f",
+  "globalRegressionEvidenceSha256": "71e3cc8101c0ac16a403ac24210229ad21044cd5168e92e17083bee772ce1e17",
+  "limitations": [
+    "A regressão configurada foi executada antes das correções pontuais e complementada por retestes específicos no estado final. A matriz não representa uma aprovação operacional de fornecedores externos.",
+    "O teste local de recuperação híbrida requer provedor local ativo e permaneceu ignorado nesta regressão. Skips de runtime vedado fazem parte do isolamento."
+  ]
+}

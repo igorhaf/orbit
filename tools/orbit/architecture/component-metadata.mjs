@@ -130,6 +130,26 @@ export const componentMetadata = [
 
 // Contract paths refer to the actual boundary implementation or its persisted schema.
 export const contractReferences = {
+ ui:['packages/orbit-ui/src/lib/api.ts','packages/orbit-ui/src/components/card-facets.tsx'],
+ control:['workspace/app/apps/api/src/plugins/environment-management/environment-management.plugin.ts','workspace/app/apps/api/src/plugins/environment-management/environment-management.ts'],
+ products:['workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts','workspace/app/apps/api/src/plugins/environment-management/runtime/provisioning.ts'],
+ dev:['forge/app/apps/api/src/main.ts','forge/app/apps/api/src/orbit-architecture.ts'],
+ prod:['workspace/app/apps/api/src/main.ts','workspace/app/apps/api/src/orbit-architecture.ts'],
+ orchestrator:['packages/orbit-core/src/execution/execution.service.ts','packages/orbit-core/src/execution/run-repository.ts','packages/orbit-core/src/execution/types.ts'],
+ codex:['forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts','packages/orbit-core/src/execution/forge-run-contract.ts'],
+ tools:['packages/orbit-core/src/execution/plugin-action-executor.ts','packages/orbit-core/src/execution/registries.ts'],
+ git:['packages/orbit-core/src/git/git.plugin.ts','packages/orbit-core/src/git/integration-gate.ts','tools/orbit/integration-gate.mjs'],
+ gastro:['products/gastro-oceanica/app/apps/api/src/main.ts','products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts'],
+ rumo:['products/rumo/app/apps/api/src/main.ts','products/rumo/app/apps/api/src/plugins/rumo-assistant.ts'],
+ olx:['products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.controller.ts','products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts'],
+ postgres:['forge/app/apps/api/sql/schema.sql','packages/orbit-core/src/db.ts'],
+ external:['forge/app/apps/api/src/plugins/external-project-spider/spider-contract.ts','forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts'],
+ presentation:['workspace/app/apps/web/app/layout.tsx','packages/orbit-ui/src/lib/api.ts'],
+ use_cases:['workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts','packages/orbit-core/src/execution/execution.service.ts'],
+ domain:['products/gastro-oceanica/app/apps/api/src/gastro-clinic-scheduling.ts','products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts'],
+ adapters:['packages/orbit-core/src/execution/plugin-action-executor.ts','packages/orbit-core/src/execution/codex-executor.ts'],
+ monitored_components:['packages/orbit-observability/src/contract.ts','forge/app/apps/api/src/architecture-observability.ts'],
+ spider:['forge/app/apps/api/src/plugins/external-project-spider/spider-contract.ts','forge/app/apps/api/src/plugins/external-project-spider/spider.controller.ts'],
  cli:['tools/orbit/cli.mjs','tools/orbit/plan.mjs','tools/orbit/workflow.mjs','tools/orbit/knowledge.mjs'],
  core:['packages/orbit-core/src/plugins/contract.ts'],
  api_supervisor:['packages/orbit-core/src/dev-watch-core.mjs'],
@@ -175,6 +195,14 @@ export const contractReferences = {
 
 // These are references to specific recorded checks, not blanket validation of each component.
 export const validationGroups = [
+ [['cards','workspace_cards','task_cards','market_cards'],'GOAL_004_REPORT.md'],
+ [['card_succession'],'GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json'],
+ [['rumo_nutrition'],'GOAL_006_REPORT.md'],
+ [['rumo_finance'],'GOAL_007_REPORT.md'],
+ [['olx','olx_controller','olx_ledger','olx_worker','olx_browser','olx_session','olx_https','olx_snapshot','olx_chat','olx_oauth','olx_webhook','olx_official','spider'],'RUMO_OLX_TEST_REPORT.md'],
+ [['core_events','external','monitored_components'],'GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json'],
+ [['semantic_suggestion','agent_registry'],'GOAL_001_AGENT_AND_UI_VALIDATION.json'],
+ [['rumo_calendar','rumo_notebooks','rumo_planner','rumo_tasks','rumo_marketplace'],'ENVIRONMENT_RECONCILIATION_2026-12-17.md'],
  [['discovery_review','discovery_journal','oke','pcr','ce','cc','lexical','telemetry','oam'],'GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json'],
  [['discovery_review','discovery_journal','oke','pcr','ce','cc','lexical','telemetry','oam'],'GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json'],
  [['telemetry','metrics','structural_view','operational_view','oam','cc','ce','bridge','manifest','lexical','graph','codex','orchestrator'],'GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json'],

@@ -900,6 +900,14 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
       limitations:['Exported declarations and literal controller decorators and immutable local string constants are source evidence. They do not assert semantic compatibility or runtime authorization.','DDL recognition is limited to explicit literal CREATE and ALTER TABLE statements.']
     };
     if(details)result.contractInventory.details={declarations,schemaDeclarations,pluginContracts};
+    const componentSources=architecture.flatMap(component=>typeof component.ownership?.source==='string'?[{id:component.id,source:component.ownership.source}]:[]);
+    const componentOwners=new Map();
+    for(const file of nodes.keys()){
+      const canonical=canonicalForTarget.get(file)||file;
+      const matches=componentSources.filter(component=>canonical===component.source||canonical.startsWith(component.source+'/'));
+      const specificity=Math.max(0,...matches.map(component=>component.source.length));
+      componentOwners.set(file,matches.filter(component=>component.source.length===specificity).map(component=>component.id).sort());
+    }
     result.components=Object.fromEntries(architecture.map(component=>{
       const source=component.ownership?.source;
       if(typeof source!=='string')return [component.id,null];
@@ -908,6 +916,17 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
       const outgoing=edges.filter(edge=>scope.has(edge.from)&&!scope.has(edge.to));
       const incoming=edges.filter(edge=>scope.has(edge.to)&&!scope.has(edge.from));
       const sample=items=>items.slice().sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.kind.localeCompare(b.kind)).slice(0,5);
+      const componentGroups=new Map();
+      let unmappedDependencies=0;
+      for(const edge of outgoing){
+        if(edge.kind==='projection')continue;
+        const candidates=componentOwners.get(edge.to).filter(id=>id!==component.id);
+        if(!candidates.length){unmappedDependencies++;continue;}
+        const key=JSON.stringify([edge.kind,candidates]);
+        const group=componentGroups.get(key)||{kind:edge.kind,componentIds:candidates,edges:[]};
+        group.edges.push(edge);componentGroups.set(key,group);
+      }
+      const componentDependencies=[...componentGroups.values()].map(({kind,componentIds,edges})=>({kind,componentIds,count:edges.length,sample:sample(edges).slice(0,2)})).sort((a,b)=>b.count-a.count||a.componentIds.join(',').localeCompare(b.componentIds.join(','))||a.kind.localeCompare(b.kind));
       const references=component.contracts||[],referenced=new Set(references);
       const contractScope=file=>scope.has(file)||referenced.has(file)||references.some(reference=>file.startsWith(reference+'/'));
       const symbols=declarations.filter(item=>contractScope(item.file));
@@ -918,7 +937,7 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
         routes:routes.length,schemaDeclarations:schema.length,plugins:plugins.length,
         declarationSample:symbols.filter(item=>item.kind!=='route').slice(0,5),routeSample:routes.slice(0,5),schemaSample:schema.slice(0,5),
         pluginSample:plugins.slice(0,3).map(item=>({...item,permissions:item.permissions.slice(0,12),actions:item.actions.slice(0,8),capabilities:item.capabilities.slice(0,8),events:item.events.slice(0,8)}))};
-      return [component.id,{source,files:scope.size,outgoing:outgoing.length,incoming:incoming.length,internal:edges.filter(edge=>scope.has(edge.from)&&scope.has(edge.to)).length,outgoingSample:sample(outgoing),incomingSample:sample(incoming),publicContracts}];
+      return [component.id,{source,files:scope.size,outgoing:outgoing.length,incoming:incoming.length,internal:edges.filter(edge=>scope.has(edge.from)&&scope.has(edge.to)).length,outgoingSample:sample(outgoing),incomingSample:sample(incoming),componentDependencies,unmappedDependencies,publicContracts}];
     }));
   }
   if(details)return {...result,nodeInventory:[...nodes.values()],edgeInventory:edges,unresolvedLocal:unresolvedAfterProjection};

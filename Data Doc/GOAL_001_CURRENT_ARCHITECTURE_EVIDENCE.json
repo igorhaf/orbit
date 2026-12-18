@@ -1,0 +1,350 @@
+{
+  "status": "implemented-and-validated",
+  "capturedAt": "2026-12-18T20:58:26.739568+00:00",
+  "inventory": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json",
+  "projection": "workspace/app/apps/web/public/architecture-registry.json",
+  "projectionSha256": "3f8c9272aa424616f4ef4a7813735be93051f9d4ba5a006aa1a8d750b0857d5a",
+  "sourceFingerprint": "b4e9972042ddd06bacc3fb6735c1babc5ac4db1c016c63fbad5b4de9e0ca441c",
+  "components": 124,
+  "relations": 246,
+  "views": 25,
+  "individualContractReferences": 124,
+  "individualVersionReferences": 124,
+  "individualValidationEvidenceReferences": 124,
+  "individualHistoryReferences": 124,
+  "staticDependencyEvidence": 124,
+  "nodesWithMappedStaticComponentDependencies": 100,
+  "staticDependencyGroups": 487,
+  "unmappedStaticEdgeObservations": 19,
+  "publicDeclarations": 11621,
+  "routeDeclarations": 2335,
+  "schemaDeclarations": 3336,
+  "pluginDefinitions": 240,
+  "scan": {
+    "files": 2464,
+    "parsed": 758,
+    "reused": 1706
+  },
+  "projectionBytes": 989155,
+  "tests": {
+    "catalog": {
+      "pass": 15,
+      "fail": 0
+    },
+    "succession": {
+      "pass": 6,
+      "fail": 0
+    },
+    "workspaceWebTypecheck": "passed",
+    "workspaceRegistryLint": "passed",
+    "projectionEquality": "passed"
+  },
+  "liveObservability": {
+    "ok": true,
+    "operation": "observability-verify",
+    "verifiedAt": "2026-12-18T20:57:43.116Z",
+    "hours": 720,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sampleEvents": 100,
+    "sampleLimit": 100,
+    "metricBuckets": 27,
+    "metricEvents": 195,
+    "connectionSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "instrumentedConnections": 9,
+    "observedConnections": 7,
+    "connectionBuckets": 9,
+    "connectionCoverage": [
+      "ce>cc",
+      "cc>manifest",
+      "cc>orchestrator",
+      "orchestrator>codex",
+      "manifest>bridge",
+      "bridge>mcp",
+      "lexical>ce",
+      "graph>ce",
+      "hybrid>cc"
+    ],
+    "connections": [
+      {
+        "product": "workspace",
+        "edge": "bridge>mcp",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 3606,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>manifest",
+        "operations": 8,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 8,
+        "items": 8
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>orchestrator",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 125606,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "ce>cc",
+        "operations": 8,
+        "knownBytes": 8,
+        "bytes": 410832,
+        "knownItems": 8,
+        "items": 59
+      },
+      {
+        "product": "workspace",
+        "edge": "manifest>bridge",
+        "operations": 2,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "orchestrator>codex",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 126348,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "graph>ce",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 11154,
+        "knownItems": 2,
+        "items": 12
+      }
+    ],
+    "componentObservations": [
+      {
+        "product": "workspace",
+        "component": "da",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "independent_validation",
+        "buckets": 2,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "orchestrator",
+        "buckets": 5,
+        "events": 115,
+        "failures": 5,
+        "knownDurations": 8,
+        "averageDurationMs": 14925
+      },
+      {
+        "product": "workspace",
+        "component": "tools",
+        "buckets": 2,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "da",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 4217
+      },
+      {
+        "product": "forge",
+        "component": "dsr",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 3,
+        "averageDurationMs": 7839
+      },
+      {
+        "product": "forge",
+        "component": "gate",
+        "buckets": 1,
+        "events": 1,
+        "failures": 1,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "kr",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 132
+      },
+      {
+        "product": "forge",
+        "component": "oke",
+        "buckets": 1,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 5,
+        "averageDurationMs": 1934
+      },
+      {
+        "product": "forge",
+        "component": "psr",
+        "buckets": 1,
+        "events": 6,
+        "failures": 0,
+        "knownDurations": 6,
+        "averageDurationMs": 9299
+      },
+      {
+        "product": "workspace",
+        "component": "card_dependencies",
+        "buckets": 2,
+        "events": 9,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-bridge",
+        "buckets": 1,
+        "events": 14,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-compiler",
+        "buckets": 2,
+        "events": 10,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "knowledge_record_host",
+        "buckets": 2,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "lexical",
+        "buckets": 2,
+        "events": 8,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "arp",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "graph",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      }
+    ],
+    "countsAre": "events-in-window-not-unique-operations",
+    "registryCoverage": {
+      "nodes": 124,
+      "nodesWithDeclaredEventBindings": 29,
+      "nodesWithObservedBoundEvents": 17,
+      "relations": 246,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 7
+    }
+  },
+  "limitations": [
+    "Mapeamento estático associa imports literais e dependências de plugin às fontes mais específicas. Quando vários componentes compartilham a mesma fonte, todos os candidatos são identificados.",
+    "As 19 observações sem associação individual permanecem explícitas; não são inferidas dependências de runtime a partir do fluxo desejado.",
+    "O histórico de evidências inclui validações de marcos anteriores com os seus respectivos limites. As observações atuais não homologam funcionalidades de fornecedores externos nem os componentes parciais."
+  ],
+  "regressionCorrections": {
+    "previousRegressionSourceStable": true,
+    "previousRegressionReceiptSha256": "a3b7e02e3d8982851492076a5c3f1a5ae2a77d4f5377941c18ef5f7285a4cf6e",
+    "focusedTooling": {
+      "pass": 49,
+      "fail": 0,
+      "logSha256": "ebbeddda47f0a5708c4ae326b40b51679cba13afaca3f11dc68da0cae7ec1ed3"
+    },
+    "workspaceReconciliation": {
+      "postgresPassed": true,
+      "unitPassed": 31,
+      "unitSkipped": 1,
+      "unitLogSha256": "77bd8191bab7c7686530bee1a5f8330b0b0db00fbdeef89b1fc5c1900df7d55d",
+      "postgresLogSha256": "e0fd5d6c27362e7dc22a82e6c14ad5a1db79430b7be5a548cc30931dd3225c36",
+      "apiTypecheck": "passed",
+      "apiLint": "passed",
+      "archivedAndManagementExcluded": true,
+      "expandedContextRecorded": true
+    },
+    "scaffoldCandidate": {
+      "core": "1.19.150",
+      "ui": "1.4.157",
+      "refreshIdempotent": true,
+      "gateStatusAtCapture": "pending"
+    },
+    "lintSharedUI": "Workspace focal passed; full product checks pending",
+    "efficiencyRegister": {
+      "measurements": 28,
+      "lastObservedReductionPercent": 69.24
+    }
+  }
+}

@@ -60,7 +60,6 @@ export function KnowledgeImpactPanel({ cardId }: { cardId: string }) {
   const reviewRequest = useRef<AbortController | null>(null);
   const historyRequest = useRef<AbortController | null>(null);
   useEffect(() => () => { request.current?.abort(); reviewRequest.current?.abort(); historyRequest.current?.abort(); }, []);
-  useEffect(() => { historyRequest.current?.abort(); setHistory(null); setHistoryError(''); setHistoryBusy(false); setHistoryReference(''); }, [cardId]);
   const layout = useMemo(() => snapshot?.graph ? architectureGraph([
     ...snapshot.graph.nodes.map(node => [node.id]),
     ...snapshot.graph.edges.map(edge => [edge.from, edge.to]),

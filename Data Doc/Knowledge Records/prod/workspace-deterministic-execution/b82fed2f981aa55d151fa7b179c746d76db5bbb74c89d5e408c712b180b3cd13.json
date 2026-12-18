@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "prod",
+  "key": "workspace-deterministic-execution",
+  "revision": 4,
+  "previousDigest": "8942e5a35cc7000e4d88d1c29ab10cfb637acd92c5bfb049b945710382c85bf1",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T21:42:53.343Z",
+  "contentHash": "012d3556f59ffd8e2d3b4765d1ab078f50223aa2958ed9a954a3c14d802b836a",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-agent-catalog-review-prod-workspace-deterministic-execution",
+    "mode": "implementation",
+    "reviewFingerprint": "92b011ff6878f0d618ecb1b5e345661a9d822fc468b72c64fa7c4cc0d68e8d65",
+    "reviewedAt": "2026-12-18T21:42:53.164Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "14d91588f04814d2b84af493300fc8976c06e623d53b36b3d8bf5cd619fa3614",
+    "requirementsHash": "7a1726e21a661651bba835abc5b3ada0a62c4fb15566e099a2c1b083748b5b3b",
+    "acceptanceHash": "3f57c34827e154a776c9e85354d748ce1c69991c4cbdf2b091a5857840877971",
+    "limitationsHash": "bcd18afc1b62dbeb32f7c53ca59ecaad54f5db29b1bbb0c2bbb29faf8ac7dc2a",
+    "checks": [
+      {
+        "id": "30abb428-977e-4a98-8550-f464eb63b810",
+        "evidenceHash": "bb9a97840c28e688e6a65d051e2cadecaa52cc786f810863b051217622dfebe3",
+        "executedAt": "2026-12-18T21:42:53.158Z",
+        "sourceFingerprint": "f504bc3cd2ce709d626736e54c2654adda71d4f43cd13ea4c780bb5933bf064d",
+        "status": "passed"
+      }
+    ],
+    "commit": "a60c067e99ac83d3316324c686bbdb1c6dd55195",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "7529998202f7d2823b68ead12a9ecde133f696ad724830514dabbf9e9bb0f3ee",
+    "runtime": "all-explicit",
+    "commit": "1357b7c31389101c7d700b53afe295fc1bc6b863",
+    "capturedAt": "2026-12-18T19:51:09.322Z"
+  },
+  "sources": [
+    {
+      "path": "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+      "hash": "59bfec837b5b04056f1c17aa0e991157db1256a1a4d71d438d396f5604bf57ee",
+      "previousHash": "59bfec837b5b04056f1c17aa0e991157db1256a1a4d71d438d396f5604bf57ee",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-host.ts",
+      "hash": "452f99b84bf79bdf76d7d650de603311e4e445cd9e6ba79f64928b56a51efc10",
+      "previousHash": "452f99b84bf79bdf76d7d650de603311e4e445cd9e6ba79f64928b56a51efc10",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-builder.ts",
+      "hash": "403ad78f010760853eea46f64633e73254faef10723596acda3e9a81578f3e6b",
+      "previousHash": "403ad78f010760853eea46f64633e73254faef10723596acda3e9a81578f3e6b",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-delivery.ts",
+      "hash": "ac734ed4307c78935e6ff22698c7ea2273fb68c82610fdda5f0ff32fc018855f",
+      "previousHash": "ac734ed4307c78935e6ff22698c7ea2273fb68c82610fdda5f0ff32fc018855f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "73fc49f3a9d02891d179f91321bb37ced764fff232be7e83a0876d918cded38d",
+      "previousHash": "cdf7f3cc067d98ee630ca800eaa6a6ba4de85c75b8e60021e9f2833686e01f88",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/forge-run-contract.ts",
+      "hash": "1e25d166e2b8051826e200cc9ec185891f33c2b7c931265ea4cc6a27d5adc85e",
+      "previousHash": "e6d12f0ba7a9df7a40b959624bad00abfd9132b42b1ccd5b8bc83d147a4ac0d5",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/forge-run-service-client.ts",
+      "hash": "648b96f37a84641b72a8c1f97babcad59cef6e9cb564123532543a2eb1688a7e",
+      "previousHash": "648b96f37a84641b72a8c1f97babcad59cef6e9cb564123532543a2eb1688a7e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+      "hash": "6f663906ce726258d4d795485e2a704bb3c88af7e806597682c6fa83677039c4",
+      "previousHash": "8b318f526eb8608d8734cd3fd1f69470722538399a55c4d39f733430498fd485",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "previousHash": "a12e02bb4c5e26b45b6fc6c5a6272f2c25101999125eddd3d6e5a2bb3bc942d8",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "hash": "598cc8ea9d7b9380697df26744acf96d77ff540f760ea133f637ba2067b31efc",
+      "previousHash": "133ac9b74536c7b4af7b8b7642418b64273517708c5dc5e30b6d8012551d9507",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json",
+      "hash": "7f9b672fc3659319cc76927fac3284ac048822bd79c68e13330afd0eba5ed1f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "Workspace coordena engenharia pelo Forge; a execução filesystem.read pode selecionar o caminho determinístico sem inferência de IA. A fila remota mantém a identidade original, a projeção de contexto e os limites de autorização. A recuperação controlada das execuções remotas usa política explícita e novo run correlacionado. O run de leitura real de marcos anteriores mantém sua evidência histórica.",
+    "A revisão 3 (8942e5a35cc7000e4d88d1c29ab10cfb637acd92c5bfb049b945710382c85bf1) preserva integralmente as afirmações e evidências anteriores, com as versões, condições e limitações de cada marco. Os resultados históricos continuam recuperáveis pelo digest e não constituem nova homologação operacional."
+  ],
+  "digest": "b82fed2f981aa55d151fa7b179c746d76db5bbb74c89d5e408c712b180b3cd13"
+}

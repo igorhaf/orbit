@@ -111,6 +111,42 @@ export function inventoryScaffold(directory) {
   return result;
 }
 
+const scaffoldModules = ['src/access/privileges.ts', 'src/access/profile-simulation-core.ts', 'src/access/environment-inventory-auth.ts', 'src/plugins/contract.ts', 'src/execution/types.ts'];
+
+function inventoryScaffoldModules(directory, declared) {
+  const sourceFiles = {};
+  for (const path of Object.keys(declared || {})) {
+    if (!scaffoldModules.includes(path)) throw new Error(`Módulo Core não autorizado no scaffold: ${path}`);
+    const file = join(dirname(directory), path);
+    if (!lstatSync(file).isFile() || lstatSync(file).isSymbolicLink()) throw new Error(`Módulo Core inválido: ${path}`);
+    sourceFiles[path] = digest(readFileSync(file));
+  }
+  if (declared && scaffoldModules.some(path => !sourceFiles[path])) throw new Error('Inventário de módulos Core incompleto.');
+  return sourceFiles;
+}
+
+/** Refresh candidate hashes and versions without approving a changed file set. */
+export function refreshScaffoldManifest(directory, manifest, versions) {
+  if (!manifest || manifest.format !== 1 || manifest.status !== 'candidate' || manifest.source !== '@orbit/core-source') throw new Error('Manifesto de scaffold inválido.');
+  const files = inventoryScaffold(directory);
+  if (!manifest.files || JSON.stringify(Object.keys(files).sort()) !== JSON.stringify(Object.keys(manifest.files).sort())) throw new Error('A composição do scaffold mudou; revise explicitamente os arquivos declarados.');
+  const sourceFiles = inventoryScaffoldModules(directory, manifest.sourceFiles);
+  const candidate = { ...manifest, ...versions, files, ...(manifest.sourceFiles ? { sourceFiles } : {}) };
+  validateScaffoldManifest(directory, candidate, versions);
+  return candidate;
+}
+
+export function writeScaffoldManifest(directory, manifest) {
+  const path = join(directory, 'product-manifest.json');
+  const temporary = `${path}.${process.pid}.${Math.random().toString(16).slice(2)}.tmp`;
+  const stat = lstatSync(path);
+  if (!stat.isFile() || stat.isSymbolicLink()) throw new Error('Manifesto de scaffold inválido.');
+  try {
+    writeFileSync(temporary, JSON.stringify(manifest, null, 2) + '\n', { flag: 'wx', mode: stat.mode & 0o777 });
+    renameSync(temporary, path);
+  } finally { rmSync(temporary, { force: true }); }
+}
+
 export function validateScaffoldManifest(directory, manifest, versions) {
   if (!manifest || manifest.format !== 1 || manifest.status !== 'candidate' || manifest.source !== '@orbit/core-source') throw new Error('Manifesto de scaffold inválido.');
   if (!versions || manifest.coreVersion !== versions.coreVersion || manifest.uiVersion !== versions.uiVersion || (versions.coreApiVersion && JSON.stringify(manifest.coreApiVersion) !== JSON.stringify(versions.coreApiVersion))) throw new Error('Versões Core/UI do scaffold desatualizadas.');
@@ -120,16 +156,8 @@ export function validateScaffoldManifest(directory, manifest, versions) {
   const actualNames = Object.keys(actual).sort();
   const declaredNames = Object.keys(declared).sort();
   if (JSON.stringify(actualNames) !== JSON.stringify(declaredNames) || actualNames.some(name => actual[name] !== declared[name])) throw new Error('Hashes ou arquivos do scaffold desatualizados.');
-  const sourceFiles = {};
-  for (const [path, hash] of Object.entries(manifest.sourceFiles || {})) {
-    if (!/^src\/(?:access\/(?:privileges|profile-simulation-core|environment-inventory-auth)|plugins\/contract|execution\/types)\.ts$/.test(path)) throw new Error(`Módulo Core não autorizado no scaffold: ${path}`);
-    const file = join(dirname(directory), path);
-    if (!lstatSync(file).isFile() || lstatSync(file).isSymbolicLink()) throw new Error(`Módulo Core inválido: ${path}`);
-    sourceFiles[path] = digest(readFileSync(file));
-    if (sourceFiles[path] !== hash) throw new Error(`Hash de módulo Core desatualizado: ${path}`);
-  }
-  const required = ['src/access/privileges.ts', 'src/access/profile-simulation-core.ts', 'src/access/environment-inventory-auth.ts', 'src/plugins/contract.ts', 'src/execution/types.ts'];
-  if (manifest.sourceFiles && required.some(path => !sourceFiles[path])) throw new Error('Inventário de módulos Core incompleto.');
+  const sourceFiles = inventoryScaffoldModules(directory, manifest.sourceFiles);
+  for (const [path, hash] of Object.entries(sourceFiles)) if (manifest.sourceFiles[path] !== hash) throw new Error(`Hash de módulo Core desatualizado: ${path}`);
   // Bind every manifest field, including metadata not used by validation, to
   // the evidence fingerprint. Otherwise a later manifest edit can retain the
   // fingerprint of a previously verified artifact.

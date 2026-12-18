@@ -4,7 +4,7 @@ import { cpSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, syml
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { inventoryScaffold, validateScaffoldManifest, coreApprovalSnapshot, writeCoreApproval, clearCoreApproval, requireCoreApproval } from './core-scaffold.mjs';
+import { inventoryScaffold, validateScaffoldManifest, refreshScaffoldManifest, coreApprovalSnapshot, writeCoreApproval, clearCoreApproval, requireCoreApproval } from './core-scaffold.mjs';
 
 test('manifest binds the complete physical scaffold and Core/UI versions', t => {
   const root = mkdtempSync(join(tmpdir(), 'orbit-scaffold-'));
@@ -18,9 +18,17 @@ test('manifest binds the complete physical scaffold and Core/UI versions', t => 
   assert.throws(() => validateScaffoldManifest(root, manifest, { ...versions, coreVersion: '1.0.1' }), /desatualizadas/);
   writeFileSync(join(root, 'api', 'main.ts'), 'changed');
   assert.throws(() => validateScaffoldManifest(root, manifest, versions), /desatualizados/);
+  const nextVersions = { ...versions, coreVersion: '1.0.1' };
+  const refreshed = refreshScaffoldManifest(root, manifest, nextVersions);
+  assert.equal(refreshed.status, 'candidate');
+  assert.equal(refreshed.coreVersion, '1.0.1');
+  assert.notEqual(refreshed.files['api/main.ts'], manifest.files['api/main.ts']);
+  assert.deepEqual(refreshScaffoldManifest(root, refreshed, nextVersions), refreshed);
+  assert.match(validateScaffoldManifest(root, refreshed, nextVersions).fingerprint, /^[a-f0-9]{64}$/);
   writeFileSync(join(root, 'api', 'main.ts'), 'host');
   writeFileSync(join(root, 'extra'), 'unexpected');
   assert.throws(() => validateScaffoldManifest(root, manifest, versions), /desatualizados/);
+  assert.throws(() => refreshScaffoldManifest(root, manifest, versions), /composição/);
   rmSync(join(root, 'extra'));
   symlinkSync('api', join(root, 'link'));
   assert.throws(() => inventoryScaffold(root), /Link simbólico/);

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { tmpdir, userInfo } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -9,10 +10,11 @@ import { Pool } from 'pg';
 import type { Pool as PgPool } from 'pg';
 import { GastroReportsService } from './gastro-reports.plugin';
 
-const postgresBin = '/usr/lib/postgresql/16/bin';
+const postgresBin = process.env.ORBIT_TEST_PG_BINDIR || '/usr/lib/postgresql/16/bin';
+const supported = ['initdb', 'pg_ctl'].every(binary => existsSync(join(postgresBin, binary)));
 const workspace = '00000000-0000-4000-8000-000000000010';
 
-test('Gastro completed-attendance report reads authorized current records in a disposable PostgreSQL 16 cluster', { timeout: 45000 }, async () => {
+test('Gastro completed-attendance report reads authorized current records in a disposable PostgreSQL 16 cluster', { timeout: 45000, skip: !supported && 'PostgreSQL 16 binaries are unavailable; set ORBIT_TEST_PG_BINDIR.' }, async () => {
   const directory = await mkdtemp(join(tmpdir(), 'orbit-gastro-reports-'));
   const data = join(directory, 'data');
   const port = 55447;

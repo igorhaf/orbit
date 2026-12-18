@@ -145,7 +145,8 @@ test('facet backfill applies and rolls back atomically in PostgreSQL', {timeout:
     await migrateVersions(pool);
     const actor=randomUUID(),board=randomUUID(),list=randomUUID();
     await pool.query('INSERT INTO users(id,name,email,password_hash) VALUES($1,$2,$3,$4)',[actor,'Fixture',`${actor}@example.test`,'not-a-login']);
-    await pool.query("INSERT INTO boards(id,title,owner_id,project_environment_id) VALUES($1,'Fixture',$2,'orbit')",[board,actor]);
+    await pool.query(`WITH environment AS (INSERT INTO project_environments(id,name) VALUES('orbit','Workspace') RETURNING id)
+      INSERT INTO boards(id,title,owner_id,project_environment_id) SELECT $1,'Fixture',$2,id FROM environment`,[board,actor]);
     await pool.query("INSERT INTO lists(id,board_id,title,position,archived_at) VALUES($1,$2,'Fixture',0,now())",[list,board]);
     const emptyHash=createHash('sha256').update('{}').digest('hex');
     const fixture=async()=>{
@@ -156,7 +157,7 @@ test('facet backfill applies and rolls back atomically in PostgreSQL', {timeout:
         await client.query("INSERT INTO card_plugin_layouts(card_id,card_type_id) VALUES($1,'business-management')",[card]);
         await writeCardFacetInTransaction(client,card,actor,'management',{content:{objective:'Objetivo'},expected_revision:0,request_key:randomUUID()});
         const source=(await client.query("SELECT content_hash FROM card_facet_revisions WHERE card_id=$1 AND facet='management' AND revision=1",[card])).rows[0];
-        const proposal=await createCardFacetProposal(client,card,actor,{sourceFacet:'management',destinationFacet:'development',sourceRevision:1,destinationRevision:0,sourceHash:source.content_hash,destinationHash:emptyHash,proposal:{functional_summary:'Orientação',scope_impact:'Objetivo'},requestKey:randomUUID()});
+        const proposal=await createCardFacetProposal(client,card,actor,{sourceFacet:'management',destinationFacet:'development',sourceRevision:1,destinationRevision:0,sourceHash:source.content_hash,destinationHash:emptyHash,proposal:{objective:'Objetivo',expected_result:'Resultado',acceptance_criteria:'Critério verificado',functional_summary:'Orientação',scope_impact:'Objetivo'},requestKey:randomUUID()});
         await client.query('COMMIT');return {card,proposal:proposal.id as string};
       }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
     };
@@ -175,7 +176,7 @@ test('facet backfill applies and rolls back atomically in PostgreSQL', {timeout:
     await pool.query('UPDATE lists SET archived_at=NULL WHERE id=$1',[list]);
     for(const sourceFacet of ['management','development'] as const){
       const destinationFacet=sourceFacet==='management'?'development':'management';
-      const content=destinationFacet==='development'?{functional_summary:'Resumo',scope_impact:'Impacto'}:{functional_guidance:'Orientação',objective:'Objetivo'};
+      const content=destinationFacet==='development'?{objective:'Objetivo',expected_result:'Resultado',acceptance_criteria:'Critério verificado',functional_summary:'Resumo',scope_impact:'Impacto'}:{functional_guidance:'Orientação',objective:'Objetivo'};
       const card=randomUUID(),client=await pool.connect();
       let proposalId='',sourceHash='';
       try{

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "dev",
+  "key": "forge-codex-mcp-execution",
+  "revision": 3,
+  "previousDigest": "60807020fcb75174d47f0b122f2e06679856405db63af0a6803572c85c4d0182",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T21:42:52.614Z",
+  "contentHash": "9dd5d6dbc4162bedc3aef6f884c0f7f15cda1e0e3b3b019659daca22bbb94702",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-agent-catalog-review-dev-forge-codex-mcp-execution",
+    "mode": "implementation",
+    "reviewFingerprint": "40156959c24104a954c1667f7c146a39f72240d9dc1d4d2049e920e466339526",
+    "reviewedAt": "2026-12-18T21:42:52.450Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "14d91588f04814d2b84af493300fc8976c06e623d53b36b3d8bf5cd619fa3614",
+    "requirementsHash": "a0edc4bb60a3a7e1c8efd6fb01fbac46bf76d2ae6da38df0138074340f141a6e",
+    "acceptanceHash": "3f57c34827e154a776c9e85354d748ce1c69991c4cbdf2b091a5857840877971",
+    "limitationsHash": "bcd18afc1b62dbeb32f7c53ca59ecaad54f5db29b1bbb0c2bbb29faf8ac7dc2a",
+    "checks": [
+      {
+        "id": "0cf77e86-2cb9-4f46-8ac3-9076ecd1ebc5",
+        "evidenceHash": "aa6922dfff4e5448386c84602b5a37c5976ed9a49dbc95c11b03955f9a49b456",
+        "executedAt": "2026-12-18T21:42:52.443Z",
+        "sourceFingerprint": "e4dc8e050186e7e5a99556db3fa6bd28e63ae098008bbf4faedc5d2479f757d9",
+        "status": "passed"
+      }
+    ],
+    "commit": "a60c067e99ac83d3316324c686bbdb1c6dd55195",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "7529998202f7d2823b68ead12a9ecde133f696ad724830514dabbf9e9bb0f3ee",
+    "runtime": "all-explicit",
+    "commit": "1357b7c31389101c7d700b53afe295fc1bc6b863",
+    "capturedAt": "2026-12-18T19:51:09.322Z"
+  },
+  "sources": [
+    {
+      "path": "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+      "hash": "59bfec837b5b04056f1c17aa0e991157db1256a1a4d71d438d396f5604bf57ee",
+      "previousHash": "59bfec837b5b04056f1c17aa0e991157db1256a1a4d71d438d396f5604bf57ee",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/.orbit/orbit.yaml",
+      "hash": "708b98e41baf57e3e86922db377726727d4293d879104da7584119b0907f82ba",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.spec.ts",
+      "hash": "a98d97dd479eae48901dc542506eaf4f81cda448eceda9386aa0c34860ccf109",
+      "previousHash": "9785da62d259472436897fcb4ac4b844af8722b3cdba26fe9287f57c769741fe",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "hash": "5d425458271e9e3efc5e879a9b5b13b404b78017a4f607354088f24b4647cbb8",
+      "previousHash": "ecb7f863d5cb5b875d05921518a5c7fd2b173e3467dec93fb9d692fe27f097e2",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/codex-executor.ts",
+      "hash": "82c106ae97d2e2cee4b5b57b83367571f4ae069d83d7bb58c06aa97104cb7cdd",
+      "previousHash": "82c106ae97d2e2cee4b5b57b83367571f4ae069d83d7bb58c06aa97104cb7cdd",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-host.ts",
+      "hash": "452f99b84bf79bdf76d7d650de603311e4e445cd9e6ba79f64928b56a51efc10",
+      "previousHash": "452f99b84bf79bdf76d7d650de603311e4e445cd9e6ba79f64928b56a51efc10",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-mcp-entry.ts",
+      "hash": "2d28778ee4505e10836e9964e6f4be7a7ac63263722b377925f502cad3b2db49",
+      "previousHash": "2d28778ee4505e10836e9964e6f4be7a7ac63263722b377925f502cad3b2db49",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+      "hash": "b8c8ed4b3c8129716395e56cc94ba50bc3ff1a0d04002156c8791b1d65de0405",
+      "previousHash": "b8c8ed4b3c8129716395e56cc94ba50bc3ff1a0d04002156c8791b1d65de0405",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-peer.ts",
+      "hash": "39f99401ef8071ef395f0df9f47dd07c42daef46117f1e8a17fb72be03790c08",
+      "previousHash": "39f99401ef8071ef395f0df9f47dd07c42daef46117f1e8a17fb72be03790c08",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-delivery.ts",
+      "hash": "ac734ed4307c78935e6ff22698c7ea2273fb68c82610fdda5f0ff32fc018855f",
+      "previousHash": "ac734ed4307c78935e6ff22698c7ea2273fb68c82610fdda5f0ff32fc018855f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "73fc49f3a9d02891d179f91321bb37ced764fff232be7e83a0876d918cded38d",
+      "previousHash": "cdf7f3cc067d98ee630ca800eaa6a6ba4de85c75b8e60021e9f2833686e01f88",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/forge-run-contract.ts",
+      "hash": "1e25d166e2b8051826e200cc9ec185891f33c2b7c931265ea4cc6a27d5adc85e",
+      "previousHash": "e6d12f0ba7a9df7a40b959624bad00abfd9132b42b1ccd5b8bc83d147a4ac0d5",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/forge-run-service-client.ts",
+      "hash": "648b96f37a84641b72a8c1f97babcad59cef6e9cb564123532543a2eb1688a7e",
+      "previousHash": "648b96f37a84641b72a8c1f97babcad59cef6e9cb564123532543a2eb1688a7e",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json",
+      "hash": "7f9b672fc3659319cc76927fac3284ac048822bd79c68e13330afd0eba5ed1f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "O Forge conserva a entrega de contexto versionado ao executor Codex, a validação de orçamento e o Bridge limitado ao manifesto e à autorização vigente. A fila usa validação independente e diagnóstico tipado, com recuperação progressiva opcional, limitada e vinculada à decisão anterior. A execução histórica com Codex real e a prova controlada de recuperação são evidências distintas; nenhuma nova operação de provedor externo é alegada.",
+    "A revisão 2 (60807020fcb75174d47f0b122f2e06679856405db63af0a6803572c85c4d0182) preserva integralmente as afirmações e evidências anteriores, com as versões, condições e limitações de cada marco. Os resultados históricos continuam recuperáveis pelo digest e não constituem nova homologação operacional."
+  ],
+  "digest": "8ddffdd6514943d7a7a98911032b60e0f6650fc5d6289cd4523c10318c496a3d"
+}

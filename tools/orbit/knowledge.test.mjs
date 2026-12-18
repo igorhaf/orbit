@@ -261,9 +261,12 @@ test('efficiency comparison keeps deterministic counts and token scenarios separ
   context.put('docs/efficiency.json',JSON.stringify({schemaVersion:1,measurements:[
     {id:'catalog',scope:'same tool catalog',unit:'operations',basis:'deterministic-count',before:3,after:1,evidence:['docs/evidence.json']},
     {id:'tokens',scope:'estimated remaining work',unit:'tokens',basis:'scenario',before:100,after:50,evidence:['docs/evidence.json']},
+    {id:'embedding',scope:'repeated retrieval',unit:'embedding inputs',basis:'observed-count',before:13,after:1,evidence:['docs/evidence.json']},
+    {id:'time',scope:'isolated initdb',unit:'seconds',basis:'observed',before:18.43,after:0.77,evidence:['docs/evidence.json']},
+    {id:'constant',scope:'additional queries',unit:'additional database round trips',basis:'deterministic-count',before:0,after:0,evidence:['docs/evidence.json']},
   ]}));
   const result=await execute('metrics',['efficiency','--spec','docs/efficiency.json'],context);
-  assert.deepEqual(result.measurements.map(item=>item.reductionPercent),[66.67,50]);
+  assert.deepEqual(result.measurements.map(item=>item.reductionPercent),[66.67,50,92.31,95.82,null]);
   assert.deepEqual(result.observedTokenComparisons,[]);
   assert.equal(result.readOnly,true);
 });

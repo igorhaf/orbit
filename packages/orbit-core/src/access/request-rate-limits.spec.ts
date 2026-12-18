@@ -1,7 +1,23 @@
 import assert from 'node:assert/strict';
 import express from 'express';
 import {test} from 'node:test';
-import {configuredRequestLimit,requestRateBucket,requestRateDecision} from './request-rate-limits';
+import {configuredRequestLimit,requestRateBucket,requestRateDecision,RequestRateLimiter} from './request-rate-limits';
+
+test('a queued request measures the window after acquiring its bucket locks',async()=>{
+  const previousPepper=process.env.JWT_SECRET;
+  process.env.JWT_SECRET='fixture-pepper-at-least-thirty-two-characters';
+  let locked=false;
+  const client={release(){},async query(sql:string){
+    if(sql.includes('pg_advisory_xact_lock'))locked=true;
+    if(sql.includes('clock_timestamp'))return {rows:[{now:new Date(locked?61_000:59_000)}]};
+    if(sql.includes('FOR UPDATE'))return {rows:[{request_count:5,window_started_at:new Date(60_000)}]};
+    return {rows:[]};
+  }};
+  try{
+    const limiter=new RequestRateLimiter({pool:{connect:async()=>client}} as never);
+    assert.deepEqual(await limiter.consume('auth.recovery',[{kind:'identity',value:'fixture',limit:5}],60_000),{allowed:false,retryAfterSeconds:59});
+  }finally{if(previousPepper===undefined)delete process.env.JWT_SECRET;else process.env.JWT_SECRET=previousPepper;}
+});
 
 test('rate limit buckets are opaque and isolated by operation and scope',()=>{
   const email='person@example.test';
@@ -21,6 +37,10 @@ test('limits block only the exhausted scope and return Retry-After seconds',()=>
     {state:{request_count:1,window_started_at:new Date(now-30_000)},limit:20},
   ],now,60_000);
   assert.deepEqual(decision,{allowed:false,retryAfterSeconds:30});
+  assert.deepEqual(requestRateDecision([
+    {state:{request_count:5,window_started_at:new Date(now-30_000)},limit:5},
+    {state:{request_count:20,window_started_at:new Date(now-10_000)},limit:20},
+  ],now,60_000),{allowed:false,retryAfterSeconds:50});
   assert.deepEqual(requestRateDecision([{state:{request_count:5,window_started_at:new Date(now-61_000)},limit:5}],now,60_000),{allowed:true,retryAfterSeconds:0});
   assert.deepEqual(requestRateDecision([{state:null,limit:5}],now,60_000),{allowed:true,retryAfterSeconds:0});
 });

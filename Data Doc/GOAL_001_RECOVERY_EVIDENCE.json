@@ -1,30 +1,351 @@
 {
-  "status": "partial",
-  "capturedAt": "2026-12-18T20:24:32.457953+00:00",
-  "core": "1.19.149",
+  "status": "implemented-and-fixture-validated",
+  "capturedAt": "2026-12-18T20:37:00.717689+00:00",
+  "core": "1.19.150",
   "ui": "1.4.156",
   "observability": "1.0.31",
   "localPostgresChain": {
     "status": "passed",
     "test": "a failed Card advances through a sealed recovery chain and stops for intervention",
     "logSha256": "02b4dac262668a2198b7e827518abc9b06aa97b2c933983ef6c1a7e54c298639",
-    "result": "Quatro runs encadeados: verificações, nova tentativa com orientação, capacidade do modelo, escalonamento do modelo e especialista autorizado; limite de tentativas com intervenção e sem alteração do agente principal."
+    "result": "Quatro runs encadeados: verificações, nova tentativa com orientação, capacidade do modelo, escalonamento do modelo e especialista autorizado; limite de tentativas com intervenção e sem alteração do agente principal.",
+    "testedCore": "1.19.147"
   },
   "remoteOwner": {
     "status": "passed",
     "test": "Workspace persiste despacho, falha, sincronização e cancelamento remoto",
     "logSha256": "80d2ca3b7892ad01e81bde355a8f3568fbb10c5fe4cdc4191005ef97b1adaa36",
-    "result": "Gateway simulado assinado, despacho do filho e limite de intervenção comprovados em PostgreSQL isolado."
+    "result": "Gateway simulado assinado, despacho do filho e limite de intervenção comprovados em PostgreSQL isolado.",
+    "testedCore": "1.19.148"
   },
   "testSource": "packages/orbit-core/src/execution/execution.integration.spec.ts",
   "observabilitySource": "packages/orbit-observability/src/contract.ts",
   "remaining": [
-    "Validação OAM com o novo componente de recuperação",
-    "Regressão e gate do estado final",
-    "Reconciliação documental e catálogo vigente"
+    "Ocorrência espontânea de insuficiência de capacidade em provedor externo e retomada por intervenção humana em ambiente operacional não exercitadas.",
+    "A regressão global possui recibo separado: Data Doc/GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json."
   ],
   "limitations": [
     "Execução com executor e catálogo controlados; nenhuma chamada paga ou intervenção humana operacional foi exercitada.",
     "Recuperação automática exige política ativa, evidências seladas e workspace íntegro."
-  ]
+  ],
+  "oam": {
+    "status": "passed",
+    "tests": 16,
+    "failures": 0,
+    "logSha256": "44ec5f190e71e2278c9134c1dfb350b9da08dfdd2ff2e3f8184f300df999cdc3",
+    "test": "OAM projects the recovery parent, specialist attempt and intervention without diagnostic content",
+    "testedCore": "1.19.149"
+  },
+  "liveObservability": {
+    "ok": true,
+    "operation": "observability-verify",
+    "verifiedAt": "2026-12-18T20:32:02.859Z",
+    "hours": 720,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sampleEvents": 100,
+    "sampleLimit": 100,
+    "metricBuckets": 27,
+    "metricEvents": 195,
+    "connectionSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "instrumentedConnections": 9,
+    "observedConnections": 7,
+    "connectionBuckets": 9,
+    "connectionCoverage": [
+      "ce>cc",
+      "cc>manifest",
+      "cc>orchestrator",
+      "orchestrator>codex",
+      "manifest>bridge",
+      "bridge>mcp",
+      "lexical>ce",
+      "graph>ce",
+      "hybrid>cc"
+    ],
+    "connections": [
+      {
+        "product": "workspace",
+        "edge": "bridge>mcp",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 3606,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>manifest",
+        "operations": 8,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 8,
+        "items": 8
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>orchestrator",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 125606,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "ce>cc",
+        "operations": 8,
+        "knownBytes": 8,
+        "bytes": 410832,
+        "knownItems": 8,
+        "items": 59
+      },
+      {
+        "product": "workspace",
+        "edge": "manifest>bridge",
+        "operations": 2,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "orchestrator>codex",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 126348,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "graph>ce",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 11154,
+        "knownItems": 2,
+        "items": 12
+      }
+    ],
+    "componentObservations": [
+      {
+        "product": "workspace",
+        "component": "da",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "independent_validation",
+        "buckets": 2,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "orchestrator",
+        "buckets": 5,
+        "events": 115,
+        "failures": 5,
+        "knownDurations": 8,
+        "averageDurationMs": 14925
+      },
+      {
+        "product": "workspace",
+        "component": "tools",
+        "buckets": 2,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "da",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 4217
+      },
+      {
+        "product": "forge",
+        "component": "dsr",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 3,
+        "averageDurationMs": 7839
+      },
+      {
+        "product": "forge",
+        "component": "gate",
+        "buckets": 1,
+        "events": 1,
+        "failures": 1,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "kr",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 132
+      },
+      {
+        "product": "forge",
+        "component": "oke",
+        "buckets": 1,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 5,
+        "averageDurationMs": 1934
+      },
+      {
+        "product": "forge",
+        "component": "psr",
+        "buckets": 1,
+        "events": 6,
+        "failures": 0,
+        "knownDurations": 6,
+        "averageDurationMs": 9299
+      },
+      {
+        "product": "workspace",
+        "component": "card_dependencies",
+        "buckets": 2,
+        "events": 9,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-bridge",
+        "buckets": 1,
+        "events": 14,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-compiler",
+        "buckets": 2,
+        "events": 10,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "knowledge_record_host",
+        "buckets": 2,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "lexical",
+        "buckets": 2,
+        "events": 8,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "arp",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "graph",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      }
+    ],
+    "countsAre": "events-in-window-not-unique-operations",
+    "registryCoverage": {
+      "nodes": 124,
+      "nodesWithDeclaredEventBindings": 29,
+      "nodesWithObservedBoundEvents": 17,
+      "relations": 246,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 7
+    }
+  },
+  "projectionFixture": {
+    "passed": true,
+    "fixture": "PostgreSQL 18 disposable database, temporary rows rolled back",
+    "results": [
+      {
+        "product": "forge",
+        "events": 3,
+        "runFilter": true,
+        "foreignScopeDenied": true,
+        "privateDiagnosticOmitted": true
+      },
+      {
+        "product": "workspace",
+        "events": 3,
+        "runFilter": true,
+        "foreignScopeDenied": true,
+        "privateDiagnosticOmitted": true
+      },
+      {
+        "product": "rumo",
+        "events": 3,
+        "runFilter": true,
+        "foreignScopeDenied": true,
+        "privateDiagnosticOmitted": true
+      },
+      {
+        "product": "gastro-oceanica",
+        "events": 3,
+        "runFilter": true,
+        "foreignScopeDenied": true,
+        "privateDiagnosticOmitted": true
+      }
+    ]
+  },
+  "functionalCatalog": {
+    "revision": 14,
+    "reviewedRules": 44,
+    "staleRules": 0,
+    "receipt": "Data Doc/GOAL_001_RECOVERY_FUNCTIONAL_KR_RECEIPT.json"
+  }
 }

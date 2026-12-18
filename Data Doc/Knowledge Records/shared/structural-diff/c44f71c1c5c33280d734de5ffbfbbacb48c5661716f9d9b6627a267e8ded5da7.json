@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "structural-diff",
+  "revision": 3,
+  "previousDigest": "83ad3a9fad87db4620474bf84f22c591a0a3c2e0b9108e246160d72fae6febde",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T21:01:07.178Z",
+  "contentHash": "c3da3a9655034a2f722e2232b9f622e094c357812633a166f049a326c3118bce",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-current-review-shared-structural-diff",
+    "mode": "implementation",
+    "reviewFingerprint": "6e27b6a866d818e898b417c850052f87a09088d756f7f053c0beb8cce85223a7",
+    "reviewedAt": "2026-12-18T21:01:07.024Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "14d91588f04814d2b84af493300fc8976c06e623d53b36b3d8bf5cd619fa3614",
+    "requirementsHash": "84c4b72eb1020d6011641742b7ca945193e8b764211fcc25ab4388295b67688b",
+    "acceptanceHash": "3f57c34827e154a776c9e85354d748ce1c69991c4cbdf2b091a5857840877971",
+    "limitationsHash": "7060d69ffd5dd097f97b64613c322430fc6b55f86aa4040bc16439bb2a77c6c5",
+    "checks": [
+      {
+        "id": "5c3ac40e-2a5d-416a-8e02-76d5c126f479",
+        "evidenceHash": "8235c56fd2c876377007d1505c3826a04e348d091e82e6d568f9d86966843cfe",
+        "executedAt": "2026-12-18T21:01:07.019Z",
+        "sourceFingerprint": "bd0283ecb096d953bb8fc71284bf95436a06cbd5ad2ab1528cbcdc2b0dc46a1e",
+        "status": "passed"
+      }
+    ],
+    "commit": "a60c067e99ac83d3316324c686bbdb1c6dd55195",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "7529998202f7d2823b68ead12a9ecde133f696ad724830514dabbf9e9bb0f3ee",
+    "runtime": "all-explicit",
+    "commit": "1357b7c31389101c7d700b53afe295fc1bc6b863",
+    "capturedAt": "2026-12-18T19:51:09.322Z"
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "hash": "51f22b9220d6e4b2613d31a5a6e63a1ef9ddf6116e7084d7fe6c1fa3c7e273b4",
+      "previousHash": "219cee48c4748d527eefad9d779ee4cf05e4402aa5de092fec6731a39f4bcaf9",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/consistency.mjs",
+      "hash": "93933d5f572894a8befecf632e319029c8724e0905dd74d5629dcc4a95499595",
+      "previousHash": "93933d5f572894a8befecf632e319029c8724e0905dd74d5629dcc4a95499595",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/diff-analysis.mjs",
+      "hash": "29e4c498381c3f347ac360fba1cc11772164cfe1f0cd18ad28c2d4416862b9f7",
+      "previousHash": "29e4c498381c3f347ac360fba1cc11772164cfe1f0cd18ad28c2d4416862b9f7",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/integration-gate.mjs",
+      "hash": "11101af0a8e5c405b7a0d25eba4249a4b1ce85d76ca3bc7798b43cc64140a04a",
+      "previousHash": "11101af0a8e5c405b7a0d25eba4249a4b1ce85d76ca3bc7798b43cc64140a04a",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/verify.mjs",
+      "hash": "1ff4290346dac63d5932ffcacd21fd8cdd81f5f8ce991b1b2d3a7508f7bd690b",
+      "previousHash": "28d7176ece38dc67576ad5abbdbebedfb69c23b3b1c7251669ef393123256bf9",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
+      "hash": "d5f971288c7092dbe197e90e62976a7cb460d1cfc9c7f32cc4d7784bab41616e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_GATE_RECEIPT.json",
+      "hash": "168186aeb49e321f3b459c43dc9e6e6c84b0cb8c58bcd03dc17e1232d2f1f9ee"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
+      "hash": "e33264f54632f726f3b0b2c599a645d06515230885a23fa036cd2040d5ac5ea8"
+    }
+  ],
+  "statements": [
+    "Diff Analyzer e impact selecionam alterações, consumidores, dependências de código e referências de conhecimento por baseline Git e escopo. O inventário atual identifica as dependências por componentes mais específicos, preservando ambiguidades e contagens de referências sem associação. As provas históricas de promoção e impacto mantêm seus fingerprints próprios.",
+    "A revisão 2 (83ad3a9fad87db4620474bf84f22c591a0a3c2e0b9108e246160d72fae6febde) preserva integralmente as afirmações e evidências anteriores, com as versões, condições e limitações de cada marco. Os resultados históricos continuam recuperáveis pelo digest e não constituem nova homologação operacional."
+  ],
+  "digest": "c44f71c1c5c33280d734de5ffbfbbacb48c5661716f9d9b6627a267e8ded5da7"
+}

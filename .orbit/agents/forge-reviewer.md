@@ -4,6 +4,18 @@ name: Forge Compatibility Reviewer
 executor: codex
 action: review-code
 permissions: [filesystem.read, process.execute]
+responsibility: Revisar compatibilidade dos componentes do Forge
+competencies:
+  - Contratos
+  - Schemas
+  - Dependências
+capabilities:
+  - Revisão de compatibilidade
+  - Avaliação de projeções
+validation_criteria:
+  - Registrar bloqueios e evidências concretas
+  - Verificar contratos afetados
+  - Preservar fontes
 ---
 # Forge Compatibility Reviewer
 

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "key": "context-governance",
+      "path": "Data Doc/Knowledge Records/shared/context-governance/a9301a28224c68a43bac16a82c1ef707173ce038e6f183fdd30e49c975264d97.json",
+      "revision": 11,
+      "digest": "a9301a28224c68a43bac16a82c1ef707173ce038e6f183fdd30e49c975264d97"
+    },
+    {
+      "key": "integrated-execution-read",
+      "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/de450d1626c27bcf2b7c57a49107ddebc0a4204df617d7b80523b0f25fddd236.json",
+      "revision": 6,
+      "digest": "de450d1626c27bcf2b7c57a49107ddebc0a4204df617d7b80523b0f25fddd236"
+    },
+    {
+      "key": "knowledge-reconciliation",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/8a410ddf13d4d683d0b3a9aa84af195e8ddb14cf7175832f2d480ac8a3a9e5e8.json",
+      "revision": 16,
+      "digest": "8a410ddf13d4d683d0b3a9aa84af195e8ddb14cf7175832f2d480ac8a3a9e5e8"
+    },
+    {
+      "key": "deterministic-efficiency",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/bfff87b2e7e4d1470b549bb0b8af922de3458874e71053218e867fdfcaa681ea.json",
+      "revision": 17,
+      "digest": "bfff87b2e7e4d1470b549bb0b8af922de3458874e71053218e867fdfcaa681ea"
+    }
+  ],
+  "check": "passed"
+}
