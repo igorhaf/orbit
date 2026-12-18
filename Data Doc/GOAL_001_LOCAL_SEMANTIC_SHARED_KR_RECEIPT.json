@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "runtime": "shared",
+      "key": "semantic-retrieval-and-dsr-telemetry",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/23502ec24255245c3ae5c31616520bc3881818c23ea3a300ce504ba3e0344ad8.json",
+      "revision": 2,
+      "digest": "23502ec24255245c3ae5c31616520bc3881818c23ea3a300ce504ba3e0344ad8"
+    },
+    {
+      "runtime": "shared",
+      "key": "deterministic-efficiency",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/47c61cb55c409dbedc157735ba4032f2e8ad087c4bf2b35f17c392f9d741e0bf.json",
+      "revision": 13,
+      "digest": "47c61cb55c409dbedc157735ba4032f2e8ad087c4bf2b35f17c392f9d741e0bf"
+    },
+    {
+      "runtime": "shared",
+      "key": "context-governance",
+      "path": "Data Doc/Knowledge Records/shared/context-governance/c251ab4851fe11348420d25ad430d4618979ca024ae9fe8eb6187c8fa577c915.json",
+      "revision": 7,
+      "digest": "c251ab4851fe11348420d25ad430d4618979ca024ae9fe8eb6187c8fa577c915"
+    },
+    {
+      "runtime": "shared",
+      "key": "architecture-registry-and-scaffold",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/1d7002fa77f055254267aeeb333be0ed4a39e16d7e27332737a53c80d43d92a8.json",
+      "revision": 12,
+      "digest": "1d7002fa77f055254267aeeb333be0ed4a39e16d7e27332737a53c80d43d92a8"
+    }
+  ],
+  "check": "passed"
+}

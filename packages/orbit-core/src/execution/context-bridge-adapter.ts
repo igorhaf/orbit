@@ -4,7 +4,7 @@ import {canonicalContextJson} from './context-manifest';
 /** Local JSON-RPC/NDJSON contract. This is not an MCP implementation or CLI capability claim. */
 export const contextBridgeProtocol='orbit-context-bridge/1' as const;
 export const contextBridgeReadCapabilities=Object.freeze(['context.describe','sources.list','sources.read','context.compatibility','sources.dependencies'] as const);
-export type ContextBridgeAdapterHandle={query:(request:unknown)=>Promise<unknown>;close:(reason?:string)=>Promise<void>|void;signal?:AbortSignal;capabilities?:readonly string[];knowledge?:{schemaVersion:1;maxQueryBytes:number;maxResults:number}};
+export type ContextBridgeAdapterHandle={query:(request:unknown)=>Promise<unknown>;close:(reason?:string)=>Promise<void>|void;signal?:AbortSignal;capabilities?:readonly string[];knowledge?:{schemaVersion:1;maxQueryBytes:number;maxResults:number;history?:true}};
 export type ContextBridgeAdapterOptions={maxFrameBytes?:number;maxResponseBytes?:number;maxPendingRequests?:number;maxMessages?:number;maxTransportBytes?:number};
 export type ContextBridgeRpcResponse={jsonrpc:'2.0';id:string|number|null;result?:unknown;error?:{code:number;message:string}};
 type RpcId=string|number|null;
@@ -31,6 +31,7 @@ export class ContextBridgeAdapter {
     this.handle.signal?.addEventListener('abort',this.hostAbort,{once:true});if(this.handle.signal?.aborted)void this.close('host_revoked');
   }
   private active(){return !this.closed&&!this.handle.signal?.aborted}
+  private capabilities(){return [...contextBridgeReadCapabilities,...(this.handle.capabilities?.includes('knowledge.search')?['knowledge.search']:[]),...(this.handle.knowledge?.history&&this.handle.capabilities?.includes('knowledge.history')?['knowledge.history']:[])];}
   private bounded(response:ContextBridgeRpcResponse):ContextBridgeRpcResponse{
     if(this.metered.has(response))return response;
     try{
@@ -63,7 +64,7 @@ export class ContextBridgeAdapter {
     if(request.method==='initialize'){
       if(this.initialized||!plain(request.params)||!keys(request.params,['protocolVersion'])||request.params.protocolVersion!==contextBridgeProtocol)return rpcError(id,-32602,'Unsupported Bridge initialization.');
       this.initialized=true;
-      return this.bounded({jsonrpc:'2.0',id,result:{protocolVersion:contextBridgeProtocol,serverInfo:{name:'orbit-context-bridge',version:'1'},readOnly:true,capabilities:[...contextBridgeReadCapabilities,...(this.handle.capabilities?.includes('knowledge.search')?['knowledge.search']:[])],transport:'local-ndjson',...(this.handle.knowledge?{knowledge:this.handle.knowledge}:{}),mcpCompatibility:'not_demonstrated'}});
+      return this.bounded({jsonrpc:'2.0',id,result:{protocolVersion:contextBridgeProtocol,serverInfo:{name:'orbit-context-bridge',version:'1'},readOnly:true,capabilities:this.capabilities(),transport:'local-ndjson',...(this.handle.knowledge?{knowledge:this.handle.knowledge}:{}),mcpCompatibility:'not_demonstrated'}});
     }
     if(!this.initialized)return rpcError(id,-32002,'Bridge must be initialized.');
     if(request.method==='ping'){
@@ -72,10 +73,10 @@ export class ContextBridgeAdapter {
     }
     if(request.method==='capabilities/list'){
       if(request.params!==undefined&&(!plain(request.params)||Object.keys(request.params).length))return rpcError(id,-32602,'Invalid Bridge parameters.');
-      return this.bounded({jsonrpc:'2.0',id,result:{readOnly:true,...(this.handle.knowledge?{knowledge:this.handle.knowledge}:{}),capabilities:[...contextBridgeReadCapabilities,...(this.handle.capabilities?.includes('knowledge.search')?['knowledge.search']:[])]}});
+      return this.bounded({jsonrpc:'2.0',id,result:{readOnly:true,...(this.handle.knowledge?{knowledge:this.handle.knowledge}:{}),capabilities:this.capabilities()}});
     }
     if(request.method!=='capabilities/call')return rpcError(id,-32601,'Bridge method is not allowed.');
-    if(!plain(request.params)||!keys(request.params,['request'])||!plain(request.params.request)||![...contextBridgeReadCapabilities,...(this.handle.capabilities?.includes('knowledge.search')?['knowledge.search']:[])].includes(String(request.params.request.capability)))return rpcError(id,-32602,'Invalid Bridge capability parameters.');
+    if(!plain(request.params)||!keys(request.params,['request'])||!plain(request.params.request)||!this.capabilities().includes(String(request.params.request.capability)))return rpcError(id,-32602,'Invalid Bridge capability parameters.');
     if(this.pending>=this.maxPendingRequests)return rpcError(id,-32003,'Bridge transport concurrency limit reached.');
     this.pending++;
     try{

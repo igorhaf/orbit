@@ -7,7 +7,7 @@ import { analyzeImpact } from './catalog.mjs';
 import { execute as delivery } from './knowledge.mjs';
 import { preflight, projectState, withObservabilityReceipt } from './preflight.mjs';
 import { reconcileDesiredState } from './desired-state.mjs';
-import { observeConsistency } from './consistency.mjs';
+import { observeConsistency, knowledgeImpactReceipt, observeKnowledgeImpact } from './consistency.mjs';
 import { withLivePluginCatalog } from './plugin-state.mjs';
 import { execute as observe } from './observability.mjs';
 import { safePath } from './shared.mjs';
@@ -228,7 +228,7 @@ export async function inspectIntegration(options, context) {
   }
   if (state.findings.some(finding => finding.code === 'runtime-owned-product-differences' && finding.count === undefined))
     blockers.push({ code: 'product-ownership-unavailable' });
-  let desired = null;
+  let desired = null, knowledgeImpact = null;
   if (options.promotion) {
     if (!before.completeTree) blockers.push({ code: 'promotion-candidate-incomplete' });
     const desiredBytes = readFileSync(safePath(root, options.spec));
@@ -236,6 +236,7 @@ export async function inspectIntegration(options, context) {
     const psr = await withLivePluginCatalog(withObservabilityReceipt(projectState(state, config, root),
       await observe('observability', ['verify', '--actor-bootstrap'], context)), root, config);
     const consistency = desiredSource.knowledgeRecords?.length ? await observeConsistency(context, { targets: desiredSource.knowledgeRecords, impact }) : undefined;
+    if(consistency)knowledgeImpact=knowledgeImpactReceipt(consistency);
     const reconciliation = reconcileDesiredState(desiredSource, psr, consistency);
     desired = { state: reconciliation.state, discrepancies: reconciliation.discrepancies,
       independent: reconciliation.independentDesiredState, authority: desiredSource.authority,
@@ -251,6 +252,7 @@ export async function inspectIntegration(options, context) {
       runtime.observed?.telemetry?.status !== 'available' || runtime.observed?.telemetry?.metricStatus !== 'available'))
       blockers.push({ code: 'live-state-unverified' });
   }
+  if(!knowledgeImpact)knowledgeImpact=await observeKnowledgeImpact(context,impact);
   // Recheck the review after the architecture and operational inspection.
   const finalReview = await delivery('delivery', ['report', '--milestone', options.milestone], context);
   if (!finalReview.functionalReviewCurrent ||
@@ -268,7 +270,7 @@ export async function inspectIntegration(options, context) {
     scope: options.promotion ? 'promotion' : 'candidate', milestone: options.milestone, candidate: after,
     index: options.index === true, stagedTree: finalIndex?.tree ?? null,
     review: { status: finalReview.status, current: finalReview.functionalReviewCurrent, fingerprint: finalReview.manifest.functionalReview?.fingerprint ?? null },
-    impact: { files: impact.files, runtimes: impact.runtimes.map(runtime => runtime.id), conservative: impact.conservative, affectedFileCount: impact.impactedFiles.length, structural:impact.structural, projectedFiles:impact.projectedFiles, dependencyTrace:impact.dependencyTrace, testSelection:impact.testSelection },
+    impact: { files: impact.files, runtimes: impact.runtimes.map(runtime => runtime.id), conservative: impact.conservative, affectedFileCount: impact.impactedFiles.length, structural:impact.structural, projectedFiles:impact.projectedFiles, dependencyTrace:impact.dependencyTrace, testSelection:impact.testSelection, knowledgeImpact },
     verification: checks, preflight: { status: state.status, summary: state.summary,
       warnings: state.findings.filter(finding => finding.status === 'WARN').map(finding => ({ code: finding.code, runtime: finding.runtime ?? null, count: finding.count ?? null })) },
     desiredState: desired, blockers,

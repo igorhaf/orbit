@@ -1,0 +1,123 @@
+{
+  "status": "implemented-focused-validation",
+  "baseline": "81d7e64",
+  "core": "1.19.140",
+  "ui": "1.4.153",
+  "tests": {
+    "forgeFocused": {
+      "passed": 80,
+      "failed": 0
+    },
+    "cli": {
+      "passed": 29,
+      "failed": 0
+    },
+    "webFocused": {
+      "passed": 1,
+      "failed": 0
+    },
+    "forgeApiTypecheck": "passed"
+  },
+  "runtimeMonitoring": [
+    {
+      "runtime": "dev",
+      "http": 200,
+      "health": 200,
+      "aiEnabled": true,
+      "window": "30 days",
+      "aiActivity": {
+        "status": "available",
+        "operations": 0,
+        "failures": 0,
+        "measured": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "agentOperations": {
+        "status": "available",
+        "runs": 0,
+        "failures": 0
+      },
+      "queues": "available",
+      "databaseMatches": true
+    },
+    {
+      "runtime": "prod",
+      "http": 200,
+      "health": 200,
+      "aiEnabled": true,
+      "window": "30 days",
+      "aiActivity": {
+        "status": "available",
+        "operations": 0,
+        "failures": 0,
+        "measured": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "agentOperations": {
+        "status": "available",
+        "runs": 0,
+        "failures": 0
+      },
+      "queues": "available",
+      "databaseMatches": true
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "http": 200,
+      "health": 200,
+      "aiEnabled": false,
+      "window": "30 days",
+      "aiActivity": {
+        "status": "disabled",
+        "operations": null,
+        "failures": null,
+        "measured": null,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "agentOperations": {
+        "status": "disabled",
+        "runs": null,
+        "failures": null
+      },
+      "queues": "available"
+    },
+    {
+      "runtime": "rumo",
+      "http": 200,
+      "health": 200,
+      "aiEnabled": true,
+      "window": "30 days",
+      "aiActivity": {
+        "status": "available",
+        "operations": 3,
+        "failures": 0,
+        "measured": 3,
+        "inputTokens": 84978,
+        "outputTokens": 58
+      },
+      "agentOperations": {
+        "status": "available",
+        "runs": 0,
+        "failures": 0
+      },
+      "queues": "available",
+      "databaseMatches": true
+    }
+  ],
+  "remaining": [
+    "Atualizar Rules e registros revisados do catálogo, provar grafo vigente por produto e consumo no Workspace.",
+    "Verificar gate integral para as versões atuais e conciliar Registry e matriz."
+  ],
+  "sources": [
+    "packages/orbit-core/src/execution/knowledge-record-contract.js",
+    "packages/orbit-core/src/execution/knowledge-host.ts",
+    "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+    "packages/orbit-core/src/execution/knowledge-graph.ts",
+    "packages/orbit-core/src/monitoring.ts",
+    "packages/orbit-ui/src/components/product-operations-panel.tsx",
+    "tools/orbit/knowledge.mjs"
+  ]
+}

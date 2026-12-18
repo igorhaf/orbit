@@ -144,6 +144,38 @@ export function modelBudgetEventsSql(source:'forge'|'workspace'|'product',includ
       AND u.created_at>=now()-($6::int * interval '1 hour')`:''}`;
 }
 
+/** Only router receipts attached to already filtered OAM events are exposed. */
+export function modelCostReceiptsCtes(source:'forge'|'workspace'|'product'){
+  const product=source==='product'?'$7::text':source==='forge'?"'forge'::text":"'workspace'::text";
+  return `model_cost_receipts AS (
+    SELECT f.id AS "eventId",f.product,f.card_id AS "cardId",f.run_id AS "runId",f.model,f.observed_at AS "observedAt",
+      CASE WHEN jsonb_typeof(r.input #> '{execution_decision,model,receipt,estimatedCost}')='number' THEN r.input #> '{execution_decision,model,receipt,estimatedCost}' ELSE NULL END AS "estimatedCost"
+    FROM filtered f JOIN card_runs r ON f.id=(${product}||'_model_routing:'||r.id::text)
+    WHERE f.component='router' AND f.product=${product}
+    UNION ALL
+    SELECT f.id,f.product,f.card_id,f.run_id,f.model,f.observed_at,
+      CASE WHEN jsonb_typeof(m.manifest #> '{configuration,modelRouting,estimatedCost}')='number' THEN m.manifest #> '{configuration,modelRouting,estimatedCost}' ELSE NULL END
+    FROM filtered f JOIN context_run_manifests m ON f.id=(${product}||'_prompt_model:'||m.id::text)
+    WHERE f.component='router' AND f.product=${product}
+  )`;
+}
+
+export type ModelCostReceipt={eventId:string;product:string;cardId:string|null;runId:string|null;model:string|null;observedAt:string;estimatedCost:number|null;unit:null;kind:'model_router_estimate'};
+
+/** The router receipt has no billing currency. Preserve unknown values and never infer one. */
+export function normalizeModelCostReceipt(value:unknown,product?:string):ModelCostReceipt|null{
+  if(!value||typeof value!=='object'||Array.isArray(value))return null;
+  const row=value as Record<string,unknown>;
+  if(typeof row.eventId!=='string'||row.eventId.length>150||typeof row.product!=='string'||
+    ![`${row.product}_model_routing:`,`${row.product}_prompt_model:`].some(prefix=>row.eventId.startsWith(prefix))||
+    (product!==undefined&&row.product!==product)||
+    typeof row.observedAt!=='string'||!Number.isFinite(Date.parse(row.observedAt))||
+    ['cardId','runId','model'].some(key=>row[key]!==null&&row[key]!==undefined&&(typeof row[key]!=='string'||row[key].length>100)))return null;
+  const cost=row.estimatedCost===null||row.estimatedCost===undefined?null:typeof row.estimatedCost==='number'?row.estimatedCost:NaN;
+  if(cost!==null&&(!Number.isFinite(cost)||cost<0||cost>100_000_000))return null;
+  return {eventId:row.eventId,product:row.product,cardId:typeof row.cardId==='string'?row.cardId:null,runId:typeof row.runId==='string'?row.runId:null,model:typeof row.model==='string'?row.model:null,observedAt:row.observedAt,estimatedCost:cost,unit:null,kind:'model_router_estimate'};
+}
+
 /** Operational-agent telemetry is limited to trigger, status, model and step
  * metadata. The protected configuration, input, result and account are excluded. */
 export function operationalAgentEventsSql(source:'forge'|'workspace'|'product'){

@@ -174,6 +174,30 @@
           "sha256": "ccf42bb02f082474cbf828a9c65ad3130854bbfc915876d4cb1ce59b4b27d850"
         }
       ]
+    },
+    {
+      "id": "embeddings-locais-assistivos",
+      "pluginIds": [
+        "ai"
+      ],
+      "statement": "O provedor semântico configurado como local aceita apenas endpoint loopback autenticado, usa modelo e dimensão fixados, aplica limiares de confiança e mantém o cache de vetores segregado por Grupo, plugin e coleção. A seleção semântica de agentes exige margem de confiança.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
+          "line": 10,
+          "sha256": "fcedfe0f5a778d18fc1a80279bdeecc7e3b64762116595f0b1306adc30361524"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
+          "line": 100,
+          "sha256": "79076394801a9934db1df144bee830131ed54885fb0e3bd5103e714ae515374e"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
+          "line": 30,
+          "sha256": "c6f91210692b1af7d32eca6a56c6de75a39e46774432e0220c953415afbf5b8a"
+        }
+      ]
     }
   ]
 }

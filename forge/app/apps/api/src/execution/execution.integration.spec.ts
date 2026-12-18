@@ -146,8 +146,15 @@ test('PCE versions only a development facet with an observed reviewed knowledge 
     const request=(review:Awaited<ReturnType<CardExecutionService['knowledgeConsistency']>>)=>({run_id:runId,observation_hash:review.observationHash,expected_card_revision:review.cardRevision,expected_development_facet_revision:review.developmentFacetRevision});
     const current=await service.knowledgeConsistency(card,user,runId);assert.equal(current.status,'current');assert.equal((await service.reconcileKnowledgeConsistency(card,user,request(current))).changed,false);
     await writeFile(join(root,path),'Revised source.');const stale=await service.knowledgeConsistency(card,user,runId);assert.equal(stale.status,'unavailable');
+    const historical=await service.knowledgeHistory(card,user,{reference:'shared/fixture',run_id:runId,query:'Initial'});
+    assert.equal(historical.digest,first.digest);assert.equal(historical.mode,'historical-reference-only');assert.equal(historical.execution?.runId,runId);assert.equal(historical.execution?.cardRevision,1);assert.match(historical.results[0].text,/Initial knowledge/);
+    assert.equal(historical.validity,'not-revalidated');
+    await assert.rejects(()=>service.knowledgeHistory(card,user,{reference:'shared/fixture',run_id:randomUUID(),query:'Initial'}),/histórica indisponível/);
+    await assert.rejects(()=>service.knowledgeHistory(card,user,{reference:'shared/fixture',run_id:runId,revision:1,query:'Initial'}),/inválida/);
     await assert.rejects(()=>service.reconcileKnowledgeConsistency(card,user,request(stale)),/indisponível/);
     const second=await publish('Revised knowledge.',first);const changed=await service.knowledgeConsistency(card,user,runId);assert.equal(changed.status,'changed');assert.equal(changed.records[0].observedDigest,second.digest);assert.ok(changed.canReconcile);
+    const old=await service.knowledgeHistory(card,user,{reference:'shared/fixture',revision:1,query:'Initial'});assert.equal(old.digest,first.digest);assert.equal(old.execution,null);
+    await assert.rejects(()=>service.knowledgeHistory(card,randomUUID(),{reference:'shared/fixture',digest:first.digest,query:'Initial'}));
     await assert.rejects(()=>service.reconcileKnowledgeConsistency(card,user,request(current)),/mudou/);
     const applied=await service.reconcileKnowledgeConsistency(card,user,request(changed));assert.equal(applied.revision,2);assert.equal(applied.changed,true);
     assert.equal((await service.runDetail(runId,user)).freshness,'stale');
@@ -161,6 +168,27 @@ test('PCE versions only a development facet with an observed reviewed knowledge 
     assert.equal((await db.one("SELECT count(*)::int n FROM card_facet_revisions WHERE card_id=$1 AND facet='development'",[card]))!.n,3);
     assert.equal((await db.one('SELECT card_revision FROM cards WHERE id=$1',[card]))!.card_revision,1);
     await assert.rejects(()=>service.knowledgeConsistency(card,randomUUID(),runId));
+    await db.query('UPDATE cards SET archived_at=now() WHERE id=$1',[card]);
+    assert.equal((await service.knowledgeHistory(card,user,{reference:'shared/fixture',run_id:runId,query:'Initial'})).digest,first.digest);
+    await assert.rejects(()=>service.knowledgeImpact(card,user),/arquivado/);
+    if(String(orbitContextRuntime)==='dev')await t.test('real Card queue captures the reviewed OKE rule and rejects stale authorization evidence',async()=>{
+      service.plugins.register(definePlugin({id:'ai',name:'Synthetic AI',version:'1.0.0',capabilities:[],actions:[]}));
+      await mkdir(join(root,'.orbit/agents'));
+      await writeFile(join(root,'.orbit/agents/reviewer.md'),'---\nid: reviewer\nexecutor: codex\naction: review-code\npermissions: [filesystem.read, process.execute]\n---\nReview the Card.');
+      await writeFile(join(root,'.orbit/orbit.yaml'),'default_executor: codex\nagents: [reviewer]\npermissions: [filesystem.read, process.execute]\nknowledge_retrieval:\n  records: [shared/fixture]\nagent_resolution:\n  rules:\n    - agent: reviewer\n      action: review-code\n      keywords: [agenda]\n      knowledge:\n        reference: shared/fixture\n        terms: [Another revision]\n');
+      const agentCard=(await db.one("INSERT INTO cards(list_id,title) VALUES($1,'Revisar agenda') RETURNING id",[list]))!.id;
+      await writeCardFacet(db,agentCard,user,'development',{content,expected_revision:0,request_key:'development'});
+      await service.save(agentCard,user,{...emptyConfig(),enabled:true,project_id:projectId,executor:'codex',action:'review-code',permissions:['filesystem.read','process.execute'],context:{write_scope:[path]}});
+      const queued=await service.enqueue(agentCard,user,{expected_card_revision:1,expected_development_facet_revision:1,request_key:'reviewed-agent'});
+      const captured=await service.contextManifests.latest('card_runs',queued.id);assert.ok(captured);
+      const receipt=captured.manifest.configuration.agentResolution as {agentId:string;reason:string;knowledge:{digest:string}};
+      assert.equal(receipt.agentId,'reviewer');assert.equal(receipt.reason,'reviewed_knowledge_rule');assert.equal(receipt.knowledge.digest,third.digest);
+      assert.ok(captured.manifest.sources.some(source=>source.required&&source.provenance?.knowledgeRecordDigest===third.digest));
+      assert.equal((await service.contextDetail('card_runs',queued.id,user)).context_status,'compatible');
+      await writeFile(join(root,path),'Changed after agent selection.');
+      assert.equal((await service.contextDetail('card_runs',queued.id,user)).context_status,'unavailable');
+      await service.cancel(queued.id,user);
+    });
     service.onModuleDestroy();
   }finally{try{if(created)await db.query(`DROP SCHEMA ${schema} CASCADE`);}finally{await db.onModuleDestroy();await rm(root,{recursive:true,force:true});}}
 });

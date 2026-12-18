@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { Db } from "../../db";
-import { defaultEmbeddingModel, OrbitEmbeddingsService } from "./embeddings";
+import { confidentEmbeddingMatch, defaultEmbeddingModel, OrbitEmbeddingsService } from "./embeddings";
 
 export type KnowledgeScope = { workspaceId: string; pluginId: string; collectionId: string };
 export type KnowledgeCandidate<T> = { key: string; text: string; value: T };
@@ -24,11 +24,12 @@ function cosineSimilarity(left: number[], right: number[]) {
 
 /** Shared, workspace-scoped vector index for Orbit products and plugins. Raw text is never stored. */
 export class OrbitKnowledgeRetrievalService {
-  constructor(private readonly db: Db, private readonly embeddings: OrbitEmbeddingsService) {}
+  constructor(private readonly db: Pick<Db,'query'>, private readonly embeddings: OrbitEmbeddingsService) {}
 
   isAvailable() { return this.embeddings.isAvailable(); }
 
-  async rank<T>(scope: KnowledgeScope, query: string, candidates: KnowledgeCandidate<T>[], limit = 5) {
+  async rank<T>(scope: KnowledgeScope, query: string, candidates: KnowledgeCandidate<T>[], limit = 5, signal?:AbortSignal) {
+    signal?.throwIfAborted();
     if (!this.isAvailable()) return [] as Array<{ value: T; score: number }>;
     validateScope(scope);
     const model=this.embeddings.descriptor??defaultEmbeddingModel;
@@ -69,7 +70,8 @@ export class OrbitKnowledgeRetrievalService {
     const missing = [...new Map(bounded.filter((item) => !byHash.has(hashFor(item.text))).map((item) => [hashFor(item.text), item.text])).entries()];
     for (let offset = 0; offset < missing.length; offset += 64) {
       const batch = missing.slice(offset, offset + 64);
-      const vectors = await this.embeddings.embed(batch.map(([, text]) => text),"passage");
+      const vectors = await this.embeddings.embed(batch.map(([, text]) => text),"passage",signal);
+      signal?.throwIfAborted();
       const rows = batch.map(([hash], index) => ({ content_hash: hash, embedding: vectors[index] }));
       for (let index = 0; index < batch.length; index++) {
         const [hash] = batch[index];
@@ -89,9 +91,14 @@ export class OrbitKnowledgeRetrievalService {
        AND model=$4 AND NOT(content_hash=ANY($5::text[]))`,
       [scope.workspaceId, scope.pluginId, scope.collectionId, model.id, hashes],
     );
-    const [queryVector] = await this.embeddings.embed([query.slice(0, 8_000)],"query");
-    const ranked = bounded.map((item) => ({ value: item.value, score: cosineSimilarity(queryVector, byHash.get(hashFor(item.text))!) }))
-      .filter((item) => item.score >= model.minimumSimilarity).sort((a, b) => b.score - a.score);
-    return ranked.slice(0, Math.max(1, Math.min(8, limit)));
+    const [queryVector] = await this.embeddings.embed([query.slice(0, 8_000)],"query",signal);
+    signal?.throwIfAborted();
+    const ranked = bounded.map((item) => ({ value: item.value, hash:hashFor(item.text), score: cosineSimilarity(queryVector, byHash.get(hashFor(item.text))!) }))
+      .sort((a, b) => b.score - a.score);
+    if(model.minimumMargin!==undefined){
+      const best=ranked[0],second=ranked.find(item=>item.hash!==best.hash);
+      return confidentEmbeddingMatch(model,best.score,second?.score)?[{value:best.value,score:best.score}]:[];
+    }
+    return ranked.filter(item=>item.score>=model.minimumSimilarity).slice(0, Math.max(1, Math.min(8, limit))).map(({value,score})=>({value,score}));
   }
 }

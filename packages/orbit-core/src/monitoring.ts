@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto';
-import { Body, Controller, Get, HttpException, Inject, Injectable, Param, Put, Req } from '@nestjs/common';
+import { Body, Controller, Get, HttpException, Inject, Injectable, Optional, Param, Put, Req } from '@nestjs/common';
 import type { NextFunction, Request, Response } from 'express';
 import { Db } from './db';
 import type { AccessRequest } from './access/access';
 import { AccessService } from './access/access';
+import {PluginRegistry} from './execution/registries';
 
 type Aggregate = { count: number; errors: number; totalLatencyMs: number; maxLatencyMs: number };
 type MetricRow = Record<string, unknown>;
@@ -25,7 +26,7 @@ export class MonitoringService {
   private readonly requests = new Map<string, Aggregate>();
   private readonly maxSeries = 250;
 
-  constructor(@Inject(Db) private readonly db: Db) {}
+  constructor(@Inject(Db) private readonly db: Db,@Optional() @Inject(PluginRegistry) private readonly plugins?:PluginRegistry) {}
 
   private alertProfile(input: Record<string, unknown>) {
     const allowed = ['enabled', 'minimum_requests', 'failure_rate_percent', 'route_latency_ms', 'queue_failures', 'backup_failures', 'outbound_mail_failures'];
@@ -110,7 +111,11 @@ export class MonitoringService {
       try { return { status: 'available', rows: await this.db.query<MetricRow>(sql, params) }; }
       catch { return { status: 'unavailable', rows: [] }; }
     };
-    const [queues, backups, privacyAndDocuments, ragRuns, ragBridge, ragAssistant, ragVectors, configuredAlerts] = database === 'ok' ? await Promise.all([
+    const aiEnabled=this.plugins?.isEnabled('ai')===true;
+    const unavailable={status:'unavailable' as const,rows:[]};
+    // Aggregate the retained traffic journal and agent runs at the source. No
+    // conversation bodies, identities, per-run lists or estimated bills cross this API.
+    const [queues, backups, privacyAndDocuments, ragRuns, ragBridge, ragAssistant, ragVectors, configuredAlerts, aiActivity, agentOperations] = database === 'ok' ? await Promise.all([
       safeAggregate(`SELECT kind,status,count(*)::int AS count,
         COALESCE(round(avg(EXTRACT(epoch FROM (finished_at-started_at))*1000) FILTER(WHERE started_at IS NOT NULL AND finished_at IS NOT NULL))::int,0) AS average_duration_ms
         FROM (
@@ -133,22 +138,22 @@ export class MonitoringService {
           count(*) FILTER(WHERE action IN ('mail.delivery.succeeded','mail.delivery.failed'))::int AS mail_delivery_attempts,
           count(*) FILTER(WHERE action='mail.delivery.failed')::int AS mail_delivery_failures
         FROM access_audit WHERE created_at>=now()-interval '30 days'`),
-      safeAggregate(`SELECT count(*)::int AS retrievals,
+      aiEnabled?safeAggregate(`SELECT count(*)::int AS retrievals,
           count(*) FILTER(WHERE manifest->'configuration'->'knowledgeRetrieval'->>'status'='matched')::int AS matched,
           count(*) FILTER(WHERE manifest->'configuration'->'knowledgeRetrieval'->>'status'='no_match')::int AS no_match,
           count(*) FILTER(WHERE manifest->'configuration'->'knowledgeRetrieval'->>'status'='insufficient_corpus')::int AS insufficient_corpus,
           COALESCE(sum(jsonb_array_length(CASE WHEN jsonb_typeof(manifest->'configuration'->'knowledgeRetrieval'->'selected')='array' THEN manifest->'configuration'->'knowledgeRetrieval'->'selected' ELSE '[]'::jsonb END)),0)::int AS selected_chunks,
           count(*) FILTER(WHERE jsonb_array_length(CASE WHEN jsonb_typeof(manifest->'configuration'->'knowledgeRetrieval'->'warnings')='array' THEN manifest->'configuration'->'knowledgeRetrieval'->'warnings' ELSE '[]'::jsonb END)>0)::int AS with_warnings
         FROM context_run_manifests WHERE created_at>=now()-interval '30 days'
-          AND manifest->'configuration'->'knowledgeRetrieval'->'policy'->>'id'='orbit-lexical-retrieval/1'`),
-      safeAggregate(`SELECT count(*)::int AS searches,
+          AND manifest->'configuration'->'knowledgeRetrieval'->'policy'->>'id'='orbit-lexical-retrieval/1'`):unavailable,
+      aiEnabled?safeAggregate(`SELECT count(*)::int AS searches,
           count(*) FILTER(WHERE status IS DISTINCT FROM 'ok')::int AS failures,
           COALESCE(sum((knowledge_metadata->>'found')::int),0)::int AS found,
           COALESCE(sum((knowledge_metadata->>'returned')::int),0)::int AS returned,
           COALESCE(sum((knowledge_metadata->>'omitted')::int),0)::int AS omitted
         FROM context_bridge_events WHERE observed_at>=now()-interval '30 days' AND capability='knowledge.search'
-          AND (phase='denied' OR (phase='response_prepared' AND knowledge_metadata IS NOT NULL))`),
-      safeAggregate(`SELECT count(*)::int AS searches,
+          AND (phase='denied' OR (phase='response_prepared' AND knowledge_metadata IS NOT NULL))`):unavailable,
+      aiEnabled?safeAggregate(`SELECT count(*)::int AS searches,
           count(*) FILTER(WHERE target::jsonb->>'status'='matched')::int AS matched,
           count(*) FILTER(WHERE target::jsonb->>'status'='no_match')::int AS no_match,
           COALESCE(sum((target::jsonb->>'candidates')::int),0)::int AS candidates,
@@ -156,16 +161,23 @@ export class MonitoringService {
           count(*) FILTER(WHERE target::jsonb->>'method'='lexical')::int AS lexical_searches,
           count(*) FILTER(WHERE target::jsonb->>'method'='vector')::int AS vector_searches,
           count(*) FILTER(WHERE target::jsonb->>'vector_fallback'='true')::int AS vector_fallbacks
-        FROM access_audit WHERE created_at>=now()-interval '30 days' AND action='knowledge.retrieval.completed'`),
-      safeAggregate(`SELECT count(*)::int AS embeddings,
+        FROM access_audit WHERE created_at>=now()-interval '30 days' AND action='knowledge.retrieval.completed'`):unavailable,
+      aiEnabled?safeAggregate(`SELECT count(*)::int AS embeddings,
           count(DISTINCT owner_plugin_id)::int AS plugins,
           count(DISTINCT workspace_id)::int AS workspaces,
           max(updated_at) AS last_updated_at
-        FROM orbit_knowledge_embeddings`),
+        FROM orbit_knowledge_embeddings`):unavailable,
       safeAggregate(`SELECT role_id,enabled,minimum_requests,failure_rate_percent::float AS failure_rate_percent,route_latency_ms,
           queue_failures,backup_failures,outbound_mail_failures
         FROM monitoring_alert_profiles WHERE enabled AND ($1::text[] IS NULL OR role_id=ANY($1::text[]))`, profileIds === undefined ? [null] : [profileIds]),
-    ]) : [{ status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }, { status: 'unavailable' as const, rows: [] }];
+      aiEnabled?safeAggregate(`WITH activity AS (SELECT status,provider_input_tokens,provider_output_tokens,
+          provider_input_tokens>=0 AND provider_output_tokens>=0 AS measured FROM ai_activity_events WHERE updated_at>=now()-interval '30 days')
+        SELECT count(*)::int AS operations,count(*) FILTER(WHERE status='error')::int AS failures,count(*) FILTER(WHERE measured)::int AS measured,
+          sum(provider_input_tokens) FILTER(WHERE measured)::text AS input_tokens,sum(provider_output_tokens) FILTER(WHERE measured)::text AS output_tokens FROM activity`):unavailable,
+      aiEnabled?safeAggregate(`SELECT count(*)::int AS runs,count(*) FILTER(WHERE status='error')::int AS failures FROM operational_agent_runs WHERE created_at>=now()-interval '30 days'`):unavailable,
+    ]) : [unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable];
+    const nullableCount=(value:unknown)=>{if(typeof value!=='number'&&(typeof value!=='string'||!/^\d+$/.test(value)))return null;const number=Number(value);return Number.isSafeInteger(number)&&number>=0?number:null;};
+    const activity=aiActivity.rows[0]??{},agents=agentOperations.rows[0]??{};
     const eventTotals = privacyAndDocuments.rows[0] || {};
     const alerts: Array<{ profile_id: string; code: string; severity: 'warning' | 'critical'; route?: string }> = [];
     for (const profile of configuredAlerts.rows) {
@@ -185,6 +197,9 @@ export class MonitoringService {
       dependencies: { database },
       requestMetrics: { retention: 'process-memory', seriesLimit: this.maxSeries, routes: requests },
       operationalMetrics: {
+        aiEnabled,
+        aiActivity:{status:aiEnabled?aiActivity.status:'disabled',operations:nullableCount(activity.operations),failures:nullableCount(activity.failures),measured:nullableCount(activity.measured),inputTokens:nullableCount(activity.input_tokens),outputTokens:nullableCount(activity.output_tokens)},
+        agentOperations:{status:aiEnabled?agentOperations.status:'disabled',runs:nullableCount(agents.runs),failures:nullableCount(agents.failures)},
         window: '30 days',
         queues: { status: queues.status, byKindAndStatus: queues.rows },
         backups: { status: backups.status, byKindAndStatus: backups.rows },

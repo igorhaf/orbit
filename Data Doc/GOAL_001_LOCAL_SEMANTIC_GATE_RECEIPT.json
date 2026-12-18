@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "status": "passed",
+  "timestamp": "2026-12-18T18:12:21.109Z",
+  "fingerprint": "88e552d6516671ccaba615c75df8af97e24fef98a70a13425c6f2db5d412c6f3",
+  "versions": {
+    "core": "1.19.133",
+    "ui": "1.4.152",
+    "coreApi": {
+      "version": "1.0.1",
+      "pluginApiVersion": 1,
+      "releaseFormat": 1
+    }
+  },
+  "commitBase": "81d7e64acfdac3b8b521a963a90cf932993dd0b2",
+  "tests": {
+    "forgePassed": 539,
+    "forgeFailed": 0,
+    "forgeSkipped": 4,
+    "scaffoldPassed": 9,
+    "gastroLint": "passed",
+    "gastroBuild": "passed",
+    "workerLexicalScenariosPassed": 15,
+    "workerBridgeScenariosPassed": 18,
+    "localProviderPostgresFixture": "passed",
+    "focusedBridgeAndSemanticScenariosPassed": 41,
+    "historicalCliFixture": "passed",
+    "note": "Suítes focais podem sobrepor o gate; números apresentados por suíte, sem soma global."
+  }
+}

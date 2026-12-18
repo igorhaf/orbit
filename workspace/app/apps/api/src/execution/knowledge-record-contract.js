@@ -61,6 +61,18 @@ function verifyKnowledgeHistory(records) {
   }
 }
 
+/** Preserve source line positions while proving that the displayed lines are the
+ * exact statements included in the verified record, even with duplicate JSON keys. */
+function reviewedStatementLines(raw, record) {
+  const lines=raw.split('\n');
+  const start=lines.findIndex(line=>line==='  "statements": [');
+  const end=lines.findIndex((line,index)=>index>start&&line==='  ],');
+  if(start<0||end<0)throw new Error('Unsupported reviewed statement format.');
+  const text=lines.slice(start+1,end).join('\n');
+  if(JSON.stringify(JSON.parse(`[${text}]`))!==JSON.stringify(record.statements))throw new Error('Reviewed statement lines differ from record integrity.');
+  return {lines,start,end,text};
+}
+
 function buildKnowledgeRecord({ runtime, key, category, delivery, baseline, sources, context, statements }, previous, capturedAt, hashValue) {
   recordDirectory(runtime, key);
   if (!categories.has(category)) throw new Error('Unknown knowledge category.');
@@ -84,4 +96,58 @@ function createKnowledgeRecordContract(hashValue) {
   };
 }
 
-module.exports = { createKnowledgeRecordContract, functionalCatalogRoot, functionalCatalogScope, functionalCatalogDirectory };
+/** Project only reviewed functional facts. The catalog's source hashes must also
+ * be bound by the reviewed record, and entity prose never becomes a source body. */
+function functionalKnowledgeGraph(catalog, runtime, anchorSourceId, references, relatedSources, hashText) {
+  if (!catalog || catalog.schemaVersion !== 1 || catalog.runtime !== runtime || catalog.authority !== 'signed-runtime-catalog-and-source-declarations' ||
+      !Array.isArray(catalog.plugins) || !Array.isArray(catalog.rules) || catalog.plugins.length + catalog.rules.length > 256) {
+    throw new Error('Catálogo funcional revisado inválido para o grafo.');
+  }
+  const validId = value => typeof value === 'string' && value.length <= 128 && /^[a-z0-9][a-z0-9._-]*$/.test(value);
+  const approved = new Map(references.map(ref => [ref.path, ref.hash]));
+  const verifySource = source => {
+    if (!source || typeof source.path !== 'string' || !sha.test(source.sha256) || approved.get(source.path) !== source.sha256) throw new Error('Fonte funcional não vinculada ao registro revisado.');
+    return source.path;
+  };
+  const plugins = new Map(), rules = new Map(), entities = [], relations = [], pathEntities = new Map();
+  const idFor = (kind, id) => `functional:${runtime}:${kind}:${id}`;
+  const edge = (from,to,kind) => relations.push({from,to,kind,origin:'functional_catalog'});
+  function register(kind, id, label, version, facts, paths) {
+    const node = {id:idFor(kind,id),kind:kind==='plugin'?'functional_plugin':'functional_rule',label,version,contentHash:hashText(JSON.stringify(facts)),anchorSourceId};
+    entities.push(node);edge(anchorSourceId,node.id,'documents');
+    for (const path of paths) { const ids = pathEntities.get(path) || new Set(); ids.add(node.id); pathEntities.set(path,ids); }
+    return node;
+  }
+  for (const plugin of catalog.plugins) {
+    if (!plugin || !validId(plugin.id) || plugins.has(plugin.id) || typeof plugin.name !== 'string' || !plugin.name.trim() || plugin.name.length > 200 || typeof plugin.version !== 'string' || !plugin.version || plugin.version.length > 80 || typeof plugin.status !== 'string' || !plugin.status || plugin.status.length > 64 || !Array.isArray(plugin.dependencies) || plugin.dependencies.some(id=>!validId(id)) || plugin.parentPlugin != null && !validId(plugin.parentPlugin)) throw new Error('Plugin funcional inválido no grafo.');
+    const dependencies = [...new Set([...plugin.dependencies,...(plugin.parentPlugin?[plugin.parentPlugin]:[])])].sort();
+    const path = verifySource(plugin.source);
+    const node = register('plugin',plugin.id,plugin.name,plugin.version,{id:plugin.id,version:plugin.version,status:plugin.status,dependencies,parentPlugin:plugin.parentPlugin??null,sourceHash:plugin.source.sha256},[path]);
+    plugins.set(plugin.id,{node,dependencies});
+  }
+  for (const {node,dependencies} of plugins.values()) for (const dependency of dependencies) {
+    const target=plugins.get(dependency)?.node;
+    if (!target || node.id===target.id) throw new Error('Dependência funcional sem identidade válida.');
+    edge(node.id,target.id,'depends_on');
+  }
+  for (const rule of catalog.rules) {
+    if (!rule || !validId(rule.id) || rules.has(rule.id) || rule.status!=='current' || !Array.isArray(rule.pluginIds) || !rule.pluginIds.length || rule.pluginIds.some(id=>!plugins.has(id)) || typeof rule.statement!=='string' || !rule.statement.trim() || rule.statement.length>4096 || !Array.isArray(rule.sources) || !rule.sources.length) throw new Error('Regra funcional inválida ou obsoleta no grafo.');
+    const pluginIds=[...new Set(rule.pluginIds)].sort(), paths=rule.sources.map(verifySource);
+    const statementHash=hashText(rule.statement);
+    const node=register('rule',rule.id,rule.id,`sha256:${statementHash}`,{id:rule.id,pluginIds,statementHash,sourceHashes:[...new Set(rule.sources.map(source=>source.sha256))].sort()},paths);
+    rules.set(rule.id,node);
+    for (const id of pluginIds) edge(node.id,plugins.get(id).node.id,'governs');
+  }
+  // Match actual authorized source paths in O(n + matched edges), without
+  // scanning the checkout or accepting unreviewed source identifiers.
+  for (const source of relatedSources) {
+    if (source.id===anchorSourceId) continue;
+    const matches=new Set(source.paths.flatMap(path=>[...(pathEntities.get(path)||[])]));
+    for (const entityId of matches) edge(source.id,entityId,'documents');
+  }
+  const sortedEntities=entities.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  const keys=new Map(relations.map(relation=>[`${relation.from}\0${relation.to}\0${relation.kind}`,relation]));
+  return {entities:sortedEntities,relations:[...keys.entries()].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([,relation])=>relation)};
+}
+
+module.exports = { createKnowledgeRecordContract, functionalCatalogRoot, functionalCatalogScope, functionalCatalogDirectory, reviewedStatementLines, functionalKnowledgeGraph };

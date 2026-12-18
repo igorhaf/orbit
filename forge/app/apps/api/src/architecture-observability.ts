@@ -1,4 +1,4 @@
-import {contextTransferEventsSql,connectionMeasurements,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,normalizeConnectionWindow,budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
+import {contextTransferEventsSql,connectionMeasurements,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,normalizeConnectionWindow,budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,modelCostReceiptsCtes,normalizeModelCostReceipt,type ModelCostReceipt,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 import type { Db } from './db';
 import {architectureOperationEventsSql,operationWindowCtes,type OperationCounters} from './architecture-operations';
 import {dsrEventsSql,dsrWindowCtes,type ReconciliationWindow} from './dsr-observability';
@@ -12,7 +12,7 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
   const {component = null, agent = null, model = null, product = null, hours = 720,boardId=null,cardScope=null,operationMode=null,subsystem=null} = filters;
   const window = hours === 1 ? '1 hour' : `${hours} hours`;
   if (![1, 24, 168, 720].includes(hours) || (product && !['forge','workspace','rumo','gastro-oceanica'].includes(product)) || (component && !isObservabilityComponent(component)) || (agent && (agent.length > 100 || !/^[\w.:/+-]+$/.test(agent))) || (model && (model.length > 100 || !/^[\w.:/+-]+$/.test(model)))) throw new Error('Filtro de observabilidade inválido.');
-  if(product==='rumo'||product==='gastro-oceanica')return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events:[] as SourceEvent[],metrics:[] as SourceMetric[],connections:[] as ConnectionWindowMetric[],counts:{} as Record<string,number>,source:'remote-product-only',countsAre:'sample' as const};
+  if(product==='rumo'||product==='gastro-oceanica')return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events:[] as SourceEvent[],metrics:[] as SourceMetric[],connections:[] as ConnectionWindowMetric[],modelCostReceipts:[] as ModelCostReceipt[],counts:{} as Record<string,number>,source:'remote-product-only',countsAre:'sample' as const};
   const since = "now()-($6::int * interval '1 hour')";
   try {
     const discoveryAvailability=(!component||component==='discovery_review')?(await db.query<{available:boolean;publication_available:boolean}>(discoveryReviewAvailabilitySql))[0]:undefined;
@@ -105,8 +105,9 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
         ${observabilityScopeSql('forge',8,9,10)}
         AND ($7::text IS NULL OR product=$7::text)
     `;
-    const rows=await db.query<{events:SourceEvent[];metrics:SourceMetric[];connections:ConnectionWindowMetric[]}>(`
+    const rows=await db.query<{events:SourceEvent[];metrics:SourceMetric[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[]}>(`
       WITH filtered AS MATERIALIZED (${observedSql}),
+      ${modelCostReceiptsCtes('forge')},
       ${connectionWindowCtes()},
       ${budgetWindowCtes(true)},
       ${dsrWindowCtes},
@@ -122,13 +123,15 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
       )
       SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM recent) AS events,
         (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END||CASE WHEN dsr_buckets.reconciliation IS NOT NULL THEN jsonb_build_object('reconciliation',dsr_buckets.reconciliation) ELSE '{}'::jsonb END||CASE WHEN operation_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',operation_buckets.counters) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket LEFT JOIN dsr_buckets ON bucketed.component='dsr' AND bucketed.product='forge' AND dsr_buckets.bucket=bucketed.bucket LEFT JOIN operation_buckets ON operation_buckets.product=bucketed.product AND operation_buckets.component=bucketed.component AND operation_buckets.bucket=bucketed.bucket) AS metrics,
-      ${connectionWindowSelect}
+      ${connectionWindowSelect},
+      (SELECT COALESCE(jsonb_agg(to_jsonb(cost) ORDER BY "observedAt" DESC,"eventId" DESC),'[]'::jsonb) FROM (SELECT * FROM model_cost_receipts ORDER BY "observedAt" DESC,"eventId" DESC LIMIT 100) cost) AS "modelCostReceipts"
     `,[cardId,runId,component,agent,model,hours,product,cardScope,operationMode,subsystem?observabilitySubsystems[subsystem]:null]);
-    const {events,metrics,connections=[]}=rows[0]??{events:[],metrics:[],connections:[]};
+    const {events,metrics,connections=[],modelCostReceipts:rawCosts=[]}=rows[0]??{events:[],metrics:[],connections:[],modelCostReceipts:[]};
+    const modelCostReceipts=rawCosts.map(row=>normalizeModelCostReceipt(row,'forge')).filter((row):row is ModelCostReceipt=>row!==null);
     const counts = events.reduce<Record<string,number>>((result,event)=>{result[event.component]=(result[event.component]||0)+1;return result},{});
-    return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events,metrics,connections,counts,source:'forge-db',countsAre:'sample' as const};
+    return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events,metrics,connections,modelCostReceipts,counts,source:'forge-db',countsAre:'sample' as const};
   } catch {
-    return {schema:'orbit-observability/1',status:'unavailable' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events:[],metrics:[] as SourceMetric[],connections:[] as ConnectionWindowMetric[],counts:{},source:'forge-db',countsAre:'sample' as const};
+    return {schema:'orbit-observability/1',status:'unavailable' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events:[],metrics:[] as SourceMetric[],connections:[] as ConnectionWindowMetric[],modelCostReceipts:[] as ModelCostReceipt[],counts:{},source:'forge-db',countsAre:'sample' as const};
   }
 }
 
@@ -138,7 +141,7 @@ type RemoteProduct=Exclude<ArchitectureProduct,'forge'>;
 const sourceKey:Record<RemoteProduct,string>={workspace:'workspaceNative',rumo:'rumoNative','gastro-oceanica':'gastroNative'};
 
 /** Normalize bounded signed sources. Unknown fields and sensitive payloads never reach Workspace. */
-function normalizedSource(product:RemoteProduct,remote:unknown):{events:SourceEvent[];metrics:SourceMetric[]|null;connections:ConnectionWindowMetric[]|null}|null{
+function normalizedSource(product:RemoteProduct,remote:unknown):{events:SourceEvent[];metrics:SourceMetric[]|null;connections:ConnectionWindowMetric[]|null;modelCostReceipts:ModelCostReceipt[]|null}|null{
   const source=remote&&typeof remote==='object'&&!Array.isArray(remote)?remote as Record<string,unknown>:null;
   if(source?.schema!=='orbit-observability-source/1'||source.product!==product||!Array.isArray(source.events)||source.events.length>100)return null;
   const events:SourceEvent[]=[];
@@ -163,7 +166,14 @@ function normalizedSource(product:RemoteProduct,remote:unknown):{events:SourceEv
       seen.add(key);connections.push(row);
     }
   }
-  if(!Array.isArray(source.metrics))return {events,metrics:null,connections};
+  let modelCostReceipts:ModelCostReceipt[]|null=null;
+  if(source.modelCostReceipts!==undefined){
+    if(!Array.isArray(source.modelCostReceipts)||source.modelCostReceipts.length>100)return null;
+    modelCostReceipts=[];
+    const seen=new Set<string>();
+    for(const raw of source.modelCostReceipts){const receipt=normalizeModelCostReceipt(raw,product);if(!receipt||seen.has(receipt.eventId))return null;seen.add(receipt.eventId);modelCostReceipts.push(receipt)}
+  }
+  if(!Array.isArray(source.metrics))return {events,metrics:null,connections,modelCostReceipts};
   if(source.metrics.length>1024)return null;
   const metrics:SourceMetric[]=[];
   for(const value of source.metrics){
@@ -177,7 +187,7 @@ function normalizedSource(product:RemoteProduct,remote:unknown):{events:SourceEv
     if(row.budget!==undefined&&(row.component!=='budget'||!budget||budget.attempts>Number(row.events)))return null;
     metrics.push({product,component:String(row.component),bucket:row.bucket,events:Number(row.events),failures:Number(row.failures),knownDurations:Number(row.knownDurations),averageDurationMs:row.averageDurationMs===null?null:Number(row.averageDurationMs),...(budget?{budget}:{})});
   }
-  return {events,metrics,connections};
+  return {events,metrics,connections,modelCostReceipts};
 }
 
 export function mergeProductSnapshots(local:Awaited<ReturnType<typeof architectureSnapshot>>,responses:Partial<Record<RemoteProduct,unknown>>){
@@ -187,19 +197,19 @@ export function mergeProductSnapshots(local:Awaited<ReturnType<typeof architectu
   const connectionSourceStatus:Record<string,string>={};
   const statuses:string[]=[];
   const collected:SourceEvent[]=[];
-  const metrics:SourceMetric[]=[],connections:ConnectionWindowMetric[]=[];
-  if(local.product!=='rumo'&&local.product!=='gastro-oceanica'){sourceStatus.forge=local.status;metricSourceStatus.forge=local.status;connectionSourceStatus.forge=local.status;statuses.push(local.status);if(local.status==='available'){collected.push(...local.events);metrics.push(...local.metrics);connections.push(...local.connections)}}
+  const metrics:SourceMetric[]=[],connections:ConnectionWindowMetric[]=[],modelCostReceipts:ModelCostReceipt[]=[];
+  if(local.product!=='rumo'&&local.product!=='gastro-oceanica'){sourceStatus.forge=local.status;metricSourceStatus.forge=local.status;connectionSourceStatus.forge=local.status;statuses.push(local.status);if(local.status==='available'){collected.push(...local.events);metrics.push(...local.metrics);connections.push(...local.connections);modelCostReceipts.push(...local.modelCostReceipts)}}
   for(const product of requested){
     const source=normalizedSource(product,responses[product]);
     const status=source?'available':'unavailable';sourceStatus[sourceKey[product]]=status;metricSourceStatus[sourceKey[product]]=source?.metrics?'available':'unavailable';connectionSourceStatus[sourceKey[product]]=source?.connections?'available':'unavailable';statuses.push(status);
-    if(source){collected.push(...source.events);if(source.metrics)metrics.push(...source.metrics);if(source.connections)connections.push(...source.connections)}
+    if(source){collected.push(...source.events);if(source.metrics)metrics.push(...source.metrics);if(source.connections)connections.push(...source.connections);if(source.modelCostReceipts)modelCostReceipts.push(...source.modelCostReceipts)}
   }
   const unique=new Map<string,SourceEvent>();
   for(const event of collected)unique.set(`${event.product}:${event.id}`,event);
   const events=[...unique.values()].sort((a,b)=>Date.parse(String(b.observed_at))-Date.parse(String(a.observed_at))||b.id.localeCompare(a.id)).slice(0,100);
   const counts=events.reduce<Record<string,number>>((result,event)=>{result[event.component]=(result[event.component]||0)+1;return result},{});
   const status=statuses.every(item=>item==='available')?'available' as const:statuses.some(item=>item==='available')?'partial' as const:'unavailable' as const;
-  return {...local,status,events,metrics,connections,counts,source:'federated-signed-sources',sourceStatus,metricSourceStatus,connectionSourceStatus,connectionCoverage:Object.keys(connectionMeasurements)};
+  return {...local,status,events,metrics,connections,modelCostReceipts:modelCostReceipts.sort((a,b)=>Date.parse(b.observedAt)-Date.parse(a.observedAt)||b.eventId.localeCompare(a.eventId)).slice(0,100),counts,source:'federated-signed-sources',sourceStatus,metricSourceStatus,connectionSourceStatus,connectionCoverage:Object.keys(connectionMeasurements)};
 }
 
 /** Compatibility helper for the existing Workspace-only tests and callers. */

@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import { syncBuiltinESMExports } from 'node:module';
 import test from 'node:test';
 import { execute, importVerificationChecks } from './knowledge.mjs';
+import { createHash } from 'node:crypto';
+import { buildKnowledgeRecord, persistKnowledgeRecord } from './knowledge-reconciliation.mjs';
 
 const projectRuntimes = JSON.parse(readFileSync(new URL('../../orbit.workspace.json', import.meta.url), 'utf8')).runtimes;
 
@@ -148,6 +150,18 @@ test('knowledge reconciliation requires reviewed evidence, preserves history and
   assert.equal((await query('moonstone')).results.length, 0);
   const history = await execute('knowledge', ['records', '--runtime', 'dev', '--history'], context);
   assert.deepEqual(history.records.map(item => item.status), ['historical', 'current']);
+  const historic = ['--history','--record','dev/contract-revision','--runtime','dev','--query','moonstone'];
+  const old = await execute('knowledge', ['query', ...historic, '--revision','1'], context);
+  assert.equal(old.mode, 'historical-reference-only');
+  assert.equal(old.version.digest, first.record.digest);
+  assert.equal(old.results[0].trust, 'historical');
+  assert.equal(old.results[0].validity, 'not-revalidated');
+  assert.match(old.results[0].text, /Moonstone/);
+  assert.deepEqual(await execute('knowledge', ['query', ...historic, '--digest',first.record.digest], context), old);
+  assert.equal((await execute('knowledge',['query',...historic,'--revision','2'],context)).results.length, 0);
+  await assert.rejects(execute('knowledge',['query','--runtime','rumo','--history','--record','dev/contract-revision','--revision','1','--query','moonstone'],context), /selected runtime/);
+  await assert.rejects(execute('knowledge',['query',...historic],context), /exactly one/);
+  await assert.rejects(execute('knowledge',['context',...historic,'--revision','1'],context), /explicit knowledge query/);
   context.track();
   await execute('knowledge', ['index'], context);
   const inventory = await execute('knowledge', ['audit', '--runtime', 'dev'], context);
@@ -155,6 +169,21 @@ test('knowledge reconciliation requires reviewed evidence, preserves history and
   assert.equal((await query('moonstone')).results.length, 0);
   context.put(second.output, JSON.stringify({ ...second.record, statements: ['Unreviewed change'] }));
   await assert.rejects(query('emerald'), /record integrity/);
+  await assert.rejects(execute('knowledge',['query',...historic,'--revision','1'],context), /record integrity/);
+});
+
+test('record inventory observes shared source bytes once while authorizing every product reference',async t=>{
+  const context=fixture(t),body='Reviewed common source.',foreign='Foreign product source.';
+  context.put('docs/shared.md',body);context.put('products/rumo/app/private.ts',foreign);
+  const hash=text=>createHash('sha256').update(text).digest('hex');
+  for(const [runtime,key,path,text] of [['dev','first','docs/shared.md',body],['dev','second','docs/shared.md',body],['shared','common','docs/shared.md',body],['dev','foreign','products/rumo/app/private.ts',foreign]]){
+    const record=buildKnowledgeRecord({runtime,key,category:'engineering',delivery:{milestone:'fixture'},baseline:{},sources:[{path,hash:hash(text)}],context:[],statements:['Reviewed fixture statement.']},undefined,'2026-12-18T00:00:00Z');
+    persistKnowledgeRecord(context.root,record);
+  }
+  const inventory=await execute('knowledge',['records','--all'],context);
+  assert.deepEqual(inventory.observations,{sourceChecks:4,uniqueSourceObservations:1,reusedSourceObservations:2,scopeRejected:1});
+  assert.equal(inventory.records.find(item=>item.record.key==='foreign').status,'stale');
+  assert.equal(inventory.records.filter(item=>item.status==='current').length,3);
 });
 
 test('query deduplicates exact chunks after scope filters and prefers canonical packages', async (t) => {
@@ -546,4 +575,18 @@ test('functional catalogs require a current reviewed product record and do not c
   assert.equal(other.results.length,0);
   context.put(source,'export const threshold=13;');
   assert.equal((await query()).results.length,0);
+});
+
+test('functional graph derives versioned plugin dependencies and reviewed rules in one authorized inventory',async t=>{
+  const context=fixture(t),source='products/rumo/app/rule.ts',path='Data Doc/Functional Catalog/rumo/catalog.json';
+  const body='export const threshold=12;',sha256=createHash('sha256').update(body).digest('hex');
+  context.put(source,body);
+  const catalog={schemaVersion:1,runtime:'rumo',authority:'signed-runtime-catalog-and-source-declarations',plugins:[{id:'base',name:'Base',version:'1',status:'active',dependencies:[],source:{path:source,sha256}},{id:'child',name:'Child',version:'2',status:'active',dependencies:['base'],source:{path:source,sha256}}],rules:[{id:'reviewed',status:'current',pluginIds:['child'],statement:'Reviewed private test statement.',sources:[{path:source,sha256}]}]};
+  const raw=JSON.stringify(catalog);context.put(path,raw);
+  const record=buildKnowledgeRecord({runtime:'rumo',key:'functional-catalog',category:'functional',delivery:null,baseline:null,sources:[{path:source,hash:sha256}],context:[{path,hash:createHash('sha256').update(raw).digest('hex')}],statements:['Reviewed product catalog.']},undefined,'2026-12-18T00:00:00Z');persistKnowledgeRecord(context.root,record);
+  const result=await execute('knowledge',['graph','--all'],context),rumo=result.graphs.find(graph=>graph.runtime==='rumo');
+  assert.equal(rumo.status,'current');assert.equal(rumo.record.digest,record.digest);assert.deepEqual(rumo.summary,{plugins:2,rules:1,relations:5});
+  assert.ok(rumo.relations.some(edge=>edge.kind==='governs'&&edge.to==='functional:rumo:plugin:child'));assert.ok(rumo.relations.some(edge=>edge.kind==='depends_on'&&edge.to==='functional:rumo:plugin:base'));
+  assert.doesNotMatch(JSON.stringify(rumo),/Reviewed private test statement/);assert.ok(result.graphs.filter(graph=>graph.runtime!=='rumo').every(graph=>graph.status==='unavailable'));
+  context.put(source,'Changed source.');const stale=await execute('knowledge',['graph','--runtime','rumo'],context);assert.equal(stale.graphs[0].status,'unavailable');assert.equal(stale.graphs[0].reason,'record-stale');
 });

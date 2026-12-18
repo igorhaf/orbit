@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "plugin-generation-template",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T19:03:14.386Z",
+  "contentHash": "801ba00a24c765b7a30964c60eecd517c86bffc73527135b8a569cb1cc28c393",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-operational-knowledge-shared-plugin-generation-template",
+    "mode": "implementation",
+    "reviewFingerprint": "e1fa9594343a9649645abd93e984486f761b8275ed488c9bdb2718ac8e4c93ec",
+    "reviewedAt": "2026-12-18T19:03:13.248Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "69ee096663edf862129cf68541e00f73f3e59f87a857cd39e0720bc1d9975ebe",
+    "requirementsHash": "abc3daf2b52133e80abc22c4ccee6b92b8680d575cb77e2e2a90d755e2f1b1be",
+    "acceptanceHash": "1de58b6ae6fe498beb6587a9e5657ec76f28f986e8e858fab7e38af1157b1b5d",
+    "limitationsHash": "bf3aeda0a60ee24956ffa853bb25ab0ad3451e42fce3c5ddf62a043c0850879a",
+    "checks": [
+      {
+        "id": "5f496285-a642-417b-bf63-6bf8cf284e1d",
+        "evidenceHash": "d11196b3013417dbb5bf45bf7afe44a56902d8e917af2852e8309f29eb651930",
+        "executedAt": "2026-12-18T19:03:13.246Z",
+        "sourceFingerprint": "76c63736c47e1b9bdc286e6bccdd3660bd6ab6c362484d3510a185243a541680",
+        "status": "passed"
+      }
+    ],
+    "commit": "81d7e64acfdac3b8b521a963a90cf932993dd0b2",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "682e6044bf42ad2a1d080acff48d882dd56b8f355a2412828eb81952547c333d",
+    "runtime": "all-explicit",
+    "commit": "81d7e64acfdac3b8b521a963a90cf932993dd0b2",
+    "capturedAt": "2026-12-18T18:41:40.720Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/core-version.json",
+      "hash": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",
+      "previousHash": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/contract.ts",
+      "hash": "c1db64eacf659661c972360bf96d0108b0b5e4cefffe14db20775467a5c144b3",
+      "previousHash": "c1db64eacf659661c972360bf96d0108b0b5e4cefffe14db20775467a5c144b3",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/generate.mjs",
+      "hash": "dfdf7d9e3b2b93bb42356480d1437d56aafc21b1f5edf1ff5494d0bb56d59e28",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge-reconciliation.mjs",
+      "hash": "b001c55f5308dfc87b3442e9c0d811e67fd45860b3448a495c0148c2fbb426eb",
+      "previousHash": "05b41a77030c698ce1dcd68b173f0998a3045ff95a94b3bb6e3894b3f2b7c33d",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
+      "hash": "d5f971288c7092dbe197e90e62976a7cb460d1cfc9c7f32cc4d7784bab41616e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_GATE_RECEIPT.json",
+      "hash": "168186aeb49e321f3b459c43dc9e6e6c84b0cb8c58bcd03dc17e1232d2f1f9ee"
+    }
+  ],
+  "statements": [
+    "O gerador de plugin valida o registro OKE compartilhado contra o código de geração, a versão e o contrato canônico de plugin. O manifesto conserva revisão, digest, autoridade e hashes da fonte. O modelo de exemplo conserva as limitações e o contrato; declarações do OKE não são interpoladas. Registro explicitamente solicitado e obsoleto, ausente ou estrangeiro bloqueia a geração; a ausência de registro opcional é declarada."
+  ],
+  "digest": "31c919c3dc1582ebf7bf1e74a290aa5b32027f3393082116021efd798eaaaf19"
+}

@@ -237,6 +237,54 @@
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json"
       ]
+    },
+    {
+      "id": "local-semantic-candidate-cache",
+      "scope": "Recuperação de mesma consulta e corpus documental de 12 candidatos com vetores reais, inicialmente sem cache e depois com cache por identidade do modelo. Economia de 92,3% dos textos enviados ao provedor local.",
+      "unit": "embedding inputs",
+      "basis": "observed-count",
+      "before": 13,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
+        "tools/orbit/local-embeddings.postgres.test.mjs"
+      ]
+    },
+    {
+      "id": "local-semantic-captured-replay",
+      "scope": "Repetição de seleção do mesmo corpus e consulta por captura versionada. A seleção capturada é revalidada sem inferência adicional.",
+      "unit": "embedding inputs",
+      "basis": "observed-count",
+      "before": 1,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
+        "tools/orbit/local-embeddings.postgres.test.mjs"
+      ]
+    },
+    {
+      "id": "knowledge-record-observation-cache",
+      "scope": "Inventário de 28 registros revisados, uma leitura; 560 referências de fonte e 339 observações únicas. As verificações de escopo e as revalidações finais permanecem por referência.",
+      "unit": "source observations",
+      "basis": "observed-count",
+      "before": 560,
+      "after": 339,
+      "evidence": [
+        "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json",
+        "tools/orbit/knowledge.test.mjs"
+      ]
+    },
+    {
+      "id": "reviewed-agent-rule-reuse",
+      "scope": "Duas regras elegíveis com o mesmo seletor de registro revisado; a fixture de resolução comprova uma consulta no cenário de registro indisponível. A regra vigente também seleciona o agente antes da inferência semântica.",
+      "unit": "record lookup calls",
+      "basis": "deterministic-count",
+      "before": 2,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
+        "packages/orbit-core/src/execution/agent-resolution.spec.ts"
+      ]
     }
   ]
 }

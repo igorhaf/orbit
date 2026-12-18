@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "operation": "integration-gate",
+  "id": "fe9b3577-dd4b-4f0b-b84a-9d29d056efc1",
+  "observedAt": "2026-12-18T19:05:15.846Z",
+  "ok": true,
+  "decision": "approved",
+  "promotionReady": false,
+  "scope": "candidate",
+  "milestone": "goal001-operational-knowledge-generator-candidate",
+  "candidate": {
+    "head": "81d7e64acfdac3b8b521a963a90cf932993dd0b2",
+    "files": [
+      {
+        "path": "tools/orbit/generate.mjs",
+        "state": "present",
+        "sha256": "dfdf7d9e3b2b93bb42356480d1437d56aafc21b1f5edf1ff5494d0bb56d59e28",
+        "mode": 436
+      }
+    ],
+    "changedCount": 224,
+    "completeTree": false,
+    "indexDigest": "2a44ce3e0cc9484810f67717cc2aa3ca4abe5cbb62c0ee98053497447d6dbc4e",
+    "fingerprint": "4837907907bac6e62dea211e241085e6ecf02d03de6d28b9b843be88b980ea33"
+  },
+  "index": false,
+  "stagedTree": null,
+  "review": {
+    "status": "completed",
+    "current": true,
+    "fingerprint": "2383ded0b0f28fe150312c51e79d198982ede194ef72c48383e58d23c9d4fe6d"
+  },
+  "impact": {
+    "files": [
+      "tools/orbit/generate.mjs"
+    ],
+    "runtimes": [],
+    "conservative": false,
+    "affectedFileCount": 1,
+    "structural": {
+      "schemaVersion": 1,
+      "status": "analyzed",
+      "base": "81d7e64acfdac3b8b521a963a90cf932993dd0b2",
+      "authority": "git-baseline-and-source-ast",
+      "files": [
+        {
+          "path": "tools/orbit/generate.mjs",
+          "kind": "code",
+          "change": "modified",
+          "baselineHash": "e22cf2c71739e9be92d78a4266715a97ef103037ff2650819757155206664497",
+          "currentHash": "dfdf7d9e3b2b93bb42356480d1437d56aafc21b1f5edf1ff5494d0bb56d59e28",
+          "status": "analyzed",
+          "symbols": [
+            {
+              "name": "plugin",
+              "kind": "function",
+              "change": "modified",
+              "exported": false,
+              "signatureChanged": false,
+              "implementationChanged": true,
+              "contractSurface": null,
+              "contractChanged": false,
+              "contractRequiresReview": false,
+              "beforeLines": [
+                418
+              ],
+              "afterLines": [
+                440
+              ]
+            },
+            {
+              "name": "pluginFiles",
+              "kind": "function",
+              "change": "modified",
+              "exported": false,
+              "signatureChanged": true,
+              "implementationChanged": true,
+              "contractSurface": null,
+              "contractChanged": false,
+              "contractRequiresReview": false,
+              "beforeLines": [
+                381
+              ],
+              "afterLines": [
+                403
+              ]
+            },
+            {
+              "name": "pluginTemplateKnowledge",
+              "kind": "function",
+              "change": "added",
+              "exported": true,
+              "signatureChanged": true,
+              "implementationChanged": true,
+              "contractSurface": "module-export",
+              "contractChanged": true,
+              "contractRequiresReview": true,
+              "beforeLines": [],
+              "afterLines": [
+                57
+              ]
+            },
+            {
+              "name": "product",
+              "kind": "function",
+              "change": "modified",
+              "exported": false,
+              "signatureChanged": false,
+              "implementationChanged": true,
+              "contractSurface": null,
+              "contractChanged": false,
+              "contractRequiresReview": false,
+              "beforeLines": [
+                285
+              ],
+              "afterLines": [
+                306
+              ]
+            },
+            {
+              "name": "productEnvironment",
+              "kind": "function",
+              "change": "modified",
+              "exported": false,
+              "signatureChanged": false,
+              "implementationChanged": true,
+              "contractSurface": null,
+              "contractChanged": false,
+              "contractRequiresReview": false,
+              "beforeLines": [
+                191
+              ],
+              "afterLines": [
+                208
+              ]
+            },
+            {
+              "name": "scaffoldKnowledge",
+              "kind": "function",
+              "change": "added",
+              "exported": true,
+              "signatureChanged": true,
+              "implementationChanged": true,
+              "contractSurface": "module-export",
+              "contractChanged": true,
+              "contractRequiresReview": true,
+              "beforeLines": [],
+              "afterLines": [
+                52
+              ]
+            },
+            {
+              "name": "module.imports",
+              "kind": "module",
+              "change": "modified",
+              "exported": false,
+              "signatureChanged": true,
+              "implementationChanged": true,
+              "contractSurface": null,
+              "contractChanged": false,
+              "contractRequiresReview": false,
+              "beforeLines": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "afterLines": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            {
+              "name": "pluginKnowledgeReference",
+              "kind": "variable",
+              "change": "added",
+              "exported": false,
+              "signatureChanged": true,
+              "implementationChanged": true,
+              "contractSurface": null,
+              "contractChanged": false,
+              "contractRequiresReview": false,
+              "beforeLines": [],
+              "afterLines": [
+                17
+              ]
+            },
+            {
+              "name": "scaffoldKnowledgeReference",
+              "kind": "variable",
+              "change": "added",
+              "exported": false,
+              "signatureChanged": true,
+              "implementationChanged": true,
+              "contractSurface": null,
+              "contractChanged": false,
+              "contractRequiresReview": false,
+              "beforeLines": [],
+              "afterLines": [
+                16
+              ]
+            }
+          ],
+          "risks": [
+            "public-contract-review",
+            "behavior-review"
+          ]
+        }
+      ],
+      "summary": {
+        "analyzedFiles": 1,
+        "unavailableFiles": 0,
+        "changedSymbols": 9,
+        "contractChanges": 2,
+        "implementationChanges": 9,
+        "migrations": 0
+      },
+      "limitations": [
+        "Structural changes and potential public contracts do not establish semantic equivalence or functional correctness.",
+        "Non-code changes require domain-specific validation."
+      ]
+    },
+    "projectedFiles": [],
+    "dependencyTrace": [],
+    "testSelection": {
+      "tooling": [
+        "tools/orbit/generate.test.mjs",
+        "tools/orbit/plan.test.mjs",
+        "tools/orbit/reconcile.test.mjs"
+      ],
+      "unit": [],
+      "integration": [],
+      "browser": []
+    },
+    "knowledgeImpact": {
+      "schemaVersion": 1,
+      "status": "observed",
+      "impactDigest": "a5985b1affa4b9bbcd0ed3b81cc901071b4de2938f992818c99b0a86ccfa9acf",
+      "summary": {
+        "selected": 0,
+        "current": 4,
+        "stale": 0,
+        "missing": 0,
+        "requiresReview": 0
+      },
+      "records": [
+        {
+          "runtime": "shared",
+          "key": "architecture-registry-and-scaffold",
+          "digest": "8f9bf21ac520a433946cf3f530d028062686b7d607c6d0d01e962d55fb64ba5c",
+          "revision": 14,
+          "status": "current",
+          "selected": false,
+          "reviewRequired": false,
+          "affectedSources": [
+            {
+              "path": "tools/orbit/generate.mjs",
+              "status": "current",
+              "impact": "direct"
+            }
+          ]
+        },
+        {
+          "runtime": "shared",
+          "key": "knowledge-reconciliation",
+          "digest": "21702768c36b259a5534e7629d1327b4990ebd0898ad90d83f4777efa347a7e3",
+          "revision": 14,
+          "status": "current",
+          "selected": false,
+          "reviewRequired": false,
+          "affectedSources": [
+            {
+              "path": "tools/orbit/generate.mjs",
+              "status": "current",
+              "impact": "direct"
+            }
+          ]
+        },
+        {
+          "runtime": "shared",
+          "key": "plugin-generation-template",
+          "digest": "31c919c3dc1582ebf7bf1e74a290aa5b32027f3393082116021efd798eaaaf19",
+          "revision": 1,
+          "status": "current",
+          "selected": false,
+          "reviewRequired": false,
+          "affectedSources": [
+            {
+              "path": "tools/orbit/generate.mjs",
+              "status": "current",
+              "impact": "direct"
+            }
+          ]
+        },
+        {
+          "runtime": "shared",
+          "key": "scaffold-inventory",
+          "digest": "aab578d5d615921808ea97c71db884c33a5541e7c34af113fd57b416301f2dd1",
+          "revision": 10,
+          "status": "current",
+          "selected": false,
+          "reviewRequired": false,
+          "affectedSources": [
+            {
+              "path": "tools/orbit/generate.mjs",
+              "status": "current",
+              "impact": "direct"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "verification": [
+    {
+      "id": "plugin-compatibility",
+      "status": "passed",
+      "evidenceHash": "ba03d8129612bc834c52bbc6d73b9f41342b0dbcd293240258e239f5481a0eb8",
+      "sourceHash": "59de76f76eac4425f9a8fbcfa8ff78053368f5ae12e519d4b054419ab49095e5"
+    },
+    {
+      "id": "orbit-tooling",
+      "status": "passed",
+      "evidenceHash": "d2a80fe745bd3e40eddd18fa428812f7fd61a02b59cbafde2cb379da0ddfde87",
+      "sourceHash": "59de76f76eac4425f9a8fbcfa8ff78053368f5ae12e519d4b054419ab49095e5"
+    }
+  ],
+  "preflight": {
+    "status": "NOT_VERIFIED",
+    "summary": {
+      "PASS": 9,
+      "WARN": 5,
+      "NOT_VERIFIED": 5,
+      "BLOCK": 0
+    },
+    "warnings": [
+      {
+        "code": "working-tree",
+        "runtime": null,
+        "count": null
+      },
+      {
+        "code": "direct-ai-imports",
+        "runtime": "dev",
+        "count": 18
+      },
+      {
+        "code": "direct-ai-imports",
+        "runtime": "prod",
+        "count": 15
+      },
+      {
+        "code": "direct-ai-imports",
+        "runtime": "gastro-oceanica",
+        "count": 12
+      },
+      {
+        "code": "direct-ai-imports",
+        "runtime": "rumo",
+        "count": 19
+      }
+    ]
+  },
+  "desiredState": null,
+  "blockers": [],
+  "limitations": [
+    "point-in-time decision",
+    "candidate scope does not authorize a full release",
+    "no Git or deployment mutation performed"
+  ]
+}

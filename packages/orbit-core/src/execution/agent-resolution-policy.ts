@@ -3,7 +3,8 @@ import {permissions} from './types';
 
 export const agentResolutionStrategies=['manual','deterministic','previous','default','semantic','fallback'] as const;
 export type AgentResolutionStrategy=typeof agentResolutionStrategies[number];
-export type AgentResolutionRule={agent:string;executor?:string;action?:string;permissions?:string[];keywords?:string[]};
+export type AgentKnowledgeSelector={reference:string;terms:string[]};
+export type AgentResolutionRule={agent:string;executor?:string;action?:string;permissions?:string[];keywords?:string[];knowledge?:AgentKnowledgeSelector};
 export type AgentResolutionPolicy={
   order:AgentResolutionStrategy[];
   rules:AgentResolutionRule[];
@@ -35,7 +36,7 @@ function parseRules(value:unknown):AgentResolutionRule[]{
   if(!Array.isArray(value)||value.length>30)throw new Error('Regras de resolução de agentes inválidas.');
   return value.map((item,index)=>{
     const rule=object(item,`Regra ${index+1}`);
-    keys(rule,['agent','executor','action','permissions','keywords'],`Regra ${index+1}`);
+    keys(rule,['agent','executor','action','permissions','keywords','knowledge'],`Regra ${index+1}`);
     const agent=agentId(rule.agent,'Agente da regra');
     if(!agent)throw new Error('A regra exige um agente.');
     const result:AgentResolutionRule={agent};
@@ -52,6 +53,12 @@ function parseRules(value:unknown):AgentResolutionRule[]{
       result.keywords=[...new Set((rule.keywords as string[]).map(value=>value.trim()))];
     }
     if(!result.executor&&!result.action&&!result.permissions&&!result.keywords)throw new Error('A regra exige pelo menos um seletor.');
+    if(rule.knowledge!==undefined){
+      const knowledge=object(rule.knowledge,'Seletor de conhecimento da regra');
+      keys(knowledge,['reference','terms'],'Seletor de conhecimento da regra');
+      if(typeof knowledge.reference!=='string'||!(/^[a-z0-9][a-z0-9_-]{0,79}\/[a-z0-9][a-z0-9_-]{0,79}$/).test(knowledge.reference)||!Array.isArray(knowledge.terms)||!knowledge.terms.length||knowledge.terms.length>20||knowledge.terms.some(term=>typeof term!=='string'||term.trim().length<2||term.length>80))throw new Error('Conhecimento da regra inválido.');
+      result.knowledge={reference:knowledge.reference,terms:[...new Set((knowledge.terms as string[]).map(term=>term.trim()))]};
+    }
     return result;
   });
 }

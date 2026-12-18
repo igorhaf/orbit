@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "prod",
   "directory": "Data Doc/Functional Catalog/prod",
-  "sourceCommit": "4c274a2d97c5aa6baeffee7241d6900353b03157",
-  "coreSourceVersion": "1.19.129",
+  "sourceCommit": "81d7e64acfdac3b8b521a963a90cf932993dd0b2",
+  "coreSourceVersion": "1.19.139",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -11,14 +11,14 @@
   },
   "authority": "signed-runtime-catalog-and-source-declarations",
   "routes": {
-    "path": "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
-    "sha256": "200b734466fb4a636d1b73c737186ade076bed686b7383d102c8b450fec2c24a",
+    "path": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_ROUTE_DELTA.json",
+    "sha256": "aee3016cd9eeecd744e293962cef36cf591c1e2927fbd221006ee39812651a8b",
     "baseline": "Data Doc/GOAL_001_ROUTE_POLICY_PROD.json",
     "baselineSha256": "d743e440a82a8630f12535c561ec903a4021fe47be6eea21a11acd917ab52cdc",
-    "observedAt": "2026-12-18T17:05:12.730Z",
+    "observedAt": "2026-12-18T18:37:38.082Z",
     "authority": "reviewed-mounted-route-observation",
-    "mountedMethods": 680,
-    "specializations": 1487
+    "mountedMethods": 681,
+    "specializations": 1488
   },
   "coreRouteFamilies": [
     {
@@ -1451,6 +1451,13 @@
         {
           "method": "POST",
           "path": "/cards/:id/execution/knowledge-consistency",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/execution/knowledge-history",
           "availability": "available",
           "permission": null,
           "admission": "session-handler-policy"
@@ -5373,8 +5380,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 118,
-          "sha256": "351ef08c5a29becc70c3e2e8032add0ec5532631a5ed2f0cefb1fe7740f8aac9",
+          "line": 161,
+          "sha256": "799d17f09c1b4b4254b0d81eba9f755b5eb87d3ae9da97d74a464d1c902e24e1",
           "status": "current"
         }
       ],
@@ -5450,8 +5457,113 @@
         }
       ],
       "status": "current"
+    },
+    {
+      "id": "recuperacao-semantica-autorizada",
+      "pluginIds": [
+        "ai",
+        "cards"
+      ],
+      "statement": "A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
+          "line": 10,
+          "sha256": "fcedfe0f5a778d18fc1a80279bdeecc7e3b64762116595f0b1306adc30361524",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
+          "line": 100,
+          "sha256": "79076394801a9934db1df144bee830131ed54885fb0e3bd5103e714ae515374e",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "line": 227,
+          "sha256": "799d17f09c1b4b4254b0d81eba9f755b5eb87d3ae9da97d74a464d1c902e24e1",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-bridge.ts",
+          "line": 53,
+          "sha256": "97e1c2073b25c31efc67d7ab441777a7ee4d36fe343b66175177cc5b89242a75",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "historico-conhecimento-versionado",
+      "pluginIds": [
+        "ai",
+        "cards"
+      ],
+      "statement": "O histórico de conhecimento técnico exige referência autorizada e revisão ou digest exato. A API do Card admite recuperar a versão capturada por execução do próprio ator, incluindo Cards arquivados, com associação ao projeto e revisão. O Bridge exige concessão histórica capturada, reautorização e limites de resposta. As declarações revisadas mantêm proveniência e validade atual não reavaliada; a recuperação vigente conserva seus próprios critérios.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "line": 185,
+          "sha256": "799d17f09c1b4b4254b0d81eba9f755b5eb87d3ae9da97d74a464d1c902e24e1",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/execution.service.ts",
+          "line": 182,
+          "sha256": "cdf7f3cc067d98ee630ca800eaa6a6ba4de85c75b8e60021e9f2833686e01f88",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/execution.controller.ts",
+          "line": 15,
+          "sha256": "32f80d5a4ff9b32a2fa1f17547b4f4537c4b6c2ca46f2aaf77f260828e704dc6",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+          "line": 21,
+          "sha256": "b8c8ed4b3c8129716395e56cc94ba50bc3ff1a0d04002156c8791b1d65de0405",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "resolucao-agente-conhecimento-revisado",
+      "pluginIds": [
+        "ai",
+        "cards"
+      ],
+      "statement": "Uma regra determinística de seleção de agente pode exigir registro OKE vigente, expressamente autorizado pelo projeto, e termos das declarações revisadas. Seleção manual e agente já vinculado à revisão mantêm precedência. O registro não concede permissões nem seleciona agentes não registrados. A escolha captura identidade, revisão, hashes e fonte obrigatória; mudanças durante a preparação ou execução exigem reconciliação.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/agent-resolution-policy.ts",
+          "line": 6,
+          "sha256": "04d18fbe78e9e2a53bdf0651551abacd6a53a05a63feeaf09bc30f48eeef7c44",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/agent-resolution.ts",
+          "line": 112,
+          "sha256": "0219614cd59c89f6ca0626da6bffdbb00a36d6134e8e1da82a99d08a399dace2",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "line": 72,
+          "sha256": "799d17f09c1b4b4254b0d81eba9f755b5eb87d3ae9da97d74a464d1c902e24e1",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/execution-decision.ts",
+          "line": 26,
+          "sha256": "d48d27c7ad4f9c623bdeae1c6790c1951ede28371f5b69ae65100cc134a4792e",
+          "status": "current"
+        }
+      ],
+      "status": "current"
     }
   ],
-  "fingerprint": "c6c77912b42c7649c45c7d2814cc6322c54395b6d1cae238136689862eaeab6f",
-  "capturedAt": "2026-12-18T17:28:06.020Z"
+  "fingerprint": "0c2096f2075156248d0a0e3ef0924021dae5c49a4b3fde89fc80ee8064c2b2a2",
+  "capturedAt": "2026-12-18T19:00:31.047Z"
 }

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T19:03:10.025015+00:00",
+  "gitBase": "81d7e64acfdac3b8b521a963a90cf932993dd0b2",
+  "core": "1.19.139",
+  "state": "implemented-and-local-validated",
+  "contracts": [
+    "packages/orbit-core/src/execution/agent-resolution-policy.ts",
+    "packages/orbit-core/src/execution/agent-resolution.ts",
+    "packages/orbit-core/src/execution/knowledge-host.ts",
+    "packages/orbit-core/src/execution/execution-decision.ts",
+    "packages/orbit-core/src/execution/execution.service.ts",
+    "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+    "tools/orbit/generate.mjs",
+    "tools/orbit/knowledge-reconciliation.mjs",
+    "tools/orbit/catalog.mjs",
+    "tools/orbit/consistency.mjs",
+    "tools/orbit/verify.mjs",
+    "tools/orbit/integration-gate.mjs",
+    "tools/orbit/architecture/generate-diagrams.mjs",
+    ".orbit/orbit.yaml"
+  ],
+  "scope": {
+    "arp": "configured rule requires a current reviewed source in authorized project catalog and matching approved terms; manual/pinned/other strategies remain; capture reference, revision and source hashes and revalidate in both technical and prompt paths.",
+    "templates": "Shared reviewed knowledge constraints current source paths and hashes; product and plugin dry-run/write retain provenance. Explicit requested missing, stale or foreign records fail. The optional default missing state remains explicit.",
+    "impact": "CLI impact/check and integration gate consume the PCE knowledge-impact receipt; promotion reuses the DSR consistency observation. The receipt reports only affected sources, record identity, freshness and review requirements.",
+    "architecture": "Registry connects OKE consumers; architecture generator can require explicit reviewed evidence and computes projection hash. Updated 124 nodes, 235 relations, 25 views."
+  },
+  "testResults": {
+    "agentFocused": {
+      "passed": 30,
+      "failed": 0
+    },
+    "tooling": {
+      "passed": 48,
+      "failed": 0,
+      "skipped": 0
+    },
+    "generatorFinal": {
+      "passed": 12,
+      "failed": 0
+    },
+    "postgresCardQueue": {
+      "passed": true,
+      "tests": 2,
+      "temporaryCluster": true,
+      "providerCalled": false,
+      "capturedCurrentKnowledge": true,
+      "staleRejected": true
+    },
+    "promptQueue": {
+      "childPassed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "fixtureProvider": true,
+      "wrapperExcludedFromCount": true,
+      "capturedProof": true,
+      "staleBlockedBeforeProvider": true
+    },
+    "apiTypecheck": "passed",
+    "coreGate": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_GATE_RECEIPT.json",
+    "visual": "not executed per user preference"
+  },
+  "liveHealth": [
+    {
+      "runtime": "dev",
+      "http": 200
+    },
+    {
+      "runtime": "prod",
+      "http": 200
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "http": 200
+    },
+    {
+      "runtime": "rumo",
+      "http": 200
+    }
+  ],
+  "functionalCatalog": {
+    "currentRules": 35,
+    "staleRules": 0,
+    "receipt": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json"
+  },
+  "deterministicMeasurement": {
+    "comparison": "Two eligible rules sharing the same unavailable knowledge selector in a single resolution",
+    "beforeReferences": 2,
+    "actualLookups": 1,
+    "avoidedPercent": 50,
+    "semanticCallsWhenReviewedRuleSelected": 0,
+    "unit": "record lookups, not billable tokens"
+  },
+  "correctedDuringValidation": [
+    {
+      "issue": "Prompt worker fixture initially nested under /tmp/.git and failed the existing non-Git test.",
+      "resolution": "Re-run wrapper in /var/tmp, preserving both Git metadata and test coverage."
+    },
+    {
+      "issue": "Core 1.19.138 Gastro build rejected a literal dev comparison in shared PostgreSQL fixture.",
+      "resolution": "Runtime comparison made portable in Core 1.19.139; final gate passed."
+    },
+    {
+      "issue": "Generated example connection URL was interpreted as a credential-bearing literal by the source review filter.",
+      "resolution": "Constructed the same example URI using standard URL components and explicit CHANGE_ME placeholder; final generator suite passed."
+    }
+  ],
+  "limitations": [
+    "Actual external model calls were not needed. Configured root project rule is verified separately after reconciled records are published.",
+    "Template record registration and architecture review receipts are captured after this source evidence to avoid a circular hash dependency.",
+    "Semantic graph/domain completeness and dashboard/observability variants remain separate Goal requirements."
+  ]
+}

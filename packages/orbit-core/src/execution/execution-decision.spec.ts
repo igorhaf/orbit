@@ -60,6 +60,21 @@ test('principal agent strategy is sealed against its registered document and man
   assert.throws(()=>executionDecision({...input,manifest:changed}),/Documento do agente/);
 });
 
+test('a reviewed agent rule must seal the exact current record as a required manifest source',()=>{
+  const documentHash='e'.repeat(64);
+  const agentSource={...manifest.sources[0]!,id:'document:agents/agent-1',type:'agents',resourceId:'agents/agent-1',provenance:{rawHash:documentHash}};
+  const knowledge={reference:'shared/context',revision:1,digest:'a'.repeat(64),recordHash:'b'.repeat(64),catalogPolicyHash:'c'.repeat(64)};
+  const proofSource={...manifest.sources[0]!,id:'file:knowledge.json',type:'knowledge_record',origin:'project_file',resourceId:'knowledge.json',logicalPath:'knowledge.json',version:'sha256:'+knowledge.recordHash,provenance:{knowledgeRecordReference:knowledge.reference,knowledgeRecordRevision:knowledge.revision,knowledgeRecordDigest:knowledge.digest,rawHash:knowledge.recordHash}};
+  const resolution={schemaVersion:1,agentId:'agent-1',strategy:'deterministic',reason:'reviewed_knowledge_rule',policyHash:'f'.repeat(64),documentHash,sourceRunId:null,sourceCardRevision:null,semanticScore:null,semanticMargin:null,knowledge,attempts:[{strategy:'deterministic',outcome:'selected'}]};
+  const captured=createContextManifest({...manifest,sources:[...manifest.sources,agentSource,proofSource],configuration:{...manifest.configuration,agentResolution:resolution}});
+  const input={runId,cardRevision:3,facet,config,manifestId:'manifest-1',manifest:captured};
+  assert.equal(assertExecutionDecision(executionDecision(input),input),'captured');
+  const missing=createContextManifest({...captured,sources:captured.sources.filter(source=>source.id!==proofSource.id)});
+  assert.throws(()=>executionDecision({...input,manifest:missing}),/Evidência de conhecimento/);
+  const tampered=createContextManifest({...captured,sources:captured.sources.map(source=>source.id===proofSource.id?{...source,provenance:{...source.provenance,knowledgeRecordDigest:'0'.repeat(64)}}:source)});
+  assert.throws(()=>executionDecision({...input,manifest:tampered}),/Evidência de conhecimento/);
+});
+
 
 test('preserves automatically selected agent while revalidating the original config',()=>{
   const requested={...config,agent:null};

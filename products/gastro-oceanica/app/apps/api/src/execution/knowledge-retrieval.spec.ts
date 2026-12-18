@@ -81,3 +81,18 @@ test('semantic provider absence or failure is explicit and replays without new r
  const replay=await retrieve([c],{semantic:{...semantic,captured:result.semantic}});assert.equal(replay.fingerprint,result.fingerprint);assert.equal(calls,1);
  }
 });
+
+test('semantic hits expand through a reviewed graph entity without another inference or treating it as text',async()=>{
+ const a=candidate('seed','horta comunitária'),b=candidate('linked','plantio e cultivo'),anchor=candidate('reviewed','Referência técnica revisada');anchor.source.type='knowledge_record';
+ const entity={id:'functional:dev:plugin:garden',kind:'functional_plugin' as const,label:'Garden',version:'1',contentHash:hashContextText('garden'),anchorSourceId:anchor.source.id};
+ const relations:KnowledgeRelation[]=[{from:a.source.id,to:entity.id,kind:'documents',origin:'functional_catalog'},{from:b.source.id,to:entity.id,kind:'documents',origin:'functional_catalog'}];
+ let calls=0;const ranker={model:'fixture',rank:async(_query:string,candidates:ReadonlyArray<{id:string;text:string}>)=>{calls++;return [{id:candidates[0].id,score:0.92}];}};
+ const semantic={sourceIds:new Set([a.source.id]),ranker};
+ const options={relations,entities:[entity],semantic};
+ const result=await retrieve([a,b,anchor],options);assert.equal(calls,1);assert.equal(result.semantic?.graphExpansion,'after_semantic/1');
+ assert.deepEqual(result.selected.map(row=>row.source.id),['seed','linked']);assert.equal(result.selected[1].graphPath?.path.length,2);assert.ok(validKnowledgeGraphPath(result.graph!,result.selected[1].graphPath!));
+ assert.ok(!knowledgeCompileInputs(result).sources.some(source=>source.id===entity.id));
+ assert.ok(knowledgeCompileInputs(result).sources.some(source=>source.id===anchor.source.id&&source.required));
+ const replay=await retrieve([anchor,b,a],{...options,semantic:{...semantic,captured:result.semantic}});assert.equal(calls,1);assert.equal(replay.fingerprint,result.fingerprint);
+ const denied=await retrieve([a,b,anchor],{...options,authorize:async source=>source.source.id!==anchor.source.id});assert.ok(!denied.graph?.nodes.some(node=>node.id===entity.id));assert.deepEqual(denied.selected.map(row=>row.source.id),['seed']);
+});

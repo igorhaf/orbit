@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "status": "passed",
+  "timestamp": "2026-12-18T18:39:14.715Z",
+  "fingerprint": "d060fc3fdbcc43e7a60a8dc69fcd3e3c9e4512b7c6e5d49742345574e5200b95",
+  "versions": {
+    "core": "1.19.136",
+    "ui": "1.4.152",
+    "coreApi": {
+      "version": "1.0.1",
+      "pluginApiVersion": 1,
+      "releaseFormat": 1
+    }
+  },
+  "commitBase": "81d7e64acfdac3b8b521a963a90cf932993dd0b2",
+  "tests": {
+    "forgePassed": 541,
+    "forgeFailed": 0,
+    "forgeSkipped": 4,
+    "scaffoldPassed": 9,
+    "gastroLint": "passed",
+    "gastroBuild": "passed",
+    "initialFocusedPassed": 69,
+    "initialFocusedSkipped": 2,
+    "cliRegressionPassed": 41,
+    "apiPostgresFixture": "passed",
+    "apiTypecheck": "passed",
+    "workspaceWebTypecheck": "passed",
+    "note": "Suítes focais podem sobrepor o gate. A suíte Forge inclui quatro testes ignorados relacionados a fixtures ou configuração de runtime; a prova PostgreSQL isolada foi executada separadamente."
+  }
+}

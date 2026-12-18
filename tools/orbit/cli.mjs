@@ -48,6 +48,8 @@ if (command === 'help' || command === '--help') {
   knowledge reconcile --milestone id --key id --baseline snapshot.json --source path [--category engineering] [--write]
                                           Reconcile reviewed delivery statements against current source evidence
   knowledge records [--runtime id|--all] [--history]  Inspect current, stale and historical reviewed records
+  knowledge query --history --record scope/key --revision n|--digest sha256 --query text
+                                          Search one explicitly selected reviewed historical version
   observability verify --actor-email <email>|--actor-bootstrap [--hours 24]  Verify live signed OAM sources and window metrics
   embeddings provision|serve|verify      Prepare and validate the optional local embedding provider
   architecture-run inspect|link --run-id uuid --actor-bootstrap [--event-id uuid ...]

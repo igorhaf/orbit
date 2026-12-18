@@ -3,7 +3,7 @@ import type {ConnectionWindowMetric} from './product-observability-contract';
 import { productNativeSnapshot, type SourceEvent, type SourceFilters, type SourceMetric } from './product-native-observability';
 
 /** Rumo-owned metadata extension. The shared product source stays independent of OLX. */
-export async function rumoNativeSnapshot(db: Db, filters: SourceFilters): Promise<{ events: SourceEvent[]; metrics: SourceMetric[]; connections: ConnectionWindowMetric[] }> {
+export async function rumoNativeSnapshot(db: Db, filters: SourceFilters): Promise<{ events: SourceEvent[]; metrics: SourceMetric[]; connections: ConnectionWindowMetric[]; modelCostReceipts:unknown[] }> {
   const base = await productNativeSnapshot(db, 'rumo', filters);
   if (filters.component && filters.component !== 'marketplace' || filters.agent || filters.model || filters.operationMode && filters.operationMode !== 'unknown' || filters.subsystem && filters.subsystem !== 'marketplace') return base;
 
@@ -63,5 +63,6 @@ export async function rumoNativeSnapshot(db: Db, filters: SourceFilters): Promis
     events: [...base.events, ...extra.events].sort((a, b) => Date.parse(String(b.observed_at)) - Date.parse(String(a.observed_at)) || b.id.localeCompare(a.id)).slice(0, 100),
     metrics: [...base.metrics, ...extra.metrics],
     connections: base.connections,
+    modelCostReceipts: base.modelCostReceipts,
   };
 }

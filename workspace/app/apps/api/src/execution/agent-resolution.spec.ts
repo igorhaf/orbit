@@ -39,6 +39,24 @@ test('configured deterministic rules and board order override are checked before
   assert.throws(()=>agentResolutionPolicy({agent_resolution:{order:['semantic','manual']}}),/escolha manual/);
 });
 
+test('reviewed knowledge can authorize a configured deterministic agent rule without semantic inference',async()=>{
+  const selector={reference:'shared/governance',terms:['autorização']};
+  const evidence={reference:selector.reference,revision:2,digest:'a'.repeat(64),recordHash:'b'.repeat(64),catalogPolicyHash:'c'.repeat(64)};
+  const policy={rules:[{agent:'reviewer',keywords:['api'],knowledge:selector}],order:['deterministic','semantic','fallback'],fallback_agent:'developer',semantic:true};
+  const f=fixture(policy,{},prior,null,{suggest:async()=>{throw new Error('unexpected semantic inference')}});
+  let reads=0;
+  const knowledge=async(request:typeof selector)=>{reads++;assert.deepEqual(request,selector);return evidence;};
+  const result=await resolveExecutionAgent({...f.input,knowledge});
+  assert.equal(result.reason,'reviewed_knowledge_rule');assert.equal(result.agentId,'reviewer');assert.deepEqual(result.knowledge,evidence);
+  assert.equal(reads,1);assert.equal(f.calls().semanticCalls,0);
+  const manual=fixture(policy,{agent:'developer'});
+  assert.equal((await resolveExecutionAgent({...manual.input,knowledge})).strategy,'manual');assert.equal(reads,1);
+  const unavailable=fixture({...policy,rules:[...policy.rules,{agent:'developer',keywords:['api'],knowledge:selector}]});
+  const fallback=await resolveExecutionAgent({...unavailable.input,knowledge:async()=>{reads++;return null;}});
+  assert.equal(fallback.strategy,'fallback');assert.equal(fallback.knowledge,undefined);assert.equal(reads,2);
+  assert.throws(()=>agentResolutionPolicy({agent_resolution:{rules:[{agent:'reviewer',keywords:['api'],knowledge:{reference:'../bad',terms:['x']}}]}}),/Conhecimento da regra inválido/);
+});
+
 test('previous version preserves valid provenance and invalid candidate falls through to defaults',async()=>{
   const f=fixture({default_agent:'developer'},{},prior);
   const result=await resolveExecutionAgent(f.input);assert.equal(result.strategy,'previous');assert.equal(result.sourceRunId,prior.runId);assert.equal(result.sourceCardRevision,2);assert.equal(result.agentId,'reviewer');

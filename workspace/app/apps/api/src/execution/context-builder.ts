@@ -9,7 +9,7 @@ import {ContextSource,hashContextText,hashContextValue} from './context-manifest
 import {compileContext,compilationMetadata,type ContextCompileBlock,type ContextCompilerPolicy} from './context-compiler';
 import {contextCompilerPolicyFromHost} from './context-compiler-host';
 import {knowledgePolicyFromHost,prepareProjectKnowledge,semanticSelectionForManifest} from './knowledge-host';
-import {type KnowledgeRetrievalPolicy,knowledgeRetrievalMetadata} from './knowledge-retrieval';
+import {type KnowledgeRetrievalPolicy,knowledgeRetrievalMetadata,mergeKnowledgeSources} from './knowledge-retrieval';
 import {orbitArchitecturePrompt} from '../orbit-architecture';
 import {operationalMemorySelection,retrieveOperationalMemory} from './operational-memory';
 
@@ -92,7 +92,7 @@ export class ContextBuilder {
       if(!current||current.card_revision!==reference.card_revision||current.title!==reference.title||current.description!==reference.description)throw new Error('Um cartão relacionado mudou durante a composição do contexto.');
     }
     const retrieval=knowledgePolicy?await prepareProjectKnowledge({projects:this.projects,project,user,scope:{...sources[0].scope,queue:'card_runs',runId:'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},permissions:config.permissions,compilerPolicy,policy:knowledgePolicy,card,db:this.db,semanticSelection:scope.semanticSelection}):null;
-    if(retrieval){for(const source of retrieval.sources){const existing=sources.find(s=>s.id===source.id);if(existing){if(existing.contentHash!==source.contentHash)throw new Error('Uma fonte recuperada divergiu do contexto explícito.');if(existing.version===null)existing.version=source.version;}else sources.push(source);}compileBlocks.push(...retrieval.blocks);}
+    if(retrieval){mergeKnowledgeSources(sources,retrieval.sources);compileBlocks.push(...retrieval.blocks);}
     const configuration:Record<string,import('./context-manifest').ContextJson>={executionConfigHash:hashContextValue({...config,executor:resolvedExecutor}),projectConfigurationHash:hashContextValue(project.config),workingDirectory:config.working_directory,writeScope:config.context.write_scope??null,permissions:config.permissions,skills,rules,knowledge};
     sources.push(this.projects.contextSource(project,user,scope,{id:'execution:configuration',type:'configuration',origin:'execution_configuration',resourceId:card.id,version:'1',contentHash:hashContextValue(configuration),availability:'available',required:true,selectionReason:'effective_execution_configuration',dependencies:[],trust:'observation'}));
     let compilation:ReturnType<typeof compileContext>|undefined;

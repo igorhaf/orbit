@@ -1,6 +1,6 @@
 import {Inject,Injectable} from '@nestjs/common';
 import type {AgentSemanticSuggester,SemanticAgentCandidate} from '../../execution/agent-resolution';
-import {OrbitEmbeddingsService} from './embeddings';
+import {confidentEmbeddingMatch,defaultEmbeddingModel,OrbitEmbeddingsService} from './embeddings';
 
 function similarity(left:number[],right:number[]):number|null{
   if(!left.length||left.length!==right.length)return null;
@@ -26,7 +26,8 @@ export class OrbitAgentSemanticSuggester implements AgentSemanticSuggester {
       .sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
     if(ranked.length!==candidates.length)return null;
     const best=ranked[0],margin=best.score-(ranked[1]?.score??-1);
-    if(best.score<Math.max(0.4,this.embeddings.descriptor?.minimumSimilarity??0.4)||margin<0.025)return null;
+    const model=this.embeddings.descriptor??defaultEmbeddingModel;
+    if(best.score<0.4||margin<0.025||!confidentEmbeddingMatch(model,best.score,ranked[1]?.score))return null;
     return {id:best.id,score:Math.round(best.score*10000)/10000,margin:Math.round(margin*10000)/10000};
   }
 }

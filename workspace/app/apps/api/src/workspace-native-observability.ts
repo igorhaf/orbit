@@ -1,5 +1,5 @@
 import type {Db} from './db';
-import {contextTransferEventsSql,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
+import {contextTransferEventsSql,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,modelCostReceiptsCtes,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 
 export type NativeObservabilityFilters={cardId?:string;runId?:string;component?:string;agent?:string;model?:string;hours:number;cardScope?:string[];operationMode?:ObservabilityOperationMode;subsystem?:ObservabilitySubsystem};
 
@@ -65,8 +65,9 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
       AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text)
       ${observabilityScopeSql('workspace',7,8,9)}
   `;
-  const rows=await db.query<{events:unknown[];metrics:unknown[];connections:ConnectionWindowMetric[]}>(`
+  const rows=await db.query<{events:unknown[];metrics:unknown[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[]}>(`
     WITH filtered AS MATERIALIZED (${observedSql}),
+      ${modelCostReceiptsCtes('workspace')},
       ${connectionWindowCtes()},
       ${budgetWindowCtes(true)},
     recent AS (SELECT * FROM filtered ORDER BY observed_at DESC,id DESC LIMIT 100),
@@ -80,7 +81,8 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
     )
     SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM recent) AS events,
       (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket) AS metrics,
-      ${connectionWindowSelect}
+      ${connectionWindowSelect},
+      (SELECT COALESCE(jsonb_agg(to_jsonb(cost) ORDER BY "observedAt" DESC,"eventId" DESC),'[]'::jsonb) FROM (SELECT * FROM model_cost_receipts ORDER BY "observedAt" DESC,"eventId" DESC LIMIT 100) cost) AS "modelCostReceipts"
   `,[cardId,runId,component,agent,model,hours,cardScope,operationMode,subsystem?observabilitySubsystems[subsystem]:null]);
-  return rows[0]??{events:[],metrics:[],connections:[]};
+  return rows[0]??{events:[],metrics:[],connections:[],modelCostReceipts:[]};
 }

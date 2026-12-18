@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.4.152",
+  "version": "1.4.153",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -628,6 +628,17 @@
       {
         "source": "src/lib/shared-host-flows.spec.ts",
         "target": "apps/web/lib/shared-host-flows.spec.ts"
+      },
+      {
+        "source": "src/components/product-operations-panel.tsx",
+        "target": "apps/web/components/product-operations-panel.tsx"
+      },
+      {
+        "source": "src/components/product-operations-panel.spec.ts",
+        "target": "apps/web/components/product-operations-panel.spec.ts",
+        "runtimes": [
+          "dev"
+        ]
       },
       {
         "source": "src/components/operational-agent-configurator.tsx",

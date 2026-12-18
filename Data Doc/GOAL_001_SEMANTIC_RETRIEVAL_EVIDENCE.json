@@ -301,5 +301,593 @@
         "commitBase": "4c274a2d97c5aa6baeffee7241d6900353b03157"
       }
     }
+  },
+  "localProviderValidation": {
+    "capturedAt": "2026-12-18T18:08:20.466011+00:00",
+    "core": "1.19.133",
+    "model": "multilingual-e5-base-q8@d59ab9ac3405fabf723089ec5577010211014c99",
+    "revision": "d59ab9ac3405fabf723089ec5577010211014c99",
+    "assetSHA256": "df7a9a29309e3ad491e1783adf8baee710262cc06079c7cbab63c630277fac94",
+    "modelBytes": 278647662,
+    "provider": "native loopback HTTP with bearer authentication, CPU 4 threads, bounded queue",
+    "assetsVerified": 5,
+    "evaluation": {
+      "ok": true,
+      "model": "multilingual-e5-base-q8@d59ab9ac3405fabf723089ec5577010211014c99",
+      "device": "cpu",
+      "dimensions": 768,
+      "minimumSimilarity": 0.82,
+      "minimumMargin": 0.02,
+      "positive": 36,
+      "negative": 14,
+      "correct": 18,
+      "incorrect": 0,
+      "inputs": 86,
+      "results": [
+        {
+          "name": "calibration",
+          "inputs": 30,
+          "positive": 12,
+          "negative": 6,
+          "correct": 7,
+          "incorrect": 0,
+          "cases": [
+            {
+              "case": 0,
+              "expected": 0,
+              "top": 9,
+              "accepted": false,
+              "score": 0.810496,
+              "margin": 0.002669
+            },
+            {
+              "case": 1,
+              "expected": 1,
+              "top": 1,
+              "accepted": false,
+              "score": 0.822287,
+              "margin": 0.011546
+            },
+            {
+              "case": 2,
+              "expected": 2,
+              "top": 2,
+              "accepted": true,
+              "score": 0.829275,
+              "margin": 0.023888
+            },
+            {
+              "case": 3,
+              "expected": 3,
+              "top": 3,
+              "accepted": true,
+              "score": 0.84433,
+              "margin": 0.057586
+            },
+            {
+              "case": 4,
+              "expected": 4,
+              "top": 4,
+              "accepted": false,
+              "score": 0.851559,
+              "margin": 0.007893
+            },
+            {
+              "case": 5,
+              "expected": 5,
+              "top": 5,
+              "accepted": true,
+              "score": 0.837431,
+              "margin": 0.022137
+            },
+            {
+              "case": 6,
+              "expected": 6,
+              "top": 1,
+              "accepted": false,
+              "score": 0.82999,
+              "margin": 0.003077
+            },
+            {
+              "case": 7,
+              "expected": 7,
+              "top": 7,
+              "accepted": true,
+              "score": 0.830758,
+              "margin": 0.023963
+            },
+            {
+              "case": 8,
+              "expected": 8,
+              "top": 8,
+              "accepted": true,
+              "score": 0.824202,
+              "margin": 0.024158
+            },
+            {
+              "case": 9,
+              "expected": 9,
+              "top": 9,
+              "accepted": true,
+              "score": 0.861667,
+              "margin": 0.038362
+            },
+            {
+              "case": 10,
+              "expected": 10,
+              "top": 11,
+              "accepted": false,
+              "score": 0.817054,
+              "margin": 0.000117
+            },
+            {
+              "case": 11,
+              "expected": 11,
+              "top": 11,
+              "accepted": true,
+              "score": 0.868527,
+              "margin": 0.039677
+            },
+            {
+              "case": 12,
+              "expected": null,
+              "top": 5,
+              "accepted": false,
+              "score": 0.744338,
+              "margin": 0.004816
+            },
+            {
+              "case": 13,
+              "expected": null,
+              "top": 9,
+              "accepted": false,
+              "score": 0.791129,
+              "margin": 0.000592
+            },
+            {
+              "case": 14,
+              "expected": null,
+              "top": 3,
+              "accepted": false,
+              "score": 0.777026,
+              "margin": 0.003539
+            },
+            {
+              "case": 15,
+              "expected": null,
+              "top": 8,
+              "accepted": false,
+              "score": 0.784097,
+              "margin": 0.002489
+            },
+            {
+              "case": 16,
+              "expected": null,
+              "top": 8,
+              "accepted": false,
+              "score": 0.810386,
+              "margin": 0.00935
+            },
+            {
+              "case": 17,
+              "expected": null,
+              "top": 2,
+              "accepted": false,
+              "score": 0.82845,
+              "margin": 0.012065
+            }
+          ]
+        },
+        {
+          "name": "holdout",
+          "inputs": 28,
+          "positive": 12,
+          "negative": 4,
+          "correct": 6,
+          "incorrect": 0,
+          "cases": [
+            {
+              "case": 0,
+              "expected": 0,
+              "top": 0,
+              "accepted": false,
+              "score": 0.826264,
+              "margin": 0.012126
+            },
+            {
+              "case": 1,
+              "expected": 1,
+              "top": 1,
+              "accepted": false,
+              "score": 0.833137,
+              "margin": 0.015365
+            },
+            {
+              "case": 2,
+              "expected": 2,
+              "top": 2,
+              "accepted": false,
+              "score": 0.849549,
+              "margin": 0.013681
+            },
+            {
+              "case": 3,
+              "expected": 3,
+              "top": 3,
+              "accepted": true,
+              "score": 0.828673,
+              "margin": 0.025373
+            },
+            {
+              "case": 4,
+              "expected": 4,
+              "top": 4,
+              "accepted": true,
+              "score": 0.835526,
+              "margin": 0.031025
+            },
+            {
+              "case": 5,
+              "expected": 5,
+              "top": 5,
+              "accepted": true,
+              "score": 0.844806,
+              "margin": 0.042587
+            },
+            {
+              "case": 6,
+              "expected": 6,
+              "top": 6,
+              "accepted": false,
+              "score": 0.803711,
+              "margin": 0.024145
+            },
+            {
+              "case": 7,
+              "expected": 7,
+              "top": 7,
+              "accepted": false,
+              "score": 0.830607,
+              "margin": 0.008635
+            },
+            {
+              "case": 8,
+              "expected": 8,
+              "top": 8,
+              "accepted": false,
+              "score": 0.825083,
+              "margin": 0.017065
+            },
+            {
+              "case": 9,
+              "expected": 9,
+              "top": 9,
+              "accepted": true,
+              "score": 0.836667,
+              "margin": 0.021672
+            },
+            {
+              "case": 10,
+              "expected": 10,
+              "top": 10,
+              "accepted": true,
+              "score": 0.822938,
+              "margin": 0.020139
+            },
+            {
+              "case": 11,
+              "expected": 11,
+              "top": 11,
+              "accepted": true,
+              "score": 0.843941,
+              "margin": 0.020042
+            },
+            {
+              "case": 12,
+              "expected": null,
+              "top": 6,
+              "accepted": false,
+              "score": 0.798633,
+              "margin": 0.006294
+            },
+            {
+              "case": 13,
+              "expected": null,
+              "top": 7,
+              "accepted": false,
+              "score": 0.786827,
+              "margin": 0.011223
+            },
+            {
+              "case": 14,
+              "expected": null,
+              "top": 2,
+              "accepted": false,
+              "score": 0.815892,
+              "margin": 0.024491
+            },
+            {
+              "case": 15,
+              "expected": null,
+              "top": 8,
+              "accepted": false,
+              "score": 0.798126,
+              "margin": 0.000824
+            }
+          ]
+        },
+        {
+          "name": "challenge",
+          "inputs": 28,
+          "positive": 12,
+          "negative": 4,
+          "correct": 5,
+          "incorrect": 0,
+          "cases": [
+            {
+              "case": 0,
+              "expected": 0,
+              "top": 0,
+              "accepted": false,
+              "score": 0.82791,
+              "margin": 0.014555
+            },
+            {
+              "case": 1,
+              "expected": 1,
+              "top": 1,
+              "accepted": false,
+              "score": 0.838585,
+              "margin": 0.01938
+            },
+            {
+              "case": 2,
+              "expected": 2,
+              "top": 2,
+              "accepted": false,
+              "score": 0.826214,
+              "margin": 0.007018
+            },
+            {
+              "case": 3,
+              "expected": 3,
+              "top": 3,
+              "accepted": true,
+              "score": 0.829452,
+              "margin": 0.03235
+            },
+            {
+              "case": 4,
+              "expected": 4,
+              "top": 4,
+              "accepted": true,
+              "score": 0.860263,
+              "margin": 0.029084
+            },
+            {
+              "case": 5,
+              "expected": 5,
+              "top": 5,
+              "accepted": false,
+              "score": 0.826907,
+              "margin": 0.011089
+            },
+            {
+              "case": 6,
+              "expected": 6,
+              "top": 6,
+              "accepted": false,
+              "score": 0.79915,
+              "margin": 0.008731
+            },
+            {
+              "case": 7,
+              "expected": 7,
+              "top": 7,
+              "accepted": false,
+              "score": 0.828384,
+              "margin": 0.000771
+            },
+            {
+              "case": 8,
+              "expected": 8,
+              "top": 5,
+              "accepted": false,
+              "score": 0.807466,
+              "margin": 0.004446
+            },
+            {
+              "case": 9,
+              "expected": 9,
+              "top": 9,
+              "accepted": true,
+              "score": 0.82795,
+              "margin": 0.034229
+            },
+            {
+              "case": 10,
+              "expected": 10,
+              "top": 10,
+              "accepted": true,
+              "score": 0.854462,
+              "margin": 0.041669
+            },
+            {
+              "case": 11,
+              "expected": 11,
+              "top": 11,
+              "accepted": true,
+              "score": 0.849621,
+              "margin": 0.033389
+            },
+            {
+              "case": 12,
+              "expected": null,
+              "top": 3,
+              "accepted": false,
+              "score": 0.799064,
+              "margin": 0.004525
+            },
+            {
+              "case": 13,
+              "expected": null,
+              "top": 7,
+              "accepted": false,
+              "score": 0.814355,
+              "margin": 0.026523
+            },
+            {
+              "case": 14,
+              "expected": null,
+              "top": 4,
+              "accepted": false,
+              "score": 0.803707,
+              "margin": 0.001475
+            },
+            {
+              "case": 15,
+              "expected": null,
+              "top": 1,
+              "accepted": false,
+              "score": 0.79148,
+              "margin": 0.016233
+            }
+          ]
+        }
+      ],
+      "elapsedMs": 5126
+    },
+    "evaluationFixture": "tools/orbit/local-embeddings/evaluation.json",
+    "fixture": {
+      "file": "tools/orbit/local-embeddings.postgres.test.mjs",
+      "passed": true,
+      "realProvider": true,
+      "realPostgreSQL": "disposable native cluster",
+      "lexicalAndGraphEmbeddedInputs": 0,
+      "firstSemanticInputs": 13,
+      "repeatedSemanticInputs": 1,
+      "replayInputs": 0,
+      "dynamicBridgeSemanticInputs": 1,
+      "legacyBridgeInputs": 0,
+      "approvedBrokerResponse": true,
+      "rawContentAbsentFromAudit": true,
+      "cacheRows": [
+        {
+          "model": "multilingual-e5-base-q8@d59ab9ac3405fabf723089ec5577010211014c99",
+          "dimensions": 768,
+          "count": 12
+        },
+        {
+          "model": "text-embedding-3-small",
+          "dimensions": 1536,
+          "count": 1
+        }
+      ],
+      "foreignAndRestrictedSourcesExcluded": true,
+      "mutationRejected": true,
+      "elapsedMs": 2831
+    },
+    "operational": {
+      "service": "orbit-local-embeddings.service",
+      "health": "ready",
+      "memoryCurrentBytes": 750063616,
+      "active": [
+        "dev",
+        "prod",
+        "rumo"
+      ],
+      "disabled": [
+        "gastro-oceanica"
+      ],
+      "migrationReceipts": [
+        {
+          "runtime": "dev",
+          "version": "326_embedding_model_identity.sql",
+          "checksum": "27ff86e209eac7185d64a58edf1df3977518bdfb1d118db42ca72d4c671caee7",
+          "before": [],
+          "after": [],
+          "constraints": [
+            "orbit_knowledge_embeddings_collection_id_check",
+            "orbit_knowledge_embeddings_content_hash_check",
+            "orbit_knowledge_embeddings_dimensions_range_check",
+            "orbit_knowledge_embeddings_model_identity_check",
+            "orbit_knowledge_embeddings_owner_plugin_id_check",
+            "orbit_knowledge_embeddings_vector_shape_check"
+          ]
+        },
+        {
+          "runtime": "prod",
+          "version": "326_embedding_model_identity.sql",
+          "checksum": "27ff86e209eac7185d64a58edf1df3977518bdfb1d118db42ca72d4c671caee7",
+          "before": [],
+          "after": [],
+          "constraints": [
+            "orbit_knowledge_embeddings_collection_id_check",
+            "orbit_knowledge_embeddings_content_hash_check",
+            "orbit_knowledge_embeddings_dimensions_range_check",
+            "orbit_knowledge_embeddings_model_identity_check",
+            "orbit_knowledge_embeddings_owner_plugin_id_check",
+            "orbit_knowledge_embeddings_vector_shape_check"
+          ]
+        },
+        {
+          "runtime": "rumo",
+          "version": "326_embedding_model_identity.sql",
+          "checksum": "27ff86e209eac7185d64a58edf1df3977518bdfb1d118db42ca72d4c671caee7",
+          "before": [],
+          "after": [],
+          "constraints": [
+            "orbit_knowledge_embeddings_collection_id_check",
+            "orbit_knowledge_embeddings_content_hash_check",
+            "orbit_knowledge_embeddings_dimensions_range_check",
+            "orbit_knowledge_embeddings_model_identity_check",
+            "orbit_knowledge_embeddings_owner_plugin_id_check",
+            "orbit_knowledge_embeddings_vector_shape_check"
+          ]
+        }
+      ],
+      "apiHealthHttp": {
+        "dev": 200,
+        "prod": 200,
+        "rumo": 200,
+        "gastro-oceanica": 200
+      },
+      "adapterSyntheticLatencyMs": {
+        "dev": 121,
+        "prod": 27,
+        "rumo": 20
+      },
+      "providerExternalTokenCalls": 0
+    },
+    "historicalQuery": {
+      "file": "tools/orbit/knowledge.mjs",
+      "tests": "tools/orbit/knowledge.test.mjs",
+      "status": "passed",
+      "scope": "Exact record revision or digest, lexical retrieval restricted to runtime/shared, not revalidated as current, denied in default context assembly"
+    },
+    "limitations": [
+      "Amostras sintéticas limitadas. 18 de 36 consultas positivas foram aceitas corretamente; 18 abstiveram. Nenhuma das 14 negativas foi aceita.",
+      "Recuperação semântica requer autorização ai.read, fontes documentais explicitamente configuradas e ausência de correspondência lexical suficiente no mecanismo atual.",
+      "A inferência local usa CPU e não foi avaliada em GPU.",
+      "A busca histórica CLI complementa a consulta de histórico vigente; os demais consumidores ainda devem ser conciliados."
+    ],
+    "sources": [
+      "https://huggingface.co/Xenova/multilingual-e5-base/blob/d59ab9ac3405fabf723089ec5577010211014c99/onnx/model_quantized.onnx",
+      "https://huggingface.co/intfloat/multilingual-e5-base"
+    ],
+    "gate": "Data Doc/GOAL_001_LOCAL_SEMANTIC_GATE_RECEIPT.json",
+    "functionalCatalog": "Data Doc/GOAL_001_LOCAL_SEMANTIC_FUNCTIONAL_KR_RECEIPT.json",
+    "workerRegression": {
+      "lexical": {
+        "passed": 15,
+        "failed": 0
+      },
+      "bridge": {
+        "passed": 18,
+        "failed": 0
+      },
+      "rootCause": "Fixture atualizado com Prompts, agente registrado, permissões e catálogo de modelo simulados. O Bridge agora reconhece a escolha de agente resolvida sem dispensar o hash da configuração solicitada. As áreas temporárias foram isoladas do Git ancestral.",
+      "focusedPassed": 41
+    }
   }
 }

@@ -9,6 +9,7 @@ import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {buildKnowledgeRecord,persistKnowledgeRecord} from './knowledge-reconciliation.mjs';
 
 const root=fileURLToPath(new URL('../..',import.meta.url));
 // The baseline always exercises 04 with compilation off. The separate wrapper
@@ -39,8 +40,10 @@ const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 test(`actual context-aware queues preserve manifests, reject drift and keep completed output (${compilerEnabled?'compiler opt-in':'legacy 04'})`, {timeout:120000}, async t=>{
  const directory=mkdtempSync(join(tmpdir(),'orbit-context-workers-')),workspace=join(directory,'project');
  mkdirSync(join(workspace,'.orbit/skills'),{recursive:true,mode:0o700});
+ mkdirSync(join(workspace,'.orbit/agents'),{recursive:true,mode:0o700});
  if(knowledgeEnabled)mkdirSync(join(workspace,'.orbit/knowledge'),{recursive:true,mode:0o700});
- writeFileSync(join(workspace,'.orbit/orbit.yaml'),'skills: [selected]\npermissions: [filesystem.read]\nplugins: [filesystem]\n'+(knowledgeEnabled?'knowledge_retrieval:\n  documents: [knowledge/catalog, knowledge/other]\n':''));
+ writeFileSync(join(workspace,'.orbit/orbit.yaml'),'skills: [selected]\nagents: [developer]\nagent_resolution: {default_agent: developer}\npermissions: [filesystem.read, filesystem.write, process.execute]\nplugins: [filesystem]\n'+(knowledgeEnabled?'knowledge_retrieval:\n  documents: [knowledge/catalog, knowledge/other]\n':''));
+ writeFileSync(join(workspace,'.orbit/agents/developer.md'),'---\nid: developer\npermissions: [filesystem.read, filesystem.write, process.execute]\n---\nFixture registered developer.');
  const selected=join(workspace,'.orbit/skills/selected.md');
  const knowledgeFile=join(workspace,'.orbit/knowledge/catalog.md'),otherKnowledge=join(workspace,'.orbit/knowledge/other.md');
  const reset=()=>{writeFileSync(selected,'---\nid: selected\n---\nSelected fixture policy');if(knowledgeEnabled){writeFileSync(knowledgeFile,'---\nid: catalog\n---\nFixture task reference for executing fixture task safely.');writeFileSync(otherKnowledge,'---\nid: other\n---\nAbacaxi oceano.')}};reset();
@@ -61,7 +64,7 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
  let mode='bypass',question=false,during=false,duringRevision=false,duringUnrelated=false,currentRevision=1,beforePrompt=false,beforePromptAction=null,isolatedPrompt=false,service,configuredModel='fake-model';
  let conversation=[];
  const card=()=>({id:cardId,title:'Fixture task',description:'Execute fixture task',card_revision:currentRevision,board_id:'board',workspace_id:workspaceId,ai_project_id:projectId,ai_model:configuredModel,ai_effort:'high',ai_execution_mode:mode});
- const config={...emptyConfig(),enabled:true,project_id:projectId,executor:'fixture',action:'run',permissions:['filesystem.read'],context:{write_scope:['.orbit/skills/selected.md','.orbit/skills/selected.md.fixture-backup','generic.txt','isolated-result.txt','unrelated.txt']}};
+ const config={...emptyConfig(),enabled:true,project_id:projectId,executor:'fixture',action:'run',skills:['selected'],permissions:['filesystem.read','filesystem.write','process.execute'],context:{write_scope:['.orbit/skills/selected.md','.orbit/skills/selected.md.fixture-backup','generic.txt','isolated-result.txt','unrelated.txt']}};
  const query=async(sql,p=[])=>{
   const developmentContent={objective:'Fixture objective',expected_result:'Fixture result',acceptance_criteria:['Fixture acceptance']};
   if(sql.includes('FROM card_facets f')&&sql.includes('card_facet_revisions')){
@@ -141,7 +144,7 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
  const db={query,one:async(sql,p)=>clone((await query(sql,p))[0]??null),pool:{connect:async()=>Object.assign(new EventEmitter(),{query:async(sql,p)=>{const rows=await query(sql,p);return {rows,rowCount:rows.length}},release(){}})}};
  const features={cardBoard:async(_id,user)=>{if(user!==userId)throw new Error('Membership denied');return 'board'},notify:async()=>{},record:async()=>{}};
  const bus={boardChanged(){},commentChanged(){},promptProgress(_b,_c,event){events.push(event)}};
- const projects=new ProjectRegistry(db),knowledgeReadRoots=[],documentRead=projects.document.bind(projects);projects.document=async(project,...args)=>{if(dynamicKnowledge&&args[0]==='knowledge')knowledgeReadRoots.push(project.root);return documentRead(project,...args)};const plugins=new PluginRegistry();plugins.register({id:'ai',name:'Fixture AI contract',version:'1.0.0',actions:[],capabilities:[]});
+ const projects=new ProjectRegistry(db),knowledgeReadRoots=[],documentRead=projects.document.bind(projects);projects.document=async(project,...args)=>{if(dynamicKnowledge&&args[0]==='knowledge')knowledgeReadRoots.push(project.root);return documentRead(project,...args)};const plugins=new PluginRegistry();plugins.register({id:'ai',name:'Fixture AI contract',version:'1.0.0',actions:[],capabilities:[]});plugins.register({id:'prompts',name:'Fixture Prompts contract',version:'1.0.0',actions:[],capabilities:[]});
  const selectionRead=projects.revalidateSelection.bind(projects);projects.revalidateSelection=async(project,user,sources,...args)=>{if(journalEnabled&&sources.some(source=>source.id==='document:skills/selected'))journalReadRoots.push(project.root);return selectionRead(project,user,sources,...args)};
  const generic=new CardExecutionService(db,features,projects,bus,plugins,{});
  const enqueueGeneric=(cardId,userId,body={})=>generic.enqueue(cardId,userId,{expected_development_facet_revision:1,...body});
@@ -186,7 +189,7 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
  };
  generic.executors.register({id:'fixture',name:'Fixture',actions:[{id:'run',name:'Run',permissions:[]}],execute:async input=>{if(input.contextBridge)await useBridge(input.contextBridge);assertCompiled('card_runs',input.runId,input.prompt);calls.push({queue:'card_runs',runId:input.runId,prompt:input.prompt});if(during)writeFileSync(selected,'Changed during generic execution');if(journalExternalSymlink){renameSync(selected,selected+'.fixture-backup');symlinkSync(externalEvidence,selected);}if(duringRevision)currentRevision++;if(duringUnrelated)writeFileSync(join(workspace,'unrelated.txt'),'Unselected file changed');return {summary:'Generic output preserved',outputs:journalEnabled&&journalMode!=='absent'?[{type:'orbit.discovery.proposals',value:envelope()}]:[{type:'text',value:'artifact'}]}}});
  Object.assign(generic.runs,{stage:async()=>{},finish:async(run,status,result,error)=>Object.assign(genericRuns.get(run.id),{status,result,error}),claim:async()=>{throw new Error('Quota-bearing claim is forbidden in this fixture')}});
- service=new PromptSessionsService(db,features,{isAvailable:()=>true,execute:async(prompt,path,_model,_effort,_progress,session,...rest)=>{if(isolatedPrompt){assert.notEqual(path,workspace);assert.match(prompt,/Selected fixture policy/);assert.match(readFileSync(join(path,'.orbit/skills/selected.md'),'utf8'),/Selected fixture policy/);writeFileSync(join(path,'isolated-result.txt'),'Provider artifact inside approved checkout');}else assert.equal(path,workspace);if(rest[9])await useBridge(rest[9]);const active=[...aiRuns.values()].find(row=>row.status==='running');assert.ok(active);const metadata=assertCompiled('card_ai_runs',active.id,prompt),delivery=rest[8];if(metadata){assert.equal(delivery?.compiledHash,metadata.compiledHash);assert.deepEqual(delivery.policy,metadata.policy);const {prepareContextDelivery}=require(join(api,'execution/context-delivery.ts'));await delivery.onDelivery?.(prepareContextDelivery(prompt,prompt,delivery));}else assert.equal(delivery,undefined);calls.push({queue:'card_ai_runs',runId:active.id,prompt,session,path});if(during)writeFileSync(selected,'Changed during prompt execution');return {output:question?'[[ORBIT_QUESTION]]\nProceed?\n[[/ORBIT_QUESTION]]':(journalEnabled&&journalMode!=='absent'?JSON.stringify(envelope()):'Prompt output preserved'),sessionId:'fixture-session',fileChanges:[],activities:[]}}},bus,projects,undefined,plugins);
+ service=new PromptSessionsService(db,features,{isAvailable:()=>true,models:async()=>[{id:'fake-model',name:'Fixture model',version:'fixture',reasoningEfforts:['high'],defaultReasoningEffort:'high',isDefault:true}],execute:async(prompt,path,_model,_effort,_progress,session,...rest)=>{if(isolatedPrompt){assert.notEqual(path,workspace);assert.match(prompt,/Selected fixture policy/);assert.match(readFileSync(join(path,'.orbit/skills/selected.md'),'utf8'),/Selected fixture policy/);writeFileSync(join(path,'isolated-result.txt'),'Provider artifact inside approved checkout');}else assert.equal(path,workspace);if(rest[9])await useBridge(rest[9]);const active=[...aiRuns.values()].find(row=>row.status==='running');assert.ok(active);const metadata=assertCompiled('card_ai_runs',active.id,prompt),delivery=rest[8];if(metadata){assert.equal(delivery?.compiledHash,metadata.compiledHash);assert.deepEqual(delivery.policy,metadata.policy);const {prepareContextDelivery}=require(join(api,'execution/context-delivery.ts'));await delivery.onDelivery?.(prepareContextDelivery(prompt,prompt,delivery));}else assert.equal(delivery,undefined);calls.push({queue:'card_ai_runs',runId:active.id,prompt,session,path});if(during)writeFileSync(selected,'Changed during prompt execution');return {output:question?'[[ORBIT_QUESTION]]\nProceed?\n[[/ORBIT_QUESTION]]':(journalEnabled&&journalMode!=='absent'?JSON.stringify(envelope()):'Prompt output preserved'),sessionId:'fixture-session',fileChanges:[],activities:[]}}},bus,projects,undefined,plugins);
  Object.assign(service,{localPath:async()=>workspace,queuePaused:async()=>{if(beforePromptAction){const action=beforePromptAction;beforePromptAction=null;action();}if(beforePrompt){beforePrompt=false;writeFileSync(selected,'Changed while queued')}return false},descriptionImages:async()=>[],quota:async()=>{}});
  const wait=async(id,status)=>{for(let n=0;n<4000;n++){const row=aiRuns.get(id);if(row?.status===status)return row;if(row?.status==='error'&&status!=='error')assert.fail(row.error+' '+JSON.stringify(observations.filter(check=>manifests.some(manifest=>manifest.id===check.manifest_id&&manifest.run_id===id)).map(check=>({phase:check.phase,status:check.status,changes:check.observation.compatibility.changes}))));await pause(10)}assert.fail(`Expected ${status}; actual status: ${aiRuns.get(id)?.status}; error: ${aiRuns.get(id)?.error??'none'}`)};
  const runGeneric=async id=>{const run=genericRuns.get(id);run.status='running';run.worker_id=generic.runs.workerId;await generic.processRun(run);return run};
@@ -342,6 +345,11 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
   }finally{rmSync(join(workspace,'.git'),{recursive:true,force:true});renameSync(metadata,join(workspace,'.git'));}
  });
  if(bridgeEnabled)await t.test('B17/B18: both queues capture the Bridge, audit bounded reads and revoke old turn handles',async()=>{
+  const original=clone(config),executor=generic.executors.get('codex'),originalExecute=executor.execute,previousCodexFlag=process.env.ORBIT_CARD_CONTEXT_BRIDGE_CODEX_ENABLED;
+  try{
+   reset();Object.assign(config,{executor:'codex',action:'implement-feature'});executor.execute=generic.executors.get('fixture').execute;process.env.ORBIT_CARD_CONTEXT_BRIDGE_CODEX_ENABLED='1';
+   const queued=await enqueueGeneric(cardId,userId,{request_key:'codex-bridge-fixture'}),run=await runGeneric(queued.id);assert.equal(run.status,'success',run.error);
+  }finally{Object.assign(config,original);executor.execute=originalExecute;if(previousCodexFlag===undefined)delete process.env.ORBIT_CARD_CONTEXT_BRIDGE_CODEX_ENABLED;else process.env.ORBIT_CARD_CONTEXT_BRIDGE_CODEX_ENABLED=previousCodexFlag;}
   assert.ok(bridgeHandles.length>=4);
   const captured=manifests.filter(row=>row.manifest.configuration.contextBridge);assert.ok(captured.some(row=>row.queue==='card_runs'));assert.ok(captured.some(row=>row.queue==='card_ai_runs'));
   assert.ok(bridgeEvents.some(row=>row.audit.event.phase==='response_prepared'));assert.ok(bridgeEvents.some(row=>row.audit.event.phase==='response_emitted'));assert.ok(bridgeEvents.some(row=>row.audit.event.phase==='closed'));
@@ -351,6 +359,23 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
  });
 
  if(knowledgeEnabled){
+  await t.test('reviewed OKE agent rule is bound to the prompt manifest and revalidated before provider execution',async()=>{
+   reset();mode='bypass';question=false;
+   const configPath=join(workspace,'.orbit/orbit.yaml'),original=readFileSync(configPath,'utf8'),path='docs/reviewed-agent.md',body='Reviewed agent source.';
+   mkdirSync(join(workspace,'docs'),{recursive:true});writeFileSync(join(workspace,path),body);
+   const rule=buildKnowledgeRecord({runtime:'shared',key:'agent-rule',category:'engineering',delivery:{milestone:'fixture'},baseline:null,sources:[{path,hash:hashContextText(body)}],context:[],statements:['Regra revisada da governança.']},null,'2026-12-18T00:00:00.000Z');
+   persistKnowledgeRecord(workspace,rule);
+   writeFileSync(configPath,original.replace('agent_resolution: {default_agent: developer}','agent_resolution:\n  rules:\n    - agent: developer\n      action: implement-feature\n      keywords: [fixture]\n      knowledge:\n        reference: shared/agent-rule\n        terms: [governança]').replace('  documents: [knowledge/catalog, knowledge/other]','  documents: [knowledge/catalog, knowledge/other]\n  records: [shared/agent-rule]'));
+   try{
+    const run=await service.execute(cardId,userId,{request_key:'oke-agent-prompt'});await wait(run.id,'success');
+    const captured=manifests.find(item=>item.run_id===run.id).manifest;
+    assert.equal(captured.configuration.principalAgent.reason,'reviewed_knowledge_rule');assert.equal(captured.configuration.principalAgent.knowledge.digest,rule.digest);
+    assert.ok(captured.sources.some(source=>source.required&&source.provenance?.knowledgeRecordDigest===rule.digest));
+    assert.doesNotMatch(calls.find(call=>call.runId===run.id).prompt,/Regra revisada da governança/);
+    const before=calls.length;beforePromptAction=()=>writeFileSync(join(workspace,path),'Changed before worker.');
+    const stale=await service.execute(cardId,userId,{request_key:'oke-agent-prompt-stale'});await wait(stale.id,'error');assert.equal(calls.length,before);
+   }finally{beforePromptAction=null;writeFileSync(configPath,original);rmSync(join(workspace,'Data Doc'),{recursive:true,force:true});rmSync(join(workspace,'docs'),{recursive:true,force:true});}
+  });
   await t.test('R17/R18 both queues record selected optional knowledge and actual compilation decisions',async()=>{
    reset();mode='bypass';question=false;const q=await enqueueGeneric(cardId,userId,{request_key:'knowledge-generic'});await runGeneric(q.id);assert.equal(genericRuns.get(q.id).status,'success',genericRuns.get(q.id).error);
    const p=await service.execute(cardId,userId,{request_key:'knowledge-prompt'});await wait(p.id,'success');
@@ -419,7 +444,10 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
   });
  }
  await t.test('T14 read API verifies resource scope and excludes physical paths and source bodies',async()=>{
-  const run=[...genericRuns.values()].find(row=>row.status==='success');writeFileSync(selected,'Source changed before authorized read');
+  const previous=clone(config),previousCodexFlag=process.env.ORBIT_CARD_CONTEXT_BRIDGE_CODEX_ENABLED;
+  if(dynamicKnowledge){Object.assign(config,{executor:'codex',action:'implement-feature'});process.env.ORBIT_CARD_CONTEXT_BRIDGE_CODEX_ENABLED='1';}
+  try{
+  const run=[...genericRuns.values()].find(row=>row.status==='success'&&(!dynamicKnowledge||manifests.some(m=>m.run_id===row.id&&m.manifest.configuration.contextBridge?.knowledge)));assert.ok(run);writeFileSync(selected,'Source changed before authorized read');
   const observationCount=observations.length;
   const dto=await generic.contextDetail('card_runs',run.id,userId),json=JSON.stringify(dto);
   assert.equal(dto.context_status,'changed');assert.equal(observations.length,observationCount);assert.ok(!json.includes(workspace));assert.ok(!json.includes('Selected fixture policy'));assert.ok(!json.includes('rawHash'));assert.ok(!json.includes('checkoutOwner'));
@@ -432,5 +460,6 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
   delete replacement.schemaVersion;delete replacement.fingerprint;delete replacement.integrityHash;delete replacement.captureStatus;
   record.manifest=createContextManifest(replacement);
   await assert.rejects(()=>generic.contextDetail('card_runs',run.id,userId),/fora do escopo autorizado/);record.manifest=original;
+  }finally{Object.assign(config,previous);if(previousCodexFlag===undefined)delete process.env.ORBIT_CARD_CONTEXT_BRIDGE_CODEX_ENABLED;else process.env.ORBIT_CARD_CONTEXT_BRIDGE_CODEX_ENABLED=previousCodexFlag;}
  });
 });

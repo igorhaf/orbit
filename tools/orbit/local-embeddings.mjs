@@ -6,14 +6,14 @@ import {createRequire} from 'node:module';
 import {spawnSync} from 'node:child_process';
 import {availableParallelism} from 'node:os';
 
-export const localModelId='multilingual-e5-small-q8@761b726dd34fb83930e26aab4e9ac3899aa1fa78';
-const repository='Xenova/multilingual-e5-small',revision='761b726dd34fb83930e26aab4e9ac3899aa1fa78';
+export const localModelId='multilingual-e5-base-q8@d59ab9ac3405fabf723089ec5577010211014c99';
+const repository='Xenova/multilingual-e5-base',revision='d59ab9ac3405fabf723089ec5577010211014c99';
 const files={
-  'config.json':'cb99455288675345e1a4f411438d5d0adbba5fbd3a67ea4fb03c015433b996c1',
-  'tokenizer.json':'0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39',
-  'tokenizer_config.json':'a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b',
-  'special_tokens_map.json':'d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7',
-  'onnx/model_quantized.onnx':'f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193',
+  'config.json':'4c27930e59106027abab56f7531c1fa6b14bbf31e8229ec36d68affa4e869bcd',
+  'tokenizer.json':'62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626',
+  'tokenizer_config.json':'efb5c0d09722e5fe59a462cd2a9976ee216d55b037597d997cd3fe833216da15',
+  'special_tokens_map.json':'06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f',
+  'onnx/model_quantized.onnx':'df7a9a29309e3ad491e1783adf8baee710262cc06079c7cbab63c630277fac94',
 };
 const runtimeVersion='3.7.2';
 const locations=root=>{const directory=resolve(root,'.orbit/local/embedding-provider'),models=resolve(directory,'models');return {directory,models,model:resolve(models,repository)};};
@@ -45,7 +45,7 @@ export async function provision(root){
     if(result.error||result.status!==0||await digest(temporary)!==expected)throw new Error(`Download ou digest inválido: ${name}`);
     renameSync(temporary,path);downloaded.push(name);
   }
-  await assets(root);return {ok:true,model:localModelId,dimensions:384,runtimeVersion,revision,downloaded,reused:Object.keys(files).length-downloaded.length};
+  await assets(root);return {ok:true,model:localModelId,dimensions:768,runtimeVersion,revision,downloaded,reused:Object.keys(files).length-downloaded.length};
 }
 function settings(){
   const port=Number(process.env.ORBIT_LOCAL_EMBEDDINGS_PORT??4090),token=process.env.ORBIT_LOCAL_EMBEDDINGS_TOKEN?.trim();
@@ -64,9 +64,9 @@ export async function serve(root){
   env.allowRemoteModels=false;env.allowLocalModels=true;env.localModelPath=paths.models+'/';env.useFSCache=false;
   const threads=Math.max(1,Math.min(4,availableParallelism()));
   const extract=await pipeline('feature-extraction',repository,{device:'cpu',dtype:'q8',local_files_only:true,session_options:{intraOpNumThreads:threads,interOpNumThreads:1,executionMode:'sequential'}});
-  let pending=0,tail=Promise.resolve();
+  let pending=0,tail=Promise.resolve(),completedRequests=0,embeddedInputs=0;
   const server=createServer(async(req,res)=>{
-    if(req.method==='GET'&&req.url==='/health')return send(res,200,{status:'ready',model:localModelId,device:'cpu',threads});
+    if(req.method==='GET'&&req.url==='/health')return send(res,200,{status:'ready',model:localModelId,device:'cpu',threads,...(authorized(req,token)?{completedRequests,embeddedInputs}: {})});
     if(req.method!=='POST'||req.url!=='/v1/embeddings')return send(res,404,{error:'not_found'});
     if(!authorized(req,token))return send(res,401,{error:'unauthenticated'});
     if(pending>=8)return send(res,503,{error:'capacity'});
@@ -80,14 +80,14 @@ export async function serve(root){
           const batch=body.input.slice(offset,offset+8).map((text,index)=>`${body.roles[offset+index]}: ${text}`);
           const result=await extract(batch,{pooling:'mean',normalize:true});const vectors=result.tolist();
           for(const [index,embedding] of vectors.entries()){
-            if(!Array.isArray(embedding)||embedding.length!==384||embedding.some(value=>typeof value!=='number'||!Number.isFinite(value)))throw new Error('invalid_vector');
+            if(!Array.isArray(embedding)||embedding.length!==768||embedding.some(value=>typeof value!=='number'||!Number.isFinite(value)))throw new Error('invalid_vector');
             data.push({index:offset+index,embedding});
           }
         }
         return data;
       });
       tail=work.then(()=>undefined,()=>undefined);
-      const data=await work;return send(res,200,{model:localModelId,data});
+      const data=await work;completedRequests++;embeddedInputs+=data.length;return send(res,200,{model:localModelId,data});
     }catch{return send(res,503,{error:'inference_unavailable'});}finally{pending--;}
   });
   server.requestTimeout=30000;server.headersTimeout=10000;
@@ -99,19 +99,30 @@ export async function serve(root){
 }
 
 function cosine(left,right){let sum=0;for(let i=0;i<left.length;i++)sum+=left[i]*right[i];return sum;}
-export async function verify(){
+export async function verify(root){
   const {port,token}=settings();
-  // Synthetic Portuguese cross-domain corpus. No project or personal content is transmitted.
-  const queries=['Onde consultar demonstrativos de movimentações pessoais?','Como descobrir o endereço de uma pilha de chamadas que interrompeu o programa?','Quais compromissos foram marcados para a semana que vem?'];
-  const passages=['O extrato bancário lista lançamentos de débito, crédito e saldo.','O rastreamento de exceções identifica a função com falha pela stack trace.','O calendário apresenta reuniões e agendamentos futuros.','A irrigação mantém a umidade do solo em hortas.','Receitas culinárias com legumes e cereais.'];
-  const inputs=[...queries,...passages],roles=[...queries.map(()=> 'query'),...passages.map(()=> 'passage')],start=performance.now();
-  const response=await fetch(`http://127.0.0.1:${port}/v1/embeddings`,{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify({model:localModelId,input:inputs,roles,encoding_format:'float'}),signal:AbortSignal.timeout(30000)});
-  if(!response.ok)throw new Error(`Provedor local retornou HTTP ${response.status}.`);
-  const value=await response.json(),vectors=value.data.map(item=>item.embedding);
-  const cases=queries.map((_query,i)=>{const ranking=passages.map((_passage,j)=>({candidate:j,score:Number(cosine(vectors[i],vectors[queries.length+j]).toFixed(6))})).sort((a,b)=>b.score-a.score);return {case:i,expected:i,ranking,matched:ranking[0].candidate===i};});
-  return {ok:cases.every(item=>item.matched),model:localModelId,device:'cpu',dimensions:vectors[0].length,cases,elapsedMs:Math.round(performance.now()-start),inputs:inputs.length};
+  const {passages,suites,minimumSimilarity,minimumMargin}=JSON.parse(readFileSync(resolve(root,'tools/orbit/local-embeddings/evaluation.json'),'utf8'));
+  const start=performance.now(),results=[];
+  for(const suite of suites){
+    const queries=suite.cases.map(item=>item.query),inputs=[...queries,...passages],roles=[...queries.map(()=> 'query'),...passages.map(()=> 'passage')];
+    const response=await fetch(`http://127.0.0.1:${port}/v1/embeddings`,{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify({model:localModelId,input:inputs,roles,encoding_format:'float'}),signal:AbortSignal.timeout(30000)});
+    if(!response.ok)throw new Error(`Provedor local retornou HTTP ${response.status}.`);
+    const value=await response.json(),vectors=value.data.map(item=>item.embedding);
+    if(value.model!==localModelId||vectors.length!==inputs.length||vectors.some(vector=>vector.length!==768))throw new Error('Invalid evaluation response.');
+    const cases=suite.cases.map((item,i)=>{
+      const ranking=passages.map((_passage,j)=>({candidate:j,score:cosine(vectors[i],vectors[queries.length+j])})).sort((a,b)=>b.score-a.score);
+      const best=ranking[0],margin=best.score-ranking[1].score,accepted=best.score>=minimumSimilarity&&margin>=minimumMargin;
+      return {case:i,expected:item.expected,top:best.candidate,accepted,score:Number(best.score.toFixed(6)),margin:Number(margin.toFixed(6))};
+    });
+    const correct=cases.filter(item=>item.accepted&&item.top===item.expected).length;
+    results.push({name:suite.name,inputs:inputs.length,positive:cases.filter(item=>item.expected!==null).length,negative:cases.filter(item=>item.expected===null).length,correct,incorrect:cases.filter(item=>item.accepted&&item.top!==item.expected).length,cases});
+  }
+  const total=results.reduce((sum,suite)=>({positive:sum.positive+suite.positive,negative:sum.negative+suite.negative,correct:sum.correct+suite.correct,incorrect:sum.incorrect+suite.incorrect,inputs:sum.inputs+suite.inputs}),{positive:0,negative:0,correct:0,incorrect:0,inputs:0});
+  // The independent challenge must also retrieve real matches; an always-abstaining provider fails.
+  const ok=total.incorrect===0&&total.correct/total.positive>=0.4&&results.every(suite=>suite.correct/suite.positive>=1/3);
+  return {ok,model:localModelId,device:'cpu',dimensions:768,minimumSimilarity,minimumMargin,...total,results,elapsedMs:Math.round(performance.now()-start)};
 }
 export async function execute(_command,args,{root}){
   if(args.length!==1||!['provision','serve','verify'].includes(args[0]))throw new Error('Uso: embeddings provision|serve|verify.');
-  if(args[0]==='provision')return provision(root);if(args[0]==='serve')return serve(root);return verify();
+  if(args[0]==='provision')return provision(root);if(args[0]==='serve')return serve(root);return verify(root);
 }

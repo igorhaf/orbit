@@ -5,6 +5,8 @@ import { createRequire } from 'node:module';
 import { hashContextText, type ContextSource } from './context-manifest';
 import { safePath, redactContext } from './security';
 import type { KnowledgeRecord } from './knowledge-record-contract';
+import { chunkLexical, rankLexical } from './knowledge-lexical-loader';
+import { historicalKnowledgeRequest,type HistoricalKnowledgeRequest,type HistoricalKnowledgeResult } from './knowledge-history-contract';
 
 const asset = [resolve(__dirname, 'knowledge-record-contract.js'), resolve(__dirname, '../../src/execution/knowledge-record-contract.js')].find(existsSync);
 if (!asset) throw new Error('Knowledge record contract asset unavailable.');
@@ -22,6 +24,7 @@ export function isKnowledgeReferencePath(path: string) {
 }
 
 export const functionalCatalogDirectory = recordContractModule.functionalCatalogDirectory;
+export const functionalKnowledgeGraph = recordContractModule.functionalKnowledgeGraph;
 
 export function assertFunctionalCatalogScope(path:string,runtime:string){
   const scope=recordContractModule.functionalCatalogScope(path);
@@ -67,41 +70,77 @@ async function referenceHash(root: string, path: string, runtime:string) {
 }
 
 type CurrentKnowledgeRecord = { record: KnowledgeRecord; path: string; rawHash: string; text: string };
+type VerifiedRecordFile = { record: KnowledgeRecord; path: string; raw: string };
+/** Resolve the exact immutable chain once for either current or explicitly historical retrieval. */
+async function readVerifiedHistory(root:string,reference:string,runtime:string):Promise<VerifiedRecordFile[]> {
+  const {scope,key,directory}=recordIdentity(reference,runtime);
+  const target=await physicalPath(root,directory,'directory');
+  const entries=(await readdir(target)).filter(name=>/^[a-f0-9]{64}\.json$/.test(name));
+  if(entries.length>4096)throw new Error('Histórico de conhecimento excede o limite de leitura.');
+  const history:VerifiedRecordFile[]=[];
+  let bytes=0;
+  for(const name of entries.sort()){
+    const path=`${directory}/${name}`,file=await physicalPath(root,path,'file');
+    const info=await stat(file);
+    if(info.size>1_000_000||bytes+info.size>16_000_000)throw new Error('Histórico de conhecimento excede o limite de leitura.');
+    const raw=await readFile(file,'utf8'),rawBytes=Buffer.byteLength(raw);bytes+=rawBytes;
+    if(rawBytes>1_000_000||bytes>16_000_000)throw new Error('Histórico de conhecimento excede o limite de leitura.');
+    history.push({path,raw,record:verifyKnowledgeRecord(JSON.parse(raw),scope,key,name.slice(0,-5))});
+  }
+  history.sort((a,b)=>a.record.revision-b.record.revision);
+  verifyKnowledgeHistory(history.map(item=>item.record));
+  return history;
+}
+
+function reviewedStatements(item:VerifiedRecordFile):CurrentKnowledgeRecord {
+  const {lines,start,end}=recordContractModule.reviewedStatementLines(item.raw,item.record);
+  return {record:item.record,path:item.path,rawHash:hashContextText(item.raw),text:redactContext(lines.map((line,index)=>index>start&&index<end?line:'').join('\n'))};
+}
 
 /** Resolve one explicitly configured key, preserving the project root boundary.
  * Missing or obsolete sources omit optional knowledge for new executions. */
 export async function readCurrentKnowledgeRecord(root: string, reference: string, runtime: string): Promise<CurrentKnowledgeRecord | null> {
-  const { scope, key, directory } = recordIdentity(reference, runtime);
+  const { scope } = recordIdentity(reference, runtime);
   try {
-    const target = await physicalPath(root, directory, 'directory');
-    const entries = (await readdir(target)).filter(name => /^[a-f0-9]{64}\.json$/.test(name));
-    if (entries.length > 4096) throw new Error('Histórico de conhecimento excede o limite de leitura.');
-    const history: { record: KnowledgeRecord; path: string; raw: string }[] = [];
-    let bytes = 0;
-    for (const name of entries.sort()) {
-      const path = `${directory}/${name}`, raw = await readFile(await physicalPath(root, path, 'file'), 'utf8');
-      bytes += Buffer.byteLength(raw);
-      if (bytes > 16_000_000) throw new Error('Histórico de conhecimento excede o limite de leitura.');
-      history.push({ path, raw, record: verifyKnowledgeRecord(JSON.parse(raw), scope, key, name.slice(0, -5)) });
-    }
-    history.sort((a, b) => a.record.revision - b.record.revision);
-    verifyKnowledgeHistory(history.map(item => item.record));
+    const history=await readVerifiedHistory(root,reference,runtime);
     const latest = history.at(-1);
     if (!latest) return null;
     for (const source of [...latest.record.sources, ...latest.record.context]) {
       if (await referenceHash(root, source.path,scope) !== source.hash) return null;
     }
-    // Preserve logical file line positions while exposing only the reviewed statements.
-    const lines = latest.raw.split('\n');
-    const start = lines.findIndex(line => line === '  "statements": [');
-    const end = lines.findIndex((line, index) => index > start && line === '  ],');
-    if (start < 0 || end < 0) throw new Error('Formato de registro de conhecimento não suportado.');
-    return { record: latest.record, path: latest.path, rawHash: hashContextText(latest.raw),
-      text: redactContext(lines.map((line, index) => index > start && index < end ? line : '').join('\n')) };
+    return reviewedStatements(latest);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
     throw error;
   }
+}
+
+export class HistoricalKnowledgeUnavailable extends Error {}
+
+/** Historical statements never pass current-authority checks or return original source bodies. */
+export async function searchHistoricalKnowledgeRecord(root:string,runtime:string,request:HistoricalKnowledgeRequest):Promise<HistoricalKnowledgeResult> {
+  if(!historicalKnowledgeRequest(request))throw new Error('Consulta histórica inválida.');
+  const {reference,query,limit}=request;
+  let history:VerifiedRecordFile[];
+  try{history=await readVerifiedHistory(root,reference,runtime)}catch(error){
+    if((error as NodeJS.ErrnoException).code==='ENOENT')throw new HistoricalKnowledgeUnavailable('Versão histórica indisponível.');throw error;
+  }
+  const selected=history.find(item=>'revision' in request?item.record.revision===request.revision:item.record.digest===request.digest);
+  if(!selected)throw new HistoricalKnowledgeUnavailable('Versão histórica indisponível.');
+  const scope=recordIdentity(reference,runtime).scope;
+  for(const item of [...selected.record.sources,...selected.record.context]){
+    if(!isKnowledgeReferencePath(item.path))throw new Error('Referência histórica reservada ou inválida.');
+    assertFunctionalCatalogScope(item.path,scope);
+  }
+  const {record,rawHash,text}=reviewedStatements(selected);
+  const chunks=chunkLexical(text,{maxBytes:1200,maxChunks:64}).chunks;
+  const ranked=rankLexical(query,chunks.map(chunk=>({...chunk,id:`${record.digest}:${chunk.startLine}`})),{tieBreak:(a,b)=>a.startLine-b.startLine});
+  const baseline=record.baseline as Record<string,unknown>|null,delivery=record.delivery as Record<string,unknown>|null;
+  const baselineCommit=typeof baseline?.commit==='string'&&/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(baseline.commit)?baseline.commit:null;
+  const reviewFingerprint=typeof delivery?.reviewFingerprint==='string'&&/^[a-f0-9]{64}$/.test(delivery.reviewFingerprint)?delivery.reviewFingerprint:null;
+  return {schemaVersion:1 as const,mode:'historical-reference-only' as const,trust:'historical' as const,validity:'not-revalidated' as const,
+    reference,revision:record.revision,digest:record.digest,recordHash:rawHash,baselineCommit,reviewFingerprint,
+    found:ranked.length,results:ranked.slice(0,limit).map(({document,score})=>({startLine:document.startLine,endLine:document.endLine,text:document.text,bodyHash:hashContextText(document.text),score}))};
 }
 
 /** Enforce current record identity on every reauthorized source read, including Bridge reads. */

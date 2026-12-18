@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "minimumSimilarity": 0.82,
+  "minimumMargin": 0.02,
+  "suites": [
+    {
+      "name": "calibration",
+      "cases": [
+        {
+          "query": "Onde consultar demonstrativos de movimentações pessoais?",
+          "expected": 0
+        },
+        {
+          "query": "Como descobrir o endereço de uma pilha de chamadas que interrompeu o programa?",
+          "expected": 1
+        },
+        {
+          "query": "Quais compromissos foram marcados para a semana que vem?",
+          "expected": 2
+        },
+        {
+          "query": "Como manter plantas hidratadas quando falta chuva?",
+          "expected": 3
+        },
+        {
+          "query": "Preciso preparar uma refeição vegetariana com arroz e vegetais.",
+          "expected": 4
+        },
+        {
+          "query": "Onde posso guardar senhas de forma protegida?",
+          "expected": 5
+        },
+        {
+          "query": "Como rastrear uma tarefa até a alteração de código que a implementou?",
+          "expected": 6
+        },
+        {
+          "query": "Onde vejo o desempenho dos módulos do sistema?",
+          "expected": 7
+        },
+        {
+          "query": "Como recuperar informações de uma operação anterior sem repetir a investigação?",
+          "expected": 8
+        },
+        {
+          "query": "Onde localizar o histórico médico e os exames de um paciente?",
+          "expected": 9
+        },
+        {
+          "query": "Quero vender produtos usados através de uma plataforma de classificados.",
+          "expected": 10
+        },
+        {
+          "query": "Como calcular calorias, proteínas e carboidratos da minha dieta?",
+          "expected": 11
+        },
+        {
+          "query": "Qual é a capital da Noruega?",
+          "expected": null
+        },
+        {
+          "query": "Como trocar o pneu do meu automóvel?",
+          "expected": null
+        },
+        {
+          "query": "Qual a distância da Terra à Lua?",
+          "expected": null
+        },
+        {
+          "query": "Qual foi o resultado de uma partida de futebol?",
+          "expected": null
+        },
+        {
+          "query": "Como usar algo que aconteceu?",
+          "expected": null
+        },
+        {
+          "query": "Quero uma lista das minhas atividades.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "name": "holdout",
+      "cases": [
+        {
+          "query": "Quero conferir quanto dinheiro entrou e saiu da minha conta.",
+          "expected": 0
+        },
+        {
+          "query": "Preciso localizar a origem de um erro durante a execução.",
+          "expected": 1
+        },
+        {
+          "query": "O que está previsto na minha agenda amanhã?",
+          "expected": 2
+        },
+        {
+          "query": "Qual a melhor maneira de molhar a terra das plantas?",
+          "expected": 3
+        },
+        {
+          "query": "O que posso cozinhar hoje sem carne?",
+          "expected": 4
+        },
+        {
+          "query": "Como restringir o acesso às minhas chaves de autenticação?",
+          "expected": 5
+        },
+        {
+          "query": "Que mudança foi produzida para cumprir o requisito de desenvolvimento?",
+          "expected": 6
+        },
+        {
+          "query": "Como medir a duração e as falhas nas diferentes partes da aplicação?",
+          "expected": 7
+        },
+        {
+          "query": "Como reaproveitar uma descoberta registrada em outra atividade?",
+          "expected": 8
+        },
+        {
+          "query": "Onde encontro as informações de uma consulta médica anterior?",
+          "expected": 9
+        },
+        {
+          "query": "Como atualizar o preço de um item que estou vendendo na internet?",
+          "expected": 10
+        },
+        {
+          "query": "Quanto açúcar e gordura a minha alimentação contém?",
+          "expected": 11
+        },
+        {
+          "query": "Como atualizar o firmware do meu roteador Wi-Fi?",
+          "expected": null
+        },
+        {
+          "query": "Que horas abre o museu?",
+          "expected": null
+        },
+        {
+          "query": "Como escolher a minha próxima viagem?",
+          "expected": null
+        },
+        {
+          "query": "O que tenho de fazer?",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "name": "challenge",
+      "cases": [
+        {
+          "query": "Quero saber o total de pagamentos e recebimentos recentes.",
+          "expected": 0
+        },
+        {
+          "query": "Como investigar a sequência de funções que levou à falha?",
+          "expected": 1
+        },
+        {
+          "query": "Onde estão os eventos que preciso comparecer este mês?",
+          "expected": 2
+        },
+        {
+          "query": "Como evitar que minhas mudas sequem?",
+          "expected": 3
+        },
+        {
+          "query": "Quero instruções para fazer um prato com ingredientes vegetais.",
+          "expected": 4
+        },
+        {
+          "query": "Preciso proteger os logins dos meus serviços.",
+          "expected": 5
+        },
+        {
+          "query": "Em qual versão do repositório uma solicitação de engenharia foi atendida?",
+          "expected": 6
+        },
+        {
+          "query": "Como visualizar as ocorrências e a latência dos serviços?",
+          "expected": 7
+        },
+        {
+          "query": "Como evitar gastar tokens lendo novamente fatos já levantados?",
+          "expected": 8
+        },
+        {
+          "query": "Qual foi o tratamento anteriormente registrado para o doente?",
+          "expected": 9
+        },
+        {
+          "query": "Onde gerencio minhas ofertas de compra e venda?",
+          "expected": 10
+        },
+        {
+          "query": "Quais quantidades de nutrientes eu ingeri durante o dia?",
+          "expected": 11
+        },
+        {
+          "query": "Qual a previsão do tempo em Recife?",
+          "expected": null
+        },
+        {
+          "query": "Como configurar o controle remoto da televisão?",
+          "expected": null
+        },
+        {
+          "query": "Quero aprender a tocar violão.",
+          "expected": null
+        },
+        {
+          "query": "O que significa esta expressão em francês?",
+          "expected": null
+        }
+      ]
+    }
+  ],
+  "passages": [
+    "O extrato bancário lista lançamentos de débito, crédito e saldo.",
+    "O rastreamento de exceções identifica a função com falha pela stack trace.",
+    "O calendário apresenta reuniões e agendamentos futuros.",
+    "A irrigação mantém a umidade do solo em hortas.",
+    "Receitas culinárias com legumes e cereais.",
+    "O cofre armazena credenciais cifradas e restringe a leitura por permissão.",
+    "A integração de cartões liga demandas à revisão e ao commit de execução.",
+    "O monitor de arquitetura coleta métricas e eventos de telemetria por componente.",
+    "A memória de trabalho persiste observações autorizadas para recuperar contexto.",
+    "O registro de prontuário guarda procedimentos clínicos e histórico de atendimento.",
+    "O marketplace sincroniza anúncios externos e negociações de produtos.",
+    "O planejador nutricional estima energia e macronutrientes dos alimentos."
+  ]
+}

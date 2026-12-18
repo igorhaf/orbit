@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "4c274a2d97c5aa6baeffee7241d6900353b03157",
-  "coreSourceVersion": "1.19.129",
+  "sourceCommit": "81d7e64acfdac3b8b521a963a90cf932993dd0b2",
+  "coreSourceVersion": "1.19.139",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -11,14 +11,14 @@
   },
   "authority": "signed-runtime-catalog-and-source-declarations",
   "routes": {
-    "path": "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
-    "sha256": "200b734466fb4a636d1b73c737186ade076bed686b7383d102c8b450fec2c24a",
+    "path": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_ROUTE_DELTA.json",
+    "sha256": "aee3016cd9eeecd744e293962cef36cf591c1e2927fbd221006ee39812651a8b",
     "baseline": "Data Doc/GOAL_001_ROUTE_POLICY_RUMO.json",
     "baselineSha256": "e281e8035b950f53b7cad1a0f64051f25302091d21eb23d872f7b7922f9291bc",
-    "observedAt": "2026-12-18T17:05:12.730Z",
+    "observedAt": "2026-12-18T18:37:38.082Z",
     "authority": "reviewed-mounted-route-observation",
-    "mountedMethods": 722,
-    "specializations": 1571
+    "mountedMethods": 723,
+    "specializations": 1572
   },
   "coreRouteFamilies": [
     {
@@ -1606,6 +1606,13 @@
         {
           "method": "POST",
           "path": "/cards/:id/execution/knowledge-consistency",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/cards/:id/execution/knowledge-history",
           "availability": "available",
           "permission": null,
           "admission": "session-handler-policy"
@@ -5920,8 +5927,36 @@
         }
       ],
       "status": "current"
+    },
+    {
+      "id": "embeddings-locais-assistivos",
+      "pluginIds": [
+        "ai"
+      ],
+      "statement": "O provedor semântico configurado como local aceita apenas endpoint loopback autenticado, usa modelo e dimensão fixados, aplica limiares de confiança e mantém o cache de vetores segregado por Grupo, plugin e coleção. A seleção semântica de agentes exige margem de confiança.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
+          "line": 10,
+          "sha256": "fcedfe0f5a778d18fc1a80279bdeecc7e3b64762116595f0b1306adc30361524",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
+          "line": 100,
+          "sha256": "79076394801a9934db1df144bee830131ed54885fb0e3bd5103e714ae515374e",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
+          "line": 30,
+          "sha256": "c6f91210692b1af7d32eca6a56c6de75a39e46774432e0220c953415afbf5b8a",
+          "status": "current"
+        }
+      ],
+      "status": "current"
     }
   ],
-  "fingerprint": "6e9c833ed77bb7d7e56aa2b07a876e450c688f1a73b1f342fe0239ccc2877928",
-  "capturedAt": "2026-12-18T17:26:07.908Z"
+  "fingerprint": "e162bfc3b0de0c55084cd8fb372d09855476ad752f635b45c5b69fe66e6972c6",
+  "capturedAt": "2026-12-18T19:00:31.740Z"
 }

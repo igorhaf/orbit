@@ -2,12 +2,19 @@ import { Injectable } from "@nestjs/common";
 
 export const ORBIT_EMBEDDING_MODEL = "text-embedding-3-small";
 export const ORBIT_EMBEDDING_DIMENSIONS = 1536;
-export const ORBIT_LOCAL_EMBEDDING_MODEL = "multilingual-e5-small-q8@761b726dd34fb83930e26aab4e9ac3899aa1fa78";
+export const ORBIT_LOCAL_EMBEDDING_MODEL = "multilingual-e5-base-q8@d59ab9ac3405fabf723089ec5577010211014c99";
+const previousLocalEmbeddingModel = "multilingual-e5-small-q8@761b726dd34fb83930e26aab4e9ac3899aa1fa78";
 export type EmbeddingRole="query"|"passage";
-export type EmbeddingModel={id:string;dimensions:number;minimumSimilarity:number};
+export type EmbeddingModel={id:string;dimensions:number;minimumSimilarity:number;minimumMargin?:number;singleCandidateSimilarity?:number};
 export const defaultEmbeddingModel:EmbeddingModel={id:ORBIT_EMBEDDING_MODEL,dimensions:ORBIT_EMBEDDING_DIMENSIONS,minimumSimilarity:0.15};
-export const localEmbeddingModel:EmbeddingModel={id:ORBIT_LOCAL_EMBEDDING_MODEL,dimensions:384,minimumSimilarity:0.78};
-export function embeddingModelKnown(id:unknown):id is string{return id===defaultEmbeddingModel.id||id===localEmbeddingModel.id}
+export const localEmbeddingModel:EmbeddingModel={id:ORBIT_LOCAL_EMBEDDING_MODEL,dimensions:768,minimumSimilarity:0.82,minimumMargin:0.02,singleCandidateSimilarity:0.87};
+export function embeddingModelKnown(id:unknown):id is string{return id===defaultEmbeddingModel.id||id===localEmbeddingModel.id||id===previousLocalEmbeddingModel}
+
+/** Scores from different embedding models have different distributions. */
+export function confidentEmbeddingMatch(model:EmbeddingModel,best:number,second?:number){
+  if(second===undefined)return best>=(model.singleCandidateSimilarity??model.minimumSimilarity);
+  return best>=model.minimumSimilarity&&best-second>=(model.minimumMargin??0);
+}
 
 function localEndpoint(){
   const token=process.env.ORBIT_LOCAL_EMBEDDINGS_TOKEN?.trim();
@@ -27,7 +34,7 @@ export class OrbitEmbeddingsService {
     return (!process.env.ORBIT_EMBEDDINGS_PROVIDER||process.env.ORBIT_EMBEDDINGS_PROVIDER==='openai')&&Boolean(process.env.ORBIT_OPENAI_EMBEDDINGS_API_KEY?.trim());
   }
 
-  async embed(inputs: string[],roles:EmbeddingRole|readonly EmbeddingRole[]='passage'): Promise<number[][]> {
+  async embed(inputs: string[],roles:EmbeddingRole|readonly EmbeddingRole[]='passage',signal?:AbortSignal): Promise<number[][]> {
     if (!this.isAvailable()) throw new Error("Embeddings are not configured.");
     if (!Array.isArray(inputs) || !inputs.length || inputs.length > 64
       || inputs.some((input) => typeof input !== "string" || !input.trim() || input.length > 8_000))
@@ -40,7 +47,7 @@ export class OrbitEmbeddingsService {
       method: "POST",redirect:"error",
       headers: { authorization: `Bearer ${local?.token??process.env.ORBIT_OPENAI_EMBEDDINGS_API_KEY!.trim()}`, "content-type": "application/json" },
       body: JSON.stringify({ model:model.id, input: inputs, encoding_format: "float",...(local?{roles:inputRoles}:{}) }),
-      signal: AbortSignal.timeout(30_000),
+      signal: signal?AbortSignal.any([signal,AbortSignal.timeout(30_000)]):AbortSignal.timeout(30_000),
     });
     if (!response.ok) throw new Error(`Embedding provider returned HTTP ${response.status}.`);
     const payload = await response.json() as { data?: Array<{ index?: number; embedding?: unknown }> };

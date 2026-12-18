@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "status": "passed",
+  "timestamp": "2026-12-18T19:02:31.328Z",
+  "fingerprint": "7c828056a81b6dfad2b981e51d33ab3cb6141c320331c42e53c532bd711d19bf",
+  "versions": {
+    "core": "1.19.139",
+    "ui": "1.4.152",
+    "coreApi": {
+      "version": "1.0.1",
+      "pluginApiVersion": 1,
+      "releaseFormat": 1
+    }
+  },
+  "commitBase": "81d7e64acfdac3b8b521a963a90cf932993dd0b2",
+  "tests": {
+    "forgePassed": 544,
+    "forgeFailed": 0,
+    "forgeSkipped": 4,
+    "scaffoldPassed": 9,
+    "gastroLint": "passed",
+    "gastroBuild": "passed",
+    "agentFocusedPassed": 30,
+    "toolingPassed": 48,
+    "generatorFinalPassed": 12,
+    "postgresFixturePassed": true,
+    "promptWorkerChildPassed": 16,
+    "note": "Os testes focais, suíte de ferramentas e gate podem se sobrepor; apresentados por suíte, sem soma global."
+  }
+}

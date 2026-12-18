@@ -19,3 +19,5 @@ export function createKnowledgeRecordContract(hashValue: (value: unknown) => str
 export const functionalCatalogRoot: string;
 export function functionalCatalogScope(path: string): string | null | undefined;
 export function functionalCatalogDirectory(runtime: string): string;
+export function reviewedStatementLines(raw:string,record:KnowledgeRecord):{lines:string[];start:number;end:number;text:string};
+export function functionalKnowledgeGraph(catalog:unknown,runtime:string,anchorSourceId:string,references:KnowledgeRecordReference[],relatedSources:{id:string;paths:string[]}[],hashText:(value:string)=>string):{entities:import('./knowledge-graph').KnowledgeGraphEntity[];relations:import('./knowledge-graph').KnowledgeRelation[]};

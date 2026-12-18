@@ -3,20 +3,21 @@ import type {KnowledgeResult} from './knowledge-retrieval';
 import {createHmac,randomBytes,randomUUID} from 'node:crypto';
 import {assertContextManifestIntegrity,canonicalContextJson,compareContextManifest,hashContextText,hashContextValue,type ContextObject,type ContextJson,type ContextSource,type CurrentContextObservation,type StoredContextManifest} from './context-manifest';
 import {contextCompilerMaterialBudget,type ContextCompilerPolicy} from './context-compiler';
+import {historicalKnowledgeRequest,type HistoricalKnowledgeRequest,type HistoricalKnowledgeContextResult} from './knowledge-history-contract';
 
 export const contextBridgeProtocol='orbit-context-bridge/1' as const;
 /** Reserved above each serialized broker response for the bounded local adapter envelope. */
 export const contextBridgeTransportReserveBytes=256;
 export const contextBridgeCapabilities=['context.describe','sources.list','sources.read','context.compatibility','sources.dependencies'] as const;
-export type ContextBridgeCapability=typeof contextBridgeCapabilities[number]|'knowledge.search';
-export type ContextBridgeKnowledgePolicy={schemaVersion:1;maxQueryBytes:number;maxResults:number};
+export type ContextBridgeCapability=typeof contextBridgeCapabilities[number]|'knowledge.search'|'knowledge.history';
+export type ContextBridgeKnowledgePolicy={schemaVersion:1;maxQueryBytes:number;maxResults:number;semanticModel?:string;history?:true};
 export type ContextBridgeKnowledgeAudit={schemaVersion:1;queryHash:string;corpusHash:string;policy:string;found:number;returned:number;omitted:number;remainingBytes?:number;sources:Array<{sourceId:string;sourceIdentityHash:string;sourceHash:string|null;sourceVersion:string|null}>};
-export type ContextBridgeRequest={schemaVersion:1;id:string;capability:ContextBridgeCapability;parameters?:{sourceId?:string;maxBytes?:number;offset?:number;limit?:number;query?:string}};
+export type ContextBridgeRequest={schemaVersion:1;id:string;capability:ContextBridgeCapability;parameters?:{sourceId?:string;maxBytes?:number;offset?:number;limit?:number;query?:string;reference?:string;revision?:number;digest?:string}};
 export type ContextBridgeLimits={maxRequests:number;maxResponseBytes:number;maxTotalBytes:number;requestTimeoutMs:number;maxConcurrent:number;maxSources:number;maxDependencyDepth:number;maxRequestBytes?:number};
 export type ContextBridgeBinding={schemaVersion:1;protocol:typeof contextBridgeProtocol;bridgeId:string;manifestId:string;queue:'card_runs'|'card_ai_runs';runId:string;turn:number;runtimeId:string;projectId:string;workspaceId:string|null;cardId:string;cardRevision:number|null;actorId:string;ownerId:string;executor:string;contextFingerprint:string;compiledHash:string;checkoutHash:string;gitBase:string|null};
 export type ContextBridgeAuditEvent={phase:'bridge_created'|'request_received'|'authorized'|'response_prepared'|'response_emitted'|'delivery_unverified'|'denied'|'closed'|'revoked';requestId?:string;capability?:ContextBridgeCapability;sourceId?:string;sourceIdentityHash?:string;sourceHash?:string|null;sourceVersion?:string|null;status?:string;reason?:string;responseHash?:string;returnedBytes?:number;chargedBytes?:number;observedAt:string;knowledge?:ContextBridgeKnowledgeAudit};
 export type ContextBridgeResponse={schemaVersion:1;protocol:typeof contextBridgeProtocol;bridgeId:string;requestId:string;capability:ContextBridgeCapability;status:'ok'|'refused';observedAt:string;data:ContextObject;contentHash:string;returnedBytes:number;limitations:string[];error?:{code:string}};
-export type ContextBridgeOptions={record:StoredContextManifest;ownerId:string;limits:ContextBridgeLimits;knowledge?:{policy:ContextBridgeKnowledgePolicy;candidates:ContextSource[];search:(query:string,limit:number,signal:AbortSignal)=>Promise<KnowledgeResult>};readableSourceIds?:string[];signal?:AbortSignal;authorize:(signal:AbortSignal)=>Promise<void>;observe:(sources:ContextSource[],signal:AbortSignal)=>Promise<CurrentContextObservation>;read:(source:ContextSource,signal:AbortSignal)=>Promise<{source:ContextSource;text:string}>;audit:(event:ContextBridgeAuditEvent)=>Promise<void>;now?:()=>string};
+export type ContextBridgeOptions={record:StoredContextManifest;ownerId:string;limits:ContextBridgeLimits;knowledge?:{policy:ContextBridgeKnowledgePolicy;candidates:ContextSource[];search:(query:string,limit:number,signal:AbortSignal)=>Promise<KnowledgeResult>;history?:(request:HistoricalKnowledgeRequest,signal:AbortSignal)=>Promise<HistoricalKnowledgeContextResult>};readableSourceIds?:string[];signal?:AbortSignal;authorize:(signal:AbortSignal)=>Promise<void>;observe:(sources:ContextSource[],signal:AbortSignal)=>Promise<CurrentContextObservation>;read:(source:ContextSource,signal:AbortSignal)=>Promise<{source:ContextSource;text:string}>;audit:(event:ContextBridgeAuditEvent)=>Promise<void>;now?:()=>string};
 export class ContextBridgeError extends Error {
   constructor(readonly code:string,readonly closeTransport=false){super(code);this.name='ContextBridgeError'}
 }
@@ -33,9 +34,13 @@ function validLimits(limits:ContextBridgeLimits){
 }
 function validateRequest(value:unknown,maxBytes:number):ContextBridgeRequest {
   let request:unknown;try{if(bytes(value)>maxBytes)throw new Error('size');request=clone(value)}catch{throw new ContextBridgeError('bridge_invalid_request')}
-  if(!isObject(request)||Object.keys(request).some(key=>!['schemaVersion','id','capability','parameters'].includes(key))||request.schemaVersion!==1||typeof request.id!=='string'||!idPattern.test(request.id)||typeof request.capability!=='string'||![...contextBridgeCapabilities,'knowledge.search'].includes(request.capability))throw new ContextBridgeError('bridge_invalid_request');
+  if(!isObject(request)||Object.keys(request).some(key=>!['schemaVersion','id','capability','parameters'].includes(key))||request.schemaVersion!==1||typeof request.id!=='string'||!idPattern.test(request.id)||typeof request.capability!=='string'||![...contextBridgeCapabilities,'knowledge.search','knowledge.history'].includes(request.capability))throw new ContextBridgeError('bridge_invalid_request');
   if(request.parameters===null)throw new ContextBridgeError('bridge_invalid_request');
   const parameters=request.parameters??{};
+  if(request.capability==='knowledge.history'){
+    if(!isObject(parameters)||!historicalKnowledgeRequest({...parameters,limit:parameters.limit??3}))throw new ContextBridgeError('bridge_invalid_request');
+    return request as ContextBridgeRequest;
+  }
   if(request.capability==='knowledge.search'){
     if(!isObject(parameters)||Object.keys(parameters).some(k=>!['query','limit'].includes(k))||typeof parameters.query!=='string'||!parameters.query.trim()||Buffer.byteLength(parameters.query)>1024||parameters.limit!==undefined&&(!Number.isSafeInteger(parameters.limit)||Number(parameters.limit)<1||Number(parameters.limit)>6))throw new ContextBridgeError('bridge_invalid_request');
     return request as ContextBridgeRequest;
@@ -61,12 +66,13 @@ export class ContextBridge {
   readonly binding:ContextBridgeBinding;
   private readonly record:StoredContextManifest;private readonly limits:ContextBridgeLimits;private readonly knowledge:ContextBridgeOptions['knowledge'];
   private readonly selected=new Map<string,ContextSource>();private readonly opaque=new Map<string,string>();private readonly readable:Set<string>;
+  private readonly graphOpaque=new Map<string,string>();
   private readonly knowledgeCandidates=new Map<string,ContextSource>();
   private readonly controller=new AbortController();private readonly externalSignal?:AbortSignal;private readonly abortExternal:()=>void;
   private state:'active'|'closed'|'revoked'='active';private reason='active';private requests=0;private inFlight=0;private reserved=0;private charged=0;private returned=0;private succeeded=0;private refused=0;
   private readonly ids=new Set<string>();private readonly operations=new Set<Promise<unknown>>();private closeAudit:Promise<void>=Promise.resolve();
   constructor(private readonly options:ContextBridgeOptions){
-    this.knowledge=options.knowledge?{policy:clone(options.knowledge.policy),candidates:clone(options.knowledge.candidates),search:options.knowledge.search}:undefined;
+    this.knowledge=options.knowledge?{policy:clone(options.knowledge.policy),candidates:clone(options.knowledge.candidates),search:options.knowledge.search,history:options.knowledge.history}:undefined;
     this.record=clone(options.record);assertContextManifestIntegrity(this.record.manifest);this.limits=clone(options.limits);validLimits(this.limits);
     const {manifest}=this.record,compilation=manifest.configuration.contextCompilation as ContextObject|undefined;
     if(this.record.queue!==manifest.identity.queue||this.record.runId!==manifest.identity.runId||!this.record.id||!Number.isSafeInteger(this.record.turn)||this.record.turn<0||typeof options.ownerId!=='string'||!options.ownerId||compilation?.schemaVersion!==1||compilation.status!=='ready'||manifest.assemblyPolicy!=='orbit-context-compiler/1'||!isObject(compilation.policy)||compilation.policy.id!=='orbit-context-compiler/1'||typeof compilation.compiledHash!=='string'||compilation.compiledHash!==manifest.material.promptHash||compilation.compiledHash!==manifest.material.contextHash||typeof compilation.fingerprint!=='string'||!sha.test(compilation.fingerprint))throw new ContextBridgeError('bridge_unverifiable_context');
@@ -81,6 +87,7 @@ export class ContextBridge {
     if(options.knowledge){
       const captured=manifest.configuration.contextBridge as ContextObject|undefined,metadata=manifest.configuration.knowledgeRetrieval as ContextObject|undefined;
       const policy=options.knowledge.policy;
+      if(Boolean(options.knowledge.history)!==(policy.history===true))throw new ContextBridgeError('bridge_knowledge_unverifiable',true);
       if(policy.schemaVersion!==1||!Number.isSafeInteger(policy.maxQueryBytes)||policy.maxQueryBytes<1||policy.maxQueryBytes>1024||!Number.isSafeInteger(policy.maxResults)||policy.maxResults<1||policy.maxResults>6||canonicalContextJson(captured?.knowledge??null)!==canonicalContextJson(policy)||metadata?.schemaVersion!==1||!Array.isArray(metadata.considered)||!sha.test(String(metadata.corpusHash)))throw new ContextBridgeError('bridge_knowledge_unverifiable',true);
       const expected=metadata.considered as ContextObject[];
       if(expected.length!==options.knowledge.candidates.length||new Set(options.knowledge.candidates.map(v=>v.id)).size!==expected.length||expected.length>this.limits.maxSources)throw new ContextBridgeError('bridge_knowledge_unverifiable',true);
@@ -88,6 +95,12 @@ export class ContextBridge {
         const old=expected.find(c=>c.id===source.id);
         if(!old||old.version!==source.version||old.contentHash!==source.contentHash||old.trust!==source.trust||source.trust==='host_policy'||source.availability!=='available'||source.scope.runtimeId!==manifest.identity.runtimeId||source.scope.projectId!==manifest.identity.projectId||source.scope.workspaceId!==manifest.identity.workspaceId||source.scope.actorId!==manifest.identity.actorId||source.ownerId!==manifest.identity.actorId)throw new ContextBridgeError('bridge_knowledge_unverifiable',true);
         const opaque=this.opaque.get(source.id)??'src_'+createHmac('sha256',secret).update(source.id).digest('hex');this.opaque.set(source.id,opaque);this.knowledgeCandidates.set(opaque,clone(source));
+      }
+      if(isObject(metadata.graph)&&Array.isArray(metadata.graph.nodes))for(const node of metadata.graph.nodes){
+        if(!isObject(node)||node.anchorSourceId===undefined)continue;
+        const anchor=typeof node.anchorSourceId==='string'?this.knowledgeCandidates.get(this.opaque.get(node.anchorSourceId)??''):undefined;
+        if(typeof node.id!=='string'||!node.id.startsWith(`functional:${this.binding.runtimeId}:`)||anchor?.type!=='knowledge_record'||this.opaque.has(node.id)||this.graphOpaque.has(node.id)||this.graphOpaque.size>=256)throw new ContextBridgeError('bridge_knowledge_unverifiable',true);
+        this.graphOpaque.set(node.id,'graph_'+createHmac('sha256',secret).update(node.id).digest('hex'));
       }
     }
     if(this.opaque.size>this.limits.maxSources)throw new ContextBridgeError('bridge_invalid_limits');
@@ -102,7 +115,7 @@ export class ContextBridge {
   private ensureActive(signal?:AbortSignal){if(this.state!=='active'||this.controller.signal.aborted||signal?.aborted)throw new ContextBridgeError(this.state==='active'?'bridge_request_cancelled':'bridge_revoked',true)}
   private async audit(event:Omit<ContextBridgeAuditEvent,'observedAt'>){try{await this.options.audit({...event,observedAt:this.now()})}catch{throw new ContextBridgeError('bridge_audit_failure',true)}}
   private async authorize(signal:AbortSignal){this.ensureActive(signal);try{await this.options.authorize(signal)}catch{await this.revoke('authorization_lost');throw new ContextBridgeError('bridge_authorization_lost',true)}this.ensureActive(signal)}
-  descriptor(){return clone({schemaVersion:1,protocol:contextBridgeProtocol,bridgeId:this.binding.bridgeId,runtimeId:this.binding.runtimeId,projectId:this.binding.projectId,workspaceId:this.binding.workspaceId,cardId:this.binding.cardId,cardRevision:this.binding.cardRevision,runId:this.binding.runId,turn:this.binding.turn,executor:this.binding.executor,manifestId:this.binding.manifestId,contextFingerprint:this.binding.contextFingerprint,compiledHash:this.binding.compiledHash,checkoutHash:this.binding.checkoutHash,gitBase:this.binding.gitBase,state:this.state,readOnly:true,capabilities:[...contextBridgeCapabilities,...(this.knowledge?['knowledge.search']:[])],...(this.knowledge?{knowledge:this.knowledge.policy}:{}),limits:this.limits,delivery:'unverified'})}
+  descriptor(){return clone({schemaVersion:1,protocol:contextBridgeProtocol,bridgeId:this.binding.bridgeId,runtimeId:this.binding.runtimeId,projectId:this.binding.projectId,workspaceId:this.binding.workspaceId,cardId:this.binding.cardId,cardRevision:this.binding.cardRevision,runId:this.binding.runId,turn:this.binding.turn,executor:this.binding.executor,manifestId:this.binding.manifestId,contextFingerprint:this.binding.contextFingerprint,compiledHash:this.binding.compiledHash,checkoutHash:this.binding.checkoutHash,gitBase:this.binding.gitBase,state:this.state,readOnly:true,capabilities:[...contextBridgeCapabilities,...(this.knowledge?['knowledge.search']:[]),...(this.knowledge?.policy.history?['knowledge.history']:[])],...(this.knowledge?{knowledge:this.knowledge.policy}:{}),limits:this.limits,delivery:'unverified'})}
   summary(){return clone({bridgeId:this.binding.bridgeId,protocol:contextBridgeProtocol,state:this.state,reason:this.reason,requests:this.requests,inFlight:this.inFlight,responses:this.succeeded,refused:this.refused,returnedBytes:this.returned,chargedBytes:this.charged,reservedBytes:this.reserved,remainingBytes:Math.max(0,this.limits.maxTotalBytes-this.charged-this.reserved),estimator:'utf8-bytes-upper-bound/1',billableTokensKnown:false})}
   async close(reason='run_finished'){return this.stop('closed',reason)}
   async revoke(reason='authorization_lost'){return this.stop('revoked',reason)}
@@ -123,21 +136,42 @@ export class ContextBridge {
     for(let attempt=0;attempt<8;attempt++){const size=bytes(result);if(size===result.returnedBytes)break;result.returnedBytes=size}
     return result;
   }
+  private relationId(id:string):string{
+    const opaque=this.opaque.get(id)??this.graphOpaque.get(id);
+    if(!opaque)throw new ContextBridgeError('bridge_knowledge_source_unverifiable',true);
+    return opaque;
+  }
   private async handle(request:ContextBridgeRequest,signal:AbortSignal):Promise<{data:ContextObject;source?:ContextSource;sourceId?:string}> {
     const manifest=this.record.manifest;
+    if(request.capability==='knowledge.history'){
+      const capability=this.knowledge;
+      if(!capability?.history||!capability.policy.history)throw new ContextBridgeError('bridge_capability_not_authorized');
+      const parameters={...request.parameters,limit:request.parameters?.limit??capability.policy.maxResults};
+      if(!historicalKnowledgeRequest(parameters)||parameters.limit>capability.policy.maxResults||Buffer.byteLength(parameters.query)>capability.policy.maxQueryBytes)throw new ContextBridgeError('bridge_invalid_knowledge_parameters');
+      const result=await capability.history(parameters,signal);this.ensureActive(signal);await this.authorize(signal);
+      const scope=result.scope,expected={runtimeId:this.binding.runtimeId,projectId:this.binding.projectId,workspaceId:this.binding.workspaceId,cardId:this.binding.cardId,cardRevision:this.binding.cardRevision};
+      if(result.schemaVersion!==1||result.trust!=='historical'||result.validity!=='not-revalidated'||result.mode!=='historical-reference-only'||result.reference!==parameters.reference||('revision' in parameters?result.revision!==parameters.revision:result.digest!==parameters.digest)||!sha.test(result.digest)||!sha.test(result.recordHash)||!Number.isSafeInteger(result.revision)||result.revision<1||canonicalContextJson(scope)!==canonicalContextJson(expected)||!Number.isSafeInteger(result.found)||result.found<result.results.length||result.found>64||result.results.length>parameters.limit||result.results.some(item=>item.bodyHash!==hashContextText(item.text)))throw new ContextBridgeError('bridge_knowledge_unverifiable',true);
+      const {results,...version}=result;
+      let returned=results.length,data:ContextObject;
+      do{data={...version,execution:{runId:this.binding.runId,turn:this.binding.turn,manifestId:this.binding.manifestId,gitBase:this.binding.gitBase},results:results.slice(0,returned),returned,omitted:result.found-returned,limitations:['historical_reference_only','dynamic_not_original_material','delivery_to_model_unverified']};if(this.response(request,'ok',data).returnedBytes<=this.limits.maxResponseBytes)break;returned--;}while(returned>=0);
+      if(returned<0)throw new ContextBridgeError('bridge_response_size_limit');
+      return {data};
+    }
     if(request.capability==='knowledge.search'){
       const capability=this.knowledge;if(!capability)throw new ContextBridgeError('bridge_capability_not_authorized');
       const query=request.parameters!.query!,limit=request.parameters?.limit??capability.policy.maxResults;
       if(Buffer.byteLength(query)>capability.policy.maxQueryBytes||limit>capability.policy.maxResults)throw new ContextBridgeError('bridge_invalid_knowledge_parameters');
       let result:KnowledgeResult;try{result=await capability.search(query,limit,signal)}catch{throw new ContextBridgeError('bridge_knowledge_unverifiable',true)}this.ensureActive(signal);await this.authorize(signal);
       const captured=manifest.configuration.knowledgeRetrieval as ContextObject;
-      if(result.corpusHash!==captured.corpusHash||result.queryHash!==hashContextValue({text:query,fields:['dynamic_query'],cardId:this.binding.cardId,cardRevision:this.binding.cardRevision})||result.policy.id!=='orbit-lexical-retrieval/1'||canonicalContextJson(result.policy)!==canonicalContextJson(captured.policy)||canonicalContextJson(result.considered)!==canonicalContextJson(captured.considered)||result.algorithm!==captured.algorithm||canonicalContextJson(result.graph??null)!==canonicalContextJson(captured.graph??null)||result.cardId!==this.binding.cardId||result.cardRevision!==this.binding.cardRevision||result.selected.length>6)throw new ContextBridgeError('bridge_knowledge_changed',true);
+      const semantic=result.semantic;
+      const expectedAlgorithm=semantic?.status==='matched'?'orbit-bm25-semantic/1':result.graph?'orbit-bm25-graph/1':'orbit-bm25-lexical/1';
+      if(result.corpusHash!==captured.corpusHash||result.queryHash!==hashContextValue({text:query,fields:['dynamic_query'],cardId:this.binding.cardId,cardRevision:this.binding.cardRevision})||result.policy.id!=='orbit-lexical-retrieval/1'||canonicalContextJson(result.policy)!==canonicalContextJson(captured.policy)||canonicalContextJson(result.considered)!==canonicalContextJson(captured.considered)||result.algorithm!==expectedAlgorithm||semantic&&(!capability.policy.semanticModel||semantic.model!==capability.policy.semanticModel)||canonicalContextJson(result.graph??null)!==canonicalContextJson(captured.graph??null)||result.cardId!==this.binding.cardId||result.cardRevision!==this.binding.cardRevision||result.selected.length>6)throw new ContextBridgeError('bridge_knowledge_changed',true);
       const prepared=Array.isArray(captured.selected)?captured.selected as ContextObject[]:[],decisions=Array.isArray(captured.compilationDecisions)?captured.compilationDecisions as ContextObject[]:[];
       const all=result.selected.map(chunk=>{
         const id=this.opaque.get(chunk.source.id),source=id?this.knowledgeCandidates.get(id):undefined;
         if(chunk.graphPath&&(!result.graph||chunk.graphPath.sourceId!==chunk.source.id||!validKnowledgeGraphPath(result.graph,chunk.graphPath)))throw new ContextBridgeError('bridge_knowledge_source_unverifiable',true);
         if(!id||!source||source.version!==chunk.source.version||source.contentHash!==chunk.documentHash||source.trust!==chunk.source.trust||!sameSource(source,chunk.source)||chunk.bodyHash!==hashContextText(chunk.text))throw new ContextBridgeError('bridge_knowledge_source_unverifiable',true);
-        return {sourceId:id,sourceIdentityHash:hashContextText(source.id),version:source.version,documentHash:chunk.documentHash,bodyHash:chunk.bodyHash,type:source.type,origin:source.origin,trust:source.trust,rank:chunk.rank,score:chunk.score,location:{startLine:chunk.startLine,endLine:chunk.endLine},text:chunk.text,sourceSelectedInitially:this.selected.has(id),selectedInitially:prepared.some(c=>c.id===chunk.id),initialCompilationScope:'retrieval_block_only',initialCompilation:decisions.find(c=>c.blockId===chunk.id)?.state??'not_selected',stage:'recovered_dynamically',...(chunk.graphPath?{relation:{seedSourceId:this.opaque.get(chunk.graphPath.seedSourceId)!,path:chunk.graphPath.path.map(edge=>({from:this.opaque.get(edge.from)!,to:this.opaque.get(edge.to)!,kind:edge.kind,origin:edge.origin}))}}:{})};
+        return {sourceId:id,sourceIdentityHash:hashContextText(source.id),version:source.version,documentHash:chunk.documentHash,bodyHash:chunk.bodyHash,type:source.type,origin:source.origin,trust:source.trust,rank:chunk.rank,score:chunk.score,location:{startLine:chunk.startLine,endLine:chunk.endLine},text:chunk.text,sourceSelectedInitially:this.selected.has(id),selectedInitially:prepared.some(c=>c.id===chunk.id),initialCompilationScope:'retrieval_block_only',initialCompilation:decisions.find(c=>c.blockId===chunk.id)?.state??'not_selected',stage:'recovered_dynamically',...(chunk.graphPath?{relation:{seedSourceId:this.relationId(chunk.graphPath.seedSourceId),path:chunk.graphPath.path.map(edge=>({from:this.relationId(edge.from),to:this.relationId(edge.to),kind:edge.kind,origin:edge.origin}))}}:{})};
       });
       let returned=Math.min(limit,all.length),data:ContextObject;
       do{data={schemaVersion:1,queryHash:result.queryHash,algorithm:result.algorithm,policy:result.policy.id,corpusHash:result.corpusHash,compatibility:'compatible',status:result.status,remainingBytesEstimated:Math.max(0,this.limits.maxTotalBytes-this.charged-this.reserved),countsScope:'retriever_shortlist',found:all.length,returned,omitted:all.length-returned,results:all.slice(0,returned),warnings:[...result.warnings,...(returned<all.length?['response_results_omitted']:[])],limitations:[...result.limitations,'dynamic_not_original_material','delivery_to_model_unverified']};if(this.response(request,'ok',data).returnedBytes<=this.limits.maxResponseBytes)break;returned--}while(returned>=0);
@@ -223,7 +257,7 @@ export class ContextBridge {
       await this.audit({phase:'denied',requestId:request.id,capability:request.capability,...provenance,status:'refused',reason:response.error!.code});this.ensureActive(signal);
     }
     await this.authorize(signal);
-    await this.audit({phase:'response_prepared',requestId:request.id,capability:request.capability,...provenance,...(bridgeKnowledgeAuditMetadata(response)?{knowledge:bridgeKnowledgeAuditMetadata(response)}:{}),...(source?{sourceHash:source.contentHash,sourceVersion:source.version}:{}),status:response.status,responseHash:response.contentHash,returnedBytes:response.returnedBytes,chargedBytes:response.returnedBytes+contextBridgeTransportReserveBytes});this.ensureActive(signal);
+    await this.audit({phase:'response_prepared',requestId:request.id,capability:request.capability,...provenance,...(bridgeKnowledgeAuditMetadata(response)?{knowledge:bridgeKnowledgeAuditMetadata(response)}:{}),...bridgeHistoryAuditMetadata(response),...(source?{sourceHash:source.contentHash,sourceVersion:source.version}:{}),status:response.status,responseHash:response.contentHash,returnedBytes:response.returnedBytes,chargedBytes:response.returnedBytes+contextBridgeTransportReserveBytes});this.ensureActive(signal);
     await this.audit({phase:'delivery_unverified',requestId:request.id,capability:request.capability,...provenance,status:'unverified',reason:'model_delivery_not_observed'});this.ensureActive(signal);
     await this.authorize(signal);return response;
   }
@@ -234,4 +268,12 @@ export function bridgeKnowledgeAuditMetadata(response:ContextBridgeResponse):Con
  if(response.capability!=='knowledge.search'||response.status!=='ok')return undefined;
  const d=response.data;if(!Array.isArray(d.results))return undefined;
  return {schemaVersion:1,queryHash:String(d.queryHash),corpusHash:String(d.corpusHash),policy:String(d.policy),found:Number(d.found),returned:Number(d.returned),omitted:Number(d.omitted),...(Number.isSafeInteger(d.remainingBytesEstimated)?{remainingBytes:Number(d.remainingBytesEstimated)}:{}),sources:(d.results as ContextObject[]).map(v=>({sourceId:String(v.sourceId),sourceIdentityHash:String(v.sourceIdentityHash),sourceHash:typeof v.documentHash==='string'?v.documentHash:null,sourceVersion:typeof v.version==='string'?v.version:null}))};
+}
+
+/** Historical lookup keeps only immutable identity hashes in the existing audit contract. */
+export function bridgeHistoryAuditMetadata(response:ContextBridgeResponse):Pick<ContextBridgeAuditEvent,'sourceIdentityHash'|'sourceHash'|'sourceVersion'> {
+ if(response.capability!=='knowledge.history'||response.status!=='ok')return {};
+ const {reference,digest,revision,recordHash}=response.data;
+ if(typeof reference!=='string'||typeof digest!=='string'||!sha.test(digest)||typeof recordHash!=='string'||!sha.test(recordHash)||!Number.isSafeInteger(revision))return {};
+ return {sourceIdentityHash:hashContextValue({reference,digest}),sourceHash:recordHash,sourceVersion:`revision-${revision}`};
 }

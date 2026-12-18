@@ -2,7 +2,9 @@ import {newOperationalMemorySelection,operationalMemorySelection} from './operat
 import {discoveryConfiguration} from './discovery-journal';
 import {captureExecutionDiscoveries,readExecutionDiscoveries} from './discovery-journal-host';
 import {discoveryCategories} from './discovery-journal-repository';
-import {inspectKnowledgeGraph,KnowledgeGraphSourceUnavailable,knowledgePolicyForManifest,semanticSelectionForManifest,prepareKnowledgeCandidates} from './knowledge-host';
+import {inspectKnowledgeGraph,KnowledgeGraphSourceUnavailable,knowledgePolicyForManifest,semanticSelectionForManifest,prepareKnowledgeCandidates,searchAuthorizedHistoricalKnowledge,reviewedAgentKnowledge,withAgentKnowledgeSource} from './knowledge-host';
+import {HistoricalKnowledgeUnavailable} from './knowledge-record-host';
+import {historicalKnowledgeRequest} from './knowledge-history-contract';
 import {compareKnowledgeSelection,priorKnowledgeReview,reviewedKnowledgeProvenance} from './knowledge-consistency';
 import {contextRetentionPolicy} from './context-retention';
 import type {KnowledgeRetrievalPolicy} from './knowledge-retrieval';
@@ -128,7 +130,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     this.timer=setInterval(()=>void this.tick(),2000);this.timer.unref();
   }
   onModuleDestroy(){this.stopping=true;if(this.timer)clearInterval(this.timer);for(const controller of this.controllers.values())controller.abort();for(const controller of this.workspaceRunControllers.values())controller.abort();for(const id of this.remoteContextBridges.keys())void this.closeRemoteContextBridge(id,'host_shutdown').catch(()=>undefined)}
-  async card(id:string,user:string,requireActive=false){await this.features.cardBoard(id,user);const row=await this.db.one<{archived_at:Date|null;list_archived_at:Date|null;id:string;title:string;description:string;board_id:string;workspace_id?:string;card_revision:number}>('SELECT c.*,l.board_id,l.archived_at AS list_archived_at,b.workspace_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id WHERE c.id=$1 AND NOT EXISTS(SELECT 1 FROM vault_items WHERE card_id=c.id)',[id]);if(!row)throw new HttpException('Cartões no cofre não possuem execução.',409);if(requireActive&&(row.archived_at||row.list_archived_at))throw new HttpException('Cartões arquivados não podem ser executados. Reative e reconcilie a demanda antes de executar.',409);return row}
+  async card(id:string,user:string,requireActive=false,allowArchivedHistory=false){await this.features.cardBoard(id,user,{allowArchivedHistory});const row=await this.db.one<{archived_at:Date|null;list_archived_at:Date|null;id:string;title:string;description:string;board_id:string;workspace_id?:string;card_revision:number}>('SELECT c.*,l.board_id,l.archived_at AS list_archived_at,b.workspace_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id WHERE c.id=$1 AND NOT EXISTS(SELECT 1 FROM vault_items WHERE card_id=c.id)',[id]);if(!row)throw new HttpException('Cartões no cofre não possuem execução.',409);if(requireActive&&(row.archived_at||row.list_archived_at))throw new HttpException('Cartões arquivados não podem ser executados. Reative e reconcilie a demanda antes de executar.',409);return row}
   async config(id:string,client?:PoolClient):Promise<ExecutionConfig>{const sql='SELECT * FROM card_execution_configs WHERE card_id=$1',row=client?(await client.query(sql,[id])).rows[0]:await this.db.one(sql,[id]);return row?validateConfig(Object.fromEntries(Object.keys(emptyConfig()).map(key=>[key,row[key]]))):emptyConfig()}
   async catalog(user:string,id?:string,boardId?:string,includeContext=false){
     if(id&&!isId(id))throw new HttpException('Projeto inválido.',400);
@@ -155,8 +157,8 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     }else if(includeContext)throw new HttpException('Selecione um projeto com configuração válida.',409);
     return {projects:await this.projects.list(user),project:project?{id:project.id,name:project.name,config:project.config,resources:contextRegistry?.resources.map(item=>item.resource)??[],warnings:project.warnings,...(includeContext?{contextRegistry,knowledge,retention:contextRetentionPolicy}: {})}:null,agentResolution:agentResolutionPolicy(project?.contextWarnings?.length?{}:project?.config??{},boardId),executors,plugins:availablePlugins,permissions:[...allowed]};
   }
-  private async authorizedKnowledgeContext(id:string,user:string){
-    const card=await this.card(id,user),config=await this.config(id);
+  private async authorizedKnowledgeContext(id:string,user:string,allowArchivedHistory=false){
+    const card=await this.card(id,user,false,allowArchivedHistory),config=await this.config(id);
     if(!config.project_id)throw new HttpException('Selecione um projeto.',409);
     const project=await this.projects.get(config.project_id,user);
     if((project.contextWarnings??project.warnings).length)throw new HttpException('Corrija a configuração do projeto antes de consultar o conhecimento.',409);
@@ -176,6 +178,44 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const current=await this.card(id,user);
     if(current.workspace_id!==card.workspace_id||hashContextValue(await this.config(id))!==hashContextValue(config))throw new HttpException('A configuração da demanda mudou durante a consulta.',409);
     return result;
+  }
+  async knowledgeHistory(id:string,user:string,body:unknown){
+    if(!isId(id)||!body||typeof body!=='object'||Array.isArray(body))throw new HttpException('Consulta histórica inválida.',400);
+    const input=body as Record<string,unknown>;
+    if(Object.keys(input).some(key=>!['reference','revision','digest','query','limit','run_id','queue'].includes(key))||
+       input.run_id!==undefined&&(typeof input.run_id!=='string'||!isId(input.run_id)||input.revision!==undefined||input.digest!==undefined)||
+       input.queue!==undefined&&(input.run_id===undefined||typeof input.queue!=='string'||!['card_runs','card_ai_runs'].includes(input.queue)))throw new HttpException('Consulta histórica inválida.',400);
+    if(!this.features.access||!await this.features.access.has(user,'execution.read'))throw new HttpException('Sem permissão para consultar execuções.',403);
+    const {card,config,project}=await this.authorizedKnowledgeContext(id,user,true);
+    const {run_id:runId,queue:requestedQueue,...selector}=input;
+    let execution: {queue:'card_runs'|'card_ai_runs';runId:string;manifestId:string;manifestHash:string;cardRevision:number;commit:string|null;recordHash:string}|undefined;
+    if(typeof runId==='string'){
+      const queue=requestedQueue==='card_ai_runs'?'card_ai_runs':'card_runs';
+      const run=await this.db.one<{user_id:string;project_id:string;card_id:string;card_revision:number}>(`SELECT user_id,project_id,card_id,card_revision FROM ${queue} WHERE id=$1`,[runId]);
+      if(!run||run.user_id!==user||run.project_id!==project.id||run.card_id!==id)throw new HttpException('Execução histórica indisponível.',404);
+      const record=await this.contextManifests.latest(queue,runId);
+      if(!record)throw new HttpException('Manifesto histórico indisponível.',404);
+      const {manifest}=record,identity=manifest.identity;assertContextManifestIntegrity(manifest);
+      if(identity.runtimeId!==orbitContextRuntime||identity.projectId!==project.id||identity.actorId!==user||identity.cardId!==id||identity.workspaceId!==(card.workspace_id??null)||identity.cardRevision!==run.card_revision)throw new HttpException('Contexto histórico fora do escopo autorizado.',403);
+      const source=manifest.sources.find(item=>item.type==='knowledge_record'&&item.provenance?.knowledgeRecordReference===selector.reference);
+      const digest=source?.provenance?.knowledgeRecordDigest,recordHash=source?.provenance?.rawHash;
+      if(typeof digest!=='string'||typeof recordHash!=='string')throw new HttpException('A execução não capturou este registro de conhecimento.',404);
+      selector.digest=digest;
+      execution={queue,runId,manifestId:record.id,manifestHash:manifest.integrityHash,cardRevision:run.card_revision,commit:typeof manifest.git?.baseCommit==='string'?manifest.git.baseCommit:null,recordHash};
+    }
+    const request={...selector,limit:selector.limit??3};
+    if(!historicalKnowledgeRequest(request))throw new HttpException('Informe uma revisão, digest ou execução histórica e os termos da consulta.',400);
+    let result:Awaited<ReturnType<typeof searchAuthorizedHistoricalKnowledge>>;
+    try{result=await searchAuthorizedHistoricalKnowledge({projects:this.projects,project,user,workspaceId:card.workspace_id,permissions:config.permissions,demand:{cardId:id,cardRevision:card.card_revision}},request)}
+    catch(error){if(error instanceof HistoricalKnowledgeUnavailable)throw new HttpException(error.message,404);throw error}
+    const current=await this.authorizedKnowledgeContext(id,user,true);
+    if(!await this.features.access.has(user,'execution.read'))throw new HttpException('Sem permissão para consultar execuções.',403);
+    if(current.card.card_revision!==card.card_revision||current.card.workspace_id!==card.workspace_id||current.project.id!==project.id||hashContextValue(current.config)!==hashContextValue(config)||hashContextValue(current.project.config)!==hashContextValue(project.config))throw new HttpException('A demanda mudou durante a consulta.',409);
+    if(execution){
+      const captured=await this.contextManifests.latest(execution.queue,execution.runId);
+      if(result.recordHash!==execution.recordHash||captured?.id!==execution.manifestId||captured.manifest.integrityHash!==execution.manifestHash)throw new HttpException('A evidência histórica da execução mudou.',409);
+    }
+    return {...result,execution:execution?{queue:execution.queue,runId:execution.runId,manifestId:execution.manifestId,cardRevision:execution.cardRevision,commit:execution.commit}:null};
   }
   /** Inspect exactly the reviewed records selected by the latest successful execution. */
   async knowledgeConsistency(id:string,user:string,runId?:string){
@@ -441,7 +481,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const identity=executionContextIdentity('card_runs',runId,card,project.id,user,config.executor||context.executor,'card_execution');
     const plugins=relevantPluginSources(identity,this.plugins,[...config.integrations.map(item=>item.plugin),...(config.executor==='codex'?['ai']:[])]);
     const bridgePolicy=bridgeManifest===undefined?(identity.executor==='codex'?cardContextBridgePolicyFromHost(context.configuration.contextCompilation,undefined,context.configuration.knowledgeRetrieval):null):contextBridgePolicyForManifest(bridgeManifest);
-    const capturedAgent=agentResolution??bridgeManifest?.configuration.agentResolution;
+    const capturedAgent=agentResolution??bridgeManifest?.configuration.agentResolution as unknown as AgentResolutionReceipt|undefined;
     const configuration:ContextObject=discoveryConfiguration(bridgeConfiguration(context.configuration,bridgePolicy),project.id,bridgeManifest===undefined?undefined:bridgeManifest?{manifest:bridgeManifest}:null);
     if(capturedAgent)configuration.agentResolution=contextJson(capturedAgent);
     const capturedModel=modelRouting??bridgeManifest?.configuration.modelRouting;
@@ -450,7 +490,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(capturedBudget)configuration.tokenBudget=contextJson(capturedBudget);
     const capturedRequest=requestedConfigHash??bridgeManifest?.configuration.requestedConfigHash;
     if(capturedRequest)configuration.requestedConfigHash=capturedRequest;
-    const sources=context.sources.map(source=>capturedAgent&&typeof capturedAgent==='object'&&!Array.isArray(capturedAgent)&&source.id===`document:agents/${capturedAgent.agentId}`?{...source,selectionReason:`agent_resolution:${capturedAgent.strategy}`}:source);
+    const sources=await withAgentKnowledgeSource({projects:this.projects,project,user,workspaceId:card.workspace_id,permissions:config.permissions},context.sources.map(source=>capturedAgent&&typeof capturedAgent==='object'&&!Array.isArray(capturedAgent)&&source.id===`document:agents/${capturedAgent.agentId}`?{...source,selectionReason:`agent_resolution:${capturedAgent.strategy}`}:source),capturedAgent?.knowledge);
     return manifestForExecution(identity,{...context,configuration,sources:[...sources,...plugins]},technical??await contextTechnicalState(project.root,request));
   }
   async contextDetail(queue:string,id:string,user:string){
@@ -565,7 +605,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if(!config.project_id)throw new Error('Selecione um projeto.');
       const sourceProject=await this.projects.get(config.project_id,user);
       if(config.agent||(config.executor||sourceProject.config.default_executor||'codex')==='codex')pinnedAtPreparation=await this.pinnedAgent(id,card.card_revision);
-      agentResolution=await resolveExecutionAgent({project:sourceProject,config,boardId:card.board_id,title:technicalCard.title,description:technicalCard.description,cardRevision:card.card_revision,pinned:pinnedAtPreparation,previous:()=>this.previousAgent(id,sourceProject.id,card.card_revision),document:agentId=>this.projects.document(sourceProject,'agents',agentId),semantic:this.plugins.isEnabled('ai')?this.semanticAgentSuggester:undefined});
+      agentResolution=await resolveExecutionAgent({project:sourceProject,config,boardId:card.board_id,title:technicalCard.title,description:technicalCard.description,cardRevision:card.card_revision,pinned:pinnedAtPreparation,previous:()=>this.previousAgent(id,sourceProject.id,card.card_revision),document:agentId=>this.projects.document(sourceProject,'agents',agentId),semantic:this.plugins.isEnabled('ai')?this.semanticAgentSuggester:undefined,knowledge:selector=>reviewedAgentKnowledge({projects:this.projects,project:sourceProject,user,workspaceId:card.workspace_id,permissions:config.permissions},selector)});
       config.agent=agentResolution.agentId;
       const technicalBefore=await contextTechnicalState(sourceProject.root,checkoutRequest);
       prepared=await this.resolved(config,technicalCard,user,undefined,undefined,newOperationalMemorySelection());

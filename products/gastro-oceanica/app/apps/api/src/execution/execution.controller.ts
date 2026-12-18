@@ -1,4 +1,4 @@
-import {Body,Controller,Get,Inject,Param,Patch,Post,Query,Req} from '@nestjs/common';
+import {Body,Controller,Get,HttpCode,Inject,Param,Patch,Post,Query,Req} from '@nestjs/common';
 import {Request} from 'express';
 import {FeaturesService} from '../features';
 import {CardExecutionService} from './execution.service';
@@ -11,6 +11,8 @@ export class CardExecutionController {
   private assertAvailable(){assertAiCodeDevelopmentAllowed(orbitContextRuntime)}
   @Get('execution/catalog') catalog(@Req() r:Request,@Query('project_id') id?:string,@Query('board_id') boardId?:string,@Query('include_context') includeContext?:string){this.assertAvailable();return this.service.catalog(this.features.user(r),id,boardId,includeContext==='true')}
   @Get('cards/:id/execution/knowledge-impact') knowledgeImpact(@Req() r:Request,@Param('id') id:string,@Query('source_id') sourceId?:string){this.assertAvailable();return this.service.knowledgeImpact(id,this.features.user(r),sourceId)}
+  @HttpCode(200)
+  @Post('cards/:id/execution/knowledge-history') knowledgeHistory(@Req() r:Request,@Param('id') id:string,@Body() body:unknown){this.assertAvailable();return this.service.knowledgeHistory(id,this.features.user(r),body)}
   @Get('cards/:id/execution/knowledge-consistency') knowledgeConsistency(@Req() r:Request,@Param('id') id:string,@Query('run_id') runId?:string){this.assertAvailable();return this.service.knowledgeConsistency(id,this.features.user(r),runId)}
   @Post('cards/:id/execution/knowledge-consistency') reconcileKnowledge(@Req() r:Request,@Param('id') id:string,@Body() body:unknown){this.assertAvailable();return this.service.reconcileKnowledgeConsistency(id,this.features.user(r),body)}
   @Get('cards/:id/execution') details(@Req() r:Request,@Param('id') id:string){this.assertAvailable();return this.service.details(id,this.features.user(r))}

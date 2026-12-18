@@ -1,53 +1,19 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-18T14:26:57.256089+00:00",
+  "capturedAt": "2026-12-18T19:06:00.004789+00:00",
   "matrix": "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
   "assessment": "Classificação de estratégia para fechamento de sub-requisitos, não estimativa ponderada de esforço nem garantia de consumo de tokens. A revisão técnica ainda é necessária nos itens determinísticos; resultados somente serão validados por evidência real. As seções principais podem conter outras condições que não se reduzem aos sub-requisitos.",
   "totalSubRequirements": 104,
-  "alreadyValidated": 90,
-  "remaining": 14,
+  "alreadyValidated": 95,
+  "remaining": 9,
   "counts": {
-    "predominantly-deterministic": 8,
-    "external-semantic": 2,
+    "predominantly-deterministic": 5,
+    "external-semantic": 0,
     "mixed": 4
   },
-  "remainingDeterministicPercent": 57.1,
-  "conditionalValidatedPercent": 94.2,
+  "remainingDeterministicPercent": 55.6,
+  "conditionalValidatedPercent": 96.2,
   "items": [
-    {
-      "id": "15.7",
-      "title": "Knowledge Bridge",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Completar consumo pelos demais componentes.",
-      "batch": "context-governance"
-    },
-    {
-      "id": "16.2",
-      "title": "Semantic Retrieval",
-      "status": "PARCIAL",
-      "classification": "external-semantic",
-      "reason": "Prova de recuperação semântica com provedor configurado e autorizado.",
-      "remaining": "Provedor local experimental efetuou inferência real; homologação ainda requer validar a qualidade, o host autorizado e o cache PostgreSQL. Integração permanece opt-in e migration 326 não aplicada."
-    },
-    {
-      "id": "16.3",
-      "title": "Hybrid RAG",
-      "status": "PARCIAL",
-      "classification": "external-semantic",
-      "reason": "Qualidade e seletividade com embeddings reais; testes sintéticos não substituem esse critério.",
-      "remaining": "Amostra portuguesa com embeddings locais acertou 2 de 3 consultas no primeiro resultado; ampliar avaliação e calibrar seletividade. Recuperação dinâmica do Bridge permanece lexical-relacional."
-    },
-    {
-      "id": "16.4",
-      "title": "Versioned RAG",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Consulta explícita de histórico e vigência em todos os consumidores.",
-      "batch": "retrieval-governance"
-    },
     {
       "id": "16.6",
       "title": "Context Graph",
@@ -55,15 +21,6 @@
       "classification": "mixed",
       "reason": "Relações estáticas podem ser extraídas; relações de domínio exigem interpretação.",
       "remaining": "Integrar relações semânticas e demais domínios ainda não declarados; dependências dinâmicas e eventos externos requerem outras evidências."
-    },
-    {
-      "id": "39.7",
-      "title": "Reutilização operacional",
-      "status": "PARCIAL",
-      "classification": "predominantly-deterministic",
-      "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Completar consumo efetivo pelos demais componentes enumerados.",
-      "batch": "knowledge-governance"
     },
     {
       "id": "44.3",
@@ -135,5 +92,5 @@
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-18T17:30:19.918221+00:00"
+  "updatedAt": "2026-12-18T19:06:00.004789+00:00"
 }

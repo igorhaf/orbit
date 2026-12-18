@@ -1,6 +1,6 @@
 # Catálogo funcional · prod
 
-Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.129. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.139. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/prod/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -43,7 +43,7 @@ Versão 1.1.0 · active. Quadros, listas, cartões, movimentação e colaboraç�
 Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/cards.plugin.ts:21.
 Capacidades Consultar cartões (read) [boards.read]; Editar cartões (write) [boards.write].
 Interfaces declaradas Gestão de negócio.
-Rotas de propriedade declarada observadas 126; exemplos DELETE /boards/:boardId/custom-fields/:id; DELETE /boards/:id; DELETE /boards/:id/background; DELETE /boards/:id/members/:memberId. As decisões detalhadas pertencem ao inventário de rota.
+Rotas de propriedade declarada observadas 127; exemplos DELETE /boards/:boardId/custom-fields/:id; DELETE /boards/:id; DELETE /boards/:id/background; DELETE /boards/:id/members/:memberId. As decisões detalhadas pertencem ao inventário de rota.
 
 ## codex-ide · Codex na Orbita
 
@@ -305,7 +305,7 @@ A operação de provisionamento consulta a API de Workspace e recebe o identific
 
 ### conhecimento-de-dependencias
 
-A captura de conhecimento da demanda usa as dependências persistidas e a revisão atual. O grafo alcança dependências transitivas autorizadas do mesmo produto e Grupo, conserva a revisão capturada e observa critérios técnicos e a última execução do próprio ator no projeto. Vínculos informativos constituem folhas. Vínculos explícitos de outro produto no mesmo Grupo entregam referências de identidade e revisão. O Context Engine e o Bridge revalidam a captura antes de liberar o material recuperado. Fontes packages/orbit-cards/src/cards-dependencies.ts:73; packages/orbit-cards/src/cards-dependencies.ts:192; packages/orbit-core/src/execution/project-registry.ts:152; packages/orbit-core/src/execution/knowledge-host.ts:118.
+A captura de conhecimento da demanda usa as dependências persistidas e a revisão atual. O grafo alcança dependências transitivas autorizadas do mesmo produto e Grupo, conserva a revisão capturada e observa critérios técnicos e a última execução do próprio ator no projeto. Vínculos informativos constituem folhas. Vínculos explícitos de outro produto no mesmo Grupo entregam referências de identidade e revisão. O Context Engine e o Bridge revalidam a captura antes de liberar o material recuperado. Fontes packages/orbit-cards/src/cards-dependencies.ts:73; packages/orbit-cards/src/cards-dependencies.ts:192; packages/orbit-core/src/execution/project-registry.ts:152; packages/orbit-core/src/execution/knowledge-host.ts:161.
 
 ### revisao-editorial-descobertas
 
@@ -314,4 +314,16 @@ A promoção de uma descoberta de execução exige política editorial vigente, 
 ### observabilidade-trafego-conexoes
 
 O OAM associa medições a relações arquiteturais por recibos persistidos de fronteira. A agregação respeita produto, Card, quadro, execução, componente, modelo, agente e janela. Bytes desconhecidos permanecem nulos, e eventos de componentes adjacentes não comprovam uma transferência. O Workspace apresenta histórico das conexões e dos componentes, com separação da amostra de eventos e contadores por janela. Fontes packages/orbit-observability/src/contract.ts:333; workspace/app/apps/api/src/architecture-observability.ts:32; workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx:66.
+
+### recuperacao-semantica-autorizada
+
+A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo. Fontes packages/orbit-core/src/plugins/ai/embeddings.ts:10; packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts:100; packages/orbit-core/src/execution/knowledge-host.ts:227; packages/orbit-core/src/execution/knowledge-bridge.ts:53.
+
+### historico-conhecimento-versionado
+
+O histórico de conhecimento técnico exige referência autorizada e revisão ou digest exato. A API do Card admite recuperar a versão capturada por execução do próprio ator, incluindo Cards arquivados, com associação ao projeto e revisão. O Bridge exige concessão histórica capturada, reautorização e limites de resposta. As declarações revisadas mantêm proveniência e validade atual não reavaliada; a recuperação vigente conserva seus próprios critérios. Fontes packages/orbit-core/src/execution/knowledge-host.ts:185; packages/orbit-core/src/execution/execution.service.ts:182; packages/orbit-core/src/execution/execution.controller.ts:15; packages/orbit-core/src/execution/context-bridge-mcp.ts:21.
+
+### resolucao-agente-conhecimento-revisado
+
+Uma regra determinística de seleção de agente pode exigir registro OKE vigente, expressamente autorizado pelo projeto, e termos das declarações revisadas. Seleção manual e agente já vinculado à revisão mantêm precedência. O registro não concede permissões nem seleciona agentes não registrados. A escolha captura identidade, revisão, hashes e fonte obrigatória; mudanças durante a preparação ou execução exigem reconciliação. Fontes packages/orbit-core/src/execution/agent-resolution-policy.ts:6; packages/orbit-core/src/execution/agent-resolution.ts:112; packages/orbit-core/src/execution/knowledge-host.ts:72; packages/orbit-core/src/execution/execution-decision.ts:26.
 

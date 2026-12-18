@@ -4,6 +4,8 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { buildKnowledgeRecord, persistKnowledgeRecord } from './knowledge-reconciliation.mjs';
 import { catalogRuntime, diagnosePlugins, buildCatalog, analyzeImpact, dependencyInventory, execute } from './catalog.mjs';
 
 function fixture(t) {
@@ -21,6 +23,21 @@ function fixture(t) {
   };
   return { root, write, runtime };
 }
+
+test('impact includes reviewed OKE dependencies and detects stale evidence without emitting statements',async t=>{
+  const {root,write,runtime}=fixture(t),dev=runtime(),path='docs/rule.md',body='Current rule.';
+  const context={root,config:{runtimes:[dev],sharedPackages:[]}};
+  write(path,body);
+  const record=buildKnowledgeRecord({runtime:'shared',key:'fixture',category:'engineering',delivery:null,baseline:null,sources:[{path,hash:createHash('sha256').update(body).digest('hex')}],context:[],statements:['Reviewed proprietary statement.']},null,'2026-12-18T00:00:00.000Z');
+  persistKnowledgeRecord(root,record);
+  const current=await execute('impact',['--files',path],context);
+  assert.equal(current.knowledgeImpact.status,'observed');assert.equal(current.knowledgeImpact.records[0].digest,record.digest);assert.equal(current.knowledgeImpact.records[0].status,'current');
+  assert.deepEqual(current.knowledgeImpact.records[0].affectedSources,[{path,status:'current',impact:'direct'}]);
+  assert.doesNotMatch(JSON.stringify(current.knowledgeImpact),/Reviewed proprietary statement/);
+  write(path,'Changed rule.');
+  const changed=await execute('impact',['--files',path],context);
+  assert.equal(changed.knowledgeImpact.records[0].status,'stale');assert.equal(changed.knowledgeImpact.records[0].reviewRequired,true);
+});
 
 test('catalog resolves factory parameters, class metadata, helpers, imports and capability permissions without executing source', t => {
   const { root, write, runtime } = fixture(t), dev = runtime();

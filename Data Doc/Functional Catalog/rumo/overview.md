@@ -1,6 +1,6 @@
 # Catálogo funcional · rumo
 
-Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.129. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.139. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/rumo/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -51,7 +51,7 @@ Versão 1.1.0 · active. Quadros, listas, cartões, movimentação e colaboraç�
 Dependências nenhuma declarada.  Fonte products/rumo/app/apps/api/src/plugins/cards.plugin.ts:21.
 Capacidades Consultar cartões (read) [boards.read]; Editar cartões (write) [boards.write].
 Interfaces declaradas Gestão de negócio.
-Rotas de propriedade declarada observadas 146; exemplos DELETE /boards/:boardId/custom-fields/:id; DELETE /boards/:id; DELETE /boards/:id/background; DELETE /boards/:id/labels/:labelId. As decisões detalhadas pertencem ao inventário de rota.
+Rotas de propriedade declarada observadas 147; exemplos DELETE /boards/:boardId/custom-fields/:id; DELETE /boards/:id; DELETE /boards/:id/background; DELETE /boards/:id/labels/:labelId. As decisões detalhadas pertencem ao inventário de rota.
 
 ## compliance · Declarações e conflitos
 
@@ -333,4 +333,8 @@ As conversas nutricionais e financeiras usam envelopes protegidos por campo. A s
 ### revisao-editorial-descobertas
 
 A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado. Fontes packages/orbit-core/src/execution/discovery-review-access-host.ts:46; packages/orbit-core/src/execution/discovery-review-access-host.ts:61; packages/orbit-core/src/execution/discovery-review-runtime.ts:72; packages/orbit-core/src/execution/discovery-review-runtime.ts:91; packages/orbit-core/src/execution/discovery-review-repository.ts:105.
+
+### embeddings-locais-assistivos
+
+O provedor semântico configurado como local aceita apenas endpoint loopback autenticado, usa modelo e dimensão fixados, aplica limiares de confiança e mantém o cache de vetores segregado por Grupo, plugin e coleção. A seleção semântica de agentes exige margem de confiança. Fontes packages/orbit-core/src/plugins/ai/embeddings.ts:10; packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts:100; packages/orbit-core/src/plugins/ai/agent-suggestion.ts:30.
 

@@ -9,6 +9,14 @@ agents:
   - forge-reviewer
   - developer
   - qa
+agent_resolution:
+  rules:
+    - agent: forge-reviewer
+      action: review-code
+      keywords: [governança, contexto]
+      knowledge:
+        reference: shared/context-governance
+        terms: [Bridge, autorização]
 skills:
   - implement-feature
   - create-tests

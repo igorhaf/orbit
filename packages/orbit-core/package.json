@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.130",
+  "version": "1.19.140",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -784,6 +784,10 @@
       {
         "source": "src/execution/knowledge-record-host.ts",
         "target": "apps/api/src/execution/knowledge-record-host.ts"
+      },
+      {
+        "source": "src/execution/knowledge-history-contract.ts",
+        "target": "apps/api/src/execution/knowledge-history-contract.ts"
       },
       {
         "source": "src/execution/knowledge-retrieval.spec.ts",

@@ -23,7 +23,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -1075,14 +1075,14 @@
       "parent": "core",
       "responsibility": "Materializar produtos mínimos a partir da fonte canônica.",
       "interface": {
-        "input": "Versões Core/UI e definição de produto",
-        "output": "Projeto inicial e manifestos"
+        "input": "Versões Core/UI, definição de produto e registro revisado do template",
+        "output": "Projeto inicial e manifestos com proveniência"
       },
       "children": [],
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/scaffold",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -1091,13 +1091,19 @@
           "rumo"
         ]
       },
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/scaffold/product-manifest.json",
+        "tools/orbit/generate.mjs",
+        "tools/orbit/knowledge-reconciliation.mjs"
+      ],
       "fundamentalRules": [
         "Preservar contratos agnósticos de produto e regras de negócio nos módulos proprietários.",
         "Usar versões e fronteiras compartilhadas com compatibilidade explícita."
       ],
-      "dependencyCoverage": "not-mapped",
-      "dependencies": [],
+      "dependencyCoverage": "declared-subset",
+      "dependencies": [
+        "knowledge_records"
+      ],
       "codeDependencyEvidence": {
         "source": "packages/orbit-core/scaffold",
         "files": 8,
@@ -1202,7 +1208,8 @@
         "sourceFingerprint": "9769efc6f8e2577b77cf25e056a0a6f9d52e9c4e859f94e2cdc920f4c4f0f760"
       },
       "incoming": [
-        "core"
+        "core",
+        "knowledge_records"
       ],
       "outgoing": [
         "products",
@@ -1210,12 +1217,17 @@
       ],
       "validationEvidence": [
         "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
       ],
       "history": [
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -1256,8 +1268,10 @@
         "Preservar contratos agnósticos de produto e regras de negócio nos módulos proprietários.",
         "Usar versões e fronteiras compartilhadas com compatibilidade explícita."
       ],
-      "dependencyCoverage": "not-mapped",
-      "dependencies": [],
+      "dependencyCoverage": "declared-subset",
+      "dependencies": [
+        "diff"
+      ],
       "codeDependencyEvidence": {
         "source": "tools/orbit/core-environment.mjs",
         "files": 1,
@@ -1339,6 +1353,7 @@
         "Data Doc/GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json",
         "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
         "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
+        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
       ],
       "history": [
@@ -1353,6 +1368,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -2159,7 +2178,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/dev-watch-core.mjs",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -2914,7 +2933,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -4539,7 +4558,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -4800,7 +4819,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/card-versions.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -5249,6 +5268,7 @@
         "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
         "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+        "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json"
       ],
       "history": [
@@ -5271,6 +5291,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -6062,7 +6086,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/project-registry.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -6290,7 +6314,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/context-builder.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -6483,7 +6507,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/context-compiler.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -6669,7 +6693,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/operational-memory.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -6869,7 +6893,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/context-retention.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -7034,7 +7058,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/discovery-journal-host.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -7254,7 +7278,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -7509,7 +7533,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/sql/migrations/160_context_manifests.sql",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -7641,7 +7665,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -7814,8 +7838,8 @@
       "id": "semantic",
       "label": "Semantic Retrieval",
       "acronym": null,
-      "status": "partial",
-      "evidence": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "status": "implemented",
+      "evidence": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
       "parent": "hybrid",
       "responsibility": "Recuperar por similaridade semântica quando disponível e apropriada.",
       "interface": {
@@ -7825,9 +7849,9 @@
       "children": [],
       "ownership": {
         "module": "@orbit/core-source",
-        "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-        "version": "1.19.129",
-        "runtime": "dev",
+        "source": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
+        "version": "1.19.139",
+        "runtime": null,
         "projectedTo": [
           "dev",
           "prod",
@@ -7838,7 +7862,9 @@
       "contracts": [
         "packages/orbit-core/src/execution/knowledge-host.ts",
         "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
-        "packages/orbit-core/src/plugins/ai/embeddings.ts"
+        "packages/orbit-core/src/plugins/ai/embeddings.ts",
+        "packages/orbit-core/sql/migrations/326_embedding_model_identity.sql",
+        "tools/orbit/local-embeddings.mjs"
       ],
       "fundamentalRules": [
         "Recuperar de forma seletiva, versionada e escopada; preservar proveniência e limitações.",
@@ -7986,8 +8012,8 @@
       "id": "hybrid",
       "label": "Hybrid RAG",
       "acronym": "RAG",
-      "status": "partial",
-      "evidence": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "status": "implemented",
+      "evidence": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
       "parent": "ce",
       "responsibility": "Combinar estratégias de recuperação progressivamente.",
       "interface": {
@@ -8003,8 +8029,8 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-        "version": "1.19.129",
-        "runtime": "dev",
+        "version": "1.19.139",
+        "runtime": null,
         "projectedTo": [
           "dev",
           "prod",
@@ -8013,7 +8039,10 @@
         ]
       },
       "contracts": [
-        "packages/orbit-core/src/execution/knowledge-retrieval.ts"
+        "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+        "packages/orbit-core/src/execution/knowledge-host.ts",
+        "packages/orbit-core/src/execution/knowledge-bridge.ts",
+        "packages/orbit-core/src/execution/context-bridge.ts"
       ],
       "fundamentalRules": [
         "Recuperar de forma seletiva, versionada e escopada; preservar proveniência e limitações.",
@@ -8169,8 +8198,8 @@
       "id": "versioned",
       "label": "Versioned RAG",
       "acronym": null,
-      "status": "partial",
-      "evidence": "forge/app/apps/api/src/execution/context-manifest.ts",
+      "status": "implemented",
+      "evidence": "packages/orbit-core/src/execution/knowledge-record-host.ts",
       "parent": "hybrid",
       "responsibility": "Preservar versão e vigência das referências recuperadas.",
       "interface": {
@@ -8180,9 +8209,9 @@
       "children": [],
       "ownership": {
         "module": "@orbit/core-source",
-        "source": "packages/orbit-core/src/execution/context-manifest.ts",
-        "version": "1.19.129",
-        "runtime": "dev",
+        "source": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+        "version": "1.19.139",
+        "runtime": null,
         "projectedTo": [
           "dev",
           "prod",
@@ -8190,7 +8219,14 @@
           "rumo"
         ]
       },
-      "contracts": [],
+      "contracts": [
+        "packages/orbit-core/src/execution/knowledge-history-contract.ts",
+        "packages/orbit-core/src/execution/knowledge-record-host.ts",
+        "packages/orbit-core/src/execution/knowledge-record-contract.js",
+        "packages/orbit-core/src/execution/execution.service.ts",
+        "packages/orbit-core/src/execution/execution.controller.ts",
+        "tools/orbit/knowledge.mjs"
+      ],
       "fundamentalRules": [
         "Recuperar de forma seletiva, versionada e escopada; preservar proveniência e limitações.",
         "Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada.",
@@ -8296,9 +8332,14 @@
         "ce"
       ],
       "validationEvidence": [
+        "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json"
       ],
       "history": [
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json"
+        },
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json"
@@ -8327,7 +8368,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-graph.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -8488,7 +8529,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-host.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -8684,7 +8725,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-graph.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -8831,7 +8872,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -8998,7 +9039,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/context-manifest.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -9151,7 +9192,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/context-bridge.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -9161,7 +9202,10 @@
         ]
       },
       "contracts": [
-        "packages/orbit-core/src/execution/context-bridge.ts"
+        "packages/orbit-core/src/execution/context-bridge.ts",
+        "packages/orbit-core/src/execution/knowledge-bridge.ts",
+        "packages/orbit-core/src/execution/context-bridge-host.ts",
+        "packages/orbit-core/src/execution/context-bridge-mcp.ts"
       ],
       "fundamentalRules": [
         "Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada.",
@@ -9289,6 +9333,7 @@
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
+        "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json"
       ],
       "history": [
@@ -9303,6 +9348,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -9332,7 +9381,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/codex-context-bridge.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -9447,9 +9496,14 @@
         "agent_registry"
       ],
       "validationEvidence": [
+        "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json"
       ],
       "history": [
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json"
+        },
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json"
@@ -9476,7 +9530,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/project-registry.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -9642,8 +9696,8 @@
       "parent": "orchestrator",
       "responsibility": "Resolver o agente autorizado por estratégia.",
       "interface": {
-        "input": "Demanda, regras e candidatos",
-        "output": "Agente e estratégia escolhida"
+        "input": "Demanda, regras, candidatos e conhecimento revisado autorizado",
+        "output": "Agente, estratégia e evidências da escolha"
       },
       "children": [
         "manual",
@@ -9657,7 +9711,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/agent-resolution.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -9667,15 +9721,19 @@
         ]
       },
       "contracts": [
-        "packages/orbit-core/src/execution/agent-resolution.ts"
+        "packages/orbit-core/src/execution/agent-resolution.ts",
+        "packages/orbit-core/src/execution/agent-resolution-policy.ts",
+        "packages/orbit-core/src/execution/knowledge-host.ts"
       ],
       "fundamentalRules": [
         "Resolver agente por critérios e permissões explícitos, registrar a decisão e aplicar fallback controlado.",
         "Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação.",
         "Isolar execução, configuração, banco e validação de desenvolvimento."
       ],
-      "dependencyCoverage": "not-mapped",
-      "dependencies": [],
+      "dependencyCoverage": "declared-subset",
+      "dependencies": [
+        "knowledge_record_host"
+      ],
       "codeDependencyEvidence": {
         "source": "packages/orbit-core/src/execution/agent-resolution.ts",
         "files": 1,
@@ -9793,6 +9851,7 @@
       "incoming": [
         "workspace_cards",
         "pcr",
+        "knowledge_record_host",
         "cc",
         "acceptance",
         "manual",
@@ -9809,12 +9868,17 @@
       ],
       "validationEvidence": [
         "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
+        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json"
       ],
       "history": [
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -9844,7 +9908,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/model-router.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -10018,7 +10082,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/token-budget.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -10170,7 +10234,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/context-compiler.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -10733,7 +10797,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/delivery/runner.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -11278,8 +11342,8 @@
       "parent": "cli",
       "responsibility": "Identificar alterações e impactos no código.",
       "interface": {
-        "input": "Diff e referências Git",
-        "output": "Arquivos, impactos e evidências"
+        "input": "Diff, referências Git e registros OKE",
+        "output": "Arquivos, dependências, impacto em conhecimento e evidências"
       },
       "children": [],
       "ownership": {
@@ -11289,13 +11353,18 @@
         "runtime": null,
         "projectedTo": []
       },
-      "contracts": [],
+      "contracts": [
+        "tools/orbit/catalog.mjs",
+        "tools/orbit/consistency.mjs"
+      ],
       "fundamentalRules": [
         "Priorizar automações determinísticas, escopos explícitos e evidências reprodutíveis.",
         "Preservar alterações existentes; operações de escrita exigem escopo autorizado."
       ],
-      "dependencyCoverage": "not-mapped",
-      "dependencies": [],
+      "dependencyCoverage": "declared-subset",
+      "dependencies": [
+        "knowledge_records"
+      ],
       "codeDependencyEvidence": {
         "source": "tools/orbit",
         "files": 65,
@@ -11415,6 +11484,7 @@
       "incoming": [
         "tools",
         "projection",
+        "knowledge_records",
         "codex"
       ],
       "outgoing": [
@@ -11430,6 +11500,7 @@
         "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json"
       ],
       "history": [
@@ -11452,6 +11523,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -11481,7 +11556,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/git/integration-gate.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -11491,13 +11566,17 @@
         ]
       },
       "contracts": [
-        "packages/orbit-core/src/git/integration-gate.ts"
+        "packages/orbit-core/src/git/integration-gate.ts",
+        "tools/orbit/integration-gate.mjs"
       ],
       "fundamentalRules": [
         "Isolar execução, configuração, banco e validação de desenvolvimento."
       ],
-      "dependencyCoverage": "not-mapped",
-      "dependencies": [],
+      "dependencyCoverage": "declared-subset",
+      "dependencies": [
+        "pce",
+        "knowledge_records"
+      ],
       "codeDependencyEvidence": {
         "source": "packages/orbit-core/src/git/integration-gate.ts",
         "files": 1,
@@ -11601,7 +11680,8 @@
       "incoming": [
         "pce",
         "diff",
-        "validation"
+        "validation",
+        "knowledge_records"
       ],
       "outgoing": [
         "git"
@@ -11609,6 +11689,7 @@
       "validationEvidence": [
         "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
         "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
+        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json"
       ],
       "history": [
@@ -11619,6 +11700,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -12057,7 +12142,11 @@
       "outgoing": [
         "pce",
         "knowledge_record_host",
-        "oke"
+        "oke",
+        "scaffold",
+        "diff",
+        "gate",
+        "architecture"
       ],
       "validationEvidence": [
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
@@ -12099,7 +12188,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-record-host.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -12222,11 +12311,14 @@
         "knowledge_records"
       ],
       "outgoing": [
-        "ce"
+        "ce",
+        "arp"
       ],
       "validationEvidence": [
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
+        "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json",
+        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json"
       ],
       "history": [
@@ -12237,6 +12329,14 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -12396,6 +12496,8 @@
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
         "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
+        "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json",
+        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json"
       ],
       "history": [
@@ -12429,6 +12531,14 @@
         },
         {
           "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json"
         }
       ],
@@ -12459,14 +12569,19 @@
         "runtime": null,
         "projectedTo": []
       },
-      "contracts": [],
+      "contracts": [
+        "tools/orbit/architecture/generate-diagrams.mjs",
+        "tools/orbit/knowledge-reconciliation.mjs"
+      ],
       "fundamentalRules": [
         "Manter conhecimento versionado e isolado por projeto, compatível com a fonte vigente e autoridade declarada.",
         "Priorizar automações determinísticas, escopos explícitos e evidências reprodutíveis.",
         "Preservar alterações existentes; operações de escrita exigem escopo autorizado."
       ],
-      "dependencyCoverage": "not-mapped",
-      "dependencies": [],
+      "dependencyCoverage": "declared-subset",
+      "dependencies": [
+        "knowledge_records"
+      ],
       "codeDependencyEvidence": {
         "source": "tools/orbit/architecture/registry.mjs",
         "files": 1,
@@ -12523,7 +12638,8 @@
         "sourceFingerprint": "9769efc6f8e2577b77cf25e056a0a6f9d52e9c4e859f94e2cdc920f4c4f0f760"
       },
       "incoming": [
-        "oke"
+        "oke",
+        "knowledge_records"
       ],
       "outgoing": [
         "oam"
@@ -12533,6 +12649,7 @@
         "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json"
       ],
@@ -12552,6 +12669,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -12800,7 +12921,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/workspace-run-repository.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -15922,7 +16043,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/contract.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -16359,7 +16480,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/db.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -16494,7 +16615,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/agent-resolution.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -16659,7 +16780,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/agent-resolution-policy.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -16806,7 +16927,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -16919,7 +17040,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/execution.service.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -17075,7 +17196,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/agent-resolution-policy.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -17222,7 +17343,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/agent-resolution.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -17919,7 +18040,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/card-versions.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -18308,7 +18429,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/contract.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -19144,7 +19265,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/vault/vault.plugin.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -19363,7 +19484,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/settings.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -19531,7 +19652,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/notifications.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -19936,7 +20057,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/calendar/calendar.service.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": "rumo",
         "projectedTo": [
           "dev",
@@ -20112,7 +20233,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/notebooks.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": "rumo",
         "projectedTo": [
           "dev",
@@ -20272,7 +20393,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/planner/planner.plugin.ts",
-        "version": "1.19.129",
+        "version": "1.19.139",
         "runtime": "rumo",
         "projectedTo": [
           "dev",
@@ -23379,6 +23500,7 @@
       "type": "architectural-flow",
       "views": [
         "context",
+        "agents",
         "knowledge",
         "attached_context"
       ],
@@ -23659,6 +23781,19 @@
     {
       "id": "pcr>arp",
       "from": "pcr",
+      "to": "arp",
+      "type": "architectural-flow",
+      "views": [
+        "agents"
+      ],
+      "instrumentation": {
+        "mode": "not-directly-mapped",
+        "measurement": null
+      }
+    },
+    {
+      "id": "knowledge_record_host>arp",
+      "from": "knowledge_record_host",
       "to": "arp",
       "type": "architectural-flow",
       "views": [
@@ -23969,6 +24104,7 @@
       "type": "architectural-flow",
       "views": [
         "integration",
+        "knowledge",
         "integrated"
       ],
       "instrumentation": {
@@ -24201,6 +24337,58 @@
       "views": [
         "knowledge",
         "attached_context"
+      ],
+      "instrumentation": {
+        "mode": "not-directly-mapped",
+        "measurement": null
+      }
+    },
+    {
+      "id": "knowledge_records>scaffold",
+      "from": "knowledge_records",
+      "to": "scaffold",
+      "type": "architectural-flow",
+      "views": [
+        "knowledge"
+      ],
+      "instrumentation": {
+        "mode": "not-directly-mapped",
+        "measurement": null
+      }
+    },
+    {
+      "id": "knowledge_records>diff",
+      "from": "knowledge_records",
+      "to": "diff",
+      "type": "architectural-flow",
+      "views": [
+        "knowledge"
+      ],
+      "instrumentation": {
+        "mode": "not-directly-mapped",
+        "measurement": null
+      }
+    },
+    {
+      "id": "knowledge_records>gate",
+      "from": "knowledge_records",
+      "to": "gate",
+      "type": "architectural-flow",
+      "views": [
+        "knowledge"
+      ],
+      "instrumentation": {
+        "mode": "not-directly-mapped",
+        "measurement": null
+      }
+    },
+    {
+      "id": "knowledge_records>architecture",
+      "from": "knowledge_records",
+      "to": "architecture",
+      "type": "architectural-flow",
+      "views": [
+        "knowledge"
       ],
       "instrumentation": {
         "mode": "not-directly-mapped",
@@ -25975,6 +26163,11 @@
           "arp"
         ],
         [
+          "knowledge_records",
+          "knowledge_record_host",
+          "arp"
+        ],
+        [
           "workspace",
           "operational_agents"
         ],
@@ -26126,6 +26319,23 @@
           "discovery_review",
           "oke",
           "pcr"
+        ],
+        [
+          "knowledge_records",
+          "scaffold"
+        ],
+        [
+          "knowledge_records",
+          "diff",
+          "validation"
+        ],
+        [
+          "knowledge_records",
+          "gate"
+        ],
+        [
+          "knowledge_records",
+          "architecture"
         ]
       ]
     },

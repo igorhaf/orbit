@@ -4,7 +4,7 @@ import {mkdtemp,mkdir,writeFile,readFile,rm,unlink,symlink} from 'node:fs/promis
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {ProjectRegistry,type ProjectKnowledgeProvider} from './project-registry';
-import {inspectKnowledgeGraph,prepareKnowledgeCandidates,revalidateKnowledgeCandidates,knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge} from './knowledge-host';
+import {inspectKnowledgeGraph,prepareKnowledgeCandidates,revalidateKnowledgeCandidates,knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge,searchAuthorizedHistoricalKnowledge,reviewedAgentKnowledge,withAgentKnowledgeSource} from './knowledge-host';
 import {defaultKnowledgeRetrievalPolicy} from './knowledge-retrieval';
 import {defaultContextCompilerPolicy,compileContext} from './context-compiler';
 import {createContextManifest,hashContextText} from './context-manifest';
@@ -41,6 +41,28 @@ test('R9/R10 full catalog modification and removal invalidate prior snapshot',as
 });
 test('R11/R14 project authorization is rechecked rather than inferred from catalog cache',async()=>{
  const f=await fixture();try{const catalog=await prepareKnowledgeCandidates(f.options);f.state.authorized=false;await assert.rejects(()=>revalidateKnowledgeCandidates(f.options,catalog),/sem acesso/);await assert.rejects(()=>prepareKnowledgeCandidates({...f.options,user:'other'}),/sem acesso/)}finally{await f.cleanup()}
+});
+
+test('agent rules use only current authorized reviewed statements and capture their source without text',async()=>{
+ const f=await fixture('knowledge_retrieval:\n  records: [shared/agenda]\n');
+ try{
+  const path='docs/reference.md',directory=join(f.root,knowledgeRecordContract.recordDirectory('shared','agenda'));
+  await mkdir(directory,{recursive:true});
+  const record=knowledgeRecordContract.buildKnowledgeRecord({runtime:'shared',key:'agenda',category:'engineering',delivery:{milestone:'fixture'},baseline:{},sources:[{path,hash:hashContextText(await readFile(join(f.root,path),'utf8'))}],context:[],statements:['Calendário de recuperação autorizado para turmas.']},undefined,'2026-12-17T00:00:00Z');
+  await writeFile(join(directory,record.digest+'.json'),JSON.stringify(record,null,2)+'\n');
+  const selector={reference:'shared/agenda',terms:['CALENDÁRIO','autorizado']};
+  const proof=await reviewedAgentKnowledge(f.options,selector);assert.ok(proof);assert.equal(proof.digest,record.digest);assert.equal(proof.revision,1);assert.doesNotMatch(JSON.stringify(proof),/Calendário/);
+  assert.equal(await reviewedAgentKnowledge(f.options,{...selector,terms:['não presente']}),null);
+  assert.equal(await reviewedAgentKnowledge(f.options,{...selector,reference:'shared/undeclared'}),null);
+  assert.equal(await reviewedAgentKnowledge({...f.options,permissions:[]},selector),null);
+  const sources=await withAgentKnowledgeSource(f.options,[],proof);assert.equal(sources.length,1);assert.equal(sources[0].required,true);assert.equal(sources[0].provenance?.knowledgeRecordDigest,record.digest);
+  assert.equal((await withAgentKnowledgeSource(f.options,sources,proof)).length,1);
+  await assert.rejects(()=>withAgentKnowledgeSource({...f.options,permissions:[]},sources,proof),/mudou ou não está vigente/);
+  f.state.authorized=false;await assert.rejects(()=>withAgentKnowledgeSource(f.options,sources,proof),/sem acesso/);f.state.authorized=true;
+  await writeFile(join(f.root,path),'Source changed.');
+  assert.equal(await reviewedAgentKnowledge(f.options,selector),null);
+  await assert.rejects(()=>withAgentKnowledgeSource(f.options,sources,proof),/mudou ou não está vigente/);
+ }finally{await f.cleanup()}
 });
 test('R12/R13 catalog provenance records host project and workspace without shared actor authorization',async()=>{
  const f=await fixture();try{const first=await prepareKnowledgeCandidates(f.options),other=await prepareKnowledgeCandidates({...f.options,workspaceId:'other-workspace'});assert.notEqual(first.catalogHash,other.catalogHash);assert.ok(other.candidates.every(c=>c.source.scope.workspaceId==='other-workspace'));await assert.rejects(()=>prepareProjectKnowledge({...f.options,scope:{...f.identity,projectId:'other-product'},compilerPolicy:defaultContextCompilerPolicy(),policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',title:'Calendário',description:'Turmas',card_revision:1}}),/Identidade/)}finally{await f.cleanup()}
@@ -97,12 +119,22 @@ test('reviewed records enter the compiler and revalidation follows current sourc
   assert.throws(()=>reviewedKnowledgeProvenance(initialReview,1),/comprovada/);
   await writeFile(join(f.root,source),'Referência atualizada.\n'.repeat(4000));
   assert.equal((await prepareKnowledgeCandidates(f.options)).candidates.length,0);
+  const historicalRequest={reference:'shared/agenda',revision:1,query:'recuperação',limit:2};
+  const historical=await searchAuthorizedHistoricalKnowledge(f.options,historicalRequest);
+  assert.equal(historical.mode,'historical-reference-only');assert.equal(historical.validity,'not-revalidated');assert.equal(historical.digest,first.digest);
+  assert.match(historical.results[0].text,/Calendário de recuperação revisado/);
+  assert.equal(historical.trust,'historical');
+  await assert.rejects(()=>searchAuthorizedHistoricalKnowledge({...f.options,permissions:[]},historicalRequest),/catálogo autorizado/);
+  await assert.rejects(()=>searchAuthorizedHistoricalKnowledge(f.options,{...historicalRequest,reference:'shared/unconfigured'}),/catálogo autorizado/);
   const pendingReview=compareKnowledgeSelection({...reviewInput,currentSources:[]});
   assert.equal(pendingReview.status,'unavailable');
   assert.throws(()=>reviewedKnowledgeProvenance(pendingReview,1),/comprovada/);
   await assert.rejects(()=>revalidateKnowledgeCandidates(f.options,catalog),/mudou/);
   await assert.rejects(()=>f.projects.revalidateSelection(f.project,'actor',prepared.sources,{workspaceId:'workspace'}),/obsoleto/);
   const second=await publish('Calendário atualizado após reconciliação.',first);
+  const retrievedByDigest=await searchAuthorizedHistoricalKnowledge(f.options,{reference:'shared/agenda',digest:first.digest,query:'recuperação',limit:2});
+  assert.deepEqual(retrievedByDigest,historical);
+  await assert.rejects(()=>searchAuthorizedHistoricalKnowledge(f.options,{...historicalRequest,revision:3}),/indisponível/);
   const latest=await prepareKnowledgeCandidates(f.options);
   assert.equal(latest.candidates[0].source.provenance?.knowledgeRecordDigest,second.digest);
   const latestSources=latest.candidates.map(item=>item.source);
@@ -119,8 +151,12 @@ test('reviewed records enter the compiler and revalidation follows current sourc
   assert.equal(compareKnowledgeSelection({...reviewInput,manifest:selectedNone,currentSources:latestSources}).records.length,0);
   assert.ok(!latest.candidates[0].text.includes('recuperação revisado'));
   await assert.rejects(()=>f.projects.revalidateSelection(f.project,'actor',prepared.sources,{workspaceId:'workspace'}),/obsoleto/);
+  const firstPath=join(directory,first.digest+'.json'),raw=await readFile(firstPath,'utf8');
+  await writeFile(firstPath,raw.replace('  "statements": [','  "statements": [\n    "Injected unverifiable statement"\n  ],\n  "statements": ['));
+  await assert.rejects(()=>searchAuthorizedHistoricalKnowledge(f.options,historicalRequest),/statement lines differ/);
   await writeFile(join(directory,first.digest+'.json'),JSON.stringify({...first,statements:['alterado']}));
   await assert.rejects(()=>prepareKnowledgeCandidates(f.options),/record integrity/);
+  await assert.rejects(()=>searchAuthorizedHistoricalKnowledge(f.options,historicalRequest),/record integrity/);
  }finally{await f.cleanup();}
 });
 
@@ -198,6 +234,31 @@ test('functional catalog is retrieved only from the reviewed record of the curre
   await writeFile(join(f.root,source),'Fonte revisada posteriormente.');
   assert.equal((await prepareKnowledgeCandidates(f.options)).candidates.length,0);
   await assert.rejects(()=>f.projects.revalidateSelection(f.project,'actor',[overview.source],{workspaceId:'workspace'}),/obsoleto/);
+ }finally{await f.cleanup()}
+});
+
+test('functional entities, reviewed rule semantics and explicit document links share the authorized impact graph',async()=>{
+ const f=await fixture('knowledge_retrieval:\n  graph: true\n  functional_catalog: true\n  files: [docs/reference.md, docs/search.md]\n');
+ try{
+  const runtime=orbitContextRuntime,base=`Data Doc/Functional Catalog/${runtime}`,source='docs/reference.md',overview=base+'/overview.md',structured=base+'/catalog.json';
+  await writeFile(join(f.root,source),'# Regra\n[Agenda relacionada](search.md)');
+  const sha256=hashContextText(await readFile(join(f.root,source),'utf8'));
+  const catalog={schemaVersion:1,runtime,authority:'signed-runtime-catalog-and-source-declarations',plugins:[{id:'base',name:'Base',version:'1.0.0',status:'active',dependencies:[],source:{path:source,sha256}},{id:'extension',name:'Extensão',version:'2.0.0',status:'active',dependencies:['base'],parentPlugin:'base',source:{path:source,sha256}}],rules:[{id:'rule',status:'current',pluginIds:['extension'],statement:'Regra de consentimento revisada.',sources:[{path:source,sha256}]}]};
+  await mkdir(join(f.root,base),{recursive:true});await writeFile(join(f.root,overview),'Resumo funcional.');await writeFile(join(f.root,structured),JSON.stringify(catalog));
+  const record=knowledgeRecordContract.buildKnowledgeRecord({runtime,key:'functional-catalog',category:'functional',delivery:{milestone:'fixture'},baseline:{},sources:[{path:source,hash:sha256}],context:[{path:overview,hash:hashContextText('Resumo funcional.')},{path:structured,hash:hashContextText(JSON.stringify(catalog))}],statements:['Catálogo revisado.']},undefined,'2026-12-18T00:00:00Z');
+  const directory=join(f.root,knowledgeRecordContract.recordDirectory(runtime,'functional-catalog'));await mkdir(directory,{recursive:true});await writeFile(join(directory,record.digest+'.json'),JSON.stringify(record,null,2)+'\n');
+  const snapshot=await inspectKnowledgeGraph(f.options,`functional:${runtime}:rule:rule`);
+  assert.equal(snapshot.functionalGraph?.status,'current');assert.equal(snapshot.functionalGraph?.entities,3);
+  assert.ok(snapshot.impact.some(item=>item.sourceId===`functional:${runtime}:plugin:extension`));
+  assert.ok(!snapshot.impact.some(item=>item.sourceId===`functional:${runtime}:plugin:base`));
+  assert.ok(snapshot.graph?.edges.some(edge=>edge.origin==='source_reference'&&edge.from==='file:docs/reference.md'&&edge.to==='file:docs/search.md'));
+  assert.ok(snapshot.sources.some(source=>source.id===`functional:${runtime}:plugin:base`&&source.type==='functional_plugin'));
+  assert.doesNotMatch(JSON.stringify(snapshot),/Regra de consentimento revisada/);
+  const dependency=await inspectKnowledgeGraph(f.options,`functional:${runtime}:plugin:base`);
+  assert.ok(dependency.impact.some(item=>item.sourceId===`functional:${runtime}:plugin:extension`));
+  const reference=await inspectKnowledgeGraph(f.options,'file:docs/search.md');assert.ok(reference.related.some(item=>item.sourceId==='file:docs/reference.md'));assert.ok(!reference.impact.some(item=>item.sourceId==='file:docs/reference.md'));
+  const denied=await inspectKnowledgeGraph({...f.options,permissions:[]});assert.equal(denied.functionalGraph?.status,'unavailable');assert.ok(!denied.graph?.nodes.some(node=>node.anchorSourceId));
+  await writeFile(join(f.root,source),'Changed source.');await assert.rejects(()=>inspectKnowledgeGraph(f.options,`functional:${runtime}:rule:rule`),/não disponível/);
  }finally{await f.cleanup()}
 });
 

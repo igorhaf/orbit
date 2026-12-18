@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "runtime": "shared",
+      "key": "context-governance",
+      "path": "Data Doc/Knowledge Records/shared/context-governance/7aa40259e5b7e0b1fc66fd9800bf72273e0f75183770f4cf7dbd500c15ef09cd.json",
+      "revision": 9,
+      "digest": "7aa40259e5b7e0b1fc66fd9800bf72273e0f75183770f4cf7dbd500c15ef09cd"
+    },
+    {
+      "runtime": "shared",
+      "key": "scaffold-inventory",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/aab578d5d615921808ea97c71db884c33a5541e7c34af113fd57b416301f2dd1.json",
+      "revision": 10,
+      "digest": "aab578d5d615921808ea97c71db884c33a5541e7c34af113fd57b416301f2dd1"
+    },
+    {
+      "runtime": "shared",
+      "key": "plugin-generation-template",
+      "path": "Data Doc/Knowledge Records/shared/plugin-generation-template/31c919c3dc1582ebf7bf1e74a290aa5b32027f3393082116021efd798eaaaf19.json",
+      "revision": 1,
+      "digest": "31c919c3dc1582ebf7bf1e74a290aa5b32027f3393082116021efd798eaaaf19"
+    },
+    {
+      "runtime": "shared",
+      "key": "architecture-registry-and-scaffold",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/ed9e9ca5ac84dc735b5193982dc077ba84dcf843f17325b21de2b66817be9bc9.json",
+      "revision": 15,
+      "digest": "ed9e9ca5ac84dc735b5193982dc077ba84dcf843f17325b21de2b66817be9bc9",
+      "previousMilestoneRecord": {
+        "runtime": "shared",
+        "key": "architecture-registry-and-scaffold",
+        "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/8f9bf21ac520a433946cf3f530d028062686b7d607c6d0d01e962d55fb64ba5c.json",
+        "revision": 14,
+        "digest": "8f9bf21ac520a433946cf3f530d028062686b7d607c6d0d01e962d55fb64ba5c"
+      }
+    },
+    {
+      "runtime": "shared",
+      "key": "structural-diff",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/83ad3a9fad87db4620474bf84f22c591a0a3c2e0b9108e246160d72fae6febde.json",
+      "revision": 2,
+      "digest": "83ad3a9fad87db4620474bf84f22c591a0a3c2e0b9108e246160d72fae6febde"
+    },
+    {
+      "runtime": "shared",
+      "key": "integrated-execution-read",
+      "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/0288e294652cf90143e3926043755fa2f59f94867dfe58b4481ae1149e4ea8d9.json",
+      "revision": 4,
+      "digest": "0288e294652cf90143e3926043755fa2f59f94867dfe58b4481ae1149e4ea8d9"
+    },
+    {
+      "runtime": "shared",
+      "key": "knowledge-reconciliation",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/21702768c36b259a5534e7629d1327b4990ebd0898ad90d83f4777efa347a7e3.json",
+      "revision": 14,
+      "digest": "21702768c36b259a5534e7629d1327b4990ebd0898ad90d83f4777efa347a7e3"
+    },
+    {
+      "runtime": "shared",
+      "key": "deterministic-efficiency",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/343f5b2ffd2557bf1eaca373ecd02d632fdd880eac2e88ce180ba0b3be2db986.json",
+      "revision": 15,
+      "digest": "343f5b2ffd2557bf1eaca373ecd02d632fdd880eac2e88ce180ba0b3be2db986"
+    }
+  ],
+  "check": "passed"
+}

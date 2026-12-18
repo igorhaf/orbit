@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Activity, RefreshCw, Save, TriangleAlert } from 'lucide-react';
 import { api, Board, getToken, User } from '@/lib/api';
 import { AppHeader, WorkspaceSidebar } from '@/components/ui';
+import { ProductOperationsPanel, type ProductMonitoringSummary } from '@/components/product-operations-panel';
 
 type AlertProfile = {
   role_id: string;
@@ -26,6 +27,8 @@ type MonitoringSnapshot = {
   operationalMetrics: {
     window: string;
     aiEnabled?: boolean;
+    aiActivity?: ProductMonitoringSummary['aiActivity'];
+    agentOperations?: ProductMonitoringSummary['agentOperations'];
     queues: { status: string; byKindAndStatus: Array<{ kind: string; status: string; count: number; average_duration_ms: number }> };
     backups: { status: string; byKindAndStatus: Array<{ kind: string; status: string; count: number }> };
     blindedAccesses: { status: string; count: number };
@@ -155,7 +158,9 @@ export default function MonitoringPage() {
               <Metric label="E-mail de saída" value={metrics?.outboundMail.status === 'available' ? metrics.outboundMail.failures : 'Indisponível'} detail={`${metrics?.outboundMail.attempts ?? 0} tentativas · falhas na janela`}/>
             </section>
 
-            {metrics?.aiEnabled !== false && <section aria-label="Monitoramento do RAG" className="rounded-xl border border-[#dfe1e6] bg-white p-4 sm:p-5">
+            <ProductOperationsPanel monitoring={snapshot.operationalMetrics}/>
+
+            {metrics?.aiEnabled === true && <section aria-label="Monitoramento do RAG" className="rounded-xl border border-[#dfe1e6] bg-white p-4 sm:p-5">
               <div className="mb-4"><h2 className="text-lg font-bold">Recuperação de conhecimento (RAG)</h2><p className="text-sm text-[#626f86]">Atividade dos últimos {metrics?.rag.window ?? '30 dias'}. A tela mostra somente contagens agregadas; consultas, documentos e respostas não são exibidos.</p></div>
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 <Metric label="Recuperação em execuções" value={metrics?.rag.projectRetrieval.status === 'available' ? metrics.rag.projectRetrieval.retrievals : 'Indisponível'} detail={metrics?.rag.projectRetrieval.status === 'available' ? `${metrics.rag.projectRetrieval.matched} com resultado · ${metrics.rag.projectRetrieval.no_match} sem resultado · ${metrics.rag.projectRetrieval.selected_chunks} trechos selecionados` : 'Fonte de métricas indisponível neste banco'}/>

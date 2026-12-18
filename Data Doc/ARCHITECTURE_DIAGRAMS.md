@@ -262,7 +262,7 @@ flowchart LR
   knowledge_records["Registros versionados de conhecimento\n(implemented)"]
   knowledge_record_host["Recuperação de registros no contexto\n(implemented)"]
   context_retention["Knowledge Retention\n(implemented)"]
-  semantic["Semantic Retrieval\n(partial)"]
+  semantic["Semantic Retrieval\n(implemented)"]
   discovery_journal["Discovery Journal\n(implemented)"]
   discovery_review["Discovery Review\n(implemented)"]
   pcr --> ce
@@ -295,7 +295,7 @@ flowchart LR
   class knowledge_records implemented
   class knowledge_record_host implemented
   class context_retention implemented
-  class semantic partial
+  class semantic implemented
   class discovery_journal implemented
   class discovery_review implemented
 ```
@@ -306,11 +306,11 @@ flowchart LR
 flowchart LR
   index["Indexing Engine\n(partial)"]
   lexical["Lexical Retrieval\n(implemented)"]
-  hybrid["Hybrid RAG\n(partial)"]
+  hybrid["Hybrid RAG\n(implemented)"]
   ce["Context Engine\n(partial)"]
-  semantic["Semantic Retrieval\n(partial)"]
+  semantic["Semantic Retrieval\n(implemented)"]
   manifest["Context Manifest\n(implemented)"]
-  versioned["Versioned RAG\n(partial)"]
+  versioned["Versioned RAG\n(implemented)"]
   context_graph["Context Graph\n(partial)"]
   graph["GraphRAG\n(partial)"]
   card_dependencies["Cards Dependency Store\n(partial)"]
@@ -331,11 +331,11 @@ flowchart LR
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
   class index partial
   class lexical implemented
-  class hybrid partial
+  class hybrid implemented
   class ce partial
-  class semantic partial
+  class semantic implemented
   class manifest implemented
-  class versioned partial
+  class versioned implemented
   class context_graph partial
   class graph partial
   class card_dependencies partial
@@ -351,6 +351,8 @@ flowchart LR
   agent_registry["Agent Registry\n(partial)"]
   orchestrator["Execution Orchestrator\n(partial)"]
   pcr["Project Context Registry\n(partial)"]
+  knowledge_records["Registros versionados de conhecimento\n(implemented)"]
+  knowledge_record_host["Recuperação de registros no contexto\n(implemented)"]
   workspace["Workspace\n(implemented)"]
   operational_agents["Agentes operacionais\n(implemented)"]
   forge["Forge\n(implemented)"]
@@ -359,6 +361,8 @@ flowchart LR
   arp --> agent_registry
   agent_registry --> orchestrator
   pcr --> arp
+  knowledge_records --> knowledge_record_host
+  knowledge_record_host --> arp
   workspace --> operational_agents
   forge --> operational_agents
   rumo --> operational_agents
@@ -370,6 +374,8 @@ flowchart LR
   class agent_registry partial
   class orchestrator partial
   class pcr partial
+  class knowledge_records implemented
+  class knowledge_record_host implemented
   class workspace implemented
   class operational_agents implemented
   class forge implemented
@@ -551,6 +557,10 @@ flowchart LR
   context_graph["Context Graph\n(partial)"]
   discovery_journal["Discovery Journal\n(implemented)"]
   discovery_review["Discovery Review\n(implemented)"]
+  scaffold["Core Scaffold\n(implemented)"]
+  diff["Diff Analyzer\n(partial)"]
+  validation["Core Validation\n(implemented)"]
+  gate["Integration Gate\n(partial)"]
   workspace_cards --> kr
   kr --> knowledge_records
   knowledge_records --> oke
@@ -566,6 +576,11 @@ flowchart LR
   discovery_journal --> discovery_review
   discovery_review --> oke
   oke --> pcr
+  knowledge_records --> scaffold
+  knowledge_records --> diff
+  diff --> validation
+  knowledge_records --> gate
+  knowledge_records --> architecture
   classDef implemented fill:#dcfff1,stroke:#22a06b,color:#172b4d
   classDef partial fill:#fff7d6,stroke:#f5cd47,color:#172b4d
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
@@ -584,6 +599,10 @@ flowchart LR
   class context_graph partial
   class discovery_journal implemented
   class discovery_review implemented
+  class scaffold implemented
+  class diff partial
+  class validation implemented
+  class gate partial
 ```
 
 ## OAM e telemetria
@@ -610,7 +629,7 @@ flowchart LR
   discovery_journal["Discovery Journal\n(implemented)"]
   discovery_review["Discovery Review\n(implemented)"]
   dsr["Desired State Reconciler\n(partial)"]
-  semantic["Semantic Retrieval\n(partial)"]
+  semantic["Semantic Retrieval\n(implemented)"]
   psr["Project State Registry\n(implemented)"]
   kr["Knowledge Reconciliation\n(partial)"]
   oke["Orbita Knowledge Engine\n(partial)"]
@@ -666,7 +685,7 @@ flowchart LR
   class discovery_journal implemented
   class discovery_review implemented
   class dsr partial
-  class semantic partial
+  class semantic implemented
   class psr implemented
   class kr partial
   class oke partial
@@ -686,7 +705,7 @@ flowchart LR
   dsr["Desired State Reconciler\n(partial)"]
   pcr["Project Context Registry\n(partial)"]
   ce["Context Engine\n(partial)"]
-  hybrid["Hybrid RAG\n(partial)"]
+  hybrid["Hybrid RAG\n(implemented)"]
   cc["Context Compiler\n(implemented)"]
   arp["Agent Resolution Pipeline\n(partial)"]
   router["Model Router\n(partial)"]
@@ -748,7 +767,7 @@ flowchart LR
   class dsr partial
   class pcr partial
   class ce partial
-  class hybrid partial
+  class hybrid implemented
   class cc implemented
   class arp partial
   class router partial
@@ -821,7 +840,7 @@ flowchart LR
   agent_registry["Agent Registry\n(partial)"]
   index["Indexing Engine\n(partial)"]
   lexical["Lexical Retrieval\n(implemented)"]
-  versioned["Versioned RAG\n(partial)"]
+  versioned["Versioned RAG\n(implemented)"]
   context_graph["Context Graph\n(partial)"]
   graph["GraphRAG\n(partial)"]
   pcr["Project Context Registry\n(partial)"]
@@ -866,7 +885,7 @@ flowchart LR
   class agent_registry partial
   class index partial
   class lexical implemented
-  class versioned partial
+  class versioned implemented
   class context_graph partial
   class graph partial
   class pcr partial

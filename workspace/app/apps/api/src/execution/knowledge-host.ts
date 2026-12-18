@@ -4,17 +4,37 @@ import {redactContext} from './security';
 import {compilerPolicyForManifest} from './context-compiler-host';
 import type {ContextCompilerPolicy} from './context-compiler';
 import {defaultKnowledgeRetrievalPolicy,type KnowledgeCandidate,type KnowledgeRetrievalPolicy,type SemanticSelection,type SemanticRanker,ProjectKnowledgeRetriever,knowledgeQueryFromCard,knowledgeCompileInputs,knowledgeRetrievalMetadata} from './knowledge-retrieval';
-import {assertFunctionalCatalogScope,assertKnowledgeRecordReference,functionalCatalogDirectory,isKnowledgeReferencePath,readCurrentKnowledgeRecord} from './knowledge-record-host';
+import {assertFunctionalCatalogScope,assertKnowledgeRecordReference,functionalCatalogDirectory,functionalKnowledgeGraph,isKnowledgeReferencePath,readCurrentKnowledgeRecord,readScopedKnowledgeResource,searchHistoricalKnowledgeRecord,HistoricalKnowledgeUnavailable} from './knowledge-record-host';
+import {historicalKnowledgeRequest,type HistoricalKnowledgeRequest,type HistoricalKnowledgeContextResult} from './knowledge-history-contract';
 import type {Db} from '../db';
 import {embeddingModelKnown,OrbitEmbeddingsService} from '../plugins/ai/embeddings';
 import {OrbitKnowledgeRetrievalService} from '../plugins/ai/knowledge-retrieval';
 import {orbitContextRuntime} from '../orbit-architecture';
-import {buildKnowledgeGraph,knowledgeRelationKinds,traverseKnowledgeGraph,type KnowledgeGraph,type KnowledgeRelation} from './knowledge-graph';
+import {buildKnowledgeGraph,knowledgeRelationKinds,traverseKnowledgeGraph,type KnowledgeGraph,type KnowledgeGraphEntity,type KnowledgeRelation} from './knowledge-graph';
+import {posix} from 'node:path';
+import type {AgentKnowledgeSelector} from './agent-resolution-policy';
+import type {AgentKnowledgeEvidence} from './agent-resolution';
 
 export type KnowledgeHostOptions={projects:ProjectRegistry;project:Project;user:string;workspaceId?:string|null;permissions:string[];signal?:AbortSignal;demand?:DemandKnowledgeIdentity};
-export type KnowledgeCandidateCatalog={schemaVersion:1;policyId:'orbit-knowledge-catalog/1';policyHash:string;catalogHash:string;candidates:KnowledgeCandidate[];graph?:KnowledgeGraph;semanticSourceIds?:string[];unavailableReviewedRecords?:string[]};
+export type KnowledgeCandidateCatalog={schemaVersion:1;policyId:'orbit-knowledge-catalog/1';policyHash:string;catalogHash:string;candidates:KnowledgeCandidate[];graph?:KnowledgeGraph;functionalGraph?:{status:'current'|'unavailable';recordDigest?:string;entities?:number;relations?:number};semanticSourceIds?:string[];unavailableReviewedRecords?:string[]};
 const active=(signal?:AbortSignal)=>{if(signal?.aborted)throw new Error('Preparação do conhecimento interrompida.');};
 const semantic=(source:ContextSource)=>Object.fromEntries(Object.entries(source).filter(([key])=>key!=='observedAt'));
+
+/** Links are observations of explicit references. They do not establish impact. */
+function documentRelations(candidates:KnowledgeCandidate[]):KnowledgeRelation[]{
+ const byPath=new Map(candidates.flatMap(({source})=>source.logicalPath?[[source.logicalPath,source.id] as const]:[]));
+ const relations=new Map<string,KnowledgeRelation>();
+ for(const {source,text} of candidates){
+  if(!source.logicalPath||!(/\.(md|mdx)$/i).test(source.logicalPath))continue;
+  for(const match of text.matchAll(/\[[^\]\n]{1,512}\]\((?:<([^>\n]+)>|([^\s)]+))(?:\s+"[^"\n]*")?\)/g)){
+   const raw=(match[1]??match[2]).split('#')[0];if(!raw||raw.includes(':')||raw.startsWith('/')||raw.includes('\\'))continue;
+   let path:string;try{path=posix.normalize(posix.join(posix.dirname(source.logicalPath),decodeURIComponent(raw)));}catch{continue;}
+   if(!isKnowledgeReferencePath(path))continue;
+   const target=byPath.get(path);if(target&&target!==source.id)relations.set(`${source.id}\0${target}`,{from:source.id,to:target,kind:'relates_to',origin:'source_reference'});
+  }
+ }
+ return [...relations.values()];
+}
 function policy(project:Project){
  const raw=project.config.knowledge_retrieval;
  if(raw===undefined)return {schemaVersion:1,id:'orbit-knowledge-catalog/1',documents:[] as string[],files:[] as string[]};
@@ -45,6 +65,46 @@ function policy(project:Project){
  return {schemaVersion:1,id:'orbit-knowledge-catalog/1',documents,files,...(records.length?{records}:{}),...(functionalRecord?{functionalRecord,functionalOverview}:{}),...(relations.length?{relations}:{}),...(value.graph===true?{graph:true as const}:{}),...(semanticSources.length?{semanticSources}:{})};
 }
 
+/** An agent rule can cite only a current, explicitly declared reviewed record. */
+async function agentKnowledgeRecord(options:KnowledgeHostOptions,reference:string){
+ const {projects,project,user,signal}=options,scope={workspaceId:options.workspaceId??null};
+ active(signal);
+ await projects.revalidateSelection(project,user,[],scope);
+ const configured=policy(project);
+ const permitted=stringList(project.config.permissions,'permissions');
+ if(!options.permissions.includes('filesystem.read')||permitted.length&&!permitted.includes('filesystem.read')||!configured.records?.includes(reference))return null;
+ await projects.configurationSource(project,user,scope);
+ const current=await readCurrentKnowledgeRecord(project.root,reference,orbitContextRuntime);
+ if(!current)return null;
+ const evidence:AgentKnowledgeEvidence={reference,revision:current.record.revision,digest:current.record.digest,recordHash:current.rawHash,catalogPolicyHash:hashContextValue(configured)};
+ const selected=await projects.fileSource(project,current.path,user,scope,{required:true,type:'knowledge_record',selectionReason:'agent_resolution:reviewed_knowledge'});
+ if(selected.source.provenance?.rawHash!==current.rawHash)throw new Error('O conhecimento da regra de agente mudou durante a seleção.');
+ const source:ContextSource={...selected.source,version:'sha256:'+current.rawHash,provenance:{...selected.source.provenance,knowledgeRecordReference:reference,knowledgeRecordDigest:current.record.digest,knowledgeRecordRevision:current.record.revision,knowledgeRecordAuthority:current.record.authority}};
+ const observed=await projects.revalidateSelection(project,user,[source],scope);
+ await projects.configurationSource(project,user,scope);active(signal);
+ if(observed.length!==1||canonicalContextJson(semantic(observed[0]))!==canonicalContextJson(semantic(source)))throw new Error('O conhecimento da regra de agente mudou durante a autorização.');
+ return {source,evidence,text:current.text};
+}
+
+export async function reviewedAgentKnowledge(options:KnowledgeHostOptions,selector:AgentKnowledgeSelector):Promise<AgentKnowledgeEvidence|null>{
+ const current=await agentKnowledgeRecord(options,selector.reference);
+ if(!current)return null;
+ const normalize=(value:string)=>value.normalize('NFKC').toLocaleLowerCase('pt-BR');
+ const text=normalize(current.text);
+ return selector.terms.every(term=>text.includes(normalize(term)))?current.evidence:null;
+}
+
+/** Capture the rule's source even when no corresponding text block is compiled. */
+export async function withAgentKnowledgeSource(options:KnowledgeHostOptions,sources:ContextSource[],evidence:AgentKnowledgeEvidence|undefined):Promise<ContextSource[]>{
+ if(!evidence)return sources;
+ const current=await agentKnowledgeRecord(options,evidence.reference);
+ if(!current||hashContextValue(current.evidence)!==hashContextValue(evidence))throw new Error('O conhecimento da regra de agente mudou ou não está vigente. Reconcilie a demanda.');
+ const existing=sources.find(source=>source.id===current.source.id);
+ if(!existing)return [...sources,current.source];
+ if(existing.type!=='knowledge_record'||existing.contentHash!==current.source.contentHash||existing.provenance?.knowledgeRecordDigest!==evidence.digest||existing.provenance?.rawHash!==evidence.recordHash)throw new Error('A fonte da regra de agente diverge do contexto recuperado.');
+ return sources.map(source=>source.id===existing.id?{...source,required:true}:source);
+}
+
 /** Host configuration only. A project file or request cannot opt the service in. */
 export function knowledgePolicyFromHost(compilerPolicy:ContextCompilerPolicy|null|undefined,env:NodeJS.ProcessEnv=process.env):KnowledgeRetrievalPolicy|null{
  const enabled=env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED;
@@ -70,6 +130,7 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
  await projects.revalidateSelection(project,user,[],scope);active(signal);
  const configured=policy(project),policyHash=hashContextValue(configured),candidates:KnowledgeCandidate[]=[],references=new Map<string,string>(),reviewedSources=new Map<string,string[]>();
  const unavailableReviewedRecords:string[]=[];
+ let functionalRecord: {current:NonNullable<Awaited<ReturnType<typeof readCurrentKnowledgeRecord>>>;sourceId:string}|undefined;
  for(const reference of configured.documents){
   active(signal);const [kind,id]=reference.split('/') as ['knowledge'|'rules'|'skills',string],document=await projects.document(project,kind,id);active(signal);
   const required=stringList(document.metadata.permissions,'permissions');
@@ -98,6 +159,7 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
   references.set('record:'+reference,source.id);
   reviewedSources.set(source.id,[...new Set([...current.record.sources,...current.record.context].map(item=>item.path))]);
   if(reference===configured.functionalRecord&&configured.functionalOverview){
+   functionalRecord={current,sourceId:source.id};
    const path=configured.functionalOverview, expected=current.record.context.find(item=>item.path===path);
    if(!expected)throw new Error('O catálogo funcional revisado não referencia o resumo do produto.');
    const selectedOverview=await projects.fileSource(project,path,user,scope,{required:false,type:'functional_catalog',selectionReason:'functional_catalog_candidate'});
@@ -127,14 +189,47 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
   const targets=new Set(paths);
   for(const candidate of ordered)if(candidate.source.logicalPath&&targets.has(candidate.source.logicalPath)&&candidate.source.id!==recordId)relations.push({from:recordId,to:candidate.source.id,kind:'depends_on',origin:'reviewed_record'});
  }
- const graph=buildKnowledgeGraph(ordered.map(candidate=>candidate.source),relations);
- return {schemaVersion:1,policyId:'orbit-knowledge-catalog/1',policyHash,catalogHash:hashContextValue({policyHash,sources:ordered.map(c=>({source:semantic(c.source),authorizationPolicy:c.authorizationPolicy})),...(graph?{graphHash:graph.hash}:{})}),candidates:ordered,...(graph?{graph}:{}),...((configured.semanticSources??[]).length?{semanticSourceIds:(configured.semanticSources??[]).flatMap(reference=>references.get(reference)??[])}:{}),...(unavailableReviewedRecords.length?{unavailableReviewedRecords}:{})};
+ let entities:KnowledgeGraphEntity[]=[],functionalGraph:KnowledgeCandidateCatalog['functionalGraph'];
+ if(configured.graph){
+  relations.push(...documentRelations(ordered));
+  if(configured.functionalRecord){
+   const path=`${functionalCatalogDirectory(orbitContextRuntime)}/catalog.json`,expected=functionalRecord?.current.record.context.find(item=>item.path===path);
+   functionalGraph={status:'unavailable'};
+   if(functionalRecord&&expected){
+    const raw=await readScopedKnowledgeResource(project.root,path,orbitContextRuntime);active(signal);
+    if(hashContextText(raw)!==expected.hash)throw new Error('O grafo funcional mudou durante a preparação.');
+    const relatedSources=ordered.map(({source})=>({id:source.id,paths:reviewedSources.get(source.id)??(source.logicalPath?[source.logicalPath]:[])}));
+    const record=functionalRecord.current.record,projection=functionalKnowledgeGraph(JSON.parse(raw),orbitContextRuntime,functionalRecord.sourceId,[...record.sources,...record.context],relatedSources,hashContextText);
+    entities=projection.entities;relations.push(...projection.relations);
+    functionalGraph={status:'current',recordDigest:record.digest,entities:entities.length,relations:projection.relations.length};
+   }
+  }
+ }
+ const graph=buildKnowledgeGraph(ordered.map(candidate=>candidate.source),relations,entities);
+ return {schemaVersion:1,policyId:'orbit-knowledge-catalog/1',policyHash,catalogHash:hashContextValue({policyHash,sources:ordered.map(c=>({source:semantic(c.source),authorizationPolicy:c.authorizationPolicy})),...(graph?{graphHash:graph.hash}:{})}),candidates:ordered,...(graph?{graph}:{}),...(functionalGraph?{functionalGraph}:{}),...((configured.semanticSources??[]).length?{semanticSourceIds:(configured.semanticSources??[]).flatMap(reference=>references.get(reference)??[])}:{}),...(unavailableReviewedRecords.length?{unavailableReviewedRecords}:{})};
 }
 /** Rebuild only the explicit catalog to reauthorize both selected and omitted
  * candidates. A corpus change may change ranking and cannot update an old run. */
 export async function revalidateKnowledgeCandidates(options:KnowledgeHostOptions,catalog:KnowledgeCandidateCatalog):Promise<void>{
  const current=await prepareKnowledgeCandidates(options);
  if(current.policyHash!==catalog.policyHash||current.catalogHash!==catalog.catalogHash)throw new Error('O corpus de conhecimento mudou ou perdeu autorização.');
+}
+
+/** Explicit historical queries use the same project-owned catalog and authorization
+ * as current retrieval but never feed a historical record into normal compilation. */
+export async function searchAuthorizedHistoricalKnowledge(options:KnowledgeHostOptions,request:HistoricalKnowledgeRequest,capturedPolicyHash?:string):Promise<HistoricalKnowledgeContextResult>{
+ if(!historicalKnowledgeRequest(request))throw new Error('Consulta histórica inválida.');
+ const {projects,project,user,signal}=options,scope={workspaceId:options.workspaceId??null};
+ const check=async()=>{
+  active(signal);await projects.revalidateSelection(project,user,[],scope);await projects.configurationSource(project,user,scope);active(signal);
+  const configured=policy(project);
+  if(capturedPolicyHash!==undefined&&hashContextValue(configured)!==capturedPolicyHash)throw new Error('O catálogo de conhecimento capturado mudou.');
+  if(!options.permissions.includes('filesystem.read')||!configured.records?.includes(request.reference))throw new HistoricalKnowledgeUnavailable('Registro histórico não disponível no catálogo autorizado.');
+ };
+ await check();
+ const result=await searchHistoricalKnowledgeRecord(project.root,orbitContextRuntime,request);
+ await check();
+ return {...result,scope:{runtimeId:orbitContextRuntime,projectId:project.id,workspaceId:scope.workspaceId,cardId:options.demand?.cardId??null,cardRevision:options.demand?.cardRevision??null}};
 }
 
 /** Captured selections are replayed against the current authorized corpus, without another provider request. */
@@ -145,12 +240,12 @@ export function semanticSelectionForManifest(manifest:ContextManifest|null|undef
  if(!captured||typeof captured!=='object'||Array.isArray(captured)||captured.schemaVersion!==1||!embeddingModelKnown(captured.model))throw new Error('Captura semântica inválida.');
  return captured as unknown as SemanticSelection;
 }
-function semanticRanker(db:Db,scope:ContextManifestIdentity):SemanticRanker{
+export function semanticRanker(db:Pick<Db,'query'>,scope:ContextManifestIdentity,signal?:AbortSignal):SemanticRanker{
  const embeddings=new OrbitEmbeddingsService(),service=new OrbitKnowledgeRetrievalService(db,embeddings);
  return {model:embeddings.descriptor.id,rank:async(query,candidates)=>{
   if(!scope.workspaceId||!service.isAvailable())return null;
   const text=redactContext(query).trim().slice(0,8000);if(!text)return [];
-  const ranked=await service.rank({workspaceId:scope.workspaceId,pluginId:'project-context',collectionId:hashContextValue({runtime:scope.runtimeId,project:scope.projectId,actor:scope.actorId})},text,candidates.map(candidate=>({key:candidate.id,text:redactContext(candidate.text),value:candidate.id})),6);
+  const ranked=await service.rank({workspaceId:scope.workspaceId,pluginId:'project-context',collectionId:hashContextValue({runtime:scope.runtimeId,project:scope.projectId,actor:scope.actorId})},text,candidates.map(candidate=>({key:candidate.id,text:redactContext(candidate.text),value:candidate.id})),6,signal);
   return ranked.map(row=>({id:row.value,score:Math.min(1,Math.max(0,row.score))}));
  }};
 }
@@ -166,8 +261,8 @@ export async function prepareProjectKnowledge(options:KnowledgeHostOptions&{scop
  const catalog=await prepareKnowledgeCandidates(host);
  const semanticEnabled=process.env.ORBIT_KNOWLEDGE_SEMANTIC_ENABLED==='1'&&options.permissions.includes('ai.read')&&!!catalog.semanticSourceIds?.length&&!!options.db&&options.semanticSelection!==null;
  if(options.semanticSelection&&!semanticEnabled)throw new Error('A autorização da seleção semântica capturada mudou.');
- const semanticOptions=semanticEnabled?{sourceIds:new Set(catalog.semanticSourceIds),ranker:semanticRanker(options.db!,options.scope),...(options.semanticSelection?{captured:options.semanticSelection}:{})}:undefined;
- const result=await retrieval.retrieve({semantic:semanticOptions,identity:options.scope,checkout:{approvedRootHash:hashContextText(options.project.root)},query:knowledgeQueryFromCard(options.card),candidates:catalog.candidates,relations:catalog.graph?.edges,policy:options.policy,signal:options.signal,authorize:async candidate=>{
+ const semanticOptions=semanticEnabled?{sourceIds:new Set(catalog.semanticSourceIds),ranker:semanticRanker(options.db!,options.scope,options.signal),...(options.semanticSelection?{captured:options.semanticSelection}:{})}:undefined;
+ const result=await retrieval.retrieve({semantic:semanticOptions,identity:options.scope,checkout:{approvedRootHash:hashContextText(options.project.root)},query:knowledgeQueryFromCard(options.card),candidates:catalog.candidates,relations:catalog.graph?.edges,entities:catalog.graph?.nodes.filter((node):node is KnowledgeGraphEntity=>!!node.anchorSourceId),policy:options.policy,signal:options.signal,authorize:async candidate=>{
   active(options.signal);
   // Product observations are authorized as one capture before and after local ranking.
   // They are never eligible for the document-only external semantic provider.
@@ -186,9 +281,10 @@ export class KnowledgeGraphSourceUnavailable extends Error {}
 /** Current, authorized graph and transitive impact evidence. The caller supplies a card's permissions and scope. */
 export async function inspectKnowledgeGraph(options:KnowledgeHostOptions,sourceId?:string){
  const catalog=await prepareKnowledgeCandidates(options);
- if(sourceId!==undefined&&!catalog.candidates.some(candidate=>candidate.source.id===sourceId))throw new KnowledgeGraphSourceUnavailable('Fonte de conhecimento não disponível no catálogo.');
+ if(sourceId!==undefined&&!catalog.candidates.some(candidate=>candidate.source.id===sourceId)&&!catalog.graph?.nodes.some(node=>node.id===sourceId&&node.anchorSourceId))throw new KnowledgeGraphSourceUnavailable('Fonte de conhecimento não disponível no catálogo.');
  const impact=sourceId&&catalog.graph?traverseKnowledgeGraph(catalog.graph,[sourceId],'impact'):[];
  const related=sourceId&&catalog.graph?traverseKnowledgeGraph(catalog.graph,[sourceId],'related'):[];
  await revalidateKnowledgeCandidates(options,catalog);
- return {schemaVersion:1,catalogHash:catalog.catalogHash,graph:catalog.graph??null,sources:catalog.candidates.map(({source})=>({id:source.id,type:source.type,version:source.version,contentHash:source.contentHash,trust:source.trust})),unavailableReviewedRecords:catalog.unavailableReviewedRecords??[],sourceId:sourceId??null,impact,related};
+ const sources=[...catalog.candidates.map(({source})=>({id:source.id,type:source.type,version:source.version,contentHash:source.contentHash,trust:source.trust,...(source.type==='knowledge_record'?{reviewedRecord:{reference:source.provenance?.knowledgeRecordReference,revision:source.provenance?.knowledgeRecordRevision,digest:source.provenance?.knowledgeRecordDigest}}:{})})),...(catalog.graph?.nodes.filter(node=>node.anchorSourceId).map(node=>({id:node.id,type:node.kind!,label:node.label!,version:node.version,contentHash:node.contentHash,trust:'documental',anchorSourceId:node.anchorSourceId}))??[])];
+ return {schemaVersion:1,catalogHash:catalog.catalogHash,graph:catalog.graph??null,sources,functionalGraph:catalog.functionalGraph??null,unavailableReviewedRecords:catalog.unavailableReviewedRecords??[],sourceId:sourceId??null,impact,related};
 }

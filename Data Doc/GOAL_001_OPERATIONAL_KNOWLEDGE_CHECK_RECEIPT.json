@@ -1,0 +1,208 @@
+{
+  "ok": true,
+  "verificationStatus": "passed",
+  "mode": "impact",
+  "shared": {
+    "operation": "check",
+    "written": false,
+    "ok": true,
+    "packages": [
+      {
+        "id": "@orbit/core-source",
+        "version": "1.19.139",
+        "integrity": "f6ff84337735e0764a6216d7eca1e9d8da3c896f37d1285af6afc8176bf803c1",
+        "fileCount": 418
+      },
+      {
+        "id": "@orbit/ui-source",
+        "version": "1.4.152",
+        "integrity": "5628e47ef1fa163cb3695d3ab76d23d60a94f23d6800b342a2b0391c6b70b642",
+        "fileCount": 140
+      },
+      {
+        "id": "@orbit/cards-source",
+        "version": "1.2.18",
+        "integrity": "6546595c5f793e41a8530ca3ce038cd9d6ce6ca48c3bd89db156aef22dbaf1a0",
+        "fileCount": 31
+      },
+      {
+        "id": "@orbit/observability-source",
+        "version": "1.0.27",
+        "integrity": "d005e22be550e61d3d0ea9f06226e44a6e2e386a1d01c2909b96034c13ce9d3c",
+        "fileCount": 2
+      },
+      {
+        "id": "@orbit/prompts-source",
+        "version": "1.0.20",
+        "integrity": "08a7339076b6c7ca310d58b2fdbaffa1541ae65baf926e78282ebdc72a66062a",
+        "fileCount": 18
+      }
+    ],
+    "updates": [],
+    "locks": [],
+    "diagnostics": []
+  },
+  "catalog": {
+    "ok": true,
+    "diagnostics": [],
+    "runtimes": [
+      {
+        "id": "dev",
+        "pluginCount": 68
+      },
+      {
+        "id": "prod",
+        "pluginCount": 56
+      },
+      {
+        "id": "gastro-oceanica",
+        "pluginCount": 56
+      },
+      {
+        "id": "rumo",
+        "pluginCount": 60
+      }
+    ]
+  },
+  "changedFiles": [
+    "tools/orbit/generate.mjs"
+  ],
+  "conservative": false,
+  "structural": {
+    "analyzedFiles": 1,
+    "unavailableFiles": 0,
+    "changedSymbols": 9,
+    "contractChanges": 2,
+    "implementationChanges": 9,
+    "migrations": 0
+  },
+  "knowledgeImpact": {
+    "schemaVersion": 1,
+    "status": "observed",
+    "impactDigest": "a5985b1affa4b9bbcd0ed3b81cc901071b4de2938f992818c99b0a86ccfa9acf",
+    "summary": {
+      "selected": 0,
+      "current": 4,
+      "stale": 0,
+      "missing": 0,
+      "requiresReview": 0
+    },
+    "records": [
+      {
+        "runtime": "shared",
+        "key": "architecture-registry-and-scaffold",
+        "digest": "8f9bf21ac520a433946cf3f530d028062686b7d607c6d0d01e962d55fb64ba5c",
+        "revision": 14,
+        "status": "current",
+        "selected": false,
+        "reviewRequired": false,
+        "affectedSources": [
+          {
+            "path": "tools/orbit/generate.mjs",
+            "status": "current",
+            "impact": "direct"
+          }
+        ]
+      },
+      {
+        "runtime": "shared",
+        "key": "knowledge-reconciliation",
+        "digest": "21702768c36b259a5534e7629d1327b4990ebd0898ad90d83f4777efa347a7e3",
+        "revision": 14,
+        "status": "current",
+        "selected": false,
+        "reviewRequired": false,
+        "affectedSources": [
+          {
+            "path": "tools/orbit/generate.mjs",
+            "status": "current",
+            "impact": "direct"
+          }
+        ]
+      },
+      {
+        "runtime": "shared",
+        "key": "plugin-generation-template",
+        "digest": "31c919c3dc1582ebf7bf1e74a290aa5b32027f3393082116021efd798eaaaf19",
+        "revision": 1,
+        "status": "current",
+        "selected": false,
+        "reviewRequired": false,
+        "affectedSources": [
+          {
+            "path": "tools/orbit/generate.mjs",
+            "status": "current",
+            "impact": "direct"
+          }
+        ]
+      },
+      {
+        "runtime": "shared",
+        "key": "scaffold-inventory",
+        "digest": "aab578d5d615921808ea97c71db884c33a5541e7c34af113fd57b416301f2dd1",
+        "revision": 10,
+        "status": "current",
+        "selected": false,
+        "reviewRequired": false,
+        "affectedSources": [
+          {
+            "path": "tools/orbit/generate.mjs",
+            "status": "current",
+            "impact": "direct"
+          }
+        ]
+      }
+    ]
+  },
+  "testSelection": {
+    "tooling": [
+      "tools/orbit/generate.test.mjs",
+      "tools/orbit/plan.test.mjs",
+      "tools/orbit/reconcile.test.mjs"
+    ],
+    "unit": [],
+    "integration": [],
+    "browser": []
+  },
+  "checks": [
+    {
+      "id": "plugin-compatibility",
+      "cwd": ".",
+      "command": [
+        "node",
+        "scripts/verify-plugin-compatibility.mjs"
+      ],
+      "reason": "Common plugin contracts must remain compatible across runtimes.",
+      "status": "passed",
+      "elapsedMs": 503,
+      "evidence": ".orbit/cache/checks/3bb30acf842f4fd7174898222def138f23e9f12616ecd40b37f3c7fd992ce1e3-52e2c8f7-4ac7-4db4-88d7-2509e904743d.json",
+      "key": "3bb30acf842f4fd7174898222def138f23e9f12616ecd40b37f3c7fd992ce1e3",
+      "evidenceHash": "ba03d8129612bc834c52bbc6d73b9f41342b0dbcd293240258e239f5481a0eb8",
+      "executedAt": "2026-12-18T19:04:25.911Z"
+    },
+    {
+      "id": "orbit-tooling",
+      "cwd": ".",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tools/orbit/generate.test.mjs",
+        "tools/orbit/plan.test.mjs",
+        "tools/orbit/reconcile.test.mjs"
+      ],
+      "reason": "Development tooling changed.",
+      "env": {
+        "ORBIT_TEST_RUNTIME": "dev"
+      },
+      "status": "passed",
+      "elapsedMs": 4715,
+      "evidence": ".orbit/cache/checks/4b6c9afc8532ba475a333d36291e1757537ed89e46245ca09877ce0c1b884f51-04027f67-7a68-4a43-ba8a-cf7327d920e7.json",
+      "key": "4b6c9afc8532ba475a333d36291e1757537ed89e46245ca09877ce0c1b884f51",
+      "evidenceHash": "d2a80fe745bd3e40eddd18fa428812f7fd61a02b59cbafde2cb379da0ddfde87",
+      "executedAt": "2026-12-18T19:04:31.427Z"
+    }
+  ],
+  "functionalReview": "pending",
+  "note": "Commands run sequentially with --run. No application lifecycle, database mutation or browser startup is part of these checks."
+}

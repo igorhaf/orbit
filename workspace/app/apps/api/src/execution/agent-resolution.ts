@@ -1,5 +1,5 @@
 import {hashContextValue} from './context-manifest';
-import {agentResolutionPolicy,type AgentResolutionStrategy,type AgentResolutionRule} from './agent-resolution-policy';
+import {agentResolutionPolicy,type AgentResolutionStrategy,type AgentResolutionRule,type AgentKnowledgeSelector} from './agent-resolution-policy';
 import {identifier,redactContext} from './security';
 import type {DocumentResource,ExecutionConfig} from './types';
 import type {Project} from './project-registry';
@@ -10,6 +10,7 @@ export type SemanticAgentSuggestion={id:string;score:number;margin:number};
 export interface AgentSemanticSuggester {suggest(demand:string,candidates:readonly SemanticAgentCandidate[]):Promise<SemanticAgentSuggestion|null>}
 export type AgentHistory={runId:string;projectId:string;agent:string;cardRevision:number};
 export type AgentResolutionAttempt={strategy:AgentResolutionStrategy|'pinned';outcome:'selected'|'no_match'|'unavailable'|'rejected'|'not_applicable'};
+export type AgentKnowledgeEvidence={reference:string;revision:number;digest:string;recordHash:string;catalogPolicyHash:string};
 export type AgentResolutionReceipt={
   schemaVersion:1;
   agentId:string|null;
@@ -21,6 +22,7 @@ export type AgentResolutionReceipt={
   sourceCardRevision:number|null;
   semanticScore:number|null;
   semanticMargin:number|null;
+  knowledge?:AgentKnowledgeEvidence;
   attempts:AgentResolutionAttempt[];
 };
 
@@ -53,6 +55,7 @@ export async function resolveExecutionAgent(input:{
   project:Project;config:ExecutionConfig;boardId:string;title:string;description:string;cardRevision:number;
   pinned:AgentHistory|null;previous:()=>Promise<AgentHistory|null>;
   document:(id:string)=>Promise<DocumentResource>;semantic?:AgentSemanticSuggester;
+  knowledge?:(selector:AgentKnowledgeSelector)=>Promise<AgentKnowledgeEvidence|null>;
 }):Promise<AgentResolutionReceipt>{
   const {project,config}=input;
   const policy=agentResolutionPolicy(project.config,input.boardId);
@@ -74,8 +77,8 @@ export async function resolveExecutionAgent(input:{
     if(!explicit&&(agent.metadata.executor&&agent.metadata.executor!==executor||agent.metadata.action&&config.action&&agent.metadata.action!==config.action))return null;
     return agent;
   }
-  function selected(strategy:AgentResolutionReceipt['strategy'],reason:string,agent:DocumentResource|null,history?:AgentHistory,semantic?:SemanticAgentSuggestion):AgentResolutionReceipt{
-    return {schemaVersion:1,agentId:agent?.id??null,strategy,reason,policyHash,documentHash:agent?.hash??null,sourceRunId:history?.runId??null,sourceCardRevision:history?.cardRevision??null,semanticScore:semantic?.score??null,semanticMargin:semantic?.margin??null,attempts};
+  function selected(strategy:AgentResolutionReceipt['strategy'],reason:string,agent:DocumentResource|null,history?:AgentHistory,semantic?:SemanticAgentSuggestion,knowledge?:AgentKnowledgeEvidence):AgentResolutionReceipt{
+    return {schemaVersion:1,agentId:agent?.id??null,strategy,reason,policyHash,documentHash:agent?.hash??null,sourceRunId:history?.runId??null,sourceCardRevision:history?.cardRevision??null,semanticScore:semantic?.score??null,semanticMargin:semantic?.margin??null,...(knowledge?{knowledge}:{}),attempts};
   }
   if(executor!=='codex'&&!config.agent)return selected('unassigned','deterministic_executor',null);
   if(input.pinned){
@@ -96,10 +99,19 @@ export async function resolveExecutionAgent(input:{
     if(executor!=='codex') {attempts.push({strategy,outcome:'not_applicable'});continue;}
     if(strategy==='deterministic'){
       let rejected=false;
+      const reviewed=new Map<string,AgentKnowledgeEvidence|null>();
       for(const rule of policy.rules.filter(item=>matches(item,executor,config.action,config.permissions,demand))){
         const agent=await validate(rule.agent);
-        if(agent){attempts.push({strategy,outcome:'selected'});return selected(strategy,'configured_rule',agent);}
-        rejected=true;
+        if(!agent){rejected=true;continue;}
+        if(rule.knowledge){
+          const key=hashContextValue(rule.knowledge);
+          if(!reviewed.has(key))reviewed.set(key,await input.knowledge?.(rule.knowledge)??null);
+          const evidence=reviewed.get(key);
+          if(!evidence||evidence.reference!==rule.knowledge.reference){rejected=true;continue;}
+          attempts.push({strategy,outcome:'selected'});
+          return selected(strategy,'reviewed_knowledge_rule',agent,undefined,undefined,evidence);
+        }
+        attempts.push({strategy,outcome:'selected'});return selected(strategy,'configured_rule',agent);
       }
       attempts.push({strategy,outcome:rejected?'rejected':'no_match'});continue;
     }

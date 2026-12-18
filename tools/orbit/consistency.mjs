@@ -49,6 +49,18 @@ export async function observeConsistency(context, { files, reference = 'HEAD', t
   return consistencyReport(records, analysis, targets);
 }
 
+/** A bounded receipt for callers that already hold the deterministic impact graph. */
+export function knowledgeImpactReceipt(report) {
+  return { schemaVersion:1, status:'observed', impactDigest:report.impactDigest, summary:report.summary,
+    records:report.knowledgeRecords.map(record=>({runtime:record.runtime,key:record.key,digest:record.digest??null,revision:record.revision??null,status:record.status,selected:record.selected,reviewRequired:record.reviewRequired,
+      affectedSources:record.sources.filter(source=>source.impact).map(source=>({path:source.path,status:source.status,impact:source.impact}))})) };
+}
+
+export async function observeKnowledgeImpact(context, impact) {
+  try { return knowledgeImpactReceipt(await observeConsistency(context,{impact})); }
+  catch { return {schemaVersion:1,status:'unavailable',reason:'knowledge-inventory-unverified',summary:null,records:[]}; }
+}
+
 export async function execute(command, args, context) {
   if (command !== 'pce' || args[0] !== 'inspect') throw new Error('Use pce inspect --files path,... [--base ref].');
   let files, reference = 'HEAD';

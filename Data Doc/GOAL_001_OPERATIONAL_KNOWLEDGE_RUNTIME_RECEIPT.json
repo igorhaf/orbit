@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T19:08:21.270188+00:00",
+  "plans": [
+    {
+      "command": "generate product",
+      "mode": "plan",
+      "knowledge": {
+        "status": "current",
+        "reference": "shared/scaffold-inventory",
+        "revision": 10,
+        "digest": "aab578d5d615921808ea97c71db884c33a5541e7c34af113fd57b416301f2dd1",
+        "recordHash": "a9f675775c33d830565275eb5c883bce3de408c6a27ce63ba18898db0472ce72",
+        "sources": [
+          {
+            "path": "packages/orbit-core/scaffold/product-manifest.json",
+            "sha256": "8b50323c7b54a926763506270bb2b2778d7c0a9a5d958df158df87cdd2e6cb09"
+          }
+        ],
+        "authority": "delivery-review-receipt",
+        "catalog": {
+          "path": "packages/orbit-core/scaffold/product-manifest.json",
+          "sha256": "8b50323c7b54a926763506270bb2b2778d7c0a9a5d958df158df87cdd2e6cb09"
+        }
+      },
+      "plannedWritePaths": 28,
+      "directoryCreated": false
+    },
+    {
+      "command": "generate plugin",
+      "mode": "plan",
+      "knowledge": {
+        "status": "current",
+        "reference": "shared/plugin-generation-template",
+        "revision": 1,
+        "digest": "31c919c3dc1582ebf7bf1e74a290aa5b32027f3393082116021efd798eaaaf19",
+        "recordHash": "de417490b2ae3ef92d3379d3590aa4049cb96407d08e353dd02a82f1421d61df",
+        "sources": [
+          {
+            "path": "tools/orbit/generate.mjs",
+            "sha256": "dfdf7d9e3b2b93bb42356480d1437d56aafc21b1f5edf1ff5494d0bb56d59e28"
+          },
+          {
+            "path": "packages/orbit-core/core-version.json",
+            "sha256": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584"
+          },
+          {
+            "path": "packages/orbit-core/src/plugins/contract.ts",
+            "sha256": "c1db64eacf659661c972360bf96d0108b0b5e4cefffe14db20775467a5c144b3"
+          }
+        ],
+        "authority": "delivery-review-receipt",
+        "coreApiVersion": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1
+        }
+      },
+      "plannedWritePaths": 5,
+      "directoryCreated": false
+    }
+  ],
+  "authorizedRootProjectAgentSelection": [
+    {
+      "runtime": "dev",
+      "eligibleProject": true,
+      "rootProjectAuthorized": true,
+      "selected": "forge-reviewer",
+      "reason": "reviewed_knowledge_rule",
+      "knowledge": {
+        "reference": "shared/context-governance",
+        "revision": 9,
+        "digest": "7aa40259e5b7e0b1fc66fd9800bf72273e0f75183770f4cf7dbd500c15ef09cd",
+        "recordHash": "5e7d830f13a5bb3e636eb36c12cb0902ba0273c4d7147fe7a3c734b73e32b05b",
+        "catalogPolicyHash": "40b18712ec868ceb95e1337b066a5e8a52652aba8656ff95a2b61483cd1ffd2c"
+      },
+      "requiredSource": true,
+      "semanticCalls": 0
+    },
+    {
+      "runtime": "prod",
+      "eligibleProject": true,
+      "rootProjectAuthorized": true,
+      "selected": "forge-reviewer",
+      "reason": "reviewed_knowledge_rule",
+      "knowledge": {
+        "reference": "shared/context-governance",
+        "revision": 9,
+        "digest": "7aa40259e5b7e0b1fc66fd9800bf72273e0f75183770f4cf7dbd500c15ef09cd",
+        "recordHash": "5e7d830f13a5bb3e636eb36c12cb0902ba0273c4d7147fe7a3c734b73e32b05b",
+        "catalogPolicyHash": "376235139f7644a6b9dc3ca74f1189b5148afa2ba51dcea29253af402e815ee6"
+      },
+      "requiredSource": true,
+      "semanticCalls": 0
+    }
+  ],
+  "architectureReview": {
+    "schemaVersion": 1,
+    "operation": "architecture-knowledge-review",
+    "knowledge": {
+      "status": "current",
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 15,
+      "digest": "ed9e9ca5ac84dc735b5193982dc077ba84dcf843f17325b21de2b66817be9bc9",
+      "recordHash": "29026a6e1e6fff80b22216dc63027e949a840e7a98a4f03d5864838b7834062a",
+      "sources": [
+        {
+          "path": "tools/orbit/architecture/registry.mjs",
+          "sha256": "993f65db712999e609d82580ec6b3e70a706cf1e611c8908d09df478c4eb84a9"
+        },
+        {
+          "path": "tools/orbit/architecture/component-metadata.mjs",
+          "sha256": "e49d1184e99d61b5e3e2eeb6d0ad43dac4d54090d512fe53ea806b32e29c2efc"
+        }
+      ],
+      "authority": "delivery-review-receipt"
+    },
+    "projectionHash": "43d39c7382a73c9771c8858581c7e88b92f1e7c89023fbbeba19c7141741794d",
+    "components": 124,
+    "relations": 235,
+    "views": 25,
+    "previousProjectionReviewRevision": 14
+  },
+  "check": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "plugin-compatibility",
+        "status": "passed",
+        "evidenceHash": "ba03d8129612bc834c52bbc6d73b9f41342b0dbcd293240258e239f5481a0eb8"
+      },
+      {
+        "id": "orbit-tooling",
+        "status": "passed",
+        "evidenceHash": "d2a80fe745bd3e40eddd18fa428812f7fd61a02b59cbafde2cb379da0ddfde87"
+      }
+    ],
+    "knowledgeImpact": {
+      "schemaVersion": 1,
+      "status": "observed",
+      "impactDigest": "a5985b1affa4b9bbcd0ed3b81cc901071b4de2938f992818c99b0a86ccfa9acf",
+      "summary": {
+        "selected": 0,
+        "current": 4,
+        "stale": 0,
+        "missing": 0,
+        "requiresReview": 0
+      },
+      "records": [
+        {
+          "runtime": "shared",
+          "key": "architecture-registry-and-scaffold",
+          "digest": "8f9bf21ac520a433946cf3f530d028062686b7d607c6d0d01e962d55fb64ba5c",
+          "revision": 14,
+          "status": "current",
+          "selected": false,
+          "reviewRequired": false,
+          "affectedSources": [
+            {
+              "path": "tools/orbit/generate.mjs",
+              "status": "current",
+              "impact": "direct"
+            }
+          ]
+        },
+        {
+          "runtime": "shared",
+          "key": "knowledge-reconciliation",
+          "digest": "21702768c36b259a5534e7629d1327b4990ebd0898ad90d83f4777efa347a7e3",
+          "revision": 14,
+          "status": "current",
+          "selected": false,
+          "reviewRequired": false,
+          "affectedSources": [
+            {
+              "path": "tools/orbit/generate.mjs",
+              "status": "current",
+              "impact": "direct"
+            }
+          ]
+        },
+        {
+          "runtime": "shared",
+          "key": "plugin-generation-template",
+          "digest": "31c919c3dc1582ebf7bf1e74a290aa5b32027f3393082116021efd798eaaaf19",
+          "revision": 1,
+          "status": "current",
+          "selected": false,
+          "reviewRequired": false,
+          "affectedSources": [
+            {
+              "path": "tools/orbit/generate.mjs",
+              "status": "current",
+              "impact": "direct"
+            }
+          ]
+        },
+        {
+          "runtime": "shared",
+          "key": "scaffold-inventory",
+          "digest": "aab578d5d615921808ea97c71db884c33a5541e7c34af113fd57b416301f2dd1",
+          "revision": 10,
+          "status": "current",
+          "selected": false,
+          "reviewRequired": false,
+          "affectedSources": [
+            {
+              "path": "tools/orbit/generate.mjs",
+              "status": "current",
+              "impact": "direct"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "integrationCandidate": {
+    "decision": "approved",
+    "scope": "candidate",
+    "promotionReady": false,
+    "knowledgeImpact": {
+      "schemaVersion": 1,
+      "status": "observed",
+      "impactDigest": "a5985b1affa4b9bbcd0ed3b81cc901071b4de2938f992818c99b0a86ccfa9acf",
+      "summary": {
+        "selected": 0,
+        "current": 4,
+        "stale": 0,
+        "missing": 0,
+        "requiresReview": 0
+      },
+      "records": [
+        {
+          "runtime": "shared",
+          "key": "architecture-registry-and-scaffold",
+          "digest": "8f9bf21ac520a433946cf3f530d028062686b7d607c6d0d01e962d55fb64ba5c",
+          "revision": 14,
+          "status": "current",
+          "selected": false,
+          "reviewRequired": false,
+          "affectedSources": [
+            {
+              "path": "tools/orbit/generate.mjs",
+              "status": "current",
+              "impact": "direct"
+            }
+          ]
+        },
+        {
+          "runtime": "shared",
+          "key": "knowledge-reconciliation",
+          "digest": "21702768c36b259a5534e7629d1327b4990ebd0898ad90d83f4777efa347a7e3",
+          "revision": 14,
+          "status": "current",
+          "selected": false,
+          "reviewRequired": false,
+          "affectedSources": [
+            {
+              "path": "tools/orbit/generate.mjs",
+              "status": "current",
+              "impact": "direct"
+            }
+          ]
+        },
+        {
+          "runtime": "shared",
+          "key": "plugin-generation-template",
+          "digest": "31c919c3dc1582ebf7bf1e74a290aa5b32027f3393082116021efd798eaaaf19",
+          "revision": 1,
+          "status": "current",
+          "selected": false,
+          "reviewRequired": false,
+          "affectedSources": [
+            {
+              "path": "tools/orbit/generate.mjs",
+              "status": "current",
+              "impact": "direct"
+            }
+          ]
+        },
+        {
+          "runtime": "shared",
+          "key": "scaffold-inventory",
+          "digest": "aab578d5d615921808ea97c71db884c33a5541e7c34af113fd57b416301f2dd1",
+          "revision": 10,
+          "status": "current",
+          "selected": false,
+          "reviewRequired": false,
+          "affectedSources": [
+            {
+              "path": "tools/orbit/generate.mjs",
+              "status": "current",
+              "impact": "direct"
+            }
+          ]
+        }
+      ]
+    },
+    "blockers": []
+  },
+  "knowledgeInventory": {
+    "counts": {
+      "stale": 16,
+      "current": 13
+    },
+    "observations": {
+      "sourceChecks": 637,
+      "uniqueSourceObservations": 348,
+      "reusedSourceObservations": 289,
+      "scopeRejected": 0
+    },
+    "stale": [
+      {
+        "runtime": "dev",
+        "key": "forge-codex-mcp-execution",
+        "revision": 1,
+        "changedSources": [
+          "forge/app/apps/api/src/architecture-observability.spec.ts",
+          "forge/app/apps/api/src/architecture-observability.ts",
+          "packages/orbit-core/src/execution/codex-executor.ts",
+          "packages/orbit-core/src/execution/context-bridge-host.ts",
+          "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+          "packages/orbit-core/src/execution/context-delivery.ts",
+          "packages/orbit-core/src/execution/execution.service.ts"
+        ]
+      },
+      {
+        "runtime": "dev",
+        "key": "prompt-engine-reconciliation",
+        "revision": 2,
+        "changedSources": [
+          "forge/app/apps/api/src/main.ts",
+          "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "packages/orbit-core/src/execution/agent-resolution.ts",
+          "packages/orbit-core/src/execution/context-bridge-adapter.ts",
+          "packages/orbit-core/src/execution/execution.service.ts",
+          "packages/orbit-core/src/execution/project-registry.ts",
+          "packages/orbit-observability/src/contract.ts",
+          "packages/orbit-prompts/src/prompts.plugin.ts"
+        ]
+      },
+      {
+        "runtime": "dev",
+        "key": "runtime-integration-gate",
+        "revision": 1,
+        "changedSources": [
+          "forge/app/apps/api/src/architecture-observability.ts",
+          "packages/orbit-observability/src/contract.ts",
+          "tools/orbit/integration-gate.mjs"
+        ]
+      },
+      {
+        "runtime": "prod",
+        "key": "budget-window-observability",
+        "revision": 1,
+        "changedSources": [
+          "packages/orbit-observability/src/contract.ts",
+          "workspace/app/apps/api/src/workspace-native-observability.ts",
+          "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+          "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts"
+        ]
+      },
+      {
+        "runtime": "prod",
+        "key": "workspace-deterministic-execution",
+        "revision": 2,
+        "changedSources": [
+          "packages/orbit-core/src/execution/context-bridge-host.ts",
+          "packages/orbit-core/src/execution/context-builder.ts",
+          "packages/orbit-core/src/execution/context-delivery.ts",
+          "packages/orbit-core/src/execution/execution.service.ts",
+          "packages/orbit-observability/src/contract.ts",
+          "workspace/app/apps/api/src/workspace-native-observability.ts"
+        ]
+      },
+      {
+        "runtime": "prod",
+        "key": "workspace-engineering-console",
+        "revision": 1,
+        "changedSources": [
+          "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "workspace/app/apps/web/plugins/codex-ide/Sidebar.tsx",
+          "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx"
+        ]
+      },
+      {
+        "runtime": "rumo",
+        "key": "card-prompt-policy",
+        "revision": 1,
+        "changedSources": [
+          "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+          "packages/orbit-observability/src/contract.ts",
+          "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts"
+        ]
+      },
+      {
+        "runtime": "rumo",
+        "key": "operational-agents",
+        "revision": 2,
+        "changedSources": [
+          "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts"
+        ]
+      },
+      {
+        "runtime": "shared",
+        "key": "architecture-operations",
+        "revision": 1,
+        "changedSources": [
+          "packages/orbit-observability/src/contract.ts",
+          "tools/orbit/architecture-observation.mjs",
+          "tools/orbit/architecture-observation.test.mjs",
+          "tools/orbit/architecture/component-metadata.mjs",
+          "tools/orbit/architecture/registry.mjs",
+          "tools/orbit/catalog.mjs",
+          "tools/orbit/cli.mjs",
+          "tools/orbit/dsr-telemetry.mjs",
+          "tools/orbit/knowledge.mjs",
+          "tools/orbit/preflight.mjs"
+        ]
+      },
+      {
+        "runtime": "shared",
+        "key": "deterministic-coverage-planning",
+        "revision": 1,
+        "changedSources": [
+          "tools/orbit/cli.mjs",
+          "tools/orbit/workflow.mjs"
+        ]
+      },
+      {
+        "runtime": "shared",
+        "key": "integrated-run-result",
+        "revision": 1,
+        "changedSources": [
+          "packages/orbit-cards/src/cards-dependencies.ts",
+          "packages/orbit-core/src/execution/execution.service.ts"
+        ]
+      },
+      {
+        "runtime": "shared",
+        "key": "live-model-evals",
+        "revision": 1,
+        "changedSources": [
+          "packages/orbit-core/src/execution/execution.service.ts"
+        ]
+      },
+      {
+        "runtime": "shared",
+        "key": "operational-memory",
+        "revision": 1,
+        "changedSources": [
+          "packages/orbit-core/src/execution/context-builder.ts",
+          "packages/orbit-core/src/execution/execution.service.ts",
+          "packages/orbit-core/src/execution/operational-memory.ts",
+          "packages/orbit-observability/src/contract.ts",
+          "packages/orbit-observability/src/product-native-observability.ts",
+          "tools/orbit/architecture/registry.mjs"
+        ]
+      },
+      {
+        "runtime": "shared",
+        "key": "plugin-lifecycle-discovery",
+        "revision": 3,
+        "changedSources": [
+          "packages/orbit-core/src/execution/execution.service.ts"
+        ]
+      },
+      {
+        "runtime": "shared",
+        "key": "project-consistency",
+        "revision": 1,
+        "changedSources": [
+          "tools/orbit/consistency.mjs",
+          "tools/orbit/integration-gate.mjs",
+          "tools/orbit/knowledge-reconciliation.mjs"
+        ]
+      },
+      {
+        "runtime": "shared",
+        "key": "semantic-retrieval-and-dsr-telemetry",
+        "revision": 3,
+        "changedSources": [
+          "packages/orbit-core/scaffold/product-manifest.json",
+          "packages/orbit-core/src/execution/execution.service.ts",
+          "packages/orbit-core/src/execution/knowledge-host.ts",
+          "tools/orbit/architecture/component-metadata.mjs",
+          "tools/orbit/architecture/registry.mjs"
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Root project agent resolution is read-only and relates to a synthetic demand without starting a paid model. The technical queue and prompt path are separately tested.",
+    "Generator live executions are plans; write path is tested with temporary fixtures. Candidate approval is restricted to the generator file."
+  ]
+}

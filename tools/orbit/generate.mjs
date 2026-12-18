@@ -5,6 +5,7 @@ import { dirname, extname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { createRequire } from 'node:module';
 import { packageSnapshot } from './shared.mjs';
 import { requireCoreApproval, validateScaffoldManifest } from './core-scaffold.mjs';
+import { reviewedSharedKnowledge } from './knowledge-reconciliation.mjs';
 
 const identifier = /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/;
 const slugPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
@@ -12,6 +13,8 @@ const codeDevelopmentPluginIds = new Set(['software-development', 'codex-ide']);
 const sha = value => createHash('sha256').update(value).digest('hex');
 const json = value => JSON.stringify(value, null, 2) + '\n';
 const defaultProductName = id => id.split('-').map(part => part[0].toLocaleUpperCase('pt-BR') + part.slice(1)).join(' ');
+const scaffoldKnowledgeReference = 'shared/scaffold-inventory';
+const pluginKnowledgeReference = 'shared/plugin-generation-template';
 
 function options(args) {
   const positionals = [], flags = {};
@@ -44,6 +47,20 @@ export function safePath(root, path) {
     if (existsSync(part) && lstatSync(part).isSymbolicLink()) throw new Error(`Links simbólicos não são destinos/fontes autorizados: ${path}`);
   }
   return target;
+}
+
+export function scaffoldKnowledge(root, manifestPath, requestedReference) {
+  const knowledge = reviewedSharedKnowledge(root, [manifestPath], requestedReference, scaffoldKnowledgeReference);
+  return knowledge.status === 'current' ? { ...knowledge, catalog: knowledge.sources[0] } : knowledge;
+}
+
+export function pluginTemplateKnowledge(root, runtimeCoreVersion, requestedReference) {
+  const paths = ['tools/orbit/generate.mjs', 'packages/orbit-core/core-version.json', 'packages/orbit-core/src/plugins/contract.ts'];
+  const knowledge = reviewedSharedKnowledge(root, paths, requestedReference, pluginKnowledgeReference);
+  if (knowledge.status !== 'current') return knowledge;
+  const canonical = JSON.parse(readFileSync(safePath(root, paths[1]), 'utf8'));
+  if (canonical.version !== runtimeCoreVersion.version || canonical.pluginApiVersion !== runtimeCoreVersion.pluginApiVersion) throw new Error('Versão do contrato Core do plugin diverge da fonte canônica revisada pelo OKE.');
+  return { ...knowledge, coreApiVersion: { version: canonical.version, pluginApiVersion: canonical.pluginApiVersion } };
 }
 
 async function runtimeCatalog(context, runtime) {
@@ -189,8 +206,12 @@ function reservePorts(root, config, flags) {
 }
 
 function productEnvironment(source, profile, destination) {
+  const databaseUrl = new URL('postgresql://127.0.0.1:5432');
+  databaseUrl.username = profile.database.name;
+  databaseUrl.password = 'CHANGE_ME';
+  databaseUrl.pathname = `/${profile.database.name}`;
   const values = {
-    DATABASE_URL: `postgresql://${profile.database.name}:CHANGE_ME@127.0.0.1:5432/${profile.database.name}`,
+    DATABASE_URL: databaseUrl.href,
     API_PORT: profile.ports.api, PORT: profile.ports.web,
     WEB_ORIGIN: `http://localhost:${profile.ports.web}`,
     ORBIT_API_PROXY_URL: `http://127.0.0.1:${profile.ports.api}`,
@@ -284,7 +305,7 @@ function writeNewTree(destination, files) {
 
 async function product(args, context) {
   const { positionals, flags } = options(args);
-  assertFlags(flags, ['target', 'name', 'plugins', 'web-port', 'api-port', 'theme', 'base']);
+  assertFlags(flags, ['target', 'name', 'plugins', 'web-port', 'api-port', 'theme', 'base', 'knowledge-record']);
   const [id] = positionals;
   if (positionals.length !== 1 || !slugPattern.test(id || '') || id.length > 48) throw new Error('Use generate product <slug> [--base core] [--plugins id,id] [--write].');
   if (flags.base && flags.base !== 'core') throw new Error('A base de produto autorizada é core.');
@@ -311,6 +332,7 @@ async function product(args, context) {
   const scaffold = safePath(context.root, `${core.path}/scaffold`);
   const definition = JSON.parse(readFileSync(safePath(context.root, `${core.path}/scaffold/product-manifest.json`), 'utf8'));
   const inventory = validateScaffoldManifest(scaffold, definition, { coreVersion: core.version, uiVersion: ui.version, coreApiVersion: approval.versions.coreApi });
+  const knowledge = scaffoldKnowledge(context.root, `${core.path}/scaffold/product-manifest.json`, flags['knowledge-record']);
   if (!definition.sourceFiles || !Object.keys(inventory.sourceFiles).length) throw new Error('Inventário de módulos Core ausente.');
   const catalog = await runtimeCatalog(context, forge);
   const selected = flags.plugins === undefined || flags.plugins === 'none' ? [] : flags.plugins.split(',');
@@ -372,13 +394,13 @@ async function product(args, context) {
   files.set('app/.orbit/orbit.yaml', `project:\n  name: ${JSON.stringify(productName)}\n  type: product\nplugins: [filesystem]\npermissions: [filesystem.read]\n`);
   files.set('app/.orbit/plugins/filesystem.yaml', 'id: filesystem\nname: Project files\nactions: [read]\n');
   files.set('README.md', `# ${productName}\n\nGerado do scaffold validado de @orbit/core-source. Configure banco, portas e credenciais próprios antes de iniciar o produto; o gerador não instala dependências, executa migrations ou inicia serviços.\n\nA simulação ROOT usa personas e dados sintéticos isolados para todos os papéis, inclusive papéis de plugins; rotas sem fixtures falham fechadas e a simulação permanece somente leitura. Revise a cobertura ao habilitar plugins.\n`);
-  const manifest = { schemaVersion: 1, generator: 'orbit.generate.product', source: { package: core.id, version: core.version, commit: approval.commitBase, approvalFingerprint: approval.fingerprint, scaffoldFingerprint: inventory.fingerprint }, plugins: enabled, profile: 'product.profile.json', files: [...files].map(([path, value]) => ({ path, sha256: sha(value) })) };
+  const manifest = { schemaVersion: 1, generator: 'orbit.generate.product', source: { package: core.id, version: core.version, commit: approval.commitBase, approvalFingerprint: approval.fingerprint, scaffoldFingerprint: inventory.fingerprint, knowledge }, plugins: enabled, profile: 'product.profile.json', files: [...files].map(([path, value]) => ({ path, sha256: sha(value) })) };
   files.set('generation.manifest.json', json(manifest));
   if (flags.write) writeNewTree(destination, files);
-  return { command: 'generate product', mode: flags.write ? 'written' : 'plan', destination: destinationPath, profile, writePaths: [...files.keys()].map(path => `${destinationPath}/${path}`), files: files.size, manifest: `${destinationPath}/generation.manifest.json` };
+  return { command: 'generate product', mode: flags.write ? 'written' : 'plan', destination: destinationPath, profile, knowledge, writePaths: [...files.keys()].map(path => `${destinationPath}/${path}`), files: files.size, manifest: `${destinationPath}/generation.manifest.json` };
 }
 
-function pluginFiles(id, dependencies, parent, core) {
+function pluginFiles(id, dependencies, parent, core, knowledge) {
   const variable = id.replace(/[^a-z0-9]/g, '_') + 'Plugin';
   const rule = { minVersion: core.version, maxExclusive: `${Number(core.version.split('.')[0]) + 1}.0.0`, pluginApiVersion: core.pluginApiVersion };
   const permission = `${id}.example`;
@@ -405,7 +427,7 @@ export function exampleAdapter(input: Record<string, unknown>): { example: true;
   return { example: true, text: input.text };
 }
 `;
-  return new Map([['definition.ts', definition], ['adapter.ts', adapter], ['contract.fixture.json', json({ input: { mode: 'example', text: 'Exemplo Orbit' }, output: { example: true, text: 'Exemplo Orbit' } })], ['plugin.manifest.json', json({ schemaVersion: 1, id, version: '0.1.0', parentPlugin: parent || null, dependencies, coreCompatibility: rule, permissions: [permission], registration: { export: variable, module: './definition', automatic: false }, adapter: { mode: 'example', production: false } })], ['README.md', `# ${id}
+  return new Map([['definition.ts', definition], ['adapter.ts', adapter], ['contract.fixture.json', json({ input: { mode: 'example', text: 'Exemplo Orbit' }, output: { example: true, text: 'Exemplo Orbit' } })], ['plugin.manifest.json', json({ schemaVersion: 1, id, version: '0.1.0', parentPlugin: parent || null, dependencies, coreCompatibility: rule, permissions: [permission], registration: { export: variable, module: './definition', automatic: false }, adapter: { mode: 'example', production: false }, templateKnowledge: knowledge })], ['README.md', `# ${id}
 
 Plugin ${parent ? `filho de ${parent}` : 'independente'} com contrato Orbit existente. O pai permanece desacoplado.
 
@@ -417,7 +439,7 @@ O adaptador só aceita mode=example e bloqueia NODE_ENV=production. A fixture é
 
 async function plugin(args, context) {
   const { positionals, flags } = options(args);
-  assertFlags(flags, ['runtime', 'extends', 'dependencies']);
+  assertFlags(flags, ['runtime', 'extends', 'dependencies', 'knowledge-record']);
   const [id] = positionals;
   if (positionals.length !== 1 || !identifier.test(id || '')) throw new Error('Use generate plugin <id> [--runtime dev] [--extends pai] [--write].');
   const runtimeId = flags.runtime || 'dev';
@@ -443,9 +465,10 @@ async function plugin(args, context) {
   if (existsSync(destination)) throw new Error(`Destino já existe: ${destinationPath}.`);
   const core = JSON.parse(readFileSync(safePath(context.root, `${runtime.app}/apps/api/core-version.json`), 'utf8'));
   if (!/^\d+\.\d+\.\d+$/.test(core.version) || !Number.isInteger(core.pluginApiVersion)) throw new Error('Contrato de core inválido.');
-  const files = pluginFiles(id, dependencies, parent, core);
+  const knowledge = pluginTemplateKnowledge(context.root, core, flags['knowledge-record']);
+  const files = pluginFiles(id, dependencies, parent, core, knowledge);
   if (flags.write) writeNewTree(destination, files);
-  return { command: 'generate plugin', mode: flags.write ? 'written' : 'plan', runtime: runtime.id, destination: destinationPath, id, parentPlugin: parent || null, dependencies, writePaths: [...files.keys()].map(path => `${destinationPath}/${path}`), files: [...files.keys()], registered: false };
+  return { command: 'generate plugin', mode: flags.write ? 'written' : 'plan', runtime: runtime.id, destination: destinationPath, id, parentPlugin: parent || null, dependencies, knowledge, writePaths: [...files.keys()].map(path => `${destinationPath}/${path}`), files: [...files.keys()], registered: false };
 }
 
 function typescript(root) {

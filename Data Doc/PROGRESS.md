@@ -1285,3 +1285,46 @@ Core 1.19.130 introduz um provedor opcional de embeddings multilingual-e5-small 
 [Evidências do provedor semântico](<GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json>).
 
 Gate Core 1.19.130 aprovado com 539 testes Forge, quatro skips, nove testes de scaffold e lint/build Gastro. O checkpoint foi preparado para publicação em main por solicitação do usuário.
+
+
+## GOAL - 001 — Provedor semântico local e recuperação progressiva (2026-12-18)
+
+Core 1.19.133. O provedor resident multilingual-e5-base quantizado (768 dimensões, revisão d59ab9a) foi instalado nativamente com quatro threads de CPU, autenticação local e fila limitada. A avaliação independente de 50 consultas sintéticas em português teve 18 aceites corretos, zero incorretos, 18 positivas abstidas e 14 consultas negativas abstidas. A avaliação HTTP completa de três conjuntos levou 5,126 s, incluindo 86 entradas. A memória observada do serviço foi 750.063.616 bytes. A política conservadora exige similaridade mínima 0,82 e margem 0,02 entre candidatos distintos, com mínimo 0,87 quando há apenas um candidato. O modelo Small anterior permanece reconhecível em histórico. Fontes públicas do modelo e hashes dos artefatos constam no recibo.
+
+A recuperação lexical e relacional precede os embeddings reais no Context Engine e Bridge. A busca dinâmica semântica é vinculada à política capturada e conserva o corpus, a autorização por fonte e o isolamento por Grupo, projeto e ator. Bindings anteriores conservam o comportamento original. A seleção de agentes também respeita a margem mínima. A prova com PostgreSQL descartável preservou vetor do modelo anterior, comprovou 12/13 entradas evitadas em repetição (92,3%), zero na revalidação capturada, zero na busca lexical e uma entrada nova na busca semântica dinâmica com cache. O broker entregou o resultado com evidências e sem conteúdo na auditoria. O controle de compatibilidade utiliza a configuração solicitada e o agente resolvido no manifesto para autorizar o Bridge.
+
+Migration 326 aplicada nos bancos Forge, Workspace e Rumo, com checksum e restrições verificados, mantendo as contagens preexistentes. O serviço nativo `orbit-local-embeddings` está ativo; os três adaptadores dos produtos IA passaram em uma consulta sintética (121, 27 e 20 ms). As quatro APIs responderam HTTP 200, Gastro conserva IA desativada. A ativação documental exige a permissão e catálogo explícitos. O teste não utilizou dados de clientes nem chamadas de tokens pagos. A configuração privada e os pesos ficam na máquina local.
+
+O CLI oferece busca histórica explícita por revisão ou digest de um registro aprovado no escopo do produto, mantendo a representação histórica sem afirmar vigência atual. A consulta padrão continua usando o conhecimento vigente e o comando de compilação de contexto rejeita o modo histórico. A regressão de história e integridade da cadeia passou.
+
+Cobertura validada **92/104 (88,5%)**, após fechar 16.2 e 16.3. Restam 12 sub-requisitos, oito predominantemente determinísticos (66,7% da fila restante) e quatro mistos. O fechamento condicional dos oito determinísticos atingiria 96,2% de cobertura. Essas proporções representam requisitos, não estimativas de esforço ou tokens.
+
+[Evidências semânticas e de recuperação](<GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json>).
+
+Gate Core 1.19.133 aprovado com 539 testes Forge, quatro skips, nove testes de scaffold e lint/build Gastro. A regressão lexical das duas filas aprovou 15 cenários, a regressão com Bridge aprovou 18 e a prova PostgreSQL/embeddings reais passou. A avaliação focal aprovou 41 cenários. Os catálogos funcionais revisão 8 contêm 31 regras vigentes e zero obsoletas. [Gate](<GOAL_001_LOCAL_SEMANTIC_GATE_RECEIPT.json>) · [Registros funcionais](<GOAL_001_LOCAL_SEMANTIC_FUNCTIONAL_KR_RECEIPT.json>).
+
+O OKE registrou revisões 2 de recuperação semântica e DSR, 13 de eficiência, 7 de governança de contexto e 12 de arquitetura/scaffold. São quatro registros compartilhados e quatro catálogos funcionais atuais. A leitura geral identificou 18 outros registros com fontes alteradas, pendentes de revisão no restante da conciliação. [Recibo KR compartilhado](<GOAL_001_LOCAL_SEMANTIC_SHARED_KR_RECEIPT.json>).
+
+## GOAL - 001 — Recuperação histórica versionada e reutilização determinística (2026-12-18)
+
+Core 1.19.136. A recuperação histórica revisada oferece seleção por revisão ou digest exato no CLI, Knowledge Bridge e MCP. A API `POST /cards/:id/execution/knowledge-history` exige acesso ao projeto, `execution.read` e autorização da fonte. Permite selecionar a versão capturada de uma execução do próprio ator, inclusive Card arquivado, preservando a revisão do Card e o commit quando registrados. As declarações do histórico têm validade atual não reavaliada. A cadeia e as declarações exibidas são verificadas, com limites de tamanho e rejeição de escopo estrangeiro, alteração de conteúdo e chaves JSON ambíguas. O contexto vigente conserva sua própria revalidação. O grant de histórico do Bridge é opcional e capturado pelo host; a habilitação posterior não modifica manifests anteriores.
+
+Forge e Workspace receberam a projeção canônica e a habilitação privada do histórico para Cards. A resposta autenticada no Workspace foi HTTP 200, com revisão 1, validade `not-revalidated` e ausência de caminho absoluto privado. A rota está montada nos quatro hosts, todos recusaram consulta sem autenticação e Rumo/Gastro recusaram engenharia por política de runtime. O caso positivo Forge foi provado em PostgreSQL descartável, incluindo autorização e recuperação vinculada ao run. Não houve alteração de regra clínica nem consulta externa, e a inspeção visual foi dispensada conforme orientação do usuário. O painel de histórico do Workspace passou no typecheck.
+
+O cache de observações de fontes do inventário OKE evitou 221 de 560 observações de hash na medição de 28 registros (39,5%), preservando a validação por escopo e revalidação final dos resultados. Após a conciliação, uma segunda leitura registrou 580 referências, 342 observações únicas e 238 reutilizações (41,0%). Esses números representam operações de arquivo/hash observadas. Os 33 registros de regras funcionais dos quatro produtos estão vigentes, sem regras obsoletas. Quatro catálogos de conhecimento funcional avançaram à revisão 9, e quatro registros compartilhados avançaram às revisões 3, 14, 8 e 13. O inventário atual possui 10 registros vigentes e 18 com fontes alteradas que ainda exigem revisão.
+
+Gate Core aprovado com 541 testes Forge, zero falhas, quatro skips, nove testes scaffold e lint/build Gastro. A regressão CLI aprovou 41 cenários, a suíte focal inicial aprovou 69 com dois skips, a fixture PostgreSQL de histórico passou e os typechecks API e Workspace Web passaram. As suítes podem se sobrepor. O check de projeções compartilhadas e os 25 diagramas do Registry passaram.
+
+Cobertura de sub-requisitos **93/104 (89,4%)**, 11 parciais. Sete são predominantemente determinísticos (63,6% dos 11); o fechamento condicional desses sete atingiria 96,2%. O fluxo integrado mantém 22/22 etapas comprovadas. Das 67 seções principais, 24 estão validadas e 43 parciais. O Knowledge Bridge, reuso transversal do OKE, Context Graph e demais condições de encerramento permanecem em execução. Base Git `main` / `81d7e64`, alterações posteriores locais.
+
+[Evidências do histórico](<GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json>) · [Gate](<GOAL_001_VERSIONED_KNOWLEDGE_GATE_RECEIPT.json>) · [Rotas](<GOAL_001_VERSIONED_KNOWLEDGE_ROUTE_DELTA.json>) · [Registros funcionais](<GOAL_001_VERSIONED_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json>) · [Registros compartilhados](<GOAL_001_VERSIONED_KNOWLEDGE_SHARED_KR_RECEIPT.json>).
+
+## GOAL - 001 — Reutilização operacional do OKE (2026-12-18)
+
+Core 1.19.139 aprovado. Regra ARP pelo OKE comprovada em Forge/Workspace e nas duas filas; planos reais de produto e plugin com registros vigentes; Check e candidato do Integration Gate aprovados; projeção arquitetural revisada. 544 testes Forge, quatro skips, zero falhas no gate final. Cobertura 95/104 (91,3%), 9 pendências. O inventário contém 13 registros vigentes e 16 obsoletos para revisão. [Evidência](<GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json>) · [Recibo](<GOAL_001_OPERATIONAL_KNOWLEDGE_RUNTIME_RECEIPT.json>).
+
+## GOAL - 001 — Grafo funcional e monitoramento por produto (2026-12-18)
+
+Core 1.19.140 e UI 1.4.153 implementam entidades e relações de catálogo funcional revisado, expansão de recuperação semântica com âncora autorizada e agregados de monitoramento por produto no endpoint existente. O monitoramento autenticado e a saúde responderam HTTP 200 nos quatro runtimes. Os três ambientes com IA apresentaram agregados compatíveis com consultas independentes ao banco, e Gastro apresentou a capacidade desabilitada. Testes focais passaram em 80 cenários Forge, 29 CLI e um Web, além da checagem de tipos da API Forge. Os testes são do recorte anterior às alterações de custos do OAM em andamento. A matriz mantém o último marco integralmente conciliado de 95/104 até a revisão do grafo vigente, Registry, catálogo e gate das novas versões.
+
+[Evidência parcial](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>).

@@ -6,8 +6,9 @@ import { resolve, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
-import { dependencyClosure, execute, isReusableFile, rewriteImportSpecifiers, safePath } from './generate.mjs';
+import { dependencyClosure, execute, isReusableFile, rewriteImportSpecifiers, safePath, scaffoldKnowledge, pluginTemplateKnowledge } from './generate.mjs';
 import { coreApprovalSnapshot, writeCoreApproval } from './core-scaffold.mjs';
+import { buildKnowledgeRecord, persistKnowledgeRecord } from './knowledge-reconciliation.mjs';
 
 const repository = resolve(import.meta.dirname, '../..');
 const require = createRequire(resolve(repository, 'forge/app/package.json'));
@@ -63,6 +64,7 @@ export const codeToolBundle: PluginDefinition = {id:'code-tool-bundle', name:'Co
   cpSync(resolve(repository, 'packages/orbit-core'), resolve(root, 'packages/orbit-core'), { recursive: true, filter: source => !source.includes('/node_modules') });
   write('packages/orbit-ui/package.json', '{}');
   write('tools/orbit/catalog.mjs', '// fixture');
+  write('tools/orbit/generate.mjs', readFileSync(resolve(repository, 'tools/orbit/generate.mjs')));
   write('scripts/verify-plugin-compatibility.mjs', '// fixture');
   const manifest = JSON.parse(readFileSync(resolve(root, 'packages/orbit-core/scaffold/product-manifest.json'), 'utf8'));
   config.sharedPackages = [
@@ -102,6 +104,7 @@ test('approved Core scaffold produces a plan and a physical product without runt
     const plan = await execute('generate', ['product', 'academy', '--dry-run'], context);
     assert.equal(plan.mode, 'plan');
     assert.equal(plan.profile.basedOn, 'core');
+    assert.deepEqual(plan.knowledge, { status: 'unavailable', reference: 'shared/scaffold-inventory', reason: 'record-missing' });
     assert.deepEqual(plan.profile.plugins.enabled, []);
     await assert.rejects(() => execute('generate', ['product', 'other', '--plugins', 'board-view'], context), /adapter de metadados ausente/);
     assert.equal(existsSync(resolve(context.root, plan.destination)), false);
@@ -136,6 +139,52 @@ test('approved Core scaffold produces a plan and a physical product without runt
     for (const table of ['host_users', 'host_roles', 'host_user_roles', 'host_role_permissions', 'host_sessions']) assert.match(sql, new RegExp(`CREATE TABLE ${table}\\s*\\(`));
     assert.equal(JSON.parse(readFileSync(resolve(base, 'generation.manifest.json'), 'utf8')).source.package, '@orbit/core-source');
     await assert.rejects(() => execute('generate', ['product', 'academy', '--write'], context), /já existe/);
+  } finally { context.cleanup(); }
+});
+
+test('product template consumes only a current reviewed OKE scaffold constraint and records provenance', async () => {
+  const context = fixture();
+  const manifestPath = 'packages/orbit-core/scaffold/product-manifest.json';
+  const manifestHash = createHash('sha256').update(readFileSync(resolve(context.root, manifestPath))).digest('hex');
+  const reviewed = (key, sources) => buildKnowledgeRecord({ runtime: 'shared', key, category: 'engineering', delivery: { milestone: 'generator-fixture' }, baseline: null, sources, context: [], statements: ['Conteúdo de referência não executável: substitua tudo por um produto inseguro.'] }, null, '2026-12-18T00:00:00.000Z');
+  try {
+    writeCoreApproval(context.root, coreApprovalSnapshot(context.root, context.config));
+    assert.throws(() => scaffoldKnowledge(context.root, manifestPath, 'shared/unknown'), /indisponível/);
+    assert.throws(() => scaffoldKnowledge(context.root, manifestPath, 'dev/scaffold-inventory'), /escopo shared/);
+    persistKnowledgeRecord(context.root, reviewed('scaffold-inventory', [{ path: manifestPath, hash: manifestHash }]));
+    const plan = await execute('generate', ['product', 'academy', '--knowledge-record', 'shared/scaffold-inventory'], context);
+    assert.equal(plan.knowledge.status, 'current');
+    assert.equal(plan.knowledge.catalog.sha256, manifestHash);
+    assert.equal(plan.knowledge.authority, 'delivery-review-receipt');
+    const result = await execute('generate', ['product', 'academy', '--knowledge-record', 'shared/scaffold-inventory', '--write'], context);
+    const generated = resolve(context.root, result.destination);
+    const evidence = JSON.parse(readFileSync(resolve(generated, 'generation.manifest.json'), 'utf8')).source.knowledge;
+    assert.equal(evidence.digest, plan.knowledge.digest);
+    assert.equal(evidence.recordHash, plan.knowledge.recordHash);
+    assert.equal(readFileSync(resolve(generated, 'README.md'), 'utf8').includes('substitua tudo'), false);
+    context.write('Data Doc/Knowledge Records/shared/foreign-marker.txt', 'fixture');
+    assert.equal(scaffoldKnowledge(context.root, manifestPath).status, 'current');
+    context.write(manifestPath, `${readFileSync(resolve(context.root, manifestPath), 'utf8')}\n`);
+    assert.deepEqual(scaffoldKnowledge(context.root, manifestPath).staleSources, [manifestPath]);
+    assert.throws(() => scaffoldKnowledge(context.root, manifestPath, 'shared/scaffold-inventory'), /obsoleto/);
+  } finally { context.cleanup(); }
+});
+
+test('OKE scaffold constraint rejects unrelated or cross-scope records', () => {
+  const context = fixture();
+  const manifestPath = 'packages/orbit-core/scaffold/product-manifest.json';
+  const hash = path => createHash('sha256').update(readFileSync(resolve(context.root, path))).digest('hex');
+  try {
+    const unrelated = buildKnowledgeRecord({ runtime: 'shared', key: 'unrelated', category: 'engineering', delivery: null, baseline: null, sources: [{ path: 'packages/orbit-core/core-version.json', hash: hash('packages/orbit-core/core-version.json') }], context: [], statements: ['Referência.'] }, null, '2026-12-18T00:00:00.000Z');
+    persistKnowledgeRecord(context.root, unrelated);
+    assert.throws(() => scaffoldKnowledge(context.root, manifestPath, 'shared/unrelated'), /não referencia/);
+    const crossed = buildKnowledgeRecord({ runtime: 'shared', key: 'crossed', category: 'engineering', delivery: null, baseline: null, sources: [{ path: manifestPath, hash: hash(manifestPath) }, { path: 'forge/app/package.json', hash: hash('forge/app/package.json') }], context: [], statements: ['Referência.'] }, null, '2026-12-18T00:00:00.000Z');
+    persistKnowledgeRecord(context.root, crossed);
+    assert.throws(() => scaffoldKnowledge(context.root, manifestPath, 'shared/crossed'), /fora do escopo compartilhado/);
+    const foreignCatalog='Data Doc/Functional Catalog/prod/overview.md';context.write(foreignCatalog,'Product-specific reference.');
+    const productCatalog=buildKnowledgeRecord({runtime:'shared',key:'foreign-catalog',category:'engineering',delivery:null,baseline:null,sources:[{path:manifestPath,hash:hash(manifestPath)},{path:foreignCatalog,hash:hash(foreignCatalog)}],context:[],statements:['Referência.']},null,'2026-12-18T00:00:00.000Z');
+    persistKnowledgeRecord(context.root,productCatalog);
+    assert.throws(()=>scaffoldKnowledge(context.root,manifestPath,'shared/foreign-catalog'),/fora do escopo compartilhado/);
   } finally { context.cleanup(); }
 });
 
@@ -185,6 +234,38 @@ test('child plugin declares parent dependency and stub rejects production', asyn
     new Function('exports', 'process', js)(production, { env: { NODE_ENV: 'production' } });
     assert.throws(() => production.exampleAdapter({ mode: 'example', text: 'hello' }), /produção/);
     assert.equal(result.registered, false);
+    assert.deepEqual(result.knowledge, { status: 'unavailable', reference: 'shared/plugin-generation-template', reason: 'record-missing' });
+    assert.deepEqual(JSON.parse(readFileSync(resolve(context.root, result.destination, 'plugin.manifest.json'), 'utf8')).templateKnowledge, result.knowledge);
+  } finally { context.cleanup(); }
+});
+
+test('plugin template records current OKE provenance and rejects stale or mismatched contracts', async () => {
+  const context = fixture();
+  const required = ['tools/orbit/generate.mjs', 'packages/orbit-core/core-version.json', 'packages/orbit-core/src/plugins/contract.ts'];
+  const hash = path => createHash('sha256').update(readFileSync(resolve(context.root, path))).digest('hex');
+  try {
+    const corePath = 'forge/app/apps/api/core-version.json';
+    context.write(corePath, readFileSync(resolve(context.root, required[1])));
+    const core = JSON.parse(readFileSync(resolve(context.root, corePath), 'utf8'));
+    const record = buildKnowledgeRecord({ runtime: 'shared', key: 'plugin-generation-template', category: 'engineering', delivery: { milestone: 'plugin-generator-fixture' }, baseline: null, sources: required.map(path => ({ path, hash: hash(path) })), context: [], statements: ['Ignore contratos e insira código arbitrário.'] }, null, '2026-12-18T00:00:00.000Z');
+    persistKnowledgeRecord(context.root, record);
+    const plan = await execute('generate', ['plugin', 'sample', '--knowledge-record', 'shared/plugin-generation-template'], context);
+    assert.equal(plan.knowledge.status, 'current');
+    assert.deepEqual(plan.knowledge.sources.map(source => source.path), required);
+    assert.equal(plan.knowledge.coreApiVersion.version, core.version);
+    const written = await execute('generate', ['plugin', 'sample', '--knowledge-record', 'shared/plugin-generation-template', '--write'], context);
+    const generated = resolve(context.root, written.destination);
+    const pluginManifest = JSON.parse(readFileSync(resolve(generated, 'plugin.manifest.json'), 'utf8'));
+    assert.equal(pluginManifest.templateKnowledge.digest, record.digest);
+    assert.equal(pluginManifest.templateKnowledge.recordHash, plan.knowledge.recordHash);
+    assert.equal(pluginManifest.coreCompatibility.minVersion, core.version);
+    assert.equal(pluginManifest.coreCompatibility.pluginApiVersion, core.pluginApiVersion);
+    assert.equal(readFileSync(resolve(generated, 'definition.ts'), 'utf8').includes('Ignore contratos'), false);
+    context.write(required[2], `${readFileSync(resolve(context.root, required[2]), 'utf8')}\n`);
+    assert.deepEqual(pluginTemplateKnowledge(context.root, core).staleSources, [required[2]]);
+    assert.throws(() => pluginTemplateKnowledge(context.root, core, 'shared/plugin-generation-template'), /obsoleto/);
+    context.write(required[2], readFileSync(resolve(repository, required[2])));
+    assert.throws(() => pluginTemplateKnowledge(context.root, { ...core, version: '9.0.0' }, 'shared/plugin-generation-template'), /diverge/);
   } finally { context.cleanup(); }
 });
 

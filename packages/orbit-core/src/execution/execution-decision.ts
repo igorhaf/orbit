@@ -23,6 +23,11 @@ function capturedAgentResolution(manifest:ContextManifest,agent:string|null):Age
   if(history?(!isId(resolution.sourceRunId)||!Number.isSafeInteger(resolution.sourceCardRevision)||Number(resolution.sourceCardRevision)<1):resolution.sourceRunId!==null||resolution.sourceCardRevision!==null)throw new Error('Origem histórica do agente inválida.');
   if(resolution.strategy==='pinned'&&resolution.sourceCardRevision!==manifest.identity.cardRevision||resolution.strategy==='previous'&&Number(resolution.sourceCardRevision)>=Number(manifest.identity.cardRevision))throw new Error('A versão de origem do agente diverge da demanda.');
   if(resolution.strategy==='semantic'?(!Number.isFinite(resolution.semanticScore)||!Number.isFinite(resolution.semanticMargin)||Number(resolution.semanticScore)<-1||Number(resolution.semanticScore)>1||Number(resolution.semanticMargin)<0||Number(resolution.semanticMargin)>2):resolution.semanticScore!==null||resolution.semanticMargin!==null)throw new Error('Evidência semântica inválida.');
+  if(resolution.knowledge!==undefined||resolution.reason==='reviewed_knowledge_rule'){
+    const proof=resolution.knowledge;
+    const source=manifest.sources.find(item=>item.type==='knowledge_record'&&item.provenance?.knowledgeRecordReference===proof?.reference&&item.provenance?.knowledgeRecordDigest===proof?.digest);
+    if(resolution.strategy!=='deterministic'||resolution.reason!=='reviewed_knowledge_rule'||!proof||!Number.isSafeInteger(proof.revision)||proof.revision<1||!sha.test(proof.digest)||!sha.test(proof.recordHash)||!sha.test(proof.catalogPolicyHash)||!source?.required||source.provenance?.knowledgeRecordRevision!==proof.revision||source.provenance?.rawHash!==proof.recordHash||source.version!=='sha256:'+proof.recordHash)throw new Error('Evidência de conhecimento da resolução de agente inválida.');
+  }
   return resolution;
 }
 

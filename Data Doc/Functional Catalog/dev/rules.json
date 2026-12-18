@@ -149,6 +149,96 @@
           "sha256": "cfe4e02c11b1bfc858836c6820f9fcbc54c22b8496362bdfc414e566e142cce8"
         }
       ]
+    },
+    {
+      "id": "recuperacao-semantica-autorizada",
+      "pluginIds": [
+        "ai",
+        "cards"
+      ],
+      "statement": "A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
+          "line": 10,
+          "sha256": "fcedfe0f5a778d18fc1a80279bdeecc7e3b64762116595f0b1306adc30361524"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
+          "line": 100,
+          "sha256": "79076394801a9934db1df144bee830131ed54885fb0e3bd5103e714ae515374e"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "line": 227,
+          "sha256": "799d17f09c1b4b4254b0d81eba9f755b5eb87d3ae9da97d74a464d1c902e24e1"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-bridge.ts",
+          "line": 53,
+          "sha256": "97e1c2073b25c31efc67d7ab441777a7ee4d36fe343b66175177cc5b89242a75"
+        }
+      ]
+    },
+    {
+      "id": "historico-conhecimento-versionado",
+      "pluginIds": [
+        "ai",
+        "cards"
+      ],
+      "statement": "O histórico de conhecimento técnico exige referência autorizada e revisão ou digest exato. A API do Card admite recuperar a versão capturada por execução do próprio ator, incluindo Cards arquivados, com associação ao projeto e revisão. O Bridge exige concessão histórica capturada, reautorização e limites de resposta. As declarações revisadas mantêm proveniência e validade atual não reavaliada; a recuperação vigente conserva seus próprios critérios.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "line": 185,
+          "sha256": "799d17f09c1b4b4254b0d81eba9f755b5eb87d3ae9da97d74a464d1c902e24e1"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/execution.service.ts",
+          "line": 182,
+          "sha256": "cdf7f3cc067d98ee630ca800eaa6a6ba4de85c75b8e60021e9f2833686e01f88"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/execution.controller.ts",
+          "line": 15,
+          "sha256": "32f80d5a4ff9b32a2fa1f17547b4f4537c4b6c2ca46f2aaf77f260828e704dc6"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+          "line": 21,
+          "sha256": "b8c8ed4b3c8129716395e56cc94ba50bc3ff1a0d04002156c8791b1d65de0405"
+        }
+      ]
+    },
+    {
+      "id": "resolucao-agente-conhecimento-revisado",
+      "pluginIds": [
+        "ai",
+        "cards"
+      ],
+      "statement": "Uma regra determinística de seleção de agente pode exigir registro OKE vigente, expressamente autorizado pelo projeto, e termos das declarações revisadas. Seleção manual e agente já vinculado à revisão mantêm precedência. O registro não concede permissões nem seleciona agentes não registrados. A escolha captura identidade, revisão, hashes e fonte obrigatória; mudanças durante a preparação ou execução exigem reconciliação.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/agent-resolution-policy.ts",
+          "line": 6,
+          "sha256": "04d18fbe78e9e2a53bdf0651551abacd6a53a05a63feeaf09bc30f48eeef7c44"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/agent-resolution.ts",
+          "line": 112,
+          "sha256": "0219614cd59c89f6ca0626da6bffdbb00a36d6134e8e1da82a99d08a399dace2"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "line": 72,
+          "sha256": "799d17f09c1b4b4254b0d81eba9f755b5eb87d3ae9da97d74a464d1c902e24e1"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/execution-decision.ts",
+          "line": 26,
+          "sha256": "d48d27c7ad4f9c623bdeae1c6790c1951ede28371f5b69ae65100cc134a4792e"
+        }
+      ]
     }
   ]
 }

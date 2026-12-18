@@ -11,8 +11,8 @@ import type {Project} from '../../execution/project-registry';
 import {cardChecklistPrompt,cardConversationPrompt,cardExecutionGuidance,cardImagesPrompt,cardSummaryInstruction,cardDelegationGuidance,buildCardPrompt} from '../prompts/card-prompt-material';
 import {discoveryConfiguration} from '../../execution/discovery-journal';
 import {captureExecutionDiscoveries} from '../../execution/discovery-journal-host';
-import {knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge,semanticSelectionForManifest} from '../../execution/knowledge-host';
-import {knowledgeRetrievalMetadata,type KnowledgeRetrievalPolicy} from '../../execution/knowledge-retrieval';
+import {knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge,semanticSelectionForManifest,reviewedAgentKnowledge,withAgentKnowledgeSource} from '../../execution/knowledge-host';
+import {knowledgeRetrievalMetadata,mergeKnowledgeSources,type KnowledgeRetrievalPolicy} from '../../execution/knowledge-retrieval';
 import {contextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,openContextBridge,type ContextBridgeHostPolicy} from '../../execution/context-bridge-host';
 import {compileContext,compilationMetadata,type ContextCompilationDecision,type ContextCompileBlock,type ContextCompilerPolicy} from '../../execution/context-compiler';
 import {contextCompilerPolicyFromHost,compilerPolicyForManifest} from '../../execution/context-compiler-host';
@@ -490,6 +490,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         title:activeCard.title,description:activeCard.description,cardRevision:activeCard.card_revision,pinned,
         previous:()=>this.db.one<AgentHistory>(principalAgentHistorySql('previous'),[cardId,project.id,activeCard.card_revision]),
         document:agentId=>this.projectRegistry!.document(project,'agents',agentId),semantic:this.pluginRegistry?.isEnabled('ai')?this.semanticAgentSuggester:undefined,
+        knowledge:selector=>reviewedAgentKnowledge({projects:this.projectRegistry!,project,user:userId,workspaceId:activeCard.workspace_id,permissions},selector),
       });
     };
     if(usePrincipal){
@@ -593,6 +594,11 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         ...(compilerPolicy&&resume?.output?[observedContextSource(scope,'prompt:previous-question','previous_result',resume.output,{trust:'result'})]:[]),
         ...relevantPluginSources(scope,this.pluginRegistry,['ai']),
       ];
+      const agentKnowledgeSources=(currentSources:ContextSource[])=>{
+        const declared=stringList(selectedProject.config.permissions,'permissions');
+        const permissions=configured?.permissions??(declared.length?declared:['filesystem.read','process.execute']);
+        return withAgentKnowledgeSource({projects:this.projectRegistry!,project:selectedProject,user:userId,workspaceId:activeCard.workspace_id,permissions},currentSources,principal?.knowledge);
+      };
       if(compilerPolicy){
         const activePolicy=contextCompilerPolicyFromHost();
         if(!activePolicy||hashContextValue(activePolicy)!==hashContextValue(compilerPolicy))throw new Error('A política de compilação do host mudou; reconciliação necessária.');
@@ -614,18 +620,19 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         add('images','dependencies',['prompt:images'],images.length?`${images.length} imagens anexadas são entregues separadamente. Seu custo de tokens não é conhecido; o orçamento limita apenas o texto controlado pelo Orbita.`:'');
         const retrieval=knowledgePolicy?await prepareProjectKnowledge({projects:this.projectRegistry,project:selectedProject,user:userId,scope,permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null;
         semanticSelection=retrieval?.result.semantic??null;
-        if(retrieval){for(const source of retrieval.sources){const existing=sources.find(s=>s.id===source.id);if(existing){if(existing.contentHash!==source.contentHash)throw new Error('Uma fonte recuperada divergiu do contexto explícito.');if(existing.version===null)existing.version=source.version;}else sources.push(source);}blocks.push(...retrieval.blocks);}
+        if(retrieval){mergeKnowledgeSources(sources,retrieval.sources);blocks.push(...retrieval.blocks);}
         const memory=await retrieveOperationalMemory(this.db,scope,memorySelection);
         if(memory){sources.push(...memory.sources);blocks.push(...memory.blocks);}
-        const compilation=compileContext({identity:scope,turn:compilationTurn,sources,blocks,policy:compilerPolicy});
+        const completeSources=await agentKnowledgeSources(sources);
+        const compilation=compileContext({identity:scope,turn:compilationTurn,sources:completeSources,blocks,policy:compilerPolicy});
         if(compilation.status!=='ready')throw new Error('Compilação de contexto bloqueada: '+compilation.blockers.join('; '));
         const metadata=compilationMetadata(compilation);
         if(bridgePolicy===undefined)bridgePolicy=contextBridgePolicyFromHost(metadata,undefined,retrieval?{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}:undefined);
         if(bridgePolicy&&hashContextValue(contextBridgePolicyFromHost(metadata,bridgePolicy.knowledge?process.env:{...process.env,ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED:'0'},retrieval?{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}:undefined))!==hashContextValue(bridgePolicy))throw new Error('A política do Bridge mudou durante a execução.');
-        return {sources,configuration:bridgeConfiguration({...promptConfiguration(routePrompt(selectedProject,compilation.text)),contextCompilation:metadata,...(memory?{operationalMemory:memory.metadata}:{}),...(retrieval?{knowledgeRetrieval:{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}}:{})},bridgePolicy),assemblyPolicy:compilerPolicy.id,prompt:compilation.text};
+        return {sources:completeSources,configuration:bridgeConfiguration({...promptConfiguration(routePrompt(selectedProject,compilation.text)),contextCompilation:metadata,...(memory?{operationalMemory:memory.metadata}:{}),...(retrieval?{knowledgeRetrieval:{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}}:{})},bridgePolicy),assemblyPolicy:compilerPolicy.id,prompt:compilation.text};
       }
       if(bridgePolicy===undefined)bridgePolicy=contextBridgePolicyFromHost(undefined);
-      return {sources,configuration:promptConfiguration(routePrompt(selectedProject,prompt)),assemblyPolicy:'orbit-prompt-sessions/1',prompt};
+      return {sources:await agentKnowledgeSources(sources),configuration:promptConfiguration(routePrompt(selectedProject,prompt)),assemblyPolicy:'orbit-prompt-sessions/1',prompt};
     };
     let preparedContext:Awaited<ReturnType<typeof collectContext>>|undefined;
     if(traceEnabled){

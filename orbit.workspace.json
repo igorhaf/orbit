@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.130",
+      "version": "1.19.140",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -837,6 +837,10 @@
         {
           "source": "src/execution/knowledge-record-host.ts",
           "target": "apps/api/src/execution/knowledge-record-host.ts"
+        },
+        {
+          "source": "src/execution/knowledge-history-contract.ts",
+          "target": "apps/api/src/execution/knowledge-history-contract.ts"
         },
         {
           "source": "src/execution/knowledge-retrieval.spec.ts",
@@ -1797,7 +1801,7 @@
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.4.152",
+      "version": "1.4.153",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",
@@ -2419,6 +2423,17 @@
           "target": "apps/web/lib/shared-host-flows.spec.ts"
         },
         {
+          "source": "src/components/product-operations-panel.tsx",
+          "target": "apps/web/components/product-operations-panel.tsx"
+        },
+        {
+          "source": "src/components/product-operations-panel.spec.ts",
+          "target": "apps/web/components/product-operations-panel.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
           "source": "src/components/operational-agent-configurator.tsx",
           "target": "apps/web/components/operational-agent-configurator.tsx",
           "runtimes": [
@@ -2575,7 +2590,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.27",
+      "version": "1.0.28",
       "files": [
         {
           "source": "src/contract.ts",

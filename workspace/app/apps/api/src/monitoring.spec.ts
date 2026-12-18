@@ -113,6 +113,23 @@ test('monitoring snapshot aggregates queues, backups, blinded access, documents,
   }
 });
 
+test('product monitoring returns only aggregate retained AI activity and operational agent counts',async()=>{
+ const queries:string[]=[];
+ const db={query:async(sql:string)=>{queries.push(sql);if(sql==='SELECT 1')return [];
+  if(sql.includes('FROM ai_activity_events'))return [{operations:7,failures:1,measured:2,input_tokens:'120',output_tokens:'21'}];
+  if(sql.includes('FROM operational_agent_runs'))return [{runs:4,failures:1}];
+  return [];
+ }};
+ const {operationalMetrics}=await new MonitoringService(db as never,{isEnabled:(id:string)=>id==='ai'} as never).snapshot();
+ if(operationalMetrics.aiEnabled){
+  assert.deepEqual(operationalMetrics.aiActivity,{status:'available',operations:7,failures:1,measured:2,inputTokens:120,outputTokens:21});
+  assert.deepEqual(operationalMetrics.agentOperations,{status:'available',runs:4,failures:1});
+  const query=queries.find(sql=>sql.includes('FROM ai_activity_events'))!;assert.match(query,/sum\(provider_input_tokens\) FILTER\(WHERE measured\)/);assert.doesNotMatch(query,/actor_id|\bcontent\b|source_ref/);
+ }
+ queries.length=0;const disabled=(await new MonitoringService(db as never,{isEnabled:()=>false} as never).snapshot()).operationalMetrics;
+ assert.equal(disabled.aiActivity.status,'disabled');assert.equal(disabled.agentOperations.status,'disabled');assert.ok(!queries.some(sql=>sql.includes('FROM ai_activity_events')||sql.includes('FROM operational_agent_runs')));
+});
+
 test('monitoring alerts are computed only from the caller profile settings', async () => {
   const statements: Array<{ sql: string; params: unknown[] }> = [];
   const db = {

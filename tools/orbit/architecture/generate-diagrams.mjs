@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 import {existsSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {registry,nodes} from './registry.mjs';
 import {componentMetadata} from './component-metadata.mjs';
+import {reviewedSharedKnowledge} from '../knowledge-reconciliation.mjs';
 
 const root=resolve(fileURLToPath(new URL('../../../',import.meta.url)));
 const seen=new Set();
@@ -22,6 +24,14 @@ for(const view of registry.views)for(const path of view.paths)for(const id of pa
 
 const serialized=JSON.stringify(registry,null,2)+'\n';
 const print=content=>new Promise((ok,fail)=>process.stdout.write(content,error=>error?fail(error):ok()));
+const review=process.argv.includes('--knowledge-review');
+const requestedIndex=process.argv.indexOf('--knowledge-record');
+if(requestedIndex>=0||review){
+ const requested=requestedIndex>=0?process.argv[requestedIndex+1]:undefined;
+ if(requestedIndex>=0&&(!requested||requested.startsWith('--')))throw new Error('Informe o registro OKE revisado.');
+ const knowledge=reviewedSharedKnowledge(root,['tools/orbit/architecture/registry.mjs','tools/orbit/architecture/component-metadata.mjs'],requested,'shared/architecture-registry-and-scaffold');
+ if(review){await print(JSON.stringify({schemaVersion:1,operation:'architecture-knowledge-review',knowledge,projectionHash:createHash('sha256').update(serialized).digest('hex'),components:registry.nodes.length,relations:registry.relations.length,views:registry.views.length},null,2)+'\n');process.exit(0);}
+}
 if(process.argv.includes('--check-projection')){
  const target=resolve(root,'workspace/app/apps/web/public/architecture-registry.json');
  if(!existsSync(target)||readFileSync(target,'utf8')!==serialized)throw new Error('Projeção do Architecture Registry divergente; gere com --json.');

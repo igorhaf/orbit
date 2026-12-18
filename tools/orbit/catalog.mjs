@@ -710,7 +710,9 @@ export async function execute(command, args, context) {
     if(args.includes('--actor-email')&&!option(args,'--actor-email'))throw new Error('--actor-email exige um valor.');
     const actor=observationActor({'actor-bootstrap':args.includes('--actor-bootstrap')?true:undefined,'actor-email':option(args,'--actor-email')});
     const started=Date.now(),result=analyzeImpact(context.root,context.config,changedFiles(context.root,args),{reference:option(args,'--base')||'HEAD'});
-    return actor?{...result,telemetry:await observeArchitecture(context,impactObservation(result),actor,Date.now()-started)}:result;
+    const {observeKnowledgeImpact}=await import('./consistency.mjs');
+    const knowledgeImpact=await observeKnowledgeImpact(context,result);
+    return actor?{...result,knowledgeImpact,telemetry:await observeArchitecture(context,impactObservation(result),actor,Date.now()-started)}:{...result,knowledgeImpact};
   }
   throw new Error(`Unsupported catalog command: ${command}`);
 }

@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T18:38:55.154669+00:00",
+  "gitBase": "81d7e64acfdac3b8b521a963a90cf932993dd0b2",
+  "core": "1.19.136",
+  "contracts": [
+    "packages/orbit-core/src/execution/knowledge-history-contract.ts",
+    "packages/orbit-core/src/execution/knowledge-record-host.ts",
+    "packages/orbit-core/src/execution/knowledge-record-contract.js",
+    "packages/orbit-core/src/execution/knowledge-host.ts",
+    "packages/orbit-core/src/execution/knowledge-bridge.ts",
+    "packages/orbit-core/src/execution/context-bridge.ts",
+    "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+    "packages/orbit-core/src/execution/execution.controller.ts",
+    "packages/orbit-core/src/execution/execution.service.ts",
+    "tools/orbit/knowledge.mjs",
+    "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx"
+  ],
+  "scope": {
+    "current": "Current reviewed record requires current source hashes and project scope. History is separate, explicitly selected and never inserted into current compiled context.",
+    "historical": "Exact revision or digest; Card API may select the record actually captured in a named authorized run and expose its Card revision and Git commit when observed. Reject cross-product references, unauthorized project, invalid chain and tampered text.",
+    "bridge": "Optional history grant captured by host, reauthorized before and after query, opaque audit identity/record hashes, same budgets/revocation. Legacy grants remain pinned.",
+    "runtime": "Forge/Workspace card-only grant; Rumo and Gastro reject software-engineering routes."
+  },
+  "testResults": {
+    "initialFocused": {
+      "passed": 69,
+      "failed": 0,
+      "skipped": 2
+    },
+    "apiPostgresFixture": {
+      "passed": 1,
+      "failed": 0,
+      "temporaryCluster": true,
+      "archivedHistory": true,
+      "runBound": true,
+      "foreignActorRejected": true
+    },
+    "cliHistoricalFixture": {
+      "passed": 1,
+      "failed": 0
+    },
+    "apiTypecheck": "passed",
+    "workspaceWebTypecheck": "passed",
+    "visualInspection": "not executed by user preference",
+    "cliRegression": {
+      "passed": 41,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "liveRoutes": [
+    {
+      "runtime": "dev",
+      "mounted": 1,
+      "missingCardHttp": 404,
+      "unauthenticatedHttp": 401,
+      "positive": null,
+      "routePolicy": [
+        [
+          "POST",
+          "/cards/:id/execution/knowledge-history",
+          "/cards/10000000-0000-4000-8000-000000000001/execution/knowledge-history",
+          "available",
+          "cards",
+          "session-handler-policy",
+          null,
+          [],
+          null,
+          "explicit-handler",
+          false,
+          true,
+          null,
+          []
+        ]
+      ]
+    },
+    {
+      "runtime": "prod",
+      "mounted": 1,
+      "missingCardHttp": 404,
+      "unauthenticatedHttp": 401,
+      "positive": {
+        "http": 200,
+        "matched": true,
+        "mode": "historical-reference-only",
+        "revision": 1,
+        "validity": "not-revalidated",
+        "privatePathAbsent": true
+      },
+      "routePolicy": [
+        [
+          "POST",
+          "/cards/:id/execution/knowledge-history",
+          "/cards/10000000-0000-4000-8000-000000000001/execution/knowledge-history",
+          "available",
+          "cards",
+          "session-handler-policy",
+          null,
+          [],
+          null,
+          "explicit-handler",
+          false,
+          true,
+          null,
+          []
+        ]
+      ]
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "mounted": 1,
+      "missingCardHttp": 403,
+      "unauthenticatedHttp": 401,
+      "positive": null,
+      "routePolicy": [
+        [
+          "POST",
+          "/cards/:id/execution/knowledge-history",
+          "/cards/10000000-0000-4000-8000-000000000001/execution/knowledge-history",
+          "available",
+          "cards",
+          "session-handler-policy",
+          null,
+          [],
+          null,
+          "explicit-handler",
+          false,
+          true,
+          null,
+          []
+        ]
+      ]
+    },
+    {
+      "runtime": "rumo",
+      "mounted": 1,
+      "missingCardHttp": 403,
+      "unauthenticatedHttp": 401,
+      "positive": null,
+      "routePolicy": [
+        [
+          "POST",
+          "/cards/:id/execution/knowledge-history",
+          "/cards/10000000-0000-4000-8000-000000000001/execution/knowledge-history",
+          "available",
+          "cards",
+          "session-handler-policy",
+          null,
+          [],
+          null,
+          "explicit-handler",
+          false,
+          true,
+          null,
+          []
+        ]
+      ]
+    }
+  ],
+  "routeDelta": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_ROUTE_DELTA.json",
+  "deterministicSourceObservation": {
+    "sourceChecks": 560,
+    "uniqueSourceObservations": 339,
+    "reusedSourceObservations": 221,
+    "scopeRejected": 0,
+    "recordCount": 28,
+    "avoidedPercent": 39.5,
+    "comparison": "Per-record source references versus unique scoped source observations in one read-only inventory; cache is not retained across invocations or selected-result revalidation."
+  },
+  "limitations": [
+    "History restores reviewed statements and their provenance, not arbitrary historical file contents. A source’s current validity is intentionally not asserted in historical responses.",
+    "No positive live Forge Card with the same configured project was found; positive Workspace HTTP and native PostgreSQL fixture prove the applicable path.",
+    "The broader OKE consumption and remaining stale records are addressed in subsequent reconciliation."
+  ],
+  "functionalCatalog": [
+    {
+      "runtime": "dev",
+      "reviewedRules": 9,
+      "staleRules": 0
+    },
+    {
+      "runtime": "prod",
+      "reviewedRules": 10,
+      "staleRules": 0
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "reviewedRules": 6,
+      "staleRules": 0
+    },
+    {
+      "runtime": "rumo",
+      "reviewedRules": 8,
+      "staleRules": 0
+    }
+  ],
+  "gate": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_GATE_RECEIPT.json",
+  "functionalRecords": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json"
+}

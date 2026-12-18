@@ -1,6 +1,6 @@
 # Catálogo funcional · gastro-oceanica
 
-Identidade gastro-oceanica, contrato Core 1.0.1, fonte compartilhada 1.19.129. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade gastro-oceanica, contrato Core 1.0.1, fonte compartilhada 1.19.139. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/gastro-oceanica/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -39,7 +39,7 @@ Versão 1.1.0 · active. Quadros, listas, cartões, movimentação e colaboraç�
 Dependências nenhuma declarada.  Fonte products/gastro-oceanica/app/apps/api/src/plugins/cards.plugin.ts:21.
 Capacidades Consultar cartões (read) [boards.read]; Editar cartões (write) [boards.write].
 Interfaces declaradas Gestão de negócio.
-Rotas de propriedade declarada observadas 119; exemplos DELETE /boards/:boardId/custom-fields/:id; DELETE /boards/:id; DELETE /boards/:id/background; DELETE /boards/:id/members/:memberId. As decisões detalhadas pertencem ao inventário de rota.
+Rotas de propriedade declarada observadas 120; exemplos DELETE /boards/:boardId/custom-fields/:id; DELETE /boards/:id; DELETE /boards/:id/background; DELETE /boards/:id/members/:memberId. As decisões detalhadas pertencem ao inventário de rota.
 
 ## compliance · Declarações e conflitos
 
