@@ -24,3 +24,15 @@ test('resumo informa cobertura parcial sem divulgar conteúdo dos eventos',()=>{
   assert.equal(JSON.stringify(untrusted).includes('private'),false);
   assert.throws(()=>summarize({schema:'orbit-observability/1',status:'available',sampleLimit:100,events:[],metrics:[{events:-1}]},24),/Resposta OAM inválida/);
 });
+
+
+test('verification checks instrumented relations against the Registry and reports observed sizes without payloads',()=>{
+  const status={forge:'available',workspaceNative:'available',rumoNative:'available',gastroNative:'available'};
+  const base={schema:'orbit-observability/1',status:'available',sampleLimit:100,events:[],metrics:[],sourceStatus:status,metricSourceStatus:status,connectionSourceStatus:status,connectionCoverage:['bridge>mcp']};
+  const row={product:'workspace',edge:'bridge>mcp',bucket:'2026-12-17T10:00:00Z',operations:2,knownBytes:1,bytes:60,knownItems:2,items:2};
+  const result=summarize({...base,connections:[{...row,private:'secret'}]},24,new Set(['bridge>mcp']));
+  assert.equal(result.ok,true);assert.equal(result.instrumentedConnections,1);assert.equal(result.observedConnections,1);assert.equal(result.connections[0].bytes,60);assert.doesNotMatch(JSON.stringify(result),/secret/);
+  assert.throws(()=>summarize({...base,connections:[row,row]},24,new Set(['bridge>mcp'])),/duplicada/);
+  assert.throws(()=>summarize({...base,connections:[row]},24,new Set()),/Cobertura/);
+  assert.equal(summarize({...base,connections:[],connectionSourceStatus:{...status,rumoNative:'unavailable'}},24).ok,false);
+});

@@ -171,7 +171,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(!isId(id)||sourceId!==undefined&&(typeof sourceId!=='string'||!sourceId.length||sourceId.length>2048))throw new HttpException('Consulta de conhecimento inválida.',400);
     const {card,config,project}=await this.authorizedKnowledgeContext(id,user);
     let result:Awaited<ReturnType<typeof inspectKnowledgeGraph>>;
-    try{result=await inspectKnowledgeGraph({projects:this.projects,project,user,workspaceId:card.workspace_id,permissions:config.permissions},sourceId)}
+    try{result=await inspectKnowledgeGraph({projects:this.projects,project,user,workspaceId:card.workspace_id,permissions:config.permissions,demand:{cardId:card.id,cardRevision:card.card_revision}},sourceId)}
     catch(error){if(error instanceof KnowledgeGraphSourceUnavailable)throw new HttpException(error.message,404);throw error}
     const current=await this.card(id,user);
     if(current.workspace_id!==card.workspace_id||hashContextValue(await this.config(id))!==hashContextValue(config))throw new HttpException('A configuração da demanda mudou durante a consulta.',409);

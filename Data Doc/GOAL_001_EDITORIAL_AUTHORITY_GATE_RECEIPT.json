@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T16:42:28.949036+00:00",
+  "verificationStatus": "passed",
+  "approval": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-18T16:42:13.401Z",
+    "fingerprint": "c9ec8274b939445cf2a5d699e69f339b6f24d9d6865ceb1c9560cfce9b5dd037",
+    "versions": {
+      "core": "1.19.123",
+      "ui": "1.4.152",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "4c274a2d97c5aa6baeffee7241d6900353b03157"
+  },
+  "counts": {
+    "forge": {
+      "passed": 539,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "editorialContract": {
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0
+    },
+    "legacyRepository": {
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0
+    },
+    "nativeAuthority": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "commandResults": [
+    {
+      "id": "forge-plugin-reconciliation",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "forge-canonical-projection",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-host-registry-contract",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-only-tests",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-lint",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-build",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "limitation": "Suítes podem se sobrepor. O gate sela fontes projetadas e migrações. Autoridade autenticada operacional e ativação do Journal continuam pendentes; a aprovação de publicação foi validada em PostgreSQL isolado."
+}

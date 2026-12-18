@@ -1,6 +1,6 @@
 import {DiscoveryEditorialPolicyStore} from './discovery-editorial-policy-store';
 import {EditorialConditionsResolver,EditorialSourceError,editorialPolicyHash,editorialEvidenceHash,type EditorialConditions,type EditorialSourceAuthority} from './discovery-review-sources';
-import {hashContextValue} from './context-manifest';
+import {hashContextValue,type ContextQueryClient} from './context-manifest';
 import {discoveryReviewAccessHost} from './discovery-review-access-host';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,15 +16,15 @@ import {DiscoveryJournalRepository,discoveryProposalHash,type DiscoveryBinding,t
 import {type DiscoveryReviewCommand,type DiscoveryReviewPolicy} from './discovery-review';
 const require=createRequire(join(process.cwd(),'forge/app/package.json'));
 const {Pool}=require('pg');
-const bin='/usr/lib/postgresql/16/bin';
+const bin=process.env.ORBIT_TEST_REVIEW_PG_BIN||'/usr/lib/postgresql/16/bin';
 const policy:DiscoveryReviewPolicy={schemaVersion:1,minimumReviewRevision:1,requiredEvidenceCompatibility:['compatible'],allowIneligibleApproval:false};
 const command=(action:DiscoveryReviewCommand['action'],rev:number,extra:Partial<DiscoveryReviewCommand>={}):DiscoveryReviewCommand=>({action,expectedReviewRevision:rev,reviewerId:'attributed-editor',reason:'Human editorial assessment.',recordedAt:'2026-11-17T12:00:00.000Z',idempotencyKey:randomUUID(),...extra});
 
 test('07D-B PostgreSQL disposable cluster: transactions, history and concurrency',{timeout:120000},async t=>{
  const root=await mkdtemp(join(tmpdir(),'orbit-review07db-'));let started=false;let pool:any;
  try{
-  execFileSync(join(bin,'initdb'),['-D',join(root,'data'),'-A','trust','--no-locale','-E','UTF8'],{stdio:'pipe',timeout:15000});
-  execFileSync(join(bin,'pg_ctl'),['-D',join(root,'data'),'-l',join(root,'postgres.log'),'-o',`-k ${root} -p 55439 -c listen_addresses=''`,'-w','start'],{stdio:'pipe',timeout:15000});started=true;
+  execFileSync(join(bin,'initdb'),['-D',join(root,'data'),'-A','trust','--no-locale','-E','UTF8','--no-sync'],{stdio:'pipe',timeout:60000});
+  execFileSync(join(bin,'pg_ctl'),['-D',join(root,'data'),'-l',join(root,'postgres.log'),'-o',`-k ${root} -p 55439 -c listen_addresses='' -c fsync=off`,'-w','start'],{stdio:'pipe',timeout:30000});started=true;
   const config={host:root,port:55439,database:'postgres',user:userInfo().username,max:8,options:'-c lock_timeout=2000 -c statement_timeout=5000 -c idle_in_transaction_session_timeout=15000'};pool=new Pool(config);
   const {rows:[target]}=await pool.query("SELECT current_database() db,inet_server_addr() IS NULL local_socket,current_setting('data_directory') data_directory");
   assert.deepEqual(target,{db:'postgres',local_socket:true,data_directory:join(root,'data')});
@@ -37,11 +37,11 @@ test('07D-B PostgreSQL disposable cluster: transactions, history and concurrency
   await pool.query(await readFile('packages/orbit-core/sql/migrations/209_discovery_journal.sql','utf8'));
   await pool.query(await readFile('packages/orbit-core/sql/migrations/210_discovery_review.sql','utf8'));
   await pool.query(await readFile('packages/orbit-core/sql/migrations/211_discovery_editorial_policies.sql','utf8'));
-  const seed=async(queue:DiscoveryReviewOrigin['queue']='card_runs')=>{
-   const b:DiscoveryBinding={runtimeId:'dev',projectId:randomUUID(),workspaceId:null,actorId:randomUUID(),cardId:randomUUID(),cardRevision:1,queue,runId:randomUUID(),turn:0,manifestId:randomUUID(),contextFingerprint:'a'.repeat(64),workerId:'test:review'};
+  const seed=async(queue:DiscoveryReviewOrigin['queue']='card_runs',workspaceId:string|null=null)=>{
+   const b:DiscoveryBinding={runtimeId:'dev',projectId:randomUUID(),workspaceId,actorId:randomUUID(),cardId:randomUUID(),cardRevision:1,queue,runId:randomUUID(),turn:0,manifestId:randomUUID(),contextFingerprint:'a'.repeat(64),workerId:'test:review'};
    await pool.query('INSERT INTO cards VALUES($1,1)',[b.cardId]);
    await pool.query(`INSERT INTO ${queue}(id,user_id,project_id,card_id,card_revision,status,worker_id,cancel_requested) VALUES($1,$2,$3,$4,1,'running',$5,false)`,[b.runId,b.actorId,b.projectId,b.cardId,b.workerId]);
-   await pool.query('INSERT INTO context_run_manifests VALUES($1,$2,$3,NULL,$4,$5,1,$6,$7,0,$8)',[b.manifestId,b.runtimeId,b.projectId,b.actorId,b.cardId,queue,b.runId,b.contextFingerprint]);
+   await pool.query('INSERT INTO context_run_manifests VALUES($1,$2,$3,$9,$4,$5,1,$6,$7,0,$8)',[b.manifestId,b.runtimeId,b.projectId,b.actorId,b.cardId,queue,b.runId,b.contextFingerprint,b.workspaceId]);
    const proposal={category:'technical_observation' as const,statement:'Fixture proposed observation.',evidence:[]};
    const s:DiscoverySubmission={submissionKey:'b'.repeat(64),artifactId:'output:0',artifactHash:'c'.repeat(64),origin:'structured_output',executor:'fixture',policy:{schemaVersion:1,id:'orbit-discovery-capture/1',retention:'explicit_admin_policy',textHandling:'review_required',maxProposals:8,maxStatementBytes:2048},proposals:[{...proposal,proposalHash:discoveryProposalHash(proposal)}]};
    const captured=await new DiscoveryJournalRepository(pool).capture(b,s);
@@ -335,13 +335,14 @@ test('07D-B PostgreSQL disposable cluster: transactions, history and concurrency
   });
   await pool.query(`CREATE TABLE users(id uuid PRIMARY KEY,name text,email text);
    CREATE TABLE workspaces(id uuid PRIMARY KEY,owner_id uuid,archived_at timestamptz);
-   CREATE TABLE boards(id uuid PRIMARY KEY,owner_id uuid,workspace_id uuid,closed_at timestamptz,is_collection boolean DEFAULT false);
+   CREATE TABLE boards(id uuid PRIMARY KEY,owner_id uuid,workspace_id uuid,closed_at timestamptz,is_collection boolean DEFAULT false,is_inbox boolean DEFAULT false);
+   CREATE TABLE record_card_links(board_id uuid,card_id uuid);
    CREATE TABLE board_members(board_id uuid,user_id uuid,role text);
    CREATE TABLE lists(id uuid PRIMARY KEY,board_id uuid,archived_at timestamptz);
    CREATE TABLE ai_projects(id uuid PRIMARY KEY,owner_id uuid);
    CREATE TABLE plugin_settings(plugin_id text,enabled boolean);
    CREATE TABLE vault_items(card_id uuid); ALTER TABLE cards ADD COLUMN archived_at timestamptz; ALTER TABLE cards ADD COLUMN list_id uuid;`);
-  for(const name of ['065_rbac_core.sql','068_rbac_privileges_groups.sql','070_rbac_editable_defaults.sql','096_access_audit_scopes.sql'])await pool.query(await readFile('forge/app/apps/api/sql/migrations/'+name,'utf8'));
+  for(const name of ['065_rbac_core.sql','068_rbac_privileges_groups.sql','069_workspace_resource_sharing.sql','070_rbac_editable_defaults.sql','096_access_audit_scopes.sql'])await pool.query(await readFile('forge/app/apps/api/sql/migrations/'+name,'utf8'));
   const {AccessService}=require(join(process.cwd(),'forge/app/apps/api/src/access/access.ts'));
   const realAccess=new AccessService({query:async(sql:string,p:any[]) => (await pool.query(sql,p)).rows,one:async(sql:string,p:any[]) => (await pool.query(sql,p)).rows[0]??null});
   const realActor=randomUUID(),realGroup=randomUUID();
@@ -367,6 +368,61 @@ test('07D-B PostgreSQL disposable cluster: transactions, history and concurrency
   });
   await t.test('07D-C2 real permission: decision succeeds with explicit group grant',async()=>{
    await realRepo.record(realOrigin,command('start_review',0,{reviewerId:realActor}),policy);assert.equal((await realRepo.history(realOrigin)).length,1);
+  });
+  await t.test('native editorial scope uses explicit permissions, Group sharing and registered base provider attestations',async()=>{
+   const shared=randomUUID(),sharedBoard=randomUUID(),sharedList=randomUUID();
+   const target=await seed('card_runs',shared);
+   const original=(await pool.query('SELECT c.* FROM discovery_journal_entries e JOIN discovery_journal_captures c ON c.id=e.capture_id WHERE e.id=$1',[target.discoveryId])).rows[0];
+   await pool.query("INSERT INTO users(id,name,email) VALUES($1,'Project owner','shared-owner@invalid.test')",[original.actor_id]);
+   await pool.query('INSERT INTO workspaces(id,owner_id) VALUES($1,$2)',[shared,original.actor_id]);
+   await pool.query('INSERT INTO workspace_members VALUES($1,$2)',[shared,realActor]);
+   await pool.query('INSERT INTO boards(id,owner_id,workspace_id) VALUES($1,$2,$3)',[sharedBoard,original.actor_id,shared]);
+   await pool.query('INSERT INTO lists(id,board_id) VALUES($1,$2)',[sharedList,sharedBoard]);
+   await pool.query('UPDATE cards SET list_id=$1 WHERE id=$2',[sharedList,original.card_id]);
+   await pool.query('INSERT INTO ai_projects VALUES($1,$2)',[original.project_id,original.actor_id]);
+   const share=()=>pool.query("INSERT INTO workspace_resources(workspace_id,resource_type,resource_id) VALUES($1,'projects',$2)",[shared,original.project_id]);
+   const db={query:async(sql:string,p:unknown[]) => (await pool.query(sql,p)).rows,one:async(sql:string,p:unknown[]) => (await pool.query(sql,p)).rows[0]??null};
+   const access=new AccessService(db);
+   const runtime=join(process.cwd(),'forge/app/apps/api/src');
+   const {WorkspacesService}=require(join(runtime,'workspaces/workspaces.plugin.ts'));
+   const {RecordCardsService}=require(join(runtime,'plugins/record-cards/record-cards.plugin.ts'));
+   const {ExtensionRecords}=require(join(runtime,'plugins/records/records.service.ts'));
+   const {installLegacyCollectionBoardPolicy}=require(join(runtime,'boards/legacy-collection-board-policy.ts'));
+   const {installVaultAccess}=require(join(runtime,'plugins/vault/vault.plugin.ts'));
+   const {PluginRegistry}=require(join(runtime,'execution/registries.ts'));
+   const registry=new PluginRegistry();
+   new WorkspacesService(db,access).onModuleInit();
+   new ExtensionRecords(db,access,registry,undefined).onModuleInit();
+   new RecordCardsService(db,undefined,access,registry).install();
+   installLegacyCollectionBoardPolicy(db,registry,access);installVaultAccess(registry,access);
+   assert.equal(access.editorialNativeScopeSupported(),true);
+   const host=discoveryReviewAccessHost(access,'dev',{actorId:realActor,subjectId:realActor,simulated:false,sessionVersion:0},undefined,'native');
+   const authorize=async(db:ContextQueryClient,o:DiscoveryReviewOrigin,operation:Parameters<typeof host.authorize>[3])=>host.authorize({actorId:realActor,subjectId:realActor,readKind:'history'},db,o,operation);
+   const repository=new DiscoveryReviewRepository(pool,undefined,authorize,undefined,host.assertLocalScopeBeforeCommit);
+   await assert.rejects(repository.history(target),{code:'review_forbidden'});
+   await share();
+   assert.deepEqual(await repository.history(target),[]);
+   const transaction=await pool.connect(),writer=await pool.connect();
+   try{
+    await transaction.query('BEGIN');await authorize(transaction,target,'read');
+    await writer.query('BEGIN');await writer.query("SET LOCAL lock_timeout='100ms'");
+    await assert.rejects(writer.query('DELETE FROM workspace_resources WHERE workspace_id=$1',[shared]),{code:'55P03'});
+   }finally{await writer.query('ROLLBACK');writer.release();await transaction.query('ROLLBACK');transaction.release()}
+   await pool.query('DELETE FROM workspace_members WHERE workspace_id=$1 AND user_id=$2',[shared,realActor]);
+   await assert.rejects(repository.history(target),{code:'review_forbidden'});
+   await pool.query('INSERT INTO workspace_members VALUES($1,$2)',[shared,realActor]);
+   await pool.query('UPDATE workspaces SET archived_at=now() WHERE id=$1',[shared]);
+   await assert.rejects(repository.history(target),{code:'review_forbidden'});
+   await pool.query('UPDATE workspaces SET archived_at=NULL WHERE id=$1',[shared]);
+   await pool.query("INSERT INTO plugin_settings VALUES('workspaces',false)");
+   await assert.rejects(repository.history(target),{code:'review_forbidden'});
+   await pool.query("DELETE FROM plugin_settings WHERE plugin_id='workspaces'");
+   await pool.query('INSERT INTO record_card_links VALUES($1,$2)',[sharedBoard,original.card_id]);
+   await assert.rejects(repository.history(target),{code:'review_forbidden'});
+   await pool.query('DELETE FROM record_card_links WHERE board_id=$1',[sharedBoard]);
+   assert.deepEqual(await repository.history(target),[]);
+   access.registerBoardPolicy(async()=>false);
+   await assert.rejects(repository.history(target),{code:'review_scope_adapter_unavailable'});
   });
   await t.test('07D-C2 locks block role/group mutation until editorial transaction ends',async()=>{
    const db=await pool.connect(),writer=await pool.connect();
@@ -427,9 +483,12 @@ test('07D-B PostgreSQL disposable cluster: transactions, history and concurrency
     await assert.rejects(h.authorize({actorId:realActor,subjectId:realActor},{query:async()=>{throw Error('must refuse before SQL')}},realOrigin,'read'),{code:'review_scope_adapter_unavailable'});
    }
   });
-  await t.test('07D-C4 actual Suinda extra scoped provider is detected',async()=>{
-   const runtime=join(process.cwd(),'products/suinda/app');
-   execFileSync(process.execPath,['--import',join(runtime,'node_modules/tsx/dist/loader.mjs'),'--eval',"const assert=require('node:assert/strict');const {AccessService}=require('./apps/api/src/access/access.ts');const a=new AccessService({});a.registerScopedPermissionProvider(async()=>['discovery_review.approve']);assert.equal(a.editorialScopeProvidersPresent(),true);const b=new AccessService({});b.registerRequestPermissionProvider(async()=>true);assert.equal(b.editorialScopeProvidersPresent(),true)"],{cwd:runtime,env:{...process.env,TSX_TSCONFIG_PATH:join(runtime,'apps/api/tsconfig.json')},timeout:15000,stdio:'pipe'});
+  await t.test('07D-C4 active runtime projections detect additional scope providers',async()=>{
+   const config=JSON.parse(await readFile('orbit.workspace.json','utf8')) as {runtimes:Array<{app:string}>};
+   for(const item of config.runtimes){
+    const runtime=join(process.cwd(),item.app);
+    execFileSync(process.execPath,['--import',join(runtime,'node_modules/tsx/dist/loader.mjs'),'--eval',"const assert=require('node:assert/strict');const {AccessService}=require('./apps/api/src/access/access.ts');const a=new AccessService({});assert.equal(a.editorialScopeProvidersPresent(),false);a.registerBoardAccessProvider(async()=>true);assert.equal(a.editorialScopeProvidersPresent(),true);const b=new AccessService({});b.registerResources({list:async()=>[],authorize:async()=>true});assert.equal(b.editorialScopeProvidersPresent(),true)"],{cwd:runtime,env:{...process.env,TSX_TSCONFIG_PATH:join(runtime,'apps/api/tsconfig.json')},timeout:15000,stdio:'pipe'});
+   }
   });
   const lockSql=(await readFile('packages/orbit-core/src/execution/discovery-review-access-host.ts','utf8')).match(/LOCK TABLE [^']+ IN SHARE MODE/)![0];
   await t.test('07D-C4 independent aggregates share read locks but unrelated writes wait',async()=>{
@@ -464,7 +523,7 @@ test('07D-B PostgreSQL disposable cluster: transactions, history and concurrency
    }finally{for(const c of [a,b]){await c.query('ROLLBACK');c.release()}}
    assert.equal((await pool.query('SELECT session_version FROM users WHERE id=$1',[realActor])).rows[0].session_version,0);
   });
-  await t.test('07D-R8 linked Vault mutations follow cards-first lock order and preserve rollback',async()=>{
+  await t.test('Vault detaches legacy Cards and preserves independent mutations and rollback',async()=>{
    const fromDev=(path:string)=>require(join(process.cwd(),'forge/app/apps/api/src',path));
    const {VaultService}=fromDev('plugins/vault/vault.service.ts');
    const {encryptVaultPayload}=fromDev('vault-crypto.ts');
@@ -482,82 +541,43 @@ test('07D-B PostgreSQL disposable cluster: transactions, history and concurrency
     CREATE TABLE delivery_credentials(owner_id uuid,encrypted_value text);
     CREATE TABLE integration_connections(owner_id uuid,credentials_encrypted text);
     CREATE ROLE orbit_r8_vault LOGIN NOSUPERUSER;
-    GRANT SELECT,UPDATE,DELETE ON cards,vault_items TO orbit_r8_vault;
-    GRANT SELECT ON lists,delivery_credentials,integration_connections TO orbit_r8_vault`);
+    GRANT SELECT,UPDATE,DELETE ON vault_items TO orbit_r8_vault;
+    GRANT SELECT ON delivery_credentials,integration_connections TO orbit_r8_vault`);
    await pool.query("INSERT INTO cards(id,card_revision,list_id,title,description) VALUES($1,1,$2,'Linked','Original')",[cardId,list]);
    await pool.query(`INSERT INTO vault_items(id,owner_id,card_id,title,category,notes,secret_data) VALUES
     ($1,$3,$4,'Linked','custom','',$5),($2,$3,NULL,'Standalone','custom','',$5)`,
-   [linkedId,standaloneId,realActor,cardId,encryptVaultPayload({content_html:'<p>Original</p>',credentials:[]})]);
+   [linkedId,standaloneId,realActor,cardId,encryptVaultPayload({credentials:[]})]);
+   // The canonical migration implements the current contract: credential vault
+   // entries are independent of Cards, including records created before it.
+   await pool.query(await readFile('packages/orbit-core/sql/migrations/245_vault_separate_from_cards.sql','utf8'));
+   assert.equal((await pool.query('SELECT card_id FROM vault_items WHERE id=$1',[linkedId])).rows[0].card_id,null);
    const vaultPool=new Pool({...config,user:'orbit_r8_vault',application_name:'orbit-r8-vault'});
    const db={pool:vaultPool,query:async(sql:string,args?:unknown[]) => (await vaultPool.query(sql,args)).rows,
     one:async(sql:string,args?:unknown[]) => (await vaultPool.query(sql,args)).rows[0]??null};
    const vault=new VaultService(db,{}, {isEnabled:()=>true});
-   const reader=await pool.connect(),legacy=await pool.connect();
-   const readerPid=(await reader.query('SELECT pg_backend_pid() pid')).rows[0].pid;
-   const state=async()=> (await pool.query(`SELECT c.title,c.description,v.secret_data,v.title AS vault_title
-     FROM cards c JOIN vault_items v ON v.card_id=c.id WHERE v.id=$1`,[linkedId])).rows[0];
-   let change:Promise<{error?:unknown}>|undefined;
-   const waitingWriter=async()=>{
-    const deadline=Date.now()+1500;
-    for(;;){
-     const blocked=(await pool.query(`SELECT pid FROM pg_stat_activity WHERE application_name='orbit-r8-vault'
-      AND $1=ANY(pg_blocking_pids(pid))`,[readerPid])).rows[0];
-     if(blocked){
-      const held=await pool.query(`SELECT 1 FROM pg_locks WHERE pid=$1 AND relation='vault_items'::regclass
-       AND mode IN ('RowExclusiveLock','RowShareLock') AND granted`,[blocked.pid]);
-      assert.equal(held.rowCount,0);return;
-     }
-     assert.ok(Date.now()<deadline,'Vault writer should wait on cards before touching the Vault row');
-     await new Promise(resolve=>setTimeout(resolve,20));
-    }
-   };
+   const reader=await pool.connect();
+   const cardState=async()=> (await pool.query('SELECT title,description,card_revision FROM cards WHERE id=$1',[cardId])).rows[0];
+   const state=async()=> (await pool.query('SELECT title,secret_data,card_id FROM vault_items WHERE id=$1',[linkedId])).rows[0];
+   const original=await cardState();
    try{
-    await reader.query('BEGIN');await legacy.query('BEGIN');
-    for(const c of [reader,legacy]) await c.query("SET LOCAL deadlock_timeout='100ms'; SET LOCAL lock_timeout='4s'");
-    await reader.query('LOCK TABLE cards IN SHARE MODE');
-    await legacy.query("UPDATE vault_items SET title='Uncommitted' WHERE id=$1",[linkedId]);
-    const attempt=async(client:typeof reader,sql:string,args?:unknown[])=>{
-     try{await client.query(sql,args);await client.query('ROLLBACK');return undefined}
-     catch(error){await client.query('ROLLBACK');return (error as {code?:string}).code}
-    };
-    const deadlock=await Promise.all([attempt(reader,'LOCK TABLE vault_items IN SHARE MODE'),
-     attempt(legacy,"UPDATE cards SET title='Uncommitted' WHERE id=$1",[cardId])]);
-    assert.deepEqual(deadlock.filter(Boolean),['40P01']);
-    assert.equal((await state()).vault_title,'Linked');
-
     await reader.query('BEGIN');await reader.query('LOCK TABLE cards IN SHARE MODE');
     assert.equal((await vault.updateVaultItem(standaloneId,realActor,{title:'Independent'})).title,'Independent');
-    change=vault.updateVaultItem(linkedId,realActor,{title:'Updated',content_html:'<p>New text</p>'})
-     .then(()=>({}),(error:unknown)=>({error}));
-    await waitingWriter();
-    await reader.query(lockSql);await reader.query('ROLLBACK');
-    assert.deepEqual(await change,{});
+    assert.equal((await vault.updateVaultItem(linkedId,realActor,{title:'Updated'})).title,'Updated');
+    await reader.query('ROLLBACK');
+    assert.deepEqual(await cardState(),original);
     const updated=await state();
-    assert.equal(updated.title,'Updated');assert.equal(updated.vault_title,'Updated');
-    assert.equal(updated.description,'New text');
-
-    await pool.query("ALTER TABLE cards ADD CONSTRAINT r8_reject_vault_update CHECK(title <> 'Rejected')");
+    await pool.query("ALTER TABLE vault_items ADD CONSTRAINT r8_reject_vault_update CHECK(title <> 'Rejected')");
     await assert.rejects(vault.updateVaultItem(linkedId,realActor,{title:'Rejected'}),{code:'23514'});
     assert.deepEqual(await state(),updated);
-    await pool.query('CREATE TABLE r8_vault_delete_hold(card_id uuid REFERENCES cards(id)); INSERT INTO r8_vault_delete_hold VALUES (NULL)');
-    await pool.query('INSERT INTO r8_vault_delete_hold VALUES ($1)',[cardId]);
-    await assert.rejects(vault.deleteVaultItem(linkedId,realActor),{code:'23503'});
-    assert.deepEqual(await state(),updated);
-    await pool.query('DROP TABLE r8_vault_delete_hold');
-
     await reader.query('BEGIN');await reader.query('LOCK TABLE cards IN SHARE MODE');
     await vault.deleteVaultItem(standaloneId,realActor);
-    change=vault.deleteVaultItem(linkedId,realActor).then(()=>({}),(error:unknown)=>({error}));
-    await waitingWriter();
-    await reader.query(lockSql);await reader.query('ROLLBACK');
-    assert.deepEqual(await change,{});
+    await vault.deleteVaultItem(linkedId,realActor);
+    await reader.query('ROLLBACK');
     assert.equal(await state(),undefined);
-    assert.equal((await pool.query('SELECT id FROM cards WHERE id=$1',[cardId])).rowCount,0);
+    assert.deepEqual(await cardState(),original);
     assert.equal((await pool.query('SELECT id FROM vault_items WHERE id=ANY($1::uuid[])',[[linkedId,standaloneId]])).rowCount,0);
    }finally{
-    await reader.query('ROLLBACK');reader.release();
-    await legacy.query('ROLLBACK');legacy.release();
-    await change;await vaultPool.end();
+    await reader.query('ROLLBACK');reader.release();await vaultPool.end();
     if(key===undefined)delete process.env.VAULT_ENCRYPTION_KEY;else process.env.VAULT_ENCRYPTION_KEY=key;
     if(envFile===undefined)delete process.env.ORBIT_API_ENV_FILE;else process.env.ORBIT_API_ENV_FILE=envFile;
    }

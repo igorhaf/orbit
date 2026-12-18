@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "objective": "GOAL - 001 — Implementação, refatoração e conciliação arquitetural integral do Órbita",
   "originalSpecificationSha256": "e3f119cf59c194f82b0339bb6a40392f723f6d8e7fc0065b5b5bf836280f47",
-  "capturedAt": "2026-12-18T15:49:03.439965+00:00",
+  "capturedAt": "2026-12-18T17:30:19.918221+00:00",
   "git": {
     "branch": "main",
     "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
@@ -427,7 +427,7 @@
       "id": "15",
       "title": "Contexto auxiliar",
       "status": "PARCIAL",
-      "scope": "Builder, Manifest, Bridge, journal, revisão e recuperação versionada existentes. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo. Discovery Journal validado no worker real; revisão editorial e publicação operacional ainda pendentes. Context Runtime inclui recuperação versionada nos hosts autorizados e testes de escopo nas quatro projeções.",
+      "scope": "Builder, Manifest, Bridge, journal, revisão e recuperação versionada existentes. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo. Discovery Journal validado no worker real; revisão editorial e publicação operacional ainda pendentes. Context Runtime inclui recuperação versionada nos hosts autorizados e testes de escopo nas quatro projeções. Integração do grafo de dependências de demandas como fonte de conhecimento autorizada do Workspace, consumida pelo Context Engine e Bridge. Autoridade editorial, avaliação de fontes e publicação revisada implementadas e comprovadas em fluxo isolado; schema aplicado aos hosts IA previstos. Revisão editorial autenticada e recuperação de publicações foram compostas nos hosts de IA com prova integral isolada e confirmação de rotas reais.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
@@ -437,9 +437,18 @@
         "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
-        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json"
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json"
       ],
-      "remaining": "Completar consumo do Knowledge Bridge e fluxo operacional de Discovery Review.",
+      "remaining": "Completar os demais consumidores do Knowledge Bridge.",
       "components": [
         "bridge",
         "manifest",
@@ -450,14 +459,23 @@
       "id": "16",
       "title": "RAG",
       "status": "PARCIAL",
-      "scope": "Lexical, Versioned RAG, GraphRAG e índice incremental conciliados; fallback semântico integrado aos contextos e comprovado com vetores sintéticos e PostgreSQL isolado. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo.",
+      "scope": "Lexical, Versioned RAG, GraphRAG e índice incremental conciliados; fallback semântico integrado aos contextos e comprovado com vetores sintéticos e PostgreSQL isolado. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo. Integração do grafo de dependências de demandas como fonte de conhecimento autorizada do Workspace, consumida pelo Context Engine e Bridge. Publicação editorial, recuperação vigente e metadados OAM verificados em ambiente isolado e schemas aditivos provisionados nos hosts com IA. Revisão editorial autenticada e recuperação de publicações foram compostas nos hosts de IA com prova integral isolada e confirmação de rotas reais.",
       "evidence": [
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
-        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json"
+        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json"
       ],
       "remaining": "Provedor externo desativado nos quatro ambientes; medir qualidade e seletividade com embeddings reais quando configurados. Faltam evidências integradas de vigência e recuperação histórica.",
       "components": [
@@ -819,7 +837,7 @@
       "id": "39",
       "title": "OKE",
       "status": "PARCIAL",
-      "scope": "Índice SQLite incremental, 4524 documentos na última captura, registros versionados consumidos pelo Context Engine e exportação de snapshot. Índice e consulta real registrados no OAM; recuperação do novo registro revisado em SQLite com uma referência vigente. Registro revisado incluído no manifesto real; indexação e recuperação posteriores ligadas ao mesmo run. PCE e DSR passaram a consultar registros de conhecimento revisados e hashes observados durante a conciliação; a revisão real de saúde convergiu e preservou história. Conhecimento revisado consumido também na inspeção de consistência da última execução no Workspace. A revisão seletiva técnica foi efetivamente realizada e registrada. Dicionário com declarações públicas e regras arquiteturais individualizadas para os 124 componentes. Catálogo funcional de quatro produtos registrado com autoridade revisada e recuperação seletiva.",
+      "scope": "Índice SQLite incremental, 4524 documentos na última captura, registros versionados consumidos pelo Context Engine e exportação de snapshot. Índice e consulta real registrados no OAM; recuperação do novo registro revisado em SQLite com uma referência vigente. Registro revisado incluído no manifesto real; indexação e recuperação posteriores ligadas ao mesmo run. PCE e DSR passaram a consultar registros de conhecimento revisados e hashes observados durante a conciliação; a revisão real de saúde convergiu e preservou história. Conhecimento revisado consumido também na inspeção de consistência da última execução no Workspace. A revisão seletiva técnica foi efetivamente realizada e registrada. Dicionário com declarações públicas e regras arquiteturais individualizadas para os 124 componentes. Catálogo funcional de quatro produtos registrado com autoridade revisada e recuperação seletiva. Integração do grafo de dependências de demandas como fonte de conhecimento autorizada do Workspace, consumida pelo Context Engine e Bridge. Publicação editorial, recuperação vigente e metadados OAM verificados em ambiente isolado e schemas aditivos provisionados nos hosts com IA. Revisão editorial autenticada e recuperação de publicações foram compostas nos hosts de IA com prova integral isolada e confirmação de rotas reais.",
       "evidence": [
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
@@ -837,7 +855,16 @@
         "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
-        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json"
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json"
       ],
       "remaining": "Completar consumidores ARP e geração, validação transversal e governança de vigência histórica.",
       "components": [
@@ -850,13 +877,16 @@
       "id": "40",
       "title": "Architecture Registry",
       "status": "PARCIAL",
-      "scope": "120 componentes, 197 relações, estrutura recursiva, interface esperada, autoria, versões, fontes, evidências e telemetria. Navegação real confirmada. Vínculos de telemetria PSR, KR, OKE e DA acrescentados ao registro. Fluxo integrado ampliado para 210 relações e evidências da execução real.",
+      "scope": "120 componentes, 197 relações, estrutura recursiva, interface esperada, autoria, versões, fontes, evidências e telemetria. Navegação real confirmada. Vínculos de telemetria PSR, KR, OKE e DA acrescentados ao registro. Fluxo integrado ampliado para 210 relações e evidências da execução real. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "workspace/app/apps/web/public/architecture-registry.json",
         "Data Doc/ARCHITECTURE_DICTIONARY.md",
         "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
-        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
       ],
       "remaining": "Completar referências individuais de contratos, dependências, histórico e validação de todos os componentes.",
       "components": [
@@ -867,12 +897,15 @@
       "id": "41",
       "title": "OAM",
       "status": "VALIDADO",
-      "scope": "Estrutura e telemetria independentes; agregação Forge, interface Workspace, quatro fontes autenticadas disponíveis.",
+      "scope": "Estrutura e telemetria independentes; agregação Forge, interface Workspace, quatro fontes autenticadas disponíveis. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
-        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json"
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
       ],
       "remaining": null,
       "components": [
@@ -883,7 +916,7 @@
       "id": "42",
       "title": "Telemetry Engine",
       "status": "PARCIAL",
-      "scope": "Telemetria persistida existente, coleta de quatro fontes, DSR com recibo autenticado, agregação e polling. A recuperação semântica passou a projetar metadados vinculados ao manifesto persistido. PSR emite fase de saúde observada com seis contadores limitados, preservando contratos históricos.",
+      "scope": "Telemetria persistida existente, coleta de quatro fontes, DSR com recibo autenticado, agregação e polling. A recuperação semântica passou a projetar metadados vinculados ao manifesto persistido. PSR emite fase de saúde observada com seis contadores limitados, preservando contratos históricos. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
@@ -892,7 +925,10 @@
         "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
-        "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json"
+        "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
       ],
       "remaining": "Cobrir I/O, throughput por aresta, recursos/cache e retenção.",
       "components": [
@@ -904,7 +940,7 @@
       "id": "43",
       "title": "Métricas por componente",
       "status": "PARCIAL",
-      "scope": "Métricas próprias do DSR observadas no OAM: conciliação, divergências, convergência, lotes, encaminhamentos e duração. Demais métricas de execução e IA registradas conforme disponibilidade. O evento semântico é derivado do manifesto com estado da tentativa e modelo; confirmado em PostgreSQL isolado. Contadores específicos de PSR, KR, OKE e DA são mapeados no OAM com proveniência; DA real correlacionado ao run. Contadores de serviço, banco, migração, identidade Core, isolamento e cadastro consultados no navegador real. Dez contadores estruturais e de seleção DA consultados na interface real. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado.",
+      "scope": "Métricas próprias do DSR observadas no OAM: conciliação, divergências, convergência, lotes, encaminhamentos e duração. Demais métricas de execução e IA registradas conforme disponibilidade. O evento semântico é derivado do manifesto com estado da tentativa e modelo; confirmado em PostgreSQL isolado. Contadores específicos de PSR, KR, OKE e DA são mapeados no OAM com proveniência; DA real correlacionado ao run. Contadores de serviço, banco, migração, identidade Core, isolamento e cadastro consultados no navegador real. Dez contadores estruturais e de seleção DA consultados na interface real. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação.",
       "evidence": [
         "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
@@ -917,7 +953,10 @@
         "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
         "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json",
-        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json"
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
       ],
       "remaining": "Completar métricas I/O, associações de contratos afetados, retenção e os contadores individuais remanescentes.",
       "components": [
@@ -928,7 +967,7 @@
       "id": "44",
       "title": "Interfaces de monitoramento",
       "status": "PARCIAL",
-      "scope": "Mapa, árvore, dashboard, filtro DSR, métricas persistidas e trajetória real por Card/run no navegador. Filtro de recuperação semântica autenticado; quatro fontes disponíveis. Navegador confirmou filtros PSR, KR, OKE e DA, captura PSR mais recente e filtro de diff por Card/run. Vínculo de 24 eventos da mesma demanda e abertura por run no console real. Navegador confirmou seis contadores adicionais de saúde do PSR e quatro fontes disponíveis. Navegador confirmou evento e métricas da fase structural_impact_analyzed. O painel de impacto do Card no Workspace passou a consultar e registrar revisão de consistência da última execução. API, projeção de diagramas e comportamento de versionamento foram verificados no ambiente ativo. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. Dashboard consolidado com filtros federados validados por consulta real, séries históricas e navegação por componente e execução.",
+      "scope": "Mapa, árvore, dashboard, filtro DSR, métricas persistidas e trajetória real por Card/run no navegador. Filtro de recuperação semântica autenticado; quatro fontes disponíveis. Navegador confirmou filtros PSR, KR, OKE e DA, captura PSR mais recente e filtro de diff por Card/run. Vínculo de 24 eventos da mesma demanda e abertura por run no console real. Navegador confirmou seis contadores adicionais de saúde do PSR e quatro fontes disponíveis. Navegador confirmou evento e métricas da fase structural_impact_analyzed. O painel de impacto do Card no Workspace passou a consultar e registrar revisão de consistência da última execução. API, projeção de diagramas e comportamento de versionamento foram verificados no ambiente ativo. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. Dashboard consolidado com filtros federados validados por consulta real, séries históricas e navegação por componente e execução. Publicação editorial, recuperação vigente e metadados OAM verificados em ambiente isolado e schemas aditivos provisionados nos hosts com IA. Revisão editorial autenticada e recuperação de publicações foram compostas nos hosts de IA com prova integral isolada e confirmação de rotas reais. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
@@ -942,9 +981,18 @@
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json",
         "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json",
-        "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json"
+        "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
       ],
-      "remaining": "Completar variantes do percurso assistido, custos e dashboards de produtos conforme sub-requisitos 44.1, 44.3 e 44.4.",
+      "remaining": "Completar custos, variantes assistidas por Card e dashboards de produto pertinentes; as demais fronteiras de telemetria permanecem nos requisitos 42–43.",
       "components": [
         "structural_view",
         "operational_view",
@@ -1040,7 +1088,7 @@
       "id": "50",
       "title": "Automações determinísticas",
       "status": "PARCIAL",
-      "scope": "CLI, geração, testes, OKE, DSR, catálogo, arquitetura e verificação reutilizáveis. Verificação repetível PSR com `--live-health` e geração limpa pelo endpoint de provisionamento. Seleção determinística por grafo de dependências, categorias de teste e fallback conservador; execução real em quatro consumidores. Planejamento de cobertura determinístico e agrupamento de estratégias comprovados no workflow interno somente leitura, com autorização de escopo e revisão final local. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. Conciliação de responsabilidades sem pendências de ownership e supervisor de API comum. Inventário estático de código, camadas, projeções e dependências de plugins integrado ao CLI e workflow.",
+      "scope": "CLI, geração, testes, OKE, DSR, catálogo, arquitetura e verificação reutilizáveis. Verificação repetível PSR com `--live-health` e geração limpa pelo endpoint de provisionamento. Seleção determinística por grafo de dependências, categorias de teste e fallback conservador; execução real em quatro consumidores. Planejamento de cobertura determinístico e agrupamento de estratégias comprovados no workflow interno somente leitura, com autorização de escopo e revisão final local. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. Conciliação de responsabilidades sem pendências de ownership e supervisor de API comum. Inventário estático de código, camadas, projeções e dependências de plugins integrado ao CLI e workflow. Publicação editorial, recuperação vigente e metadados OAM verificados em ambiente isolado e schemas aditivos provisionados nos hosts com IA. Revisão editorial autenticada e recuperação de publicações foram compostas nos hosts de IA com prova integral isolada e confirmação de rotas reais. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação.",
       "evidence": [
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
@@ -1054,9 +1102,18 @@
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json",
         "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json",
         "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
-        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json"
+        "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
       ],
-      "remaining": "Comprovar automações restantes de seleção de testes afetados e regressão integral a partir dos impactos.",
+      "remaining": "Executar a regressão integral global no estado de entrega.",
       "components": []
     },
     {
@@ -1118,7 +1175,7 @@
       "id": "54",
       "title": "Relatório principal",
       "status": "PARCIAL",
-      "scope": "Relatório histórico e dicionário estrutural disponíveis; matriz explicitamente vinculada ao Goal. Inventário e matriz de conciliação por componente, incluindo fonte inicial comprovada e alteração atual.",
+      "scope": "Relatório histórico e dicionário estrutural disponíveis; matriz explicitamente vinculada ao Goal. Inventário e matriz de conciliação por componente, incluindo fonte inicial comprovada e alteração atual. Publicação editorial, recuperação vigente e metadados OAM verificados em ambiente isolado e schemas aditivos provisionados nos hosts com IA. Revisão editorial autenticada e recuperação de publicações foram compostas nos hosts de IA com prova integral isolada e confirmação de rotas reais. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação.",
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
@@ -1126,7 +1183,16 @@
         "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
         "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
-        "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json"
+        "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
       ],
       "remaining": "Consolidar resumo final, validação visual por cenário e pendências finais.",
       "components": []
@@ -1481,7 +1547,7 @@
   "registry": {
     "source": "workspace/app/apps/web/public/architecture-registry.json",
     "nodeCount": 124,
-    "relationCount": 226,
+    "relationCount": 230,
     "viewCount": 25
   },
   "subRequirements": [
@@ -1679,7 +1745,7 @@
       "id": "15.7",
       "title": "Knowledge Bridge",
       "status": "PARCIAL",
-      "scope": "Recuperação autorizada de registros. Recuperação autorizada de catálogos funcionais por produto, com proveniência preservada no Bridge.",
+      "scope": "Recuperação autorizada de registros. Recuperação autorizada de catálogos funcionais por produto, com proveniência preservada no Bridge. O contrato opcional do Project Registry permite ao Bridge recuperar observações do plugin Cards com reautorização e proveniência, sem dependência de persistência no consumidor. O contrato de recuperação de publicações revisadas foi exercitado com autorização independente e prova PostgreSQL isolada. Os hosts IA atuais compõem a revisão autenticamente autorizada e o provedor de publicações vigentes; a prova positiva com o host real foi feita em banco descartável e as rotas reais foram observadas.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
@@ -1687,9 +1753,18 @@
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
-        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json"
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json"
       ],
-      "remaining": "Consumo pelos demais componentes."
+      "remaining": "Completar consumo pelos demais componentes."
     },
     {
       "id": "15.8",
@@ -1736,16 +1811,21 @@
     {
       "id": "15.11",
       "title": "Discovery Review",
-      "status": "IMPLEMENTADO",
-      "scope": "Revisão e ACL de descoberta existentes. Projeção OAM de decisões persistidas disponível quando o schema editorial existe; ausência da autoridade e ativação operacional preservada.",
+      "status": "VALIDADO",
+      "scope": "Revisão e publicação explícita são compostas nos hosts Forge, Workspace e Rumo. O AccessGuard transporta a versão autenticada de sessão; o host verifica permissões editoriais explícitas e escopo transacional de quadro, projeto e Grupo. O fixture PostgreSQL 18 usou o guard, controller e provedor reais com atores distintos, políticas versionadas, arquivo de evidência, publicação, recuperação OKE e retirada de elegibilidade. As APIs locais confirmaram rotas autenticadas e recusa de descoberta inexistente. Gastro não apresenta as rotas editoriais. A captura do Journal segue desativada e os bancos de produto ainda não possuem propostas; a prova positiva é isolada e não produz aprovação operacional artificial.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
-        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json"
-      ],
-      "remaining": "Provar promoção por fluxo operacional completo."
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json"
+      ]
     },
     {
       "id": "16.1",
@@ -1773,7 +1853,7 @@
         "packages/orbit-core/src/plugins/ai/knowledge-retrieval.spec.ts",
         "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json"
       ],
-      "remaining": "Homologação do provedor real requer credencial e ativação explicitamente configuradas; sem chamada externa nesta execução."
+      "remaining": "Provedor local experimental efetuou inferência real; homologação ainda requer validar a qualidade, o host autorizado e o cache PostgreSQL. Integração permanece opt-in e migration 326 não aplicada."
     },
     {
       "id": "16.3",
@@ -1786,13 +1866,13 @@
         "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
         "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json"
       ],
-      "remaining": "Medir qualidade e seletividade usando embeddings reais quando disponíveis; recuperação dinâmica do Bridge permanece lexical-relacional."
+      "remaining": "Amostra portuguesa com embeddings locais acertou 2 de 3 consultas no primeiro resultado; ampliar avaliação e calibrar seletividade. Recuperação dinâmica do Bridge permanece lexical-relacional."
     },
     {
       "id": "16.4",
       "title": "Versioned RAG",
       "status": "PARCIAL",
-      "scope": "Versões e hashes de referências registrados. Catálogo autorizado informa candidatos vigentes e registros revisados indisponíveis. Consulta lexical e SQLite recupera catálogo vigente em cada produto, rejeitando escopo estrangeiro e versão obsoleta.",
+      "scope": "Versões e hashes de referências registrados. Catálogo autorizado informa candidatos vigentes e registros revisados indisponíveis. Consulta lexical e SQLite recupera catálogo vigente em cada produto, rejeitando escopo estrangeiro e versão obsoleta. Publicações editoriais expõem consulta vigente com revalidação de política e evidência, histórico imutável separado e rejeição de fonte ou revisão alterada em fixture nativa. Os hosts IA atuais compõem a revisão autenticamente autorizada e o provedor de publicações vigentes; a prova positiva com o host real foi feita em banco descartável e as rotas reais foram observadas.",
       "evidence": [
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
@@ -1800,7 +1880,13 @@
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
-        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json"
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json"
       ],
       "remaining": "Consulta explícita de histórico e vigência em todos os consumidores."
     },
@@ -1820,7 +1906,7 @@
       "id": "16.6",
       "title": "Context Graph",
       "status": "PARCIAL",
-      "scope": "Relações declaradas, impacto e proveniência. Inventário estático resolve 209 imports canônicos por projeção e expõe dependências do código no workflow e no Registry. Inventário estático resolve 212 imports canônicos por projeção. O grafo incorpora aresta de revisão entre registro funcional e overview do produto.",
+      "scope": "Relações declaradas, impacto e proveniência. Inventário estático resolve 209 imports canônicos por projeção e expõe dependências do código no workflow e no Registry. Inventário estático resolve 212 imports canônicos por projeção. O grafo incorpora aresta de revisão entre registro funcional e overview do produto. Relações de domínio do grafo de dependências Cards incorporadas ao Context Graph, com impacto inverso, ciclos contextuais e relações informativas. O Registry inclui o novo percurso.",
       "evidence": [
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
@@ -1828,9 +1914,12 @@
         "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
-        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json"
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json"
       ],
-      "remaining": "Integrar relações semânticas e de domínio ainda não declaradas; dependências dinâmicas e eventos externos requerem outras evidências."
+      "remaining": "Integrar relações semânticas e demais domínios ainda não declarados; dependências dinâmicas e eventos externos requerem outras evidências."
     },
     {
       "id": "16.7",
@@ -1847,17 +1936,20 @@
     {
       "id": "39.1",
       "title": "Demandas",
-      "status": "PARCIAL",
-      "scope": "Cards e execuções versionados, registros de execução e KR. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas.",
+      "status": "VALIDADO",
+      "scope": "Cards e execuções versionados, registros de execução e KR. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas. O Workspace compõe provedor de conhecimento de demandas. A recuperação autorizada contém revisões, faceta técnica, critérios, referências de execuções históricas e dependências transitivas do produto/Grupo, com referências entre produtos e captura compatível com o compilador e Bridge. Rota real e fixture PostgreSQL aprovadas.",
       "evidence": [
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
-        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json"
       ],
-      "remaining": "Consumo completo das dependências de demandas por OKE."
+      "remaining": ""
     },
     {
       "id": "39.2",
@@ -1934,7 +2026,7 @@
       "id": "39.7",
       "title": "Reutilização operacional",
       "status": "PARCIAL",
-      "scope": "Recuperação pelo contexto real e fixtures. PCE e DSR consultam registros revisados no fluxo real; gate reutiliza impacto em promoção. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas. Recuperação funcional ativa no Forge e Workspace, com compatibilidade isolada comprovada nas demais projeções.",
+      "scope": "Recuperação pelo contexto real e fixtures. PCE e DSR consultam registros revisados no fluxo real; gate reutiliza impacto em promoção. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas. Recuperação funcional ativa no Forge e Workspace, com compatibilidade isolada comprovada nas demais projeções. O Context Engine, Compiler, GraphRAG e Bridge recuperam dependências de demandas pela composição real de Workspace e provas de isolamento. Integração do provedor de publicações aprovadas com PCR, recuperação lexical e compilação comprovada em ambiente isolado. Os hosts IA atuais compõem a revisão autenticamente autorizada e o provedor de publicações vigentes; a prova positiva com o host real foi feita em banco descartável e as rotas reais foram observadas.",
       "evidence": [
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
@@ -1946,22 +2038,33 @@
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
-        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json"
+        "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json"
       ],
       "remaining": "Completar consumo efetivo pelos demais componentes enumerados."
     },
     {
       "id": "44.1",
       "title": "Mapa interativo",
-      "status": "PARCIAL",
-      "scope": "Grafo, hierarquia recursiva, filtros, zoom, detalhes e browser real.",
+      "status": "VALIDADO",
+      "scope": "O Registry interativo apresenta seleção de relações e nós, zoom, hierarquia, dependências, evidências, filtros, eventos e histórico agregado de componente. Foram compostas nove relações com recibos de passagem medidos, com sete observadas ao vivo no Workspace. A interface diferencia passagens observadas, medições ausentes e fontes indisponíveis, e atualiza os dados a cada 10 segundos. A verificação autenticada recuperou registros reais por Card, run e componente; 221 relações ainda não possuem medida direta, registrada explicitamente no inventário de instrumentação. A cobertura das fronteiras operacionais restantes permanece nos requisitos de telemetria e métricas (§42–43).",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
-        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json"
-      ],
-      "remaining": "I/O efetivamente medido por conexão e histórico completo por componente."
+        "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
+      ]
     },
     {
       "id": "44.2",
@@ -1981,7 +2084,7 @@
       "id": "44.3",
       "title": "Observabilidade por Card",
       "status": "PARCIAL",
-      "scope": "Trajetória de 51 eventos reais do mesmo Card/run confirmada em navegador autenticado; API e UI concordaram integralmente. O console real apresentou fonte revisada, 24 eventos correlacionados e diff histórico. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas. Eventos do Journal correlacionados ao Card e run, incluindo recibo terminal e categoria da proposta.",
+      "scope": "Trajetória de 51 eventos reais do mesmo Card/run confirmada em navegador autenticado; API e UI concordaram integralmente. O console real apresentou fonte revisada, 24 eventos correlacionados e diff histórico. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas. Eventos do Journal correlacionados ao Card e run, incluindo recibo terminal e categoria da proposta. OAM observa o recibo de publicação editorial no teste PostgreSQL real; consulta de disponibilidade e eventos nos três bancos operacionais passou sem conteúdo privado. Os hosts IA atuais compõem a revisão autenticamente autorizada e o provedor de publicações vigentes; a prova positiva com o host real foi feita em banco descartável e as rotas reais foram observadas. O gateway retorna medições por conexão e histórico de componente das quatro origens, com prova real no Workspace.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
@@ -1990,7 +2093,16 @@
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json",
-        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json"
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
       ],
       "remaining": "Completar custos e testes ao vivo para o percurso assistido e todas as variantes."
     },
@@ -1998,13 +2110,16 @@
       "id": "44.4",
       "title": "Dashboards de produto",
       "status": "PARCIAL",
-      "scope": "Coleta nativa dos quatro produtos disponível; Rumo recuperado após recarga do supervisor e consulta federada real com as quatro fontes disponíveis.",
+      "scope": "Coleta nativa dos quatro produtos disponível; Rumo recuperado após recarga do supervisor e consulta federada real com as quatro fontes disponíveis. O gateway retorna medições por conexão e histórico de componente das quatro origens, com prova real no Workspace.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
-        "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json"
+        "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
       ],
       "remaining": "Integrações e telas assistivas restantes quando pertinentes."
     },
@@ -2389,8 +2504,8 @@
     {
       "id": "50.13",
       "title": "Instrumentação",
-      "status": "PARCIAL",
-      "scope": "OAM verify e filtros persistidos. Comparação local e workflow interno de contagens, tempo e tokens por escopo equivalente, com evidências e natureza da medição. Registro de contagens da descoberta documental e revalidação de Cards em lote, com redução de 30% e 66,67% nos cenários equivalentes. Reutilização de observação de uma mesma fonte do envelope (3→1) e telemetria de propostas e recibos.",
+      "status": "VALIDADO",
+      "scope": "A ferramenta permanente observability verify valida as quatro fontes assinadas, métricas por janela, relações instrumentadas presentes no Registry, unicidade de buckets, disponibilidade, bytes/itens desconhecidos e cobertura de eventos por componente. A verificação real registrou nove relações instrumentadas, sete com recibos observados, 17 nós com eventos vinculados e as fontes dos quatro produtos disponíveis. O inventário distingue lacunas de instrumentação e relações estruturais, sem exigir sinal inexistente.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
@@ -2401,9 +2516,17 @@
         "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json",
         "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json",
-        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json"
-      ],
-      "remaining": "Cobrir métricas restantes."
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
+      ]
     },
     {
       "id": "50.14",
@@ -2882,16 +3005,24 @@
     {
       "id": "54.9",
       "title": "Observabilidade",
-      "status": "PARCIAL",
-      "scope": "Fontes, eventos e métricas documentados.",
+      "status": "VALIDADO",
+      "scope": "O relatório e matriz documentam todos os 124 componentes, 230 relações, 27 famílias de fontes e métricas, origens e razões das lacunas, atualização a cada 10 segundos, escopos e políticas de persistência/retenção das fontes. A trajetória real de 53 eventos do Card/run foi registrada com fases, estado, agente/modelo quando conhecidos e recibos de passagem. O OAM usa as fontes persistidas sem copiar corpos. Retenção administrativa de evidências imutáveis, janela de consulta de até 720 horas, e fronteiras ainda sem instrumentação são limitações explícitas; continuam tratadas nos requisitos de telemetria.",
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
-        "Data Doc/ARCHITECTURE_DICTIONARY.md"
-      ],
-      "remaining": "Métricas faltantes e retenção."
+        "Data Doc/ARCHITECTURE_DICTIONARY.md",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
+      ]
     },
     {
       "id": "54.10",

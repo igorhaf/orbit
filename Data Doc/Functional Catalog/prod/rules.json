@@ -14,13 +14,13 @@
       "sources": [
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 282,
-          "sha256": "74700d092bbb4cea2ae682cd40cede46eff32270244d4981741cfa700d3dc237"
+          "line": 283,
+          "sha256": "19c223226eb3bb7435f8a52bbc7f7e5258ee0696dd35b77b80ff94bf1790a60f"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 287,
-          "sha256": "74700d092bbb4cea2ae682cd40cede46eff32270244d4981741cfa700d3dc237"
+          "line": 288,
+          "sha256": "19c223226eb3bb7435f8a52bbc7f7e5258ee0696dd35b77b80ff94bf1790a60f"
         }
       ]
     },
@@ -34,13 +34,13 @@
       "sources": [
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 361,
-          "sha256": "74700d092bbb4cea2ae682cd40cede46eff32270244d4981741cfa700d3dc237"
+          "line": 362,
+          "sha256": "19c223226eb3bb7435f8a52bbc7f7e5258ee0696dd35b77b80ff94bf1790a60f"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 370,
-          "sha256": "74700d092bbb4cea2ae682cd40cede46eff32270244d4981741cfa700d3dc237"
+          "line": 371,
+          "sha256": "19c223226eb3bb7435f8a52bbc7f7e5258ee0696dd35b77b80ff94bf1790a60f"
         }
       ]
     },
@@ -102,6 +102,97 @@
           "path": "workspace/app/apps/api/src/plugins/environment-management/runtime/provisioning.ts",
           "line": 156,
           "sha256": "eeab1db59430aa6daf24858c67d8261167db2518a44a0e47daaeb85e4b98ed04"
+        }
+      ]
+    },
+    {
+      "id": "conhecimento-de-dependencias",
+      "pluginIds": [
+        "cards",
+        "workspace-cards"
+      ],
+      "statement": "A captura de conhecimento da demanda usa as dependências persistidas e a revisão atual. O grafo alcança dependências transitivas autorizadas do mesmo produto e Grupo, conserva a revisão capturada e observa critérios técnicos e a última execução do próprio ator no projeto. Vínculos informativos constituem folhas. Vínculos explícitos de outro produto no mesmo Grupo entregam referências de identidade e revisão. O Context Engine e o Bridge revalidam a captura antes de liberar o material recuperado.",
+      "sources": [
+        {
+          "path": "packages/orbit-cards/src/cards-dependencies.ts",
+          "line": 73,
+          "sha256": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b"
+        },
+        {
+          "path": "packages/orbit-cards/src/cards-dependencies.ts",
+          "line": 192,
+          "sha256": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/project-registry.ts",
+          "line": 152,
+          "sha256": "26c36a331c1d4b003611db4534a916349d1eca78ab0dbef170dc95cab4a58995"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "line": 118,
+          "sha256": "351ef08c5a29becc70c3e2e8032add0ec5532631a5ed2f0cefb1fe7740f8aac9"
+        }
+      ]
+    },
+    {
+      "id": "revisao-editorial-descobertas",
+      "pluginIds": [
+        "ai",
+        "cards",
+        "workspaces"
+      ],
+      "statement": "A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-access-host.ts",
+          "line": 46,
+          "sha256": "bc19eca407f45bc897f61271e3403510bf3a15a427c4abe92e79208daff8def5"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-access-host.ts",
+          "line": 61,
+          "sha256": "bc19eca407f45bc897f61271e3403510bf3a15a427c4abe92e79208daff8def5"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
+          "line": 72,
+          "sha256": "45e9fbbf470a74fd6375ba13919f1d7b7fba4eb00855d3be7aea92f251609b6c"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
+          "line": 91,
+          "sha256": "45e9fbbf470a74fd6375ba13919f1d7b7fba4eb00855d3be7aea92f251609b6c"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-repository.ts",
+          "line": 105,
+          "sha256": "ccf42bb02f082474cbf828a9c65ad3130854bbfc915876d4cb1ce59b4b27d850"
+        }
+      ]
+    },
+    {
+      "id": "observabilidade-trafego-conexoes",
+      "pluginIds": [
+        "environment-management",
+        "cards"
+      ],
+      "statement": "O OAM associa medições a relações arquiteturais por recibos persistidos de fronteira. A agregação respeita produto, Card, quadro, execução, componente, modelo, agente e janela. Bytes desconhecidos permanecem nulos, e eventos de componentes adjacentes não comprovam uma transferência. O Workspace apresenta histórico das conexões e dos componentes, com separação da amostra de eventos e contadores por janela.",
+      "sources": [
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "line": 333,
+          "sha256": "8e5907d7cbc03525a47c178e45d8b5e682d9d9c07baec408e5cc282148653f76"
+        },
+        {
+          "path": "workspace/app/apps/api/src/architecture-observability.ts",
+          "line": 32,
+          "sha256": "171f4a1485ceee6074254208b4026ee85ddb68486ac566e04bee99ca789e4ffc"
+        },
+        {
+          "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+          "line": 66,
+          "sha256": "3cced80054c9a3b6af58e8d02ef82cb42996879b6a7ef3b6050d73786d4eb1ac"
         }
       ]
     }

@@ -1,0 +1,3763 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T17:29:46.924964+00:00",
+  "windowHours": 720,
+  "source": "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+  "summary": {
+    "nodes": 124,
+    "nodesWithDeclaredEventBindings": 28,
+    "nodesWithObservedBoundEvents": 17,
+    "relations": 230,
+    "relationsWithInstrumentedReceipts": 9,
+    "relationsWithObservedReceipts": 7
+  },
+  "nodes": [
+    {
+      "id": "core",
+      "label": "Orbit Core",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Fundação White Label e contratos reutilizáveis. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Fundação White Label e contratos reutilizáveis.",
+      "source": "packages/orbit-core/src",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "ui",
+      "label": "Orbit UI",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Biblioteca de componentes e padrões de interação. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Biblioteca de componentes e padrões de interação.",
+      "source": "packages/orbit-ui/src",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "cli",
+      "label": "Orbit CLI",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Interface determinística de engenharia. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Interface determinística de engenharia.",
+      "source": "tools/orbit/cli.mjs",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "forge",
+      "label": "Forge",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Executar engenharia, conciliação e coleta de telemetria. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Executar engenharia, conciliação e coleta de telemetria.",
+      "source": "forge/app/apps/api/src/main.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "workspace",
+      "label": "Workspace",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Coordenar demandas e apresentar a gestão e execução dos projetos. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Coordenar demandas e apresentar a gestão e execução dos projetos.",
+      "source": "workspace/app/apps/api/src/main.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "scaffold",
+      "label": "Core Scaffold",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Materializar produtos mínimos a partir da fonte canônica. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Materializar produtos mínimos a partir da fonte canônica.",
+      "source": "packages/orbit-core/scaffold",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "validation",
+      "label": "Core Validation",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Validar compatibilidade canônica e scaffold. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Validar compatibilidade canônica e scaffold.",
+      "source": "tools/orbit/core-environment.mjs",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "evals",
+      "label": "Evals de agentes, modelos e contexto",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Comparar evidências de casos de IA com critérios objetivos. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Comparar evidências de casos de IA com critérios objetivos.",
+      "source": "tools/orbit/evals.mjs",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "control",
+      "label": "Controle administrativo (Workspace)",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Exercer administração e coordenação dos ambientes no Workspace após descontinuação do Control independente. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Exercer administração e coordenação dos ambientes no Workspace após descontinuação do Control independente.",
+      "source": "workspace/app/apps/api/src/plugins/environment-management",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "products",
+      "label": "Product Registry",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Descobrir e registrar produtos, ambientes e capacidades. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Descobrir e registrar produtos, ambientes e capacidades.",
+      "source": "workspace/app/apps/api/src/plugins/environment-management",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "projection",
+      "label": "Source Projection",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Distribuir fontes canônicas e conferir versões e hashes. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Distribuir fontes canônicas e conferir versões e hashes.",
+      "source": "tools/orbit/shared.mjs",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "api_supervisor",
+      "label": "Supervisor de APIs de desenvolvimento",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Recompilar e recarregar APIs após mudanças de fonte e projeção com fila livre. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Recompilar e recarregar APIs após mudanças de fonte e projeção com fila livre.",
+      "source": "packages/orbit-core/src/dev-watch-core.mjs",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "dev",
+      "label": "DEV",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Ambiente de desenvolvimento que hospeda a bancada. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Ambiente de desenvolvimento que hospeda a bancada.",
+      "source": "forge/app",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "prod",
+      "label": "PROD",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Ambiente de operação local que hospeda o Workspace. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Ambiente de operação local que hospeda o Workspace.",
+      "source": "workspace/app",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "plugin_sdk",
+      "label": "Plugin SDK / Registry",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Definir contratos, registro, descoberta e composição de plugins. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Definir contratos, registro, descoberta e composição de plugins.",
+      "source": "packages/orbit-core/src/plugins",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "plugins",
+      "label": "Plugins",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Organizar as capacidades opcionais do ecossistema. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Organizar as capacidades opcionais do ecossistema.",
+      "source": "packages",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "cards",
+      "label": "Cards Base",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Oferecer colaboração genérica de quadros, listas e cartões. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Oferecer colaboração genérica de quadros, listas e cartões.",
+      "source": "packages/orbit-cards/src/cards.plugin.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "workspace_cards",
+      "label": "Workspace Cards",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Especializar Cards para gestão e desenvolvimento. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Especializar Cards para gestão e desenvolvimento.",
+      "source": "packages/orbit-cards/src/workspace-cards.plugin.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "task_cards",
+      "label": "Rumo Tasks Cards",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Especializar Cards para tarefas pessoais e recorrência. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Especializar Cards para tarefas pessoais e recorrência.",
+      "source": "products/rumo/app",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "market_cards",
+      "label": "Rumo Marketplace Cards",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Especializar Cards para anúncios e negociação. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Especializar Cards para anúncios e negociação.",
+      "source": "products/rumo/app",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "record_cards",
+      "label": "Record Cards",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Relacionar colaboração a registros de domínio. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Relacionar colaboração a registros de domínio.",
+      "source": "packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "cvm",
+      "label": "Card Version Manager",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Versionar demandas, decisões e critérios. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Versionar demandas, decisões e critérios.",
+      "source": "forge/app/apps/api/src/card-versions.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "psr",
+      "label": "Project State Registry",
+      "state": "receipts-observed",
+      "bindings": [
+        "psr"
+      ],
+      "observations": [
+        {
+          "product": "forge",
+          "component": "psr",
+          "buckets": 1,
+          "events": 6,
+          "failures": 0,
+          "knownDurations": 6,
+          "averageDurationMs": 9299
+        }
+      ],
+      "reason": null,
+      "responsibility": "Registrar o estado conhecido e observado de projetos.",
+      "source": "tools/orbit/preflight.mjs",
+      "implementationStatus": "implemented",
+      "sourceFamilies": [
+        "psr"
+      ]
+    },
+    {
+      "id": "pce",
+      "label": "Project Consistency Engine",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Verificar consistência e impacto transitivo das demandas. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Verificar consistência e impacto transitivo das demandas.",
+      "source": "packages/orbit-cards/src/card-dependency-graph.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "dsr",
+      "label": "Desired State Reconciler",
+      "state": "receipts-observed",
+      "bindings": [
+        "dsr"
+      ],
+      "observations": [
+        {
+          "product": "forge",
+          "component": "dsr",
+          "buckets": 1,
+          "events": 3,
+          "failures": 0,
+          "knownDurations": 3,
+          "averageDurationMs": 7839
+        }
+      ],
+      "reason": null,
+      "responsibility": "Planejar e aplicar conciliação de estado desejado.",
+      "source": "tools/orbit/desired-state.mjs",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "dsr"
+      ]
+    },
+    {
+      "id": "card_dependencies",
+      "label": "Cards Dependency Store",
+      "state": "receipts-observed",
+      "bindings": [
+        "card_dependencies"
+      ],
+      "observations": [
+        {
+          "product": "workspace",
+          "component": "card_dependencies",
+          "buckets": 2,
+          "events": 9,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        }
+      ],
+      "reason": null,
+      "responsibility": "Persistir e consultar dependências versionadas de Cards e fornecer observações autorizadas ao conhecimento do projeto.",
+      "source": "packages/orbit-cards/src/cards-dependencies.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "card_dependencies"
+      ]
+    },
+    {
+      "id": "dependency_snapshot",
+      "label": "Snapshot transitivo de dependências",
+      "state": "receipts-observed",
+      "bindings": [
+        "card_dependencies"
+      ],
+      "observations": [
+        {
+          "product": "workspace",
+          "component": "card_dependencies",
+          "buckets": 2,
+          "events": 9,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        }
+      ],
+      "reason": null,
+      "responsibility": "Capturar dependências transitivas para execução.",
+      "source": "packages/orbit-cards/src/cards-dependencies.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": [
+        "card_dependencies"
+      ]
+    },
+    {
+      "id": "card_succession",
+      "label": "Sucessão de demandas",
+      "state": "declared-without-current-observation",
+      "bindings": [
+        "card_succession"
+      ],
+      "observations": [],
+      "reason": "Nenhum evento na janela e nos escopos consultados.",
+      "responsibility": "Preservar predecessoras e sucessoras de demandas.",
+      "source": "packages/orbit-cards/src/cards-succession.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "card_succession"
+      ]
+    },
+    {
+      "id": "pcr",
+      "label": "Project Context Registry",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Catalogar referências autorizadas e identidade contextual. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Catalogar referências autorizadas e identidade contextual.",
+      "source": "packages/orbit-core/src/execution/project-registry.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "ce",
+      "label": "Context Engine",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Resolver e gerenciar contexto de execução. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Resolver e gerenciar contexto de execução.",
+      "source": "forge/app/apps/api/src/execution/context-builder.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "cc",
+      "label": "Context Compiler",
+      "state": "receipts-observed",
+      "bindings": [
+        "context-compiler"
+      ],
+      "observations": [
+        {
+          "product": "workspace",
+          "component": "context-compiler",
+          "buckets": 2,
+          "events": 10,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        }
+      ],
+      "reason": null,
+      "responsibility": "Compilar material conforme regras, escopo e orçamento.",
+      "source": "forge/app/apps/api/src/execution/context-compiler.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": [
+        "context-compiler"
+      ]
+    },
+    {
+      "id": "memory",
+      "label": "Memory Engine",
+      "state": "declared-without-current-observation",
+      "bindings": [
+        "memory"
+      ],
+      "observations": [],
+      "reason": "Nenhum evento na janela e nos escopos consultados.",
+      "responsibility": "Recuperar metadados operacionais versionados autorizados.",
+      "source": "packages/orbit-core/src/execution/operational-memory.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "memory"
+      ]
+    },
+    {
+      "id": "context_retention",
+      "label": "Knowledge Retention",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Aplicar a política de vigência e retenção por categoria de contexto. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Aplicar a política de vigência e retenção por categoria de contexto.",
+      "source": "packages/orbit-core/src/execution/context-retention.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "discovery_journal",
+      "label": "Discovery Journal",
+      "state": "declared-without-current-observation",
+      "bindings": [
+        "discovery_journal"
+      ],
+      "observations": [],
+      "reason": "Nenhum evento na janela e nos escopos consultados.",
+      "responsibility": "Capturar propostas estruturadas com escopo e evidências autorizadas.",
+      "source": "packages/orbit-core/src/execution/discovery-journal-host.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": [
+        "discovery_journal"
+      ]
+    },
+    {
+      "id": "discovery_review",
+      "label": "Discovery Review",
+      "state": "declared-without-current-observation",
+      "bindings": [
+        "discovery_review"
+      ],
+      "observations": [],
+      "reason": "Nenhum evento na janela e nos escopos consultados.",
+      "responsibility": "Registrar decisões editoriais e publicar recibos versionados de conhecimento elegível.",
+      "source": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": [
+        "discovery_review"
+      ]
+    },
+    {
+      "id": "historical_manifest",
+      "label": "Manifestos de revisões anteriores",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Conservar capturas de revisões anteriores. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Conservar capturas de revisões anteriores.",
+      "source": "packages/orbit-core/sql/migrations/160_context_manifests.sql",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "lexical",
+      "label": "Lexical Retrieval",
+      "state": "receipts-observed",
+      "bindings": [
+        "lexical"
+      ],
+      "observations": [
+        {
+          "product": "workspace",
+          "component": "lexical",
+          "buckets": 2,
+          "events": 8,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        }
+      ],
+      "reason": null,
+      "responsibility": "Recuperar fontes com correspondência lexical.",
+      "source": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": [
+        "lexical"
+      ]
+    },
+    {
+      "id": "semantic",
+      "label": "Semantic Retrieval",
+      "state": "declared-without-current-observation",
+      "bindings": [
+        "semantic"
+      ],
+      "observations": [],
+      "reason": "Nenhum evento na janela e nos escopos consultados.",
+      "responsibility": "Recuperar por similaridade semântica quando disponível e apropriada.",
+      "source": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "hybrid",
+      "label": "Hybrid RAG",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Combinar estratégias de recuperação progressivamente. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Combinar estratégias de recuperação progressivamente.",
+      "source": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "versioned",
+      "label": "Versioned RAG",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Preservar versão e vigência das referências recuperadas. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Preservar versão e vigência das referências recuperadas.",
+      "source": "forge/app/apps/api/src/execution/context-manifest.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "graph",
+      "label": "GraphRAG",
+      "state": "receipts-observed",
+      "bindings": [
+        "graph"
+      ],
+      "observations": [
+        {
+          "product": "workspace",
+          "component": "graph",
+          "buckets": 1,
+          "events": 2,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        }
+      ],
+      "reason": null,
+      "responsibility": "Recuperar conhecimento pelas relações entre entidades.",
+      "source": "packages/orbit-core/src/execution/knowledge-graph.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "graph"
+      ]
+    },
+    {
+      "id": "context_graph",
+      "label": "Context Graph",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Representar relações contextuais declaradas. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Representar relações contextuais declaradas.",
+      "source": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "knowledge_impact",
+      "label": "Impacto de fontes de conhecimento",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Consultar relações e impactos de fontes de conhecimento. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Consultar relações e impactos de fontes de conhecimento.",
+      "source": "packages/orbit-core/src/execution/knowledge-graph.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "index",
+      "label": "Indexing Engine",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Indexar fontes e invalidar conteúdo alterado. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Indexar fontes e invalidar conteúdo alterado.",
+      "source": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "manifest",
+      "label": "Context Manifest",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Registrar material selecionado, versão e autorização. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Registrar material selecionado, versão e autorização.",
+      "source": "forge/app/apps/api/src/execution/context-manifest.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "bridge",
+      "label": "Context Bridge",
+      "state": "receipts-observed",
+      "bindings": [
+        "context-bridge"
+      ],
+      "observations": [
+        {
+          "product": "workspace",
+          "component": "context-bridge",
+          "buckets": 1,
+          "events": 14,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        }
+      ],
+      "reason": null,
+      "responsibility": "Fornecer contexto mediante contrato de acesso controlado.",
+      "source": "forge/app/apps/api/src/execution/context-bridge.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": [
+        "context-bridge"
+      ]
+    },
+    {
+      "id": "mcp",
+      "label": "MCP Adapter",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Expor capacidades de contexto pelo protocolo MCP. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Expor capacidades de contexto pelo protocolo MCP.",
+      "source": "packages/orbit-core/src/execution/codex-context-bridge.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "agent_registry",
+      "label": "Agent Registry",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Registrar agentes de desenvolvimento e seus perfis. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Registrar agentes de desenvolvimento e seus perfis.",
+      "source": "packages/orbit-core/src/execution/project-registry.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "arp",
+      "label": "Agent Resolution Pipeline",
+      "state": "receipts-observed",
+      "bindings": [
+        "arp"
+      ],
+      "observations": [
+        {
+          "product": "workspace",
+          "component": "arp",
+          "buckets": 1,
+          "events": 3,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        }
+      ],
+      "reason": null,
+      "responsibility": "Resolver o agente autorizado por estratégia.",
+      "source": "packages/orbit-core/src/execution/agent-resolution.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "arp"
+      ]
+    },
+    {
+      "id": "router",
+      "label": "Model Router",
+      "state": "declared-without-current-observation",
+      "bindings": [
+        "router"
+      ],
+      "observations": [],
+      "reason": "Nenhum evento na janela e nos escopos consultados.",
+      "responsibility": "Selecionar modelo conforme política de capacidades e custos.",
+      "source": "packages/orbit-core/src/execution/model-router.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "router"
+      ]
+    },
+    {
+      "id": "budget",
+      "label": "Token Budget Manager",
+      "state": "declared-without-current-observation",
+      "bindings": [
+        "budget"
+      ],
+      "observations": [],
+      "reason": "Nenhum evento na janela e nos escopos consultados.",
+      "responsibility": "Controlar estimativas, limites, tentativas e consumo de IA.",
+      "source": "packages/orbit-core/src/execution/token-budget.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": [
+        "budget"
+      ]
+    },
+    {
+      "id": "compactor",
+      "label": "Context Compactor",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Reduzir contexto preservando regras obrigatórias. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Reduzir contexto preservando regras obrigatórias.",
+      "source": "forge/app/apps/api/src/execution/context-compiler.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "orchestrator",
+      "label": "Execution Orchestrator",
+      "state": "receipts-observed",
+      "bindings": [
+        "orchestrator"
+      ],
+      "observations": [
+        {
+          "product": "workspace",
+          "component": "orchestrator",
+          "buckets": 5,
+          "events": 115,
+          "failures": 5,
+          "knownDurations": 8,
+          "averageDurationMs": 14925
+        }
+      ],
+      "reason": null,
+      "responsibility": "Coordenar ciclo autorizado de execução e recuperação.",
+      "source": "forge/app/apps/api/src/execution",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "orchestrator"
+      ]
+    },
+    {
+      "id": "prompt_engine",
+      "label": "Prompt Engine",
+      "state": "declared-without-current-observation",
+      "bindings": [
+        "prompt_engine"
+      ],
+      "observations": [],
+      "reason": "Nenhum evento na janela e nos escopos consultados.",
+      "responsibility": "Gerenciar prompts e sessões com políticas do produto.",
+      "source": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "prompt_engine"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery Pipeline",
+      "state": "declared-without-current-observation",
+      "bindings": [
+        "delivery"
+      ],
+      "observations": [],
+      "reason": "Nenhum evento na janela e nos escopos consultados.",
+      "responsibility": "Conduzir etapas de entrega e evidências.",
+      "source": "forge/app/apps/api/src/delivery/runner.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "delivery"
+      ]
+    },
+    {
+      "id": "codex",
+      "label": "Codex Bridge",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Comunicar execução entre Forge e ambiente Codex. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Comunicar execução entre Forge e ambiente Codex.",
+      "source": "forge/app/apps/api/src/plugins/codex-ide",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "tools",
+      "label": "Local Tool Executor",
+      "state": "receipts-observed",
+      "bindings": [
+        "tools"
+      ],
+      "observations": [
+        {
+          "product": "workspace",
+          "component": "tools",
+          "buckets": 2,
+          "events": 5,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        }
+      ],
+      "reason": null,
+      "responsibility": "Executar ferramentas locais conforme autorização.",
+      "source": "forge/app/apps/api/src/execution",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "tools"
+      ]
+    },
+    {
+      "id": "diff",
+      "label": "Diff Analyzer",
+      "state": "receipts-observed",
+      "bindings": [
+        "da"
+      ],
+      "observations": [
+        {
+          "product": "workspace",
+          "component": "da",
+          "buckets": 1,
+          "events": 2,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        },
+        {
+          "product": "forge",
+          "component": "da",
+          "buckets": 1,
+          "events": 2,
+          "failures": 0,
+          "knownDurations": 2,
+          "averageDurationMs": 4217
+        }
+      ],
+      "reason": null,
+      "responsibility": "Identificar alterações e impactos no código.",
+      "source": "tools/orbit",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "da"
+      ]
+    },
+    {
+      "id": "gate",
+      "label": "Integration Gate",
+      "state": "receipts-observed",
+      "bindings": [
+        "gate"
+      ],
+      "observations": [
+        {
+          "product": "forge",
+          "component": "gate",
+          "buckets": 1,
+          "events": 1,
+          "failures": 1,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        }
+      ],
+      "reason": null,
+      "responsibility": "Verificar evidências antes de permitir integração.",
+      "source": "packages/orbit-core/src/git/integration-gate.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "gate"
+      ]
+    },
+    {
+      "id": "git",
+      "label": "Git / Releases",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Registrar operações Git e vínculos de entrega. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Registrar operações Git e vínculos de entrega.",
+      "source": "tools/orbit",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "kr",
+      "label": "Knowledge Reconciliation",
+      "state": "receipts-observed",
+      "bindings": [
+        "kr"
+      ],
+      "observations": [
+        {
+          "product": "forge",
+          "component": "kr",
+          "buckets": 1,
+          "events": 2,
+          "failures": 0,
+          "knownDurations": 2,
+          "averageDurationMs": 132
+        }
+      ],
+      "reason": null,
+      "responsibility": "Conciliar conhecimento com evidências revisadas de entrega.",
+      "source": "tools/orbit/knowledge-reconciliation.mjs",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "kr"
+      ]
+    },
+    {
+      "id": "knowledge_records",
+      "label": "Registros versionados de conhecimento",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Persistir registros revisados e histórico. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Persistir registros revisados e histórico.",
+      "source": "tools/orbit/knowledge-reconciliation.mjs",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "knowledge_record_host",
+      "label": "Recuperação de registros no contexto",
+      "state": "receipts-observed",
+      "bindings": [
+        "knowledge_record_host"
+      ],
+      "observations": [
+        {
+          "product": "workspace",
+          "component": "knowledge_record_host",
+          "buckets": 2,
+          "events": 3,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        }
+      ],
+      "reason": null,
+      "responsibility": "Consumir conhecimento revisado por escopo.",
+      "source": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": [
+        "knowledge_record_host"
+      ]
+    },
+    {
+      "id": "oke",
+      "label": "Orbita Knowledge Engine",
+      "state": "receipts-observed",
+      "bindings": [
+        "oke"
+      ],
+      "observations": [
+        {
+          "product": "forge",
+          "component": "oke",
+          "buckets": 1,
+          "events": 5,
+          "failures": 0,
+          "knownDurations": 5,
+          "averageDurationMs": 1934
+        }
+      ],
+      "reason": null,
+      "responsibility": "Organizar, recuperar e exportar conhecimento estruturado.",
+      "source": "tools/orbit/knowledge.mjs",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "oke"
+      ]
+    },
+    {
+      "id": "architecture",
+      "label": "Architecture Registry",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Manter catálogo arquitetural estruturado e versionado. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Manter catálogo arquitetural estruturado e versionado.",
+      "source": "tools/orbit/architecture/registry.mjs",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "telemetry",
+      "label": "Telemetry Engine",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Coletar e disponibilizar eventos operacionais existentes. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Coletar e disponibilizar eventos operacionais existentes.",
+      "source": "forge/app/apps/api/src/architecture-observability.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "workspace_remote_runs",
+      "label": "Execuções remotas do Workspace",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Observar execuções despachadas do Workspace ao Forge. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Observar execuções despachadas do Workspace ao Forge.",
+      "source": "forge/app/apps/api/src/execution/workspace-run-repository.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "workspace_native_runs",
+      "label": "Execuções locais do Workspace",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Observar eventos nativos do Workspace. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Observar eventos nativos do Workspace.",
+      "source": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "rumo_native_runs",
+      "label": "Execuções locais do Rumo",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Observar operações nativas do Rumo. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Observar operações nativas do Rumo.",
+      "source": "products/rumo/app/apps/api/src/product-native-observability.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "gastro_native_runs",
+      "label": "Execuções locais do Gastro",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Observar operações nativas da Gastro. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Observar operações nativas da Gastro.",
+      "source": "products/gastro-oceanica/app/apps/api/src/product-native-observability.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "oam",
+      "label": "Orbita Architecture Monitor",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Apresentar arquitetura e telemetria coletada pelo Forge. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Apresentar arquitetura e telemetria coletada pelo Forge.",
+      "source": "workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "dashboard",
+      "label": "Dashboard",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Apresentar indicadores agregados, períodos e filtros. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Apresentar indicadores agregados, períodos e filtros.",
+      "source": "workspace/app/apps/web/app/monitoring/page.tsx",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "gastro",
+      "label": "Gastro Oceânica",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Hospedar funcionalidades clínicas da Gastro Oceânica. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Hospedar funcionalidades clínicas da Gastro Oceânica.",
+      "source": "products/gastro-oceanica/app",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "rumo",
+      "label": "Rumo",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Hospedar organização pessoal, Marketplace e assistência. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Hospedar organização pessoal, Marketplace e assistência.",
+      "source": "products/rumo/app",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "olx",
+      "label": "Rumo OLX",
+      "state": "declared-without-current-observation",
+      "bindings": [
+        "marketplace"
+      ],
+      "observations": [],
+      "reason": "Nenhum evento na janela e nos escopos consultados.",
+      "responsibility": "Integrar anúncios e operações OLX sob autorização.",
+      "source": "products/rumo/app",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "marketplace"
+      ]
+    },
+    {
+      "id": "postgres",
+      "label": "PostgreSQL",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Persistir estado relacional isolado por runtime. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Persistir estado relacional isolado por runtime.",
+      "source": "forge/app/apps/api/sql/migrations",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "external",
+      "label": "Serviços externos",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Representar integrações externas contratadas. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Representar integrações externas contratadas.",
+      "source": "forge/app/apps/api/src/plugins",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "presentation",
+      "label": "Apresentação Next.js / React",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Apresentar funcionalidades por Next.js e React. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Apresentar funcionalidades por Next.js e React.",
+      "source": "workspace/app/apps/web/app",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "api_layer",
+      "label": "API NestJS",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Receber requisições e aplicar autenticação e autorização. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Receber requisições e aplicar autenticação e autorização.",
+      "source": "workspace/app/apps/api/src/main.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "use_cases",
+      "label": "Aplicação / casos de uso",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Coordenar operações e casos de uso. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Coordenar operações e casos de uso.",
+      "source": "workspace/app/apps/api/src",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "domain",
+      "label": "Domínio / regras de negócio",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Representar invariantes e regras de negócio do produto. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Representar invariantes e regras de negócio do produto.",
+      "source": "products/gastro-oceanica/app/apps/api/src",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "ports",
+      "label": "Portas e contratos públicos",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Definir fronteiras e contratos das capacidades. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Definir fronteiras e contratos das capacidades.",
+      "source": "packages/orbit-core/src/plugins/contract.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "adapters",
+      "label": "Adaptadores",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Conectar contratos à infraestrutura e serviços. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Conectar contratos à infraestrutura e serviços.",
+      "source": "forge/app/apps/api/src",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "infrastructure",
+      "label": "Infraestrutura",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Fornecer persistência e mecanismos de comunicação. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Fornecer persistência e mecanismos de comunicação.",
+      "source": "forge/app/apps/api/src/db.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "manual",
+      "label": "Seleção manual",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Validar a escolha explícita de agente. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Validar a escolha explícita de agente.",
+      "source": "packages/orbit-core/src/execution/agent-resolution.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "deterministic",
+      "label": "Regras determinísticas",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Aplicar política determinística de resolução. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Aplicar política determinística de resolução.",
+      "source": "packages/orbit-core/src/execution/agent-resolution-policy.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "semantic_suggestion",
+      "label": "Sugestão semântica",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Solicitar sugestão de agente quando a política permitir. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Solicitar sugestão de agente quando a política permitir.",
+      "source": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "prior_agent",
+      "label": "Agente da versão anterior",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Considerar agente da versão anterior. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Considerar agente da versão anterior.",
+      "source": "packages/orbit-core/src/execution/execution.service.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "default_agent",
+      "label": "Padrão da plataforma / quadro",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Aplicar padrão do quadro ou plataforma. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Aplicar padrão do quadro ou plataforma.",
+      "source": "packages/orbit-core/src/execution/agent-resolution-policy.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "agent_authorization",
+      "label": "Agente cadastrado e autorizado",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Validar identidade e autorização do agente. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Validar identidade e autorização do agente.",
+      "source": "packages/orbit-core/src/execution/agent-resolution.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "fallback",
+      "label": "Fallback ou intervenção",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Aplicar fallback elegível ou encaminhar intervenção. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Aplicar fallback elegível ou encaminhar intervenção.",
+      "source": "forge/app/apps/api/src/execution",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "independent_validation",
+      "label": "Validação independente",
+      "state": "receipts-observed",
+      "bindings": [
+        "independent_validation"
+      ],
+      "observations": [
+        {
+          "product": "workspace",
+          "component": "independent_validation",
+          "buckets": 2,
+          "events": 5,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        }
+      ],
+      "reason": null,
+      "responsibility": "Verificar resultados por critérios objetivos.",
+      "source": "tools/orbit/verify.mjs",
+      "implementationStatus": "partial",
+      "sourceFamilies": [
+        "independent_validation"
+      ]
+    },
+    {
+      "id": "controlled_recovery",
+      "label": "Recuperação controlada",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Controlar recuperação e tentativas de execução. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Controlar recuperação e tentativas de execução.",
+      "source": "forge/app/apps/api/src/execution",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "acceptance",
+      "label": "Card e critérios de aceite",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Associar critérios à revisão executada. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Associar critérios à revisão executada.",
+      "source": "packages/orbit-core/src/card-versions.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "tests_evidence",
+      "label": "Testes e evidências",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Registrar resultados das verificações. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Registrar resultados das verificações.",
+      "source": "tools/orbit/verify.mjs",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "knowledge_bank",
+      "label": "Banco de conhecimento OKE",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Persistir índice estruturado para consulta local. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Persistir índice estruturado para consulta local.",
+      "source": "tools/orbit/knowledge-bank.mjs",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "core_events",
+      "label": "Contratos de eventos do Core",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Definir contratos compartilhados de eventos. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Definir contratos compartilhados de eventos.",
+      "source": "packages/orbit-core/src/plugins/contract.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "monitored_components",
+      "label": "Componentes monitorados",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Organizar origens operacionais monitoradas. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Organizar origens operacionais monitoradas.",
+      "source": "forge/app/apps/api/src",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "metrics",
+      "label": "Agregação de métricas",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Agregar métricas das fontes disponíveis. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Agregar métricas das fontes disponíveis.",
+      "source": "forge/app/apps/api/src/architecture-observability.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "structural_view",
+      "label": "Visão estrutural",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Navegar estrutura e relações do Architecture Registry. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Navegar estrutura e relações do Architecture Registry.",
+      "source": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "operational_view",
+      "label": "Visão operacional",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Visualizar estado e eventos operacionais. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Visualizar estado e eventos operacionais.",
+      "source": "workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "vault",
+      "label": "Vault",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Gerenciar credenciais conforme escopo e autorização. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Gerenciar credenciais conforme escopo e autorização.",
+      "source": "packages/orbit-core/src/plugins/vault/vault.plugin.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "settings",
+      "label": "Settings",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Oferecer contratos de configuração reutilizáveis. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Oferecer contratos de configuração reutilizáveis.",
+      "source": "packages/orbit-core/src/plugins/settings.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "notifications",
+      "label": "Notifications",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Publicar notificações de operações autorizadas. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Publicar notificações de operações autorizadas.",
+      "source": "packages/orbit-core/src/plugins/notifications.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "spider",
+      "label": "External Project Spider",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Acessar projetos externos pelos contratos de integração. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Acessar projetos externos pelos contratos de integração.",
+      "source": "forge/app/apps/api/src/plugins/external-project-spider",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "rumo_calendar",
+      "label": "Calendário Rumo",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Organizar agenda e eventos do Rumo. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Organizar agenda e eventos do Rumo.",
+      "source": "products/rumo/app/apps/api/src/calendar/calendar.service.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "rumo_notebooks",
+      "label": "Cadernos Rumo",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Gerenciar cadernos do Rumo. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Gerenciar cadernos do Rumo.",
+      "source": "products/rumo/app/apps/api/src/plugins/notebooks.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": []
+    },
+    {
+      "id": "rumo_planner",
+      "label": "Planejador Rumo",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Gerenciar planejamento pessoal. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Gerenciar planejamento pessoal.",
+      "source": "products/rumo/app/apps/api/src/planner/planner.plugin.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "rumo_tasks",
+      "label": "Tasks Rumo",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Operar tarefas e recorrência no Rumo. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Operar tarefas e recorrência no Rumo.",
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "rumo_marketplace",
+      "label": "Marketplace Rumo",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Gerenciar anúncios e negociações no Marketplace. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Gerenciar anúncios e negociações no Marketplace.",
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "operational_agents",
+      "label": "Agentes operacionais",
+      "state": "declared-without-current-observation",
+      "bindings": [
+        "operational_agents"
+      ],
+      "observations": [],
+      "reason": "Nenhum evento na janela e nos escopos consultados.",
+      "responsibility": "Configurar e executar agentes operacionais autorizados.",
+      "source": "packages/orbit-prompts/src/operational-agents.ts",
+      "implementationStatus": "implemented",
+      "sourceFamilies": [
+        "operational_agents"
+      ]
+    },
+    {
+      "id": "rumo_nutrition",
+      "label": "Agente nutricional",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Prestar assistência nutricional dentro do escopo do Rumo. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Prestar assistência nutricional dentro do escopo do Rumo.",
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "rumo_finance",
+      "label": "Pluggy / finanças",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Consultar dados financeiros via Pluggy com autorização. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Consultar dados financeiros via Pluggy com autorização.",
+      "source": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "olx_controller",
+      "label": "Rumo OLX Controller",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Receber operações OLX e aplicar sua autorização. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Receber operações OLX e aplicar sua autorização.",
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.controller.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "olx_ledger",
+      "label": "Operation Ledger",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Persistir operações e estados de conciliação OLX. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Persistir operações e estados de conciliação OLX.",
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "olx_worker",
+      "label": "OLX Worker",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Processar operações enfileiradas. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Processar operações enfileiradas.",
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/worker.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "olx_browser",
+      "label": "Browser Adapter",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Operar navegação OLX pelo adaptador de navegador. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Operar navegação OLX pelo adaptador de navegador.",
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "olx_session",
+      "label": "Sessão cifrada",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Gerenciar estado de sessão cifrado. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Gerenciar estado de sessão cifrado.",
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "olx_https",
+      "label": "Spider HTTPS",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Realizar solicitações HTTPS permitidas do Spider. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Realizar solicitações HTTPS permitidas do Spider.",
+      "source": "forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "olx_snapshot",
+      "label": "Snapshot externo",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Registrar estado externo observado para conciliação. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Registrar estado externo observado para conciliação.",
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "olx_chat",
+      "label": "Chat Service",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Gerenciar integração de conversas OLX. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Gerenciar integração de conversas OLX.",
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "olx_oauth",
+      "label": "OAuth OLX",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Gerenciar conexão OAuth quando configurada. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Gerenciar conexão OAuth quando configurada.",
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "olx_webhook",
+      "label": "Webhook OLX",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Receber eventos da integração oficial. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Receber eventos da integração oficial.",
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    },
+    {
+      "id": "olx_official",
+      "label": "API oficial OLX",
+      "state": "not-directly-mapped",
+      "bindings": [],
+      "observations": [],
+      "reason": "A responsabilidade Encapsular chamadas à API oficial quando disponível. permanece no registro estrutural; não há recibo operacional individual declarado. Quando essa responsabilidade executa operações runtime, falta instrumentação direta da sua fronteira.",
+      "responsibility": "Encapsular chamadas à API oficial quando disponível.",
+      "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
+      "implementationStatus": "partial",
+      "sourceFamilies": []
+    }
+  ],
+  "relations": [
+    {
+      "id": "core>scaffold",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "scaffold>products",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "products>workspace",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "core>plugin_sdk",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "plugin_sdk>plugins",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "plugins>gastro",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "plugins>rumo",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "ui>workspace",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "cli>forge",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "forge>validation",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "scaffold>validation",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "plugin_sdk>forge",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "forge>workspace",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "dev>forge",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "forge>postgres",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "prod>workspace",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "workspace>postgres",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "workspace>control",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "products>rumo",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "products>gastro",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "plugins>cards",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "cards>workspace_cards",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "cards>task_cards",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "cards>market_cards",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "cards>record_cards",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "plugins>olx",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "workspace_cards>cvm",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "cvm>card_succession",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "task_cards>cvm",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "market_cards>cvm",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "cvm>psr",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "psr>pce",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "pce>dsr",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "dsr>workspace",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "workspace>forge",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "dsr>projection",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "cards>card_dependencies",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "card_dependencies>pce",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "card_dependencies>dependency_snapshot",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "dependency_snapshot>orchestrator",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "card_succession>pce",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "context_graph>knowledge_impact",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "card_dependencies>pcr",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "pcr>context_graph",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "diff>pce",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "knowledge_records>pce",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "pce>gate",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "manifest>pce",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "pce>cvm",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "pcr>ce",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "ce>cc",
+      "state": "receipts-observed",
+      "measurement": "Bytes UTF-8 do material elegível renderizado pelo compilador e quantidade de fontes.",
+      "reason": null,
+      "observations": [
+        {
+          "product": "workspace",
+          "edge": "ce>cc",
+          "operations": 8,
+          "knownBytes": 8,
+          "bytes": 410832,
+          "knownItems": 8,
+          "items": 59
+        }
+      ]
+    },
+    {
+      "id": "cc>manifest",
+      "state": "receipts-observed",
+      "measurement": "Recibos de manifesto compilado persistidos; tamanho do manifesto na fronteira não registrado.",
+      "reason": null,
+      "observations": [
+        {
+          "product": "workspace",
+          "edge": "cc>manifest",
+          "operations": 8,
+          "knownBytes": 0,
+          "bytes": null,
+          "knownItems": 8,
+          "items": 8
+        }
+      ]
+    },
+    {
+      "id": "manifest>bridge",
+      "state": "receipts-observed",
+      "measurement": "Vínculos persistidos de criação do Bridge; tamanho de transferência indisponível.",
+      "reason": null,
+      "observations": [
+        {
+          "product": "workspace",
+          "edge": "manifest>bridge",
+          "operations": 2,
+          "knownBytes": 0,
+          "bytes": null,
+          "knownItems": 2,
+          "items": 2
+        }
+      ]
+    },
+    {
+      "id": "memory>ce",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "historical_manifest>memory",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "oke>ce",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "knowledge_records>knowledge_record_host",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "knowledge_record_host>ce",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "context_retention>memory",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "context_retention>historical_manifest",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "context_retention>knowledge_records",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "context_retention>semantic",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "manifest>discovery_journal",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "discovery_journal>discovery_review",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "discovery_review>oke",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "index>lexical",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "lexical>hybrid",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "hybrid>ce",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "index>semantic",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "semantic>hybrid",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "manifest>versioned",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "versioned>ce",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "context_graph>graph",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "graph>hybrid",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "workspace_cards>arp",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "arp>agent_registry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "agent_registry>orchestrator",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "pcr>arp",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "workspace>operational_agents",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "forge>operational_agents",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "rumo>operational_agents",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "arp>router",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "router>budget",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "budget>compactor",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "compactor>orchestrator",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "evals>router",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "workspace_cards>workspace",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "forge>orchestrator",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "orchestrator>codex",
+      "state": "receipts-observed",
+      "measurement": "Bytes do envelope validado na fronteira de entrada CLI; a utilização pelo provedor de modelo não é comprovada.",
+      "reason": null,
+      "observations": [
+        {
+          "product": "workspace",
+          "edge": "orchestrator>codex",
+          "operations": 2,
+          "knownBytes": 2,
+          "bytes": 126348,
+          "knownItems": 2,
+          "items": 2
+        }
+      ]
+    },
+    {
+      "id": "codex>tools",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "orchestrator>tools",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "tools>external",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "bridge>mcp",
+      "state": "receipts-observed",
+      "measurement": "Bytes da resposta fornecida pelo Bridge ao adaptador; exclui preparação, reserva e consumo do modelo.",
+      "reason": null,
+      "observations": [
+        {
+          "product": "workspace",
+          "edge": "bridge>mcp",
+          "operations": 2,
+          "knownBytes": 2,
+          "bytes": 3606,
+          "knownItems": 2,
+          "items": 2
+        }
+      ]
+    },
+    {
+      "id": "mcp>codex",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "workspace_cards>forge",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "forge>tools",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "tools>diff",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "diff>gate",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "plugin_sdk>projection",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "projection>diff",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "diff>validation",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "validation>gate",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "gate>git",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "git>projection",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "projection>products",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "validation>evals",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "projection>api_supervisor",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "api_supervisor>dev",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "api_supervisor>prod",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "workspace_cards>kr",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "kr>knowledge_records",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "knowledge_records>oke",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "oke>architecture",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "git>kr",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "manifest>oke",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "tests_evidence>kr",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "context_graph>ce",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "oke>pcr",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "core>forge",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "forge>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "telemetry>oam",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "oam>workspace",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "workspace_remote_runs>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "workspace_native_runs>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "rumo_native_runs>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "gastro_native_runs>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "orchestrator>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "prompt_engine>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "delivery>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "card_dependencies>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "card_succession>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "bridge>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "cc>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "memory>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "discovery_journal>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "discovery_review>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "dsr>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "semantic>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "psr>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "kr>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "oke>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "diff>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "architecture>oam",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "oam>dashboard",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "dsr>pcr",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "ce>hybrid",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "hybrid>cc",
+      "state": "instrumented-without-current-observation",
+      "measurement": "Trechos selecionados e bytes renderizados da recuperação semântica híbrida quando o contexto compilado está pronto.",
+      "reason": "Recibo correspondente ainda ausente na janela.",
+      "observations": []
+    },
+    {
+      "id": "cc>arp",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "budget>orchestrator",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "tools>codex",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "codex>diff",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "kr>oke",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "cc>orchestrator",
+      "state": "receipts-observed",
+      "measurement": "Bytes do material compilado validado no recibo de entrega do adaptador.",
+      "reason": null,
+      "observations": [
+        {
+          "product": "workspace",
+          "edge": "cc>orchestrator",
+          "operations": 2,
+          "knownBytes": 2,
+          "bytes": 125606,
+          "knownItems": 2,
+          "items": 2
+        }
+      ]
+    },
+    {
+      "id": "tools>validation",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "validation>kr",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "presentation>api_layer",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "api_layer>use_cases",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "use_cases>domain",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "domain>ports",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "ports>adapters",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "adapters>infrastructure",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "infrastructure>postgres",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "infrastructure>external",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "git>oke",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "oke>memory",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "mcp>agent_registry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "oke>index",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "lexical>ce",
+      "state": "instrumented-without-current-observation",
+      "measurement": "Trechos selecionados e bytes renderizados do material quando todas as decisões do compilador correspondem.",
+      "reason": "Recibo correspondente ainda ausente na janela.",
+      "observations": []
+    },
+    {
+      "id": "oke>versioned",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "oke>context_graph",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "graph>ce",
+      "state": "receipts-observed",
+      "measurement": "Trechos selecionados e bytes renderizados da recuperação relacional, sem inferir relações semânticas.",
+      "reason": null,
+      "observations": [
+        {
+          "product": "workspace",
+          "edge": "graph>ce",
+          "operations": 2,
+          "knownBytes": 2,
+          "bytes": 11154,
+          "knownItems": 2,
+          "items": 12
+        }
+      ]
+    },
+    {
+      "id": "pcr>cc",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "acceptance>arp",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "arp>agent_authorization",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "agent_authorization>orchestrator",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "orchestrator>router",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "compactor>independent_validation",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "manual>arp",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "deterministic>arp",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "semantic_suggestion>arp",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "prior_agent>arp",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "default_agent>arp",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "agent_authorization>fallback",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "independent_validation>controlled_recovery",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "controlled_recovery>orchestrator",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "acceptance>kr",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "diff>kr",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "oke>knowledge_bank",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "oke>rumo",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "oke>gastro",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "core_events>monitored_components",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "monitored_components>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "telemetry>metrics",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "metrics>oam",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "oam>structural_view",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "structural_view>workspace",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "arp>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "operational_agents>telemetry",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "oam>operational_view",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "operational_view>workspace",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "market_cards>olx",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "plugins>vault",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "plugins>settings",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "plugins>spider",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "spider>olx",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "plugins>notifications",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "rumo>rumo_calendar",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "rumo>rumo_notebooks",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "rumo>rumo_planner",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "rumo>rumo_tasks",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "rumo_tasks>task_cards",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "rumo>rumo_marketplace",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "rumo_marketplace>market_cards",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "operational_agents>rumo_nutrition",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "operational_agents>rumo_finance",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "operational_agents>rumo_tasks",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "operational_agents>rumo_marketplace",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "rumo_marketplace>olx_controller",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "olx_controller>olx_ledger",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "olx_ledger>olx_worker",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "olx_worker>olx_browser",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "olx_browser>olx_session",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "olx_worker>olx_https",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "olx_https>olx_snapshot",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "olx_snapshot>notifications",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "olx_controller>olx_chat",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "olx_chat>olx_webhook",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "olx_webhook>olx_official",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "olx_controller>olx_oauth",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    },
+    {
+      "id": "olx_oauth>olx_official",
+      "state": "not-directly-mapped",
+      "measurement": null,
+      "reason": "Sem recibo de passagem específico; a proximidade de componentes não comprova tráfego.",
+      "observations": []
+    }
+  ],
+  "sourceFamilies": {
+    "orchestrator": {
+      "tables": [
+        "card_runs",
+        "card_run_logs",
+        "workspace_codex_runs",
+        "workspace_codex_run_logs"
+      ],
+      "availableMetrics": "Estado, decisão, etapas e duração conhecida.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    },
+    "arp": {
+      "tables": [
+        "card_runs",
+        "context_run_manifests",
+        "card_ai_runs"
+      ],
+      "availableMetrics": "Estratégia de resolução e principal selecionado.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Evidência contextual/editorial append-only, retenção administrativa explícita."
+    },
+    "router": {
+      "tables": [
+        "card_runs",
+        "context_run_manifests",
+        "card_ai_runs"
+      ],
+      "availableMetrics": "Estratégia de roteamento, modelo e resolução.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Evidência contextual/editorial append-only, retenção administrativa explícita."
+    },
+    "budget": {
+      "tables": [
+        "card_runs",
+        "context_run_manifests",
+        "prompt_turn_usage",
+        "operational_agent_steps"
+      ],
+      "availableMetrics": "Planos, recibos de consumo, limites e valores conhecidos/estimados.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Evidência contextual/editorial append-only, retenção administrativa explícita."
+    },
+    "operational_agents": {
+      "tables": [
+        "operational_agent_runs",
+        "operational_agent_steps"
+      ],
+      "availableMetrics": "Acionamento, etapa, agente, modelo, duração e falha.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    },
+    "prompt_engine": {
+      "tables": [
+        "card_ai_runs"
+      ],
+      "availableMetrics": "Origem, estado, modelo, esforço e duração.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    },
+    "marketplace": {
+      "tables": [
+        "rumo_sale_operation_events",
+        "rumo_sale_operations",
+        "rumo_olx_message_events",
+        "rumo_marketplace_card_links"
+      ],
+      "availableMetrics": "Estado de operações e mensagens OLX associadas às demandas.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    },
+    "delivery": {
+      "tables": [
+        "delivery_runs",
+        "delivery_step_runs"
+      ],
+      "availableMetrics": "Estado, etapa, duração, tentativa e código de saída.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    },
+    "gate": {
+      "tables": [
+        "delivery_audit"
+      ],
+      "availableMetrics": "Operação de integração, aprovação ou bloqueio, metadados.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    },
+    "context-bridge": {
+      "tables": [
+        "context_bridge_events"
+      ],
+      "availableMetrics": "Fase, resultado, recibos, bytes de resposta e vínculo do manifesto.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Evidência contextual/editorial append-only, retenção administrativa explícita."
+    },
+    "context-compiler": {
+      "tables": [
+        "context_run_manifests",
+        "context_manifest_verifications"
+      ],
+      "availableMetrics": "Compilação, manifesto, entrega verificada, volume UTF-8 e quantidade de referências.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Evidência contextual/editorial append-only, retenção administrativa explícita."
+    },
+    "card_dependencies": {
+      "tables": [
+        "card_dependency_history",
+        "card_runs"
+      ],
+      "availableMetrics": "Revisões e snapshots de dependências.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    },
+    "card_succession": {
+      "tables": [
+        "card_successions"
+      ],
+      "availableMetrics": "Predecessor substituído e sucessor registrado.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    },
+    "tools": {
+      "tables": [
+        "workspace_codex_run_logs",
+        "workspace_codex_runs"
+      ],
+      "availableMetrics": "Execução de ferramenta determinística registrada.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    },
+    "independent_validation": {
+      "tables": [
+        "workspace_codex_runs"
+      ],
+      "availableMetrics": "Resultado de verificação independente do executor.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    },
+    "lexical": {
+      "tables": [
+        "context_run_manifests"
+      ],
+      "availableMetrics": "Recuperação, seleção e volume renderizado conhecido.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Evidência contextual/editorial append-only, retenção administrativa explícita."
+    },
+    "graph": {
+      "tables": [
+        "context_run_manifests"
+      ],
+      "availableMetrics": "Grafo considerado e relações recuperadas; seleção medida na aresta.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Evidência contextual/editorial append-only, retenção administrativa explícita."
+    },
+    "knowledge_record_host": {
+      "tables": [
+        "context_run_manifests"
+      ],
+      "availableMetrics": "Registros de conhecimento selecionados.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Evidência contextual/editorial append-only, retenção administrativa explícita."
+    },
+    "memory": {
+      "tables": [
+        "context_run_manifests"
+      ],
+      "availableMetrics": "Consideração e inclusão de memória de revisões.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Evidência contextual/editorial append-only, retenção administrativa explícita."
+    },
+    "discovery_journal": {
+      "tables": [
+        "discovery_journal_captures",
+        "discovery_journal_entries",
+        "card_runs",
+        "card_ai_runs"
+      ],
+      "availableMetrics": "Propostas e recibos finais de captura.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Evidência contextual/editorial append-only, retenção administrativa explícita."
+    },
+    "discovery_review": {
+      "tables": [
+        "discovery_review_decisions",
+        "discovery_review_publications"
+      ],
+      "availableMetrics": "Decisões e publicação editorial versionada.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Evidência contextual/editorial append-only, retenção administrativa explícita."
+    },
+    "dsr": {
+      "tables": [
+        "delivery_audit"
+      ],
+      "availableMetrics": "Reconciliação, convergência, divergências e lotes.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    },
+    "semantic": {
+      "tables": [
+        "context_run_manifests"
+      ],
+      "availableMetrics": "Estratégia e seleção semântica quando presentes.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Evidência contextual/editorial append-only, retenção administrativa explícita."
+    },
+    "psr": {
+      "tables": [
+        "delivery_audit"
+      ],
+      "availableMetrics": "Estado, divergências e fontes observadas.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    },
+    "kr": {
+      "tables": [
+        "delivery_audit"
+      ],
+      "availableMetrics": "Registros criados/revisados e fontes conciliadas.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    },
+    "oke": {
+      "tables": [
+        "delivery_audit"
+      ],
+      "availableMetrics": "Indexação e recuperação, reuso e volumes registrados.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    },
+    "da": {
+      "tables": [
+        "delivery_audit",
+        "workspace_codex_runs"
+      ],
+      "availableMetrics": "Impacto estrutural e diffs capturados.",
+      "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
+      "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
+    }
+  },
+  "phaseSample": [
+    "forge:da:impact_analyzed",
+    "forge:da:structural_impact_analyzed",
+    "forge:dsr:converged",
+    "forge:gate:commit",
+    "forge:kr:record_reconciled",
+    "forge:oke:index_updated",
+    "forge:oke:knowledge_retrieved",
+    "forge:psr:runtime_health_observed",
+    "forge:psr:snapshot_observed",
+    "workspace:arp:unassigned",
+    "workspace:card_dependencies:dependency_revision",
+    "workspace:card_dependencies:execution_snapshot",
+    "workspace:context-bridge:closed",
+    "workspace:context-compiler:compiled_manifest",
+    "workspace:da:diff_captured",
+    "workspace:graph:graph_considered",
+    "workspace:independent_validation:filesystem_read_verified",
+    "workspace:knowledge_record_host:record_selected",
+    "workspace:lexical:retrieval_insufficient_corpus",
+    "workspace:lexical:retrieval_matched",
+    "workspace:orchestrator:decision_captured",
+    "workspace:orchestrator:workspace_authorization",
+    "workspace:orchestrator:workspace_context",
+    "workspace:orchestrator:workspace_executor",
+    "workspace:orchestrator:workspace_queued",
+    "workspace:orchestrator:workspace_started",
+    "workspace:orchestrator:workspace_success",
+    "workspace:orchestrator:workspace_verification",
+    "workspace:tools:deterministic_filesystem_read"
+  ],
+  "phaseSampleScope": "Amostra recente de até 100 eventos, separada dos totais persistidos por período.",
+  "commonMetrics": [
+    "Eventos por período",
+    "Falhas por período",
+    "Duração média quando conhecida",
+    "Recibos de conexão quando instrumentados"
+  ],
+  "refreshSeconds": 10,
+  "retentionWindowHours": [
+    1,
+    24,
+    168,
+    720
+  ]
+}

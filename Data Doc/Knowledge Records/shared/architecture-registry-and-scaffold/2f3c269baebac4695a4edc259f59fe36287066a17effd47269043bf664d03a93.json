@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "architecture-registry-and-scaffold",
+  "revision": 9,
+  "previousDigest": "47b8271d49e54e36a33ba12bb0612fd0e9929b278332d7ae336229c71e6250a7",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T16:43:22.287Z",
+  "contentHash": "c17663da632d353ee6f485cc9fbcbc9678b31886226191151bcb92ddd0dd989a",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-editorial-authority-architecture-registry-and-scaffold",
+    "mode": "implementation",
+    "reviewFingerprint": "ef69eb3411406e10ba237ceba5c4e67b9d88e261827d962ceb10b139d03a3ec9",
+    "reviewedAt": "2026-12-18T16:43:21.152Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "285470f89df29a6e73d1cd208308627408c21c6c3d194a028f128557378169c3",
+    "requirementsHash": "e2a4cf9c001e3353280ddf566eda7c408414aa3be960e77c856ec137d96b707b",
+    "acceptanceHash": "eb284326e2ba3897a5598054860fa443baa3b71531d7a4544ac54e46720da9f2",
+    "limitationsHash": "8c8e742e0ac0938d0be4d8442a0385546a6eb35e13ccb6c0f47d3dcdd4e1610f",
+    "checks": [
+      {
+        "id": "b2d7ac26-25b3-4f87-ae58-b284a04b9b67",
+        "evidenceHash": "a895549cfa7fc7834b3afe5773d918c9b2aef493c2fd571ef8deeac8ea652ac0",
+        "executedAt": "2026-12-18T16:43:21.117Z",
+        "sourceFingerprint": "882528d90698966796a8286542670aeef3272fe9022bac597f44e557eea69600",
+        "status": "passed"
+      }
+    ],
+    "commit": "4c274a2d97c5aa6baeffee7241d6900353b03157",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "06b55a254cc4a2b1bda64119d3b59850ff22efa8ee03624f5f3031ccad057221",
+    "runtime": "all-explicit",
+    "commit": "4c274a2d97c5aa6baeffee7241d6900353b03157",
+    "capturedAt": "2026-12-18T16:11:44.382Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-cards/src/cards-dependencies.ts",
+      "hash": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b",
+      "previousHash": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/sql/migrations/325_discovery_review_authority.sql",
+      "hash": "984c8d144254cba3570140b033f78ca8a84fb88b0789e6921d0a40af677f0558",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/access/access-engine.ts",
+      "hash": "3af7a46cbb70371678dce6e4a8cddf2d86fdfef44a90ca08dff2b5964011e7e6",
+      "previousHash": "3af7a46cbb70371678dce6e4a8cddf2d86fdfef44a90ca08dff2b5964011e7e6",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/access/route-policy-audit.ts",
+      "hash": "9e6437412bdc403f0a7a1f83730709f563e138186322563498314efca45160b4",
+      "previousHash": "9e6437412bdc403f0a7a1f83730709f563e138186322563498314efca45160b4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/discovery-editorial-authority.ts",
+      "hash": "41c6aa7008f4023c9e584bfad28da8dee055ecf384717fa1fd38788838e78d09",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/execution/project-registry.ts",
+      "hash": "26c36a331c1d4b003611db4534a916349d1eca78ab0dbef170dc95cab4a58995",
+      "previousHash": "26c36a331c1d4b003611db4534a916349d1eca78ab0dbef170dc95cab4a58995",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+      "hash": "2bb370382263e99de3f77d23f0089a750eab205e92516548f063139006146da4",
+      "previousHash": "2bb370382263e99de3f77d23f0089a750eab205e92516548f063139006146da4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "f3c65f8f29aabef77bdc790ff978357622ba1c3cc35fbdddaa8b1abadadb36a4",
+      "previousHash": "10812ef7288b939b4bb5350c37d9027fd6ccdc80eed358c69d8b69a6352727c8",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-ui/src/components/plugin-installation-manager.tsx",
+      "hash": "7593a2f337f3aa59868475e9cdd3672b25845fc3042929752035325606d5c16f",
+      "previousHash": "7593a2f337f3aa59868475e9cdd3672b25845fc3042929752035325606d5c16f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/check-goal-coverage.mjs",
+      "hash": "bf1a2f94245b0937e2723d0e67a2671836270469a6d31a531327b681671584b8",
+      "previousHash": "bf1a2f94245b0937e2723d0e67a2671836270469a6d31a531327b681671584b8",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "hash": "c305d41848cc1aba81a75ea60cd18ff466059b0de55d10823a064b8960400da4",
+      "previousHash": "7ef9f2703c32717f4b658acc30fb8eea4eb75b80297ae7ecbbd10fa41d32bf69",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/generate-diagrams.mjs",
+      "hash": "df6db054cbadced8c491e2a2abf73000036a7102b02461473aaae7dc431d1322",
+      "previousHash": "df6db054cbadced8c491e2a2abf73000036a7102b02461473aaae7dc431d1322",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "hash": "be218e13b345d20c5ac07ac29ba8aa791248917d925efdecafdd6c5b8f4ea9b3",
+      "previousHash": "82ccf2ff32f2ceaff0ea1223dad67dc05c0fa69934df4edf34208717d0d3924c",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "hash": "cd479db38a770f942015a572bc1b87ec51049a90d663982e7c6575ba406e30d9",
+      "previousHash": "cd479db38a770f942015a572bc1b87ec51049a90d663982e7c6575ba406e30d9",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/functional-catalog.mjs",
+      "hash": "be447af5791dea6908f4361737dd8c4243b076f1995ed2629d4ee0ddeae76df0",
+      "previousHash": "be447af5791dea6908f4361737dd8c4243b076f1995ed2629d4ee0ddeae76df0",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json",
+      "hash": "e1b9da6f54aedc3f4291aec50fab5252a630935b25762d17d232b8f391cbfc3f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "623d89bd85842ac0ec40aea699735368ae09189436691029d19ef39f6d43061d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
+      "hash": "4c6fa1ece95628180e63011652e6d5673cda2b38c39e850c015e60b071a05fe9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_GATE_RECEIPT.json",
+      "hash": "96dff5f60a93dab18c60a0e2a3471049300279ce5c0b1dae8f97383c84bb70ba"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "798b2877a40bf964fd15ec5b4a2c6c8dc715e3c803584ceaeb4744f755070e5a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+      "hash": "e53cd42a4cc3382a9051ec7f62932754e620931fb1895c4cb625a827c5a83860"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+      "hash": "2e6e03237f8b7396322f8a412d97070a51c25a77c8996d4ace7014bbf4f6a210"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "8472fd4e1f1684aedf8fda57ca5fd3ae4125c156b8616b27896be8bbd94b8549"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
+      "hash": "ab2aa1157b8c10c7bd1f22f5f0e7559a2efa72d873803d2c904a1c76deb303ee"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json",
+      "hash": "7cf6ecd148e5b93763e7e437676ead72aa1eb78ce88dc672bc48141e2b4f91c4"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LIFECYCLE_CONTRACT_GATE_RECEIPT.json",
+      "hash": "db7f980cc7d3c7ad11bf3d5d43c2d92174c55010c5f8e2fab418f5da6157f43c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "a86f89df9ab52b212391fa14d97ed4859a157f330a6d6676f5714134ad87fec8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json",
+      "hash": "a277905d28681d48eabe75d075e7d40fd191d0dc943850f9ebcd9b571e31557e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_GATE_RECEIPT.json",
+      "hash": "a8a323824c3f2b644d7be7167a21e6a99844233c8250ef1988ff599f02aacba8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_ROUTE_DELTA.json",
+      "hash": "cb5a3fe7f284c7a9cd8753e58b9106fae7022e6dd5198ff6a3501ddcedef5b65"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+      "hash": "fccfd0b3a2f3ddf47327d0a66dde120f91e6f3fe36d484afc54c47f7e1943e7f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "a7ddac0100813f1ae3bbb73c74aebfee0d2d4b94205e01db61041cebbcc64e43"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_WORKFLOW_RECEIPT.json",
+      "hash": "a22f3db848ac75b0aa5c505a76b91a1e313cabac9be098bfe021d6e4607285ef"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json",
+      "hash": "a85648d40784f0f5cc0cfcc4e62b891d761e5eb98135501980daaf2d4e301c11"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ROUTE_POLICY_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "2e065cae84355a54d55b461f816d4c4b167742f0c1836799b2eb9afcb2635575"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ROUTE_POLICY_GATE_RECEIPT.json",
+      "hash": "18f9da6a9b1ad6b381af4f9476726037868b63c08a15da4e7b9fae696d886d43"
+    }
+  ],
+  "statements": [
+    "Registro histórico: O Registry contém 124 componentes, 226 relações estruturais e 25 vistas, com observações de código, declarações de contrato, metadados de responsabilidade, interfaces, fonte, estado e instrumentação. As regras arquiteturais aprovadas são herdadas pela hierarquia e mantidas separadas das declarações observadas.",
+    "Registro histórico: O inventário de fonte registra 10876 declarações, 2270 ocorrências de rota resolvidas estaticamente, 3235 declarações de schema e 240 ocorrências de definições de plugins. Há 124 escopos com contratos públicos observados. A matriz consolidada apresenta os componentes, a presença no commit inicial, as alterações de fonte atuais e as evidências; os deltas não atribuem autoria das alterações iniciais não commitadas.",
+    "A observação vigente do código registra 2275 declarações de rota resolvidas e 124 componentes com contratos. O endpoint ROOT de auditoria lê a montagem HTTP e reutiliza os classificadores da autorização, da disponibilidade declarada e dos transportes alternativos. Nos quatro hosts foram observados 2623 métodos e 6410 especializações, sem caminhos não resolvidos. O inventário estático, o acesso real ao endpoint e os cenários de autorização concretos têm escopos próprios.",
+    "Matrizes preservadas em JSON com duas linhas por especialização para recuperação seletiva OKE.",
+    "A evidência vigente do Core 1.19.110 e UI 1.4.152 contempla 124 componentes, 2285 declarações estáticas de rota e 2635 métodos HTTP montados. O delta verificado preserva a matriz anterior e altera somente 12 novas especializações e três decisões Alexa. O pacote de UI compartilhado expõe o gerenciamento de instalação nas quatro composições.",
+    "Core 1.19.113 e UI 1.4.152, com inventário de contratos de 124 componentes, 25 fluxos e catálogo funcional revisado por produto. A matriz de rotas está referenciada pelo delta verificado anterior. O Registry expõe as evidências de contratos e catálogo funcional.",
+    "Core 1.19.118 e Cards 1.2.18 integram o grafo de dependências autorizado ao conhecimento da demanda. O Registry de 124 componentes, 229 relações e 25 fluxos representa o vínculo do plugin Cards com PCR e Context Graph.",
+    "Core 1.19.123 e Observabilidade 1.0.24 adicionam autoridade editorial, avaliação versionada de evidência e publicação com recuperação vigente. O Registry representa Discovery Review → OKE em 124 componentes, 230 relações e 25 fluxos. Migrations aditivas aplicadas em Forge, Workspace e Rumo; composição autenticada continua pendente."
+  ],
+  "digest": "2f3c269baebac4695a4edc259f59fe36287066a17effd47269043bf664d03a93"
+}

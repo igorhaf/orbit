@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T16:40:26.406262+00:00",
+  "status": "implemented-isolated-verified",
+  "baseline": "4c274a2d97c5aa6baeffee7241d6900353b03157",
+  "versions": {
+    "core": "1.19.123",
+    "observability": "1.0.24",
+    "ui": "1.4.152"
+  },
+  "sourceHashes": {
+    "packages/orbit-core/src/execution/discovery-editorial-authority.ts": "41c6aa7008f4023c9e584bfad28da8dee055ecf384717fa1fd38788838e78d09",
+    "packages/orbit-core/src/execution/discovery-editorial-observation.ts": "e32cc7374685ece85892e174877f9ef92dd89bff1125489ecff748f0c701cbb4",
+    "packages/orbit-core/src/execution/discovery-editorial-policy-store.ts": "8229a87dfaa21a0d2a8bdf6595e7bb2f1e36ea85bb271826c7673038b738a5b0",
+    "packages/orbit-core/src/execution/discovery-review-access-host.ts": "07102c584e9d199e79a2e5ca031c7a0788467f05a1ab4b95f8636d65452ca9e7",
+    "packages/orbit-core/src/execution/discovery-review-application.ts": "50e7b6eaa524030168ff4baed209eb8936431df11c996d0d6b3698c96969d107",
+    "packages/orbit-core/src/execution/discovery-review-repository.spec.ts": "757f4f769caa2a375b4c62f3ceb2156ee2afcc74743a7e4045b9be1f9f9887f2",
+    "packages/orbit-core/src/execution/discovery-review-repository.ts": "ccf42bb02f082474cbf828a9c65ad3130854bbfc915876d4cb1ce59b4b27d850",
+    "packages/orbit-core/src/execution/discovery-review-sources.spec.ts": "dc27041e956f048e421df8ba8b09342f2ff278559307047a7f23c0b9688b46eb",
+    "packages/orbit-core/src/execution/discovery-review-sources.ts": "5642274495491997fa8b1c8dc4f9b9a04cbda209647ec1df358deb6e01819bf4",
+    "packages/orbit-core/src/execution/discovery-review.spec.ts": "74f09c682508b1a84d821f2b3f8886b8476a8dbbde9a39a562d393d5f4ee8ee9",
+    "packages/orbit-core/src/execution/discovery-review.ts": "f4f0b1e8cfabc03a9c91a002f7c085a0c0d165a21e1426401d309a5db9bb7467",
+    "packages/orbit-core/src/execution/discovery-publication-knowledge.ts": "695e26efee2ab1b27951caea288a3d7658cfb1bba6dbdd563c0962f7f0fa7301",
+    "packages/orbit-core/src/access/editorial-permissions.ts": "04649ea08344d41b34f0037856dacab7e74cc4e9cd6283b57714edaeb220f091",
+    "packages/orbit-observability/src/contract.ts": "f3c65f8f29aabef77bdc790ff978357622ba1c3cc35fbdddaa8b1abadadb36a4",
+    "packages/orbit-observability/src/product-native-observability.ts": "ec2eb37715a0877289b747c801586c3f065e48941712bd603fa29c638c94c75d",
+    "forge/app/apps/api/src/architecture-observability.ts": "2fed3aa50687c93776dd2cd79b29861b6963116ef4cbd717d4e3b61953a88ade",
+    "forge/app/apps/api/src/architecture-observability.spec.ts": "713941cb86aded674a57e31101243bbf67a46b44a0ae2d2e8f908e3ad1a08d45",
+    "workspace/app/apps/api/src/workspace-native-observability.ts": "ee2d690142f5e2a62901d5b465f90b1cebbdf951f61fb4b5c39302e28592aa84",
+    "tools/orbit/discovery-review-authority.postgres.test.mjs": "6fd72fccd32aadf628f4c20a1b754b500227fd71fbef3af0cb9271a7436d0132",
+    "packages/orbit-core/sql/migrations/210_discovery_review.sql": "04a41ad39ec5d26666f08fd0594137801b18db7b63593994ad4773341622b885",
+    "packages/orbit-core/sql/migrations/211_discovery_editorial_policies.sql": "0fe06966b57b06f4fbf29898f922ff370c8388802f95430ba08cc8db8eff3456",
+    "packages/orbit-core/sql/migrations/325_discovery_review_authority.sql": "984c8d144254cba3570140b033f78ca8a84fb88b0789e6921d0a40af677f0558"
+  },
+  "nativeProof": {
+    "evidenceReferences": 3,
+    "uniqueSourcesPerObservation": 1,
+    "postgresVersion": "180007",
+    "isolated": true,
+    "independentApproval": true,
+    "policyActivation": true,
+    "policyConflict": true,
+    "explicitPublication": true,
+    "idempotency": true,
+    "metadataTelemetry": true,
+    "history": true,
+    "lexicalRetrieval": true,
+    "compiler": true,
+    "staleEvidenceRejected": true,
+    "fileDriftRejected": true,
+    "revokedPolicyRejected": true,
+    "changedPolicyRejected": true,
+    "withdrawalRetainsHistory": true,
+    "scopeRejected": true
+  },
+  "legacyRegressions": {
+    "repository": {
+      "passed": 57,
+      "failed": 0,
+      "postgres": "18",
+      "note": "Suindá descontinuado substituído por verificação das quatro projeções ativas. O teste de Cofre agora prova o contrato vigente de independência e preservação dos cartões após a migration 245. Uma execução intermediária de initdb expirou; inicialização sem sync em disco replica o isolamento descartável."
+    },
+    "contract": {
+      "passed": 27,
+      "failed": 0
+    }
+  },
+  "runtimeBefore": [
+    {
+      "runtime": "dev",
+      "schema": {
+        "version": "180007",
+        "journal": true,
+        "review": false,
+        "policy": false,
+        "generation": false
+      },
+      "roots": 1,
+      "counts": {
+        "proposals": 0,
+        "proposers": 0
+      },
+      "projects": 2,
+      "flags": {
+        "journal": false,
+        "textPolicy": false,
+        "editorialParticipant": false
+      }
+    },
+    {
+      "runtime": "prod",
+      "schema": {
+        "version": "180007",
+        "journal": true,
+        "review": false,
+        "policy": false,
+        "generation": false
+      },
+      "roots": 1,
+      "counts": {
+        "proposals": 0,
+        "proposers": 0
+      },
+      "projects": 10,
+      "flags": {
+        "journal": false,
+        "textPolicy": false,
+        "editorialParticipant": false
+      }
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "schema": {
+        "version": "180007",
+        "journal": true,
+        "review": false,
+        "policy": false,
+        "generation": false
+      },
+      "roots": 2,
+      "counts": {
+        "proposals": 0,
+        "proposers": 0
+      },
+      "projects": 0,
+      "flags": {
+        "journal": false,
+        "textPolicy": false,
+        "editorialParticipant": false
+      }
+    },
+    {
+      "runtime": "rumo",
+      "schema": {
+        "version": "180007",
+        "journal": true,
+        "review": false,
+        "policy": false,
+        "generation": false
+      },
+      "roots": 2,
+      "counts": {
+        "proposals": 0,
+        "proposers": 0
+      },
+      "projects": 0,
+      "flags": {
+        "journal": false,
+        "textPolicy": false,
+        "editorialParticipant": false
+      }
+    }
+  ],
+  "liveMigrations": [
+    {
+      "runtime": "dev",
+      "applied": [
+        "210_discovery_review.sql",
+        "211_discovery_editorial_policies.sql",
+        "325_discovery_review_authority.sql"
+      ],
+      "schemas": {
+        "review": true,
+        "policy": true,
+        "evidence": true,
+        "publication": true
+      },
+      "journalCountBefore": 0,
+      "journalCountAfter": 0,
+      "hashes": {
+        "210_discovery_review.sql": "04a41ad39ec5d26666f08fd0594137801b18db7b63593994ad4773341622b885",
+        "211_discovery_editorial_policies.sql": "0fe06966b57b06f4fbf29898f922ff370c8388802f95430ba08cc8db8eff3456",
+        "325_discovery_review_authority.sql": "984c8d144254cba3570140b033f78ca8a84fb88b0789e6921d0a40af677f0558"
+      }
+    },
+    {
+      "runtime": "prod",
+      "applied": [
+        "210_discovery_review.sql",
+        "211_discovery_editorial_policies.sql",
+        "325_discovery_review_authority.sql"
+      ],
+      "schemas": {
+        "review": true,
+        "policy": true,
+        "evidence": true,
+        "publication": true
+      },
+      "journalCountBefore": 0,
+      "journalCountAfter": 0,
+      "hashes": {
+        "210_discovery_review.sql": "04a41ad39ec5d26666f08fd0594137801b18db7b63593994ad4773341622b885",
+        "211_discovery_editorial_policies.sql": "0fe06966b57b06f4fbf29898f922ff370c8388802f95430ba08cc8db8eff3456",
+        "325_discovery_review_authority.sql": "984c8d144254cba3570140b033f78ca8a84fb88b0789e6921d0a40af677f0558"
+      }
+    },
+    {
+      "runtime": "rumo",
+      "applied": [
+        "210_discovery_review.sql",
+        "211_discovery_editorial_policies.sql",
+        "325_discovery_review_authority.sql"
+      ],
+      "schemas": {
+        "review": true,
+        "policy": true,
+        "evidence": true,
+        "publication": true
+      },
+      "journalCountBefore": 0,
+      "journalCountAfter": 0,
+      "hashes": {
+        "210_discovery_review.sql": "04a41ad39ec5d26666f08fd0594137801b18db7b63593994ad4773341622b885",
+        "211_discovery_editorial_policies.sql": "0fe06966b57b06f4fbf29898f922ff370c8388802f95430ba08cc8db8eff3456",
+        "325_discovery_review_authority.sql": "984c8d144254cba3570140b033f78ca8a84fb88b0789e6921d0a40af677f0558"
+      }
+    }
+  ],
+  "runtimeAfter": [
+    {
+      "runtime": "dev",
+      "schema": {
+        "version": "180007",
+        "journal": true,
+        "review": true,
+        "policy": true,
+        "generation": false
+      },
+      "roots": 1,
+      "counts": {
+        "proposals": 0,
+        "proposers": 0
+      },
+      "projects": 2,
+      "flags": {
+        "journal": false,
+        "textPolicy": false,
+        "editorialParticipant": false
+      }
+    },
+    {
+      "runtime": "prod",
+      "schema": {
+        "version": "180007",
+        "journal": true,
+        "review": true,
+        "policy": true,
+        "generation": false
+      },
+      "roots": 1,
+      "counts": {
+        "proposals": 0,
+        "proposers": 0
+      },
+      "projects": 10,
+      "flags": {
+        "journal": false,
+        "textPolicy": false,
+        "editorialParticipant": false
+      }
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "schema": {
+        "version": "180007",
+        "journal": true,
+        "review": false,
+        "policy": false,
+        "generation": false
+      },
+      "roots": 2,
+      "counts": {
+        "proposals": 0,
+        "proposers": 0
+      },
+      "projects": 0,
+      "flags": {
+        "journal": false,
+        "textPolicy": false,
+        "editorialParticipant": false
+      }
+    },
+    {
+      "runtime": "rumo",
+      "schema": {
+        "version": "180007",
+        "journal": true,
+        "review": true,
+        "policy": true,
+        "generation": false
+      },
+      "roots": 2,
+      "counts": {
+        "proposals": 0,
+        "proposers": 0
+      },
+      "projects": 0,
+      "flags": {
+        "journal": false,
+        "textPolicy": false,
+        "editorialParticipant": false
+      }
+    }
+  ],
+  "liveOam": [
+    {
+      "runtime": "dev",
+      "availability": {
+        "available": true,
+        "publication_available": true
+      },
+      "observedMetadataEvents": 0,
+      "status": "passed"
+    },
+    {
+      "runtime": "prod",
+      "availability": {
+        "available": true,
+        "publication_available": true
+      },
+      "observedMetadataEvents": 0,
+      "status": "passed"
+    },
+    {
+      "runtime": "rumo",
+      "availability": {
+        "available": true,
+        "publication_available": true
+      },
+      "observedMetadataEvents": 0,
+      "status": "passed"
+    }
+  ],
+  "functionalCatalog": {
+    "operation": "functional-catalog-verification",
+    "readOnly": true,
+    "ok": true,
+    "observations": [
+      {
+        "runtime": "dev",
+        "fingerprint": "a0c85e690fd6714a192d9aa4eee28212504fb36b935d9db86c946435c67b3c01",
+        "capturedAt": "2026-12-18T16:38:39.781Z",
+        "plugins": 62,
+        "reviewedRules": 5,
+        "staleRules": 0,
+        "chunks": 158,
+        "overviewBytes": 40394,
+        "sourceHashesVerified": 70
+      },
+      {
+        "runtime": "prod",
+        "fingerprint": "23db596bb454c87ba5b94098b0a5b8984235d4c91cfe3cf37b2d5566097d5879",
+        "capturedAt": "2026-12-18T16:38:39.852Z",
+        "plugins": 35,
+        "reviewedRules": 6,
+        "staleRules": 0,
+        "chunks": 106,
+        "overviewBytes": 25437,
+        "sourceHashesVerified": 49
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "fingerprint": "c3182a6c8ae1ce715abb6866ef5d7159e8a85e502f720aed30c95164e6554b90",
+        "capturedAt": "2026-12-18T16:38:39.939Z",
+        "plugins": 31,
+        "reviewedRules": 6,
+        "staleRules": 0,
+        "chunks": 115,
+        "overviewBytes": 35628,
+        "sourceHashesVerified": 45
+      },
+      {
+        "runtime": "rumo",
+        "fingerprint": "c17a6bd8c6f6f94361d3c2a3ac44e5c553e88aa35a54e56c31c0e9b572634441",
+        "capturedAt": "2026-12-18T16:38:44.678Z",
+        "plugins": 37,
+        "reviewedRules": 6,
+        "staleRules": 0,
+        "chunks": 110,
+        "overviewBytes": 27345,
+        "sourceHashesVerified": 52
+      }
+    ],
+    "sourceEvidence": {
+      "references": 216,
+      "uniqueReads": 124
+    }
+  },
+  "functionalReviewReceipt": "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+  "artifactHashes": {
+    "Data Doc/Functional Catalog/dev/catalog.json": "0894ac8575fc76a2f4ae9e65ab92e5d84748233f1a13cd78ffcdee05b09f29cd",
+    "Data Doc/Functional Catalog/dev/overview.md": "096d4bbdfdf94329778e43b9c19fd3bfdd980aedf4fe4c8eb7ad6a85d28cd562",
+    "Data Doc/Functional Catalog/dev/rules.json": "a68d5135b52f75f3016f50a2c577a58ebcd0e7c3d8f6142389967370ae5c6dab",
+    "Data Doc/Functional Catalog/gastro-oceanica/catalog.json": "951c24d704902ef4b9c64bb10c1c6777f19635e5e87e0eb378784effaabd7793",
+    "Data Doc/Functional Catalog/gastro-oceanica/overview.md": "3b2f72360568ba6246b085c023d624a8835d786d56277edac4b4d3192969298b",
+    "Data Doc/Functional Catalog/gastro-oceanica/rules.json": "eeca5f6af62de43127f6338abbc51ac187cd5cff4f967d54b6e29abb36f76eee",
+    "Data Doc/Functional Catalog/prod/catalog.json": "045996386d3f07d96ad2ebf096ca33f3421dc7354f42c56c60a4a2e26c461a46",
+    "Data Doc/Functional Catalog/prod/overview.md": "b3f38cfed3422c2b3a32e053d75a5ecdf6a7dbc2e2ae8529f406795741f91df2",
+    "Data Doc/Functional Catalog/prod/rules.json": "90396bf8509a5f223afb2007fa468be4adc6d5f2ce88eaf0fe82142d774d1bcd",
+    "Data Doc/Functional Catalog/rumo/catalog.json": "db884b0de97bd4585f5a3658317b17472b0ae4a5158ca744347c4fd56c226a02",
+    "Data Doc/Functional Catalog/rumo/overview.md": "7f042831be45ba1ae8a26c8e939f5ea1d9aa1ee76bea2a46bc17cab8942a43f0",
+    "Data Doc/Functional Catalog/rumo/rules.json": "00c50d3a6223f6154cf8d6dc7fbaa7c539af9ff98e75f5bb19bb99475cd55ac2"
+  },
+  "preflight": {
+    "runtimeOwnership": {
+      "reviewed": 51,
+      "pending": 0
+    },
+    "databaseIsolation": {
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "status": "distinct",
+      "observedCount": 4
+    },
+    "runtimeHealth": {
+      "status": "aligned",
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "authority": "local-http-authenticated-catalog-read-only-db"
+    }
+  },
+  "efficiency": {
+    "evidenceReferences": 3,
+    "uniqueSourcesPerObservation": 1,
+    "reductionPercent": 66.67,
+    "nativeFixtureSeconds": 1.976,
+    "priorFixtureSeconds": 24.113,
+    "timingNote": "Execuções individuais em PostgreSQL descartável. Conjunto final também verifica retirada de aprovação; initdb sem sync é exclusivo do teste e os tempos não representam garantia de desempenho operacional.",
+    "providerTokenCalls": 0
+  },
+  "limitations": [
+    "Schemas aditivos 210, 211 e 325 aplicados somente em Forge, Workspace e Rumo pelo helper transacional applyVersionedMigrations e arquivos versionados. O Journal continha zero propostas antes e depois. Gastro preservou o schema editorial anterior. Nenhum seed, envio externo de backup ou mudança 212 foi executado.",
+    "A autoridade, a validação de fontes, a publicação e o consumo lexical foram executados em fluxo completo isolado usando proposta capturada, manifesto íntegro, arquivo real, política versionada, avaliação revalidada e atores sintéticos distintos.",
+    "Os hosts operacionais ainda não compõem a autoridade editorial autenticada nem o provedor de publicações aprovadas. As flags do Journal continuam desativadas e não há proposta operacional a aprovar. A camada de autorização preexistente continua restritiva quando providers não possuem contrato editorial.",
+    "O OAM real consultou as três bases e observou zero eventos de metadados editoriais. O teste isolado comprovou evento positivo publication_recorded sem corpo nem motivo.",
+    "Evidência de arquivo é observada e revalidada antes da publicação e a cada recuperação; a transação SQL não constitui bloqueio físico da árvore de arquivos."
+  ],
+  "gateReceipt": "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+  "tests": {
+    "forge": {
+      "passed": 539,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "editorialContract": {
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0
+    },
+    "legacyRepository": {
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0
+    },
+    "nativeAuthority": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

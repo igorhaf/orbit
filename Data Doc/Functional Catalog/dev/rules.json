@@ -94,6 +94,61 @@
           "sha256": "8430237123911581273c1097a8fd61004b7b86546a8642572a93a51a5300441d"
         }
       ]
+    },
+    {
+      "id": "revisao-editorial-descobertas",
+      "pluginIds": [
+        "ai",
+        "cards",
+        "workspaces"
+      ],
+      "statement": "A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-access-host.ts",
+          "line": 46,
+          "sha256": "bc19eca407f45bc897f61271e3403510bf3a15a427c4abe92e79208daff8def5"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-access-host.ts",
+          "line": 61,
+          "sha256": "bc19eca407f45bc897f61271e3403510bf3a15a427c4abe92e79208daff8def5"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
+          "line": 72,
+          "sha256": "45e9fbbf470a74fd6375ba13919f1d7b7fba4eb00855d3be7aea92f251609b6c"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
+          "line": 91,
+          "sha256": "45e9fbbf470a74fd6375ba13919f1d7b7fba4eb00855d3be7aea92f251609b6c"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-repository.ts",
+          "line": 105,
+          "sha256": "ccf42bb02f082474cbf828a9c65ad3130854bbfc915876d4cb1ce59b4b27d850"
+        }
+      ]
+    },
+    {
+      "id": "observabilidade-trafego-conexoes",
+      "pluginIds": [
+        "cards"
+      ],
+      "statement": "Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade.",
+      "sources": [
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "line": 333,
+          "sha256": "8e5907d7cbc03525a47c178e45d8b5e682d9d9c07baec408e5cc282148653f76"
+        },
+        {
+          "path": "forge/app/apps/api/src/architecture-observability.ts",
+          "line": 183,
+          "sha256": "cfe4e02c11b1bfc858836c6820f9fcbc54c22b8496362bdfc414e566e142cce8"
+        }
+      ]
     }
   ]
 }

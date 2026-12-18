@@ -1,5 +1,6 @@
-import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, mkdtempSync, rmSync } from 'node:fs';
+import { resolve, dirname, join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { buildCatalog } from './catalog.mjs';
 import { validateScaffoldManifest, coreApprovalSnapshot, clearCoreApproval, writeCoreApproval } from './core-scaffold.mjs';
@@ -165,12 +166,29 @@ export function buildCoreValidationPlan(root, config) {
   };
 }
 
-function run(commandPlan, root) {
+/** Git-aware fixtures must not accidentally inherit an unrelated checkout. */
+export function fixtureTemporaryRoot(directory=tmpdir()) {
+  const withinGit = candidate => {
+    for (let current=realpathSync(candidate);;current=dirname(current)) {
+      try { lstatSync(join(current,'.git')); return true; }
+      catch(error) { if(error.code!=='ENOENT')throw error; }
+      if(current===dirname(current))return false;
+    }
+  };
+  if(!withinGit(directory))return {directory:null,mode:'existing-temp'};
+  // A separate filesystem root preserves every file in the original temporary area.
+  const alternative=process.platform==='win32'?null:'/var/tmp';
+  if(!alternative||!existsSync(alternative)||withinGit(alternative))throw new Error('A área temporária dos testes está dentro de um checkout Git. Configure TMPDIR em uma pasta independente.');
+  return {directory:mkdtempSync(join(alternative,'orbit-core-validation-')),mode:'git-isolated-temp'};
+}
+
+function run(commandPlan, root, fixtureDirectory) {
   const cwd = commandPlan.cwd === '.' ? root : resolve(root, commandPlan.cwd);
   console.log(`\n[${commandPlan.id}] ${commandPlan.reason}`);
+  const inherited=fixtureDirectory?{...process.env,TMPDIR:fixtureDirectory,TMP:fixtureDirectory,TEMP:fixtureDirectory}:process.env;
   const env = commandPlan.id === 'core-only-tests'
-    ? { ...process.env, TSX_TSCONFIG_PATH: resolve(root, cwd, 'apps/api/tsconfig.json'), TSX_DISABLE_CACHE: '1' }
-    : process.env;
+    ? { ...inherited, TSX_TSCONFIG_PATH: resolve(root, cwd, 'apps/api/tsconfig.json'), TSX_DISABLE_CACHE: '1' }
+    : inherited;
   const executable = commandPlan.executable === 'npm' ? (process.platform === 'win32' ? 'npm.cmd' : 'npm') : commandPlan.executable;
   const result = spawnSync(executable, commandPlan.args, { cwd, env, stdio: 'inherit', timeout: 15 * 60 * 1000, windowsHide: true });
   if (result.error) return { id: commandPlan.id, status: 'failed', error: result.error.message };
@@ -191,26 +209,30 @@ export async function execute(_command, args, { root, config }) {
 
   const before = coreApprovalSnapshot(root, config);
   const results = [];
-  for (const stage of plan.stages) {
-    stage.status = 'running';
-    for (const task of stage.commands) {
-      const result = run(task, root);
-      results.push(result);
-      if (result.status !== 'passed') {
-        stage.status = 'failed';
-        plan.scaffold.status = 'blocked';
-        for (const pending of plan.stages.filter(item => item.status === 'planned')) pending.status = 'blocked';
-        return { ...plan, ok: false, verificationStatus: 'failed', commandResults: results };
+  const fixture=fixtureTemporaryRoot();
+  plan.fixtureTemporaryMode=fixture.mode;
+  try {
+    for (const stage of plan.stages) {
+      stage.status = 'running';
+      for (const task of stage.commands) {
+        const result = run(task, root, fixture.directory);
+        results.push(result);
+        if (result.status !== 'passed') {
+          stage.status = 'failed';
+          plan.scaffold.status = 'blocked';
+          for (const pending of plan.stages.filter(item => item.status === 'planned')) pending.status = 'blocked';
+          return { ...plan, ok: false, verificationStatus: 'failed', commandResults: results };
+        }
       }
+      stage.status = 'passed';
     }
-    stage.status = 'passed';
-  }
-  const after = coreApprovalSnapshot(root, config);
-  if (JSON.stringify(before) !== JSON.stringify(after)) {
-    plan.scaffold.status = 'blocked';
-    return { ...plan, ok: false, verificationStatus: 'failed', commandResults: results, blockers: [...plan.blockers, { code: 'core-input-changed', message: 'Fontes de aprovação mudaram durante a validação.' }] };
-  }
-  if (!noReceipt) writeCoreApproval(root, after);
-  plan.scaffold.status = 'passed';
-  return { ...plan, verificationStatus: 'passed', commandResults: results, approvedCoreApiVersion: plan.source.coreApiVersion };
+    const after = coreApprovalSnapshot(root, config);
+    if (JSON.stringify(before) !== JSON.stringify(after)) {
+      plan.scaffold.status = 'blocked';
+      return { ...plan, ok: false, verificationStatus: 'failed', commandResults: results, blockers: [...plan.blockers, { code: 'core-input-changed', message: 'Fontes de aprovação mudaram durante a validação.' }] };
+    }
+    if (!noReceipt) writeCoreApproval(root, after);
+    plan.scaffold.status = 'passed';
+    return { ...plan, verificationStatus: 'passed', commandResults: results, approvedCoreApiVersion: plan.source.coreApiVersion };
+  } finally { if(fixture.directory)rmSync(fixture.directory,{recursive:true,force:true}); }
 }

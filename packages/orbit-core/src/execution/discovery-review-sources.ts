@@ -5,12 +5,12 @@ import {type DiscoveryReviewOrigin} from './discovery-review-repository';
 export type EditorialSourceReference={sourceId:string;id:string;version:string;hash:string};
 export type EditorialSourceScope=DiscoveryReviewOrigin&{runtimeId:string;projectId:string};
 export type EditorialPolicyRecord={schemaVersion:1;reference:EditorialSourceReference;scope:EditorialSourceScope;status:'active'|'revoked'|'unavailable';validFrom:string;validUntil:string;policy:DiscoveryReviewPolicy};
-export type EditorialEvidenceAssessment={schemaVersion:1;reference:EditorialSourceReference;scope:EditorialSourceScope;presence:'present'|'missing'|'unknown';compatibility:DiscoveryEvidenceCompatibility;verifiedAt:string;validUntil:string};
+export type EditorialEvidenceAssessment={schemaVersion:1;reference:EditorialSourceReference;scope:EditorialSourceScope;presence:'present'|'missing'|'unknown';compatibility:DiscoveryEvidenceCompatibility;verifiedAt:string;validUntil:string;proofHash?:string};
 export type EditorialConditions={policy:EditorialPolicyRecord|null;evidence:EditorialEvidenceAssessment|null};
 export type EditorialProvenance={schemaVersion:1;policy:EditorialPolicyRecord;evidence:EditorialEvidenceAssessment};
 export type EditorialVersionedPolicy=DiscoveryReviewPolicy&{editorialProvenance:EditorialProvenance};
 export class EditorialSourceError extends Error{constructor(readonly code:string){super(code);this.name='EditorialSourceError'}}
-const fail=(code:string):never=>{throw new EditorialSourceError(code)};
+function fail(code:string):never{throw new EditorialSourceError(code)}
 const iso=(v:string)=>typeof v==='string'&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString()===v;
 const logical=(v:string)=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,159}$/.test(v)&&!v.includes('..');
 const hashReference=(r:EditorialSourceReference)=>r&&logical(r.sourceId)&&logical(r.id)&&logical(r.version)&&/^[a-f0-9]{64}$/.test(r.hash);
@@ -50,6 +50,7 @@ export class EditorialConditionsResolver{
    if(e.schemaVersion!==1||hashContextValue(e.scope)!==hashContextValue(scope)||evidenceReference.hash!==editorialEvidenceHash(evidenceBody))fail('review_evidence_integrity_invalid');
    if(!['present','missing','unknown'].includes(e.presence)||!['unassessed','compatible','partially_compatible','incompatible','unavailable'].includes(e.compatibility))fail('review_evidence_invalid');
    if(e.presence!=='present'&&e.compatibility!=='unassessed'&&e.compatibility!=='unavailable')fail('review_evidence_invalid');
+   if(e.proofHash!==undefined&&!/^[a-f0-9]{64}$/.test(e.proofHash))fail('review_evidence_invalid');
    if(!iso(e.verifiedAt)||!iso(e.validUntil)||Date.parse(e.verifiedAt)>now||Date.parse(e.validUntil)<=now)fail('review_evidence_stale');
   };
   validate();

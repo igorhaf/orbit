@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { Db } from "../../db";
-import { ORBIT_EMBEDDING_DIMENSIONS, ORBIT_EMBEDDING_MODEL, OrbitEmbeddingsService } from "./embeddings";
+import { defaultEmbeddingModel, OrbitEmbeddingsService } from "./embeddings";
 
 export type KnowledgeScope = { workspaceId: string; pluginId: string; collectionId: string };
 export type KnowledgeCandidate<T> = { key: string; text: string; value: T };
@@ -14,8 +14,9 @@ function validateScope(scope: KnowledgeScope) {
 }
 
 function cosineSimilarity(left: number[], right: number[]) {
+  if(left.length!==right.length||!left.length)return 0;
   let dot = 0, leftNorm = 0, rightNorm = 0;
-  for (let index = 0; index < ORBIT_EMBEDDING_DIMENSIONS; index++) {
+  for (let index = 0; index < left.length; index++) {
     dot += left[index] * right[index]; leftNorm += left[index] ** 2; rightNorm += right[index] ** 2;
   }
   return leftNorm && rightNorm ? dot / Math.sqrt(leftNorm * rightNorm) : 0;
@@ -30,6 +31,7 @@ export class OrbitKnowledgeRetrievalService {
   async rank<T>(scope: KnowledgeScope, query: string, candidates: KnowledgeCandidate<T>[], limit = 5) {
     if (!this.isAvailable()) return [] as Array<{ value: T; score: number }>;
     validateScope(scope);
+    const model=this.embeddings.descriptor??defaultEmbeddingModel;
     if (typeof query !== "string" || !query.trim() || query.length > 8_000) throw new Error("Invalid knowledge query.");
     if (!Array.isArray(candidates)) throw new Error("Invalid knowledge candidates.");
     const bounded = candidates.slice(0, 200).filter((item) => typeof item.key === "string" && item.key.trim()
@@ -40,7 +42,7 @@ export class OrbitKnowledgeRetrievalService {
     if (!bounded.length) {
       await this.db.query(
         "DELETE FROM orbit_knowledge_embeddings WHERE workspace_id=$1 AND owner_plugin_id=$2 AND collection_id=$3 AND model=$4",
-        [scope.workspaceId, scope.pluginId, scope.collectionId, ORBIT_EMBEDDING_MODEL],
+        [scope.workspaceId, scope.pluginId, scope.collectionId, model.id],
       );
       return [];
     }
@@ -50,24 +52,24 @@ export class OrbitKnowledgeRetrievalService {
     const rows = await this.db.query<{ content_hash: string; embedding: number[] | string }>(
       `SELECT content_hash,embedding FROM orbit_knowledge_embeddings
        WHERE workspace_id=$1 AND owner_plugin_id=$2 AND collection_id=$3 AND model=$4 AND content_hash=ANY($5::text[])`,
-      [scope.workspaceId, scope.pluginId, scope.collectionId, ORBIT_EMBEDDING_MODEL, hashes],
+      [scope.workspaceId, scope.pluginId, scope.collectionId, model.id, hashes],
     );
     for (const row of rows) {
       const embedding = typeof row.embedding === "string" ? JSON.parse(row.embedding) as unknown : row.embedding;
-      if (Array.isArray(embedding) && embedding.length === ORBIT_EMBEDDING_DIMENSIONS
+      if (Array.isArray(embedding) && embedding.length === model.dimensions
         && embedding.every((value) => typeof value === "number" && Number.isFinite(value))) byHash.set(row.content_hash, embedding as number[]);
     }
     if (byHash.size) {
       await this.db.query(
         `UPDATE orbit_knowledge_embeddings SET updated_at=now()
          WHERE workspace_id=$1 AND owner_plugin_id=$2 AND collection_id=$3 AND model=$4 AND content_hash=ANY($5::text[])`,
-        [scope.workspaceId, scope.pluginId, scope.collectionId, ORBIT_EMBEDDING_MODEL, [...byHash.keys()]],
+        [scope.workspaceId, scope.pluginId, scope.collectionId, model.id, [...byHash.keys()]],
       );
     }
     const missing = [...new Map(bounded.filter((item) => !byHash.has(hashFor(item.text))).map((item) => [hashFor(item.text), item.text])).entries()];
     for (let offset = 0; offset < missing.length; offset += 64) {
       const batch = missing.slice(offset, offset + 64);
-      const vectors = await this.embeddings.embed(batch.map(([, text]) => text));
+      const vectors = await this.embeddings.embed(batch.map(([, text]) => text),"passage");
       const rows = batch.map(([hash], index) => ({ content_hash: hash, embedding: vectors[index] }));
       for (let index = 0; index < batch.length; index++) {
         const [hash] = batch[index];
@@ -79,17 +81,17 @@ export class OrbitKnowledgeRetrievalService {
          FROM jsonb_to_recordset($6::jsonb) AS row(content_hash text,embedding jsonb)
          ON CONFLICT(workspace_id,owner_plugin_id,collection_id,model,content_hash)
          DO UPDATE SET embedding=EXCLUDED.embedding,dimensions=EXCLUDED.dimensions,updated_at=now()`,
-        [scope.workspaceId, scope.pluginId, scope.collectionId, ORBIT_EMBEDDING_MODEL, ORBIT_EMBEDDING_DIMENSIONS, JSON.stringify(rows)],
+        [scope.workspaceId, scope.pluginId, scope.collectionId, model.id, model.dimensions, JSON.stringify(rows)],
       );
     }
     await this.db.query(
       `DELETE FROM orbit_knowledge_embeddings WHERE workspace_id=$1 AND owner_plugin_id=$2 AND collection_id=$3
        AND model=$4 AND NOT(content_hash=ANY($5::text[]))`,
-      [scope.workspaceId, scope.pluginId, scope.collectionId, ORBIT_EMBEDDING_MODEL, hashes],
+      [scope.workspaceId, scope.pluginId, scope.collectionId, model.id, hashes],
     );
-    const [queryVector] = await this.embeddings.embed([query.slice(0, 8_000)]);
+    const [queryVector] = await this.embeddings.embed([query.slice(0, 8_000)],"query");
     const ranked = bounded.map((item) => ({ value: item.value, score: cosineSimilarity(queryVector, byHash.get(hashFor(item.text))!) }))
-      .filter((item) => item.score >= 0.15).sort((a, b) => b.score - a.score);
+      .filter((item) => item.score >= model.minimumSimilarity).sort((a, b) => b.score - a.score);
     return ranked.slice(0, Math.max(1, Math.min(8, limit)));
   }
 }

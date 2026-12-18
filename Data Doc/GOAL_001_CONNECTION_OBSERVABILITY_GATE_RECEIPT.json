@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T17:29:46.924964+00:00",
+  "verificationStatus": "passed",
+  "approval": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-18T17:27:29.329Z",
+    "fingerprint": "c1c46908a840e11421f6dc194def908b702a89d1948c18e964ad1984ce70503e",
+    "versions": {
+      "core": "1.19.129",
+      "ui": "1.4.152",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "4c274a2d97c5aa6baeffee7241d6900353b03157"
+  },
+  "counts": {
+    "forge": {
+      "passed": 539,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0
+    },
+    "focusedPostgresAndUi": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cli": {
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "commandResults": [
+    {
+      "id": "forge-plugin-reconciliation",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "forge-canonical-projection",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-host-registry-contract",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-only-tests",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-lint",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-build",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "fixtureTemporaryMode": "git-isolated-temp",
+  "limitation": "As suítes podem se sobrepor; os totais são apresentados por conjunto."
+}

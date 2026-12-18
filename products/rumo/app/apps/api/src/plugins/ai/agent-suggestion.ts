@@ -19,14 +19,14 @@ export class OrbitAgentSemanticSuggester implements AgentSemanticSuggester {
   constructor(@Inject(OrbitEmbeddingsService) private readonly embeddings:OrbitEmbeddingsService){}
   async suggest(demand:string,candidates:readonly SemanticAgentCandidate[]){
     if(!this.embeddings.isAvailable()||!demand.trim()||demand.length>4000||!candidates.length||candidates.length>30||candidates.some(candidate=>!candidate.text.trim()||candidate.text.length>2000))return null;
-    const vectors=await this.embeddings.embed([demand,...candidates.map(candidate=>candidate.text)]);
+    const vectors=await this.embeddings.embed([demand,...candidates.map(candidate=>candidate.text)],['query',...candidates.map(()=> 'passage' as const)]);
     if(vectors.length!==candidates.length+1)return null;
     const ranked=candidates.map((candidate,index)=>({id:candidate.id,score:similarity(vectors[0],vectors[index+1])}))
       .filter((candidate):candidate is {id:string;score:number}=>candidate.score!==null)
       .sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
     if(ranked.length!==candidates.length)return null;
     const best=ranked[0],margin=best.score-(ranked[1]?.score??-1);
-    if(best.score<0.4||margin<0.025)return null;
+    if(best.score<Math.max(0.4,this.embeddings.descriptor?.minimumSimilarity??0.4)||margin<0.025)return null;
     return {id:best.id,score:Math.round(best.score*10000)/10000,margin:Math.round(margin*10000)/10000};
   }
 }

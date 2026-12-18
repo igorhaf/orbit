@@ -1,5 +1,8 @@
 import { Body, Controller, Get, HttpException, Inject, Injectable, Param, Patch, Req } from '@nestjs/common';
 import { createHash } from 'node:crypto';
+import { hashContextText, hashContextValue } from '../execution/context-manifest';
+import { redactContext, scrub } from '../execution/security';
+import type { ProjectKnowledgeCapture, ProjectKnowledgeProvider } from '../execution/project-registry';
 import type { Request } from 'express';
 import type { PoolClient } from 'pg';
 import { AccessService } from '../access/access';
@@ -59,6 +62,162 @@ export class CardDependenciesService {
   executionSnapshotContributor() {
     return { id: 'card_dependencies', capture: (client: PoolClient, cardId: string) => this.captureForExecution(client, cardId),
       verify: (cardId: string, snapshot: unknown) => this.verifyExecutionSnapshot(cardId, snapshot) };
+  }
+
+  /** Product-owned knowledge port. The same stored dependency kinds/revisions
+   * used by the execution snapshot are observed through current board access. */
+  knowledgeProvider(): ProjectKnowledgeProvider {
+    return { id: 'cards-dependencies', capture: input => this.captureKnowledge(input) };
+  }
+
+  async captureKnowledge(input: Parameters<ProjectKnowledgeProvider['capture']>[0]): Promise<ProjectKnowledgeCapture> {
+    const { cardId, cardRevision, actorId, workspaceId, projectId, limit } = input;
+    if (limit < 1) return { sources: [], relations: [] };
+    await this.features.cardBoard(cardId, actorId);
+    type Node = { id: string; board_id: string; card_revision: number; dependency_revision: number; project_environment_id: string | null };
+    type Edge = { source: Node; target: Node; kind: CardDependencyKind; captured_revision: number };
+    type GraphRow = { root: Node | null; edge: Edge | null };
+    // Metadata only during traversal. Domain material is read after access and
+    // reachable paths have been checked. Informative targets are leaves.
+    const rows = await this.db.query<GraphRow>(`WITH RECURSIVE root_card AS (
+      SELECT c.id,l.board_id,c.card_revision,b.workspace_id,b.project_environment_id,COALESCE(s.revision,0) AS dependency_revision
+      FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
+      LEFT JOIN card_dependency_sets s ON s.card_id=c.id
+      WHERE c.id=$1 AND c.card_revision=$2 AND b.workspace_id IS NOT DISTINCT FROM $3::uuid
+        AND c.archived_at IS NULL AND l.archived_at IS NULL AND b.closed_at IS NULL
+        AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)
+    ), scoped AS NOT MATERIALIZED (
+      SELECT c.id,l.board_id,c.card_revision,b.project_environment_id,COALESCE(s.revision,0) AS dependency_revision
+      FROM root_card root JOIN boards b ON b.workspace_id IS NOT DISTINCT FROM root.workspace_id
+      JOIN lists l ON l.board_id=b.id JOIN cards c ON c.list_id=l.id
+      LEFT JOIN card_dependency_sets s ON s.card_id=c.id
+      WHERE b.closed_at IS NULL AND l.archived_at IS NULL AND c.archived_at IS NULL
+        AND c.kind IN ('normal','template') AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)
+    ), reachable(id) AS (
+      SELECT id FROM root_card
+      UNION
+      SELECT d.depends_on_card_id FROM reachable r JOIN card_dependencies d ON d.card_id=r.id
+      JOIN scoped t ON t.id=d.depends_on_card_id JOIN root_card root ON t.project_environment_id IS NOT DISTINCT FROM root.project_environment_id
+      WHERE d.kind <> 'informative'
+    ), edges AS (
+      SELECT jsonb_build_object('source',to_jsonb(s),'target',to_jsonb(t),'kind',d.kind,'captured_revision',d.captured_revision) AS edge
+      FROM reachable r JOIN scoped s ON s.id=r.id JOIN card_dependencies d ON d.card_id=r.id
+      JOIN scoped t ON t.id=d.depends_on_card_id ORDER BY s.id,t.id LIMIT 513
+    )
+    SELECT to_jsonb(root_card) AS root,NULL::jsonb AS edge FROM root_card
+    UNION ALL SELECT NULL::jsonb,edge FROM edges`, [cardId, cardRevision, workspaceId]);
+    const root = rows.find(row => row.root)?.root;
+    if (!root) return fail('Demanda de conhecimento mudou ou está indisponível.', 409);
+    const edges = rows.flatMap(row => row.edge ? [row.edge] : []).sort((a,b) => a.source.id.localeCompare(b.source.id) || a.target.id.localeCompare(b.target.id));
+    if (edges.length > 512) return fail('O grafo de conhecimento excede os limites de análise.', 413);
+    if (!edges.length) return { sources: [], relations: [] };
+
+    const boards = [...new Set([root.board_id, ...edges.flatMap(edge => [edge.source.board_id, edge.target.board_id])])];
+    const allowed = new Set<string>();
+    for (let start = 0; start < boards.length; start += 8) {
+      const batch = await Promise.all(boards.slice(start, start + 8).map(async board =>
+        await this.access.boardPermission(board, actorId, 'boards.read') ? board : null));
+      for (const board of batch) if (board) allowed.add(board);
+    }
+    if (!allowed.has(root.board_id)) return fail('Demanda de conhecimento indisponível.', 404);
+    const bySource = new Map<string, Edge[]>();
+    for (const edge of edges) {
+      if (!allowed.has(edge.source.board_id) || !allowed.has(edge.target.board_id)) continue;
+      const outgoing = bySource.get(edge.source.id) ?? [];
+      outgoing.push(edge);
+      bySource.set(edge.source.id, outgoing);
+    }
+    // Traverse again after authorization, so an unreadable intermediate card
+    // cannot reveal another card or a relationship through it.
+    const nodes = new Map<string, Node>([[root.id, root]]);
+    const reachable = new Set<string>([root.id]), queue = [root.id], visibleEdges: Edge[] = [];
+    const visibleBySource = new Map<string, Edge[]>();
+    for (let index = 0; index < queue.length; index++) {
+      const outgoing = bySource.get(queue[index]) ?? [];
+      visibleBySource.set(queue[index], outgoing);
+      for (const edge of outgoing) {
+        visibleEdges.push(edge);
+        nodes.set(edge.target.id, edge.target);
+        if (edge.kind !== 'informative' && edge.target.project_environment_id === root.project_environment_id && !reachable.has(edge.target.id)) {
+          reachable.add(edge.target.id);
+          queue.push(edge.target.id);
+        }
+      }
+    }
+    if (!visibleEdges.length) return { sources: [], relations: [] };
+    const selected = [...nodes.values()].slice(0, limit);
+    const ids = new Set(selected.map(node => node.id));
+    const graph = visibleEdges.map(edge => [edge.source.id, edge.target.id, edge.kind, edge.captured_revision, edge.target.card_revision]);
+    const graphHash = hashContextValue(graph);
+    type Material = Node & { title: string; description: string; facet_revision: string | null; facet_hash: string | null; facet_content: Record<string, unknown> | null; last_run: Record<string, unknown> | null };
+    const materialIds = selected.filter(node => node.project_environment_id === root.project_environment_id).map(node => node.id);
+    const material = await this.db.query<Material>(`SELECT c.id,c.title,c.description,c.card_revision,l.board_id,b.project_environment_id,
+      COALESCE(s.revision,0) AS dependency_revision,f.revision AS facet_revision,h.content_hash AS facet_hash,
+      CASE WHEN h.content_hash IS NOT NULL THEN f.content END AS facet_content,
+      run.observation AS last_run
+      FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
+      LEFT JOIN card_dependency_sets s ON s.card_id=c.id
+      LEFT JOIN card_facets f ON f.card_id=c.id AND f.facet='development'
+      LEFT JOIN card_facet_revisions h ON h.card_id=f.card_id AND h.facet=f.facet AND h.revision=f.revision
+        AND h.content=f.content AND h.origin=f.origin AND h.provenance=f.provenance
+        AND h.content_hash=encode(sha256(convert_to(f.content::text,'UTF8')),'hex')
+      LEFT JOIN LATERAL (
+        SELECT jsonb_build_object('runId',r.id,'cardRevision',r.card_revision,'status',r.status,
+          'finishedAt',r.finished_at,'manifestId',r.input->>'context_manifest_id',
+          'resultHash',CASE WHEN r.output IS NOT NULL THEN encode(sha256(convert_to(r.output::text,'UTF8')),'hex') END) AS observation
+        FROM card_runs r WHERE r.card_id=c.id AND r.user_id=$2 AND r.project_id=$3
+          AND r.status IN ('success','failed','cancelled') ORDER BY r.finished_at DESC NULLS LAST,r.id LIMIT 1
+      ) run ON true
+      WHERE c.id=ANY($1::uuid[]) AND c.archived_at IS NULL AND l.archived_at IS NULL AND b.closed_at IS NULL
+        AND b.workspace_id IS NOT DISTINCT FROM $4::uuid AND c.kind IN ('normal','template')
+        AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`, [materialIds, actorId, projectId, workspaceId]);
+    const byId = new Map(material.map(row => [row.id, row]));
+    const sourceId = (id: string) => 'demand-dependency:' + id;
+    const fieldNames = ['description','functional_guidance','objective','expected_result','acceptance_criteria','components','dependencies'];
+    const observedSource = (node: Node, text: string, type: string, developmentRevision: number | null, developmentHash: string | null): ProjectKnowledgeCapture['sources'][number] => {
+      if (Buffer.byteLength(text) > 65536) return fail('Conhecimento da demanda excede o limite de documento.', 413);
+      const contentHash = hashContextText(text);
+      return { text, source: { id: sourceId(node.id), type, resourceId: node.id,
+        version: 'revision:' + node.card_revision + ':' + contentHash, contentHash,
+        availability: 'available', required: false, selectionReason: 'demand_dependency_candidate',
+        dependencies: [], trust: 'observation' }, provenance: { cardRevision: node.card_revision, dependencyRevision: node.dependency_revision,
+        developmentRevision, developmentHash, graphHash, projectEnvironmentId: node.project_environment_id } };
+    };
+    const externalReferences = [...nodes.values()].filter(node => node.project_environment_id !== root.project_environment_id)
+      .map(node => [node.id, node.project_environment_id, node.card_revision]);
+    const sources: ProjectKnowledgeCapture['sources'] = selected.map(node => {
+      // An explicitly linked product can be represented by its authorized
+      // identity and captured revision. Only the current product supplies bodies.
+      if (node.project_environment_id !== root.project_environment_id) {
+        const text = '# Referência de dependência entre produtos\n' + JSON.stringify({
+          cardId: node.id, projectEnvironmentId: node.project_environment_id, cardRevision: node.card_revision,
+        });
+        return observedSource(node, text, 'demand_dependency_reference', null, null);
+      }
+      const row = byId.get(node.id);
+      if (!row || row.board_id !== node.board_id || row.project_environment_id !== node.project_environment_id || row.card_revision !== node.card_revision || row.dependency_revision !== node.dependency_revision)
+        return fail('Dependências da demanda mudaram durante a recuperação.', 409);
+      const outgoing = visibleBySource.get(node.id) ?? [];
+      const details = row.facet_content ? Object.fromEntries(fieldNames.filter(field => Object.hasOwn(row.facet_content!, field)).map(field => [field, row.facet_content![field]])) : null;
+      const body = redactContext(JSON.stringify(scrub({ title: row.title, description: row.description, development: details }), null, 2));
+      const bounded = Buffer.from(body).subarray(0, 8000).toString('utf8');
+      const observation = {
+        cardId: row.id, cardRevision: row.card_revision, dependencyRevision: row.dependency_revision,
+        developmentRevision: row.facet_hash ? Number(row.facet_revision) : null, developmentHash: row.facet_hash,
+        lastOwnExecution: row.last_run, materialHash: hashContextText(body), materialTruncated: bounded !== body,
+        dependencies: node.id === root.id ? [] : outgoing.map(edge => [edge.target.id, edge.kind, edge.captured_revision, edge.target.card_revision]),
+        ...(node.id === root.id ? { graphHash, visibleCardCount: nodes.size, omittedVisibleCards: nodes.size - selected.length, graph, externalReferences } : {}),
+      };
+      // A compact edge ledger retains the full authorized closure even when the
+      // candidate budget limits expansion to a subset of card bodies.
+      const text = '# Demanda e dependências\n' + bounded + '\n' + redactContext(JSON.stringify(observation));
+      return observedSource(node, text, 'demand_dependency', observation.developmentRevision, observation.developmentHash);
+    });
+    // Domain relations may contain contextual cycles. Only actual material prerequisites
+    // belong in ContextSource.dependencies, whose compiler contract is acyclic.
+    const relations: ProjectKnowledgeCapture['relations'] = visibleEdges.filter(edge => ids.has(edge.source.id) && ids.has(edge.target.id))
+      .map(edge => ({ from: sourceId(edge.source.id), to: sourceId(edge.target.id), kind: edge.kind === 'informative' ? 'relates_to' : 'depends_on', origin: 'source_dependency' }));
+    return { sources, relations };
   }
 
   private async executionState(query: PoolClient['query'], cardId: string): Promise<{ snapshot: ExecutionSnapshot; staleBlocking: boolean }> {

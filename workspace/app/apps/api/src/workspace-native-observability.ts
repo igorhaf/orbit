@@ -1,12 +1,13 @@
 import type {Db} from './db';
-import {budgetWindowCtes,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
+import {contextTransferEventsSql,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 
 export type NativeObservabilityFilters={cardId?:string;runId?:string;component?:string;agent?:string;model?:string;hours:number;cardScope?:string[];operationMode?:ObservabilityOperationMode;subsystem?:ObservabilitySubsystem};
 
 /** Read-only Workspace source adapter. Forge owns the merged OAM view. */
 export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityFilters){
   const {cardId=null,runId=null,component=null,agent=null,model=null,hours,cardScope=null,operationMode=null,subsystem=null}=filters;
-  const includeDiscoveryReview=(!component||component==='discovery_review')&&(await db.query<{available:boolean}>(discoveryReviewAvailabilitySql))[0]?.available===true;
+  const discoveryAvailability=(!component||component==='discovery_review')?(await db.query<{available:boolean;publication_available:boolean}>(discoveryReviewAvailabilitySql))[0]:undefined;
+  const includeDiscoveryReview=discoveryAvailability?.available===true;
   const since="now()-($6::int * interval '1 hour')";
   const observedSql=`
     SELECT id,component,phase,status,card_id::text,run_id::text,project_id::text,card_revision,agent,model,effort,observed_at,duration_ms,attempt,exit_code,step_id::text,product FROM (
@@ -24,7 +25,7 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
         UNION ALL
         ${knowledgeGraphEventsSql('workspace')}
         UNION ALL
-        ${discoveryEventsSql('workspace',includeDiscoveryReview)}
+        ${discoveryEventsSql('workspace',includeDiscoveryReview,discoveryAvailability?.publication_available===true)}
         UNION ALL
         ${operationalMemoryEventsSql('workspace')}
         UNION ALL
@@ -37,21 +38,7 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
         NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
       FROM card_runs WHERE input ? 'execution_decision' AND created_at>=${since}
       UNION ALL
-      SELECT ('workspace_compiler:'||id)::text,'context-compiler','compiled_manifest','recorded',card_id,run_id,project_id,card_revision,NULL::text,NULL::text,NULL::text,created_at,
-        NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
-      FROM context_run_manifests WHERE manifest #>> '{configuration,contextCompilation,status}'='ready' AND created_at>=${since}
-      UNION ALL
-      SELECT ('workspace_delivery:'||v.id)::text,'context-compiler','adapter_delivery',v.status,m.card_id,m.run_id,m.project_id,m.card_revision,NULL::text,NULL::text,NULL::text,v.observed_at,
-        NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
-      FROM context_manifest_verifications v JOIN context_run_manifests m ON m.id=v.manifest_id WHERE v.phase='delivered' AND v.observed_at>=${since}
-      UNION ALL
-      SELECT ('workspace_bridge:'||id)::text,'context-bridge',phase,COALESCE(status,'observed'),card_id,run_id,project_id,card_revision,NULL::text,NULL::text,NULL::text,observed_at,
-        NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
-      FROM context_bridge_events WHERE observed_at>=${since}
-      UNION ALL
-      SELECT ('workspace_lexical:'||id)::text,'lexical','retrieval_'||(manifest #>> '{configuration,knowledgeRetrieval,status}'),'recorded',card_id,run_id,project_id,card_revision,NULL::text,NULL::text,NULL::text,created_at,
-        NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
-      FROM context_run_manifests WHERE manifest #>> '{configuration,knowledgeRetrieval,status}' IN ('matched','no_match','insufficient_corpus') AND created_at>=${since}
+      ${contextTransferEventsSql('workspace')}
       UNION ALL
       SELECT ('workspace_knowledge_record:'||id)::text,'knowledge_record_host','record_selected','recorded',card_id,run_id,project_id,card_revision,NULL::text,NULL::text,NULL::text,created_at,
         NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
@@ -78,8 +65,9 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
       AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text)
       ${observabilityScopeSql('workspace',7,8,9)}
   `;
-  const rows=await db.query<{events:unknown[];metrics:unknown[]}>(`
+  const rows=await db.query<{events:unknown[];metrics:unknown[];connections:ConnectionWindowMetric[]}>(`
     WITH filtered AS MATERIALIZED (${observedSql}),
+      ${connectionWindowCtes()},
       ${budgetWindowCtes(true)},
     recent AS (SELECT * FROM filtered ORDER BY observed_at DESC,id DESC LIMIT 100),
     bucketed AS (
@@ -91,7 +79,8 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
       FROM filtered GROUP BY product,component,bucket
     )
     SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM recent) AS events,
-      (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket) AS metrics
+      (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket) AS metrics,
+      ${connectionWindowSelect}
   `,[cardId,runId,component,agent,model,hours,cardScope,operationMode,subsystem?observabilitySubsystems[subsystem]:null]);
-  return rows[0]??{events:[],metrics:[]};
+  return rows[0]??{events:[],metrics:[],connections:[]};
 }

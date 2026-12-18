@@ -197,6 +197,8 @@ export async function openContextBridge(input:OpenContextBridgeInput){
       const prefix=source.type+'/',id=source.resourceId.startsWith(prefix)?source.resourceId.slice(prefix.length):'';
       const document=await projects.document(selectedProject(),source.type as 'skills',id);
       observed=projects.documentSource(selectedProject(),document,identity.actorId,scope,source.selectionReason);text=redactContext(document.body);
+    }else if(source.origin==='product_knowledge'){
+      const current=await projects.readContributedKnowledge(selectedProject(),identity.actorId,scope,source);observed=current.source;text=current.text;
     }else if(isActiveDemand(source)){
       const card=await input.card();observed=await activeDemand(source);text=redactContext(JSON.stringify({title:card.title??'',description:card.description??''}));
     }else if(source.origin==='card'||source.origin==='linked_card'){
@@ -214,7 +216,7 @@ export async function openContextBridge(input:OpenContextBridgeInput){
   const knowledge=policy.knowledge?await bounded(createKnowledgeBridgeCallback({record,projects,project:selectedProject(),permissions:[...knowledgePermissions],authorize})):undefined;
   const audit=(event:ContextBridgeAuditEvent):Promise<void>=>bounded(repository.append({bridgeId:bridge.binding.bridgeId,manifestId:record.id,queue:record.queue,runId:record.runId,turn:record.turn,runtimeId:identity.runtimeId,projectId:identity.projectId,workspaceId:identity.workspaceId,cardId:identity.cardId,cardRevision:identity.cardRevision,actorId:identity.actorId,ownerId:lease.owner,contextFingerprint:manifest.fingerprint},event)).then(()=>undefined);
   const bridge:ContextBridge=new ContextBridge({record,ownerId:lease.owner,limits:policy.limits,signal,authorize,observe,read,
-    readableSourceIds:manifest.sources.filter(source=>(source.origin==='project_file'&&source.type!=='configuration'||source.origin==='project_document'&&['agents','skills','rules','knowledge'].includes(source.type)||source.origin==='card'||source.origin==='linked_card')&&source.availability==='available'&&source.provenance?.selectionOnly!==true).map(source=>source.id),
+    readableSourceIds:manifest.sources.filter(source=>(source.origin==='project_file'&&source.type!=='configuration'||source.origin==='project_document'&&['agents','skills','rules','knowledge'].includes(source.type)||source.origin==='card'||source.origin==='linked_card'||source.origin==='product_knowledge')&&source.availability==='available'&&source.provenance?.selectionOnly!==true).map(source=>source.id),
     ...(knowledge?{knowledge:{policy:policy.knowledge!,...knowledge}}:{}),audit});
   try{await audit({phase:'bridge_created',status:'active',observedAt:new Date().toISOString()});}
   catch(error){await bridge.close('audit_unavailable').catch(()=>undefined);throw error;}

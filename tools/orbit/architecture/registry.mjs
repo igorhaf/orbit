@@ -35,7 +35,7 @@ const entries = [
   ['memory','Memory Engine','partial','packages/orbit-core/src/execution/operational-memory.ts'],
   ['context_retention','Knowledge Retention','implemented','packages/orbit-core/src/execution/context-retention.ts'],
   ['discovery_journal','Discovery Journal','implemented','packages/orbit-core/src/execution/discovery-journal-host.ts'],
-  ['discovery_review','Discovery Review','partial','packages/orbit-core/src/execution/discovery-review-application.ts'],
+  ['discovery_review','Discovery Review','implemented','packages/orbit-core/src/execution/discovery-review-runtime.ts'],
   ['historical_manifest','Manifestos de revisões anteriores','implemented','packages/orbit-core/sql/migrations/160_context_manifests.sql'],
   ['lexical','Lexical Retrieval','implemented','forge/app/apps/api/src/execution/knowledge-retrieval.ts'],
   ['semantic','Semantic Retrieval','partial','forge/app/apps/api/src/execution/knowledge-retrieval.ts'],
@@ -131,20 +131,20 @@ export const views = [
  view('environments','Ambientes, runtimes e isolamento',['dev>forge>postgres','prod>workspace>postgres','prod>workspace>control','products>rumo','products>gastro']),
  view('plugins','Ecossistema de plugins',['core>plugin_sdk>plugins>cards>workspace_cards','cards>task_cards','cards>market_cards','cards>record_cards','plugins>olx']),
  view('cards','Governança, Cards e versionamento',['cards>workspace_cards>cvm>card_succession','cards>task_cards>cvm','cards>market_cards>cvm','cards>record_cards']),
- view('consistency','PSR, PCE e DSR',['workspace_cards>cvm>psr>pce>dsr>workspace>forge','dsr>projection','cards>card_dependencies>pce','card_dependencies>dependency_snapshot>orchestrator','cvm>card_succession>pce','context_graph>knowledge_impact','diff>pce','knowledge_records>pce','pce>gate','manifest>pce>cvm']),
- view('context','PCR, CE, CC e Memory Engine',['pcr>ce>cc>manifest>bridge','memory>ce','historical_manifest>memory','oke>ce','knowledge_records>knowledge_record_host>ce','context_retention>memory','context_retention>historical_manifest','context_retention>knowledge_records','context_retention>semantic','manifest>discovery_journal>discovery_review']),
- view('rag','Hybrid RAG, Versioned RAG e GraphRAG',['index>lexical>hybrid>ce','index>semantic>hybrid','manifest>versioned>ce','context_graph>graph>hybrid>ce']),
+ view('consistency','PSR, PCE e DSR',['workspace_cards>cvm>psr>pce>dsr>workspace>forge','dsr>projection','cards>card_dependencies>pce','card_dependencies>dependency_snapshot>orchestrator','cvm>card_succession>pce','context_graph>knowledge_impact','card_dependencies>pcr>context_graph','diff>pce','knowledge_records>pce','pce>gate','manifest>pce>cvm']),
+ view('context','PCR, CE, CC e Memory Engine',['pcr>ce>cc>manifest>bridge','memory>ce','historical_manifest>memory','oke>ce','knowledge_records>knowledge_record_host>ce','context_retention>memory','context_retention>historical_manifest','context_retention>knowledge_records','context_retention>semantic','manifest>discovery_journal>discovery_review>oke']),
+ view('rag','Hybrid RAG, Versioned RAG e GraphRAG',['index>lexical>hybrid>ce','index>semantic>hybrid','manifest>versioned>ce','context_graph>graph>hybrid>ce','card_dependencies>pcr>context_graph']),
  view('agents','Agent Registry e resolução',['workspace_cards>arp>agent_registry>orchestrator','pcr>arp','workspace>operational_agents','forge>operational_agents','rumo>operational_agents']),
  view('model_budget','Router, orçamento e compactação',['arp>router>budget>compactor>orchestrator','evals>router']),
  view('execution','Orquestração e Codex Bridge',['workspace_cards>workspace>forge>orchestrator>codex>tools','card_dependencies>dependency_snapshot>orchestrator']),
  view('tools_mcp','Ferramentas, adapters e MCP',['orchestrator>tools>external','cc>manifest>bridge>mcp>codex']),
  view('code','MDD, Diff Analyzer e conciliação',['workspace_cards>forge>tools>diff>gate','plugin_sdk>projection>diff']),
  view('integration','Validação, gate, Git e releases',['diff>validation>gate>git>projection>products','validation>evals','projection>api_supervisor>dev','api_supervisor>prod']),
- view('knowledge','KR, OKE e Architecture Registry',['workspace_cards>kr>knowledge_records>oke>architecture','knowledge_records>knowledge_record_host>ce','git>kr','manifest>oke','tests_evidence>kr']),
+ view('knowledge','KR, OKE e Architecture Registry',['workspace_cards>kr>knowledge_records>oke>architecture','knowledge_records>knowledge_record_host>ce','git>kr','manifest>oke','tests_evidence>kr','card_dependencies>pcr>context_graph>ce','discovery_journal>discovery_review>oke>pcr']),
  view('observability','OAM e telemetria',['core>forge>telemetry>oam>workspace','workspace_remote_runs>telemetry','workspace_native_runs>telemetry','rumo_native_runs>telemetry','gastro_native_runs>telemetry','orchestrator>telemetry','prompt_engine>telemetry','delivery>telemetry','card_dependencies>telemetry','card_succession>telemetry','bridge>telemetry','cc>telemetry','memory>telemetry','discovery_journal>telemetry','discovery_review>telemetry','dsr>telemetry','semantic>telemetry','psr>telemetry','kr>telemetry','oke>telemetry','diff>telemetry','architecture>oam>dashboard']),
- view('integrated','Demanda ao conhecimento',['workspace_cards>cvm>psr>pce>dsr>pcr>ce>hybrid>cc>arp>router>budget>orchestrator>tools>codex>diff>validation>gate>git>kr>oke>architecture>oam>workspace','cc>orchestrator>tools>validation>kr','card_dependencies>dependency_snapshot>orchestrator']),
+ view('integrated','Demanda ao conhecimento',['workspace_cards>cvm>psr>pce>dsr>pcr>ce>hybrid>cc>arp>router>budget>orchestrator>tools>codex>diff>validation>gate>git>kr>oke>architecture>oam>workspace','cc>orchestrator>tools>validation>kr','card_dependencies>dependency_snapshot>orchestrator','card_dependencies>pcr>context_graph>graph']),
  view('attached_layers','Fluxo anexo 1 · Camadas',['presentation>api_layer>use_cases>domain>ports>adapters>infrastructure>postgres','infrastructure>external']),
- view('attached_context','Fluxo anexo 2 · OKE e contexto',['git>oke>memory>ce>cc>manifest>bridge>mcp>agent_registry','oke>index>lexical>ce','oke>versioned>ce','oke>context_graph>graph>ce','oke>pcr>cc','knowledge_records>knowledge_record_host>ce']),
+ view('attached_context','Fluxo anexo 2 · OKE e contexto',['git>oke>memory>ce>cc>manifest>bridge>mcp>agent_registry','oke>index>lexical>ce','oke>versioned>ce','oke>context_graph>graph>ce','oke>pcr>cc','knowledge_records>knowledge_record_host>ce','card_dependencies>pcr>context_graph','discovery_review>oke']),
  view('attached_agents','Fluxo anexo 3 · Resolução e execução',['acceptance>arp>agent_authorization>orchestrator>router>budget>compactor>independent_validation','manual>arp','deterministic>arp','semantic_suggestion>arp','prior_agent>arp','default_agent>arp','agent_authorization>fallback','independent_validation>controlled_recovery>orchestrator']),
  view('attached_knowledge','Fluxo anexo 4 · Reconciliação de conhecimento',['acceptance>kr>knowledge_records>oke>architecture','diff>kr','tests_evidence>kr','git>kr','oke>knowledge_bank','oke>rumo','oke>gastro']),
  view('attached_oam','Fluxo anexo 5 · OAM',['core_events>monitored_components>telemetry>metrics>oam>structural_view>workspace','arp>telemetry','operational_agents>telemetry','workspace_remote_runs>telemetry','workspace_native_runs>telemetry','rumo_native_runs>telemetry','gastro_native_runs>telemetry','architecture>oam>operational_view>workspace']),
@@ -156,7 +156,7 @@ export const views = [
 const root = new URL('../../../', import.meta.url);
 const readJson = path => JSON.parse(readFileSync(new URL(path,root),'utf8'));
 const workspace = readJson('orbit.workspace.json');
-const codeDependencies = readJson('Data Doc/GOAL_001_FUNCTIONAL_CATALOG_CONTRACT_INVENTORY_EVIDENCE.json');
+const codeDependencies = readJson('Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_CONTRACT_INVENTORY_EVIDENCE.json');
 const metadata = new Map(componentMetadata.map(([id,parent,responsibility,input,output])=>[id,{parent,responsibility,interface:{input,output}}]));
 function rulesFor(id){
  const rules=[],visited=new Set();
@@ -191,10 +191,11 @@ function ownership(path){
  return {module:path.startsWith('tools/orbit')?'Orbit CLI':'Ecossistema Órbita',source:path,version:path.startsWith('tools/orbit')?readJson('package.json').version:null,runtime:null,projectedTo:[]};
 }
 
+const receiptConnections=readJson('Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json').instrumentedRelations;
 const relationships=new Map();
 for(const view of views)for(const path of view.paths)for(let index=1;index<path.length;index++){
  const from=path[index-1],to=path[index],id=`${from}>${to}`;
- if(!relationships.has(id))relationships.set(id,{id,from,to,type:'architectural-flow',views:[]});
+ if(!relationships.has(id))relationships.set(id,{id,from,to,type:'architectural-flow',views:[],instrumentation:Object.hasOwn(receiptConnections,id)?{mode:'receipt-window',measurement:receiptConnections[id]}:{mode:'not-directly-mapped',measurement:null}});
  const relation=relationships.get(id);if(!relation.views.includes(view.id))relation.views.push(view.id);
 }
 const relations=[...relationships.values()];

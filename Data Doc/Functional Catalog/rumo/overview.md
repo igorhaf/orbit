@@ -1,10 +1,10 @@
 # Catálogo funcional · rumo
 
-Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.113. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.129. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/rumo/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
-Capacidades de plataforma por família de rota observada: access (38), account (18), ai (10), architecture (2), auth (13), backups (19), branding (3), calendar (16), card-attachments (2), card-merges (1), card-types (3), checklist (2), checklist-items (3), comment-attachments (2), email (3), execution (9), favorites (1), health (2), home (2), inbox (3), mail (15), monitoring (5), notebooks (6), notifications (9), plugins (16), settings (6), trash (2).
+Capacidades de plataforma por família de rota observada: access (38), account (18), ai (10), architecture (2), auth (13), backups (19), branding (3), calendar (16), card-attachments (2), card-merges (1), card-types (3), checklist (2), checklist-items (3), comment-attachments (2), email (3), execution (22), favorites (1), health (2), home (2), inbox (3), mail (15), monitoring (5), notebooks (6), notifications (9), plugins (16), settings (6), trash (2).
 
 ## ai · Inteligência artificial
 
@@ -329,4 +329,8 @@ O serviço organiza produtos e anúncios por proprietário e disponibiliza obser
 ### assistente-contexto-protegido
 
 As conversas nutricionais e financeiras usam envelopes protegidos por campo. A sessão do assistente e o acesso ao agente especializado são autorizados antes de disponibilizar as ferramentas apropriadas. Fontes products/rumo/app/apps/api/src/plugins/rumo-assistant.ts:42; products/rumo/app/apps/api/src/plugins/rumo-assistant.ts:44; products/rumo/app/apps/api/src/plugins/rumo-assistant.ts:146.
+
+### revisao-editorial-descobertas
+
+A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado. Fontes packages/orbit-core/src/execution/discovery-review-access-host.ts:46; packages/orbit-core/src/execution/discovery-review-access-host.ts:61; packages/orbit-core/src/execution/discovery-review-runtime.ts:72; packages/orbit-core/src/execution/discovery-review-runtime.ts:91; packages/orbit-core/src/execution/discovery-review-repository.ts:105.
 

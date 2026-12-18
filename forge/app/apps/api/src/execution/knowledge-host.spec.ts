@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,rm,unlink,symlink} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {ProjectRegistry} from './project-registry';
+import {ProjectRegistry,type ProjectKnowledgeProvider} from './project-registry';
 import {inspectKnowledgeGraph,prepareKnowledgeCandidates,revalidateKnowledgeCandidates,knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge} from './knowledge-host';
 import {defaultKnowledgeRetrievalPolicy} from './knowledge-retrieval';
 import {defaultContextCompilerPolicy,compileContext} from './context-compiler';
@@ -18,7 +18,7 @@ import {compareKnowledgeSelection,reviewedKnowledgeProvenance,priorKnowledgeRevi
 const developmentDocuments=canExposeProjectResourceKind(orbitContextRuntime,'knowledge');
 const searchRef=developmentDocuments?'document:knowledge/search':'file:docs/search.md';
 const configured=developmentDocuments?'knowledge_retrieval:\n  documents: [knowledge/search, knowledge/private]\n  files: [docs/reference.md]\n':'knowledge_retrieval:\n  files: [docs/reference.md, docs/search.md]\n';
-async function fixture(config=configured){
+async function fixture(config=configured,provider?:ProjectKnowledgeProvider){
  const root=await mkdtemp(join(tmpdir(),'orbit07a-host-'));await mkdir(join(root,'.orbit/knowledge'),{recursive:true});await mkdir(join(root,'docs'));
  await writeFile(join(root,'.orbit/orbit.yaml'),'permissions: [filesystem.read]\n'+config);
  await writeFile(join(root,'.orbit/knowledge/search.md'),'# Agendamento\n\nCalendário institucional e agenda de cursos. api_key=fixturesecret');
@@ -27,7 +27,7 @@ async function fixture(config=configured){
  await writeFile(join(root,'docs/reference.md'),'# Referência\n\nCalendário das turmas e encontros.');
  await writeFile(join(root,'docs/search.md'),'# Agenda\n\nCalendário institucional. api_key=fixturesecret');
  const state={authorized:true};const db={one:async(_sql:string,p:string[])=>state.authorized&&p[1]==='actor'?{id:'project',name:'Fixture',local_path:root}:null} as unknown as Db;
- const projects=new ProjectRegistry(db),project=await projects.get('project','actor');
+ const projects=new ProjectRegistry(db,provider),project=await projects.get('project','actor');
  const options={projects,project,user:'actor',workspaceId:'workspace',permissions:['filesystem.read']};
  const identity={runtimeId:projects.contextSource(project,'actor',{workspaceId:'workspace'},{id:'unused',type:'test',origin:'test',resourceId:'unused',version:'1',contentHash:hashContextText('x'),availability:'available',required:false,selectionReason:'fixture',dependencies:[],trust:'documental'}).scope.runtimeId,projectId:'project',workspaceId:'workspace',actorId:'actor',queue:'card_runs' as const,runId:'run',cardId:'card',cardRevision:1,executor:'fixture',executionType:'card_execution'};
  return {root,state,projects,project,options,identity,cleanup:()=>rm(root,{recursive:true,force:true})};
@@ -198,5 +198,36 @@ test('functional catalog is retrieved only from the reviewed record of the curre
   await writeFile(join(f.root,source),'Fonte revisada posteriormente.');
   assert.equal((await prepareKnowledgeCandidates(f.options)).candidates.length,0);
   await assert.rejects(()=>f.projects.revalidateSelection(f.project,'actor',[overview.source],{workspaceId:'workspace'}),/obsoleto/);
+ }finally{await f.cleanup()}
+});
+
+
+test('product knowledge uses the demand identity and revalidates dependency scope, bodies and graph',async t=>{
+ const enabled=process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED;process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED='1';
+ t.after(()=>{if(enabled===undefined)delete process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED;else process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED=enabled});
+ let visible=true,revision=1,captures=0;
+ const provider:ProjectKnowledgeProvider={id:'fixture-dependencies',async capture(input){
+  captures++;assert.equal(input.cardId,'card');assert.equal(input.cardRevision,1);assert.equal(input.workspaceId,'workspace');assert.equal(input.actorId,'actor');
+  if(!visible)return {sources:[],relations:[]};
+  const texts=['Demanda para Calendário','Critérios de Calendário revisão '+revision];
+  return {sources:texts.map((text,index)=>({source:{id:'fixture:'+index,type:'demand_dependency',resourceId:String(index),version:String(revision),contentHash:hashContextText(text),availability:'available',required:false,selectionReason:'fixture',dependencies:[],trust:'observation'},text})),relations:[{from:'fixture:0',to:'fixture:1',kind:'depends_on',origin:'source_dependency'},{from:'fixture:1',to:'fixture:0',kind:'depends_on',origin:'source_dependency'}]};
+ }};
+ const f=await fixture('knowledge_retrieval: {}\n',provider);
+ try{
+  const options={...f.options,demand:{cardId:'card',cardRevision:1}};
+  const catalog=await prepareKnowledgeCandidates(options);
+  assert.equal(catalog.candidates.length,2);assert.equal(catalog.graph?.edges.length,2);
+  const source=catalog.candidates[1].source;
+  assert.equal(source.origin,'product_knowledge');assert.equal(source.provenance?.demandCardId,'card');
+  const before=captures;
+  await f.projects.revalidateSelection(f.project,'actor',catalog.candidates.map(c=>c.source),{workspaceId:'workspace'});
+  assert.equal(captures-before,1);
+  const retrieval=await prepareProjectKnowledge({...f.options,scope:f.identity,compilerPolicy:defaultContextCompilerPolicy(),policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',card_revision:1,title:'Calendário',description:'Critérios'}});
+  assert.ok(retrieval.sources.some(s=>s.id==='fixture:1'));
+  assert.equal(compileContext({identity:f.identity,sources:retrieval.sources,blocks:retrieval.blocks,policy:defaultContextCompilerPolicy()}).status,'ready');
+  assert.ok((await f.projects.readContributedKnowledge(f.project,'actor',{workspaceId:'workspace'},source)).text.includes('Critérios'));
+  revision++;await assert.rejects(()=>revalidateKnowledgeCandidates(options,catalog),/mudou/);
+  visible=false;await assert.rejects(()=>f.projects.readContributedKnowledge(f.project,'actor',{workspaceId:'workspace'},source),/indisponível/);
+  f.state.authorized=false;await assert.rejects(()=>prepareKnowledgeCandidates(options),/sem acesso/);
  }finally{await f.cleanup()}
 });

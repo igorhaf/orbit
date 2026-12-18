@@ -59,3 +59,13 @@ test('PSR retains the latest observation instead of summing states or filling un
  const earlier={...metric,operationCounters:{ownershipPending:{sum:51,known:1,latest:51,latestAt:'2026-12-18T10:01:00Z'}}};
  const value=architectureOperationWindow([later,earlier])[0].values.ownershipPending;assert.equal(value.latest,0);assert.equal(value.sum,51);assert.equal(value.known,2);
 });
+
+test('connection history conserves product boundaries and unknown bytes over all buckets',async()=>{
+  const {connectionWindow}=await import('./architecture-observability-metrics');
+  const first={product:'workspace',edge:'ce>cc',bucket:'2026-12-17T10:00:00Z',operations:2,knownBytes:1,bytes:90,knownItems:2,items:4};
+  const second={...first,bucket:'2026-12-17T11:00:00Z',operations:1,knownBytes:0,bytes:null,knownItems:0,items:null};
+  const rows=connectionWindow([second,{...second,product:'rumo'},first]);
+  const workspace=rows.find(row=>row.product==='workspace')!;const rumo=rows.find(row=>row.product==='rumo')!;
+  assert.equal(workspace.operations,3);assert.equal(workspace.knownBytes,1);assert.equal(workspace.bytes,90);assert.equal(workspace.items,4);
+  assert.equal(workspace.series[0].bucket,first.bucket);assert.equal(rumo.bytes,null);assert.equal(rumo.knownBytes,0);
+});

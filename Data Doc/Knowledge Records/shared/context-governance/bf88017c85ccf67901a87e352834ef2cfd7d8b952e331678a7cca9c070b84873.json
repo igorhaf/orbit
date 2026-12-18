@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "context-governance",
+  "revision": 4,
+  "previousDigest": "76f249c0621f2c53591885eee0960868030c18c7fb215d6428e4674cfafc0741",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-18T16:43:26.268Z",
+  "contentHash": "6e50d8de93354fe7ce6f301075b346b46a8317dd1e08bbeee535de2749e3f2a9",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-editorial-authority-context-governance",
+    "mode": "implementation",
+    "reviewFingerprint": "2adec3bbc9c925f1fff06e6a60a5808e6286730ba1f561c4de98f88a6b6f3768",
+    "reviewedAt": "2026-12-18T16:43:25.122Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "285470f89df29a6e73d1cd208308627408c21c6c3d194a028f128557378169c3",
+    "requirementsHash": "92d98fdd9383964ab18e73cf1f4705fba417421f18d95db6d7abbcbbf87f3b7a",
+    "acceptanceHash": "eb284326e2ba3897a5598054860fa443baa3b71531d7a4544ac54e46720da9f2",
+    "limitationsHash": "8c8e742e0ac0938d0be4d8442a0385546a6eb35e13ccb6c0f47d3dcdd4e1610f",
+    "checks": [
+      {
+        "id": "afd48cbc-b33a-4845-9a6b-26b1af5aa1e8",
+        "evidenceHash": "06b87cf6a4b60a0cff5c1171ec849f4fadf0c962a793ceb31853bfa445cce358",
+        "executedAt": "2026-12-18T16:43:25.114Z",
+        "sourceFingerprint": "eb01da0069729e839cfdc0162c06b3fe8acf49635f4d6648d9ce7d6679afb598",
+        "status": "passed"
+      }
+    ],
+    "commit": "4c274a2d97c5aa6baeffee7241d6900353b03157",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "06b55a254cc4a2b1bda64119d3b59850ff22efa8ee03624f5f3031ccad057221",
+    "runtime": "all-explicit",
+    "commit": "4c274a2d97c5aa6baeffee7241d6900353b03157",
+    "capturedAt": "2026-12-18T16:11:44.382Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-cards/src/cards-dependencies.ts",
+      "hash": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b",
+      "previousHash": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-host.ts",
+      "hash": "cc1410a99f5f23485bc511bbff7ee2f626f9da543f862e2bc09a302c9df2e2a3",
+      "previousHash": "cc1410a99f5f23485bc511bbff7ee2f626f9da543f862e2bc09a302c9df2e2a3",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-builder.ts",
+      "hash": "63a0bedec35c19dcb7831c03650ef40ec86311f2ff99665771ee1e31d8c1b223",
+      "previousHash": "63a0bedec35c19dcb7831c03650ef40ec86311f2ff99665771ee1e31d8c1b223",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-retention.ts",
+      "hash": "3083af82527ebbe16909643c6dc7d4ff92c733a3ae620737e2541af9114507ae",
+      "previousHash": "3083af82527ebbe16909643c6dc7d4ff92c733a3ae620737e2541af9114507ae",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/discovery-editorial-authority.ts",
+      "hash": "41c6aa7008f4023c9e584bfad28da8dee055ecf384717fa1fd38788838e78d09",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/execution/discovery-editorial-observation.ts",
+      "hash": "e32cc7374685ece85892e174877f9ef92dd89bff1125489ecff748f0c701cbb4",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/discovery-editorial-policy-store.ts",
+      "hash": "8229a87dfaa21a0d2a8bdf6595e7bb2f1e36ea85bb271826c7673038b738a5b0",
+      "previousHash": "06d692e0553bbd5cdb8af16fae78e739518f56d258bae70397238982e83843fc",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/discovery-publication-knowledge.ts",
+      "hash": "695e26efee2ab1b27951caea288a3d7658cfb1bba6dbdd563c0962f7f0fa7301",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/execution/discovery-review-application.ts",
+      "hash": "50e7b6eaa524030168ff4baed209eb8936431df11c996d0d6b3698c96969d107",
+      "previousHash": "bdcd936045bebc6266f225cb33233cf81ec1bda62aa9aac0d41bb12e78c5b293",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/discovery-review-repository.ts",
+      "hash": "ccf42bb02f082474cbf828a9c65ad3130854bbfc915876d4cb1ce59b4b27d850",
+      "previousHash": "0b21d376c452a96333ca684df9c5538a4a384ee1821c97f18cd8e19be9286e0b",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "c5e66bd3d29d70ee1e3fd329e980d966e50f347af2bd2899b2741c024a0dddf9",
+      "previousHash": "c5e66bd3d29d70ee1e3fd329e980d966e50f347af2bd2899b2741c024a0dddf9",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-bridge.ts",
+      "hash": "f267f07eb54b70420fc982460a4d1a633952b39706f39d45c9a9b0c6684eb367",
+      "previousHash": "f267f07eb54b70420fc982460a4d1a633952b39706f39d45c9a9b0c6684eb367",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "hash": "351ef08c5a29becc70c3e2e8032add0ec5532631a5ed2f0cefb1fe7740f8aac9",
+      "previousHash": "351ef08c5a29becc70c3e2e8032add0ec5532631a5ed2f0cefb1fe7740f8aac9",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-record-contract.js",
+      "hash": "ae32e8faede227691e44237e5811aba61cadb14577d28a4417b360cdc1cf23da",
+      "previousHash": "ae32e8faede227691e44237e5811aba61cadb14577d28a4417b360cdc1cf23da",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+      "hash": "87838b71b52756c823ebac7a97e9a5ae0d30be6af246b0714583090fed036e8a",
+      "previousHash": "87838b71b52756c823ebac7a97e9a5ae0d30be6af246b0714583090fed036e8a",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/operational-memory.ts",
+      "hash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+      "previousHash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/project-registry.ts",
+      "hash": "26c36a331c1d4b003611db4534a916349d1eca78ab0dbef170dc95cab4a58995",
+      "previousHash": "26c36a331c1d4b003611db4534a916349d1eca78ab0dbef170dc95cab4a58995",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/knowledge-retention.ts",
+      "hash": "d9a016759cb3bc9037354f9ebb44bf346bdeeedbc2b0db87f51b33453968aaf3",
+      "previousHash": "d9a016759cb3bc9037354f9ebb44bf346bdeeedbc2b0db87f51b33453968aaf3",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json",
+      "hash": "c586cb710899e55ab8815e19e3a3deed2d262a95bbe83d59383cb9b18539eaf3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
+      "hash": "dbb004571ca06691d1e23d3826608033123cee64cb31224b3a1d12206aa20e9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
+      "hash": "4c6fa1ece95628180e63011652e6d5673cda2b38c39e850c015e60b071a05fe9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json",
+      "hash": "68c2a3cbd6d6ed22c6ec3d474a42f54e41f448e1e0f5aac54536e2d88088206c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_GATE_RECEIPT.json",
+      "hash": "96dff5f60a93dab18c60a0e2a3471049300279ce5c0b1dae8f97383c84bb70ba"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+      "hash": "e53cd42a4cc3382a9051ec7f62932754e620931fb1895c4cb625a827c5a83860"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_FUNCTIONAL_KR_RECEIPT.json",
+      "hash": "88a65601ceffe0c24586935d53709fd5e832924f93aa6fb3c0a7b190673079c0"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_GATE_RECEIPT.json",
+      "hash": "2e6e03237f8b7396322f8a412d97070a51c25a77c8996d4ace7014bbf4f6a210"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
+      "hash": "ab2aa1157b8c10c7bd1f22f5f0e7559a2efa72d873803d2c904a1c76deb303ee"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_GATE_RECEIPT.json",
+      "hash": "7cf6ecd148e5b93763e7e437676ead72aa1eb78ce88dc672bc48141e2b4f91c4"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_KR_RECEIPT.json",
+      "hash": "445f0d96a03cf89e366b0d81b3117819bfbca324d13c6ae8d66195570b7e4e00"
+    }
+  ],
+  "statements": [
+    "O Project Registry observa cada documento uma vez, cataloga referências com metadados, versão e dependências autorizadas e expõe os candidatos de conhecimento por consulta explícita. Registros revisados indisponíveis são sinalizados sem entregar seus textos.",
+    "A revalidação de Cards usa uma consulta autorizada em lote, preservando escopo, disponibilidade e versão. Regras e conhecimento explícitos respeitam permissões requeridas, e a consulta de conhecimento do Card verifica permissões atuais.",
+    "A política compartilhada de retenção limita a memória operacional às seis referências anteriores autorizadas e expira cache vetorial sem uso por 30 dias. As evidências são imutáveis e revisões aprovadas conservam histórico. O teste PostgreSQL verificou expiração repetível e proteção das evidências.",
+    "A recuperação de catálogo usa o registro funcional vigente do runtime, valida o hash das fontes e anexa a proveniência da revisão às leituras do Bridge. Forge e Workspace têm política ativa; testes com fontes reais e autorização isolada comprovam compatibilidade de Rumo e Gastro. Escopo estrangeiro e fonte alterada são rejeitados.",
+    "O provedor de Cards composto no Workspace observa as revisões, critérios da faceta, referências históricas de execução e dependências transitivas autorizadas. As referências entre produtos conservam identidade e revisão, com corpos no escopo de origem. A rota Workspace retornou duas fontes de demanda e uma relação; fixture isolada comprovou recuperação, impacto, ciclo contextual, escopo, orçamento e revogação.",
+    "Em PostgreSQL isolado, Journal, política e avaliação ativas, aprovação independente, publicação idempotente e seleção lexical aprovada formam um fluxo completo. A publicação perde sua elegibilidade vigente se a fonte, revisão, política ou aprovação mudar, com histórico preservado. Armazenamento provisionado nos hosts IA, composição autenticada e consumo operacional ainda pendentes."
+  ],
+  "digest": "bf88017c85ccf67901a87e352834ef2cfd7d8b952e331678a7cca9c070b84873"
+}

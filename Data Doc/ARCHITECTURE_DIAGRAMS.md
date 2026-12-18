@@ -196,6 +196,7 @@ flowchart LR
   card_succession["Sucessão de demandas\n(partial)"]
   context_graph["Context Graph\n(partial)"]
   knowledge_impact["Impacto de fontes de conhecimento\n(implemented)"]
+  pcr["Project Context Registry\n(partial)"]
   diff["Diff Analyzer\n(partial)"]
   knowledge_records["Registros versionados de conhecimento\n(implemented)"]
   gate["Integration Gate\n(partial)"]
@@ -214,6 +215,8 @@ flowchart LR
   cvm --> card_succession
   card_succession --> pce
   context_graph --> knowledge_impact
+  card_dependencies --> pcr
+  pcr --> context_graph
   diff --> pce
   knowledge_records --> pce
   pce --> gate
@@ -237,6 +240,7 @@ flowchart LR
   class card_succession partial
   class context_graph partial
   class knowledge_impact implemented
+  class pcr partial
   class diff partial
   class knowledge_records implemented
   class gate partial
@@ -260,7 +264,7 @@ flowchart LR
   context_retention["Knowledge Retention\n(implemented)"]
   semantic["Semantic Retrieval\n(partial)"]
   discovery_journal["Discovery Journal\n(implemented)"]
-  discovery_review["Discovery Review\n(partial)"]
+  discovery_review["Discovery Review\n(implemented)"]
   pcr --> ce
   ce --> cc
   cc --> manifest
@@ -276,6 +280,7 @@ flowchart LR
   context_retention --> semantic
   manifest --> discovery_journal
   discovery_journal --> discovery_review
+  discovery_review --> oke
   classDef implemented fill:#dcfff1,stroke:#22a06b,color:#172b4d
   classDef partial fill:#fff7d6,stroke:#f5cd47,color:#172b4d
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
@@ -292,7 +297,7 @@ flowchart LR
   class context_retention implemented
   class semantic partial
   class discovery_journal implemented
-  class discovery_review partial
+  class discovery_review implemented
 ```
 
 ## Hybrid RAG, Versioned RAG e GraphRAG
@@ -308,6 +313,8 @@ flowchart LR
   versioned["Versioned RAG\n(partial)"]
   context_graph["Context Graph\n(partial)"]
   graph["GraphRAG\n(partial)"]
+  card_dependencies["Cards Dependency Store\n(partial)"]
+  pcr["Project Context Registry\n(partial)"]
   index --> lexical
   lexical --> hybrid
   hybrid --> ce
@@ -317,6 +324,8 @@ flowchart LR
   versioned --> ce
   context_graph --> graph
   graph --> hybrid
+  card_dependencies --> pcr
+  pcr --> context_graph
   classDef implemented fill:#dcfff1,stroke:#22a06b,color:#172b4d
   classDef partial fill:#fff7d6,stroke:#f5cd47,color:#172b4d
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
@@ -329,6 +338,8 @@ flowchart LR
   class versioned partial
   class context_graph partial
   class graph partial
+  class card_dependencies partial
+  class pcr partial
 ```
 
 ## Agent Registry e resolução
@@ -535,6 +546,11 @@ flowchart LR
   git["Git / Releases\n(partial)"]
   manifest["Context Manifest\n(implemented)"]
   tests_evidence["Testes e evidências\n(implemented)"]
+  card_dependencies["Cards Dependency Store\n(partial)"]
+  pcr["Project Context Registry\n(partial)"]
+  context_graph["Context Graph\n(partial)"]
+  discovery_journal["Discovery Journal\n(implemented)"]
+  discovery_review["Discovery Review\n(implemented)"]
   workspace_cards --> kr
   kr --> knowledge_records
   knowledge_records --> oke
@@ -544,6 +560,12 @@ flowchart LR
   git --> kr
   manifest --> oke
   tests_evidence --> kr
+  card_dependencies --> pcr
+  pcr --> context_graph
+  context_graph --> ce
+  discovery_journal --> discovery_review
+  discovery_review --> oke
+  oke --> pcr
   classDef implemented fill:#dcfff1,stroke:#22a06b,color:#172b4d
   classDef partial fill:#fff7d6,stroke:#f5cd47,color:#172b4d
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
@@ -557,6 +579,11 @@ flowchart LR
   class git partial
   class manifest implemented
   class tests_evidence implemented
+  class card_dependencies partial
+  class pcr partial
+  class context_graph partial
+  class discovery_journal implemented
+  class discovery_review implemented
 ```
 
 ## OAM e telemetria
@@ -581,7 +608,7 @@ flowchart LR
   cc["Context Compiler\n(implemented)"]
   memory["Memory Engine\n(partial)"]
   discovery_journal["Discovery Journal\n(implemented)"]
-  discovery_review["Discovery Review\n(partial)"]
+  discovery_review["Discovery Review\n(implemented)"]
   dsr["Desired State Reconciler\n(partial)"]
   semantic["Semantic Retrieval\n(partial)"]
   psr["Project State Registry\n(implemented)"]
@@ -637,7 +664,7 @@ flowchart LR
   class cc implemented
   class memory partial
   class discovery_journal implemented
-  class discovery_review partial
+  class discovery_review implemented
   class dsr partial
   class semantic partial
   class psr implemented
@@ -678,6 +705,8 @@ flowchart LR
   workspace["Workspace\n(implemented)"]
   card_dependencies["Cards Dependency Store\n(partial)"]
   dependency_snapshot["Snapshot transitivo de dependências\n(implemented)"]
+  context_graph["Context Graph\n(partial)"]
+  graph["GraphRAG\n(partial)"]
   workspace_cards --> cvm
   cvm --> psr
   psr --> pce
@@ -706,6 +735,9 @@ flowchart LR
   validation --> kr
   card_dependencies --> dependency_snapshot
   dependency_snapshot --> orchestrator
+  card_dependencies --> pcr
+  pcr --> context_graph
+  context_graph --> graph
   classDef implemented fill:#dcfff1,stroke:#22a06b,color:#172b4d
   classDef partial fill:#fff7d6,stroke:#f5cd47,color:#172b4d
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
@@ -735,6 +767,8 @@ flowchart LR
   class workspace implemented
   class card_dependencies partial
   class dependency_snapshot implemented
+  class context_graph partial
+  class graph partial
 ```
 
 ## Fluxo anexo 1 · Camadas
@@ -793,6 +827,8 @@ flowchart LR
   pcr["Project Context Registry\n(partial)"]
   knowledge_records["Registros versionados de conhecimento\n(implemented)"]
   knowledge_record_host["Recuperação de registros no contexto\n(implemented)"]
+  card_dependencies["Cards Dependency Store\n(partial)"]
+  discovery_review["Discovery Review\n(implemented)"]
   git --> oke
   oke --> memory
   memory --> ce
@@ -813,6 +849,9 @@ flowchart LR
   pcr --> cc
   knowledge_records --> knowledge_record_host
   knowledge_record_host --> ce
+  card_dependencies --> pcr
+  pcr --> context_graph
+  discovery_review --> oke
   classDef implemented fill:#dcfff1,stroke:#22a06b,color:#172b4d
   classDef partial fill:#fff7d6,stroke:#f5cd47,color:#172b4d
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
@@ -833,6 +872,8 @@ flowchart LR
   class pcr partial
   class knowledge_records implemented
   class knowledge_record_host implemented
+  class card_dependencies partial
+  class discovery_review implemented
 ```
 
 ## Fluxo anexo 3 · Resolução e execução

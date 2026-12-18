@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T17:10:00.507311+00:00",
+  "status": "validated",
+  "baseline": "4c274a2d97c5aa6baeffee7241d6900353b03157",
+  "versions": {
+    "core": "1.19.127",
+    "ui": "1.4.152",
+    "coreApi": {
+      "version": "1.0.1",
+      "pluginApiVersion": 1,
+      "releaseFormat": 1
+    }
+  },
+  "sourceHashes": {
+    "packages/orbit-core/src/access/access-engine.ts": "8448f28b1c3d8f8ba60760ab087716e977416a395bce7989ce3ed94710aff9ca",
+    "packages/orbit-core/src/access/editorial-permissions.ts": "ab92b9d0ff5cbfefd3f9612daa6b4487a87b9014ea71c564245440f1124291d0",
+    "packages/orbit-core/src/boards/legacy-collection-board-policy.ts": "cca4d130dc2c2d3c93695a15e7576b798692b78031de7bbd5f8484623dc6f322",
+    "packages/orbit-core/src/workspaces/workspaces.plugin.ts": "5ec5961b0fef7a212c84823eacded3f54a2d1877bf93a7d128b40bb6c07eab5d",
+    "packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts": "1261d8a6d9462be309a32d279854154776b6933420e56e070380509108ba941f",
+    "packages/orbit-core/src/plugins/records/records.service.ts": "5054bcd0e1ae8b5240357af4b1ffc952825746d262668a16fefd3646406b070a",
+    "packages/orbit-core/src/plugins/vault/vault.plugin.ts": "64929e20c66016a29afc752a4a58c26341b6a7bfa1f32cccb5c000110fc58013",
+    "packages/orbit-core/src/execution/discovery-review-access-host.ts": "bc19eca407f45bc897f61271e3403510bf3a15a427c4abe92e79208daff8def5",
+    "packages/orbit-core/src/execution/discovery-review-runtime.ts": "45e9fbbf470a74fd6375ba13919f1d7b7fba4eb00855d3be7aea92f251609b6c",
+    "packages/orbit-core/src/execution/discovery-review-application.ts": "eaa242225b2c363786b5c7da4910c3c842676a1e47394ffa5c2ea9885512c98f",
+    "packages/orbit-core/src/execution/discovery-editorial-policy-store.ts": "191f40633bfd8cb636d3748e55c55da916c1d478f89babc6eccb6fb19829d34c",
+    "packages/orbit-core/src/execution/discovery-publication-knowledge.ts": "62710edacafd18e325ac4f163df2317464ace4dd2d7349384731d2250a840fd1",
+    "packages/orbit-core/src/execution/discovery-review-repository.spec.ts": "fa5c6ed43ecf6b98b2ecd6f9ca7f3ca444d8a561aa50da3994e5471a45f9b029",
+    "tools/orbit/discovery-review-authority.postgres.test.mjs": "29c4e7175617fad8c2e4bb39db5cd9b2d32bd66f615920831e7d8c37a9fe80de",
+    "tools/orbit/core-environment.mjs": "fab7fa5db4946da3872937005c958296c93015a926580844b4783f55e2d33105",
+    "forge/app/apps/api/src/main.ts": "f158361386621307649da9fb2b1b8324c2fe914950011cdb942e529b81371d45",
+    "workspace/app/apps/api/src/main.ts": "19c223226eb3bb7435f8a52bbc7f7e5258ee0696dd35b77b80ff94bf1790a60f",
+    "products/rumo/app/apps/api/src/main.ts": "b6bd45ababeb3cd2143569f5744db51fc71072ec151789cadc94524fb0bf005c",
+    "orbit.workspace.json": "a057057b5736b2e85c74131df4b9b473e49f48c12d41c414efafbe1edb0a5d73",
+    "packages/orbit-core/scaffold/product-manifest.json": "010b27fcc75f7a39ea603785b0ea336246fc6d0884c1b94ea3499bd51ed7779b"
+  },
+  "artifactHashes": {
+    "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json": "5d8e0cbb5e935d9e86dc40c2d4cfc30f2cc528f93cca0ccb2fddf77e8e0ac24f",
+    "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json": "200b734466fb4a636d1b73c737186ade076bed686b7383d102c8b450fec2c24a",
+    "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json": "e53cd42a4cc3382a9051ec7f62932754e620931fb1895c4cb625a827c5a83860",
+    "Data Doc/Functional Catalog/dev/catalog.json": "b03e2d17d4f0cc30ed9c81080086e006cc55561280e4f952c81463886942c09b",
+    "Data Doc/Functional Catalog/dev/overview.md": "a997b949d0320d07b6e9565119a3eea39298fe37c5ab5074d5854f38a3d627a8",
+    "Data Doc/Functional Catalog/dev/rules.json": "955ac88b269a8134e5ad89565503887400c8dd1bb96fcea1bd7a00d4e42501be",
+    "Data Doc/Functional Catalog/prod/catalog.json": "ae80321f964a134cbfb88be041deef48890232c889a561c147f1f697c6d8c672",
+    "Data Doc/Functional Catalog/prod/overview.md": "f422ef043b7f8294b873f3d160f4b6f6999b2688bbcd06ca52ad960cd08671ff",
+    "Data Doc/Functional Catalog/prod/rules.json": "f79c8ee93da81f3d573a443e304b78a2cc03478789313e05ca34053b29b4839a",
+    "Data Doc/Functional Catalog/rumo/catalog.json": "771a81c48fa58a1b03b4195e68f5e36699ac871a6c6621756b09ebf0f3b38af8",
+    "Data Doc/Functional Catalog/rumo/overview.md": "1f88300320ac42c5478f49c89fa6006fe7e4244c0262140ab96ceed2f6d87914",
+    "Data Doc/Functional Catalog/rumo/rules.json": "74cbc1aa972c4caffb4d0baa9089a617b3bddd4c2d6b17d266e324f3c34a4b5e",
+    "Data Doc/Functional Catalog/gastro-oceanica/catalog.json": "2443320a1e9bf5099f13e7ae6b11d6f746ace4a6082d80f31ae946aec73a3b5e",
+    "Data Doc/Functional Catalog/gastro-oceanica/overview.md": "599ff9a761f465e65b0625075e8e5f3fc1b508d3432c1f48ac4d7da6e87559e7",
+    "Data Doc/Functional Catalog/gastro-oceanica/rules.json": "eeca5f6af62de43127f6338abbc51ac187cd5cff4f967d54b6e29abb36f76eee",
+    "Data Doc/GOAL_001_EDITORIAL_RUNTIME_CONTRACT_INVENTORY_EVIDENCE.json": "99235b11e14f2714fe38d600752fc07f096398535cc2616a31834fe9fee3833b",
+    "Data Doc/GOAL_001_EDITORIAL_RUNTIME_FUNCTIONAL_KR_RECEIPT.json": "87b6af5a397cbb5615c9776a8bafb82637877d5b52074241879ff79b39d402fc"
+  },
+  "nativeProof": {
+    "evidenceReferences": 3,
+    "uniqueSourcesPerObservation": 1,
+    "postgresVersion": "180007",
+    "isolated": true,
+    "independentApproval": true,
+    "policyActivation": true,
+    "policyConflict": true,
+    "explicitPublication": true,
+    "idempotency": true,
+    "metadataTelemetry": true,
+    "authenticatedGuard": true,
+    "hostController": true,
+    "groupScope": true,
+    "history": true,
+    "lexicalRetrieval": true,
+    "compiler": true,
+    "staleEvidenceRejected": true,
+    "fileDriftRejected": true,
+    "revokedPolicyRejected": true,
+    "changedPolicyRejected": true,
+    "withdrawalRetainsHistory": true,
+    "scopeRejected": true
+  },
+  "legacyRegressions": {
+    "passed": 58,
+    "failed": 0,
+    "skipped": 0
+  },
+  "liveRoutes": [
+    {
+      "runtime": "dev",
+      "health": 200,
+      "route": 403,
+      "code": "review_forbidden",
+      "unauthenticated": 401
+    },
+    {
+      "runtime": "prod",
+      "health": 200,
+      "route": 403,
+      "code": "review_forbidden",
+      "unauthenticated": 401
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "health": 200,
+      "route": 404,
+      "code": null,
+      "unauthenticated": 404
+    },
+    {
+      "runtime": "rumo",
+      "health": 200,
+      "route": 403,
+      "code": "review_forbidden",
+      "unauthenticated": 401
+    }
+  ],
+  "routeInventory": [
+    {
+      "runtime": "dev",
+      "routes": 644,
+      "cases": 2018,
+      "editorialMethods": 13,
+      "editorialCases": 13,
+      "unsupported": 0,
+      "unresolved": 0
+    },
+    {
+      "runtime": "prod",
+      "routes": 680,
+      "cases": 1487,
+      "editorialMethods": 13,
+      "editorialCases": 13,
+      "unsupported": 0,
+      "unresolved": 0
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "routes": 628,
+      "cases": 1385,
+      "editorialMethods": 0,
+      "editorialCases": 0,
+      "unsupported": 0,
+      "unresolved": 0
+    },
+    {
+      "runtime": "rumo",
+      "routes": 722,
+      "cases": 1571,
+      "editorialMethods": 13,
+      "editorialCases": 13,
+      "unsupported": 0,
+      "unresolved": 0
+    }
+  ],
+  "functionalCatalog": {
+    "operation": "functional-catalog-verification",
+    "readOnly": true,
+    "ok": true,
+    "observations": [
+      {
+        "runtime": "dev",
+        "fingerprint": "cd600f9f68eea8b5a321279a7d6aa81bcdd8e5f19c51899d94639a6e4d808663",
+        "capturedAt": "2026-12-18T17:05:13.202Z",
+        "plugins": 62,
+        "reviewedRules": 6,
+        "staleRules": 0,
+        "chunks": 160,
+        "overviewBytes": 41276,
+        "sourceHashesVerified": 75
+      },
+      {
+        "runtime": "prod",
+        "fingerprint": "82b504c2e680863c09d803fd6d1a7a080b4f74e262ae175ddc09bfccdf93af07",
+        "capturedAt": "2026-12-18T17:05:13.245Z",
+        "plugins": 35,
+        "reviewedRules": 7,
+        "staleRules": 0,
+        "chunks": 108,
+        "overviewBytes": 26319,
+        "sourceHashesVerified": 54
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "fingerprint": "e70b14edd1ce77294d11776caa4df387d5c6aaf48b967be4701ec53a0f2ea8e7",
+        "capturedAt": "2026-12-18T17:05:13.283Z",
+        "plugins": 31,
+        "reviewedRules": 6,
+        "staleRules": 0,
+        "chunks": 115,
+        "overviewBytes": 35628,
+        "sourceHashesVerified": 45
+      },
+      {
+        "runtime": "rumo",
+        "fingerprint": "192cfc6c80579ff43912b092c6437469b72206e609c52071f4d94211acff59d7",
+        "capturedAt": "2026-12-18T17:05:13.314Z",
+        "plugins": 37,
+        "reviewedRules": 7,
+        "staleRules": 0,
+        "chunks": 112,
+        "overviewBytes": 28208,
+        "sourceHashesVerified": 57
+      }
+    ],
+    "sourceEvidence": {
+      "references": 231,
+      "uniqueReads": 127
+    }
+  },
+  "preflight": {
+    "runtimeHealth": {
+      "status": "aligned",
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "authority": "local-http-authenticated-catalog-read-only-db"
+    },
+    "runtimeOwnership": {
+      "reviewed": 51,
+      "pending": 0
+    },
+    "databaseIsolation": {
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "status": "distinct",
+      "observedCount": 4
+    }
+  },
+  "gateReceipt": "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+  "efficiency": {
+    "fixtureTemporaryMode": "git-isolated-temp",
+    "initialFailedBridgeTests": 7,
+    "retryFailedBridgeTests": 0,
+    "uniqueEvidenceSources": 1,
+    "evidenceReferences": 3,
+    "observedModelCalls": 0,
+    "indexReusedPreviousCheckpoint": 4781,
+    "indexTotalPreviousCheckpoint": 4887
+  },
+  "limitations": [
+    "O fluxo positivo completo foi executado em PostgreSQL descartável com credenciais/atores sintéticos e um arquivo real do fixture. Nos bancos de produto, o Journal conserva sua configuração de captura desativada e não há propostas para publicar.",
+    "Publicações exigem a política de privacidade vigente do Journal e revisão editorial independente. As permissões novas são explícitas e nenhum papel operacional foi alterado.",
+    "O conhecimento de publicações é recuperado somente pelos hosts de IA autorizados; Gastro mantém a composição sem IA. A eficácia em uso real depende das descobertas e avaliações de cada projeto.",
+    "Os locks de autorização protegem alterações concorrentes de RBAC, Grupo e recursos. O custo de alta concorrência ainda deve ser medido."
+  ],
+  "functionalReviewReceipt": "Data Doc/GOAL_001_EDITORIAL_RUNTIME_FUNCTIONAL_KR_RECEIPT.json",
+  "coverage": {
+    "validated": 87,
+    "total": 104,
+    "remaining": 17,
+    "predominantlyDeterministic": 11,
+    "conditionalCoveragePercent": 94.2
+  }
+}

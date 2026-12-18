@@ -1,4 +1,4 @@
-import {HttpException,Inject,Injectable} from '@nestjs/common';
+import {HttpException,Inject,Injectable,Optional} from '@nestjs/common';
 import {mkdir,readdir,realpath,stat,writeFile,rename,unlink} from 'node:fs/promises';
 import {isAbsolute,join,relative,resolve,sep,parse as parsePath} from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
@@ -11,6 +11,7 @@ import {orbitContextRuntime,orbitArchitecturePrompt} from '../orbit-architecture
 import {canExposeProjectResourceKind} from './runtime-code-policy';
 import {assertCurrentKnowledgeRecordSource,readScopedKnowledgeResource} from './knowledge-record-host';
 import {agentResolutionPolicy} from './agent-resolution-policy';
+import type {KnowledgeRelation} from './knowledge-graph';
 
 export function parseYaml(text:string):Record<string,unknown>{
   if(text.length>64000)throw new Error('Configuração excede 64 KB.');
@@ -29,10 +30,23 @@ export const stringList=(value:unknown,name:string):string[]=>{if(value===undefi
 type ResourceObservation={resource:Resource;rawHash:string;logicalPath:string;permissions:string[];dependencies:string[]};
 export type Project={id:string;name:string;root:string;resourcesRoot:string;config:Record<string,unknown>;resources:Resource[];resourceObservations?:ResourceObservation[];resourceObservationOwner?:string;warnings:string[];contextWarnings?:string[];authorizationRoot?:string;configObservation?:{logicalPath:string;hash:string|null}};
 export type ContextSelectionScope={workspaceId?:string|null};
+export const PROJECT_KNOWLEDGE_PROVIDER='ORBIT_PROJECT_KNOWLEDGE_PROVIDER';
+export type DemandKnowledgeIdentity={cardId:string;cardRevision:number};
+export type ProjectKnowledgeCapture={
+  sources:{source:Omit<ContextSource,'schemaVersion'|'scope'|'ownerId'|'observedAt'|'origin'|'provenance'>;text:string;provenance?:ContextSource['provenance']}[];
+  relations:KnowledgeRelation[];
+};
+/** The product owns domain access and source material. Core binds the returned
+ * observations to the authorized project and execution demand. */
+export type ProjectKnowledgeProvider={
+  id:string;
+  capture(input:DemandKnowledgeIdentity&{projectId:string;actorId:string;workspaceId:string|null;limit:number}):Promise<ProjectKnowledgeCapture>;
+};
+
 
 @Injectable()
 export class ProjectRegistry {
-  constructor(@Inject(Db) private db:Db){}
+  constructor(@Inject(Db) private db:Db,@Optional() @Inject(PROJECT_KNOWLEDGE_PROVIDER) private knowledgeProvider?:ProjectKnowledgeProvider){}
   async list(user:string){return this.db.query('SELECT id,name,local_path FROM ai_projects WHERE owner_id=$1 ORDER BY name',[user])}
   async get(id:string,user:string):Promise<Project>{
     const row=await this.db.one('SELECT id,name,local_path FROM ai_projects WHERE id=$1 AND owner_id=$2',[id,user]);
@@ -135,6 +149,27 @@ export class ProjectRegistry {
     if(project.configObservation&&(project.configObservation.logicalPath!==path||project.configObservation.hash!==(observed.source.provenance?.rawHash??null)))throw new Error('A configuração do projeto mudou durante a composição do contexto.');
     return {...observed.source,id:'project:configuration',contentHash:observed.text===null?null:hashContextValue(project.config),provenance:{...observed.source.provenance,effectiveHash:hashContextValue(project.config)}};
   }
+  async contributedKnowledge(project:Project,user:string,scope:ContextSelectionScope,demand:DemandKnowledgeIdentity,limit:number){
+    const provider=this.knowledgeProvider;
+    if(!provider||limit===0)return {sources:[],relations:[]} as {sources:{source:ContextSource;text:string}[];relations:KnowledgeRelation[]};
+    if(!Number.isSafeInteger(demand.cardRevision)||demand.cardRevision<1||!Number.isSafeInteger(limit)||limit<0||limit>60)throw new Error('Limite ou identidade de conhecimento inválida.');
+    const capture=await provider.capture({...demand,projectId:project.id,actorId:user,workspaceId:scope.workspaceId??null,limit});
+    if(capture.sources.length>limit||new Set(capture.sources.map(item=>item.source.id)).size!==capture.sources.length||capture.sources.some(item=>item.source.availability!=='available'||item.source.contentHash!==hashContextText(item.text)||!item.source.version))throw new Error('Contribuição de conhecimento inválida.');
+    const sources=capture.sources.map(item=>({text:item.text,source:this.contextSource(project,user,scope,{...item.source,origin:'product_knowledge',provenance:{...item.provenance,knowledgeProvider:provider.id,demandCardId:demand.cardId,demandCardRevision:demand.cardRevision,demandSourceLimit:limit}})}));
+    return {sources,relations:capture.relations};
+  }
+  private async contributedSelection(project:Project,user:string,scope:ContextSelectionScope,source:ContextSource){
+    const captured=source.provenance;
+    if(!this.knowledgeProvider||captured?.knowledgeProvider!==this.knowledgeProvider.id||typeof captured.demandCardId!=='string'||typeof captured.demandCardRevision!=='number'||typeof captured.demandSourceLimit!=='number')throw new Error('Provedor de conhecimento indisponível.');
+    return this.contributedKnowledge(project,user,scope,{cardId:captured.demandCardId,cardRevision:captured.demandCardRevision},captured.demandSourceLimit);
+  }
+  async readContributedKnowledge(project:Project,user:string,scope:ContextSelectionScope,source:ContextSource){
+    await this.revalidateSelection(project,user,[],scope);
+    const capture=await this.contributedSelection(project,user,scope,source);
+    const found=capture.sources.find(item=>item.source.id===source.id);
+    if(!found)throw new Error('Fonte de conhecimento indisponível.');
+    return {...found,source:{...found.source,required:source.required,selectionReason:source.selectionReason}};
+  }
   // Re-resolve only the selected resources. Historical hashes never grant access.
   async revalidateSelection(project:Project,user:string,sources:ContextSource[],scope:ContextSelectionScope={}):Promise<ContextSource[]>{
     const row=await this.db.one('SELECT id,name,local_path FROM ai_projects WHERE id=$1 AND owner_id=$2',[project.id,user]);
@@ -149,14 +184,22 @@ export class ProjectRegistry {
         const card=cardById.get(source.resourceId);
         observed[index]=!card||card.workspace_id!==(scope.workspaceId??null)?{...source,availability:'unavailable',contentHash:null}:{...source,availability:Number.isSafeInteger(card.card_revision)?'available':'unverified',version:Number.isSafeInteger(card.card_revision)?String(card.card_revision):null,contentHash:hashContextValue({title:redact(card.title),description:redact(card.description)})};
       }else if(source.origin==='host_architecture')observed[index]={...source,contentHash:hashContextText(orbitArchitecturePrompt)};
-      else if(source.origin!=='project_file'&&source.origin!=='project_document')observed[index]={...source,availability:'unverified'};
+      else if(source.origin!=='project_file'&&source.origin!=='project_document'&&source.origin!=='product_knowledge')observed[index]={...source,availability:'unverified'};
     }
     return observed;
   }
   async observeSelection(project:Project,user:string,sources:ContextSource[],scope:ContextSelectionScope={}):Promise<ContextSource[]>{
-    const observed:ContextSource[]=[];
+    const observed:ContextSource[]=[],contributed=new Map<string,Awaited<ReturnType<ProjectRegistry['contributedSelection']>>>();
     for(const source of sources){
       if(source.scope.runtimeId!==orbitContextRuntime||source.scope.projectId!==project.id||source.scope.actorId!==user||source.ownerId!==user||source.scope.workspaceId!==(scope.workspaceId??null))throw new Error('Escopo de fonte de contexto incompatível.');
+      if(source.origin==='product_knowledge'){
+        const key=JSON.stringify([source.provenance?.knowledgeProvider,source.provenance?.demandCardId,source.provenance?.demandCardRevision,source.provenance?.demandSourceLimit]);
+        let capture=contributed.get(key);
+        if(!capture){capture=await this.contributedSelection(project,user,scope,source);contributed.set(key,capture);}
+        const current=capture.sources.find(item=>item.source.id===source.id);
+        observed.push(current?{...current.source,required:source.required,selectionReason:source.selectionReason}:{...source,availability:'unavailable',contentHash:null});
+        continue;
+      }
       if(source.origin!=='project_file'&&source.origin!=='project_document'){observed.push(source);continue}
       if(!source.logicalPath)throw new Error('Fonte de contexto sem caminho lógico.');
       try{

@@ -1,17 +1,17 @@
 import {canonicalContextJson,hashContextValue,hashContextText,type ContextManifest,type ContextObject,type ContextSource,type ContextManifestIdentity} from './context-manifest';
-import {ProjectRegistry,type Project,stringList} from './project-registry';
+import {ProjectRegistry,type Project,type DemandKnowledgeIdentity,stringList} from './project-registry';
 import {redactContext} from './security';
 import {compilerPolicyForManifest} from './context-compiler-host';
 import type {ContextCompilerPolicy} from './context-compiler';
 import {defaultKnowledgeRetrievalPolicy,type KnowledgeCandidate,type KnowledgeRetrievalPolicy,type SemanticSelection,type SemanticRanker,ProjectKnowledgeRetriever,knowledgeQueryFromCard,knowledgeCompileInputs,knowledgeRetrievalMetadata} from './knowledge-retrieval';
 import {assertFunctionalCatalogScope,assertKnowledgeRecordReference,functionalCatalogDirectory,isKnowledgeReferencePath,readCurrentKnowledgeRecord} from './knowledge-record-host';
 import type {Db} from '../db';
-import {ORBIT_EMBEDDING_MODEL,OrbitEmbeddingsService} from '../plugins/ai/embeddings';
+import {embeddingModelKnown,OrbitEmbeddingsService} from '../plugins/ai/embeddings';
 import {OrbitKnowledgeRetrievalService} from '../plugins/ai/knowledge-retrieval';
 import {orbitContextRuntime} from '../orbit-architecture';
 import {buildKnowledgeGraph,knowledgeRelationKinds,traverseKnowledgeGraph,type KnowledgeGraph,type KnowledgeRelation} from './knowledge-graph';
 
-export type KnowledgeHostOptions={projects:ProjectRegistry;project:Project;user:string;workspaceId?:string|null;permissions:string[];signal?:AbortSignal};
+export type KnowledgeHostOptions={projects:ProjectRegistry;project:Project;user:string;workspaceId?:string|null;permissions:string[];signal?:AbortSignal;demand?:DemandKnowledgeIdentity};
 export type KnowledgeCandidateCatalog={schemaVersion:1;policyId:'orbit-knowledge-catalog/1';policyHash:string;catalogHash:string;candidates:KnowledgeCandidate[];graph?:KnowledgeGraph;semanticSourceIds?:string[];unavailableReviewedRecords?:string[]};
 const active=(signal?:AbortSignal)=>{if(signal?.aborted)throw new Error('Preparação do conhecimento interrompida.');};
 const semantic=(source:ContextSource)=>Object.fromEntries(Object.entries(source).filter(([key])=>key!=='observedAt'));
@@ -110,12 +110,17 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
    references.set('file:'+path,overviewSource.id);
   }
  }
+ await projects.configurationSource(project,user,scope);active(signal);
+ const observed=await projects.revalidateSelection(project,user,candidates.map(c=>c.source),scope);active(signal);
+ if(canonicalContextJson(observed.map(semantic))!==canonicalContextJson(candidates.map(c=>semantic(c.source))))throw new Error('Uma fonte candidata mudou durante a preparação do conhecimento.');
+ // Domain providers capture current authorized material directly. A new capture
+ // at the result boundary checks all returned and omitted domain candidates.
+ const contributed=options.demand?await projects.contributedKnowledge(project,user,scope,options.demand,Math.max(1,defaultKnowledgeRetrievalPolicy().maxCandidates-candidates.length)):{sources:[],relations:[]};
+ active(signal);
+ for(const item of contributed.sources)candidates.push({...item,authorizationPolicy:configured.id+':'+policyHash});
  const ordered=candidates.sort((a,b)=>a.source.id<b.source.id?-1:a.source.id>b.source.id?1:0);
  if(new Set(ordered.map(c=>c.source.id)).size!==ordered.length)throw new Error('Candidato de conhecimento ambíguo.');
- await projects.configurationSource(project,user,scope);active(signal);
- const observed=await projects.revalidateSelection(project,user,ordered.map(c=>c.source),scope);active(signal);
- if(canonicalContextJson(observed.map(semantic))!==canonicalContextJson(ordered.map(c=>semantic(c.source))))throw new Error('Uma fonte candidata mudou durante a preparação do conhecimento.');
- const relations:KnowledgeRelation[]=[];
+ const relations:KnowledgeRelation[]=[...contributed.relations];
  for(const relation of configured.relations??[]){const from=references.get(relation.from),to=references.get(relation.to);if(from&&to)relations.push({...relation,from,to});}
  // Reviewed records already bind their source paths to hashes. Relate only those also authorized in this catalog.
  for(const [recordId,paths] of configured.graph||configured.relations?.length?reviewedSources:[]){
@@ -137,12 +142,12 @@ export function semanticSelectionForManifest(manifest:ContextManifest|null|undef
  const metadata=manifest?.configuration.knowledgeRetrieval;
  const captured=metadata&&typeof metadata==='object'&&!Array.isArray(metadata)?metadata.semantic:undefined;
  if(captured===undefined)return null;
- if(!captured||typeof captured!=='object'||Array.isArray(captured)||captured.schemaVersion!==1||captured.model!==ORBIT_EMBEDDING_MODEL)throw new Error('Captura semântica inválida.');
+ if(!captured||typeof captured!=='object'||Array.isArray(captured)||captured.schemaVersion!==1||!embeddingModelKnown(captured.model))throw new Error('Captura semântica inválida.');
  return captured as unknown as SemanticSelection;
 }
 function semanticRanker(db:Db,scope:ContextManifestIdentity):SemanticRanker{
- const service=new OrbitKnowledgeRetrievalService(db,new OrbitEmbeddingsService());
- return {model:ORBIT_EMBEDDING_MODEL,rank:async(query,candidates)=>{
+ const embeddings=new OrbitEmbeddingsService(),service=new OrbitKnowledgeRetrievalService(db,embeddings);
+ return {model:embeddings.descriptor.id,rank:async(query,candidates)=>{
   if(!scope.workspaceId||!service.isAvailable())return null;
   const text=redactContext(query).trim().slice(0,8000);if(!text)return [];
   const ranked=await service.rank({workspaceId:scope.workspaceId,pluginId:'project-context',collectionId:hashContextValue({runtime:scope.runtimeId,project:scope.projectId,actor:scope.actorId})},text,candidates.map(candidate=>({key:candidate.id,text:redactContext(candidate.text),value:candidate.id})),6);
@@ -157,13 +162,16 @@ export async function prepareProjectKnowledge(options:KnowledgeHostOptions&{scop
  if(!options.compilerPolicy)throw new Error('A recuperação lexical exige o Context Compiler.');
  if(options.scope.actorId!==options.user||options.scope.projectId!==options.project.id||options.scope.cardId!==options.card.id||options.scope.cardRevision!==options.card.card_revision)throw new Error('Identidade da demanda de conhecimento incompatível.');
  if(canonicalContextJson(knowledgePolicyFromHost(options.compilerPolicy))!==canonicalContextJson(options.policy))throw new Error('A política de recuperação do host mudou durante a preparação.');
- const host={...options,workspaceId:options.scope.workspaceId};
+ const host={...options,workspaceId:options.scope.workspaceId,demand:{cardId:options.card.id,cardRevision:options.scope.cardRevision!}};
  const catalog=await prepareKnowledgeCandidates(host);
  const semanticEnabled=process.env.ORBIT_KNOWLEDGE_SEMANTIC_ENABLED==='1'&&options.permissions.includes('ai.read')&&!!catalog.semanticSourceIds?.length&&!!options.db&&options.semanticSelection!==null;
  if(options.semanticSelection&&!semanticEnabled)throw new Error('A autorização da seleção semântica capturada mudou.');
  const semanticOptions=semanticEnabled?{sourceIds:new Set(catalog.semanticSourceIds),ranker:semanticRanker(options.db!,options.scope),...(options.semanticSelection?{captured:options.semanticSelection}:{})}:undefined;
  const result=await retrieval.retrieve({semantic:semanticOptions,identity:options.scope,checkout:{approvedRootHash:hashContextText(options.project.root)},query:knowledgeQueryFromCard(options.card),candidates:catalog.candidates,relations:catalog.graph?.edges,policy:options.policy,signal:options.signal,authorize:async candidate=>{
   active(options.signal);
+  // Product observations are authorized as one capture before and after local ranking.
+  // They are never eligible for the document-only external semantic provider.
+  if(candidate.source.origin==='product_knowledge')return true;
   const observed=await options.projects.revalidateSelection(options.project,options.user,[candidate.source],{workspaceId:options.scope.workspaceId});
   active(options.signal);
   return canonicalContextJson(observed.map(semantic))===canonicalContextJson([semantic(candidate.source)]);

@@ -95,7 +95,7 @@ export class ExtensionRecords implements OnModuleInit {
       } catch {
         return false;
       }
-    });
+    },'native-editorial-scope');
     this.access.registerMembership("extension_record", async (user, scope) => {
       const owner = await this.db.one<{ created_by: string }>(
         "SELECT created_by FROM extension_records WHERE id=$1",
@@ -107,7 +107,7 @@ export class ExtensionRecords implements OnModuleInit {
         "SELECT user_id FROM access_grants WHERE user_id=$1 AND scope_type='extension_record' AND scope_id=$2",
         [user, scope],
       ));
-    });
+    },'native-editorial-scope');
   }
 
   async catalog(user: string) {

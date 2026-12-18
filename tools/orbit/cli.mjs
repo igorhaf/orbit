@@ -8,7 +8,7 @@ const [command = 'help', ...args] = process.argv.slice(2);
 const modules = {
   catalog: './catalog.mjs', impact: './catalog.mjs', generate: './generate.mjs', migrate: './generate.mjs', reconcile: './reconcile.mjs', core: './core-environment.mjs',
   knowledge: './knowledge.mjs', metrics: './knowledge.mjs', delivery: './knowledge.mjs',
-  preflight: './preflight.mjs', shared: './shared.mjs', plan: './plan.mjs', check: './verify.mjs', verify: './verify.mjs', observability: './observability.mjs', 'architecture-run': './architecture-run.mjs',
+  preflight: './preflight.mjs', shared: './shared.mjs', plan: './plan.mjs', check: './verify.mjs', verify: './verify.mjs', observability: './observability.mjs', embeddings: './local-embeddings.mjs', 'architecture-run': './architecture-run.mjs',
   pce: './consistency.mjs', dsr: './desired-state.mjs', evals: './evals.mjs',
   integration: './integration-gate.mjs', workflow: './workflow.mjs',
 };
@@ -49,6 +49,7 @@ if (command === 'help' || command === '--help') {
                                           Reconcile reviewed delivery statements against current source evidence
   knowledge records [--runtime id|--all] [--history]  Inspect current, stale and historical reviewed records
   observability verify --actor-email <email>|--actor-bootstrap [--hours 24]  Verify live signed OAM sources and window metrics
+  embeddings provision|serve|verify      Prepare and validate the optional local embedding provider
   architecture-run inspect|link --run-id uuid --actor-bootstrap [--event-id uuid ...]
                                           Inspect a successful Workspace run or associate existing observed events
   evals compare --suite <file.json> --observations <file.json>  Evaluate recorded AI cases and comparable model results

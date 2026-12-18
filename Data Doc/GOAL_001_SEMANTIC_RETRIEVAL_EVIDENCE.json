@@ -233,5 +233,73 @@
     "dispatchRequested": false,
     "outstanding": 0,
     "promotionReady": false
+  },
+  "localProviderCheckpoint": {
+    "capturedAt": "2026-12-18T17:43:37.989403+00:00",
+    "core": "1.19.130",
+    "model": "multilingual-e5-small-q8@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "runtime": "@huggingface/transformers@3.7.2",
+    "device": "cpu",
+    "dimensions": 384,
+    "assetsVerified": 5,
+    "syntheticInputs": 8,
+    "elapsedMs": 130,
+    "top1Correct": 2,
+    "top1Total": 3,
+    "caseScores": [
+      {
+        "expectedCandidate": 0,
+        "actualCandidate": 2,
+        "expectedScore": 0.817625,
+        "highestScore": 0.827917
+      },
+      {
+        "expectedCandidate": 1,
+        "actualCandidate": 1,
+        "highestScore": 0.801852
+      },
+      {
+        "expectedCandidate": 2,
+        "actualCandidate": 2,
+        "highestScore": 0.829548
+      }
+    ],
+    "status": "PARTIAL",
+    "typecheckForge": "passed",
+    "focusedTestFiles": {
+      "passed": 3,
+      "failed": 0
+    },
+    "deployment": "Provedor experimental executado temporariamente e encerrado; sem ativação nos ambientes e sem aplicação operacional da migration 326.",
+    "pending": "Calibrar qualidade e seletividade, validar o host e o cache PostgreSQL com vetores reais antes de ativar.",
+    "sources": [
+      "https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "https://huggingface.co/intfloat/multilingual-e5-small"
+    ],
+    "coreGate": {
+      "status": "passed",
+      "forgePassed": 539,
+      "forgeSkipped": 4,
+      "scaffoldPassed": 9,
+      "failed": 0,
+      "gastroLint": "passed",
+      "gastroBuild": "passed",
+      "receipt": {
+        "format": 1,
+        "status": "passed",
+        "timestamp": "2026-12-18T17:44:47.430Z",
+        "fingerprint": "a67af51ec97994699070fc81765d82c80cd840acbe5fdbb6e8af6bb9a30d34ef",
+        "versions": {
+          "core": "1.19.130",
+          "ui": "1.4.152",
+          "coreApi": {
+            "version": "1.0.1",
+            "pluginApiVersion": 1,
+            "releaseFormat": 1
+          }
+        },
+        "commitBase": "4c274a2d97c5aa6baeffee7241d6900353b03157"
+      }
+    }
   }
 }

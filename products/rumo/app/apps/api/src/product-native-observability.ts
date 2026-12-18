@@ -1,5 +1,5 @@
 import type {QueryResultRow} from 'pg';
-import {budgetWindowCtes,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
+import {contextTransferEventsSql,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 
 export type SourceProduct='rumo'|'gastro-oceanica';
 export type SourceFilters={cardId?:string;runId?:string;component?:string;agent?:string;model?:string;hours:number;cardScope?:string[];operationMode?:ObservabilityOperationMode;subsystem?:ObservabilitySubsystem};
@@ -8,9 +8,10 @@ export type SourceEvent={id:string;component:string;phase:string;status:string;c
 export type SourceMetric={product:SourceProduct;component:string;bucket:string;events:number;failures:number;knownDurations:number;averageDurationMs:number|null;budget?:BudgetWindowMetric};
 
 /** Optional product adapter. Only fixed metadata columns cross the signed service boundary. */
-export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filters:SourceFilters):Promise<{events:SourceEvent[];metrics:SourceMetric[]}>{
+export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filters:SourceFilters):Promise<{events:SourceEvent[];metrics:SourceMetric[];connections:ConnectionWindowMetric[]}>{
   const {cardId=null,runId=null,component=null,agent=null,model=null,hours,cardScope=null,operationMode=null,subsystem=null}=filters;
-  const includeDiscoveryReview=product==='rumo'&&(!component||component==='discovery_review')&&(await db.query<{available:boolean}>(discoveryReviewAvailabilitySql))[0]?.available===true;
+  const discoveryAvailability=product==='rumo'&&(!component||component==='discovery_review')?(await db.query<{available:boolean;publication_available:boolean}>(discoveryReviewAvailabilitySql))[0]:undefined;
+  const includeDiscoveryReview=discoveryAvailability?.available===true;
   const since="now()-($6::int * interval '1 hour')";
   const observedSql=`
     SELECT id,component,phase,status,card_id::text,run_id::text,project_id::text,card_revision,agent,model,effort,observed_at,duration_ms,attempt,exit_code,step_id::text,product FROM (
@@ -24,13 +25,15 @@ export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filt
         UNION ALL
         ${modelBudgetEventsSql('product',product==='rumo')}
         ${product==='rumo'?`UNION ALL ${operationalAgentEventsSql('product')}`:''}
-        ${product==='rumo'?`UNION ALL ${discoveryEventsSql('product',includeDiscoveryReview)}`:''}
+        ${product==='rumo'?`UNION ALL ${discoveryEventsSql('product',includeDiscoveryReview,discoveryAvailability?.publication_available===true)}`:''}
         UNION ALL
         ${knowledgeGraphEventsSql('product')}
         UNION ALL
         ${operationalMemoryEventsSql('product')}
         UNION ALL
         ${semanticRetrievalEventsSql('product')}
+      UNION ALL
+      ${contextTransferEventsSql('product')}
       UNION ALL
       SELECT ($7::text||'_native_log:'||l.id)::text,'orchestrator',l.stage,'observed'::text,r.card_id,r.id,r.project_id,r.card_revision,r.agent,r.input->>'selected_model',NULL::text,l.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,$7::text
       FROM card_run_logs l JOIN card_runs r ON r.id=l.run_id WHERE l.created_at>=${since}
@@ -53,8 +56,9 @@ export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filt
       AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text)
       ${observabilityScopeSql('product',8,9,10)}
   `;
-  const rows=await db.query<{events:SourceEvent[];metrics:SourceMetric[]}>(`
+  const rows=await db.query<{events:SourceEvent[];metrics:SourceMetric[];connections:ConnectionWindowMetric[]}>(`
     WITH filtered AS MATERIALIZED (${observedSql}),
+      ${connectionWindowCtes()},
       ${budgetWindowCtes(product==='rumo')},
     recent AS (SELECT * FROM filtered ORDER BY observed_at DESC,id DESC LIMIT 100),
     bucketed AS (
@@ -66,7 +70,8 @@ export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filt
       FROM filtered GROUP BY product,component,bucket
     )
     SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM recent) AS events,
-      (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket) AS metrics
+      (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket) AS metrics,
+      ${connectionWindowSelect}
   `,[cardId,runId,component,agent,model,hours,product,cardScope,operationMode,subsystem?observabilitySubsystems[subsystem]:null]);
-  return rows[0]??{events:[],metrics:[]};
+  const snapshot=rows[0];return snapshot?{...snapshot,connections:snapshot.connections??[]}:{events:[],metrics:[],connections:[]};
 }

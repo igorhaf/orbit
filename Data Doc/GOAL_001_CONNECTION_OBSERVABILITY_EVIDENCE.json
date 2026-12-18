@@ -1,0 +1,1204 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T17:29:46.924964+00:00",
+  "status": "implemented-and-live-validated",
+  "baseline": "4c274a2d97c5aa6baeffee7241d6900353b03157",
+  "versions": {
+    "core": "1.19.129",
+    "observability": "1.0.27"
+  },
+  "sourceHashes": {
+    "packages/orbit-observability/src/contract.ts": "8e5907d7cbc03525a47c178e45d8b5e682d9d9c07baec408e5cc282148653f76",
+    "packages/orbit-observability/src/product-native-observability.ts": "1e26991f89168e4f92f1ceb7e9b36de24b1ca694702e0ceb02dcda48efc7c0ef",
+    "forge/app/apps/api/src/architecture-observability.ts": "cfe4e02c11b1bfc858836c6820f9fcbc54c22b8496362bdfc414e566e142cce8",
+    "forge/app/apps/api/src/architecture-observability.spec.ts": "6951de8d3b7419fa7069021bef804f8c92fb5b473152bc14f09ada6eac0f89cf",
+    "workspace/app/apps/api/src/workspace-native-observability.ts": "1283e2c7e0bb35b340cb2e616886fb99f2c7fb058197b8918e48bb3321cd0993",
+    "products/rumo/app/apps/api/src/rumo-marketplace-observability.ts": "2309de6fe710957dcf39cabeedc71435176f7f23a2f80c2c054012d999928eb6",
+    "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx": "3cced80054c9a3b6af58e8d02ef82cb42996879b6a7ef3b6050d73786d4eb1ac",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts": "d1c159ca6e1989cd2aa7480025ba15c01c90050f74099eb7dff7ab7ce7f97a13",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts": "919faf5cebc81d26b43ce6dad9a89bbe25f995014c3345d01877b52593efe725",
+    "tools/orbit/observability.mjs": "422b883481f00ba7020f5affc4c6eb1a2117f6a21ffcdd430df54a89e55bd555",
+    "tools/orbit/observability.test.mjs": "bb7ed8bee3aae7b1a0506f3a0049046a2714d7227bdd5319244350a27eb95244",
+    "packages/orbit-core/sql/migrations/160_context_manifests.sql": "978aa2b447cc0f3ca96fa236692d3b24e264bb8274eb2488971f3c3ef1c71a73",
+    "packages/orbit-core/sql/migrations/207_context_bridge_audit.sql": "113e70f86e848c61ea3f69c17649908055c70113ed2f88452018d14f2778f1b5",
+    "orbit.workspace.json": "be6654556c3fa682eecaf2f5c538ec83f5a451ca08db16e5b5ca3dee19a2a425",
+    "tools/orbit/architecture/registry.mjs": "222e0c5b14cccfdf7901d281b3cec1dc2ab41fcf78450a863b7adc7fe61f7cda",
+    "tools/orbit/architecture/component-metadata.mjs": "f4bff9d8b5f547a4c2d03dc0df3a964837c7b77b84fd6b3ad6e71c536c132a65",
+    "tools/orbit/architecture/generate-diagrams.mjs": "bd9058cbd4c8283b6039ecad8f91fc4fe40204e10664a7fd828803f7c65ca6cf"
+  },
+  "instrumentedRelations": {
+    "ce>cc": "Bytes UTF-8 do material elegível renderizado pelo compilador e quantidade de fontes.",
+    "cc>manifest": "Recibos de manifesto compilado persistidos; tamanho do manifesto na fronteira não registrado.",
+    "cc>orchestrator": "Bytes do material compilado validado no recibo de entrega do adaptador.",
+    "orchestrator>codex": "Bytes do envelope validado na fronteira de entrada CLI; a utilização pelo provedor de modelo não é comprovada.",
+    "manifest>bridge": "Vínculos persistidos de criação do Bridge; tamanho de transferência indisponível.",
+    "bridge>mcp": "Bytes da resposta fornecida pelo Bridge ao adaptador; exclui preparação, reserva e consumo do modelo.",
+    "lexical>ce": "Trechos selecionados e bytes renderizados do material quando todas as decisões do compilador correspondem.",
+    "graph>ce": "Trechos selecionados e bytes renderizados da recuperação relacional, sem inferir relações semânticas.",
+    "hybrid>cc": "Trechos selecionados e bytes renderizados da recuperação semântica híbrida quando o contexto compilado está pronto."
+  },
+  "liveVerification": {
+    "ok": true,
+    "operation": "observability-verify",
+    "verifiedAt": "2026-12-18T17:23:22.885Z",
+    "hours": 720,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sampleEvents": 100,
+    "sampleLimit": 100,
+    "metricBuckets": 27,
+    "metricEvents": 195,
+    "connectionSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "instrumentedConnections": 9,
+    "observedConnections": 7,
+    "connectionBuckets": 9,
+    "connectionCoverage": [
+      "ce>cc",
+      "cc>manifest",
+      "cc>orchestrator",
+      "orchestrator>codex",
+      "manifest>bridge",
+      "bridge>mcp",
+      "lexical>ce",
+      "graph>ce",
+      "hybrid>cc"
+    ],
+    "connections": [
+      {
+        "product": "workspace",
+        "edge": "bridge>mcp",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 3606,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>manifest",
+        "operations": 8,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 8,
+        "items": 8
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>orchestrator",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 125606,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "ce>cc",
+        "operations": 8,
+        "knownBytes": 8,
+        "bytes": 410832,
+        "knownItems": 8,
+        "items": 59
+      },
+      {
+        "product": "workspace",
+        "edge": "manifest>bridge",
+        "operations": 2,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "orchestrator>codex",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 126348,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "graph>ce",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 11154,
+        "knownItems": 2,
+        "items": 12
+      }
+    ],
+    "componentObservations": [
+      {
+        "product": "workspace",
+        "component": "da",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "independent_validation",
+        "buckets": 2,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "orchestrator",
+        "buckets": 5,
+        "events": 115,
+        "failures": 5,
+        "knownDurations": 8,
+        "averageDurationMs": 14925
+      },
+      {
+        "product": "workspace",
+        "component": "tools",
+        "buckets": 2,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "da",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 4217
+      },
+      {
+        "product": "forge",
+        "component": "dsr",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 3,
+        "averageDurationMs": 7839
+      },
+      {
+        "product": "forge",
+        "component": "gate",
+        "buckets": 1,
+        "events": 1,
+        "failures": 1,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "kr",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 132
+      },
+      {
+        "product": "forge",
+        "component": "oke",
+        "buckets": 1,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 5,
+        "averageDurationMs": 1934
+      },
+      {
+        "product": "forge",
+        "component": "psr",
+        "buckets": 1,
+        "events": 6,
+        "failures": 0,
+        "knownDurations": 6,
+        "averageDurationMs": 9299
+      },
+      {
+        "product": "workspace",
+        "component": "card_dependencies",
+        "buckets": 2,
+        "events": 9,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-bridge",
+        "buckets": 1,
+        "events": 14,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-compiler",
+        "buckets": 2,
+        "events": 10,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "knowledge_record_host",
+        "buckets": 2,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "lexical",
+        "buckets": 2,
+        "events": 8,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "arp",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "graph",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      }
+    ],
+    "countsAre": "events-in-window-not-unique-operations",
+    "registryCoverage": {
+      "nodes": 124,
+      "nodesWithDeclaredEventBindings": 28,
+      "nodesWithObservedBoundEvents": 17,
+      "relations": 230,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 7
+    }
+  },
+  "liveCardTrace": {
+    "aggregate": {
+      "ms": 260.1,
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "buckets": 9,
+      "phaseSample": [
+        "forge:da:impact_analyzed",
+        "forge:da:structural_impact_analyzed",
+        "forge:dsr:converged",
+        "forge:gate:commit",
+        "forge:kr:record_reconciled",
+        "forge:oke:index_updated",
+        "forge:oke:knowledge_retrieved",
+        "forge:psr:runtime_health_observed",
+        "forge:psr:snapshot_observed",
+        "workspace:arp:unassigned",
+        "workspace:card_dependencies:dependency_revision",
+        "workspace:card_dependencies:execution_snapshot",
+        "workspace:context-bridge:closed",
+        "workspace:context-compiler:compiled_manifest",
+        "workspace:da:diff_captured",
+        "workspace:graph:graph_considered",
+        "workspace:independent_validation:filesystem_read_verified",
+        "workspace:knowledge_record_host:record_selected",
+        "workspace:lexical:retrieval_insufficient_corpus",
+        "workspace:lexical:retrieval_matched",
+        "workspace:orchestrator:decision_captured",
+        "workspace:orchestrator:workspace_authorization",
+        "workspace:orchestrator:workspace_context",
+        "workspace:orchestrator:workspace_executor",
+        "workspace:orchestrator:workspace_queued",
+        "workspace:orchestrator:workspace_started",
+        "workspace:orchestrator:workspace_success",
+        "workspace:orchestrator:workspace_verification",
+        "workspace:tools:deterministic_filesystem_read"
+      ]
+    },
+    "scoped": {
+      "ms": 64.1,
+      "cardId": "e6a2e155-29a9-4016-a2dc-15df16c497c4",
+      "runId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+      "events": 53,
+      "timeline": [
+        {
+          "component": "context-compiler",
+          "phase": "compiled_manifest",
+          "status": "ready",
+          "observed_at": "2026-12-17T23:21:05.183508-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "decision_captured",
+          "status": "recorded",
+          "observed_at": "2026-12-17T23:21:05.183508-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "card_dependencies",
+          "phase": "execution_snapshot",
+          "status": "recorded",
+          "observed_at": "2026-12-17T23:21:05.183508-03:00",
+          "agent": null,
+          "model": null,
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "lexical",
+          "phase": "retrieval_matched",
+          "status": "matched",
+          "observed_at": "2026-12-17T23:21:05.183508-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_queued",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:05.473271-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_started",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:06.601468-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_authorization",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:06.61333-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_context",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:06.725713-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:06.778371-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "context-bridge",
+          "phase": "bridge_created",
+          "status": "active",
+          "observed_at": "2026-12-17T23:21:07.202-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "context-compiler",
+          "phase": "adapter_delivery",
+          "status": "compatible",
+          "observed_at": "2026-12-17T23:21:07.329-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:07.680303-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:07.77292-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:11.151646-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:13.774258-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:15.56953-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "context-bridge",
+          "phase": "request_received",
+          "status": "received",
+          "observed_at": "2026-12-17T23:21:15.583-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "context-bridge",
+          "phase": "authorized",
+          "status": "authorized",
+          "observed_at": "2026-12-17T23:21:15.63-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "context-bridge",
+          "phase": "response_prepared",
+          "status": "ok",
+          "observed_at": "2026-12-17T23:21:15.79-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "context-bridge",
+          "phase": "delivery_unverified",
+          "status": "unverified",
+          "observed_at": "2026-12-17T23:21:16.052-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "context-bridge",
+          "phase": "response_emitted",
+          "status": "ok",
+          "observed_at": "2026-12-17T23:21:16.097-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:16.177112-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:17.416177-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "context-bridge",
+          "phase": "request_received",
+          "status": "received",
+          "observed_at": "2026-12-17T23:21:17.768-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "context-bridge",
+          "phase": "authorized",
+          "status": "authorized",
+          "observed_at": "2026-12-17T23:21:17.806-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "context-bridge",
+          "phase": "response_prepared",
+          "status": "ok",
+          "observed_at": "2026-12-17T23:21:18.174-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "context-bridge",
+          "phase": "delivery_unverified",
+          "status": "unverified",
+          "observed_at": "2026-12-17T23:21:18.23-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "context-bridge",
+          "phase": "response_emitted",
+          "status": "ok",
+          "observed_at": "2026-12-17T23:21:18.271-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:18.315832-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:23.34347-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:24.91659-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:24.922335-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:28.331321-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:28.36644-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:31.270314-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:31.52004-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:45.792844-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:45.798316-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:58.565691-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:21:58.587082-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:22:03.026789-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:22:03.733663-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:22:03.936293-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:22:06.763646-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:22:06.982711-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:22:13.780567-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:22:14.112856-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_executor",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:22:17.360822-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "context-bridge",
+          "phase": "closed",
+          "status": "closed",
+          "observed_at": "2026-12-17T23:22:17.466-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_verification",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:22:17.545831-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "da",
+          "phase": "diff_captured",
+          "status": "recorded",
+          "observed_at": "2026-12-17T23:22:25.916388-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_success",
+          "status": "observed",
+          "observed_at": "2026-12-17T23:22:25.916388-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": null
+        },
+        {
+          "component": "orchestrator",
+          "phase": "workspace_success",
+          "status": "success",
+          "observed_at": "2026-12-17T23:22:25.916388-03:00",
+          "agent": "forge-reconciler",
+          "model": "gpt-6-luna",
+          "attempt": null,
+          "duration_ms": 79315
+        }
+      ],
+      "connections": [
+        {
+          "product": "workspace",
+          "edge": "bridge>mcp",
+          "bucket": "2026-12-17T00:00:00-03:00",
+          "operations": 2,
+          "knownBytes": 2,
+          "bytes": 3606,
+          "knownItems": 2,
+          "items": 2
+        },
+        {
+          "product": "workspace",
+          "edge": "cc>manifest",
+          "bucket": "2026-12-17T00:00:00-03:00",
+          "operations": 1,
+          "knownBytes": 0,
+          "bytes": null,
+          "knownItems": 1,
+          "items": 1
+        },
+        {
+          "product": "workspace",
+          "edge": "cc>orchestrator",
+          "bucket": "2026-12-17T00:00:00-03:00",
+          "operations": 1,
+          "knownBytes": 1,
+          "bytes": 62803,
+          "knownItems": 1,
+          "items": 1
+        },
+        {
+          "product": "workspace",
+          "edge": "ce>cc",
+          "bucket": "2026-12-17T00:00:00-03:00",
+          "operations": 1,
+          "knownBytes": 1,
+          "bytes": 62803,
+          "knownItems": 1,
+          "items": 9
+        },
+        {
+          "product": "workspace",
+          "edge": "manifest>bridge",
+          "bucket": "2026-12-17T00:00:00-03:00",
+          "operations": 1,
+          "knownBytes": 0,
+          "bytes": null,
+          "knownItems": 1,
+          "items": 1
+        },
+        {
+          "product": "workspace",
+          "edge": "orchestrator>codex",
+          "bucket": "2026-12-17T00:00:00-03:00",
+          "operations": 1,
+          "knownBytes": 1,
+          "bytes": 63174,
+          "knownItems": 1,
+          "items": 1
+        }
+      ]
+    },
+    "bridge": {
+      "ms": 141,
+      "connections": [
+        {
+          "product": "workspace",
+          "edge": "bridge>mcp",
+          "bucket": "2026-12-17T00:00:00-03:00",
+          "operations": 2,
+          "knownBytes": 2,
+          "bytes": 3606,
+          "knownItems": 2,
+          "items": 2
+        },
+        {
+          "product": "workspace",
+          "edge": "manifest>bridge",
+          "bucket": "2026-12-17T00:00:00-03:00",
+          "operations": 1,
+          "knownBytes": 0,
+          "bytes": null,
+          "knownItems": 1,
+          "items": 1
+        }
+      ]
+    },
+    "foreignCardRouteRejectedOrEmpty": true
+  },
+  "directSources": [
+    {
+      "runtime": "dev",
+      "status": "available",
+      "events": 100,
+      "metricBuckets": 13,
+      "connectionBuckets": 0,
+      "totals": {}
+    },
+    {
+      "runtime": "prod",
+      "status": "available",
+      "events": 69,
+      "metricBuckets": 14,
+      "connectionBuckets": 9,
+      "totals": {
+        "bridge>mcp": {
+          "operations": 2,
+          "bytes": 3606,
+          "knownBytes": 2,
+          "items": 2,
+          "knownItems": 2
+        },
+        "cc>manifest": {
+          "operations": 8,
+          "bytes": null,
+          "knownBytes": 0,
+          "items": 8,
+          "knownItems": 8
+        },
+        "cc>orchestrator": {
+          "operations": 2,
+          "bytes": 125606,
+          "knownBytes": 2,
+          "items": 2,
+          "knownItems": 2
+        },
+        "ce>cc": {
+          "operations": 8,
+          "bytes": 410832,
+          "knownBytes": 8,
+          "items": 59,
+          "knownItems": 8
+        },
+        "manifest>bridge": {
+          "operations": 2,
+          "bytes": null,
+          "knownBytes": 0,
+          "items": 2,
+          "knownItems": 2
+        },
+        "orchestrator>codex": {
+          "operations": 2,
+          "bytes": 126348,
+          "knownBytes": 2,
+          "items": 2,
+          "knownItems": 2
+        },
+        "graph>ce": {
+          "operations": 2,
+          "bytes": 11154,
+          "knownBytes": 2,
+          "items": 12,
+          "knownItems": 2
+        }
+      }
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "status": "available",
+      "events": 0,
+      "metricBuckets": 0,
+      "connectionBuckets": 0,
+      "totals": {}
+    },
+    {
+      "runtime": "rumo",
+      "status": "available",
+      "events": 0,
+      "metricBuckets": 0,
+      "connectionBuckets": 0,
+      "totals": {}
+    }
+  ],
+  "validation": {
+    "focused": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cli": {
+      "passed": 3,
+      "failed": 0
+    },
+    "apiTypecheck": "passed",
+    "workspaceWebTypecheck": "passed"
+  },
+  "retention": {
+    "queryWindowHours": [
+      1,
+      24,
+      168,
+      720
+    ],
+    "sampleLimit": 100,
+    "refreshSeconds": 10,
+    "contextEvidence": "Migrations 160 e 207 preservam evidências imutáveis e append-only. Retenção depende de política administrativa explícita. Nenhuma nova tabela, exclusão ou cópia de corpos foi introduzida.",
+    "aggregation": "Agregação por produto, conexão/componente e período ocorre na consulta sobre as fontes persistidas; bytes desconhecidos ficam nulos. Histórico no painel limitado à janela e às fontes autorizadas.",
+    "sourceOwnership": "Cada fonte conserva suas políticas de persistência e retenção. O OAM agrega metadados pelo gateway e não armazena uma duplicata do tráfego."
+  },
+  "limitations": [
+    "Nove relações possuem recibo mapeado; sete apresentaram evidência na janela real de 720 horas. As demais relações estruturais não têm contadores de tráfego direto conhecidos.",
+    "O envelope de contexto validado pelo adaptador não prova consumo de tokens pelo modelo. Os contadores em bytes não são custos e não são somados entre fronteiras distintas.",
+    "Os eventos de origem do OAM podem incluir logs; contagem por componente não equivale a operações únicas.",
+    "Cobertura de retenção automática por todas as fontes e instrumentação restante continuam no Goal."
+  ],
+  "gateReceipt": "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
+  "functionalCatalog": {
+    "operation": "functional-catalog-verification",
+    "readOnly": true,
+    "ok": true,
+    "observations": [
+      {
+        "runtime": "dev",
+        "fingerprint": "5415309bc1833e1554228812918d5e9a82fe6a751973a423763edde04df0776d",
+        "capturedAt": "2026-12-18T17:26:07.729Z",
+        "plugins": 62,
+        "reviewedRules": 7,
+        "staleRules": 0,
+        "chunks": 162,
+        "overviewBytes": 41723,
+        "sourceHashesVerified": 77
+      },
+      {
+        "runtime": "prod",
+        "fingerprint": "c6c77912b42c7649c45c7d2814cc6322c54395b6d1cae238136689862eaeab6f",
+        "capturedAt": "2026-12-18T17:28:06.020Z",
+        "plugins": 35,
+        "reviewedRules": 8,
+        "staleRules": 0,
+        "chunks": 110,
+        "overviewBytes": 26987,
+        "sourceHashesVerified": 57
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "fingerprint": "cb9c2e9e5adbc0a5140b34f8be3ac58110d3c8c06b4f030329da84ebffe91a28",
+        "capturedAt": "2026-12-18T17:26:07.857Z",
+        "plugins": 31,
+        "reviewedRules": 6,
+        "staleRules": 0,
+        "chunks": 115,
+        "overviewBytes": 35628,
+        "sourceHashesVerified": 45
+      },
+      {
+        "runtime": "rumo",
+        "fingerprint": "6e9c833ed77bb7d7e56aa2b07a876e450c688f1a73b1f342fe0239ccc2877928",
+        "capturedAt": "2026-12-18T17:26:07.908Z",
+        "plugins": 37,
+        "reviewedRules": 7,
+        "staleRules": 0,
+        "chunks": 112,
+        "overviewBytes": 28208,
+        "sourceHashesVerified": 57
+      }
+    ],
+    "sourceEvidence": {
+      "references": 236,
+      "uniqueReads": 131
+    }
+  },
+  "functionalReviewReceipt": "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_FUNCTIONAL_KR_RECEIPT.json",
+  "preflight": {
+    "runtimeHealth": {
+      "status": "aligned",
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "authority": "local-http-authenticated-catalog-read-only-db"
+    },
+    "databaseIsolation": {
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "status": "distinct",
+      "observedCount": 4
+    },
+    "runtimeOwnership": {
+      "reviewed": 51,
+      "pending": 0
+    }
+  },
+  "artifactHashes": {
+    "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json": "764138e7c8bfc4d748630c80211ded4654e6f99ee82be3d6360c3d246531106f",
+    "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json": "9441b1fb1b466364499fe29f7353c302228da0ca47d9dd33d48d944161ac3e5f",
+    "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_FUNCTIONAL_KR_RECEIPT.json": "f84de7a8e6d3ebc0910652341c6bc06d7b1aa8df309b6d9841e38bced439b7ad",
+    "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_CONTRACT_INVENTORY_EVIDENCE.json": "45754dd9c1db61dda8daae2d97dac5895d4e8ee01f24204ab89d6c2f9c146cc3"
+  },
+  "efficiency": {
+    "sameFilteredCte": true,
+    "extraDatabaseRoundTripsForConnections": 0,
+    "extraStoredTrafficPayloads": 0,
+    "observedModelCalls": 0,
+    "authenticatedRequestObservedMs": {
+      "allSources": 260.1,
+      "cardRun": 64.1,
+      "bridge": 141
+    }
+  },
+  "coverage": {
+    "validated": 90,
+    "total": 104,
+    "remaining": 14,
+    "predominantlyDeterministic": 8,
+    "conditionalCoveragePercent": 94.2
+  }
+}

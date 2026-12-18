@@ -39,8 +39,8 @@ export function observabilityScopeSql(source:'forge'|'workspace'|'product',cardS
 
 /** Journal proposals, review decisions and latest terminal receipts are distinct
  * observations. Only bounded classifications and correlation IDs cross OAM. */
-export const discoveryReviewAvailabilitySql="SELECT to_regclass('discovery_review_decisions') IS NOT NULL AS available";
-export function discoveryEventsSql(source:'forge'|'workspace'|'product',includeReview=false){
+export const discoveryReviewAvailabilitySql="SELECT to_regclass('discovery_review_decisions') IS NOT NULL AS available,to_regclass('discovery_review_publications') IS NOT NULL AS publication_available";
+export function discoveryEventsSql(source:'forge'|'workspace'|'product',includeReview=false,includePublication=false){
   const product=source==='product'?'$7::text':source==='forge'?"'forge'::text":"'workspace'::text";
   const cutoff="now()-($6::int * interval '1 hour')";
   const receipts=(table:'card_runs'|'card_ai_runs',path:string)=>`SELECT (${product}||'_discovery_receipt:${table}:'||id)::text,'discovery_journal',
@@ -53,6 +53,11 @@ export function discoveryEventsSql(source:'forge'|'workspace'|'product',includeR
     SELECT (${product}||'_discovery_review:'||d.discovery_id||':'||d.review_revision)::text,'discovery_review',d.action,d.state,
     h.card_id,h.run_id,h.project_id,h.card_revision,NULL::text,NULL::text,NULL::text,d.persisted_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
     FROM discovery_review_decisions d JOIN discovery_journal_entries e ON e.id=d.discovery_id JOIN discovery_journal_captures h ON h.id=e.capture_id WHERE d.persisted_at>=${cutoff}`:''}
+    ${includePublication?`UNION ALL
+    SELECT (${product}||'_discovery_publication:'||p.discovery_id||':'||p.review_revision)::text,'discovery_review','publication_recorded','recorded',
+    h.card_id,h.run_id,h.project_id,h.card_revision,NULL::text,NULL::text,NULL::text,p.recorded_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    FROM discovery_review_publications p JOIN discovery_journal_entries e ON e.id=p.discovery_id
+    JOIN discovery_journal_captures h ON h.id=e.capture_id WHERE p.recorded_at>=${cutoff}`:''}
     UNION ALL ${receipts('card_runs',"metadata #>> '{discovery_capture,receipts,0,state}'")}
     UNION ALL ${receipts('card_ai_runs',"discovery_capture #>> '{receipts,0,state}'")}`;
 }
@@ -282,4 +287,111 @@ export function semanticRetrievalEventsSql(source:'forge'|'workspace'|'product')
       AND manifest #>> '{configuration,knowledgeRetrieval,semantic,model}'='text-embedding-3-small'
       AND manifest #>> '{configuration,knowledgeRetrieval,semantic,status}' IN ('matched','no_match','unavailable','provider_error')
       AND created_at>=now()-($6::int * interval '1 hour')`;
+}
+
+/** Measurable data handoffs on the canonical Architecture Registry. Each value
+ * is sourced from an established receipt, never inferred from neighbouring events. */
+export const connectionMeasurements={
+  'ce>cc':'eligible_context_utf8',
+  'cc>manifest':'compiled_manifest_receipt',
+  'cc>orchestrator':'delivered_compiled_utf8',
+  'orchestrator>codex':'adapter_envelope_utf8',
+  'manifest>bridge':'bound_manifest_receipt',
+  'bridge>mcp':'adapter_response_utf8',
+  'lexical>ce':'selected_rendered_knowledge_utf8',
+  'graph>ce':'selected_rendered_knowledge_utf8',
+  'hybrid>cc':'selected_rendered_knowledge_utf8',
+} as const;
+export type ObservabilityConnection=keyof typeof connectionMeasurements;
+export type ConnectionWindowMetric={product:string;edge:ObservabilityConnection;bucket:string;operations:number;knownBytes:number;bytes:number|null;knownItems:number;items:number|null};
+
+/** The same persisted context events are projected by each source. Keep the
+ * historical IDs of Forge/Workspace; product adapters prefix their own IDs. */
+export function contextTransferEventsSql(source:'forge'|'workspace'|'product'){
+  const product=source==='forge'?"'forge'::text":source==='workspace'?"'workspace'::text":'$7::text';
+  const prefix=(label:string)=>source==='forge'?(label==='compiler'||label==='bridge'?"''":`'${label==='delivery'?'context_delivery':label}:'`):`(${product}||'_${label}:')`;
+  const since="now()-($6::int * interval '1 hour')";
+  const principals=(record:string)=>`LEFT JOIN card_runs execution ON ${record}.queue='card_runs' AND execution.id=${record}.run_id
+      LEFT JOIN card_ai_runs prompt ON ${record}.queue='card_ai_runs' AND prompt.id=${record}.run_id`;
+  const identity=`execution.agent,COALESCE(execution.input->>'selected_model',prompt.model::text),prompt.effort::text`;
+  return `SELECT (${prefix('compiler')}||m.id)::text,'context-compiler','compiled_manifest','ready',m.card_id,m.run_id,m.project_id,m.card_revision,${identity},m.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    FROM context_run_manifests m ${principals('m')} WHERE m.created_at>=${since} AND m.manifest #>> '{configuration,contextCompilation,status}'='ready'
+    UNION ALL
+    SELECT (${prefix('delivery')}||v.id)::text,'context-compiler','adapter_delivery',v.status,m.card_id,m.run_id,m.project_id,m.card_revision,${identity},v.observed_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    FROM context_manifest_verifications v JOIN context_run_manifests m ON m.id=v.manifest_id ${principals('m')} WHERE v.phase='delivered' AND v.observed_at>=${since}
+    UNION ALL
+    SELECT (${prefix('bridge')}||b.id)::text,'context-bridge',b.phase,COALESCE(b.status,'observed'),b.card_id,b.run_id,b.project_id,b.card_revision,${identity},b.observed_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    FROM context_bridge_events b ${principals('b')} WHERE b.observed_at>=${since}
+    UNION ALL
+    SELECT (${prefix('lexical')}||m.id)::text,'lexical','retrieval_'||(m.manifest #>> '{configuration,knowledgeRetrieval,status}'),m.manifest #>> '{configuration,knowledgeRetrieval,status}',m.card_id,m.run_id,m.project_id,m.card_revision,${identity},m.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    FROM context_run_manifests m ${principals('m')} WHERE m.created_at>=${since} AND m.manifest #>> '{configuration,knowledgeRetrieval,status}' IN ('matched','no_match','insufficient_corpus')`;
+}
+
+/** Scope is inherited from the filtered OAM event set. The UUID suffix links
+ * each precise observation to its authoritative row by primary key. Counts and
+ * byte sizes are aggregated before transmission, without exposing prompt text. */
+export function connectionWindowCtes(){
+  const id=`CASE WHEN right(f.id,36) ~* '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' THEN right(f.id,36)::uuid END`;
+  const integer=(value:string)=>`CASE WHEN (${value}) ~ '^[0-9]{1,9}$' THEN (${value})::bigint END`;
+  const compile="m.manifest->'configuration'->'contextCompilation'";
+  const retrieval="m.manifest->'configuration'->'knowledgeRetrieval'";
+  const receipt="v.observation->'delivery'";
+  const bucket="date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,observed_at)";
+  return `connection_observations AS (
+    SELECT f.product,f.observed_at,edge.id AS edge,edge.bytes,edge.items
+    FROM filtered f JOIN context_run_manifests m ON m.id=${id}
+    CROSS JOIN LATERAL (VALUES
+      ('ce>cc'::text,CASE WHEN ${compile} #>> '{metrics,estimator}'='utf8-bytes-upper-bound/1' THEN ${integer(`${compile} #>> '{metrics,originalEligibleEstimatedTokens}'`)} END,${integer(`${compile} #>> '{metrics,originalSourceCount}'`)}),
+      ('cc>manifest',NULL::bigint,1::bigint)
+    ) edge(id,bytes,items)
+    WHERE f.component='context-compiler' AND f.phase='compiled_manifest' AND ${compile}->>'status'='ready'
+    UNION ALL
+    SELECT f.product,f.observed_at,edge.id,edge.bytes,1::bigint
+    FROM filtered f JOIN context_manifest_verifications v ON v.id=${id} JOIN context_run_manifests m ON m.id=v.manifest_id
+    CROSS JOIN LATERAL (VALUES
+      ('cc>orchestrator'::text,${integer(`${receipt}->>'compiledEstimatedTokens'`)}),
+      ('orchestrator>codex',${integer(`${receipt}->>'envelopeEstimatedTokens'`)})
+    ) edge(id,bytes)
+    WHERE f.component='context-compiler' AND f.phase='adapter_delivery' AND v.phase='delivered' AND v.status='compatible'
+      AND ${receipt}->>'boundary'='codex_cli_stdin' AND ${receipt}->>'estimator'='utf8-bytes-upper-bound/1'
+      AND ${receipt}->>'compiledHash'=${compile}->>'compiledHash' AND ${receipt}->>'compiledHash' ~ '^[a-f0-9]{64}$'
+      AND ${receipt}->>'envelopeHash' ~ '^[a-f0-9]{64}$'
+    UNION ALL
+    SELECT f.product,f.observed_at,CASE WHEN b.phase='bridge_created' THEN 'manifest>bridge' ELSE 'bridge>mcp' END,
+      CASE WHEN b.phase='response_emitted' AND b.response_hash IS NOT NULL AND b.returned_bytes>0 THEN b.returned_bytes::bigint END,1::bigint
+    FROM filtered f JOIN context_bridge_events b ON b.id=${id}
+    WHERE f.component='context-bridge' AND f.phase=b.phase AND b.phase IN ('bridge_created','response_emitted')
+    UNION ALL
+    SELECT f.product,f.observed_at,CASE ${retrieval}->>'algorithm' WHEN 'orbit-bm25/1' THEN 'lexical>ce' WHEN 'orbit-bm25-graph/1' THEN 'graph>ce' ELSE 'hybrid>cc' END,
+      CASE WHEN counts.items=0 THEN 0::bigint WHEN ${compile} #>> '{metrics,estimator}'='utf8-bytes-upper-bound/1'
+        AND rendered.known=counts.items AND rendered.distinct_blocks=counts.items AND rendered.total=counts.items THEN rendered.bytes END,
+      counts.items::bigint
+    FROM filtered f JOIN context_run_manifests m ON m.id=${id}
+    CROSS JOIN LATERAL (SELECT CASE WHEN jsonb_typeof(${retrieval}->'selected')='array' THEN jsonb_array_length(${retrieval}->'selected') END AS items) counts
+    CROSS JOIN LATERAL (
+      SELECT count(*) AS total,count(${integer("decision->>'originalEstimatedTokens'")}) AS known,count(DISTINCT decision->>'blockId') AS distinct_blocks,
+        sum(${integer("decision->>'originalEstimatedTokens'")})::bigint AS bytes
+      FROM jsonb_array_elements(CASE WHEN jsonb_typeof(${retrieval}->'compilationDecisions')='array' THEN ${retrieval}->'compilationDecisions' ELSE '[]'::jsonb END) decision
+      WHERE EXISTS(SELECT 1 FROM jsonb_array_elements(CASE WHEN jsonb_typeof(${retrieval}->'selected')='array' THEN ${retrieval}->'selected' ELSE '[]'::jsonb END) selected WHERE selected->>'id'=decision->>'blockId')
+    ) rendered
+    WHERE f.component='lexical' AND f.phase LIKE 'retrieval_%' AND (${retrieval}->>'algorithm' IN ('orbit-bm25/1','orbit-bm25-graph/1')
+      OR (${retrieval}->>'algorithm'='orbit-bm25-semantic/1' AND ${compile}->>'status'='ready'))
+  ), connection_buckets AS (
+    SELECT product,edge,${bucket} AS bucket,count(*)::int AS operations,
+      count(bytes)::int AS "knownBytes",sum(bytes)::bigint AS bytes,count(items)::int AS "knownItems",sum(items)::bigint AS items
+    FROM connection_observations GROUP BY product,edge,bucket
+  )`;
+}
+export const connectionWindowSelect="(SELECT COALESCE(jsonb_agg(to_jsonb(connection_buckets) ORDER BY bucket,product,edge),'[]'::jsonb) FROM connection_buckets) AS connections";
+
+/** Validate and reconstruct fixed fields at the federation boundary. Missing
+ * byte measurements remain null, even when a counted transfer exists. */
+export function normalizeConnectionWindow(value:unknown,product:string):ConnectionWindowMetric|null{
+  if(!value||typeof value!=='object'||Array.isArray(value))return null;
+  const row=value as Record<string,unknown>;
+  const valid=(n:unknown):n is number=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0;
+  if(row.product!==product||typeof row.edge!=='string'||!Object.hasOwn(connectionMeasurements,row.edge)||typeof row.bucket!=='string'||!Number.isFinite(Date.parse(row.bucket))||
+    !valid(row.operations)||row.operations<1||!valid(row.knownBytes)||row.knownBytes>row.operations||!valid(row.knownItems)||row.knownItems>row.operations||
+    (row.knownBytes===0?row.bytes!==null:!valid(row.bytes))||(row.knownItems===0?row.items!==null:!valid(row.items)))return null;
+  return {product,edge:row.edge as ObservabilityConnection,bucket:row.bucket,operations:row.operations,knownBytes:row.knownBytes,bytes:row.bytes as number|null,knownItems:row.knownItems,items:row.items as number|null};
 }

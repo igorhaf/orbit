@@ -92,3 +92,28 @@ export function architectureOperationWindow(metrics:readonly WindowMetric[]){
 export const architectureCounterLabels:Record<string,string>={
  runtimes:'Ambientes observados',projections:'Projeções verificadas',projectionDivergences:'Divergências nas projeções',ownershipPending:'Propriedades pendentes',ownershipReviewed:'Propriedades revisadas',workingTreeChanges:'Alterações na árvore de trabalho',liveCatalogs:'Catálogos ativos consultados',activePlugins:'Plugins ativos observados',observedSources:'Fontes disponíveis',healthyRuntimes:'Ambientes com API e Web disponíveis',observedDatabases:'Bancos observados',alignedMigrationLedgers:'Históricos de migração alinhados',verifiedCoreIdentities:'Identidades Core verificadas',distinctDatabases:'Bancos distintos',alignedRegistryEntries:'Registros de ambientes alinhados',createdRecords:'Registros criados',updatedRecords:'Registros revisados',reusedRecords:'Registros reutilizados',reviewedSources:'Fontes revisadas',changedSources:'Fontes alteradas',indexedDocuments:'Documentos indexados',chunks:'Trechos no índice',reusedDocuments:'Documentos reaproveitados',updatedDocuments:'Documentos atualizados',skippedDocuments:'Documentos ignorados pelo índice',retrievedChunks:'Trechos recuperados',staleChunks:'Trechos desatualizados',reviewedChunks:'Trechos de registros revisados',estimatedTokens:'Tokens estimados da recuperação',changedFiles:'Arquivos analisados',impactedFiles:'Arquivos afetados',affectedRuntimes:'Ambientes afetados',affectedPluginReferences:'Referências de plugins afetadas',recommendedChecks:'Verificações recomendadas',unknownFiles:'Arquivos sem classificação',changedSymbols:'Símbolos alterados',contractChanges:'Contratos alterados ou sob revisão',implementationChanges:'Implementações alteradas',structuralUnavailable:'Arquivos sem análise estrutural',changedMigrations:'Migrações alteradas',projectedFiles:'Projeções afetadas',unitTests:'Testes unitários afetados',integrationTests:'Testes de integração afetados',browserTests:'Testes de navegador afetados',toolingTests:'Testes de ferramentas afetados',filesObserved:'Arquivos em diffs capturados',completeCaptures:'Capturas completas',truncatedCaptures:'Capturas truncadas',
 };
+
+export type ConnectionMetric={product:string;edge:string;bucket:string;operations:number;knownBytes:number;bytes:number|null;knownItems:number;items:number|null};
+export const connectionLabels:Record<string,{bytes:string;items:string}>={
+ 'ce>cc':{bytes:'Contexto elegível renderizado (UTF-8)',items:'Fontes de entrada'},
+ 'cc>manifest':{bytes:'Volume indisponível',items:'Recibos de manifesto'},
+ 'cc>orchestrator':{bytes:'Contexto compilado validado pelo adaptador (UTF-8)',items:'Recibos de entrega'},
+ 'orchestrator>codex':{bytes:'Envelope validado na fronteira do adaptador Codex (UTF-8)',items:'Recibos de entrega'},
+ 'manifest>bridge':{bytes:'Volume indisponível',items:'Manifestos vinculados'},
+ 'bridge>mcp':{bytes:'Respostas fornecidas ao adaptador MCP (UTF-8)',items:'Respostas'},
+ 'lexical>ce':{bytes:'Trechos selecionados renderizados (UTF-8)',items:'Trechos selecionados'},
+ 'graph>ce':{bytes:'Trechos selecionados renderizados (UTF-8)',items:'Trechos selecionados'},
+ 'hybrid>cc':{bytes:'Trechos recuperados renderizados (UTF-8)',items:'Trechos selecionados'},
+};
+export function connectionWindow(metrics:readonly ConnectionMetric[]){
+ const grouped=new Map<string,ConnectionMetric&{series:ConnectionMetric[]}>();
+ for(const metric of metrics){
+  const key=metric.product+':'+metric.edge, prior=grouped.get(key);
+  if(!prior){grouped.set(key,{...metric,series:[metric]});continue;}
+  prior.operations+=metric.operations;prior.knownBytes+=metric.knownBytes;prior.knownItems+=metric.knownItems;
+  if(metric.bytes!==null)prior.bytes=(prior.bytes??0)+metric.bytes;
+  if(metric.items!==null)prior.items=(prior.items??0)+metric.items;
+  prior.series.push(metric);
+ }
+ return [...grouped.values()].map(row=>({...row,series:row.series.sort((a,b)=>a.bucket.localeCompare(b.bucket))}));
+}

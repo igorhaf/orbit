@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-18T15:46:48.366606+00:00",
+  "capturedAt": "2026-12-18T17:25:41.074228+00:00",
   "baselineCommit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
-  "currentHead": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
+  "currentHead": "4c274a2d97c5aa6baeffee7241d6900353b03157",
   "scope": "Comparação de blobs versionados do commit inicial com arquivos relevantes atuais, incluindo itens não rastreados no checkout. A working tree inicial já continha 696 entradas, logo a diferença de blobs não permite atribuir toda alteração exclusivamente ao Goal. Estados operacionais anteriores são documentados no relatório inicial e nos recibos históricos. A classificação IMPLEMENTADO indica código identificado, não uma certificação de todas as operações.",
   "classificationSummary": {
-    "IMPLEMENTADO": 45,
-    "PARCIAL": 79
+    "IMPLEMENTADO": 46,
+    "PARCIAL": 78
   },
   "components": [
     {
@@ -19,22 +19,22 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 306,
       "baselineProjectionFiles": 1309,
-      "currentFiles": 399,
+      "currentFiles": 403,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 96,
-        "modified": 79,
+        "added": 100,
+        "modified": 86,
         "removed": 3,
-        "unchanged": 224
+        "unchanged": 217
       },
       "status": "IMPLEMENTADO",
       "contracts": [
         "packages/orbit-core/src/plugins/contract.ts"
       ],
       "observedContracts": {
-        "declarations": 1391,
-        "types": 334,
-        "routes": 290,
+        "declarations": 1419,
+        "types": 344,
+        "routes": 299,
         "schemaDeclarations": 0,
         "plugins": 192
       },
@@ -185,6 +185,7 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json",
         "Data Doc/GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
@@ -257,7 +258,7 @@
         "tools/orbit/verify.mjs"
       ],
       "observedContracts": {
-        "declarations": 14,
+        "declarations": 15,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -452,21 +453,21 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 783,
       "baselineProjectionFiles": 0,
-      "currentFiles": 914,
+      "currentFiles": 927,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 143,
-        "modified": 139,
+        "added": 156,
+        "modified": 141,
         "removed": 12,
-        "unchanged": 632
+        "unchanged": 630
       },
       "status": "IMPLEMENTADO",
       "contracts": [],
       "observedContracts": {
-        "declarations": 2197,
-        "types": 490,
-        "routes": 475,
-        "schemaDeclarations": 742,
+        "declarations": 2282,
+        "types": 531,
+        "routes": 484,
+        "schemaDeclarations": 769,
         "plugins": 68
       },
       "evidence": [
@@ -483,21 +484,21 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 792,
       "baselineProjectionFiles": 0,
-      "currentFiles": 925,
+      "currentFiles": 938,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 141,
-        "modified": 161,
+        "added": 154,
+        "modified": 163,
         "removed": 8,
-        "unchanged": 623
+        "unchanged": 621
       },
       "status": "IMPLEMENTADO",
       "contracts": [],
       "observedContracts": {
-        "declarations": 2224,
-        "types": 498,
-        "routes": 490,
-        "schemaDeclarations": 741,
+        "declarations": 2312,
+        "types": 540,
+        "routes": 499,
+        "schemaDeclarations": 768,
         "plugins": 56
       },
       "evidence": [
@@ -553,13 +554,13 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 463,
       "baselineProjectionFiles": 1859,
-      "currentFiles": 649,
+      "currentFiles": 654,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 191,
-        "modified": 95,
+        "added": 196,
+        "modified": 102,
         "removed": 5,
-        "unchanged": 363
+        "unchanged": 356
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -568,10 +569,10 @@
         "packages/orbit-core/src/plugins/plugin-lifecycle.ts"
       ],
       "observedContracts": {
-        "declarations": 1966,
-        "types": 519,
-        "routes": 306,
-        "schemaDeclarations": 168,
+        "declarations": 2001,
+        "types": 531,
+        "routes": 315,
+        "schemaDeclarations": 180,
         "plugins": 204
       },
       "evidence": [
@@ -653,21 +654,21 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 689,
       "baselineProjectionFiles": 0,
-      "currentFiles": 918,
+      "currentFiles": 931,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 238,
-        "modified": 134,
+        "added": 251,
+        "modified": 136,
         "removed": 9,
-        "unchanged": 546
+        "unchanged": 544
       },
       "status": "PARCIAL",
       "contracts": [],
       "observedContracts": {
-        "declarations": 2308,
-        "types": 519,
-        "routes": 534,
-        "schemaDeclarations": 818,
+        "declarations": 2393,
+        "types": 560,
+        "routes": 543,
+        "schemaDeclarations": 845,
         "plugins": 60
       },
       "evidence": []
@@ -682,21 +683,21 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 689,
       "baselineProjectionFiles": 0,
-      "currentFiles": 918,
+      "currentFiles": 931,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 238,
-        "modified": 134,
+        "added": 251,
+        "modified": 136,
         "removed": 9,
-        "unchanged": 546
+        "unchanged": 544
       },
       "status": "PARCIAL",
       "contracts": [],
       "observedContracts": {
-        "declarations": 2308,
-        "types": 519,
-        "routes": 534,
-        "schemaDeclarations": 818,
+        "declarations": 2393,
+        "types": 560,
+        "routes": 543,
+        "schemaDeclarations": 845,
         "plugins": 60
       },
       "evidence": []
@@ -890,7 +891,7 @@
       "name": "Cards Dependency Store",
       "acronym": null,
       "owner": "@orbit/cards-source",
-      "responsibility": "Persistir e consultar as dependências versionadas de Cards.",
+      "responsibility": "Persistir e consultar dependências versionadas de Cards e fornecer observações autorizadas ao conhecimento do projeto.",
       "source": "packages/orbit-cards/src/cards-dependencies.ts",
       "baselineSource": "Fonte atual ausente no commit inicial",
       "baselineFiles": 0,
@@ -912,7 +913,9 @@
         "schemaDeclarations": 0,
         "plugins": 0
       },
-      "evidence": []
+      "evidence": [
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json"
+      ]
     },
     {
       "id": "dependency_snapshot",
@@ -1001,13 +1004,16 @@
         "packages/orbit-core/src/execution/context-manifest.ts"
       ],
       "observedContracts": {
-        "declarations": 48,
-        "types": 24,
+        "declarations": 52,
+        "types": 27,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json",
@@ -1045,6 +1051,10 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
@@ -1082,6 +1092,10 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
@@ -1189,6 +1203,8 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
         "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json",
         "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json"
       ]
@@ -1198,33 +1214,41 @@
       "name": "Discovery Review",
       "acronym": null,
       "owner": "@orbit/core-source",
-      "responsibility": "Registrar decisões editoriais e avaliar elegibilidade para publicação.",
-      "source": "packages/orbit-core/src/execution/discovery-review-application.ts",
-      "baselineSource": "Fonte no commit inicial",
-      "baselineFiles": 1,
+      "responsibility": "Registrar decisões editoriais e publicar recibos versionados de conhecimento elegível.",
+      "source": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
+      "baselineSource": "Fonte atual ausente no commit inicial",
+      "baselineFiles": 0,
       "baselineProjectionFiles": 0,
       "currentFiles": 1,
-      "change": "Fonte idêntica ao commit inicial",
+      "change": "Fonte canônica introduzida desde o commit inicial",
       "diff": {
-        "added": 0,
+        "added": 1,
         "modified": 0,
         "removed": 0,
-        "unchanged": 1
+        "unchanged": 0
       },
-      "status": "PARCIAL",
+      "status": "IMPLEMENTADO",
       "contracts": [
         "packages/orbit-core/src/execution/discovery-review.ts",
         "packages/orbit-core/src/execution/discovery-review-application.ts",
-        "packages/orbit-core/sql/migrations/210_discovery_review.sql"
+        "packages/orbit-core/sql/migrations/210_discovery_review.sql",
+        "packages/orbit-core/src/execution/discovery-editorial-authority.ts",
+        "packages/orbit-core/src/execution/discovery-editorial-observation.ts",
+        "packages/orbit-core/src/execution/discovery-publication-knowledge.ts",
+        "packages/orbit-core/src/execution/discovery-review-runtime.ts",
+        "packages/orbit-core/src/execution/discovery-review-access-host.ts",
+        "packages/orbit-core/sql/migrations/325_discovery_review_authority.sql"
       ],
       "observedContracts": {
-        "declarations": 21,
-        "types": 10,
-        "routes": 0,
-        "schemaDeclarations": 5,
+        "declarations": 42,
+        "types": 14,
+        "routes": 9,
+        "schemaDeclarations": 17,
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
         "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json"
       ]
     },
@@ -1288,6 +1312,9 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json"
       ]
@@ -1421,6 +1448,8 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json"
       ]
     },
@@ -1452,6 +1481,7 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
         "Data Doc/GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json",
@@ -1487,6 +1517,7 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json"
       ]
     },
@@ -1550,6 +1581,7 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json"
       ]
     },
@@ -1583,6 +1615,8 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json"
       ]
@@ -1641,8 +1675,8 @@
       "status": "PARCIAL",
       "contracts": [],
       "observedContracts": {
-        "declarations": 8,
-        "types": 2,
+        "declarations": 12,
+        "types": 5,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
@@ -1794,10 +1828,10 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 81,
       "baselineProjectionFiles": 0,
-      "currentFiles": 100,
+      "currentFiles": 110,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 19,
+        "added": 29,
         "modified": 40,
         "removed": 0,
         "unchanged": 41
@@ -1805,13 +1839,14 @@
       "status": "PARCIAL",
       "contracts": [],
       "observedContracts": {
-        "declarations": 411,
-        "types": 154,
-        "routes": 11,
+        "declarations": 489,
+        "types": 193,
+        "routes": 20,
         "schemaDeclarations": 0,
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
         "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
         "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
@@ -1912,6 +1947,7 @@
         "plugins": 1
       },
       "evidence": [
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json"
       ]
     },
@@ -1925,10 +1961,10 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 81,
       "baselineProjectionFiles": 0,
-      "currentFiles": 100,
+      "currentFiles": 110,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 19,
+        "added": 29,
         "modified": 40,
         "removed": 0,
         "unchanged": 41
@@ -1936,9 +1972,9 @@
       "status": "PARCIAL",
       "contracts": [],
       "observedContracts": {
-        "declarations": 411,
-        "types": 154,
-        "routes": 11,
+        "declarations": 489,
+        "types": 193,
+        "routes": 20,
         "schemaDeclarations": 0,
         "plugins": 0
       },
@@ -1961,10 +1997,10 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 80,
       "baselineProjectionFiles": 0,
-      "currentFiles": 116,
+      "currentFiles": 118,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 36,
+        "added": 38,
         "modified": 31,
         "removed": 0,
         "unchanged": 49
@@ -1972,7 +2008,7 @@
       "status": "PARCIAL",
       "contracts": [],
       "observedContracts": {
-        "declarations": 130,
+        "declarations": 131,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 3,
@@ -2032,10 +2068,10 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 80,
       "baselineProjectionFiles": 0,
-      "currentFiles": 116,
+      "currentFiles": 118,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 36,
+        "added": 38,
         "modified": 31,
         "removed": 0,
         "unchanged": 49
@@ -2043,7 +2079,7 @@
       "status": "PARCIAL",
       "contracts": [],
       "observedContracts": {
-        "declarations": 130,
+        "declarations": 131,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 3,
@@ -2186,6 +2222,9 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
@@ -2254,13 +2293,16 @@
         "workspace/app/apps/api/src/architecture-run-owner.ts"
       ],
       "observedContracts": {
-        "declarations": 36,
-        "types": 6,
+        "declarations": 43,
+        "types": 8,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
         "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json",
         "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
@@ -2428,6 +2470,9 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
         "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
@@ -2483,20 +2528,20 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 749,
       "baselineProjectionFiles": 0,
-      "currentFiles": 854,
+      "currentFiles": 864,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 111,
-        "modified": 130,
+        "added": 121,
+        "modified": 132,
         "removed": 6,
-        "unchanged": 613
+        "unchanged": 611
       },
       "status": "IMPLEMENTADO",
       "contracts": [],
       "observedContracts": {
-        "declarations": 2141,
-        "types": 477,
-        "routes": 480,
+        "declarations": 2226,
+        "types": 518,
+        "routes": 489,
         "schemaDeclarations": 763,
         "plugins": 56
       },
@@ -2519,21 +2564,21 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 689,
       "baselineProjectionFiles": 0,
-      "currentFiles": 918,
+      "currentFiles": 931,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 238,
-        "modified": 134,
+        "added": 251,
+        "modified": 136,
         "removed": 9,
-        "unchanged": 546
+        "unchanged": 544
       },
       "status": "IMPLEMENTADO",
       "contracts": [],
       "observedContracts": {
-        "declarations": 2308,
-        "types": 519,
-        "routes": 534,
-        "schemaDeclarations": 818,
+        "declarations": 2393,
+        "types": 560,
+        "routes": 543,
+        "schemaDeclarations": 845,
         "plugins": 60
       },
       "evidence": [
@@ -2556,21 +2601,21 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 689,
       "baselineProjectionFiles": 0,
-      "currentFiles": 918,
+      "currentFiles": 931,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 238,
-        "modified": 134,
+        "added": 251,
+        "modified": 136,
         "removed": 9,
-        "unchanged": 546
+        "unchanged": 544
       },
       "status": "PARCIAL",
       "contracts": [],
       "observedContracts": {
-        "declarations": 2308,
-        "types": 519,
-        "routes": 534,
-        "schemaDeclarations": 818,
+        "declarations": 2393,
+        "types": 560,
+        "routes": 543,
+        "schemaDeclarations": 845,
         "plugins": 60
       },
       "evidence": []
@@ -2585,10 +2630,10 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 146,
       "baselineProjectionFiles": 0,
-      "currentFiles": 157,
+      "currentFiles": 160,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 11,
+        "added": 14,
         "modified": 0,
         "removed": 0,
         "unchanged": 146
@@ -2599,7 +2644,7 @@
         "declarations": 0,
         "types": 0,
         "routes": 0,
-        "schemaDeclarations": 529,
+        "schemaDeclarations": 556,
         "plugins": 0
       },
       "evidence": [
@@ -2709,20 +2754,20 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 376,
       "baselineProjectionFiles": 0,
-      "currentFiles": 468,
+      "currentFiles": 478,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 96,
-        "modified": 114,
+        "added": 106,
+        "modified": 116,
         "removed": 4,
-        "unchanged": 258
+        "unchanged": 256
       },
       "status": "PARCIAL",
       "contracts": [],
       "observedContracts": {
-        "declarations": 1776,
-        "types": 377,
-        "routes": 490,
+        "declarations": 1861,
+        "types": 418,
+        "routes": 499,
         "schemaDeclarations": 0,
         "plugins": 56
       },
@@ -2740,20 +2785,20 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 383,
       "baselineProjectionFiles": 0,
-      "currentFiles": 464,
+      "currentFiles": 474,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 84,
-        "modified": 100,
+        "added": 94,
+        "modified": 102,
         "removed": 3,
-        "unchanged": 280
+        "unchanged": 278
       },
       "status": "PARCIAL",
       "contracts": [],
       "observedContracts": {
-        "declarations": 1730,
-        "types": 361,
-        "routes": 480,
+        "declarations": 1815,
+        "types": 402,
+        "routes": 489,
         "schemaDeclarations": 0,
         "plugins": 56
       },
@@ -2802,20 +2847,20 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 389,
       "baselineProjectionFiles": 0,
-      "currentFiles": 488,
+      "currentFiles": 498,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 107,
-        "modified": 105,
+        "added": 117,
+        "modified": 107,
         "removed": 8,
-        "unchanged": 276
+        "unchanged": 274
       },
       "status": "PARCIAL",
       "contracts": [],
       "observedContracts": {
-        "declarations": 1793,
-        "types": 375,
-        "routes": 475,
+        "declarations": 1878,
+        "types": 416,
+        "routes": 484,
         "schemaDeclarations": 0,
         "plugins": 68
       },
@@ -3049,10 +3094,10 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 81,
       "baselineProjectionFiles": 0,
-      "currentFiles": 100,
+      "currentFiles": 110,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 19,
+        "added": 29,
         "modified": 40,
         "removed": 0,
         "unchanged": 41
@@ -3060,9 +3105,9 @@
       "status": "PARCIAL",
       "contracts": [],
       "observedContracts": {
-        "declarations": 411,
-        "types": 154,
-        "routes": 11,
+        "declarations": 489,
+        "types": 193,
+        "routes": 20,
         "schemaDeclarations": 0,
         "plugins": 0
       },
@@ -3111,10 +3156,10 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 81,
       "baselineProjectionFiles": 0,
-      "currentFiles": 100,
+      "currentFiles": 110,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 19,
+        "added": 29,
         "modified": 40,
         "removed": 0,
         "unchanged": 41
@@ -3122,9 +3167,9 @@
       "status": "PARCIAL",
       "contracts": [],
       "observedContracts": {
-        "declarations": 411,
-        "types": 154,
-        "routes": 11,
+        "declarations": 489,
+        "types": 193,
+        "routes": 20,
         "schemaDeclarations": 0,
         "plugins": 0
       },
@@ -3262,20 +3307,20 @@
       "baselineSource": "Fonte no commit inicial",
       "baselineFiles": 389,
       "baselineProjectionFiles": 0,
-      "currentFiles": 488,
+      "currentFiles": 498,
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
-        "added": 107,
-        "modified": 105,
+        "added": 117,
+        "modified": 107,
         "removed": 8,
-        "unchanged": 276
+        "unchanged": 274
       },
       "status": "PARCIAL",
       "contracts": [],
       "observedContracts": {
-        "declarations": 1793,
-        "types": 375,
-        "routes": 475,
+        "declarations": 1878,
+        "types": 416,
+        "routes": 484,
         "schemaDeclarations": 0,
         "plugins": 68
       },
@@ -3309,6 +3354,7 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
         "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json",
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json",
@@ -3345,6 +3391,7 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json"
       ]
@@ -3377,6 +3424,7 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json"
       ]

@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T16:08:11.987367+00:00",
+  "status": "passed",
+  "baseline": "4c274a2d97c5aa6baeffee7241d6900353b03157",
+  "versions": {
+    "core": "1.19.118",
+    "cards": "1.2.18",
+    "ui": "1.4.152"
+  },
+  "sourceHashes": {
+    "packages/orbit-cards/src/cards-dependencies.ts": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b",
+    "packages/orbit-core/src/execution/project-registry.ts": "26c36a331c1d4b003611db4534a916349d1eca78ab0dbef170dc95cab4a58995",
+    "packages/orbit-core/src/execution/knowledge-host.ts": "351ef08c5a29becc70c3e2e8032add0ec5532631a5ed2f0cefb1fe7740f8aac9",
+    "packages/orbit-core/src/execution/knowledge-host.spec.ts": "eb9fed2fa666d1399a2864976db098ece1cd59e45537790630b12dc3c65bf6d6",
+    "packages/orbit-core/src/execution/knowledge-bridge.ts": "f267f07eb54b70420fc982460a4d1a633952b39706f39d45c9a9b0c6684eb367",
+    "packages/orbit-core/src/execution/context-bridge-host.ts": "cc1410a99f5f23485bc511bbff7ee2f626f9da543f862e2bc09a302c9df2e2a3",
+    "packages/orbit-core/src/execution/execution.service.ts": "c5e66bd3d29d70ee1e3fd329e980d966e50f347af2bd2899b2741c024a0dddf9",
+    "workspace/app/apps/api/src/main.ts": "ab9898570cde5542ec42f5e2a9ca1694ba162cfd50031f44bff7733031041fcd",
+    "tools/orbit/demand-knowledge.postgres.test.mjs": "afc621791efbd50e2294c8ec3b06940417056402e07ab1701bb07d77287cfd0c"
+  },
+  "nativeFixture": {
+    "status": "passed",
+    "postgresVersion": "180007",
+    "isolated": true,
+    "visibleCards": 5,
+    "visibleEdges": 5,
+    "excludedCards": 6,
+    "crossProductReferenceOnly": true,
+    "domainQueries": 2,
+    "retrievalCaptures": 2,
+    "searchCaptures": 2,
+    "accessChecks": 98,
+    "scopedResult": true,
+    "versionedFacet": true,
+    "historicalRun": true,
+    "budgetLedger": true,
+    "compiler": true,
+    "bridgeSearch": true,
+    "staleRejected": true,
+    "revocationRejected": true,
+    "impact": true
+  },
+  "liveImpact": {
+    "runtime": "prod",
+    "dependencyLinks": 1,
+    "configuredRootCards": 1,
+    "results": [
+      {
+        "http": 200,
+        "domainSources": 2,
+        "domainEdges": 1,
+        "foreignReferenceCount": 0
+      }
+    ],
+    "status": "passed"
+  },
+  "functionalCatalog": {
+    "operation": "functional-catalog-verification",
+    "readOnly": true,
+    "ok": true,
+    "observations": [
+      {
+        "runtime": "dev",
+        "fingerprint": "11a81aebcc44ab178ba3ea6ad829ea99dba141f5d1e30468033c29d484c4b154",
+        "capturedAt": "2026-12-18T16:05:43.750Z",
+        "plugins": 62,
+        "reviewedRules": 5,
+        "staleRules": 0,
+        "chunks": 158,
+        "overviewBytes": 40394,
+        "sourceHashesVerified": 70
+      },
+      {
+        "runtime": "prod",
+        "fingerprint": "996d77688189979a0ddef385e2414a3e11db8529954b97e0fdde02fe26dac87d",
+        "capturedAt": "2026-12-18T16:06:25.410Z",
+        "plugins": 35,
+        "reviewedRules": 6,
+        "staleRules": 0,
+        "chunks": 106,
+        "overviewBytes": 25437,
+        "sourceHashesVerified": 49
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "fingerprint": "1617cfa93fe18a4f3917a9326967e4822a33b2e93e900c21154a78e8e61f07fc",
+        "capturedAt": "2026-12-18T16:05:43.852Z",
+        "plugins": 31,
+        "reviewedRules": 6,
+        "staleRules": 0,
+        "chunks": 115,
+        "overviewBytes": 35628,
+        "sourceHashesVerified": 45
+      },
+      {
+        "runtime": "rumo",
+        "fingerprint": "a1382e58e9bfdaaaaccfa5abcd6ee4525a22d41d07cf0c5af0a52f3aeb105d03",
+        "capturedAt": "2026-12-18T16:05:43.888Z",
+        "plugins": 37,
+        "reviewedRules": 6,
+        "staleRules": 0,
+        "chunks": 110,
+        "overviewBytes": 27345,
+        "sourceHashesVerified": 52
+      }
+    ],
+    "sourceEvidence": {
+      "references": 216,
+      "uniqueReads": 124
+    }
+  },
+  "functionalReviewReceipt": "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_FUNCTIONAL_KR_RECEIPT.json",
+  "artifactHashes": {
+    "Data Doc/Functional Catalog/dev/catalog.json": "e9ef0cd81e902dbd195e1cd6a1ad654284c5e5c4192add64771314f24e233e78",
+    "Data Doc/Functional Catalog/dev/overview.md": "18e830870464f05ded01fe9b7d79114c5888b73b8ce336d0602c062610c9cc50",
+    "Data Doc/Functional Catalog/dev/rules.json": "a68d5135b52f75f3016f50a2c577a58ebcd0e7c3d8f6142389967370ae5c6dab",
+    "Data Doc/Functional Catalog/gastro-oceanica/catalog.json": "45edf9c459ed65c6849c6a04c6c3c48ae8388baa03a58df4568cee7f9644bd0f",
+    "Data Doc/Functional Catalog/gastro-oceanica/overview.md": "fabcb4231ce389e162a233cc0145656b994fd2e70d39317ccd6947e7a237326c",
+    "Data Doc/Functional Catalog/gastro-oceanica/rules.json": "eeca5f6af62de43127f6338abbc51ac187cd5cff4f967d54b6e29abb36f76eee",
+    "Data Doc/Functional Catalog/prod/catalog.json": "2986d90750c443044a618e9994527dbbe0d5922e9457c440408f9d8d744ba968",
+    "Data Doc/Functional Catalog/prod/overview.md": "87652452a3a094ea623cb86d11f1927ad9ae5ebd1b6fd11b8e98f26544fa21ac",
+    "Data Doc/Functional Catalog/prod/rules.json": "90396bf8509a5f223afb2007fa468be4adc6d5f2ce88eaf0fe82142d774d1bcd",
+    "Data Doc/Functional Catalog/rumo/catalog.json": "0c2d60cec8918744382b841877163650114d6cd7899c9a8ee35502fcf0a63371",
+    "Data Doc/Functional Catalog/rumo/overview.md": "4fe612a93dc14df334414021f1db40119648993971d3628f94a09a8a9f6068c8",
+    "Data Doc/Functional Catalog/rumo/rules.json": "00c50d3a6223f6154cf8d6dc7fbaa7c539af9ff98e75f5bb19bb99475cd55ac2"
+  },
+  "preflight": {
+    "runtimeOwnership": {
+      "reviewed": 51,
+      "pending": 0
+    },
+    "databaseIsolation": {
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "status": "distinct",
+      "observedCount": 4
+    },
+    "runtimeHealth": {
+      "status": "aligned",
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "authority": "local-http-authenticated-catalog-read-only-db"
+    }
+  },
+  "efficiency": {
+    "unit": "operations",
+    "captureQueries": 2,
+    "initialRetrievalCaptures": 2,
+    "dynamicSearchCaptures": 2,
+    "dynamicSearchPreviousCompositionCaptures": 3,
+    "dynamicSearchReductionPercent": 33.33,
+    "basis": "Contagem determinística das capturas do corpus na mesma consulta dinâmica. A implementação anterior verificava a compatibilidade, revalidava o catálogo e verificava a compatibilidade novamente; a última verificação já inclui identidade, autorização, política, hashes e relações. O teste nativo mediu duas capturas na execução atual.",
+    "providerTokenCalls": 0
+  },
+  "limitations": [
+    "Fixture PostgreSQL 18 isolada usa autorização de quadros controlada; a rota HTTP real foi observada com ROOT e uma demanda existente com dois nós e uma aresta.",
+    "As referências entre produtos conservam identidade e revisão. A recuperação de corpos permanece no produto e Grupo autorizados; arestas informativas são folhas.",
+    "A extração usa o limite de 60 candidatos e 512 relações já definido pelo grafo de conhecimento. O ledger compacto conserva o fechamento de vínculos visíveis dentro desse limite quando o orçamento omite corpos.",
+    "Resultados de execução são referências históricas do próprio ator e projeto, com hash e estado. Não houve chamada externa de modelo nem mutação de demanda operacional."
+  ],
+  "gateReceipt": "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_GATE_RECEIPT.json",
+  "tests": {
+    "forge": {
+      "passed": 539,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "projected": {
+      "workspace": 33,
+      "rumo": 33,
+      "gastro-oceanica": 33
+    },
+    "nativePostgres": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "workspaceTypecheck": "passed"
+}

@@ -144,15 +144,17 @@ test('OAM projects discovery proposals and review decisions without their statem
     await client.query('CREATE TEMP TABLE discovery_journal_captures(id uuid,card_id uuid,run_id uuid,project_id uuid,card_revision bigint) ON COMMIT DROP');
     await client.query('CREATE TEMP TABLE discovery_journal_entries(id uuid,capture_id uuid,category text,review_state text,recorded_at timestamptz,proposal jsonb) ON COMMIT DROP');
     await client.query('CREATE TEMP TABLE discovery_review_decisions(discovery_id uuid,review_revision bigint,action text,state text,persisted_at timestamptz,decision jsonb) ON COMMIT DROP');
+    await client.query('CREATE TEMP TABLE discovery_review_publications(discovery_id uuid,review_revision bigint,recorded_at timestamptz,record jsonb) ON COMMIT DROP');
     const [capture,card,run,project,discovery]=Array.from({length:5},()=>randomUUID());
     await client.query('INSERT INTO discovery_journal_captures VALUES($1,$2,$3,$4,1)',[capture,card,run,project]);
     await client.query("INSERT INTO discovery_journal_entries VALUES($1,$2,'technical_observation','proposed',now(),$3)",[discovery,capture,{statement:'fixture-private-statement'}]);
     await client.query("INSERT INTO discovery_review_decisions VALUES($1,1,'start_review','in_review',now(),$2),($1,2,'reject','rejected',now(),$2)",[discovery,{reason:'fixture-private-reason'}]);
+    await client.query('INSERT INTO discovery_review_publications VALUES($1,3,now(),$2)',[discovery,{statement:'fixture-private-publication'}]);
     const db={query:async(sql:string,params:unknown[]) => (await client.query(sql,params)).rows} as unknown as Db;
     const journal=await architectureSnapshot(db,card,run,{hours:24,product:'forge',component:'discovery_journal'});
     assert.equal(journal.status,'available');assert.equal(journal.events.length,1);assert.equal(journal.events[0]?.phase,'technical_observation');assert.equal(journal.events[0]?.status,'proposed');
     const review=await architectureSnapshot(db,card,run,{hours:24,product:'forge',component:'discovery_review'});
-    assert.equal(review.status,'available');assert.equal(review.events.length,2);assert.equal(review.metrics.reduce((sum,row)=>sum+row.failures,0),1);
+    assert.equal(review.status,'available');assert.equal(review.events.length,3);assert.ok(review.events.some(event=>event.phase==='publication_recorded'));assert.equal(review.metrics.reduce((sum,row)=>sum+row.failures,0),1);
     assert.doesNotMatch(JSON.stringify({journal,review}),/fixture-private/);
   }finally{await client.query('ROLLBACK');client.release();await pool.end()}
 });
@@ -202,5 +204,49 @@ test('OAM restringe os eventos ao quadro e classifica a rota persistida da execu
     assert.equal(parseProductObservabilityRequest({...payload,subsystem:'invalid'}),null);
     assert.equal(parseProductObservabilityRequest({...payload,subsystem:'knowledge'})?.filters.subsystem,'knowledge');
     assert.equal(parseProductObservabilityRequest({...payload,cardScope:['invalid']}),null);
+  }finally{await client.query('ROLLBACK');client.release();await pool.end()}
+});
+
+test('federated connection receipts preserve unknown sizes, strip payloads and reject foreign/duplicate buckets',async()=>{
+  const local=await architectureSnapshot({} as Db,null,null,{hours:24,product:'rumo'});
+  const connection={product:'rumo',edge:'bridge>mcp',bucket:'2026-12-17T10:00:00.000Z',operations:2,knownBytes:1,bytes:54,knownItems:2,items:2};
+  const source={schema:'orbit-observability-source/1',product:'rumo',events:[],metrics:[],connections:[{...connection,body:'private'}]};
+  assert.deepEqual(mergeProductSnapshots(local,{rumo:source}).connections,[connection]);
+  assert.equal(mergeProductSnapshots(local,{rumo:{...source,connections:undefined}}).connectionSourceStatus.rumoNative,'unavailable');
+  for(const bad of [{...connection,product:'forge'},{...connection,edge:'unregistered>edge'},{...connection,knownBytes:3},{...connection,knownBytes:0,bytes:0}]){
+    assert.equal(mergeProductSnapshots(local,{rumo:{...source,connections:[bad]}}).status,'unavailable');
+  }
+  assert.equal(mergeProductSnapshots(local,{rumo:{...source,connections:[connection,connection]}}).status,'unavailable');
+});
+
+test('connection I/O aggregates precise receipts under the same Card and run filters',{skip:!process.env.DATABASE_URL},async()=>{
+  const {Pool}=await import('pg');const {randomUUID}=await import('node:crypto');
+  const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000});const client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    await client.query('CREATE TEMP TABLE context_run_manifests ON COMMIT DROP AS SELECT * FROM public.context_run_manifests WHERE false');
+    await client.query('CREATE TEMP TABLE context_manifest_verifications ON COMMIT DROP AS SELECT * FROM public.context_manifest_verifications WHERE false');
+    await client.query('CREATE TEMP TABLE context_bridge_events ON COMMIT DROP AS SELECT * FROM public.context_bridge_events WHERE false');
+    const [card,foreign,run,project,m1,m2,m3]=Array.from({length:7},()=>randomUUID());const hash='a'.repeat(64);
+    const manifest=(metrics:Record<string,unknown>,retrieval:Record<string,unknown>)=>({configuration:{contextCompilation:{status:'ready',compiledHash:hash,metrics},knowledgeRetrieval:{algorithm:'orbit-bm25/1',...retrieval}},privateBody:'fixture-private-prompt'});
+    await client.query("INSERT INTO context_run_manifests(id,queue,run_id,card_id,project_id,card_revision,created_at,manifest) VALUES($1,'card_runs',$4,$5,$7,1,now(),$8),($2,'card_runs',$4,$5,$7,1,now(),$9),($3,'card_runs',$4,$6,$7,1,now(),$8)",[m1,m2,m3,run,card,foreign,project,manifest({estimator:'utf8-bytes-upper-bound/1',originalEligibleEstimatedTokens:12,originalSourceCount:2},{status:'matched',selected:[{id:'a'},{id:'b'}],compilationDecisions:[{blockId:'a',originalEstimatedTokens:3},{blockId:'b',originalEstimatedTokens:4}]}),manifest({},{status:'no_match',selected:[]})]);
+    const receipt={boundary:'codex_cli_stdin',estimator:'utf8-bytes-upper-bound/1',compiledHash:hash,envelopeHash:'b'.repeat(64),compiledEstimatedTokens:5,envelopeEstimatedTokens:8};
+    await client.query("INSERT INTO context_manifest_verifications(id,manifest_id,phase,status,observed_at,observation) VALUES($1,$3,'delivered','compatible',now(),$4),($2,$3,'delivered','compatible',now(),$5)",[randomUUID(),randomUUID(),m1,{delivery:receipt},{delivery:{...receipt,compiledHash:'c'.repeat(64)}}]);
+    for(const [phase,size] of [['bridge_created',0],['response_prepared',42],['response_emitted',42],['denied',0]] as const){
+      await client.query("INSERT INTO context_bridge_events(id,queue,run_id,card_id,project_id,card_revision,phase,returned_bytes,response_hash,observed_at) VALUES($1,'card_runs',$2,$3,$4,1,$5,$6,$7,now())",[randomUUID(),run,card,project,phase,size,size?hash:null]);
+    }
+    const db={query:async(sql:string,params:unknown[]) => (await client.query(sql,params)).rows} as unknown as Db;
+    const snapshot=await architectureSnapshot(db,card,run,{hours:24,product:'forge',cardScope:[card]});assert.equal(snapshot.status,'available');
+    const byEdge=Object.fromEntries(snapshot.connections.map(row=>[row.edge,row]));
+    assert.deepEqual([byEdge['ce>cc'].operations,byEdge['ce>cc'].knownBytes,byEdge['ce>cc'].bytes],[2,1,12]);
+    assert.deepEqual([byEdge['cc>manifest'].operations,byEdge['cc>manifest'].bytes],[2,null]);
+    assert.deepEqual([byEdge['cc>orchestrator'].operations,byEdge['cc>orchestrator'].bytes],[1,5]);
+    assert.equal(byEdge['orchestrator>codex'].bytes,8);
+    assert.deepEqual([byEdge['bridge>mcp'].operations,byEdge['bridge>mcp'].bytes],[1,42]);
+    assert.deepEqual([byEdge['lexical>ce'].operations,byEdge['lexical>ce'].knownBytes,byEdge['lexical>ce'].bytes,byEdge['lexical>ce'].items],[2,2,7,2]);
+    assert.doesNotMatch(JSON.stringify(snapshot),/fixture-private/);
+    const bridge=await architectureSnapshot(db,card,run,{hours:24,product:'forge',component:'context-bridge',cardScope:[card]});
+    assert.deepEqual(bridge.connections.map(row=>row.edge).sort(),['bridge>mcp','manifest>bridge']);
+    const denied=await architectureSnapshot(db,card,run,{hours:24,product:'forge',cardScope:[foreign]});assert.deepEqual(denied.connections,[]);
   }finally{await client.query('ROLLBACK');client.release();await pool.end()}
 });

@@ -1,5 +1,5 @@
 import {assertContextManifestIntegrity,canonicalContextJson,hashContextText,type ContextJson,type ContextObject,type ContextSource,type StoredContextManifest} from './context-manifest';
-import {prepareKnowledgeCandidates,revalidateKnowledgeCandidates,knowledgePolicyForManifest,projectKnowledgeRetriever} from './knowledge-host';
+import {prepareKnowledgeCandidates,knowledgePolicyForManifest,projectKnowledgeRetriever} from './knowledge-host';
 import {knowledgeCandidateEvidence,knowledgeCorpusHash,type KnowledgeResult,type KnowledgeRetrievalPolicy} from './knowledge-retrieval';
 import {ProjectRegistry,type Project} from './project-registry';
 
@@ -27,25 +27,29 @@ export async function createKnowledgeBridgeCallback(options:{record:StoredContex
  const alive=(signal:AbortSignal)=>{if(signal.aborted)throw new Error('Consulta lexical revogada.');};
  const compatible=async(signal:AbortSignal)=>{
   alive(signal);await options.authorize(signal);alive(signal);currentPolicy();
-  const host={projects,project,user:identity.actorId,workspaceId:identity.workspaceId,permissions:options.permissions,signal};
+  const host={projects,project,user:identity.actorId,workspaceId:identity.workspaceId,permissions:options.permissions,signal,demand:{cardId:identity.cardId,cardRevision:identity.cardRevision!}};
   const catalog=await prepareKnowledgeCandidates(host);alive(signal);
   const considered=catalog.candidates.map(knowledgeCandidateEvidence),corpusHash=knowledgeCorpusHash(scope,policy,considered,catalog.graph);
   if(catalog.catalogHash!==captured.catalogHash||catalog.policyHash!==captured.catalogPolicyHash||canonicalContextJson(considered)!==canonicalContextJson(captured.considered)||corpusHash!==captured.corpusHash||canonicalContextJson(catalog.graph??null)!==canonicalContextJson(captured.graph??null))throw new Error('O corpus lexical capturado mudou ou perdeu autorização.');
-  await options.authorize(signal);alive(signal);return {catalog,host};
+  await options.authorize(signal);alive(signal);return catalog;
  };
  const initialController=new AbortController(),initial=await compatible(initialController.signal);
- return {candidates:initial.catalog.candidates.map(c=>clone(c.source)),async search(query,limit,signal){
+ return {candidates:initial.candidates.map(c=>clone(c.source)),async search(query,limit,signal){
   if(typeof query!=='string'||!query.trim()||Buffer.byteLength(query)>1024||!Number.isSafeInteger(limit)||limit<1||limit>3)throw new Error('Parâmetros de consulta lexical inválidos.');
-  const {catalog,host}=await compatible(signal);
+  const catalog=await compatible(signal);
   const result=await retrieval.retrieve({identity,checkout:{approvedRootHash:hashContextText(project.root)},query:{text:query,fields:['dynamic_query'],cardId:identity.cardId,cardRevision:identity.cardRevision},candidates:catalog.candidates,relations:catalog.graph?.edges,policy:policy as KnowledgeRetrievalPolicy,signal,authorize:async candidate=>{
    alive(signal);await options.authorize(signal);alive(signal);
+   // compatible() revalidates the full product capture at both boundaries.
+   if(candidate.source.origin==='product_knowledge')return true;
    const observed=await projects.revalidateSelection(project,identity.actorId,[candidate.source],{workspaceId:identity.workspaceId});alive(signal);
    const current=observed[0];if(!current)return false;
    const withoutObservation=(source:ContextSource)=>Object.fromEntries(Object.entries(source).filter(([key])=>key!=='observedAt'));
    const before=withoutObservation(candidate.source),after=withoutObservation(current);
    return canonicalContextJson(before)===canonicalContextJson(after);
   }});
-  await revalidateKnowledgeCandidates(host,catalog);await compatible(signal);await options.authorize(signal);alive(signal);
+  // Compatibility rechecks the policy, observations, identities and graph of the
+  // entire captured corpus, including candidates omitted by ranking.
+  await compatible(signal);await options.authorize(signal);alive(signal);
   if(result.corpusHash!==captured.corpusHash)throw new Error('O corpus lexical divergiu durante a consulta.');
   // Keep the captured retrieval policy and result fingerprint intact. The broker
   // selects up to the requested presentation limit and accounts for omissions.

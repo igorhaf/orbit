@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.113",
+  "version": "1.19.130",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -20,6 +20,24 @@
       {
         "source": "sql/migrations/318_private_service_nonces.sql",
         "target": "apps/api/sql/migrations/318_private_service_nonces.sql"
+      },
+      {
+        "source": "sql/migrations/325_discovery_review_authority.sql",
+        "target": "apps/api/sql/migrations/325_discovery_review_authority.sql",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "sql/migrations/326_embedding_model_identity.sql",
+        "target": "apps/api/sql/migrations/326_embedding_model_identity.sql",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
       },
       {
         "source": "sql/migrations/317_execution_decision.sql",
@@ -64,6 +82,24 @@
       {
         "source": "sql/migrations/209_discovery_journal.sql",
         "target": "apps/api/sql/migrations/209_discovery_journal.sql"
+      },
+      {
+        "source": "sql/migrations/210_discovery_review.sql",
+        "target": "apps/api/sql/migrations/210_discovery_review.sql",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "sql/migrations/211_discovery_editorial_policies.sql",
+        "target": "apps/api/sql/migrations/211_discovery_editorial_policies.sql",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
       },
       {
         "source": "sql/migrations/213_auth_email_change.sql",
@@ -616,6 +652,46 @@
       {
         "source": "src/execution/discovery-journal.ts",
         "target": "apps/api/src/execution/discovery-journal.ts"
+      },
+      {
+        "source": "src/execution/discovery-review.ts",
+        "target": "apps/api/src/execution/discovery-review.ts"
+      },
+      {
+        "source": "src/execution/discovery-review-application.ts",
+        "target": "apps/api/src/execution/discovery-review-application.ts"
+      },
+      {
+        "source": "src/execution/discovery-review-access-host.ts",
+        "target": "apps/api/src/execution/discovery-review-access-host.ts"
+      },
+      {
+        "source": "src/execution/discovery-review-repository.ts",
+        "target": "apps/api/src/execution/discovery-review-repository.ts"
+      },
+      {
+        "source": "src/execution/discovery-review-sources.ts",
+        "target": "apps/api/src/execution/discovery-review-sources.ts"
+      },
+      {
+        "source": "src/execution/discovery-editorial-policy-store.ts",
+        "target": "apps/api/src/execution/discovery-editorial-policy-store.ts"
+      },
+      {
+        "source": "src/execution/discovery-editorial-authority.ts",
+        "target": "apps/api/src/execution/discovery-editorial-authority.ts"
+      },
+      {
+        "source": "src/execution/discovery-editorial-observation.ts",
+        "target": "apps/api/src/execution/discovery-editorial-observation.ts"
+      },
+      {
+        "source": "src/execution/discovery-publication-knowledge.ts",
+        "target": "apps/api/src/execution/discovery-publication-knowledge.ts"
+      },
+      {
+        "source": "src/execution/discovery-review-runtime.ts",
+        "target": "apps/api/src/execution/discovery-review-runtime.ts"
       },
       {
         "source": "src/execution/execution.browser.spec.ts",

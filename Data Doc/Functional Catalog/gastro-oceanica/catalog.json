@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "gastro-oceanica",
   "directory": "Data Doc/Functional Catalog/gastro-oceanica",
-  "sourceCommit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
-  "coreSourceVersion": "1.19.113",
+  "sourceCommit": "4c274a2d97c5aa6baeffee7241d6900353b03157",
+  "coreSourceVersion": "1.19.129",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -11,11 +11,11 @@
   },
   "authority": "signed-runtime-catalog-and-source-declarations",
   "routes": {
-    "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_ROUTE_DELTA.json",
-    "sha256": "cb5a3fe7f284c7a9cd8753e58b9106fae7022e6dd5198ff6a3501ddcedef5b65",
+    "path": "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
+    "sha256": "200b734466fb4a636d1b73c737186ade076bed686b7383d102c8b450fec2c24a",
     "baseline": "Data Doc/GOAL_001_ROUTE_POLICY_GASTRO.json",
     "baselineSha256": "bbeeff9d3714c3744446b6d10eb9d8ab0535b248e16d60455d00e0da0d7a530b",
-    "observedAt": "2026-12-18T15:11:37.162047+00:00",
+    "observedAt": "2026-12-18T17:05:12.730Z",
     "authority": "reviewed-mounted-route-observation",
     "mountedMethods": 628,
     "specializations": 1385
@@ -5998,7 +5998,7 @@
       "source": {
         "path": "products/gastro-oceanica/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
         "line": 10,
-        "sha256": "196fe8815da3c41f6db3c3ffbd1fcf3f41b04de3c149206670838f2bd500afc2"
+        "sha256": "1261d8a6d9462be309a32d279854154776b6933420e56e070380509108ba941f"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -6958,7 +6958,7 @@
       "source": {
         "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspaces.plugin.ts",
         "line": 6,
-        "sha256": "c60642b1ab057943f67c67bfe55a2b0ad8722422f64fa18f31fa9eaa20e325b5"
+        "sha256": "5ec5961b0fef7a212c84823eacded3f54a2d1877bf93a7d128b40bb6c07eab5d"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -7260,6 +7260,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "782352a4ebaa9eea1d696f18981deb3bd783583fec72c35d01478d935d45a311",
-  "capturedAt": "2026-12-18T15:45:56.428Z"
+  "fingerprint": "cb9c2e9e5adbc0a5140b34f8be3ac58110d3c8c06b4f030329da84ebffe91a28",
+  "capturedAt": "2026-12-18T17:26:07.857Z"
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "19b72eb3d3e8764bcfe6ae8c1743a4fb0765c7d7",
-  "coreSourceVersion": "1.19.113",
+  "sourceCommit": "4c274a2d97c5aa6baeffee7241d6900353b03157",
+  "coreSourceVersion": "1.19.129",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -11,14 +11,14 @@
   },
   "authority": "signed-runtime-catalog-and-source-declarations",
   "routes": {
-    "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_ROUTE_DELTA.json",
-    "sha256": "cb5a3fe7f284c7a9cd8753e58b9106fae7022e6dd5198ff6a3501ddcedef5b65",
+    "path": "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
+    "sha256": "200b734466fb4a636d1b73c737186ade076bed686b7383d102c8b450fec2c24a",
     "baseline": "Data Doc/GOAL_001_ROUTE_POLICY_DEV.json",
     "baselineSha256": "022f618ecf4a0f7c7cc7263f231bd621e513ed5aaea2225e879b3d2b5990d7d9",
-    "observedAt": "2026-12-18T15:11:37.162047+00:00",
+    "observedAt": "2026-12-18T17:05:12.730Z",
     "authority": "reviewed-mounted-route-observation",
-    "mountedMethods": 631,
-    "specializations": 2005
+    "mountedMethods": 644,
+    "specializations": 2018
   },
   "coreRouteFamilies": [
     {
@@ -8100,7 +8100,7 @@
       "source": {
         "path": "forge/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
         "line": 10,
-        "sha256": "196fe8815da3c41f6db3c3ffbd1fcf3f41b04de3c149206670838f2bd500afc2"
+        "sha256": "1261d8a6d9462be309a32d279854154776b6933420e56e070380509108ba941f"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -8410,6 +8410,34 @@
         },
         {
           "method": "GET",
+          "path": "/execution/discovery-review/:queue/:id",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/execution/discovery-review/:queue/:id/history",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/execution/discovery-review/:queue/:id/publication",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
+          "path": "/execution/discovery-review/:queue/:id/publication/history",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "GET",
           "path": "/execution/runs/:id",
           "availability": "available",
           "permission": "execution.read",
@@ -8438,9 +8466,72 @@
         },
         {
           "method": "HEAD",
+          "path": "/execution/discovery-review/:queue/:id",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/execution/discovery-review/:queue/:id/history",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/execution/discovery-review/:queue/:id/publication",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
+          "path": "/execution/discovery-review/:queue/:id/publication/history",
+          "availability": "available",
+          "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "HEAD",
           "path": "/execution/runs/:id",
           "availability": "available",
           "permission": "execution.read",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/execution/discovery-review/:queue/:id/decisions",
+          "availability": "available",
+          "permission": "execution.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/execution/discovery-review/:queue/:id/evidence",
+          "availability": "available",
+          "permission": "execution.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/execution/discovery-review/:queue/:id/policy",
+          "availability": "available",
+          "permission": "execution.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/execution/discovery-review/:queue/:id/policy/events",
+          "availability": "available",
+          "permission": "execution.write",
+          "admission": "session-and-permission"
+        },
+        {
+          "method": "POST",
+          "path": "/execution/discovery-review/:queue/:id/publication",
+          "availability": "available",
+          "permission": "execution.write",
           "admission": "session-and-permission"
         },
         {
@@ -8747,7 +8838,7 @@
       "source": {
         "path": "forge/app/apps/api/src/plugins/vault/vault.plugin.ts",
         "line": 6,
-        "sha256": "faaeea9872be62c1edb7b49e7d5a9df17685c9d3d9a332d9fdf1e047ad972814"
+        "sha256": "64929e20c66016a29afc752a4a58c26341b6a7bfa1f32cccb5c000110fc58013"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -9658,7 +9749,7 @@
       "source": {
         "path": "forge/app/apps/api/src/workspaces/workspaces.plugin.ts",
         "line": 6,
-        "sha256": "c60642b1ab057943f67c67bfe55a2b0ad8722422f64fa18f31fa9eaa20e325b5"
+        "sha256": "5ec5961b0fef7a212c84823eacded3f54a2d1877bf93a7d128b40bb6c07eab5d"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -9917,8 +10008,72 @@
         }
       ],
       "status": "current"
+    },
+    {
+      "id": "revisao-editorial-descobertas",
+      "pluginIds": [
+        "ai",
+        "cards",
+        "workspaces"
+      ],
+      "statement": "A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-access-host.ts",
+          "line": 46,
+          "sha256": "bc19eca407f45bc897f61271e3403510bf3a15a427c4abe92e79208daff8def5",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-access-host.ts",
+          "line": 61,
+          "sha256": "bc19eca407f45bc897f61271e3403510bf3a15a427c4abe92e79208daff8def5",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
+          "line": 72,
+          "sha256": "45e9fbbf470a74fd6375ba13919f1d7b7fba4eb00855d3be7aea92f251609b6c",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
+          "line": 91,
+          "sha256": "45e9fbbf470a74fd6375ba13919f1d7b7fba4eb00855d3be7aea92f251609b6c",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/discovery-review-repository.ts",
+          "line": 105,
+          "sha256": "ccf42bb02f082474cbf828a9c65ad3130854bbfc915876d4cb1ce59b4b27d850",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "observabilidade-trafego-conexoes",
+      "pluginIds": [
+        "cards"
+      ],
+      "statement": "Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade.",
+      "sources": [
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "line": 333,
+          "sha256": "8e5907d7cbc03525a47c178e45d8b5e682d9d9c07baec408e5cc282148653f76",
+          "status": "current"
+        },
+        {
+          "path": "forge/app/apps/api/src/architecture-observability.ts",
+          "line": 183,
+          "sha256": "cfe4e02c11b1bfc858836c6820f9fcbc54c22b8496362bdfc414e566e142cce8",
+          "status": "current"
+        }
+      ],
+      "status": "current"
     }
   ],
-  "fingerprint": "81b6e8eff9c63141e7025f7bea388f8115590e1594e59615c1e7b6dfdfb265c4",
-  "capturedAt": "2026-12-18T15:45:55.419Z"
+  "fingerprint": "5415309bc1833e1554228812918d5e9a82fe6a751973a423763edde04df0776d",
+  "capturedAt": "2026-12-18T17:26:07.729Z"
 }

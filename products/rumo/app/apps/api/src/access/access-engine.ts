@@ -20,9 +20,10 @@ import {withProfileSimulationPluginExamples} from './profile-simulation-plugins'
 import {accessHostPolicy} from './access-host-policy';
 
 export const permissions = corePrivileges.map(p=>p.id);
-export type AccessRequest = Request & {orbitActor?:string;orbitUser?:string;orbitDemoUser?:unknown};
+export type AccessRequest = Request & {orbitActor?:string;orbitUser?:string;orbitSessionVersion?:number;orbitDemoUser?:unknown};
 type ProfileSimulation={actor:string;role:{id:string;name:string;permissions:string[]}};
 type RequestAccessContext={profileSimulation?:ProfileSimulation};
+type NativeEditorialScope='native-editorial-scope';
 export function deny(message='Acesso não autorizado.',status=403):never{throw new HttpException({message},status)}
 export function text(value:unknown,max=120){if(typeof value!=='string'||!value.trim()||value.trim().length>max)deny('Valor inválido.',400);return (value as string).trim()}
 export function id(value:unknown){const result=text(value,36);if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(result))deny('ID inválido.',400);return result}
@@ -44,32 +45,32 @@ export class AccessService {
   context!.profileSimulation={actor,role:{...role,permissions:Array.isArray(role.permissions)?role.permissions:[]}};
  }
  private recordPermissionProviders:Array<(user:string,plugin:string,kind:string,recordId:string,action:string)=>Promise<boolean|null>>=[];
- registerRecordPermissionProvider(provider:(user:string,plugin:string,kind:string,recordId:string,action:string)=>Promise<boolean|null>){this.recordPermissionProviders.push(provider)}
+ registerRecordPermissionProvider(provider:(user:string,plugin:string,kind:string,recordId:string,action:string)=>Promise<boolean|null>,nativeScope?:NativeEditorialScope){this.markNativeEditorialProvider(provider,nativeScope);this.recordPermissionProviders.push(provider)}
  async authorizeRecord(user:string,plugin:string,kind:string,recordId:string,action:string):Promise<boolean|null>{
   for(const provider of this.recordPermissionProviders){const decision=await provider(user,plugin,kind,recordId,action);if(decision!==null)return decision}
   return null
  }
  private resourceAvailability:Array<(type:string)=>boolean>=[];
- registerResourceAvailability(provider:(type:string)=>boolean){this.resourceAvailability.push(provider)}
+ registerResourceAvailability(provider:(type:string)=>boolean,nativeScope?:NativeEditorialScope){this.markNativeEditorialProvider(provider,nativeScope);this.resourceAvailability.push(provider)}
  resourceAvailable(type:string){return this.resourceAvailability.every(provider=>provider(type))}
 
  private boardListProviders:Array<(user:string,status:string)=>Promise<Array<Record<string,unknown>&{id:string}>>>=[];
  private boardScopeProviders:Array<(board:string,user:string)=>Promise<Record<string,unknown>|null>>=[];
- registerBoardListProvider(provider:(user:string,status:string)=>Promise<Array<Record<string,unknown>&{id:string}>>){this.boardListProviders.push(provider)}
+ registerBoardListProvider(provider:(user:string,status:string)=>Promise<Array<Record<string,unknown>&{id:string}>>,nativeScope?:NativeEditorialScope){this.markNativeEditorialProvider(provider,nativeScope);this.boardListProviders.push(provider)}
  async additionalBoards(user:string,status:string){return (await Promise.all(this.boardListProviders.map(provider=>provider(user,status)))).flat()}
- registerBoardScopeProvider(provider:(board:string,user:string)=>Promise<Record<string,unknown>|null>){this.boardScopeProviders.push(provider)}
+ registerBoardScopeProvider(provider:(board:string,user:string)=>Promise<Record<string,unknown>|null>,nativeScope?:NativeEditorialScope){this.markNativeEditorialProvider(provider,nativeScope);this.boardScopeProviders.push(provider)}
  async boardScope(board:string,user:string){for(const provider of this.boardScopeProviders){const scope=await provider(board,user);if(scope)return scope}return null}
 
  private boardMemberProviders:Array<(board:string,user:string)=>Promise<Array<Record<string,unknown>>|null>>=[];
- registerBoardMembersProvider(provider:(board:string,user:string)=>Promise<Array<Record<string,unknown>>|null>){this.boardMemberProviders.push(provider)}
+ registerBoardMembersProvider(provider:(board:string,user:string)=>Promise<Array<Record<string,unknown>>|null>,nativeScope?:NativeEditorialScope){this.markNativeEditorialProvider(provider,nativeScope);this.boardMemberProviders.push(provider)}
  async boardMembers(board:string,user:string){for(const provider of this.boardMemberProviders){const members=await provider(board,user);if(members!==null)return members}return null}
  private boardAccessProviders:Array<(board:string,user:string,permission:string)=>Promise<boolean|null>>=[];
  private boardListingPolicies:Array<(board:string,user:string)=>Promise<boolean>>=[];
- registerBoardAccessProvider(provider:(board:string,user:string,permission:string)=>Promise<boolean|null>){this.boardAccessProviders.push(provider)}
- registerBoardListingPolicy(policy:(board:string,user:string)=>Promise<boolean>){this.boardListingPolicies.push(policy)}
+ registerBoardAccessProvider(provider:(board:string,user:string,permission:string)=>Promise<boolean|null>,nativeScope?:NativeEditorialScope){this.markNativeEditorialProvider(provider,nativeScope);this.boardAccessProviders.push(provider)}
+ registerBoardListingPolicy(policy:(board:string,user:string)=>Promise<boolean>,nativeScope?:NativeEditorialScope){this.markNativeEditorialProvider(policy,nativeScope);this.boardListingPolicies.push(policy)}
 
  private boardPolicies:Array<(board:string,user:string,permission:string,snapshot?:{is_collection?:boolean})=>Promise<boolean>>=[];
- registerBoardPolicy(policy:(board:string,user:string,permission:string,snapshot?:{is_collection?:boolean})=>Promise<boolean>){this.boardPolicies.push(policy)}
+ registerBoardPolicy(policy:(board:string,user:string,permission:string,snapshot?:{is_collection?:boolean})=>Promise<boolean>,nativeScope?:NativeEditorialScope){this.markNativeEditorialProvider(policy,nativeScope);this.boardPolicies.push(policy)}
  async availableBoards<T extends {id:string;is_collection?:boolean}>(boards:T[],user:string){const allowed=await Promise.all(boards.map(async board=>(await Promise.all(this.boardPolicies.map(policy=>policy(board.id,user,'boards.read',board)))).every(Boolean)&& (await Promise.all(this.boardListingPolicies.map(policy=>policy(board.id,user)))).every(Boolean)));return boards.filter((_board,index)=>allowed[index])}
 
  private registeredPermissions=new Map<string,Privilege>([...corePrivileges,...discoveryEditorialPermissions.map(id=>({id,label:id,source:'core'}))].map(p=>[p.id,p]));
@@ -155,14 +156,14 @@ export class AccessService {
  onRevoke(listener:(user:string)=>void){this.revokeListeners.push(listener)}
  revoke(user:string){for(const listener of this.revokeListeners)listener(user)}
  private resourceProviders:Array<{list:(user:string,type:string)=>Promise<string[]>;authorize:(user:string,type:string,key:string,write:boolean)=>Promise<boolean>}>=[];
- registerResources(provider:{list:(user:string,type:string)=>Promise<string[]>;authorize:(user:string,type:string,key:string,write:boolean)=>Promise<boolean>}){this.resourceProviders.push(provider)}
+ registerResources(provider:{list:(user:string,type:string)=>Promise<string[]>;authorize:(user:string,type:string,key:string,write:boolean)=>Promise<boolean>},nativeScope?:NativeEditorialScope){this.markNativeEditorialProvider(provider,nativeScope);this.resourceProviders.push(provider)}
  async sharedResources(user:string,type:string){return [...new Set((await Promise.all(this.resourceProviders.map(provider=>provider.list(user,type)))).flat())]}
  async sharedResource(user:string,type:string,key:string,write:boolean){for(const provider of this.resourceProviders)if(await provider.authorize(user,type,key,write))return true;return false}
  private memberships=new Map<string,(user:string,scope:string,permission:string)=>Promise<boolean>>();
- registerMembership(type:string,provider:(user:string,scope:string,permission:string)=>Promise<boolean>){this.memberships.set(type,provider)}
+ registerMembership(type:string,provider:(user:string,scope:string,permission:string)=>Promise<boolean>,nativeScope?:NativeEditorialScope){this.markNativeEditorialProvider(provider,nativeScope);this.memberships.set(type,provider)}
  private scopes=new Map<string,(scope:string)=>Promise<boolean>>();
  constructor(@Inject(Db) private db:Db){}
- registerScope(type:string,enabled:(scope:string)=>Promise<boolean>){this.scopes.set(type,enabled)}
+ registerScope(type:string,enabled:(scope:string)=>Promise<boolean>,nativeScope?:NativeEditorialScope){this.markNativeEditorialProvider(enabled,nativeScope);this.scopes.set(type,enabled)}
  async account(user:string){const row=await this.db.one<{id:string;name:string;email:string;is_root:boolean;disabled:boolean;session_version:number}>('SELECT id,name,email,is_root,disabled,session_version FROM users WHERE id=$1',[user]);if(!row||row.disabled)deny('Sessão inválida ou conta suspensa.',401);const simulated=Boolean(this.simulation(user));return {...row!,is_root:Boolean(row!.is_root&&!simulated),is_root_actor:Boolean(row!.is_root)}}
  async accountByEmail(email:string){if(typeof email!=='string'||email.length>254||!/^\S+@\S+\.\S+$/.test(email))deny('Identidade de serviço inválida.',401);const row=await this.db.one<{id:string}>('SELECT id FROM users WHERE lower(email)=lower($1)',[email]);if(!row)deny('Conta de serviço não encontrada.',401);return this.account(row.id)}
  async isRootForAuthorization(user:string){return Boolean((await this.account(user)).is_root&&!this.simulation(user))}
@@ -190,6 +191,18 @@ export class AccessService {
   } as Db);
   proxy.registeredPermissions=this.registeredPermissions;
   return proxy.effective(user,'global','*',true);
+ }
+ /** Explicit attestation by a base plugin that its provider is either covered by
+  * the native board/Group SQL checks or irrelevant to an ordinary board and project.
+  * An unrecognized resource policy must still fail closed in the editorial host. */
+ private readonly nativeEditorialProviders=new WeakSet<object>();
+ private markNativeEditorialProvider(provider:object,scope?:NativeEditorialScope){if(scope==='native-editorial-scope')this.nativeEditorialProviders.add(provider)}
+ editorialNativeScopeSupported(){
+  const providers=[...this.boardPolicies,...this.boardAccessProviders,...this.scopes.values(),...this.memberships.values(),
+   ...this.recordPermissionProviders,...this.resourceAvailability,...this.resourceProviders,...this.boardListProviders,
+   ...this.boardScopeProviders,...this.boardMemberProviders,...this.boardListingPolicies];
+  return this.scopes.has('workspace')&&this.memberships.has('workspace')&&this.resourceProviders.length>0&&
+   providers.every(provider=>this.nativeEditorialProviders.has(provider));
  }
  editorialScopeProvidersPresent(){return this.boardPolicies.length>0||this.boardAccessProviders.length>0||this.scopes.size>0||this.memberships.size>0||this.recordPermissionProviders.length>0||this.resourceAvailability.length>0||this.resourceProviders.length>0||this.boardListProviders.length>0||this.boardScopeProviders.length>0||this.boardMemberProviders.length>0||this.boardListingPolicies.length>0}
  editorialProviderInventory(){
@@ -289,7 +302,7 @@ export class AccessGuard implements CanActivate {
   const simulationWrite=req.method==='POST'&&path==='/access/profile-simulation';
   if(req.headers['x-orbit-profile-simulation']!==undefined&&!simulationRead&&!simulationWrite)deny('A simulação de perfil não pode acessar esta rota.',409);
   if(this.access.publicRoute(path,req.method))return true;
-  const token=req.headers.authorization?.replace(/^Bearer /i,'');if(!token)deny('Faça login para continuar.',401);const account=await this.access.authenticate(token!);req.orbitActor=account.id;req.orbitUser=account.id;
+  const token=req.headers.authorization?.replace(/^Bearer /i,'');if(!token)deny('Faça login para continuar.',401);const account=await this.access.authenticate(token!);req.orbitActor=account.id;req.orbitUser=account.id;req.orbitSessionVersion=account.session_version;
   const requestedProfile=req.headers['x-orbit-profile-simulation'],as=req.headers['x-orbit-act-as'];
   if(as!==undefined&&requestedProfile!==undefined)deny('Não combine x-orbit-act-as com simulação de perfil.',400);
   if(as){if(!account.is_root||typeof as!=='string'||this.access.simulatedProfile(account.id))deny();await this.access.account(id(as));req.orbitUser=as;await this.access.audit(account.id,'root.act-as',as)}

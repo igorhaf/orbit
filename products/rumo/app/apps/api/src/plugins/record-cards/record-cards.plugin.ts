@@ -88,14 +88,14 @@ export class RecordCardsService{
   const allowed=[];for(const candidate of users)if(await this.access.boardPermission(board,candidate.id))allowed.push({...candidate,role:'member'});return allowed;
  }
  install(){
-  this.access.registerBoardListProvider((user,status)=>this.visibleBoards(user,status));
-  this.access.registerBoardScopeProvider((board,user)=>this.scope(board,user));
-  this.access.registerBoardMembersProvider((board,user)=>this.members(board,user));
-  this.access.registerBoardListingPolicy(async board=>!await this.mapping(board));
+  this.access.registerBoardListProvider((user,status)=>this.visibleBoards(user,status),'native-editorial-scope');
+  this.access.registerBoardScopeProvider((board,user)=>this.scope(board,user),'native-editorial-scope');
+  this.access.registerBoardMembersProvider((board,user)=>this.members(board,user),'native-editorial-scope');
+  this.access.registerBoardListingPolicy(async board=>!await this.mapping(board),'native-editorial-scope');
   this.access.registerBoardAccessProvider(async(board,user,permission)=>{
    const map=await this.mapping(board);if(!map)return null;
    try{await this.authorize(map.plugin_id,map.record_id,user,permission==='boards.write');return true}catch(error){if(error instanceof HttpException&&[403,404,409].includes(error.getStatus()))return false;throw error}
-  });
+  },'native-editorial-scope');
  }
  async card(plugin:string,recordId:string,user:string,create=false){
   const {record,projection,title}=await this.authorize(plugin,recordId,user,create);

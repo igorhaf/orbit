@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.113. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.129. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -387,7 +387,7 @@ Registro reference-library/guideline. guideline (Diretriz): estado inicial draft
 Versão 1.0.0 · active. Tipo de cartão para demandas de software, com execução e versionamento.
 Dependências cards.  Fonte forge/app/apps/api/src/plugins/software-development/software-development.plugin.ts:2.
 Interfaces declaradas Desenvolvimento de software; Desenvolvimento de software.
-Rotas de propriedade declarada observadas 9; exemplos GET /execution/catalog; GET /execution/context/:queue/:id; GET /execution/discoveries/:queue/:id; GET /execution/runs/:id. As decisões detalhadas pertencem ao inventário de rota.
+Rotas de propriedade declarada observadas 22; exemplos GET /execution/catalog; GET /execution/context/:queue/:id; GET /execution/discoveries/:queue/:id; GET /execution/discovery-review/:queue/:id. As decisões detalhadas pertencem ao inventário de rota.
 
 ## ssh · SSH
 
@@ -502,4 +502,12 @@ A instalação é limitada a código declarado e permitido pela composição do 
 ### conectores-exclusivos
 
 Forge é o host de integração central. A política prevê conectores pessoais explicitamente instalados no Rumo e veda a exposição desses conectores em Workspace e Gastro, mesmo com uma flag histórica. Fontes packages/orbit-core/src/execution/runtime-code-policy.ts:48.
+
+### revisao-editorial-descobertas
+
+A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado. Fontes packages/orbit-core/src/execution/discovery-review-access-host.ts:46; packages/orbit-core/src/execution/discovery-review-access-host.ts:61; packages/orbit-core/src/execution/discovery-review-runtime.ts:72; packages/orbit-core/src/execution/discovery-review-runtime.ts:91; packages/orbit-core/src/execution/discovery-review-repository.ts:105.
+
+### observabilidade-trafego-conexoes
+
+Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. Fontes packages/orbit-observability/src/contract.ts:333; forge/app/apps/api/src/architecture-observability.ts:183.
 

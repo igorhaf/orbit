@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T17:10:00.507311+00:00",
+  "verificationStatus": "passed",
+  "approval": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-18T17:09:22.825Z",
+    "fingerprint": "6fa3ca1611d73e010d3b90775b8f5df0f6d90cab4a40e9bb7c806ac6313a8c58",
+    "versions": {
+      "core": "1.19.127",
+      "ui": "1.4.152",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "4c274a2d97c5aa6baeffee7241d6900353b03157"
+  },
+  "counts": {
+    "forge": {
+      "passed": 539,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "legacyRepository": {
+      "passed": 58,
+      "failed": 0,
+      "skipped": 0
+    },
+    "nativeAuthority": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "coreEnvironmentTool": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "fixtureTemporaryMode": "git-isolated-temp",
+  "commandResults": [
+    {
+      "id": "forge-plugin-reconciliation",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "forge-canonical-projection",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-host-registry-contract",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-only-tests",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-lint",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-build",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "limitation": "Suítes focais e gate podem conter sobreposição. O gate usa diretório temporário independente quando a raiz temporária pertence a outro checkout."
+}

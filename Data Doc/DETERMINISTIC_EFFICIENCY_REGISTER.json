@@ -188,6 +188,55 @@
       "evidence": [
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "dynamic-knowledge-search-corpus-captures",
+      "scope": "Mesmo contrato de consulta dinâmica: comparação da composição anterior com duas validações completas da captura nos limites da consulta. O teste PostgreSQL atual confirmou duas capturas por consulta, sem mudança de autoridade nem chamadas de modelo.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 3,
+      "after": 2,
+      "evidence": [
+        "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
+        "tools/orbit/demand-knowledge.postgres.test.mjs"
+      ]
+    },
+    {
+      "id": "discovery-review-evidence-unique-sources",
+      "scope": "Avaliação editorial da mesma proposta com três referências ao mesmo arquivo do manifesto. O teste nativo confirma uma fonte observada por chamada de avaliação, evitando três leituras individuais.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 3,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json",
+        "tools/orbit/discovery-review-authority.postgres.test.mjs"
+      ]
+    },
+    {
+      "id": "core-git-fixture-isolation",
+      "scope": "O ambiente temporário continha marcador Git ancestral e os fixtures Context Bridge herdaram identidade indevida. O gate seleciona automaticamente uma raiz temporária independente quando detecta o marcador. Os sete testes de Bridge que falharam por esse estado ambiental passaram após o isolamento; a alteração evita reprocessamento da suíte por uma causa observável sem enfraquecer seus contratos.",
+      "unit": "environment-caused test failures",
+      "basis": "observed-count",
+      "before": 7,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json",
+        "Data Doc/GOAL_001_EDITORIAL_RUNTIME_GATE_RECEIPT.json",
+        "tools/orbit/core-environment.mjs"
+      ]
+    },
+    {
+      "id": "connection-observability-single-query",
+      "scope": "Nove medidas de fronteira são agregadas sobre o CTE filtrado da consulta existente de cada fonte, sem nova solicitação ao banco nem retorno do conteúdo protegido; sete relações tiveram recibos na janela real. A consulta agregada autenticada foi observada em 260,1 ms e a consulta do Card/run em 64,1 ms, sem chamadas de modelo. Os tempos são observações individuais, não comparação causal de desempenho.",
+      "unit": "additional database round trips",
+      "basis": "deterministic-count",
+      "before": 0,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Catálogo funcional · prod
 
-Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.113. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.129. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/prod/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -196,7 +196,7 @@ Interfaces declaradas Configurações compartilhadas.
 Versão 1.0.0 · active. Tipo de cartão para demandas de software, com execução e versionamento.
 Dependências cards.  Fonte workspace/app/apps/api/src/plugins/software-development/software-development.plugin.ts:2.
 Interfaces declaradas Desenvolvimento de software; Desenvolvimento de software.
-Rotas de propriedade declarada observadas 9; exemplos GET /execution/catalog; GET /execution/context/:queue/:id; GET /execution/discoveries/:queue/:id; GET /execution/runs/:id. As decisões detalhadas pertencem ao inventário de rota.
+Rotas de propriedade declarada observadas 22; exemplos GET /execution/catalog; GET /execution/context/:queue/:id; GET /execution/discoveries/:queue/:id; GET /execution/discovery-review/:queue/:id. As decisões detalhadas pertencem ao inventário de rota.
 
 ## structured-view · Gestão estruturada
 
@@ -285,11 +285,11 @@ As regras abaixo são incluídas quando os hashes de suas fontes permanecem vige
 
 ### quadros-vinculados
 
-A criação de quadro exige project_environment_id de ambiente cadastrado e a permissão projects.write, além da autorização de quadro e do Grupo aplicável. A associação pertence ao projeto de ambiente. Fontes workspace/app/apps/api/src/main.ts:282; workspace/app/apps/api/src/main.ts:287.
+A criação de quadro exige project_environment_id de ambiente cadastrado e a permissão projects.write, além da autorização de quadro e do Grupo aplicável. A associação pertence ao projeto de ambiente. Fontes workspace/app/apps/api/src/main.ts:283; workspace/app/apps/api/src/main.ts:288.
 
 ### ultimo-quadro-do-projeto
 
-A exclusão de quadro exige o proprietário. A linha do projeto é bloqueada durante a contagem de quadros restantes, e o último quadro não pode ser excluído. Fontes workspace/app/apps/api/src/main.ts:361; workspace/app/apps/api/src/main.ts:370.
+A exclusão de quadro exige o proprietário. A linha do projeto é bloqueada durante a contagem de quadros restantes, e o último quadro não pode ser excluído. Fontes workspace/app/apps/api/src/main.ts:362; workspace/app/apps/api/src/main.ts:371.
 
 ### facetas-card-versionadas
 
@@ -302,4 +302,16 @@ Workspace coordena demandas de engenharia. A política permite o contexto de des
 ### provisionamento-com-quadro
 
 A operação de provisionamento consulta a API de Workspace e recebe o identificador de quadro e projeto de ambiente. A identidade do ambiente é preservada na composição e controle dos projetos. Fontes workspace/app/apps/api/src/plugins/environment-management/runtime/provisioning.ts:156.
+
+### conhecimento-de-dependencias
+
+A captura de conhecimento da demanda usa as dependências persistidas e a revisão atual. O grafo alcança dependências transitivas autorizadas do mesmo produto e Grupo, conserva a revisão capturada e observa critérios técnicos e a última execução do próprio ator no projeto. Vínculos informativos constituem folhas. Vínculos explícitos de outro produto no mesmo Grupo entregam referências de identidade e revisão. O Context Engine e o Bridge revalidam a captura antes de liberar o material recuperado. Fontes packages/orbit-cards/src/cards-dependencies.ts:73; packages/orbit-cards/src/cards-dependencies.ts:192; packages/orbit-core/src/execution/project-registry.ts:152; packages/orbit-core/src/execution/knowledge-host.ts:118.
+
+### revisao-editorial-descobertas
+
+A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado. Fontes packages/orbit-core/src/execution/discovery-review-access-host.ts:46; packages/orbit-core/src/execution/discovery-review-access-host.ts:61; packages/orbit-core/src/execution/discovery-review-runtime.ts:72; packages/orbit-core/src/execution/discovery-review-runtime.ts:91; packages/orbit-core/src/execution/discovery-review-repository.ts:105.
+
+### observabilidade-trafego-conexoes
+
+O OAM associa medições a relações arquiteturais por recibos persistidos de fronteira. A agregação respeita produto, Card, quadro, execução, componente, modelo, agente e janela. Bytes desconhecidos permanecem nulos, e eventos de componentes adjacentes não comprovam uma transferência. O Workspace apresenta histórico das conexões e dos componentes, com separação da amostra de eventos e contadores por janela. Fontes packages/orbit-observability/src/contract.ts:333; workspace/app/apps/api/src/architecture-observability.ts:32; workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx:66.
 

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T16:10:39.836472+00:00",
+  "verificationStatus": "passed",
+  "approval": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-18T16:10:04.958Z",
+    "fingerprint": "01cca1eebaaec4d486c411034361649f7d911c6d72d4aff78916ffc6db98aaff",
+    "versions": {
+      "core": "1.19.118",
+      "ui": "1.4.152",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "4c274a2d97c5aa6baeffee7241d6900353b03157"
+  },
+  "counts": {
+    "forge": {
+      "passed": 539,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "projected": {
+      "workspace": 33,
+      "rumo": 33,
+      "gastro-oceanica": 33
+    },
+    "nativePostgres": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "commandResults": [
+    {
+      "id": "forge-plugin-reconciliation",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "forge-canonical-projection",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-host-registry-contract",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-only-tests",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-lint",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-build",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "workspaceTypecheck": "passed",
+  "limitation": "Suítes parcialmente sobrepostas. O teste PostgreSQL 18 é isolado e a rota de impacto real é somente leitura. A compilação intermediária expôs uma string inválida no teste de distribuição e o fixture isolado detectou a distinção necessária entre relações cíclicas do domínio e pré-requisitos do compilador; ambos foram corrigidos antes do gate final."
+}

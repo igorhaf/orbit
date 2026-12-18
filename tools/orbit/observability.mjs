@@ -42,7 +42,7 @@ export function signedRequest(origin,secret,payload,allowLoopback){
   }});
 }
 
-export function summarize(value,hours){
+export function summarize(value,hours,registeredEdges){
   if(!value||typeof value!=='object'||value.schema!=='orbit-observability/1'||
     !['available','partial','unavailable'].includes(value.status)||!Array.isArray(value.events)||!Array.isArray(value.metrics)||
     !Number.isSafeInteger(value.sampleLimit)||value.sampleLimit<1||value.sampleLimit>100||value.events.length>value.sampleLimit||
@@ -51,10 +51,35 @@ export function summarize(value,hours){
   const sourceStatus=Object.fromEntries(products.map(product=>[product,safeStatus(value.sourceStatus?.[product])]));
   const metricSourceStatus=Object.fromEntries(products.map(product=>[product,safeStatus(value.metricSourceStatus?.[product])]));
   const metricEvents=value.metrics.reduce((total,row)=>total+(Number.isSafeInteger(row?.events)&&row.events>=0?row.events:0),0);
-  const ok=value.status==='available'&&Object.values(sourceStatus).every(status=>status==='available')&&Object.values(metricSourceStatus).every(status=>status==='available');
+  const connectionSourceStatus=Object.fromEntries(products.map(product=>[product,safeStatus(value.connectionSourceStatus?.[product])]));
+  const coverage=value.connectionCoverage??[],connections=value.connections??[];
+  const validCount=n=>Number.isSafeInteger(n)&&n>=0;
+  if(!Array.isArray(coverage)||new Set(coverage).size!==coverage.length||coverage.some(id=>typeof id!=='string'||!/^[-a-z0-9_]+>[-a-z0-9_]+$/.test(id)||registeredEdges&&!registeredEdges.has(id))||!Array.isArray(connections))throw new Error('Cobertura de conexões OAM inválida.');
+  const allowedProducts=new Set(['forge','workspace','rumo','gastro-oceanica']),seen=new Set(),summaries=new Map();
+  for(const row of connections){
+    if(!row||!allowedProducts.has(row.product)||!coverage.includes(row.edge)||!Number.isFinite(Date.parse(row.bucket))||!validCount(row.operations)||row.operations===0||!validCount(row.knownBytes)||row.knownBytes>row.operations||!validCount(row.knownItems)||row.knownItems>row.operations||(row.knownBytes===0?row.bytes!==null:!validCount(row.bytes))||(row.knownItems===0?row.items!==null:!validCount(row.items)))throw new Error('Métrica de conexão OAM inválida.');
+    const key=`${row.product}:${row.edge}`,bucketKey=key+':'+new Date(row.bucket).toISOString();
+    if(seen.has(bucketKey))throw new Error('Métrica de conexão OAM duplicada.');seen.add(bucketKey);
+    const entry=summaries.get(key)??{product:row.product,edge:row.edge,operations:0,knownBytes:0,bytes:null,knownItems:0,items:null};
+    entry.operations+=row.operations;entry.knownBytes+=row.knownBytes;entry.knownItems+=row.knownItems;
+    if(row.bytes!==null)entry.bytes=(entry.bytes??0)+row.bytes;if(row.items!==null)entry.items=(entry.items??0)+row.items;
+    summaries.set(key,entry);
+  }
+  const components=new Map();
+  for(const row of value.metrics){
+    if(row.product===undefined&&row.component===undefined)continue; // compatibility with old aggregate-only responses
+    if(!allowedProducts.has(row.product)||typeof row.component!=='string'||!/^[a-z0-9_-]{1,80}$/.test(row.component)||!validCount(row.failures)||row.failures>row.events||!validCount(row.knownDurations)||row.knownDurations>row.events||(row.averageDurationMs!==null&&!validCount(row.averageDurationMs)))throw new Error('Métrica de componente OAM inválida.');
+    const key=row.product+':'+row.component;
+    const entry=components.get(key)??{product:row.product,component:row.component,buckets:0,events:0,failures:0,knownDurations:0,durationTotal:0};
+    entry.buckets++;entry.events+=row.events;entry.failures+=row.failures;entry.knownDurations+=row.knownDurations;entry.durationTotal+=(row.averageDurationMs??0)*row.knownDurations;
+    components.set(key,entry);
+  }
+  const componentObservations=[...components.values()].map(({durationTotal,...entry})=>({...entry,averageDurationMs:entry.knownDurations?Math.round(durationTotal/entry.knownDurations):null}));
+  const connectionsVerifiable=Array.isArray(value.connections)&&coverage.length>0&&Object.values(connectionSourceStatus).every(status=>status==='available');
+  const ok=value.status==='available'&&Object.values(sourceStatus).every(status=>status==='available')&&Object.values(metricSourceStatus).every(status=>status==='available')&&connectionsVerifiable;
   return {ok,operation:'observability-verify',verifiedAt:new Date().toISOString(),hours,status:value.status,
     sourceStatus,metricSourceStatus,sampleEvents:value.events.length,sampleLimit:value.sampleLimit,
-    metricBuckets:value.metrics.length,metricEvents,countsAre:'events-in-window-not-unique-operations'};
+    metricBuckets:value.metrics.length,metricEvents,connectionSourceStatus,instrumentedConnections:coverage.length,observedConnections:new Set(connections.map(row=>row.edge)).size,connectionBuckets:connections.length,connectionCoverage:coverage,connections:[...summaries.values()],componentObservations,countsAre:'events-in-window-not-unique-operations'};
 }
 
 export async function execute(_command,args,{root}){
@@ -73,5 +98,12 @@ export async function execute(_command,args,{root}){
   if(!response.ok){await response.body?.cancel().catch(()=>{});return {ok:false,operation:'observability-verify',hours:options.hours,error:`gateway-http-${response.status}`}}
   let value;
   try{value=await response.json()}catch{return {ok:false,operation:'observability-verify',hours:options.hours,error:'invalid-json'}}
-  return summarize(value,options.hours);
+  const registry=JSON.parse(readFileSync(resolve(root,'workspace/app/apps/web/public/architecture-registry.json'),'utf8'));
+  const registeredEdges=new Set(registry.relations.map(relation=>relation.id));
+  const summary=summarize(value,options.hours,registeredEdges);
+  const observedComponents=new Set(summary.componentObservations.filter(row=>row.events>0).map(row=>row.component));
+  const mapped=registry.nodes.filter(node=>node.instrumentation.components.length>0);
+  return {...summary,registryCoverage:{nodes:registry.nodes.length,nodesWithDeclaredEventBindings:mapped.length,
+    nodesWithObservedBoundEvents:mapped.filter(node=>node.instrumentation.components.some(component=>observedComponents.has(component))).length,
+    relations:registeredEdges.size,relationsWithInstrumentedReceipts:summary.instrumentedConnections,relationsWithObservedReceipts:summary.observedConnections}};
 }

@@ -8,5 +8,5 @@ export function installLegacyCollectionBoardPolicy(db: Db, registry: PluginRegis
     const board = snapshot || await db.one<{ is_collection: boolean }>('SELECT is_collection FROM boards WHERE id=$1', [boardId]);
     if (!board?.is_collection) return true;
     return registry.isEnabled('collections') && access.has(user, `plugin.collections.${permission === 'boards.write' ? 'write' : 'read'}`);
-  });
+  },'native-editorial-scope');
 }

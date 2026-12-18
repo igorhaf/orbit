@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.113",
+      "version": "1.19.130",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -73,6 +73,24 @@
         {
           "source": "sql/migrations/318_private_service_nonces.sql",
           "target": "apps/api/sql/migrations/318_private_service_nonces.sql"
+        },
+        {
+          "source": "sql/migrations/325_discovery_review_authority.sql",
+          "target": "apps/api/sql/migrations/325_discovery_review_authority.sql",
+          "runtimes": [
+            "dev",
+            "prod",
+            "rumo"
+          ]
+        },
+        {
+          "source": "sql/migrations/326_embedding_model_identity.sql",
+          "target": "apps/api/sql/migrations/326_embedding_model_identity.sql",
+          "runtimes": [
+            "dev",
+            "prod",
+            "rumo"
+          ]
         },
         {
           "source": "sql/migrations/317_execution_decision.sql",
@@ -117,6 +135,24 @@
         {
           "source": "sql/migrations/209_discovery_journal.sql",
           "target": "apps/api/sql/migrations/209_discovery_journal.sql"
+        },
+        {
+          "source": "sql/migrations/210_discovery_review.sql",
+          "target": "apps/api/sql/migrations/210_discovery_review.sql",
+          "runtimes": [
+            "dev",
+            "prod",
+            "rumo"
+          ]
+        },
+        {
+          "source": "sql/migrations/211_discovery_editorial_policies.sql",
+          "target": "apps/api/sql/migrations/211_discovery_editorial_policies.sql",
+          "runtimes": [
+            "dev",
+            "prod",
+            "rumo"
+          ]
         },
         {
           "source": "sql/migrations/213_auth_email_change.sql",
@@ -669,6 +705,46 @@
         {
           "source": "src/execution/discovery-journal.ts",
           "target": "apps/api/src/execution/discovery-journal.ts"
+        },
+        {
+          "source": "src/execution/discovery-review.ts",
+          "target": "apps/api/src/execution/discovery-review.ts"
+        },
+        {
+          "source": "src/execution/discovery-review-application.ts",
+          "target": "apps/api/src/execution/discovery-review-application.ts"
+        },
+        {
+          "source": "src/execution/discovery-review-access-host.ts",
+          "target": "apps/api/src/execution/discovery-review-access-host.ts"
+        },
+        {
+          "source": "src/execution/discovery-review-repository.ts",
+          "target": "apps/api/src/execution/discovery-review-repository.ts"
+        },
+        {
+          "source": "src/execution/discovery-review-sources.ts",
+          "target": "apps/api/src/execution/discovery-review-sources.ts"
+        },
+        {
+          "source": "src/execution/discovery-editorial-policy-store.ts",
+          "target": "apps/api/src/execution/discovery-editorial-policy-store.ts"
+        },
+        {
+          "source": "src/execution/discovery-editorial-authority.ts",
+          "target": "apps/api/src/execution/discovery-editorial-authority.ts"
+        },
+        {
+          "source": "src/execution/discovery-editorial-observation.ts",
+          "target": "apps/api/src/execution/discovery-editorial-observation.ts"
+        },
+        {
+          "source": "src/execution/discovery-publication-knowledge.ts",
+          "target": "apps/api/src/execution/discovery-publication-knowledge.ts"
+        },
+        {
+          "source": "src/execution/discovery-review-runtime.ts",
+          "target": "apps/api/src/execution/discovery-review-runtime.ts"
         },
         {
           "source": "src/execution/execution.browser.spec.ts",
@@ -2364,7 +2440,7 @@
     {
       "id": "@orbit/cards-source",
       "path": "packages/orbit-cards",
-      "version": "1.2.14",
+      "version": "1.2.18",
       "files": [
         {
           "source": "src/cards.plugin.ts",
@@ -2499,7 +2575,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.23",
+      "version": "1.0.27",
       "files": [
         {
           "source": "src/contract.ts",
@@ -5773,6 +5849,273 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.spec.ts",
           "sha256": "8b929f65709302d6c6c81f05383dd94ab497a6450177c4ef330509683759067f"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "Workspace compõe o provedor de conhecimento de dependências do plugin Cards pelo contrato opcional do Project Registry. Forge, Rumo e Gastro mantêm as suas composições; o Core compartilhado permanece sem dependência do plugin.",
+      "recordedAt": "2026-12-18T16:05:13.029851+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "527f65534f20ba89b554c0394828535296f2f7ea2c9bf82eb6c55be1391ef2dc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "ab9898570cde5542ec42f5e2a9ca1694ba162cfd50031f44bff7733031041fcd"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "d891079a5600a6f563a9a6d414fc17c63459a4de45a4ce657b5da070b24163ed"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "48626cf40879c4ac4fd0058127bddf2fd51ed51d91a4e8d30b111ac6fd706377"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/execution/project-registry.ts",
+          "sha256": "26c36a331c1d4b003611db4534a916349d1eca78ab0dbef170dc95cab4a58995"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "sha256": "351ef08c5a29becc70c3e2e8032add0ec5532631a5ed2f0cefb1fe7740f8aac9"
+        },
+        {
+          "path": "packages/orbit-cards/src/cards-dependencies.ts",
+          "sha256": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+      "reason": "Fachadas de sessões de prompt fisicamente idênticas à revisão anterior. Os hosts usam o Project Registry compartilhado; Workspace compõe a recuperação de dependências por provedor opcional e o Bridge revalida a captura inteira no limite de resposta. Os demais hosts preservam sua política e composição.",
+      "recordedAt": "2026-12-18T16:07:26.137836+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Execução técnica local, autorun e impacto histórico",
+          "sha256": "2a6a1d272043d48a63d4837679ca3ea6257ff5b87a46e59dbf8ff0441e13d3c6"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Assistência local com trabalhadores desativados por configuração",
+          "sha256": "f57cec5aa96c984b8b734a2bf0b185d8b72ba08de78bdba1d587b333e0ae81d4"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação e vínculo de projeto, autorun remoto",
+          "sha256": "a70acefdf66632b97d557726a9b915ebda54854b46e658b1e83698a02a197c23"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Assistência local sem autorun",
+          "sha256": "da51b627990dc555c7e3756f8297d6a8d349561ea0592ce5c6c6b06601b52cfe"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "sha256": "351ef08c5a29becc70c3e2e8032add0ec5532631a5ed2f0cefb1fe7740f8aac9"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+          "sha256": "87838b71b52756c823ebac7a97e9a5ae0d30be6af246b0714583090fed036e8a"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/context-bridge-host.ts",
+          "sha256": "cc1410a99f5f23485bc511bbff7ee2f626f9da543f862e2bc09a302c9df2e2a3"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.spec.ts",
+          "sha256": "eb9fed2fa666d1399a2864976db098ece1cd59e45537790630b12dc3c65bf6d6"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "reason": "Forge mantém a agregação de telemetria; Workspace e produtos mantêm as próprias superfícies. A fonte Forge e o adaptador Workspace incorporam a consulta opcional dos recibos de publicação editorial com o contrato compartilhado. A presença das tabelas é consultada antes de gerar a seleção, sem acesso a corpos ou motivos editoriais.",
+      "recordedAt": "2026-12-18T16:33:35.569513+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Agregador Forge",
+          "sha256": "2fed3aa50687c93776dd2cd79b29861b6963116ef4cbd717d4e3b61953a88ade"
+        },
+        {
+          "runtime": "prod",
+          "role": "Gateway Workspace autenticado",
+          "sha256": "171f4a1485ceee6074254208b4026ee85ddb68486ac566e04bee99ca789e4ffc"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "sha256": "f3c65f8f29aabef77bdc790ff978357622ba1c3cc35fbdddaa8b1abadadb36a4"
+        },
+        {
+          "path": "packages/orbit-observability/src/product-native-observability.ts",
+          "sha256": "ec2eb37715a0877289b747c801586c3f065e48941712bd603fa29c638c94c75d"
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+          "sha256": "ee2d690142f5e2a62901d5b465f90b1cebbdf951f61fb4b5c39302e28592aa84"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "Forge, Workspace e Rumo compõem o host editorial autenticado e o provedor de publicações OKE; Workspace preserva o provedor de dependências Cards. Gastro conserva a composição de produto sem IA. O Core oferece o contrato e a revalidação de escopo nativo; cada produto mantém a composição.",
+      "recordedAt": "2026-12-18T16:57:08.442768+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "f158361386621307649da9fb2b1b8324c2fe914950011cdb942e529b81371d45"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "19c223226eb3bb7435f8a52bbc7f7e5258ee0696dd35b77b80ff94bf1790a60f"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "d891079a5600a6f563a9a6d414fc17c63459a4de45a4ce657b5da070b24163ed"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "b6bd45ababeb3cd2143569f5744db51fc71072ec151789cadc94524fb0bf005c"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/execution/project-registry.ts",
+          "sha256": "26c36a331c1d4b003611db4534a916349d1eca78ab0dbef170dc95cab4a58995"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "sha256": "351ef08c5a29becc70c3e2e8032add0ec5532631a5ed2f0cefb1fe7740f8aac9"
+        },
+        {
+          "path": "packages/orbit-cards/src/cards-dependencies.ts",
+          "sha256": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/access/access-host-policy.ts",
+      "reason": "A autorização operacional Spider do Forge agora divulga a política usando os mesmos predicados de rota e método do guarda; os outros hosts preservam suas políticas de composição. O motor canônico conserva a versão de sessão autenticada e atestados de provedores editoriais nativos; as fachadas físicas e políticas específicas dos produtos foram verificadas e mantêm os hashes anteriores.",
+      "recordedAt": "2026-12-18T17:07:11.967230+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "5b854a0a7264e3f05f8d048d694afae4e9937693e6ebb35e9628e92cc5c24a7d",
+          "role": "Credencial operacional Spider"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "d07e0c082cbb53e7ae66c9a6ddacddfb18b5b9adc12bcd2890035403e897da7d",
+          "role": "Política padrão"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "d07fdb9464f8a8ad3c443468260b07603a9d9651d262def96ce7b6fb55e5d31c",
+          "role": "Aliases de simulação e recuperação de perfil obsoleto"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "c0061a91a38f5a6a92fee476daa23857c08e6b86349a7559aaa6676837361a10",
+          "role": "Trello e callbacks OLX"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/access/access-policy.ts",
+          "sha256": "492e269c3eac10800b7ff3bfc40ef832f5eab8ed61fd5277d91f5fdab5ba067d"
+        },
+        {
+          "path": "packages/orbit-core/src/access/access-engine.ts",
+          "sha256": "8448f28b1c3d8f8ba60760ab087716e977416a395bce7989ce3ed94710aff9ca"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/external-project-spider/operations-auth.ts",
+          "sha256": "ca52d5a20f4c3c8ca964ff9d7d7527657f7efefbae636177633c6d01b43a9904"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/access/access.ts",
+      "reason": "As fachadas físicas permanecem idênticas à revisão anterior; a extração da auditoria de acesso ocorre no motor canônico, com as políticas e aliases de cada host preservados. O motor canônico conserva a versão de sessão autenticada e atestados de provedores editoriais nativos; as fachadas físicas e políticas específicas dos produtos foram verificadas e mantêm os hashes anteriores.",
+      "recordedAt": "2026-12-18T17:07:11.967230+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca",
+          "role": "Fachada padrão"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca",
+          "role": "Fachada padrão"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "07ad5921168df6d18481b2f3f3aedaaf3a079cee383219ce305ed61f5f388dff",
+          "role": "Fachada e aliases históricos"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca",
+          "role": "Fachada padrão"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/access/access-engine.ts",
+          "sha256": "8448f28b1c3d8f8ba60760ab087716e977416a395bce7989ce3ed94710aff9ca"
+        },
+        {
+          "path": "packages/orbit-core/src/access/route-policy-audit.spec.ts",
+          "sha256": "433daf14d0d202fc1309f9cebe179e11c275760097df67ba3cd3728e6bc9eb61"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "reason": "Forge agrega as medições por conexão a partir dos recibos contextuais persistidos com filtros de escopo e normaliza fontes assinadas. Workspace permanece a interface e o adaptador de autorização; as consultas de produto reutilizam o contrato agnóstico de observabilidade. As métricas desconhecidas preservam valores nulos.",
+      "recordedAt": "2026-12-18T17:22:01.204242+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Agregador Forge",
+          "sha256": "cfe4e02c11b1bfc858836c6820f9fcbc54c22b8496362bdfc414e566e142cce8"
+        },
+        {
+          "runtime": "prod",
+          "role": "Gateway Workspace autenticado",
+          "sha256": "171f4a1485ceee6074254208b4026ee85ddb68486ac566e04bee99ca789e4ffc"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "sha256": "8e5907d7cbc03525a47c178e45d8b5e682d9d9c07baec408e5cc282148653f76"
+        },
+        {
+          "path": "packages/orbit-observability/src/product-native-observability.ts",
+          "sha256": "1e26991f89168e4f92f1ceb7e9b36de24b1ca694702e0ceb02dcda48efc7c0ef"
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+          "sha256": "1283e2c7e0bb35b340cb2e616886fb99f2c7fb058197b8918e48bb3321cd0993"
         }
       ]
     }
