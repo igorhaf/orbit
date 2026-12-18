@@ -259,6 +259,8 @@ flowchart LR
   knowledge_record_host["Recuperação de registros no contexto\n(implemented)"]
   context_retention["Knowledge Retention\n(implemented)"]
   semantic["Semantic Retrieval\n(partial)"]
+  discovery_journal["Discovery Journal\n(implemented)"]
+  discovery_review["Discovery Review\n(partial)"]
   pcr --> ce
   ce --> cc
   cc --> manifest
@@ -272,6 +274,8 @@ flowchart LR
   context_retention --> historical_manifest
   context_retention --> knowledge_records
   context_retention --> semantic
+  manifest --> discovery_journal
+  discovery_journal --> discovery_review
   classDef implemented fill:#dcfff1,stroke:#22a06b,color:#172b4d
   classDef partial fill:#fff7d6,stroke:#f5cd47,color:#172b4d
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
@@ -287,6 +291,8 @@ flowchart LR
   class knowledge_record_host implemented
   class context_retention implemented
   class semantic partial
+  class discovery_journal implemented
+  class discovery_review partial
 ```
 
 ## Hybrid RAG, Versioned RAG e GraphRAG
@@ -565,6 +571,8 @@ flowchart LR
   bridge["Context Bridge\n(implemented)"]
   cc["Context Compiler\n(implemented)"]
   memory["Memory Engine\n(partial)"]
+  discovery_journal["Discovery Journal\n(implemented)"]
+  discovery_review["Discovery Review\n(partial)"]
   dsr["Desired State Reconciler\n(partial)"]
   semantic["Semantic Retrieval\n(partial)"]
   psr["Project State Registry\n(implemented)"]
@@ -589,6 +597,8 @@ flowchart LR
   bridge --> telemetry
   cc --> telemetry
   memory --> telemetry
+  discovery_journal --> telemetry
+  discovery_review --> telemetry
   dsr --> telemetry
   semantic --> telemetry
   psr --> telemetry
@@ -617,6 +627,8 @@ flowchart LR
   class bridge implemented
   class cc implemented
   class memory partial
+  class discovery_journal implemented
+  class discovery_review partial
   class dsr partial
   class semantic partial
   class psr implemented

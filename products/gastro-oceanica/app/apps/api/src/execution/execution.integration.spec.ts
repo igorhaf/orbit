@@ -83,8 +83,8 @@ test('Discovery Journal captures an authorized typed executor result through the
       assert.equal(await readFile(join(input.projectRoot,'selected.txt'),'utf8'),'Synthetic reference for discovery.');
       return {summary:'Fixture observed',outputs:[{type:'text',value:JSON.stringify(envelope)}]};
     }});
-    await service.save(card,user,{...emptyConfig(),enabled:true,project_id:project,agent:'developer',executor:'fixture',action:'observe',permissions:['filesystem.read'],context:{files:['selected.txt']}});
-    const run=await service.enqueue(card,user,{request_key:'discovery-worker'});await service.tick();
+    await service.save(card,user,{...emptyConfig(),enabled:true,project_id:project,agent:'developer',executor:'fixture',action:'observe',permissions:['filesystem.read'],context:{files:['selected.txt'],write_scope:['selected.txt']}});
+    const run=await service.enqueue(card,user,{request_key:'discovery-worker',expected_card_revision:1,expected_development_facet_revision:1});await service.tick();
     const row=await db.one("SELECT status,metadata->'discovery_capture' AS capture FROM card_runs WHERE id=$1",[run.id]);
     assert.equal(row?.status,'success');assert.equal(row?.capture.receipts[0].state,'persisted');
     const journal=await service.discoveryDetail('card_runs',run.id,user);
@@ -92,6 +92,10 @@ test('Discovery Journal captures an authorized typed executor result through the
     assert.equal(journal.records[0].semanticApproval,false);assert.equal(journal.records[0].evidence[0].recordedState,'verified');
     assert.equal((await service.discoveryDetail('card_runs',run.id,user)).records[0].id,journal.records[0].id);
     assert.equal(Number((await db.one('SELECT count(*) n FROM discovery_journal_entries'))!.n),1);
+    const {discoveryEventsSql}=await import('../product-observability-contract');
+    const telemetry=await db.query(`SELECT component,phase,status,run_id FROM (${discoveryEventsSql('forge')}) AS observed(id,component,phase,status,card_id,run_id,project_id,card_revision,agent,model,effort,observed_at,duration_ms,attempt,exit_code,step_id,product) WHERE card_id=$1::uuid AND $2::uuid IS NULL AND $3::text IS NULL AND $4::text IS NULL AND $5::text IS NULL`,[card,null,null,null,null,24]);
+    assert.deepEqual(telemetry.map(item=>item.phase).sort(),['latest_capture_receipt','technical_observation']);
+    assert.ok(telemetry.every(item=>item.component==='discovery_journal'&&item.run_id===run.id));
     await assert.rejects(()=>service!.discoveryDetail('card_runs',run.id,randomUUID()));
     delete process.env.ORBIT_DISCOVERY_JOURNAL_REVIEWED_ENVELOPES;
     const withheld=await service.discoveryDetail('card_runs',run.id,user);

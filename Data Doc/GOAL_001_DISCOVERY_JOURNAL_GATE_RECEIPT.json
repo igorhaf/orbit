@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T13:24:17.299781+00:00",
+  "baseline": "af19d58",
+  "core": {
+    "package": "@orbit/core-source",
+    "packageVersion": "1.19.99",
+    "coreApiVersion": "1.0.1",
+    "pluginApiVersion": 1,
+    "releaseFormat": 1
+  },
+  "verificationStatus": "passed",
+  "approval": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-18T13:22:27.189Z",
+    "fingerprint": "603a0bade54532c7f3d6629b68bc151dd89fcd084f0129454b0f61d2b0a41288",
+    "versions": {
+      "core": "1.19.99",
+      "ui": "1.4.151",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "af19d58e6fe5914d8ec6a085060a265251dbf43e"
+  },
+  "counts": {
+    "forge": {
+      "passed": 530,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffold": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "commandResults": [
+    {
+      "id": "forge-plugin-reconciliation",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "forge-canonical-projection",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-host-registry-contract",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-only-tests",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-lint",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-build",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "finalApiTypechecks": [
+    "Forge",
+    "Workspace",
+    "Rumo"
+  ],
+  "gastro": "lint/build via core gate",
+  "registry": {
+    "nodes": 123,
+    "relations": 223,
+    "views": 25,
+    "sha256": "8b88b643a9d00e2d6e712e0eae4d7440783b672374889d8a8ed8983fe2ee935d"
+  },
+  "liveObservability": [
+    {
+      "component": "discovery_journal",
+      "httpStatus": 200,
+      "status": "partial",
+      "sources": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "unavailable",
+        "gastroNative": "available"
+      },
+      "metrics": 0,
+      "events": 0
+    },
+    {
+      "component": "discovery_review",
+      "httpStatus": 200,
+      "status": "partial",
+      "sources": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "unavailable",
+        "gastroNative": "available"
+      },
+      "metrics": 0,
+      "events": 0
+    }
+  ],
+  "rumoDirectReadOnly": {
+    "journalTable": true,
+    "reviewTable": false,
+    "bothQueriesPassed": true,
+    "events": 0,
+    "metrics": 0,
+    "signedFederation": "unavailable in last two observations; direct data query succeeded"
+  }
+}

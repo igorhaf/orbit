@@ -67,6 +67,17 @@
       "evidence": [
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "discovery-envelope-observations",
+      "scope": "Envelope revisado com três referências de evidência à mesma fonte capturada",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 3,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json"
+      ]
     }
   ]
 }

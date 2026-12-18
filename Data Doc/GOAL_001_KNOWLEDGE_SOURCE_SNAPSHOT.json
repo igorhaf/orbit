@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "kind": "orbit-knowledge-source-inventory",
   "runtime": "all-explicit",
-  "indexedAt": "2026-12-18T13:05:34.077Z",
+  "indexedAt": "2026-12-18T13:24:18.466Z",
   "counts": {
-    "current": 4603,
+    "current": 4755,
     "changed": 0,
     "unavailable": 0
   },
@@ -124,26 +124,34 @@
     {
       "path": "Data Doc/ARCHITECTURE_DIAGRAMS.md",
       "runtime": "shared",
-      "indexedHash": "f725cc4c71cc8be813c0558eadb761f2c54686aea3101589f896c8df4f537c67",
-      "currentHash": "f725cc4c71cc8be813c0558eadb761f2c54686aea3101589f896c8df4f537c67",
+      "indexedHash": "74ec680073ab864824e7bf0b26a9fbe341012fb53c1cbfd2a7e451e9f44988c4",
+      "currentHash": "74ec680073ab864824e7bf0b26a9fbe341012fb53c1cbfd2a7e451e9f44988c4",
       "status": "current",
       "chunks": 25
     },
     {
       "path": "Data Doc/ARCHITECTURE_DICTIONARY.md",
       "runtime": "shared",
-      "indexedHash": "edcbf20502cde148fabf586eaabaebfa8b326ee7d5489ea2dded198930559656",
-      "currentHash": "edcbf20502cde148fabf586eaabaebfa8b326ee7d5489ea2dded198930559656",
+      "indexedHash": "46a956c08cfc005ffe6cfed2e8e465afbaca76e06b700eef85196055ac1f62da",
+      "currentHash": "46a956c08cfc005ffe6cfed2e8e465afbaca76e06b700eef85196055ac1f62da",
       "status": "current",
       "chunks": 36
     },
     {
       "path": "Data Doc/DETERMINISTIC_EFFICIENCY_REGISTER.json",
       "runtime": "shared",
-      "indexedHash": "d94700000cdfe1b8886e418fee44476022b2aa8825dcd0c94d9ecdc23d7ff68e",
-      "currentHash": "d94700000cdfe1b8886e418fee44476022b2aa8825dcd0c94d9ecdc23d7ff68e",
+      "indexedHash": "bd2739316ae1559dae007816e9e92e10caff9ec8b01ee8e6c04e4be90e4ea81c",
+      "currentHash": "bd2739316ae1559dae007816e9e92e10caff9ec8b01ee8e6c04e4be90e4ea81c",
       "status": "current",
       "chunks": 2
+    },
+    {
+      "path": "Data Doc/ENVIRONMENT_RECONCILIATION_2026-12-17.md",
+      "runtime": "shared",
+      "indexedHash": "40e0f3da0ef091099a6701851ec5557004e14e604f01e4ff246c3e821580be85",
+      "currentHash": "40e0f3da0ef091099a6701851ec5557004e14e604f01e4ff246c3e821580be85",
+      "status": "current",
+      "chunks": 15
     },
     {
       "path": "Data Doc/GOAL_001_AGENT_AND_UI_RECONCILIATION_EVIDENCE.json",
@@ -284,16 +292,16 @@
     {
       "path": "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
       "runtime": "shared",
-      "indexedHash": "f642b163700e521a0784b54ccc9f9e4eee68e7e73c3ebea6ab6048b0af150ab6",
-      "currentHash": "f642b163700e521a0784b54ccc9f9e4eee68e7e73c3ebea6ab6048b0af150ab6",
+      "indexedHash": "affc2d1e1f04fe9a3a11f6b7b66fe9afcb8082f48b8dbe1e834a81caa919cc01",
+      "currentHash": "affc2d1e1f04fe9a3a11f6b7b66fe9afcb8082f48b8dbe1e834a81caa919cc01",
       "status": "current",
       "chunks": 65
     },
     {
       "path": "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json",
       "runtime": "shared",
-      "indexedHash": "26758a584cd210ca914a3316cd72578629340d135dbc1ac6d2cdd8ac2f431427",
-      "currentHash": "26758a584cd210ca914a3316cd72578629340d135dbc1ac6d2cdd8ac2f431427",
+      "indexedHash": "f7ba1bd57c2c74d11bf2aa44390909bb7699996195218f715d1ac2554cdbbb72",
+      "currentHash": "f7ba1bd57c2c74d11bf2aa44390909bb7699996195218f715d1ac2554cdbbb72",
       "status": "current",
       "chunks": 8
     },
@@ -328,6 +336,30 @@
       "currentHash": "865f7f1d421b7e7dabb18f21f6d5b29c50c3a6ea7548e239e079cfad7717c42d",
       "status": "current",
       "chunks": 11
+    },
+    {
+      "path": "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json",
+      "runtime": "shared",
+      "indexedHash": "82389da0fa656e9d44ec4449ed073840f6753129200c423edc5114410b72165a",
+      "currentHash": "82389da0fa656e9d44ec4449ed073840f6753129200c423edc5114410b72165a",
+      "status": "current",
+      "chunks": 3
+    },
+    {
+      "path": "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json",
+      "runtime": "shared",
+      "indexedHash": "44a306d90b88ee84385f18bc403d13c3cd799cf02392bb7385c4229927104a37",
+      "currentHash": "44a306d90b88ee84385f18bc403d13c3cd799cf02392bb7385c4229927104a37",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "Data Doc/GOAL_001_DISCOVERY_JOURNAL_GATE_RECEIPT.json",
+      "runtime": "shared",
+      "indexedHash": "22c8934453562bf746def5070d890e8e7cc814871e644c557045bcb929fda021",
+      "currentHash": "22c8934453562bf746def5070d890e8e7cc814871e644c557045bcb929fda021",
+      "status": "current",
+      "chunks": 3
     },
     {
       "path": "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
@@ -570,6 +602,22 @@
       "chunks": 5
     },
     {
+      "path": "Data Doc/GOAL_001_OBSERVABILITY_DESIRED_STATE.json",
+      "runtime": "shared",
+      "indexedHash": "be535fbf7a29a7a084a8ca060843c08f1606f90f6acbfbf1506129ef608c490b",
+      "currentHash": "be535fbf7a29a7a084a8ca060843c08f1606f90f6acbfbf1506129ef608c490b",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "Data Doc/GOAL_001_OBSERVABILITY_RECONCILIATION.json",
+      "runtime": "shared",
+      "indexedHash": "1f5264041715a2cfcdd1dc371e3a0c50a197becccb4cd0d956ee974e6db74799",
+      "currentHash": "1f5264041715a2cfcdd1dc371e3a0c50a197becccb4cd0d956ee974e6db74799",
+      "status": "current",
+      "chunks": 2
+    },
+    {
       "path": "Data Doc/GOAL_001_OPERATIONAL_AGENTS_EVIDENCE.json",
       "runtime": "shared",
       "indexedHash": "5bef1e70c277d51ceeabcb272f962559660d2e43fb5bd13502ea6b623e4c54e0",
@@ -696,6 +744,38 @@
       "currentHash": "e21606dadcf4444679e3ce4dc75af53da0fcac7579bd5de74e2c68bf6e5c1e3c",
       "status": "current",
       "chunks": 1
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROJECT_STATE_LIVE_PLUGINS.json",
+      "runtime": "shared",
+      "indexedHash": "656cd8d670a6846fab2276184103b5904e700cc10c96934f48ad3a4d3d738a0a",
+      "currentHash": "656cd8d670a6846fab2276184103b5904e700cc10c96934f48ad3a4d3d738a0a",
+      "status": "current",
+      "chunks": 122
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROJECT_STATE_OBSERVED.json",
+      "runtime": "shared",
+      "indexedHash": "d6c8aac68d0b977e9ec3c66240cefbb12342752466813677e301add2179aa017",
+      "currentHash": "d6c8aac68d0b977e9ec3c66240cefbb12342752466813677e301add2179aa017",
+      "status": "current",
+      "chunks": 88
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROJECT_STATE_PLUGIN_CONFIG.json",
+      "runtime": "shared",
+      "indexedHash": "7922fcb9078e5a52964109b305e1ba0df48b35bc6eb378c33e3e2e04be5b02cb",
+      "currentHash": "7922fcb9078e5a52964109b305e1ba0df48b35bc6eb378c33e3e2e04be5b02cb",
+      "status": "current",
+      "chunks": 94
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROJECT_STATE.json",
+      "runtime": "shared",
+      "indexedHash": "15abe8ec607bf4f0ebcc45873e7f3f1e63894835f9baa5e7c13b95058f1a9011",
+      "currentHash": "15abe8ec607bf4f0ebcc45873e7f3f1e63894835f9baa5e7c13b95058f1a9011",
+      "status": "current",
+      "chunks": 128
     },
     {
       "path": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V2.json",
@@ -918,6 +998,150 @@
       "runtime": "shared",
       "indexedHash": "3f64d1d694308f8424a17c3368368895098fa06d03806224296d9e3aca306d65",
       "currentHash": "3f64d1d694308f8424a17c3368368895098fa06d03806224296d9e3aca306d65",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+      "runtime": "shared",
+      "indexedHash": "9af7eae7e6030d0fdc6f48cb7b86743376cf20cf9d59361d10a198c486362107",
+      "currentHash": "9af7eae7e6030d0fdc6f48cb7b86743376cf20cf9d59361d10a198c486362107",
+      "status": "current",
+      "chunks": 19
+    },
+    {
+      "path": "Data Doc/GOAL_003_RUMO_OLX_IMPLEMENTATION.md",
+      "runtime": "shared",
+      "indexedHash": "9e187116167251960387f41599ea68e9ee74e9e1bbd25f180d362b47556018ee",
+      "currentHash": "9e187116167251960387f41599ea68e9ee74e9e1bbd25f180d362b47556018ee",
+      "status": "current",
+      "chunks": 4
+    },
+    {
+      "path": "Data Doc/GOAL_004_REPORT.md",
+      "runtime": "shared",
+      "indexedHash": "644be8a6cc9ade083bc0b6c460e1ab044e852b76cae76ea8f4dcf1557c7dfd69",
+      "currentHash": "644be8a6cc9ade083bc0b6c460e1ab044e852b76cae76ea8f4dcf1557c7dfd69",
+      "status": "current",
+      "chunks": 4
+    },
+    {
+      "path": "Data Doc/GOAL_005_REPORT.md",
+      "runtime": "shared",
+      "indexedHash": "f44a3b141f9c7742cacf326313c91e5e65b336d5d9b675fee991920760ddde3f",
+      "currentHash": "f44a3b141f9c7742cacf326313c91e5e65b336d5d9b675fee991920760ddde3f",
+      "status": "current",
+      "chunks": 7
+    },
+    {
+      "path": "Data Doc/GOAL_006_REPORT.md",
+      "runtime": "shared",
+      "indexedHash": "efa77e7607c430e17ab52c27ba27835162973a4d737e43376311aca07ffebecf",
+      "currentHash": "efa77e7607c430e17ab52c27ba27835162973a4d737e43376311aca07ffebecf",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "Data Doc/GOAL_007_REPORT.md",
+      "runtime": "shared",
+      "indexedHash": "54bfc096648ae57bf4cdda7b0d4abd58458ad8df082249c473c49ea8b2882bcf",
+      "currentHash": "54bfc096648ae57bf4cdda7b0d4abd58458ad8df082249c473c49ea8b2882bcf",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+      "runtime": "shared",
+      "indexedHash": "770cf1f381fae8865961c718e14f92d79929c3943277621fbf0817494f2200bf",
+      "currentHash": "770cf1f381fae8865961c718e14f92d79929c3943277621fbf0817494f2200bf",
+      "status": "current",
+      "chunks": 27
+    },
+    {
+      "path": "Data Doc/PROGRESS.md",
+      "runtime": "shared",
+      "indexedHash": "51ed7b0ef4a449677f627ef938ec34e80e50875df3354ecfe537eab2ef814d43",
+      "currentHash": "51ed7b0ef4a449677f627ef938ec34e80e50875df3354ecfe537eab2ef814d43",
+      "status": "current",
+      "chunks": 25
+    },
+    {
+      "path": "Data Doc/RUMO_OLX_AI_OPERATIONS.md",
+      "runtime": "shared",
+      "indexedHash": "2e5748d9a972bc4c871af51be1d681fa55142632214e8b4fe4363bc602a0a772",
+      "currentHash": "2e5748d9a972bc4c871af51be1d681fa55142632214e8b4fe4363bc602a0a772",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "Data Doc/RUMO_OLX_API_CONTRACTS.md",
+      "runtime": "shared",
+      "indexedHash": "cb76d1e8a85411ceab5600dea1b7e08f2e3faf773403223b2f822ebe83f7da2f",
+      "currentHash": "cb76d1e8a85411ceab5600dea1b7e08f2e3faf773403223b2f822ebe83f7da2f",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "Data Doc/RUMO_OLX_ARCHITECTURE_AS_BUILT.md",
+      "runtime": "shared",
+      "indexedHash": "89923529cc3415f3c43dfa38650ead0e5229591cb7cb3d51262b2e876f707c83",
+      "currentHash": "89923529cc3415f3c43dfa38650ead0e5229591cb7cb3d51262b2e876f707c83",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "Data Doc/RUMO_OLX_COMPONENT_REUSE_MATRIX.md",
+      "runtime": "shared",
+      "indexedHash": "8c18b26bb7600a1257a9e6787da35344714dbd4fbaf228afadd052f87d56df12",
+      "currentHash": "8c18b26bb7600a1257a9e6787da35344714dbd4fbaf228afadd052f87d56df12",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "Data Doc/RUMO_OLX_DATA_MODEL.md",
+      "runtime": "shared",
+      "indexedHash": "f4913bec640e62049ceabf1032c25f44ff4d2dbbeb73102dd7f706b348ad204e",
+      "currentHash": "f4913bec640e62049ceabf1032c25f44ff4d2dbbeb73102dd7f706b348ad204e",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "Data Doc/RUMO_OLX_EXECUTION_FLOWS.md",
+      "runtime": "shared",
+      "indexedHash": "dea14067af9fc0de4f387b56acc6dabb793074be0c35305268563b9df1e25087",
+      "currentHash": "dea14067af9fc0de4f387b56acc6dabb793074be0c35305268563b9df1e25087",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "Data Doc/RUMO_OLX_FUNCTIONAL_SPECIFICATION.md",
+      "runtime": "shared",
+      "indexedHash": "3610447def0eed029c3467bf56bae55f3168d31718ace07424801f5fbcd158c4",
+      "currentHash": "3610447def0eed029c3467bf56bae55f3168d31718ace07424801f5fbcd158c4",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "Data Doc/RUMO_OLX_PENDING_ITEMS.md",
+      "runtime": "shared",
+      "indexedHash": "741df9b4678637d61359cc5a2fe709efe721ec8988391322c4282b499047462e",
+      "currentHash": "741df9b4678637d61359cc5a2fe709efe721ec8988391322c4282b499047462e",
+      "status": "current",
+      "chunks": 4
+    },
+    {
+      "path": "Data Doc/RUMO_OLX_TEST_REPORT.md",
+      "runtime": "shared",
+      "indexedHash": "77a4065171449a9dfcfd724455554cd83ce57ee6e4c157bc7b2248c0a11b8ff8",
+      "currentHash": "77a4065171449a9dfcfd724455554cd83ce57ee6e4c157bc7b2248c0a11b8ff8",
+      "status": "current",
+      "chunks": 3
+    },
+    {
+      "path": "Data Doc/TERRA_REVIEW_REPORT.md",
+      "runtime": "shared",
+      "indexedHash": "a212537cc5991c8b82f54f9b6aaa3af8a6b1c3a102373eda11d93ca309a57952",
+      "currentHash": "a212537cc5991c8b82f54f9b6aaa3af8a6b1c3a102373eda11d93ca309a57952",
       "status": "current",
       "chunks": 2
     },
@@ -2464,6 +2688,14 @@
       "currentHash": "d32f0d5e52f95ae14ddfc1bb443a6cf1059e2faec61db658672df3e76e65a9a1",
       "status": "current",
       "chunks": 3
+    },
+    {
+      "path": "docs/products/gastro-oceanica/app/docs/plugins/GASTRO-REVERSE-ENGINEERING.md",
+      "runtime": "shared",
+      "indexedHash": "9408ed97fb510a3e2c7fcc7fd7f689ff8950562e99388aaa13aa5903f0b737ff",
+      "currentHash": "9408ed97fb510a3e2c7fcc7fd7f689ff8950562e99388aaa13aa5903f0b737ff",
+      "status": "current",
+      "chunks": 2
     },
     {
       "path": "docs/products/gastro-oceanica/app/docs/plugins/generic-records.md",
@@ -5586,6 +5818,14 @@
       "chunks": 1
     },
     {
+      "path": "forge/app/apps/api/sql/migrations/245_vault_separate_from_cards.sql",
+      "runtime": "dev",
+      "indexedHash": "a1c5e46bca012ab1db714b21e4765d695ebbf52a8f97626c60cb7c434f58d6f0",
+      "currentHash": "a1c5e46bca012ab1db714b21e4765d695ebbf52a8f97626c60cb7c434f58d6f0",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "forge/app/apps/api/sql/migrations/314_card_dependencies.sql",
       "runtime": "dev",
       "indexedHash": "14a7f1ce890585197e802721235205f3862f6d56eee46633338929a595cb5ce0",
@@ -6076,16 +6316,16 @@
     {
       "path": "forge/app/apps/api/src/architecture-observability.spec.ts",
       "runtime": "dev",
-      "indexedHash": "b0d2ae7c2264552729af6f41cf693d15243e406ed0841d38054f0b3b5ec73213",
-      "currentHash": "b0d2ae7c2264552729af6f41cf693d15243e406ed0841d38054f0b3b5ec73213",
+      "indexedHash": "583e1f8dc2c3ae1abc7a7df39a81b6d2e3032233103c87acb86deb464343fc1f",
+      "currentHash": "583e1f8dc2c3ae1abc7a7df39a81b6d2e3032233103c87acb86deb464343fc1f",
       "status": "current",
       "chunks": 4
     },
     {
       "path": "forge/app/apps/api/src/architecture-observability.ts",
       "runtime": "dev",
-      "indexedHash": "3214e25946ff8e585566f9a7066c7df1e520f42ea16646e9e595023c741316fd",
-      "currentHash": "3214e25946ff8e585566f9a7066c7df1e520f42ea16646e9e595023c741316fd",
+      "indexedHash": "eb78554db198384574b7fe184a47b60104cb66c71250df21abcdb6cde7bb25d2",
+      "currentHash": "eb78554db198384574b7fe184a47b60104cb66c71250df21abcdb6cde7bb25d2",
       "status": "current",
       "chunks": 5
     },
@@ -6898,6 +7138,14 @@
       "chunks": 6
     },
     {
+      "path": "forge/app/apps/api/src/execution/context-retention.ts",
+      "runtime": "dev",
+      "indexedHash": "3083af82527ebbe16909643c6dc7d4ff92c733a3ae620737e2541af9114507ae",
+      "currentHash": "3083af82527ebbe16909643c6dc7d4ff92c733a3ae620737e2541af9114507ae",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "forge/app/apps/api/src/execution/context-runtime.spec.ts",
       "runtime": "dev",
       "indexedHash": "fb6e0007d0e66b60d5b972e46f9bd765830b80a64b224b857de19e9118e3c7bf",
@@ -6948,16 +7196,16 @@
     {
       "path": "forge/app/apps/api/src/execution/discovery-journal.spec.ts",
       "runtime": "dev",
-      "indexedHash": "f9fb8442eb82f0e0cab6886ecc844470264f2801f8dce137e1ff2c3fb4b03f83",
-      "currentHash": "f9fb8442eb82f0e0cab6886ecc844470264f2801f8dce137e1ff2c3fb4b03f83",
+      "indexedHash": "ec78a118d3bf032a883793df208f7d27f214017861c26037a94580d124794a56",
+      "currentHash": "ec78a118d3bf032a883793df208f7d27f214017861c26037a94580d124794a56",
       "status": "current",
       "chunks": 4
     },
     {
       "path": "forge/app/apps/api/src/execution/discovery-journal.ts",
       "runtime": "dev",
-      "indexedHash": "bb94cef59339efd5f776bf1f2fe98c2cb6e6c3ab72d583853769c8b2cd186ec4",
-      "currentHash": "bb94cef59339efd5f776bf1f2fe98c2cb6e6c3ab72d583853769c8b2cd186ec4",
+      "indexedHash": "40449869cade8115bac7576cdf1e66fd45227d2db318eafaefc8e8357a95f5a1",
+      "currentHash": "40449869cade8115bac7576cdf1e66fd45227d2db318eafaefc8e8357a95f5a1",
       "status": "current",
       "chunks": 3
     },
@@ -7036,10 +7284,10 @@
     {
       "path": "forge/app/apps/api/src/execution/execution.integration.spec.ts",
       "runtime": "dev",
-      "indexedHash": "3043b93f97a6fa5646933ea52a04a1515bd1fc190b717f42b2d861b8d7d06cf6",
-      "currentHash": "3043b93f97a6fa5646933ea52a04a1515bd1fc190b717f42b2d861b8d7d06cf6",
+      "indexedHash": "1fbc2ac929eda8d17d00e1e00772613c04999e2068ff34b2371f74db42888f90",
+      "currentHash": "1fbc2ac929eda8d17d00e1e00772613c04999e2068ff34b2371f74db42888f90",
       "status": "current",
-      "chunks": 6
+      "chunks": 8
     },
     {
       "path": "forge/app/apps/api/src/execution/execution.service.ts",
@@ -8154,6 +8402,14 @@
       "chunks": 3
     },
     {
+      "path": "forge/app/apps/api/src/plugins/card-impact-host-policy.ts",
+      "runtime": "dev",
+      "indexedHash": "11c777f64174463c1be88ad7120bf75c54e1b15048cc5ea284e84ed324e80d97",
+      "currentHash": "11c777f64174463c1be88ad7120bf75c54e1b15048cc5ea284e84ed324e80d97",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "forge/app/apps/api/src/plugins/card-impact-policy.spec.ts",
       "runtime": "dev",
       "indexedHash": "adeba9a46f3c994dc3fc646b2c56bae25c58f45a9e6ef745169bfb037b22b643",
@@ -8304,6 +8560,14 @@
       "currentHash": "94072b509c6b4fc20a698c231974e43a337bff985dce8a24c8dd07da7bd9adc6",
       "status": "current",
       "chunks": 2
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/cards-composition.spec.ts",
+      "runtime": "dev",
+      "indexedHash": "9a7f0b6173a51d8662442f19645eed8734174700c266890e723864a384d4bc85",
+      "currentHash": "9a7f0b6173a51d8662442f19645eed8734174700c266890e723864a384d4bc85",
+      "status": "current",
+      "chunks": 1
     },
     {
       "path": "forge/app/apps/api/src/plugins/cards-content.ts",
@@ -8658,6 +8922,14 @@
       "chunks": 2
     },
     {
+      "path": "forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts",
+      "runtime": "dev",
+      "indexedHash": "24f869fa8b4ffd68fc65f3c07c2b345fc3cbe44b1b38190a27cee828e7f0a2a6",
+      "currentHash": "24f869fa8b4ffd68fc65f3c07c2b345fc3cbe44b1b38190a27cee828e7f0a2a6",
+      "status": "current",
+      "chunks": 2
+    },
+    {
       "path": "forge/app/apps/api/src/plugins/external-project-spider/spider-contract.ts",
       "runtime": "dev",
       "indexedHash": "018c8205536497157f2b7e174de54ef7b79813d9b5863e9cbc2df87c23ff6c47",
@@ -8688,6 +8960,30 @@
       "currentHash": "b6242c25acbd35bfc8a885721ba913708a19f6fa10a574260faa64169385bc48",
       "status": "current",
       "chunks": 2
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/external-project-spider/WEB_WORKFLOW.md",
+      "runtime": "dev",
+      "indexedHash": "75575bbdd1038c983b722e0626bf8c159d6b428bb9e24c45f2a47f18f579e87c",
+      "currentHash": "75575bbdd1038c983b722e0626bf8c159d6b428bb9e24c45f2a47f18f579e87c",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/external-project-spider/web-workflow.spec.ts",
+      "runtime": "dev",
+      "indexedHash": "a7dd62b08f479d701a905945f2f9de8d4833f0d1838aca6cbddd386267645eb3",
+      "currentHash": "a7dd62b08f479d701a905945f2f9de8d4833f0d1838aca6cbddd386267645eb3",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/external-project-spider/web-workflow.ts",
+      "runtime": "dev",
+      "indexedHash": "7eba9a39c9ee960691654d0e4b472d58fb89e724d4922549350fd0978cab9bd4",
+      "currentHash": "7eba9a39c9ee960691654d0e4b472d58fb89e724d4922549350fd0978cab9bd4",
+      "status": "current",
+      "chunks": 3
     },
     {
       "path": "forge/app/apps/api/src/plugins/labels/labels.manager.ts",
@@ -9146,6 +9442,14 @@
       "chunks": 1
     },
     {
+      "path": "forge/app/apps/api/src/product-contracts/gastro-domain-contracts.json",
+      "runtime": "dev",
+      "indexedHash": "890c62c99576a2ff16d14d39c9a57ebd2d460fd5edd33ccd2f9155c7189a74bb",
+      "currentHash": "890c62c99576a2ff16d14d39c9a57ebd2d460fd5edd33ccd2f9155c7189a74bb",
+      "status": "current",
+      "chunks": 2
+    },
+    {
       "path": "forge/app/apps/api/src/product-observability-client.ts",
       "runtime": "dev",
       "indexedHash": "23aa7ac931106abdbd1fc625fa95c7c144cf804626a30624bc111c29838d9ed1",
@@ -9156,8 +9460,8 @@
     {
       "path": "forge/app/apps/api/src/product-observability-contract.ts",
       "runtime": "dev",
-      "indexedHash": "de51a649d6193c4a5e1369d8164188fa965833b04f9358c377fed20260c35029",
-      "currentHash": "de51a649d6193c4a5e1369d8164188fa965833b04f9358c377fed20260c35029",
+      "indexedHash": "dd4f55a9d9c189f33e216cad031eb5aa89098cfd126959bc9cd2fbf26015979b",
+      "currentHash": "dd4f55a9d9c189f33e216cad031eb5aa89098cfd126959bc9cd2fbf26015979b",
       "status": "current",
       "chunks": 6
     },
@@ -10852,8 +11156,8 @@
     {
       "path": "forge/app/orbit.shared-lock.json",
       "runtime": "dev",
-      "indexedHash": "2e42ebaadefc168cc946980fb2497e41237c5d076e0b463a33d7c04d1c9fcabf",
-      "currentHash": "2e42ebaadefc168cc946980fb2497e41237c5d076e0b463a33d7c04d1c9fcabf",
+      "indexedHash": "fd318a5cef485afc65ed988666520f313c23d67c28b2c068027d9b78eef4dbfd",
+      "currentHash": "fd318a5cef485afc65ed988666520f313c23d67c28b2c068027d9b78eef4dbfd",
       "status": "current",
       "chunks": 14
     },
@@ -10924,10 +11228,10 @@
     {
       "path": "orbit.workspace.json",
       "runtime": "shared",
-      "indexedHash": "d2189fa53e1ccc34fecf618117ae48ae992430658ccce4daa16ad3206346eb7e",
-      "currentHash": "d2189fa53e1ccc34fecf618117ae48ae992430658ccce4daa16ad3206346eb7e",
+      "indexedHash": "ce8476c5e8d0d45fa4fdd8fa82b8c1107004c0438ebf8b3779d66074b41bf2f4",
+      "currentHash": "ce8476c5e8d0d45fa4fdd8fa82b8c1107004c0438ebf8b3779d66074b41bf2f4",
       "status": "current",
-      "chunks": 117
+      "chunks": 118
     },
     {
       "path": "package.json",
@@ -11236,8 +11540,8 @@
     {
       "path": "packages/orbit-core/package.json",
       "runtime": "shared",
-      "indexedHash": "2a8cfd4b986ee3223f1c935095731c5da4e07f8afa2c72740ed2bc7acbc52008",
-      "currentHash": "2a8cfd4b986ee3223f1c935095731c5da4e07f8afa2c72740ed2bc7acbc52008",
+      "indexedHash": "15d4fc20a58df4c97abb004e68e1cb872f75a350645301881a6c94bc809c5ae3",
+      "currentHash": "15d4fc20a58df4c97abb004e68e1cb872f75a350645301881a6c94bc809c5ae3",
       "status": "current",
       "chunks": 37
     },
@@ -11300,8 +11604,8 @@
     {
       "path": "packages/orbit-core/scaffold/product-manifest.json",
       "runtime": "shared",
-      "indexedHash": "273af44f91f12748d8ef5b3aed896a2862bf0d7ec7d6a0b9087ecfbe6584466f",
-      "currentHash": "273af44f91f12748d8ef5b3aed896a2862bf0d7ec7d6a0b9087ecfbe6584466f",
+      "indexedHash": "aa1cb7538931aa579c9c7be75b299ed8a62f4e62b1f5c2fd1e5072f2753ba0e8",
+      "currentHash": "aa1cb7538931aa579c9c7be75b299ed8a62f4e62b1f5c2fd1e5072f2753ba0e8",
       "status": "current",
       "chunks": 1
     },
@@ -12780,16 +13084,16 @@
     {
       "path": "packages/orbit-core/src/execution/discovery-journal.spec.ts",
       "runtime": "shared",
-      "indexedHash": "f9fb8442eb82f0e0cab6886ecc844470264f2801f8dce137e1ff2c3fb4b03f83",
-      "currentHash": "f9fb8442eb82f0e0cab6886ecc844470264f2801f8dce137e1ff2c3fb4b03f83",
+      "indexedHash": "ec78a118d3bf032a883793df208f7d27f214017861c26037a94580d124794a56",
+      "currentHash": "ec78a118d3bf032a883793df208f7d27f214017861c26037a94580d124794a56",
       "status": "current",
       "chunks": 4
     },
     {
       "path": "packages/orbit-core/src/execution/discovery-journal.ts",
       "runtime": "shared",
-      "indexedHash": "bb94cef59339efd5f776bf1f2fe98c2cb6e6c3ab72d583853769c8b2cd186ec4",
-      "currentHash": "bb94cef59339efd5f776bf1f2fe98c2cb6e6c3ab72d583853769c8b2cd186ec4",
+      "indexedHash": "40449869cade8115bac7576cdf1e66fd45227d2db318eafaefc8e8357a95f5a1",
+      "currentHash": "40449869cade8115bac7576cdf1e66fd45227d2db318eafaefc8e8357a95f5a1",
       "status": "current",
       "chunks": 3
     },
@@ -12956,10 +13260,10 @@
     {
       "path": "packages/orbit-core/src/execution/execution.integration.spec.ts",
       "runtime": "shared",
-      "indexedHash": "3043b93f97a6fa5646933ea52a04a1515bd1fc190b717f42b2d861b8d7d06cf6",
-      "currentHash": "3043b93f97a6fa5646933ea52a04a1515bd1fc190b717f42b2d861b8d7d06cf6",
+      "indexedHash": "1fbc2ac929eda8d17d00e1e00772613c04999e2068ff34b2371f74db42888f90",
+      "currentHash": "1fbc2ac929eda8d17d00e1e00772613c04999e2068ff34b2371f74db42888f90",
       "status": "current",
-      "chunks": 6
+      "chunks": 8
     },
     {
       "path": "packages/orbit-core/src/execution/execution.service.ts",
@@ -14660,24 +14964,24 @@
     {
       "path": "packages/orbit-observability/package.json",
       "runtime": "shared",
-      "indexedHash": "12ad2cabd932fd7fb6e107833f38e55d84950d27fe99555bc7a6a0ba5e4d9208",
-      "currentHash": "12ad2cabd932fd7fb6e107833f38e55d84950d27fe99555bc7a6a0ba5e4d9208",
+      "indexedHash": "344ebe931ae10c76eb9c6c3deaa14524fc55bf66827e5975d95afb6cdf970b49",
+      "currentHash": "344ebe931ae10c76eb9c6c3deaa14524fc55bf66827e5975d95afb6cdf970b49",
       "status": "current",
       "chunks": 1
     },
     {
       "path": "packages/orbit-observability/src/contract.ts",
       "runtime": "shared",
-      "indexedHash": "de51a649d6193c4a5e1369d8164188fa965833b04f9358c377fed20260c35029",
-      "currentHash": "de51a649d6193c4a5e1369d8164188fa965833b04f9358c377fed20260c35029",
+      "indexedHash": "dd4f55a9d9c189f33e216cad031eb5aa89098cfd126959bc9cd2fbf26015979b",
+      "currentHash": "dd4f55a9d9c189f33e216cad031eb5aa89098cfd126959bc9cd2fbf26015979b",
       "status": "current",
       "chunks": 6
     },
     {
       "path": "packages/orbit-observability/src/product-native-observability.ts",
       "runtime": "shared",
-      "indexedHash": "6cf029e08b7682f6d4552f85d1703aa0ae64dfeefe33d55a23f23ff6d8e448ff",
-      "currentHash": "6cf029e08b7682f6d4552f85d1703aa0ae64dfeefe33d55a23f23ff6d8e448ff",
+      "indexedHash": "bf6c51e5a7111660b50c2a2ab8e3c4a2e17f2503d043181b36afacf5fb3e1c45",
+      "currentHash": "bf6c51e5a7111660b50c2a2ab8e3c4a2e17f2503d043181b36afacf5fb3e1c45",
       "status": "current",
       "chunks": 2
     },
@@ -17402,6 +17706,14 @@
       "chunks": 1
     },
     {
+      "path": "products/gastro-oceanica/app/apps/api/sql/migrations/313_vault_separate_from_cards.sql",
+      "runtime": "gastro-oceanica",
+      "indexedHash": "a1c5e46bca012ab1db714b21e4765d695ebbf52a8f97626c60cb7c434f58d6f0",
+      "currentHash": "a1c5e46bca012ab1db714b21e4765d695ebbf52a8f97626c60cb7c434f58d6f0",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/gastro-oceanica/app/apps/api/sql/migrations/314_card_dependencies.sql",
       "runtime": "gastro-oceanica",
       "indexedHash": "14a7f1ce890585197e802721235205f3862f6d56eee46633338929a595cb5ce0",
@@ -18634,6 +18946,14 @@
       "chunks": 6
     },
     {
+      "path": "products/gastro-oceanica/app/apps/api/src/execution/context-retention.ts",
+      "runtime": "gastro-oceanica",
+      "indexedHash": "3083af82527ebbe16909643c6dc7d4ff92c733a3ae620737e2541af9114507ae",
+      "currentHash": "3083af82527ebbe16909643c6dc7d4ff92c733a3ae620737e2541af9114507ae",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/gastro-oceanica/app/apps/api/src/execution/context-runtime.spec.ts",
       "runtime": "gastro-oceanica",
       "indexedHash": "fb6e0007d0e66b60d5b972e46f9bd765830b80a64b224b857de19e9118e3c7bf",
@@ -18684,16 +19004,16 @@
     {
       "path": "products/gastro-oceanica/app/apps/api/src/execution/discovery-journal.spec.ts",
       "runtime": "gastro-oceanica",
-      "indexedHash": "f9fb8442eb82f0e0cab6886ecc844470264f2801f8dce137e1ff2c3fb4b03f83",
-      "currentHash": "f9fb8442eb82f0e0cab6886ecc844470264f2801f8dce137e1ff2c3fb4b03f83",
+      "indexedHash": "ec78a118d3bf032a883793df208f7d27f214017861c26037a94580d124794a56",
+      "currentHash": "ec78a118d3bf032a883793df208f7d27f214017861c26037a94580d124794a56",
       "status": "current",
       "chunks": 4
     },
     {
       "path": "products/gastro-oceanica/app/apps/api/src/execution/discovery-journal.ts",
       "runtime": "gastro-oceanica",
-      "indexedHash": "bb94cef59339efd5f776bf1f2fe98c2cb6e6c3ab72d583853769c8b2cd186ec4",
-      "currentHash": "bb94cef59339efd5f776bf1f2fe98c2cb6e6c3ab72d583853769c8b2cd186ec4",
+      "indexedHash": "40449869cade8115bac7576cdf1e66fd45227d2db318eafaefc8e8357a95f5a1",
+      "currentHash": "40449869cade8115bac7576cdf1e66fd45227d2db318eafaefc8e8357a95f5a1",
       "status": "current",
       "chunks": 3
     },
@@ -18772,10 +19092,10 @@
     {
       "path": "products/gastro-oceanica/app/apps/api/src/execution/execution.integration.spec.ts",
       "runtime": "gastro-oceanica",
-      "indexedHash": "3043b93f97a6fa5646933ea52a04a1515bd1fc190b717f42b2d861b8d7d06cf6",
-      "currentHash": "3043b93f97a6fa5646933ea52a04a1515bd1fc190b717f42b2d861b8d7d06cf6",
+      "indexedHash": "1fbc2ac929eda8d17d00e1e00772613c04999e2068ff34b2371f74db42888f90",
+      "currentHash": "1fbc2ac929eda8d17d00e1e00772613c04999e2068ff34b2371f74db42888f90",
       "status": "current",
-      "chunks": 6
+      "chunks": 8
     },
     {
       "path": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
@@ -19176,6 +19496,22 @@
       "currentHash": "73d83349cf627242d273134986356c645884ef859af6cf10c30f8de30079ae33",
       "status": "current",
       "chunks": 12
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/gastro-ai-policy.spec.ts",
+      "runtime": "gastro-oceanica",
+      "indexedHash": "976408dc2fc67201cd5f20b4de41ef0a2278aab725e203d4e8d9a6c1d2527429",
+      "currentHash": "976408dc2fc67201cd5f20b4de41ef0a2278aab725e203d4e8d9a6c1d2527429",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/gastro-ai-policy.ts",
+      "runtime": "gastro-oceanica",
+      "indexedHash": "53771e18df7a564d093fe8ab8a8ed35bc3f76be938bf78ba535b00c226184684",
+      "currentHash": "53771e18df7a564d093fe8ab8a8ed35bc3f76be938bf78ba535b00c226184684",
+      "status": "current",
+      "chunks": 1
     },
     {
       "path": "products/gastro-oceanica/app/apps/api/src/gastro-clinic-calendar.spec.ts",
@@ -20018,6 +20354,14 @@
       "chunks": 3
     },
     {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/card-impact-host-policy.ts",
+      "runtime": "gastro-oceanica",
+      "indexedHash": "11c777f64174463c1be88ad7120bf75c54e1b15048cc5ea284e84ed324e80d97",
+      "currentHash": "11c777f64174463c1be88ad7120bf75c54e1b15048cc5ea284e84ed324e80d97",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/gastro-oceanica/app/apps/api/src/plugins/card-impact-policy.spec.ts",
       "runtime": "gastro-oceanica",
       "indexedHash": "adeba9a46f3c994dc3fc646b2c56bae25c58f45a9e6ef745169bfb037b22b643",
@@ -20796,16 +21140,16 @@
     {
       "path": "products/gastro-oceanica/app/apps/api/src/product-native-observability.ts",
       "runtime": "gastro-oceanica",
-      "indexedHash": "6cf029e08b7682f6d4552f85d1703aa0ae64dfeefe33d55a23f23ff6d8e448ff",
-      "currentHash": "6cf029e08b7682f6d4552f85d1703aa0ae64dfeefe33d55a23f23ff6d8e448ff",
+      "indexedHash": "bf6c51e5a7111660b50c2a2ab8e3c4a2e17f2503d043181b36afacf5fb3e1c45",
+      "currentHash": "bf6c51e5a7111660b50c2a2ab8e3c4a2e17f2503d043181b36afacf5fb3e1c45",
       "status": "current",
       "chunks": 2
     },
     {
       "path": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
       "runtime": "gastro-oceanica",
-      "indexedHash": "de51a649d6193c4a5e1369d8164188fa965833b04f9358c377fed20260c35029",
-      "currentHash": "de51a649d6193c4a5e1369d8164188fa965833b04f9358c377fed20260c35029",
+      "indexedHash": "dd4f55a9d9c189f33e216cad031eb5aa89098cfd126959bc9cd2fbf26015979b",
+      "currentHash": "dd4f55a9d9c189f33e216cad031eb5aa89098cfd126959bc9cd2fbf26015979b",
       "status": "current",
       "chunks": 6
     },
@@ -22596,8 +22940,8 @@
     {
       "path": "products/gastro-oceanica/app/orbit.shared-lock.json",
       "runtime": "gastro-oceanica",
-      "indexedHash": "fdc3c36efdeb9968ba1b0e1ff10ea294097ca24be425ee8e2266ca6bd34ffffc",
-      "currentHash": "fdc3c36efdeb9968ba1b0e1ff10ea294097ca24be425ee8e2266ca6bd34ffffc",
+      "indexedHash": "d2a71c12a8e1a03d9316bee8858c00a4f612ae0ecd0e2696f7a63637e6ba258b",
+      "currentHash": "d2a71c12a8e1a03d9316bee8858c00a4f612ae0ecd0e2696f7a63637e6ba258b",
       "status": "current",
       "chunks": 14
     },
@@ -22880,6 +23224,14 @@
       "currentHash": "ec0e74abd81943119e64668947c3a013a782034df5a69ba9a96210267338f252",
       "status": "current",
       "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/pnpm-workspace.yaml",
+      "runtime": "rumo",
+      "indexedHash": "799ca38f48ff8f0b3ea205289a06bd7d54436b8a7dd86c0af2586a0ab37441ad",
+      "currentHash": "799ca38f48ff8f0b3ea205289a06bd7d54436b8a7dd86c0af2586a0ab37441ad",
+      "status": "current",
+      "chunks": 1
     },
     {
       "path": "products/rumo/app/apps/api/sql/migrations/001_executable_cards.sql",
@@ -24018,12 +24370,164 @@
       "chunks": 1
     },
     {
+      "path": "products/rumo/app/apps/api/sql/migrations/245_vault_separate_from_cards.sql",
+      "runtime": "rumo",
+      "indexedHash": "a1c5e46bca012ab1db714b21e4765d695ebbf52a8f97626c60cb7c434f58d6f0",
+      "currentHash": "a1c5e46bca012ab1db714b21e4765d695ebbf52a8f97626c60cb7c434f58d6f0",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/246_rumo_olx.sql",
+      "runtime": "rumo",
+      "indexedHash": "8bc928dc57d1122324153b0ab8aa0702513476bcf75508894b99a52c7e00bd03",
+      "currentHash": "8bc928dc57d1122324153b0ab8aa0702513476bcf75508894b99a52c7e00bd03",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/247_rumo_olx_operations.sql",
+      "runtime": "rumo",
+      "indexedHash": "689113d998f1f0afc45ac79560b873418a050936c3be1c15fb6e21b5c5841921",
+      "currentHash": "689113d998f1f0afc45ac79560b873418a050936c3be1c15fb6e21b5c5841921",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/248_rumo_sale_images.sql",
+      "runtime": "rumo",
+      "indexedHash": "f4a1953e38a3d39345f40c7a4f778008d18cb4e89656c999517dd8ec9883870e",
+      "currentHash": "f4a1953e38a3d39345f40c7a4f778008d18cb4e89656c999517dd8ec9883870e",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/249_rumo_olx_session.sql",
+      "runtime": "rumo",
+      "indexedHash": "a890ada61d33499fe7b344df7e090dcd801b62a72a27c14196a659e4c1f738ab",
+      "currentHash": "a890ada61d33499fe7b344df7e090dcd801b62a72a27c14196a659e4c1f738ab",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/250_rumo_olx_chat.sql",
+      "runtime": "rumo",
+      "indexedHash": "26d479fb8080b966351ff7c8e494a2e4e3c4889064d5f6c0c27f3fa426e00a74",
+      "currentHash": "26d479fb8080b966351ff7c8e494a2e4e3c4889064d5f6c0c27f3fa426e00a74",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/251_rumo_listing_fields.sql",
+      "runtime": "rumo",
+      "indexedHash": "39c6a3caf4e529aadc07a776435a9785c50851c0133cc7e8a377f3cfc3ba4816",
+      "currentHash": "39c6a3caf4e529aadc07a776435a9785c50851c0133cc7e8a377f3cfc3ba4816",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/252_rumo_sale_postal_code.sql",
+      "runtime": "rumo",
+      "indexedHash": "0cfb8ac4fe46fcc108fbf84fae0568a362422976301f448707b746f18745ccd4",
+      "currentHash": "0cfb8ac4fe46fcc108fbf84fae0568a362422976301f448707b746f18745ccd4",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/253_rumo_olx_external_snapshot.sql",
+      "runtime": "rumo",
+      "indexedHash": "3707065ed8969974450cd40ac6890cad44e173391b51437a1df2c469e75b4f34",
+      "currentHash": "3707065ed8969974450cd40ac6890cad44e173391b51437a1df2c469e75b4f34",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/254_rumo_olx_api_connection.sql",
+      "runtime": "rumo",
+      "indexedHash": "5f5e2396816a72023bd278253d744e6b7abc90e86c43d0013da78934b4073386",
+      "currentHash": "5f5e2396816a72023bd278253d744e6b7abc90e86c43d0013da78934b4073386",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/255_rumo_olx_scheduled_sync.sql",
+      "runtime": "rumo",
+      "indexedHash": "5803de03f76abb6a3e5fd19451773b02c323a9fb9f190c0896dee76bab6e8172",
+      "currentHash": "5803de03f76abb6a3e5fd19451773b02c323a9fb9f190c0896dee76bab6e8172",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/256_rumo_sale_price_observations.sql",
+      "runtime": "rumo",
+      "indexedHash": "5c378ddf3cf70015401b8e5530bc1b43b2dd59d5bdf6de0168147feb5948c67c",
+      "currentHash": "5c378ddf3cf70015401b8e5530bc1b43b2dd59d5bdf6de0168147feb5948c67c",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/257_rumo_marketplace_card_links.sql",
+      "runtime": "rumo",
+      "indexedHash": "cc413fbf6d4d15f70b103fb7a8cac1303aecc21ea853843f2e05ab956d2eaf39",
+      "currentHash": "cc413fbf6d4d15f70b103fb7a8cac1303aecc21ea853843f2e05ab956d2eaf39",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/258_rumo_marketplace_card_history.sql",
+      "runtime": "rumo",
+      "indexedHash": "55b72f45735bb92ac761de0787d5e99ed637639dcb2e7d2b863496a3f5edade3",
+      "currentHash": "55b72f45735bb92ac761de0787d5e99ed637639dcb2e7d2b863496a3f5edade3",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/259_rumo_task_occurrence_ledger.sql",
+      "runtime": "rumo",
+      "indexedHash": "631d8428c5481df83075b96fc72ade6e0e91d07b6ecb50b93712593ad9b4fca4",
+      "currentHash": "631d8428c5481df83075b96fc72ade6e0e91d07b6ecb50b93712593ad9b4fca4",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/260_rumo_marketplace_price_fields.sql",
+      "runtime": "rumo",
+      "indexedHash": "0196260aefcfe22bdd235712d8134008d4218c28cfeae47d873204c669af0336",
+      "currentHash": "0196260aefcfe22bdd235712d8134008d4218c28cfeae47d873204c669af0336",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/261_rumo_marketplace_listing_history.sql",
+      "runtime": "rumo",
+      "indexedHash": "14c6e867636d74643aaa58bab5b65c5b763e812f148d8a26f9e187432084b971",
+      "currentHash": "14c6e867636d74643aaa58bab5b65c5b763e812f148d8a26f9e187432084b971",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/rumo/app/apps/api/sql/migrations/262_prompt_assistant_sessions.sql",
       "runtime": "rumo",
       "indexedHash": "cd1c3deb9d2a92d016f55eb64f7e4d0bfe519ac98e6eb6e6a9974d32b2252c06",
       "currentHash": "cd1c3deb9d2a92d016f55eb64f7e4d0bfe519ac98e6eb6e6a9974d32b2252c06",
       "status": "current",
       "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/263_rumo_nutrition.sql",
+      "runtime": "rumo",
+      "indexedHash": "76a644f87ba0b22c6cc0219b49cd2223a39e82bd8e31d9585d51bcb6c42ea8fc",
+      "currentHash": "76a644f87ba0b22c6cc0219b49cd2223a39e82bd8e31d9585d51bcb6c42ea8fc",
+      "status": "current",
+      "chunks": 3
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/264_rumo_finance_pluggy.sql",
+      "runtime": "rumo",
+      "indexedHash": "1ef9656cf378634ff380a261958cf95fc15af468f8b3b79ea90be9b79623990c",
+      "currentHash": "1ef9656cf378634ff380a261958cf95fc15af468f8b3b79ea90be9b79623990c",
+      "status": "current",
+      "chunks": 4
     },
     {
       "path": "products/rumo/app/apps/api/sql/migrations/314_card_dependencies.sql",
@@ -25298,6 +25802,14 @@
       "chunks": 6
     },
     {
+      "path": "products/rumo/app/apps/api/src/execution/context-retention.ts",
+      "runtime": "rumo",
+      "indexedHash": "3083af82527ebbe16909643c6dc7d4ff92c733a3ae620737e2541af9114507ae",
+      "currentHash": "3083af82527ebbe16909643c6dc7d4ff92c733a3ae620737e2541af9114507ae",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/rumo/app/apps/api/src/execution/context-runtime.spec.ts",
       "runtime": "rumo",
       "indexedHash": "fb6e0007d0e66b60d5b972e46f9bd765830b80a64b224b857de19e9118e3c7bf",
@@ -25348,16 +25860,16 @@
     {
       "path": "products/rumo/app/apps/api/src/execution/discovery-journal.spec.ts",
       "runtime": "rumo",
-      "indexedHash": "f9fb8442eb82f0e0cab6886ecc844470264f2801f8dce137e1ff2c3fb4b03f83",
-      "currentHash": "f9fb8442eb82f0e0cab6886ecc844470264f2801f8dce137e1ff2c3fb4b03f83",
+      "indexedHash": "ec78a118d3bf032a883793df208f7d27f214017861c26037a94580d124794a56",
+      "currentHash": "ec78a118d3bf032a883793df208f7d27f214017861c26037a94580d124794a56",
       "status": "current",
       "chunks": 4
     },
     {
       "path": "products/rumo/app/apps/api/src/execution/discovery-journal.ts",
       "runtime": "rumo",
-      "indexedHash": "bb94cef59339efd5f776bf1f2fe98c2cb6e6c3ab72d583853769c8b2cd186ec4",
-      "currentHash": "bb94cef59339efd5f776bf1f2fe98c2cb6e6c3ab72d583853769c8b2cd186ec4",
+      "indexedHash": "40449869cade8115bac7576cdf1e66fd45227d2db318eafaefc8e8357a95f5a1",
+      "currentHash": "40449869cade8115bac7576cdf1e66fd45227d2db318eafaefc8e8357a95f5a1",
       "status": "current",
       "chunks": 3
     },
@@ -25436,10 +25948,10 @@
     {
       "path": "products/rumo/app/apps/api/src/execution/execution.integration.spec.ts",
       "runtime": "rumo",
-      "indexedHash": "3043b93f97a6fa5646933ea52a04a1515bd1fc190b717f42b2d861b8d7d06cf6",
-      "currentHash": "3043b93f97a6fa5646933ea52a04a1515bd1fc190b717f42b2d861b8d7d06cf6",
+      "indexedHash": "1fbc2ac929eda8d17d00e1e00772613c04999e2068ff34b2371f74db42888f90",
+      "currentHash": "1fbc2ac929eda8d17d00e1e00772613c04999e2068ff34b2371f74db42888f90",
       "status": "current",
-      "chunks": 6
+      "chunks": 8
     },
     {
       "path": "products/rumo/app/apps/api/src/execution/execution.service.ts",
@@ -26522,6 +27034,14 @@
       "chunks": 3
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/card-impact-host-policy.ts",
+      "runtime": "rumo",
+      "indexedHash": "11c777f64174463c1be88ad7120bf75c54e1b15048cc5ea284e84ed324e80d97",
+      "currentHash": "11c777f64174463c1be88ad7120bf75c54e1b15048cc5ea284e84ed324e80d97",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/card-impact-policy.spec.ts",
       "runtime": "rumo",
       "indexedHash": "adeba9a46f3c994dc3fc646b2c56bae25c58f45a9e6ef745169bfb037b22b643",
@@ -26586,10 +27106,26 @@
       "chunks": 1
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-archive.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "a614b1f6e6833a65db95de026d6fe24ea244e103fb0dccac79e482891c27abb8",
+      "currentHash": "a614b1f6e6833a65db95de026d6fe24ea244e103fb0dccac79e482891c27abb8",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/cards-archive.ts",
       "runtime": "rumo",
       "indexedHash": "d20fe3e482d0fb83f3c7004751352054512a3abaa5cf18294326b6589fa380c1",
       "currentHash": "d20fe3e482d0fb83f3c7004751352054512a3abaa5cf18294326b6589fa380c1",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-board-cards.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "06e13e373e15716167c40586c914ae458ee0731c511bd2d3576eb0adabd306f6",
+      "currentHash": "06e13e373e15716167c40586c914ae458ee0731c511bd2d3576eb0adabd306f6",
       "status": "current",
       "chunks": 1
     },
@@ -26602,6 +27138,14 @@
       "chunks": 2
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-board-copy.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "9c941a920e4fd717895348610b15d5e59c647848814ae36ca9c32098ba9adf3b",
+      "currentHash": "9c941a920e4fd717895348610b15d5e59c647848814ae36ca9c32098ba9adf3b",
+      "status": "current",
+      "chunks": 2
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/cards-board-copy.ts",
       "runtime": "rumo",
       "indexedHash": "036e465cd5ed89e1b85a785ec437b1a4502af1b91859e49865471d603cf3ea46",
@@ -26610,10 +27154,26 @@
       "chunks": 2
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-board-create.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "6a690f35f958da834cb65f52d3112dfd6ba1fc9f802f9da33401edd95526d3a4",
+      "currentHash": "6a690f35f958da834cb65f52d3112dfd6ba1fc9f802f9da33401edd95526d3a4",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/cards-board-create.ts",
       "runtime": "rumo",
       "indexedHash": "ea482e4135b43c67912eee7a1214d771c56f2e01dc5b095755234b909040631d",
       "currentHash": "ea482e4135b43c67912eee7a1214d771c56f2e01dc5b095755234b909040631d",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-board-delete.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "7fe142c81a25b0e598c4cc113a6edb44cda680b7b10cefc6aa9632877e560b01",
+      "currentHash": "7fe142c81a25b0e598c4cc113a6edb44cda680b7b10cefc6aa9632877e560b01",
       "status": "current",
       "chunks": 1
     },
@@ -26626,10 +27186,26 @@
       "chunks": 1
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-board-get.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "cbf1a2c292ca1d3098e026036c13eb0f541460e65a6ced1d1006ff6fcf9e76fa",
+      "currentHash": "cbf1a2c292ca1d3098e026036c13eb0f541460e65a6ced1d1006ff6fcf9e76fa",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/cards-board-get.ts",
       "runtime": "rumo",
       "indexedHash": "452e5a2f2c629563e114204c9406a72eb7e4e66a8050b869598b38cb959e5321",
       "currentHash": "452e5a2f2c629563e114204c9406a72eb7e4e66a8050b869598b38cb959e5321",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-board-list.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "45a6b1056b4de165d32f0a5ec81a13816e39c463b9235eedeff35856e05cbd13",
+      "currentHash": "45a6b1056b4de165d32f0a5ec81a13816e39c463b9235eedeff35856e05cbd13",
       "status": "current",
       "chunks": 1
     },
@@ -26642,10 +27218,26 @@
       "chunks": 1
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-board-state.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "0025ef0a1103a5aa51f9c7f58bda75ecad0ad80137159bb755f0ec2cfa3f36a1",
+      "currentHash": "0025ef0a1103a5aa51f9c7f58bda75ecad0ad80137159bb755f0ec2cfa3f36a1",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/cards-board-state.ts",
       "runtime": "rumo",
       "indexedHash": "6aeb706d37c81e65cc4a5de0ccab4aa75cb78cc2a50e895e6569c35ecb4150bf",
       "currentHash": "6aeb706d37c81e65cc4a5de0ccab4aa75cb78cc2a50e895e6569c35ecb4150bf",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-board-update.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "2587e3de03a1e073ee8b2f457242f87bfc6476be6779eb8e260110176dd2f26b",
+      "currentHash": "2587e3de03a1e073ee8b2f457242f87bfc6476be6779eb8e260110176dd2f26b",
       "status": "current",
       "chunks": 1
     },
@@ -26658,10 +27250,26 @@
       "chunks": 1
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-card-batch.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "0263d6741be3143725e3f1e9f69975b387e854106874ac0403a5106bb4be0152",
+      "currentHash": "0263d6741be3143725e3f1e9f69975b387e854106874ac0403a5106bb4be0152",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/cards-card-batch.ts",
       "runtime": "rumo",
       "indexedHash": "5b2ce17114ef2d7c6a5679c9b720e22aeb11b6598da01f38d62c879111927957",
       "currentHash": "5b2ce17114ef2d7c6a5679c9b720e22aeb11b6598da01f38d62c879111927957",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-card-mutation.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "5cbbd1f7a7ac492c9aad64f7d25287903edd4d214e143054033766e6ca47990c",
+      "currentHash": "5cbbd1f7a7ac492c9aad64f7d25287903edd4d214e143054033766e6ca47990c",
       "status": "current",
       "chunks": 2
     },
@@ -26682,10 +27290,26 @@
       "chunks": 4
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-copy-content.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "003456ef2f65fc366aaa15d7c244035c09bb03712c84e532257fe25f66d91fe1",
+      "currentHash": "003456ef2f65fc366aaa15d7c244035c09bb03712c84e532257fe25f66d91fe1",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/cards-copy-content.ts",
       "runtime": "rumo",
       "indexedHash": "05986856ea02c111a646e00255ff40369d08af7d3176df9e3717889acce5b65a",
       "currentHash": "05986856ea02c111a646e00255ff40369d08af7d3176df9e3717889acce5b65a",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-crud.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "603602339b179a32bf523492e8d58c9d8bd2fd7e0546c361ae1a054f41108b8c",
+      "currentHash": "603602339b179a32bf523492e8d58c9d8bd2fd7e0546c361ae1a054f41108b8c",
       "status": "current",
       "chunks": 1
     },
@@ -26722,10 +27346,26 @@
       "chunks": 1
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-list-copy.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "c1ba601f12f59ebfc1d4a1d420de49e7f6ae17c85541ec54ff5ec74ed06baca2",
+      "currentHash": "c1ba601f12f59ebfc1d4a1d420de49e7f6ae17c85541ec54ff5ec74ed06baca2",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/cards-list-copy.ts",
       "runtime": "rumo",
       "indexedHash": "db89b64a97f812134536f0ba88f0388376ba96db60874d9518a44e3754309cc2",
       "currentHash": "db89b64a97f812134536f0ba88f0388376ba96db60874d9518a44e3754309cc2",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-list-lifecycle.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "9a2415fd8fe1ffc3ac65b288cef57652e972c13ba88d9041bcb5b97086d94f87",
+      "currentHash": "9a2415fd8fe1ffc3ac65b288cef57652e972c13ba88d9041bcb5b97086d94f87",
       "status": "current",
       "chunks": 1
     },
@@ -26738,10 +27378,26 @@
       "chunks": 1
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-lists.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "c993cbbbd3a748b1a116f593b441d043996b0cdcfce68de82d205a98c70a1c9f",
+      "currentHash": "c993cbbbd3a748b1a116f593b441d043996b0cdcfce68de82d205a98c70a1c9f",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/cards-lists.ts",
       "runtime": "rumo",
       "indexedHash": "181a26780b44faceadc3eea18ba7a1dcca477266394423699b5766220487cf41",
       "currentHash": "181a26780b44faceadc3eea18ba7a1dcca477266394423699b5766220487cf41",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/cards-search.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "b23c9936242c4a27121e33c3f986f766c1eefdd146d3d4eee8b00945700b00a7",
+      "currentHash": "b23c9936242c4a27121e33c3f986f766c1eefdd146d3d4eee8b00945700b00a7",
       "status": "current",
       "chunks": 2
     },
@@ -26842,6 +27498,14 @@
       "chunks": 1
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/external-project-spider/crawler.ts",
+      "runtime": "rumo",
+      "indexedHash": "5fbc4e18223df2edd96a449c7b493d10108b5e34292378643c79c8e7fb074c81",
+      "currentHash": "5fbc4e18223df2edd96a449c7b493d10108b5e34292378643c79c8e7fb074c81",
+      "status": "current",
+      "chunks": 4
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/external-project-spider/definition.ts",
       "runtime": "rumo",
       "indexedHash": "a6634d65e0675187f6ddc5efa829b5c32ac3cfb10bfd2a098b0c33bb5f478185",
@@ -26850,10 +27514,50 @@
       "chunks": 1
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts",
+      "runtime": "rumo",
+      "indexedHash": "24f869fa8b4ffd68fc65f3c07c2b345fc3cbe44b1b38190a27cee828e7f0a2a6",
+      "currentHash": "24f869fa8b4ffd68fc65f3c07c2b345fc3cbe44b1b38190a27cee828e7f0a2a6",
+      "status": "current",
+      "chunks": 2
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/external-project-spider/spider-contract.ts",
       "runtime": "rumo",
       "indexedHash": "018c8205536497157f2b7e174de54ef7b79813d9b5863e9cbc2df87c23ff6c47",
       "currentHash": "018c8205536497157f2b7e174de54ef7b79813d9b5863e9cbc2df87c23ff6c47",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/external-project-spider/web-workflow.ts",
+      "runtime": "rumo",
+      "indexedHash": "7eba9a39c9ee960691654d0e4b472d58fb89e724d4922549350fd0978cab9bd4",
+      "currentHash": "7eba9a39c9ee960691654d0e4b472d58fb89e724d4922549350fd0978cab9bd4",
+      "status": "current",
+      "chunks": 3
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/finance-engine.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "32f5a7f60c36dde59916eb41bcf93fce4d31e796b5ea5ea766de50b1fd385c64",
+      "currentHash": "32f5a7f60c36dde59916eb41bcf93fce4d31e796b5ea5ea766de50b1fd385c64",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/finance-engine.ts",
+      "runtime": "rumo",
+      "indexedHash": "a631c175e1ab494b7151c80525483256b7a70dea7c40376e4f7396782fd47cdc",
+      "currentHash": "a631c175e1ab494b7151c80525483256b7a70dea7c40376e4f7396782fd47cdc",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/finance-provider.contract.ts",
+      "runtime": "rumo",
+      "indexedHash": "7def36a47d1886efe35f58ebfa17109e0250ef4422e94e4cd0d7af16bebc4502",
+      "currentHash": "7def36a47d1886efe35f58ebfa17109e0250ef4422e94e4cd0d7af16bebc4502",
       "status": "current",
       "chunks": 1
     },
@@ -26928,6 +27632,46 @@
       "currentHash": "ac6f057ecc1f9aa2cc60e7d829cb6dd0e2edd5a176e10acf01cf64d7cc587b08",
       "status": "current",
       "chunks": 6
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/nutrition-engine.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "c12826d04153f2711c90f91416da8d8887ec0fa6ed878ebe4ebf7f47b661ead0",
+      "currentHash": "c12826d04153f2711c90f91416da8d8887ec0fa6ed878ebe4ebf7f47b661ead0",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/nutrition-engine.ts",
+      "runtime": "rumo",
+      "indexedHash": "b1be58397ab6220e1bcce66a303d6cf0deffc829b6965d96ce84854d1ee77073",
+      "currentHash": "b1be58397ab6220e1bcce66a303d6cf0deffc829b6965d96ce84854d1ee77073",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
+      "runtime": "rumo",
+      "indexedHash": "516298bb9194a320d02d1a79704ed1a9ebf17b99beae5cd9688a8518d79c8014",
+      "currentHash": "516298bb9194a320d02d1a79704ed1a9ebf17b99beae5cd9688a8518d79c8014",
+      "status": "current",
+      "chunks": 3
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/pluggy-webhooks.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "4f63f6ea585beebcc0bc4ed2d888886a1522158915131fb63d3eff1eb6e6bf88",
+      "currentHash": "4f63f6ea585beebcc0bc4ed2d888886a1522158915131fb63d3eff1eb6e6bf88",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/pluggy-webhooks.ts",
+      "runtime": "rumo",
+      "indexedHash": "dadb9691261d534600de77608760f8133a0799a4fb8cea2ee23e0206939c87be",
+      "currentHash": "dadb9691261d534600de77608760f8133a0799a4fb8cea2ee23e0206939c87be",
+      "status": "current",
+      "chunks": 1
     },
     {
       "path": "products/rumo/app/apps/api/src/plugins/plugin-settings-boundary.ts",
@@ -27202,6 +27946,38 @@
       "chunks": 1
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant-stream.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "3d67bc30dea2ac26cd5ade5e527024078aa574d821716499ff558253e03a53c6",
+      "currentHash": "3d67bc30dea2ac26cd5ade5e527024078aa574d821716499ff558253e03a53c6",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant-tools.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "ae5cfaab0230c55172424d54da0138c09424468c9fe46ea22a963cff07907f84",
+      "currentHash": "ae5cfaab0230c55172424d54da0138c09424468c9fe46ea22a963cff07907f84",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.contract.ts",
+      "runtime": "rumo",
+      "indexedHash": "5683bd06ead847d6792d58872bebc8042eb9630c5bd3365b42bd81faa891f7dd",
+      "currentHash": "5683bd06ead847d6792d58872bebc8042eb9630c5bd3365b42bd81faa891f7dd",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.plugin.ts",
+      "runtime": "rumo",
+      "indexedHash": "ec44f059b96ea7363a111d21b4d26bf7db1cd4bf7d57fad7ff8ae75f1331cb02",
+      "currentHash": "ec44f059b96ea7363a111d21b4d26bf7db1cd4bf7d57fad7ff8ae75f1331cb02",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.spec.ts",
       "runtime": "rumo",
       "indexedHash": "9e2bc42496d7213d9d734014f069bfdd36b5cb0e7eb95dad29a49475948917c1",
@@ -27218,12 +27994,284 @@
       "chunks": 8
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-cards-disabled.module.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "daf3d01307861956624c813febb54f2ab18fd71cb7098e17b3dc4fb2f783fcce",
+      "currentHash": "daf3d01307861956624c813febb54f2ab18fd71cb7098e17b3dc4fb2f783fcce",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-cards-host.adapter.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "ba5d0ebd6933b295616dcf5caa347848cb3293368330c7d6ddcb193b04a231db",
+      "currentHash": "ba5d0ebd6933b295616dcf5caa347848cb3293368330c7d6ddcb193b04a231db",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-cards-host.adapter.ts",
+      "runtime": "rumo",
+      "indexedHash": "0061e0e28fa45452114e389d5534a67c6b2fe078065fba1a3592e9d8b3815d46",
+      "currentHash": "0061e0e28fa45452114e389d5534a67c6b2fe078065fba1a3592e9d8b3815d46",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-cards.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "049c9aae491b96edd646b62aa1c2f44bd0bcd2b0ad1a0516ea8093795e19705e",
+      "currentHash": "049c9aae491b96edd646b62aa1c2f44bd0bcd2b0ad1a0516ea8093795e19705e",
+      "status": "current",
+      "chunks": 3
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-cards.ts",
+      "runtime": "rumo",
+      "indexedHash": "d449e7d1a3913e2e0250553f58aaae0cf14ce4e2306838604aaffa364c2b1d3b",
+      "currentHash": "d449e7d1a3913e2e0250553f58aaae0cf14ce4e2306838604aaffa364c2b1d3b",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "422c8d694a937e3baebc6d9822d312fd2fbce5f3d1b3ceb98ae8491265a50539",
+      "currentHash": "422c8d694a937e3baebc6d9822d312fd2fbce5f3d1b3ceb98ae8491265a50539",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
+      "runtime": "rumo",
+      "indexedHash": "284fc4199f69ffac07a0579398336a7e5f7077d74ae4ffaadd4f062873a45dd1",
+      "currentHash": "284fc4199f69ffac07a0579398336a7e5f7077d74ae4ffaadd4f062873a45dd1",
+      "status": "current",
+      "chunks": 9
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "74b858d66c2030c1ba9cffd00022d6c643ff745ef260d3bb03ef96549c740932",
+      "currentHash": "74b858d66c2030c1ba9cffd00022d6c643ff745ef260d3bb03ef96549c740932",
+      "status": "current",
+      "chunks": 4
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts",
+      "runtime": "rumo",
+      "indexedHash": "0ea79f97d18b07570c707509659684a5dca5611b51c7c24ae57c1ead7fdde231",
+      "currentHash": "0ea79f97d18b07570c707509659684a5dca5611b51c7c24ae57c1ead7fdde231",
+      "status": "current",
+      "chunks": 8
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-marketplace-migrations.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "0464869226e47ae436aa36b0613161c8a5ae8976b422fe9629cb435bd67d71d2",
+      "currentHash": "0464869226e47ae436aa36b0613161c8a5ae8976b422fe9629cb435bd67d71d2",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.plugin.ts",
+      "runtime": "rumo",
+      "indexedHash": "00806f06e0164395b0ccd2f7a54adc1f8cf5df01f3aabfbe8a0369761aabadae",
+      "currentHash": "00806f06e0164395b0ccd2f7a54adc1f8cf5df01f3aabfbe8a0369761aabadae",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "9d57bbc3ff2c496287b7611b28a91a3bae09bbde587ac82f6a20affbd465bd6a",
+      "currentHash": "9d57bbc3ff2c496287b7611b28a91a3bae09bbde587ac82f6a20affbd465bd6a",
+      "status": "current",
+      "chunks": 3
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts",
+      "runtime": "rumo",
+      "indexedHash": "f83f45381fad3016660df6b27f0d007e687bcab8d652161579d824a8d04b5637",
+      "currentHash": "f83f45381fad3016660df6b27f0d007e687bcab8d652161579d824a8d04b5637",
+      "status": "current",
+      "chunks": 8
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "9bbd31e79a89657692b0a02198f8f032318597fca05b223362ce259344209b87",
+      "currentHash": "9bbd31e79a89657692b0a02198f8f032318597fca05b223362ce259344209b87",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
+      "runtime": "rumo",
+      "indexedHash": "ef624fdabc2692eaa09dbffe2be57b715fc44dc051c96d0aaaa18bd9ba341c8a",
+      "currentHash": "ef624fdabc2692eaa09dbffe2be57b715fc44dc051c96d0aaaa18bd9ba341c8a",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts",
+      "runtime": "rumo",
+      "indexedHash": "44d43525e003e4157b99e2b8f5bd6a6db4b9fe7c798fa5d8c4d32279770370bf",
+      "currentHash": "44d43525e003e4157b99e2b8f5bd6a6db4b9fe7c798fa5d8c4d32279770370bf",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts",
+      "runtime": "rumo",
+      "indexedHash": "deb12eb78ae3316f54a6cea5f88c5742f96a375b0547546a0fce4f856ae6cb9e",
+      "currentHash": "deb12eb78ae3316f54a6cea5f88c5742f96a375b0547546a0fce4f856ae6cb9e",
+      "status": "current",
+      "chunks": 4
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "a954b2683fcec4fa1095f492a1274000bbc6e116ac821567c86e247ddf18a59b",
+      "currentHash": "a954b2683fcec4fa1095f492a1274000bbc6e116ac821567c86e247ddf18a59b",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
+      "runtime": "rumo",
+      "indexedHash": "845331d90379d9323fe63bcb25b9beb9c9830872e1b71fa192e0886c3055f89f",
+      "currentHash": "845331d90379d9323fe63bcb25b9beb9c9830872e1b71fa192e0886c3055f89f",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "20f3ee03ea80d7483313014ca82bb48395a6edefc8a555c63bc6a21d7dc4aff5",
+      "currentHash": "20f3ee03ea80d7483313014ca82bb48395a6edefc8a555c63bc6a21d7dc4aff5",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts",
+      "runtime": "rumo",
+      "indexedHash": "fd103b8e5aa2600518a09503147b9968ee29a588feb1c59b1368e1cc51ac41de",
+      "currentHash": "fd103b8e5aa2600518a09503147b9968ee29a588feb1c59b1368e1cc51ac41de",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "1fb680385afa489b9c3f69602b4d084f87307bfbe5ab0a94dc452d517706a69d",
+      "currentHash": "1fb680385afa489b9c3f69602b4d084f87307bfbe5ab0a94dc452d517706a69d",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
+      "runtime": "rumo",
+      "indexedHash": "7dca8fbb6b404f8952de0c148551921d24566b9b8a6d0bed2540f0f81e957e55",
+      "currentHash": "7dca8fbb6b404f8952de0c148551921d24566b9b8a6d0bed2540f0f81e957e55",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts",
+      "runtime": "rumo",
+      "indexedHash": "d1a539db05275a2767cc3fc95eec297c40ae54df165498ded90a70932a6cfaff",
+      "currentHash": "d1a539db05275a2767cc3fc95eec297c40ae54df165498ded90a70932a6cfaff",
+      "status": "current",
+      "chunks": 4
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.controller.ts",
+      "runtime": "rumo",
+      "indexedHash": "30fea6869249669fdc5c6f22d2a9e145090e36b780b2025a1c36771b23957dba",
+      "currentHash": "30fea6869249669fdc5c6f22d2a9e145090e36b780b2025a1c36771b23957dba",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.plugin.ts",
+      "runtime": "rumo",
+      "indexedHash": "e58edbb93bb613e2638af774330239d8e4e43466eca96b27597e224eddde00b3",
+      "currentHash": "e58edbb93bb613e2638af774330239d8e4e43466eca96b27597e224eddde00b3",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts",
+      "runtime": "rumo",
+      "indexedHash": "8562c87d454362ddf631a53dd3328582e64053f70cb316854547e0e127bab55a",
+      "currentHash": "8562c87d454362ddf631a53dd3328582e64053f70cb316854547e0e127bab55a",
+      "status": "current",
+      "chunks": 3
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "b28a13020ad64a9d67c71db7e705cbec5e40db61eeeb583ad3d2ac10375a1f86",
+      "currentHash": "b28a13020ad64a9d67c71db7e705cbec5e40db61eeeb583ad3d2ac10375a1f86",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/worker.ts",
+      "runtime": "rumo",
+      "indexedHash": "f237ff43eb64a04f9868bf1cea79af583cc427cb6a978e7c80f5e083cd3deb5b",
+      "currentHash": "f237ff43eb64a04f9868bf1cea79af583cc427cb6a978e7c80f5e083cd3deb5b",
+      "status": "current",
+      "chunks": 3
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/rumo-operational-events.ts",
       "runtime": "rumo",
       "indexedHash": "11f2471d9c3c302ed5a2e3c183ca8f178d1f55fc836ee89176691fed3dba136d",
       "currentHash": "11f2471d9c3c302ed5a2e3c183ca8f178d1f55fc836ee89176691fed3dba136d",
       "status": "current",
       "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-settings.ts",
+      "runtime": "rumo",
+      "indexedHash": "ec7241cfd181983a46989e6d3307dd5f5a2418d249ff0d747b76666d75c8099e",
+      "currentHash": "ec7241cfd181983a46989e6d3307dd5f5a2418d249ff0d747b76666d75c8099e",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-task-cards.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "1dbc4c8c672bfa12f43cb48a9c3ece3b99f26dc5b141605d895672059ef88347",
+      "currentHash": "1dbc4c8c672bfa12f43cb48a9c3ece3b99f26dc5b141605d895672059ef88347",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts",
+      "runtime": "rumo",
+      "indexedHash": "323ac737dcb07a0deb63e68a56c0f662b5f63a4bd87dd9f5d3bb385e457ab419",
+      "currentHash": "323ac737dcb07a0deb63e68a56c0f662b5f63a4bd87dd9f5d3bb385e457ab419",
+      "status": "current",
+      "chunks": 3
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-task-reminders.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "e0ec97032ee0af2f4b6d4b858fee5fdc747d8be8dbcaf0497713da88eff8b180",
+      "currentHash": "e0ec97032ee0af2f4b6d4b858fee5fdc747d8be8dbcaf0497713da88eff8b180",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-task-reminders.ts",
+      "runtime": "rumo",
+      "indexedHash": "233d5248e1693f0ec7553d71f1dbb6ae57252c6302a0965eb301d8a9042d5b66",
+      "currentHash": "233d5248e1693f0ec7553d71f1dbb6ae57252c6302a0965eb301d8a9042d5b66",
+      "status": "current",
+      "chunks": 2
     },
     {
       "path": "products/rumo/app/apps/api/src/plugins/sdk.spec.ts",
@@ -27364,16 +28412,16 @@
     {
       "path": "products/rumo/app/apps/api/src/product-native-observability.ts",
       "runtime": "rumo",
-      "indexedHash": "6cf029e08b7682f6d4552f85d1703aa0ae64dfeefe33d55a23f23ff6d8e448ff",
-      "currentHash": "6cf029e08b7682f6d4552f85d1703aa0ae64dfeefe33d55a23f23ff6d8e448ff",
+      "indexedHash": "bf6c51e5a7111660b50c2a2ab8e3c4a2e17f2503d043181b36afacf5fb3e1c45",
+      "currentHash": "bf6c51e5a7111660b50c2a2ab8e3c4a2e17f2503d043181b36afacf5fb3e1c45",
       "status": "current",
       "chunks": 2
     },
     {
       "path": "products/rumo/app/apps/api/src/product-observability-contract.ts",
       "runtime": "rumo",
-      "indexedHash": "de51a649d6193c4a5e1369d8164188fa965833b04f9358c377fed20260c35029",
-      "currentHash": "de51a649d6193c4a5e1369d8164188fa965833b04f9358c377fed20260c35029",
+      "indexedHash": "dd4f55a9d9c189f33e216cad031eb5aa89098cfd126959bc9cd2fbf26015979b",
+      "currentHash": "dd4f55a9d9c189f33e216cad031eb5aa89098cfd126959bc9cd2fbf26015979b",
       "status": "current",
       "chunks": 6
     },
@@ -27610,6 +28658,14 @@
       "chunks": 1
     },
     {
+      "path": "products/rumo/app/apps/api/tsconfig.build.json",
+      "runtime": "rumo",
+      "indexedHash": "2eda78db9f847c9d54b57bb0a9044e39f18712d72edde98a79d8006a0cfd955c",
+      "currentHash": "2eda78db9f847c9d54b57bb0a9044e39f18712d72edde98a79d8006a0cfd955c",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/rumo/app/apps/api/tsconfig.json",
       "runtime": "rumo",
       "indexedHash": "a0cc0dadbd15e62a083f2b2a3e99474a5f435124f299c364634dca7a2325e98b",
@@ -27638,6 +28694,30 @@
       "runtime": "rumo",
       "indexedHash": "cdbbf8b59d73a9b1b53bf1cba1629217083f87e8f9bf5596dc4d7b7ff3d2133a",
       "currentHash": "cdbbf8b59d73a9b1b53bf1cba1629217083f87e8f9bf5596dc4d7b7ff3d2133a",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/web/app/assistant/page.tsx",
+      "runtime": "rumo",
+      "indexedHash": "16130bb7688f8c85bd2d4dbd6db13a9ca12c61c6ea4f7259bfc6cd54b4ce2f0c",
+      "currentHash": "16130bb7688f8c85bd2d4dbd6db13a9ca12c61c6ea4f7259bfc6cd54b4ce2f0c",
+      "status": "current",
+      "chunks": 3
+    },
+    {
+      "path": "products/rumo/app/apps/web/app/assistant/session-state.spec.ts",
+      "runtime": "rumo",
+      "indexedHash": "1700b1ec58548c7e1083bc696073697d1de27837013838ccb7f0060c91514138",
+      "currentHash": "1700b1ec58548c7e1083bc696073697d1de27837013838ccb7f0060c91514138",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/web/app/assistant/session-state.ts",
+      "runtime": "rumo",
+      "indexedHash": "5683d80d8facb369474179daa0f40ec949a1ce19293353e2dde8a92d1205b9eb",
+      "currentHash": "5683d80d8facb369474179daa0f40ec949a1ce19293353e2dde8a92d1205b9eb",
       "status": "current",
       "chunks": 1
     },
@@ -27730,6 +28810,22 @@
       "chunks": 2
     },
     {
+      "path": "products/rumo/app/apps/web/app/finance/page.tsx",
+      "runtime": "rumo",
+      "indexedHash": "9aa222cd8a198441db14c28d4ea29532c0b8768665401254bd2217b1e7fe606a",
+      "currentHash": "9aa222cd8a198441db14c28d4ea29532c0b8768665401254bd2217b1e7fe606a",
+      "status": "current",
+      "chunks": 3
+    },
+    {
+      "path": "products/rumo/app/apps/web/app/finance/settings/page.tsx",
+      "runtime": "rumo",
+      "indexedHash": "5fb53206cd609587e14377b8663bdf688cef2bd2d2ed684d23a6d5789a98ff8e",
+      "currentHash": "5fb53206cd609587e14377b8663bdf688cef2bd2d2ed684d23a6d5789a98ff8e",
+      "status": "current",
+      "chunks": 3
+    },
+    {
       "path": "products/rumo/app/apps/web/app/globals.css",
       "runtime": "rumo",
       "indexedHash": "70d2b4bead0310ce42507c7c8c91c62becdeccad224ba7cf7ff04a93acee8c1a",
@@ -27784,6 +28880,22 @@
       "currentHash": "f9c4b0c1374bfd5d572529338ef99beb74ad09ba8dea61ae10d2311a6f3e26ff",
       "status": "current",
       "chunks": 2
+    },
+    {
+      "path": "products/rumo/app/apps/web/app/nutrition/page.tsx",
+      "runtime": "rumo",
+      "indexedHash": "dc6cee26304de7867f4edf0c003f156bcdbdf156d9580e11260245132e2d44b0",
+      "currentHash": "dc6cee26304de7867f4edf0c003f156bcdbdf156d9580e11260245132e2d44b0",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/web/app/olx/page.tsx",
+      "runtime": "rumo",
+      "indexedHash": "40a13aa43717101017656ee9c90b3aa4bb340de363d9c7f09c6f8f1b6c0c2e5c",
+      "currentHash": "40a13aa43717101017656ee9c90b3aa4bb340de363d9c7f09c6f8f1b6c0c2e5c",
+      "status": "current",
+      "chunks": 1
     },
     {
       "path": "products/rumo/app/apps/web/app/page.tsx",
@@ -28802,6 +29914,30 @@
       "chunks": 1
     },
     {
+      "path": "products/rumo/app/apps/web/plugins/card-layouts/marketplace-card-renderer.tsx",
+      "runtime": "rumo",
+      "indexedHash": "177fdc1b72bd992c08ddd1a4cbf767919b0f0bb7bd4ffad1f57b76414fa8d304",
+      "currentHash": "177fdc1b72bd992c08ddd1a4cbf767919b0f0bb7bd4ffad1f57b76414fa8d304",
+      "status": "current",
+      "chunks": 5
+    },
+    {
+      "path": "products/rumo/app/apps/web/plugins/card-layouts/RumoCardPluginSlot.tsx",
+      "runtime": "rumo",
+      "indexedHash": "df898aef73f63ee5207da11541053e7fa5b84a5c21e937445fa1279d1db17246",
+      "currentHash": "df898aef73f63ee5207da11541053e7fa5b84a5c21e937445fa1279d1db17246",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/web/plugins/card-layouts/task-card-renderer.tsx",
+      "runtime": "rumo",
+      "indexedHash": "c470aa5bbd6c56e653d0c01d197f9e9221b7f899e3f8ae367557af9be6be2149",
+      "currentHash": "c470aa5bbd6c56e653d0c01d197f9e9221b7f899e3f8ae367557af9be6be2149",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "products/rumo/app/apps/web/plugins/cloudflare-tunnel/CloudflareTunnelPanel.tsx",
       "runtime": "rumo",
       "indexedHash": "99e8b394b7de7fc3c4c07f56938694d3d6ee2ebf8baa0fc1756d429ca989bbcc",
@@ -28816,6 +29952,14 @@
       "currentHash": "3148f2d904c4a8e13463d41182df3c4df0e1106de3360bc19087491fc1eef0e5",
       "status": "current",
       "chunks": 1
+    },
+    {
+      "path": "products/rumo/app/apps/web/plugins/olx/OlxPage.tsx",
+      "runtime": "rumo",
+      "indexedHash": "c65e44ba4d095ad201c639953ec443d040749ccc9b8604ddb104c284d8da8443",
+      "currentHash": "c65e44ba4d095ad201c639953ec443d040749ccc9b8604ddb104c284d8da8443",
+      "status": "current",
+      "chunks": 3
     },
     {
       "path": "products/rumo/app/apps/web/plugins/planner/PlannerPage.tsx",
@@ -29036,8 +30180,8 @@
     {
       "path": "products/rumo/app/orbit.shared-lock.json",
       "runtime": "rumo",
-      "indexedHash": "c0b9237863dfe3fe20a916210fc9c268fbb8b9791b8ab8823bbcb7fe9430f7c3",
-      "currentHash": "c0b9237863dfe3fe20a916210fc9c268fbb8b9791b8ab8823bbcb7fe9430f7c3",
+      "indexedHash": "96e9a20ec2798932b7bcb73e81eb4f5ca8e5c8667cb0ea92f25f248c1b1a9be4",
+      "currentHash": "96e9a20ec2798932b7bcb73e81eb4f5ca8e5c8667cb0ea92f25f248c1b1a9be4",
       "status": "current",
       "chunks": 14
     },
@@ -29196,8 +30340,8 @@
     {
       "path": "tools/orbit/architecture/component-metadata.mjs",
       "runtime": "shared",
-      "indexedHash": "4dc37f9c0a9d8d6de877b4267d961f13eb8958f87508dbb4b374570250bc0429",
-      "currentHash": "4dc37f9c0a9d8d6de877b4267d961f13eb8958f87508dbb4b374570250bc0429",
+      "indexedHash": "eda005e7ee6d40df676104a2f84920994f12502c820b181559fede3ad0aa2b4b",
+      "currentHash": "eda005e7ee6d40df676104a2f84920994f12502c820b181559fede3ad0aa2b4b",
       "status": "current",
       "chunks": 5
     },
@@ -29212,8 +30356,8 @@
     {
       "path": "tools/orbit/architecture/registry.mjs",
       "runtime": "shared",
-      "indexedHash": "d574deff363e89f81658c6fc484f918705dc370fc52bbd0e92a59e7512b1e5f7",
-      "currentHash": "d574deff363e89f81658c6fc484f918705dc370fc52bbd0e92a59e7512b1e5f7",
+      "indexedHash": "01bcf85fcc99ab010c42048854731c1a3207159d50f9ecd488946912142f1400",
+      "currentHash": "01bcf85fcc99ab010c42048854731c1a3207159d50f9ecd488946912142f1400",
       "status": "current",
       "chunks": 5
     },
@@ -31426,6 +32570,30 @@
       "chunks": 1
     },
     {
+      "path": "workspace/app/apps/api/sql/migrations/245_allow_multiple_boards_per_project_environment.sql",
+      "runtime": "prod",
+      "indexedHash": "64c90673ea77e8ee1a4bfce576166249dcb72c09cb5541d3d070af9241746b24",
+      "currentHash": "64c90673ea77e8ee1a4bfce576166249dcb72c09cb5541d3d070af9241746b24",
+      "status": "current",
+      "chunks": 1
+    },
+    {
+      "path": "workspace/app/apps/api/sql/migrations/246_require_board_for_project_environment.sql",
+      "runtime": "prod",
+      "indexedHash": "835fff97e45c4279bd7412559d3a9c3d9c23382e2cdef31923df94faa05cebcd",
+      "currentHash": "835fff97e45c4279bd7412559d3a9c3d9c23382e2cdef31923df94faa05cebcd",
+      "status": "current",
+      "chunks": 2
+    },
+    {
+      "path": "workspace/app/apps/api/sql/migrations/247_vault_separate_from_cards.sql",
+      "runtime": "prod",
+      "indexedHash": "a1c5e46bca012ab1db714b21e4765d695ebbf52a8f97626c60cb7c434f58d6f0",
+      "currentHash": "a1c5e46bca012ab1db714b21e4765d695ebbf52a8f97626c60cb7c434f58d6f0",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "workspace/app/apps/api/sql/migrations/262_prompt_assistant_sessions.sql",
       "runtime": "prod",
       "indexedHash": "cd1c3deb9d2a92d016f55eb64f7e4d0bfe519ac98e6eb6e6a9974d32b2252c06",
@@ -32202,6 +33370,14 @@
       "chunks": 2
     },
     {
+      "path": "workspace/app/apps/api/src/card-facet-dual-backfill.ts",
+      "runtime": "prod",
+      "indexedHash": "121d99a4ad84138d05bf120de54a3b0309656ca9f9b24fe95c7841bb59d3de3c",
+      "currentHash": "121d99a4ad84138d05bf120de54a3b0309656ca9f9b24fe95c7841bb59d3de3c",
+      "status": "current",
+      "chunks": 3
+    },
+    {
       "path": "workspace/app/apps/api/src/card-rules.spec.ts",
       "runtime": "prod",
       "indexedHash": "97126a6637baced9d0824048b5e33d792cad587b23a61a90fa97d3305ac9050c",
@@ -32754,6 +33930,14 @@
       "chunks": 6
     },
     {
+      "path": "workspace/app/apps/api/src/execution/context-retention.ts",
+      "runtime": "prod",
+      "indexedHash": "3083af82527ebbe16909643c6dc7d4ff92c733a3ae620737e2541af9114507ae",
+      "currentHash": "3083af82527ebbe16909643c6dc7d4ff92c733a3ae620737e2541af9114507ae",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "workspace/app/apps/api/src/execution/context-runtime.spec.ts",
       "runtime": "prod",
       "indexedHash": "fb6e0007d0e66b60d5b972e46f9bd765830b80a64b224b857de19e9118e3c7bf",
@@ -32804,16 +33988,16 @@
     {
       "path": "workspace/app/apps/api/src/execution/discovery-journal.spec.ts",
       "runtime": "prod",
-      "indexedHash": "f9fb8442eb82f0e0cab6886ecc844470264f2801f8dce137e1ff2c3fb4b03f83",
-      "currentHash": "f9fb8442eb82f0e0cab6886ecc844470264f2801f8dce137e1ff2c3fb4b03f83",
+      "indexedHash": "ec78a118d3bf032a883793df208f7d27f214017861c26037a94580d124794a56",
+      "currentHash": "ec78a118d3bf032a883793df208f7d27f214017861c26037a94580d124794a56",
       "status": "current",
       "chunks": 4
     },
     {
       "path": "workspace/app/apps/api/src/execution/discovery-journal.ts",
       "runtime": "prod",
-      "indexedHash": "bb94cef59339efd5f776bf1f2fe98c2cb6e6c3ab72d583853769c8b2cd186ec4",
-      "currentHash": "bb94cef59339efd5f776bf1f2fe98c2cb6e6c3ab72d583853769c8b2cd186ec4",
+      "indexedHash": "40449869cade8115bac7576cdf1e66fd45227d2db318eafaefc8e8357a95f5a1",
+      "currentHash": "40449869cade8115bac7576cdf1e66fd45227d2db318eafaefc8e8357a95f5a1",
       "status": "current",
       "chunks": 3
     },
@@ -32860,10 +34044,10 @@
     {
       "path": "workspace/app/apps/api/src/execution/execution.integration.spec.ts",
       "runtime": "prod",
-      "indexedHash": "3043b93f97a6fa5646933ea52a04a1515bd1fc190b717f42b2d861b8d7d06cf6",
-      "currentHash": "3043b93f97a6fa5646933ea52a04a1515bd1fc190b717f42b2d861b8d7d06cf6",
+      "indexedHash": "1fbc2ac929eda8d17d00e1e00772613c04999e2068ff34b2371f74db42888f90",
+      "currentHash": "1fbc2ac929eda8d17d00e1e00772613c04999e2068ff34b2371f74db42888f90",
       "status": "current",
-      "chunks": 6
+      "chunks": 8
     },
     {
       "path": "workspace/app/apps/api/src/execution/execution.service.ts",
@@ -33264,6 +34448,14 @@
       "currentHash": "73d83349cf627242d273134986356c645884ef859af6cf10c30f8de30079ae33",
       "status": "current",
       "chunks": 12
+    },
+    {
+      "path": "workspace/app/apps/api/src/gastro-impact-backfill.ts",
+      "runtime": "prod",
+      "indexedHash": "706a9798d200fee65cb30505542030b1da27723476039061265547b648ceb2cb",
+      "currentHash": "706a9798d200fee65cb30505542030b1da27723476039061265547b648ceb2cb",
+      "status": "current",
+      "chunks": 3
     },
     {
       "path": "workspace/app/apps/api/src/git/draft.spec.ts",
@@ -33928,6 +35120,14 @@
       "currentHash": "6b6413cb0629987fc349171b6978d91e1f9c0b1c13eac7bc61d7d76e32f88e46",
       "status": "current",
       "chunks": 3
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/card-impact-host-policy.ts",
+      "runtime": "prod",
+      "indexedHash": "11c777f64174463c1be88ad7120bf75c54e1b15048cc5ea284e84ed324e80d97",
+      "currentHash": "11c777f64174463c1be88ad7120bf75c54e1b15048cc5ea284e84ed324e80d97",
+      "status": "current",
+      "chunks": 1
     },
     {
       "path": "workspace/app/apps/api/src/plugins/card-impact-policy.ts",
@@ -34866,6 +36066,14 @@
       "chunks": 2
     },
     {
+      "path": "workspace/app/apps/api/src/plugins/workspace-settings.ts",
+      "runtime": "prod",
+      "indexedHash": "a4699a57659cef778e304b303788245aba2ce1d7a5c3b7948f216b876f204309",
+      "currentHash": "a4699a57659cef778e304b303788245aba2ce1d7a5c3b7948f216b876f204309",
+      "status": "current",
+      "chunks": 1
+    },
+    {
       "path": "workspace/app/apps/api/src/plugins/workspace-vault.ts",
       "runtime": "prod",
       "indexedHash": "1278cc3e481880dd963eac88a9b9df8b6182188962ad586a37a7a4fbda601fc8",
@@ -34876,8 +36084,8 @@
     {
       "path": "workspace/app/apps/api/src/product-observability-contract.ts",
       "runtime": "prod",
-      "indexedHash": "de51a649d6193c4a5e1369d8164188fa965833b04f9358c377fed20260c35029",
-      "currentHash": "de51a649d6193c4a5e1369d8164188fa965833b04f9358c377fed20260c35029",
+      "indexedHash": "dd4f55a9d9c189f33e216cad031eb5aa89098cfd126959bc9cd2fbf26015979b",
+      "currentHash": "dd4f55a9d9c189f33e216cad031eb5aa89098cfd126959bc9cd2fbf26015979b",
       "status": "current",
       "chunks": 6
     },
@@ -35068,10 +36276,18 @@
     {
       "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
       "runtime": "prod",
-      "indexedHash": "6fb105cb8b6b3cc7a11000a0825dcf2a5c22fdbe502cbb273475f9923f8a929d",
-      "currentHash": "6fb105cb8b6b3cc7a11000a0825dcf2a5c22fdbe502cbb273475f9923f8a929d",
+      "indexedHash": "50d1407878940c8c038e5c0034e5d62b9cdc5c0608814d20b4c96c9a2f7b0d42",
+      "currentHash": "50d1407878940c8c038e5c0034e5d62b9cdc5c0608814d20b4c96c9a2f7b0d42",
       "status": "current",
       "chunks": 3
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-project-creation.spec.ts",
+      "runtime": "prod",
+      "indexedHash": "ea0b80ff87e3e46209ec4e5823828cce67ae0ab60afe91407517d35dea5cb17f",
+      "currentHash": "ea0b80ff87e3e46209ec4e5823828cce67ae0ab60afe91407517d35dea5cb17f",
+      "status": "current",
+      "chunks": 1
     },
     {
       "path": "workspace/app/apps/api/src/workspaces/workspace-branding.spec.ts",
@@ -36732,10 +37948,10 @@
     {
       "path": "workspace/app/apps/web/public/architecture-registry.json",
       "runtime": "prod",
-      "indexedHash": "972bfbf666e34d59a5859bd005c06c7d955b2e8e41eccbb38caa0541bc109150",
-      "currentHash": "972bfbf666e34d59a5859bd005c06c7d955b2e8e41eccbb38caa0541bc109150",
+      "indexedHash": "8b88b643a9d00e2d6e712e0eae4d7440783b672374889d8a8ed8983fe2ee935d",
+      "currentHash": "8b88b643a9d00e2d6e712e0eae4d7440783b672374889d8a8ed8983fe2ee935d",
       "status": "current",
-      "chunks": 204
+      "chunks": 209
     },
     {
       "path": "workspace/app/apps/web/public/push-worker.js",
@@ -36764,8 +37980,8 @@
     {
       "path": "workspace/app/orbit.shared-lock.json",
       "runtime": "prod",
-      "indexedHash": "8f5ec1072e2f045beec84fa1ae936cbe376a09ce798686e36ec53e1199f0fe99",
-      "currentHash": "8f5ec1072e2f045beec84fa1ae936cbe376a09ce798686e36ec53e1199f0fe99",
+      "indexedHash": "c80a553fcf3e276547c0aaa8ff9bcaf4e5f01cbbce130bcfae0be3723e95392c",
+      "currentHash": "c80a553fcf3e276547c0aaa8ff9bcaf4e5f01cbbce130bcfae0be3723e95392c",
       "status": "current",
       "chunks": 14
     },
@@ -36834,8 +38050,8 @@
       "chunks": 2
     }
   ],
-  "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
-  "capturedAt": "2026-12-18T13:05:38.953Z",
+  "commit": "af19d58e6fe5914d8ec6a085060a265251dbf43e",
+  "capturedAt": "2026-12-18T13:24:22.706Z",
   "authority": "source-evidence-only",
   "approval": "not-reviewed"
 }

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-18T13:20:04.661254+00:00",
+  "baseline": "af19d58",
+  "sourceRelease": {
+    "core": "1.19.99",
+    "observability": "1.0.22"
+  },
+  "files": [
+    {
+      "path": "packages/orbit-core/src/execution/discovery-journal.ts",
+      "sha256": "40449869cade8115bac7576cdf1e66fd45227d2db318eafaefc8e8357a95f5a1"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/discovery-journal.spec.ts",
+      "sha256": "ec78a118d3bf032a883793df208f7d27f214017861c26037a94580d124794a56"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.integration.spec.ts",
+      "sha256": "1fbc2ac929eda8d17d00e1e00772613c04999e2068ff34b2371f74db42888f90"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "dd4f55a9d9c189f33e216cad031eb5aa89098cfd126959bc9cd2fbf26015979b"
+    },
+    {
+      "path": "packages/orbit-observability/src/product-native-observability.ts",
+      "sha256": "bf6c51e5a7111660b50c2a2ab8e3c4a2e17f2503d043181b36afacf5fb3e1c45"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "sha256": "eb78554db198384574b7fe184a47b60104cb66c71250df21abcdb6cde7bb25d2"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.spec.ts",
+      "sha256": "583e1f8dc2c3ae1abc7a7df39a81b6d2e3032233103c87acb86deb464343fc1f"
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "sha256": "50d1407878940c8c038e5c0034e5d62b9cdc5c0608814d20b4c96c9a2f7b0d42"
+    }
+  ],
+  "tests": {
+    "journalContract": {
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0,
+      "sourceRelease": "1.19.98 (journal source bytes unchanged)"
+    },
+    "finalPostgres": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "scope": [
+        "Worker real com executor determinístico e schema isolado",
+        "OAM PostgreSQL real em transação somente leitura",
+        "Telemetria de decisões sintéticas em tabelas temporárias, sem conteúdo privado"
+      ]
+    }
+  },
+  "capture": {
+    "executor": "fixture deterministic, authorized by real Card worker",
+    "result": "success",
+    "receipt": "persisted",
+    "entries": 1,
+    "evidence": "verified at capture",
+    "privacyReview": "exact complete synthetic envelope allowlist; after removal the statement is withheld",
+    "semanticApproval": false,
+    "telemetryPhases": [
+      "latest_capture_receipt",
+      "technical_observation"
+    ]
+  },
+  "efficiency": {
+    "before": 3,
+    "after": 1,
+    "basis": "Same synthetic envelope, three references to one captured source; historical code observes each reference, current regression fixture observes once per envelope and reauthorizes on new capture."
+  },
+  "limitations": [
+    "No external model invoked. Actual production review table not provisioned; optional telemetry checks existence, preserving other sources. No active review authority or publication declared.",
+    "Fixture initial revisions and explicit write scope corrected. Earlier telemetry query attempted the absent review table and was corrected before final tests."
+  ]
+}

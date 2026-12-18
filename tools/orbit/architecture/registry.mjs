@@ -33,6 +33,8 @@ const entries = [
   ['cc','Context Compiler','implemented','forge/app/apps/api/src/execution/context-compiler.ts'],
   ['memory','Memory Engine','partial','packages/orbit-core/src/execution/operational-memory.ts'],
   ['context_retention','Knowledge Retention','implemented','packages/orbit-core/src/execution/context-retention.ts'],
+  ['discovery_journal','Discovery Journal','implemented','packages/orbit-core/src/execution/discovery-journal-host.ts'],
+  ['discovery_review','Discovery Review','partial','packages/orbit-core/src/execution/discovery-review-application.ts'],
   ['historical_manifest','Manifestos de revisões anteriores','implemented','packages/orbit-core/sql/migrations/160_context_manifests.sql'],
   ['lexical','Lexical Retrieval','implemented','forge/app/apps/api/src/execution/knowledge-retrieval.ts'],
   ['semantic','Semantic Retrieval','partial','forge/app/apps/api/src/execution/knowledge-retrieval.ts'],
@@ -129,7 +131,7 @@ export const views = [
  view('plugins','Ecossistema de plugins',['core>plugin_sdk>plugins>cards>workspace_cards','cards>task_cards','cards>market_cards','cards>record_cards','plugins>olx']),
  view('cards','Governança, Cards e versionamento',['cards>workspace_cards>cvm>card_succession','cards>task_cards>cvm','cards>market_cards>cvm','cards>record_cards']),
  view('consistency','PSR, PCE e DSR',['workspace_cards>cvm>psr>pce>dsr>workspace>forge','dsr>projection','cards>card_dependencies>pce','card_dependencies>dependency_snapshot>orchestrator','cvm>card_succession>pce','context_graph>knowledge_impact','diff>pce','knowledge_records>pce','pce>gate','manifest>pce>cvm']),
- view('context','PCR, CE, CC e Memory Engine',['pcr>ce>cc>manifest>bridge','memory>ce','historical_manifest>memory','oke>ce','knowledge_records>knowledge_record_host>ce','context_retention>memory','context_retention>historical_manifest','context_retention>knowledge_records','context_retention>semantic']),
+ view('context','PCR, CE, CC e Memory Engine',['pcr>ce>cc>manifest>bridge','memory>ce','historical_manifest>memory','oke>ce','knowledge_records>knowledge_record_host>ce','context_retention>memory','context_retention>historical_manifest','context_retention>knowledge_records','context_retention>semantic','manifest>discovery_journal>discovery_review']),
  view('rag','Hybrid RAG, Versioned RAG e GraphRAG',['index>lexical>hybrid>ce','index>semantic>hybrid','manifest>versioned>ce','context_graph>graph>hybrid>ce']),
  view('agents','Agent Registry e resolução',['workspace_cards>arp>agent_registry>orchestrator','pcr>arp','workspace>operational_agents','forge>operational_agents','rumo>operational_agents']),
  view('model_budget','Router, orçamento e compactação',['arp>router>budget>compactor>orchestrator','evals>router']),
@@ -138,7 +140,7 @@ export const views = [
  view('code','MDD, Diff Analyzer e conciliação',['workspace_cards>forge>tools>diff>gate','plugin_sdk>projection>diff']),
  view('integration','Validação, gate, Git e releases',['diff>validation>gate>git>projection>products','validation>evals']),
  view('knowledge','KR, OKE e Architecture Registry',['workspace_cards>kr>knowledge_records>oke>architecture','knowledge_records>knowledge_record_host>ce','git>kr','manifest>oke','tests_evidence>kr']),
- view('observability','OAM e telemetria',['core>forge>telemetry>oam>workspace','workspace_remote_runs>telemetry','workspace_native_runs>telemetry','rumo_native_runs>telemetry','gastro_native_runs>telemetry','orchestrator>telemetry','prompt_engine>telemetry','delivery>telemetry','card_dependencies>telemetry','card_succession>telemetry','bridge>telemetry','cc>telemetry','memory>telemetry','dsr>telemetry','semantic>telemetry','psr>telemetry','kr>telemetry','oke>telemetry','diff>telemetry','architecture>oam>dashboard']),
+ view('observability','OAM e telemetria',['core>forge>telemetry>oam>workspace','workspace_remote_runs>telemetry','workspace_native_runs>telemetry','rumo_native_runs>telemetry','gastro_native_runs>telemetry','orchestrator>telemetry','prompt_engine>telemetry','delivery>telemetry','card_dependencies>telemetry','card_succession>telemetry','bridge>telemetry','cc>telemetry','memory>telemetry','discovery_journal>telemetry','discovery_review>telemetry','dsr>telemetry','semantic>telemetry','psr>telemetry','kr>telemetry','oke>telemetry','diff>telemetry','architecture>oam>dashboard']),
  view('integrated','Demanda ao conhecimento',['workspace_cards>cvm>psr>pce>dsr>pcr>ce>hybrid>cc>arp>router>budget>orchestrator>tools>codex>diff>validation>gate>git>kr>oke>architecture>oam>workspace','cc>orchestrator>tools>validation>kr','card_dependencies>dependency_snapshot>orchestrator']),
  view('attached_layers','Fluxo anexo 1 · Camadas',['presentation>api_layer>use_cases>domain>ports>adapters>infrastructure>postgres','infrastructure>external']),
  view('attached_context','Fluxo anexo 2 · OKE e contexto',['git>oke>memory>ce>cc>manifest>bridge>mcp>agent_registry','oke>index>lexical>ce','oke>versioned>ce','oke>context_graph>graph>ce','oke>pcr>cc','knowledge_records>knowledge_record_host>ce']),
@@ -156,7 +158,7 @@ const workspace = readJson('orbit.workspace.json');
 const metadata = new Map(componentMetadata.map(([id,parent,responsibility,input,output])=>[id,{parent,responsibility,interface:{input,output}}]));
 const acronyms={cli:'CLI',ui:'UI',cvm:'CVM',psr:'PSR',pce:'PCE',dsr:'DSR',pcr:'PCR',ce:'CE',cc:'CC',memory:'ME',hybrid:'RAG',graph:'GraphRAG',arp:'ARP',router:'MR',budget:'TBM',compactor:'CP',codex:'CB',tools:'LTE',diff:'DA',gate:'IG',kr:'KR',oke:'OKE',oam:'OAM',mcp:'MCP'};
 const knownDependencies = {
- memory:['manifest','context_retention'], context_retention:[], semantic:['context_retention'], knowledge_record_host:['knowledge_records'],
+ memory:['manifest','context_retention'], context_retention:[], semantic:['context_retention'], knowledge_record_host:['knowledge_records'], discovery_journal:['manifest','context_retention'], discovery_review:['discovery_journal'],
  graph:['context_graph'], cc:['manifest'], dependency_snapshot:['card_dependencies'],
  pce:['card_dependencies','diff','knowledge_records','manifest'], dsr:['psr','pce','projection'], oam:['architecture','telemetry'],
  structural_view:['architecture'], operational_view:['telemetry'],

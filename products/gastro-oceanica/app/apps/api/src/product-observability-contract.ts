@@ -1,8 +1,28 @@
 export const productObservabilityPath='/internal/forge/observability';
 export const productObservabilityAudience='orbit-forge-observability';
 export const productObservabilitySchema='orbit-observability-source/1';
-const observabilityComponents=['orchestrator','arp','router','budget','operational_agents','prompt_engine','marketplace','delivery','gate','context-bridge','context-compiler','card_dependencies','card_succession','tools','independent_validation','lexical','graph','knowledge_record_host','memory','dsr','semantic','psr','kr','oke','da'];
+const observabilityComponents=['orchestrator','arp','router','budget','operational_agents','prompt_engine','marketplace','delivery','gate','context-bridge','context-compiler','card_dependencies','card_succession','tools','independent_validation','lexical','graph','knowledge_record_host','memory','discovery_journal','discovery_review','dsr','semantic','psr','kr','oke','da'];
 export function isObservabilityComponent(value:unknown):value is string{return typeof value==='string'&&observabilityComponents.includes(value)}
+
+/** Journal proposals, review decisions and latest terminal receipts are distinct
+ * observations. Only bounded classifications and correlation IDs cross OAM. */
+export const discoveryReviewAvailabilitySql="SELECT to_regclass('discovery_review_decisions') IS NOT NULL AS available";
+export function discoveryEventsSql(source:'forge'|'workspace'|'product',includeReview=false){
+  const product=source==='product'?'$7::text':source==='forge'?"'forge'::text":"'workspace'::text";
+  const cutoff="now()-($6::int * interval '1 hour')";
+  const receipts=(table:'card_runs'|'card_ai_runs',path:string)=>`SELECT (${product}||'_discovery_receipt:${table}:'||id)::text,'discovery_journal',
+    'latest_capture_receipt',${path},card_id,id,project_id,card_revision,NULL::text,NULL::text,NULL::text,finished_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    FROM ${table} WHERE finished_at>=${cutoff} AND ${path} IN ('disabled','absent','empty','persisted','duplicate','rejected','pending')`;
+  return `SELECT (${product}||'_discovery_proposal:'||e.id)::text,'discovery_journal',e.category,e.review_state,
+    h.card_id,h.run_id,h.project_id,h.card_revision,NULL::text,NULL::text,NULL::text,e.recorded_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    FROM discovery_journal_entries e JOIN discovery_journal_captures h ON h.id=e.capture_id WHERE e.recorded_at>=${cutoff}
+    ${includeReview?`UNION ALL
+    SELECT (${product}||'_discovery_review:'||d.discovery_id||':'||d.review_revision)::text,'discovery_review',d.action,d.state,
+    h.card_id,h.run_id,h.project_id,h.card_revision,NULL::text,NULL::text,NULL::text,d.persisted_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    FROM discovery_review_decisions d JOIN discovery_journal_entries e ON e.id=d.discovery_id JOIN discovery_journal_captures h ON h.id=e.capture_id WHERE d.persisted_at>=${cutoff}`:''}
+    UNION ALL ${receipts('card_runs',"metadata #>> '{discovery_capture,receipts,0,state}'")}
+    UNION ALL ${receipts('card_ai_runs',"discovery_capture #>> '{receipts,0,state}'")}`;
+}
 
 /** Fixed metadata projection of persisted decisions, shared by all signed telemetry sources. */
 export function integrationGateEventsSql(source:'forge'|'workspace'|'product'){

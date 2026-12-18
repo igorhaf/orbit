@@ -1,4 +1,4 @@
-import {budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql} from './product-observability-contract';
+import {budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql} from './product-observability-contract';
 import type { Db } from './db';
 import {architectureOperationEventsSql,operationWindowCtes,type OperationCounters} from './architecture-operations';
 import {dsrEventsSql,dsrWindowCtes,type ReconciliationWindow} from './dsr-observability';
@@ -15,6 +15,7 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
   if(product==='rumo'||product==='gastro-oceanica')return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,events:[] as SourceEvent[],metrics:[] as SourceMetric[],counts:{} as Record<string,number>,source:'remote-product-only',countsAre:'sample' as const};
   const since = "now()-($6::int * interval '1 hour')";
   try {
+    const includeDiscoveryReview=(!component||component==='discovery_review')&&(await db.query<{available:boolean}>(discoveryReviewAvailabilitySql))[0]?.available===true;
     const observedSql=`
       SELECT id::text,component,phase,status,card_id::text,run_id::text,project_id::text,card_revision,agent,model,effort,observed_at,duration_ms,attempt,exit_code,step_id::text,product FROM (
         SELECT id::text,'orchestrator'::text AS component,stage AS phase,status,card_id,id AS run_id,project_id,card_revision,agent,input->>'selected_model' AS model,NULL::text AS effort,COALESCE(finished_at,started_at,created_at) AS observed_at,
@@ -35,7 +36,7 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
         UNION ALL
         ${knowledgeGraphEventsSql('forge')}
         UNION ALL
-        ${discoveryEventsSql('forge')}
+        ${discoveryEventsSql('forge',includeDiscoveryReview)}
         UNION ALL
         ${operationalMemoryEventsSql('forge')}
         UNION ALL

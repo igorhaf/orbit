@@ -34,6 +34,8 @@ export const componentMetadata = [
  ['cc','ce','Compilar material conforme regras, escopo e orçamento.','Blocos de contexto e configuração','Contexto compilado e métricas'],
  ['memory','ce','Recuperar metadados operacionais versionados autorizados.','Card, ator, escopo e corte temporal','Referências históricas opcionais'],
  ['context_retention','ce','Aplicar a política de vigência e retenção por categoria de contexto.','Categoria, ciclo de execução, versão e idade do cache','Seleção histórica limitada e expiração de cache reconstruível'],
+ ['discovery_journal','ce','Capturar propostas estruturadas com escopo e evidências autorizadas.','Manifesto e envelope revisado pelo host','Propostas pendentes de revisão e recibo de captura'],
+ ['discovery_review','ce','Registrar decisões editoriais e avaliar elegibilidade para publicação.','Proposta, política e evidência autorizadas','Histórico de decisões; integração de publicação pendente'],
  ['historical_manifest','memory','Conservar capturas de revisões anteriores.','Manifestos persistidos','Referências disponíveis por escopo'],
  ['lexical','hybrid','Recuperar fontes com correspondência lexical.','Termos de consulta e corpus','Resultados ordenados'],
  ['semantic','hybrid','Recuperar por similaridade semântica quando disponível e apropriada.','Consulta e fontes autorizadas','Resultados semânticos'],
@@ -143,6 +145,8 @@ export const contractReferences = {
  hybrid:['packages/orbit-core/src/execution/knowledge-retrieval.ts'],
  memory:['packages/orbit-core/src/execution/operational-memory.ts','packages/orbit-core/sql/migrations/160_context_manifests.sql'],
  context_retention:['packages/orbit-core/src/execution/context-retention.ts','packages/orbit-core/src/plugins/ai/knowledge-retention.ts','packages/orbit-core/sql/migrations/160_context_manifests.sql'],
+ discovery_journal:['packages/orbit-core/src/execution/discovery-journal.ts','packages/orbit-core/src/execution/discovery-journal-repository.ts','packages/orbit-core/sql/migrations/209_discovery_journal.sql'],
+ discovery_review:['packages/orbit-core/src/execution/discovery-review.ts','packages/orbit-core/src/execution/discovery-review-application.ts','packages/orbit-core/sql/migrations/210_discovery_review.sql'],
  bridge:['packages/orbit-core/src/execution/context-bridge.ts'],
  mcp:['packages/orbit-core/src/execution/codex-context-bridge.ts'],
  arp:['packages/orbit-core/src/execution/agent-resolution.ts'],
@@ -159,6 +163,8 @@ export const contractReferences = {
 
 // These are references to specific recorded checks, not blanket validation of each component.
 export const validationGroups = [
+ [['discovery_journal','discovery_review','oam','telemetry'],'GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json'],
+ [['discovery_journal','metrics','tools'],'GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json'],
  [['pcr','ce','context_graph','memory','context_retention','historical_manifest'],'GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json'],
  [['cli','tools','pcr','metrics'],'GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json'],
  [['cli','tools','orchestrator','metrics'],'GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json'],
@@ -194,5 +200,6 @@ export const validationGroups = [
 // Canonical observed component names accepted by the OAM contract. A binding
 // indicates instrumentation exists; an empty result does not prove an operation occurred.
 export const telemetryBindings = {
+ discovery_journal:['discovery_journal'], discovery_review:['discovery_review'],
  psr:['psr'], dsr:['dsr'], kr:['kr'], oke:['oke'], diff:['da'], orchestrator:['orchestrator'], arp:['arp'], router:['router'], budget:['budget'], operational_agents:['operational_agents'], prompt_engine:['prompt_engine'], olx:['marketplace'], delivery:['delivery'], gate:['gate'], bridge:['context-bridge'], cc:['context-compiler'], card_dependencies:['card_dependencies'], dependency_snapshot:['card_dependencies'], card_succession:['card_succession'], tools:['tools'], independent_validation:['independent_validation'], lexical:['lexical'], semantic:['semantic'], graph:['graph'], knowledge_record_host:['knowledge_record_host'], memory:['memory'],
 };

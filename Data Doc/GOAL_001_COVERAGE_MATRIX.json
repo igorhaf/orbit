@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "objective": "GOAL - 001 — Implementação, refatoração e conciliação arquitetural integral do Órbita",
   "originalSpecificationSha256": "e3f119cf59c194f82b0339bb6a40392f723f6d8e7fc0065b5b5bf836280f47",
-  "capturedAt": "2026-12-18T13:02:15.342808+00:00",
+  "capturedAt": "2026-12-18T13:20:54.031641+00:00",
   "git": {
     "branch": "main",
     "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
@@ -27,7 +27,7 @@
       "id": "2",
       "title": "Estratégia determinística",
       "status": "VALIDADO",
-      "scope": "CLI, cache incremental, conciliação e automações reutilizáveis, com referências e evidências. Planejamento de cobertura determinístico e agrupamento de estratégias comprovados no workflow interno somente leitura, com autorização de escopo e revisão final local. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards.",
+      "scope": "CLI, cache incremental, conciliação e automações reutilizáveis, com referências e evidências. Planejamento de cobertura determinístico e agrupamento de estratégias comprovados no workflow interno somente leitura, com autorização de escopo e revisão final local. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado.",
       "evidence": [
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
@@ -36,7 +36,8 @@
         "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
         "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json",
         "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
-        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json"
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json"
       ],
       "remaining": null,
       "components": []
@@ -418,15 +419,16 @@
       "id": "15",
       "title": "Contexto auxiliar",
       "status": "PARCIAL",
-      "scope": "Builder, Manifest, Bridge, journal, revisão e recuperação versionada existentes. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo.",
+      "scope": "Builder, Manifest, Bridge, journal, revisão e recuperação versionada existentes. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo. Discovery Journal validado no worker real; revisão editorial e publicação operacional ainda pendentes.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json",
-        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json"
       ],
-      "remaining": "Completar continuidade dos hosts, consumo do Knowledge Bridge e homologação operacional de Discovery Journal e Review.",
+      "remaining": "Completar continuidade dos hosts, consumo do Knowledge Bridge e fluxo operacional de Discovery Review.",
       "components": [
         "bridge",
         "manifest",
@@ -883,7 +885,7 @@
       "id": "43",
       "title": "Métricas por componente",
       "status": "PARCIAL",
-      "scope": "Métricas próprias do DSR observadas no OAM: conciliação, divergências, convergência, lotes, encaminhamentos e duração. Demais métricas de execução e IA registradas conforme disponibilidade. O evento semântico é derivado do manifesto com estado da tentativa e modelo; confirmado em PostgreSQL isolado. Contadores específicos de PSR, KR, OKE e DA são mapeados no OAM com proveniência; DA real correlacionado ao run. Contadores de serviço, banco, migração, identidade Core, isolamento e cadastro consultados no navegador real. Dez contadores estruturais e de seleção DA consultados na interface real. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards.",
+      "scope": "Métricas próprias do DSR observadas no OAM: conciliação, divergências, convergência, lotes, encaminhamentos e duração. Demais métricas de execução e IA registradas conforme disponibilidade. O evento semântico é derivado do manifesto com estado da tentativa e modelo; confirmado em PostgreSQL isolado. Contadores específicos de PSR, KR, OKE e DA são mapeados no OAM com proveniência; DA real correlacionado ao run. Contadores de serviço, banco, migração, identidade Core, isolamento e cadastro consultados no navegador real. Dez contadores estruturais e de seleção DA consultados na interface real. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado.",
       "evidence": [
         "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
@@ -895,7 +897,8 @@
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
         "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
-        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json"
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json"
       ],
       "remaining": "Completar métricas I/O, associações de contratos afetados, retenção e os contadores individuais remanescentes.",
       "components": [
@@ -906,7 +909,7 @@
       "id": "44",
       "title": "Interfaces de monitoramento",
       "status": "PARCIAL",
-      "scope": "Mapa, árvore, dashboard, filtro DSR, métricas persistidas e trajetória real por Card/run no navegador. Filtro de recuperação semântica autenticado; quatro fontes disponíveis. Navegador confirmou filtros PSR, KR, OKE e DA, captura PSR mais recente e filtro de diff por Card/run. Vínculo de 24 eventos da mesma demanda e abertura por run no console real. Navegador confirmou seis contadores adicionais de saúde do PSR e quatro fontes disponíveis. Navegador confirmou evento e métricas da fase structural_impact_analyzed. O painel de impacto do Card no Workspace passou a consultar e registrar revisão de consistência da última execução. API, projeção de diagramas e comportamento de versionamento foram verificados no ambiente ativo.",
+      "scope": "Mapa, árvore, dashboard, filtro DSR, métricas persistidas e trajetória real por Card/run no navegador. Filtro de recuperação semântica autenticado; quatro fontes disponíveis. Navegador confirmou filtros PSR, KR, OKE e DA, captura PSR mais recente e filtro de diff por Card/run. Vínculo de 24 eventos da mesma demanda e abertura por run no console real. Navegador confirmou seis contadores adicionais de saúde do PSR e quatro fontes disponíveis. Navegador confirmou evento e métricas da fase structural_impact_analyzed. O painel de impacto do Card no Workspace passou a consultar e registrar revisão de consistência da última execução. API, projeção de diagramas e comportamento de versionamento foram verificados no ambiente ativo. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
@@ -918,7 +921,8 @@
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
-        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json"
       ],
       "remaining": "Completar filtros de quadro/tipo de operação, séries e todos os cenários assistidos.",
       "components": [
@@ -1016,7 +1020,7 @@
       "id": "50",
       "title": "Automações determinísticas",
       "status": "PARCIAL",
-      "scope": "CLI, geração, testes, OKE, DSR, catálogo, arquitetura e verificação reutilizáveis. Verificação repetível PSR com `--live-health` e geração limpa pelo endpoint de provisionamento. Seleção determinística por grafo de dependências, categorias de teste e fallback conservador; execução real em quatro consumidores. Planejamento de cobertura determinístico e agrupamento de estratégias comprovados no workflow interno somente leitura, com autorização de escopo e revisão final local. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards.",
+      "scope": "CLI, geração, testes, OKE, DSR, catálogo, arquitetura e verificação reutilizáveis. Verificação repetível PSR com `--live-health` e geração limpa pelo endpoint de provisionamento. Seleção determinística por grafo de dependências, categorias de teste e fallback conservador; execução real em quatro consumidores. Planejamento de cobertura determinístico e agrupamento de estratégias comprovados no workflow interno somente leitura, com autorização de escopo e revisão final local. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado.",
       "evidence": [
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
@@ -1027,7 +1031,8 @@
         "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
         "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json",
         "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
-        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json"
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json"
       ],
       "remaining": "Comprovar automações restantes de seleção de testes afetados e regressão integral a partir dos impactos.",
       "components": []
@@ -1445,8 +1450,8 @@
   },
   "registry": {
     "source": "workspace/app/apps/web/public/architecture-registry.json",
-    "nodeCount": 121,
-    "relationCount": 219,
+    "nodeCount": 123,
+    "relationCount": 223,
     "viewCount": 25
   },
   "subRequirements": [
@@ -1675,26 +1680,28 @@
     {
       "id": "15.10",
       "title": "Discovery Journal",
-      "status": "IMPLEMENTADO",
-      "scope": "Journal versionado existente.",
+      "status": "VALIDADO",
+      "scope": "Journal versionado existente. Captura de envelope autorizado e explicitamente tipado com executor determinístico no worker real em PostgreSQL isolado; evidência por manifesto, replay de consulta, ACL e revogação de exibição verificados.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
-        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json"
       ],
-      "remaining": "Homologação de descobertas em operação real."
+      "remaining": ""
     },
     {
       "id": "15.11",
       "title": "Discovery Review",
       "status": "IMPLEMENTADO",
-      "scope": "Revisão e ACL de descoberta existentes.",
+      "scope": "Revisão e ACL de descoberta existentes. Projeção OAM de decisões persistidas disponível quando o schema editorial existe; ausência da autoridade e ativação operacional preservada.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
-        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json"
       ],
       "remaining": "Provar promoção por fluxo operacional completo."
     },
@@ -1915,7 +1922,7 @@
       "id": "44.3",
       "title": "Observabilidade por Card",
       "status": "PARCIAL",
-      "scope": "Trajetória de 51 eventos reais do mesmo Card/run confirmada em navegador autenticado; API e UI concordaram integralmente. O console real apresentou fonte revisada, 24 eventos correlacionados e diff histórico. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas.",
+      "scope": "Trajetória de 51 eventos reais do mesmo Card/run confirmada em navegador autenticado; API e UI concordaram integralmente. O console real apresentou fonte revisada, 24 eventos correlacionados e diff histórico. Seleção real de conhecimento e revisão técnica autorizada no fluxo Workspace comprovadas. Eventos do Journal correlacionados ao Card e run, incluindo recibo terminal e categoria da proposta.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
@@ -1923,7 +1930,8 @@
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
-        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json"
       ],
       "remaining": "Completar custos e testes ao vivo para o percurso assistido e todas as variantes."
     },
@@ -2320,7 +2328,7 @@
       "id": "50.13",
       "title": "Instrumentação",
       "status": "PARCIAL",
-      "scope": "OAM verify e filtros persistidos. Comparação local e workflow interno de contagens, tempo e tokens por escopo equivalente, com evidências e natureza da medição. Registro de contagens da descoberta documental e revalidação de Cards em lote, com redução de 30% e 66,67% nos cenários equivalentes.",
+      "scope": "OAM verify e filtros persistidos. Comparação local e workflow interno de contagens, tempo e tokens por escopo equivalente, com evidências e natureza da medição. Registro de contagens da descoberta documental e revalidação de Cards em lote, com redução de 30% e 66,67% nos cenários equivalentes. Reutilização de observação de uma mesma fonte do envelope (3→1) e telemetria de propostas e recibos.",
       "evidence": [
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
@@ -2330,7 +2338,8 @@
         "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
         "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json",
         "Data Doc/GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json",
-        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json"
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json"
       ],
       "remaining": "Cobrir métricas restantes."
     },

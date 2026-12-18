@@ -83,7 +83,7 @@ test('OAM aceita transições OLX do Rumo como componente marketplace sem conte�
 test('OAM aceita dependências, sucessões e os eventos contextuais das fontes assinadas',async()=>{
   const db={query:async()=>[{events:[],metrics:[]}]} as unknown as Db;
   const local=await architectureSnapshot(db,null,null,{hours:24,product:'workspace'});
-  const components=['card_dependencies','card_succession','context-compiler','lexical','graph','knowledge_record_host','gate'];
+  const components=['card_dependencies','card_succession','context-compiler','lexical','graph','knowledge_record_host','gate','discovery_journal','discovery_review'];
   const events=components.map((component,index)=>({...event,product:'workspace',id:`workspace_${index}`,component,privatePayload:'não deve atravessar'}));
   const metrics=components.map(component=>({...metric,product:'workspace',component}));
   const result=mergeWorkspaceNativeSnapshot(local,{schema:'orbit-observability-source/1',product:'workspace',events,metrics});
@@ -105,7 +105,7 @@ test('OAM executa as uniões de metadados em PostgreSQL real com transação som
     const db={query:async(sql:string,params:unknown[]) => (await client.query(sql,params)).rows} as unknown as Db;
     const snapshot=await architectureSnapshot(db,null,null,{hours:24,product:'forge'});
     assert.equal(snapshot.status,'available');
-    for(const component of ['context-compiler','lexical','graph','knowledge_record_host','tools','independent_validation','gate']){
+    for(const component of ['context-compiler','lexical','graph','knowledge_record_host','tools','independent_validation','gate','discovery_journal','discovery_review']){
       const filtered=await architectureSnapshot(db,null,null,{hours:24,component,product:'forge'});
       assert.equal(filtered.status,'available',component);
     }
@@ -131,6 +131,29 @@ test('OAM projects persisted Integration Gate decisions and counts blocked decis
     assert.deepEqual(snapshot.events.map(event=>event.status).sort(),['approved','blocked']);
     assert.equal(snapshot.metrics.reduce((sum,row)=>sum+row.failures,0),1);
     assert.equal(JSON.stringify(snapshot).includes('fixture-private'),false);
+  }finally{await client.query('ROLLBACK');client.release();await pool.end()}
+});
+
+test('OAM projects discovery proposals and review decisions without their statements or reasons',{skip:!process.env.DATABASE_URL},async()=>{
+  const {Pool}=await import('pg');
+  const {randomUUID}=await import('node:crypto');
+  const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000});
+  const client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    await client.query('CREATE TEMP TABLE discovery_journal_captures(id uuid,card_id uuid,run_id uuid,project_id uuid,card_revision bigint) ON COMMIT DROP');
+    await client.query('CREATE TEMP TABLE discovery_journal_entries(id uuid,capture_id uuid,category text,review_state text,recorded_at timestamptz,proposal jsonb) ON COMMIT DROP');
+    await client.query('CREATE TEMP TABLE discovery_review_decisions(discovery_id uuid,review_revision bigint,action text,state text,persisted_at timestamptz,decision jsonb) ON COMMIT DROP');
+    const [capture,card,run,project,discovery]=Array.from({length:5},()=>randomUUID());
+    await client.query('INSERT INTO discovery_journal_captures VALUES($1,$2,$3,$4,1)',[capture,card,run,project]);
+    await client.query("INSERT INTO discovery_journal_entries VALUES($1,$2,'technical_observation','proposed',now(),$3)",[discovery,capture,{statement:'fixture-private-statement'}]);
+    await client.query("INSERT INTO discovery_review_decisions VALUES($1,1,'start_review','in_review',now(),$2),($1,2,'reject','rejected',now(),$2)",[discovery,{reason:'fixture-private-reason'}]);
+    const db={query:async(sql:string,params:unknown[]) => (await client.query(sql,params)).rows} as unknown as Db;
+    const journal=await architectureSnapshot(db,card,run,{hours:24,product:'forge',component:'discovery_journal'});
+    assert.equal(journal.status,'available');assert.equal(journal.events.length,1);assert.equal(journal.events[0]?.phase,'technical_observation');assert.equal(journal.events[0]?.status,'proposed');
+    const review=await architectureSnapshot(db,card,run,{hours:24,product:'forge',component:'discovery_review'});
+    assert.equal(review.status,'available');assert.equal(review.events.length,2);assert.equal(review.metrics.reduce((sum,row)=>sum+row.failures,0),1);
+    assert.doesNotMatch(JSON.stringify({journal,review}),/fixture-private/);
   }finally{await client.query('ROLLBACK');client.release();await pool.end()}
 });
 

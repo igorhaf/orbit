@@ -1189,3 +1189,12 @@ O registro de eficiência acumulou duas novas comparações equivalentes. Na fix
 KR publicou `shared/context-governance` revisão 1 e renovou `shared/integrated-execution-read` revisão 3. O catálogo explícito do monorepo também inclui `shared/deterministic-efficiency`, permitindo que OKE recupere esse aprendizado junto à demanda pertinente. Conciliação ampla de `shared/knowledge-reconciliation` permanece pendente, identificada explicitamente como indisponível enquanto suas fontes históricas divergem. Continuidade de todo o percurso assistido, consumo pelos demais componentes e homologação do Discovery Journal/Review seguem na matriz.
 
 Referências `GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json`, `GOAL_001_CONTEXT_GOVERNANCE_GATE_RECEIPT.json`, `GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json`, `GOAL_001_CONTEXT_GOVERNANCE_KR_RECEIPT.json`, `DETERMINISTIC_EFFICIENCY_REGISTER.json`.
+
+
+## GOAL - 001 — Discovery Journal e telemetria das descobertas (2026-12-18)
+
+Core fonte 1.19.99 e Observability 1.0.22 reconciliados. O Journal aceita a saída estruturada explicitamente tipada, incluindo um documento JSON integral retornado como texto pelo executor, preservando a saída original. O envelope permanece limitado, exige autorização do host e revisão de privacidade pelo hash completo. Referências à mesma fonte compartilham a observação durante a captura, com nova autorização em cada execução. O cenário de três referências reduziu três observações para uma (66,67%), sem inferência de economia de tokens.
+
+Teste com worker real do Forge, executor determinístico e schema PostgreSQL isolado confirmou captura persistida, um registro proposto, evidência verificada no manifesto, consulta repetível e ocultação da declaração quando a revisão de privacidade é retirada. A telemetria de propostas, recibos terminais e decisões persistidas apresenta metadados sem declarações nem motivos privados. A tabela editorial 210 não está provisionada nos bancos operacionais; a fonte é consultada somente quando disponível, preservando as demais métricas. Testes direcionados 29 aprovados e três PostgreSQL finais aprovados, zero falhas finais. A fixture inicial precisou informar revisões esperadas e escopo de escrita; a consulta inicial da tabela editorial ausente foi corrigida. Nenhum registro clínico ou de negócio foi alterado.
+
+Evidências `GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json`, `GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json`, `DETERMINISTIC_EFFICIENCY_REGISTER.json`.

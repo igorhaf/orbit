@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.98",
+      "version": "1.19.99",
       "files": [
         {
           "source": "sql/migrations/318_private_service_nonces.sql",
@@ -2469,7 +2469,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.20",
+      "version": "1.0.22",
       "files": [
         {
           "source": "src/contract.ts",
@@ -5244,6 +5244,37 @@
         {
           "path": "packages/orbit-core/src/plugins/plugin-settings.ts",
           "sha256": "02d2adfe15095e1b3a194d56133627da99a48b22e0c7f4c1eb4b683bcbebe652"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "reason": "Forge agrega eventos de descobertas e decisões editoriais persistidas quando a tabela existe; Workspace mantém gateway autenticado e sua fonte nativa. Ausência da fonte editorial não degrada as demais métricas.",
+      "recordedAt": "2026-12-18T13:20:04.661254+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Coletor e agregador de telemetria Forge",
+          "sha256": "eb78554db198384574b7fe184a47b60104cb66c71250df21abcdb6cde7bb25d2"
+        },
+        {
+          "runtime": "prod",
+          "role": "Gateway Workspace autenticado",
+          "sha256": "1c151eb7adbf1ecdfb85c6d5ea7fafe228f4ca6f6cb39c9383194eb468037f4b"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "sha256": "dd4f55a9d9c189f33e216cad031eb5aa89098cfd126959bc9cd2fbf26015979b"
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+          "sha256": "50d1407878940c8c038e5c0034e5d62b9cdc5c0608814d20b4c96c9a2f7b0d42"
+        },
+        {
+          "path": "forge/app/apps/api/src/architecture-observability.spec.ts",
+          "sha256": "583e1f8dc2c3ae1abc7a7df39a81b6d2e3032233103c87acb86deb464343fc1f"
         }
       ]
     }

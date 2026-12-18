@@ -1,11 +1,12 @@
 import type {Db} from './db';
-import {budgetWindowCtes,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,discoveryEventsSql} from './product-observability-contract';
+import {budgetWindowCtes,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql} from './product-observability-contract';
 
 export type NativeObservabilityFilters={cardId?:string;runId?:string;component?:string;agent?:string;model?:string;hours:number};
 
 /** Read-only Workspace source adapter. Forge owns the merged OAM view. */
 export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityFilters){
   const {cardId=null,runId=null,component=null,agent=null,model=null,hours}=filters;
+  const includeDiscoveryReview=(!component||component==='discovery_review')&&(await db.query<{available:boolean}>(discoveryReviewAvailabilitySql))[0]?.available===true;
   const since="now()-($6::int * interval '1 hour')";
   const observedSql=`
     SELECT id,component,phase,status,card_id::text,run_id::text,project_id::text,card_revision,agent,model,effort,observed_at,duration_ms,attempt,exit_code,step_id::text,product FROM (
@@ -23,7 +24,7 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
         UNION ALL
         ${knowledgeGraphEventsSql('workspace')}
         UNION ALL
-        ${discoveryEventsSql('workspace')}
+        ${discoveryEventsSql('workspace',includeDiscoveryReview)}
         UNION ALL
         ${operationalMemoryEventsSql('workspace')}
         UNION ALL

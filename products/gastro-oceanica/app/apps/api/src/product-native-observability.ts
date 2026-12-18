@@ -1,5 +1,5 @@
 import type {QueryResultRow} from 'pg';
-import {budgetWindowCtes,type BudgetWindowMetric,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql} from './product-observability-contract';
+import {budgetWindowCtes,type BudgetWindowMetric,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql} from './product-observability-contract';
 
 export type SourceProduct='rumo'|'gastro-oceanica';
 export type SourceFilters={cardId?:string;runId?:string;component?:string;agent?:string;model?:string;hours:number};
@@ -10,6 +10,7 @@ export type SourceMetric={product:SourceProduct;component:string;bucket:string;e
 /** Optional product adapter. Only fixed metadata columns cross the signed service boundary. */
 export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filters:SourceFilters):Promise<{events:SourceEvent[];metrics:SourceMetric[]}>{
   const {cardId=null,runId=null,component=null,agent=null,model=null,hours}=filters;
+  const includeDiscoveryReview=product==='rumo'&&(!component||component==='discovery_review')&&(await db.query<{available:boolean}>(discoveryReviewAvailabilitySql))[0]?.available===true;
   const since="now()-($6::int * interval '1 hour')";
   const observedSql=`
     SELECT id,component,phase,status,card_id::text,run_id::text,project_id::text,card_revision,agent,model,effort,observed_at,duration_ms,attempt,exit_code,step_id::text,product FROM (
@@ -23,6 +24,7 @@ export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filt
         UNION ALL
         ${modelBudgetEventsSql('product',product==='rumo')}
         ${product==='rumo'?`UNION ALL ${operationalAgentEventsSql('product')}`:''}
+        ${product==='rumo'?`UNION ALL ${discoveryEventsSql('product',includeDiscoveryReview)}`:''}
         UNION ALL
         ${knowledgeGraphEventsSql('product')}
         UNION ALL
