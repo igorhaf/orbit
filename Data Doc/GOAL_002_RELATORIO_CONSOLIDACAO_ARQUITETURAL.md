@@ -1450,3 +1450,10 @@ Registro com 127 nós, 261 relações e 25 visões, 2915/4274 fontes classificad
 O registro arquitetural agora tem 131 nós, 268 relações e 25 visões. Foram classificadas 2928/4287 fontes, com 1359 em 426 grupos por concluir e zero violações/ciclos observados. Nove pontos de chamada Google/Microsoft reutilizam uma implementação de medição, comparação de locais de código com um cenário de implementações independentes. O coletor preserva o ID de relatórios sem confirmação para impedir dupla contagem. A medição de transporte representa corpos de aplicação, latência e estados de operação. CPU, RAM e bytes de TLS por operação permanecem em aberto. O navegador e provedores externos foram simulados nas provas, sem acionamento real.
 
 [Evidência](<GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json>) · [Recibo de conciliação](<GOAL_001_INTEGRATION_COVERAGE_KR_RECEIPT.json>).
+
+
+## GOAL 001 — Configuração e persistência do Prompt Engine (2026-12-19)
+
+A configuração de IA do quadro passou de quatro implementações idênticas para uma. As quatro fachadas passaram de 2304 para 1658 linhas, com as fontes comuns distribuídas pelo manifesto. O inventário atual tem 2955 de 4309 fontes classificadas e 1354 em 425 grupos a revisar, sem ciclos ou violações nas fronteiras verificadas. A execução histórica com provedor externo e os recursos nativos por operação em outras áreas permanecem no Goal.
+
+[Evidência](<GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json>) · [Recibo](<GOAL_001_PROMPT_CONFIGURATION_KR_RECEIPT.json>).

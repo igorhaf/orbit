@@ -1,6 +1,6 @@
 import type {DatabasePort} from '../../database-port';
-import {commentPromptKeyPrefix} from './card-prompt-store';
-export {commentPromptKeyPrefix,commentPromptRequestKey} from './card-prompt-store';
+import {commentPromptKeyPrefix} from './card-prompt-identity';
+export {commentPromptKeyPrefix,commentPromptRequestKey} from './card-prompt-identity';
 
 type Effort = 'low'|'medium'|'high'|'xhigh';
 export type CommentJob = {comment_id:string;card_id:string;user_id:string;project_id:string;model:string;effort:Effort};

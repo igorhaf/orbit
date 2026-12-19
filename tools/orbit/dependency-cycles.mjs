@@ -159,7 +159,11 @@ const uiRoles={
   infrastructure:['public/push-worker.js'],
 };
 for(const [role,paths] of Object.entries(uiRoles))for(const path of paths)reviewedRoles.set('packages/orbit-ui/src/'+path,role);
+reviewedRoles.set('packages/orbit-prompts/src/card-prompt-identity.ts','domain');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-queue.ts','application');
+reviewedRoles.set('packages/orbit-prompts/src/card-prompt-configuration.ts','infrastructure');
+reviewedRoles.set('packages/orbit-prompts/src/card-prompt-store.ts','infrastructure');
+reviewedRoles.set('packages/orbit-prompts/src/prompt-project-directories.ts','adapters');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-context.ts','application');
 reviewedRoles.set('packages/orbit-observability/src/runtime-resource-history.ts','infrastructure');
 reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello-client.ts','adapters');

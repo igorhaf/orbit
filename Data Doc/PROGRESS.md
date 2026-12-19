@@ -1754,3 +1754,10 @@ Registro com 127 nós, 261 relações e 25 visões, 2915/4274 fontes classificad
 Projetados Core 1.19.212 e Observability 1.0.45. Forge, Workspace, Rumo e Gastro receberam o coletor opcional. Aplicadas as migrations 331 (Workspace/Gastro) e 332 (quatro produtos), após backups verificados e preservação das contagens. A verificação do Workspace passou após usar a equivalência de checksum 226 já aprovada. DSR V30 confirmou quatro runtimes alinhados, sem divergências. Foram reconciliados 14 registros e quatro catálogos, com 29 vigentes e zero pendentes.
 
 [Evidência](<GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json>) · [Recibo de conciliação](<GOAL_001_INTEGRATION_COVERAGE_KR_RECEIPT.json>).
+
+
+## GOAL 001 — Configuração e persistência do Prompt Engine (2026-12-19)
+
+Prompts 1.0.40 foi projetado em Forge, Workspace, Rumo e Gastro. Foram aprovados 54 testes focais em PostgreSQL descartável e 14 regressões de execução com provedor de fixture. A primeira auditoria revelou o acoplamento da fila às constantes de um repositório. Separar a identidade em módulo puro restabeleceu o gate. Os ajustes de tipos na fixture e no retorno de scaffold passaram nos quatro typechecks e lints. Gate Core final aprovou sete comandos, 576 testes unitários e nove contratos de host, com quatro testes omitidos. DSR V31 alinhou os quatro runtimes sem divergências. Nove registros e quatro catálogos reconciliados, com 29 vigentes e zero pendentes.
+
+[Evidência](<GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json>) · [Recibo](<GOAL_001_PROMPT_CONFIGURATION_KR_RECEIPT.json>).

@@ -2970,7 +2970,7 @@
     {
       "id": "@orbit/prompts-source",
       "path": "packages/orbit-prompts",
-      "version": "1.0.37",
+      "version": "1.0.40",
       "files": [
         {
           "source": "src/prompts.plugin.ts",
@@ -3031,21 +3031,11 @@
         },
         {
           "source": "src/card-prompt-queue.ts",
-          "target": "apps/api/src/plugins/prompts/card-prompt-queue.ts",
-          "runtimes": [
-            "dev",
-            "prod",
-            "rumo"
-          ]
+          "target": "apps/api/src/plugins/prompts/card-prompt-queue.ts"
         },
         {
           "source": "src/card-prompt-queue.spec.ts",
-          "target": "apps/api/src/plugins/prompts/card-prompt-queue.spec.ts",
-          "runtimes": [
-            "dev",
-            "prod",
-            "rumo"
-          ]
+          "target": "apps/api/src/plugins/prompts/card-prompt-queue.spec.ts"
         },
         {
           "source": "src/card-prompt-material.ts",
@@ -3160,6 +3150,22 @@
         {
           "source": "src/card-prompt-store.spec.ts",
           "target": "apps/api/src/plugins/prompts/card-prompt-store.spec.ts"
+        },
+        {
+          "source": "src/card-prompt-configuration.ts",
+          "target": "apps/api/src/plugins/prompts/card-prompt-configuration.ts"
+        },
+        {
+          "source": "src/card-prompt-configuration.spec.ts",
+          "target": "apps/api/src/plugins/prompts/card-prompt-configuration.spec.ts"
+        },
+        {
+          "source": "src/prompt-project-directories.ts",
+          "target": "apps/api/src/plugins/prompts/prompt-project-directories.ts"
+        },
+        {
+          "source": "src/card-prompt-identity.ts",
+          "target": "apps/api/src/plugins/prompts/card-prompt-identity.ts"
         }
       ]
     }
@@ -8575,6 +8581,39 @@
       ],
       "evidence": [
         "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json"
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+      "reason": "As fachadas usam armazenamento, configuração, diretórios e fila canônicos. O Workspace mantém aprovisionamento e proteção dos projetos fixos, e o Gastro conserva a política de ativação de seu host.",
+      "recordedAt": "2026-12-19T09:27:48.047230+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "a6d64e9110fe9929ea436c0a251123364ee85a7d6fb8f0af106dcadeac02b297",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "eeb8d20162ddb96f2acb29e01383bfdc85c63d83b9f84f4e49955a2739ded6cc",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "5386781876fe806e9af0f79e3239bc463661eafd9e4538e93d1e67e8c3c8094c",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "31c061f100140c8fedf6416927ef0ae4fe249d1eb075caa1f69b030cad53306f",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-configuration.ts",
+          "sha256": "059e7313968ee503788ae6c41ad41fad5669dc623fa5f99df77091dfd8128b8a"
+        }
       ]
     }
   ]

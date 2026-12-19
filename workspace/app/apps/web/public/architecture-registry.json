@@ -45,8 +45,8 @@
         "source": "packages/orbit-core/src",
         "files": 435,
         "outgoing": 119,
-        "incoming": 1760,
-        "internal": 854,
+        "incoming": 1762,
+        "internal": 858,
         "outgoingSample": [
           {
             "from": "packages/orbit-core/src/access/access-engine.ts",
@@ -190,8 +190,8 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 1636,
-          "types": 411,
+          "declarations": 1638,
+          "types": 412,
           "routes": 309,
           "schemaDeclarations": 0,
           "plugins": 202,
@@ -351,8 +351,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -646,8 +646,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -862,8 +862,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -987,7 +987,7 @@
             "componentIds": [
               "core"
             ],
-            "count": 71
+            "count": 68
           },
           {
             "kind": "import",
@@ -1001,7 +1001,7 @@
             "componentIds": [
               "plugins"
             ],
-            "count": 26
+            "count": 25
           },
           {
             "kind": "import",
@@ -1086,7 +1086,28 @@
           {
             "kind": "import",
             "componentIds": [
+              "google_authorization"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "google_calendar"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
               "infrastructure"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "integration_collector"
             ],
             "count": 1
           },
@@ -1095,6 +1116,13 @@
             "componentIds": [
               "metrics",
               "telemetry"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "microsoft_graph"
             ],
             "count": 1
           },
@@ -1216,8 +1244,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "cli",
@@ -1382,7 +1410,7 @@
       "codeDependencyEvidence": {
         "source": "workspace/app/apps/api/src/main.ts",
         "files": 1,
-        "outgoing": 161,
+        "outgoing": 163,
         "incoming": 0,
         "internal": 0,
         "outgoingSample": [
@@ -1424,14 +1452,14 @@
             "componentIds": [
               "core"
             ],
-            "count": 68
+            "count": 65
           },
           {
             "kind": "import",
             "componentIds": [
               "plugin_sdk"
             ],
-            "count": 30
+            "count": 31
           },
           {
             "kind": "import",
@@ -1509,7 +1537,35 @@
           {
             "kind": "import",
             "componentIds": [
+              "google_authorization"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "google_calendar"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
               "infrastructure"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "integration_collector"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "microsoft_graph"
             ],
             "count": 1
           },
@@ -1605,7 +1661,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "codexQueue",
-              "line": 904,
+              "line": 906,
               "method": "GET",
               "path": "/codex/queue"
             },
@@ -1613,7 +1669,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "reconcileRun",
-              "line": 909,
+              "line": 911,
               "method": "POST",
               "path": "/codex-ide/reconcile-run"
             },
@@ -1621,7 +1677,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "reconciliationRun",
-              "line": 914,
+              "line": 916,
               "method": "GET",
               "path": "/codex-ide/reconcile-run/:runId"
             },
@@ -1629,7 +1685,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "reconcileCodexCards",
-              "line": 920,
+              "line": 922,
               "method": "POST",
               "path": "/codex-ide/reconcile-cards"
             },
@@ -1637,7 +1693,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "codexReconciliations",
-              "line": 1014,
+              "line": 1016,
               "method": "GET",
               "path": "/codex-ide/reconciliations"
             }
@@ -1645,8 +1701,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "products",
@@ -1667,6 +1723,7 @@
         "dashboard"
       ],
       "validationEvidence": [
+        "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json",
         "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json",
         "Data Doc/GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json",
@@ -1695,6 +1752,10 @@
         {
           "kind": "source-inventory",
           "reference": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -1942,8 +2003,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "core",
@@ -2086,8 +2147,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "forge",
@@ -2234,8 +2295,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "validation"
@@ -2529,8 +2590,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "workspace"
@@ -2815,8 +2876,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "scaffold",
@@ -2968,8 +3029,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "dsr",
@@ -3147,8 +3208,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "projection"
@@ -3213,10 +3274,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "forge/app",
-        "files": 879,
-        "outgoing": 677,
+        "files": 880,
+        "outgoing": 678,
         "incoming": 59,
-        "internal": 1791,
+        "internal": 1796,
         "outgoingSample": [
           {
             "from": "forge/app/apps/api/core-version.json",
@@ -3294,10 +3355,10 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2546,
-          "types": 610,
+          "declarations": 2549,
+          "types": 611,
           "routes": 487,
-          "schemaDeclarations": 787,
+          "schemaDeclarations": 791,
           "plugins": 70,
           "declarationSample": [
             {
@@ -3476,8 +3537,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "api_supervisor"
@@ -3536,10 +3597,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "workspace/app",
-        "files": 877,
-        "outgoing": 646,
+        "files": 882,
+        "outgoing": 651,
         "incoming": 53,
-        "internal": 1729,
+        "internal": 1737,
         "outgoingSample": [
           {
             "from": "workspace/app/apps/api/core-version.json",
@@ -3617,10 +3678,10 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2545,
-          "types": 612,
+          "declarations": 2554,
+          "types": 616,
           "routes": 500,
-          "schemaDeclarations": 777,
+          "schemaDeclarations": 784,
           "plugins": 58,
           "declarationSample": [
             {
@@ -3809,8 +3870,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "api_supervisor"
@@ -3877,8 +3938,8 @@
         "source": "packages/orbit-core/src/plugins",
         "files": 93,
         "outgoing": 149,
-        "incoming": 389,
-        "internal": 69,
+        "incoming": 394,
+        "internal": 70,
         "outgoingSample": [
           {
             "from": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
@@ -4082,8 +4143,8 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 358,
-          "types": 77,
+          "declarations": 360,
+          "types": 78,
           "routes": 81,
           "schemaDeclarations": 0,
           "plugins": 138,
@@ -4245,8 +4306,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "core"
@@ -4353,7 +4414,7 @@
           },
           {
             "id": "@orbit/prompts-source",
-            "version": "1.0.37"
+            "version": "1.0.40"
           }
         ]
       },
@@ -4370,10 +4431,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "packages",
-        "files": 700,
+        "files": 701,
         "outgoing": 209,
-        "incoming": 2630,
-        "internal": 1229,
+        "incoming": 2642,
+        "internal": 1233,
         "outgoingSample": [
           {
             "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -4524,10 +4585,10 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2299,
-          "types": 618,
+          "declarations": 2302,
+          "types": 619,
           "routes": 325,
-          "schemaDeclarations": 198,
+          "schemaDeclarations": 202,
           "plugins": 214,
           "declarationSample": [
             {
@@ -4716,8 +4777,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "plugin_sdk"
@@ -4982,8 +5043,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "plugins"
@@ -5130,8 +5191,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "cards"
@@ -5320,8 +5381,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "cards",
@@ -5512,8 +5573,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "cards",
@@ -5846,8 +5907,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "cards"
@@ -5991,8 +6052,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "workspace_cards",
@@ -6175,8 +6236,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "cvm"
@@ -6365,8 +6426,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "psr",
@@ -6601,8 +6662,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "pce"
@@ -6906,8 +6967,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "cards"
@@ -7181,8 +7242,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "card_dependencies"
@@ -7433,8 +7494,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "cvm"
@@ -7666,8 +7727,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "card_dependencies",
@@ -7935,8 +7996,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "pcr",
@@ -8157,8 +8218,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "ce",
@@ -8455,8 +8516,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "historical_manifest",
@@ -8645,8 +8706,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -8884,8 +8945,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "manifest"
@@ -9180,8 +9241,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "discovery_journal"
@@ -9328,8 +9389,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "context_retention"
@@ -9560,8 +9621,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "index"
@@ -9805,8 +9866,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "context_retention",
@@ -10023,8 +10084,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "lexical",
@@ -10283,8 +10344,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "manifest",
@@ -10455,8 +10516,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "context_graph",
@@ -10741,8 +10802,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "pcr",
@@ -10937,8 +10998,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "context_graph"
@@ -11144,8 +11205,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "oke"
@@ -11300,8 +11361,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "cc",
@@ -11534,8 +11595,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "manifest"
@@ -11726,8 +11787,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "bridge"
@@ -11959,8 +12020,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "arp",
@@ -12190,8 +12251,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "workspace_cards",
@@ -12413,8 +12474,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "arp",
@@ -12601,8 +12662,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "registered_collaboration",
@@ -12804,7 +12865,7 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 71,
+          "declarations": 72,
           "types": 22,
           "routes": 0,
           "schemaDeclarations": 0,
@@ -12845,8 +12906,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "budget"
@@ -13203,8 +13264,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "dependency_snapshot",
@@ -13316,6 +13377,8 @@
         "projectedTo": []
       },
       "contracts": [
+        "packages/orbit-prompts/src/card-prompt-configuration.ts",
+        "packages/orbit-prompts/src/prompt-project-directories.ts",
         "packages/orbit-prompts/src/operational-agents.ts",
         "packages/orbit-prompts/src/card-prompt-queue.ts",
         "packages/orbit-prompts/src/card-prompt-store.ts",
@@ -13561,8 +13624,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -13570,6 +13633,7 @@
         "telemetry"
       ],
       "validationEvidence": [
+        "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json",
         "Data Doc/GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json",
         "Data Doc/GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json",
         "Data Doc/GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json",
@@ -13583,6 +13647,10 @@
         {
           "kind": "source-inventory",
           "reference": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -13640,7 +13708,7 @@
       "ownership": {
         "module": "@orbit/prompts-source",
         "source": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
-        "version": "1.0.37",
+        "version": "1.0.40",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -13789,7 +13857,7 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 109,
+          "declarations": 110,
           "types": 41,
           "routes": 0,
           "schemaDeclarations": 0,
@@ -13830,8 +13898,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "agent_registry",
@@ -14004,8 +14072,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -14262,8 +14330,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "orchestrator",
@@ -14654,8 +14722,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "codex",
@@ -14872,8 +14940,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "tools"
@@ -15019,8 +15087,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "mdd",
@@ -15272,8 +15340,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "pce",
@@ -15750,8 +15818,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "gate"
@@ -15916,8 +15984,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "workspace_cards",
@@ -16101,8 +16169,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "context_retention",
@@ -16310,8 +16378,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "knowledge_records"
@@ -16519,8 +16587,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "discovery_review",
@@ -16680,19 +16748,19 @@
               "file": "tools/orbit/architecture/registry.mjs",
               "kind": "variable",
               "name": "views",
-              "line": 131
+              "line": 135
             },
             {
               "file": "tools/orbit/architecture/registry.mjs",
               "kind": "variable",
               "name": "nodes",
-              "line": 210
+              "line": 214
             },
             {
               "file": "tools/orbit/architecture/registry.mjs",
               "kind": "variable",
               "name": "registry",
-              "line": 235
+              "line": 239
             },
             {
               "file": "tools/orbit/knowledge-reconciliation.mjs",
@@ -16711,8 +16779,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "oke",
@@ -16902,8 +16970,8 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 90,
-          "types": 22,
+          "declarations": 93,
+          "types": 23,
           "routes": 0,
           "schemaDeclarations": 5,
           "plugins": 0,
@@ -16974,8 +17042,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "forge",
@@ -17205,7 +17273,117 @@
       ],
       "dependencyCoverage": "observed-static",
       "dependencies": [],
-      "codeDependencyEvidence": null,
+      "codeDependencyEvidence": {
+        "source": "packages/orbit-observability/src/integration-observation-collector.ts",
+        "files": 1,
+        "outgoing": 3,
+        "incoming": 4,
+        "internal": 0,
+        "outgoingSample": [
+          {
+            "from": "packages/orbit-observability/src/integration-observation-collector.ts",
+            "to": "packages/orbit-core/src/database-port.ts",
+            "kind": "projected-import",
+            "specifier": "./database-port",
+            "runtimes": [
+              "dev",
+              "gastro-oceanica",
+              "prod",
+              "rumo"
+            ]
+          },
+          {
+            "from": "packages/orbit-observability/src/integration-observation-collector.ts",
+            "to": "packages/orbit-core/src/plugins/integration-observation.ts",
+            "kind": "projected-import",
+            "specifier": "./plugins/integration-observation",
+            "runtimes": [
+              "dev",
+              "gastro-oceanica",
+              "prod",
+              "rumo"
+            ]
+          },
+          {
+            "from": "packages/orbit-observability/src/integration-observation-collector.ts",
+            "to": "packages/orbit-observability/src/contract.ts",
+            "kind": "projected-import",
+            "specifier": "./product-observability-contract",
+            "runtimes": [
+              "dev",
+              "gastro-oceanica",
+              "prod",
+              "rumo"
+            ]
+          }
+        ],
+        "incomingSample": [
+          {
+            "from": "forge/app/apps/api/src/integration-observation-collector.ts",
+            "to": "packages/orbit-observability/src/integration-observation-collector.ts",
+            "kind": "projection"
+          },
+          {
+            "from": "products/gastro-oceanica/app/apps/api/src/integration-observation-collector.ts",
+            "to": "packages/orbit-observability/src/integration-observation-collector.ts",
+            "kind": "projection"
+          },
+          {
+            "from": "products/rumo/app/apps/api/src/integration-observation-collector.ts",
+            "to": "packages/orbit-observability/src/integration-observation-collector.ts",
+            "kind": "projection"
+          },
+          {
+            "from": "workspace/app/apps/api/src/integration-observation-collector.ts",
+            "to": "packages/orbit-observability/src/integration-observation-collector.ts",
+            "kind": "projection"
+          }
+        ],
+        "componentDependencies": [
+          {
+            "kind": "projected-import",
+            "componentIds": [
+              "core"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "projected-import",
+            "componentIds": [
+              "plugin_sdk"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "projected-import",
+            "componentIds": [
+              "plugins"
+            ],
+            "count": 1
+          }
+        ],
+        "unmappedDependencies": 0,
+        "publicContracts": {
+          "declarations": 1,
+          "types": 0,
+          "routes": 0,
+          "schemaDeclarations": 0,
+          "plugins": 0,
+          "declarationSample": [
+            {
+              "file": "packages/orbit-observability/src/integration-observation-collector.ts",
+              "kind": "class",
+              "name": "IntegrationObservationCollector",
+              "line": 31
+            }
+          ],
+          "routeSample": [],
+          "schemaSample": [],
+          "pluginSample": []
+        },
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
+      },
       "incoming": [
         "google_calendar",
         "google_authorization",
@@ -17271,7 +17449,480 @@
       ],
       "dependencyCoverage": "observed-static",
       "dependencies": [],
-      "codeDependencyEvidence": null,
+      "codeDependencyEvidence": {
+        "source": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+        "files": 1,
+        "outgoing": 8,
+        "incoming": 4,
+        "internal": 0,
+        "outgoingSample": [
+          {
+            "from": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+            "to": "packages/orbit-core/src/calendar/types.ts",
+            "kind": "import",
+            "specifier": "./types"
+          },
+          {
+            "from": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+            "to": "packages/orbit-core/src/db.ts",
+            "kind": "import",
+            "specifier": "../db"
+          },
+          {
+            "from": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+            "to": "packages/orbit-core/src/features.ts",
+            "kind": "import",
+            "specifier": "../features"
+          },
+          {
+            "from": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+            "to": "packages/orbit-core/src/google/credentials.ts",
+            "kind": "import",
+            "specifier": "../google/credentials"
+          },
+          {
+            "from": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+            "to": "packages/orbit-core/src/google/redirect-uri.ts",
+            "kind": "import",
+            "specifier": "../google/redirect-uri"
+          }
+        ],
+        "incomingSample": [
+          {
+            "from": "forge/app/apps/api/src/calendar/google-calendar.plugin.ts",
+            "to": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+            "kind": "projection"
+          },
+          {
+            "from": "products/gastro-oceanica/app/apps/api/src/calendar/google-calendar.plugin.ts",
+            "to": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+            "kind": "projection"
+          },
+          {
+            "from": "products/rumo/app/apps/api/src/calendar/google-calendar.plugin.ts",
+            "to": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+            "kind": "projection"
+          },
+          {
+            "from": "workspace/app/apps/api/src/calendar/google-calendar.plugin.ts",
+            "to": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+            "kind": "projection"
+          }
+        ],
+        "componentDependencies": [
+          {
+            "kind": "import",
+            "componentIds": [
+              "core"
+            ],
+            "count": 4
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "core_events",
+              "ports"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "google_authorization"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "infrastructure"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "plugin_sdk"
+            ],
+            "count": 1
+          }
+        ],
+        "unmappedDependencies": 0,
+        "publicContracts": {
+          "declarations": 9,
+          "types": 0,
+          "routes": 6,
+          "schemaDeclarations": 0,
+          "plugins": 4,
+          "declarationSample": [
+            {
+              "file": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+              "kind": "class",
+              "name": "GoogleCalendarPlugin",
+              "line": 110
+            },
+            {
+              "file": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+              "kind": "variable",
+              "name": "googleCalendarPluginDefinition",
+              "line": 1061
+            },
+            {
+              "file": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+              "kind": "class",
+              "name": "GoogleCalendarController",
+              "line": 1151
+            }
+          ],
+          "routeSample": [
+            {
+              "file": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+              "kind": "route",
+              "name": "status",
+              "line": 1157,
+              "method": "GET",
+              "path": "/calendar/google/status"
+            },
+            {
+              "file": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+              "kind": "route",
+              "name": "start",
+              "line": 1164,
+              "method": "GET",
+              "path": "/calendar/google/oauth/start"
+            },
+            {
+              "file": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+              "kind": "route",
+              "name": "callback",
+              "line": 1167,
+              "method": "GET",
+              "path": "/calendar/google/oauth/callback"
+            },
+            {
+              "file": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+              "kind": "route",
+              "name": "discover",
+              "line": 1190,
+              "method": "POST",
+              "path": "/calendar/google/connections/:id/discover"
+            },
+            {
+              "file": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+              "kind": "route",
+              "name": "sync",
+              "line": 1196,
+              "method": "POST",
+              "path": "/calendar/google/sources/:id/sync"
+            }
+          ],
+          "schemaSample": [],
+          "pluginSample": [
+            {
+              "runtime": "dev",
+              "id": "google_calendar",
+              "version": "1.0.0",
+              "path": "forge/app/apps/api/src/calendar/google-calendar.plugin.ts",
+              "canonicalSource": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+              "dependencies": [],
+              "permissions": [
+                "calendar.availability.read",
+                "calendar.events.read",
+                "calendar.events.write"
+              ],
+              "capabilities": [
+                "calendar.events.read",
+                "calendar.events.write",
+                "calendar.availability.read"
+              ],
+              "actions": [
+                {
+                  "id": "google_calendar.list_calendars",
+                  "permissions": [
+                    "calendar.events.read"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.read"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.list_events",
+                  "permissions": [
+                    "calendar.events.read"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.read"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.get_event",
+                  "permissions": [
+                    "calendar.events.read"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.read"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.create_event",
+                  "permissions": [
+                    "calendar.events.write"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.write"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.update_event",
+                  "permissions": [
+                    "calendar.events.write"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.write"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.delete_event",
+                  "permissions": [
+                    "calendar.events.write"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.write"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.get_availability",
+                  "permissions": [
+                    "calendar.availability.read"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.availability.read"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                }
+              ],
+              "events": [],
+              "recordKinds": [],
+              "unresolvedContracts": []
+            },
+            {
+              "runtime": "prod",
+              "id": "google_calendar",
+              "version": "1.0.0",
+              "path": "workspace/app/apps/api/src/calendar/google-calendar.plugin.ts",
+              "canonicalSource": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+              "dependencies": [],
+              "permissions": [
+                "calendar.availability.read",
+                "calendar.events.read",
+                "calendar.events.write"
+              ],
+              "capabilities": [
+                "calendar.events.read",
+                "calendar.events.write",
+                "calendar.availability.read"
+              ],
+              "actions": [
+                {
+                  "id": "google_calendar.list_calendars",
+                  "permissions": [
+                    "calendar.events.read"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.read"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.list_events",
+                  "permissions": [
+                    "calendar.events.read"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.read"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.get_event",
+                  "permissions": [
+                    "calendar.events.read"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.read"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.create_event",
+                  "permissions": [
+                    "calendar.events.write"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.write"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.update_event",
+                  "permissions": [
+                    "calendar.events.write"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.write"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.delete_event",
+                  "permissions": [
+                    "calendar.events.write"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.write"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.get_availability",
+                  "permissions": [
+                    "calendar.availability.read"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.availability.read"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                }
+              ],
+              "events": [],
+              "recordKinds": [],
+              "unresolvedContracts": []
+            },
+            {
+              "runtime": "gastro-oceanica",
+              "id": "google_calendar",
+              "version": "1.0.0",
+              "path": "products/gastro-oceanica/app/apps/api/src/calendar/google-calendar.plugin.ts",
+              "canonicalSource": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+              "dependencies": [],
+              "permissions": [
+                "calendar.availability.read",
+                "calendar.events.read",
+                "calendar.events.write"
+              ],
+              "capabilities": [
+                "calendar.events.read",
+                "calendar.events.write",
+                "calendar.availability.read"
+              ],
+              "actions": [
+                {
+                  "id": "google_calendar.list_calendars",
+                  "permissions": [
+                    "calendar.events.read"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.read"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.list_events",
+                  "permissions": [
+                    "calendar.events.read"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.read"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.get_event",
+                  "permissions": [
+                    "calendar.events.read"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.read"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.create_event",
+                  "permissions": [
+                    "calendar.events.write"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.write"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.update_event",
+                  "permissions": [
+                    "calendar.events.write"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.write"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.delete_event",
+                  "permissions": [
+                    "calendar.events.write"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.events.write"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                },
+                {
+                  "id": "google_calendar.get_availability",
+                  "permissions": [
+                    "calendar.availability.read"
+                  ],
+                  "requiredCapabilities": [
+                    "calendar.availability.read"
+                  ],
+                  "inputSchema": true,
+                  "outputSchema": true
+                }
+              ],
+              "events": [],
+              "recordKinds": [],
+              "unresolvedContracts": []
+            }
+          ]
+        },
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
+      },
       "incoming": [],
       "outgoing": [
         "integration_collector"
@@ -17330,7 +17981,132 @@
       ],
       "dependencyCoverage": "observed-static",
       "dependencies": [],
-      "codeDependencyEvidence": null,
+      "codeDependencyEvidence": {
+        "source": "packages/orbit-core/src/google/credentials.ts",
+        "files": 1,
+        "outgoing": 4,
+        "incoming": 10,
+        "internal": 0,
+        "outgoingSample": [
+          {
+            "from": "packages/orbit-core/src/google/credentials.ts",
+            "to": "packages/orbit-core/src/db.ts",
+            "kind": "import",
+            "specifier": "../db"
+          },
+          {
+            "from": "packages/orbit-core/src/google/credentials.ts",
+            "to": "packages/orbit-core/src/plugins/integration-observation.ts",
+            "kind": "import",
+            "specifier": "../plugins/integration-observation"
+          },
+          {
+            "from": "packages/orbit-core/src/google/credentials.ts",
+            "to": "packages/orbit-core/src/secrets.ts",
+            "kind": "import",
+            "specifier": "../secrets"
+          },
+          {
+            "from": "packages/orbit-core/src/google/credentials.ts",
+            "to": "packages/orbit-core/src/vault-integration-credentials.ts",
+            "kind": "import",
+            "specifier": "../vault-integration-credentials"
+          }
+        ],
+        "incomingSample": [
+          {
+            "from": "forge/app/apps/api/src/google/credentials.ts",
+            "to": "packages/orbit-core/src/google/credentials.ts",
+            "kind": "projection"
+          },
+          {
+            "from": "packages/orbit-core/src/backup-service.ts",
+            "to": "packages/orbit-core/src/google/credentials.ts",
+            "kind": "import",
+            "specifier": "./google/credentials"
+          },
+          {
+            "from": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
+            "to": "packages/orbit-core/src/google/credentials.ts",
+            "kind": "import",
+            "specifier": "../google/credentials"
+          },
+          {
+            "from": "packages/orbit-core/src/google/drive-backup.plugin.ts",
+            "to": "packages/orbit-core/src/google/credentials.ts",
+            "kind": "import",
+            "specifier": "./credentials"
+          },
+          {
+            "from": "packages/orbit-core/src/mail/connection-client.ts",
+            "to": "packages/orbit-core/src/google/credentials.ts",
+            "kind": "import",
+            "specifier": "../google/credentials"
+          }
+        ],
+        "componentDependencies": [
+          {
+            "kind": "import",
+            "componentIds": [
+              "core"
+            ],
+            "count": 2
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "infrastructure"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "plugin_sdk"
+            ],
+            "count": 1
+          }
+        ],
+        "unmappedDependencies": 0,
+        "publicContracts": {
+          "declarations": 4,
+          "types": 0,
+          "routes": 0,
+          "schemaDeclarations": 0,
+          "plugins": 0,
+          "declarationSample": [
+            {
+              "file": "packages/orbit-core/src/google/credentials.ts",
+              "kind": "variable",
+              "name": "GOOGLE_DRIVE_FILE_SCOPE",
+              "line": 8
+            },
+            {
+              "file": "packages/orbit-core/src/google/credentials.ts",
+              "kind": "variable",
+              "name": "GOOGLE_CALENDAR_SCOPES",
+              "line": 9
+            },
+            {
+              "file": "packages/orbit-core/src/google/credentials.ts",
+              "kind": "variable",
+              "name": "GOOGLE_MAIL_SCOPES",
+              "line": 14
+            },
+            {
+              "file": "packages/orbit-core/src/google/credentials.ts",
+              "kind": "class",
+              "name": "GoogleCredentials",
+              "line": 22
+            }
+          ],
+          "routeSample": [],
+          "schemaSample": [],
+          "pluginSample": []
+        },
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
+      },
       "incoming": [],
       "outgoing": [
         "integration_collector"
@@ -17389,7 +18165,137 @@
       ],
       "dependencyCoverage": "observed-static",
       "dependencies": [],
-      "codeDependencyEvidence": null,
+      "codeDependencyEvidence": {
+        "source": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+        "files": 1,
+        "outgoing": 4,
+        "incoming": 7,
+        "internal": 0,
+        "outgoingSample": [
+          {
+            "from": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+            "to": "packages/orbit-core/src/db.ts",
+            "kind": "import",
+            "specifier": "../db"
+          },
+          {
+            "from": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+            "to": "packages/orbit-core/src/plugins/integration-observation.ts",
+            "kind": "import",
+            "specifier": "../plugins/integration-observation"
+          },
+          {
+            "from": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+            "to": "packages/orbit-core/src/public-api-url.ts",
+            "kind": "import",
+            "specifier": "../public-api-url"
+          },
+          {
+            "from": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+            "to": "packages/orbit-core/src/secrets.ts",
+            "kind": "import",
+            "specifier": "../secrets"
+          }
+        ],
+        "incomingSample": [
+          {
+            "from": "forge/app/apps/api/src/calendar/microsoft-graph.ts",
+            "to": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+            "kind": "projection"
+          },
+          {
+            "from": "packages/orbit-core/src/calendar/microsoft-subscriptions.ts",
+            "to": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+            "kind": "import",
+            "specifier": "./microsoft-graph"
+          },
+          {
+            "from": "packages/orbit-core/src/calendar/microsoft-teams.plugin.ts",
+            "to": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+            "kind": "import",
+            "specifier": "./microsoft-graph"
+          },
+          {
+            "from": "packages/orbit-core/src/calendar/outlook-calendar.plugin.ts",
+            "to": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+            "kind": "import",
+            "specifier": "./microsoft-graph"
+          },
+          {
+            "from": "products/gastro-oceanica/app/apps/api/src/calendar/microsoft-graph.ts",
+            "to": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+            "kind": "projection"
+          }
+        ],
+        "componentDependencies": [
+          {
+            "kind": "import",
+            "componentIds": [
+              "core"
+            ],
+            "count": 2
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "infrastructure"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "plugin_sdk"
+            ],
+            "count": 1
+          }
+        ],
+        "unmappedDependencies": 0,
+        "publicContracts": {
+          "declarations": 5,
+          "types": 3,
+          "routes": 0,
+          "schemaDeclarations": 0,
+          "plugins": 0,
+          "declarationSample": [
+            {
+              "file": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+              "kind": "type",
+              "name": "MicrosoftCapability",
+              "line": 11
+            },
+            {
+              "file": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+              "kind": "type",
+              "name": "MicrosoftTokens",
+              "line": 19
+            },
+            {
+              "file": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+              "kind": "type",
+              "name": "MicrosoftConnection",
+              "line": 22
+            },
+            {
+              "file": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+              "kind": "class",
+              "name": "MicrosoftGraphError",
+              "line": 35
+            },
+            {
+              "file": "packages/orbit-core/src/calendar/microsoft-graph.ts",
+              "kind": "class",
+              "name": "MicrosoftGraphClient",
+              "line": 90
+            }
+          ],
+          "routeSample": [],
+          "schemaSample": [],
+          "pluginSample": []
+        },
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
+      },
       "incoming": [],
       "outgoing": [
         "integration_collector"
@@ -17567,8 +18473,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -17696,8 +18602,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -17853,8 +18759,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -18010,8 +18916,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -18179,8 +19085,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "telemetry",
@@ -18507,8 +19413,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "oam",
@@ -18579,10 +19485,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "products/gastro-oceanica/app",
-        "files": 842,
-        "outgoing": 627,
+        "files": 847,
+        "outgoing": 632,
         "incoming": 51,
-        "internal": 1650,
+        "internal": 1658,
         "outgoingSample": [
           {
             "from": "products/gastro-oceanica/app/apps/api/core-version.json",
@@ -18660,10 +19566,10 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2451,
-          "types": 587,
+          "declarations": 2460,
+          "types": 591,
           "routes": 490,
-          "schemaDeclarations": 769,
+          "schemaDeclarations": 776,
           "plugins": 58,
           "declarationSample": [
             {
@@ -18830,8 +19736,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "plugins",
@@ -18842,6 +19748,7 @@
         "dashboard"
       ],
       "validationEvidence": [
+        "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json",
         "Data Doc/GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
@@ -18855,6 +19762,10 @@
         {
           "kind": "source-inventory",
           "reference": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -18933,10 +19844,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "products/rumo/app",
-        "files": 902,
-        "outgoing": 673,
+        "files": 903,
+        "outgoing": 674,
         "incoming": 54,
-        "internal": 1813,
+        "internal": 1818,
         "outgoingSample": [
           {
             "from": "products/rumo/app/apps/api/core-version.json",
@@ -19014,10 +19925,10 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2644,
-          "types": 638,
+          "declarations": 2647,
+          "types": 639,
           "routes": 546,
-          "schemaDeclarations": 863,
+          "schemaDeclarations": 867,
           "plugins": 62,
           "declarationSample": [
             {
@@ -19206,8 +20117,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "plugins",
@@ -19225,6 +20136,7 @@
         "rumo_marketplace"
       ],
       "validationEvidence": [
+        "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json",
         "Data Doc/GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
@@ -19242,6 +20154,10 @@
         {
           "kind": "source-inventory",
           "reference": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -19598,8 +20514,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "plugins",
@@ -19670,7 +20586,7 @@
       "codeDependencyEvidence": {
         "source": "products/rumo/app/apps/api/src/plugins/rumo-olx",
         "files": 11,
-        "outgoing": 27,
+        "outgoing": 28,
         "incoming": 14,
         "internal": 12,
         "outgoingSample": [
@@ -19757,7 +20673,7 @@
             "componentIds": [
               "plugin_sdk"
             ],
-            "count": 4
+            "count": 5
           },
           {
             "kind": "import",
@@ -19824,7 +20740,7 @@
               "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts",
               "kind": "class",
               "name": "RumoOlxBrowserAdapter",
-              "line": 16
+              "line": 17
             }
           ],
           "routeSample": [
@@ -19896,8 +20812,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "plugins",
@@ -19961,8 +20877,8 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "forge/app/apps/api/sql/migrations",
-        "files": 166,
-        "outgoing": 40,
+        "files": 167,
+        "outgoing": 41,
         "incoming": 0,
         "internal": 0,
         "outgoingSample": [
@@ -19999,7 +20915,7 @@
           "declarations": 1,
           "types": 0,
           "routes": 0,
-          "schemaDeclarations": 783,
+          "schemaDeclarations": 787,
           "plugins": 0,
           "declarationSample": [
             {
@@ -20044,8 +20960,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "forge",
@@ -20104,8 +21020,8 @@
         "source": "forge/app/apps/api/src/plugins",
         "files": 166,
         "outgoing": 380,
-        "incoming": 136,
-        "internal": 182,
+        "incoming": 139,
+        "internal": 184,
         "outgoingSample": [
           {
             "from": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
@@ -20327,8 +21243,8 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 639,
-          "types": 145,
+          "declarations": 641,
+          "types": 146,
           "routes": 130,
           "schemaDeclarations": 0,
           "plugins": 53,
@@ -20478,8 +21394,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "trello",
@@ -20660,8 +21576,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -20721,7 +21637,7 @@
       "codeDependencyEvidence": {
         "source": "workspace/app/apps/api/src/main.ts",
         "files": 1,
-        "outgoing": 161,
+        "outgoing": 163,
         "incoming": 0,
         "internal": 0,
         "outgoingSample": [
@@ -20763,14 +21679,14 @@
             "componentIds": [
               "core"
             ],
-            "count": 68
+            "count": 65
           },
           {
             "kind": "import",
             "componentIds": [
               "plugin_sdk"
             ],
-            "count": 30
+            "count": 31
           },
           {
             "kind": "import",
@@ -20848,7 +21764,35 @@
           {
             "kind": "import",
             "componentIds": [
+              "google_authorization"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "google_calendar"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
               "infrastructure"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "integration_collector"
+            ],
+            "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "microsoft_graph"
             ],
             "count": 1
           },
@@ -20944,7 +21888,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "codexQueue",
-              "line": 904,
+              "line": 906,
               "method": "GET",
               "path": "/codex/queue"
             },
@@ -20952,7 +21896,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "reconcileRun",
-              "line": 909,
+              "line": 911,
               "method": "POST",
               "path": "/codex-ide/reconcile-run"
             },
@@ -20960,7 +21904,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "reconciliationRun",
-              "line": 914,
+              "line": 916,
               "method": "GET",
               "path": "/codex-ide/reconcile-run/:runId"
             },
@@ -20968,7 +21912,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "reconcileCodexCards",
-              "line": 920,
+              "line": 922,
               "method": "POST",
               "path": "/codex-ide/reconcile-cards"
             },
@@ -20976,7 +21920,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "codexReconciliations",
-              "line": 1014,
+              "line": 1016,
               "method": "GET",
               "path": "/codex-ide/reconciliations"
             }
@@ -20984,8 +21928,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "presentation"
@@ -21052,10 +21996,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "workspace/app/apps/api/src",
-        "files": 490,
-        "outgoing": 458,
+        "files": 493,
+        "outgoing": 461,
         "incoming": 33,
-        "internal": 1197,
+        "internal": 1205,
         "outgoingSample": [
           {
             "from": "workspace/app/apps/api/src/access/access-contract.spec.ts",
@@ -21133,8 +22077,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2083,
-          "types": 489,
+          "declarations": 2092,
+          "types": 493,
           "routes": 500,
           "schemaDeclarations": 0,
           "plugins": 58,
@@ -21294,8 +22238,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "api_layer"
@@ -21352,10 +22296,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "products/gastro-oceanica/app/apps/api/src",
-        "files": 479,
-        "outgoing": 453,
+        "files": 482,
+        "outgoing": 456,
         "incoming": 46,
-        "internal": 1171,
+        "internal": 1179,
         "outgoingSample": [
           {
             "from": "products/gastro-oceanica/app/apps/api/src/access/access-contract.spec.ts",
@@ -21433,8 +22377,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2027,
-          "types": 470,
+          "declarations": 2036,
+          "types": 474,
           "routes": 490,
           "schemaDeclarations": 0,
           "plugins": 58,
@@ -21572,8 +22516,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "use_cases"
@@ -21750,8 +22694,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "domain"
@@ -21820,7 +22764,7 @@
         "files": 520,
         "outgoing": 481,
         "incoming": 39,
-        "internal": 1326,
+        "internal": 1331,
         "outgoingSample": [
           {
             "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -21898,8 +22842,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2155,
-          "types": 494,
+          "declarations": 2158,
+          "types": 495,
           "routes": 487,
           "schemaDeclarations": 0,
           "plugins": 73,
@@ -22049,8 +22993,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "ports"
@@ -22218,8 +23162,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "adapters"
@@ -22425,8 +23369,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -22588,8 +23532,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -22733,8 +23677,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -23054,8 +23998,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -23217,8 +24161,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -23421,8 +24365,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "arp"
@@ -23624,8 +24568,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "agent_authorization"
@@ -23776,8 +24720,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "compactor"
@@ -23937,7 +24881,7 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 74,
+          "declarations": 75,
           "types": 16,
           "routes": 0,
           "schemaDeclarations": 0,
@@ -23978,8 +24922,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "independent_validation"
@@ -24126,8 +25070,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -24279,8 +25223,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -24420,8 +25364,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "oke"
@@ -24595,8 +25539,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [],
       "outgoing": [
@@ -24655,7 +25599,7 @@
         "files": 520,
         "outgoing": 481,
         "incoming": 39,
-        "internal": 1326,
+        "internal": 1331,
         "outgoingSample": [
           {
             "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -24733,8 +25677,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2181,
-          "types": 504,
+          "declarations": 2185,
+          "types": 505,
           "routes": 487,
           "schemaDeclarations": 0,
           "plugins": 70,
@@ -24884,8 +25828,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "core_events"
@@ -25055,8 +25999,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "telemetry"
@@ -25289,8 +26233,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "oam"
@@ -25455,8 +26399,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "oam"
@@ -25739,8 +26683,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "plugins"
@@ -25924,8 +26868,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "plugins"
@@ -26132,8 +27076,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "plugins",
@@ -26191,10 +27135,16 @@
       "codeDependencyEvidence": {
         "source": "forge/app/apps/api/src/plugins/external-project-spider",
         "files": 11,
-        "outgoing": 18,
+        "outgoing": 20,
         "incoming": 7,
         "internal": 9,
         "outgoingSample": [
+          {
+            "from": "forge/app/apps/api/src/plugins/external-project-spider/crawler.ts",
+            "to": "forge/app/apps/api/src/plugins/integration-observation.ts",
+            "kind": "import",
+            "specifier": "../integration-observation"
+          },
           {
             "from": "forge/app/apps/api/src/plugins/external-project-spider/crawler.ts",
             "to": "forge/app/apps/api/src/secure-https-target.ts",
@@ -26217,12 +27167,6 @@
             "to": "forge/app/apps/api/src/plugins/core-compatibility.ts",
             "kind": "import",
             "specifier": "../core-compatibility"
-          },
-          {
-            "from": "forge/app/apps/api/src/plugins/external-project-spider/definition.ts",
-            "to": "forge/app/apps/api/src/plugins/sdk.ts",
-            "kind": "import",
-            "specifier": "../sdk"
           }
         ],
         "incomingSample": [
@@ -26263,7 +27207,7 @@
             "componentIds": [
               "plugin_sdk"
             ],
-            "count": 5
+            "count": 7
           },
           {
             "kind": "import",
@@ -26315,31 +27259,31 @@
               "file": "forge/app/apps/api/src/plugins/external-project-spider/crawler.ts",
               "kind": "variable",
               "name": "MAX_SPIDER_DEPTH",
-              "line": 7
-            },
-            {
-              "file": "forge/app/apps/api/src/plugins/external-project-spider/crawler.ts",
-              "kind": "variable",
-              "name": "MAX_SPIDER_PAGES",
               "line": 8
             },
             {
               "file": "forge/app/apps/api/src/plugins/external-project-spider/crawler.ts",
               "kind": "variable",
-              "name": "MAX_SPIDER_BYTES_PER_PAGE",
+              "name": "MAX_SPIDER_PAGES",
               "line": 9
             },
             {
               "file": "forge/app/apps/api/src/plugins/external-project-spider/crawler.ts",
               "kind": "variable",
-              "name": "MAX_SPIDER_TEXT_CHARS",
+              "name": "MAX_SPIDER_BYTES_PER_PAGE",
               "line": 10
             },
             {
               "file": "forge/app/apps/api/src/plugins/external-project-spider/crawler.ts",
               "kind": "variable",
-              "name": "MAX_SPIDER_REDIRECTS",
+              "name": "MAX_SPIDER_TEXT_CHARS",
               "line": 11
+            },
+            {
+              "file": "forge/app/apps/api/src/plugins/external-project-spider/crawler.ts",
+              "kind": "variable",
+              "name": "MAX_SPIDER_REDIRECTS",
+              "line": 12
             }
           ],
           "routeSample": [
@@ -26431,8 +27375,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "plugins"
@@ -26647,8 +27591,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "rumo"
@@ -26831,8 +27775,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "rumo"
@@ -27178,8 +28122,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "rumo"
@@ -27355,8 +28299,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "rumo",
@@ -27547,8 +28491,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "rumo",
@@ -27597,7 +28541,7 @@
       "ownership": {
         "module": "@orbit/prompts-source",
         "source": "packages/orbit-prompts/src/operational-agents.ts",
-        "version": "1.0.37",
+        "version": "1.0.40",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -27791,8 +28735,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "workspace",
@@ -28001,8 +28945,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "operational_agents"
@@ -28129,8 +29073,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "operational_agents"
@@ -28352,8 +29296,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "rumo_marketplace"
@@ -28504,8 +29448,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "olx_controller"
@@ -28689,8 +29633,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "olx_ledger"
@@ -28751,7 +29695,7 @@
       "codeDependencyEvidence": {
         "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts",
         "files": 1,
-        "outgoing": 4,
+        "outgoing": 5,
         "incoming": 1,
         "internal": 0,
         "outgoingSample": [
@@ -28766,6 +29710,12 @@
             "to": "products/rumo/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts",
             "kind": "import",
             "specifier": "../external-project-spider/secure-web-request"
+          },
+          {
+            "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts",
+            "to": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+            "kind": "import",
+            "specifier": "../integration-observation"
           },
           {
             "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts",
@@ -28817,6 +29767,13 @@
               "olx_worker"
             ],
             "count": 1
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "plugin_sdk"
+            ],
+            "count": 1
           }
         ],
         "unmappedDependencies": 0,
@@ -28831,15 +29788,15 @@
               "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts",
               "kind": "class",
               "name": "RumoOlxBrowserAdapter",
-              "line": 16
+              "line": 17
             }
           ],
           "routeSample": [],
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "olx_worker"
@@ -28996,8 +29953,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "olx_browser"
@@ -29119,8 +30076,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "olx_worker"
@@ -29275,8 +30232,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "olx_https"
@@ -29434,8 +30391,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "olx_controller"
@@ -29578,8 +30535,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "olx_controller"
@@ -29735,8 +30692,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "olx_chat"
@@ -29890,8 +30847,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T09:00:51.275522+00:00",
-        "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3"
+        "capturedAt": "2026-12-19T09:19:25.597852+00:00",
+        "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda"
       },
       "incoming": [
         "olx_webhook",
@@ -34589,40 +35546,40 @@
     }
   ],
   "dependencyAudit": {
-    "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3",
+    "sourceFingerprint": "19868662862ac5f21fe51ea08793385fa31fa145e63a63db2372db5d9867afda",
     "evidence": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json",
     "sourceCycles": 0,
     "eagerCycles": 0,
     "layerViolations": 0,
     "responsibilityCoverage": {
-      "classified": 2915,
+      "classified": 2928,
       "unclassified": 1359,
       "roles": {
-        "infrastructure": 816,
+        "infrastructure": 825,
         "ports": 125,
         "domain": 90,
         "declarations": 59,
-        "adapters": 126,
+        "adapters": 128,
         "application": 69,
         "api": 24,
-        "test": 821,
+        "test": 823,
         "presentation": 711,
         "engineering": 74
       },
       "authorities": {
-        "reviewed-source-role": 606,
+        "reviewed-source-role": 610,
         "explicit-type-module": 23,
         "forwarding-source-role": 5,
         "declared-directory": 10,
         "controller-entrypoint": 24,
         "typescript-declaration": 27,
-        "test-source-convention": 821,
+        "test-source-convention": 823,
         "framework-view-source": 567,
         "stylesheet-source": 7,
         "reviewed-data-source": 1,
         "development-tool-source": 74,
         "architecture-registry-projection": 1,
-        "database-migration-source": 726,
+        "database-migration-source": 733,
         "version-contract-metadata": 5,
         "reviewed-host-process": 10,
         "database-schema-source": 8

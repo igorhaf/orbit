@@ -741,6 +741,17 @@
       "evidence": [
         "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "shared-prompt-board-configuration-sites",
+      "scope": "Operação de configuração de IA do quadro que tinha a mesma implementação em quatro fachadas e agora usa uma fonte canônica e projeções verificadas.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 4,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json"
+      ]
     }
   ]
 }

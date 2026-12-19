@@ -42,7 +42,7 @@
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-19T09:19:25.597852+00:00",
+  "updatedAt": "2026-12-19T09:33:40.328026+00:00",
   "mainItems": [
     {
       "id": "1",
@@ -58,7 +58,7 @@
       "status": "PARCIAL",
       "classification": "mixed",
       "reason": "Análise estática aproveitável, com interpretação de módulos mistos e refatoração contextual.",
-      "remaining": "1359 fontes físicas sem papel identificado, em 426 grupos distintos; nenhum nó sem fonte observada. Módulos de aplicação/persistência mistos, portas e adaptadores ainda exigem análise de responsabilidade. Dependências internas de CSS/Python fora da análise AST atual."
+      "remaining": "1354 fontes físicas sem papel identificado, em 425 grupos distintos; nenhum nó sem fonte observada. Módulos de aplicação/persistência mistos, portas e adaptadores ainda exigem análise de responsabilidade. Dependências internas de CSS/Python fora da análise AST atual."
     },
     {
       "id": "9",
@@ -134,7 +134,7 @@
       "status": "PARCIAL",
       "classification": "mixed",
       "reason": "Extração de wrappers local e homologação externa MCP histórica. Colaboração registrada e sequencial comprovada em fixture PostgreSQL; homologação externa pendente.",
-      "remaining": "Homologar MCP externo no fluxo histórico com dados sintéticos e autoridade de execução adequada. A composição contextual, retomada e admissão idempotente estão centralizadas e validadas em quatro hosts; rotinas genéricas de configuração de sessão/projeto das fachadas ainda requerem revisão final de desacoplamento."
+      "remaining": "Verificar fluxo histórico em provedor externo autorizado com transporte MCP, uso e recuperação observados. As especializações de autorização, montagem de contexto e roteamento próprias dos hosts seguem explicitadas nas fachadas; a configuração e a persistência genéricas foram centralizadas."
     },
     {
       "id": "48",

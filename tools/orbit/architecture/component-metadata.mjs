@@ -196,7 +196,7 @@ export const contractReferences = {
  router:['packages/orbit-core/src/execution/model-router.ts'],
  controlled_recovery:['packages/orbit-core/src/execution/execution-recovery.ts','packages/orbit-core/src/execution/execution.service.ts','packages/orbit-core/src/execution/execution-decision.ts','packages/orbit-core/src/execution/forge-run-contract.ts','packages/orbit-observability/src/contract.ts'],
  budget:['packages/orbit-core/src/execution/token-budget.ts'],
- prompt_engine:['packages/orbit-prompts/src/operational-agents.ts','packages/orbit-prompts/src/card-prompt-queue.ts','packages/orbit-prompts/src/card-prompt-store.ts','packages/orbit-prompts/src/card-prompt-context.ts','packages/orbit-prompts/src/card-prompt-execution.ts'],
+ prompt_engine:['packages/orbit-prompts/src/card-prompt-configuration.ts','packages/orbit-prompts/src/prompt-project-directories.ts','packages/orbit-prompts/src/operational-agents.ts','packages/orbit-prompts/src/card-prompt-queue.ts','packages/orbit-prompts/src/card-prompt-store.ts','packages/orbit-prompts/src/card-prompt-context.ts','packages/orbit-prompts/src/card-prompt-execution.ts'],
  registered_collaboration:['packages/orbit-prompts/src/card-prompt-collaboration.ts','packages/orbit-prompts/src/card-prompt-execution.ts','packages/orbit-core/src/execution/context-manifest.ts','packages/orbit-core/src/execution/token-budget.ts','packages/orbit-observability/src/contract.ts'],
  gate:['packages/orbit-core/src/git/integration-gate.ts','tools/orbit/integration-gate.mjs'],
  kr:['packages/orbit-core/src/execution/knowledge-record-contract.js','tools/orbit/architecture-run.mjs'],
@@ -208,6 +208,7 @@ export const contractReferences = {
 
 // These are references to specific recorded checks, not blanket validation of each component.
 export const validationGroups = [
+ [['prompt_engine','workspace','rumo','gastro'],'GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json'],
  [['integration_collector','google_calendar','google_authorization','microsoft_graph','spider','olx_https','olx_browser','telemetry','oam'],'GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json'],
  [['cards','workspace_cards','task_cards','market_cards'],'GOAL_004_REPORT.md'],
  [['cards','workspace_cards','task_cards','market_cards','rumo_tasks','rumo_marketplace','projection'], 'GOAL_001_CARDS_MODULAR_EVIDENCE.json'],

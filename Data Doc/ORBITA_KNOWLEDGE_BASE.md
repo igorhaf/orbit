@@ -1748,3 +1748,10 @@ Registro com 127 nós, 261 relações e 25 visões, 2915/4274 fontes classificad
 Trello, Pluggy, Google Calendar, autorização Google, Microsoft Graph, Spider e os transportes OLX publicam metadados de tentativas sem depender do OAM na lógica de negócio. Cada host mantém os recibos no seu banco. Forge agrega fontes assinadas e o Workspace permite filtrá-las. Navegador OLX registra estado e duração, com contadores próprios. Autorização omite volumes sensíveis. URLs, corpos e credenciais ficam fora dos recibos. Perdas por capacidade, invalidez, encerramento e escrituras sem confirmação são agregadas em registros idempotentes de 30 dias. Relatórios ainda em memória podem ser perdidos em encerramento abrupto.
 
 [Evidência](<GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json>) · [Recibo de conciliação](<GOAL_001_INTEGRATION_COVERAGE_KR_RECEIPT.json>).
+
+
+## GOAL 001 — Configuração e persistência do Prompt Engine (2026-12-19)
+
+As fachadas de Prompts compõem configuração transacional, histórico de Cards, anexos, perguntas, diagnóstico e adaptação de diretórios compartilhados. Defaults de usuário, quadro e Card são relidos sob lock para preservar patches independentes. A escrita e a atualização de etiquetas usam a mesma transação. As fachadas preservam a autoridade de acesso e as políticas de projeto. Workspace exige scaffold aprovado em products para novo projeto e protege os caminhos fixos. Gastro reaproveita a fila durável e conserva o bloqueio de ativação.
+
+[Evidência](<GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json>) · [Recibo](<GOAL_001_PROMPT_CONFIGURATION_KR_RECEIPT.json>).

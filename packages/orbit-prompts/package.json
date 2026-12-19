@@ -1,6 +1,6 @@
 {
   "name": "@orbit/prompts-source",
-  "version": "1.0.37",
+  "version": "1.0.40",
   "private": true,
   "description": "Session, history, deterministic tool selection and provider adapter contracts for Orbit prompts.",
   "files": [
@@ -69,21 +69,11 @@
       },
       {
         "source": "src/card-prompt-queue.ts",
-        "target": "apps/api/src/plugins/prompts/card-prompt-queue.ts",
-        "runtimes": [
-          "dev",
-          "prod",
-          "rumo"
-        ]
+        "target": "apps/api/src/plugins/prompts/card-prompt-queue.ts"
       },
       {
         "source": "src/card-prompt-queue.spec.ts",
-        "target": "apps/api/src/plugins/prompts/card-prompt-queue.spec.ts",
-        "runtimes": [
-          "dev",
-          "prod",
-          "rumo"
-        ]
+        "target": "apps/api/src/plugins/prompts/card-prompt-queue.spec.ts"
       },
       {
         "source": "src/card-prompt-material.ts",
@@ -198,6 +188,22 @@
       {
         "source": "src/card-prompt-store.spec.ts",
         "target": "apps/api/src/plugins/prompts/card-prompt-store.spec.ts"
+      },
+      {
+        "source": "src/card-prompt-configuration.ts",
+        "target": "apps/api/src/plugins/prompts/card-prompt-configuration.ts"
+      },
+      {
+        "source": "src/card-prompt-configuration.spec.ts",
+        "target": "apps/api/src/plugins/prompts/card-prompt-configuration.spec.ts"
+      },
+      {
+        "source": "src/prompt-project-directories.ts",
+        "target": "apps/api/src/plugins/prompts/prompt-project-directories.ts"
+      },
+      {
+        "source": "src/card-prompt-identity.ts",
+        "target": "apps/api/src/plugins/prompts/card-prompt-identity.ts"
       }
     ]
   }

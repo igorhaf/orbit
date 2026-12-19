@@ -1,21 +1,14 @@
+import {cardRevisionFreshnessSql} from '../../card-versions';
+import {diagnoseToolFailures,type ToolCommandActivity} from '../../tool-diagnostics';
 import type {PoolClient} from 'pg';
 import type {DatabasePort} from '../../database-port';
 import type {IsolatedCheckoutRequest} from '../../execution/isolated-checkout';
 
 type RejectPrompt=(message:string,status?:number)=>never;
-export type CardPromptEffort='low'|'medium'|'high'|'xhigh';
+import type {CardPromptEffort} from './card-prompt-identity';
+export {cardPromptRequestKey,commentPromptKeyPrefix,commentPromptRequestKey,type CardPromptEffort} from './card-prompt-identity';
 export type PendingCardPromptRun={id:string;user_id:string;project_id:string;model:string;effort:CardPromptEffort;codex_session_id:string|null;output:string;multiple_agents:boolean;checkout_request?:IsolatedCheckoutRequest|null};
 type ReplayedRun={id:string;project_id:string;model:string;effort:CardPromptEffort;status:string;multiple_agents:boolean};
-
-export const commentPromptKeyPrefix='orbit-comment:';
-export const commentPromptRequestKey=(commentId:string)=>`${commentPromptKeyPrefix}${commentId}`;
-
-export function cardPromptRequestKey(value:unknown,commentId:string|undefined,reject:RejectPrompt){
-  const key=commentId?commentPromptRequestKey(commentId):value;
-  if(key!==undefined&&(typeof key!=='string'||!key||key.length>150))return reject('Chave de execução inválida.');
-  if(!commentId&&typeof key==='string'&&key.startsWith(commentPromptKeyPrefix))return reject('Chave reservada para comentários.');
-  return key as string|undefined;
-}
 
 type OwnedReplayedRun=ReplayedRun&{user_id:string};
 const replaySql='SELECT id,project_id,model,effort,status,multiple_agents,user_id FROM card_ai_runs WHERE card_id=$1 AND request_key=$2';
@@ -85,4 +78,42 @@ export async function pendingCardPromptAnswer(db:Pick<DatabasePort,'one'>,input:
   if(!run)return reject('A execução não está aguardando resposta.',409);
   if(run.user_id!==userId)return reject('Somente o autor da execução pode responder.',403);
   return {instruction:answer.trim(),run};
+}
+
+
+export async function cardPromptImages(db:Pick<DatabasePort,'query'>,cardId:string){
+    const rows=await db.query<{name:string;mime_type:string;data:Buffer}>("SELECT name,mime_type,data FROM attachments WHERE card_id=$1 AND kind='file' AND mime_type IN ('image/png','image/jpeg','image/webp','image/gif','image/avif') AND data IS NOT NULL ORDER BY position,id LIMIT 10",[cardId]);
+    return rows.map(row=>({name:row.name,mimeType:row.mime_type,data:row.data}));
+  }
+
+export async function cardPromptHistory(db:Pick<DatabasePort,'query'>,cardId:string){return db.query(`SELECT r.id,r.project_id,r.model,r.effort,r.source,r.multiple_agents,r.summary,r.file_changes,r.activities,r.status,r.prompt,r.output,r.error,r.codex_session_id,COALESCE(r.started_at,r.created_at) AS started_at,r.finished_at,r.write_coordination,r.card_revision,r.finished_card_revision,c.card_revision AS current_card_revision,${cardRevisionFreshnessSql('r','c')} AS freshness FROM card_ai_runs r JOIN cards c ON c.id=r.card_id WHERE r.card_id=$1 ORDER BY r.created_at DESC LIMIT 20`,[cardId]);}
+
+export async function cardPromptToolDiagnostics(db:Pick<DatabasePort,'one'|'query'>,userId:string){
+    const [latest,failures]=await Promise.all([
+      db.one<{status:string;error:string|null;activities:ToolCommandActivity[]|null}>('SELECT status,error,activities FROM card_ai_runs WHERE user_id=$1 ORDER BY created_at DESC,id DESC LIMIT 1',[userId]),
+      db.query<{id:string;card_id:string;board_id:string;card_title:string;board_title:string;status:string;error:string|null;activities:ToolCommandActivity[]|null;created_at:string}>(`SELECT r.id,r.card_id,l.board_id,c.title AS card_title,b.title AS board_title,r.status,r.error,r.activities,r.created_at
+        FROM card_ai_runs r JOIN cards c ON c.id=r.card_id JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
+        WHERE r.user_id=$1 AND r.status='error' ORDER BY r.created_at DESC,r.id DESC`,[userId]),
+    ]);
+    const issues=failures.flatMap(run=>diagnoseToolFailures(run).map(problem=>({run_id:run.id,card_id:run.card_id,board_id:run.board_id,card_title:run.card_title,board_title:run.board_title,created_at:run.created_at,...problem})));
+    const status=latest&&['queued','running'].includes(latest.status)?'running':latest&&diagnoseToolFailures(latest).length?'error':'success';
+    return {status,issues};
+  }
+
+export async function waitingCardPromptAnswers(db:Pick<DatabasePort,'query'>,userId:string){
+    return db.query(`SELECT r.id,r.card_id,l.board_id,c.title AS card_title,r.output,r.created_at
+      FROM card_ai_runs r JOIN cards c ON c.id=r.card_id JOIN lists l ON l.id=c.list_id
+      JOIN board_members bm ON bm.board_id=l.board_id AND bm.user_id=$1
+      WHERE r.user_id=$1 AND r.status='waiting_answer' ORDER BY r.created_at,r.id`,[userId]);
+  }
+
+export const staleCardPromptMessage='A execução foi interrompida porque o processo responsável deixou de responder.';
+
+export async function recoverStaleCardPrompts(db:Pick<DatabasePort,'query'>){
+  return db.query<{id:string;card_id:string;user_id:string;board_id:string}>(`WITH expired AS (
+    UPDATE card_ai_runs SET status='error',error=$2,finished_at=now()
+    WHERE status IN ('queued','running') AND heartbeat_at < now()-$1::interval
+    RETURNING id,card_id,user_id
+  ) SELECT expired.id,expired.card_id,expired.user_id,l.board_id
+    FROM expired JOIN cards c ON c.id=expired.card_id JOIN lists l ON l.id=c.list_id`,['2 minutes',staleCardPromptMessage]);
 }

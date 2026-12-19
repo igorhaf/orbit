@@ -350,9 +350,5 @@ O pacote opcional Cards executa a edição genérica, posicionamento de espelhos
 
 Os rascunhos e diagnósticos documentais do OLX selecionam regras assistivas pertinentes da versão revisada do contrato e registram a origem e o conteúdo entregue por hash. A mudança do contrato restabelece automaticamente a política integral. As demais rotas preservam o contrato completo. Fontes packages/orbit-core/src/orbit-architecture-prompt.ts:87; packages/orbit-core/src/plugins/ai/codex-provider.ts:173; products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts:19.
 
-### ciclo-transacional-de-prompts
-
-A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional. Fontes packages/orbit-prompts/src/card-prompt-store.ts:35; packages/orbit-prompts/src/card-prompt-store.ts:81; packages/orbit-prompts/src/card-prompt-execution.ts:80; packages/orbit-prompts/src/card-prompt-execution.ts:119; packages/orbit-prompts/src/card-prompt-store.ts:24.
-
-Regras que precisam de nova revisão: financas-consultivas, orcamento-assistencia-textual, trello-escopo-e-criacao-incerta.
+Regras que precisam de nova revisão: financas-consultivas, orcamento-assistencia-textual, ciclo-transacional-de-prompts, trello-escopo-e-criacao-incerta.
 

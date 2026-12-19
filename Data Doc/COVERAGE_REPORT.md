@@ -87441,3 +87441,10 @@ Registro com 127 nós, 261 relações e 25 visões, 2915/4274 fontes classificad
 Cobertura de 57/67 requisitos principais (85,1%), 104/104 sub-requisitos e 22/22 fluxos integrados. Itens 42/43 avançaram na cobertura de Google, Microsoft, Spider, OLX e perdas do coletor. Foram aprovados 103 testes focais nos quatro produtos, quatro consultas de métricas com fixtures PostgreSQL e sete leituras autenticadas com fonte disponível e zero eventos de provedores. Gate Core aprovou sete comandos, 576 testes unitários, nove contratos de host e quatro omitidos. Typechecks e lints pertinentes passaram. Permanecem parciais atribuição de recursos por operação, retenção das demais fontes e validação externa condicionada.
 
 [Evidência](<GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json>) · [Recibo de conciliação](<GOAL_001_INTEGRATION_COVERAGE_KR_RECEIPT.json>).
+
+
+## GOAL 001 — Configuração e persistência do Prompt Engine (2026-12-19)
+
+O requisito 46 avançou com a extração de configuração e persistência. As suítes verificaram precedência de defaults, escrita concorrente, etiquetas, validade de projeto e política Workspace. O GET autenticado de projetos respondeu 200 em Forge, Workspace e Rumo. O Gastro conservou HTTP 409 para o plugin desativado. A lista real de projetos de IA do Workspace retornou vazia, e a política de produtos e projetos fixos foi provada com fixture de filesystem. Permanece pendente a homologação do provedor externo. Cobertura de 57/67 requisitos principais (85,1%), 104/104 sub-requisitos e 22/22 fluxos integrados.
+
+[Evidência](<GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json>) · [Recibo](<GOAL_001_PROMPT_CONFIGURATION_KR_RECEIPT.json>).

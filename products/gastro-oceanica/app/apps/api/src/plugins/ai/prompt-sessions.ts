@@ -1,6 +1,9 @@
+import {CardPromptQueue,type CommentReply} from '../prompts/card-prompt-queue';
+import {CardPromptConfiguration,effectiveCardPromptSettings,requireCommentPromptSettings,promptProjectName,promptUuid} from '../prompts/card-prompt-configuration';
+import {listPromptProjectDirectories,createPromptProjectDirectory,resolvePromptLocalPath} from '../prompts/prompt-project-directories';
 import {cardPromptSources,compileCardPromptContext,sharedPromptCompilationMatches} from '../prompts/card-prompt-context';
 import {runCardPromptExecution} from '../prompts/card-prompt-execution';
-import {admitCardPrompt,cancelCardPrompt,pendingCardPromptAnswer,cardPromptRequestKey,replayCardPrompt} from '../prompts/card-prompt-store';
+import {admitCardPrompt,cancelCardPrompt,pendingCardPromptAnswer,cardPromptRequestKey,replayCardPrompt,cardPromptImages,cardPromptHistory,cardPromptToolDiagnostics,waitingCardPromptAnswers,recoverStaleCardPrompts,staleCardPromptMessage} from '../prompts/card-prompt-store';
 import {newOperationalMemorySelection,operationalMemorySelection,retrieveOperationalMemory} from '../../execution/operational-memory';
 import {resolvePromptAgentSelection} from '../prompts/agent-selection';
 import {cardChecklistPrompt,cardConversationPrompt,cardExecutionGuidance,cardImagesPrompt,cardSummaryInstruction,cardDelegationGuidance,buildCardPrompt,type PromptChecklistRow,type PromptConversationRow} from '../prompts/card-prompt-material';
@@ -19,7 +22,6 @@ export {promptRunMultipleAgents} from '../../execution/prompt-run-mode';
 import {orbitArchitecturePrompt} from '../../orbit-architecture';
 import {relative as relativeContextPath} from 'node:path';
 import {captureIsolationRequest,validateIsolationRequest,IsolatedCheckoutRequest} from '../../execution/isolated-checkout';
-import {cardRevisionFreshnessSql} from '../../card-versions';
 import {CardLayoutsService} from '../../plugins/card-layouts';
 import { orbitDevelopmentGuidance } from '../../execution/development-policy';
 import { assertOrbitFields, orbitArchitecture, orbitContextRuntime } from '../../orbit-architecture';
@@ -28,209 +30,96 @@ import {validateProjectChecks} from '../../execution/project-checks';
 import {redact} from '../../execution/security';
 import { enforceCodexQuota } from '../../codex-limits';
 import { HttpException, Inject, Injectable, OnModuleDestroy, OnModuleInit, Optional } from '@nestjs/common';
-import { access, mkdir, realpath, stat, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { constants } from 'node:fs';
 import { randomUUID } from 'node:crypto';
-import { basename, dirname, isAbsolute, parse, resolve } from 'node:path';
-import { homedir } from 'node:os';
+import {resolve} from 'node:path';
 import { PoolClient } from 'pg';
 import { CodexAiService, CodexPromptImage } from '../../codex-ai';
 import { Db } from '../../db';
 import { cardContextsPrompt, linkedCardContexts } from '../../card-contexts';
 import { FeaturesService } from '../../features';
 import { OrbitEvents } from '../../orbit-events';
-import { diagnoseToolFailures, ToolCommandActivity } from '../../tool-diagnostics';
 import { ProjectRegistry } from '../../execution/project-registry';
 
 type Payload = Record<string, unknown>;
 type Effort = 'low'|'medium'|'high'|'xhigh';
 type CardContext = { workspace_id?:string; card_revision:number; id:string; title:string; description:string; ai_project_id:string|null; ai_model:string|null; ai_effort:Effort|null; ai_execution_mode:'planning'|'bypass'|'question'; ai_default_project_id:string|null; ai_default_model:string|null; ai_default_effort:Effort|null; project_ai_default_model:string|null; project_ai_default_effort:Effort|null; user_ai_default_model:string|null; user_ai_default_effort:Effort|null };
 type CommentSettings = {projectId:string;model:string;effort:Effort};
-type CommentJob = {comment_id:string;card_id:string;user_id:string;project_id:string;model:string;effort:Effort};
-type CommentReply = CommentJob & {authorLabel:string};
 const fail=(message:string,status=400):never=>{throw new HttpException({message},status)};
 const errorMessage=(error:unknown)=>{
   if(error instanceof HttpException){const response=error.getResponse();if(typeof response==='string')return response;if(response&&typeof response==='object'&&'message'in response)return String((response as {message:unknown}).message);}
   return error instanceof Error?error.message:'O GPT não conseguiu concluir a solicitação.';
 };
-const uuid=(value:unknown,label:string):string=>{if(typeof value!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value))fail(`${label} inválido.`);return value as string;};
-const selectedModel=(value:unknown):string=>{if(typeof value!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/.test(value))fail('Modelo inválido.');return value as string;};
-const selectedEffort=(value:unknown):Effort=>{if(value!=='low'&&value!=='medium'&&value!=='high'&&value!=='xhigh')fail('Esforço inválido.');return value as Effort;};
-const has=(body:Payload,key:string)=>Object.prototype.hasOwnProperty.call(body,key);
-// Heartbeats run every five seconds. Two minutes tolerate temporary process or
-// database stalls without leaving genuinely abandoned runs stuck indefinitely.
-const staleRunAfter='2 minutes';
 
 @Injectable()
 export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
-  private commentQueueWorkers=new Map<string,Promise<void>>();
-  private staleRunTimer:ReturnType<typeof setInterval>|null=null;
+  private readonly configuration:CardPromptConfiguration;
+  private readonly commentQueue:CardPromptQueue;
   private readonly workerId=`${process.env.ORBIT_ENV||'main'}:${process.pid}:${randomUUID()}`;
-  constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(CodexAiService) private codex:CodexAiService,@Inject(OrbitEvents) private events:OrbitEvents,@Optional() @Inject(ProjectRegistry) private projectRegistry?:ProjectRegistry,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(PluginRegistry) private pluginRegistry?:PluginRegistry){}
+  constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(CodexAiService) private codex:CodexAiService,@Inject(OrbitEvents) private events:OrbitEvents,@Optional() @Inject(ProjectRegistry) private projectRegistry?:ProjectRegistry,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(PluginRegistry) private pluginRegistry?:PluginRegistry){
+    this.configuration=new CardPromptConfiguration(this.db,fail);
+    this.commentQueue=new CardPromptQueue(this.db,{
+      available:()=>this.codex.isAvailable()&&(!this.pluginRegistry||this.pluginRegistry.isEnabled('prompts')),
+      providerAvailable:()=>this.codex.isAvailable(),
+      quota:()=>this.quota(),recoverStaleRuns:()=>this.recoverStaleRuns(),
+      execute:(job,instruction)=>this.execute(job.card_id,job.user_id,{instruction},job),
+      commentChanged:async(cardId,userId)=>this.events.commentChanged((await this.card(cardId,userId)).boardId,cardId),
+      errorMessage,reportError:error=>console.error('Não foi possível atualizar a fila de comentários do GPT.',error),
+    });
+  }
   private traceContextAvailable(){if(!this.projectRegistry||!this.pluginRegistry)fail('O host precisa fornecer os registries de projeto e plugins para capturar o contexto.',409);return true;}
   private async quota(){return enforceCodexQuota(this.db)}
-  private async member(boardId:string,userId:string){if(!await this.db.one('SELECT board_id FROM board_members WHERE board_id=$1 AND user_id=$2',[boardId,userId]))fail('Quadro não encontrado.',404);}
-  async onModuleInit(){
-    if(String(orbitContextRuntime)==='gastro-oceanica')return;
-    this.staleRunTimer=setInterval(()=>void this.maintainAiQueues().catch(error=>console.error('Não foi possível atualizar as filas de IA.',error)),5_000);
-    this.staleRunTimer.unref();
-    if(!this.codex.isAvailable())return;
-    await this.db.query("UPDATE card_ai_comment_jobs SET status='queued',started_at=NULL,error=NULL WHERE status='running' AND answer_comment_id IS NULL");
-    await this.maintainAiQueues();
-  }
-  private async maintainAiQueues(){
-    if(String(orbitContextRuntime)==='gastro-oceanica')return;
-    if(!this.codex.isAvailable())return;
-    await this.quota();
-    await this.recoverStaleRuns();
-    const queued=await this.db.query<{card_id:string}>('SELECT DISTINCT card_id FROM card_ai_comment_jobs WHERE status=$1',['queued']);
-    for(const job of queued)void this.drainCommentQueue(job.card_id).catch((error:unknown)=>console.error('Não foi possível retomar a fila de comentários do GPT.',error));
-  }
+  async onModuleInit(){if(String(orbitContextRuntime)!=='gastro-oceanica')await this.commentQueue.start();}
   async onModuleDestroy(){
-    if(this.staleRunTimer)clearInterval(this.staleRunTimer);
+    await this.commentQueue.stop();
     if(!this.codex.isAvailable())return;
     await this.db.query("UPDATE card_ai_runs SET status='error',error='A execução foi interrompida porque o servidor foi reiniciado.',finished_at=now() WHERE worker_id=$1 AND status IN ('queued','running')",[this.workerId]).catch(()=>undefined);
   }
   private async recoverStaleRuns(){
-    const stale=await this.db.query<{id:string;card_id:string;user_id:string;board_id:string;title:string}>(`WITH expired AS (
-      UPDATE card_ai_runs SET status='error',error='A execução foi interrompida porque o processo responsável deixou de responder.',finished_at=now()
-      WHERE status IN ('queued','running') AND heartbeat_at < now()-$1::interval
-      RETURNING id,card_id,user_id
-    )
-    SELECT expired.id,expired.card_id,expired.user_id,l.board_id,c.title
-    FROM expired JOIN cards c ON c.id=expired.card_id JOIN lists l ON l.id=c.list_id`,[staleRunAfter]);
-    for(const run of stale){
-      const message='A execução foi interrompida porque o processo responsável deixou de responder.';
-      try{await this.features.notify(run.user_id,run.board_id,run.card_id,'prompt_execution','Falha no prompt',message)}catch(error){console.error('Não foi possível notificar sobre uma execução de prompt interrompida.',error)}
-      this.events.promptProgress(run.board_id,run.card_id,{runId:run.id,status:'error',message});
+    for(const run of await recoverStaleCardPrompts(this.db)){
+      try{await this.features.notify(run.user_id,run.board_id,run.card_id,'prompt_execution','Falha no prompt',staleCardPromptMessage);}
+      catch(error){console.error('Não foi possível notificar sobre uma execução de prompt interrompida.',error);}
+      this.events.promptProgress(run.board_id,run.card_id,{runId:run.id,status:'error',message:staleCardPromptMessage});
     }
   }
   models(){return this.codex.models();}
-  async updateGlobal(userId:string,body:Payload){
-    const current=await this.db.one<{ai_default_model:string|null;ai_default_effort:Effort|null}>('SELECT ai_default_model,ai_default_effort FROM users WHERE id=$1',[userId]);
-    if(!current)fail('Conta não encontrada.',404);
-    const existing=current as {ai_default_model:string|null;ai_default_effort:Effort|null};
-    const model=!has(body,'ai_default_model')?existing.ai_default_model:body.ai_default_model===null||body.ai_default_model===''?null:selectedModel(body.ai_default_model);
-    const effort=!has(body,'ai_default_effort')?existing.ai_default_effort:body.ai_default_effort===null||body.ai_default_effort===''?null:selectedEffort(body.ai_default_effort);
-    return this.db.one('UPDATE users SET ai_default_model=$2,ai_default_effort=$3 WHERE id=$1 RETURNING ai_default_model,ai_default_effort',[userId,model,effort]);
-  }
-  async globalSettings(userId:string){return this.db.one<{ai_default_model:string|null;ai_default_effort:Effort|null}>('SELECT ai_default_model,ai_default_effort FROM users WHERE id=$1',[userId]);}
+  updateGlobal(userId:string,body:Payload){return this.configuration.updateGlobal(userId,body);}
+  globalSettings(userId:string){return this.configuration.globalSettings(userId);}
   async updateProject(userId:string,id:string,body:Payload){
-    const projectId=uuid(id,'Projeto');
-    const current=await this.db.one<{name:string;local_path:string;ai_default_model:string|null;ai_default_effort:Effort|null;is_internal_orbit:boolean}>('SELECT name,local_path,ai_default_model,ai_default_effort,is_internal_orbit FROM ai_projects WHERE id=$1 AND owner_id=$2',[projectId,userId]);
-    if(!current)fail('Projeto não encontrado.',404);
-    const existing=current as {name:string;local_path:string;ai_default_model:string|null;ai_default_effort:Effort|null;is_internal_orbit:boolean};
-    const rawName=body.name;const name=rawName===undefined?existing.name:typeof rawName==='string'&&rawName.trim()&&rawName.trim().length<=120?rawName.trim():fail('Nome inválido.');
-    const localPath=body.local_path===undefined?existing.local_path:await this.localPath(body.local_path);
-    if(body.local_path!==undefined&&localPath!==existing.local_path&&await this.db.one('SELECT id FROM ai_projects WHERE owner_id=$1 AND local_path=$2 AND id<>$3',[userId,localPath,projectId]))fail('Esta pasta já está cadastrada como projeto.',409);
-    const isRoot=Boolean(await this.features.access?.isRootForAuthorization(userId));
-    if(has(body,'is_internal_orbit')&&!isRoot)fail('Somente o usuário root pode classificar um projeto como Orbita interno.',403);
-    const isInternalOrbit=has(body,'is_internal_orbit')?body.is_internal_orbit===true:existing.is_internal_orbit;
-    const model=!has(body,'ai_default_model')?existing.ai_default_model:body.ai_default_model===null||body.ai_default_model===''?null:selectedModel(body.ai_default_model);
-    const effort=!has(body,'ai_default_effort')?existing.ai_default_effort:body.ai_default_effort===null||body.ai_default_effort===''?null:selectedEffort(body.ai_default_effort);
-    const updated=await this.db.one<{local_path:string}>('UPDATE ai_projects SET name=$3,local_path=$4,ai_default_model=$5,ai_default_effort=$6,is_internal_orbit=$7,updated_at=now() WHERE id=$1 AND owner_id=$2 RETURNING id,name,local_path,ai_default_model,ai_default_effort,created_at,updated_at,is_internal_orbit',[projectId,userId,name,localPath,model,effort,isInternalOrbit]);
-    return updated?this.exposeProjectPath(updated):updated;
+    return this.configuration.updateProject(userId,id,body,{
+      localPath:value=>this.localPath(value),
+      isRoot:async()=>Boolean(await this.features.access?.isRootForAuthorization(userId)),
+    });
   }
-  private exposeProjectPath<T extends {local_path:string}>(project:T):T{return {...project};}
   async projects(userId:string){
     const root=Boolean(await this.features.access?.isRootForAuthorization(userId));const shared=await this.features.access?.sharedResources(userId,'projects')||[];
-    const projects=await this.db.query<{local_path:string}>('SELECT id,name,local_path,ai_default_model,ai_default_effort,created_at,updated_at,is_internal_orbit FROM ai_projects WHERE (owner_id=$1 OR id=ANY($2::uuid[]) OR $3) ORDER BY is_internal_orbit DESC,name',[userId,shared,root]);
-    return projects.map(project=>this.exposeProjectPath(project));
+    const projects=await this.configuration.projects(userId,shared,root);
+    return projects;
   }
   async executionProjects(userId:string){return this.projects(userId);}
-  private async descriptionImages(cardId:string):Promise<CodexPromptImage[]>{
-    const rows=await this.db.query<{name:string;mime_type:string;data:Buffer}>("SELECT name,mime_type,data FROM attachments WHERE card_id=$1 AND kind='file' AND mime_type IN ('image/png','image/jpeg','image/webp','image/gif','image/avif') AND data IS NOT NULL ORDER BY position,id LIMIT 10",[cardId]);
-    return rows.map(row=>({name:row.name,mimeType:row.mime_type,data:row.data}));
-  }
-  async projectDirectories(input?:string){
-    const directory=resolve(typeof input==='string'&&input.trim()?input:homedir());
-    const entries=await readdir(directory,{withFileTypes:true}).catch(error=>{const code=(error as NodeJS.ErrnoException).code;if(code==='EACCES'||code==='EPERM')fail('A Orbita não tem permissão para listar esta pasta.',403);if(code==='ENOTDIR')fail('O caminho informado não é uma pasta.');if(code==='ENOENT')fail('Esta pasta não existe.',404);return fail('Não foi possível listar esta pasta.',400);});
-    const folders=entries.filter(entry=>entry.isDirectory()).map(entry=>({name:entry.name,path:resolve(directory,entry.name)})).sort((a,b)=>a.name.localeCompare(b.name));
-    const parentDirectory=dirname(directory)===directory?null:dirname(directory);
-    return {path:directory,parent:parentDirectory,name:basename(directory)||directory,folders};
-  }
-  async createProjectDirectory(input:Payload){
-    const parent=resolve(typeof input.path==='string'&&input.path.trim()?input.path:homedir());
-    const name=typeof input.name==='string'?input.name.trim():'';
-    if(!name||name==='.'||name==='..'||name.includes('/')||name.includes('\\')||name.length>120)fail('Informe um nome de pasta válido.');
-    try { await stat(parent); } catch(error) { if((error as NodeJS.ErrnoException).code==='ENOENT')fail('A pasta atual não existe.',404); throw error; }
-    const target=resolve(parent,name);
-    try { await mkdir(target); } catch(error){const code=(error as NodeJS.ErrnoException).code;if(code==='EEXIST')fail('Já existe uma pasta com esse nome.',409);if(code==='EACCES'||code==='EPERM')fail('A Orbita não tem permissão para criar essa pasta.');fail('Não foi possível criar a pasta.');}
-    return {path:target};
-  }
-  private async localPath(value:unknown,createIfMissing=false):Promise<string>{
-    if(typeof value!=='string'||!value.trim()||value.length>2000||!isAbsolute(value))fail('Informe uma pasta local absoluta.');
-    const requested=resolve(value as string);
-    if(requested===parse(requested).root)fail('Não é permitido usar a raiz do sistema como projeto.');
-    const supplied=requested;
-    if(supplied===parse(supplied).root)fail('Não é permitido usar a raiz do sistema como projeto.');
-    if(createIfMissing){
-      try { await mkdir(supplied,{recursive:true}); }
-      catch(error){const code=(error as NodeJS.ErrnoException).code;if(code==='EACCES'||code==='EPERM')fail('A Orbita não tem permissão para criar essa pasta.');if(code==='ENOTDIR'||code==='EEXIST')fail('O caminho informado contém um item que não é pasta.');fail('Não foi possível criar a pasta neste caminho.');}
-    }
-    let canonical='';
-    try {
-      canonical=await realpath(supplied);
-      const info=await stat(canonical);
-      if(!info.isDirectory())fail('O caminho informado não é uma pasta.');
-      await access(canonical,constants.R_OK|constants.W_OK|constants.X_OK);
-    } catch(error){
-      if(error instanceof HttpException)throw error;
-      const code=(error as NodeJS.ErrnoException).code;
-      if(code==='ENOENT'&&!createIfMissing){
-        throw new HttpException({code:'PROJECT_DIRECTORY_MISSING',message:`A pasta “${supplied}” não existe. Deseja criá-la?`},409);
-      }
-      if(code==='EACCES'||code==='EPERM')fail('A Orbita não tem permissão para acessar ou gravar nessa pasta.');
-      if(code==='ENOTDIR')fail('O caminho informado contém um item que não é pasta.');
-      fail('A pasta local não existe ou não está acessível.');
-    }
-    if(canonical===parse(canonical).root)fail('Não é permitido usar a raiz do sistema como projeto.');
-    return canonical;
-  }
+  private descriptionImages(cardId:string):Promise<CodexPromptImage[]>{return cardPromptImages(this.db,cardId);}
+  projectDirectories(input?:string){return listPromptProjectDirectories(input);}
+  createProjectDirectory(body:Payload){return createPromptProjectDirectory(body);}
+  private localPath(value:unknown,createIfMissing=false){return resolvePromptLocalPath(value,createIfMissing);}
   async createProject(userId:string,body:Payload){
-    const rawName=body.name;if(typeof rawName!=='string'||!rawName.trim()||rawName.trim().length>120)fail('Nome inválido.');const name=rawName as string;
-    const localPath=await this.localPath(body.local_path,body.create_directory===true);
-    const isInternalOrbit=body.is_internal_orbit===true;
+    const name=promptProjectName(body.name,fail);
+    const internal=body.is_internal_orbit===true;
     if(body.is_internal_orbit!==undefined&&typeof body.is_internal_orbit!=='boolean')fail('A classificação de projeto interno é inválida.');
-    if(isInternalOrbit&&!await this.features.access?.isRootForAuthorization(userId))fail('Somente o usuário root pode classificar um projeto como Orbita interno.',403);
-    const project=await this.db.one<{local_path:string}>('INSERT INTO ai_projects(owner_id,name,local_path,is_internal_orbit) VALUES($1,$2,$3,$4) ON CONFLICT(owner_id,local_path) DO NOTHING RETURNING id,name,local_path,ai_default_model,ai_default_effort,created_at,updated_at,is_internal_orbit',[userId,name.trim(),localPath,isInternalOrbit]);
-    if(!project)throw new HttpException({message:'Esta pasta já está cadastrada como projeto.'},409);
-    return this.exposeProjectPath(project);
+    if(internal&&!await this.features.access?.isRootForAuthorization(userId))fail('Somente o usuário root pode classificar um projeto como Orbita interno.',403);
+    const localPath=await this.localPath(body.local_path,body.create_directory===true);
+    return this.configuration.createProject(userId,{name,localPath,internal});
   }
-  async deleteProject(userId:string,id:string){const project=await this.db.one('DELETE FROM ai_projects WHERE id=$1 AND owner_id=$2 RETURNING id',[uuid(id,'Projeto'),userId]);if(!project)fail('Projeto não encontrado.',404);return {ok:true};}
+  deleteProject(userId:string,id:string){return this.configuration.deleteProject(userId,id);}
   async updateBoard(boardId:string,userId:string,body:Payload){
-    await this.features.member(boardId,userId);const member=await this.db.one<{role:string}>('SELECT role FROM board_members WHERE board_id=$1 AND user_id=$2',[boardId,userId]);if(!member||member.role!=='owner')fail('Apenas o proprietário pode configurar a IA do quadro.',403);
-    const board=await this.db.one<{ai_default_project_id:string|null;ai_default_model:string|null;ai_default_effort:Effort|null}>('SELECT ai_default_project_id,ai_default_model,ai_default_effort FROM boards WHERE id=$1',[boardId]);
-    if(!board)fail('Quadro não encontrado.',404);const current=board as {ai_default_project_id:string|null;ai_default_model:string|null;ai_default_effort:Effort|null};
-    const rawProject=body.ai_default_project_id;
-    const projectId=rawProject===undefined?current.ai_default_project_id:rawProject===null||rawProject===''?null:uuid(rawProject,'Projeto');
-    if(projectId&&!await this.db.one('SELECT id FROM ai_projects WHERE id=$1 AND owner_id=$2',[projectId,userId]))fail('Projeto não encontrado.',404);
-    const model=!has(body,'ai_default_model')?current.ai_default_model:body.ai_default_model===null||body.ai_default_model===''?null:selectedModel(body.ai_default_model);
-    const effort=!has(body,'ai_default_effort')?current.ai_default_effort:body.ai_default_effort===null||body.ai_default_effort===''?null:selectedEffort(body.ai_default_effort);
-    const client=await this.db.pool.connect();
-    try{
-      await client.query('BEGIN');
-      const updated=(await client.query('UPDATE boards SET ai_default_project_id=$2,ai_default_model=$3,ai_default_effort=$4 WHERE id=$1 RETURNING ai_default_project_id,ai_default_model,ai_default_effort',[boardId,projectId,model,effort])).rows[0];
-      await client.query(`DELETE FROM card_labels cl USING cards c,lists l,labels label
-        WHERE cl.card_id=c.id AND c.list_id=l.id AND cl.label_id=label.id AND l.board_id=$1 AND c.ai_project_id IS NULL
-          AND EXISTS(SELECT 1 FROM ai_projects project WHERE project.owner_id=$2 AND project.name=label.name)`,[boardId,userId]);
-      if(projectId){
-        const project=(await client.query<{name:string}>('SELECT name FROM ai_projects WHERE id=$1',[projectId])).rows[0];
-        const existing=(await client.query<{id:string}>('SELECT id FROM labels WHERE board_id=$1 AND name=$2 LIMIT 1',[boardId,project.name])).rows[0];
-        const labelId=existing?.id||(await client.query<{id:string}>('INSERT INTO labels(board_id,name,color) VALUES($1,$2,$3) RETURNING id',[boardId,project.name,'green_dark'])).rows[0].id;
-        await client.query('INSERT INTO card_labels(card_id,label_id) SELECT c.id,$2 FROM cards c JOIN lists l ON l.id=c.list_id WHERE l.board_id=$1 AND c.ai_project_id IS NULL AND c.archived_at IS NULL ON CONFLICT DO NOTHING',[boardId,labelId]);
-      }
-      await client.query('COMMIT');
-      return updated;
-    }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
+    await this.features.member(boardId,userId);
+    return this.configuration.updateBoard(boardId,userId,body);
   }
   private async card(cardId:string,userId:string):Promise<{boardId:string;card:CardContext}>{
     const boardId=await this.features.cardBoard(cardId,userId);
     const card=await this.db.one<CardContext>('SELECT c.id,b.workspace_id,c.card_revision,c.title,c.description,c.ai_project_id,c.ai_model,c.ai_effort,c.ai_execution_mode,b.ai_default_project_id,b.ai_default_model,b.ai_default_effort,p.ai_default_model AS project_ai_default_model,p.ai_default_effort AS project_ai_default_effort,u.ai_default_model AS user_ai_default_model,u.ai_default_effort AS user_ai_default_effort FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN users u ON u.id=$2 LEFT JOIN ai_projects p ON p.id=COALESCE(c.ai_project_id,b.ai_default_project_id) WHERE c.id=$1',[cardId,userId]);
     if(!card)fail('Cartão não encontrado.',404);return {boardId,card:card as CardContext};
   }
-  async settingsForCard(cardId:string,userId:string){const {card}=await this.card(cardId,userId);return {projectId:card.ai_project_id||card.ai_default_project_id||null,model:card.ai_model||card.ai_default_model||card.project_ai_default_model||card.user_ai_default_model||null,effort:card.ai_effort||card.ai_default_effort||card.project_ai_default_effort||card.user_ai_default_effort||null};}
+  async settingsForCard(cardId:string,userId:string){return effectiveCardPromptSettings((await this.card(cardId,userId)).card);}
   async skillInstructions(projectId:string,userId:string,cardId?:string){
     if(!this.projectRegistry||!projectId)return '';
     const configured=cardId?await this.db.one<{skills:string[];agent:string|null}>('SELECT skills,agent FROM card_execution_configs WHERE card_id=$1',[cardId]):null;
@@ -242,11 +131,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     return settings.projectId?this.skillInstructions(settings.projectId,userId,cardId):'';
   }
   async commentSettings(cardId:string,userId:string):Promise<CommentSettings>{
-    const settings=await this.settingsForCard(cardId,userId);
-    if(!settings.projectId)fail('Selecione o projeto do cartão ou configure o projeto padrão do quadro antes de comentar.',409);
-    if(!settings.model)fail('Selecione o modelo do cartão ou configure o modelo padrão do quadro antes de comentar.',409);
-    if(!settings.effort)fail('Selecione o esforço no cartão, quadro, projeto ou configuração global antes de comentar.',409);
-    return {projectId:settings.projectId as string,model:settings.model as string,effort:settings.effort as Effort};
+    return requireCommentPromptSettings(await this.settingsForCard(cardId,userId),fail);
   }
   async enqueueComment(commentId:string,cardId:string,userId:string,settings:CommentSettings,client?:PoolClient){
     await this.layouts?.assertExecutionAllowed(cardId,userId);
@@ -269,115 +154,19 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
   async startCommentQueue(cardId:string,userId:string){
     const {boardId}=await this.card(cardId,userId);
     this.events.commentChanged(boardId,cardId);
-    void this.drainCommentQueue(cardId).catch((error:unknown)=>console.error('Não foi possível processar a fila de comentários do GPT.',error));
+    void this.commentQueue.drain(cardId).catch((error:unknown)=>console.error('Não foi possível processar a fila de comentários do GPT.',error));
   }
-  private async drainCommentQueue(cardId:string):Promise<void>{
-    const current=this.commentQueueWorkers.get(cardId);
-    if(current)return current.then(()=>this.drainCommentQueue(cardId));
-    const worker=this.runCommentQueue(cardId).finally(()=>this.commentQueueWorkers.delete(cardId));
-    this.commentQueueWorkers.set(cardId,worker);
-    return worker;
-  }
-  private async queuePaused(userId:string){
-    if(!this.codex.isAvailable())return true;
-    await this.quota();
-    const row=await this.db.one<{paused:boolean}>("SELECT COALESCE(preferences->>'codexQueuePaused','false')='true' AS paused FROM users WHERE id=$1",[userId]);
-    return row?.paused||false;
-  }
-  private async runCommentQueue(cardId:string){
-    const lock=this.db.pool.connect();
-    const client=await lock;const lockName=`orbit-comment-queue:${cardId}`;let locked=false;
-    try{
-      await client.query('SELECT pg_advisory_lock(hashtext($1)::bigint)',[lockName]);locked=true;
-      while(true){
-        if(!this.codex.isAvailable())break;
-        const active=await this.db.one<{active:boolean}>('SELECT EXISTS(SELECT 1 FROM card_runs WHERE card_id=$1 AND status IN (\'queued\',\'running\')) OR EXISTS(SELECT 1 FROM card_ai_runs WHERE card_id=$1 AND status=\'running\') AS active',[cardId]);
-        if(active?.active){await new Promise(resolveDelay=>setTimeout(resolveDelay,750));continue;}
-        await this.quota();
-        const job=await this.db.one<CommentJob>(`WITH next_job AS (
-          SELECT comment_id FROM card_ai_comment_jobs WHERE card_id=$1 AND status='queued' AND NOT EXISTS (SELECT 1 FROM users WHERE id=card_ai_comment_jobs.user_id AND preferences->>'codexQueuePaused'='true')
-          ORDER BY created_at,comment_id FOR UPDATE SKIP LOCKED LIMIT 1
-        ) UPDATE card_ai_comment_jobs jobs SET status='running',started_at=now(),error=NULL
-          FROM next_job WHERE jobs.comment_id=next_job.comment_id RETURNING jobs.comment_id,jobs.card_id,jobs.user_id,jobs.project_id,jobs.model,jobs.effort`,[cardId]);
-        if(!job){
-          const pending=await this.db.one("SELECT 1 FROM card_ai_comment_jobs WHERE card_id=$1 AND status='queued' LIMIT 1",[cardId]);
-          if(!pending)break;
-          await new Promise(resolveDelay=>setTimeout(resolveDelay,750));continue;
-        }
-        try{
-          this.events.commentChanged((await this.card(cardId,job.user_id)).boardId,cardId);
-          const comment=await this.db.one<{body:string}>('SELECT body FROM comments WHERE id=$1',[job.comment_id]);
-          if(!comment)throw new Error('O comentário que iniciou esta resposta não existe mais.');
-          const replyLabel=this.replyAuthorLabel(job.model,job.effort);
-          await this.execute(job.card_id,job.user_id,{instruction:comment.body},{...job,authorLabel:replyLabel});
-          while(true){
-            const state=await this.db.one<{status:string}>('SELECT status FROM card_ai_comment_jobs WHERE comment_id=$1',[job.comment_id]);
-            if(!state||state.status==='success'||state.status==='error')break;
-            await new Promise(resolveDelay=>setTimeout(resolveDelay,750));
-          }
-        }catch(error){
-          const message=errorMessage(error);
-          const active=await this.db.one<{active:boolean}>('SELECT EXISTS(SELECT 1 FROM card_runs WHERE card_id=$1 AND status IN (\'queued\',\'running\')) OR EXISTS(SELECT 1 FROM card_ai_runs WHERE card_id=$1 AND status=\'running\') AS active',[cardId]);
-          if(active?.active){
-            await this.db.query("UPDATE card_ai_comment_jobs SET status='queued',started_at=NULL,error=NULL WHERE comment_id=$1 AND status<>'success'",[job.comment_id]);
-            await new Promise(resolveDelay=>setTimeout(resolveDelay,750));
-            continue;
-          }
-          await this.db.query("UPDATE card_ai_comment_jobs SET status='error',error=$2,finished_at=now() WHERE comment_id=$1 AND status<>'success'",[job.comment_id,message]);
-          const {boardId}=await this.card(cardId,job.user_id).catch(()=>({boardId:''}));
-          if(boardId)this.events.commentChanged(boardId,cardId);
-        }
-      }
-    }finally{
-      if(locked)await client.query('SELECT pg_advisory_unlock(hashtext($1)::bigint)',[lockName]);
-      client.release();
-    }
-  }
-  private replyAuthorLabel(model:string,effort:Effort){
-    const version=/^gpt-([0-9]+(?:\.[0-9]+)?)-/.exec(model)?.[1]||'GPT';
-    const name=model.split(/[-_:/.]/).filter(Boolean).at(-1)?.replace(/^[a-z]/,letter=>letter.toUpperCase())||model;
-    const efforts:Record<Effort,string>={low:'Baixo',medium:'Médio',high:'Alto',xhigh:'Muito alto'};
-    return `[GPT] [${name}] [v${version}] [${efforts[effort]}]`;
-  }
+  private queuePaused(userId:string){return this.commentQueue.paused(userId);}
   async updateCard(cardId:string,userId:string,body:Payload){
-    const context=await this.card(cardId,userId);const card=context.card;
-    const rawProject=body.ai_project_id;const projectId=rawProject===undefined?card.ai_project_id:rawProject===null||rawProject===''?null:uuid(rawProject,'Projeto');
-    if(projectId&&!await this.db.one('SELECT id FROM ai_projects WHERE id=$1 AND owner_id=$2',[projectId,userId]))fail('Projeto não encontrado.',404);
-    const rawModel=body.ai_model;const model=rawModel===undefined?card.ai_model:rawModel===null||rawModel===''?null:selectedModel(rawModel);
-    const rawEffort=body.ai_effort;const effort=rawEffort===undefined?card.ai_effort:rawEffort===null||rawEffort===''?null:selectedEffort(rawEffort);
-    const rawExecutionMode=body.ai_execution_mode;const executionMode=rawExecutionMode===undefined?card.ai_execution_mode:rawExecutionMode==='planning'||rawExecutionMode==='bypass'||rawExecutionMode==='question'?rawExecutionMode:fail('Modo de execução da IA inválido.');
-    const client=await this.db.pool.connect();let updated;
-    try{
-      await client.query('BEGIN');
-      updated=(await client.query('UPDATE cards SET ai_project_id=$2,ai_model=$3,ai_effort=$4,ai_execution_mode=$5,updated_at=now() WHERE id=$1 RETURNING ai_project_id,ai_model,ai_effort,ai_execution_mode',[cardId,projectId,model,effort,executionMode])).rows[0];
-      await client.query(`DELETE FROM card_labels cl USING labels label
-        WHERE cl.card_id=$1 AND cl.label_id=label.id
-          AND EXISTS(SELECT 1 FROM ai_projects project WHERE project.owner_id=$2 AND project.name=label.name)`,[cardId,userId]);
-      const effectiveProjectId=projectId||card.ai_default_project_id;
-      if(effectiveProjectId){
-        const project=(await client.query<{name:string}>('SELECT name FROM ai_projects WHERE id=$1',[effectiveProjectId])).rows[0];
-        const existing=(await client.query<{id:string}>('SELECT id FROM labels WHERE board_id=$1 AND name=$2 LIMIT 1',[context.boardId,project.name])).rows[0];
-        const labelId=existing?.id||(await client.query<{id:string}>('INSERT INTO labels(board_id,name,color) VALUES($1,$2,$3) RETURNING id',[context.boardId,project.name,'green_dark'])).rows[0].id;
-        await client.query('INSERT INTO card_labels(card_id,label_id) VALUES($1,$2) ON CONFLICT DO NOTHING',[cardId,labelId]);
-      }
-      await client.query('COMMIT');
-    }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
-    await this.features.record(userId,context.boardId,cardId,'prompt_session','configurou a sessão de prompt');return updated;
+    const {boardId}=await this.card(cardId,userId);
+    const updated=await this.configuration.updateCard(cardId,boardId,userId,body);
+    await this.features.record(userId,boardId,cardId,'prompt_session','configurou a sessão de prompt');
+    return updated;
   }
-  async runs(cardId:string,userId:string){await this.card(cardId,userId);return this.db.query(`SELECT r.id,r.project_id,r.model,r.effort,r.source,r.multiple_agents,r.summary,r.file_changes,r.activities,r.status,r.prompt,r.output,r.error,r.codex_session_id,COALESCE(r.started_at,r.created_at) AS started_at,r.finished_at,r.write_coordination,r.card_revision,r.finished_card_revision,c.card_revision AS current_card_revision,${cardRevisionFreshnessSql('r','c')} AS freshness FROM card_ai_runs r JOIN cards c ON c.id=r.card_id WHERE r.card_id=$1 ORDER BY r.created_at DESC LIMIT 20`,[cardId]);}
-  async toolDiagnostics(userId:string){
-    const [latest,failures]=await Promise.all([
-      this.db.one<{status:string;error:string|null;activities:ToolCommandActivity[]|null}>('SELECT status,error,activities FROM card_ai_runs WHERE user_id=$1 ORDER BY created_at DESC,id DESC LIMIT 1',[userId]),
-      this.db.query<{id:string;card_id:string;board_id:string;card_title:string;board_title:string;status:string;error:string|null;activities:ToolCommandActivity[]|null;created_at:string}>(`SELECT r.id,r.card_id,l.board_id,c.title AS card_title,b.title AS board_title,r.status,r.error,r.activities,r.created_at
-        FROM card_ai_runs r JOIN cards c ON c.id=r.card_id JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
-        WHERE r.user_id=$1 AND r.status='error' ORDER BY r.created_at DESC,r.id DESC`,[userId]),
-    ]);
-    const issues=failures.flatMap(run=>diagnoseToolFailures(run).map(problem=>({run_id:run.id,card_id:run.card_id,board_id:run.board_id,card_title:run.card_title,board_title:run.board_title,created_at:run.created_at,...problem})));
-    const status=latest&&['queued','running'].includes(latest.status)?'running':latest&&diagnoseToolFailures(latest).length?'error':'success';
-    return {status,issues};
-  }
+  async runs(cardId:string,userId:string){await this.card(cardId,userId);return cardPromptHistory(this.db,cardId);}
+  toolDiagnostics(userId:string){return cardPromptToolDiagnostics(this.db,userId);}
   async cancelRun(cardId:string,runId:string,userId:string){
-    const context=await this.card(cardId,userId);const id=uuid(runId,'Execução');
+    const context=await this.card(cardId,userId);const id=promptUuid(runId,'Execução',fail);
     const cancelled=await cancelCardPrompt(this.db,cardId,id,fail);
     this.events.promptProgress(context.boardId,cardId,{runId:id,status:'cancelled',message:'Execução cancelada.'});
     return cancelled;
@@ -385,16 +174,11 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
   async answerRun(cardId:string,runId:string,userId:string,body:Payload){
     await this.card(cardId,userId);
     assertOrbitFields(body,orbitArchitecture.promptRunAnswer);
-    const id=uuid(runId,'Execução');
+    const id=promptUuid(runId,'Execução',fail);
     const {instruction,run}=await pendingCardPromptAnswer(this.db,{cardId,runId:id,userId,answer:body.answer,reject:fail});
     return this.execute(cardId,userId,{instruction},undefined,run);
   }
-  async waitingAnswers(userId:string){
-    return this.db.query(`SELECT r.id,r.card_id,l.board_id,c.title AS card_title,r.output,r.created_at
-      FROM card_ai_runs r JOIN cards c ON c.id=r.card_id JOIN lists l ON l.id=c.list_id
-      JOIN board_members bm ON bm.board_id=l.board_id AND bm.user_id=$1
-      WHERE r.user_id=$1 AND r.status='waiting_answer' ORDER BY r.created_at,r.id`,[userId]);
-  }
+  waitingAnswers(userId:string){return waitingCardPromptAnswers(this.db,userId);}
   async execute(cardId:string,userId:string,body:Payload={},commentReply?:CommentReply,resume?:{id:string;project_id:string;model:string;effort:Effort;codex_session_id:string|null;output:string;multiple_agents?:boolean;checkout_request?:IsolatedCheckoutRequest|null}){
     assertOrbitFields(body,orbitArchitecture.promptRunExecute);
     if(body.multiple_agents!==undefined&&typeof body.multiple_agents!=='boolean')fail('A opção de múltiplos agentes precisa ser booleana.');

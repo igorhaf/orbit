@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "94a00fa8bf11f06622b2f5faaf02a43f2c3e600d",
+  "sourceCommit": "fb0866efd0632431bcf2237549034e1bda19210d",
   "coreSourceVersion": "1.19.212",
   "coreApi": {
     "version": "1.0.1",
@@ -11049,19 +11049,18 @@
       "pluginIds": [
         "prompts"
       ],
-      "statement": "A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A revisão registrada é optativa, consultiva e sequencial no Forge, com orçamento e manifesto próprios, e o executor aceita a capacidade por porta do host. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional.",
       "sources": [
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
           "line": 35,
           "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6",
-          "status": "current"
+          "status": "changed"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
           "line": 81,
           "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6",
-          "status": "current"
+          "status": "changed"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
@@ -11085,10 +11084,10 @@
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
           "line": 24,
           "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6",
-          "status": "current"
+          "status": "changed"
         }
       ],
-      "status": "current"
+      "status": "stale"
     },
     {
       "id": "trello-escopo-e-criacao-incerta",
@@ -11119,6 +11118,6 @@
       "status": "stale"
     }
   ],
-  "fingerprint": "4cf4449dc460241e8210bccd070e009c531bdf2aba288d139029ed01efddf704",
-  "capturedAt": "2026-12-19T09:18:24.550Z"
+  "fingerprint": "e11403c177abf009f1cf4cb814052c0d8b1e2dc3108faf327e79084e66189778",
+  "capturedAt": "2026-12-19T09:31:47.082Z"
 }

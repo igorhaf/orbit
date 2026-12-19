@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "baseline": "fb0866efd0632431bcf2237549034e1bda19210d",
+  "version": "1.0.40",
+  "status": "validated-local-configuration-and-host-contracts",
+  "capturedAt": "2026-12-19T09:35:16.685261+00:00",
+  "changes": [
+    "A configuração transacional de usuário, projeto, quadro e Card está numa fonte canônica. Patches concorrentes usam os valores atuais bloqueados, os vínculos de etiqueta são reconciliados na mesma transação e a associação exige projeto autorizado.",
+    "Os hosts continuam responsáveis pela autorização de acesso ao quadro, eventos e políticas locais. Workspace conserva o aprovisionamento de projects em products/, filtro de instâncias e proteção de Core, Forge e Workspace. A validação de classificação interna antecede a criação de diretório.",
+    "Diretórios, anexos de prompt, histórico, perguntas pendentes, diagnóstico e recuperação de execuções abandonadas usam implementações compartilhadas. Identidade de solicitação foi separada das dependências de persistência.",
+    "O Gastro reaproveita a fila persistida com limite de concorrência e replay por autor, preservando o bloqueio do plugin e a ausência de inicialização automática nesse runtime."
+  ],
+  "validation": {
+    "focusedTests": {
+      "passed": 54,
+      "failed": 0,
+      "skipped": 0,
+      "byRuntime": {
+        "dev": {
+          "pass": 14,
+          "fail": 0,
+          "skipped": 0
+        },
+        "prod": {
+          "pass": 13,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rumo": {
+          "pass": 14,
+          "fail": 0,
+          "skipped": 0
+        },
+        "gastro-oceanica": {
+          "pass": 13,
+          "fail": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "workerRegression": {
+      "pass": 14,
+      "fail": 0,
+      "skipped": 0
+    },
+    "workspacePolicyFixture": {
+      "validScaffoldCreated": true,
+      "legacyHidden": true,
+      "protectedCoreVisibleAndNotRemoved": true,
+      "pathSelectionRejected": true
+    },
+    "coreGate": {
+      "status": "passed",
+      "commandsPassed": 7,
+      "unitPassed": 576,
+      "unitSkipped": 4,
+      "hostContractsPassed": 9
+    },
+    "typecheckAndLint": {
+      "dev": "passed",
+      "prod": "passed",
+      "rumo": "passed",
+      "gastro-oceanica": "passed"
+    },
+    "liveReads": [
+      {
+        "runtime": "dev",
+        "authorized": 200,
+        "anonymous": 401,
+        "projects": 2,
+        "systemProjectKinds": []
+      },
+      {
+        "runtime": "prod",
+        "authorized": 200,
+        "anonymous": 401,
+        "projects": 0,
+        "systemProjectKinds": []
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "authorized": 409,
+        "anonymous": 409,
+        "projects": null,
+        "systemProjectKinds": []
+      },
+      {
+        "runtime": "rumo",
+        "authorized": 200,
+        "anonymous": 401,
+        "projects": 0,
+        "systemProjectKinds": []
+      }
+    ],
+    "dsr": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "readOnly": true,
+      "written": false,
+      "authority": "approved",
+      "desiredSource": "GOAL - 001; sucessão de V30 com configuração, fila, histórico e identidade Prompts compartilhados.",
+      "psrGit": {
+        "head": "fb0866efd0632431bcf2237549034e1bda19210d",
+        "branch": "main",
+        "workingTreeChangeCount": 47
+      },
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "independentDesiredState": true,
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "runtimeHealth": {
+        "status": "aligned",
+        "scope": [
+          "dev",
+          "prod",
+          "gastro-oceanica",
+          "rumo"
+        ],
+        "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+      },
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-19T09:31:43.309Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T09:31:43.309Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T09:31:43.309Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T09:31:43.309Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T09:31:43.309Z"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "actions": [],
+      "actionOrder": [],
+      "actionGraphStatus": "ACYCLIC",
+      "limitations": [
+        "live-state-not-fully-verified",
+        "catalog-excludes-hidden-plugins",
+        "automatic-actions-require-a-verified-write-plan",
+        "other-actions-require-independent-review"
+      ]
+    },
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "path": "Data Doc/Knowledge Records/dev/functional-catalog/5662cfab0dcf5387f5bac8f53c92edfecc92caff11510b315d88f27461ac3e00.json",
+        "revision": 51,
+        "digest": "5662cfab0dcf5387f5bac8f53c92edfecc92caff11510b315d88f27461ac3e00",
+        "sources": 97,
+        "context": 3
+      },
+      {
+        "runtime": "prod",
+        "path": "Data Doc/Knowledge Records/prod/functional-catalog/a8bd7cb844fa32ccb3ad98a6361c2d7aaf616d805dbf18990445c98b84c2f22c.json",
+        "revision": 50,
+        "digest": "a8bd7cb844fa32ccb3ad98a6361c2d7aaf616d805dbf18990445c98b84c2f22c",
+        "sources": 81,
+        "context": 5
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/91c495a7bcc4427705f25e767d89c4f480233fd602bc68a2f9a790cdc9d57cf3.json",
+        "revision": 48,
+        "digest": "91c495a7bcc4427705f25e767d89c4f480233fd602bc68a2f9a790cdc9d57cf3",
+        "sources": 26,
+        "context": 5
+      },
+      {
+        "runtime": "rumo",
+        "path": "Data Doc/Knowledge Records/rumo/functional-catalog/ece60af35ca9383624bed017a807201185ff3b319ef4436d7558cfd720b93f84.json",
+        "revision": 48,
+        "digest": "ece60af35ca9383624bed017a807201185ff3b319ef4436d7558cfd720b93f84",
+        "sources": 53,
+        "context": 5
+      }
+    ],
+    "architecture": {
+      "nodes": 4309,
+      "classified": 2955,
+      "unclassified": 1354,
+      "distinctUnclassified": 425,
+      "cycleGate": "passed",
+      "boundaryGate": "passed",
+      "registryNodes": 131,
+      "registryRelations": 268,
+      "views": 25
+    },
+    "correctedDuringValidation": [
+      "A projeção da fila dependia da infraestrutura para constantes de identidade. A identidade foi separada em módulo puro e os gates voltaram a aprovar.",
+      "As declarações de retorno da fixture PostgreSQL e do scaffold Workspace exigiram tipos explícitos. Os quatro typechecks passaram. O gate foi repetido com fontes congeladas."
+    ]
+  },
+  "efficiency": {
+    "boardConfigurationImplementationSites": {
+      "before": 4,
+      "after": 1
+    },
+    "facadeLines": {
+      "dev": {
+        "before": 599,
+        "after": 458
+      },
+      "prod": {
+        "before": 613,
+        "after": 465
+      },
+      "rumo": {
+        "before": 520,
+        "after": 379
+      },
+      "gastro-oceanica": {
+        "before": 572,
+        "after": 356
+      }
+    },
+    "authority": "contagem de fontes e linhas, sem estimativa de tokens ou custo"
+  },
+  "limits": [
+    "A consulta autenticada Workspace retornou zero projetos de IA no ambiente observado. A proteção de projetos fixos e a visibilidade do scaffold foram verificadas por fixture de filesystem.",
+    "Execução, isolamento e reaproveitamento de sessão foram testados com provedor de fixture. Permanecem pendentes homologação do provedor externo e consumo efetivo."
+  ],
+  "sourceHashes": {
+    "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts": "a6d64e9110fe9929ea436c0a251123364ee85a7d6fb8f0af106dcadeac02b297",
+    "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts": "ce32dfba121cfe16d3f5e0c784dff3022072660b12a74fa0c018e731bb1de393",
+    "forge/app/apps/api/src/plugins/prompts/card-prompt-store.ts": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+    "forge/app/orbit.shared-lock.json": "963327b36e95f583e42127a95ad349d5422363f5a0ab4b5f0690159db7467cd7",
+    "orbit.workspace.json": "c5cf1274a0dba65e784d16e4446f351a0f11bc62c866dbb49926d61c7d2ac263",
+    "packages/orbit-prompts/package.json": "dc252a5924fd73a5f185cfc2d13e1a0a244f43c7efcfd549a96ec6b989c0aa0f",
+    "packages/orbit-prompts/src/card-prompt-queue.ts": "ce32dfba121cfe16d3f5e0c784dff3022072660b12a74fa0c018e731bb1de393",
+    "packages/orbit-prompts/src/card-prompt-store.ts": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+    "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts": "5386781876fe806e9af0f79e3239bc463661eafd9e4538e93d1e67e8c3c8094c",
+    "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-store.ts": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+    "products/gastro-oceanica/app/orbit.shared-lock.json": "6c0e6b16e618d88cac12ff6bd748243768524a7edcb94b70296b3c3f4f1a4e42",
+    "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts": "31c061f100140c8fedf6416927ef0ae4fe249d1eb075caa1f69b030cad53306f",
+    "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts": "ce32dfba121cfe16d3f5e0c784dff3022072660b12a74fa0c018e731bb1de393",
+    "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.ts": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+    "products/rumo/app/orbit.shared-lock.json": "0f645591db31a38b823e688f3251b239885e0120cc3bc6e1ccd46d6d2c730043",
+    "tools/orbit/architecture/component-metadata.mjs": "bc258c2f261222a8a6d4c7fd679fe3d2b46098abdd2e358741940f7d7db19bf4",
+    "tools/orbit/dependency-cycles.mjs": "19977dd1ecdf43ff54300bcff3ce82a61792dbb30e9f50752144b19a4b8b3902",
+    "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts": "eeb8d20162ddb96f2acb29e01383bfdc85c63d83b9f84f4e49955a2739ded6cc",
+    "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts": "ce32dfba121cfe16d3f5e0c784dff3022072660b12a74fa0c018e731bb1de393",
+    "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.ts": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+    "workspace/app/apps/web/public/architecture-registry.json": "ede881fd56601b506411c4df0ff2c8bb03500e174f6ada411c6fe14b34ffa077",
+    "workspace/app/orbit.shared-lock.json": "bb15b3cc8307f9321afad7fad7f192c942bbc5d6106d4f8746e31d4861c23f08",
+    "forge/app/apps/api/src/plugins/prompts/card-prompt-configuration.spec.ts": "c14932a53be02fd7657fc259f98592949e36d635334f8ab8ed19a8b611ab1a3d",
+    "forge/app/apps/api/src/plugins/prompts/card-prompt-configuration.ts": "059e7313968ee503788ae6c41ad41fad5669dc623fa5f99df77091dfd8128b8a",
+    "forge/app/apps/api/src/plugins/prompts/card-prompt-identity.ts": "0376984187f2c55d550026f3e7abe84e0f14e7b1cc57eeb7d970313c3bdd6534",
+    "forge/app/apps/api/src/plugins/prompts/prompt-project-directories.ts": "1aef6934d1b5e3b4f646c2b2083622c4dc83a0ba77adfd73ef5f13077b6b11fd",
+    "packages/orbit-prompts/src/card-prompt-configuration.spec.ts": "c14932a53be02fd7657fc259f98592949e36d635334f8ab8ed19a8b611ab1a3d",
+    "packages/orbit-prompts/src/card-prompt-configuration.ts": "059e7313968ee503788ae6c41ad41fad5669dc623fa5f99df77091dfd8128b8a",
+    "packages/orbit-prompts/src/card-prompt-identity.ts": "0376984187f2c55d550026f3e7abe84e0f14e7b1cc57eeb7d970313c3bdd6534",
+    "packages/orbit-prompts/src/prompt-project-directories.ts": "1aef6934d1b5e3b4f646c2b2083622c4dc83a0ba77adfd73ef5f13077b6b11fd",
+    "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-configuration.spec.ts": "c14932a53be02fd7657fc259f98592949e36d635334f8ab8ed19a8b611ab1a3d",
+    "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-configuration.ts": "059e7313968ee503788ae6c41ad41fad5669dc623fa5f99df77091dfd8128b8a",
+    "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-identity.ts": "0376984187f2c55d550026f3e7abe84e0f14e7b1cc57eeb7d970313c3bdd6534",
+    "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-queue.spec.ts": "9822793a8c3c2016809178467e051c1636ecbdc32e29bfd539fcbc1ecd6a9b00",
+    "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-queue.ts": "ce32dfba121cfe16d3f5e0c784dff3022072660b12a74fa0c018e731bb1de393",
+    "products/gastro-oceanica/app/apps/api/src/plugins/prompts/prompt-project-directories.ts": "1aef6934d1b5e3b4f646c2b2083622c4dc83a0ba77adfd73ef5f13077b6b11fd",
+    "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-configuration.spec.ts": "c14932a53be02fd7657fc259f98592949e36d635334f8ab8ed19a8b611ab1a3d",
+    "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-configuration.ts": "059e7313968ee503788ae6c41ad41fad5669dc623fa5f99df77091dfd8128b8a",
+    "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-identity.ts": "0376984187f2c55d550026f3e7abe84e0f14e7b1cc57eeb7d970313c3bdd6534",
+    "products/rumo/app/apps/api/src/plugins/prompts/prompt-project-directories.ts": "1aef6934d1b5e3b4f646c2b2083622c4dc83a0ba77adfd73ef5f13077b6b11fd",
+    "workspace/app/apps/api/src/plugins/prompts/card-prompt-configuration.spec.ts": "c14932a53be02fd7657fc259f98592949e36d635334f8ab8ed19a8b611ab1a3d",
+    "workspace/app/apps/api/src/plugins/prompts/card-prompt-configuration.ts": "059e7313968ee503788ae6c41ad41fad5669dc623fa5f99df77091dfd8128b8a",
+    "workspace/app/apps/api/src/plugins/prompts/card-prompt-identity.ts": "0376984187f2c55d550026f3e7abe84e0f14e7b1cc57eeb7d970313c3bdd6534",
+    "workspace/app/apps/api/src/plugins/prompts/prompt-project-directories.ts": "1aef6934d1b5e3b4f646c2b2083622c4dc83a0ba77adfd73ef5f13077b6b11fd"
+  }
+}
