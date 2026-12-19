@@ -1,6 +1,6 @@
 {
   "name": "@orbit/observability-source",
-  "version": "1.0.33",
+  "version": "1.0.36",
   "private": true,
   "description": "Optional read-only product telemetry adapters for the Forge OAM.",
   "files": [

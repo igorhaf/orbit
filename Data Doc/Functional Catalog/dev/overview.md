@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.185. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.186. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -565,4 +565,8 @@ O pacote opcional Cards executa a edição genérica, posicionamento de espelhos
 ### orcamento-assistencia-textual
 
 A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido. Fontes packages/orbit-core/src/plugins/ai/codex-provider.ts:171; packages/orbit-core/src/plugins/ai/activity-repository.ts:4; packages/orbit-core/sql/migrations/327_ai_activity_budget_receipt.sql:1; packages/orbit-observability/src/contract.ts:54.
+
+### orcamento-planejamento-interativo
+
+O planejamento interativo do Forge estima o contexto visível, valida a política de orçamento por etapa e registra o consumo acumulado do protocolo App Server somente quando há baseline confirmada por turno. Recebendo evidência de excesso, solicita interrupção uma única vez. As medições ausentes permanecem desconhecidas no OAM. Fontes forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:32; forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:520; packages/orbit-observability/src/contract.ts:52.
 

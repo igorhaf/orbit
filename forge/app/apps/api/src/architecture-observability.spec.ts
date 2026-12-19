@@ -226,6 +226,8 @@ test('OAM restringe os eventos ao quadro e classifica a rota persistida da execu
     assert.deepEqual(await select([] ,null),[]);
     assert.deepEqual(await select([other],null),[ids[2]]);
     assert.deepEqual(await select([card],'deterministic','workspace'),[ids[0]]);
+    const assistance=await client.query(`SELECT id FROM (SELECT $3::uuid AS card_id,NULL::uuid AS run_id,'budget'::text AS component,'forge'::text AS product,'forge_assistance_budget:fixture'::text AS id) observed WHERE TRUE ${observabilityScopeSql('forge',1,2,undefined,true)}`,[null,'assisted',card]);
+    assert.deepEqual(assistance.rows,[{id:'forge_assistance_budget:fixture'}]);
     const payload={operation:'observability_read',actorEmail:'test@example.invalid',hours:24,operationMode:'deterministic',cardScope:[card,card]};
     assert.deepEqual(parseProductObservabilityRequest(payload)?.filters.cardScope,[card]);
     assert.equal(parseProductObservabilityRequest({...payload,operationMode:'invalid'}),null);
@@ -233,6 +235,29 @@ test('OAM restringe os eventos ao quadro e classifica a rota persistida da execu
     assert.equal(parseProductObservabilityRequest({...payload,subsystem:'knowledge'})?.filters.subsystem,'knowledge');
     assert.equal(parseProductObservabilityRequest({...payload,cardScope:['invalid']}),null);
   }finally{await client.query('ROLLBACK');client.release();await pool.end()}
+});
+
+test('OAM aggregates interactive planning receipts while a pending measurement remains running',{skip:!process.env.DATABASE_URL},async()=>{
+  const {Pool}=await import('pg'),{randomUUID}=await import('node:crypto');
+  const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000});const client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    await client.query('CREATE TEMP TABLE ai_activity_events(id uuid,card_id uuid,project_id uuid,status text,updated_at timestamptz,budget_receipt jsonb,content text) ON COMMIT DROP');
+    const plan={schemaVersion:1,inputEstimate:200,outputReserve:30,limits:{input:null,output:30,total:null,attempts:null},stage:'interactive-planning'};
+    const receipt={schemaVersion:1,stage:'interactive-planning',inputEstimate:200,outputReserve:30};
+    const rows=[
+      ['running',{...receipt,state:'planned',usage:{status:'unknown',budgetStatus:'unverified',observed:null,plan}}],
+      ['error',{...receipt,state:'rejected_before_dispatch',usage:null}],
+      ['success',{...receipt,state:'finished',usage:{status:'observed',budgetStatus:'within_limit',observed:{input:40,cachedInput:10,output:20,total:60},plan}}],
+    ];
+    for(const [status,budget] of rows)await client.query('INSERT INTO ai_activity_events VALUES($1,NULL,NULL,$2,now(),$3,$4)',[randomUUID(),status,budget,'private fixture']);
+    const db={query:async(sql:string,params:unknown[]) => (await client.query(sql,params)).rows} as unknown as Db;
+    const snapshot=await architectureSnapshot(db,null,null,{hours:24,product:'forge',component:'budget',operationMode:'assisted'});
+    const events=snapshot.events.filter(event=>event.phase==='interactive-planning');assert.equal(events.length,3);assert.deepEqual(events.map(event=>event.status).sort(),['blocked','running','success']);
+    const budget=snapshot.metrics.find(metric=>metric.component==='budget')?.budget;assert.ok(budget);
+    assert.equal(budget.blocked,1);assert.equal(budget.unknown,1);assert.equal(budget.notUsed,1);assert.equal(budget.measured,1);assert.equal(budget.observedCachedInput,10);assert.equal(budget.observedInput,40);assert.equal(budget.observedOutput,20);
+    assert.doesNotMatch(JSON.stringify(snapshot),/private fixture/);
+  }finally{await client.query('ROLLBACK');client.release();await pool.end();}
 });
 
 test('federated connection receipts preserve unknown sizes, strip payloads and reject foreign/duplicate buckets',async()=>{

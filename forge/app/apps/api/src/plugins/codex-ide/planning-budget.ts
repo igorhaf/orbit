@@ -1,0 +1,99 @@
+import {createHash} from 'node:crypto';
+import {evaluateTokenBudget,planAssistanceTokenBudget,providerUsageCounts,type ExecutionUsage,type TokenBudgetPlan,type UsageCounts} from '../../execution/token-budget';
+import {assistanceArchitecturePolicy} from '../../orbit-architecture-prompt';
+import type {AssistanceBudgetReceipt,InteractiveThreadUsage} from '../ai/codex-provider';
+
+export const planningReference=(id:string)=>createHash('sha256').update(id).digest('hex');
+export const emptyPlanningTotal:InteractiveThreadUsage={input:0,cachedInput:0,output:0,total:0,reasoningOutput:0,cacheWriteInput:0};
+const counter=(value:unknown):value is number=>typeof value==='number'&&Number.isSafeInteger(value)&&value>=0;
+
+/** The App Server publishes cumulative thread counters. A turn's usage is the
+ * difference from a verified preceding total, never the last model call alone. */
+export function planningProviderTotal(raw:unknown):InteractiveThreadUsage|null{
+  if(!raw||typeof raw!=='object')return null;
+  const v=raw as Record<string,unknown>;
+  const counts=providerUsageCounts({input_tokens:v.inputTokens,cached_input_tokens:v.cachedInputTokens,output_tokens:v.outputTokens});
+  if(!counts||counts.total!==v.totalTokens||!counter(v.reasoningOutputTokens)||v.cacheWriteInputTokens!==undefined&&!counter(v.cacheWriteInputTokens))return null;
+  return {...counts,reasoningOutput:v.reasoningOutputTokens,cacheWriteInput:counter(v.cacheWriteInputTokens)?v.cacheWriteInputTokens:null};
+}
+
+export function storedPlanningTotal(raw:unknown):InteractiveThreadUsage|null{
+  if(!raw||typeof raw!=='object')return null;
+  const v=raw as Record<string,unknown>;
+  return planningProviderTotal({inputTokens:v.input,cachedInputTokens:v.cachedInput,outputTokens:v.output,totalTokens:v.total,reasoningOutputTokens:v.reasoningOutput,...(v.cacheWriteInput===null?{}:{cacheWriteInputTokens:v.cacheWriteInput})});
+}
+
+function subtract(current:InteractiveThreadUsage,previous:InteractiveThreadUsage):InteractiveThreadUsage|null{
+  return planningProviderTotal({inputTokens:current.input-previous.input,cachedInputTokens:current.cachedInput-previous.cachedInput,
+    outputTokens:current.output-previous.output,totalTokens:current.total-previous.total,reasoningOutputTokens:current.reasoningOutput-previous.reasoningOutput,
+    ...(current.cacheWriteInput===null||previous.cacheWriteInput===null?{}:{cacheWriteInputTokens:current.cacheWriteInput-previous.cacheWriteInput})});
+}
+
+export class PlanningBudget {
+  readonly threadReference:string;
+  readonly inputEstimate:number;
+  private plan:TokenBudgetPlan|null=null;
+  private latest:InteractiveThreadUsage|null=null;
+  private uncertain=false;
+  private state:AssistanceBudgetReceipt['state']='rejected_before_dispatch';
+  private turnId:string|null=null;
+  private completed=false;
+  private interrupted=false;
+  private outputEstimate=512;
+
+  constructor(threadId:string,visibleContextBytes:number,private readonly baseline:InteractiveThreadUsage|null){
+    this.threadReference=planningReference(threadId);
+    this.inputEstimate=visibleContextBytes;
+  }
+
+  authorize(policy?:string,reserve?:string){
+    this.plan=planAssistanceTokenBudget(this.inputEstimate,'interactive-planning',policy,reserve);
+    this.outputEstimate=this.plan.outputReserve;
+    this.state='planned';
+  }
+
+  bind(turnId:string){
+    if(!this.turnId)this.turnId=turnId;
+    return this.turnId===turnId;
+  }
+
+  observe(turnId:string,raw:unknown):'ignored'|'observed'|'interrupt'{
+    if(this.turnId!==turnId||this.state==='rejected_before_dispatch')return 'ignored';
+    const next=planningProviderTotal(raw);
+    if(!next||(this.latest&&!subtract(next,this.latest))||(this.baseline&&!subtract(next,this.baseline))){
+      if(this.uncertain)return 'ignored';
+      this.uncertain=true;return 'observed';
+    }
+    if(this.latest&&Object.keys(next).every(key=>next[key as keyof InteractiveThreadUsage]===this.latest?.[key as keyof InteractiveThreadUsage]))return 'ignored';
+    this.latest=next;
+    if(this.state==='planned'&&this.usage()?.budgetStatus==='exceeded'&&!this.interrupted){this.interrupted=true;return 'interrupt';}
+    return 'observed';
+  }
+
+  finish(turnId?:string){
+    if(turnId&&this.turnId!==turnId)return false;
+    if(this.state!=='planned')return false;
+    this.completed=turnId!==undefined;
+    this.state='finished';return true;
+  }
+
+  terminalTotal(){return this.completed&&!this.uncertain?this.latest:null;}
+  get finished(){return this.state==='finished';}
+
+  private observed(){return this.baseline&&this.latest?subtract(this.latest,this.baseline):null;}
+
+  usage():ExecutionUsage|null{
+    if(!this.plan)return null;
+    const delta=this.observed();
+    const observed:UsageCounts|null=delta?{input:delta.input,cachedInput:delta.cachedInput,output:delta.output,total:delta.total}:null;
+    const status=observed?(this.completed&&!this.uncertain?'observed':'partial'):'unknown';
+    return {schemaVersion:1,unit:'provider_tokens',status,observed,completedTurns:Number(this.completed),measuredTurns:Number(status==='observed'),...evaluateTokenBudget(this.plan,observed,status),plan:this.plan};
+  }
+
+  receipt():AssistanceBudgetReceipt{
+    const {text:_,...policy}=assistanceArchitecturePolicy('dev',false);
+    const delta=this.observed();
+    return {schemaVersion:1,stage:'interactive-planning',estimator:'utf8-visible-planning-context/1',policy,inputEstimate:this.inputEstimate,outputReserve:this.outputEstimate,imageBytes:0,state:this.state,usage:this.usage(),
+      interactive:{threadReference:this.threadReference,turnReference:this.turnId?planningReference(this.turnId):null,providerTotal:this.terminalTotal(),observedReasoningOutput:delta?.reasoningOutput??null,observedCacheWriteInput:delta?.cacheWriteInput??null}};
+  }
+}

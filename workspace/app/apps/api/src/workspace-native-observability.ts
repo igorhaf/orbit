@@ -65,7 +65,7 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
       ) observed_card(card_id,card_revision,phase) WHERE s.created_at>=${since}
     ) observed WHERE ($1::uuid IS NULL OR card_id=$1::uuid) AND ($2::uuid IS NULL OR run_id=$2::uuid)
       AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text)
-      ${observabilityScopeSql('workspace',7,8,9)}
+      ${observabilityScopeSql('workspace',7,8,9,true)}
   `;
   const rows=await db.query<{events:unknown[];metrics:unknown[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[]}>(`
     WITH filtered AS MATERIALIZED (${observedSql}),

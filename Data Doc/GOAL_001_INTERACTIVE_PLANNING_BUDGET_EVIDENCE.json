@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T02:32:20.032992+00:00",
+  "baselineCommit": "6070b8c3bb9669f85ed668e5e21376d357bd849c",
+  "coreVersion": "1.19.186",
+  "observabilityVersion": "1.0.36",
+  "protocol": {
+    "configuredCli": "0.175.0",
+    "schema": "ThreadTokenUsageUpdatedNotification.json",
+    "sha256": "aba4f6c7e4a19b2b842c08ee793b57000c07dafd57b922ad0d8e7c76609108c2",
+    "fields": [
+      "threadId",
+      "turnId",
+      "tokenUsage.total",
+      "tokenUsage.last"
+    ],
+    "categories": [
+      "inputTokens",
+      "cachedInputTokens",
+      "cacheWriteInputTokens",
+      "outputTokens",
+      "reasoningOutputTokens",
+      "totalTokens"
+    ]
+  },
+  "planning": {
+    "stage": "interactive-planning",
+    "config": [
+      "ORBIT_AI_ASSISTANCE_TOKEN_BUDGET",
+      "ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE"
+    ],
+    "estimate": "bytes UTF-8 do contrato, histórico visível e instrução; o contexto interno do servidor depende da medição do provedor",
+    "measurement": "diferença monotônica de totais cumulativos válidos e correlacionados à thread e turno",
+    "unknownBaseline": "turno observado desconhecido sem baseline verificável; total terminal corrente habilita a próxima observação",
+    "interrupt": "uma tentativa por excedente observado durante o turno",
+    "persisted": "diário de atividade existing, sem texto; referência hash do turno e thread",
+    "provider": "eventos simulados e esquema instalado, sem nova chamada real"
+  },
+  "ciFailure": {
+    "workflowRunId": 50430050454,
+    "failedStep": "forge-oam",
+    "failedTest": "OAM restringe os eventos ao quadro e classifica a rota persistida da execução",
+    "localCorrection": "compatibilidade de helper preservada por seleção explícita de metadados adicionais; eventos planejados sem medida mantêm estado running"
+  },
+  "localValidation": {
+    "postgresqlSuite": {
+      "tests": 32,
+      "passed": 30,
+      "failed": 0,
+      "skipped": 2,
+      "forgeOamPassed": 18
+    },
+    "gatewayFixture": {
+      "providerCallsSimulated": 1,
+      "preDispatchBlocked": true,
+      "interrupts": 1,
+      "observedTotalTokensSynthetic": 55,
+      "unknownBaselineExplicit": true
+    },
+    "typechecks": [
+      "forge",
+      "workspace",
+      "rumo",
+      "gastro-oceanica"
+    ],
+    "sharedCheck": "passed",
+    "pluginCompatibility": "passed",
+    "coreVerificationPlan": "passed"
+  },
+  "limitations": [
+    "O teste de gateway usa transporte simulado com a forma de eventos do protocolo instalado. O comportamento e as latências de uma sessão interativa real do provedor não foram medidos. Limites por etapa não são controles de tokens de saída impostos ao servidor; intervenção depende dos eventos disponíveis. Os contadores de raciocínio e escrita em cache são registrados separadamente quando o provedor fornece valores verificáveis."
+  ],
+  "desiredState": {
+    "desiredSource": "GOAL - 001; sucessão da especificação aprovada V11, mantendo requisitos de portas e telemetria, evolução do orçamento de planejamento interativo e compatibilidade OAM.",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "psrStatus": "NOT_VERIFIED",
+    "promotionReady": false,
+    "observabilityEvidence": {
+      "status": "available",
+      "observedAt": "2026-12-19T02:33:31.692Z",
+      "hours": 24,
+      "sources": [
+        {
+          "runtime": "dev",
+          "source": "forge",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:33:31.692Z"
+        },
+        {
+          "runtime": "prod",
+          "source": "workspaceNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:33:31.692Z"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "source": "gastroNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:33:31.692Z"
+        },
+        {
+          "runtime": "rumo",
+          "source": "rumoNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:33:31.692Z"
+        }
+      ]
+    },
+    "discrepancies": [],
+    "actions": []
+  },
+  "registryServedSha256": "c587e1d25d661496ca47dc8ed8970c96bb44ae20f20f11bc63e2f71a15f59955",
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "observedAt": "2026-12-19T02:32:20.964Z",
+      "fingerprint": "f7adbfef937030df8ae5aee0f09cef1dde826b027daea0cf9c57243b360b07a8",
+      "plugins": 63,
+      "active": 45,
+      "recordKinds": 18,
+      "actions": 73,
+      "reviewedRules": 20,
+      "staleRules": 0,
+      "overviewBytes": 52865,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "prod",
+      "observedAt": "2026-12-19T02:32:20.998Z",
+      "fingerprint": "de2302ec845bc3a22dda44c95d7c81f8139dee668baf7a237e994f64483a7254",
+      "plugins": 36,
+      "active": 36,
+      "recordKinds": 18,
+      "actions": 12,
+      "reviewedRules": 20,
+      "staleRules": 0,
+      "overviewBytes": 37762,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "observedAt": "2026-12-19T02:32:21.041Z",
+      "fingerprint": "de8e5497bb575a226105626e45869af43dd0b99b0b990dcda85f21aaee49933a",
+      "plugins": 31,
+      "active": 31,
+      "recordKinds": 35,
+      "actions": 1,
+      "reviewedRules": 8,
+      "staleRules": 0,
+      "overviewBytes": 36905,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "rumo",
+      "observedAt": "2026-12-19T02:32:21.069Z",
+      "fingerprint": "5e9a9194f54842430bc8d4c5ab9986657d9f65cca9bdf31490fce42bd17254c7",
+      "plugins": 37,
+      "active": 37,
+      "recordKinds": 18,
+      "actions": 2,
+      "reviewedRules": 13,
+      "staleRules": 0,
+      "overviewBytes": 31642,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+      "reused": false
+    }
+  ]
+}

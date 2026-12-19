@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {PlanningBudget,emptyPlanningTotal,planningProviderTotal} from './planning-budget';
+import {CodexIdeService} from './codex-ide.controller';
+
+const total=(input:number,cache:number,output:number,reasoning:number,cacheWrite=0)=>({inputTokens:input,cachedInputTokens:cache,outputTokens:output,totalTokens:input+output,reasoningOutputTokens:reasoning,cacheWriteInputTokens:cacheWrite});
+
+test('interactive budget subtracts cumulative counters, avoids duplicate events and interrupts excess once',()=>{
+ const baseline=planningProviderTotal(total(100,20,30,5));assert.ok(baseline);
+ const budget=new PlanningBudget('thread',200,baseline);
+ budget.authorize(JSON.stringify({stages:{'interactive-planning':{max_output:10}}}));
+ budget.bind('turn');assert.equal(budget.observe('stale',total(110,23,34,6)),'ignored');
+ assert.equal(budget.observe('turn',total(110,23,34,6)),'observed');
+ assert.equal(budget.observe('turn',total(110,23,34,6)),'ignored');
+ assert.equal(budget.observe('turn',total(120,25,45,9)),'interrupt');
+ assert.equal(budget.observe('turn',total(130,25,46,10)),'observed');
+ assert.equal(budget.finish('turn'),true);
+ const receipt=budget.receipt();assert.equal(receipt.usage?.budgetStatus,'exceeded');assert.deepEqual(receipt.usage?.observed,{input:30,cachedInput:5,output:16,total:46});
+ assert.equal(receipt.interactive?.observedReasoningOutput,5);assert.equal(receipt.interactive?.providerTotal?.total,176);
+});
+
+test('interactive budget preserves unknown baselines, invalid counter updates and pre-dispatch rejection',()=>{
+ const resumed=new PlanningBudget('resumed',200,null);resumed.authorize('{"max_output":100}');resumed.bind('turn');resumed.observe('turn',total(120,30,40,5));resumed.finish('turn');
+ assert.equal(resumed.receipt().usage?.status,'unknown');assert.equal(resumed.receipt().usage?.budgetStatus,'unverified');assert.equal(resumed.terminalTotal()?.total,160);
+ const reset=new PlanningBudget('reset',200,resumed.terminalTotal());reset.authorize();reset.bind('next');reset.observe('next',total(10,0,2,0));reset.finish('next');assert.equal(reset.receipt().usage?.status,'unknown');assert.equal(reset.terminalTotal(),null);
+ const denied=new PlanningBudget('denied',200,emptyPlanningTotal);assert.throws(()=>denied.authorize('{"max_input":1}'),/orçamento estimado/i);assert.equal(denied.receipt().state,'rejected_before_dispatch');assert.equal(denied.receipt().usage,null);
+ const disconnected=new PlanningBudget('disconnected',200,emptyPlanningTotal);disconnected.authorize();disconnected.bind('turn');disconnected.observe('turn',total(5,0,2,0));disconnected.finish();assert.equal(disconnected.receipt().usage?.status,'partial');assert.equal(disconnected.receipt().usage?.completedTurns,0);assert.equal(disconnected.terminalTotal(),null);
+});
+
+test('Forge interactive gateway persists the budget receipt and performs a single interrupt when measured use exceeds the limit',async()=>{
+ const directory=await mkdtemp(join(tmpdir(),'orbit-interactive-budget-'));const previous=process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET,previousReserve=process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;
+ const writes:unknown[][]=[],calls:string[]=[];
+ const db={query:async(_sql:string,params:unknown[])=>{writes.push(params);return [];}};
+ const service=new CodexIdeService(...([db,{},{isEnabled:()=>true},{get:async()=>({id:'project',root:directory})},{},{}] as unknown as ConstructorParameters<typeof CodexIdeService>));
+ const internal=service as unknown as {owner:()=>Promise<unknown>;connection:()=>Promise<unknown>;load:()=>Promise<void>;turn:(user:string,id:string,text:string)=>Promise<void>;recordEvent:(c:unknown,event:unknown)=>void};
+ const thread='fixture-thread',turn='fixture-turn';
+ const c={rpc:{call:async(method:string)=>{calls.push(method);if(method==='turn/start'){
+   internal.recordEvent(c,{method:'turn/started',params:{threadId:thread,turn:{id:turn,status:'inProgress'}}});
+   internal.recordEvent(c,{method:'thread/tokenUsage/updated',params:{threadId:thread,turnId:turn,tokenUsage:{total:total(40,5,15,2)}}});
+   internal.recordEvent(c,{method:'thread/tokenUsage/updated',params:{threadId:thread,turnId:turn,tokenUsage:{total:total(40,5,15,2)}}});
+   internal.recordEvent(c,{method:'turn/completed',params:{threadId:thread,turn:{id:turn,status:'interrupted'}}});
+   return {turn:{id:turn,status:'inProgress'}};}return {};},close:()=>{}},sequence:0,loaded:new Set([thread]),active:new Map(),starting:new Set(),touched:Date.now(),partials:new Map(),history:new Map(),home:directory,writes:Promise.resolve(),planning:new Map(),newThreads:new Set([thread])};
+ internal.owner=async()=>({id:thread,projectId:'project'});internal.connection=async()=>c;internal.load=async()=>{};
+ try{
+  delete process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET='{"max_input":1}';
+  await assert.rejects(()=>internal.turn('actor',thread,'Planeje a próxima etapa.'),/orçamento estimado/i);assert.deepEqual(calls,[]);
+  process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET='{"max_output":10}';
+  await internal.turn('actor',thread,'Planeje a próxima etapa.');await c.writes;
+  assert.deepEqual(calls,['turn/start','turn/interrupt']);
+  const records=writes.map(row=>JSON.parse(String(row[12])));assert.equal(records[0].state,'rejected_before_dispatch');assert.equal(records.at(-1).usage.budgetStatus,'exceeded');
+  assert.equal(records.at(-1).usage.observed.total,55);assert.equal(writes.at(-1)?.[6],'error');assert.equal(writes.at(-1)?.[7],null);
+ }finally{await service.onModuleDestroy();if(previous===undefined)delete process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET;else process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET=previous;if(previousReserve===undefined)delete process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;else process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE=previousReserve;await rm(directory,{recursive:true,force:true});}
+});

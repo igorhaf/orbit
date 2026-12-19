@@ -277,7 +277,7 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 171,
-          "sha256": "1a682578469245c55e033d49f70baea95cbe1d44294b6e901883f4d4d4b2954b"
+          "sha256": "a23b48866de6971a732b74d63877f9c31997a4a2e5c841607259a97bf5e66d7b"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
@@ -292,7 +292,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 54,
-          "sha256": "fb1629bb4bb37f16d5c58204dd7ee1006f7c08045b8aa4dd7c7bb87c57b6a6a0"
+          "sha256": "51f81296dbe53d984935a8432d8870b88924ec5088072678169d5740941935ef"
         }
       ]
     },
@@ -312,7 +312,7 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 172,
-          "sha256": "1a682578469245c55e033d49f70baea95cbe1d44294b6e901883f4d4d4b2954b"
+          "sha256": "a23b48866de6971a732b74d63877f9c31997a4a2e5c841607259a97bf5e66d7b"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",

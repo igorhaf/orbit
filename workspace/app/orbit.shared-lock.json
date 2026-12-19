@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.185",
-      "integrity": "26d0a7fc2e94ad91d698a3a17074e4dbf8ba59cca65be077731655c02013184c",
+      "version": "1.19.186",
+      "integrity": "df61ce25f7448eb0a27f28e759eff505c0dfc112bcebf7f7a42ef923f43aa712",
       "files": {
         "apps/api/dev-watch-core.mjs": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
         "apps/api/sql/migrations/318_private_service_nonces.sql": "99e6d7c29c919b12a6bcee85bfec36dda5592ae2b9c3c3e555150758496fc167",
@@ -278,7 +278,7 @@
         "apps/api/src/plugins/ai-port.ts": "366fc1c2a09680162fd917721e7c52cce3eae7bdfb4aed618915e473944af517",
         "apps/api/src/plugins/ai/card-service.ts": "231ca4ae428c9fe178d158d311eca724d92d143e49fed0a4cb971a629eb76a75",
         "apps/api/src/plugins/ai/codex-provider.policy.spec.ts": "d05d25b095bd64004dcc5cc6bc1ee0a5cf02107927194c5049fe3253e8963572",
-        "apps/api/src/plugins/ai/codex-provider.ts": "1a682578469245c55e033d49f70baea95cbe1d44294b6e901883f4d4d4b2954b",
+        "apps/api/src/plugins/ai/codex-provider.ts": "a23b48866de6971a732b74d63877f9c31997a4a2e5c841607259a97bf5e66d7b",
         "apps/api/src/plugins/ai/activity-repository.ts": "de75385c14bd0b1f30f2cb7ae950ce7796d2ead010a4f177461229b85dcfc14a",
         "apps/api/src/plugins/ai/embeddings.ts": "fcedfe0f5a778d18fc1a80279bdeecc7e3b64762116595f0b1306adc30361524",
         "apps/api/src/plugins/ai/routes.ts": "073b9f183b020da6cd3f2dc4121f1b18ff64255127e686932edba5ca92ec7e11",
@@ -419,7 +419,7 @@
         "apps/api/src/execution/agent-resolution.spec.ts": "02bad8f7c7304c4e73e13afbe5dfe2858bc2b4a2619a61acb41d95a37d0f7867",
         "apps/api/src/execution/model-router.ts": "aeb36ea2c02617346525159dbdc41e25416f1a798f0b92812e2f6600db5f6c7c",
         "apps/api/src/execution/model-router.spec.ts": "4692b04da6c2326ea50c7034dc652a3be82fc6d9e5b6a58377d35bb350757103",
-        "apps/api/src/execution/token-budget.ts": "d7de9cb289010ea144b2802f323d1b6caa82076495e35759052ef41de68b1ac7",
+        "apps/api/src/execution/token-budget.ts": "d093721e9b82403643853088fea56e2936107cb2c9c20659331aee6e55a1aefc",
         "apps/api/src/execution/token-budget.spec.ts": "fec0c4b5f546645389a593314243bddd974eab3a79e9d320c5ee8c0f5a929a1f",
         "apps/api/src/plugins/ai/agent-suggestion.ts": "c6f91210692b1af7d32eca6a56c6de75a39e46774432e0220c953415afbf5b8a",
         "apps/api/src/plugins/ai/agent-suggestion.spec.ts": "45abc80d6394981650492857022bf6ee36b0c5f5684394f4d8e36a8417c714ba",
@@ -627,10 +627,10 @@
     },
     {
       "id": "@orbit/observability-source",
-      "version": "1.0.33",
-      "integrity": "cd76c287af2d2ca79804ff9921fcb07dfa72474f87f3e3ca398ab54520ab5efc",
+      "version": "1.0.36",
+      "integrity": "7bfdbaa5d44892a4b832cf60e696faaf1ab76a4c941d0dfa419b86943c9ae61b",
       "files": {
-        "apps/api/src/product-observability-contract.ts": "fb1629bb4bb37f16d5c58204dd7ee1006f7c08045b8aa4dd7c7bb87c57b6a6a0"
+        "apps/api/src/product-observability-contract.ts": "51f81296dbe53d984935a8432d8870b88924ec5088072678169d5740941935ef"
       }
     },
     {

@@ -1,6 +1,6 @@
 import {hashContextValue,type ContextManifest} from './context-manifest';
 
-const budgetStages=['analyze','review-code','implement-feature','prompt','prompt-question','prompt-resume','operational-agent','assist-text','assist-untrusted-text'] as const;
+const budgetStages=['analyze','review-code','implement-feature','prompt','prompt-question','prompt-resume','operational-agent','assist-text','assist-untrusted-text','interactive-planning'] as const;
 export type BudgetStage=typeof budgetStages[number];
 export type TokenBudgetPlan={schemaVersion:1;inputEstimate:number;outputReserve:number;limits:{input:number|null;output:number|null;total:number|null;attempts:number|null};revision?:RevisionBudget;stage?:BudgetStage};
 export type RevisionBudget={historyHash:string;attempts:number;measuredAttempts:number;plannedAttempts:number;priorObserved:UsageCounts|null;priorEstimated:number|null;maxActual:number|null;maxEstimated:number|null};
@@ -89,6 +89,19 @@ export function planTokenBudget(value:unknown,inputEstimate:number,outputReserve
   const maxActual=limit(raw.max_revision_total,'Limite acumulado da revisão'),maxEstimated=limit(raw.max_revision_estimated_total,'Limite estimado acumulado da revisão');
   if(!history&&(maxActual!==null||maxEstimated!==null))throw new Error('Histórico da revisão necessário ao orçamento acumulado.');
   return validateTokenBudget({schemaVersion:1,inputEstimate,outputReserve,limits:{input:stricter(limit(raw.max_input,'Limite de entrada'),local?.input),output:stricter(limit(raw.max_output,'Limite de saída'),local?.output),total:stricter(limit(raw.max_total,'Limite total'),local?.total),attempts:limit(raw.max_attempts,'Limite de tentativas',100)},...(history?{revision:{...history,maxActual,maxEstimated}}:{}),...(stage?{stage}:{})});
+}
+
+/** Runtime-configured budgets for direct AI requests without a Card revision. */
+export function planAssistanceTokenBudget(inputEstimate:number,stage:'assist-text'|'assist-untrusted-text'|'interactive-planning',policyJson?:string,reserveText?:string):TokenBudgetPlan{
+  let policy:unknown;
+  try{policy=policyJson===undefined?undefined:JSON.parse(policyJson);}catch{throw new Error('Política de orçamento da assistência inválida.');}
+  if(reserveText!==undefined){
+    if(!/^\d+$/.test(reserveText)||!Number.isSafeInteger(Number(reserveText)))throw new Error('Reserva de saída da assistência inválida.');
+    return planTokenBudget(policy,inputEstimate,Number(reserveText),undefined,stage);
+  }
+  const base=planTokenBudget(policy,inputEstimate,0,undefined,stage);
+  const outputReserve=Math.min(512,base.limits.output??512,base.limits.total===null?512:base.limits.total-inputEstimate);
+  return validateTokenBudget({...base,outputReserve});
 }
 function validateRevisionBudget(value:unknown,input:number,output:number,maximumAttempts:number|null):RevisionBudget{
   if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join(',')!=='attempts,historyHash,maxActual,maxEstimated,measuredAttempts,plannedAttempts,priorEstimated,priorObserved')throw new Error('Orçamento acumulado da revisão inválido.');

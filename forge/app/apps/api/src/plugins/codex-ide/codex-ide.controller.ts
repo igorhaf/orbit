@@ -2,6 +2,7 @@ import {HttpException,Inject,Injectable,OnModuleDestroy} from '@nestjs/common';
 import {existsSync,readFileSync} from 'node:fs';
 import {mkdir,symlink,readFile,writeFile,rename} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
+import {randomUUID} from 'node:crypto';
 import {Db} from '../../db';
 import {AccessService} from '../../access/access';
 import {PluginRegistry} from '../../execution/registries';
@@ -14,6 +15,8 @@ import {CardExecutionService} from '../../execution/execution.service';
 import {WorkspaceRunInput,validateWorkspaceRunInput} from '../../execution/workspace-run-repository';
 import {authorizeWorkspaceRun,resolveForgeRunActor} from '../../execution/forge-run-service-client';
 import {CodexAiService} from '../ai/codex-provider';
+import {persistAiActivityEvent} from '../ai/activity-repository';
+import {PlanningBudget,emptyPlanningTotal,planningReference,storedPlanningTotal} from './planning-budget';
 import {validateFacetProposalContent} from '../card-facet-proposals';
 type Payload=Record<string,unknown>;
 type FacetAgentDestination='management'|'development';
@@ -39,9 +42,11 @@ const builtContractPath=resolve(__dirname,'../../../src/product-contracts/gastro
 const gastroDomainContract=JSON.parse(readFileSync(existsSync(sourceContractPath)?sourceContractPath:builtContractPath,'utf8')) as ProductContract;
 type Session={id:string;projectId:string;title:string;createdAt:string};
 type HistoryTurn={id:string;status:string;items:Payload[]};
+type PlanningActivity={id:string;actorId:string;projectId:string;budget:PlanningBudget;providerSucceeded:boolean};
 type Connection={
  rpc:CodexTransport;sequence:number;loaded:Set<string>;active:Map<string,string>;starting:Set<string>;
  touched:number;partials:Map<string,Map<string,string>>;history:Map<string,HistoryTurn[]>;home:string;writes:Promise<void>;
+ planning:Map<string,PlanningActivity>;newThreads:Set<string>;
 };
 const sessionIdPattern=/^[a-zA-Z0-9_-]{1,200}$/;
 function fail(message:string,status=400):never{throw new HttpException({message},status)}
@@ -97,7 +102,7 @@ export class CodexIdeService implements OnModuleDestroy{
 
   const c:Connection={
    rpc:null as unknown as CodexTransport,sequence:0,loaded:new Set(),active:new Map(),starting:new Set(),
-   touched:Date.now(),partials:new Map(),history:new Map(),home,writes:Promise.resolve(),
+   touched:Date.now(),partials:new Map(),history:new Map(),home,writes:Promise.resolve(),planning:new Map(),newThreads:new Set(),
   };
   c.rpc=new CodexTransport(home,event=>this.recordEvent(c,event));
   try{await c.rpc.initialize();return c;}
@@ -112,6 +117,13 @@ export class CodexIdeService implements OnModuleDestroy{
   }
   const {threadId,turnId,item,turn,itemId,delta}=event.params||{};
   if(typeof threadId!=='string'||!sessionIdPattern.test(threadId)||!c.loaded.has(threadId))return;
+  const planning=c.planning.get(threadId);
+  if(planning&&event.method==='thread/tokenUsage/updated'&&typeof turnId==='string'){
+   const total=(event.params?.tokenUsage as Payload|undefined)?.total;
+   const observation=planning.budget.observe(turnId,total);
+   if(observation==='interrupt')void c.rpc.call('turn/interrupt',{threadId,turnId}).catch(()=>undefined);
+   if(observation!=='ignored')this.persistPlanning(c,planning);
+  }
   let turns=c.history.get(threadId);
   if(!turns){turns=[];c.history.set(threadId,turns);}
   if(event.method==='item/agentMessage/delta'&&typeof itemId==='string'&&typeof delta==='string'){
@@ -121,8 +133,13 @@ export class CodexIdeService implements OnModuleDestroy{
   }
   if((event.method==='turn/started'||event.method==='turn/completed')&&turn&&typeof turn==='object'){
    const detail=turn as HistoryTurn;
-   if(event.method==='turn/started')c.active.set(threadId,detail.id);
-   else {c.active.delete(threadId);c.partials.delete(threadId);}
+   if(typeof detail.id!=='string'||!sessionIdPattern.test(detail.id))return;
+   if(event.method==='turn/started'){
+    c.active.set(threadId,detail.id);planning?.budget.bind(detail.id);
+   }else {
+    if(c.active.get(threadId)===detail.id){c.active.delete(threadId);c.partials.delete(threadId);}
+    if(planning?.budget.finish(detail.id)){planning.providerSucceeded=detail.status==='completed';this.persistPlanning(c,planning);}
+   }
    const previous=turns.find(entry=>entry.id===detail.id);
    if(previous)previous.status=detail.status;
    else turns.push({id:detail.id,status:detail.status,items:[]});
@@ -146,6 +163,27 @@ export class CodexIdeService implements OnModuleDestroy{
    }).catch(()=>undefined);
   }
   ++c.sequence;
+ }
+
+ private persistPlanning(c:Connection,activity:PlanningActivity){
+  const receipt=activity.budget.receipt(),usage=receipt.usage;
+  const measured=usage?.status==='observed'?usage.observed:null;
+  const status=receipt.state==='planned'?'running':activity.providerSucceeded&&usage?.budgetStatus!=='exceeded'&&usage?.budgetStatus!=='unverified'?'success':'error';
+  c.writes=c.writes.then(()=>persistAiActivityEvent(this.db,{id:activity.id,actorId:activity.actorId,projectId:activity.projectId,kind:'codex',title:'Planejamento interativo Codex',status,updatedAt:new Date().toISOString(),sensitiveContent:true,budgetReceipt:receipt,
+   providerUsage:measured?{inputTokens:measured.input,cachedInputTokens:measured.cachedInput,outputTokens:measured.output,totalTokens:measured.total}:null})).catch(()=>undefined);
+ }
+
+ private async planningBaseline(user:string,id:string,c:Connection){
+  if(c.newThreads.has(id))return emptyPlanningTotal;
+  const existing=c.planning.get(id);
+  if(existing)return existing.budget.terminalTotal();
+  const last=c.history.get(id)?.at(-1);
+  if(!last)return null;
+  const row=await this.db.one<{total:unknown}>(`SELECT budget_receipt #> '{interactive,providerTotal}' AS total FROM ai_activity_events
+    WHERE actor_id=$1 AND budget_receipt->>'stage'='interactive-planning' AND budget_receipt #>> '{interactive,threadReference}'=$2
+      AND budget_receipt #>> '{interactive,turnReference}'=$3 AND budget_receipt->>'state'='finished'
+    ORDER BY updated_at DESC LIMIT 1`,[user,planningReference(id),planningReference(last.id)]).catch(()=>null);
+  return storedPlanningTotal(row?.total);
  }
 
  private async load(user:string,id:string,c:Connection){
@@ -464,6 +502,7 @@ CARTÕES: ${JSON.stringify(cards)}`;
   const session:Session={id:result.thread.id,projectId:project.id,title:'Nova conversa',createdAt:new Date().toISOString()};
   await this.save(user,session);
   c.loaded.add(session.id);
+  c.newThreads.add(session.id);
   return session;
  }
 
@@ -485,10 +524,24 @@ CARTÕES: ${JSON.stringify(cards)}`;
   try{
    const project=await this.projects.get(session.projectId,user);
    await this.load(user,id,c);
-   await c.rpc.call('turn/start',{
-    threadId:id,input:[{type:'text',text:'MODO PLANEJAMENTO: analise e apresente um plano.\n'+text,text_elements:[]}],
-    cwd:project.root,approvalPolicy:'never',sandboxPolicy:{type:'readOnly',networkAccess:false},
-   });
+   const instruction='MODO PLANEJAMENTO: analise e apresente um plano.\n'+text;
+   const baseline=await this.planningBaseline(user,id,c);
+   const history=c.history.get(id)||[];
+   const historyBytes=history.reduce((total,turn)=>total+Buffer.byteLength(JSON.stringify(turn)),2+Math.max(0,history.length-1));
+   const visibleContextBytes=Buffer.byteLength(orbitArchitecturePrompt)+historyBytes+Buffer.byteLength(instruction)+4;
+   const activity:PlanningActivity={id:randomUUID(),actorId:user,projectId:project.id,budget:new PlanningBudget(id,visibleContextBytes,baseline),providerSucceeded:false};
+   try{activity.budget.authorize(process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET,process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE);}catch(error){this.persistPlanning(c,activity);await c.writes;fail(error instanceof Error?error.message:'Orçamento de planejamento inválido.',409);}
+   c.planning.set(id,activity);c.newThreads.delete(id);this.persistPlanning(c,activity);
+   try{
+    const started=await c.rpc.call<{turn:{id:string;status?:string}}>('turn/start',{
+     threadId:id,input:[{type:'text',text:instruction,text_elements:[]}],cwd:project.root,approvalPolicy:'never',sandboxPolicy:{type:'readOnly',networkAccess:false},
+    });
+    if(typeof started?.turn?.id==='string'&&sessionIdPattern.test(started.turn.id)&&activity.budget.bind(started.turn.id)&&!activity.budget.finished){
+     if(started.turn.status&&['completed','failed','interrupted'].includes(started.turn.status)){
+      activity.budget.finish(started.turn.id);activity.providerSucceeded=started.turn.status==='completed';this.persistPlanning(c,activity);
+     }else c.active.set(id,started.turn.id);
+    }
+   }catch(error){activity.budget.finish();this.persistPlanning(c,activity);throw error;}
   }finally{c.starting.delete(id);}
  }
  private async action(user:string,id:string,body:Payload){

@@ -49,12 +49,12 @@
         {
           "path": "packages/orbit-core/src/execution/token-budget.ts",
           "line": 67,
-          "sha256": "d7de9cb289010ea144b2802f323d1b6caa82076495e35759052ef41de68b1ac7"
+          "sha256": "d093721e9b82403643853088fea56e2936107cb2c9c20659331aee6e55a1aefc"
         },
         {
           "path": "packages/orbit-core/src/execution/token-budget.ts",
           "line": 74,
-          "sha256": "d7de9cb289010ea144b2802f323d1b6caa82076495e35759052ef41de68b1ac7"
+          "sha256": "d093721e9b82403643853088fea56e2936107cb2c9c20659331aee6e55a1aefc"
         }
       ]
     },
@@ -141,12 +141,12 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 382,
-          "sha256": "fb1629bb4bb37f16d5c58204dd7ee1006f7c08045b8aa4dd7c7bb87c57b6a6a0"
+          "sha256": "51f81296dbe53d984935a8432d8870b88924ec5088072678169d5740941935ef"
         },
         {
           "path": "forge/app/apps/api/src/architecture-observability.ts",
           "line": 167,
-          "sha256": "62291855cca6d6e816cea8917afe5850a24c843d83e90445c82c19e6eac53419"
+          "sha256": "df3d5af8544bc74a049e8f7d7e88feca1ab76d00df6e04ea94a15f6f3d101605"
         }
       ]
     },
@@ -315,7 +315,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 103,
-          "sha256": "fb1629bb4bb37f16d5c58204dd7ee1006f7c08045b8aa4dd7c7bb87c57b6a6a0"
+          "sha256": "51f81296dbe53d984935a8432d8870b88924ec5088072678169d5740941935ef"
         }
       ]
     },
@@ -466,7 +466,7 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 171,
-          "sha256": "1a682578469245c55e033d49f70baea95cbe1d44294b6e901883f4d4d4b2954b"
+          "sha256": "a23b48866de6971a732b74d63877f9c31997a4a2e5c841607259a97bf5e66d7b"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
@@ -481,7 +481,32 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 54,
-          "sha256": "fb1629bb4bb37f16d5c58204dd7ee1006f7c08045b8aa4dd7c7bb87c57b6a6a0"
+          "sha256": "51f81296dbe53d984935a8432d8870b88924ec5088072678169d5740941935ef"
+        }
+      ]
+    },
+    {
+      "id": "orcamento-planejamento-interativo",
+      "pluginIds": [
+        "ai",
+        "codex-ide"
+      ],
+      "statement": "O planejamento interativo do Forge estima o contexto visível, valida a política de orçamento por etapa e registra o consumo acumulado do protocolo App Server somente quando há baseline confirmada por turno. Recebendo evidência de excesso, solicita interrupção uma única vez. As medições ausentes permanecem desconhecidas no OAM.",
+      "sources": [
+        {
+          "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
+          "line": 32,
+          "sha256": "15b55b6c1c72c8731039e9f76f41ce6c86c7c05d5eefdb8cef17493e98ab64ff"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "line": 520,
+          "sha256": "3ca1cf9c07a7bba84aa1a9936c086d1bb83eb702c293fbd86fcfb5ee5aac5470"
+        },
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "line": 52,
+          "sha256": "51f81296dbe53d984935a8432d8870b88924ec5088072678169d5740941935ef"
         }
       ]
     }

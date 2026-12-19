@@ -4,15 +4,15 @@
   "readOnly": true,
   "runtime": "all",
   "scan": {
-    "files": 2559,
-    "parsed": 778,
+    "files": 2560,
+    "parsed": 779,
     "reused": 1781
   },
-  "sourceFingerprint": "6a844ce626d4a311c9efed8529a11f10c30ef69e18c378848e7c6b7bae71580c",
-  "nodes": 4108,
-  "edges": 10024,
+  "sourceFingerprint": "84cfbfc6f9c07a49d1b8460606152199f8852759b39141552ce9fed54a2d32ce",
+  "nodes": 4109,
+  "edges": 10029,
   "edgeCounts": {
-    "import": 6970,
+    "import": 6975,
     "projection": 2497,
     "projected-import": 377,
     "plugin-dependency": 180
@@ -124,7 +124,7 @@
       "from": "plugins",
       "to": "api",
       "kind": "import",
-      "count": 482
+      "count": 483
     },
     {
       "from": "plugins",
@@ -136,7 +136,7 @@
       "from": "plugins",
       "to": "execution",
       "kind": "import",
-      "count": 357
+      "count": 358
     },
     {
       "from": "plugins",
@@ -166,7 +166,7 @@
       "from": "plugins",
       "to": "plugins",
       "kind": "import",
-      "count": 539
+      "count": 542
     },
     {
       "from": "plugins",
@@ -456,7 +456,7 @@
       "from": "dev",
       "to": "dev",
       "kind": "import",
-      "count": 1508
+      "count": 1513
     },
     {
       "from": "dev",
@@ -651,7 +651,7 @@
     "node:async_hooks": 15,
     "node:buffer": 5,
     "node:child_process": 85,
-    "node:crypto": 387,
+    "node:crypto": 389,
     "node:dns": 13,
     "node:fs": 338,
     "node:http": 16,
@@ -699,18 +699,18 @@
     "basis": "same relative path and source text SHA-256, excluded existing projections; compatibility still requires review"
   },
   "responsibilityReview": {
-    "sourceSites": 1499,
-    "distinctSources": 454,
+    "sourceSites": 1500,
+    "distinctSources": 455,
     "unobservedNodes": 32,
     "avoidedDuplicateReviews": 1045,
     "basis": "unclassified source nodes; identical declared projections grouped for one responsibility review"
   },
   "contractInventory": {
     "declarationScan": {
-      "files": 2559,
-      "parsed": 778
+      "files": 2560,
+      "parsed": 779
     },
-    "declarations": 12176,
+    "declarations": 12191,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3340,
@@ -1022,8 +1022,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1578,
-        "types": 391,
+        "declarations": 1580,
+        "types": 392,
         "routes": 300,
         "schemaDeclarations": 0,
         "plugins": 200,
@@ -3616,10 +3616,10 @@
     },
     "dev": {
       "source": "forge/app",
-      "files": 840,
+      "files": 841,
       "outgoing": 638,
       "incoming": 57,
-      "internal": 1567,
+      "internal": 1572,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/core-version.json",
@@ -3697,8 +3697,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2436,
-        "types": 575,
+        "declarations": 2443,
+        "types": 576,
         "routes": 485,
         "schemaDeclarations": 772,
         "plugins": 70,
@@ -3963,8 +3963,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2466,
-        "types": 585,
+        "declarations": 2468,
+        "types": 586,
         "routes": 500,
         "schemaDeclarations": 771,
         "plugins": 58,
@@ -4632,8 +4632,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 331,
-        "types": 69,
+        "declarations": 332,
+        "types": 70,
         "routes": 72,
         "schemaDeclarations": 0,
         "plugins": 136,
@@ -5134,8 +5134,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2186,
-        "types": 584,
+        "declarations": 2188,
+        "types": 585,
         "routes": 316,
         "schemaDeclarations": 183,
         "plugins": 212,
@@ -11274,7 +11274,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 18,
+        "declarations": 19,
         "types": 8,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -12357,10 +12357,10 @@
     },
     "codex": {
       "source": "forge/app/apps/api/src/plugins/codex-ide",
-      "files": 8,
-      "outgoing": 18,
+      "files": 9,
+      "outgoing": 22,
       "incoming": 3,
-      "internal": 2,
+      "internal": 3,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
@@ -12419,7 +12419,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 6,
+          "count": 7,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
@@ -12440,19 +12440,19 @@
           "componentIds": [
             "plugin_sdk"
           ],
-          "count": 2,
+          "count": 4,
           "sample": [
+            {
+              "from": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+              "to": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
+              "kind": "import",
+              "specifier": "../ai/activity-repository"
+            },
             {
               "from": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
               "to": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
               "kind": "import",
               "specifier": "../ai/codex-provider"
-            },
-            {
-              "from": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
-              "to": "forge/app/apps/api/src/plugins/card-facet-proposals.ts",
-              "kind": "import",
-              "specifier": "../card-facet-proposals"
             }
           ]
         },
@@ -12485,6 +12485,21 @@
               "to": "forge/app/apps/api/src/execution/project-registry.ts",
               "kind": "import",
               "specifier": "../../execution/project-registry"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "budget"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
+              "to": "forge/app/apps/api/src/execution/token-budget.ts",
+              "kind": "import",
+              "specifier": "../../execution/token-budget"
             }
           ]
         },
@@ -12569,7 +12584,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 17,
+        "declarations": 22,
         "types": 2,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -12579,7 +12594,7 @@
             "file": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
             "kind": "class",
             "name": "CodexIdeService",
-            "line": 82
+            "line": 87
           },
           {
             "file": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.plugin.ts",
@@ -15182,8 +15197,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2377,
-        "types": 562,
+        "declarations": 2379,
+        "types": 563,
         "routes": 490,
         "schemaDeclarations": 763,
         "plugins": 58,
@@ -15436,8 +15451,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2545,
-        "types": 604,
+        "declarations": 2547,
+        "types": 605,
         "routes": 544,
         "schemaDeclarations": 848,
         "plugins": 62,
@@ -16047,10 +16062,10 @@
     },
     "external": {
       "source": "forge/app/apps/api/src/plugins",
-      "files": 149,
-      "outgoing": 315,
+      "files": 150,
+      "outgoing": 317,
       "incoming": 129,
-      "internal": 163,
+      "internal": 166,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
@@ -16119,7 +16134,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 96,
+          "count": 97,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
@@ -16183,7 +16198,7 @@
           "componentIds": [
             "budget"
           ],
-          "count": 5,
+          "count": 6,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
@@ -16503,8 +16518,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 577,
-        "types": 128,
+        "declarations": 583,
+        "types": 129,
         "routes": 121,
         "schemaDeclarations": 0,
         "plugins": 52,
@@ -17406,8 +17421,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2008,
-        "types": 462,
+        "declarations": 2010,
+        "types": 463,
         "routes": 500,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -17651,8 +17666,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1957,
-        "types": 445,
+        "declarations": 1959,
+        "types": 446,
         "routes": 490,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -17932,10 +17947,10 @@
     },
     "adapters": {
       "source": "forge/app/apps/api/src",
-      "files": 490,
+      "files": 491,
       "outgoing": 451,
       "incoming": 37,
-      "internal": 1213,
+      "internal": 1218,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -18013,8 +18028,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2029,
-        "types": 459,
+        "declarations": 2036,
+        "types": 460,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 73,
@@ -20272,10 +20287,10 @@
     },
     "monitored_components": {
       "source": "forge/app/apps/api/src",
-      "files": 490,
+      "files": 491,
       "outgoing": 451,
       "incoming": 37,
-      "internal": 1213,
+      "internal": 1218,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -20353,8 +20368,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2062,
-        "types": 466,
+        "declarations": 2069,
+        "types": 467,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 70,
@@ -24673,7 +24688,7 @@
     },
     "responsibilityCoverage": {
       "classified": 2577,
-      "unclassified": 1531,
+      "unclassified": 1532,
       "roles": {
         "infrastructure": 773,
         "ports": 115,
@@ -24706,18 +24721,18 @@
   "cycleGate": "passed",
   "boundaryGate": "passed",
   "ok": true,
-  "capturedAt": "2026-12-19T02:17:55.184561+00:00",
-  "baseline": "1a3e146d4974346510e644eac3cfa760014cc5d8",
+  "capturedAt": "2026-12-19T02:33:24.135473+00:00",
+  "baseline": "6070b8c3bb9669f85ed668e5e21376d357bd849c",
   "validation": {
     "cycleGate": "passed",
     "boundaryGate": "passed",
     "sharedProjection": "passed",
     "pluginCompatibility": "passed",
-    "documentPolicy": "Data Doc/GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json"
+    "interactivePlanningBudget": "Data Doc/GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json"
   },
   "knownLimitations": [
-    "Destinos calculados precisam de confirmação; carregadores indiretos e efeitos de execução não são inferidos."
+    "Destinos calculados e efeitos semânticos não são inferidos."
   ],
   "evidenceSources": [],
-  "parseReductionPercent": 69.6
+  "parseReductionPercent": 69.57
 }

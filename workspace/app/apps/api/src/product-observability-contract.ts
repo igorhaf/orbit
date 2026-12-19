@@ -40,7 +40,7 @@ export function isObservabilityCardScope(value:unknown):value is string[]{return
 
 /** Classify the persisted execution route. Other operations and legacy runs
  * remain unknown; a model name alone does not prove token consumption. */
-export function observabilityScopeSql(source:'forge'|'workspace'|'product',cardScopeParameter:number,modeParameter:number,componentScopeParameter?:number){
+export function observabilityScopeSql(source:'forge'|'workspace'|'product',cardScopeParameter:number,modeParameter:number,componentScopeParameter?:number,includeAssistance=false){
   const cardScope=`$${cardScopeParameter}::uuid[]`,mode=`$${modeParameter}::text`;
   const reads=(expression:string)=>{
     const values=`CASE WHEN jsonb_typeof(${expression})='array' THEN ${expression} ELSE '[]'::jsonb END`;
@@ -49,10 +49,10 @@ export function observabilityScopeSql(source:'forge'|'workspace'|'product',cardS
   const remoteAssisted=source==='forge'?" OR EXISTS(SELECT 1 FROM workspace_codex_runs remote WHERE remote.source_run_id=observed.run_id AND remote.input->>'executor'='codex')":'';
   const remoteDeterministic=source==='forge'?` OR EXISTS(SELECT 1 FROM workspace_codex_runs remote WHERE remote.source_run_id=observed.run_id AND remote.input->>'executor'='plugin' AND remote.input->>'action'='execute' AND ${reads("remote.input->'integrations'")})`:'';
   const componentScope=componentScopeParameter===undefined?'':`AND ($${componentScopeParameter}::text[] IS NULL OR observed.component=ANY($${componentScopeParameter}::text[]))`;
+  const assistance=includeAssistance?"(observed.component='budget' AND starts_with(observed.id,observed.product||'_assistance_budget:')) OR ":'';
   return `${componentScope} AND (${cardScope} IS NULL OR observed.card_id=ANY(${cardScope}))
     AND (${mode} IS NULL OR ${mode}=CASE
-      WHEN (observed.component='budget' AND starts_with(observed.id,observed.product||'_assistance_budget:'))
-        OR EXISTS(SELECT 1 FROM card_runs run WHERE run.id=observed.run_id AND run.executor='codex')
+      WHEN ${assistance}EXISTS(SELECT 1 FROM card_runs run WHERE run.id=observed.run_id AND run.executor='codex')
         OR EXISTS(SELECT 1 FROM card_ai_runs prompt WHERE prompt.id=observed.run_id AND prompt.model IS NOT NULL)${remoteAssisted} THEN 'assisted'
       WHEN EXISTS(SELECT 1 FROM card_runs run WHERE run.id=observed.run_id AND run.executor='plugin' AND run.input #>> '{config,action}'='execute' AND run.input #>> '{execution_decision,model,status}'='not_applicable' AND ${reads("run.input #> '{config,integrations}'")})${remoteDeterministic} THEN 'deterministic'
       ELSE 'unknown' END)`;
@@ -181,9 +181,10 @@ export function modelBudgetEventsSql(source:'forge'|'workspace'|'product',includ
       AND u.created_at>=now()-($6::int * interval '1 hour')
     UNION ALL
     SELECT (${product}||'_assistance_budget:'||id)::text,'budget',budget_receipt->>'stage',
-      CASE WHEN budget_receipt->>'state'='rejected_before_dispatch' OR budget_receipt #>> '{usage,budgetStatus}' IN ('exceeded','unverified') THEN 'blocked' ELSE status END,
+      CASE WHEN budget_receipt->>'state'='rejected_before_dispatch' OR budget_receipt #>> '{usage,budgetStatus}'='exceeded'
+        OR (budget_receipt->>'state'='finished' AND budget_receipt #>> '{usage,budgetStatus}'='unverified') THEN 'blocked' ELSE status END,
       card_id,NULL::uuid,project_id,NULL::bigint,NULL::text,NULL::text,NULL::text,updated_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
-    FROM ai_activity_events WHERE budget_receipt->>'schemaVersion'='1' AND budget_receipt->>'stage' IN ('assist-text','assist-untrusted-text')
+    FROM ai_activity_events WHERE budget_receipt->>'schemaVersion'='1' AND budget_receipt->>'stage' IN ('assist-text','assist-untrusted-text','interactive-planning')
       AND updated_at>=now()-($6::int * interval '1 hour')`:''}`;
 }
 

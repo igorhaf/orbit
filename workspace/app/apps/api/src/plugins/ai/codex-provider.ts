@@ -21,7 +21,7 @@ import { aiCodeAssistanceUnavailableMessage, assertAiTextAssistanceExecution, as
 import { captureFileScope } from '../../execution/file-scope';
 import {runProjectChecks} from '../../execution/project-checks';
 import {redact} from '../../execution/security';
-import {providerUsageCounts,planTokenBudget,TokenBudgetTracker,validateTokenBudget,type TokenBudgetPlan,type ExecutionUsage} from '../../execution/token-budget';
+import {providerUsageCounts,planAssistanceTokenBudget,TokenBudgetTracker,validateTokenBudget,type TokenBudgetPlan,type ExecutionUsage,type UsageCounts} from '../../execution/token-budget';
 
 const MAX_OUTPUT = 20_000;
 const stripAnsi=(value:string)=>value.replace(new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`,'g'),'');
@@ -45,7 +45,7 @@ type Progress = (message:string,output?:boolean,replace?:boolean,details?:Progre
 export type PromptUsageTracking={plan:TokenBudgetPlan;onReceipt:(receipt:ExecutionUsage)=>Promise<void>|void};
 export type CodexExecution = { output:string; sessionId:string|null;fileChanges:PromptFileChange[];activities:PromptActivity[] };
 export type CodexPromptImage = { name:string; mimeType:string; data:Buffer };
-export type AiActivityContext={actorId:string;kind:'card'|'comment'|'planning'|'assistant'|'plugin';title:string;projectId?:string|null;cardId?:string|null;sensitiveContent?:boolean};
+export type AiActivityContext={actorId:string;kind:'card'|'comment'|'planning'|'assistant'|'plugin'|'codex';title:string;projectId?:string|null;cardId?:string|null;sensitiveContent?:boolean};
 export type CodexProviderUsage={inputTokens:number;cachedInputTokens:number;outputTokens:number;totalTokens:number};
 export type CodexModelOption=ModelCatalogOption;
 /** Only a complete, internally consistent provider measurement is observable usage. */
@@ -58,7 +58,8 @@ export function parseCodexProviderUsage(line:string):CodexProviderUsage|null {
   } catch {return null}
 }
 export const UNTRUSTED_TEXT_TOOL_ARGS=['--disable','shell_tool','--disable','unified_exec','--disable','code_mode','--disable','code_mode_host'] as const;
-export type AssistanceBudgetReceipt={schemaVersion:1;stage:'assist-text'|'assist-untrusted-text';estimator:'utf8-text-bytes-upper-bound/1';policy:Omit<ReturnType<typeof assistanceArchitecturePolicy>,'text'>;inputEstimate:number;outputReserve:number;imageBytes:number;state:'planned'|'finished'|'rejected_before_dispatch';usage:ExecutionUsage|null};
+export type InteractiveThreadUsage=UsageCounts&{reasoningOutput:number;cacheWriteInput:number|null};
+export type AssistanceBudgetReceipt={schemaVersion:1;stage:'assist-text'|'assist-untrusted-text'|'interactive-planning';estimator:'utf8-text-bytes-upper-bound/1'|'utf8-visible-planning-context/1';policy:Omit<ReturnType<typeof assistanceArchitecturePolicy>,'text'>;inputEstimate:number;outputReserve:number;imageBytes:number;state:'planned'|'finished'|'rejected_before_dispatch';usage:ExecutionUsage|null;interactive?:{threadReference:string;turnReference:string|null;providerTotal:InteractiveThreadUsage|null;observedReasoningOutput:number|null;observedCacheWriteInput:number|null}};
 export type AiActivityEvent=AiActivityContext&{id:string;status:'running'|'success'|'error';updatedAt:string;content?:string|null;providerUsage?:CodexProviderUsage|null;budgetReceipt?:AssistanceBudgetReceipt};
 export const codexErrorMessage=(detail:string) => {
   if (/Canal MCP|catálogo MCP|Context Bridge Codex|reserva de contexto compilada|Orçamento MCP|Entrypoint MCP/.test(detail)) return 'O vínculo MCP da execução está indisponível ou não autorizado.';
@@ -185,19 +186,11 @@ export class CodexAiService {
       try{await this.activitySink({...activity,id,status,updatedAt:new Date().toISOString(),...(status==='running'?{}:{providerUsage}),budgetReceipt:{...budgetReceipt,usage:usage??null},...(content===undefined||activity.sensitiveContent?{}:{content:redact(content).slice(0,100000)})})}catch{/* Activity visibility must never interrupt an authorized AI request. */}
     };
     try{
-      let policy:unknown;
       try{
-        policy=process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET===undefined?undefined:JSON.parse(process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET);
-        const reserve=process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;
-        if(reserve!==undefined){
-          if(!/^\d+$/.test(reserve)||!Number.isSafeInteger(Number(reserve)))throw new Error('Reserva de saída da assistência inválida.');
-          budgetReceipt.outputReserve=Number(reserve);
-        }else{
-          const base=planTokenBudget(policy,inputEstimate,0,undefined,stage);
-          budgetReceipt.outputReserve=Math.min(512,base.limits.output??512,base.limits.total===null?512:base.limits.total-inputEstimate);
-        }
-        tracker=new TokenBudgetTracker(planTokenBudget(policy,inputEstimate,budgetReceipt.outputReserve,undefined,stage));
-      }catch(error){throw new HttpException(error instanceof SyntaxError?'Política de orçamento da assistência inválida.':error instanceof Error?error.message:'Orçamento de assistência inválido.',409);}
+        const plan=planAssistanceTokenBudget(inputEstimate,stage,process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET,process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE);
+        budgetReceipt.outputReserve=plan.outputReserve;
+        tracker=new TokenBudgetTracker(plan);
+      }catch(error){throw new HttpException(error instanceof Error?error.message:'Orçamento de assistência inválido.',409);}
       budgetReceipt.state='planned';
       await record('running');
       const progress:Progress|undefined=onDelta?(message,output)=>{if(output&&message)onDelta(message)}:undefined;

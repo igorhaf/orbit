@@ -244,6 +244,7 @@ export const validationGroups = [
  [['budget','router','orchestrator','projection','core','ui','plugins','tools','diff'], 'GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json'],
  [['budget','telemetry','oam','core','rumo','workspace','forge'], 'GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json'],
  [['compactor','budget','rumo','olx','core'], 'GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json'],
+ [['budget','telemetry','oam','forge','prompt_engine'], 'GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json'],
  [['mdd','diff','pce','tools','telemetry','metrics','oam'], 'GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json'],
  [['telemetry','metrics','oam','forge','workspace','rumo','gastro'], 'GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json'],
  [['architecture','core','diff','pce','tools','structural_view'], 'GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json'],
