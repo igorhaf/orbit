@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "5276ff9b1deda1a5c6664584718c1b1617bf1a6c",
-  "coreSourceVersion": "1.19.196",
+  "sourceCommit": "c7ca14f1d62cbeacaa20358ad9958afb358f7f6e",
+  "coreSourceVersion": "1.19.197",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -10386,14 +10386,14 @@
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 408,
-          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc",
+          "line": 420,
+          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879",
           "status": "current"
         },
         {
           "path": "forge/app/apps/api/src/architecture-observability.ts",
-          "line": 173,
-          "sha256": "b8dea854af5864e39f86dc12befaf8b7c9af4d45c54e05524f3607fd3a7cd7c0",
+          "line": 176,
+          "sha256": "75a2aa6fec0cb9035d9a9c522adb58cb4e1e83a09f0e04719d137f510e2ec8c7",
           "status": "current"
         }
       ],
@@ -10405,7 +10405,7 @@
         "ai",
         "cards"
       ],
-      "statement": "A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo.",
+      "statement": "A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo. O trabalho de recuperação contextual registra contadores de cache lexical e vetorial, requisições, latência e volumes em recibo operacional separado da identidade determinística. As métricas distinguem ausência de medida e zero. O OAM preserva o modelo E5 versionado, filtros de demanda e retenção operacional de 30 dias.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
@@ -10415,20 +10415,32 @@
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
-          "line": 100,
-          "sha256": "10c714676f86dd3e08c1cd2c50bd4ee95e49fd8e28090eef54119f2a4f383042",
+          "line": 117,
+          "sha256": "77dcc00256ca5b055c0e09835eeeb6a9f83490a87e67ee493ecdbfa5d9ed7c12",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 270,
-          "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5",
+          "line": 274,
+          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-bridge.ts",
-          "line": 67,
-          "sha256": "b38c2d0711fdce90374fbc19416fde05f260586610bb3b45a0057aa334d7becb",
+          "line": 69,
+          "sha256": "211fd4876e2198e7ad928d7862cdb7bde0f081db6f29cd026271293f99686ff2",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-observations.ts",
+          "line": 12,
+          "sha256": "31aed491ca9486d1a77c2db96ad28e3592ba0f196c859e046c96de280be97333",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "line": 402,
+          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879",
           "status": "current"
         }
       ],
@@ -10444,14 +10456,14 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 228,
-          "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5",
+          "line": 229,
+          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 187,
-          "sha256": "141fbdc09092264fc3c067ee8c4b49a1ab65d32acf4f0b4d918607b95ebd1c3f",
+          "sha256": "825c8c64367a187349d2d0a6c198430f1ed1fc45c5c67f5dd3d1de6aba0d34c7",
           "status": "current"
         },
         {
@@ -10491,8 +10503,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 93,
-          "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5",
+          "line": 94,
+          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
           "status": "current"
         },
         {
@@ -10520,14 +10532,14 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 216,
-          "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5",
+          "line": 217,
+          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-          "line": 132,
-          "sha256": "149f7ffb61929909061ceff08fff2c5838e1996a74766219bd7729a485ee4867",
+          "line": 136,
+          "sha256": "abb8621277286fd29d1a491f88c6a6fb1c6380bf488227e841efd19d135dd390",
           "status": "current"
         }
       ],
@@ -10578,7 +10590,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 897,
-          "sha256": "141fbdc09092264fc3c067ee8c4b49a1ab65d32acf4f0b4d918607b95ebd1c3f",
+          "sha256": "825c8c64367a187349d2d0a6c198430f1ed1fc45c5c67f5dd3d1de6aba0d34c7",
           "status": "current"
         },
         {
@@ -10590,7 +10602,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 129,
-          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc",
+          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879",
           "status": "current"
         }
       ],
@@ -10613,7 +10625,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 158,
-          "sha256": "141fbdc09092264fc3c067ee8c4b49a1ab65d32acf4f0b4d918607b95ebd1c3f",
+          "sha256": "825c8c64367a187349d2d0a6c198430f1ed1fc45c5c67f5dd3d1de6aba0d34c7",
           "status": "current"
         },
         {
@@ -10630,14 +10642,14 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 147,
-          "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5",
+          "line": 148,
+          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
           "line": 34,
-          "sha256": "9dd75f9b23991200f313958caeab520efe1c064d7eeb3ad36ba90b528011daca",
+          "sha256": "2f040e3bdc471c93421107e4093e4659e133ebdcdc9095a45aa8b35c48309122",
           "status": "current"
         }
       ],
@@ -10672,7 +10684,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 1051,
-          "sha256": "141fbdc09092264fc3c067ee8c4b49a1ab65d32acf4f0b4d918607b95ebd1c3f",
+          "sha256": "825c8c64367a187349d2d0a6c198430f1ed1fc45c5c67f5dd3d1de6aba0d34c7",
           "status": "current"
         },
         {
@@ -10700,7 +10712,7 @@
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
           "line": 114,
-          "sha256": "9dd75f9b23991200f313958caeab520efe1c064d7eeb3ad36ba90b528011daca",
+          "sha256": "2f040e3bdc471c93421107e4093e4659e133ebdcdc9095a45aa8b35c48309122",
           "status": "current"
         }
       ],
@@ -10784,7 +10796,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 80,
-          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc",
+          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879",
           "status": "current"
         }
       ],
@@ -10813,7 +10825,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 78,
-          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc",
+          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879",
           "status": "current"
         },
         {
@@ -10860,7 +10872,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 230,
-          "sha256": "141fbdc09092264fc3c067ee8c4b49a1ab65d32acf4f0b4d918607b95ebd1c3f",
+          "sha256": "825c8c64367a187349d2d0a6c198430f1ed1fc45c5c67f5dd3d1de6aba0d34c7",
           "status": "current"
         },
         {
@@ -10913,19 +10925,19 @@
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
           "line": 121,
-          "sha256": "9dd75f9b23991200f313958caeab520efe1c064d7eeb3ad36ba90b528011daca",
+          "sha256": "2f040e3bdc471c93421107e4093e4659e133ebdcdc9095a45aa8b35c48309122",
           "status": "current"
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 462,
-          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc",
+          "line": 499,
+          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879",
           "status": "current"
         }
       ],
       "status": "current"
     }
   ],
-  "fingerprint": "e884b2bfb0e58abb1680c6081e66953b69cb697604940555e147ce2926820885",
-  "capturedAt": "2026-12-19T05:05:38.878Z"
+  "fingerprint": "72c54e45b04fe0c0dccab5ab8f80fe91c80a1310bcc017e353d3d7b421562262",
+  "capturedAt": "2026-12-19T05:26:44.963Z"
 }

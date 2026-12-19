@@ -5,12 +5,13 @@ import {ProjectRegistry,type Project,type DemandKnowledgeIdentity,stringList,pro
 import {redactContext} from './security';
 import {compilerPolicyForManifest} from './context-compiler-host';
 import type {ContextCompilerPolicy} from './context-compiler';
-import {defaultKnowledgeRetrievalPolicy,type KnowledgeCandidate,type KnowledgeRetrievalPolicy,type SemanticSelection,type SemanticRanker,ProjectKnowledgeRetriever,knowledgeQueryFromCard,knowledgeCompileInputs,knowledgeRetrievalMetadata} from './knowledge-retrieval';
+import {defaultKnowledgeRetrievalPolicy,type KnowledgeCandidate,type KnowledgeRetrievalPolicy,type SemanticSelection,type SemanticRanker,type LexicalRetrievalObservation,ProjectKnowledgeRetriever,knowledgeQueryFromCard,knowledgeCompileInputs,knowledgeRetrievalMetadata} from './knowledge-retrieval';
+import {recordKnowledgeObservation} from './knowledge-observations';
 import {assertFunctionalCatalogScope,assertKnowledgeRecordReference,functionalCatalogDirectory,functionalKnowledgeGraph,isKnowledgeReferencePath,readCurrentKnowledgeRecord,readReviewedFunctionalCatalog,searchHistoricalKnowledgeRecord,HistoricalKnowledgeUnavailable} from './knowledge-record-host';
 import {historicalKnowledgeRequest,type HistoricalKnowledgeRequest,type HistoricalKnowledgeContextResult} from './knowledge-history-contract';
 import type {DatabasePort} from '../database-port';
 import {embeddingModelKnown,OrbitEmbeddingsService} from '../plugins/ai/embeddings';
-import {OrbitKnowledgeRetrievalService} from '../plugins/ai/knowledge-retrieval';
+import {OrbitKnowledgeRetrievalService,type EmbeddingRankObservation} from '../plugins/ai/knowledge-retrieval';
 import {orbitContextRuntime} from '../orbit-architecture';
 import {buildKnowledgeGraph,knowledgeRelationKinds,traverseKnowledgeGraph,type KnowledgeGraph,type KnowledgeGraphEntity,type KnowledgeRelation} from './knowledge-graph';
 import {posix} from 'node:path';
@@ -248,13 +249,16 @@ export function semanticSelectionForManifest(manifest:ContextManifest|null|undef
  if(!captured||typeof captured!=='object'||Array.isArray(captured)||captured.schemaVersion!==1||!embeddingModelKnown(captured.model))throw new Error('Captura semântica inválida.');
  return captured as unknown as SemanticSelection;
 }
-export function semanticRanker(db:Pick<DatabasePort,'query'>,scope:ContextManifestIdentity,signal?:AbortSignal,purpose:'retrieval'|'compaction'='retrieval'):SemanticRanker{
+export function semanticRanker(db:Pick<DatabasePort,'query'>,scope:ContextManifestIdentity,signal?:AbortSignal,purpose:'retrieval'|'compaction'|'dynamic'='retrieval'):SemanticRanker{
  const embeddings=new OrbitEmbeddingsService(),service=new OrbitKnowledgeRetrievalService(db,embeddings);
  return {model:embeddings.descriptor.id,rank:async(query,candidates)=>{
   if(!scope.workspaceId||!service.isAvailable())return null;
   const text=redactContext(query).trim().slice(0,8000);if(!text)return [];
-  const ranked=await service.rank({workspaceId:scope.workspaceId,pluginId:'project-context',collectionId:hashContextValue({runtime:scope.runtimeId,project:scope.projectId,actor:scope.actorId,...(purpose==='compaction'?{purpose}: {})})},text,candidates.map(candidate=>({key:candidate.id,text:redactContext(candidate.text),value:candidate.id})),6,signal);
-  return ranked.map(row=>({id:row.value,score:Math.min(1,Math.max(0,row.score))}));
+  let measurement:EmbeddingRankObservation|undefined;
+  try{
+   const ranked=await service.rank({workspaceId:scope.workspaceId,pluginId:'project-context',collectionId:hashContextValue({runtime:scope.runtimeId,project:scope.projectId,actor:scope.actorId,...(purpose==='compaction'?{purpose}: {})})},text,candidates.map(candidate=>({key:candidate.id,text:redactContext(candidate.text),value:candidate.id})),6,signal,value=>{measurement=value;});
+   return ranked.map(row=>({id:row.value,score:Math.min(1,Math.max(0,row.score))}));
+  }finally{if(measurement)await recordKnowledgeObservation(db,scope,{component:'semantic',purpose:purpose==='retrieval'?'initial':purpose,measurement});}
  }};
 }
 
@@ -270,7 +274,8 @@ export async function prepareProjectKnowledge(options:KnowledgeHostOptions&{scop
  const semanticEnabled=process.env.ORBIT_KNOWLEDGE_SEMANTIC_ENABLED==='1'&&options.permissions.includes('ai.read')&&!!catalog.semanticSourceIds?.length&&!!options.db&&options.semanticSelection!==null;
  if(options.semanticSelection&&!semanticEnabled)throw new Error('A autorização da seleção semântica capturada mudou.');
  const semanticOptions=semanticEnabled?{sourceIds:new Set(catalog.semanticSourceIds),ranker:semanticRanker(options.db!,options.scope,options.signal),...(options.semanticSelection?{captured:options.semanticSelection}:{})}:undefined;
- const result=await retrieval.retrieve({semantic:semanticOptions,identity:options.scope,checkout:{approvedRootHash:hashContextText(options.project.root)},query:knowledgeQueryFromCard(options.card),candidates:catalog.candidates,relations:catalog.graph?.edges,entities:catalog.graph?.nodes.filter((node):node is KnowledgeGraphEntity=>!!node.anchorSourceId),policy:options.policy,signal:options.signal,authorize:async candidate=>{
+ let measurement:LexicalRetrievalObservation|undefined;
+ const result=await retrieval.retrieve({semantic:semanticOptions,identity:options.scope,checkout:{approvedRootHash:hashContextText(options.project.root)},query:knowledgeQueryFromCard(options.card),candidates:catalog.candidates,relations:catalog.graph?.edges,entities:catalog.graph?.nodes.filter((node):node is KnowledgeGraphEntity=>!!node.anchorSourceId),policy:options.policy,signal:options.signal,observe:value=>{measurement=value;},authorize:async candidate=>{
   active(options.signal);
   // Product observations are authorized as one capture before and after local ranking.
   // They are never eligible for the document-only external semantic provider.
@@ -280,6 +285,7 @@ export async function prepareProjectKnowledge(options:KnowledgeHostOptions&{scop
   return canonicalContextJson(observed.map(semantic))===canonicalContextJson([semantic(candidate.source)]);
  }});
  await revalidateKnowledgeCandidates(host,catalog);
+ if(measurement)await recordKnowledgeObservation(options.db,options.scope,{component:'lexical',purpose:'initial',measurement});
  const inputs=knowledgeCompileInputs(result);
  return {...inputs,result,semanticSourceIds:catalog.semanticSourceIds??[],metadata:{...knowledgeRetrievalMetadata(result),catalogPolicyHash:catalog.policyHash,catalogHash:catalog.catalogHash} as ContextObject};
 }

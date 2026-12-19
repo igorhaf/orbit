@@ -45,5 +45,6 @@ test('sampler suppresses duplicate writes before retention and stops cleanly',as
   const sampler=new RuntimeResourceSampler(db);
   await Promise.all(Array.from({length:100},()=>sampler.sample()));
   assert.equal(queries.length,2);assert.match(queries[0],/ON CONFLICT\(instance_id,bucket\) DO NOTHING/);assert.match(queries[1],/runtime_resource_samples WHERE observed_at<now\(\)-interval '30 days'/);
+  assert.match(queries[1],/context_retrieval_observations WHERE observed_at<now\(\)-interval '30 days'/);
   await sampler.onModuleDestroy();await sampler.sample();assert.equal(queries.length,2);
 });

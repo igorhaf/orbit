@@ -1,5 +1,5 @@
 import {runtimeResourceHistory,normalizeRuntimeResourceHistory,type RuntimeResourceHistory} from './runtime-resource-history';
-import {captureRuntimeResources,globalRuntimeResourceScope,normalizeRuntimeResources,type RuntimeResourceSample,contextTransferEventsSql,compactionWindowCtes,normalizeCompactionCounters,connectionMeasurements,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,normalizeConnectionWindow,budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,normalizeModelCostReceipt,type ModelCostReceipt,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
+import {captureRuntimeResources,globalRuntimeResourceScope,normalizeRuntimeResources,type RuntimeResourceSample,contextTransferEventsSql,compactionWindowCtes,normalizeCompactionCounters,normalizeRetrievalCounters,connectionMeasurements,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,normalizeConnectionWindow,budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,retrievalObservationEventsSql,retrievalWindowCtes,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,normalizeModelCostReceipt,type ModelCostReceipt,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 import type { Db } from './db';
 import {architectureOperationEventsSql,operationWindowCtes,localToolReceiptsCte,localToolEventsSql,type OperationCounters} from './architecture-operations';
 import {dsrEventsSql,dsrWindowCtes,type ReconciliationWindow} from './dsr-observability';
@@ -15,7 +15,7 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
   const runtimeResources:Partial<Record<ArchitectureProduct,RuntimeResourceSample|null>>=resourceScope==='global'&&(!product||product==='forge')?{forge:captureRuntimeResources({...filters,cardId,runId})}:{};
   const window = hours === 1 ? '1 hour' : `${hours} hours`;
   const runtimeHistory:Partial<Record<ArchitectureProduct,RuntimeResourceHistory|null>>={};
-  if (![1, 24, 168, 720].includes(hours) || (product && !['forge','workspace','rumo','gastro-oceanica'].includes(product)) || (component && !isObservabilityComponent(component)) || (agent && (agent.length > 100 || !/^[\w.:/+-]+$/.test(agent))) || (model && (model.length > 100 || !/^[\w.:/+-]+$/.test(model)))) throw new Error('Filtro de observabilidade inválido.');
+  if (![1, 24, 168, 720].includes(hours) || (product && !['forge','workspace','rumo','gastro-oceanica'].includes(product)) || (component && !isObservabilityComponent(component)) || (agent && (agent.length > 100 || !/^[\w.:/+-]+$/.test(agent))) || (model && (model.length > 100 || !/^[\w.:/@+-]+$/.test(model)))) throw new Error('Filtro de observabilidade inválido.');
   const history=resourceScope==='global'&&(!product||product==='forge')?runtimeResourceHistory(db,{...filters,cardId,runId},hours).then(value=>{runtimeHistory.forge=value;}):Promise.resolve();
   if(product==='rumo'||product==='gastro-oceanica')return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events:[] as SourceEvent[],metrics:[] as SourceMetric[],connections:[] as ConnectionWindowMetric[],modelCostReceipts:[] as ModelCostReceipt[],counts:{} as Record<string,number>,source:'remote-product-only',countsAre:'sample' as const,resourceScope,runtimeResources,runtimeHistory};
   const since = "now()-($6::int * interval '1 hour')";
@@ -49,6 +49,8 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
         ${operationalMemoryEventsSql('forge')}
         UNION ALL
         ${semanticRetrievalEventsSql('forge')}
+        UNION ALL
+        ${retrievalObservationEventsSql('forge')}
         UNION ALL
         SELECT ('decision:'||id)::text,'orchestrator','decision_captured','recorded',card_id,id,project_id,card_revision,agent,input->>'selected_model',NULL::text,created_at,
           NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text
@@ -120,6 +122,7 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
       ${modelCostReceiptsCtes('forge')},
       ${connectionWindowCtes()},
       ${compactionWindowCtes()},
+      ${retrievalWindowCtes()},
       ${budgetWindowCtes(true)},
       ${dsrWindowCtes},
       ${operationWindowCtes},
@@ -133,7 +136,7 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
         FROM filtered GROUP BY product,component,bucket
       )
       SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM recent) AS events,
-        (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END||CASE WHEN dsr_buckets.reconciliation IS NOT NULL THEN jsonb_build_object('reconciliation',dsr_buckets.reconciliation) ELSE '{}'::jsonb END||CASE WHEN operation_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',operation_buckets.counters) ELSE '{}'::jsonb END||CASE WHEN compaction_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',compaction_buckets.counters) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket LEFT JOIN dsr_buckets ON bucketed.component='dsr' AND bucketed.product='forge' AND dsr_buckets.bucket=bucketed.bucket LEFT JOIN operation_buckets ON operation_buckets.product=bucketed.product AND operation_buckets.component=bucketed.component AND operation_buckets.bucket=bucketed.bucket LEFT JOIN compaction_buckets ON bucketed.component='compactor' AND compaction_buckets.product=bucketed.product AND compaction_buckets.bucket=bucketed.bucket) AS metrics,
+        (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END||CASE WHEN dsr_buckets.reconciliation IS NOT NULL THEN jsonb_build_object('reconciliation',dsr_buckets.reconciliation) ELSE '{}'::jsonb END||CASE WHEN operation_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',operation_buckets.counters) ELSE '{}'::jsonb END||CASE WHEN compaction_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',compaction_buckets.counters) ELSE '{}'::jsonb END||CASE WHEN retrieval_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',retrieval_buckets.counters) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket LEFT JOIN dsr_buckets ON bucketed.component='dsr' AND bucketed.product='forge' AND dsr_buckets.bucket=bucketed.bucket LEFT JOIN operation_buckets ON operation_buckets.product=bucketed.product AND operation_buckets.component=bucketed.component AND operation_buckets.bucket=bucketed.bucket LEFT JOIN compaction_buckets ON bucketed.component='compactor' AND compaction_buckets.product=bucketed.product AND compaction_buckets.bucket=bucketed.bucket LEFT JOIN retrieval_buckets ON retrieval_buckets.component=bucketed.component AND retrieval_buckets.product=bucketed.product AND retrieval_buckets.bucket=bucketed.bucket) AS metrics,
       ${connectionWindowSelect},
       (SELECT COALESCE(jsonb_agg(to_jsonb(cost) ORDER BY "observedAt" DESC,"eventId" DESC),'[]'::jsonb) FROM (SELECT * FROM model_cost_receipts ORDER BY "observedAt" DESC,"eventId" DESC LIMIT 100) cost) AS "modelCostReceipts"
     `,[cardId,runId,component,agent,model,hours,product,cardScope,operationMode,subsystem?observabilitySubsystems[subsystem]:null]);
@@ -199,8 +202,9 @@ function normalizedSource(product:RemoteProduct,remote:unknown):{events:SourceEv
       row.averageDurationMs!==null&&(!Number.isSafeInteger(row.averageDurationMs)||Number(row.averageDurationMs)<0||Number(row.averageDurationMs)>1_000_000_000))return null;
     const budget=row.budget===undefined?null:normalizeBudgetWindow(row.budget);
     if(row.budget!==undefined&&(row.component!=='budget'||!budget||budget.attempts>Number(row.events)))return null;
-    const operationCounters=row.component==='compactor'&&row.operationCounters!==undefined?normalizeCompactionCounters(row.operationCounters,Number(row.events)):null;
-    if(row.component==='compactor'&&row.operationCounters!==undefined&&!operationCounters)return null;
+    const retrieval=row.component==='lexical'||row.component==='semantic';
+    const operationCounters=row.operationCounters===undefined?null:row.component==='compactor'?normalizeCompactionCounters(row.operationCounters,Number(row.events)):retrieval?normalizeRetrievalCounters(row.operationCounters,Number(row.events),row.component as 'lexical'|'semantic'):null;
+    if((row.component==='compactor'||retrieval)&&row.operationCounters!==undefined&&!operationCounters)return null;
     metrics.push({product,component:String(row.component),bucket:row.bucket,events:Number(row.events),failures:Number(row.failures),knownDurations:Number(row.knownDurations),averageDurationMs:row.averageDurationMs===null?null:Number(row.averageDurationMs),...(budget?{budget}:{}),...(operationCounters?{operationCounters}:{})});
   }
   return {events,metrics,connections,modelCostReceipts,runtimeResource,runtimeHistory};

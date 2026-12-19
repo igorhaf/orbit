@@ -369,7 +369,7 @@ export function parseProductObservabilityRequest(payload:Record<string,unknown>)
     ['cardId','runId'].some(key=>payload[key]!==undefined&&(typeof payload[key]!=='string'||!observabilityUuid.test(payload[key])))||
     payload.cardScope!==undefined&&!isObservabilityCardScope(payload.cardScope)||payload.operationMode!==undefined&&!isObservabilityOperationMode(payload.operationMode)||
     payload.component!==undefined&&!isObservabilityComponent(payload.component)||payload.subsystem!==undefined&&!isObservabilitySubsystem(payload.subsystem)||
-    ['agent','model'].some(key=>payload[key]!==undefined&&(typeof payload[key]!=='string'||payload[key].length>100||!(/^[\w.:/+-]+$/).test(payload[key])))||
+    ['agent','model'].some(key=>payload[key]!==undefined&&(typeof payload[key]!=='string'||payload[key].length>100||!(key==='model'?/^[\w.:/@+-]+$/:/^[\w.:/+-]+$/).test(payload[key])))||
     typeof payload.hours!=='number'||![1,24,168,720].includes(payload.hours))return null;
   return {actorEmail:payload.actorEmail,filters:{cardId:typeof payload.cardId==='string'?payload.cardId:undefined,runId:typeof payload.runId==='string'?payload.runId:undefined,component:typeof payload.component==='string'?payload.component:undefined,agent:typeof payload.agent==='string'?payload.agent:undefined,model:typeof payload.model==='string'?payload.model:undefined,hours:payload.hours,subsystem:isObservabilitySubsystem(payload.subsystem)?payload.subsystem:undefined,cardScope:isObservabilityCardScope(payload.cardScope)?[...new Set(payload.cardScope.map(id=>id.toLowerCase()))]:undefined,operationMode:isObservabilityOperationMode(payload.operationMode)?payload.operationMode:undefined}};
 }
@@ -391,11 +391,23 @@ export function semanticRetrievalEventsSql(source:'forge'|'workspace'|'product')
   return `SELECT (${product}||'_semantic:'||id)::text,'semantic',
     'retrieval_'||(manifest #>> '{configuration,knowledgeRetrieval,semantic,status}'),
     CASE manifest #>> '{configuration,knowledgeRetrieval,semantic,status}' WHEN 'provider_error' THEN 'error' WHEN 'unavailable' THEN 'unavailable' ELSE 'recorded' END,
-    card_id,run_id,project_id,card_revision,NULL::text,'text-embedding-3-small'::text,NULL::text,created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    card_id,run_id,project_id,card_revision,NULL::text,manifest #>> '{configuration,knowledgeRetrieval,semantic,model}',NULL::text,created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
     FROM context_run_manifests WHERE manifest #>> '{configuration,knowledgeRetrieval,semantic,schemaVersion}'='1'
-      AND manifest #>> '{configuration,knowledgeRetrieval,semantic,model}'='text-embedding-3-small'
+      AND (manifest #>> '{configuration,knowledgeRetrieval,semantic,model}'='text-embedding-3-small' OR manifest #>> '{configuration,knowledgeRetrieval,semantic,model}' ~ '^multilingual-e5-(base|small)-q8@[0-9a-f]{40}$')
       AND manifest #>> '{configuration,knowledgeRetrieval,semantic,status}' IN ('matched','no_match','unavailable','provider_error')
       AND created_at>=now()-($6::int * interval '1 hour')`;
+}
+
+/** Measured cache and provider work are distinct from immutable selection receipts. */
+export function retrievalObservationEventsSql(source:'forge'|'workspace'|'product'){
+  const product=source==='product'?'$7::text':source==='forge'?"'forge'::text":"'workspace'::text";
+  return `SELECT (${product}||'_retrieval_work:'||r.id)::text,r.component,
+    CASE r.component WHEN 'lexical' THEN 'lexical_cache_' ELSE 'embedding_rank_' END||r.purpose,r.status,
+    r.card_id,r.run_id,r.project_id,r.card_revision,execution.agent,COALESCE(r.model,execution.input->>'selected_model',prompt.model::text),prompt.effort::text,r.observed_at,r.duration_ms,NULL::int,NULL::int,NULL::uuid,${product}
+    FROM context_retrieval_observations r
+    LEFT JOIN card_runs execution ON r.queue='card_runs' AND execution.id=r.run_id
+    LEFT JOIN card_ai_runs prompt ON r.queue='card_ai_runs' AND prompt.id=r.run_id
+    WHERE r.observed_at>=now()-($6::int * interval '1 hour')`;
 }
 
 /** Measurable data handoffs on the canonical Architecture Registry. Each value
@@ -443,18 +455,43 @@ export function contextTransferEventsSql(source:'forge'|'workspace'|'product'){
 }
 
 const compactionCounterNames=['compactionOriginalEstimatedBytes','compactionDeliveredEstimatedBytes','compactionSavedEstimatedBytes','compactionLexicalBlocks','compactionSemanticBlocks','compactionSemanticAttempts','compactionExcerptOriginalEstimatedBytes','compactionExcerptDeliveredEstimatedBytes'] as const;
+const retrievalCounterNames={lexical:['lexicalCandidates','lexicalCorpusBytes','lexicalCacheHits','lexicalCacheMisses','lexicalSelectedChunks','semanticSelectionReplays'],semantic:['embeddingCacheHits','embeddingCacheMisses','embeddingRequests','embeddingPassages','embeddingQueries']} as const;
 export type CompactionCounters=Record<string,{sum:number|null;known:number;latest:number|null;latestAt:string}>;
 export function normalizeCompactionCounters(raw:unknown,events:number):CompactionCounters|null{
+  return normalizeNamedCounters(raw,events,compactionCounterNames);
+}
+export function normalizeRetrievalCounters(raw:unknown,events:number,component:'lexical'|'semantic'):CompactionCounters|null{
+  return normalizeNamedCounters(raw,events,retrievalCounterNames[component]);
+}
+function normalizeNamedCounters(raw:unknown,events:number,names:readonly string[]):CompactionCounters|null{
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
   const value=raw as Record<string,unknown>,result:CompactionCounters={};
-  const keys=Object.keys(value);if(keys.length!==compactionCounterNames.length||keys.some(key=>!compactionCounterNames.includes(key as typeof compactionCounterNames[number])))return null;
+  const keys=Object.keys(value);if(keys.length!==names.length||keys.some(key=>!names.includes(key)))return null;
   const count=(item:unknown):item is number=>typeof item==='number'&&Number.isSafeInteger(item)&&item>=0;
-  for(const key of compactionCounterNames){
+  for(const key of names){
     const item=value[key] as Record<string,unknown>|undefined;
     if(!item||typeof item!=='object'||Array.isArray(item)||!count(item.known)||item.known>events||typeof item.latestAt!=='string'||!Number.isFinite(Date.parse(item.latestAt))||item.sum!==null&&!count(item.sum)||item.latest!==null&&!count(item.latest)||item.known===0&&item.sum!==null||item.known>0&&item.sum===null||item.latest!==null&&(item.known===0||item.sum===null||Number(item.latest)>Number(item.sum)))return null;
     result[key]={sum:item.sum as number|null,known:item.known,latest:item.latest as number|null,latestAt:item.latestAt};
   }
   return result;
+}
+
+export function retrievalWindowCtes(){
+  const id=`CASE WHEN right(f.id,36) ~* '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' THEN right(f.id,36)::uuid END`;
+  const names=(component:'lexical'|'semantic')=>retrievalCounterNames[component].map(key=>`'${key}'`).join(',');
+  return `retrieval_receipts AS (
+    SELECT f.product,f.component,f.id,f.observed_at,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at) AS bucket,r.counters
+    FROM filtered f JOIN context_retrieval_observations r ON r.id=${id}
+    WHERE starts_with(f.id,f.product||'_retrieval_work:') AND f.component=r.component
+  ), retrieval_counter_values AS (
+    SELECT product,component,id,observed_at,bucket,entry.key,
+      CASE WHEN jsonb_typeof(entry.value)='number' AND entry.value #>> '{}' ~ '^([0-9]{1,9}|1000000000)$' THEN (entry.value #>> '{}')::bigint END AS value
+    FROM retrieval_receipts CROSS JOIN LATERAL jsonb_each(counters) entry
+    WHERE (component='lexical' AND entry.key IN (${names('lexical')})) OR (component='semantic' AND entry.key IN (${names('semantic')}))
+  ), retrieval_counter_sums AS (
+    SELECT product,component,bucket,key,jsonb_build_object('sum',sum(value),'known',count(value)::int,'latest',(array_agg(value ORDER BY observed_at DESC,id DESC))[1],'latestAt',max(observed_at)) AS metric
+    FROM retrieval_counter_values GROUP BY product,component,bucket,key
+  ), retrieval_buckets AS (SELECT product,component,bucket,jsonb_object_agg(key,metric) counters FROM retrieval_counter_sums GROUP BY product,component,bucket)`;
 }
 
 /** Measurements are estimated UTF-8 volumes from the sealed compilation, never

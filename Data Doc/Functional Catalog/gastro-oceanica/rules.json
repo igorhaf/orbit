@@ -143,13 +143,13 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 216,
-          "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5"
+          "line": 217,
+          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-          "line": 132,
-          "sha256": "149f7ffb61929909061ceff08fff2c5838e1996a74766219bd7729a485ee4867"
+          "line": 136,
+          "sha256": "abb8621277286fd29d1a491f88c6a6fb1c6380bf488227e841efd19d135dd390"
         }
       ]
     },

@@ -4,17 +4,17 @@
   "readOnly": true,
   "runtime": "all",
   "scan": {
-    "files": 2600,
-    "parsed": 788,
-    "reused": 1812
+    "files": 2605,
+    "parsed": 789,
+    "reused": 1816
   },
-  "sourceFingerprint": "9ba84136c345ebb321949f16acc0e9cf91dbf729e86481c48565ab66bb05c367",
-  "nodes": 4168,
-  "edges": 10243,
+  "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7",
+  "nodes": 4178,
+  "edges": 10281,
   "edgeCounts": {
-    "import": 7135,
+    "import": 7165,
     "configured-module": 5,
-    "projection": 2543,
+    "projection": 2551,
     "projected-import": 380,
     "plugin-dependency": 180
   },
@@ -53,7 +53,7 @@
       "from": "api",
       "to": "shared",
       "kind": "projection",
-      "count": 907
+      "count": 911
     },
     {
       "from": "domain",
@@ -95,7 +95,7 @@
       "from": "execution",
       "to": "api",
       "kind": "import",
-      "count": 112
+      "count": 116
     },
     {
       "from": "execution",
@@ -107,13 +107,13 @@
       "from": "execution",
       "to": "execution",
       "kind": "import",
-      "count": 1576
+      "count": 1596
     },
     {
       "from": "execution",
       "to": "execution",
       "kind": "projection",
-      "count": 504
+      "count": 508
     },
     {
       "from": "execution",
@@ -125,13 +125,13 @@
       "from": "execution",
       "to": "plugins",
       "kind": "import",
-      "count": 104
+      "count": 109
     },
     {
       "from": "execution",
       "to": "shared",
       "kind": "import",
-      "count": 29
+      "count": 30
     },
     {
       "from": "infrastructure",
@@ -361,7 +361,7 @@
       "from": "@orbit/core-source",
       "to": "@orbit/core-source",
       "kind": "import",
-      "count": 831
+      "count": 837
     },
     {
       "from": "@orbit/core-source",
@@ -481,7 +481,7 @@
       "from": "dev",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 450
+      "count": 452
     },
     {
       "from": "dev",
@@ -505,7 +505,7 @@
       "from": "dev",
       "to": "dev",
       "kind": "import",
-      "count": 1547
+      "count": 1553
     },
     {
       "from": "dev",
@@ -523,7 +523,7 @@
       "from": "gastro-oceanica",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 435
+      "count": 437
     },
     {
       "from": "gastro-oceanica",
@@ -547,7 +547,7 @@
       "from": "gastro-oceanica",
       "to": "gastro-oceanica",
       "kind": "import",
-      "count": 1458
+      "count": 1464
     },
     {
       "from": "gastro-oceanica",
@@ -607,7 +607,7 @@
       "from": "prod",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 436
+      "count": 438
     },
     {
       "from": "prod",
@@ -631,7 +631,7 @@
       "from": "prod",
       "to": "prod",
       "kind": "import",
-      "count": 1524
+      "count": 1530
     },
     {
       "from": "prod",
@@ -649,7 +649,7 @@
       "from": "rumo",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 446
+      "count": 448
     },
     {
       "from": "rumo",
@@ -673,7 +673,7 @@
       "from": "rumo",
       "to": "rumo",
       "kind": "import",
-      "count": 1590
+      "count": 1596
     },
     {
       "from": "rumo",
@@ -775,7 +775,7 @@
     "node:async_hooks": 15,
     "node:buffer": 5,
     "node:child_process": 85,
-    "node:crypto": 394,
+    "node:crypto": 399,
     "node:dns": 13,
     "node:fs": 343,
     "node:http": 16,
@@ -1261,10 +1261,10 @@
     "basis": "same relative path and source text SHA-256, excluded existing projections; compatibility still requires review"
   },
   "responsibilityReview": {
-    "sourceSites": 1490,
-    "distinctSources": 453,
+    "sourceSites": 1495,
+    "distinctSources": 454,
     "unobservedNodes": 32,
-    "avoidedDuplicateReviews": 1037,
+    "avoidedDuplicateReviews": 1041,
     "groups": [
       {
         "source": "packages/orbit-ui/src/lib/api.ts",
@@ -1552,6 +1552,25 @@
         "outgoing": 43
       },
       {
+        "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+        "sites": [
+          "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+          "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
+          "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
+          "workspace/app/apps/api/src/execution/knowledge-retrieval.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 39,
+        "outgoing": 20
+      },
+      {
         "source": "packages/orbit-core/src/execution/isolated-execution-policy.ts",
         "sites": [
           "forge/app/apps/api/src/execution/isolated-execution-policy.ts",
@@ -1609,25 +1628,6 @@
         "outgoing": 45
       },
       {
-        "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-        "sites": [
-          "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
-          "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-          "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
-          "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
-          "workspace/app/apps/api/src/execution/knowledge-retrieval.ts"
-        ],
-        "owners": [
-          "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 34,
-        "outgoing": 20
-      },
-      {
         "source": "packages/orbit-core/src/plugins/notifications.ts",
         "sites": [
           "forge/app/apps/api/src/plugins/notifications.ts",
@@ -1683,6 +1683,25 @@
         ],
         "incoming": 40,
         "outgoing": 10
+      },
+      {
+        "source": "packages/orbit-core/src/execution/knowledge-bridge.ts",
+        "sites": [
+          "forge/app/apps/api/src/execution/knowledge-bridge.ts",
+          "packages/orbit-core/src/execution/knowledge-bridge.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/knowledge-bridge.ts",
+          "products/rumo/app/apps/api/src/execution/knowledge-bridge.ts",
+          "workspace/app/apps/api/src/execution/knowledge-bridge.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 5,
+        "outgoing": 45
       },
       {
         "source": "packages/orbit-core/src/execution/knowledge-record-host.ts",
@@ -1816,25 +1835,6 @@
         ],
         "incoming": 9,
         "outgoing": 38
-      },
-      {
-        "source": "packages/orbit-core/src/execution/knowledge-bridge.ts",
-        "sites": [
-          "forge/app/apps/api/src/execution/knowledge-bridge.ts",
-          "packages/orbit-core/src/execution/knowledge-bridge.ts",
-          "products/gastro-oceanica/app/apps/api/src/execution/knowledge-bridge.ts",
-          "products/rumo/app/apps/api/src/execution/knowledge-bridge.ts",
-          "workspace/app/apps/api/src/execution/knowledge-bridge.ts"
-        ],
-        "owners": [
-          "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 5,
-        "outgoing": 40
       },
       {
         "source": "packages/orbit-core/src/delivery/runner.ts",
@@ -2635,6 +2635,25 @@
         "outgoing": 25
       },
       {
+        "source": "packages/orbit-core/src/execution/knowledge-observations.ts",
+        "sites": [
+          "forge/app/apps/api/src/execution/knowledge-observations.ts",
+          "packages/orbit-core/src/execution/knowledge-observations.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/knowledge-observations.ts",
+          "products/rumo/app/apps/api/src/execution/knowledge-observations.ts",
+          "workspace/app/apps/api/src/execution/knowledge-observations.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 10,
+        "outgoing": 20
+      },
+      {
         "source": "packages/orbit-core/src/git/integration-gate.ts",
         "sites": [
           "forge/app/apps/api/src/git/integration-gate.ts",
@@ -2652,6 +2671,25 @@
         ],
         "incoming": 10,
         "outgoing": 20
+      },
+      {
+        "source": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
+        "sites": [
+          "forge/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+          "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
+          "products/gastro-oceanica/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+          "products/rumo/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+          "workspace/app/apps/api/src/plugins/ai/knowledge-retrieval.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 20,
+        "outgoing": 10
       },
       {
         "source": "packages/orbit-core/src/vault-integration-credentials.ts",
@@ -2994,25 +3032,6 @@
         ],
         "incoming": 0,
         "outgoing": 25
-      },
-      {
-        "source": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
-        "sites": [
-          "forge/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
-          "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
-          "products/gastro-oceanica/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
-          "products/rumo/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
-          "workspace/app/apps/api/src/plugins/ai/knowledge-retrieval.ts"
-        ],
-        "owners": [
-          "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 15,
-        "outgoing": 10
       },
       {
         "source": "packages/orbit-core/src/plugins/records/rules.ts",
@@ -8328,15 +8347,15 @@
   },
   "contractInventory": {
     "declarationScan": {
-      "files": 2600,
-      "parsed": 788
+      "files": 2605,
+      "parsed": 789
     },
-    "declarations": 12396,
+    "declarations": 12426,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
-    "schemaDeclarations": 3350,
-    "schemaFiles": 748,
-    "schemaFingerprint": "2ecc3a941487decd6b8786a5406aa4b866a8161278ee79518fa047de8fb8d59e",
+    "schemaDeclarations": 3370,
+    "schemaFiles": 753,
+    "schemaFingerprint": "a10e973fb2ad8c4b79174228ff69e082aa67b8dd0276deba83f42206137b8b51",
     "pluginDefinitions": 248,
     "limitations": [
       "Exported declarations and literal controller decorators and immutable local string constants are source evidence. They do not assert semantic compatibility or runtime authorization.",
@@ -9203,13 +9222,13 @@
           "file": "forge/app/apps/api/src/architecture-observability.ts",
           "kind": "function",
           "name": "mergeProductSnapshots",
-          "line": 209
+          "line": 213
         },
         {
           "file": "forge/app/apps/api/src/architecture-observability.ts",
           "kind": "function",
           "name": "mergeWorkspaceNativeSnapshot",
-          "line": 235
+          "line": 239
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
@@ -13398,25 +13417,25 @@
           "file": "forge/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "type",
           "name": "KnowledgeBridgePolicy",
-          "line": 9
+          "line": 10
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "type",
           "name": "KnowledgeBridgeCallback",
-          "line": 10
+          "line": 11
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "function",
           "name": "assertKnowledgeBridgeMetadata",
-          "line": 18
+          "line": 19
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "function",
           "name": "createKnowledgeBridgeCallback",
-          "line": 24
+          "line": 25
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-consistency.ts",
@@ -13566,91 +13585,91 @@
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "type",
           "name": "KnowledgeHostOptions",
-          "line": 21
+          "line": 22
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "type",
           "name": "KnowledgeCandidateCatalog",
-          "line": 22
+          "line": 23
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "reviewedAgentKnowledge",
-          "line": 93
+          "line": 94
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "withAgentKnowledgeSource",
-          "line": 102
+          "line": 103
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "knowledgePolicyFromHost",
-          "line": 113
+          "line": 114
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "knowledgePolicyForManifest",
-          "line": 121
+          "line": 122
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "prepareKnowledgeCandidates",
-          "line": 132
+          "line": 133
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "revalidateKnowledgeCandidates",
-          "line": 221
+          "line": 222
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "searchAuthorizedHistoricalKnowledge",
-          "line": 228
+          "line": 229
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "semanticSelectionForManifest",
-          "line": 244
+          "line": 245
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "semanticRanker",
-          "line": 251
+          "line": 252
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "variable",
           "name": "projectKnowledgeRetriever",
-          "line": 261
+          "line": 265
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "prepareProjectKnowledge",
-          "line": 264
+          "line": 268
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "class",
           "name": "KnowledgeGraphSourceUnavailable",
-          "line": 287
+          "line": 293
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "inspectKnowledgeGraph",
-          "line": 290
+          "line": 296
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-lexical-loader.ts",
@@ -13759,6 +13778,12 @@
           "kind": "function",
           "name": "chunkLexical",
           "line": 11
+        },
+        {
+          "file": "forge/app/apps/api/src/execution/knowledge-observations.ts",
+          "kind": "function",
+          "name": "recordKnowledgeObservation",
+          "line": 12
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-record-contract.d.ts",
@@ -13942,39 +13967,45 @@
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+          "kind": "type",
+          "name": "LexicalRetrievalObservation",
+          "line": 18
+        },
+        {
+          "file": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCandidateEvidence",
-          "line": 24
+          "line": 25
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCorpusHash",
-          "line": 27
+          "line": 28
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "class",
           "name": "ProjectKnowledgeRetriever",
-          "line": 30
+          "line": 31
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCompileInputs",
-          "line": 146
+          "line": 151
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "mergeKnowledgeSources",
-          "line": 155
+          "line": 160
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeRetrievalMetadata",
-          "line": 169
+          "line": 174
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-semantic-advisory.ts",
@@ -17381,15 +17412,21 @@
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+          "kind": "type",
+          "name": "EmbeddingRankObservation",
+          "line": 7
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
           "kind": "function",
           "name": "cosineSimilarity",
-          "line": 16
+          "line": 17
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
           "kind": "class",
           "name": "OrbitKnowledgeRetrievalService",
-          "line": 26
+          "line": 27
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -21099,63 +21136,81 @@
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "retrievalObservationEventsSql",
+          "line": 402
+        },
+        {
+          "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 403
+          "line": 415
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 414
+          "line": 426
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 415
+          "line": 427
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 419
+          "line": 431
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 446
+          "line": 459
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeCompactionCounters",
-          "line": 447
+          "line": 460
+        },
+        {
+          "file": "forge/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeRetrievalCounters",
+          "line": 463
+        },
+        {
+          "file": "forge/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "retrievalWindowCtes",
+          "line": 479
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 462
+          "line": 499
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 491
+          "line": 528
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 543
+          "line": 580
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 547
+          "line": 584
         },
         {
           "file": "forge/app/apps/api/src/prompt-question.ts",
@@ -21342,7 +21397,7 @@
           "file": "forge/app/apps/api/src/runtime-resource-history.ts",
           "kind": "function",
           "name": "runtimeResourceHistory",
-          "line": 68
+          "line": 70
         },
         {
           "file": "forge/app/apps/api/src/secrets.ts",
@@ -29860,25 +29915,25 @@
           "file": "packages/orbit-core/src/execution/knowledge-bridge.ts",
           "kind": "type",
           "name": "KnowledgeBridgePolicy",
-          "line": 9
+          "line": 10
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-bridge.ts",
           "kind": "type",
           "name": "KnowledgeBridgeCallback",
-          "line": 10
+          "line": 11
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-bridge.ts",
           "kind": "function",
           "name": "assertKnowledgeBridgeMetadata",
-          "line": 18
+          "line": 19
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-bridge.ts",
           "kind": "function",
           "name": "createKnowledgeBridgeCallback",
-          "line": 24
+          "line": 25
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-consistency.ts",
@@ -30028,91 +30083,91 @@
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "type",
           "name": "KnowledgeHostOptions",
-          "line": 21
+          "line": 22
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "type",
           "name": "KnowledgeCandidateCatalog",
-          "line": 22
+          "line": 23
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "reviewedAgentKnowledge",
-          "line": 93
+          "line": 94
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "withAgentKnowledgeSource",
-          "line": 102
+          "line": 103
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "knowledgePolicyFromHost",
-          "line": 113
+          "line": 114
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "knowledgePolicyForManifest",
-          "line": 121
+          "line": 122
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "prepareKnowledgeCandidates",
-          "line": 132
+          "line": 133
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "revalidateKnowledgeCandidates",
-          "line": 221
+          "line": 222
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "searchAuthorizedHistoricalKnowledge",
-          "line": 228
+          "line": 229
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "semanticSelectionForManifest",
-          "line": 244
+          "line": 245
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "semanticRanker",
-          "line": 251
+          "line": 252
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "variable",
           "name": "projectKnowledgeRetriever",
-          "line": 261
+          "line": 265
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "prepareProjectKnowledge",
-          "line": 264
+          "line": 268
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "class",
           "name": "KnowledgeGraphSourceUnavailable",
-          "line": 287
+          "line": 293
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "inspectKnowledgeGraph",
-          "line": 290
+          "line": 296
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-lexical-loader.ts",
@@ -30221,6 +30276,12 @@
           "kind": "function",
           "name": "chunkLexical",
           "line": 11
+        },
+        {
+          "file": "packages/orbit-core/src/execution/knowledge-observations.ts",
+          "kind": "function",
+          "name": "recordKnowledgeObservation",
+          "line": 12
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-record-contract.d.ts",
@@ -30404,39 +30465,45 @@
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+          "kind": "type",
+          "name": "LexicalRetrievalObservation",
+          "line": 18
+        },
+        {
+          "file": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCandidateEvidence",
-          "line": 24
+          "line": 25
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCorpusHash",
-          "line": 27
+          "line": 28
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
           "kind": "class",
           "name": "ProjectKnowledgeRetriever",
-          "line": 30
+          "line": 31
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCompileInputs",
-          "line": 146
+          "line": 151
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "mergeKnowledgeSources",
-          "line": 155
+          "line": 160
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeRetrievalMetadata",
-          "line": 169
+          "line": 174
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-semantic-advisory.ts",
@@ -32943,15 +33010,21 @@
         },
         {
           "file": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
+          "kind": "type",
+          "name": "EmbeddingRankObservation",
+          "line": 7
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
           "kind": "function",
           "name": "cosineSimilarity",
-          "line": 16
+          "line": 17
         },
         {
           "file": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
           "kind": "class",
           "name": "OrbitKnowledgeRetrievalService",
-          "line": 26
+          "line": 27
         },
         {
           "file": "packages/orbit-core/src/plugins/ai/queue-management.ts",
@@ -35479,63 +35552,81 @@
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
+          "kind": "function",
+          "name": "retrievalObservationEventsSql",
+          "line": 402
+        },
+        {
+          "file": "packages/orbit-observability/src/contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 403
+          "line": 415
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 414
+          "line": 426
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 415
+          "line": 427
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 419
+          "line": 431
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 446
+          "line": 459
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "normalizeCompactionCounters",
-          "line": 447
+          "line": 460
+        },
+        {
+          "file": "packages/orbit-observability/src/contract.ts",
+          "kind": "function",
+          "name": "normalizeRetrievalCounters",
+          "line": 463
+        },
+        {
+          "file": "packages/orbit-observability/src/contract.ts",
+          "kind": "function",
+          "name": "retrievalWindowCtes",
+          "line": 479
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 462
+          "line": 499
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 491
+          "line": 528
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 543
+          "line": 580
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 547
+          "line": 584
         },
         {
           "file": "packages/orbit-observability/src/product-native-observability.ts",
@@ -35619,7 +35710,7 @@
           "file": "packages/orbit-observability/src/runtime-resource-history.ts",
           "kind": "function",
           "name": "runtimeResourceHistory",
-          "line": 68
+          "line": 70
         },
         {
           "file": "packages/orbit-prompts/src/agent-selection.ts",
@@ -43177,25 +43268,25 @@
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "type",
           "name": "KnowledgeBridgePolicy",
-          "line": 9
+          "line": 10
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "type",
           "name": "KnowledgeBridgeCallback",
-          "line": 10
+          "line": 11
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "function",
           "name": "assertKnowledgeBridgeMetadata",
-          "line": 18
+          "line": 19
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "function",
           "name": "createKnowledgeBridgeCallback",
-          "line": 24
+          "line": 25
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-consistency.ts",
@@ -43345,91 +43436,91 @@
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "type",
           "name": "KnowledgeHostOptions",
-          "line": 21
+          "line": 22
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "type",
           "name": "KnowledgeCandidateCatalog",
-          "line": 22
+          "line": 23
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "reviewedAgentKnowledge",
-          "line": 93
+          "line": 94
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "withAgentKnowledgeSource",
-          "line": 102
+          "line": 103
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "knowledgePolicyFromHost",
-          "line": 113
+          "line": 114
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "knowledgePolicyForManifest",
-          "line": 121
+          "line": 122
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "prepareKnowledgeCandidates",
-          "line": 132
+          "line": 133
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "revalidateKnowledgeCandidates",
-          "line": 221
+          "line": 222
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "searchAuthorizedHistoricalKnowledge",
-          "line": 228
+          "line": 229
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "semanticSelectionForManifest",
-          "line": 244
+          "line": 245
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "semanticRanker",
-          "line": 251
+          "line": 252
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "variable",
           "name": "projectKnowledgeRetriever",
-          "line": 261
+          "line": 265
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "prepareProjectKnowledge",
-          "line": 264
+          "line": 268
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "class",
           "name": "KnowledgeGraphSourceUnavailable",
-          "line": 287
+          "line": 293
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "inspectKnowledgeGraph",
-          "line": 290
+          "line": 296
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-lexical-loader.ts",
@@ -43538,6 +43629,12 @@
           "kind": "function",
           "name": "chunkLexical",
           "line": 11
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-observations.ts",
+          "kind": "function",
+          "name": "recordKnowledgeObservation",
+          "line": 12
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-record-contract.d.ts",
@@ -43721,39 +43818,45 @@
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
+          "kind": "type",
+          "name": "LexicalRetrievalObservation",
+          "line": 18
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCandidateEvidence",
-          "line": 24
+          "line": 25
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCorpusHash",
-          "line": 27
+          "line": 28
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "class",
           "name": "ProjectKnowledgeRetriever",
-          "line": 30
+          "line": 31
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCompileInputs",
-          "line": 146
+          "line": 151
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "mergeKnowledgeSources",
-          "line": 155
+          "line": 160
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeRetrievalMetadata",
-          "line": 169
+          "line": 174
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-semantic-advisory.ts",
@@ -47544,15 +47647,21 @@
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+          "kind": "type",
+          "name": "EmbeddingRankObservation",
+          "line": 7
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
           "kind": "function",
           "name": "cosineSimilarity",
-          "line": 16
+          "line": 17
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
           "kind": "class",
           "name": "OrbitKnowledgeRetrievalService",
-          "line": 26
+          "line": 27
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -50602,63 +50711,81 @@
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "retrievalObservationEventsSql",
+          "line": 402
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 403
+          "line": 415
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 414
+          "line": 426
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 415
+          "line": 427
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 419
+          "line": 431
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 446
+          "line": 459
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeCompactionCounters",
-          "line": 447
+          "line": 460
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeRetrievalCounters",
+          "line": 463
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "retrievalWindowCtes",
+          "line": 479
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 462
+          "line": 499
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 491
+          "line": 528
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 543
+          "line": 580
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 547
+          "line": 584
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/professional-profile-catalog.ts",
@@ -50863,7 +50990,7 @@
           "file": "products/gastro-oceanica/app/apps/api/src/runtime-resource-history.ts",
           "kind": "function",
           "name": "runtimeResourceHistory",
-          "line": 68
+          "line": 70
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/secrets.ts",
@@ -58654,25 +58781,25 @@
           "file": "products/rumo/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "type",
           "name": "KnowledgeBridgePolicy",
-          "line": 9
+          "line": 10
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "type",
           "name": "KnowledgeBridgeCallback",
-          "line": 10
+          "line": 11
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "function",
           "name": "assertKnowledgeBridgeMetadata",
-          "line": 18
+          "line": 19
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "function",
           "name": "createKnowledgeBridgeCallback",
-          "line": 24
+          "line": 25
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-consistency.ts",
@@ -58822,91 +58949,91 @@
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "type",
           "name": "KnowledgeHostOptions",
-          "line": 21
+          "line": 22
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "type",
           "name": "KnowledgeCandidateCatalog",
-          "line": 22
+          "line": 23
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "reviewedAgentKnowledge",
-          "line": 93
+          "line": 94
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "withAgentKnowledgeSource",
-          "line": 102
+          "line": 103
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "knowledgePolicyFromHost",
-          "line": 113
+          "line": 114
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "knowledgePolicyForManifest",
-          "line": 121
+          "line": 122
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "prepareKnowledgeCandidates",
-          "line": 132
+          "line": 133
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "revalidateKnowledgeCandidates",
-          "line": 221
+          "line": 222
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "searchAuthorizedHistoricalKnowledge",
-          "line": 228
+          "line": 229
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "semanticSelectionForManifest",
-          "line": 244
+          "line": 245
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "semanticRanker",
-          "line": 251
+          "line": 252
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "variable",
           "name": "projectKnowledgeRetriever",
-          "line": 261
+          "line": 265
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "prepareProjectKnowledge",
-          "line": 264
+          "line": 268
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "class",
           "name": "KnowledgeGraphSourceUnavailable",
-          "line": 287
+          "line": 293
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "inspectKnowledgeGraph",
-          "line": 290
+          "line": 296
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-lexical-loader.ts",
@@ -59015,6 +59142,12 @@
           "kind": "function",
           "name": "chunkLexical",
           "line": 11
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/execution/knowledge-observations.ts",
+          "kind": "function",
+          "name": "recordKnowledgeObservation",
+          "line": 12
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-record-contract.d.ts",
@@ -59198,39 +59331,45 @@
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
+          "kind": "type",
+          "name": "LexicalRetrievalObservation",
+          "line": 18
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCandidateEvidence",
-          "line": 24
+          "line": 25
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCorpusHash",
-          "line": 27
+          "line": 28
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "class",
           "name": "ProjectKnowledgeRetriever",
-          "line": 30
+          "line": 31
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCompileInputs",
-          "line": 146
+          "line": 151
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "mergeKnowledgeSources",
-          "line": 155
+          "line": 160
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeRetrievalMetadata",
-          "line": 169
+          "line": 174
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-semantic-advisory.ts",
@@ -62585,15 +62724,21 @@
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+          "kind": "type",
+          "name": "EmbeddingRankObservation",
+          "line": 7
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
           "kind": "function",
           "name": "cosineSimilarity",
-          "line": 16
+          "line": 17
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
           "kind": "class",
           "name": "OrbitKnowledgeRetrievalService",
-          "line": 26
+          "line": 27
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -67169,63 +67314,81 @@
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "retrievalObservationEventsSql",
+          "line": 402
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 403
+          "line": 415
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 414
+          "line": 426
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 415
+          "line": 427
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 419
+          "line": 431
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 446
+          "line": 459
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeCompactionCounters",
-          "line": 447
+          "line": 460
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeRetrievalCounters",
+          "line": 463
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "retrievalWindowCtes",
+          "line": 479
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 462
+          "line": 499
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 491
+          "line": 528
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 543
+          "line": 580
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 547
+          "line": 584
         },
         {
           "file": "products/rumo/app/apps/api/src/prompt-question.ts",
@@ -67418,7 +67581,7 @@
           "file": "products/rumo/app/apps/api/src/runtime-resource-history.ts",
           "kind": "function",
           "name": "runtimeResourceHistory",
-          "line": 68
+          "line": 70
         },
         {
           "file": "products/rumo/app/apps/api/src/secrets.ts",
@@ -70425,19 +70588,19 @@
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "validationGroups",
-          "line": 200
+          "line": 201
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "telemetryBindings",
-          "line": 279
+          "line": 281
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "fundamentalRules",
-          "line": 286
+          "line": 288
         },
         {
           "file": "tools/orbit/architecture/registry.mjs",
@@ -76251,25 +76414,25 @@
           "file": "workspace/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "type",
           "name": "KnowledgeBridgePolicy",
-          "line": 9
+          "line": 10
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "type",
           "name": "KnowledgeBridgeCallback",
-          "line": 10
+          "line": 11
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "function",
           "name": "assertKnowledgeBridgeMetadata",
-          "line": 18
+          "line": 19
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-bridge.ts",
           "kind": "function",
           "name": "createKnowledgeBridgeCallback",
-          "line": 24
+          "line": 25
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-consistency.ts",
@@ -76419,91 +76582,91 @@
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "type",
           "name": "KnowledgeHostOptions",
-          "line": 21
+          "line": 22
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "type",
           "name": "KnowledgeCandidateCatalog",
-          "line": 22
+          "line": 23
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "reviewedAgentKnowledge",
-          "line": 93
+          "line": 94
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "withAgentKnowledgeSource",
-          "line": 102
+          "line": 103
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "knowledgePolicyFromHost",
-          "line": 113
+          "line": 114
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "knowledgePolicyForManifest",
-          "line": 121
+          "line": 122
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "prepareKnowledgeCandidates",
-          "line": 132
+          "line": 133
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "revalidateKnowledgeCandidates",
-          "line": 221
+          "line": 222
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "searchAuthorizedHistoricalKnowledge",
-          "line": 228
+          "line": 229
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "semanticSelectionForManifest",
-          "line": 244
+          "line": 245
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "semanticRanker",
-          "line": 251
+          "line": 252
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "variable",
           "name": "projectKnowledgeRetriever",
-          "line": 261
+          "line": 265
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "prepareProjectKnowledge",
-          "line": 264
+          "line": 268
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "class",
           "name": "KnowledgeGraphSourceUnavailable",
-          "line": 287
+          "line": 293
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-host.ts",
           "kind": "function",
           "name": "inspectKnowledgeGraph",
-          "line": 290
+          "line": 296
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-lexical-loader.ts",
@@ -76612,6 +76775,12 @@
           "kind": "function",
           "name": "chunkLexical",
           "line": 11
+        },
+        {
+          "file": "workspace/app/apps/api/src/execution/knowledge-observations.ts",
+          "kind": "function",
+          "name": "recordKnowledgeObservation",
+          "line": 12
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-record-contract.d.ts",
@@ -76795,39 +76964,45 @@
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-retrieval.ts",
+          "kind": "type",
+          "name": "LexicalRetrievalObservation",
+          "line": 18
+        },
+        {
+          "file": "workspace/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCandidateEvidence",
-          "line": 24
+          "line": 25
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCorpusHash",
-          "line": 27
+          "line": 28
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "class",
           "name": "ProjectKnowledgeRetriever",
-          "line": 30
+          "line": 31
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeCompileInputs",
-          "line": 146
+          "line": 151
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "mergeKnowledgeSources",
-          "line": 155
+          "line": 160
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-retrieval.ts",
           "kind": "function",
           "name": "knowledgeRetrievalMetadata",
-          "line": 169
+          "line": 174
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-semantic-advisory.ts",
@@ -80276,15 +80451,21 @@
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+          "kind": "type",
+          "name": "EmbeddingRankObservation",
+          "line": 7
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
           "kind": "function",
           "name": "cosineSimilarity",
-          "line": 16
+          "line": 17
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
           "kind": "class",
           "name": "OrbitKnowledgeRetrievalService",
-          "line": 26
+          "line": 27
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -84054,63 +84235,81 @@
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "retrievalObservationEventsSql",
+          "line": 402
+        },
+        {
+          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 403
+          "line": 415
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 414
+          "line": 426
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 415
+          "line": 427
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 419
+          "line": 431
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 446
+          "line": 459
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeCompactionCounters",
-          "line": 447
+          "line": 460
+        },
+        {
+          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeRetrievalCounters",
+          "line": 463
+        },
+        {
+          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "retrievalWindowCtes",
+          "line": 479
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 462
+          "line": 499
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 491
+          "line": 528
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 543
+          "line": 580
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 547
+          "line": 584
         },
         {
           "file": "workspace/app/apps/api/src/prompt-question.ts",
@@ -84297,7 +84496,7 @@
           "file": "workspace/app/apps/api/src/runtime-resource-history.ts",
           "kind": "function",
           "name": "runtimeResourceHistory",
-          "line": 68
+          "line": 70
         },
         {
           "file": "workspace/app/apps/api/src/secrets.ts",
@@ -87164,31 +87363,31 @@
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "type",
           "name": "ConnectionMetric",
-          "line": 99
+          "line": 100
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "variable",
           "name": "connectionLabels",
-          "line": 100
+          "line": 101
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "function",
           "name": "connectionWindow",
-          "line": 111
+          "line": 112
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "function",
           "name": "connectionRatePerHour",
-          "line": 125
+          "line": 126
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "function",
           "name": "runtimeCpuPercent",
-          "line": 132
+          "line": 133
         },
         {
           "file": "workspace/app/apps/web/plugins/meta-whatsapp-assistant/MetaWhatsAppAssistantPanel.tsx",
@@ -90793,6 +90992,30 @@
           "line": 17
         },
         {
+          "file": "forge/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE TABLE",
+          "name": "context_retrieval_observations",
+          "line": 1
+        },
+        {
+          "file": "forge/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_time_idx",
+          "line": 17
+        },
+        {
+          "file": "forge/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_card_idx",
+          "line": 18
+        },
+        {
+          "file": "forge/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_run_idx",
+          "line": 19
+        },
+        {
           "file": "forge/app/apps/api/sql/pre-022-compat.sql",
           "kind": "ALTER TABLE",
           "name": "IF",
@@ -93071,6 +93294,30 @@
           "kind": "ALTER TABLE",
           "name": "ai_activity_events",
           "line": 1
+        },
+        {
+          "file": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE TABLE",
+          "name": "context_retrieval_observations",
+          "line": 1
+        },
+        {
+          "file": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_time_idx",
+          "line": 17
+        },
+        {
+          "file": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_card_idx",
+          "line": 18
+        },
+        {
+          "file": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_run_idx",
+          "line": 19
         },
         {
           "file": "packages/orbit-observability/sql/migrations/328_runtime_resource_samples.sql",
@@ -96509,6 +96756,30 @@
           "kind": "CREATE INDEX",
           "name": "runtime_resource_samples_observed_idx",
           "line": 17
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE TABLE",
+          "name": "context_retrieval_observations",
+          "line": 1
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_time_idx",
+          "line": 17
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_card_idx",
+          "line": 18
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_run_idx",
+          "line": 19
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/sql/pre-022-compat.sql",
@@ -101581,6 +101852,30 @@
           "line": 17
         },
         {
+          "file": "products/rumo/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE TABLE",
+          "name": "context_retrieval_observations",
+          "line": 1
+        },
+        {
+          "file": "products/rumo/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_time_idx",
+          "line": 17
+        },
+        {
+          "file": "products/rumo/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_card_idx",
+          "line": 18
+        },
+        {
+          "file": "products/rumo/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_run_idx",
+          "line": 19
+        },
+        {
           "file": "products/rumo/app/apps/api/sql/pre-022-compat.sql",
           "kind": "ALTER TABLE",
           "name": "IF",
@@ -106307,6 +106602,30 @@
           "kind": "CREATE INDEX",
           "name": "runtime_resource_samples_observed_idx",
           "line": 17
+        },
+        {
+          "file": "workspace/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE TABLE",
+          "name": "context_retrieval_observations",
+          "line": 1
+        },
+        {
+          "file": "workspace/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_time_idx",
+          "line": 17
+        },
+        {
+          "file": "workspace/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_card_idx",
+          "line": 18
+        },
+        {
+          "file": "workspace/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "context_retrieval_observations_run_idx",
+          "line": 19
         },
         {
           "file": "workspace/app/apps/api/sql/pre-022-compat.sql",
@@ -115868,10 +116187,10 @@
   "components": {
     "core": {
       "source": "packages/orbit-core/src",
-      "files": 426,
+      "files": 427,
       "outgoing": 117,
-      "incoming": 1691,
-      "internal": 831,
+      "incoming": 1695,
+      "internal": 837,
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/access/access-engine.ts",
@@ -116165,8 +116484,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1601,
-        "types": 402,
+        "declarations": 1604,
+        "types": 404,
         "routes": 300,
         "schemaDeclarations": 0,
         "plugins": 200,
@@ -118759,10 +119078,10 @@
     },
     "dev": {
       "source": "forge/app",
-      "files": 853,
-      "outgoing": 650,
+      "files": 855,
+      "outgoing": 652,
       "incoming": 58,
-      "internal": 1606,
+      "internal": 1612,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/core-version.json",
@@ -118840,10 +119159,10 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2486,
-        "types": 595,
+        "declarations": 2492,
+        "types": 597,
         "routes": 485,
-        "schemaDeclarations": 774,
+        "schemaDeclarations": 778,
         "plugins": 70,
         "declarationSample": [
           {
@@ -119025,10 +119344,10 @@
     },
     "prod": {
       "source": "workspace/app",
-      "files": 863,
-      "outgoing": 632,
+      "files": 865,
+      "outgoing": 634,
       "incoming": 53,
-      "internal": 1560,
+      "internal": 1566,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/core-version.json",
@@ -119106,10 +119425,10 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2509,
-        "types": 604,
+        "declarations": 2515,
+        "types": 606,
         "routes": 500,
-        "schemaDeclarations": 773,
+        "schemaDeclarations": 777,
         "plugins": 58,
         "declarationSample": [
           {
@@ -119303,7 +119622,7 @@
       "source": "packages/orbit-core/src/plugins",
       "files": 87,
       "outgoing": 142,
-      "incoming": 370,
+      "incoming": 371,
       "internal": 64,
       "outgoingSample": [
         {
@@ -119775,8 +120094,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 333,
-        "types": 70,
+        "declarations": 334,
+        "types": 71,
         "routes": 72,
         "schemaDeclarations": 0,
         "plugins": 136,
@@ -119941,10 +120260,10 @@
     },
     "plugins": {
       "source": "packages",
-      "files": 673,
+      "files": 675,
       "outgoing": 207,
-      "incoming": 2550,
-      "internal": 1073,
+      "incoming": 2558,
+      "internal": 1079,
       "outgoingSample": [
         {
           "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -120277,10 +120596,10 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2229,
-        "types": 603,
+        "declarations": 2235,
+        "types": 605,
         "routes": 316,
-        "schemaDeclarations": 185,
+        "schemaDeclarations": 189,
         "plugins": 212,
         "declarationSample": [
           {
@@ -124055,7 +124374,7 @@
       "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
       "files": 1,
       "outgoing": 4,
-      "incoming": 10,
+      "incoming": 11,
       "internal": 0,
       "outgoingSample": [
         {
@@ -124179,12 +124498,18 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 15,
-        "types": 7,
+        "declarations": 17,
+        "types": 8,
         "routes": 0,
-        "schemaDeclarations": 0,
+        "schemaDeclarations": 4,
         "plugins": 0,
         "declarationSample": [
+          {
+            "file": "packages/orbit-core/src/execution/knowledge-observations.ts",
+            "kind": "function",
+            "name": "recordKnowledgeObservation",
+            "line": 12
+          },
           {
             "file": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
             "kind": "type",
@@ -124208,16 +124533,35 @@
             "kind": "function",
             "name": "knowledgeQueryFromCard",
             "line": 8
-          },
-          {
-            "file": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-            "kind": "type",
-            "name": "SemanticRanker",
-            "line": 13
           }
         ],
         "routeSample": [],
-        "schemaSample": [],
+        "schemaSample": [
+          {
+            "file": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+            "kind": "CREATE TABLE",
+            "name": "context_retrieval_observations",
+            "line": 1
+          },
+          {
+            "file": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+            "kind": "CREATE INDEX",
+            "name": "context_retrieval_observations_time_idx",
+            "line": 17
+          },
+          {
+            "file": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+            "kind": "CREATE INDEX",
+            "name": "context_retrieval_observations_card_idx",
+            "line": 18
+          },
+          {
+            "file": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+            "kind": "CREATE INDEX",
+            "name": "context_retrieval_observations_run_idx",
+            "line": 19
+          }
+        ],
         "pluginSample": []
       }
     },
@@ -124225,7 +124569,7 @@
       "source": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
       "files": 1,
       "outgoing": 2,
-      "incoming": 7,
+      "incoming": 8,
       "internal": 0,
       "outgoingSample": [
         {
@@ -124254,6 +124598,12 @@
           "specifier": "../plugins/ai/knowledge-retrieval"
         },
         {
+          "from": "packages/orbit-core/src/execution/knowledge-observations.ts",
+          "to": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
+          "kind": "import",
+          "specifier": "../plugins/ai/knowledge-retrieval"
+        },
+        {
           "from": "packages/orbit-core/src/execution/knowledge-semantic-advisory.ts",
           "to": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
           "kind": "import",
@@ -124264,11 +124614,6 @@
           "to": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
           "kind": "import",
           "specifier": "./knowledge-retrieval"
-        },
-        {
-          "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
-          "to": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
-          "kind": "projection"
         }
       ],
       "componentDependencies": [
@@ -124305,41 +124650,41 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 34,
-        "types": 6,
+        "declarations": 36,
+        "types": 7,
         "routes": 0,
-        "schemaDeclarations": 2,
+        "schemaDeclarations": 6,
         "plugins": 0,
         "declarationSample": [
           {
             "file": "packages/orbit-core/src/execution/knowledge-host.ts",
             "kind": "type",
             "name": "KnowledgeHostOptions",
-            "line": 21
+            "line": 22
           },
           {
             "file": "packages/orbit-core/src/execution/knowledge-host.ts",
             "kind": "type",
             "name": "KnowledgeCandidateCatalog",
-            "line": 22
+            "line": 23
           },
           {
             "file": "packages/orbit-core/src/execution/knowledge-host.ts",
             "kind": "function",
             "name": "reviewedAgentKnowledge",
-            "line": 93
+            "line": 94
           },
           {
             "file": "packages/orbit-core/src/execution/knowledge-host.ts",
             "kind": "function",
             "name": "withAgentKnowledgeSource",
-            "line": 102
+            "line": 103
           },
           {
             "file": "packages/orbit-core/src/execution/knowledge-host.ts",
             "kind": "function",
             "name": "knowledgePolicyFromHost",
-            "line": 113
+            "line": 114
           }
         ],
         "routeSample": [],
@@ -124355,6 +124700,24 @@
             "kind": "ALTER TABLE",
             "name": "orbit_knowledge_embeddings",
             "line": 7
+          },
+          {
+            "file": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+            "kind": "CREATE TABLE",
+            "name": "context_retrieval_observations",
+            "line": 1
+          },
+          {
+            "file": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+            "kind": "CREATE INDEX",
+            "name": "context_retrieval_observations_time_idx",
+            "line": 17
+          },
+          {
+            "file": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+            "kind": "CREATE INDEX",
+            "name": "context_retrieval_observations_card_idx",
+            "line": 18
           }
         ],
         "pluginSample": []
@@ -124364,7 +124727,7 @@
       "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
       "files": 1,
       "outgoing": 4,
-      "incoming": 10,
+      "incoming": 11,
       "internal": 0,
       "outgoingSample": [
         {
@@ -124488,8 +124851,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 51,
-        "types": 17,
+        "declarations": 52,
+        "types": 18,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -124785,8 +125148,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 30,
-        "types": 15,
+        "declarations": 31,
+        "types": 16,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -124795,25 +125158,25 @@
             "file": "packages/orbit-core/src/execution/knowledge-bridge.ts",
             "kind": "type",
             "name": "KnowledgeBridgePolicy",
-            "line": 9
+            "line": 10
           },
           {
             "file": "packages/orbit-core/src/execution/knowledge-bridge.ts",
             "kind": "type",
             "name": "KnowledgeBridgeCallback",
-            "line": 10
+            "line": 11
           },
           {
             "file": "packages/orbit-core/src/execution/knowledge-bridge.ts",
             "kind": "function",
             "name": "assertKnowledgeBridgeMetadata",
-            "line": 18
+            "line": 19
           },
           {
             "file": "packages/orbit-core/src/execution/knowledge-bridge.ts",
             "kind": "function",
             "name": "createKnowledgeBridgeCallback",
-            "line": 24
+            "line": 25
           },
           {
             "file": "packages/orbit-core/src/execution/knowledge-graph.ts",
@@ -124830,7 +125193,7 @@
     "context_graph": {
       "source": "packages/orbit-core/src/execution/knowledge-host.ts",
       "files": 1,
-      "outgoing": 18,
+      "outgoing": 19,
       "incoming": 8,
       "internal": 0,
       "outgoingSample": [
@@ -124902,7 +125265,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 8,
+          "count": 9,
           "sample": [
             {
               "from": "packages/orbit-core/src/execution/knowledge-host.ts",
@@ -125231,7 +125594,7 @@
       "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
       "files": 1,
       "outgoing": 4,
-      "incoming": 10,
+      "incoming": 11,
       "internal": 0,
       "outgoingSample": [
         {
@@ -125355,8 +125718,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 15,
-        "types": 7,
+        "declarations": 16,
+        "types": 8,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -125401,7 +125764,7 @@
       "source": "packages/orbit-core/src/execution/context-manifest.ts",
       "files": 1,
       "outgoing": 0,
-      "incoming": 54,
+      "incoming": 55,
       "internal": 0,
       "outgoingSample": [],
       "incomingSample": [
@@ -126595,7 +126958,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 64,
+        "declarations": 67,
         "types": 22,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -129649,7 +130012,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 66,
+        "declarations": 69,
         "types": 16,
         "routes": 0,
         "schemaDeclarations": 2,
@@ -129677,13 +130040,13 @@
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeProductSnapshots",
-            "line": 209
+            "line": 213
           },
           {
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeWorkspaceNativeSnapshot",
-            "line": 235
+            "line": 239
           }
         ],
         "routeSample": [],
@@ -130423,10 +130786,10 @@
     },
     "gastro": {
       "source": "products/gastro-oceanica/app",
-      "files": 828,
-      "outgoing": 613,
+      "files": 830,
+      "outgoing": 615,
       "incoming": 51,
-      "internal": 1498,
+      "internal": 1504,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/core-version.json",
@@ -130504,10 +130867,10 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2415,
-        "types": 579,
+        "declarations": 2421,
+        "types": 581,
         "routes": 490,
-        "schemaDeclarations": 765,
+        "schemaDeclarations": 769,
         "plugins": 58,
         "declarationSample": [
           {
@@ -130677,10 +131040,10 @@
     },
     "rumo": {
       "source": "products/rumo/app",
-      "files": 878,
-      "outgoing": 648,
+      "files": 880,
+      "outgoing": 650,
       "incoming": 53,
-      "internal": 1635,
+      "internal": 1641,
       "outgoingSample": [
         {
           "from": "products/rumo/app/apps/api/core-version.json",
@@ -130758,10 +131121,10 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2588,
-        "types": 623,
+        "declarations": 2594,
+        "types": 625,
         "routes": 544,
-        "schemaDeclarations": 850,
+        "schemaDeclarations": 854,
         "plugins": 62,
         "declarationSample": [
           {
@@ -131283,8 +131646,8 @@
     },
     "postgres": {
       "source": "forge/app/apps/api/sql/migrations",
-      "files": 163,
-      "outgoing": 37,
+      "files": 164,
+      "outgoing": 38,
       "incoming": 0,
       "internal": 0,
       "outgoingSample": [
@@ -131321,7 +131684,7 @@
         "declarations": 1,
         "types": 0,
         "routes": 0,
-        "schemaDeclarations": 770,
+        "schemaDeclarations": 774,
         "plugins": 0,
         "declarationSample": [
           {
@@ -131371,7 +131734,7 @@
       "source": "forge/app/apps/api/src/plugins",
       "files": 152,
       "outgoing": 320,
-      "incoming": 131,
+      "incoming": 132,
       "internal": 167,
       "outgoingSample": [
         {
@@ -131824,8 +132187,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 591,
-        "types": 132,
+        "declarations": 592,
+        "types": 133,
         "routes": 121,
         "schemaDeclarations": 0,
         "plugins": 52,
@@ -132646,10 +133009,10 @@
     },
     "use_cases": {
       "source": "workspace/app/apps/api/src",
-      "files": 482,
-      "outgoing": 450,
+      "files": 483,
+      "outgoing": 451,
       "incoming": 33,
-      "internal": 1154,
+      "internal": 1160,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/src/access/access-contract.spec.ts",
@@ -132727,8 +133090,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2051,
-        "types": 481,
+        "declarations": 2057,
+        "types": 483,
         "routes": 500,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -132891,10 +133254,10 @@
     },
     "domain": {
       "source": "products/gastro-oceanica/app/apps/api/src",
-      "files": 471,
-      "outgoing": 445,
+      "files": 472,
+      "outgoing": 446,
       "incoming": 46,
-      "internal": 1129,
+      "internal": 1135,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/src/access/access-contract.spec.ts",
@@ -132972,8 +133335,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1995,
-        "types": 462,
+        "declarations": 2001,
+        "types": 464,
         "routes": 490,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -133253,10 +133616,10 @@
     },
     "adapters": {
       "source": "forge/app/apps/api/src",
-      "files": 502,
-      "outgoing": 462,
+      "files": 503,
+      "outgoing": 463,
       "incoming": 38,
-      "internal": 1252,
+      "internal": 1258,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -133334,8 +133697,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2079,
-        "types": 479,
+        "declarations": 2085,
+        "types": 481,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 73,
@@ -135135,7 +135498,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 67,
+        "declarations": 70,
         "types": 16,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -135607,10 +135970,10 @@
     },
     "monitored_components": {
       "source": "forge/app/apps/api/src",
-      "files": 502,
-      "outgoing": 462,
+      "files": 503,
+      "outgoing": 463,
       "incoming": 38,
-      "internal": 1252,
+      "internal": 1258,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -135688,8 +136051,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2118,
-        "types": 489,
+        "declarations": 2127,
+        "types": 491,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 70,
@@ -135976,13 +136339,13 @@
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeProductSnapshots",
-            "line": 209
+            "line": 213
           },
           {
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeWorkspaceNativeSnapshot",
-            "line": 235
+            "line": 239
           }
         ],
         "routeSample": [],
@@ -140019,10 +140382,10 @@
       "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 2646,
-      "unclassified": 1522,
+      "classified": 2651,
+      "unclassified": 1527,
       "roles": {
-        "infrastructure": 783,
+        "infrastructure": 788,
         "ports": 120,
         "domain": 90,
         "declarations": 50,
@@ -140042,7 +140405,7 @@
         "test-source-convention": 793,
         "framework-view-source": 567,
         "development-tool-source": 73,
-        "database-migration-source": 715
+        "database-migration-source": 720
       }
     },
     "limitations": [
@@ -141297,6 +141660,11 @@
         "layer": "adapters",
         "authority": "reviewed-source-role"
       }
+    },
+    {
+      "path": "forge/app/apps/api/src/execution/knowledge-observations.ts",
+      "owner": "dev",
+      "layer": "execution"
     },
     {
       "path": "forge/app/apps/api/src/execution/knowledge-semantics.ts",
@@ -144904,6 +145272,11 @@
       }
     },
     {
+      "path": "packages/orbit-core/src/execution/knowledge-observations.ts",
+      "owner": "@orbit/core-source",
+      "layer": "execution"
+    },
+    {
       "path": "packages/orbit-core/src/execution/knowledge-semantics.ts",
       "owner": "@orbit/core-source",
       "layer": "execution",
@@ -147895,6 +148268,11 @@
         "layer": "adapters",
         "authority": "reviewed-source-role"
       }
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-observations.ts",
+      "owner": "gastro-oceanica",
+      "layer": "execution"
     },
     {
       "path": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-semantics.ts",
@@ -151252,6 +151630,11 @@
         "layer": "adapters",
         "authority": "reviewed-source-role"
       }
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/execution/knowledge-observations.ts",
+      "owner": "rumo",
+      "layer": "execution"
     },
     {
       "path": "products/rumo/app/apps/api/src/execution/knowledge-semantics.ts",
@@ -155246,6 +155629,11 @@
       }
     },
     {
+      "path": "workspace/app/apps/api/src/execution/knowledge-observations.ts",
+      "owner": "prod",
+      "layer": "execution"
+    },
+    {
       "path": "workspace/app/apps/api/src/execution/knowledge-semantics.ts",
       "owner": "prod",
       "layer": "execution",
@@ -157758,6 +158146,51 @@
     },
     {
       "path": "products/rumo/app/apps/api/sql/migrations/327_ai_activity_budget_receipt.sql",
+      "owner": "rumo",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "infrastructure",
+        "authority": "database-migration-source"
+      }
+    },
+    {
+      "path": "forge/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+      "owner": "dev",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "infrastructure",
+        "authority": "database-migration-source"
+      }
+    },
+    {
+      "path": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+      "owner": "@orbit/core-source",
+      "layer": "shared",
+      "responsibilityLayer": {
+        "layer": "infrastructure",
+        "authority": "database-migration-source"
+      }
+    },
+    {
+      "path": "workspace/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+      "owner": "prod",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "infrastructure",
+        "authority": "database-migration-source"
+      }
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+      "owner": "gastro-oceanica",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "infrastructure",
+        "authority": "database-migration-source"
+      }
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
       "owner": "rumo",
       "layer": "api",
       "responsibilityLayer": {
@@ -174381,6 +174814,12 @@
     },
     {
       "from": "forge/app/apps/api/src/execution/knowledge-bridge.ts",
+      "to": "forge/app/apps/api/src/execution/knowledge-observations.ts",
+      "kind": "import",
+      "specifier": "./knowledge-observations"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/knowledge-bridge.ts",
       "to": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
       "kind": "import",
       "specifier": "./knowledge-retrieval"
@@ -174483,6 +174922,12 @@
     },
     {
       "from": "forge/app/apps/api/src/execution/knowledge-host.ts",
+      "to": "forge/app/apps/api/src/execution/knowledge-observations.ts",
+      "kind": "import",
+      "specifier": "./knowledge-observations"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/knowledge-host.ts",
       "to": "forge/app/apps/api/src/execution/knowledge-record-host.ts",
       "kind": "import",
       "specifier": "./knowledge-record-host"
@@ -174522,6 +174967,30 @@
       "to": "forge/app/apps/api/src/execution/knowledge-lexical.js",
       "kind": "import",
       "specifier": "./knowledge-lexical"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "forge/app/apps/api/src/database-port.ts",
+      "kind": "import",
+      "specifier": "../database-port"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "forge/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "../plugins/ai/knowledge-retrieval"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "forge/app/apps/api/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "./context-manifest"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "./knowledge-retrieval"
     },
     {
       "from": "forge/app/apps/api/src/execution/knowledge-record-contract.d.ts",
@@ -183561,6 +184030,12 @@
     },
     {
       "from": "packages/orbit-core/src/execution/knowledge-bridge.ts",
+      "to": "packages/orbit-core/src/execution/knowledge-observations.ts",
+      "kind": "import",
+      "specifier": "./knowledge-observations"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/knowledge-bridge.ts",
       "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
       "kind": "import",
       "specifier": "./knowledge-retrieval"
@@ -183663,6 +184138,12 @@
     },
     {
       "from": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "to": "packages/orbit-core/src/execution/knowledge-observations.ts",
+      "kind": "import",
+      "specifier": "./knowledge-observations"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/knowledge-host.ts",
       "to": "packages/orbit-core/src/execution/knowledge-record-host.ts",
       "kind": "import",
       "specifier": "./knowledge-record-host"
@@ -183702,6 +184183,30 @@
       "to": "packages/orbit-core/src/execution/knowledge-lexical.js",
       "kind": "import",
       "specifier": "./knowledge-lexical"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/knowledge-observations.ts",
+      "to": "packages/orbit-core/src/database-port.ts",
+      "kind": "import",
+      "specifier": "../database-port"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/knowledge-observations.ts",
+      "to": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "../plugins/ai/knowledge-retrieval"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/knowledge-observations.ts",
+      "to": "packages/orbit-core/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "./context-manifest"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/knowledge-observations.ts",
+      "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "./knowledge-retrieval"
     },
     {
       "from": "packages/orbit-core/src/execution/knowledge-record-contract.d.ts",
@@ -189045,6 +189550,12 @@
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-bridge.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-observations.ts",
+      "kind": "import",
+      "specifier": "./knowledge-observations"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-bridge.ts",
       "to": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
       "kind": "import",
       "specifier": "./knowledge-retrieval"
@@ -189147,6 +189658,12 @@
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-observations.ts",
+      "kind": "import",
+      "specifier": "./knowledge-observations"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
       "to": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-record-host.ts",
       "kind": "import",
       "specifier": "./knowledge-record-host"
@@ -189186,6 +189703,30 @@
       "to": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-lexical.js",
       "kind": "import",
       "specifier": "./knowledge-lexical"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/database-port.ts",
+      "kind": "import",
+      "specifier": "../database-port"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "../plugins/ai/knowledge-retrieval"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "./context-manifest"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "./knowledge-retrieval"
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-record-contract.d.ts",
@@ -197715,6 +198256,12 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/execution/knowledge-bridge.ts",
+      "to": "products/rumo/app/apps/api/src/execution/knowledge-observations.ts",
+      "kind": "import",
+      "specifier": "./knowledge-observations"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/knowledge-bridge.ts",
       "to": "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
       "kind": "import",
       "specifier": "./knowledge-retrieval"
@@ -197817,6 +198364,12 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
+      "to": "products/rumo/app/apps/api/src/execution/knowledge-observations.ts",
+      "kind": "import",
+      "specifier": "./knowledge-observations"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
       "to": "products/rumo/app/apps/api/src/execution/knowledge-record-host.ts",
       "kind": "import",
       "specifier": "./knowledge-record-host"
@@ -197856,6 +198409,30 @@
       "to": "products/rumo/app/apps/api/src/execution/knowledge-lexical.js",
       "kind": "import",
       "specifier": "./knowledge-lexical"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "products/rumo/app/apps/api/src/database-port.ts",
+      "kind": "import",
+      "specifier": "../database-port"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "../plugins/ai/knowledge-retrieval"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "products/rumo/app/apps/api/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "./context-manifest"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "./knowledge-retrieval"
     },
     {
       "from": "products/rumo/app/apps/api/src/execution/knowledge-record-contract.d.ts",
@@ -207927,6 +208504,12 @@
     },
     {
       "from": "workspace/app/apps/api/src/execution/knowledge-bridge.ts",
+      "to": "workspace/app/apps/api/src/execution/knowledge-observations.ts",
+      "kind": "import",
+      "specifier": "./knowledge-observations"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/knowledge-bridge.ts",
       "to": "workspace/app/apps/api/src/execution/knowledge-retrieval.ts",
       "kind": "import",
       "specifier": "./knowledge-retrieval"
@@ -208029,6 +208612,12 @@
     },
     {
       "from": "workspace/app/apps/api/src/execution/knowledge-host.ts",
+      "to": "workspace/app/apps/api/src/execution/knowledge-observations.ts",
+      "kind": "import",
+      "specifier": "./knowledge-observations"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/knowledge-host.ts",
       "to": "workspace/app/apps/api/src/execution/knowledge-record-host.ts",
       "kind": "import",
       "specifier": "./knowledge-record-host"
@@ -208068,6 +208657,30 @@
       "to": "workspace/app/apps/api/src/execution/knowledge-lexical.js",
       "kind": "import",
       "specifier": "./knowledge-lexical"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "workspace/app/apps/api/src/database-port.ts",
+      "kind": "import",
+      "specifier": "../database-port"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "workspace/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "../plugins/ai/knowledge-retrieval"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "workspace/app/apps/api/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "./context-manifest"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "workspace/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "./knowledge-retrieval"
     },
     {
       "from": "workspace/app/apps/api/src/execution/knowledge-record-contract.d.ts",
@@ -214407,6 +215020,26 @@
       "kind": "projection"
     },
     {
+      "from": "forge/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+      "to": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+      "kind": "projection"
+    },
+    {
+      "from": "workspace/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+      "to": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+      "kind": "projection"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+      "to": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/sql/migrations/329_context_retrieval_observations.sql",
+      "to": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+      "kind": "projection"
+    },
+    {
       "from": "forge/app/apps/api/sql/migrations/317_execution_decision.sql",
       "to": "packages/orbit-core/sql/migrations/317_execution_decision.sql",
       "kind": "projection"
@@ -218094,6 +218727,26 @@
     {
       "from": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
       "to": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "packages/orbit-core/src/execution/knowledge-observations.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "packages/orbit-core/src/execution/knowledge-observations.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "packages/orbit-core/src/execution/knowledge-observations.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/knowledge-observations.ts",
+      "to": "packages/orbit-core/src/execution/knowledge-observations.ts",
       "kind": "projection"
     },
     {
@@ -232188,5 +232841,6 @@
       "requiredPluginId": "vault"
     }
   ],
-  "unresolvedLocal": []
+  "unresolvedLocal": [],
+  "capturedAt": "2026-12-19T05:27:01.850166+00:00"
 }

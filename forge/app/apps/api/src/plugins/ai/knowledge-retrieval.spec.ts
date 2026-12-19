@@ -97,8 +97,9 @@ test("semantic ranking caches hashes and vectors without persisting raw content"
   const provider = new MockEmbeddingProvider();
   const retrieval = new OrbitKnowledgeRetrievalService(db as never, provider as never);
   const candidates = [candidate("relevant-1", "relevant lesson content"), candidate("unrelated-1", "unrelated lesson content")];
+  const measurements:import('./knowledge-retrieval').EmbeddingRankObservation[]=[];
 
-  const first = await retrieval.rank(scopeA, "question about the course", candidates);
+  const first = await retrieval.rank(scopeA, "question about the course", candidates,5,undefined,value=>measurements.push(value));
   assert.deepEqual(first.map((item) => item.value.id), ["relevant-1"]);
   assert.equal(provider.batches.length, 2);
   assert.equal(db.rows.size, 2);
@@ -108,11 +109,15 @@ test("semantic ranking caches hashes and vectors without persisting raw content"
   const activeRows = [...db.rows.values()];
   for (const row of activeRows) row.updated_at = Date.now() - 29 * 24 * 60 * 60 * 1000;
   const previousActivity = Math.min(...activeRows.map((row) => row.updated_at));
-  await retrieval.rank(scopeA, "question about the course", candidates);
+  await retrieval.rank(scopeA, "question about the course", candidates,5,undefined,value=>measurements.push(value));
   assert.equal(provider.batches.length, 3, "a warm cache embeds only the new query vector, not candidate texts");
   assert.deepEqual(provider.batches[2], ["question about the course"]);
   assert.ok(db.calls.some(({ sql }) => sql.includes("SET updated_at=now()")), "cache hits refresh retention activity");
   assert.ok(activeRows.every((row) => row.updated_at > previousActivity), "reused vectors get a fresh activity timestamp");
+  assert.deepEqual(measurements.map(({cacheHits,cacheMisses,requests,embeddedPassages,embeddedQueries,status})=>({cacheHits,cacheMisses,requests,embeddedPassages,embeddedQueries,status})),[
+    {cacheHits:0,cacheMisses:2,requests:2,embeddedPassages:2,embeddedQueries:1,status:'recorded'},
+    {cacheHits:2,cacheMisses:0,requests:1,embeddedPassages:0,embeddedQueries:1,status:'recorded'},
+  ]);
 });
 
 test("malformed cached vectors are re-embedded without refreshing their retention timestamp", async () => {

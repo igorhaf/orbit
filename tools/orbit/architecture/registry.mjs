@@ -218,7 +218,7 @@ export const nodes=Object.fromEntries(entries.map(([id,label,status,evidence])=>
   contracts,
   fundamentalRules:rulesFor(id),
   dependencyCoverage,dependencies:knownDependencies[id]||[],
-  codeDependencyEvidence:observed ? {...observed,componentDependencies:(observed.componentDependencies||[]).map(({kind,componentIds,count})=>({kind,componentIds,count})),capturedAt:codeDependencies.capturedAt,sourceFingerprint:codeDependencies.sourceFingerprint} : null,
+  codeDependencyEvidence:observed ? {...observed,componentDependencies:(observed.componentDependencies||[]).map(({kind,componentIds,count})=>({kind,componentIds,count})),capturedAt:codeDependencies.capturedAt??null,sourceFingerprint:codeDependencies.sourceFingerprint} : null,
   incoming:[...new Set(incoming)],outgoing:[...new Set(outgoing)],
   validationEvidence:relatedEvidence,
   history:[{kind:'source-inventory',reference:inventoryReference},...relatedEvidence.map(reference=>({kind:'delivery-evidence',reference}))],

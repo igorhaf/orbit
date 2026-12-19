@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.196",
+      "version": "1.19.197",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -100,6 +100,10 @@
             "prod",
             "rumo"
           ]
+        },
+        {
+          "source": "sql/migrations/329_context_retrieval_observations.sql",
+          "target": "apps/api/sql/migrations/329_context_retrieval_observations.sql"
         },
         {
           "source": "sql/migrations/317_execution_decision.sql",
@@ -850,6 +854,10 @@
         {
           "source": "src/execution/knowledge-host.ts",
           "target": "apps/api/src/execution/knowledge-host.ts"
+        },
+        {
+          "source": "src/execution/knowledge-observations.ts",
+          "target": "apps/api/src/execution/knowledge-observations.ts"
         },
         {
           "source": "src/execution/knowledge-lexical-loader.ts",
@@ -2807,7 +2815,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.39",
+      "version": "1.0.40",
       "files": [
         {
           "source": "src/contract.ts",
@@ -6404,6 +6412,571 @@
         {
           "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
           "sha256": "1283e2c7e0bb35b340cb2e616886fb99f2c7fb058197b8918e48bb3321cd0993"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "reason": "Forge agrega e normaliza fontes do OAM; Workspace aplica autorização e filtros de interface. A coleta de recuperação, normalização de métricas e leitura de produtos usam o contrato compartilhado; modelo E5 versionado aceita @.",
+      "recordedAt": "2026-12-19T05:25:57.532675+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Agregador Forge",
+          "sha256": "75a2aa6fec0cb9035d9a9c522adb58cb4e1e83a09f0e04719d137f510e2ec8c7"
+        },
+        {
+          "runtime": "prod",
+          "role": "Gateway Workspace autenticado",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/architecture-observability.ts",
+          "sha256": "75a2aa6fec0cb9035d9a9c522adb58cb4e1e83a09f0e04719d137f510e2ec8c7"
+        },
+        {
+          "path": "workspace/app/apps/api/src/architecture-observability.ts",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        },
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879"
+        },
+        {
+          "path": "packages/orbit-observability/src/product-native-observability.ts",
+          "sha256": "36f683ecee41860518ac84861769ff821d64f2253f5808a102511120aa7c6854"
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+          "sha256": "7b1f5b9ada6daf7cd7bb91fd8294af1d2b2cf2cabef7a63e08990807cdfa2cc0"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-observations.ts",
+          "sha256": "31aed491ca9486d1a77c2db96ad28e3592ba0f196c859e046c96de280be97333"
+        },
+        {
+          "path": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+          "sha256": "448b069e5f88e0ce3533476359b921a83ad7f70dc9abe3ec614784b84e4cf6a3"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "Composição de módulos por runtime. Forge, Workspace e Rumo incluem provedores editoriais e IA conforme manifesto; Gastro conserva composição de integrações clínicas e trabalhadores de IA desativados. Todos instalam o coletor de recursos compartilhado.",
+      "recordedAt": "2026-12-19T05:25:57.532675+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "6834866ce86b4edcce6a6878e62b9e75aeddade217a4e346679f1fbdfd33b44a"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "727222bc35db7b943e93e1ef0e4625e02855489d3dc4b6b9c418e1cbb9304da2"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "5195794beb5b7d7d601d45517b6ef3243ce9ee3858b8e498fcf008d4b66bb386"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/main.ts",
+          "sha256": "6834866ce86b4edcce6a6878e62b9e75aeddade217a4e346679f1fbdfd33b44a"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+          "sha256": "727222bc35db7b943e93e1ef0e4625e02855489d3dc4b6b9c418e1cbb9304da2"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/main.ts",
+          "sha256": "5195794beb5b7d7d601d45517b6ef3243ce9ee3858b8e498fcf008d4b66bb386"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/project-registry.ts",
+          "sha256": "5a14e374909cc27dfeb07d02e5e1b789fe926d54d6fbc6ed6242f47af96119f4"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647"
+        },
+        {
+          "path": "packages/orbit-cards/src/cards-dependencies.ts",
+          "sha256": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+      "reason": "Hosts Forge e Workspace mantêm respectivamente execução física e coordenação de prompts; a coleta usa o run real quando já alocado. Rumo e Gastro mantêm suas políticas locais de assistência. A recuperação, o histórico e os contratos permanecem compartilhados.",
+      "recordedAt": "2026-12-19T05:25:57.532675+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Execução técnica local, autorun e impacto histórico",
+          "sha256": "47f803ee87da01358250c0bfbf186b4cd6585abb52573ef1e843ed0aebcc7596"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Assistência local com trabalhadores desativados por configuração",
+          "sha256": "22b48ba2abf5f6ad59d48f6cd24984f6a337d1d1a5cbdd1521f646796a8baee7"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação e vínculo de projeto, autorun remoto",
+          "sha256": "2d86d757c227639e64dcb3650450066bf47c5b45b0f5c15b26c790c4f1fa8729"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Assistência local sem autorun",
+          "sha256": "f40b79bcbe139cb78226d48ebdb5dff39af81a8cfc79d91d88ce84d84f4b1561"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "47f803ee87da01358250c0bfbf186b4cd6585abb52573ef1e843ed0aebcc7596"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "22b48ba2abf5f6ad59d48f6cd24984f6a337d1d1a5cbdd1521f646796a8baee7"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "2d86d757c227639e64dcb3650450066bf47c5b45b0f5c15b26c790c4f1fa8729"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "f40b79bcbe139cb78226d48ebdb5dff39af81a8cfc79d91d88ce84d84f4b1561"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+          "sha256": "7de099ae294515858610206af8ee0f5c3089df364e2e62b58950d88be12e4f5e"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/context-bridge-host.ts",
+          "sha256": "f0816f7428efdb689f86790ee8856129009abf016c6cbdf5a02ef42fb3b5201f"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.spec.ts",
+          "sha256": "56fca3325681877e1c5085df043a294ed1f0da965344ff51c41d69abb8b2d7b5"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-observations.ts",
+          "sha256": "31aed491ca9486d1a77c2db96ad28e3592ba0f196c859e046c96de280be97333"
+        },
+        {
+          "path": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+          "sha256": "448b069e5f88e0ce3533476359b921a83ad7f70dc9abe3ec614784b84e4cf6a3"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "reason": "Forge hospeda planejamento interativo e execução e verifica orçamento cumulativo antes de envio; Workspace coordena execuções, propostas de facetas e conciliação pelo gateway. Ambos usam contratos de contexto e orçamento compartilhados.",
+      "recordedAt": "2026-12-19T05:25:57.532675+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Execução física e integração de engenharia",
+          "sha256": "02759671ea764a4b8c4ac6bac5ac9bae19a0e00a8e8c2dad1490885d8af670c6"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação, facetas e gateway",
+          "sha256": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "sha256": "02759671ea764a4b8c4ac6bac5ac9bae19a0e00a8e8c2dad1490885d8af670c6"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "sha256": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/codex-ide/codex-ide.plugin.ts",
+          "sha256": "13d2c111d291b845ceaf4ca3e54e8fbea27cf6b89c528f717094b67489fb4eb1"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/branding-defaults.ts",
+      "reason": "Configurações de identidade e ícones específicas dos hosts; o tipo AppBrand e a implementação de branding são compartilhados.",
+      "recordedAt": "2026-12-19T05:25:57.532675+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Marca Forge sem ícone próprio",
+          "sha256": "76f5daa5e7d01138925cd3e2940a0f24b112bb1eb2414ecdacbe5902f1432d72"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Marca e ícone Gastro",
+          "sha256": "0b2772910ba800cc283b9d86ba968509f9d87a0a8b8c0f8f5d861cd8931ae09d"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Marca e ícone Rumo",
+          "sha256": "d11d207717b60cfbc4dddb02a8d5f4e58171236fa5dfe9498c591fff29bcd4f6"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/web/components/branding-defaults.ts",
+          "sha256": "76f5daa5e7d01138925cd3e2940a0f24b112bb1eb2414ecdacbe5902f1432d72"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/web/components/branding-defaults.ts",
+          "sha256": "0b2772910ba800cc283b9d86ba968509f9d87a0a8b8c0f8f5d861cd8931ae09d"
+        },
+        {
+          "path": "products/rumo/app/apps/web/components/branding-defaults.ts",
+          "sha256": "d11d207717b60cfbc4dddb02a8d5f4e58171236fa5dfe9498c591fff29bcd4f6"
+        },
+        {
+          "path": "packages/orbit-ui/src/components/branding.tsx",
+          "sha256": "1ee748195b0e98c356e0b56983ac47e5676906e9fb51455b9ef5192fc028e47c"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/card-dialog.tsx",
+      "reason": "Diálogo de produto conserva campos e controles específicos de desenvolvimento, gestão, tarefas ou clínica. A submissão de anexos à descrição usa o serviço compartilhado e os dados do cartão preservam o contrato de cada host.",
+      "recordedAt": "2026-12-19T05:25:57.532675+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Diálogo técnico",
+          "sha256": "7d515e1a45f6a6167a5a02139512962b7a54e0098f1d1812406f3ed6ec76c97b"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Diálogo com registros clínicos",
+          "sha256": "3638730a64d1707cdb0682cfc6d57c4ec79af6449fc95ab29caf195dfaf1f656"
+        },
+        {
+          "runtime": "prod",
+          "role": "Diálogo de facetas e execução",
+          "sha256": "e3a5f204e1c62f6331a34c75fd7a9cfa445cbadaec3528c21e1f8e8d0013063d"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Diálogo de tarefas e marketplace",
+          "sha256": "7b1508c31f384fd329859ec0a43499507e06fce48c223fccefe4963ed663a644"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/web/components/card-dialog.tsx",
+          "sha256": "7d515e1a45f6a6167a5a02139512962b7a54e0098f1d1812406f3ed6ec76c97b"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/web/components/card-dialog.tsx",
+          "sha256": "3638730a64d1707cdb0682cfc6d57c4ec79af6449fc95ab29caf195dfaf1f656"
+        },
+        {
+          "path": "workspace/app/apps/web/components/card-dialog.tsx",
+          "sha256": "e3a5f204e1c62f6331a34c75fd7a9cfa445cbadaec3528c21e1f8e8d0013063d"
+        },
+        {
+          "path": "products/rumo/app/apps/web/components/card-dialog.tsx",
+          "sha256": "7b1508c31f384fd329859ec0a43499507e06fce48c223fccefe4963ed663a644"
+        },
+        {
+          "path": "packages/orbit-ui/src/lib/card-description-upload.ts",
+          "sha256": "7044a3ce8ff8f13abcc4281111d72709fd09e5c5fe18d1ea4b75bdf2c626a2bd"
+        },
+        {
+          "path": "packages/orbit-ui/src/lib/shared-host-flows.spec.ts",
+          "sha256": "88565a8796d4e34d3640e91649f3bfd4db45426ba9cd9dd7315eda7c4e394766"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/orbit-shell-ui.tsx",
+      "reason": "Shell de cada produto mantém navegação e composição de plugins locais. Snapshots de conta, favoritos, notificações, busca e preferências utilizam funções compartilhadas.",
+      "recordedAt": "2026-12-19T05:25:57.532675+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Shell engenharia",
+          "sha256": "be91e3c4a32d9eef2bd1067e136a54e955f8bd4bacd8e2936020baec768ba3cd"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Shell clínico e unidades",
+          "sha256": "a02d411eb747023a07881b693a0d010a9fd38c628ac4a1a6bb666f6f2f19ccb2"
+        },
+        {
+          "runtime": "prod",
+          "role": "Shell coordenação",
+          "sha256": "967d90bb5bb8379f507a91ab656f60835d9d6ea5d8bd87104c3a8392ebc3054e"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Shell organização",
+          "sha256": "27906e4d4452a122e2defcb9971b8655195c14b6486fedda1b3d51822cee86ba"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/web/components/orbit-shell-ui.tsx",
+          "sha256": "be91e3c4a32d9eef2bd1067e136a54e955f8bd4bacd8e2936020baec768ba3cd"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/web/components/orbit-shell-ui.tsx",
+          "sha256": "a02d411eb747023a07881b693a0d010a9fd38c628ac4a1a6bb666f6f2f19ccb2"
+        },
+        {
+          "path": "workspace/app/apps/web/components/orbit-shell-ui.tsx",
+          "sha256": "967d90bb5bb8379f507a91ab656f60835d9d6ea5d8bd87104c3a8392ebc3054e"
+        },
+        {
+          "path": "products/rumo/app/apps/web/components/orbit-shell-ui.tsx",
+          "sha256": "27906e4d4452a122e2defcb9971b8655195c14b6486fedda1b3d51822cee86ba"
+        },
+        {
+          "path": "packages/orbit-ui/src/lib/shell-ui-flow.ts",
+          "sha256": "f198dbcf13115f13a56b731cfbb675761e5f1fde3969abde54c55a6a9d1c6c05"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/ui.tsx",
+      "reason": "Forge e Rumo compartilham a fachada de cartões e shell. Workspace exibe o ambiente associado ao quadro e usa o modal de projeto. Gastro oculta quadro no cabeçalho e compõe atalhos clínicos globais. Todas as especializações delegam ao shell local e ao plugin base de quadros.",
+      "recordedAt": "2026-12-19T05:25:57.532675+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Fachada padrão Forge",
+          "sha256": "63e6c4b31b6222e1b57c272244863482f184810059ee9fe67e2c3122d1c21492"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Composição clínica e atalhos globais",
+          "sha256": "81f570545a2a2f9d19c35eba9132df809eec3526c072403b8f9eb1f03bf002b9"
+        },
+        {
+          "runtime": "prod",
+          "role": "Fachada Workspace de projeto e quadro",
+          "sha256": "6437bb2b2ef8e8812e2f90484d0bc707bdf37c77492c8140f6d8a0614526d5dc"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Fachada padrão Rumo",
+          "sha256": "63e6c4b31b6222e1b57c272244863482f184810059ee9fe67e2c3122d1c21492"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/web/components/ui.tsx",
+          "sha256": "63e6c4b31b6222e1b57c272244863482f184810059ee9fe67e2c3122d1c21492"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/web/components/ui.tsx",
+          "sha256": "81f570545a2a2f9d19c35eba9132df809eec3526c072403b8f9eb1f03bf002b9"
+        },
+        {
+          "path": "workspace/app/apps/web/components/ui.tsx",
+          "sha256": "6437bb2b2ef8e8812e2f90484d0bc707bdf37c77492c8140f6d8a0614526d5dc"
+        },
+        {
+          "path": "products/rumo/app/apps/web/components/ui.tsx",
+          "sha256": "63e6c4b31b6222e1b57c272244863482f184810059ee9fe67e2c3122d1c21492"
+        },
+        {
+          "path": "workspace/app/apps/web/plugins/project-boards/WorkspaceCreateBoardModal.tsx",
+          "sha256": "15271509e13943a93082548564ed3103c7110dce42f6ac3a8141c2521580b836"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/web/plugins/gastro-recent-records/GastroRecentRecordsPanel.tsx",
+          "sha256": "963253196787aa7cfcc5e6abc4f6c8aa82b157b903d0e369159b449fcc335551"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/web/plugins/gastro-upcoming-appointments/GastroUpcomingAppointmentsPanel.tsx",
+          "sha256": "031dd3bb4259fdf303f697ac5a5f7dce7982486114cafe859fdb4a6505c43bb0"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/plugins/codex-ide/ActivityFeed.tsx",
+      "reason": "Forge apresenta execução física, logs e artefatos; Workspace acompanha estados e evidências da coordenação remota. Os arquivos atuais preservam papéis distintos após evolução dos controladores do orçamento.",
+      "recordedAt": "2026-12-19T05:25:57.532675+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Monitor de execução física",
+          "sha256": "11a36f14e166873032fdbd3b158547463414790da4efa10a9b6141702acccfe9"
+        },
+        {
+          "runtime": "prod",
+          "role": "Monitor de coordenação",
+          "sha256": "efd48897d3e85c7320bb0ba1407efcbcef5f49d86cde61c9348a02f9b54c168f"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/web/plugins/codex-ide/ActivityFeed.tsx",
+          "sha256": "11a36f14e166873032fdbd3b158547463414790da4efa10a9b6141702acccfe9"
+        },
+        {
+          "path": "workspace/app/apps/web/plugins/codex-ide/ActivityFeed.tsx",
+          "sha256": "efd48897d3e85c7320bb0ba1407efcbcef5f49d86cde61c9348a02f9b54c168f"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "sha256": "02759671ea764a4b8c4ac6bac5ac9bae19a0e00a8e8c2dad1490885d8af670c6"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "sha256": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/plugins/codex-ide/sidebar.css",
+      "reason": "Estilos de console específicos dos componentes ActivityFeed e Sidebar dos dois hosts. Forge apresenta detalhes físicos e Workspace oferece navegação de coordenação.",
+      "recordedAt": "2026-12-19T05:25:57.532675+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Estilos console Forge",
+          "sha256": "ccbea01e95fa6c44e3baa582edfedd6d4d68ed06f8e0d3897510d330c5bc2ae5"
+        },
+        {
+          "runtime": "prod",
+          "role": "Estilos console Workspace",
+          "sha256": "44542a67c59393ee9be59a5f0249f5dd4ca81d037c636f8b9ab439c71272d3b4"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/web/plugins/codex-ide/sidebar.css",
+          "sha256": "ccbea01e95fa6c44e3baa582edfedd6d4d68ed06f8e0d3897510d330c5bc2ae5"
+        },
+        {
+          "path": "workspace/app/apps/web/plugins/codex-ide/sidebar.css",
+          "sha256": "44542a67c59393ee9be59a5f0249f5dd4ca81d037c636f8b9ab439c71272d3b4"
+        },
+        {
+          "path": "forge/app/apps/web/plugins/codex-ide/Sidebar.tsx",
+          "sha256": "8f73a95f4550b321cd141e46d0fd4c39842c83661f8077af3440af0f3eeebad9"
+        },
+        {
+          "path": "workspace/app/apps/web/plugins/codex-ide/Sidebar.tsx",
+          "sha256": "f2f8ff558a8b991c3e799f55c797b3b93a9c7c6c5260ef8e56146fff76f58ee2"
+        },
+        {
+          "path": "forge/app/apps/web/plugins/codex-ide/ActivityFeed.tsx",
+          "sha256": "11a36f14e166873032fdbd3b158547463414790da4efa10a9b6141702acccfe9"
+        },
+        {
+          "path": "workspace/app/apps/web/plugins/codex-ide/ActivityFeed.tsx",
+          "sha256": "efd48897d3e85c7320bb0ba1407efcbcef5f49d86cde61c9348a02f9b54c168f"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/plugins/codex-ide/Sidebar.tsx",
+      "reason": "Forge oferece engenharia física e Workspace apresenta planejamento, execução remota, recuperação, observações e evidências. O componente de Workspace continua associado ao contrato de reconciliação de demandas.",
+      "recordedAt": "2026-12-19T05:25:57.532675+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Console de engenharia local",
+          "sha256": "8f73a95f4550b321cd141e46d0fd4c39842c83661f8077af3440af0f3eeebad9"
+        },
+        {
+          "runtime": "prod",
+          "role": "Console de coordenação de engenharia",
+          "sha256": "f2f8ff558a8b991c3e799f55c797b3b93a9c7c6c5260ef8e56146fff76f58ee2"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/web/plugins/codex-ide/Sidebar.tsx",
+          "sha256": "8f73a95f4550b321cd141e46d0fd4c39842c83661f8077af3440af0f3eeebad9"
+        },
+        {
+          "path": "workspace/app/apps/web/plugins/codex-ide/Sidebar.tsx",
+          "sha256": "f2f8ff558a8b991c3e799f55c797b3b93a9c7c6c5260ef8e56146fff76f58ee2"
+        },
+        {
+          "path": "workspace/app/apps/web/plugins/codex-ide/reconciliation-execution.ts",
+          "sha256": "c3ee44221fcb3adb2c42261020f62832a7a3e94f1ecbba5e144ef5f8065e2a71"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/plugins/records/ExtensionPage.tsx",
+      "reason": "Forge, Workspace e Rumo reexportam registros base; Gastro seleciona página clínica com cronômetro de encontro e usa a base para demais extensões.",
+      "recordedAt": "2026-12-19T05:25:57.532675+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Registros base",
+          "sha256": "4875e0c509217bc6826cf40057ba1ca12346ad908332b5cee219871d57d7bf85"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Extensão clínica e registros base",
+          "sha256": "5ad893ea0611d64a80028e164cdc1f2e28f76ce58d12ca7bcdc3895eae8cf199"
+        },
+        {
+          "runtime": "prod",
+          "role": "Registros base",
+          "sha256": "4875e0c509217bc6826cf40057ba1ca12346ad908332b5cee219871d57d7bf85"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Registros base",
+          "sha256": "4875e0c509217bc6826cf40057ba1ca12346ad908332b5cee219871d57d7bf85"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/web/plugins/records/ExtensionPage.tsx",
+          "sha256": "4875e0c509217bc6826cf40057ba1ca12346ad908332b5cee219871d57d7bf85"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/web/plugins/records/ExtensionPage.tsx",
+          "sha256": "5ad893ea0611d64a80028e164cdc1f2e28f76ce58d12ca7bcdc3895eae8cf199"
+        },
+        {
+          "path": "workspace/app/apps/web/plugins/records/ExtensionPage.tsx",
+          "sha256": "4875e0c509217bc6826cf40057ba1ca12346ad908332b5cee219871d57d7bf85"
+        },
+        {
+          "path": "products/rumo/app/apps/web/plugins/records/ExtensionPage.tsx",
+          "sha256": "4875e0c509217bc6826cf40057ba1ca12346ad908332b5cee219871d57d7bf85"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/web/plugins/gastro-clinic/GastroRecordsPageBase.tsx",
+          "sha256": "ddfe4b0bc5c97accd6b003733e00f6cb9eaeb7d40889b8e4bf9dc7b3a8f516ca"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/web/plugins/records/EncounterTimer.tsx",
+          "sha256": "dabf2fb60f17f8789ae6b62c6d7b5094d63e8f422f9c4fb582d2c5b059bfa11c"
         }
       ]
     }

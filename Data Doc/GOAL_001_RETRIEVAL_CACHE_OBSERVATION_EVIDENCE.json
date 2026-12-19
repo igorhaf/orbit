@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T05:22:22.354516+00:00",
+  "baselineCommit": "c7ca14f1d62cbeacaa20358ad9958afb358f7f6e",
+  "coreVersion": "1.19.197",
+  "observabilityVersion": "1.0.40",
+  "implementation": {
+    "operationReceipts": "context_retrieval_observations; scoped by queue, Card, revision, project and run when allocated; initial preflight has null run_id",
+    "lexical": "authorized candidates, UTF-8 corpus, actual tokenization misses, cache hits, lexical/graph selection count before semantic fallback, captured semantic replays and duration",
+    "embedding": "scoped unique content hashes, valid cached vectors, misses, attempted provider requests, completed passage and query inputs, status, real latency",
+    "fingerprint": "Observation returned through optional callback; persisted independently of manifest and selection. Cold and warm captures produce the same deterministic fingerprint.",
+    "retention": "30 days, bounded 1000-row batches on retrieval and periodic runtime telemetry maintenance.",
+    "models": "Projection includes pinned E5 local and historical OpenAI embedding selections, model filters accept @.",
+    "hashOptimization": "Reuse one SHA-256 per bounded normalized candidate during ranking, instead of repeated hashes for cache lookup and ranking."
+  },
+  "validation": {
+    "focused": {
+      "passed": 65,
+      "failed": 0,
+      "skipped": 0
+    },
+    "postgresql": {
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0,
+      "fixtureCorrection": "Initial OAM fixture omitted default timestamp in temporary copy; corrected and reran all 57 successfully."
+    },
+    "forgeTypecheck": "passed",
+    "localProvider": {
+      "provider": "local-loopback",
+      "model": "multilingual-e5-base-q8@d59ab9ac3405fabf723089ec5577010211014c99",
+      "providerRequests": 3,
+      "providerInputs": 4,
+      "coldWarmFingerprintEqual": true,
+      "lexical": {
+        "lexicalCacheHits": {
+          "sum": 2,
+          "known": 2,
+          "latest": 2,
+          "latestAt": "2026-12-19T02:20:55.425437-03:00"
+        },
+        "lexicalCandidates": {
+          "sum": 4,
+          "known": 2,
+          "latest": 2,
+          "latestAt": "2026-12-19T02:20:55.425437-03:00"
+        },
+        "lexicalCacheMisses": {
+          "sum": 2,
+          "known": 2,
+          "latest": 0,
+          "latestAt": "2026-12-19T02:20:55.425437-03:00"
+        },
+        "lexicalCorpusBytes": {
+          "sum": 230,
+          "known": 2,
+          "latest": 115,
+          "latestAt": "2026-12-19T02:20:55.425437-03:00"
+        },
+        "lexicalSelectedChunks": {
+          "sum": 2,
+          "known": 2,
+          "latest": 1,
+          "latestAt": "2026-12-19T02:20:55.425437-03:00"
+        },
+        "semanticSelectionReplays": {
+          "sum": 0,
+          "known": 2,
+          "latest": 0,
+          "latestAt": "2026-12-19T02:20:55.425437-03:00"
+        }
+      },
+      "semantic": {
+        "embeddingQueries": {
+          "sum": 2,
+          "known": 2,
+          "latest": 1,
+          "latestAt": "2026-12-19T02:20:55.417503-03:00"
+        },
+        "embeddingPassages": {
+          "sum": 2,
+          "known": 2,
+          "latest": 0,
+          "latestAt": "2026-12-19T02:20:55.417503-03:00"
+        },
+        "embeddingRequests": {
+          "sum": 3,
+          "known": 2,
+          "latest": 1,
+          "latestAt": "2026-12-19T02:20:55.417503-03:00"
+        },
+        "embeddingCacheHits": {
+          "sum": 2,
+          "known": 2,
+          "latest": 2,
+          "latestAt": "2026-12-19T02:20:55.417503-03:00"
+        },
+        "embeddingCacheMisses": {
+          "sum": 2,
+          "known": 2,
+          "latest": 0,
+          "latestAt": "2026-12-19T02:20:55.417503-03:00"
+        }
+      },
+      "observedEvents": 4,
+      "retentionExpiredRemoved": 1,
+      "retentionFreshPreserved": 3
+    },
+    "liveMigration329": [
+      {
+        "runtime": "dev",
+        "pending": [
+          "329_context_retrieval_observations.sql"
+        ],
+        "tableBefore": false,
+        "apply": true
+      },
+      {
+        "runtime": "dev",
+        "available": true,
+        "recorded": true
+      },
+      {
+        "runtime": "prod",
+        "pending": [
+          "329_context_retrieval_observations.sql"
+        ],
+        "tableBefore": false,
+        "apply": true
+      },
+      {
+        "runtime": "prod",
+        "available": true,
+        "recorded": true
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "pending": [
+          "329_context_retrieval_observations.sql"
+        ],
+        "tableBefore": false,
+        "apply": true
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "available": true,
+        "recorded": true
+      },
+      {
+        "runtime": "rumo",
+        "pending": [
+          "329_context_retrieval_observations.sql"
+        ],
+        "tableBefore": false,
+        "apply": true
+      },
+      {
+        "runtime": "rumo",
+        "available": true,
+        "recorded": true
+      }
+    ],
+    "architectureBoundary": "passed",
+    "coreGate": {
+      "status": "passed",
+      "unitPassed": 574,
+      "unitFailed": 0,
+      "unitSkipped": 4,
+      "hostContractPassed": 9
+    },
+    "typechecks": [
+      "forge-api",
+      "workspace-api",
+      "workspace-web",
+      "rumo-api"
+    ],
+    "liveRuntimeHealth": {
+      "status": "aligned",
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "authority": "local-http-authenticated-catalog-read-only-db"
+    },
+    "databaseIsolation": {
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "status": "distinct",
+      "observedCount": 4
+    },
+    "ownership": {
+      "reviewed": 46,
+      "pending": 0
+    },
+    "architecture": {
+      "cycleGate": "passed",
+      "boundaryGate": "passed",
+      "registrySha256": "e86dbb43df06df6d5ecaa05d7894f73cc1caa1793e8b3e5a093b94175e8b2f1c",
+      "servedProjectionMatched": true,
+      "desiredState": "DESIRED_CHECKS_ALIGNED",
+      "discrepancies": [],
+      "sources": 4,
+      "promotionReadyWhileWorktreeChanged": false
+    },
+    "priorGitCI": {
+      "commit": "c7ca14f1d62cbeacaa20358ad9958afb358f7f6e",
+      "run": 50447260665,
+      "stepsPassed": 39,
+      "receiptDeliveryIntegrity": "verified"
+    },
+    "workspaceWebCorrection": "A projeção foi corrigida para lidar com inventário sem data registrada; a geração final inclui a data observada. Typecheck passou após a correção."
+  },
+  "limitations": [
+    "A prova de E5 e do OAM ocorreu no processo real de recuperação com corpus sintético e PostgreSQL descartável; não consultou dados de produtos ou provedor pago.",
+    "Receitas legadas não possuem os novos contadores; consultas sem execução alocada conservam Card/projeto/revisão, sem atribuir run inexistente.",
+    "Consumo de CPU e memória não foi atribuído a operações concorrentes; permanece observado por processo. A economia de tokens do provedor não foi medida."
+  ],
+  "ownershipReview": {
+    "reviewed": [
+      {
+        "path": "apps/api/src/architecture-observability.ts",
+        "copies": 2,
+        "reason": "Forge agrega e normaliza fontes do OAM; Workspace aplica autorização e filtros de interface. A coleta de recuperação, normalização de métricas e leitura de produtos usam o contrato compartilhado; modelo E5 versionado aceita @.",
+        "priorReview": "2026-12-18T17:22:01.204242+00:00"
+      },
+      {
+        "path": "apps/api/src/main.ts",
+        "copies": 4,
+        "reason": "Composição de módulos por runtime. Forge, Workspace e Rumo incluem provedores editoriais e IA conforme manifesto; Gastro conserva composição de integrações clínicas e trabalhadores de IA desativados. Todos instalam o coletor de recursos compartilhado.",
+        "priorReview": "2026-12-18T16:57:08.442768+00:00"
+      },
+      {
+        "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+        "copies": 4,
+        "reason": "Hosts Forge e Workspace mantêm respectivamente execução física e coordenação de prompts; a coleta usa o run real quando já alocado. Rumo e Gastro mantêm suas políticas locais de assistência. A recuperação, o histórico e os contratos permanecem compartilhados.",
+        "priorReview": "2026-12-18T16:07:26.137836+00:00"
+      },
+      {
+        "path": "apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+        "copies": 2,
+        "reason": "Forge hospeda planejamento interativo e execução e verifica orçamento cumulativo antes de envio; Workspace coordena execuções, propostas de facetas e conciliação pelo gateway. Ambos usam contratos de contexto e orçamento compartilhados.",
+        "priorReview": "2026-12-18T07:41:13.943548+00:00"
+      },
+      {
+        "path": "apps/web/components/branding-defaults.ts",
+        "copies": 3,
+        "reason": "Configurações de identidade e ícones específicas dos hosts; o tipo AppBrand e a implementação de branding são compartilhados.",
+        "priorReview": "2026-12-18T03:38:51.545322+00:00"
+      },
+      {
+        "path": "apps/web/components/card-dialog.tsx",
+        "copies": 4,
+        "reason": "Diálogo de produto conserva campos e controles específicos de desenvolvimento, gestão, tarefas ou clínica. A submissão de anexos à descrição usa o serviço compartilhado e os dados do cartão preservam o contrato de cada host.",
+        "priorReview": "2026-12-18T04:34:04.496519+00:00"
+      },
+      {
+        "path": "apps/web/components/orbit-shell-ui.tsx",
+        "copies": 4,
+        "reason": "Shell de cada produto mantém navegação e composição de plugins locais. Snapshots de conta, favoritos, notificações, busca e preferências utilizam funções compartilhadas.",
+        "priorReview": "2026-12-18T04:34:04.496519+00:00"
+      },
+      {
+        "path": "apps/web/components/ui.tsx",
+        "copies": 4,
+        "reason": "Forge e Rumo compartilham a fachada de cartões e shell. Workspace exibe o ambiente associado ao quadro e usa o modal de projeto. Gastro oculta quadro no cabeçalho e compõe atalhos clínicos globais. Todas as especializações delegam ao shell local e ao plugin base de quadros.",
+        "priorReview": null
+      },
+      {
+        "path": "apps/web/plugins/codex-ide/ActivityFeed.tsx",
+        "copies": 2,
+        "reason": "Forge apresenta execução física, logs e artefatos; Workspace acompanha estados e evidências da coordenação remota. Os arquivos atuais preservam papéis distintos após evolução dos controladores do orçamento.",
+        "priorReview": "2026-12-18T07:41:13.943548+00:00"
+      },
+      {
+        "path": "apps/web/plugins/codex-ide/sidebar.css",
+        "copies": 2,
+        "reason": "Estilos de console específicos dos componentes ActivityFeed e Sidebar dos dois hosts. Forge apresenta detalhes físicos e Workspace oferece navegação de coordenação.",
+        "priorReview": "2026-12-18T10:09:08.452479+00:00"
+      },
+      {
+        "path": "apps/web/plugins/codex-ide/Sidebar.tsx",
+        "copies": 2,
+        "reason": "Forge oferece engenharia física e Workspace apresenta planejamento, execução remota, recuperação, observações e evidências. O componente de Workspace continua associado ao contrato de reconciliação de demandas.",
+        "priorReview": "2026-12-18T10:08:40.045701+00:00"
+      },
+      {
+        "path": "apps/web/plugins/records/ExtensionPage.tsx",
+        "copies": 4,
+        "reason": "Forge, Workspace e Rumo reexportam registros base; Gastro seleciona página clínica com cronômetro de encontro e usa a base para demais extensões.",
+        "priorReview": "2026-12-18T03:58:38.759519+00:00"
+      }
+    ],
+    "scope": "Composição e papéis estáticos observados nas cópias vigentes, evidência de fonte atual. Revisões anteriores preservadas. Aprovação funcional depende dos gates do produto."
+  }
+}

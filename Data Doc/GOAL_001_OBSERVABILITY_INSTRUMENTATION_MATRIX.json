@@ -564,7 +564,9 @@
       "implementationStatus": "implemented",
       "sourceFamilies": [
         "lexical"
-      ]
+      ],
+      "measurementEvidence": "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json",
+      "instrumentation": "Receipts de seleção e contadores de trabalho/cache separados do manifesto; dados reais do E5 local e consultas em banco descartável."
     },
     {
       "id": "semantic",
@@ -580,7 +582,9 @@
       "implementationStatus": "implemented",
       "sourceFamilies": [
         "semantic"
-      ]
+      ],
+      "measurementEvidence": "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json",
+      "instrumentation": "Receipts de seleção e contadores de trabalho/cache separados do manifesto; dados reais do E5 local e consultas em banco descartável."
     },
     {
       "id": "hybrid",
@@ -4048,5 +4052,17 @@
     "eventId": "e347d294-686c-4583-be7b-54635438c3ae",
     "phase": "behavioral_impact_analyzed",
     "observed": true
+  },
+  "complementaryValidation": {
+    "evidence": "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json",
+    "observedIn": "E5 local e PostgreSQL descartável com corpus sintético",
+    "components": [
+      "lexical",
+      "semantic"
+    ],
+    "retentionVerified": true,
+    "liveMigrationRuntimes": 4,
+    "liveOamSourcesAvailable": 4,
+    "note": "A observação histórica da janela original permanece preservada."
   }
 }

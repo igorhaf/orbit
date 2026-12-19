@@ -15,6 +15,7 @@ export type SemanticSelection={schemaVersion:1;model:string;queryHash:string;cor
 export type SemanticRetrieval={sourceIds:ReadonlySet<string>;ranker?:SemanticRanker;captured?:SemanticSelection};
 export type KnowledgeChunk={id:string;source:ContextSource;authorizationPolicy:string;documentHash:string;bodyHash:string;text:string;startLine:number;endLine:number;heading:string|null;score:number;rank:number;graphPath?:KnowledgeGraphPath};
 export type KnowledgeResult={schemaVersion:1;algorithm:string;policy:KnowledgeRetrievalPolicy;corpusHash:string;queryId:string;queryHash:string;queryFields:string[];cardId:string;cardRevision:number|null;candidateCount:number;considered:ContextObject[];graph?:KnowledgeGraph;semantic?:SemanticSelection;selected:KnowledgeChunk[];relationSources?:ContextSource[];status:'matched'|'no_match'|'insufficient_corpus';fingerprint:string;limitations:string[];warnings:string[]};
+export type LexicalRetrievalObservation={durationMs:number;candidateCount:number;corpusBytes:number;chunkCacheHits:number;chunkCacheMisses:number;selectedChunks:number;semanticReplays:number};
 const compare=(a:string,b:string)=>a<b?-1:a>b?1:0;
 function checkedPolicy(p:KnowledgeRetrievalPolicy){
  if(p.id!=='orbit-lexical-retrieval/1'||p.algorithm!=='orbit-bm25/1'||Object.keys(p).sort().join()!==Object.keys(defaultKnowledgeRetrievalPolicy()).sort().join())throw new Error('Invalid knowledge policy.');
@@ -30,7 +31,8 @@ export function knowledgeCorpusHash(scope:Pick<ContextManifestIdentity,'runtimeI
 export class ProjectKnowledgeRetriever {
  private cache=new Map<string,Map<string,{tokens:string[]}>>();
  clear(){this.cache.clear()}
- async retrieve(input:{identity:ContextManifestIdentity;query:{text:string;fields:string[];cardRevision:number|null;cardId?:string};candidates:KnowledgeCandidate[];relations?:KnowledgeRelation[];entities?:KnowledgeGraphEntity[];policy:KnowledgeRetrievalPolicy;authorize:(candidate:KnowledgeCandidate)=>Promise<boolean>;signal?:AbortSignal;checkout?:ContextObject;semantic?:SemanticRetrieval}):Promise<KnowledgeResult>{
+ async retrieve(input:{identity:ContextManifestIdentity;query:{text:string;fields:string[];cardRevision:number|null;cardId?:string};candidates:KnowledgeCandidate[];relations?:KnowledgeRelation[];entities?:KnowledgeGraphEntity[];policy:KnowledgeRetrievalPolicy;authorize:(candidate:KnowledgeCandidate)=>Promise<boolean>;signal?:AbortSignal;checkout?:ContextObject;semantic?:SemanticRetrieval;observe?:(value:LexicalRetrievalObservation)=>void}):Promise<KnowledgeResult>{
+ const started=performance.now();let cacheHits=0,cacheMisses=0;
  const {identity,query,policy,signal}=input;checkedPolicy(policy);const alive=()=>{if(signal?.aborted)throw new Error('Knowledge retrieval cancelled.')};alive();
  if(query.cardRevision!==identity.cardRevision||query.cardId!==undefined&&query.cardId!==identity.cardId||typeof query.text!=='string'||Buffer.byteLength(query.text)>65536)throw new Error('Knowledge demand binding mismatch.');
  const scope={runtimeId:identity.runtimeId,projectId:identity.projectId,workspaceId:identity.workspaceId,actorId:identity.actorId};
@@ -51,7 +53,8 @@ export class ProjectKnowledgeRetriever {
   for(const chunk of chunks.chunks){alive();
    const bodyHash=hashContextText(chunk.text),id='knowledge:'+hashContextValue({sourceId:c.source.id,version:c.source.version,documentHash:c.source.contentHash,bodyHash,start:chunk.startLine,end:chunk.endLine});
    const label=c.source.logicalPath??c.source.resourceId;const key=hashContextValue({id,bodyHash,scope,label});
-   const cached=old.get(key)??{tokens:lexicalWords(label+' '+chunk.text)};next.set(key,cached);
+   const previous=old.get(key);if(previous)cacheHits++;else cacheMisses++;
+   const cached=previous??{tokens:lexicalWords(label+' '+chunk.text)};next.set(key,cached);
    documents.push({id,text:chunk.text,label,tokens:cached.tokens,cacheKey:key,chunk:{id,source:c.source,authorizationPolicy:c.authorizationPolicy,documentHash:c.source.contentHash!,bodyHash,text:chunk.text,startLine:chunk.startLine,endLine:chunk.endLine,heading:chunk.heading??null}});
   }
  }
@@ -107,6 +110,7 @@ export class ProjectKnowledgeRetriever {
  };
  await expandRelated();
  alive();this.cache.set(scopeKey,next);
+ const lexicalDuration=Math.round(performance.now()-started),lexicalSelected=selected.length;
  const queryHash=hashContextValue({text:query.text,fields:query.fields,cardId:identity.cardId,cardRevision:query.cardRevision});
  let semantic:SemanticSelection|undefined;
  if(input.semantic){
@@ -140,6 +144,7 @@ export class ProjectKnowledgeRetriever {
  }
  const stable={schemaVersion:1 as const,algorithm:semantic&&selected.length?'orbit-bm25-semantic/1':graph?'orbit-bm25-graph/1':lexicalAlgorithm,policy,corpusHash,queryId:'knowledge-query:'+queryHash,queryHash,queryFields:query.fields,cardId:identity.cardId,cardRevision:query.cardRevision,candidateCount:candidates.length,considered,...(graph?{graph}:{}),...(semantic?{semantic}:{}),selected,...(relationSources.size?{relationSources:[...relationSources.values()].sort((a,b)=>compare(a.id,b.id))}:{}),status:!documents.length?'insufficient_corpus' as const:!selected.length?'no_match' as const:'matched' as const,limitations:[...(graph?[graph.edges.some(edge=>['source_reference','functional_catalog'].includes(edge.origin))?'authorized_observed_and_reviewed_relations':'declared_and_reviewed_relations_only','graph_expansion_depth_2']:[semantic&&selected.length?'semantic_fallback_bounded':'lexical_not_semantic']),'retrieved_data_not_instructions','not_complete_dependency_discovery'],warnings:[...new Set(warnings)]};
  const fingerprint=hashContextValue({...stable,selected:selected.map(item=>({...Object.fromEntries(Object.entries(item).filter(([key])=>key!=='source')),sourceId:item.source.id,sourceVersion:item.source.version}))});
+ input.observe?.({durationMs:lexicalDuration,candidateCount:candidates.length,corpusBytes:volume,chunkCacheHits:cacheHits,chunkCacheMisses:cacheMisses,selectedChunks:lexicalSelected,semanticReplays:Number(!!semantic&&!!input.semantic?.captured)});
  return JSON.parse(canonicalContextJson({...stable,fingerprint}));
  }
 }

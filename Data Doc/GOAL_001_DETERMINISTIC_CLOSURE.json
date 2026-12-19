@@ -17,32 +17,32 @@
     {
       "id": "54.1",
       "title": "Resumo executivo",
-      "status": "PARCIAL",
+      "status": "VALIDADO",
       "classification": "predominantly-deterministic",
       "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Atualizar síntese de estado final.",
+      "remaining": null,
       "batch": "delivery-evidence"
     },
     {
       "id": "54.10",
       "title": "Validação",
-      "status": "PARCIAL",
+      "status": "VALIDADO",
       "classification": "predominantly-deterministic",
       "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Selar revisão final sem somar suites sobrepostas.",
+      "remaining": null,
       "batch": "delivery-evidence"
     },
     {
       "id": "54.12",
       "title": "Pendências",
-      "status": "PARCIAL",
+      "status": "VALIDADO",
       "classification": "predominantly-deterministic",
       "reason": "Contrato, fonte ou evidência verificável por ferramentas locais; execução e validação predominantemente determinísticas.",
-      "remaining": "Encerrar os itens solucionáveis antes de publicar lista final.",
+      "remaining": null,
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-19T04:53:37.799367+00:00",
+  "updatedAt": "2026-12-19T05:29:13.630681+00:00",
   "mainItems": [
     {
       "id": "1",
@@ -58,7 +58,7 @@
       "status": "PARCIAL",
       "classification": "mixed",
       "reason": "Análise estática aproveitável, com interpretação de módulos mistos e refatoração contextual.",
-      "remaining": "Dos 1.522 nós sem papel identificado, 1.490 fontes observadas agrupam-se em 453 fontes distintas; 32 nós sem texto observado. Fachadas de compatibilidade, adaptadores HTTP e serviços mistos ainda requerem conciliação."
+      "remaining": "Dos 1527 nós sem papel identificado, 1495 fontes observadas agrupam-se em 454 fontes distintas; 32 nós sem texto observado. Fachadas de compatibilidade, adaptadores HTTP e serviços mistos ainda requerem conciliação."
     },
     {
       "id": "9",
@@ -116,7 +116,7 @@
       "status": "PARCIAL",
       "classification": "predominantly-deterministic",
       "reason": "Derivação de eventos, limites de retenção e agregação a partir de fontes reais.",
-      "remaining": "Completar atribuição de recursos por operação, cache de recuperação, cobertura dos componentes não instrumentados e políticas de retenção das demais fontes. A tabela dedicada de recursos tem retenção ativa e agrega I/O real no intervalo conhecido.",
+      "remaining": "Completar atribuição de recursos por operação, cobertura dos componentes não instrumentados e políticas de retenção das demais fontes. O cache de recuperação é observado.",
       "batch": "observability"
     },
     {
@@ -125,7 +125,7 @@
       "status": "PARCIAL",
       "classification": "predominantly-deterministic",
       "reason": "Contadores e relações instrumentadas por contratos e recibos verificáveis.",
-      "remaining": "Expandir métricas nativas dos componentes ainda sem fontes específicas, incluindo cache de recuperação e recursos por operação. Os recursos e cache do banco inteiro são observados globalmente nos quatro runtimes.",
+      "remaining": "Expandir métricas nativas dos componentes ainda sem fontes específicas e recursos por operação. Os recursos e cache do banco inteiro são observados globalmente nos quatro runtimes.",
       "batch": "observability"
     },
     {

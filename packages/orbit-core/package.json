@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.196",
+  "version": "1.19.197",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -47,6 +47,10 @@
           "prod",
           "rumo"
         ]
+      },
+      {
+        "source": "sql/migrations/329_context_retrieval_observations.sql",
+        "target": "apps/api/sql/migrations/329_context_retrieval_observations.sql"
       },
       {
         "source": "sql/migrations/317_execution_decision.sql",
@@ -797,6 +801,10 @@
       {
         "source": "src/execution/knowledge-host.ts",
         "target": "apps/api/src/execution/knowledge-host.ts"
+      },
+      {
+        "source": "src/execution/knowledge-observations.ts",
+        "target": "apps/api/src/execution/knowledge-observations.ts"
       },
       {
         "source": "src/execution/knowledge-lexical-loader.ts",

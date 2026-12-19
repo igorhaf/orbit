@@ -382,3 +382,41 @@ test('compaction telemetry retains estimates and method counts within the select
     const denied=await architectureSnapshot(db,card,run,{hours:24,product:'forge',component:'compactor',cardScope:[foreign]});assert.equal(denied.events.length,0);
   }finally{await client.query('ROLLBACK');client.release();await pool.end();}
 });
+
+test('retrieval observations aggregate measured cache work, preserve nulls, and filter local embedding models',{skip:!process.env.DATABASE_URL},async()=>{
+  const {Pool}=await import('pg'),{randomUUID}=await import('node:crypto');
+  const {recordKnowledgeObservation}=await import('./execution/knowledge-observations');
+  const {localEmbeddingModel}=await import('./plugins/ai/embeddings');
+  const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000}),client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    await client.query('CREATE TEMP TABLE context_retrieval_observations (LIKE public.context_retrieval_observations INCLUDING DEFAULTS) ON COMMIT DROP');
+    await client.query('CREATE TEMP TABLE context_run_manifests ON COMMIT DROP AS SELECT * FROM public.context_run_manifests WHERE false');
+    const [card,foreign,project,run]=Array.from({length:4},()=>randomUUID());
+    const db={query:async(sql:string,params:unknown[]=[]) => (await client.query(sql,params)).rows} as unknown as Db;
+    const scope:import('./execution/context-manifest').ContextManifestIdentity={cardId:card,runId:run,projectId:project,cardRevision:1,queue:'card_runs',workspaceId:null,actorId:randomUUID(),runtimeId:'dev',executor:'codex',executionType:'card_execution'};
+    const lexical={durationMs:10,candidateCount:2,corpusBytes:40,chunkCacheHits:0,chunkCacheMisses:2,selectedChunks:1,semanticReplays:0};
+    await recordKnowledgeObservation(db,scope,{component:'lexical',purpose:'initial',measurement:lexical});
+    await recordKnowledgeObservation(db,scope,{component:'lexical',purpose:'dynamic',measurement:{...lexical,chunkCacheHits:2,chunkCacheMisses:0}});
+    await recordKnowledgeObservation(db,{...scope,cardId:foreign},{component:'lexical',purpose:'initial',measurement:{...lexical,corpusBytes:999}});
+    const semantic={model:localEmbeddingModel.id,durationMs:18,cacheHits:2,cacheMisses:0,requests:1,embeddedPassages:0,embeddedQueries:1,status:'recorded' as const};
+    await recordKnowledgeObservation(db,scope,{component:'semantic',purpose:'initial',measurement:semantic});
+    await recordKnowledgeObservation(db,scope,{component:'semantic',purpose:'compaction',measurement:{...semantic,cacheHits:null,cacheMisses:null,requests:0,embeddedQueries:0,status:'error'}});
+    const snapshot=await architectureSnapshot(db,card,run,{component:'lexical',hours:24});
+    assert.equal(snapshot.status,'available');assert.equal(snapshot.events.length,2);
+    const counters=snapshot.metrics[0].operationCounters!;
+    assert.equal(counters.lexicalCorpusBytes.sum,80);assert.equal(counters.lexicalCacheHits.sum,2);assert.equal(counters.lexicalCacheMisses.sum,2);
+    assert.equal(snapshot.metrics[0].knownDurations,2);
+    const vectors=await architectureSnapshot(db,card,run,{component:'semantic',model:localEmbeddingModel.id,hours:24});
+    assert.equal(vectors.status,'available');assert.equal(vectors.events.length,2);
+    assert.equal(vectors.metrics[0].operationCounters?.embeddingCacheHits.known,1);assert.equal(vectors.metrics[0].operationCounters?.embeddingCacheHits.sum,2);
+    assert.equal(vectors.metrics[0].operationCounters?.embeddingRequests.sum,1);assert.equal(vectors.metrics[0].failures,1);
+    const remote={schema:'orbit-observability-source/1',product:'workspace',events:vectors.events.map(event=>({...event,product:'workspace',id:event.id.replace('forge_','workspace_')})),metrics:vectors.metrics.map(metric=>({...metric,product:'workspace'}))};
+    assert.deepEqual(mergeProductSnapshots(snapshot,{workspace:remote}).metrics.find(row=>row.product==='workspace')?.operationCounters,vectors.metrics[0].operationCounters);
+    const historical={configuration:{knowledgeRetrieval:{semantic:{schemaVersion:1,model:localEmbeddingModel.id,status:'matched'}}}};
+    await client.query('INSERT INTO context_run_manifests(id,queue,run_id,card_id,project_id,card_revision,manifest,created_at) VALUES($1,$2,$3,$4,$5,1,$6,now())',[randomUUID(),'card_runs',run,card,project,JSON.stringify(historical)]);
+    const both=await architectureSnapshot(db,card,run,{component:'semantic',model:localEmbeddingModel.id,hours:24});
+    assert.ok(both.events.some(event=>event.phase==='retrieval_matched'&&event.model===localEmbeddingModel.id));
+    assert.equal(both.metrics[0].operationCounters?.embeddingCacheHits.sum,2);
+  }finally{await client.query('ROLLBACK');client.release();await pool.end();}
+});

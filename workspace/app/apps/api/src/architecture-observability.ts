@@ -16,7 +16,7 @@ export class ArchitectureObservabilityController {
     if (cardId !== undefined && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(cardId)) throw new HttpException('Identificador de Card inválido.', 400);
     if (runId !== undefined && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(runId)) throw new HttpException('Identificador de execução inválido.', 400);
     if (component !== undefined && !isObservabilityComponent(component)) throw new HttpException('Componente inválido.', 400);
-    if ([agent,model].some(value => value !== undefined && (value.length > 100 || !/^[\w.:/+-]+$/.test(value)))) throw new HttpException('Agente ou modelo inválido.', 400);
+    if ((agent!==undefined&&(agent.length>100||!(/^[\w.:/+-]+$/).test(agent)))||(model!==undefined&&(model.length>100||!(/^[\w.:/@+-]+$/).test(model)))) throw new HttpException('Agente ou modelo inválido.', 400);
     if (product !== undefined && !['forge','workspace','rumo','gastro-oceanica'].includes(product)) throw new HttpException('Produto inválido.', 400);
     if (hours !== undefined && !['1','24','168','720'].includes(hours)) throw new HttpException('Período inválido.', 400);
     if(boardId!==undefined&&!isObservabilityCardScope([boardId]))throw new HttpException('Quadro inválido.',400);

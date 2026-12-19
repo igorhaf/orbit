@@ -59,8 +59,10 @@ export async function persistRuntimeResourceSample(db:ReadDb,instanceId:string,s
     SELECT $1,date_bin(interval '5 minutes',$2::timestamptz,timestamptz '2000-01-01 00:00:00+00'),$2,$3,$4,$5,$6,stats.blks_read,stats.blks_hit,stats.stats_reset
     FROM (SELECT 1) anchor LEFT JOIN pg_stat_database stats ON stats.datname=current_database()
     ON CONFLICT(instance_id,bucket) DO NOTHING`,[instanceId,sample.observedAt,sample.rssBytes,sample.cpuUserMicros+sample.cpuSystemMicros,sample.io?.readBytes??null,sample.io?.writeBytes??null]);
-  // Retention is confined to this dedicated telemetry table. Bounded batches avoid large deletes.
-  await db.query(`WITH expired AS (SELECT instance_id,bucket FROM runtime_resource_samples WHERE observed_at<now()-interval '30 days' ORDER BY observed_at LIMIT 1000 FOR UPDATE SKIP LOCKED)
+  // Retention is confined to operational telemetry. Bounded batches avoid large deletes.
+  await db.query(`WITH expired AS (SELECT instance_id,bucket FROM runtime_resource_samples WHERE observed_at<now()-interval '30 days' ORDER BY observed_at LIMIT 1000 FOR UPDATE SKIP LOCKED),
+    expired_retrieval AS (SELECT id FROM context_retrieval_observations WHERE observed_at<now()-interval '30 days' ORDER BY observed_at,id LIMIT 1000 FOR UPDATE SKIP LOCKED),
+    pruned_retrieval AS (DELETE FROM context_retrieval_observations r USING expired_retrieval e WHERE r.id=e.id)
     DELETE FROM runtime_resource_samples r USING expired e WHERE r.instance_id=e.instance_id AND r.bucket=e.bucket`);
 }
 

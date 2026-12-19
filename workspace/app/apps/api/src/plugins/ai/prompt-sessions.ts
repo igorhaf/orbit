@@ -522,6 +522,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     const sessionBinding={mode:resume?'resume_same_run':'new_session',requestedSessionHash:resume?.codex_session_id?hashContextText(resume.codex_session_id):null,parentContextFingerprint:contextRecord?.manifest.fingerprint??null};
     const compilationTurn=contextRecord?contextRecord.turn+1:0;
     const promptConfiguration=()=>discoveryConfiguration(contextJson({model,effort,multipleAgents,questionMode,writeScope:writeScope??null,projectChecks,source:commentReply?'comment':'description',sessionBinding}),currentProject.id,contextRecord??undefined);
+    let observationRunId:string|undefined;
     const collectContext=async(captured=false,approvedRoot?:string):Promise<{sources:ContextSource[];configuration:ReturnType<typeof contextJson>;assemblyPolicy:string;prompt:string}>=>{
       if(!this.projectRegistry||!this.pluginRegistry)throw new Error('Registries de contexto indisponíveis.');
       const registered=await this.projectRegistry.get(currentProject.id,userId);
@@ -576,7 +577,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         // Whole comment records are optional history. The current instruction is always mandatory above.
         conversation.forEach((row,index)=>add(`history-${index}`,'history',['prompt:conversation'],JSON.stringify(row),false,'historical'));
         add('images','dependencies',['prompt:images'],images.length?`${images.length} imagens anexadas são entregues separadamente. Seu custo de tokens não é conhecido; o orçamento limita apenas o texto controlado pelo Orbita.`:'');
-        const retrieval=knowledgePolicy?await prepareProjectKnowledge({projects:this.projectRegistry,project:selectedProject,user:userId,scope,permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null;
+        const retrieval=knowledgePolicy?await prepareProjectKnowledge({projects:this.projectRegistry,project:selectedProject,user:userId,scope:{...scope,runId:observationRunId??scope.runId},permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null;
         semanticSelection=retrieval?.result.semantic??null;
         if(retrieval){for(const source of retrieval.sources){const existing=sources.find(s=>s.id===source.id);if(existing){if(existing.contentHash!==source.contentHash)throw new Error('Uma fonte recuperada divergiu do contexto explícito.');if(existing.version===null)existing.version=source.version;}else sources.push(source);}blocks.push(...retrieval.blocks);}
         const memory=await retrieveOperationalMemory(this.db,scope,memorySelection);
@@ -641,6 +642,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       }
       await client.query('COMMIT');
     }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
+    observationRunId=run!.id;
     let coordinationWrites:Promise<unknown>=Promise.resolve();
     const writeProtectionAbort=new AbortController();
     const ownershipTimer=setInterval(()=>void this.db.one<{status:string;worker_id:string}>('SELECT status,worker_id FROM card_ai_runs WHERE id=$1',[run!.id]).then(row=>{if(!row||row.worker_id!==this.workerId||!['queued','running'].includes(row.status))writeProtectionAbort.abort();}).catch(()=>writeProtectionAbort.abort()),1000);

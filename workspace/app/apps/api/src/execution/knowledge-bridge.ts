@@ -1,7 +1,8 @@
 import {assertContextManifestIntegrity,canonicalContextJson,hashContextText,type ContextJson,type ContextObject,type ContextSource,type StoredContextManifest} from './context-manifest';
 import {prepareKnowledgeCandidates,knowledgePolicyForManifest,projectKnowledgeRetriever,semanticRanker,searchAuthorizedHistoricalKnowledge} from './knowledge-host';
 import type {HistoricalKnowledgeRequest,HistoricalKnowledgeContextResult} from './knowledge-history-contract';
-import {knowledgeCandidateEvidence,knowledgeCorpusHash,type KnowledgeResult,type KnowledgeRetrievalPolicy} from './knowledge-retrieval';
+import {knowledgeCandidateEvidence,knowledgeCorpusHash,type KnowledgeResult,type KnowledgeRetrievalPolicy,type LexicalRetrievalObservation} from './knowledge-retrieval';
+import {recordKnowledgeObservation} from './knowledge-observations';
 import type {ProjectRegistry,Project} from './project-registry';
 import {localEmbeddingModel} from '../plugins/ai/embeddings';
 import type {Db} from '../db';
@@ -50,8 +51,9 @@ export async function createKnowledgeBridgeCallback(options:{record:StoredContex
  }}:{}),async search(query,limit,signal){
   if(typeof query!=='string'||!query.trim()||Buffer.byteLength(query)>1024||!Number.isSafeInteger(limit)||limit<1||limit>3)throw new Error('Parâmetros de consulta lexical inválidos.');
   const catalog=await compatible(signal);
-  const semantic=semanticModel&&options.db&&options.permissions.includes('ai.read')&&catalog.semanticSourceIds?.length?{sourceIds:new Set(catalog.semanticSourceIds),ranker:semanticRanker(options.db,identity,signal)}:undefined;
-  const result=await retrieval.retrieve({semantic,identity,checkout:{approvedRootHash:hashContextText(project.root)},query:{text:query,fields:['dynamic_query'],cardId:identity.cardId,cardRevision:identity.cardRevision},candidates:catalog.candidates,relations:catalog.graph?.edges,entities:catalog.graph?.nodes.filter((node):node is import('./knowledge-graph').KnowledgeGraphEntity=>!!node.anchorSourceId),policy:policy as KnowledgeRetrievalPolicy,signal,authorize:async candidate=>{
+  const semantic=semanticModel&&options.db&&options.permissions.includes('ai.read')&&catalog.semanticSourceIds?.length?{sourceIds:new Set(catalog.semanticSourceIds),ranker:semanticRanker(options.db,identity,signal,'dynamic')}:undefined;
+  let measurement:LexicalRetrievalObservation|undefined;
+  const result=await retrieval.retrieve({semantic,identity,checkout:{approvedRootHash:hashContextText(project.root)},query:{text:query,fields:['dynamic_query'],cardId:identity.cardId,cardRevision:identity.cardRevision},candidates:catalog.candidates,relations:catalog.graph?.edges,entities:catalog.graph?.nodes.filter((node):node is import('./knowledge-graph').KnowledgeGraphEntity=>!!node.anchorSourceId),policy:policy as KnowledgeRetrievalPolicy,signal,observe:value=>{measurement=value;},authorize:async candidate=>{
    alive(signal);await options.authorize(signal);alive(signal);
    // compatible() revalidates the full product capture at both boundaries.
    if(candidate.source.origin==='product_knowledge')return true;
@@ -65,6 +67,7 @@ export async function createKnowledgeBridgeCallback(options:{record:StoredContex
   // entire captured corpus, including candidates omitted by ranking.
   await compatible(signal);await options.authorize(signal);alive(signal);
   if(result.corpusHash!==captured.corpusHash)throw new Error('O corpus lexical divergiu durante a consulta.');
+  if(measurement)await recordKnowledgeObservation(options.db,identity,{component:'lexical',purpose:'dynamic',measurement});
   // Keep the captured retrieval policy and result fingerprint intact. The broker
   // selects up to the requested presentation limit and accounts for omissions.
   return clone(result);

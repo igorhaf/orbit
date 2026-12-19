@@ -9,6 +9,16 @@ const policy=defaultKnowledgeRetrievalPolicy();
 const query=knowledgeQueryFromCard({id:'card',title:'Autorização de calendário',description:'permissões turmas',card_revision:1});
 const retrieve=(candidates:KnowledgeCandidate[],extra:Partial<Parameters<ProjectKnowledgeRetriever['retrieve']>[0]>={})=>new ProjectKnowledgeRetriever().retrieve({identity,query,candidates,policy,authorize:async()=>true,...extra});
 test('R1/R5 same corpus query policy order and run timestamp-independent ranking',async()=>{const a=candidate('a','calendário turmas'),b=candidate('b','calendário turmas conteúdo extra');const x=await retrieve([a,b]),y=await retrieve([b,a],{identity:{...identity,runId:'another-run'}});assert.deepEqual(x.selected,y.selected);assert.equal(x.fingerprint,y.fingerprint)});
+test('observed lexical cache reuse preserves deterministic selection and excludes revoked candidates',async()=>{
+ const retriever=new ProjectKnowledgeRetriever(),observations:import('./knowledge-retrieval').LexicalRetrievalObservation[]=[];
+ const input={identity,query,candidates:[candidate('c','calendário turmas'),candidate('d','contratos café')],policy,authorize:async()=>true,observe:(value:typeof observations[number])=>observations.push(value)};
+ const first=await retriever.retrieve(input),second=await retriever.retrieve(input);
+ assert.equal(first.fingerprint,second.fingerprint);assert.deepEqual(first,second);
+ assert.equal(observations[0].chunkCacheHits,0);assert.equal(observations[0].chunkCacheMisses,2);
+ assert.equal(observations[1].chunkCacheHits,2);assert.equal(observations[1].chunkCacheMisses,0);
+ await retriever.retrieve({...input,authorize:async()=>false});assert.equal(observations[2].candidateCount,0);assert.equal(observations[2].chunkCacheHits,0);
+ assert.ok(!JSON.stringify(first).includes('chunkCacheHits'));
+});
 test('R2/R3 Portuguese accents share tokens and relevant document wins',async()=>{const r=await retrieve([candidate('c','CALENDARIO autorização turmas'),candidate('d','contratos café')]);assert.equal(r.selected[0].source.id,'c');assert.ok(r.selected[0].score>0)});
 test('R4 zero lexical correspondence does not invent similarity',async()=>{const r=await retrieve([candidate('x','abacaxi oceano')]);assert.equal(r.status,'no_match');assert.equal(r.selected.length,0)});
 test('R6 structural chunks keep positions hashes and whole fences',async()=>{const text='# Calendário\n\nTurmas e autorização.\n\n```ts\nconst calendario = true;\n```';const r=await retrieve([candidate('c',text)]);assert.ok(r.selected.every(c=>c.bodyHash===hashContextText(c.text)&&c.startLine<=c.endLine));const code=r.selected.find(c=>c.text.includes('```'));if(code)assert.ok(code.text.trim().endsWith('```'))});

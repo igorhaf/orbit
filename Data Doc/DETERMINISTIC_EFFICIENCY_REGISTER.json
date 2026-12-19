@@ -576,6 +576,39 @@
       "evidence": [
         "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "retrieval-lexical-warm-cache-tokenizations",
+      "scope": "Dois trechos sintéticos na primeira recuperação lexical e repetição idêntica, com observação OAM no PostgreSQL descartável.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "retrieval-e5-warm-cache-requests",
+      "scope": "Duas recuperações consecutivas no E5 local dos mesmos documentos, contabilizando requisições reais de passagem e consulta.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "retrieval-e5-warm-cache-passage-inputs",
+      "scope": "Dois trechos vetorizados na primeira recuperação E5 e nenhuma nova vetorização de passagem na repetição.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json"
+      ]
     }
   ]
 }

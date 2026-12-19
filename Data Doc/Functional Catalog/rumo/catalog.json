@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "5276ff9b1deda1a5c6664584718c1b1617bf1a6c",
-  "coreSourceVersion": "1.19.196",
+  "sourceCommit": "c7ca14f1d62cbeacaa20358ad9958afb358f7f6e",
+  "coreSourceVersion": "1.19.197",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -5943,8 +5943,8 @@
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
-          "line": 100,
-          "sha256": "10c714676f86dd3e08c1cd2c50bd4ee95e49fd8e28090eef54119f2a4f383042",
+          "line": 117,
+          "sha256": "77dcc00256ca5b055c0e09835eeeb6a9f83490a87e67ee493ecdbfa5d9ed7c12",
           "status": "current"
         },
         {
@@ -5972,14 +5972,14 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 216,
-          "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5",
+          "line": 217,
+          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-          "line": 132,
-          "sha256": "149f7ffb61929909061ceff08fff2c5838e1996a74766219bd7729a485ee4867",
+          "line": 136,
+          "sha256": "abb8621277286fd29d1a491f88c6a6fb1c6380bf488227e841efd19d135dd390",
           "status": "current"
         }
       ],
@@ -6063,7 +6063,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 80,
-          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc",
+          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879",
           "status": "current"
         }
       ],
@@ -6099,6 +6099,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "ab2b46c4d9f92b87a3544ab241b6b4a167502c7379fbbe41f9a1c9edab34d9d5",
-  "capturedAt": "2026-12-19T05:05:39.037Z"
+  "fingerprint": "64d119668eb3d8ebe997daf927eedf6d06888a230ebb9da17b3dcd98876b9f33",
+  "capturedAt": "2026-12-19T05:26:45.048Z"
 }
