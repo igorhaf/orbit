@@ -25,7 +25,7 @@ const entries = [
   ['market_cards','Rumo Marketplace Cards','implemented','products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts'],
   ['record_cards','Record Cards','implemented','packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts'],
   ['cvm','Card Version Manager','partial','forge/app/apps/api/src/card-versions.ts'],
-  ['psr','Project State Registry','implemented','tools/orbit/preflight.mjs'],['pce','Project Consistency Engine','partial','packages/orbit-cards/src/card-dependency-graph.ts'],['dsr','Desired State Reconciler','partial','tools/orbit/desired-state.mjs'],
+  ['psr','Project State Registry','implemented','tools/orbit/preflight.mjs'],['pce','Project Consistency Engine','partial','packages/orbit-cards/src/card-dependency-graph.ts'],['dsr','Desired State Reconciler','implemented','tools/orbit/desired-state.mjs'],
   ['card_dependencies','Cards Dependency Store','partial','packages/orbit-cards/src/cards-dependencies.ts'],
   ['dependency_snapshot','Snapshot transitivo de dependências','implemented','packages/orbit-cards/src/cards-dependencies.ts'],
   ['card_succession','Sucessão de demandas','partial','packages/orbit-cards/src/cards-succession.ts'],

@@ -1,0 +1,799 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T00:47:26.365990+00:00",
+  "baselineCommit": "ea4ab36be50e7bbd8c4b49525b700d179e5734c2",
+  "versions": {
+    "core": "1.19.176",
+    "ui": "1.4.160",
+    "prompts": "1.0.21"
+  },
+  "budgetPolicy": {
+    "stages": [
+      "analyze",
+      "review-code",
+      "implement-feature",
+      "prompt",
+      "prompt-question",
+      "prompt-resume",
+      "operational-agent"
+    ],
+    "configurationKeys": [
+      "max_input",
+      "max_output",
+      "max_total"
+    ],
+    "effectiveLimit": "minimum of global and stage limit",
+    "revisionAttemptsAndActualEstimatedAccumulation": "global for revision or operational chain",
+    "historicalReceipts": "stage optional; previous schema accepted",
+    "validation": [
+      "token-budget.spec.ts verifies stage ceilings, unknown policy and measured overflow",
+      "card-prompt-policy.spec.ts verifies question and resume stage selection",
+      "operational-agents.spec.ts verifies stage captured by the shared operational contract"
+    ],
+    "remaining": "Generic text-assistance calls already record available usage through AI activity; project-level stage policy is enforced by the technical execution, card prompt and operational agent flows. Additional assistance entry points require explicit budget policies where applicable."
+  },
+  "projection": {
+    "previousSites": 33,
+    "canonicalSites": 12,
+    "targetBytesPreserved": true,
+    "files": [
+      {
+        "canonical": "packages/orbit-core/src/generate-web-push-keys.ts",
+        "sha256": "42dbfd35273b84abf5929564a3d2eff5e23556917bcacff9f7bbb5777a4adf4f",
+        "bytes": 3774,
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/generate-web-push-keys.ts"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/src/generate-web-push-keys.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/generate-web-push-keys.ts"
+          }
+        ]
+      },
+      {
+        "canonical": "packages/orbit-core/src/plugins/external-project-spider/crawler.ts",
+        "sha256": "5fbc4e18223df2edd96a449c7b493d10108b5e34292378643c79c8e7fb074c81",
+        "bytes": 9204,
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/plugins/external-project-spider/crawler.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/plugins/external-project-spider/crawler.ts"
+          }
+        ]
+      },
+      {
+        "canonical": "packages/orbit-core/src/plugins/external-project-spider/secure-web-request.ts",
+        "sha256": "24f869fa8b4ffd68fc65f3c07c2b345fc3cbe44b1b38190a27cee828e7f0a2a6",
+        "bytes": 4168,
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts"
+          }
+        ]
+      },
+      {
+        "canonical": "packages/orbit-core/src/plugins/external-project-spider/web-workflow.ts",
+        "sha256": "7eba9a39c9ee960691654d0e4b472d58fb89e724d4922549350fd0978cab9bd4",
+        "bytes": 5729,
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/plugins/external-project-spider/web-workflow.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/plugins/external-project-spider/web-workflow.ts"
+          }
+        ]
+      },
+      {
+        "canonical": "packages/orbit-core/src/plugins/plugin-settings-boundary.ts",
+        "sha256": "88ce18286b9ebef2f3e2b7540ac28fc0618bbaf60ab67b309d2e78646bdb1c68",
+        "bytes": 10454,
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/plugins/plugin-settings-boundary.ts"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/src/plugins/plugin-settings-boundary.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/plugins/plugin-settings-boundary.ts"
+          }
+        ]
+      },
+      {
+        "canonical": "packages/orbit-core/src/plugins/plugin-settings-host.ts",
+        "sha256": "a07a94f99a3f9b1a6d855d971da462ef76030110fb1492c03f3a8cbc0fa64d7e",
+        "bytes": 5548,
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/plugins/plugin-settings-host.ts"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/src/plugins/plugin-settings-host.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/plugins/plugin-settings-host.ts"
+          }
+        ]
+      },
+      {
+        "canonical": "packages/orbit-core/src/plugins/plugin-settings-policy.ts",
+        "sha256": "379a08f36014c5a6a4fe8ed26bc8bdd6a4a3785a0360920ec0f469de5cb7f433",
+        "bytes": 75,
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/plugins/plugin-settings-policy.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/plugins/plugin-settings-policy.ts"
+          }
+        ]
+      },
+      {
+        "canonical": "packages/orbit-ui/src/public/push-worker.js",
+        "sha256": "8876e861a9387ef34e28bc3452b7b406a95b418a1765ce7136dade6140a4d13e",
+        "bytes": 1938,
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/public/push-worker.js"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/web/public/push-worker.js"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/web/public/push-worker.js"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/web/public/push-worker.js"
+          }
+        ]
+      },
+      {
+        "canonical": "packages/orbit-ui/src/app/auth/[mode]/page.tsx",
+        "sha256": "83a095eece9bccacf10790eca071b3b4ff7048e2e62239252ce005f2a0e25250",
+        "bytes": 733,
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/app/auth/[mode]/page.tsx"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/web/app/auth/[mode]/page.tsx"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/web/app/auth/[mode]/page.tsx"
+          }
+        ]
+      },
+      {
+        "canonical": "packages/orbit-ui/src/app/auth/social/callback/page.tsx",
+        "sha256": "18ba3dd129e126bcf23f064a0cbf8b7088fcc1cdfe02e7f35d91bc1271732cf9",
+        "bytes": 3449,
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/app/auth/social/callback/page.tsx"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/web/app/auth/social/callback/page.tsx"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/web/app/auth/social/callback/page.tsx"
+          }
+        ]
+      },
+      {
+        "canonical": "packages/orbit-ui/src/components/calendar-integrations.tsx",
+        "sha256": "e2db624e497f8cad82c753b0932e50b8d6156650f1179a9958d73120f27633f9",
+        "bytes": 249,
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/components/calendar-integrations.tsx"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/web/components/calendar-integrations.tsx"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/web/components/calendar-integrations.tsx"
+          }
+        ]
+      },
+      {
+        "canonical": "packages/orbit-ui/src/app/calendar/page.tsx",
+        "sha256": "8c9f0bdd5870ac5120634dc847f8eef742e2f845384e51d0ecb000a979465137",
+        "bytes": 42255,
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/app/calendar/page.tsx"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/web/app/calendar/page.tsx"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/web/app/calendar/page.tsx"
+          }
+        ]
+      }
+    ]
+  },
+  "duplicateInventory": {
+    "beforeGroups": 38,
+    "beforeRepeatedSites": 65,
+    "afterGroups": 26,
+    "afterRepeatedSites": 44,
+    "remainingCandidates": [
+      {
+        "relativePath": "apps/api/eslint.config.mjs",
+        "digest": "eeb58ed89d5413a0058f4c52d08a76946d7cc4dcb169b5eb3609719d20957a15",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/eslint.config.mjs"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/eslint.config.mjs"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/eslint.config.mjs"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/api/eslint.config.mjs"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/api/src/plugins/card-impact-host-policy.ts",
+        "digest": "11c777f64174463c1be88ad7120bf75c54e1b15048cc5ea284e84ed324e80d97",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/plugins/card-impact-host-policy.ts"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/src/plugins/card-impact-host-policy.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/plugins/card-impact-host-policy.ts"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/api/src/plugins/card-impact-host-policy.ts"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/web/eslint.config.mjs",
+        "digest": "e3336a5d47f606521e7861c9cb65e50b0310503921754da4acfb4cab4b8ddaac",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/eslint.config.mjs"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/web/eslint.config.mjs"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/web/eslint.config.mjs"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/web/eslint.config.mjs"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/web/postcss.config.mjs",
+        "digest": "90a413fcb7bc068b0643ea4f7c9e95ef28fec01e2d71caf9dfb2afa7067c4772",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/postcss.config.mjs"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/web/postcss.config.mjs"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/web/postcss.config.mjs"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/web/postcss.config.mjs"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/api/dev-watch.mjs",
+        "digest": "82e272b589a4d28d886e4c02eadbd4563b41451ab90dc16f2669ffc68a1f62c4",
+        "copies": [
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/dev-watch.mjs"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/dev-watch.mjs"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/api/dev-watch.mjs"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/api/src/access/access.ts",
+        "digest": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/access/access.ts"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/src/access/access.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/access/access.ts"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/api/src/execution/editorial-authorization-generation.ts",
+        "digest": "302c4800007d318e2d966fb186dc3237a30ae2b169634f926b5b9aefa27d5d12",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/execution/editorial-authorization-generation.ts"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/src/execution/editorial-authorization-generation.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/execution/editorial-authorization-generation.ts"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/api/src/execution/editorial-plugin-settings-orchestration.ts",
+        "digest": "e6263a6737e93a45cc3fecadc826ac6a4ce840d47980a69c8575d45045a4172c",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/execution/editorial-plugin-settings-orchestration.ts"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/src/execution/editorial-plugin-settings-orchestration.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/execution/editorial-plugin-settings-orchestration.ts"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/api/src/execution/editorial-plugin-settings-recovery.ts",
+        "digest": "4a6f3d2a864f90b40f8deb315ad42f6cfb0083a00aaf31eddddf634a735fd69f",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/execution/editorial-plugin-settings-recovery.ts"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/src/execution/editorial-plugin-settings-recovery.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/execution/editorial-plugin-settings-recovery.ts"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/api/src/execution/editorial-plugin-settings-writer.ts",
+        "digest": "546da0573e7290f04b79fd385207ac044344be00fab04271916ba68424cb9428",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/execution/editorial-plugin-settings-writer.ts"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/src/execution/editorial-plugin-settings-writer.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/execution/editorial-plugin-settings-writer.ts"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/api/src/plugins/card-types.ts",
+        "digest": "d9eca9cec107a6e9f51d3ef9a5454b34dfaff16271cbf895bb29f468ae20839f",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/plugins/card-types.ts"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/src/plugins/card-types.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/plugins/card-types.ts"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
+        "digest": "1aa162e522f20c9c8f3327402fe3f120ff6154ec7d4af62575a3060a6e1708b6",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/web/plugins/meta-whatsapp-assistant/MetaWhatsAppAssistantPanel.tsx",
+        "digest": "3148f2d904c4a8e13463d41182df3c4df0e1106de3360bc19087491fc1eef0e5",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/plugins/meta-whatsapp-assistant/MetaWhatsAppAssistantPanel.tsx"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/web/plugins/meta-whatsapp-assistant/MetaWhatsAppAssistantPanel.tsx"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/web/plugins/meta-whatsapp-assistant/MetaWhatsAppAssistantPanel.tsx"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/web/plugins/records/ExtensionPage.tsx",
+        "digest": "4875e0c509217bc6826cf40057ba1ca12346ad908332b5cee219871d57d7bf85",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/plugins/records/ExtensionPage.tsx"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/web/plugins/records/ExtensionPage.tsx"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/web/plugins/records/ExtensionPage.tsx"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/api/check-core-projections.mjs",
+        "digest": "93189afb5d34d79e631a26a5e5bd89aed09226e9e5d4bff91f08ea909872d79c",
+        "copies": [
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/check-core-projections.mjs"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/check-core-projections.mjs"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/api/src/plugins/annotations/definition.ts",
+        "digest": "9e61982ad7b1603fbda363225268655f326ae09bcbba78f8fb2fe0036879a009",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/plugins/annotations/definition.ts"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/src/plugins/annotations/definition.ts"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/api/src/plugins/codex-ide/undo.ts",
+        "digest": "740e90d125efbff0f3bc2ef03ee43afe67c2a8c93e12b362780deab92b6fcbd8",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/plugins/codex-ide/undo.ts"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/api/src/plugins/codex-ide/undo.ts"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/api/src/trello-sync.ts",
+        "digest": "4e953c381a8036ceb694fd091dcfef6693d41e11c20b329189d5404320a8a88e",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/api/src/trello-sync.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/trello-sync.ts"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/web/app/access/page.tsx",
+        "digest": "f779045fecff2b71287303a0a89b1b71aed34a84da8c44a3684c51171ba9acf5",
+        "copies": [
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/web/app/access/page.tsx"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/web/app/access/page.tsx"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/web/app/boards/page.tsx",
+        "digest": "e8c276a1daf5c28d44d9e718fae2a294b079edde8684ab2b6b59f5ca8be7361c",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/app/boards/page.tsx"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/web/app/boards/page.tsx"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/web/app/plugins/page.tsx",
+        "digest": "d5d06542d4d7580dd654122b1e3aae328f432d025fac68f056c94b6c18da1fd5",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/app/plugins/page.tsx"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/web/app/plugins/page.tsx"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/web/components/board-list.tsx",
+        "digest": "a60d34796378caa008ba3a10462715f5364023bc8c468a027d81bfb5d2fc863d",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/components/board-list.tsx"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/web/components/board-list.tsx"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/web/components/codex-ide-sidebar.tsx",
+        "digest": "41a04138709c61d846cb8fce3cfc49004080421f8783924039e2c8f0fab05179",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/components/codex-ide-sidebar.tsx"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/web/components/codex-ide-sidebar.tsx"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/web/components/ui.tsx",
+        "digest": "63e6c4b31b6222e1b57c272244863482f184810059ee9fe67e2c3122d1c21492",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/components/ui.tsx"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/web/components/ui.tsx"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/web/plugins/codex-ide/WorkspaceSettingsPanel.tsx",
+        "digest": "a00821c9be951f85d91ba3e3b8d4d5a70db48a53b24331397a53a430c72e7efc",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/plugins/codex-ide/WorkspaceSettingsPanel.tsx"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/web/plugins/codex-ide/WorkspaceSettingsPanel.tsx"
+          }
+        ]
+      },
+      {
+        "relativePath": "apps/web/plugins/workspaces/WorkspacesPage.tsx",
+        "digest": "c74b63f08fb00cbb828b434c43e37bca2191a86991b647b5d77cd7a2d30139ed",
+        "copies": [
+          {
+            "runtime": "dev",
+            "path": "forge/app/apps/web/plugins/workspaces/WorkspacesPage.tsx"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/web/plugins/workspaces/WorkspacesPage.tsx"
+          }
+        ]
+      }
+    ],
+    "broker": {
+      "duplicate": {
+        "durationMs": 3631,
+        "resultBytes": 1263,
+        "copies": [
+          {
+            "runtime": "gastro-oceanica",
+            "path": "products/gastro-oceanica/app/apps/api/src/plugins/card-impact-host-policy.ts"
+          },
+          {
+            "runtime": "rumo",
+            "path": "products/rumo/app/apps/api/src/plugins/card-impact-host-policy.ts"
+          },
+          {
+            "runtime": "prod",
+            "path": "workspace/app/apps/api/src/plugins/card-impact-host-policy.ts"
+          }
+        ]
+      },
+      "projected": {
+        "durationMs": 3640,
+        "resultBytes": 2228,
+        "copies": []
+      }
+    },
+    "limitations": [
+      "Candidatos são textos idênticos em caminhos equivalentes e fora de projeções declaradas. A identidade de bytes não constitui autorização semântica para compartilhamento.",
+      "Candidatos de política de host e adaptações de produto requerem revisão de propriedade."
+    ]
+  },
+  "boundaryAudit": {
+    "nodes": 3532,
+    "edges": 9984,
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "coverage": {
+      "classified": 1801,
+      "unclassified": 1731,
+      "roles": {
+        "infrastructure": 55,
+        "ports": 115,
+        "domain": 75,
+        "application": 55,
+        "adapters": 60,
+        "api": 21,
+        "declarations": 27,
+        "test": 779,
+        "presentation": 567,
+        "engineering": 47
+      },
+      "authorities": {
+        "reviewed-source-role": 360,
+        "controller-entrypoint": 21,
+        "typescript-declaration": 27,
+        "test-source-convention": 779,
+        "framework-view-source": 567,
+        "development-tool-source": 47
+      }
+    },
+    "potentialEagerCycles": 0,
+    "layerViolations": []
+  },
+  "validation": {
+    "tooling": {
+      "passed": 58,
+      "failed": 0,
+      "skipped": 0
+    },
+    "budgetContracts": {
+      "passed": 34,
+      "failed": 0,
+      "skipped": 1,
+      "reason": "DATABASE_URL necessário ao teste PostgreSQL de concorrência; validação isolada anterior disponível"
+    },
+    "spider": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    "apiTypecheck": {
+      "dev": "passed",
+      "prod": "passed",
+      "rumo": "passed",
+      "gastro-oceanica": "passed"
+    },
+    "sharedCheck": "passed",
+    "pluginCompatibility": "passed",
+    "coreVerificationPlan": {
+      "ok": true,
+      "mode": "two-stage-validation",
+      "verificationStatus": "planned"
+    },
+    "paidProviderCalls": 0
+  },
+  "limitations": [
+    "Verificações de tipo executadas após a alteração de orçamento; a última projeção Core apenas acrescenta fontes cujos alvos são byte a byte equivalentes.",
+    "O pipeline completo do checkpoint anterior está em andamento. Nenhuma regra de negócio ou tela de Gastro foi alterada pela centralização."
+  ]
+}

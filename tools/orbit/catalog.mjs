@@ -890,12 +890,23 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
     edgeCounts[edge.kind]=(edgeCounts[edge.kind]||0)+1;
   }
   const aggregate=groups=>[...groups.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([key,count])=>{const [from,to,kind]=JSON.parse(key);return {from,to,kind,count};});
+  const duplicateSources=new Map();
+  for(const absolute of files){
+    const file=slash(relative(root,absolute)),runtime=selected.find(item=>file.startsWith(`${item.app}/`));
+    if(!runtime||canonicalForTarget.has(file)||file.endsWith('.d.ts'))continue;
+    const relativePath=file.slice(runtime.app.length+1),digest=scan.digest(absolute);
+    const key=JSON.stringify([relativePath,digest]);
+    if(!duplicateSources.has(key))duplicateSources.set(key,{relativePath,digest,copies:[]});
+    duplicateSources.get(key).copies.push({runtime:runtime.id,path:file});
+  }
+  const duplicateCandidates=[...duplicateSources.values()].filter(group=>group.copies.length>1).sort((a,b)=>b.copies.length-a.copies.length||a.relativePath.localeCompare(b.relativePath));
   const result={schemaVersion:1,operation:'dependency-inventory',readOnly:true,runtime:runtime||'all',scan:scan.counts(),sourceFingerprint:scan.fingerprint(),nodes:nodes.size,edges:edges.length,edgeCounts,layerEdges:aggregate(grouped),ownerEdges:aggregate(ownerGroups),unresolvedLocalCount:unresolvedAfterProjection.length,resolvedThroughProjection,outsideProjectCount:boundaries.length,pluginCatalogsOmitted,externalImports:Object.fromEntries([...external.entries()].sort(([a],[b])=>a.localeCompare(b))),limitations:['Static import references and declared plugin dependencies; computed imports, database and remote runtime interactions require separate evidence.','Layer labels reflect observed file paths. Only declared modules are identified as domain, application, ports or adapters.']};
+  result.duplicateCandidates={groups:duplicateCandidates.length,repeatedSites:duplicateCandidates.reduce((total,group)=>total+group.copies.length-1,0),...(details?{candidates:duplicateCandidates}:{}),basis:'same relative path and source text SHA-256, excluded existing projections; compatibility still requires review'};
   if(path){
     const file=slash(relative(root,resolve(root,path)));
     if(!nodes.has(file))throw new Error('Requested path is outside the inventoried source graph.');
     const outgoing=edges.filter(edge=>edge.from===file),incoming=edges.filter(edge=>edge.to===file);
-    result.neighborhood={node:nodes.get(file),outgoing:outgoing.slice(0,100),incoming:incoming.slice(0,100),outgoingCount:outgoing.length,incomingCount:incoming.length,publicDeclarations:scan.declarations(resolve(root,file)).slice(0,100),pluginContracts:pluginContracts.filter(contract=>contract.path===file||contract.canonicalSource===file).slice(0,20),unresolved:unresolvedAfterProjection.filter(edge=>edge.from===file).slice(0,100)};
+    result.neighborhood={node:nodes.get(file),outgoing:outgoing.slice(0,100),incoming:incoming.slice(0,100),outgoingCount:outgoing.length,incomingCount:incoming.length,publicDeclarations:scan.declarations(resolve(root,file)).slice(0,100),pluginContracts:pluginContracts.filter(contract=>contract.path===file||contract.canonicalSource===file).slice(0,20),unresolved:unresolvedAfterProjection.filter(edge=>edge.from===file).slice(0,100),duplicateCopies:duplicateCandidates.find(group=>group.copies.some(copy=>copy.path===file))?.copies.filter(copy=>copy.path!==file)??[]};
   }
   if(architecture){
     result.contractInventory={

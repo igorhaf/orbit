@@ -48,6 +48,22 @@ test('a changed domain model selects the generated plugin and exposes provenance
   assert.equal(analyzeImpact(root,config,['Data Doc/unrelated.md']).modelImpact,undefined);
 });
 
+test('dependency inventory finds repeated source sites without counting registered projections',t=>{
+  const {root,write,runtime}=fixture(t),dev=runtime(),prod=runtime('prod');
+  const repeated='apps/api/src/repeated.ts',mapped='apps/api/src/mapped.ts',different='apps/api/src/different.ts';
+  for(const item of [dev,prod]){
+    write(`${item.app}/${repeated}`,'export const repeated=1;');write(`${item.app}/${mapped}`,'export const mapped=1;');
+    write(`${item.app}/${different}`,`export const owner='${item.id}';`);
+  }
+  write('packages/shared/src/mapped.ts','export const mapped=1;');
+  const config={runtimes:[dev,prod],sharedPackages:[{path:'packages/shared',files:[{source:'src/mapped.ts',target:mapped}]}]};
+  const inventory=dependencyInventory(root,config,{path:`${dev.app}/${repeated}`,details:true});
+  assert.equal(inventory.duplicateCandidates.groups,1);assert.equal(inventory.duplicateCandidates.repeatedSites,1);
+  assert.equal(inventory.duplicateCandidates.candidates[0].relativePath,repeated);
+  assert.deepEqual(inventory.neighborhood.duplicateCopies,[{runtime:'prod',path:`${prod.app}/${repeated}`}]);
+  assert.equal(dependencyInventory(root,config,{projectRoot:join(root,dev.app)}).duplicateCandidates.groups,0);
+});
+
 test('impact includes reviewed OKE dependencies and detects stale evidence without emitting statements',async t=>{
   const {root,write,runtime}=fixture(t),dev=runtime(),path='docs/rule.md',body='Current rule.';
   const context={root,config:{runtimes:[dev],sharedPackages:[]}};
@@ -308,7 +324,8 @@ test('architecture inventory records exported declarations, literal route contra
   write(api+'/src/other.ts','export type Policy = { allowed: boolean };');
   write(api+'/sql/migrations/001_records.sql','CREATE TABLE IF NOT EXISTS records(id uuid);\nALTER TABLE records ADD COLUMN name text;');
   const architecture=[{id:'sample',ownership:{source:file},contracts:[api+'/src/other.ts',api+'/sql/migrations/001_records.sql']},{id:'broad',ownership:{source:api+'/src'}},{id:'policy',ownership:{source:api+'/src/other.ts'}},{id:'policy-alias',ownership:{source:api+'/src/other.ts'}}];
-  const inventory=dependencyInventory(root,{runtimes:[dev]},{architecture,details:true});
+  const inventory=dependencyInventory(root,{runtimes:[dev]},{architecture,details:true,verifyBoundaries:true});
+  assert.deepEqual(inventory.nodeInventory.find(node=>node.path===api+'/sql/migrations/001_records.sql').responsibilityLayer,{layer:'infrastructure',authority:'database-migration-source'});
   const observed=inventory.components.sample.publicContracts;
   assert.equal(observed.types,2);
   assert.equal(observed.routes,2);

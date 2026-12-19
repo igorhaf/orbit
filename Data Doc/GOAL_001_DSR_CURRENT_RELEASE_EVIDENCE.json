@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T00:53:09.078477+00:00",
+  "specification": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V6.json",
+  "basis": "Prior approved V5 requirements for runtime telemetry and ports, updated canonical release versions independently of observed PSR state.",
+  "inspection": {
+    "authority": "approved",
+    "independentDesiredState": true,
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "psrStatus": "NOT_VERIFIED",
+    "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+    "promotionReady": false,
+    "observabilityEvidence": {
+      "status": "available",
+      "observedAt": "2026-12-19T00:51:48.235Z",
+      "hours": 24,
+      "sources": [
+        {
+          "runtime": "dev",
+          "source": "forge",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T00:51:48.235Z"
+        },
+        {
+          "runtime": "prod",
+          "source": "workspaceNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T00:51:48.235Z"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "source": "gastroNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T00:51:48.235Z"
+        },
+        {
+          "runtime": "rumo",
+          "source": "rumoNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T00:51:48.235Z"
+        }
+      ]
+    },
+    "discrepancies": [],
+    "actions": [],
+    "limitations": [
+      "live-state-not-fully-verified",
+      "catalog-excludes-hidden-plugins",
+      "automatic-actions-require-a-verified-write-plan",
+      "other-actions-require-independent-review"
+    ]
+  },
+  "executions": [
+    {
+      "mode": "apply",
+      "ok": true,
+      "written": false,
+      "dispatchRequested": false,
+      "before": "DESIRED_CHECKS_ALIGNED",
+      "after": "DESIRED_CHECKS_ALIGNED",
+      "remainingDiscrepancies": [],
+      "sourceAvailable": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ]
+    },
+    {
+      "mode": "replay",
+      "ok": true,
+      "written": false,
+      "dispatchRequested": false,
+      "before": "DESIRED_CHECKS_ALIGNED",
+      "after": "DESIRED_CHECKS_ALIGNED",
+      "remainingDiscrepancies": [],
+      "sourceAvailable": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ]
+    }
+  ],
+  "priorEvidence": [
+    "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
+    "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json",
+    "tools/orbit/dsr-dispatch.test.mjs"
+  ],
+  "limitations": [
+    "No live eligible discrepancy requiring AI dispatch in the V6 observation. The dispatch contract was previously exercised with controlled fixtures.",
+    "The prior real PCE/DSR knowledge discrepancy was corrected and reobserved, with the expected knowledge history retained.",
+    "PSR is not globally verified; promotionReady is false. The approved specification only covers the declared checks."
+  ]
+}

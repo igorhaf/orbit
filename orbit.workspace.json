@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.174",
+      "version": "1.19.176",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -1859,13 +1859,72 @@
         {
           "source": "src/execution/local-tool-executor.spec.ts",
           "target": "apps/api/src/execution/local-tool-executor.spec.ts"
+        },
+        {
+          "source": "src/generate-web-push-keys.ts",
+          "target": "apps/api/src/generate-web-push-keys.ts",
+          "runtimes": [
+            "dev",
+            "gastro-oceanica",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/plugins/external-project-spider/crawler.ts",
+          "target": "apps/api/src/plugins/external-project-spider/crawler.ts",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/plugins/external-project-spider/secure-web-request.ts",
+          "target": "apps/api/src/plugins/external-project-spider/secure-web-request.ts",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/plugins/external-project-spider/web-workflow.ts",
+          "target": "apps/api/src/plugins/external-project-spider/web-workflow.ts",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/plugins/plugin-settings-boundary.ts",
+          "target": "apps/api/src/plugins/plugin-settings-boundary.ts",
+          "runtimes": [
+            "dev",
+            "gastro-oceanica",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/plugins/plugin-settings-host.ts",
+          "target": "apps/api/src/plugins/plugin-settings-host.ts",
+          "runtimes": [
+            "dev",
+            "gastro-oceanica",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/plugins/plugin-settings-policy.ts",
+          "target": "apps/api/src/plugins/plugin-settings-policy.ts",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
         }
       ]
     },
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.4.159",
+      "version": "1.4.160",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",
@@ -2521,6 +2580,46 @@
         {
           "source": "src/lib/access-styles.ts",
           "target": "apps/web/lib/access-styles.ts"
+        },
+        {
+          "source": "src/public/push-worker.js",
+          "target": "apps/web/public/push-worker.js"
+        },
+        {
+          "source": "src/app/auth/[mode]/page.tsx",
+          "target": "apps/web/app/auth/[mode]/page.tsx",
+          "runtimes": [
+            "dev",
+            "gastro-oceanica",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/app/auth/social/callback/page.tsx",
+          "target": "apps/web/app/auth/social/callback/page.tsx",
+          "runtimes": [
+            "dev",
+            "gastro-oceanica",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/components/calendar-integrations.tsx",
+          "target": "apps/web/components/calendar-integrations.tsx",
+          "runtimes": [
+            "dev",
+            "gastro-oceanica",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/app/calendar/page.tsx",
+          "target": "apps/web/app/calendar/page.tsx",
+          "runtimes": [
+            "dev",
+            "prod",
+            "rumo"
+          ]
         }
       ]
     },
@@ -2687,7 +2786,7 @@
     {
       "id": "@orbit/prompts-source",
       "path": "packages/orbit-prompts",
-      "version": "1.0.20",
+      "version": "1.0.21",
       "files": [
         {
           "source": "src/prompts.plugin.ts",
@@ -2811,6 +2910,14 @@
           "runtimes": [
             "dev",
             "prod",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/card-prompt-policy.spec.ts",
+          "target": "apps/api/src/plugins/prompts/card-prompt-policy.spec.ts",
+          "runtimes": [
+            "dev",
             "rumo"
           ]
         }

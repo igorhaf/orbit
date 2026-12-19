@@ -400,6 +400,17 @@
       "evidence": [
         "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "shared-multiple-host-identical-source-sites",
+      "scope": "Locais independentes de manutenção para doze fontes equivalentes com compatibilidade de projeção conferida. Os 33 alvos de execução preservam exatamente os bytes existentes.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 33,
+      "after": 12,
+      "evidence": [
+        "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json"
+      ]
     }
   ]
 }

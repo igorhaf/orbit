@@ -552,7 +552,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     const promptConfiguration=(policy?:ReturnType<typeof planCardPrompt>)=>discoveryConfiguration(contextJson({model,effort,multipleAgents,questionMode,writeScope:writeScope??null,projectChecks,source:commentReply?'comment':'description',sessionBinding,...(principal?{principalAgent:principal}:{}),...(policy?{modelRouting:policy.modelRouting,...(policy.tokenBudget?{tokenBudget:policy.tokenBudget}:{})}:{})}),currentProject.id,contextRecord??undefined);
     const routePrompt=(project:Project,material:string)=>{
       if(!catalog)return undefined;
-      try{return planCardPrompt({config:project.config,action,model,catalog,material,writeScope:initialQuestion?[]:writeScope,compilerPolicy,previousRouting:previousRoute,previousAttempts,budgetEnabled:useBudget})}
+      try{return planCardPrompt({config:project.config,action,stage:resume?'prompt-resume':initialQuestion?'prompt-question':'prompt',model,catalog,material,writeScope:initialQuestion?[]:writeScope,compilerPolicy,previousRouting:previousRoute,previousAttempts,budgetEnabled:useBudget})}
       catch(error){return fail(errorMessage(error),409);}
     };
     const collectContext=async(captured=false,approvedRoot?:string):Promise<{sources:ContextSource[];configuration:ReturnType<typeof contextJson>;assemblyPolicy:string;prompt:string}>=>{

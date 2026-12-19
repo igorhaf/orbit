@@ -1,6 +1,8 @@
 import {hashContextValue,type ContextManifest} from './context-manifest';
 
-export type TokenBudgetPlan={schemaVersion:1;inputEstimate:number;outputReserve:number;limits:{input:number|null;output:number|null;total:number|null;attempts:number|null};revision?:RevisionBudget};
+const budgetStages=['analyze','review-code','implement-feature','prompt','prompt-question','prompt-resume','operational-agent'] as const;
+export type BudgetStage=typeof budgetStages[number];
+export type TokenBudgetPlan={schemaVersion:1;inputEstimate:number;outputReserve:number;limits:{input:number|null;output:number|null;total:number|null;attempts:number|null};revision?:RevisionBudget;stage?:BudgetStage};
 export type RevisionBudget={historyHash:string;attempts:number;measuredAttempts:number;plannedAttempts:number;priorObserved:UsageCounts|null;priorEstimated:number|null;maxActual:number|null;maxEstimated:number|null};
 export type PriorBudgetAttempt={id:string;status:string;plan:unknown;usage:unknown};
 /** Captured prompt plans and measured receipts share the Card revision history.
@@ -64,12 +66,29 @@ export function revisionBudgetHistory(attempts:PriorBudgetAttempt[]):Omit<Revisi
   });
   return collectBudgetHistory(measurements,hashContextValue(attempts));
 }
-export function planTokenBudget(value:unknown,inputEstimate:number,outputReserve:number,history?:Omit<RevisionBudget,'maxActual'|'maxEstimated'>):TokenBudgetPlan{
-  if(value!==undefined&&(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(key=>!['max_input','max_output','max_total','max_attempts','max_revision_total','max_revision_estimated_total'].includes(key))))throw new Error('Política de orçamento de tokens inválida.');
+function stageLimits(value:unknown):Map<string,{input:number|null;output:number|null;total:number|null}>{
+  const result=new Map<string,{input:number|null;output:number|null;total:number|null}>();
+  if(value===undefined)return result;
+  if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Política de orçamento por etapa inválida.');
+  for(const [stage,entry] of Object.entries(value)){
+    if(!budgetStages.includes(stage as BudgetStage)||!entry||typeof entry!=='object'||Array.isArray(entry)||Object.keys(entry).some(key=>!['max_input','max_output','max_total'].includes(key)))throw new Error('Limite por etapa inválido.');
+    const rule=entry as Record<string,unknown>;
+    result.set(stage,{input:limit(rule.max_input,'Limite de entrada da etapa'),output:limit(rule.max_output,'Limite de saída da etapa'),total:limit(rule.max_total,'Limite total da etapa')});
+  }
+  return result;
+}
+function stricter(global:number|null,local:number|null|undefined){
+  return global===null?local??null:local==null?global:Math.min(global,local);
+}
+export function planTokenBudget(value:unknown,inputEstimate:number,outputReserve:number,history?:Omit<RevisionBudget,'maxActual'|'maxEstimated'>,stage?:string):TokenBudgetPlan{
+  if(value!==undefined&&(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(key=>!['max_input','max_output','max_total','max_attempts','max_revision_total','max_revision_estimated_total','stages'].includes(key))))throw new Error('Política de orçamento de tokens inválida.');
   const raw=(value??{}) as Record<string,unknown>;
+  const stages=stageLimits(raw.stages);
+  if(stage!==undefined&&!budgetStages.includes(stage as BudgetStage)||stage===undefined&&stages.size)throw new Error('Etapa de orçamento inválida ou ausente.');
+  const local=stage===undefined?undefined:stages.get(stage);
   const maxActual=limit(raw.max_revision_total,'Limite acumulado da revisão'),maxEstimated=limit(raw.max_revision_estimated_total,'Limite estimado acumulado da revisão');
   if(!history&&(maxActual!==null||maxEstimated!==null))throw new Error('Histórico da revisão necessário ao orçamento acumulado.');
-  return validateTokenBudget({schemaVersion:1,inputEstimate,outputReserve,limits:{input:limit(raw.max_input,'Limite de entrada'),output:limit(raw.max_output,'Limite de saída'),total:limit(raw.max_total,'Limite total'),attempts:limit(raw.max_attempts,'Limite de tentativas',100)},...(history?{revision:{...history,maxActual,maxEstimated}}:{})});
+  return validateTokenBudget({schemaVersion:1,inputEstimate,outputReserve,limits:{input:stricter(limit(raw.max_input,'Limite de entrada'),local?.input),output:stricter(limit(raw.max_output,'Limite de saída'),local?.output),total:stricter(limit(raw.max_total,'Limite total'),local?.total),attempts:limit(raw.max_attempts,'Limite de tentativas',100)},...(history?{revision:{...history,maxActual,maxEstimated}}:{}),...(stage?{stage}:{})});
 }
 function validateRevisionBudget(value:unknown,input:number,output:number,maximumAttempts:number|null):RevisionBudget{
   if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join(',')!=='attempts,historyHash,maxActual,maxEstimated,measuredAttempts,plannedAttempts,priorEstimated,priorObserved')throw new Error('Orçamento acumulado da revisão inválido.');
@@ -85,14 +104,15 @@ function validateRevisionBudget(value:unknown,input:number,output:number,maximum
   return {historyHash:r.historyHash,attempts,measuredAttempts,plannedAttempts,priorObserved,priorEstimated,maxActual,maxEstimated};
 }
 export function validateTokenBudget(value:unknown):TokenBudgetPlan{
-  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(key=>!['schemaVersion','inputEstimate','outputReserve','limits','revision'].includes(key)))throw new Error('Plano de orçamento inválido.');
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(key=>!['schemaVersion','inputEstimate','outputReserve','limits','revision','stage'].includes(key)))throw new Error('Plano de orçamento inválido.');
   const plan=value as TokenBudgetPlan;
+  if(plan.stage!==undefined&&!budgetStages.includes(plan.stage))throw new Error('Etapa do orçamento inválida.');
   if(plan.schemaVersion!==1||!plan.limits||typeof plan.limits!=='object'||Array.isArray(plan.limits)||Object.keys(plan.limits).sort().join(',')!=='attempts,input,output,total')throw new Error('Plano de orçamento inválido.');
   const input=integer(plan.inputEstimate,'Estimativa de entrada'),output=integer(plan.outputReserve,'Reserva de saída');
   const limits={input:limit(plan.limits.input,'Limite de entrada'),output:limit(plan.limits.output,'Limite de saída'),total:limit(plan.limits.total,'Limite total'),attempts:limit(plan.limits.attempts,'Limite de tentativas',100)};
   if(input>(limits.input??Infinity)||output>(limits.output??Infinity)||input+output>(limits.total??Infinity))throw new Error('O orçamento estimado excede os limites autorizados.');
   const revision=plan.revision===undefined?undefined:validateRevisionBudget(plan.revision,input,output,limits.attempts);
-  return {schemaVersion:1,inputEstimate:input,outputReserve:output,limits,...(revision?{revision}:{})};
+  return {schemaVersion:1,inputEstimate:input,outputReserve:output,limits,...(revision?{revision}:{}),...(plan.stage?{stage:plan.stage}:{})};
 }
 export function capturedTokenBudget(manifest:ContextManifest):TokenBudgetPlan|undefined{
   return manifest.configuration.tokenBudget===undefined?undefined:validateTokenBudget(manifest.configuration.tokenBudget);

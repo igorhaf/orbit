@@ -31,6 +31,7 @@ test('operational budget gates the actual envelope, counts prior calls and measu
   const selected=agent('first',{budget});
   const estimated=operationalBudgetPlan(selected,selected,'Olá',[]);
   assert.equal(estimated.inputBytes,4);assert.equal(estimated.plan?.inputEstimate,6);assert.equal(estimated.plan?.outputReserve,5);
+  assert.equal(estimated.plan?.stage,'operational-agent');
   const observed={status:'observed' as const,input:10,output:3,cachedInput:2};
   assert.equal(finalizeOperationalBudget(estimated,observed).status,'within_limit');
   assert.equal(finalizeOperationalBudget(estimated,{...observed,input:21}).status,'exceeded');

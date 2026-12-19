@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T00:56:49.551515+00:00",
+  "sourceFingerprint": "8385518708b1d93b0bc3e84eb3361bd25dbaf0ac15dd3de7c9468f03a257ab0e",
+  "architectureInventory": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json",
+  "nodes": 4100,
+  "edges": 9984,
+  "coverage": {
+    "classified": 2550,
+    "unclassified": 1550,
+    "roles": {
+      "infrastructure": 769,
+      "ports": 115,
+      "domain": 75,
+      "application": 55,
+      "adapters": 70,
+      "api": 21,
+      "declarations": 27,
+      "test": 779,
+      "presentation": 567,
+      "engineering": 72
+    },
+    "authorities": {
+      "reviewed-source-role": 378,
+      "controller-entrypoint": 21,
+      "typescript-declaration": 27,
+      "test-source-convention": 779,
+      "framework-view-source": 567,
+      "development-tool-source": 72,
+      "database-migration-source": 706
+    }
+  },
+  "cycleGate": "passed",
+  "boundaryGate": "passed",
+  "reviewedNewRoles": [
+    "plugins/external-project-spider/crawler.ts",
+    "plugins/external-project-spider/secure-web-request.ts",
+    "plugins/plugin-settings-host.ts",
+    "plugins/plugin-settings-boundary.ts",
+    "generate-web-push-keys.ts"
+  ],
+  "migrationAuthority": "database-migration-source; SQL files within migrations directory",
+  "validation": {
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0
+  },
+  "limitations": [
+    "The architecture inventory includes SQL migrations and source files while the condensed import graph excludes migrations. The migration authority records an infrastructure responsibility by repository layout without pretending to analyze all SQL semantics.",
+    "1550 other nodes remain mixed/unclassified; static boundary gate covers only declared/reviewed roles."
+  ]
+}

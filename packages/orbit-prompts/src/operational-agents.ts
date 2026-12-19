@@ -114,7 +114,7 @@ export function operationalBudgetPlan(agent:OperationalAgent,root:OperationalAge
   const inputBytes=Buffer.byteLength(instruction,'utf8'),providerReserve=agent.budget?.providerReserve??0,outputReserve=agent.budget?.outputReserve??agent.output.maxChars*4;
   const base={estimator:'utf8-bytes-upper-bound/1' as const,inputBytes,providerReserve,outputReserve};
   try{
-    const plan=planTokenBudget({max_input:agent.budget?.maxInput,max_output:agent.budget?.maxOutput,max_total:agent.budget?.maxTotal,max_attempts:root.budget?.maxProviderCalls,max_revision_total:root.budget?.maxChainTotal,max_revision_estimated_total:root.budget?.maxChainEstimatedTotal},inputBytes+providerReserve,outputReserve,measuredBudgetHistory(previous));
+    const plan=planTokenBudget({max_input:agent.budget?.maxInput,max_output:agent.budget?.maxOutput,max_total:agent.budget?.maxTotal,max_attempts:root.budget?.maxProviderCalls,max_revision_total:root.budget?.maxChainTotal,max_revision_estimated_total:root.budget?.maxChainEstimatedTotal},inputBytes+providerReserve,outputReserve,measuredBudgetHistory(previous),'operational-agent');
     return {...base,status:'estimated',plan};
   }catch{return {...base,status:'blocked',plan:null,reason:'estimate_or_accumulation'};}
 }

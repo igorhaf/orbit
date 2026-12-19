@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "prod",
+  "key": "workspace-engineering-console",
+  "revision": 9,
+  "previousDigest": "b5f653ca6ebc70d89ad8ff729b29b7bb6038b040a95d24316bb0de4cee35c64e",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T00:50:23.603Z",
+  "contentHash": "bc9cc28ffaf7098e6c148f1a1d587c1db4a4e383f363c11b3dcb0e1db7a626b1",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-stage-budget-shared-review-prod-workspace-engineering-console",
+    "mode": "implementation",
+    "reviewFingerprint": "f021a879fbaf61059409854daef3b34552d46adbf9e6b4eee0bcf4637fae6d05",
+    "reviewedAt": "2026-12-19T00:50:23.468Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "606394c5d02e94532dd5e94b27378645ffb9330b0d342096c2b01d76a99370fb",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "94c4e1dd88bc5044e447d07928733e574aa0959c108607de328fb630b718e247",
+    "checks": [
+      {
+        "id": "de43838c-a58e-45c4-9d55-28fd6f69c307",
+        "evidenceHash": "b5b65c55e86e57b32d11b476af220432a61c7f8ff51185ae0271689685d41b14",
+        "executedAt": "2026-12-19T00:50:23.457Z",
+        "sourceFingerprint": "2bd26be807e7600ec72bb563e8ec4def722802b3bfe2da444c1a1d806b224284",
+        "status": "passed"
+      }
+    ],
+    "commit": "ea4ab36be50e7bbd8c4b49525b700d179e5734c2",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/context-builder.ts",
+      "hash": "09d0c23b0210ac3b499d9fee809d137af0f62ef5338ee9571220c9a87793c5f2",
+      "previousHash": "5decca90fc5444e2457ee048f71eac4d00d013de3a0660b92bba279e2a2eaf77",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "088460129a39ac3103d1a3af69bc5b2741bb39fe6e97a81668ad2a127658ecca",
+      "previousHash": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "6fe8a16d0dbd325b62663c7935962edaa034253f0033365e5d9fcca58a291310",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/project-registry.ts",
+      "hash": "a39140ccf0f77d1c4e1c6b8cbf77dd64191a49d33f72476bdba69cf67f05b7f8",
+      "previousHash": "a39140ccf0f77d1c4e1c6b8cbf77dd64191a49d33f72476bdba69cf67f05b7f8",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/sql/migrations/324_codex_autorun_facet_revision.sql",
+      "hash": "b6d1b3084a53be173770732d368e78269ee183b490146aaf769cd75e1c72b678",
+      "previousHash": "b6d1b3084a53be173770732d368e78269ee183b490146aaf769cd75e1c72b678",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/execution/codex-ide-diff.browser.spec.ts",
+      "hash": "7ff033a6275e5d3d0aadbf1279bef5fa26db73db5a6b309a1fb9fe8cb56990ff",
+      "previousHash": "7ff033a6275e5d3d0aadbf1279bef5fa26db73db5a6b309a1fb9fe8cb56990ff",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "hash": "dc7ee855946641d787ad112435ba072d80c3ebfe13b55f94caaed18ed9087789",
+      "previousHash": "dc7ee855946641d787ad112435ba072d80c3ebfe13b55f94caaed18ed9087789",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "hash": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef",
+      "previousHash": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.integration.spec.ts",
+      "hash": "02dd408eb1e5a0c180fc8d87b5779b7c4cb32b727c64a919f4ef0f724a9e4aa0",
+      "previousHash": "02dd408eb1e5a0c180fc8d87b5779b7c4cb32b727c64a919f4ef0f724a9e4aa0",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/Sidebar.spec.tsx",
+      "hash": "4bcdd4ead0b6f4143dd291d5bcb5e58fc3bb87922f69686cc21bb567ff863e17",
+      "previousHash": "4bcdd4ead0b6f4143dd291d5bcb5e58fc3bb87922f69686cc21bb567ff863e17",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/Sidebar.tsx",
+      "hash": "f2f8ff558a8b991c3e799f55c797b3b93a9c7c6c5260ef8e56146fff76f58ee2",
+      "previousHash": "f2f8ff558a8b991c3e799f55c797b3b93a9c7c6c5260ef8e56146fff76f58ee2",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/reconciliation-execution.spec.ts",
+      "hash": "aa0217eb56be9838c8b4fd3a969d3279d9d1702cc6d1df8b1945a52afabd1661",
+      "previousHash": "aa0217eb56be9838c8b4fd3a969d3279d9d1702cc6d1df8b1945a52afabd1661",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/reconciliation-execution.ts",
+      "hash": "c3ee44221fcb3adb2c42261020f62832a7a3e94f1ecbba5e144ef5f8065e2a71",
+      "previousHash": "c3ee44221fcb3adb2c42261020f62832a7a3e94f1ecbba5e144ef5f8065e2a71",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/codex-ide/sidebar.css",
+      "hash": "44542a67c59393ee9be59a5f0249f5dd4ca81d037c636f8b9ab439c71272d3b4",
+      "previousHash": "44542a67c59393ee9be59a5f0249f5dd4ca81d037c636f8b9ab439c71272d3b4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "hash": "a65469c0fc2eb0ce3013fbaa628671d4024a882429ff235657fa8c76ec1cb7b2",
+      "previousHash": "a65469c0fc2eb0ce3013fbaa628671d4024a882429ff235657fa8c76ec1cb7b2",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json",
+      "hash": "7f9b672fc3659319cc76927fac3284ac048822bd79c68e13330afd0eba5ed1f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+      "hash": "7d5acd7f67d7cb1c8363deb1f656790f92f2b27062a45c28ced694ce08c3ff8b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+      "hash": "55511a9874024d056c5b046edb1b9dadc2501b17ee6ae85016109463f7cc5120"
+    }
+  ],
+  "statements": [
+    "O console reconcilia apenas snapshots técnicos vigentes de Desenvolvimento, autorizados por quadro e revisão. Exclui arquivados, itens de Cofre e cartões que possuem apenas Gestão; registra expansão dos candidatos, revisão e manifesto. A prova PostgreSQL atual validou a expansão de um Card ativo omitido e a preservação de arquivados/Gestão. O console acompanha os runs correlacionados e abre histórico após consultar sua identidade.",
+    "A interface mantém a consulta existente; a vista estrutural do OAM apresenta contagem observada de ciclos, responsabilidades classificadas e violações entre camadas. Essa revisão não certifica uma nova execução assistida externa.",
+    "O catálogo explícito do projeto inclui identidade, Git e referências categorizadas, e o painel de impacto mostra suas categorias quando uma fonte autorizada é selecionada. A compilação continua seletiva.",
+    "O catálogo de execução do Workspace apresenta as oito ações locais remotas permitidas; a validação que exige escrita fica no Forge. O painel de observabilidade consultou os recibos reais e os contadores de execução.",
+    "O mesmo endpoint do console concluiu a revisão assistida 4ad185e4-5506-49f4-b9d0-979ce667eb76 depois de registrar trajetórias determinísticas e falha. A telemetria e os recibos foram consultados pelas APIs reais, preservando a validação anterior de interface.",
+    "O planejamento de cobertura recebe escopo principal ou subetapas, conserva a autorização de leitura e processo e retorna contagens separadas. O broker confirmou 67 requisitos principais e 104 subetapas.",
+    "O plano de orçamento captura a etapa utilizada pelas execuções técnicas, turnos de prompts e agentes operacionais. Limites específicos só restringem os limites globais, e o histórico acumulado e os recibos sem medição conservam sua autoridade. A prova focal verifica bloqueio, compatibilidade histórica e estágio do recibo.",
+    "A revisão 8 (b5f653ca6ebc70d89ad8ff729b29b7bb6038b040a95d24316bb0de4cee35c64e) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "b2ac737b5cfe7d7442f8b0d8f4b3c55c7999637bf2509895177a6542e6445811"
+}

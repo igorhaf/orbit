@@ -643,7 +643,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
           priorAttempts=await this.previousBudgetAttempts(id,card.card_revision,revision,prepared.project.id);
         }
         if(priorAttempts.some(row=>['queued','running'].includes(row.status)))throw new Error('Este cartão já possui uma execução ativa.');
-        tokenBudget=planTokenBudget(prepared.project.config.token_budget,estimatedInput,budget?.reservedResponseTokens??0,revisionBudgetHistory(priorAttempts));
+        tokenBudget=planTokenBudget(prepared.project.config.token_budget,estimatedInput,budget?.reservedResponseTokens??0,revisionBudgetHistory(priorAttempts),config.action!);
         if(this.modelCatalog||prepared.project.config.model_routing!==undefined){
           const policy=modelRoutingPolicy(prepared.project.config.model_routing,config.action!);
           const catalog=await this.modelCatalog?.models().catch(()=>null)??null;

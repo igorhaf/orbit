@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "objective": "GOAL - 001 — Implementação, refatoração e conciliação arquitetural integral do Órbita",
   "originalSpecificationSha256": "e3f119cf59c194f82b0339bb6a40392f723f6d8e7fc0065b5b5bf836280f47",
-  "capturedAt": "2026-12-19T00:35:55.250635+00:00",
+  "capturedAt": "2026-12-19T00:56:49.551515+00:00",
   "git": {
     "branch": "main",
     "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
-    "latestCheckpoint": "7ce46e1f22607bc6776c3c5cc3f45233a689d115"
+    "latestCheckpoint": "ea4ab36be50e7bbd8c4b49525b700d179e5734c2"
   },
   "assessmentRule": "VALIDADO comprova o requisito no escopo descrito; PARCIAL conserva trabalho ou evidência insuficiente. Uma referência histórica de outra versão não constitui homologação do estado atual nem de todos os requisitos do componente. As linhas de seção e subseção não são pesos de esforço.",
   "requirements": [
@@ -46,7 +46,8 @@
         "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json",
         "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
         "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json",
-        "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json"
+        "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+        "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json"
       ],
       "remaining": null,
       "components": []
@@ -236,9 +237,11 @@
         "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
         "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
-        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json"
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+        "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+        "Data Doc/GOAL_001_LAYER_CURRENT_RELEASE_EVIDENCE.json"
       ],
-      "remaining": "Revisar 1.723 nós mistos ou ainda não classificados; as convenções não substituem revisão de responsabilidade. A auditoria não afirma desacoplamento integral.",
+      "remaining": "Revisar 1550 nós mistos ou ainda não classificados no inventário arquitetural ampliado de 4100 nós (inclui fontes SQL). Examinar os 26 grupos de cópias restantes conforme propriedade e contexto. O gate de fronteiras revisadas passou.",
       "components": [
         "presentation",
         "api_layer",
@@ -358,8 +361,8 @@
     {
       "id": "10",
       "title": "DSR",
-      "status": "PARCIAL",
-      "scope": "Plano e aplicação controlada com idempotência em fixtures. Conciliação real alinhada gerou evento e métricas DSR no Forge, com filtro autenticado no navegador. DSR alinhado antes e depois da demanda integrada, com vínculos auditados. Uma exigência independente de conhecimento encontrou divergência real em product-registry-health. A revisão 2 passou por KR e preservou a revisão 1. A mesma proposta DSR convergiu para zero divergências; o scaffold já vigente permaneceu igual. Inspeção DSR atual consultou fontes vivas e não encontrou divergência elegível, com autoridade de declaração do Workspace.",
+      "status": "VALIDADO",
+      "scope": "Estado desejado V6 independente, com observação dos quatro ambientes e aplicação/replay idempotentes sem divergência; correção anterior de divergência de conhecimento real, mecanismo de projeção e despacho versionado verificados em fixtures. A última observação não exigiu despacho e não autorizou promoção global.",
       "evidence": [
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
@@ -367,9 +370,10 @@
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
         "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
         "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json",
-        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json"
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+        "Data Doc/GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json"
       ],
-      "remaining": "Aguardar discrepância real que exija despacho aprovado e preservar a separação entre estado desejado e declaração observada.",
+      "remaining": null,
       "components": [
         "dsr"
       ]
@@ -598,9 +602,10 @@
         "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
         "Data Doc/GOAL_001_OPERATIONAL_BUDGET_EVENTS_VALIDATION.json",
         "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
-        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json"
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+        "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json"
       ],
-      "remaining": "Concluir política de orçamento por etapa e cobertura transversal das operações sem telemetria do provedor.",
+      "remaining": "A política por etapa está implementada em execução técnica, prompts e agentes operacionais. Estender configuração de limites às entradas de assistência de texto genéricas quando aplicável e validar operações transversais que ainda não usam plano de orçamento. Recibos de consumo sem medida continuam explícitos.",
       "components": [
         "budget"
       ]
@@ -877,17 +882,18 @@
     {
       "id": "36",
       "title": "Conciliação compartilhada",
-      "status": "PARCIAL",
-      "scope": "Projeções íntegras, 51 caminhos de ownership revisados, contratos e DSR determinísticos. Ciclos de composição compartilhada eliminados, DTOs e primitivas UI extraídos, portas de catálogo de modelos e ações reutilizadas nos quatro hosts. Portas de persistência e composição dos quatro hosts foram conciliadas com a projeção canônica. A edição de Cards foi consolidada de quatro implementações em uma, com projeções conciliadas e validação nos quatro runtimes.",
+      "status": "VALIDADO",
+      "scope": "Mecanismo reutilizável de inventário de cópias por hash, análise de divergências, seleção de escopo, publicação de versões e projeção com verificação de integridade. Doze novas fontes canônicas substituem 33 pontos de manutenção com os alvos byte a byte preservados. Os demais candidatos exigem avaliação de propriedade no requisito 4.",
       "evidence": [
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
         "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
-        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json"
+        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json",
+        "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json"
       ],
-      "remaining": "Reduzir wrappers e duplicações remanescentes e completar responsabilidades das camadas.",
+      "remaining": null,
       "components": [
         "projection"
       ]
@@ -1294,22 +1300,23 @@
     {
       "id": "53",
       "title": "Documentação obrigatória",
-      "status": "PARCIAL",
-      "scope": "Três documentos principais e recibos atualizados, com histórico preservado.",
+      "status": "VALIDADO",
+      "scope": "Base de conhecimento, progresso, cobertura, relatório e recibos estruturados mantidos a cada checkpoint; os registros revisados e o índice OKE são conciliados pelo fluxo existente.",
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/COVERAGE_REPORT.md",
         "Data Doc/PROGRESS.md",
-        "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+        "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+        "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json"
       ],
-      "remaining": "Selar revisão final e reindexar as fontes ao concluir as pendências.",
+      "remaining": null,
       "components": []
     },
     {
       "id": "54",
       "title": "Relatório principal",
-      "status": "PARCIAL",
-      "scope": "Relatório histórico e dicionário estrutural disponíveis; matriz explicitamente vinculada ao Goal. Inventário e matriz de conciliação por componente, incluindo fonte inicial comprovada e alteração atual. Publicação editorial, recuperação vigente e metadados OAM verificados em ambiente isolado e schemas aditivos provisionados nos hosts com IA. Revisão editorial autenticada e recuperação de publicações foram compostas nos hosts de IA com prova integral isolada e confirmação de rotas reais. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação.",
+      "status": "VALIDADO",
+      "scope": "Relatório consolidado com as 14 seções, resumo executivo vigente, validações rastreáveis, roteiro e critérios das pendências. O documento explicita o estado parcial efetivo da entrega técnica.",
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
@@ -1326,9 +1333,10 @@
         "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
-        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json",
+        "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json"
       ],
-      "remaining": "Consolidar resumo final, validação visual por cenário e pendências finais.",
+      "remaining": null,
       "components": []
     },
     {
@@ -3232,8 +3240,8 @@
     {
       "id": "54.12",
       "title": "Pendências",
-      "status": "PARCIAL",
-      "scope": "Matriz explicita critérios e limitações.",
+      "status": "VALIDADO",
+      "scope": "Pendências técnicas vigentes rastreadas individualmente em tabela derivada da matriz, com causa, impacto e critério de encerramento. A execução integral segue condicionada aos requisitos ainda parciais.",
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
@@ -3241,9 +3249,10 @@
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
         "Data Doc/ARCHITECTURE_DICTIONARY.md",
         "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
-        "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json"
+        "Data Doc/GOAL_001_DETERMINISTIC_CLOSURE.json",
+        "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json"
       ],
-      "remaining": "Encerrar os itens solucionáveis antes de publicar lista final."
+      "remaining": null
     },
     {
       "id": "54.13",

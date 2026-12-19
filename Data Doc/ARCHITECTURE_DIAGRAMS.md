@@ -120,8 +120,8 @@ flowchart LR
   plugins["Plugins\n(implemented)"]
   cards["Cards Base\n(implemented)"]
   workspace_cards["Workspace Cards\n(implemented)"]
-  task_cards["Rumo Tasks Cards\n(partial)"]
-  market_cards["Rumo Marketplace Cards\n(partial)"]
+  task_cards["Rumo Tasks Cards\n(implemented)"]
+  market_cards["Rumo Marketplace Cards\n(implemented)"]
   record_cards["Record Cards\n(implemented)"]
   olx["Rumo OLX\n(partial)"]
   core --> plugin_sdk
@@ -140,8 +140,8 @@ flowchart LR
   class plugins implemented
   class cards implemented
   class workspace_cards implemented
-  class task_cards partial
-  class market_cards partial
+  class task_cards implemented
+  class market_cards implemented
   class record_cards implemented
   class olx partial
 ```
@@ -154,8 +154,8 @@ flowchart LR
   workspace_cards["Workspace Cards\n(implemented)"]
   cvm["Card Version Manager\n(partial)"]
   card_succession["Sucessão de demandas\n(partial)"]
-  task_cards["Rumo Tasks Cards\n(partial)"]
-  market_cards["Rumo Marketplace Cards\n(partial)"]
+  task_cards["Rumo Tasks Cards\n(implemented)"]
+  market_cards["Rumo Marketplace Cards\n(implemented)"]
   record_cards["Record Cards\n(implemented)"]
   cards --> workspace_cards
   workspace_cards --> cvm
@@ -172,8 +172,8 @@ flowchart LR
   class workspace_cards implemented
   class cvm partial
   class card_succession partial
-  class task_cards partial
-  class market_cards partial
+  class task_cards implemented
+  class market_cards implemented
   class record_cards implemented
 ```
 
@@ -185,7 +185,7 @@ flowchart LR
   cvm["Card Version Manager\n(partial)"]
   psr["Project State Registry\n(implemented)"]
   pce["Project Consistency Engine\n(partial)"]
-  dsr["Desired State Reconciler\n(partial)"]
+  dsr["Desired State Reconciler\n(implemented)"]
   workspace["Workspace\n(implemented)"]
   forge["Forge\n(implemented)"]
   projection["Source Projection\n(implemented)"]
@@ -230,7 +230,7 @@ flowchart LR
   class cvm partial
   class psr implemented
   class pce partial
-  class dsr partial
+  class dsr implemented
   class workspace implemented
   class forge implemented
   class projection implemented
@@ -257,7 +257,7 @@ flowchart LR
   cc["Context Compiler\n(implemented)"]
   manifest["Context Manifest\n(implemented)"]
   bridge["Context Bridge\n(implemented)"]
-  memory["Memory Engine\n(partial)"]
+  memory["Memory Engine\n(implemented)"]
   historical_manifest["Manifestos de revisões anteriores\n(implemented)"]
   oke["Orbita Knowledge Engine\n(partial)"]
   knowledge_records["Registros versionados de conhecimento\n(implemented)"]
@@ -290,7 +290,7 @@ flowchart LR
   class cc implemented
   class manifest implemented
   class bridge implemented
-  class memory partial
+  class memory implemented
   class historical_manifest implemented
   class oke partial
   class knowledge_records implemented
@@ -426,7 +426,7 @@ flowchart LR
   forge["Forge\n(implemented)"]
   orchestrator["Execution Orchestrator\n(partial)"]
   codex["Codex Bridge\n(implemented)"]
-  tools["Local Tool Executor\n(partial)"]
+  tools["Local Tool Executor\n(implemented)"]
   card_dependencies["Cards Dependency Store\n(partial)"]
   dependency_snapshot["Snapshot transitivo de dependências\n(implemented)"]
   workspace_cards --> workspace
@@ -444,7 +444,7 @@ flowchart LR
   class forge implemented
   class orchestrator partial
   class codex implemented
-  class tools partial
+  class tools implemented
   class card_dependencies partial
   class dependency_snapshot implemented
 ```
@@ -454,7 +454,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   orchestrator["Execution Orchestrator\n(partial)"]
-  tools["Local Tool Executor\n(partial)"]
+  tools["Local Tool Executor\n(implemented)"]
   external["Serviços externos\n(implemented)"]
   cc["Context Compiler\n(implemented)"]
   manifest["Context Manifest\n(implemented)"]
@@ -471,7 +471,7 @@ flowchart LR
   classDef partial fill:#fff7d6,stroke:#f5cd47,color:#172b4d
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
   class orchestrator partial
-  class tools partial
+  class tools implemented
   class external implemented
   class cc implemented
   class manifest implemented
@@ -486,14 +486,16 @@ flowchart LR
 flowchart LR
   workspace_cards["Workspace Cards\n(implemented)"]
   forge["Forge\n(implemented)"]
-  tools["Local Tool Executor\n(partial)"]
+  tools["Local Tool Executor\n(implemented)"]
+  mdd["Model-Driven Development\n(implemented)"]
   diff["Diff Analyzer\n(partial)"]
   gate["Integration Gate\n(partial)"]
   plugin_sdk["Plugin SDK / Registry\n(implemented)"]
   projection["Source Projection\n(implemented)"]
   workspace_cards --> forge
   forge --> tools
-  tools --> diff
+  tools --> mdd
+  mdd --> diff
   diff --> gate
   plugin_sdk --> projection
   projection --> diff
@@ -502,7 +504,8 @@ flowchart LR
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
   class workspace_cards implemented
   class forge implemented
-  class tools partial
+  class tools implemented
+  class mdd implemented
   class diff partial
   class gate partial
   class plugin_sdk implemented
@@ -516,7 +519,7 @@ flowchart LR
   diff["Diff Analyzer\n(partial)"]
   validation["Core Validation\n(implemented)"]
   gate["Integration Gate\n(partial)"]
-  git["Git / Releases\n(partial)"]
+  git["Git / Releases\n(implemented)"]
   projection["Source Projection\n(implemented)"]
   products["Product Registry\n(implemented)"]
   evals["Evals de agentes, modelos e contexto\n(partial)"]
@@ -538,7 +541,7 @@ flowchart LR
   class diff partial
   class validation implemented
   class gate partial
-  class git partial
+  class git implemented
   class projection implemented
   class products implemented
   class evals partial
@@ -558,7 +561,7 @@ flowchart LR
   architecture["Architecture Registry\n(partial)"]
   knowledge_record_host["Recuperação de registros no contexto\n(implemented)"]
   ce["Context Engine\n(partial)"]
-  git["Git / Releases\n(partial)"]
+  git["Git / Releases\n(implemented)"]
   manifest["Context Manifest\n(implemented)"]
   tests_evidence["Testes e evidências\n(implemented)"]
   card_dependencies["Cards Dependency Store\n(partial)"]
@@ -600,7 +603,7 @@ flowchart LR
   class architecture partial
   class knowledge_record_host implemented
   class ce partial
-  class git partial
+  class git implemented
   class manifest implemented
   class tests_evidence implemented
   class card_dependencies partial
@@ -635,10 +638,10 @@ flowchart LR
   card_succession["Sucessão de demandas\n(partial)"]
   bridge["Context Bridge\n(implemented)"]
   cc["Context Compiler\n(implemented)"]
-  memory["Memory Engine\n(partial)"]
+  memory["Memory Engine\n(implemented)"]
   discovery_journal["Discovery Journal\n(implemented)"]
   discovery_review["Discovery Review\n(implemented)"]
-  dsr["Desired State Reconciler\n(partial)"]
+  dsr["Desired State Reconciler\n(implemented)"]
   semantic["Semantic Retrieval\n(implemented)"]
   psr["Project State Registry\n(implemented)"]
   kr["Knowledge Reconciliation\n(partial)"]
@@ -699,10 +702,10 @@ flowchart LR
   class card_succession partial
   class bridge implemented
   class cc implemented
-  class memory partial
+  class memory implemented
   class discovery_journal implemented
   class discovery_review implemented
-  class dsr partial
+  class dsr implemented
   class semantic implemented
   class psr implemented
   class kr partial
@@ -722,7 +725,7 @@ flowchart LR
   cvm["Card Version Manager\n(partial)"]
   psr["Project State Registry\n(implemented)"]
   pce["Project Consistency Engine\n(partial)"]
-  dsr["Desired State Reconciler\n(partial)"]
+  dsr["Desired State Reconciler\n(implemented)"]
   pcr["Project Context Registry\n(partial)"]
   ce["Context Engine\n(partial)"]
   hybrid["Hybrid RAG\n(implemented)"]
@@ -731,12 +734,12 @@ flowchart LR
   router["Model Router\n(partial)"]
   budget["Token Budget Manager\n(implemented)"]
   orchestrator["Execution Orchestrator\n(partial)"]
-  tools["Local Tool Executor\n(partial)"]
+  tools["Local Tool Executor\n(implemented)"]
   codex["Codex Bridge\n(implemented)"]
   diff["Diff Analyzer\n(partial)"]
   validation["Core Validation\n(implemented)"]
   gate["Integration Gate\n(partial)"]
-  git["Git / Releases\n(partial)"]
+  git["Git / Releases\n(implemented)"]
   kr["Knowledge Reconciliation\n(partial)"]
   oke["Orbita Knowledge Engine\n(partial)"]
   architecture["Architecture Registry\n(partial)"]
@@ -784,7 +787,7 @@ flowchart LR
   class cvm partial
   class psr implemented
   class pce partial
-  class dsr partial
+  class dsr implemented
   class pcr partial
   class ce partial
   class hybrid implemented
@@ -793,12 +796,12 @@ flowchart LR
   class router partial
   class budget implemented
   class orchestrator partial
-  class tools partial
+  class tools implemented
   class codex implemented
   class diff partial
   class validation implemented
   class gate partial
-  class git partial
+  class git implemented
   class kr partial
   class oke partial
   class architecture partial
@@ -849,9 +852,9 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  git["Git / Releases\n(partial)"]
+  git["Git / Releases\n(implemented)"]
   oke["Orbita Knowledge Engine\n(partial)"]
-  memory["Memory Engine\n(partial)"]
+  memory["Memory Engine\n(implemented)"]
   ce["Context Engine\n(partial)"]
   cc["Context Compiler\n(implemented)"]
   manifest["Context Manifest\n(implemented)"]
@@ -894,9 +897,9 @@ flowchart LR
   classDef implemented fill:#dcfff1,stroke:#22a06b,color:#172b4d
   classDef partial fill:#fff7d6,stroke:#f5cd47,color:#172b4d
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
-  class git partial
+  class git implemented
   class oke partial
-  class memory partial
+  class memory implemented
   class ce partial
   class cc implemented
   class manifest implemented
@@ -984,7 +987,7 @@ flowchart LR
   architecture["Architecture Registry\n(partial)"]
   diff["Diff Analyzer\n(partial)"]
   tests_evidence["Testes e evidências\n(implemented)"]
-  git["Git / Releases\n(partial)"]
+  git["Git / Releases\n(implemented)"]
   knowledge_bank["Banco de conhecimento OKE\n(implemented)"]
   rumo["Rumo\n(implemented)"]
   gastro["Gastro Oceânica\n(implemented)"]
@@ -1008,7 +1011,7 @@ flowchart LR
   class architecture partial
   class diff partial
   class tests_evidence implemented
-  class git partial
+  class git implemented
   class knowledge_bank implemented
   class rumo implemented
   class gastro implemented
@@ -1077,8 +1080,8 @@ flowchart LR
   plugins["Plugins\n(implemented)"]
   cards["Cards Base\n(implemented)"]
   workspace_cards["Workspace Cards\n(implemented)"]
-  task_cards["Rumo Tasks Cards\n(partial)"]
-  market_cards["Rumo Marketplace Cards\n(partial)"]
+  task_cards["Rumo Tasks Cards\n(implemented)"]
+  market_cards["Rumo Marketplace Cards\n(implemented)"]
   olx["Rumo OLX\n(partial)"]
   record_cards["Record Cards\n(implemented)"]
   vault["Vault\n(implemented)"]
@@ -1106,8 +1109,8 @@ flowchart LR
   class plugins implemented
   class cards implemented
   class workspace_cards implemented
-  class task_cards partial
-  class market_cards partial
+  class task_cards implemented
+  class market_cards implemented
   class olx partial
   class record_cards implemented
   class vault implemented
@@ -1124,10 +1127,10 @@ flowchart LR
   rumo_calendar["Calendário Rumo\n(implemented)"]
   rumo_notebooks["Cadernos Rumo\n(implemented)"]
   rumo_planner["Planejador Rumo\n(partial)"]
-  rumo_tasks["Tasks Rumo\n(partial)"]
-  task_cards["Rumo Tasks Cards\n(partial)"]
-  rumo_marketplace["Marketplace Rumo\n(partial)"]
-  market_cards["Rumo Marketplace Cards\n(partial)"]
+  rumo_tasks["Tasks Rumo\n(implemented)"]
+  task_cards["Rumo Tasks Cards\n(implemented)"]
+  rumo_marketplace["Marketplace Rumo\n(implemented)"]
+  market_cards["Rumo Marketplace Cards\n(implemented)"]
   olx["Rumo OLX\n(partial)"]
   operational_agents["Agentes operacionais\n(implemented)"]
   rumo_nutrition["Agente nutricional\n(partial)"]
@@ -1152,10 +1155,10 @@ flowchart LR
   class rumo_calendar implemented
   class rumo_notebooks implemented
   class rumo_planner partial
-  class rumo_tasks partial
-  class task_cards partial
-  class rumo_marketplace partial
-  class market_cards partial
+  class rumo_tasks implemented
+  class task_cards implemented
+  class rumo_marketplace implemented
+  class market_cards implemented
   class olx partial
   class operational_agents implemented
   class rumo_nutrition partial
@@ -1166,7 +1169,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  rumo_marketplace["Marketplace Rumo\n(partial)"]
+  rumo_marketplace["Marketplace Rumo\n(implemented)"]
   olx_controller["Rumo OLX Controller\n(partial)"]
   olx_ledger["Operation Ledger\n(partial)"]
   olx_worker["OLX Worker\n(partial)"]
@@ -1195,7 +1198,7 @@ flowchart LR
   classDef implemented fill:#dcfff1,stroke:#22a06b,color:#172b4d
   classDef partial fill:#fff7d6,stroke:#f5cd47,color:#172b4d
   classDef planned fill:#f1f2f4,stroke:#8590a2,color:#172b4d
-  class rumo_marketplace partial
+  class rumo_marketplace implemented
   class olx_controller partial
   class olx_ledger partial
   class olx_worker partial

@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.174",
+  "version": "1.19.176",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -1806,6 +1806,65 @@
       {
         "source": "src/execution/local-tool-executor.spec.ts",
         "target": "apps/api/src/execution/local-tool-executor.spec.ts"
+      },
+      {
+        "source": "src/generate-web-push-keys.ts",
+        "target": "apps/api/src/generate-web-push-keys.ts",
+        "runtimes": [
+          "dev",
+          "gastro-oceanica",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/plugins/external-project-spider/crawler.ts",
+        "target": "apps/api/src/plugins/external-project-spider/crawler.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/plugins/external-project-spider/secure-web-request.ts",
+        "target": "apps/api/src/plugins/external-project-spider/secure-web-request.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/plugins/external-project-spider/web-workflow.ts",
+        "target": "apps/api/src/plugins/external-project-spider/web-workflow.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/plugins/plugin-settings-boundary.ts",
+        "target": "apps/api/src/plugins/plugin-settings-boundary.ts",
+        "runtimes": [
+          "dev",
+          "gastro-oceanica",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/plugins/plugin-settings-host.ts",
+        "target": "apps/api/src/plugins/plugin-settings-host.ts",
+        "runtimes": [
+          "dev",
+          "gastro-oceanica",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/plugins/plugin-settings-policy.ts",
+        "target": "apps/api/src/plugins/plugin-settings-policy.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
       }
     ]
   }

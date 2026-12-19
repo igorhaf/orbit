@@ -1,11 +1,26 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {planTokenBudget,TokenBudgetTracker,providerUsageCounts,revisionBudgetHistory,providerCapacityFailure} from './token-budget';
+import {planTokenBudget,validateTokenBudget,TokenBudgetTracker,providerUsageCounts,revisionBudgetHistory,providerCapacityFailure} from './token-budget';
 const completion=(input:number,cached:number,output:number)=>({type:'turn.completed',usage:{input_tokens:input,cached_input_tokens:cached,output_tokens:output}});
 test('Token budget rejects excess estimates and invalid policy',()=>{
   assert.throws(()=>planTokenBudget({max_total:99},80,20),/excede/);
   assert.throws(()=>planTokenBudget({max_attempts:0},5,5),/positivo/);
   assert.throws(()=>planTokenBudget({unknown:1},5,5),/inválida/);
+});
+test('stage policy only tightens global limits and remains bound to observed usage',()=>{
+  const policy={max_input:80,max_total:110,stages:{analyze:{max_input:40,max_total:70},'implement-feature':{max_input:200,max_output:25}}};
+  const analysis=planTokenBudget(policy,30,20,undefined,'analyze');
+  assert.equal(analysis.stage,'analyze');assert.equal(analysis.limits.input,40);assert.equal(analysis.limits.total,70);
+  assert.deepEqual(validateTokenBudget(analysis),analysis);
+  assert.throws(()=>planTokenBudget(policy,41,20,undefined,'analyze'),/excede/);
+  assert.throws(()=>planTokenBudget(policy,81,20,undefined,'implement-feature'),/excede/);
+  assert.throws(()=>planTokenBudget(policy,30,26,undefined,'implement-feature'),/excede/);
+  assert.throws(()=>planTokenBudget(policy,30,20),/Etapa/);
+  assert.throws(()=>planTokenBudget({stages:{unknown:{max_total:50}}},10,10,undefined,'analyze'),/etapa/);
+  assert.throws(()=>validateTokenBudget({...analysis,stage:'unknown'}),/Etapa/);
+  const tracker=new TokenBudgetTracker(analysis);tracker.consume(completion(45,0,5));
+  assert.equal(tracker.receipt().budgetStatus,'exceeded');assert.equal(tracker.receipt().plan?.stage,'analyze');
+  assert.equal(planTokenBudget({},10,10).stage,undefined);
 });
 test('Provider usage remains unknown until measured, and accumulates distinct turns',()=>{
   const tracker=new TokenBudgetTracker(planTokenBudget({max_total:100},30,20));

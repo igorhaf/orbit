@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.4.159",
+  "version": "1.4.160",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -664,6 +664,46 @@
       {
         "source": "src/lib/access-styles.ts",
         "target": "apps/web/lib/access-styles.ts"
+      },
+      {
+        "source": "src/public/push-worker.js",
+        "target": "apps/web/public/push-worker.js"
+      },
+      {
+        "source": "src/app/auth/[mode]/page.tsx",
+        "target": "apps/web/app/auth/[mode]/page.tsx",
+        "runtimes": [
+          "dev",
+          "gastro-oceanica",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/app/auth/social/callback/page.tsx",
+        "target": "apps/web/app/auth/social/callback/page.tsx",
+        "runtimes": [
+          "dev",
+          "gastro-oceanica",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/components/calendar-integrations.tsx",
+        "target": "apps/web/components/calendar-integrations.tsx",
+        "runtimes": [
+          "dev",
+          "gastro-oceanica",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/app/calendar/page.tsx",
+        "target": "apps/web/app/calendar/page.tsx",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
       }
     ]
   }

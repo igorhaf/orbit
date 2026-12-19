@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.174",
-      "integrity": "32a67198c02182d62e2223bd71c9f13d09e1f9531b046695fccc34f47f63b77b",
+      "version": "1.19.176",
+      "integrity": "3fb5bb26950bfa3ebf850e41a7301c37f22a9e8a859f8c534d25dd4e898c72b2",
       "files": {
         "apps/api/dev-watch-core.mjs": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
         "apps/api/sql/migrations/318_private_service_nonces.sql": "99e6d7c29c919b12a6bcee85bfec36dda5592ae2b9c3c3e555150758496fc167",
@@ -178,7 +178,7 @@
         "apps/api/src/execution/execution.controller.spec.ts": "7f8eadaaf8da52750b12d6a7eb8d9906525070f96ae68ad7c9ac307837d5e91d",
         "apps/api/src/execution/execution.controller.ts": "32f80d5a4ff9b32a2fa1f17547b4f4537c4b6c2ca46f2aaf77f260828e704dc6",
         "apps/api/src/execution/execution.integration.spec.ts": "71eff010b5e65d57c881cb5ac05bd426bde78f73d7db88db6631e317839b6cf3",
-        "apps/api/src/execution/execution.service.ts": "2e7a621c6b80864b9be86992af7aed60ed3a18e439f16d13fb82cff8bac2b765",
+        "apps/api/src/execution/execution.service.ts": "088460129a39ac3103d1a3af69bc5b2741bb39fe6e97a81668ad2a127658ecca",
         "apps/api/src/execution/execution.spec.ts": "1434a3e209df44d3285f6ea56b551de405225c0ee3b384d506ae49bd570c4c8e",
         "apps/api/src/execution/file-scope.spec.ts": "2f42126992b6902d58a96a520e5fbad66172574c355d273322e81af881ba77d7",
         "apps/api/src/execution/file-scope.ts": "9e303ed1f6cadb479faa4f15e0a18b9839dc1a2d8236b9839814273b328446f0",
@@ -414,8 +414,8 @@
         "apps/api/src/execution/agent-resolution.spec.ts": "02bad8f7c7304c4e73e13afbe5dfe2858bc2b4a2619a61acb41d95a37d0f7867",
         "apps/api/src/execution/model-router.ts": "aeb36ea2c02617346525159dbdc41e25416f1a798f0b92812e2f6600db5f6c7c",
         "apps/api/src/execution/model-router.spec.ts": "4692b04da6c2326ea50c7034dc652a3be82fc6d9e5b6a58377d35bb350757103",
-        "apps/api/src/execution/token-budget.ts": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c",
-        "apps/api/src/execution/token-budget.spec.ts": "708f15946942922236e7fed54b4f298999d95ecd5b024f7232f0da6541114b68",
+        "apps/api/src/execution/token-budget.ts": "10d966cc4f7f8c740af5e52ebf1b4b842fc702dd712d8cb2fb36e17c86d4988b",
+        "apps/api/src/execution/token-budget.spec.ts": "fec0c4b5f546645389a593314243bddd974eab3a79e9d320c5ee8c0f5a929a1f",
         "apps/api/src/plugins/ai/agent-suggestion.ts": "c6f91210692b1af7d32eca6a56c6de75a39e46774432e0220c953415afbf5b8a",
         "apps/api/src/plugins/ai/agent-suggestion.spec.ts": "45abc80d6394981650492857022bf6ee36b0c5f5684394f4d8e36a8417c714ba",
         "apps/api/src/plugins/card-impact-policy.ts": "af0a1b0edb53efd3ce9335d30764b70d0fb0e9444adb79808d48ee51ff7c97fd",
@@ -429,15 +429,18 @@
         "apps/api/src/execution/host-adapters.ts": "880c708241cb23a2d41500dace966efce31eb784e5dac1d9c1db807b68900ce8",
         "apps/api/src/execution/host-operations.ts": "ab6c5c83987cdb8a9f436d658807314302c7378973f7712947c9428bd83cb10b",
         "apps/api/src/execution/local-tool-contract.ts": "6fe8a16d0dbd325b62663c7935962edaa034253f0033365e5d9fcca58a291310",
-        "apps/api/src/execution/local-tool-executor.ts": "deea098877a3a6017055f62cb47f7d2722210c3f76fccd55270dd7c546ef62ad",
+        "apps/api/src/execution/local-tool-executor.ts": "6948d53260989a2d2cb34975fd0634edc2ffdce816228189837390e29db2ae91",
         "apps/api/src/plugins/local-tools.plugin.ts": "2515ed40731a6d3d039bd1d45d045feebaab2cd0b95390a489eb5cd95553f728",
-        "apps/api/src/execution/local-tool-executor.spec.ts": "756bddd71e4b9f71cc24e411b450fc0d7227209af4b9aad7d199c90b3cfef5c5"
+        "apps/api/src/execution/local-tool-executor.spec.ts": "756bddd71e4b9f71cc24e411b450fc0d7227209af4b9aad7d199c90b3cfef5c5",
+        "apps/api/src/generate-web-push-keys.ts": "42dbfd35273b84abf5929564a3d2eff5e23556917bcacff9f7bbb5777a4adf4f",
+        "apps/api/src/plugins/plugin-settings-boundary.ts": "88ce18286b9ebef2f3e2b7540ac28fc0618bbaf60ab67b309d2e78646bdb1c68",
+        "apps/api/src/plugins/plugin-settings-host.ts": "a07a94f99a3f9b1a6d855d971da462ef76030110fb1492c03f3a8cbc0fa64d7e"
       }
     },
     {
       "id": "@orbit/ui-source",
-      "version": "1.4.159",
-      "integrity": "2c628bc6943c43094328ce3ee6a7f715b61b158539c5aad49504af0f52b2c5fe",
+      "version": "1.4.160",
+      "integrity": "6eeafdc13ad253c4b24f87e8f8477f557cdda69e97a8f04b4850cf2f8e51987d",
       "files": {
         "apps/web/app/board/[id]/print/page.tsx": "7803adacf4e63de3eb6b845ab419613ae4409e2be0d0f3494fd541f6d64359f9",
         "apps/web/app/card-types/page.tsx": "2bd0a6ceed95c93152723f2fe80c8f144e599bc4be4cb5c6952553bca5c127f7",
@@ -571,7 +574,11 @@
         "apps/web/lib/shared-host-flows.spec.ts": "88565a8796d4e34d3640e91649f3bfd4db45426ba9cd9dd7315eda7c4e394766",
         "apps/web/components/product-operations-panel.tsx": "ceb976a7262256b62aa01fc38599bbba13541e969bb8a67f50b03798bcbf2b11",
         "apps/web/components/avatar.tsx": "b5a194ca9b27069752a93d362835a0ae7393bbd91661f96cc52609f8d6eba34d",
-        "apps/web/lib/access-styles.ts": "562536237609fcb585d2d783914246086b6735b6db0c32aec1ca82efdc3ff2c3"
+        "apps/web/lib/access-styles.ts": "562536237609fcb585d2d783914246086b6735b6db0c32aec1ca82efdc3ff2c3",
+        "apps/web/public/push-worker.js": "8876e861a9387ef34e28bc3452b7b406a95b418a1765ce7136dade6140a4d13e",
+        "apps/web/app/auth/[mode]/page.tsx": "83a095eece9bccacf10790eca071b3b4ff7048e2e62239252ce005f2a0e25250",
+        "apps/web/app/auth/social/callback/page.tsx": "18ba3dd129e126bcf23f064a0cbf8b7088fcc1cdfe02e7f35d91bc1271732cf9",
+        "apps/web/components/calendar-integrations.tsx": "e2db624e497f8cad82c753b0932e50b8d6156650f1179a9958d73120f27633f9"
       }
     },
     {
@@ -622,15 +629,15 @@
     },
     {
       "id": "@orbit/prompts-source",
-      "version": "1.0.20",
-      "integrity": "08a7339076b6c7ca310d58b2fdbaffa1541ae65baf926e78282ebdc72a66062a",
+      "version": "1.0.21",
+      "integrity": "f4d0f5588ac5d43a1fbabed88d1c7445cf524dc371c118f29a9b99f9bcf4f47c",
       "files": {
         "apps/api/src/plugins/prompts/agent-selection.ts": "c352a50fc7fa4400f5723ebb408c9e92793f6f07bd7adb452880ac8ff998e0cf",
         "apps/api/src/plugins/prompts/agent-selection.spec.ts": "a5bdcb89a8dcc704ea44ec3cb1a84bce693350c00c581eeae3d4617186a4faf5",
         "apps/api/src/plugins/prompts/card-prompt-material.ts": "6e5388399242dd89ebec890abb8c5e38bb1dcb2669057d61cb7dedab1a8dcd92",
         "apps/api/src/plugins/prompts/card-prompt-material.spec.ts": "a95d771718a27b32c810d69a085b1a2f9c98960bb26fee2f6625cc45dfa1a3d7",
-        "apps/api/src/plugins/prompts/operational-agents.ts": "1bfe9bfe5a6481fe4f4c6c4333d6bfebdfbca9e53fea52963f50605d6ee356f5",
-        "apps/api/src/plugins/prompts/operational-agents.spec.ts": "1f1e88d02be0f890b67950748196bca3277c00ab018cf92aa0a80b5a7848546e"
+        "apps/api/src/plugins/prompts/operational-agents.ts": "e40e35107f02a9ecdec3d97cd9342d7ca5f1e3735c7f592893d7e59bae6b57d8",
+        "apps/api/src/plugins/prompts/operational-agents.spec.ts": "b0969f94cab33a2c82946f6ed1c427fb1fa4b29a2f42f2c32561b0596508ed97"
       }
     }
   ]

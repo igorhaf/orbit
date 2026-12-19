@@ -124,7 +124,7 @@ export async function localDependencyInventory(input:PluginExecutionContext|unde
   return observedTool('dependency-inventory',{path},async onExit=>{
     const result=await runOrbitCli(scope,['catalog','--dependencies','--path',await cliPath(scope,path)],onExit);
     const neighborhood=result.neighborhood as Record<string,unknown>;
-    return {sourceFingerprint:result.sourceFingerprint,scan:result.scan,node:neighborhood.node,outgoingCount:neighborhood.outgoingCount,incomingCount:neighborhood.incomingCount,outgoing:sample(neighborhood.outgoing,20),incoming:sample(neighborhood.incoming,20),publicDeclarations:sample(neighborhood.publicDeclarations,20),unresolved:sample(neighborhood.unresolved,20)};
+    return {sourceFingerprint:result.sourceFingerprint,scan:result.scan,node:neighborhood.node,outgoingCount:neighborhood.outgoingCount,incomingCount:neighborhood.incomingCount,outgoing:sample(neighborhood.outgoing,20),incoming:sample(neighborhood.incoming,20),publicDeclarations:sample(neighborhood.publicDeclarations,20),unresolved:sample(neighborhood.unresolved,20),duplicateCopies:sample(neighborhood.duplicateCopies,20)};
   });
 }
 export async function localCoveragePlan(input:PluginExecutionContext|undefined,matrix:unknown,classification:unknown,coverageScope?:unknown){
