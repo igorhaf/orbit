@@ -112,3 +112,26 @@ export function collectKnowledgeRecords(root, runtimes, observeSource, includeHi
   }
   return records;
 }
+
+/** Group stale sources by both revisions so records can share one evidence review. */
+export function planKnowledgeReview(records,limit=100){
+  if(!Number.isSafeInteger(limit)||limit<1||limit>1000)throw new Error('Knowledge review limit must be between 1 and 1000.');
+  const groups=new Map(),pending=[];
+  let sourceReferences=0,current=0;
+  for(const item of records){
+    if(item.status==='current'){current++;continue;}
+    if(item.status!=='stale')continue;
+    const {runtime,key,revision,digest:recordDigest}=item.record,reference=`${runtime}/${key}`,ids=new Set();
+    const changes=item.sourceObservations.filter(source=>source.status!=='current');
+    for(const source of changes){
+      const identity=JSON.stringify([source.path,source.expectedHash,source.observedHash??null,source.status]);
+      const group=groups.get(identity)??{id:digest(identity),path:source.path,expectedHash:source.expectedHash,observedHash:source.observedHash??null,status:source.status,records:new Set()};
+      if(!group.records.has(reference))sourceReferences++;
+      group.records.add(reference);groups.set(identity,group);ids.add(group.id);
+    }
+    pending.push({reference,revision,digest:recordDigest,path:item.path,groups:[...ids].sort()});
+  }
+  const ordered=[...groups.values()].map(group=>({...group,records:[...group.records].sort()})).sort((a,b)=>b.records.length-a.records.length||a.path.localeCompare(b.path)||a.id.localeCompare(b.id));
+  pending.sort((a,b)=>a.reference.localeCompare(b.reference));
+  return {schemaVersion:1,operation:'knowledge-review-plan',readOnly:true,summary:{current,stale:pending.length,sourceReferences,uniqueReviewGroups:ordered.length,avoidedRepeatedSourceReviews:sourceReferences-ordered.length,unavailableGroups:ordered.filter(group=>group.status==='unavailable').length},groups:ordered.slice(0,limit),records:pending.slice(0,limit),groupsTruncated:ordered.length>limit,recordsTruncated:pending.length>limit,limitations:['groups identify equivalent source changes; each affected knowledge record still requires review','missing or unavailable sources do not authorize reconciliation']};
+}

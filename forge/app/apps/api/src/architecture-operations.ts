@@ -69,7 +69,7 @@ export const localToolReceiptsCte=`local_tool_receipts AS MATERIALIZED (
     SELECT 'workspace'::text,source_run_id,source_card_id,source_project_id,card_revision,input->>'agent',finished_at,output FROM workspace_codex_runs WHERE finished_at>=${since}
   ) r CROSS JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(r.output->'outputs')='array' THEN r.output->'outputs' ELSE '[]'::jsonb END) WITH ORDINALITY o(item,ordinality)
   WHERE o.item->>'type'='local-tool' AND o.item #>> '{value,schemaVersion}'='1' AND o.item #>> '{value,status}' IN ('completed','failed')
-    AND o.item #>> '{value,tool}' IN ('inspect-file','git-status','git-diff-summary','dependency-inventory','coverage-plan','efficiency','validation-plan','validation-run','template-plan')
+    AND o.item #>> '{value,tool}' IN ('inspect-file','git-status','git-diff-summary','dependency-inventory','coverage-plan','knowledge-review-plan','efficiency','validation-plan','validation-run','template-plan')
     AND o.item #>> '{value,durationMs}' ~ '^[0-9]{1,9}$' AND o.item #>> '{value,inputBytes}' ~ '^[0-9]{1,5}$' AND o.item #>> '{value,resultBytes}' ~ '^[0-9]{1,5}$'
 )`;
 export const localToolEventsSql=`SELECT id,'tools','local_tool_'||tool,CASE WHEN status='completed' THEN 'success' ELSE 'failed' END,card_id,run_id,project_id,card_revision,agent,NULL::text,NULL::text,finished_at,duration_ms,NULL::int,exit_code,NULL::uuid,product FROM local_tool_receipts`;

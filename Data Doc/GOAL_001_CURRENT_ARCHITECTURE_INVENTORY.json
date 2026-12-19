@@ -8,7 +8,7 @@
     "parsed": 777,
     "reused": 1778
   },
-  "sourceFingerprint": "a06c9b0ef1a6dd3ac5dab81c7feacc4f3428d57954c9d3d8430568ee448d7f02",
+  "sourceFingerprint": "a4bea56d4dd4f05b0cdfa846b9a2be21277850eacee94d321bd4ae42fc975917",
   "nodes": 4100,
   "edges": 9984,
   "edgeCounts": {
@@ -706,7 +706,7 @@
       "files": 2555,
       "parsed": 777
     },
-    "declarations": 12151,
+    "declarations": 12157,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3336,
@@ -1018,7 +1018,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1573,
+        "declarations": 1574,
         "types": 389,
         "routes": 300,
         "schemaDeclarations": 0,
@@ -2566,7 +2566,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 25,
+        "declarations": 26,
         "types": 1,
         "routes": 0,
         "schemaDeclarations": 5,
@@ -3548,7 +3548,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2431,
+        "declarations": 2432,
         "types": 573,
         "routes": 485,
         "schemaDeclarations": 771,
@@ -3814,7 +3814,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2461,
+        "declarations": 2462,
         "types": 583,
         "routes": 500,
         "schemaDeclarations": 770,
@@ -4985,7 +4985,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2181,
+        "declarations": 2182,
         "types": 582,
         "routes": 316,
         "schemaDeclarations": 182,
@@ -6295,7 +6295,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 25,
+        "declarations": 26,
         "types": 9,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -12581,7 +12581,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 24,
+        "declarations": 25,
         "types": 2,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -12615,7 +12615,7 @@
             "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
             "kind": "type",
             "name": "LocalToolResult",
-            "line": 31
+            "line": 32
           }
         ],
         "routeSample": [],
@@ -12654,7 +12654,7 @@
           {
             "runtime": "dev",
             "id": "local-tools",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "path": "forge/app/apps/api/src/plugins/local-tools.plugin.ts",
             "canonicalSource": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
             "dependencies": [
@@ -12743,7 +12743,7 @@
                 "outputSchema": false
               },
               {
-                "id": "validation-plan",
+                "id": "knowledge-review-plan",
                 "permissions": [
                   "filesystem.read",
                   "process.execute"
@@ -12755,14 +12755,13 @@
                 "outputSchema": false
               },
               {
-                "id": "validation-run",
+                "id": "validation-plan",
                 "permissions": [
                   "filesystem.read",
-                  "filesystem.write",
                   "process.execute"
                 ],
                 "requiredCapabilities": [
-                  "validate"
+                  "analyze"
                 ],
                 "inputSchema": true,
                 "outputSchema": false
@@ -13613,7 +13612,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 12,
+        "declarations": 13,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -13729,7 +13728,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 7,
+        "declarations": 8,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -14090,7 +14089,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 1,
       "publicContracts": {
-        "declarations": 10,
+        "declarations": 11,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -15016,7 +15015,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2373,
+        "declarations": 2374,
         "types": 560,
         "routes": 490,
         "schemaDeclarations": 763,
@@ -15270,7 +15269,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2540,
+        "declarations": 2541,
         "types": 602,
         "routes": 544,
         "schemaDeclarations": 847,
@@ -17240,7 +17239,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2003,
+        "declarations": 2004,
         "types": 460,
         "routes": 500,
         "schemaDeclarations": 0,
@@ -17485,7 +17484,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1953,
+        "declarations": 1954,
         "types": 443,
         "routes": 490,
         "schemaDeclarations": 0,
@@ -17847,7 +17846,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2024,
+        "declarations": 2025,
         "types": 457,
         "routes": 485,
         "schemaDeclarations": 0,
@@ -20175,7 +20174,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2057,
+        "declarations": 2058,
         "types": 464,
         "routes": 485,
         "schemaDeclarations": 0,
@@ -24528,14 +24527,14 @@
   "cycleGate": "passed",
   "boundaryGate": "passed",
   "ok": true,
-  "capturedAt": "2026-12-19T01:16:55.985703+00:00",
-  "baseline": "dbd61f7e5f5f0f2fa7a1957fec07180bac272f14",
+  "capturedAt": "2026-12-19T01:33:23.677276+00:00",
+  "baseline": "beb9c660c48a82d81ef4338cea9de965cb66b1d2",
   "validation": {
     "cycleGate": "passed",
     "boundaryGate": "passed",
     "sharedProjection": "passed",
-    "toolingTests": "24 passed, 0 failed",
-    "reviewEvidence": "Data Doc/GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json"
+    "pluginCompatibility": "passed",
+    "reviewPlanner": "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json"
   },
   "knownLimitations": [],
   "evidenceSources": [],

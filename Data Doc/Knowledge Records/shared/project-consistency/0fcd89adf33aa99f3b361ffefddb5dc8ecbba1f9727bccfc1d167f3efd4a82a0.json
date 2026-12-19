@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "project-consistency",
+  "revision": 6,
+  "previousDigest": "8f79509289fdae2ee0ebd8cfb93bf429d883e01879e486e03f0064021884f864",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T01:35:03.874Z",
+  "contentHash": "ded2dd607d0ec47bc541ec6ee1a7edd829af111ac3fc4f34779fc4bac13bbb75",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-kp-shared-project-consistency",
+    "mode": "implementation",
+    "reviewFingerprint": "d3a84e1dd6e6036e9c5f9575af18ff6305dd3653b62e05e1dcd124830701b796",
+    "reviewedAt": "2026-12-19T01:35:03.826Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "19335f1f9cddbb45bd0128fdd6755667debf914df7692d103fac7310f2d27863",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "a92da653bf00e0310bf6224642a0483fafae49d7800f86e4ee66d10dfeb8af56",
+    "checks": [
+      {
+        "id": "277795d4-5532-4f0c-a7b4-0e3d5877ad7c",
+        "evidenceHash": "24dfff75e34890c34346f6e7dabdc653b6d8254b26926ea9eaf8d2bb454ab14c",
+        "executedAt": "2026-12-19T01:35:03.822Z",
+        "sourceFingerprint": "6d8e6fb073526d9bb6500d6e26f84fc622b04264f88b6bbfcd6f7c2c40381f63",
+        "status": "passed"
+      }
+    ],
+    "commit": "beb9c660c48a82d81ef4338cea9de965cb66b1d2",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/consistency.mjs",
+      "hash": "6c30715af3341aae99e08ee7774ac439402cb16d36a4c508225a633bce20206d",
+      "previousHash": "6c30715af3341aae99e08ee7774ac439402cb16d36a4c508225a633bce20206d",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/desired-state.mjs",
+      "hash": "c9429858c53ccca778cddf7f65be4222c956b5c7480cb320668e6d8eca780251",
+      "previousHash": "c9429858c53ccca778cddf7f65be4222c956b5c7480cb320668e6d8eca780251",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/integration-gate.mjs",
+      "hash": "11101af0a8e5c405b7a0d25eba4249a4b1ce85d76ca3bc7798b43cc64140a04a",
+      "previousHash": "11101af0a8e5c405b7a0d25eba4249a4b1ce85d76ca3bc7798b43cc64140a04a",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge-impact.mjs",
+      "hash": "b36ab0d404498b5f7ecccd275f3fd0a8cf91173f0ec2acd8ee5ed9090dac0c49",
+      "previousHash": "36af8f48e2c8687b658dd8299c425ecfd112600448f99c2916c7376c0553245b",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge-reconciliation.mjs",
+      "hash": "ba6bf02d89fb7d8b8871212e60d41c77b6a85038ff1122f19ad4b1112d05c2d6",
+      "previousHash": "b001c55f5308dfc87b3442e9c0d811e67fd45860b3448a495c0148c2fbb426eb",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+      "hash": "7d5acd7f67d7cb1c8363deb1f656790f92f2b27062a45c28ced694ce08c3ff8b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
+      "hash": "0836caa114deee7212dbe34f0ac4c80232eafe74f41fd20ddc18f8ce89b5eba2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LAYER_PUBLICATION_EVIDENCE.json",
+      "hash": "9e48e71ae5a67fb343b2a61a2e9406af77bec117fabe1ccfcf2db0aa08bb2def"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
+      "hash": "56c321a710dfefe15a63379314e5035ed29f6ab7132c6b5c7e13f83e7c3c750b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json",
+      "hash": "b450927016389596640290ef202b5bd78cd0a84d0e707405ba33ff8b5f9b43e4"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "PCE observa fontes, relações e dependências de registros revisados; DSR distingue divergências por autoridade e estado, e Integration Gate revalida os requisitos de conhecimento antes da promoção. O inventário atualizado inclui dependências de referência estática com ambiguidades explícitas. As provas históricas de convergência do DSR e candidato Gate não implicam uma nova promoção.",
+    "A comparação e o recibo de impacto de conhecimento estão em módulo somente leitura compartilhado pelo PCE e pelo catálogo; a API anterior é reexportada. Os ciclos estruturais entre os módulos de ferramentas foram resolvidos.",
+    "Na conferência de publicação, foram removidas exclusivamente linhas em branco finais do módulo de impacto. A identidade dos bytes restantes foi verificada e a auditoria confirmou zero ciclos estruturais.",
+    "DA e PCE reconhecem a proveniência declarada do modelo de domínio, propagam impacto para os artefatos gerados e consumidores estáticos e sinalizam hashes divergentes para análise. A fixture confirma seleção localizada, e a revisão semântica permanece explícita.",
+    "O planejador de revisão OKE agrupa fontes obsoletas por caminho e hashes esperados/observados, mantém versões de referência distintas e retorna apenas metadados. Na observação equivalem 45 referências a 11 revisões de fonte e 775.710 bytes de inventário a 18.145 bytes de plano integral. A ação foi executada por Card técnico sem modelo, com recibo OAM observado e configuração da fixture restaurada.",
+    "A revisão 5 (8f79509289fdae2ee0ebd8cfb93bf429d883e01879e486e03f0064021884f864) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "0fcd89adf33aa99f3b361ffefddb5dc8ecbba1f9727bccfc1d167f3efd4a82a0"
+}

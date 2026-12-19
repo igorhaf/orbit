@@ -7,7 +7,7 @@ import knowledgeContract from '../../packages/orbit-core/src/execution/knowledge
 import { execFileSync, spawn } from 'node:child_process';
 import { accessSync, constants, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync, openSync, closeSync } from 'node:fs';
 import { delimiter, dirname, extname, isAbsolute, relative, resolve, sep } from 'node:path';
-import { recordRoot, recordDirectory, readRecordHistory, buildKnowledgeRecord, persistKnowledgeRecord, collectKnowledgeRecords } from './knowledge-reconciliation.mjs';
+import { recordRoot, recordDirectory, readRecordHistory, buildKnowledgeRecord, persistKnowledgeRecord, collectKnowledgeRecords, planKnowledgeReview } from './knowledge-reconciliation.mjs';
 import { syncKnowledgeBank, openKnowledgeBank, rankKnowledgeBank, knowledgeBankStatus, knowledgeScopeSignature, knowledgeBankDocuments } from './knowledge-bank.mjs';
 
 const SCHEMA = 1;
@@ -884,6 +884,11 @@ export async function execute(command, args, context) {
     const observations={};
     const records=scopedKnowledgeRecords(options,context,options.history===true,observations);
     return {schemaVersion:1,operation:'knowledge-records',records,observations};
+  }
+  if(action==='review-plan'){
+    if(options._.length!==1||Object.keys(options).some(key=>!['_','runtime','all','limit'].includes(key))||options.all!==undefined&&options.all!==true||options.all===true&&options.runtime!==undefined)throw new Error('Use knowledge review-plan [--runtime id|--all] [--limit n].');
+    const observations={},records=scopedKnowledgeRecords(options,context,false,observations);
+    return {...planKnowledgeReview(records,Number(scalar(options,'limit','100'))),scope:options.all===true?'all':runtimeOption(options,context.config),observations};
   }
   throw new Error(`Unknown knowledge action: ${action}`);
 }

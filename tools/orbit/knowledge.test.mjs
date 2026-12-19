@@ -8,9 +8,20 @@ import { syncBuiltinESMExports } from 'node:module';
 import test from 'node:test';
 import { execute, importVerificationChecks } from './knowledge.mjs';
 import { createHash } from 'node:crypto';
-import { buildKnowledgeRecord, persistKnowledgeRecord } from './knowledge-reconciliation.mjs';
+import { buildKnowledgeRecord, persistKnowledgeRecord, planKnowledgeReview } from './knowledge-reconciliation.mjs';
 
 const projectRuntimes = JSON.parse(readFileSync(new URL('../../orbit.workspace.json', import.meta.url), 'utf8')).runtimes;
+
+test('review planning shares identical source changes while preserving distinct baselines',()=>{
+  const change={path:'tools/orbit/example.mjs',expectedHash:'a'.repeat(64),observedHash:'b'.repeat(64),status:'changed'};
+  const record=(key,changes)=>({record:{runtime:'shared',key,revision:1,digest:'c'.repeat(64),statements:['private statement']},path:`Data Doc/Knowledge Records/shared/${key}/record.json`,status:'stale',sourceObservations:changes});
+  const first=record('first',[change,change]),second=record('second',[change,{...change,expectedHash:'d'.repeat(64)}]),third=record('third',[{...change,path:'tools/orbit/missing.mjs',observedHash:null,status:'unavailable'}]);
+  const plan=planKnowledgeReview([first,second,third],1);
+  assert.deepEqual(plan.summary,{current:0,stale:3,sourceReferences:4,uniqueReviewGroups:3,avoidedRepeatedSourceReviews:1,unavailableGroups:1});
+  assert.deepEqual(plan.groups[0].records,['shared/first','shared/second']);
+  assert.equal(plan.groupsTruncated,true);assert.equal(plan.recordsTruncated,true);
+  assert.doesNotMatch(JSON.stringify(plan),/private statement/);
+});
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'orbit-knowledge-'));
@@ -140,6 +151,11 @@ test('knowledge reconciliation requires reviewed evidence, preserves history and
   context.put(source, 'export const revision = 3;');
   assert.equal((await query('moonstone')).results.length, 0);
   assert.equal((await execute('knowledge', ['records', '--runtime', 'dev'], context)).records[0].status, 'stale');
+  const reviewPlan=await execute('knowledge',['review-plan','--runtime','dev'],context);
+  assert.equal(reviewPlan.summary.stale,1);assert.equal(reviewPlan.summary.uniqueReviewGroups,1);
+  assert.equal(reviewPlan.groups[0].path,source);assert.equal(reviewPlan.records[0].reference,'dev/contract-revision');
+  assert.doesNotMatch(JSON.stringify(reviewPlan),/moonstone/i);
+  await assert.rejects(execute('knowledge',['review-plan','--all','--history'],context),/review-plan/);
   await assert.rejects(reconcile('first-knowledge', baseline, ['--write']), /completed delivery/);
   await prepare('second-knowledge', 'Emerald reconciliation decision.');
   await review('second-knowledge');

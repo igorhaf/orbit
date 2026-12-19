@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.177. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.179. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -288,10 +288,10 @@ Rotas de propriedade declarada observadas 4; exemplos DELETE /boards/:id/labels/
 
 ## local-tools · Ferramentas locais
 
-Versão 1.0.0 · active. Operações determinísticas autorizadas de engenharia e inspeção.
+Versão 1.1.0 · active. Operações determinísticas autorizadas de engenharia e inspeção.
 Dependências filesystem.  Fonte forge/app/apps/api/src/plugins/local-tools.plugin.ts:4.
 Capacidades Inspeção de fontes (inspect) [filesystem.read]; Análise determinística (analyze) [filesystem.read, process.execute]; Executar validação (validate) [filesystem.read, filesystem.write, process.execute].
-Ações Inspecionar arquivo (inspect-file) [filesystem.read]; Estado Git (git-status) [filesystem.read, process.execute]; Resumo do diff Git (git-diff-summary) [filesystem.read, process.execute]; Inventário de dependências (dependency-inventory) [filesystem.read, process.execute]; Planejar cobertura (coverage-plan) [filesystem.read, process.execute]; Comparar eficiência (efficiency) [filesystem.read, process.execute]; Planejar validação (validation-plan) [filesystem.read, process.execute]; Executar validação selecionada (validation-run) [filesystem.read, filesystem.write, process.execute]; Planejar geração por template (template-plan) [filesystem.read, process.execute].
+Ações Inspecionar arquivo (inspect-file) [filesystem.read]; Estado Git (git-status) [filesystem.read, process.execute]; Resumo do diff Git (git-diff-summary) [filesystem.read, process.execute]; Inventário de dependências (dependency-inventory) [filesystem.read, process.execute]; Planejar cobertura (coverage-plan) [filesystem.read, process.execute]; Comparar eficiência (efficiency) [filesystem.read, process.execute]; Planejar revisão de conhecimento (knowledge-review-plan) [filesystem.read, process.execute]; Planejar validação (validation-plan) [filesystem.read, process.execute]; Executar validação selecionada (validation-run) [filesystem.read, filesystem.write, process.execute]; Planejar geração por template (template-plan) [filesystem.read, process.execute].
 
 ## microsoft_teams · Microsoft Teams
 
@@ -548,7 +548,7 @@ O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados,
 
 ### ferramentas-locais-deterministicas
 
-O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas e cópias equivalentes. Fontes packages/orbit-core/src/plugins/local-tools.plugin.ts:4; packages/orbit-core/src/execution/local-tool-contract.ts:15; packages/orbit-core/src/execution/local-tool-executor.ts:33; packages/orbit-core/src/execution/execution.service.ts:1048; forge/app/apps/api/src/architecture-operations.ts:61.
+O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. Fontes packages/orbit-core/src/plugins/local-tools.plugin.ts:4; packages/orbit-core/src/execution/local-tool-contract.ts:15; packages/orbit-core/src/execution/local-tool-executor.ts:33; packages/orbit-core/src/execution/execution.service.ts:1048; forge/app/apps/api/src/architecture-operations.ts:61.
 
 ### memoria-operacional-versionada
 

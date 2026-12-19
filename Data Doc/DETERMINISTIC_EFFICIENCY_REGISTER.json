@@ -422,6 +422,28 @@
       "evidence": [
         "Data Doc/GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "oke-compact-source-review-inventory",
+      "scope": "Status de revisão e identidade de registros em uma mesma observação de 29 registros OKE, 23 obsoletos, com plano integral de grupos de fonte sem declarações completas.",
+      "unit": "bytes",
+      "basis": "deterministic-count",
+      "before": 775710,
+      "after": 18145,
+      "evidence": [
+        "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "oke-shared-stale-source-review-groups",
+      "scope": "Referências obsoletas de fontes por registro e agrupamento por caminho e hashes esperados/observados na mesma revisão, sem unir baselines distintas.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 45,
+      "after": 11,
+      "evidence": [
+        "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json"
+      ]
     }
   ]
 }

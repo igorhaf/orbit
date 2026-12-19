@@ -20,7 +20,7 @@ function input(root:string,permissions=['filesystem.read','process.execute']):Ex
 
 test('local tool broker discovers authorized actions while preserving product runtime restrictions',()=>{
  const active=registry();const tool=active.discover(['filesystem.read','process.execute']).find(plugin=>plugin.id==='local-tools');
- assert.equal(tool?.actions.length,8);assert.ok(tool?.actions.every(action=>action.outputSchema));
+ assert.equal(tool?.actions.length,9);assert.ok(tool?.actions.every(action=>action.outputSchema));
  assert.equal(active.discover(['filesystem.read']).find(plugin=>plugin.id==='local-tools')?.actions.length,1);
  assert.equal(registry('rumo').list().some(plugin=>plugin.id==='local-tools'),false);
 });

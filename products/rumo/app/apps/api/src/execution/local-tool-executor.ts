@@ -142,6 +142,16 @@ export async function localEfficiency(input:PluginExecutionContext|undefined,pat
     return {measurements:sample(result.measurements,50),measurementCount:Array.isArray(result.measurements)?result.measurements.length:0,observedTokenComparisons:result.observedTokenComparisons,note:result.note};
   });
 }
+export async function localKnowledgeReviewPlan(input:PluginExecutionContext|undefined,runtime:unknown,limit:unknown=10){
+  const scope=authorizedToolContext(input,['filesystem.read','process.execute']);
+  if(typeof runtime!=='string'||!/^[a-z][a-z0-9-]{0,79}$/.test(runtime)||typeof limit!=='number'||!Number.isSafeInteger(limit)||limit<1||limit>10)throw new Error('Escopo ou limite do plano de revisão inválido.');
+  return observedTool('knowledge-review-plan',{runtime,limit},async onExit=>{
+    const result=await runOrbitCli(scope,['knowledge','review-plan',...(runtime==='all'?['--all']:['--runtime',runtime]),'--limit',String(limit)],onExit);
+    const groups=(result.groups as {id:string;path:string;records:string[];expectedHash:string;observedHash:string|null;status:string}[]).map(group=>({...group,recordCount:group.records.length,records:group.records.slice(0,8)}));
+    const records=(result.records as {reference:string;revision:number;digest:string;path:string;groups:string[]}[]).map(record=>({...record,groupCount:record.groups.length,groups:record.groups.slice(0,8)}));
+    return {scope:result.scope,summary:result.summary,observations:result.observations,groups,records,groupsTruncated:result.groupsTruncated,recordsTruncated:result.recordsTruncated,limitations:result.limitations};
+  });
+}
 export async function localValidation(input:PluginExecutionContext|undefined,path:unknown,execute:boolean){
   const scope=authorizedToolContext(input,execute?['filesystem.read','filesystem.write','process.execute']:['filesystem.read','process.execute']);
   return observedTool(execute?'validation-run':'validation-plan',{path},async onExit=>{

@@ -51,6 +51,7 @@ if (command === 'help' || command === '--help') {
   knowledge reconcile --milestone id --key id --baseline snapshot.json --source path [--category engineering] [--write]
                                           Reconcile reviewed delivery statements against current source evidence
   knowledge records [--runtime id|--all] [--history]  Inspect current, stale and historical reviewed records
+  knowledge review-plan [--runtime id|--all] [--limit n]  Group stale source evidence without returning record content
   knowledge query --history --record scope/key --revision n|--digest sha256 --query text
                                           Search one explicitly selected reviewed historical version
   observability verify --actor-email <email>|--actor-bootstrap [--hours 24]  Verify live signed OAM sources and window metrics

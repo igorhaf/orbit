@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T01:32:00.823102+00:00",
+  "baselineCommit": "beb9c660c48a82d81ef4338cea9de965cb66b1d2",
+  "coreVersion": "1.19.179",
+  "localToolsPluginVersion": "1.1.0",
+  "inventoryComparison": {
+    "scope": "all; same current and stale record identities, compact plan contains complete source review groups",
+    "beforeBytes": 775710,
+    "afterBytes": 18145,
+    "reductionPercent": 97.66,
+    "fullSha256": "dc22497196f1333e9f4ed8783b9c32f0fd751ecc3c4dc17defb1af0157941375",
+    "compactSha256": "bcb38b3cd30213204063f7c01b4eea6e6ab8113762ea0eab55ec26264f166a9d",
+    "summary": {
+      "current": 6,
+      "stale": 23,
+      "sourceReferences": 45,
+      "uniqueReviewGroups": 11,
+      "avoidedRepeatedSourceReviews": 34,
+      "unavailableGroups": 0
+    },
+    "sourceObservations": {
+      "sourceChecks": 1009,
+      "uniqueSourceObservations": 387,
+      "reusedSourceObservations": 622,
+      "scopeRejected": 0
+    },
+    "truncated": false
+  },
+  "broker": {
+    "pluginVersion": "1.1.0",
+    "durationMs": 791,
+    "resultBytes": 9481,
+    "scope": "all",
+    "summary": {
+      "current": 6,
+      "stale": 23,
+      "sourceReferences": 45,
+      "uniqueReviewGroups": 11,
+      "avoidedRepeatedSourceReviews": 34,
+      "unavailableGroups": 0
+    },
+    "groups": 10,
+    "records": 10,
+    "groupsTruncated": true,
+    "recordsTruncated": true,
+    "subprojectDenied": true
+  },
+  "liveCard": {
+    "cardId": "a623607b-1acc-4a85-8240-e8b308cfbf18",
+    "cardRevision": 3,
+    "facetRevision": 3,
+    "runId": "781500f8-23ec-4118-8eaa-125f2c17166c",
+    "status": "success",
+    "pluginVersion": "1.1.0",
+    "receipt": {
+      "durationMs": 434,
+      "resultBytes": 9481,
+      "summary": {
+        "stale": 23,
+        "current": 6,
+        "sourceReferences": 45,
+        "unavailableGroups": 0,
+        "uniqueReviewGroups": 11,
+        "avoidedRepeatedSourceReviews": 34
+      },
+      "groupsTruncated": true,
+      "recordsTruncated": true
+    },
+    "observedModel": null,
+    "aiUsage": null,
+    "oam": {
+      "eventId": "workspace_local_tool:781500f8-23ec-4118-8eaa-125f2c17166c:1",
+      "phase": "local_tool_knowledge-review-plan",
+      "status": "success",
+      "product": "workspace"
+    },
+    "previousConfigurationRestored": true
+  },
+  "validation": {
+    "tooling": {
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0
+    },
+    "forgePostgres": {
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0
+    },
+    "forgeTypecheck": "passed",
+    "sharedCheck": "passed",
+    "paidProviderCalls": 0,
+    "pluginCompatibility": "passed",
+    "coreVerificationPlan": "planned; zero blockers"
+  },
+  "limitations": [
+    "The compact plan provides source provenance changes, not claims or semantic conclusions. Affected records still require authorized review and reconciliation.",
+    "The reduced bytes compare the actual complete JSON inventory with the compact plan for the same status-review objective. No tokenizer or provider token savings were measured.",
+    "The plugin returns a bounded sample of 10 groups and records, with explicit truncation and full counts. Full review remains possible through the CLI.",
+    "The live Card is a technical fixture, whose prior execution configuration was restored after the successful run."
+  ],
+  "desiredState": {
+    "specification": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V8.json",
+    "authority": "approved",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "discrepancies": 0,
+    "actions": 0,
+    "observabilityEvidence": {
+      "status": "available",
+      "observedAt": "2026-12-19T01:32:30.193Z",
+      "hours": 24,
+      "sources": [
+        {
+          "runtime": "dev",
+          "source": "forge",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T01:32:30.193Z"
+        },
+        {
+          "runtime": "prod",
+          "source": "workspaceNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T01:32:30.193Z"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "source": "gastroNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T01:32:30.193Z"
+        },
+        {
+          "runtime": "rumo",
+          "source": "rumoNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T01:32:30.193Z"
+        }
+      ]
+    }
+  },
+  "currentInventory": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json",
+  "actualReviewPreparation": {
+    "scope": "all",
+    "summary": {
+      "current": 4,
+      "stale": 25,
+      "sourceReferences": 59,
+      "uniqueReviewGroups": 23,
+      "avoidedRepeatedSourceReviews": 36,
+      "unavailableGroups": 0
+    },
+    "observations": {
+      "sourceChecks": 1009,
+      "uniqueSourceObservations": 387,
+      "reusedSourceObservations": 622,
+      "scopeRejected": 0
+    },
+    "exactRecordFilesSelected": 25,
+    "truncated": false,
+    "method": "Compact plan groups the changed source observations; each referenced immutable record is opened directly and reconciled through its reviewed delivery."
+  }
+}

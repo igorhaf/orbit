@@ -92,7 +92,7 @@
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
           "line": 15,
-          "sha256": "6fe8a16d0dbd325b62663c7935962edaa034253f0033365e5d9fcca58a291310"
+          "sha256": "2b85bcfa1fc0bdc21b2f6adb525d2e141e00aedba62c85d48311d82219541b84"
         },
         {
           "path": "packages/orbit-core/src/execution/forge-run-contract.ts",
@@ -422,22 +422,22 @@
         "local-tools",
         "filesystem"
       ],
-      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas e cópias equivalentes.",
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
           "line": 4,
-          "sha256": "2515ed40731a6d3d039bd1d45d045feebaab2cd0b95390a489eb5cd95553f728"
+          "sha256": "48d5744fbe831ce597f97baa2e5b3c32119fb093906a669c27bf7c6a308f9feb"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
           "line": 15,
-          "sha256": "6fe8a16d0dbd325b62663c7935962edaa034253f0033365e5d9fcca58a291310"
+          "sha256": "2b85bcfa1fc0bdc21b2f6adb525d2e141e00aedba62c85d48311d82219541b84"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "line": 33,
-          "sha256": "1e11d3c1231d27ad5db856857e28e0e6bbb07020bd93baac6115c956e067a17d"
+          "sha256": "88a36e7e372185242c7f1eec5171a6230a7595f20dc45757963da3f249450abb"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
@@ -490,7 +490,7 @@
         {
           "path": "tools/orbit/workflow.mjs",
           "line": 261,
-          "sha256": "a8db10e951f54669bb5cab4b5830b6fc11c9410352681b8d67e1f0a5af579408"
+          "sha256": "be9df69fafe33240e8618891531f19a52bc9426862ddd172c92c8a22fc3604e0"
         }
       ]
     },

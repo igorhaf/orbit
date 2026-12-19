@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "dbd61f7e5f5f0f2fa7a1957fec07180bac272f14",
-  "coreSourceVersion": "1.19.177",
+  "sourceCommit": "beb9c660c48a82d81ef4338cea9de965cb66b1d2",
+  "coreSourceVersion": "1.19.179",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -6371,7 +6371,7 @@
     {
       "id": "local-tools",
       "name": "Ferramentas locais",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Operações determinísticas autorizadas de engenharia e inspeção.",
       "status": "active",
       "enabled": true,
@@ -6558,6 +6558,35 @@
           }
         },
         {
+          "id": "knowledge-review-plan",
+          "name": "Planejar revisão de conhecimento",
+          "permissions": [
+            "filesystem.read",
+            "process.execute"
+          ],
+          "requiredCapabilities": [
+            "analyze"
+          ],
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "runtime": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,79}$"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10
+              }
+            },
+            "required": [
+              "runtime"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
           "id": "validation-plan",
           "name": "Planejar validação",
           "permissions": [
@@ -6651,7 +6680,7 @@
       "source": {
         "path": "forge/app/apps/api/src/plugins/local-tools.plugin.ts",
         "line": 4,
-        "sha256": "2515ed40731a6d3d039bd1d45d045feebaab2cd0b95390a489eb5cd95553f728"
+        "sha256": "48d5744fbe831ce597f97baa2e5b3c32119fb093906a669c27bf7c6a308f9feb"
       },
       "sourceKind": "static-declaration",
       "routePolicies": []
@@ -10620,24 +10649,24 @@
         "local-tools",
         "filesystem"
       ],
-      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas e cópias equivalentes.",
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
           "line": 4,
-          "sha256": "2515ed40731a6d3d039bd1d45d045feebaab2cd0b95390a489eb5cd95553f728",
+          "sha256": "48d5744fbe831ce597f97baa2e5b3c32119fb093906a669c27bf7c6a308f9feb",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
           "line": 15,
-          "sha256": "6fe8a16d0dbd325b62663c7935962edaa034253f0033365e5d9fcca58a291310",
+          "sha256": "2b85bcfa1fc0bdc21b2f6adb525d2e141e00aedba62c85d48311d82219541b84",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "line": 33,
-          "sha256": "1e11d3c1231d27ad5db856857e28e0e6bbb07020bd93baac6115c956e067a17d",
+          "sha256": "88a36e7e372185242c7f1eec5171a6230a7595f20dc45757963da3f249450abb",
           "status": "current"
         },
         {
@@ -10649,7 +10678,7 @@
         {
           "path": "forge/app/apps/api/src/architecture-operations.ts",
           "line": 61,
-          "sha256": "26a12ac5fcda54e7539a1461a41cfdf6d67cb14185ae94620f5526ab0d09c695",
+          "sha256": "833dbe7e3223d86c21aee4c452a3da33758cf9b549a2952123943ad306db7e54",
           "status": "current"
         }
       ],
@@ -10699,7 +10728,7 @@
         {
           "path": "tools/orbit/workflow.mjs",
           "line": 261,
-          "sha256": "a8db10e951f54669bb5cab4b5830b6fc11c9410352681b8d67e1f0a5af579408",
+          "sha256": "be9df69fafe33240e8618891531f19a52bc9426862ddd172c92c8a22fc3604e0",
           "status": "current"
         }
       ],
@@ -10728,6 +10757,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "f27c5ccddc7322751a2c41fe83efc4cd18d40631310f011f22f954ea41418bf5",
-  "capturedAt": "2026-12-19T01:17:54.827Z"
+  "fingerprint": "5ef4ca702e82287046fbfa77a96b20c9be96112335674342e0cda784135eb050",
+  "capturedAt": "2026-12-19T01:32:57.538Z"
 }

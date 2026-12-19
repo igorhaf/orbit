@@ -56,9 +56,9 @@ test('internal workflow can plan read-only coverage within its authorized projec
   const matrixPath='project/coverage.json',strategyPath='project/classification.json';
   writeFileSync(join(root,matrixPath),JSON.stringify(coverage));writeFileSync(join(root,strategyPath),JSON.stringify({...classification,matrix:matrixPath}));
   writeFileSync(join(root,'outside.json'),JSON.stringify(coverage));
-  async function action(id,args,command='plan',config={runtimes:[]}){
+  async function action(id,args,command='plan',config={runtimes:[]},projectPath=join(root,'project')){
     const statePath=join(root,'.orbit/local/workflows',id+'.json');
-    writeFileSync(statePath,JSON.stringify({schemaVersion:1,id,status:'prepared',mode:'read-only',permissions:['filesystem.read'],projectPath:join(root,'project'),actions:[]}));
+    writeFileSync(statePath,JSON.stringify({schemaVersion:1,id,status:'prepared',mode:'read-only',permissions:['filesystem.read'],projectPath,actions:[]}));
     const inputFile=join(root,id+'.json');writeFileSync(inputFile,JSON.stringify({id,action:{command,args}}),{mode:0o600});
     const result=await workflow('workflow',['action','--input-file',inputFile],{root,config});
     return {result,state:JSON.parse(readFileSync(statePath,'utf8'))};
@@ -93,6 +93,12 @@ test('internal workflow can plan read-only coverage within its authorized projec
   assert.equal(dependencies.state.actions[0].command,'catalog');
   const dependencyDenied=await action('dependencies-denied',['--dependencies','--path','outside.json'],'catalog',config);
   assert.equal(dependencyDenied.result.ok,false);assert.equal(dependencyDenied.result.code,'scope-denied');
+  const knowledgeConfig={runtimes:[{id:'dev',app:'project'}]};
+  const reviewDenied=await action('knowledge-denied',['review-plan','--all'],'knowledge',knowledgeConfig);
+  assert.equal(reviewDenied.result.code,'scope-denied');
+  const review=await action('knowledge-allowed',['review-plan','--all'],'knowledge',knowledgeConfig,root);
+  assert.equal(review.result.ok,true,JSON.stringify(review.result));assert.equal(review.result.result.operation,'knowledge-review-plan');
+  assert.deepEqual(review.result.changedFiles,[]);
 
 });
 

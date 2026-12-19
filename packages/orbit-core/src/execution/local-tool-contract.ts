@@ -6,7 +6,7 @@ const isolatedReadActions=new Set(['inspect-file','git-status','git-diff-summary
 export function isIsolatedLocalTool(plugin:string,action:string){
   return plugin==='local-tools'&&isolatedReadActions.has(action);
 }
-const remoteActions=new Set([...isolatedReadActions,'dependency-inventory','coverage-plan','efficiency','validation-plan','template-plan']);
+const remoteActions=new Set([...isolatedReadActions,'dependency-inventory','coverage-plan','knowledge-review-plan','efficiency','validation-plan','template-plan']);
 export function isRemoteLocalToolAction(action:string){return remoteActions.has(action);}
 export function isRemoteReadPath(path:unknown):path is string{
   return typeof path==='string'&&!!path.trim()&&path.length<=1000&&!isAbsolute(path)&&!path.includes('\\')&&!path.includes('\0')&&!path.split('/').some(part=>part==='..'||part==='.');
@@ -22,6 +22,7 @@ export function remoteLocalToolPermissions(integration:Integration):string[]|nul
     case 'git-status':valid=keys.length===0;break;
     case 'git-diff-summary':valid=keys.length===0||keys.length===1&&typeof config.staged==='boolean';break;
     case 'coverage-plan':valid=(keys.length===2&&config.scope===undefined||keys.length===3&&(config.scope==='main'||config.scope==='sub'))&&isRemoteReadPath(config.matrix)&&isRemoteReadPath(config.classification);break;
+    case 'knowledge-review-plan':valid=(keys.length===1&&config.limit===undefined||keys.length===2&&Number.isSafeInteger(config.limit)&&Number(config.limit)>=1&&Number(config.limit)<=10)&&typeof config.runtime==='string'&&/^[a-z][a-z0-9-]{0,79}$/.test(config.runtime);break;
     case 'template-plan':valid=(keys.length===2&&config.model===undefined||keys.length===3&&config.kind==='plugin'&&isRemoteReadPath(config.model))&&(config.kind==='product'||config.kind==='plugin')&&typeof config.id==='string'&&config.id.length<=80&&/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/.test(config.id);break;
     default:valid=keys.length===1&&isRemoteReadPath(config.path);
   }
