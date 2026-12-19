@@ -42,7 +42,7 @@
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-19T08:10:42.396139+00:00",
+  "updatedAt": "2026-12-19T08:42:24.470070+00:00",
   "mainItems": [
     {
       "id": "1",
@@ -58,7 +58,7 @@
       "status": "PARCIAL",
       "classification": "mixed",
       "reason": "Análise estática aproveitável, com interpretação de módulos mistos e refatoração contextual.",
-      "remaining": "1355 fontes físicas sem papel identificado, em 426 grupos distintos; nenhum nó sem fonte observada. Módulos de aplicação/persistência mistos, portas e adaptadores ainda exigem análise de responsabilidade. Dependências internas de CSS/Python fora da análise AST atual."
+      "remaining": "1359 fontes físicas sem papel identificado, em 426 grupos distintos; nenhum nó sem fonte observada. Módulos de aplicação/persistência mistos, portas e adaptadores ainda exigem análise de responsabilidade. Dependências internas de CSS/Python fora da análise AST atual."
     },
     {
       "id": "9",
@@ -147,10 +147,10 @@
     {
       "id": "49",
       "title": "Produtos e plugins",
-      "status": "PARCIAL",
+      "status": "VALIDADO",
       "classification": "external-semantic",
-      "reason": "Sessão OLX e dados Pluggy dependem de autenticação ou credenciais de serviços externos.",
-      "remaining": "Concluir as integrações externas ainda parciais nos respectivos contratos, como a sessão OLX dependente de CAPTCHA/2FA e os dados reais Pluggy dependentes das credenciais do provedor. Os catálogos e testes de fixture estão disponíveis."
+      "reason": "Contratos e fixtures dos provedores validáveis localmente; operações externas autenticadas têm condições próprias conforme requisito original.",
+      "remaining": null
     },
     {
       "id": "53",

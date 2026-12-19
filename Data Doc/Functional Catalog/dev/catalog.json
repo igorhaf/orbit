@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "819b90f2cc8ceecbffccc024adfac67f634a7123",
-  "coreSourceVersion": "1.19.207",
+  "sourceCommit": "4825a4b20043eb214e5c09de7e6e988fad50fb06",
+  "coreSourceVersion": "1.19.210",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -11,14 +11,14 @@
   },
   "authority": "signed-runtime-catalog-and-source-declarations",
   "routes": {
-    "path": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_ROUTE_DELTA.json",
-    "sha256": "aee3016cd9eeecd744e293962cef36cf591c1e2927fbd221006ee39812651a8b",
+    "path": "Data Doc/GOAL_001_TRELLO_ROUTE_DELTA.json",
+    "sha256": "6c390133c2d2199a1f055968d30571d0d44f66e32343c14c9e7e9eeadeb095e2",
     "baseline": "Data Doc/GOAL_001_ROUTE_POLICY_DEV.json",
     "baselineSha256": "022f618ecf4a0f7c7cc7263f231bd621e513ed5aaea2225e879b3d2b5990d7d9",
-    "observedAt": "2026-12-18T18:37:38.082Z",
+    "observedAt": "2026-12-19T08:33:52.503Z",
     "authority": "reviewed-mounted-route-observation",
-    "mountedMethods": 645,
-    "specializations": 2019
+    "mountedMethods": 658,
+    "specializations": 2053
   },
   "coreRouteFamilies": [
     {
@@ -1122,7 +1122,8 @@
       "dependents": [
         "workspace-cards",
         "software-development",
-        "record-cards"
+        "record-cards",
+        "trello"
       ],
       "blockedBy": [],
       "configurable": false,
@@ -9083,11 +9084,13 @@
     {
       "id": "trello",
       "name": "Trello",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "enabled": true,
       "configuredEnabled": true,
-      "dependencies": [],
+      "dependencies": [
+        "cards"
+      ],
       "children": [],
       "dependents": [],
       "blockedBy": [],
@@ -9121,12 +9124,104 @@
         "boardViews": []
       },
       "source": {
-        "path": "forge/app/apps/api/src/trello-sync.ts",
-        "line": 10,
-        "sha256": "4e953c381a8036ceb694fd091dcfef6693d41e11c20b329189d5404320a8a88e"
+        "path": "forge/app/apps/api/src/plugins/trello/trello.plugin.ts",
+        "line": 5,
+        "sha256": "d2585dccaab49c627338ce7274e903eee3b7e9e440071fea7b4f273fd3de7b1f"
       },
       "sourceKind": "static-declaration",
-      "routePolicies": []
+      "routePolicies": [
+        {
+          "method": "DELETE",
+          "path": "/boards/:id/trello/:connectionId",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/trello",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/trello/:connectionId/pending",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/boards/:id/trello/available",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "GET",
+          "path": "/lists/:id/trello",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/trello",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/trello/:connectionId/pending",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/boards/:id/trello/available",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "HEAD",
+          "path": "/lists/:id/trello",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "PATCH",
+          "path": "/lists/:id/trello",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/trello",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/trello/:connectionId/reconcile",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        },
+        {
+          "method": "POST",
+          "path": "/boards/:id/trello/sync",
+          "availability": "available",
+          "permission": null,
+          "admission": "session-handler-policy"
+        }
+      ]
     },
     {
       "id": "vault",
@@ -11000,8 +11095,37 @@
         }
       ],
       "status": "current"
+    },
+    {
+      "id": "trello-escopo-e-criacao-incerta",
+      "pluginIds": [
+        "trello",
+        "cards"
+      ],
+      "statement": "Quando instalado e ativo, Trello sincroniza apenas cartões comuns do quadro autorizado, revalida a escrita do ator associado à conexão e exige o plugin Cards. Uma criação com resposta inconclusiva bloqueia novo POST até conciliação explícita, preservando a tentativa persistida. Cofre, registros vinculados e cartões de outro quadro não são exportados.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "line": 43,
+          "sha256": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "line": 187,
+          "sha256": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+          "line": 34,
+          "sha256": "4e98207126feab10d036c39f758acbf13572aa9dcf2deab5156d3b04b46efad4",
+          "status": "current"
+        }
+      ],
+      "status": "current"
     }
   ],
-  "fingerprint": "1be0a5ebcf0bec014c9f1f73fce85109370144afb8c8069465a912caf3c764fb",
-  "capturedAt": "2026-12-19T08:06:59.139Z"
+  "fingerprint": "565934cb5f70632c8fc31232cd7717c87f0c2d40540a96565833f95fdb59f6bb",
+  "capturedAt": "2026-12-19T08:34:09.898Z"
 }

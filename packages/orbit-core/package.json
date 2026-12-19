@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.207",
+  "version": "1.19.210",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -1919,6 +1919,62 @@
       {
         "source": "src/plugins/plugin-settings-policy.ts",
         "target": "apps/api/src/plugins/plugin-settings-policy.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/trello-sync.ts",
+        "target": "apps/api/src/trello-sync.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/plugins/trello/trello.plugin.ts",
+        "target": "apps/api/src/plugins/trello/trello.plugin.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/plugins/trello/trello-client.ts",
+        "target": "apps/api/src/plugins/trello/trello-client.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/plugins/trello/trello-sync.service.ts",
+        "target": "apps/api/src/plugins/trello/trello-sync.service.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/plugins/trello/trello.controller.ts",
+        "target": "apps/api/src/plugins/trello/trello.controller.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/plugins/trello/trello-sync.spec.ts",
+        "target": "apps/api/src/plugins/trello/trello-sync.spec.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "sql/migrations/330_trello_sync.sql",
+        "target": "apps/api/sql/migrations/330_trello_sync.sql",
         "runtimes": [
           "dev",
           "rumo"

@@ -209,7 +209,7 @@ function scanner(root) {
   const load = path => {
     if (modules.has(path)) return modules.get(path);
     const source = ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.Latest, true);
-    const module = { path, source, declarations: new Map(), imports: new Map() };
+    const module = { path, source, declarations: new Map(), imports: new Map(), reexports: new Map() };
     modules.set(path, module);
     for (const statement of source.statements) {
       if (ts.isVariableStatement(statement)) {
@@ -221,10 +221,31 @@ function scanner(root) {
         if (target && bindings && ts.isNamedImports(bindings)) {
           for (const item of bindings.elements) module.imports.set(item.name.text, { target, name: item.propertyName?.text || item.name.text });
         }
+      } else if (ts.isExportDeclaration(statement) && !statement.isTypeOnly && statement.exportClause && ts.isNamedExports(statement.exportClause)) {
+        const target = statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)
+          ? resolveImport(path, statement.moduleSpecifier.text, root) : !statement.moduleSpecifier ? path : null;
+        if (target) for (const item of statement.exportClause.elements) {
+          if (item.isTypeOnly) continue;
+          const name=item.propertyName?.text || item.name.text;
+          if(target!==path || name!==item.name.text)module.reexports.set(item.name.text,{target,name});
+        }
       }
     }
     return module;
   };
+  function evaluateBinding(name,module,scope,depth,stack){
+    if(depth>45)return UNKNOWN;
+    const key=`${module.path}:${name}`;
+    if(stack.has(key))return UNKNOWN;
+    stack.add(key);
+    try{
+      const imported=module.imports.get(name)||module.reexports.get(name);
+      const value=imported
+        ? evaluateBinding(imported.name,load(imported.target),{},depth+1,stack)
+        : evaluate(module.declarations.get(name),module,scope,depth+1,stack);
+      return value??UNKNOWN;
+    }finally{stack.delete(key);}
+  }
   function evaluate(node, module, scope = {}, depth = 0, stack = new Set()) {
     if (!node || depth > 45) return UNKNOWN;
     const next = (child, locals = scope) => evaluate(child, module, locals, depth + 1, stack);
@@ -252,17 +273,7 @@ function scanner(root) {
         }
         ancestor = ancestor.parent;
       }
-      const key = `${module.path}:${node.text}`;
-      if (stack.has(key)) return UNKNOWN;
-      stack.add(key);
-      let result;
-      const imported = module.imports.get(node.text);
-      if (imported) {
-        const target = load(imported.target);
-        result = evaluate(target.declarations.get(imported.name), target, {}, depth + 1, stack);
-      } else result = next(module.declarations.get(node.text));
-      stack.delete(key);
-      return result ?? UNKNOWN;
+      return evaluateBinding(node.text,module,scope,depth,stack);
     }
     if (ts.isClassDeclaration(node)) {
       const instance = {};
@@ -569,7 +580,7 @@ export function catalogRuntime(root, runtime, existingScan, options = {}) {
         const expression = node.arguments[0].getText(module.source);
         const value = scan.evaluate(node.arguments[0], module, scope);
         add(value, main, expression, true);
-        if ((!value || value.id === UNKNOWN || value.version === UNKNOWN) && /plugin/i.test(expression)) diagnostics.push({ severity: 'error', code: 'unresolved-plugin-registration', path: slash(relative(root, main)), expression });
+        if ((!value || value === UNKNOWN || value.id === UNKNOWN || value.version === UNKNOWN) && /plugin/i.test(expression)) diagnostics.push({ severity: 'error', code: 'unresolved-plugin-registration', path: slash(relative(root, main)), expression });
       }
       ts.forEachChild(node, visit);
     };

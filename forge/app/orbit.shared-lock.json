@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.207",
-      "integrity": "372d5a3367b3d6587b37c3fdd56f1991cf604fce3b774727076bc676044a89a9",
+      "version": "1.19.210",
+      "integrity": "9224aa1277e1fcc546ba78d0a4cef5000488628d8536dcdf1cec36e544663a7d",
       "files": {
         "apps/api/dev-watch-core.mjs": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
         "apps/api/sql/migrations/318_private_service_nonces.sql": "99e6d7c29c919b12a6bcee85bfec36dda5592ae2b9c3c3e555150758496fc167",
@@ -459,7 +459,14 @@
         "apps/api/src/plugins/external-project-spider/web-workflow.ts": "7eba9a39c9ee960691654d0e4b472d58fb89e724d4922549350fd0978cab9bd4",
         "apps/api/src/plugins/plugin-settings-boundary.ts": "88ce18286b9ebef2f3e2b7540ac28fc0618bbaf60ab67b309d2e78646bdb1c68",
         "apps/api/src/plugins/plugin-settings-host.ts": "a07a94f99a3f9b1a6d855d971da462ef76030110fb1492c03f3a8cbc0fa64d7e",
-        "apps/api/src/plugins/plugin-settings-policy.ts": "379a08f36014c5a6a4fe8ed26bc8bdd6a4a3785a0360920ec0f469de5cb7f433"
+        "apps/api/src/plugins/plugin-settings-policy.ts": "379a08f36014c5a6a4fe8ed26bc8bdd6a4a3785a0360920ec0f469de5cb7f433",
+        "apps/api/src/trello-sync.ts": "c269f9938532dd972a19454fbbadf3686ed6c5e75b314a3b4d5f9aa99037bf3c",
+        "apps/api/src/plugins/trello/trello.plugin.ts": "d2585dccaab49c627338ce7274e903eee3b7e9e440071fea7b4f273fd3de7b1f",
+        "apps/api/src/plugins/trello/trello-client.ts": "cc4176220463923f65a6bc6bfbf8bce3833ab62ecc70c2638767af95be0ba148",
+        "apps/api/src/plugins/trello/trello-sync.service.ts": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc",
+        "apps/api/src/plugins/trello/trello.controller.ts": "731e3eb219ac7b0d28d6eb8dc97520ed6a255999386ca0155a36547bc209d83d",
+        "apps/api/src/plugins/trello/trello-sync.spec.ts": "7ea2cdf532f631c624d38d09e9fcd638fd306d5ddbb41a36d0ab6a65ba60738d",
+        "apps/api/sql/migrations/330_trello_sync.sql": "4e98207126feab10d036c39f758acbf13572aa9dcf2deab5156d3b04b46efad4"
       }
     },
     {

@@ -28,7 +28,7 @@ import type {
 import {
   boardColors,
 } from "@/lib/view-helpers";
-import type {TrelloBoardOption,TrelloConnection} from "@/lib/trello-types";
+import type {TrelloBoardOption,TrelloConnection,TrelloPendingCreate} from "@/lib/trello-types";
 import type { Activity, AiModel, AiProject } from "@/lib/api-contract";
 import { customFieldFilterValue } from "@/plugins/board-views/custom-field-filter";
 import { loadBoardActivity, loadBoardAiDefaults, recordBoardDescriptionChange, uploadBoardBackground } from "@/lib/board-tools-flow";
@@ -71,6 +71,8 @@ export function BoardTools({
   const [connections, setConnections] = useState<TrelloConnection[]>([]);
   const [trelloBoards, setTrelloBoards] = useState<TrelloBoardOption[]>([]);
   const [trelloBoardId, setTrelloBoardId] = useState("");
+  const [pendingCreates, setPendingCreates] = useState<Record<string,TrelloPendingCreate[]>>({});
+  const [pendingRemoteIds, setPendingRemoteIds] = useState<Record<string,string>>({});
   const [models, setModels] = useState<AiModel[]>([]);
   const [projects, setProjects] = useState<AiProject[]>([]);
   const selectedAiProject = projects.find((project) => project.id === board.ai_default_project_id);
@@ -97,17 +99,20 @@ export function BoardTools({
   }, [board.id, panel, commentsOnly]);
   useEffect(() => {
     if (panel !== "trello") return;
-    Promise.all([
-      api<TrelloConnection[]>(`/boards/${board.id}/trello`),
-      api<TrelloBoardOption[]>(`/boards/${board.id}/trello/available`),
-    ])
-      .then(([linked, available]) => {
-        setConnections(linked);
+    // Existing connections and pending recovery remain available if discovery fails.
+    let active=true;
+    api<TrelloConnection[]>(`/boards/${board.id}/trello`)
+      .then(linked=>{if(active)setConnections(linked);})
+      .catch(err=>{if(active)setError((err as Error).message);});
+    api<TrelloBoardOption[]>(`/boards/${board.id}/trello/available`)
+      .then(available=>{
+        if(!active)return;
         setTrelloBoards(available);
-        if (!trelloBoardId) setTrelloBoardId(available[0]?.id || "");
+        setTrelloBoardId(current=>available.some(item=>item.id===current)?current:available[0]?.id||"");
       })
-      .catch((err) => setError((err as Error).message));
-  }, [board.id, panel, trelloBoardId]);
+      .catch(err=>{if(active)setError((err as Error).message);});
+    return ()=>{active=false;};
+  }, [board.id, panel]);
   useEffect(() => {
     if (panel === "ai")
       loadBoardAiDefaults()
@@ -130,6 +135,18 @@ export function BoardTools({
     } finally {
       setBusy(false);
     }
+  }
+  async function loadPendingCreates(connectionId:string) {
+    const rows=await api<TrelloPendingCreate[]>(`/boards/${board.id}/trello/${connectionId}/pending`);
+    setPendingCreates(current=>({...current,[connectionId]:rows}));
+  }
+  async function reconcileTrelloCreate(connectionId:string,cardId:string,remoteId?:string) {
+    await send(`/boards/${board.id}/trello/${connectionId}/reconcile`,"POST",{
+      card_id:cardId,...(remoteId?{trello_card_id:remoteId}:{confirm_not_created:true}),
+    });
+    setConnections(await api<TrelloConnection[]>(`/boards/${board.id}/trello`));
+    await loadPendingCreates(connectionId);
+    await onChanged();
   }
   function open(next: Panel) {
     const active = document.activeElement;
@@ -504,15 +521,11 @@ export function BoardTools({
                             disabled={busy}
                             onClick={() =>
                               void run(async () => {
-                                await send(
-                                  `/boards/${board.id}/trello/sync`,
-                                  "POST",
-                                );
-                                setConnections(
-                                  await api<TrelloConnection[]>(
-                                    `/boards/${board.id}/trello`,
-                                  ),
-                                );
+                                try {
+                                  await send(`/boards/${board.id}/trello/sync`, "POST");
+                                } finally {
+                                  setConnections(await api<TrelloConnection[]>(`/boards/${board.id}/trello`));
+                                }
                               })
                             }
                             className="rounded bg-[#f1f2f4] px-2 py-1 text-xs"
@@ -541,6 +554,35 @@ export function BoardTools({
                           </button>
                         </div>
                       </div>
+                      {!!connection.pending_creates && (
+                        <div className="mt-3 rounded border border-[#dfe1e6] bg-[#f7f8f9] p-3">
+                          <button type="button" disabled={busy} className="text-sm font-semibold text-[#0c66e4]"
+                            onClick={()=>void run(()=>loadPendingCreates(connection.id),false)}>
+                            Conciliar {connection.pending_creates} criação(ões) pendente(s)
+                          </button>
+                          {pendingCreates[connection.id]?.map(attempt=>{
+                            const key=`${connection.id}:${attempt.orbit_card_id}`;
+                            const remoteId=pendingRemoteIds[key]??attempt.remote_card_id??"";
+                            return (
+                              <div key={key} className="mt-3 space-y-2 border-t border-[#dfe1e6] pt-3">
+                                <p className="text-sm font-semibold">{attempt.card_title??"Cartão fora do escopo atual"}</p>
+                                <p className="text-xs text-[#626f86]">Verifique o cartão na lista do Trello antes de vincular ou liberar outra criação.</p>
+                                {attempt.card_title&&<>
+                                  <input aria-label="ID do cartão Trello existente" className="w-full rounded border border-[#dfe1e6] bg-white px-2 py-1 text-sm"
+                                    value={remoteId} onChange={event=>setPendingRemoteIds(current=>({...current,[key]:event.target.value}))}
+                                    disabled={busy||Boolean(attempt.remote_card_id)} placeholder="ID do cartão no Trello"/>
+                                  <div className="flex flex-wrap gap-2">
+                                    <button type="button" disabled={busy||!remoteId.trim()} className="rounded bg-[#0c66e4] px-2 py-1 text-xs text-white"
+                                      onClick={()=>void run(()=>reconcileTrelloCreate(connection.id,attempt.orbit_card_id,remoteId.trim()),false)}>Vincular cartão existente</button>
+                                    {!attempt.remote_card_id&&<button type="button" disabled={busy} className="rounded bg-[#e9eaed] px-2 py-1 text-xs"
+                                      onClick={()=>confirm({title:"Autorizar nova criação",description:"Confirme que verificou a lista do Trello e que o cartão não foi criado anteriormente.",confirmLabel:"Liberar nova tentativa",destructive:false},()=>reconcileTrelloCreate(connection.id,attempt.orbit_card_id))}>Liberar nova tentativa</button>}
+                                  </div>
+                                </>}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>

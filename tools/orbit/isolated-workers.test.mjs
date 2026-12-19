@@ -57,7 +57,7 @@ test('actual queues route only to the pinned isolated checkout, preserving revis
   if(sql.includes('FROM card_execution_configs'))return [config];
   if(sql.startsWith("SELECT cancel_requested FROM card_runs WHERE id=$1 AND worker_id=$2 AND status='running'"))return [{cancel_requested:false}];
   if(sql.includes('request_key=$2'))return [...aiRuns.values()].filter(x=>x.request_key===args[1]);
-  if(sql.startsWith('INSERT INTO card_ai_runs')){latestRun=randomUUID();aiRuns.set(latestRun,{id:latestRun,project_id:projectId,model:'fake',effort:'high',status:'queued',checkout_request:args[10]?JSON.parse(args[10]):undefined,request_key:args[11]});return [{id:latestRun}]}
+  if(sql.startsWith('INSERT INTO card_ai_runs')){latestRun=randomUUID();aiRuns.set(latestRun,{id:latestRun,card_id:args[0],project_id:args[1],user_id:args[2],model:args[3],effort:args[4],multiple_agents:args[8],card_revision:args[9],status:'queued',checkout_request:args[10]?JSON.parse(args[10]):undefined,request_key:args[11]});return [{id:latestRun}]}
   const row=aiRuns.get(args[0]);
   if(sql.includes('SELECT status,worker_id'))return row?[{status:row.status,worker_id:service.workerId}]:[];
   if(sql.includes('SELECT status FROM card_ai_runs'))return row?[{status:row.status}]:[];

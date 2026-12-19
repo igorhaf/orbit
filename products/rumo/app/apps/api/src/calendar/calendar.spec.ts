@@ -1,3 +1,4 @@
+import {cardsPlugin} from "../plugins/cards.plugin";
 import "reflect-metadata";
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -32,11 +33,12 @@ test("calendar source registry supports many providers and rejects duplicate ids
 
 test("Google Calendar registration preserves the existing Trello integration", () => {
   const registry = new PluginRegistry('dev');
+  registry.register(cardsPlugin);
   registry.register(trelloPluginDefinition);
   registry.register(googleCalendarPluginDefinition(new GoogleCalendarPlugin({} as never,{} as never)));
   assert.deepEqual(
     registry.list().map((item) => item.id),
-    ["trello", "google_calendar"],
+    ["cards", "trello", "google_calendar"],
   );
   assert.equal(registry.getById("trello").scope, "board");
 });

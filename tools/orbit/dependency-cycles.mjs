@@ -162,6 +162,8 @@ for(const [role,paths] of Object.entries(uiRoles))for(const path of paths)review
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-queue.ts','application');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-context.ts','application');
 reviewedRoles.set('packages/orbit-observability/src/runtime-resource-history.ts','infrastructure');
+reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello-client.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello.plugin.ts','declarations');
 export function responsibilityLayer(path){
   const reviewed=reviewedRoles.get(path);
   if(reviewed)return {layer:reviewed,authority:'reviewed-source-role'};

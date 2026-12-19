@@ -708,6 +708,17 @@
       "evidence": [
         "Data Doc/GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "trello-sync-canonical-implementation-sites",
+      "scope": "Serviço Trello duplicado de Forge e Rumo na baseline, centralizado em implementação canônica com projeções verificadas",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json"
+      ]
     }
   ]
 }

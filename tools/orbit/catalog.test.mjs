@@ -448,3 +448,20 @@ test('reviewed non-TypeScript assets have explicit responsibility without invent
   for(const [file,layer] of Object.entries(cases))assert.equal(responsibilityLayer(file)?.layer,layer,file);
   assert.equal(responsibilityLayer('products/rumo/app/apps/api/src/unreviewed.py'),null);
 });
+
+
+test('catalog resolves named facade reexports and reports circular registration without executing code',t=>{
+  const {root,write,runtime}=fixture(t),dev=runtime();
+  const api=dev.app+'/apps/api/src/';
+  write(api+'plugins/definition.ts',"throw Error('must not execute'); export const plugin={id:'fixture',name:'Fixture',version:'1.0.0'};");
+  write(api+'plugins/facade.ts',"export {plugin as primaryPlugin} from './definition';");
+  write(api+'plugins/second.ts',"import {primaryPlugin} from './facade'; export {primaryPlugin as forwardedPlugin};");
+  write(api+'plugins/cycle-a.ts',"export {cyclePlugin} from './cycle-b';");
+  write(api+'plugins/cycle-b.ts',"export {cyclePlugin} from './cycle-a';");
+  write(api+'main.ts',"import {forwardedPlugin} from './plugins/second'; import {cyclePlugin} from './plugins/cycle-a'; registry.register(forwardedPlugin); registry.register(cyclePlugin);");
+  const result=catalogRuntime(root,dev,undefined,{cache:false});
+  const plugin=result.plugins.find(item=>item.id==='fixture');
+  assert.equal(plugin.registered,true);
+  assert.equal(plugin.path,api+'plugins/definition.ts');
+  assert.ok(result.diagnostics.some(item=>item.code==='unresolved-plugin-registration'&&item.expression==='cyclePlugin'));
+});

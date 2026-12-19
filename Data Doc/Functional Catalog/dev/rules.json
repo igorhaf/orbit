@@ -663,6 +663,31 @@
           "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6"
         }
       ]
+    },
+    {
+      "id": "trello-escopo-e-criacao-incerta",
+      "pluginIds": [
+        "trello",
+        "cards"
+      ],
+      "statement": "Quando instalado e ativo, Trello sincroniza apenas cartões comuns do quadro autorizado, revalida a escrita do ator associado à conexão e exige o plugin Cards. Uma criação com resposta inconclusiva bloqueia novo POST até conciliação explícita, preservando a tentativa persistida. Cofre, registros vinculados e cartões de outro quadro não são exportados.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "line": 43,
+          "sha256": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "line": 187,
+          "sha256": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc"
+        },
+        {
+          "path": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+          "line": 34,
+          "sha256": "4e98207126feab10d036c39f758acbf13572aa9dcf2deab5156d3b04b46efad4"
+        }
+      ]
     }
   ]
 }

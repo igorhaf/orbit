@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "gastro-oceanica",
   "directory": "Data Doc/Functional Catalog/gastro-oceanica",
-  "sourceCommit": "819b90f2cc8ceecbffccc024adfac67f634a7123",
-  "coreSourceVersion": "1.19.207",
+  "sourceCommit": "4825a4b20043eb214e5c09de7e6e988fad50fb06",
+  "coreSourceVersion": "1.19.210",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -11,11 +11,11 @@
   },
   "authority": "signed-runtime-catalog-and-source-declarations",
   "routes": {
-    "path": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_ROUTE_DELTA.json",
-    "sha256": "aee3016cd9eeecd744e293962cef36cf591c1e2927fbd221006ee39812651a8b",
+    "path": "Data Doc/GOAL_001_TRELLO_ROUTE_DELTA.json",
+    "sha256": "6c390133c2d2199a1f055968d30571d0d44f66e32343c14c9e7e9eeadeb095e2",
     "baseline": "Data Doc/GOAL_001_ROUTE_POLICY_GASTRO.json",
     "baselineSha256": "bbeeff9d3714c3744446b6d10eb9d8ab0535b248e16d60455d00e0da0d7a530b",
-    "observedAt": "2026-12-18T18:37:38.082Z",
+    "observedAt": "2026-12-19T08:33:52.503Z",
     "authority": "reviewed-mounted-route-observation",
     "mountedMethods": 629,
     "specializations": 1386
@@ -7317,6 +7317,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "4e2cb5dcd0ac9ba25c3fb4584b824a032c148c4961d9ae9de34217b530930ab4",
-  "capturedAt": "2026-12-19T08:06:59.221Z"
+  "fingerprint": "af73c0ecdff2abd8883c16237e162e14b73f979460018eb71e8711be4f6c9a1c",
+  "capturedAt": "2026-12-19T08:34:09.962Z"
 }

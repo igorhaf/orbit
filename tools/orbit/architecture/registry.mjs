@@ -74,6 +74,7 @@ const entries = [
   ['dashboard','Dashboard','implemented','packages/orbit-ui/src/components/product-operations-panel.tsx'],
   ['gastro','Gastro Oceânica','implemented','products/gastro-oceanica/app'],
   ['rumo','Rumo','implemented','products/rumo/app'],
+  ['trello','Trello','implemented','packages/orbit-core/src/plugins/trello'],
   ['olx','Rumo OLX','partial','products/rumo/app/apps/api/src/plugins/rumo-olx'],
   ['postgres','PostgreSQL','implemented','forge/app/apps/api/sql/migrations'],
   ['external','Serviços externos','implemented','forge/app/apps/api/src/plugins'],
@@ -131,7 +132,7 @@ export const views = [
  view('ecosystem','Ecossistema integral',['core>scaffold>products>workspace','core>plugin_sdk>plugins>gastro','core>plugin_sdk>plugins>rumo','ui>workspace','cli>forge>validation']),
  view('foundation','Core, UI, CLI, Forge e Workspace',['core>scaffold>validation','core>plugin_sdk>forge>workspace','ui>workspace','cli>forge']),
  view('environments','Ambientes, runtimes e isolamento',['dev>forge>postgres','prod>workspace>postgres','prod>workspace>control','products>rumo','products>gastro']),
- view('plugins','Ecossistema de plugins',['core>plugin_sdk>plugins>cards>workspace_cards','cards>task_cards','cards>market_cards','cards>record_cards','plugins>olx']),
+ view('plugins','Ecossistema de plugins',['core>plugin_sdk>plugins>cards>workspace_cards','cards>task_cards','cards>market_cards','cards>record_cards','plugins>olx','plugins>trello>external','forge>trello','rumo>trello']),
  view('cards','Governança, Cards e versionamento',['cards>workspace_cards>cvm>card_succession','cards>task_cards>cvm','cards>market_cards>cvm','cards>record_cards']),
  view('consistency','PSR, PCE e DSR',['workspace_cards>cvm>psr>pce>dsr>workspace>forge','dsr>projection','cards>card_dependencies>pce','card_dependencies>dependency_snapshot>orchestrator','cvm>card_succession>pce','context_graph>knowledge_impact','context_graph>pce','card_dependencies>pcr>context_graph','diff>pce','knowledge_records>pce','pce>gate','manifest>pce>cvm']),
  view('context','PCR, CE, CC e Memory Engine',['pcr>ce>cc>manifest>bridge','memory>ce','historical_manifest>memory','oke>ce','knowledge_records>knowledge_record_host>ce','context_retention>memory','context_retention>historical_manifest','context_retention>knowledge_records','context_retention>semantic','manifest>discovery_journal>discovery_review>oke']),
@@ -150,7 +151,7 @@ export const views = [
  view('attached_agents','Fluxo anexo 3 · Resolução e execução',['acceptance>arp>agent_authorization>orchestrator>router>budget>compactor>independent_validation','manual>arp','deterministic>arp','semantic_suggestion>arp','prior_agent>arp','default_agent>arp','agent_authorization>fallback','independent_validation>controlled_recovery>orchestrator','controlled_recovery>router','controlled_recovery>agent_registry','agent_registry>registered_collaboration','orchestrator>registered_collaboration>budget','registered_collaboration>manifest']),
  view('attached_knowledge','Fluxo anexo 4 · Reconciliação de conhecimento',['acceptance>kr>knowledge_records>oke>architecture','diff>kr','tests_evidence>kr','git>kr','oke>knowledge_bank','oke>rumo','oke>gastro']),
  view('attached_oam','Fluxo anexo 5 · OAM',['core_events>monitored_components>telemetry>metrics>oam>structural_view>workspace','arp>telemetry','operational_agents>telemetry','workspace_remote_runs>telemetry','workspace_native_runs>telemetry','rumo_native_runs>telemetry','gastro_native_runs>telemetry','architecture>oam>operational_view>workspace']),
- view('attached_plugins','Fluxo anexo 6 · Plugins',['core>plugin_sdk>plugins>cards>workspace_cards','cards>task_cards','cards>market_cards>olx','cards>record_cards','plugins>vault','plugins>settings','plugins>spider>olx','plugins>notifications']),
+ view('attached_plugins','Fluxo anexo 6 · Plugins',['core>plugin_sdk>plugins>cards>workspace_cards','cards>task_cards','cards>market_cards>olx','cards>record_cards','plugins>vault','plugins>settings','plugins>spider>olx','plugins>notifications','plugins>trello>external']),
  view('attached_rumo','Fluxo anexo 7 · Rumo',['rumo>rumo_calendar','rumo>rumo_notebooks','rumo>rumo_planner','rumo>rumo_tasks>task_cards','rumo>rumo_marketplace>market_cards>olx','rumo>operational_agents>rumo_nutrition','rumo>operational_agents>rumo_finance','rumo>operational_agents>rumo_tasks','rumo>operational_agents>rumo_marketplace']),
  view('attached_olx','Fluxo anexo 8 · OLX',['rumo_marketplace>olx_controller>olx_ledger>olx_worker>olx_browser>olx_session','olx_worker>olx_https>olx_snapshot>notifications','olx_controller>olx_chat>olx_webhook>olx_official','olx_controller>olx_oauth>olx_official']),
 ];
@@ -173,6 +174,7 @@ function rulesFor(id){
 
 const acronyms={cli:'CLI',ui:'UI',cvm:'CVM',psr:'PSR',pce:'PCE',dsr:'DSR',pcr:'PCR',ce:'CE',cc:'CC',memory:'ME',hybrid:'RAG',graph:'GraphRAG',arp:'ARP',router:'MR',budget:'TBM',compactor:'CP',codex:'CB',tools:'LTE',mdd:'MDD',diff:'DA',gate:'IG',kr:'KR',oke:'OKE',oam:'OAM',mcp:'MCP'};
 const knownDependencies = {
+ trello:['cards','external'],
  memory:['manifest','context_retention'], context_retention:[], semantic:['context_retention'], knowledge_record_host:['knowledge_records'], discovery_journal:['manifest','context_retention'], discovery_review:['discovery_journal'],
  graph:['context_graph'], cc:['manifest'], dependency_snapshot:['card_dependencies'],
  arp:['knowledge_record_host'], registered_collaboration:['agent_registry','budget','router','manifest','codex'], scaffold:['knowledge_records'], mdd:['plugin_sdk','tools'], diff:['knowledge_records'], validation:['diff'], gate:['pce','knowledge_records'], architecture:['knowledge_records'],

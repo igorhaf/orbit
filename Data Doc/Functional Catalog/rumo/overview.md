@@ -1,6 +1,6 @@
 # Catálogo funcional · rumo
 
-Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.207. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.210. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/rumo/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -51,7 +51,7 @@ Versão 1.1.0 · active. Quadros, listas, cartões, movimentação e colaboraç�
 Dependências nenhuma declarada.  Fonte products/rumo/app/apps/api/src/plugins/cards.plugin.ts:21.
 Capacidades Consultar cartões (read) [boards.read]; Editar cartões (write) [boards.write].
 Interfaces declaradas Gestão de negócio.
-Rotas de propriedade declarada observadas 147; exemplos DELETE /boards/:boardId/custom-fields/:id; DELETE /boards/:id; DELETE /boards/:id/background; DELETE /boards/:id/labels/:labelId. As decisões detalhadas pertencem ao inventário de rota.
+Rotas de propriedade declarada observadas 137; exemplos DELETE /boards/:boardId/custom-fields/:id; DELETE /boards/:id; DELETE /boards/:id/background; DELETE /boards/:id/labels/:labelId. As decisões detalhadas pertencem ao inventário de rota.
 
 ## compliance · Declarações e conflitos
 
@@ -361,4 +361,8 @@ Os rascunhos e diagnósticos documentais do OLX selecionam regras assistivas per
 ### ciclo-transacional-de-prompts
 
 A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional. Fontes packages/orbit-prompts/src/card-prompt-store.ts:35; packages/orbit-prompts/src/card-prompt-store.ts:81; packages/orbit-prompts/src/card-prompt-execution.ts:80; packages/orbit-prompts/src/card-prompt-execution.ts:119; packages/orbit-prompts/src/card-prompt-store.ts:24.
+
+### trello-escopo-e-criacao-incerta
+
+Quando instalado e ativo, Trello sincroniza apenas cartões comuns do quadro autorizado, revalida a escrita do ator associado à conexão e exige o plugin Cards. Uma criação com resposta inconclusiva bloqueia novo POST até conciliação explícita, preservando a tentativa persistida. Cofre, registros vinculados e cartões de outro quadro não são exportados. Fontes packages/orbit-core/src/plugins/trello/trello-sync.service.ts:43; packages/orbit-core/src/plugins/trello/trello-sync.service.ts:187; packages/orbit-core/sql/migrations/330_trello_sync.sql:34.
 

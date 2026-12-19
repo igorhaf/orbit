@@ -4,26 +4,26 @@
   "readOnly": true,
   "runtime": "all",
   "scan": {
-    "files": 2648,
-    "parsed": 799,
-    "reused": 1849
+    "files": 2661,
+    "parsed": 803,
+    "reused": 1858
   },
-  "sourceFingerprint": "0cb6c1c23f5b192d15ce1b8f553b920762bd0a1b7cac9a01130c43c96d58c503",
-  "nodes": 4243,
-  "edges": 11093,
+  "sourceFingerprint": "27b4be2a381a8b1b69fe1049132c25e9aa3034272df6198a09d3dea9f78c0606",
+  "nodes": 4262,
+  "edges": 11136,
   "edgeCounts": {
-    "import": 7821,
+    "import": 7846,
     "configured-module": 5,
-    "projection": 2601,
-    "projected-import": 486,
-    "plugin-dependency": 180
+    "projection": 2615,
+    "projected-import": 488,
+    "plugin-dependency": 182
   },
   "layerEdges": [
     {
       "from": "api",
       "to": "api",
       "kind": "import",
-      "count": 921
+      "count": 917
     },
     {
       "from": "api",
@@ -35,25 +35,25 @@
       "from": "api",
       "to": "execution",
       "kind": "import",
-      "count": 117
+      "count": 115
     },
     {
       "from": "api",
       "to": "infrastructure",
       "kind": "import",
-      "count": 192
+      "count": 190
     },
     {
       "from": "api",
       "to": "plugins",
       "kind": "import",
-      "count": 426
+      "count": 430
     },
     {
       "from": "api",
       "to": "shared",
       "kind": "projection",
-      "count": 911
+      "count": 915
     },
     {
       "from": "domain",
@@ -155,19 +155,19 @@
       "from": "plugins",
       "to": "api",
       "kind": "import",
-      "count": 517
+      "count": 525
     },
     {
       "from": "plugins",
       "to": "api",
       "kind": "projected-import",
-      "count": 58
+      "count": 60
     },
     {
       "from": "plugins",
       "to": "execution",
       "kind": "import",
-      "count": 450
+      "count": 453
     },
     {
       "from": "plugins",
@@ -185,7 +185,7 @@
       "from": "plugins",
       "to": "infrastructure",
       "kind": "import",
-      "count": 195
+      "count": 198
     },
     {
       "from": "plugins",
@@ -197,13 +197,13 @@
       "from": "plugins",
       "to": "plugins",
       "kind": "import",
-      "count": 571
+      "count": 580
     },
     {
       "from": "plugins",
       "to": "plugins",
       "kind": "plugin-dependency",
-      "count": 176
+      "count": 178
     },
     {
       "from": "plugins",
@@ -215,13 +215,13 @@
       "from": "plugins",
       "to": "plugins",
       "kind": "projection",
-      "count": 386
+      "count": 396
     },
     {
       "from": "plugins",
       "to": "shared",
       "kind": "import",
-      "count": 72
+      "count": 75
     },
     {
       "from": "plugins",
@@ -293,7 +293,7 @@
       "from": "shared",
       "to": "plugins",
       "kind": "import",
-      "count": 11
+      "count": 14
     },
     {
       "from": "shared",
@@ -361,7 +361,7 @@
       "from": "@orbit/core-source",
       "to": "@orbit/core-source",
       "kind": "import",
-      "count": 841
+      "count": 852
     },
     {
       "from": "@orbit/core-source",
@@ -373,7 +373,7 @@
       "from": "@orbit/core-source",
       "to": "dev",
       "kind": "projected-import",
-      "count": 30
+      "count": 31
     },
     {
       "from": "@orbit/core-source",
@@ -391,7 +391,7 @@
       "from": "@orbit/core-source",
       "to": "rumo",
       "kind": "projected-import",
-      "count": 29
+      "count": 30
     },
     {
       "from": "@orbit/observability-source",
@@ -481,7 +481,7 @@
       "from": "dev",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 453
+      "count": 460
     },
     {
       "from": "dev",
@@ -505,13 +505,13 @@
       "from": "dev",
       "to": "dev",
       "kind": "import",
-      "count": 1717
+      "count": 1724
     },
     {
       "from": "dev",
       "to": "dev",
       "kind": "plugin-dependency",
-      "count": 59
+      "count": 60
     },
     {
       "from": "gastro-oceanica",
@@ -649,7 +649,7 @@
       "from": "rumo",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 449
+      "count": 456
     },
     {
       "from": "rumo",
@@ -673,13 +673,13 @@
       "from": "rumo",
       "to": "rumo",
       "kind": "import",
-      "count": 1750
+      "count": 1757
     },
     {
       "from": "rumo",
       "to": "rumo",
       "kind": "plugin-dependency",
-      "count": 45
+      "count": 46
     },
     {
       "from": "scripts",
@@ -744,7 +744,7 @@
       }
     ]
   },
-  "resolvedThroughProjection": 333,
+  "resolvedThroughProjection": 334,
   "outsideProjectCount": 0,
   "pluginCatalogsOmitted": [],
   "externalImports": {
@@ -753,7 +753,7 @@
     "@dnd-kit/utilities": 16,
     "@eslint/js": 4,
     "@huggingface/transformers": 1,
-    "@nestjs/common": 534,
+    "@nestjs/common": 541,
     "@nestjs/core": 9,
     "@tiptap/extension-image": 5,
     "@tiptap/extension-table": 5,
@@ -764,10 +764,10 @@
     "@tiptap/starter-kit": 5,
     "ajv": 25,
     "bcryptjs": 30,
-    "dotenv": 51,
+    "dotenv": 52,
     "eslint": 4,
     "eslint-config-next": 8,
-    "express": 195,
+    "express": 196,
     "jsonwebtoken": 19,
     "lucide-react": 246,
     "next": 290,
@@ -777,7 +777,7 @@
     "node:child_process": 85,
     "node:crypto": 404,
     "node:dns": 13,
-    "node:fs": 353,
+    "node:fs": 356,
     "node:http": 16,
     "node:https": 16,
     "node:module": 26,
@@ -794,7 +794,7 @@
     "node:url": 16,
     "node:util": 56,
     "nodemailer": 5,
-    "pg": 159,
+    "pg": 162,
     "playwright": 3,
     "react": 505,
     "react-dom": 7,
@@ -818,8 +818,8 @@
     "Layer labels reflect observed file paths. Roles use declared layers, reviewed sources and pure forwarders with one resolved target layer."
   ],
   "duplicateCandidates": {
-    "groups": 26,
-    "repeatedSites": 44,
+    "groups": 25,
+    "repeatedSites": 43,
     "candidates": [
       {
         "relativePath": "apps/api/eslint.config.mjs",
@@ -1132,20 +1132,6 @@
         ]
       },
       {
-        "relativePath": "apps/api/src/trello-sync.ts",
-        "digest": "4e953c381a8036ceb694fd091dcfef6693d41e11c20b329189d5404320a8a88e",
-        "copies": [
-          {
-            "runtime": "dev",
-            "path": "forge/app/apps/api/src/trello-sync.ts"
-          },
-          {
-            "runtime": "rumo",
-            "path": "products/rumo/app/apps/api/src/trello-sync.ts"
-          }
-        ]
-      },
-      {
         "relativePath": "apps/web/app/access/page.tsx",
         "digest": "f10bec38b7aed834013523abaa3682535754a9bb3f096050efb528d862ace7ad",
         "copies": [
@@ -1262,10 +1248,10 @@
   },
   "responsibilityReview": {
     "inferredForwarders": 5,
-    "sourceSites": 1355,
+    "sourceSites": 1359,
     "distinctSources": 426,
     "unobservedNodes": 0,
-    "avoidedDuplicateReviews": 929,
+    "avoidedDuplicateReviews": 933,
     "groups": [
       {
         "source": "packages/orbit-core/src/execution/registries.ts",
@@ -1283,7 +1269,7 @@
           "prod",
           "rumo"
         ],
-        "incoming": 173,
+        "incoming": 174,
         "outgoing": 40
       },
       {
@@ -1302,7 +1288,7 @@
           "prod",
           "rumo"
         ],
-        "incoming": 145,
+        "incoming": 149,
         "outgoing": 38
       },
       {
@@ -1948,7 +1934,7 @@
           "prod",
           "rumo"
         ],
-        "incoming": 41,
+        "incoming": 42,
         "outgoing": 0
       },
       {
@@ -2902,6 +2888,25 @@
         "outgoing": 23
       },
       {
+        "source": "packages/orbit-core/src/plugins/sdk.ts",
+        "sites": [
+          "forge/app/apps/api/src/plugins/sdk.ts",
+          "packages/orbit-core/src/plugins/sdk.ts",
+          "products/gastro-oceanica/app/apps/api/src/plugins/sdk.ts",
+          "products/rumo/app/apps/api/src/plugins/sdk.ts",
+          "workspace/app/apps/api/src/plugins/sdk.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 17,
+        "outgoing": 10
+      },
+      {
         "source": "packages/orbit-core/src/workspaces/workspace-branding.ts",
         "sites": [
           "forge/app/apps/api/src/workspaces/workspace-branding.ts",
@@ -2938,25 +2943,6 @@
         ],
         "incoming": 21,
         "outgoing": 5
-      },
-      {
-        "source": "packages/orbit-core/src/plugins/sdk.ts",
-        "sites": [
-          "forge/app/apps/api/src/plugins/sdk.ts",
-          "packages/orbit-core/src/plugins/sdk.ts",
-          "products/gastro-oceanica/app/apps/api/src/plugins/sdk.ts",
-          "products/rumo/app/apps/api/src/plugins/sdk.ts",
-          "workspace/app/apps/api/src/plugins/sdk.ts"
-        ],
-        "owners": [
-          "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 16,
-        "outgoing": 10
       },
       {
         "source": "packages/orbit-core/src/access/login-attempts.ts",
@@ -5588,6 +5574,21 @@
         "outgoing": 0
       },
       {
+        "source": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+        "sites": [
+          "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+          "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "rumo"
+        ],
+        "incoming": 6,
+        "outgoing": 19
+      },
+      {
         "source": "packages/orbit-prompts/src/card-prompt-policy.ts",
         "sites": [
           "forge/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
@@ -5631,6 +5632,21 @@
         ],
         "incoming": 2,
         "outgoing": 10
+      },
+      {
+        "source": "packages/orbit-core/src/trello-sync.ts",
+        "sites": [
+          "forge/app/apps/api/src/trello-sync.ts",
+          "packages/orbit-core/src/trello-sync.ts",
+          "products/rumo/app/apps/api/src/trello-sync.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "rumo"
+        ],
+        "incoming": 2,
+        "outgoing": 9
       },
       {
         "source": "packages/orbit-observability/src/product-native-observability.ts",
@@ -5817,7 +5833,18 @@
         "owners": [
           "dev"
         ],
-        "incoming": 60,
+        "incoming": 62,
+        "outgoing": 2
+      },
+      {
+        "source": "products/rumo/app/apps/api/src/access/access.ts",
+        "sites": [
+          "products/rumo/app/apps/api/src/access/access.ts"
+        ],
+        "owners": [
+          "rumo"
+        ],
+        "incoming": 61,
         "outgoing": 2
       },
       {
@@ -5829,17 +5856,6 @@
           "gastro-oceanica"
         ],
         "incoming": 60,
-        "outgoing": 2
-      },
-      {
-        "source": "products/rumo/app/apps/api/src/access/access.ts",
-        "sites": [
-          "products/rumo/app/apps/api/src/access/access.ts"
-        ],
-        "owners": [
-          "rumo"
-        ],
-        "incoming": 59,
         "outgoing": 2
       },
       {
@@ -6107,17 +6123,6 @@
         "outgoing": 4
       },
       {
-        "source": "forge/app/apps/api/src/trello-sync.ts",
-        "sites": [
-          "forge/app/apps/api/src/trello-sync.ts"
-        ],
-        "owners": [
-          "dev"
-        ],
-        "incoming": 1,
-        "outgoing": 5
-      },
-      {
         "source": "packages/orbit-core/src/execution/orbit-automation.ts",
         "sites": [
           "packages/orbit-core/src/execution/orbit-automation.ts"
@@ -6204,17 +6209,6 @@
         ],
         "incoming": 3,
         "outgoing": 3
-      },
-      {
-        "source": "products/rumo/app/apps/api/src/trello-sync.ts",
-        "sites": [
-          "products/rumo/app/apps/api/src/trello-sync.ts"
-        ],
-        "owners": [
-          "rumo"
-        ],
-        "incoming": 1,
-        "outgoing": 5
       },
       {
         "source": "workspace/app/apps/api/src/plugins/codex-ide/forge-gateway.client.ts",
@@ -7816,15 +7810,15 @@
   },
   "contractInventory": {
     "declarationScan": {
-      "files": 2648,
-      "parsed": 799
+      "files": 2661,
+      "parsed": 803
     },
-    "declarations": 12574,
-    "routes": 2335,
+    "declarations": 12624,
+    "routes": 2348,
     "unresolvedRoutePaths": 0,
-    "schemaDeclarations": 3370,
-    "schemaFiles": 753,
-    "schemaFingerprint": "a10e973fb2ad8c4b79174228ff69e082aa67b8dd0276deba83f42206137b8b51",
+    "schemaDeclarations": 3388,
+    "schemaFiles": 756,
+    "schemaFingerprint": "c3db419313fceda6b4d09d1af9f5cb4231f495bee221f50f69b70e5798f3f999",
     "pluginDefinitions": 248,
     "limitations": [
       "Exported declarations and literal controller decorators and immutable local string constants are source evidence. They do not assert semantic compatibility or runtime authorization.",
@@ -20278,6 +20272,138 @@
           "line": 2
         },
         {
+          "file": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
+          "kind": "type",
+          "name": "TrelloBoard",
+          "line": 5
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
+          "kind": "type",
+          "name": "TrelloList",
+          "line": 6
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
+          "kind": "type",
+          "name": "TrelloCard",
+          "line": 7
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
+          "kind": "class",
+          "name": "TrelloRequestError",
+          "line": 8
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
+          "kind": "function",
+          "name": "trelloId",
+          "line": 11
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
+          "kind": "class",
+          "name": "TrelloClient",
+          "line": 17
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+          "kind": "class",
+          "name": "TrelloSyncService",
+          "line": 23
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "class",
+          "name": "TrelloController",
+          "line": 6
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "connections",
+          "line": 9,
+          "method": "GET",
+          "path": "/boards/:id/trello"
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "pending",
+          "line": 10,
+          "method": "GET",
+          "path": "/boards/:id/trello/:connectionId/pending"
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "reconcile",
+          "line": 11,
+          "method": "POST",
+          "path": "/boards/:id/trello/:connectionId/reconcile"
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "available",
+          "line": 12,
+          "method": "GET",
+          "path": "/boards/:id/trello/available"
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "connect",
+          "line": 13,
+          "method": "POST",
+          "path": "/boards/:id/trello"
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "sync",
+          "line": 14,
+          "method": "POST",
+          "path": "/boards/:id/trello/sync"
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "disconnect",
+          "line": 15,
+          "method": "DELETE",
+          "path": "/boards/:id/trello/:connectionId"
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "listOptions",
+          "line": 16,
+          "method": "GET",
+          "path": "/lists/:id/trello"
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "mapList",
+          "line": 17,
+          "method": "PATCH",
+          "path": "/lists/:id/trello"
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello.plugin.ts",
+          "kind": "variable",
+          "name": "trelloRoute",
+          "line": 3
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello.plugin.ts",
+          "kind": "variable",
+          "name": "trelloPluginDefinition",
+          "line": 5
+        },
+        {
           "file": "forge/app/apps/api/src/plugins/vault/vault.controller.ts",
           "kind": "class",
           "name": "VaultController",
@@ -21134,77 +21260,27 @@
         },
         {
           "file": "forge/app/apps/api/src/trello-sync.ts",
-          "kind": "variable",
+          "kind": "reexport",
           "name": "trelloPluginDefinition",
-          "line": 10
+          "line": 1
         },
         {
           "file": "forge/app/apps/api/src/trello-sync.ts",
-          "kind": "class",
+          "kind": "reexport",
+          "name": "trelloRoute",
+          "line": 1
+        },
+        {
+          "file": "forge/app/apps/api/src/trello-sync.ts",
+          "kind": "reexport",
           "name": "TrelloSyncService",
-          "line": 41
+          "line": 2
         },
         {
           "file": "forge/app/apps/api/src/trello-sync.ts",
-          "kind": "class",
+          "kind": "reexport",
           "name": "TrelloController",
-          "line": 119
-        },
-        {
-          "file": "forge/app/apps/api/src/trello-sync.ts",
-          "kind": "route",
-          "name": "connections",
-          "line": 122,
-          "method": "GET",
-          "path": "/boards/:id/trello"
-        },
-        {
-          "file": "forge/app/apps/api/src/trello-sync.ts",
-          "kind": "route",
-          "name": "available",
-          "line": 123,
-          "method": "GET",
-          "path": "/boards/:id/trello/available"
-        },
-        {
-          "file": "forge/app/apps/api/src/trello-sync.ts",
-          "kind": "route",
-          "name": "connect",
-          "line": 124,
-          "method": "POST",
-          "path": "/boards/:id/trello"
-        },
-        {
-          "file": "forge/app/apps/api/src/trello-sync.ts",
-          "kind": "route",
-          "name": "sync",
-          "line": 125,
-          "method": "POST",
-          "path": "/boards/:id/trello/sync"
-        },
-        {
-          "file": "forge/app/apps/api/src/trello-sync.ts",
-          "kind": "route",
-          "name": "disconnect",
-          "line": 126,
-          "method": "DELETE",
-          "path": "/boards/:id/trello/:connectionId"
-        },
-        {
-          "file": "forge/app/apps/api/src/trello-sync.ts",
-          "kind": "route",
-          "name": "listOptions",
-          "line": 127,
-          "method": "GET",
-          "path": "/lists/:id/trello"
-        },
-        {
-          "file": "forge/app/apps/api/src/trello-sync.ts",
-          "kind": "route",
-          "name": "mapList",
-          "line": 128,
-          "method": "PATCH",
-          "path": "/lists/:id/trello"
+          "line": 3
         },
         {
           "file": "forge/app/apps/api/src/vault-backup.ts",
@@ -34304,6 +34380,138 @@
           "line": 2
         },
         {
+          "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+          "kind": "type",
+          "name": "TrelloBoard",
+          "line": 5
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+          "kind": "type",
+          "name": "TrelloList",
+          "line": 6
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+          "kind": "type",
+          "name": "TrelloCard",
+          "line": 7
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+          "kind": "class",
+          "name": "TrelloRequestError",
+          "line": 8
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+          "kind": "function",
+          "name": "trelloId",
+          "line": 11
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+          "kind": "class",
+          "name": "TrelloClient",
+          "line": 17
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "kind": "class",
+          "name": "TrelloSyncService",
+          "line": 23
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+          "kind": "class",
+          "name": "TrelloController",
+          "line": 6
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "connections",
+          "line": 9,
+          "method": "GET",
+          "path": "/boards/:id/trello"
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "pending",
+          "line": 10,
+          "method": "GET",
+          "path": "/boards/:id/trello/:connectionId/pending"
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "reconcile",
+          "line": 11,
+          "method": "POST",
+          "path": "/boards/:id/trello/:connectionId/reconcile"
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "available",
+          "line": 12,
+          "method": "GET",
+          "path": "/boards/:id/trello/available"
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "connect",
+          "line": 13,
+          "method": "POST",
+          "path": "/boards/:id/trello"
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "sync",
+          "line": 14,
+          "method": "POST",
+          "path": "/boards/:id/trello/sync"
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "disconnect",
+          "line": 15,
+          "method": "DELETE",
+          "path": "/boards/:id/trello/:connectionId"
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "listOptions",
+          "line": 16,
+          "method": "GET",
+          "path": "/lists/:id/trello"
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "mapList",
+          "line": 17,
+          "method": "PATCH",
+          "path": "/lists/:id/trello"
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello.plugin.ts",
+          "kind": "variable",
+          "name": "trelloRoute",
+          "line": 3
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello.plugin.ts",
+          "kind": "variable",
+          "name": "trelloPluginDefinition",
+          "line": 5
+        },
+        {
           "file": "packages/orbit-core/src/plugins/vault/vault.controller.ts",
           "kind": "class",
           "name": "VaultController",
@@ -34767,6 +34975,30 @@
           "kind": "function",
           "name": "diagnoseToolFailure",
           "line": 87
+        },
+        {
+          "file": "packages/orbit-core/src/trello-sync.ts",
+          "kind": "reexport",
+          "name": "trelloPluginDefinition",
+          "line": 1
+        },
+        {
+          "file": "packages/orbit-core/src/trello-sync.ts",
+          "kind": "reexport",
+          "name": "trelloRoute",
+          "line": 1
+        },
+        {
+          "file": "packages/orbit-core/src/trello-sync.ts",
+          "kind": "reexport",
+          "name": "TrelloSyncService",
+          "line": 2
+        },
+        {
+          "file": "packages/orbit-core/src/trello-sync.ts",
+          "kind": "reexport",
+          "name": "TrelloController",
+          "line": 3
         },
         {
           "file": "packages/orbit-core/src/vault-backup.ts",
@@ -66954,6 +67186,138 @@
           "line": 2
         },
         {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
+          "kind": "type",
+          "name": "TrelloBoard",
+          "line": 5
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
+          "kind": "type",
+          "name": "TrelloList",
+          "line": 6
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
+          "kind": "type",
+          "name": "TrelloCard",
+          "line": 7
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
+          "kind": "class",
+          "name": "TrelloRequestError",
+          "line": 8
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
+          "kind": "function",
+          "name": "trelloId",
+          "line": 11
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
+          "kind": "class",
+          "name": "TrelloClient",
+          "line": 17
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+          "kind": "class",
+          "name": "TrelloSyncService",
+          "line": 23
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "class",
+          "name": "TrelloController",
+          "line": 6
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "connections",
+          "line": 9,
+          "method": "GET",
+          "path": "/boards/:id/trello"
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "pending",
+          "line": 10,
+          "method": "GET",
+          "path": "/boards/:id/trello/:connectionId/pending"
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "reconcile",
+          "line": 11,
+          "method": "POST",
+          "path": "/boards/:id/trello/:connectionId/reconcile"
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "available",
+          "line": 12,
+          "method": "GET",
+          "path": "/boards/:id/trello/available"
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "connect",
+          "line": 13,
+          "method": "POST",
+          "path": "/boards/:id/trello"
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "sync",
+          "line": 14,
+          "method": "POST",
+          "path": "/boards/:id/trello/sync"
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "disconnect",
+          "line": 15,
+          "method": "DELETE",
+          "path": "/boards/:id/trello/:connectionId"
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "listOptions",
+          "line": 16,
+          "method": "GET",
+          "path": "/lists/:id/trello"
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "kind": "route",
+          "name": "mapList",
+          "line": 17,
+          "method": "PATCH",
+          "path": "/lists/:id/trello"
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello.plugin.ts",
+          "kind": "variable",
+          "name": "trelloRoute",
+          "line": 3
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello.plugin.ts",
+          "kind": "variable",
+          "name": "trelloPluginDefinition",
+          "line": 5
+        },
+        {
           "file": "products/rumo/app/apps/api/src/plugins/vault/vault.controller.ts",
           "kind": "class",
           "name": "VaultController",
@@ -67828,77 +68192,27 @@
         },
         {
           "file": "products/rumo/app/apps/api/src/trello-sync.ts",
-          "kind": "variable",
+          "kind": "reexport",
           "name": "trelloPluginDefinition",
-          "line": 10
+          "line": 1
         },
         {
           "file": "products/rumo/app/apps/api/src/trello-sync.ts",
-          "kind": "class",
+          "kind": "reexport",
+          "name": "trelloRoute",
+          "line": 1
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/trello-sync.ts",
+          "kind": "reexport",
           "name": "TrelloSyncService",
-          "line": 41
+          "line": 2
         },
         {
           "file": "products/rumo/app/apps/api/src/trello-sync.ts",
-          "kind": "class",
+          "kind": "reexport",
           "name": "TrelloController",
-          "line": 119
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/trello-sync.ts",
-          "kind": "route",
-          "name": "connections",
-          "line": 122,
-          "method": "GET",
-          "path": "/boards/:id/trello"
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/trello-sync.ts",
-          "kind": "route",
-          "name": "available",
-          "line": 123,
-          "method": "GET",
-          "path": "/boards/:id/trello/available"
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/trello-sync.ts",
-          "kind": "route",
-          "name": "connect",
-          "line": 124,
-          "method": "POST",
-          "path": "/boards/:id/trello"
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/trello-sync.ts",
-          "kind": "route",
-          "name": "sync",
-          "line": 125,
-          "method": "POST",
-          "path": "/boards/:id/trello/sync"
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/trello-sync.ts",
-          "kind": "route",
-          "name": "disconnect",
-          "line": 126,
-          "method": "DELETE",
-          "path": "/boards/:id/trello/:connectionId"
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/trello-sync.ts",
-          "kind": "route",
-          "name": "listOptions",
-          "line": 127,
-          "method": "GET",
-          "path": "/lists/:id/trello"
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/trello-sync.ts",
-          "kind": "route",
-          "name": "mapList",
-          "line": 128,
-          "method": "PATCH",
-          "path": "/lists/:id/trello"
+          "line": 3
         },
         {
           "file": "products/rumo/app/apps/api/src/vault-backup.ts",
@@ -70118,6 +70432,12 @@
           "line": 3
         },
         {
+          "file": "products/rumo/app/apps/web/lib/trello-types.ts",
+          "kind": "type",
+          "name": "TrelloPendingCreate",
+          "line": 4
+        },
+        {
           "file": "products/rumo/app/apps/web/lib/use-hydrated.ts",
           "kind": "function",
           "name": "useHydrated",
@@ -70751,43 +71071,43 @@
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "contractReferences",
-          "line": 134
+          "line": 135
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "validationGroups",
-          "line": 204
+          "line": 206
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "telemetryBindings",
-          "line": 291
+          "line": 294
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "fundamentalRules",
-          "line": 298
+          "line": 301
         },
         {
           "file": "tools/orbit/architecture/registry.mjs",
           "kind": "variable",
           "name": "views",
-          "line": 130
+          "line": 131
         },
         {
           "file": "tools/orbit/architecture/registry.mjs",
           "kind": "variable",
           "name": "nodes",
-          "line": 208
+          "line": 210
         },
         {
           "file": "tools/orbit/architecture/registry.mjs",
           "kind": "variable",
           "name": "registry",
-          "line": 233
+          "line": 235
         },
         {
           "file": "tools/orbit/architecture/runtime-ownership.mjs",
@@ -70799,43 +71119,43 @@
           "file": "tools/orbit/catalog.mjs",
           "kind": "function",
           "name": "diagnosePlugins",
-          "line": 463
+          "line": 474
         },
         {
           "file": "tools/orbit/catalog.mjs",
           "kind": "function",
           "name": "catalogRuntime",
-          "line": 529
+          "line": 540
         },
         {
           "file": "tools/orbit/catalog.mjs",
           "kind": "function",
           "name": "buildCatalog",
-          "line": 603
+          "line": 614
         },
         {
           "file": "tools/orbit/catalog.mjs",
           "kind": "function",
           "name": "analyzeImpact",
-          "line": 640
+          "line": 651
         },
         {
           "file": "tools/orbit/catalog.mjs",
           "kind": "function",
           "name": "execute",
-          "line": 771
+          "line": 782
         },
         {
           "file": "tools/orbit/catalog.mjs",
           "kind": "function",
           "name": "runtimeImports",
-          "line": 801
+          "line": 812
         },
         {
           "file": "tools/orbit/catalog.mjs",
           "kind": "function",
           "name": "dependencyInventory",
-          "line": 809
+          "line": 820
         },
         {
           "file": "tools/orbit/consistency.mjs",
@@ -70949,25 +71269,25 @@
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "responsibilityLayer",
-          "line": 165
+          "line": 167
         },
         {
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "explicitTypeOnlyModule",
-          "line": 189
+          "line": 191
         },
         {
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "forwardingSpecifiers",
-          "line": 207
+          "line": 209
         },
         {
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "resolveForwardingRoles",
-          "line": 216
+          "line": 218
         },
         {
           "file": "tools/orbit/desired-state.mjs",
@@ -91393,6 +91713,42 @@
           "line": 19
         },
         {
+          "file": "forge/app/apps/api/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE TABLE",
+          "name": "trello_connections",
+          "line": 1
+        },
+        {
+          "file": "forge/app/apps/api/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE TABLE",
+          "name": "trello_list_mappings",
+          "line": 13
+        },
+        {
+          "file": "forge/app/apps/api/sql/migrations/330_trello_sync.sql",
+          "kind": "ALTER TABLE",
+          "name": "trello_list_mappings",
+          "line": 21
+        },
+        {
+          "file": "forge/app/apps/api/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE TABLE",
+          "name": "trello_card_mappings",
+          "line": 22
+        },
+        {
+          "file": "forge/app/apps/api/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE INDEX",
+          "name": "trello_connections_board_idx",
+          "line": 31
+        },
+        {
+          "file": "forge/app/apps/api/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE TABLE",
+          "name": "trello_create_attempts",
+          "line": 34
+        },
+        {
           "file": "forge/app/apps/api/sql/pre-022-compat.sql",
           "kind": "ALTER TABLE",
           "name": "IF",
@@ -93695,6 +94051,42 @@
           "kind": "CREATE INDEX",
           "name": "context_retrieval_observations_run_idx",
           "line": 19
+        },
+        {
+          "file": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE TABLE",
+          "name": "trello_connections",
+          "line": 1
+        },
+        {
+          "file": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE TABLE",
+          "name": "trello_list_mappings",
+          "line": 13
+        },
+        {
+          "file": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+          "kind": "ALTER TABLE",
+          "name": "trello_list_mappings",
+          "line": 21
+        },
+        {
+          "file": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE TABLE",
+          "name": "trello_card_mappings",
+          "line": 22
+        },
+        {
+          "file": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE INDEX",
+          "name": "trello_connections_board_idx",
+          "line": 31
+        },
+        {
+          "file": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE TABLE",
+          "name": "trello_create_attempts",
+          "line": 34
         },
         {
           "file": "packages/orbit-observability/sql/migrations/328_runtime_resource_samples.sql",
@@ -102253,6 +102645,42 @@
           "line": 19
         },
         {
+          "file": "products/rumo/app/apps/api/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE TABLE",
+          "name": "trello_connections",
+          "line": 1
+        },
+        {
+          "file": "products/rumo/app/apps/api/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE TABLE",
+          "name": "trello_list_mappings",
+          "line": 13
+        },
+        {
+          "file": "products/rumo/app/apps/api/sql/migrations/330_trello_sync.sql",
+          "kind": "ALTER TABLE",
+          "name": "trello_list_mappings",
+          "line": 21
+        },
+        {
+          "file": "products/rumo/app/apps/api/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE TABLE",
+          "name": "trello_card_mappings",
+          "line": 22
+        },
+        {
+          "file": "products/rumo/app/apps/api/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE INDEX",
+          "name": "trello_connections_board_idx",
+          "line": 31
+        },
+        {
+          "file": "products/rumo/app/apps/api/sql/migrations/330_trello_sync.sql",
+          "kind": "CREATE TABLE",
+          "name": "trello_create_attempts",
+          "line": 34
+        },
+        {
           "file": "products/rumo/app/apps/api/sql/pre-022-compat.sql",
           "kind": "ALTER TABLE",
           "name": "IF",
@@ -110268,10 +110696,12 @@
         {
           "runtime": "dev",
           "id": "trello",
-          "version": "1.0.0",
-          "path": "forge/app/apps/api/src/trello-sync.ts",
-          "canonicalSource": "forge/app/apps/api/src/trello-sync.ts",
-          "dependencies": [],
+          "version": "1.1.0",
+          "path": "forge/app/apps/api/src/plugins/trello/trello.plugin.ts",
+          "canonicalSource": "packages/orbit-core/src/plugins/trello/trello.plugin.ts",
+          "dependencies": [
+            "cards"
+          ],
           "permissions": [],
           "capabilities": [
             "cards.external.read",
@@ -116379,10 +116809,12 @@
         {
           "runtime": "rumo",
           "id": "trello",
-          "version": "1.0.0",
-          "path": "products/rumo/app/apps/api/src/trello-sync.ts",
-          "canonicalSource": "products/rumo/app/apps/api/src/trello-sync.ts",
-          "dependencies": [],
+          "version": "1.1.0",
+          "path": "products/rumo/app/apps/api/src/plugins/trello/trello.plugin.ts",
+          "canonicalSource": "packages/orbit-core/src/plugins/trello/trello.plugin.ts",
+          "dependencies": [
+            "cards"
+          ],
           "permissions": [],
           "capabilities": [
             "cards.external.read",
@@ -116564,10 +116996,10 @@
   "components": {
     "core": {
       "source": "packages/orbit-core/src",
-      "files": 428,
-      "outgoing": 117,
-      "incoming": 1744,
-      "internal": 841,
+      "files": 434,
+      "outgoing": 119,
+      "incoming": 1756,
+      "internal": 852,
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/access/access-engine.ts",
@@ -116646,6 +117078,33 @@
         {
           "kind": "projected-import",
           "componentIds": [
+            "rumo"
+          ],
+          "count": 30,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/access/access-engine.ts",
+              "to": "products/rumo/app/apps/api/src/access/access-host-policy.ts",
+              "kind": "projected-import",
+              "specifier": "./access-host-policy",
+              "runtimes": [
+                "rumo"
+              ]
+            },
+            {
+              "from": "packages/orbit-core/src/access/auth-email-change.ts",
+              "to": "products/rumo/app/apps/api/src/access/access.ts",
+              "kind": "projected-import",
+              "specifier": "./access",
+              "runtimes": [
+                "rumo"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projected-import",
+          "componentIds": [
             "domain"
           ],
           "count": 29,
@@ -116673,37 +117132,10 @@
         {
           "kind": "projected-import",
           "componentIds": [
-            "rumo"
-          ],
-          "count": 29,
-          "sample": [
-            {
-              "from": "packages/orbit-core/src/access/access-engine.ts",
-              "to": "products/rumo/app/apps/api/src/access/access-host-policy.ts",
-              "kind": "projected-import",
-              "specifier": "./access-host-policy",
-              "runtimes": [
-                "rumo"
-              ]
-            },
-            {
-              "from": "packages/orbit-core/src/access/auth-email-change.ts",
-              "to": "products/rumo/app/apps/api/src/access/access.ts",
-              "kind": "projected-import",
-              "specifier": "./access",
-              "runtimes": [
-                "rumo"
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "projected-import",
-          "componentIds": [
             "adapters",
             "monitored_components"
           ],
-          "count": 27,
+          "count": 28,
           "sample": [
             {
               "from": "packages/orbit-core/src/access/access-engine.ts",
@@ -116861,11 +117293,11 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1608,
-        "types": 405,
-        "routes": 300,
+        "declarations": 1631,
+        "types": 408,
+        "routes": 309,
         "schemaDeclarations": 0,
-        "plugins": 200,
+        "plugins": 202,
         "declarationSample": [
           {
             "file": "packages/orbit-core/src/access/access-engine.ts",
@@ -117527,7 +117959,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 70,
+          "count": 71,
           "sample": [
             {
               "from": "forge/app/apps/api/src/main.ts",
@@ -117612,7 +118044,7 @@
             "adapters",
             "monitored_components"
           ],
-          "count": 7,
+          "count": 6,
           "sample": [
             {
               "from": "forge/app/apps/api/src/main.ts",
@@ -119455,10 +119887,10 @@
     },
     "dev": {
       "source": "forge/app",
-      "files": 869,
-      "outgoing": 666,
-      "incoming": 58,
-      "internal": 1776,
+      "files": 875,
+      "outgoing": 673,
+      "incoming": 59,
+      "internal": 1784,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/core-version.json",
@@ -119536,10 +119968,10 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2523,
-        "types": 604,
-        "routes": 485,
-        "schemaDeclarations": 778,
+        "declarations": 2536,
+        "types": 607,
+        "routes": 487,
+        "schemaDeclarations": 784,
         "plugins": 70,
         "declarationSample": [
           {
@@ -119997,10 +120429,10 @@
     },
     "plugin_sdk": {
       "source": "packages/orbit-core/src/plugins",
-      "files": 87,
-      "outgoing": 142,
-      "incoming": 373,
-      "internal": 64,
+      "files": 92,
+      "outgoing": 149,
+      "incoming": 386,
+      "internal": 67,
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
@@ -120069,7 +120501,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 48,
+          "count": 52,
           "sample": [
             {
               "from": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
@@ -120090,7 +120522,7 @@
           "componentIds": [
             "infrastructure"
           ],
-          "count": 18,
+          "count": 19,
           "sample": [
             {
               "from": "packages/orbit-core/src/plugins/ai/card-service.ts",
@@ -120109,36 +120541,9 @@
         {
           "kind": "projected-import",
           "componentIds": [
-            "domain"
-          ],
-          "count": 15,
-          "sample": [
-            {
-              "from": "packages/orbit-core/src/plugins/ai/card-service.ts",
-              "to": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
-              "kind": "projected-import",
-              "specifier": "./prompt-sessions",
-              "runtimes": [
-                "gastro-oceanica"
-              ]
-            },
-            {
-              "from": "packages/orbit-core/src/plugins/ai/queue-management.ts",
-              "to": "products/gastro-oceanica/app/apps/api/src/access/access.ts",
-              "kind": "projected-import",
-              "specifier": "../../access/access",
-              "runtimes": [
-                "gastro-oceanica"
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "projected-import",
-          "componentIds": [
             "rumo"
           ],
-          "count": 15,
+          "count": 16,
           "sample": [
             {
               "from": "packages/orbit-core/src/plugins/ai/card-service.ts",
@@ -120166,7 +120571,7 @@
             "adapters",
             "monitored_components"
           ],
-          "count": 14,
+          "count": 15,
           "sample": [
             {
               "from": "packages/orbit-core/src/plugins/ai/queue-management.ts",
@@ -120184,6 +120589,33 @@
               "specifier": "../../access/access",
               "runtimes": [
                 "dev"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projected-import",
+          "componentIds": [
+            "domain"
+          ],
+          "count": 15,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/plugins/ai/card-service.ts",
+              "to": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+              "kind": "projected-import",
+              "specifier": "./prompt-sessions",
+              "runtimes": [
+                "gastro-oceanica"
+              ]
+            },
+            {
+              "from": "packages/orbit-core/src/plugins/ai/queue-management.ts",
+              "to": "products/gastro-oceanica/app/apps/api/src/access/access.ts",
+              "kind": "projected-import",
+              "specifier": "../../access/access",
+              "runtimes": [
+                "gastro-oceanica"
               ]
             }
           ]
@@ -120471,11 +120903,11 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 334,
-        "types": 71,
-        "routes": 72,
+        "declarations": 353,
+        "types": 74,
+        "routes": 81,
         "schemaDeclarations": 0,
-        "plugins": 136,
+        "plugins": 138,
         "declarationSample": [
           {
             "file": "packages/orbit-core/src/execution/registries.ts",
@@ -120637,10 +121069,10 @@
     },
     "plugins": {
       "source": "packages",
-      "files": 689,
-      "outgoing": 207,
-      "incoming": 2608,
-      "internal": 1213,
+      "files": 696,
+      "outgoing": 209,
+      "incoming": 2622,
+      "internal": 1224,
       "outgoingSample": [
         {
           "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -120721,7 +121153,7 @@
           "componentIds": [
             "rumo"
           ],
-          "count": 52,
+          "count": 53,
           "sample": [
             {
               "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -120739,6 +121171,34 @@
               "specifier": "../access/access",
               "runtimes": [
                 "rumo"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projected-import",
+          "componentIds": [
+            "adapters",
+            "monitored_components"
+          ],
+          "count": 32,
+          "sample": [
+            {
+              "from": "packages/orbit-cards/src/card-types-base.ts",
+              "to": "forge/app/apps/api/src/access/access.ts",
+              "kind": "projected-import",
+              "specifier": "../access/access",
+              "runtimes": [
+                "dev"
+              ]
+            },
+            {
+              "from": "packages/orbit-cards/src/cards-dependencies.ts",
+              "to": "forge/app/apps/api/src/access/access.ts",
+              "kind": "projected-import",
+              "specifier": "../access/access",
+              "runtimes": [
+                "dev"
               ]
             }
           ]
@@ -120766,34 +121226,6 @@
               "specifier": "../access/access",
               "runtimes": [
                 "gastro-oceanica"
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "projected-import",
-          "componentIds": [
-            "adapters",
-            "monitored_components"
-          ],
-          "count": 31,
-          "sample": [
-            {
-              "from": "packages/orbit-cards/src/card-types-base.ts",
-              "to": "forge/app/apps/api/src/access/access.ts",
-              "kind": "projected-import",
-              "specifier": "../access/access",
-              "runtimes": [
-                "dev"
-              ]
-            },
-            {
-              "from": "packages/orbit-cards/src/cards-dependencies.ts",
-              "to": "forge/app/apps/api/src/access/access.ts",
-              "kind": "projected-import",
-              "specifier": "../access/access",
-              "runtimes": [
-                "dev"
               ]
             }
           ]
@@ -120973,11 +121405,11 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2266,
-        "types": 612,
-        "routes": 316,
-        "schemaDeclarations": 189,
-        "plugins": 212,
+        "declarations": 2289,
+        "types": 615,
+        "routes": 325,
+        "schemaDeclarations": 195,
+        "plugins": 214,
         "declarationSample": [
           {
             "file": "packages/orbit-cards/src/card-dependency-graph.ts",
@@ -128171,8 +128603,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 39,
-        "types": 15,
+        "declarations": 44,
+        "types": 16,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -128190,22 +128622,22 @@
             "line": 73
           },
           {
-            "file": "packages/orbit-prompts/src/card-prompt-execution.ts",
+            "file": "packages/orbit-prompts/src/card-prompt-context.ts",
             "kind": "type",
-            "name": "CardPromptExecutionHost",
-            "line": 24
+            "name": "CardPromptContextMaterial",
+            "line": 16
           },
           {
-            "file": "packages/orbit-prompts/src/card-prompt-execution.ts",
-            "kind": "type",
-            "name": "CardPromptExecutionInput",
-            "line": 40
-          },
-          {
-            "file": "packages/orbit-prompts/src/card-prompt-execution.ts",
+            "file": "packages/orbit-prompts/src/card-prompt-context.ts",
             "kind": "function",
-            "name": "createCardPromptStream",
-            "line": 80
+            "name": "cardPromptSources",
+            "line": 41
+          },
+          {
+            "file": "packages/orbit-prompts/src/card-prompt-context.ts",
+            "kind": "function",
+            "name": "cardPromptBlocks",
+            "line": 63
           }
         ],
         "routeSample": [],
@@ -129365,31 +129797,31 @@
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "diagnosePlugins",
-            "line": 463
+            "line": 474
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "catalogRuntime",
-            "line": 529
+            "line": 540
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "buildCatalog",
-            "line": 603
+            "line": 614
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "analyzeImpact",
-            "line": 640
+            "line": 651
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "execute",
-            "line": 771
+            "line": 782
           }
         ],
         "routeSample": [],
@@ -130526,19 +130958,19 @@
             "file": "tools/orbit/architecture/registry.mjs",
             "kind": "variable",
             "name": "views",
-            "line": 130
+            "line": 131
           },
           {
             "file": "tools/orbit/architecture/registry.mjs",
             "kind": "variable",
             "name": "nodes",
-            "line": 208
+            "line": 210
           },
           {
             "file": "tools/orbit/architecture/registry.mjs",
             "kind": "variable",
             "name": "registry",
-            "line": 233
+            "line": 235
           },
           {
             "file": "tools/orbit/knowledge-reconciliation.mjs",
@@ -131694,10 +132126,10 @@
     },
     "rumo": {
       "source": "products/rumo/app",
-      "files": 892,
-      "outgoing": 662,
-      "incoming": 53,
-      "internal": 1795,
+      "files": 898,
+      "outgoing": 669,
+      "incoming": 54,
+      "internal": 1803,
       "outgoingSample": [
         {
           "from": "products/rumo/app/apps/api/core-version.json",
@@ -131775,10 +132207,10 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2620,
-        "types": 631,
-        "routes": 544,
-        "schemaDeclarations": 854,
+        "declarations": 2634,
+        "types": 635,
+        "routes": 546,
+        "schemaDeclarations": 860,
         "plugins": 62,
         "declarationSample": [
           {
@@ -131963,6 +132395,319 @@
             "recordKinds": [
               "matrix"
             ],
+            "unresolvedContracts": []
+          }
+        ]
+      }
+    },
+    "trello": {
+      "source": "packages/orbit-core/src/plugins/trello",
+      "files": 5,
+      "outgoing": 8,
+      "incoming": 13,
+      "internal": 2,
+      "outgoingSample": [
+        {
+          "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "to": "forge/app/apps/api/src/access/access.ts",
+          "kind": "projected-import",
+          "specifier": "../../access/access",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "to": "packages/orbit-core/src/db.ts",
+          "kind": "import",
+          "specifier": "../../db"
+        },
+        {
+          "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "to": "packages/orbit-core/src/execution/registries.ts",
+          "kind": "import",
+          "specifier": "../../execution/registries"
+        },
+        {
+          "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "to": "packages/orbit-core/src/features.ts",
+          "kind": "import",
+          "specifier": "../../features"
+        },
+        {
+          "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "to": "packages/orbit-core/src/orbit-events.ts",
+          "kind": "import",
+          "specifier": "../../orbit-events"
+        }
+      ],
+      "incomingSample": [
+        {
+          "from": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
+          "to": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+          "kind": "projection"
+        },
+        {
+          "from": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+          "to": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "kind": "projection"
+        },
+        {
+          "from": "forge/app/apps/api/src/plugins/trello/trello-sync.spec.ts",
+          "to": "packages/orbit-core/src/plugins/trello/trello-sync.spec.ts",
+          "kind": "projection"
+        },
+        {
+          "from": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+          "to": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+          "kind": "projection"
+        },
+        {
+          "from": "forge/app/apps/api/src/plugins/trello/trello.plugin.ts",
+          "to": "packages/orbit-core/src/plugins/trello/trello.plugin.ts",
+          "kind": "projection"
+        }
+      ],
+      "componentDependencies": [
+        {
+          "kind": "import",
+          "componentIds": [
+            "core"
+          ],
+          "count": 4,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+              "to": "packages/orbit-core/src/execution/registries.ts",
+              "kind": "import",
+              "specifier": "../../execution/registries"
+            },
+            {
+              "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+              "to": "packages/orbit-core/src/features.ts",
+              "kind": "import",
+              "specifier": "../../features"
+            }
+          ]
+        },
+        {
+          "kind": "projected-import",
+          "componentIds": [
+            "adapters",
+            "monitored_components"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+              "to": "forge/app/apps/api/src/access/access.ts",
+              "kind": "projected-import",
+              "specifier": "../../access/access",
+              "runtimes": [
+                "dev"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "infrastructure"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+              "to": "packages/orbit-core/src/db.ts",
+              "kind": "import",
+              "specifier": "../../db"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "plugin_sdk"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/plugins/trello/trello.plugin.ts",
+              "to": "packages/orbit-core/src/plugins/sdk.ts",
+              "kind": "import",
+              "specifier": "../sdk"
+            }
+          ]
+        },
+        {
+          "kind": "projected-import",
+          "componentIds": [
+            "rumo"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+              "to": "products/rumo/app/apps/api/src/access/access.ts",
+              "kind": "projected-import",
+              "specifier": "../../access/access",
+              "runtimes": [
+                "rumo"
+              ]
+            }
+          ]
+        }
+      ],
+      "unmappedDependencies": 0,
+      "publicContracts": {
+        "declarations": 19,
+        "types": 3,
+        "routes": 9,
+        "schemaDeclarations": 6,
+        "plugins": 2,
+        "declarationSample": [
+          {
+            "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+            "kind": "type",
+            "name": "TrelloBoard",
+            "line": 5
+          },
+          {
+            "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+            "kind": "type",
+            "name": "TrelloList",
+            "line": 6
+          },
+          {
+            "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+            "kind": "type",
+            "name": "TrelloCard",
+            "line": 7
+          },
+          {
+            "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+            "kind": "class",
+            "name": "TrelloRequestError",
+            "line": 8
+          },
+          {
+            "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+            "kind": "function",
+            "name": "trelloId",
+            "line": 11
+          }
+        ],
+        "routeSample": [
+          {
+            "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+            "kind": "route",
+            "name": "connections",
+            "line": 9,
+            "method": "GET",
+            "path": "/boards/:id/trello"
+          },
+          {
+            "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+            "kind": "route",
+            "name": "pending",
+            "line": 10,
+            "method": "GET",
+            "path": "/boards/:id/trello/:connectionId/pending"
+          },
+          {
+            "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+            "kind": "route",
+            "name": "reconcile",
+            "line": 11,
+            "method": "POST",
+            "path": "/boards/:id/trello/:connectionId/reconcile"
+          },
+          {
+            "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+            "kind": "route",
+            "name": "available",
+            "line": 12,
+            "method": "GET",
+            "path": "/boards/:id/trello/available"
+          },
+          {
+            "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+            "kind": "route",
+            "name": "connect",
+            "line": 13,
+            "method": "POST",
+            "path": "/boards/:id/trello"
+          }
+        ],
+        "schemaSample": [
+          {
+            "file": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+            "kind": "CREATE TABLE",
+            "name": "trello_connections",
+            "line": 1
+          },
+          {
+            "file": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+            "kind": "CREATE TABLE",
+            "name": "trello_list_mappings",
+            "line": 13
+          },
+          {
+            "file": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+            "kind": "ALTER TABLE",
+            "name": "trello_list_mappings",
+            "line": 21
+          },
+          {
+            "file": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+            "kind": "CREATE TABLE",
+            "name": "trello_card_mappings",
+            "line": 22
+          },
+          {
+            "file": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+            "kind": "CREATE INDEX",
+            "name": "trello_connections_board_idx",
+            "line": 31
+          }
+        ],
+        "pluginSample": [
+          {
+            "runtime": "dev",
+            "id": "trello",
+            "version": "1.1.0",
+            "path": "forge/app/apps/api/src/plugins/trello/trello.plugin.ts",
+            "canonicalSource": "packages/orbit-core/src/plugins/trello/trello.plugin.ts",
+            "dependencies": [
+              "cards"
+            ],
+            "permissions": [],
+            "capabilities": [
+              "cards.external.read",
+              "cards.external.write"
+            ],
+            "actions": [],
+            "events": [],
+            "recordKinds": [],
+            "unresolvedContracts": []
+          },
+          {
+            "runtime": "rumo",
+            "id": "trello",
+            "version": "1.1.0",
+            "path": "products/rumo/app/apps/api/src/plugins/trello/trello.plugin.ts",
+            "canonicalSource": "packages/orbit-core/src/plugins/trello/trello.plugin.ts",
+            "dependencies": [
+              "cards"
+            ],
+            "permissions": [],
+            "capabilities": [
+              "cards.external.read",
+              "cards.external.write"
+            ],
+            "actions": [],
+            "events": [],
+            "recordKinds": [],
             "unresolvedContracts": []
           }
         ]
@@ -132300,8 +133045,8 @@
     },
     "postgres": {
       "source": "forge/app/apps/api/sql/migrations",
-      "files": 164,
-      "outgoing": 38,
+      "files": 165,
+      "outgoing": 39,
       "incoming": 0,
       "internal": 0,
       "outgoingSample": [
@@ -132338,7 +133083,7 @@
         "declarations": 1,
         "types": 0,
         "routes": 0,
-        "schemaDeclarations": 774,
+        "schemaDeclarations": 780,
         "plugins": 0,
         "declarationSample": [
           {
@@ -132386,10 +133131,10 @@
     },
     "external": {
       "source": "forge/app/apps/api/src/plugins",
-      "files": 160,
-      "outgoing": 368,
-      "incoming": 132,
-      "internal": 176,
+      "files": 165,
+      "outgoing": 379,
+      "incoming": 134,
+      "internal": 180,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
@@ -132458,7 +133203,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 126,
+          "count": 130,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
@@ -132479,7 +133224,7 @@
           "componentIds": [
             "infrastructure"
           ],
-          "count": 34,
+          "count": 35,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
@@ -132501,7 +133246,7 @@
             "adapters",
             "monitored_components"
           ],
-          "count": 23,
+          "count": 24,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/queue-management.ts",
@@ -132859,11 +133604,11 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 615,
-        "types": 139,
-        "routes": 121,
+        "declarations": 634,
+        "types": 142,
+        "routes": 130,
         "schemaDeclarations": 0,
-        "plugins": 52,
+        "plugins": 53,
         "declarationSample": [
           {
             "file": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
@@ -134288,10 +135033,10 @@
     },
     "adapters": {
       "source": "forge/app/apps/api/src",
-      "files": 512,
-      "outgoing": 472,
-      "incoming": 38,
-      "internal": 1311,
+      "files": 517,
+      "outgoing": 478,
+      "incoming": 39,
+      "internal": 1319,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -134369,9 +135114,9 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2132,
-        "types": 488,
-        "routes": 485,
+        "declarations": 2145,
+        "types": 491,
+        "routes": 487,
         "schemaDeclarations": 0,
         "plugins": 73,
         "declarationSample": [
@@ -134525,7 +135270,7 @@
       "source": "packages/orbit-core/src/db.ts",
       "files": 1,
       "outgoing": 1,
-      "incoming": 88,
+      "incoming": 89,
       "internal": 0,
       "outgoingSample": [
         {
@@ -136642,10 +137387,10 @@
     },
     "monitored_components": {
       "source": "forge/app/apps/api/src",
-      "files": 512,
-      "outgoing": 472,
-      "incoming": 38,
-      "internal": 1311,
+      "files": 517,
+      "outgoing": 478,
+      "incoming": 39,
+      "internal": 1319,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -136723,9 +137468,9 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2154,
-        "types": 498,
-        "routes": 485,
+        "declarations": 2167,
+        "types": 501,
+        "routes": 487,
         "schemaDeclarations": 0,
         "plugins": 70,
         "declarationSample": [
@@ -141060,34 +141805,34 @@
       "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 2888,
-      "unclassified": 1355,
+      "classified": 2903,
+      "unclassified": 1359,
       "roles": {
-        "infrastructure": 807,
+        "infrastructure": 810,
         "ports": 125,
         "domain": 90,
-        "declarations": 56,
-        "adapters": 120,
+        "declarations": 59,
+        "adapters": 123,
         "application": 69,
-        "api": 21,
-        "test": 815,
+        "api": 24,
+        "test": 818,
         "presentation": 711,
         "engineering": 74
       },
       "authorities": {
-        "reviewed-source-role": 594,
+        "reviewed-source-role": 600,
         "explicit-type-module": 23,
         "forwarding-source-role": 5,
         "declared-directory": 10,
-        "controller-entrypoint": 21,
+        "controller-entrypoint": 24,
         "typescript-declaration": 27,
-        "test-source-convention": 815,
+        "test-source-convention": 818,
         "framework-view-source": 567,
         "stylesheet-source": 7,
         "reviewed-data-source": 1,
         "development-tool-source": 74,
         "architecture-registry-projection": 1,
-        "database-migration-source": 720,
+        "database-migration-source": 723,
         "version-contract-metadata": 5,
         "reviewed-host-process": 10,
         "database-schema-source": 8
@@ -143290,6 +144035,38 @@
       "path": "forge/app/apps/api/src/plugins/settings.ts",
       "owner": "dev",
       "layer": "plugins"
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
+      "owner": "dev",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "owner": "dev",
+      "layer": "plugins"
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+      "owner": "dev",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "api",
+        "authority": "controller-entrypoint"
+      }
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/trello/trello.plugin.ts",
+      "owner": "dev",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "declarations",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "forge/app/apps/api/src/plugins/webhook-delivery-claim.ts",
@@ -146700,6 +147477,38 @@
       "layer": "plugins"
     },
     {
+      "path": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+      "owner": "@orbit/core-source",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "owner": "@orbit/core-source",
+      "layer": "plugins"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+      "owner": "@orbit/core-source",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "api",
+        "authority": "controller-entrypoint"
+      }
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/trello/trello.plugin.ts",
+      "owner": "@orbit/core-source",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "declarations",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
       "path": "packages/orbit-core/src/plugins/vault/vault.controller.ts",
       "owner": "@orbit/core-source",
       "layer": "plugins",
@@ -146768,6 +147577,11 @@
     },
     {
       "path": "packages/orbit-core/src/tool-diagnostics.ts",
+      "owner": "@orbit/core-source",
+      "layer": "shared"
+    },
+    {
+      "path": "packages/orbit-core/src/trello-sync.ts",
       "owner": "@orbit/core-source",
       "layer": "shared"
     },
@@ -153897,6 +154711,38 @@
       "path": "products/rumo/app/apps/api/src/plugins/software-development/software-development.plugin.ts",
       "owner": "rumo",
       "layer": "plugins"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
+      "owner": "rumo",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "owner": "rumo",
+      "layer": "plugins"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
+      "owner": "rumo",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "api",
+        "authority": "controller-entrypoint"
+      }
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/trello/trello.plugin.ts",
+      "owner": "rumo",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "declarations",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "products/rumo/app/apps/api/src/plugins/webhook-delivery-claim.ts",
@@ -167253,6 +168099,60 @@
       "responsibilityLayer": {
         "layer": "test",
         "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/trello/trello-sync.spec.ts",
+      "owner": "dev",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/trello/trello-sync.spec.ts",
+      "owner": "@orbit/core-source",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.spec.ts",
+      "owner": "rumo",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "forge/app/apps/api/sql/migrations/330_trello_sync.sql",
+      "owner": "dev",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "infrastructure",
+        "authority": "database-migration-source"
+      }
+    },
+    {
+      "path": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+      "owner": "@orbit/core-source",
+      "layer": "shared",
+      "responsibilityLayer": {
+        "layer": "infrastructure",
+        "authority": "database-migration-source"
+      }
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/330_trello_sync.sql",
+      "owner": "rumo",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "infrastructure",
+        "authority": "database-migration-source"
       }
     },
     {
@@ -181055,6 +181955,60 @@
       "specifier": "../contract"
     },
     {
+      "from": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "forge/app/apps/api/src/access/access.ts",
+      "kind": "import",
+      "specifier": "../../access/access"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "forge/app/apps/api/src/db.ts",
+      "kind": "import",
+      "specifier": "../../db"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "forge/app/apps/api/src/execution/registries.ts",
+      "kind": "import",
+      "specifier": "../../execution/registries"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "forge/app/apps/api/src/features.ts",
+      "kind": "import",
+      "specifier": "../../features"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "forge/app/apps/api/src/orbit-events.ts",
+      "kind": "import",
+      "specifier": "../../orbit-events"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
+      "kind": "import",
+      "specifier": "./trello-client"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+      "to": "forge/app/apps/api/src/features.ts",
+      "kind": "import",
+      "specifier": "../../features"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+      "to": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "kind": "import",
+      "specifier": "./trello-sync.service"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/trello/trello.plugin.ts",
+      "to": "forge/app/apps/api/src/plugins/sdk.ts",
+      "kind": "import",
+      "specifier": "../sdk"
+    },
+    {
       "from": "forge/app/apps/api/src/plugins/vault/vault.controller.ts",
       "to": "forge/app/apps/api/src/access/access.ts",
       "kind": "import",
@@ -181254,33 +182208,21 @@
     },
     {
       "from": "forge/app/apps/api/src/trello-sync.ts",
-      "to": "forge/app/apps/api/src/db.ts",
+      "to": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
       "kind": "import",
-      "specifier": "./db"
+      "specifier": "./plugins/trello/trello-sync.service"
     },
     {
       "from": "forge/app/apps/api/src/trello-sync.ts",
-      "to": "forge/app/apps/api/src/execution/registries.ts",
+      "to": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
       "kind": "import",
-      "specifier": "./execution/registries"
+      "specifier": "./plugins/trello/trello.controller"
     },
     {
       "from": "forge/app/apps/api/src/trello-sync.ts",
-      "to": "forge/app/apps/api/src/features.ts",
+      "to": "forge/app/apps/api/src/plugins/trello/trello.plugin.ts",
       "kind": "import",
-      "specifier": "./features"
-    },
-    {
-      "from": "forge/app/apps/api/src/trello-sync.ts",
-      "to": "forge/app/apps/api/src/orbit-events.ts",
-      "kind": "import",
-      "specifier": "./orbit-events"
-    },
-    {
-      "from": "forge/app/apps/api/src/trello-sync.ts",
-      "to": "forge/app/apps/api/src/plugins/sdk.ts",
-      "kind": "import",
-      "specifier": "./plugins/sdk"
+      "specifier": "./plugins/trello/trello.plugin"
     },
     {
       "from": "forge/app/apps/api/src/vault-backup.ts",
@@ -189029,6 +189971,54 @@
       "specifier": "../contract"
     },
     {
+      "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "to": "packages/orbit-core/src/db.ts",
+      "kind": "import",
+      "specifier": "../../db"
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "to": "packages/orbit-core/src/execution/registries.ts",
+      "kind": "import",
+      "specifier": "../../execution/registries"
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "to": "packages/orbit-core/src/features.ts",
+      "kind": "import",
+      "specifier": "../../features"
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "to": "packages/orbit-core/src/orbit-events.ts",
+      "kind": "import",
+      "specifier": "../../orbit-events"
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+      "kind": "import",
+      "specifier": "./trello-client"
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+      "to": "packages/orbit-core/src/features.ts",
+      "kind": "import",
+      "specifier": "../../features"
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "kind": "import",
+      "specifier": "./trello-sync.service"
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/trello/trello.plugin.ts",
+      "to": "packages/orbit-core/src/plugins/sdk.ts",
+      "kind": "import",
+      "specifier": "../sdk"
+    },
+    {
       "from": "packages/orbit-core/src/plugins/vault/vault.controller.ts",
       "to": "packages/orbit-core/src/backup-service.ts",
       "kind": "import",
@@ -189147,6 +190137,24 @@
       "to": "packages/orbit-core/src/execution/security.ts",
       "kind": "import",
       "specifier": "./execution/security"
+    },
+    {
+      "from": "packages/orbit-core/src/trello-sync.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "kind": "import",
+      "specifier": "./plugins/trello/trello-sync.service"
+    },
+    {
+      "from": "packages/orbit-core/src/trello-sync.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+      "kind": "import",
+      "specifier": "./plugins/trello/trello.controller"
+    },
+    {
+      "from": "packages/orbit-core/src/trello-sync.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello.plugin.ts",
+      "kind": "import",
+      "specifier": "./plugins/trello/trello.plugin"
     },
     {
       "from": "packages/orbit-core/src/vault-backup.ts",
@@ -206651,6 +207659,60 @@
       "specifier": "../contract"
     },
     {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "products/rumo/app/apps/api/src/access/access.ts",
+      "kind": "import",
+      "specifier": "../../access/access"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "products/rumo/app/apps/api/src/db.ts",
+      "kind": "import",
+      "specifier": "../../db"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "products/rumo/app/apps/api/src/execution/registries.ts",
+      "kind": "import",
+      "specifier": "../../execution/registries"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "products/rumo/app/apps/api/src/features.ts",
+      "kind": "import",
+      "specifier": "../../features"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "products/rumo/app/apps/api/src/orbit-events.ts",
+      "kind": "import",
+      "specifier": "../../orbit-events"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
+      "kind": "import",
+      "specifier": "./trello-client"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
+      "to": "products/rumo/app/apps/api/src/features.ts",
+      "kind": "import",
+      "specifier": "../../features"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "kind": "import",
+      "specifier": "./trello-sync.service"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello.plugin.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/sdk.ts",
+      "kind": "import",
+      "specifier": "../sdk"
+    },
+    {
       "from": "products/rumo/app/apps/api/src/plugins/vault/vault.controller.ts",
       "to": "products/rumo/app/apps/api/src/access/access.ts",
       "kind": "import",
@@ -206862,33 +207924,21 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/trello-sync.ts",
-      "to": "products/rumo/app/apps/api/src/db.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
       "kind": "import",
-      "specifier": "./db"
+      "specifier": "./plugins/trello/trello-sync.service"
     },
     {
       "from": "products/rumo/app/apps/api/src/trello-sync.ts",
-      "to": "products/rumo/app/apps/api/src/execution/registries.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
       "kind": "import",
-      "specifier": "./execution/registries"
+      "specifier": "./plugins/trello/trello.controller"
     },
     {
       "from": "products/rumo/app/apps/api/src/trello-sync.ts",
-      "to": "products/rumo/app/apps/api/src/features.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/trello/trello.plugin.ts",
       "kind": "import",
-      "specifier": "./features"
-    },
-    {
-      "from": "products/rumo/app/apps/api/src/trello-sync.ts",
-      "to": "products/rumo/app/apps/api/src/orbit-events.ts",
-      "kind": "import",
-      "specifier": "./orbit-events"
-    },
-    {
-      "from": "products/rumo/app/apps/api/src/trello-sync.ts",
-      "to": "products/rumo/app/apps/api/src/plugins/sdk.ts",
-      "kind": "import",
-      "specifier": "./plugins/sdk"
+      "specifier": "./plugins/trello/trello.plugin"
     },
     {
       "from": "products/rumo/app/apps/api/src/vault-backup.ts",
@@ -229724,6 +230774,76 @@
       "kind": "projection"
     },
     {
+      "from": "forge/app/apps/api/src/trello-sync.ts",
+      "to": "packages/orbit-core/src/trello-sync.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/trello-sync.ts",
+      "to": "packages/orbit-core/src/trello-sync.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/trello/trello.plugin.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello.plugin.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello.plugin.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello.plugin.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/trello/trello-sync.spec.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello-sync.spec.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.spec.ts",
+      "to": "packages/orbit-core/src/plugins/trello/trello-sync.spec.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/sql/migrations/330_trello_sync.sql",
+      "to": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/sql/migrations/330_trello_sync.sql",
+      "to": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+      "kind": "projection"
+    },
+    {
       "from": "forge/app/apps/web/app/board/[id]/print/page.tsx",
       "to": "packages/orbit-ui/src/app/board/[id]/print/page.tsx",
       "kind": "projection"
@@ -234951,6 +236071,24 @@
       ]
     },
     {
+      "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "to": "forge/app/apps/api/src/access/access.ts",
+      "kind": "projected-import",
+      "specifier": "../../access/access",
+      "runtimes": [
+        "dev"
+      ]
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "to": "products/rumo/app/apps/api/src/access/access.ts",
+      "kind": "projected-import",
+      "specifier": "../../access/access",
+      "runtimes": [
+        "rumo"
+      ]
+    },
+    {
       "from": "packages/orbit-core/src/plugins/vault/vault.controller.ts",
       "to": "forge/app/apps/api/src/access/access.ts",
       "kind": "projected-import",
@@ -239311,6 +240449,13 @@
       "requiredPluginId": "versioned-records"
     },
     {
+      "from": "forge/app/apps/api/src/plugins/trello/trello.plugin.ts",
+      "to": "forge/app/apps/api/src/plugins/cards.plugin.ts",
+      "kind": "plugin-dependency",
+      "pluginId": "trello",
+      "requiredPluginId": "cards"
+    },
+    {
       "from": "forge/app/apps/api/src/plugins/records/catalog.ts",
       "to": "forge/app/apps/api/src/workspaces/workspaces.plugin.ts",
       "kind": "plugin-dependency",
@@ -240165,6 +241310,13 @@
       "requiredPluginId": "versioned-records"
     },
     {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello.plugin.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/cards.plugin.ts",
+      "kind": "plugin-dependency",
+      "pluginId": "trello",
+      "requiredPluginId": "cards"
+    },
+    {
       "from": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
       "to": "products/rumo/app/apps/api/src/workspaces/workspaces.plugin.ts",
       "kind": "plugin-dependency",
@@ -240208,5 +241360,5 @@
     }
   ],
   "unresolvedLocal": [],
-  "capturedAt": "2026-12-19T08:06:00.389665+00:00"
+  "capturedAt": "2026-12-19T08:36:32.441026+00:00"
 }

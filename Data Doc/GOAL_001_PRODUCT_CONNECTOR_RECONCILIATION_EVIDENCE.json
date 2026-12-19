@@ -1,0 +1,854 @@
+{
+  "schemaVersion": 1,
+  "baseline": "4825a4b20043eb214e5c09de7e6e988fad50fb06",
+  "status": "validated-local-contract-and-fixture-scope",
+  "capturedAt": "2026-12-19T08:43:24.355866+00:00",
+  "migrationFixture": [
+    {
+      "runtime": "dev",
+      "migration": "330_trello_sync.sql",
+      "idempotent": true,
+      "checksum": "4e98207126feab10d036c39f758acbf13572aa9dcf2deab5156d3b04b46efad4"
+    },
+    {
+      "runtime": "rumo",
+      "migration": "330_trello_sync.sql",
+      "idempotent": true,
+      "checksum": "4e98207126feab10d036c39f758acbf13572aa9dcf2deab5156d3b04b46efad4"
+    }
+  ],
+  "liveMigrations": [
+    {
+      "runtime": "dev",
+      "status": "applied",
+      "checksum": "4e98207126feab10d036c39f758acbf13572aa9dcf2deab5156d3b04b46efad4",
+      "backupVerified": true,
+      "countsPreserved": true,
+      "counts": {
+        "users": 1,
+        "boards": 2,
+        "cards": 1,
+        "vault_items": 0,
+        "extension_records": 0
+      }
+    },
+    {
+      "runtime": "rumo",
+      "status": "applied",
+      "checksum": "4e98207126feab10d036c39f758acbf13572aa9dcf2deab5156d3b04b46efad4",
+      "backupVerified": true,
+      "countsPreserved": true,
+      "counts": {
+        "users": 2,
+        "boards": 2,
+        "cards": 1,
+        "vault_items": 0,
+        "extension_records": 0
+      }
+    }
+  ],
+  "connectorFixtures": [
+    {
+      "app": "forge/app",
+      "scope": "vault",
+      "paths": [
+        "src/vault-credentials.spec.ts",
+        "src/plugins/vault/vault.spec.ts"
+      ],
+      "exitCode": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "app": "forge/app",
+      "scope": "records",
+      "paths": [
+        "src/plugins/records/records.spec.ts",
+        "src/plugins/records/ownership.spec.ts",
+        "src/plugins/record-cards/record-cards.spec.ts"
+      ],
+      "exitCode": 0,
+      "tests": 42,
+      "pass": 42,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "app": "forge/app",
+      "scope": "notifications-settings",
+      "paths": [
+        "src/plugins/notifications.spec.ts",
+        "src/env-settings.spec.ts",
+        "src/plugins/plugin-lifecycle.spec.ts"
+      ],
+      "exitCode": 0,
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "app": "forge/app",
+      "scope": "spider",
+      "paths": [
+        "src/plugins/external-project-spider/spider.spec.ts",
+        "src/plugins/external-project-spider/web-workflow.spec.ts",
+        "src/plugins/external-project-spider/operations-route.spec.ts"
+      ],
+      "exitCode": 0,
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "app": "forge/app",
+      "scope": "calendar",
+      "paths": [
+        "src/calendar/calendar.spec.ts",
+        "src/calendar/microsoft-calendar.spec.ts"
+      ],
+      "exitCode": 0,
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "app": "products/rumo/app",
+      "scope": "olx",
+      "paths": [
+        "src/plugins/rumo-olx/ai-assistance.spec.ts",
+        "src/plugins/rumo-olx/browser-session.spec.ts",
+        "src/plugins/rumo-olx/chat-service.spec.ts",
+        "src/plugins/rumo-olx/olx-client.spec.ts",
+        "src/plugins/rumo-olx/rumo-olx.spec.ts"
+      ],
+      "exitCode": 0,
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "app": "products/rumo/app",
+      "scope": "marketplace-tasks",
+      "paths": [
+        "src/plugins/rumo-marketplace-cards.spec.ts",
+        "src/plugins/rumo-marketplace-migrations.spec.ts",
+        "src/plugins/rumo-task-cards.spec.ts",
+        "src/plugins/rumo-task-reminders.spec.ts"
+      ],
+      "exitCode": 0,
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "app": "products/rumo/app",
+      "scope": "pluggy-finance",
+      "paths": [
+        "src/plugins/pluggy-client.spec.ts",
+        "src/plugins/pluggy-webhooks.spec.ts",
+        "src/plugins/finance-engine.spec.ts",
+        "src/plugins/rumo-finance.spec.ts"
+      ],
+      "exitCode": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "app": "products/rumo/app",
+      "scope": "calendar",
+      "paths": [
+        "src/calendar/calendar.spec.ts",
+        "src/calendar/microsoft-calendar.spec.ts"
+      ],
+      "exitCode": 0,
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "skipped": 0
+    }
+  ],
+  "coreVersion": "1.19.210",
+  "trelloPluginVersion": "1.1.0",
+  "changes": [
+    "Centralização da implementação Trello em plugin base opcional de Core, com contrato Cards e projeções Forge/Rumo. Forge passa a materializar as rotas e a persistência que declarava.",
+    "Credenciais e configuração explícitas, sem caminho implícito de Semente. Transporte com timeout, erros opacos, sem redirects.",
+    "Autorização de escrita por quadro e revalidação do criador da conexão; isolamento de cartões normais elegíveis, sem movimentação de cartões já mapeados entre quadros.",
+    "Conciliação do instante exato do PostgreSQL, locks, concorrência limitada e registro durável de tentativas remotas incertas. Recuperação explícita na UI Rumo e API, mesmo sem descoberta remota disponível.",
+    "Scanner estático resolve reexportações nomeadas de valores em fachadas, com limites e detecção de ciclos. Atualização de catálogo, registro e scaffold.",
+    "Fixture de worker isolado preserva user_id enviado no INSERT, conforme admissão idempotente de Prompts."
+  ],
+  "sourceHashes": {
+    "forge/app/apps/api/package.json": "7b02a4613646df54bebee8d8b3f455f1e4c4660253224a16d955cac579c88621",
+    "forge/app/apps/api/src/calendar/calendar.spec.ts": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81",
+    "forge/app/apps/api/src/main.ts": "d08775a3389d83886c86f71b5fdffe4ff3124ceaf3f2503c2f53b92a01e1aa6e",
+    "forge/app/apps/api/src/plugins/contract.spec.ts": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc",
+    "forge/app/apps/api/src/trello-sync.ts": "c269f9938532dd972a19454fbbadf3686ed6c5e75b314a3b4d5f9aa99037bf3c",
+    "forge/app/orbit.shared-lock.json": "3cfa5900d9c3cf4302203ee80f3f4dc3eff6db8c7c794959c32b59dcfd41a924",
+    "orbit.workspace.json": "6ef6ce1840b754552e22a32597bcd9a9ac9747eafe3aa0b58f6fba0f208a1ddc",
+    "packages/orbit-core/package.json": "2371a67ee45a229e07d96fad5e2d562a1d4aac9ee45df24f19d11f0e884135bd",
+    "packages/orbit-core/scaffold/product-manifest.json": "2bbe782a53f0cd39c053c544adf2615a0712fc4796563a0055a6913ea448011e",
+    "products/gastro-oceanica/app/orbit.shared-lock.json": "72b22ff17fb9cd7f442feb0fdada3aca60cde934202d71d4d5f4cbf721cc6db9",
+    "products/rumo/app/apps/api/package.json": "dfa9056afd61a2db05e02c966b307449a2067f76288940812b5d26c1f8b1eb5b",
+    "products/rumo/app/apps/api/src/calendar/calendar.spec.ts": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81",
+    "products/rumo/app/apps/api/src/main.ts": "972e62c085f99149b0caad56fe0dee0adef3c2f4e6fb9d535fb6b1def803d365",
+    "products/rumo/app/apps/api/src/plugins/contract.spec.ts": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc",
+    "products/rumo/app/apps/api/src/trello-sync.ts": "c269f9938532dd972a19454fbbadf3686ed6c5e75b314a3b4d5f9aa99037bf3c",
+    "products/rumo/app/apps/web/components/board-tools.tsx": "eb2afee35fb0d4066b26ae8e0c9dabad9d35fa49b81e13fecf38bd188e552a0f",
+    "products/rumo/app/apps/web/lib/trello-types.ts": "70ef8dbe3a6e11c8d3d088247662f7881b8becc18df8b6aab4d16d2ecfd2e824",
+    "products/rumo/app/orbit.shared-lock.json": "018b5f7fd69ac954f47bf9920ef6925f9c8f4ed1855857fa0194df6eff337c03",
+    "tools/orbit/architecture/component-metadata.mjs": "8d44b96193d3aacbdcee4292040eef7e66b0c6d7b650f8df6e2c5307272a8587",
+    "tools/orbit/architecture/registry.mjs": "53e9d7a5574507bc6ac80540b9453d3e05cb255df9904c637b0a04aefac6d9aa",
+    "tools/orbit/catalog.mjs": "49ca0f07bfee2041440705531a65711b74233700c73d0323c1518a4423c00ea2",
+    "tools/orbit/catalog.test.mjs": "bd34ac55034a64fa82b238cc98522a87bb47206e199a2062f62a030b0d20c48b",
+    "tools/orbit/dependency-cycles.mjs": "980963617af7eda7ae7056ce2fe9049387567d20ae61bdc1518c108d48aa1cf5",
+    "tools/orbit/isolated-workers.test.mjs": "592c2282462d7ae2c17deb82ef4cd40fbefd02e58892843fb62f576d4d76cd23",
+    "workspace/app/apps/web/public/architecture-registry.json": "e4e467a7b352927eb6cb40a618de44368131bbc9dad0513e37a2a744e4ff4a59",
+    "workspace/app/orbit.shared-lock.json": "216464dc467652365a32ddcef330109842fe5bc26abb384257125435410fc36a",
+    "forge/app/apps/api/sql/migrations/330_trello_sync.sql": "4e98207126feab10d036c39f758acbf13572aa9dcf2deab5156d3b04b46efad4",
+    "forge/app/apps/api/src/plugins/trello/trello-client.ts": "cc4176220463923f65a6bc6bfbf8bce3833ab62ecc70c2638767af95be0ba148",
+    "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc",
+    "forge/app/apps/api/src/plugins/trello/trello-sync.spec.ts": "7ea2cdf532f631c624d38d09e9fcd638fd306d5ddbb41a36d0ab6a65ba60738d",
+    "forge/app/apps/api/src/plugins/trello/trello.controller.ts": "731e3eb219ac7b0d28d6eb8dc97520ed6a255999386ca0155a36547bc209d83d",
+    "forge/app/apps/api/src/plugins/trello/trello.plugin.ts": "d2585dccaab49c627338ce7274e903eee3b7e9e440071fea7b4f273fd3de7b1f",
+    "packages/orbit-core/sql/migrations/330_trello_sync.sql": "4e98207126feab10d036c39f758acbf13572aa9dcf2deab5156d3b04b46efad4",
+    "packages/orbit-core/src/plugins/trello/trello-client.ts": "cc4176220463923f65a6bc6bfbf8bce3833ab62ecc70c2638767af95be0ba148",
+    "packages/orbit-core/src/plugins/trello/trello-sync.service.ts": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc",
+    "packages/orbit-core/src/plugins/trello/trello-sync.spec.ts": "7ea2cdf532f631c624d38d09e9fcd638fd306d5ddbb41a36d0ab6a65ba60738d",
+    "packages/orbit-core/src/plugins/trello/trello.controller.ts": "731e3eb219ac7b0d28d6eb8dc97520ed6a255999386ca0155a36547bc209d83d",
+    "packages/orbit-core/src/plugins/trello/trello.plugin.ts": "d2585dccaab49c627338ce7274e903eee3b7e9e440071fea7b4f273fd3de7b1f",
+    "packages/orbit-core/src/trello-sync.ts": "c269f9938532dd972a19454fbbadf3686ed6c5e75b314a3b4d5f9aa99037bf3c",
+    "products/rumo/app/apps/api/sql/migrations/330_trello_sync.sql": "4e98207126feab10d036c39f758acbf13572aa9dcf2deab5156d3b04b46efad4",
+    "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts": "cc4176220463923f65a6bc6bfbf8bce3833ab62ecc70c2638767af95be0ba148",
+    "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc",
+    "products/rumo/app/apps/api/src/plugins/trello/trello-sync.spec.ts": "7ea2cdf532f631c624d38d09e9fcd638fd306d5ddbb41a36d0ab6a65ba60738d",
+    "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts": "731e3eb219ac7b0d28d6eb8dc97520ed6a255999386ca0155a36547bc209d83d",
+    "products/rumo/app/apps/api/src/plugins/trello/trello.plugin.ts": "d2585dccaab49c627338ce7274e903eee3b7e9e440071fea7b4f273fd3de7b1f"
+  },
+  "validation": {
+    "focusedConnectorFixtures": {
+      "passed": 164,
+      "failed": 0
+    },
+    "trelloAndHostContracts": {
+      "dev": 23,
+      "rumo": 23,
+      "passed": 46,
+      "failed": 0,
+      "note": "Inclui testes de calendário que também constam no grupo de fixtures complementares; totais dos grupos não devem ser somados."
+    },
+    "catalogTests": {
+      "passed": 24,
+      "failed": 0
+    },
+    "isolatedWorkerRegression": {
+      "passed": 1,
+      "failed": 0,
+      "priorWorkflowRunId": 50463896844,
+      "priorArtifactId": 17300488409,
+      "priorStepsPassed": 38,
+      "priorStepsFailed": 1,
+      "diagnosis": "Mock omitia user_id persistido e o contrato de replay passou a validar o autor. Teste focal corrigido passou. Novo CI integral depende da publicação."
+    },
+    "coreGate": {
+      "status": "passed",
+      "unitPassed": 576,
+      "unitSkipped": 4,
+      "hostContractsPassed": 9,
+      "commandsPassed": 7
+    },
+    "typecheckAndLint": {
+      "devApi": "passed",
+      "rumoApi": "passed",
+      "rumoWeb": "passed"
+    },
+    "routeChecks": [
+      {
+        "runtime": "dev",
+        "trelloCases": 13,
+        "routePolicy": [
+          [
+            "DELETE",
+            "/boards/:id/trello/:connectionId",
+            "/boards/10000000-0000-4000-8000-000000000001/trello/10000000-0000-4000-8000-000000000001",
+            "available",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "GET",
+            "/boards/:id/trello",
+            "/boards/10000000-0000-4000-8000-000000000001/trello",
+            "available",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "GET",
+            "/boards/:id/trello/:connectionId/pending",
+            "/boards/10000000-0000-4000-8000-000000000001/trello/10000000-0000-4000-8000-000000000001/pending",
+            "available",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "GET",
+            "/boards/:id/trello/available",
+            "/boards/10000000-0000-4000-8000-000000000001/trello/available",
+            "available",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "GET",
+            "/lists/:id/trello",
+            "/lists/10000000-0000-4000-8000-000000000001/trello",
+            "available",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "HEAD",
+            "/boards/:id/trello",
+            "/boards/10000000-0000-4000-8000-000000000001/trello",
+            "available",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "HEAD",
+            "/boards/:id/trello/:connectionId/pending",
+            "/boards/10000000-0000-4000-8000-000000000001/trello/10000000-0000-4000-8000-000000000001/pending",
+            "available",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "HEAD",
+            "/boards/:id/trello/available",
+            "/boards/10000000-0000-4000-8000-000000000001/trello/available",
+            "available",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "HEAD",
+            "/lists/:id/trello",
+            "/lists/10000000-0000-4000-8000-000000000001/trello",
+            "available",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "PATCH",
+            "/lists/:id/trello",
+            "/lists/10000000-0000-4000-8000-000000000001/trello",
+            "available",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "POST",
+            "/boards/:id/trello",
+            "/boards/10000000-0000-4000-8000-000000000001/trello",
+            "available",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "POST",
+            "/boards/:id/trello/:connectionId/reconcile",
+            "/boards/10000000-0000-4000-8000-000000000001/trello/10000000-0000-4000-8000-000000000001/reconcile",
+            "available",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "POST",
+            "/boards/:id/trello/sync",
+            "/boards/10000000-0000-4000-8000-000000000001/trello/sync",
+            "available",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ]
+        ],
+        "transportCheck": {
+          "authorizedHttp": 200,
+          "unauthenticatedHttp": 401,
+          "connectionsCount": 0
+        }
+      },
+      {
+        "runtime": "prod",
+        "trelloCases": 0,
+        "routePolicy": [],
+        "transportCheck": null
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "trelloCases": 0,
+        "routePolicy": [],
+        "transportCheck": null
+      },
+      {
+        "runtime": "rumo",
+        "trelloCases": 13,
+        "routePolicy": [
+          [
+            "DELETE",
+            "/boards/:id/trello/:connectionId",
+            "/boards/10000000-0000-4000-8000-000000000001/trello/10000000-0000-4000-8000-000000000001",
+            "plugin-disabled",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "GET",
+            "/boards/:id/trello",
+            "/boards/10000000-0000-4000-8000-000000000001/trello",
+            "plugin-disabled",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "GET",
+            "/boards/:id/trello/:connectionId/pending",
+            "/boards/10000000-0000-4000-8000-000000000001/trello/10000000-0000-4000-8000-000000000001/pending",
+            "plugin-disabled",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "GET",
+            "/boards/:id/trello/available",
+            "/boards/10000000-0000-4000-8000-000000000001/trello/available",
+            "plugin-disabled",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "GET",
+            "/lists/:id/trello",
+            "/lists/10000000-0000-4000-8000-000000000001/trello",
+            "plugin-disabled",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "HEAD",
+            "/boards/:id/trello",
+            "/boards/10000000-0000-4000-8000-000000000001/trello",
+            "plugin-disabled",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "HEAD",
+            "/boards/:id/trello/:connectionId/pending",
+            "/boards/10000000-0000-4000-8000-000000000001/trello/10000000-0000-4000-8000-000000000001/pending",
+            "plugin-disabled",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "HEAD",
+            "/boards/:id/trello/available",
+            "/boards/10000000-0000-4000-8000-000000000001/trello/available",
+            "plugin-disabled",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "HEAD",
+            "/lists/:id/trello",
+            "/lists/10000000-0000-4000-8000-000000000001/trello",
+            "plugin-disabled",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "PATCH",
+            "/lists/:id/trello",
+            "/lists/10000000-0000-4000-8000-000000000001/trello",
+            "plugin-disabled",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "POST",
+            "/boards/:id/trello",
+            "/boards/10000000-0000-4000-8000-000000000001/trello",
+            "plugin-disabled",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "POST",
+            "/boards/:id/trello/:connectionId/reconcile",
+            "/boards/10000000-0000-4000-8000-000000000001/trello/10000000-0000-4000-8000-000000000001/reconcile",
+            "plugin-disabled",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ],
+          [
+            "POST",
+            "/boards/:id/trello/sync",
+            "/boards/10000000-0000-4000-8000-000000000001/trello/sync",
+            "plugin-disabled",
+            "trello",
+            "session-handler-policy",
+            null,
+            [],
+            null,
+            "explicit-handler",
+            false,
+            true,
+            null,
+            []
+          ]
+        ],
+        "transportCheck": {
+          "authorizedHttp": 409,
+          "unauthenticatedHttp": 409,
+          "connectionsCount": null
+        }
+      }
+    ],
+    "dsr": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "readOnly": true,
+      "written": false,
+      "authority": "approved",
+      "desiredSource": "GOAL - 001; sucessão da especificação aprovada V27, com plugin Trello canônico, dependência Cards e migration aditiva 330.",
+      "psrGit": {
+        "head": "4825a4b20043eb214e5c09de7e6e988fad50fb06",
+        "branch": "main",
+        "workingTreeChangeCount": 68
+      },
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "independentDesiredState": true,
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "runtimeHealth": {
+        "status": "aligned",
+        "scope": [
+          "dev",
+          "prod",
+          "gastro-oceanica",
+          "rumo"
+        ],
+        "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+      },
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-19T08:43:02.993Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T08:43:02.993Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T08:43:02.993Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T08:43:02.993Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T08:43:02.993Z"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "actions": [],
+      "actionOrder": [],
+      "actionGraphStatus": "ACYCLIC",
+      "limitations": [
+        "live-state-not-fully-verified",
+        "catalog-excludes-hidden-plugins",
+        "automatic-actions-require-a-verified-write-plan",
+        "other-actions-require-independent-review"
+      ]
+    },
+    "architecture": {
+      "classified": 2903,
+      "nodes": 4262,
+      "unclassified": 1359,
+      "distinctUnclassified": 426,
+      "cycleGate": "passed",
+      "boundaryGate": "passed",
+      "registryFlows": 25
+    },
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "path": "Data Doc/Knowledge Records/dev/functional-catalog/7b1c1b2cd2297a9cf79045796bea6956ae0df35db3d6bba23793fc4cd9d5ab32.json",
+        "revision": 48,
+        "digest": "7b1c1b2cd2297a9cf79045796bea6956ae0df35db3d6bba23793fc4cd9d5ab32",
+        "sources": 97,
+        "context": 3
+      },
+      {
+        "runtime": "prod",
+        "path": "Data Doc/Knowledge Records/prod/functional-catalog/da36e91d57f880d775fec00a0c617a861dab710c0704d364a20184fdddf72eb3.json",
+        "revision": 47,
+        "digest": "da36e91d57f880d775fec00a0c617a861dab710c0704d364a20184fdddf72eb3",
+        "sources": 81,
+        "context": 5
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/b6a41679f784d6a98eb462a819311d589d4f0fde4d463ef03a21270f7fdecfca.json",
+        "revision": 45,
+        "digest": "b6a41679f784d6a98eb462a819311d589d4f0fde4d463ef03a21270f7fdecfca",
+        "sources": 26,
+        "context": 5
+      },
+      {
+        "runtime": "rumo",
+        "path": "Data Doc/Knowledge Records/rumo/functional-catalog/3d1ef46312a978ebdb66ce1fe9b7ad0c50266beb9411b58307e7a74654a7b35c.json",
+        "revision": 45,
+        "digest": "3d1ef46312a978ebdb66ce1fe9b7ad0c50266beb9411b58307e7a74654a7b35c",
+        "sources": 53,
+        "context": 5
+      }
+    ],
+    "migrationAppliedWithoutDrift": true,
+    "implementationSites": {
+      "before": 2,
+      "after": 1,
+      "gitBaselineBlob": "d187bd7b04d34d7e5c6b0689b811b7e700934cf3"
+    }
+  },
+  "limits": [
+    "A validação do requisito 49 segue o escopo de contratos, fixtures e ambientes permitidos previsto no Goal original. Não houve autenticação real de OLX com CAPTCHA/2FA, acesso a dados bancários reais ou escrita externa em Trello.",
+    "Trello Forge ativo sem credenciais/conexões configuradas e Rumo opcional desativado. Rotas protegidas observadas em execução. Workspace e Gastro não têm rotas Trello.",
+    "A integração Trello consta na visão estrutural do registro; atribuição específica de recursos por operação OAM continua em 42/43.",
+    "A aprovação do Core e evidências locais não substituem homologação externa, interface visual ou novo CI integral. PSR ainda não verificado."
+  ]
+}

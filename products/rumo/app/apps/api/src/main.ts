@@ -108,7 +108,7 @@ import { CodexAiService } from './codex-ai';
 import {persistAiActivityEvent} from './plugins/ai/activity-repository';
 import { Server } from 'socket.io';
 import { OrbitEvents } from './orbit-events';
-import { TrelloController, TrelloSyncService, trelloPluginDefinition } from './trello-sync';
+import { TrelloController, TrelloSyncService, trelloPluginDefinition, trelloRoute } from './trello-sync';
 import {externalProjectSpiderPlugin} from './plugins/external-project-spider/definition';
 import {rumoOlxPlugin} from './plugins/rumo-olx/rumo-olx.plugin';
 import {RumoOlxService} from './plugins/rumo-olx/rumo-olx.service';
@@ -1113,7 +1113,7 @@ async function bootstrap() {
   app.use(app.get(RecordCardsService).middleware());
   plugins.setAuthorizer((plugin,action,user)=>app.get(AccessService).authorizePluginAction(user,plugin,action));
   await app.get(AccessService).initializeDefaults();
-  const hostRouteAvailability=(path:string)=>resolveHostPluginRoute(plugins,path,{additionalOwner:/^\/(?:boards|lists)\/[^/]+\/trello(?:\/|$)/.test(path)?'trello':undefined});
+  const hostRouteAvailability=(path:string)=>resolveHostPluginRoute(plugins,path,{override:trelloRoute(path)});
   app.get(AccessService).setHostRouteAvailability(hostRouteAvailability);
   app.use((req:Request,res:Response,next:()=>void)=>{
     const path=req.path,route=hostRouteAvailability(path);

@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.207",
+      "version": "1.19.210",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -1972,6 +1972,62 @@
         {
           "source": "src/plugins/plugin-settings-policy.ts",
           "target": "apps/api/src/plugins/plugin-settings-policy.ts",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/trello-sync.ts",
+          "target": "apps/api/src/trello-sync.ts",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/plugins/trello/trello.plugin.ts",
+          "target": "apps/api/src/plugins/trello/trello.plugin.ts",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/plugins/trello/trello-client.ts",
+          "target": "apps/api/src/plugins/trello/trello-client.ts",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/plugins/trello/trello-sync.service.ts",
+          "target": "apps/api/src/plugins/trello/trello-sync.service.ts",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/plugins/trello/trello.controller.ts",
+          "target": "apps/api/src/plugins/trello/trello.controller.ts",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/plugins/trello/trello-sync.spec.ts",
+          "target": "apps/api/src/plugins/trello/trello-sync.spec.ts",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
+        },
+        {
+          "source": "sql/migrations/330_trello_sync.sql",
+          "target": "apps/api/sql/migrations/330_trello_sync.sql",
           "runtimes": [
             "dev",
             "rumo"
@@ -8304,6 +8360,100 @@
         {
           "path": "packages/orbit-core/src/execution/token-budget.ts",
           "sha256": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "Composição de módulos por runtime. Forge, Workspace e Rumo incluem provedores editoriais e IA conforme manifesto; Gastro conserva composição de integrações clínicas e trabalhadores de IA desativados. Todos instalam o coletor de recursos compartilhado. O contrato de referência compacta metadados de pacote e mantém o hash integral, preservando a composição específica dos quatro hosts. Trello agora tem definição, transporte e serviço canônicos. Forge declara os mesmos endpoints e a interface do Rumo inclui conciliação de criação pendente. As demais especializações de host foram preservadas.",
+      "recordedAt": "2026-12-19T08:27:25.891321+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "d08775a3389d83886c86f71b5fdffe4ff3124ceaf3f2503c2f53b92a01e1aa6e"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "727222bc35db7b943e93e1ef0e4625e02855489d3dc4b6b9c418e1cbb9304da2"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "972e62c085f99149b0caad56fe0dee0adef3c2f4e6fb9d535fb6b1def803d365"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/main.ts",
+          "sha256": "d08775a3389d83886c86f71b5fdffe4ff3124ceaf3f2503c2f53b92a01e1aa6e"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+          "sha256": "727222bc35db7b943e93e1ef0e4625e02855489d3dc4b6b9c418e1cbb9304da2"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/main.ts",
+          "sha256": "972e62c085f99149b0caad56fe0dee0adef3c2f4e6fb9d535fb6b1def803d365"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/project-registry.ts",
+          "sha256": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647"
+        },
+        {
+          "path": "packages/orbit-cards/src/cards-dependencies.ts",
+          "sha256": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/board-tools.tsx",
+      "reason": "Operações comuns de atividade, modelo, catálogos, histórico e fundo usam board-tools-flow. Os controles específicos de coordenação, integração Trello e áreas de produto permanecem nos shells. Revisão de imports AST: contratos, transporte, sessão e apresentação separados com as mesmas declarações e comportamento local. Trello agora tem definição, transporte e serviço canônicos. Forge declara os mesmos endpoints e a interface do Rumo inclui conciliação de criação pendente. As demais especializações de host foram preservadas.",
+      "recordedAt": "2026-12-19T08:27:25.906288+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "dcf3565ef02be2a18bb9399b31aa2464f67e650e32e96822dea4a59cebdd2c9a",
+          "role": "Ferramentas técnicas"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "7dc76c86ff7d67e3fc215caccb602c4c8772aa9c5687f973b9bd4ebf4089cc2b",
+          "role": "Ferramentas clínicas"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "27ec16c3b3029546537741f418c1e112e6ec76a4c00e7926e66aa86f9fcef113",
+          "role": "Ferramentas de projeto e coordenação"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "eb2afee35fb0d4066b26ae8e0c9dabad9d35fa49b81e13fecf38bd188e552a0f",
+          "role": "Ferramentas organizacionais e Trello"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-ui/src/lib/board-tools-flow.ts",
+          "sha256": "67d39466190e128adae4734867a2c4ac6e8a7cdef3f7db4510034bd0948acf85"
+        },
+        {
+          "path": "Data Doc/GOAL_001_AGENT_AND_UI_RECONCILIATION_EVIDENCE.json",
+          "sha256": "ae7baca3de67351148cbbd0c58cff2d6b114b95d511c23bd9b3ba812f53c8680"
         }
       ]
     }

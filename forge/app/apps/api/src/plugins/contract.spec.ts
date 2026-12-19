@@ -1,3 +1,4 @@
+import {cardsPlugin} from "./cards.plugin";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { PluginRegistry } from "../execution/registries";
@@ -258,6 +259,7 @@ test("plugin registry rejects duplicates, missing plugins and malformed definiti
 
 test("existing Trello integration exposes the stable plugin contract", () => {
   const registry = new PluginRegistry('dev');
+  registry.register(cardsPlugin);
   registry.register(trelloPluginDefinition);
   assert.equal(registry.getById("trello").scope, "board");
   assert.deepEqual(registry.connectionProviders()[0].capabilities, [

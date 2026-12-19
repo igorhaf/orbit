@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.207. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.210. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -420,10 +420,11 @@ Registro terms/term. term (Termo): estado inicial draft. Transições draft → 
 
 ## trello · Trello
 
-Versão 1.0.0 · active. Descrição não declarada.
-Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/trello-sync.ts:10.
+Versão 1.1.0 · active. Descrição não declarada.
+Dependências cards.  Fonte forge/app/apps/api/src/plugins/trello/trello.plugin.ts:5.
 Capacidades Ler Cards externos (cards.external.read); Gravar Cards externos (cards.external.write).
 Interfaces declaradas trello-board-settings.
+Rotas de propriedade declarada observadas 13; exemplos DELETE /boards/:id/trello/:connectionId; GET /boards/:id/trello; GET /boards/:id/trello/:connectionId/pending; GET /boards/:id/trello/available. As decisões detalhadas pertencem ao inventário de rota.
 
 ## vault · Cofre
 
@@ -581,4 +582,8 @@ O compilador conserva o material obrigatório e as seleções já entregues. O c
 ### ciclo-transacional-de-prompts
 
 A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A revisão registrada é optativa, consultiva e sequencial no Forge, com orçamento e manifesto próprios, e o executor aceita a capacidade por porta do host. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional. Fontes packages/orbit-prompts/src/card-prompt-store.ts:35; packages/orbit-prompts/src/card-prompt-store.ts:81; packages/orbit-prompts/src/card-prompt-execution.ts:80; packages/orbit-prompts/src/card-prompt-execution.ts:119; packages/orbit-prompts/src/card-prompt-collaboration.ts:196; packages/orbit-prompts/src/card-prompt-store.ts:24.
+
+### trello-escopo-e-criacao-incerta
+
+Quando instalado e ativo, Trello sincroniza apenas cartões comuns do quadro autorizado, revalida a escrita do ator associado à conexão e exige o plugin Cards. Uma criação com resposta inconclusiva bloqueia novo POST até conciliação explícita, preservando a tentativa persistida. Cofre, registros vinculados e cartões de outro quadro não são exportados. Fontes packages/orbit-core/src/plugins/trello/trello-sync.service.ts:43; packages/orbit-core/src/plugins/trello/trello-sync.service.ts:187; packages/orbit-core/sql/migrations/330_trello_sync.sql:34.
 
