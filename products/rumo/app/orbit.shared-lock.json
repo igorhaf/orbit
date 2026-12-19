@@ -644,11 +644,14 @@
     },
     {
       "id": "@orbit/observability-source",
-      "version": "1.0.37",
-      "integrity": "577080c4e5554cc6e1799a5212dd8020ec4ecf7db87a8a0a2e79a5a900f23cb5",
+      "version": "1.0.39",
+      "integrity": "f36ab8b87b93433fd3d54aac5dc900f25ca77e7ced547916a2895287e24f21ce",
       "files": {
-        "apps/api/src/product-observability-contract.ts": "cf19c30f3473e318034399f2e1ae319fe0b673a337ada45d900095f3a110bba4",
-        "apps/api/src/product-native-observability.ts": "4fa8f8c3a775470a1b82ecd5a848eeb530513b58606ef8a8bdeae3968d78ffa3"
+        "apps/api/src/product-observability-contract.ts": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc",
+        "apps/api/src/product-native-observability.ts": "fe254eeb29a24ffab9d694d38c68c84695a76595c81ad93cf524f0691295e228",
+        "apps/api/src/runtime-resource-history.ts": "c3b3be8ef5c98fbe233c51f3ddac6fa3f60b59ea0b3d35472f25bc3fb2d4a00c",
+        "apps/api/src/runtime-resource-history.spec.ts": "7c8c23e2b7b4ee06bb21de815a27c5bf62c5aabb0b906b04e285ee0c325bc8bb",
+        "apps/api/sql/migrations/328_runtime_resource_samples.sql": "2ec590c2f60b85ca27f475e45788fdae920981ca6405e7cdb2a032ef40772f62"
       }
     },
     {

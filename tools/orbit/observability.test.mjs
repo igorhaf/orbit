@@ -36,3 +36,16 @@ test('verification checks instrumented relations against the Registry and report
   assert.throws(()=>summarize({...base,connections:[row]},24,new Set()),/Cobertura/);
   assert.equal(summarize({...base,connections:[],connectionSourceStatus:{...status,rumoNative:'unavailable'}},24).ok,false);
 });
+
+
+test('resource verification reports real intervals and cache separately without payloads',()=>{
+  const base={schema:'orbit-observability/1',status:'available',sampleLimit:100,events:[],metrics:[]};
+  const sample={io:{source:'linux-proc-self-io',readBytes:20,writeBytes:0,logicalReadBytes:40,logicalWriteBytes:12}};
+  const row={bucket:'2026-12-19T04:00:00Z',samples:2,averageRssBytes:1024,knownCpuIntervals:1,cpuMicros:0,knownIoIntervals:1,readBytes:20,writeBytes:0,private:'hidden'};
+  const history={sampleMinutes:5,retentionDays:30,buckets:[row],databaseCache:{source:'pg_stat_database',observedAt:row.bucket,blocksRead:1,blocksHit:9,statsReset:null}};
+  const products=['forge','workspace','rumo','gastro-oceanica'];
+  const result=summarize({...base,runtimeHistory:Object.fromEntries(products.map(p=>[p,history])),runtimeResources:Object.fromEntries(products.map(p=>[p,sample]))},24);
+  assert.equal(result.resourceHistoryComplete,true);assert.equal(result.resourceObservations[0].writeBytes,0);assert.doesNotMatch(JSON.stringify(result),/hidden/);
+  assert.equal(summarize(base,24).resourceHistoryComplete,false);
+  assert.throws(()=>summarize({...base,runtimeHistory:{forge:{...history,buckets:[row,row]}}},24),/Amostra de recursos/);
+});

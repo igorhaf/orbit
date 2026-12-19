@@ -1,3 +1,4 @@
+import {runtimeResourceHistory} from './runtime-resource-history';
 import type {Db} from './db';
 import {captureRuntimeResources,contextTransferEventsSql,compactionWindowCtes,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 
@@ -87,5 +88,5 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
       ${connectionWindowSelect},
       (SELECT COALESCE(jsonb_agg(to_jsonb(cost) ORDER BY "observedAt" DESC,"eventId" DESC),'[]'::jsonb) FROM (SELECT * FROM model_cost_receipts ORDER BY "observedAt" DESC,"eventId" DESC LIMIT 100) cost) AS "modelCostReceipts"
   `,[cardId,runId,component,agent,model,hours,cardScope,operationMode,subsystem?observabilitySubsystems[subsystem]:null]);
-  const runtimeResource=captureRuntimeResources(filters);return {...(rows[0]??{events:[],metrics:[],connections:[],modelCostReceipts:[]}),...(runtimeResource?{runtimeResource}:{})};
+  const runtimeResource=captureRuntimeResources(filters),runtimeHistory=await runtimeResourceHistory(db,filters,hours);return {...(rows[0]??{events:[],metrics:[],connections:[],modelCostReceipts:[]}),...(runtimeResource?{runtimeResource}:{}),...(runtimeHistory?{runtimeHistory}:{})};
 }

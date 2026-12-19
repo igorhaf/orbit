@@ -516,7 +516,7 @@ A promoção de uma descoberta de execução exige política editorial vigente, 
 
 ### observabilidade-trafego-conexoes
 
-Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. Fontes packages/orbit-observability/src/contract.ts:382; forge/app/apps/api/src/architecture-observability.ts:168.
+Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. Fontes packages/orbit-observability/src/contract.ts:408; forge/app/apps/api/src/architecture-observability.ts:173.
 
 ### recuperacao-semantica-autorizada
 
@@ -540,7 +540,7 @@ O monitoramento de produto apresenta contagens de filas por rota de execução c
 
 ### recuperacao-progressiva-controlada
 
-A recuperação de engenharia usa política explícita do projeto, diagnóstico tipado, limites de tentativas e um run filho idempotente. O agente principal da versão é preservado; o orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada. Efeitos de checkout não verificados, divergências e ações externas encaminham intervenção. A observabilidade correlaciona tentativa e decisão sem corpo do diagnóstico. Fontes packages/orbit-core/src/execution/execution-recovery.ts:59; packages/orbit-core/src/execution/execution.service.ts:895; packages/orbit-core/src/execution/execution-decision.ts:43; packages/orbit-observability/src/contract.ts:103.
+A recuperação de engenharia usa política explícita do projeto, diagnóstico tipado, limites de tentativas e um run filho idempotente. O agente principal da versão é preservado; o orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada. Efeitos de checkout não verificados, divergências e ações externas encaminham intervenção. A observabilidade correlaciona tentativa e decisão sem corpo do diagnóstico. Fontes packages/orbit-core/src/execution/execution-recovery.ts:59; packages/orbit-core/src/execution/execution.service.ts:895; packages/orbit-core/src/execution/execution-decision.ts:43; packages/orbit-observability/src/contract.ts:129.
 
 ### catalogo-agentes-desenvolvimento
 
@@ -564,11 +564,11 @@ O pacote opcional Cards executa a edição genérica, posicionamento de espelhos
 
 ### orcamento-assistencia-textual
 
-A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido. Fontes packages/orbit-core/src/plugins/ai/codex-provider.ts:171; packages/orbit-core/src/plugins/ai/activity-repository.ts:4; packages/orbit-core/sql/migrations/327_ai_activity_budget_receipt.sql:1; packages/orbit-observability/src/contract.ts:54.
+A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido. Fontes packages/orbit-core/src/plugins/ai/codex-provider.ts:171; packages/orbit-core/src/plugins/ai/activity-repository.ts:4; packages/orbit-core/sql/migrations/327_ai_activity_budget_receipt.sql:1; packages/orbit-observability/src/contract.ts:80.
 
 ### orcamento-planejamento-interativo
 
-O planejamento interativo do Forge estima o contexto visível, valida a política de orçamento por etapa e registra o consumo acumulado do protocolo App Server somente quando há baseline confirmada por turno. Recebendo evidência de excesso, solicita interrupção uma única vez. As medições ausentes permanecem desconhecidas no OAM. Fontes forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:32; forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:520; packages/orbit-observability/src/contract.ts:52.
+O planejamento interativo do Forge estima o contexto visível, valida a política de orçamento por etapa e registra o consumo acumulado do protocolo App Server somente quando há baseline confirmada por turno. Recebendo evidência de excesso, solicita interrupção uma única vez. As medições ausentes permanecem desconhecidas no OAM. Fontes forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:32; forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:520; packages/orbit-observability/src/contract.ts:78.
 
 ### consistencia-conhecimento-revisao-tecnica
 
@@ -576,5 +576,5 @@ O PCE compara a seleção de conhecimento da execução com o registro vigente e
 
 ### compactacao-contexto-autorizada
 
-O compilador conserva o material obrigatório e as seleções já entregues. O compactor preenche apenas a capacidade restante com parágrafos documentais opcionais, usando busca lexical antes de ranking semântico autorizado. A compactação reutiliza trechos literais com posições e hashes, conserva o recibo de seleção e reaplica a captura sem consulta externa adicional. O OAM registra métodos, tentativas e volumes estimados em bytes UTF-8, com escopo de Card e execução. Fontes packages/orbit-core/src/execution/context-compactor.ts:65; packages/orbit-core/src/execution/context-compiler.ts:219; packages/orbit-core/src/execution/context-builder.ts:121; packages/orbit-observability/src/contract.ts:436.
+O compilador conserva o material obrigatório e as seleções já entregues. O compactor preenche apenas a capacidade restante com parágrafos documentais opcionais, usando busca lexical antes de ranking semântico autorizado. A compactação reutiliza trechos literais com posições e hashes, conserva o recibo de seleção e reaplica a captura sem consulta externa adicional. O OAM registra métodos, tentativas e volumes estimados em bytes UTF-8, com escopo de Card e execução. Fontes packages/orbit-core/src/execution/context-compactor.ts:65; packages/orbit-core/src/execution/context-compiler.ts:219; packages/orbit-core/src/execution/context-builder.ts:121; packages/orbit-observability/src/contract.ts:462.
 

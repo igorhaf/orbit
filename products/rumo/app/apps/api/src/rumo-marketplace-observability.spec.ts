@@ -18,3 +18,12 @@ test('Rumo agrega somente metadados do ledger OLX, respeita filtro e limita amos
   assert.deepEqual(result.events,[event]);
   assert.deepEqual(result.metrics,[metric]);
 });
+
+
+test('marketplace metadata extension preserves the global shared resource history',async()=>{
+  const cache={source:'pg_stat_database',observedAt:'2026-12-19T04:05:00Z',blocksRead:1,blocksHit:9,statsReset:null};
+  const db={query:async(sql:string)=>sql.includes('FROM runtime_resource_samples')?[{buckets:[],databaseCache:cache}]:sql.includes('to_regclass')?[{available:false,publication_available:false}]:[{events:[],metrics:[],connections:[],modelCostReceipts:[]}]} as unknown as Db;
+  const result=await rumoNativeSnapshot(db,{hours:24});
+  assert.deepEqual(result.runtimeHistory,{sampleMinutes:5,retentionDays:30,buckets:[],databaseCache:cache});
+  assert.ok(result.runtimeResource);
+});

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "objective": "GOAL - 001 — Implementação, refatoração e conciliação arquitetural integral do Órbita",
   "originalSpecificationSha256": "e3f119cf59c194f82b0339bb6a40392f723f6d8e7fc0065b5b5bf836280f47",
-  "capturedAt": "2026-12-19T04:06:01.891455+00:00",
+  "capturedAt": "2026-12-19T04:27:01.189859+00:00",
   "git": {
     "branch": "main",
     "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
@@ -1054,7 +1054,7 @@
       "id": "42",
       "title": "Telemetry Engine",
       "status": "PARCIAL",
-      "scope": "Telemetria persistida existente, coleta de quatro fontes, DSR com recibo autenticado, agregação e polling. A recuperação semântica passou a projetar metadados vinculados ao manifesto persistido. PSR emite fase de saúde observada com seis contadores limitados, preservando contratos históricos. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Eventos de recuperação correlacionados por run e produto; fixture OAM comprovou projeção de metadados de pai, especialista e intervenção sem diagnóstico privado. OAM recebeu eventos LTE reais de sucesso e falha, duração, bytes, código de saída quando observado e correlação por Card/run/produto. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais. Os quatro processos Node de API fornecem amostras reais de recursos e as conexões com recibos exibem taxas médias na janela. O OAM integrou sete contadores de leitura e reutilização de fontes a partir dos recibos das ferramentas locais, com 621 bytes de arquivos lidos em três inspeções, 5.298 análises reaproveitadas de 7.626 e 622 observações reaproveitadas de 1.009 na janela real de 720 horas. O CP possui eventos próprios e oito contadores de volume e método derivados dos manifestos persistidos, com validação de escopo, normalização das fontes federadas e prova OAM real.",
+      "scope": "Telemetria persistida existente, coleta de quatro fontes, DSR com recibo autenticado, agregação e polling. A recuperação semântica passou a projetar metadados vinculados ao manifesto persistido. PSR emite fase de saúde observada com seis contadores limitados, preservando contratos históricos. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Eventos de recuperação correlacionados por run e produto; fixture OAM comprovou projeção de metadados de pai, especialista e intervenção sem diagnóstico privado. OAM recebeu eventos LTE reais de sucesso e falha, duração, bytes, código de saída quando observado e correlação por Card/run/produto. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais. Os quatro processos Node de API fornecem amostras reais de recursos e as conexões com recibos exibem taxas médias na janela. O OAM integrou sete contadores de leitura e reutilização de fontes a partir dos recibos das ferramentas locais, com 621 bytes de arquivos lidos em três inspeções, 5.298 análises reaproveitadas de 7.626 e 622 observações reaproveitadas de 1.009 na janela real de 720 horas. O CP possui eventos próprios e oito contadores de volume e método derivados dos manifestos persistidos, com validação de escopo, normalização das fontes federadas e prova OAM real. Coleta real de I/O físico e lógico do processo, RSS, CPU e cache de blocos PostgreSQL por runtime, com histórico persistido a cada cinco minutos, deduplicação, retenção de 30 dias, e verificador permanente. As quatro fontes retornam dados globais autenticados e as consultas filtradas retornam mapas vazios.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
@@ -1073,9 +1073,10 @@
         "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
         "Data Doc/GOAL_001_TOOL_RESOURCE_OBSERVATION_EVIDENCE.json",
-        "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json"
+        "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json",
+        "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json"
       ],
-      "remaining": "Completar retenção e cobertura de I/O, recursos por operação, cache e componentes não instrumentados. Recursos globais dos quatro processos e taxas por conexão já estão observados no OAM.",
+      "remaining": "Completar atribuição de recursos por operação, cache de recuperação, cobertura dos componentes não instrumentados e políticas de retenção das demais fontes. A tabela dedicada de recursos tem retenção ativa e agrega I/O real no intervalo conhecido.",
       "components": [
         "telemetry",
         "metrics"
@@ -1085,7 +1086,7 @@
       "id": "43",
       "title": "Métricas por componente",
       "status": "PARCIAL",
-      "scope": "Métricas próprias do DSR observadas no OAM: conciliação, divergências, convergência, lotes, encaminhamentos e duração. Demais métricas de execução e IA registradas conforme disponibilidade. O evento semântico é derivado do manifesto com estado da tentativa e modelo; confirmado em PostgreSQL isolado. Contadores específicos de PSR, KR, OKE e DA são mapeados no OAM com proveniência; DA real correlacionado ao run. Contadores de serviço, banco, migração, identidade Core, isolamento e cadastro consultados no navegador real. Dez contadores estruturais e de seleção DA consultados na interface real. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Eventos de recuperação correlacionados por run e produto; fixture OAM comprovou projeção de metadados de pai, especialista e intervenção sem diagnóstico privado. Contadores LTE próprios de quantidade, falhas, bytes de entrada/saída e códigos de saída consultados na observabilidade real. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais. Os quatro processos Node de API fornecem amostras reais de recursos e as conexões com recibos exibem taxas médias na janela. O OAM integrou sete contadores de leitura e reutilização de fontes a partir dos recibos das ferramentas locais, com 621 bytes de arquivos lidos em três inspeções, 5.298 análises reaproveitadas de 7.626 e 622 observações reaproveitadas de 1.009 na janela real de 720 horas. O CP possui eventos próprios e oito contadores de volume e método derivados dos manifestos persistidos, com validação de escopo, normalização das fontes federadas e prova OAM real.",
+      "scope": "Métricas próprias do DSR observadas no OAM: conciliação, divergências, convergência, lotes, encaminhamentos e duração. Demais métricas de execução e IA registradas conforme disponibilidade. O evento semântico é derivado do manifesto com estado da tentativa e modelo; confirmado em PostgreSQL isolado. Contadores específicos de PSR, KR, OKE e DA são mapeados no OAM com proveniência; DA real correlacionado ao run. Contadores de serviço, banco, migração, identidade Core, isolamento e cadastro consultados no navegador real. Dez contadores estruturais e de seleção DA consultados na interface real. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Eventos de recuperação correlacionados por run e produto; fixture OAM comprovou projeção de metadados de pai, especialista e intervenção sem diagnóstico privado. Contadores LTE próprios de quantidade, falhas, bytes de entrada/saída e códigos de saída consultados na observabilidade real. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais. Os quatro processos Node de API fornecem amostras reais de recursos e as conexões com recibos exibem taxas médias na janela. O OAM integrou sete contadores de leitura e reutilização de fontes a partir dos recibos das ferramentas locais, com 621 bytes de arquivos lidos em três inspeções, 5.298 análises reaproveitadas de 7.626 e 622 observações reaproveitadas de 1.009 na janela real de 720 horas. O CP possui eventos próprios e oito contadores de volume e método derivados dos manifestos persistidos, com validação de escopo, normalização das fontes federadas e prova OAM real. Coleta real de I/O físico e lógico do processo, RSS, CPU e cache de blocos PostgreSQL por runtime, com histórico persistido a cada cinco minutos, deduplicação, retenção de 30 dias, e verificador permanente. As quatro fontes retornam dados globais autenticados e as consultas filtradas retornam mapas vazios.",
       "evidence": [
         "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
@@ -1107,9 +1108,10 @@
         "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
         "Data Doc/GOAL_001_TOOL_RESOURCE_OBSERVATION_EVIDENCE.json",
-        "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json"
+        "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json",
+        "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json"
       ],
-      "remaining": "Expandir métricas nativas aos componentes ainda sem fontes específicas. O painel apresenta recursos globais e taxas médias por relação observada, sem atribuir medidas globais a demandas filtradas.",
+      "remaining": "Expandir métricas nativas dos componentes ainda sem fontes específicas, incluindo cache de recuperação e recursos por operação. Os recursos e cache do banco inteiro são observados globalmente nos quatro runtimes.",
       "components": [
         "metrics"
       ]
@@ -3212,7 +3214,7 @@
       "id": "54.9",
       "title": "Observabilidade",
       "status": "VALIDADO",
-      "scope": "O relatório e matriz documentam todos os 124 componentes, 230 relações, 27 famílias de fontes e métricas, origens e razões das lacunas, atualização a cada 10 segundos, escopos e políticas de persistência/retenção das fontes. A trajetória real de 53 eventos do Card/run foi registrada com fases, estado, agente/modelo quando conhecidos e recibos de passagem. O OAM usa as fontes persistidas sem copiar corpos. Retenção administrativa de evidências imutáveis, janela de consulta de até 720 horas, e fronteiras ainda sem instrumentação são limitações explícitas; continuam tratadas nos requisitos de telemetria.",
+      "scope": "O relatório e matriz documentam todos os 124 componentes, 230 relações, 27 famílias de fontes e métricas, origens e razões das lacunas, atualização a cada 10 segundos, escopos e políticas de persistência/retenção das fontes. A trajetória real de 53 eventos do Card/run foi registrada com fases, estado, agente/modelo quando conhecidos e recibos de passagem. O OAM usa as fontes persistidas sem copiar corpos. Retenção administrativa de evidências imutáveis, janela de consulta de até 720 horas, e fronteiras ainda sem instrumentação são limitações explícitas; continuam tratadas nos requisitos de telemetria. O novo checkpoint documenta a fonte global de recursos com amostragem, cache, retenção e verificação autenticada.",
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
@@ -3227,7 +3229,8 @@
         "Data Doc/GOAL_001_EDITORIAL_RUNTIME_ROUTE_DELTA.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
-        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json"
+        "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json",
+        "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json"
       ]
     },
     {

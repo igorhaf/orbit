@@ -1,8 +1,33 @@
+import {readFileSync} from 'node:fs';
 export const productObservabilityPath='/internal/forge/observability';
 export const productObservabilityAudience='orbit-forge-observability';
 export const productObservabilitySchema='orbit-observability-source/1';
-export type RuntimeResourceSample={source:'node-api-process';observedAt:string;rssBytes:number;heapUsedBytes:number;heapTotalBytes:number;externalBytes:number;cpuUserMicros:number;cpuSystemMicros:number;uptimeSeconds:number};
-type ResourceScope={cardId?:unknown;runId?:unknown;boardId?:unknown;cardScope?:unknown;component?:unknown;agent?:unknown;model?:unknown;operationMode?:unknown;subsystem?:unknown};
+export type RuntimeIoSample={source:'linux-proc-self-io';readBytes:number;writeBytes:number;logicalReadBytes:number;logicalWriteBytes:number};
+export type RuntimeResourceSample={source:'node-api-process';observedAt:string;rssBytes:number;heapUsedBytes:number;heapTotalBytes:number;externalBytes:number;cpuUserMicros:number;cpuSystemMicros:number;uptimeSeconds:number;io?:RuntimeIoSample};
+export type ResourceScope={cardId?:unknown;runId?:unknown;boardId?:unknown;cardScope?:unknown;component?:unknown;agent?:unknown;model?:unknown;operationMode?:unknown;subsystem?:unknown};
+
+const ioFields={read_bytes:'readBytes',write_bytes:'writeBytes',rchar:'logicalReadBytes',wchar:'logicalWriteBytes'} as const;
+export function parseProcIo(text:string):RuntimeIoSample|null{
+  const values:Record<string,number>={};
+  for(const line of text.split('\n')){
+    const match=/^([a-z_]+):\s*(\d+)$/.exec(line);
+    if(!match||!Object.hasOwn(ioFields,match[1]))continue;
+    const key=ioFields[match[1] as keyof typeof ioFields],value=Number(match[2]);
+    if(Object.hasOwn(values,key)||!Number.isSafeInteger(value)||value<0)return null;
+    values[key]=value;
+  }
+  return normalizeRuntimeIo({source:'linux-proc-self-io',...values});
+}
+function normalizeRuntimeIo(value:unknown):RuntimeIoSample|null{
+  if(!value||typeof value!=='object'||Array.isArray(value))return null;
+  const row=value as Record<string,unknown>,keys=Object.values(ioFields);
+  if(row.source!=='linux-proc-self-io'||Object.keys(row).length!==keys.length+1||keys.some(key=>typeof row[key]!=='number'||!Number.isSafeInteger(row[key])||Number(row[key])<0))return null;
+  return {source:'linux-proc-self-io',readBytes:Number(row.readBytes),writeBytes:Number(row.writeBytes),logicalReadBytes:Number(row.logicalReadBytes),logicalWriteBytes:Number(row.logicalWriteBytes)};
+}
+function captureRuntimeIo():RuntimeIoSample|null{
+  if(process.platform!=='linux')return null;
+  try{return parseProcIo(readFileSync('/proc/self/io','utf8'));}catch{return null;}
+}
 
 /** A process-wide gauge cannot be attributed to a selected Card or component. */
 export function globalRuntimeResourceScope(scope:ResourceScope):boolean{
@@ -11,15 +36,16 @@ export function globalRuntimeResourceScope(scope:ResourceScope):boolean{
 
 export function captureRuntimeResources(scope:ResourceScope):RuntimeResourceSample|null{
   if(!globalRuntimeResourceScope(scope))return null;
-  const memory=process.memoryUsage(),cpu=process.cpuUsage();
-  return {source:'node-api-process',observedAt:new Date().toISOString(),rssBytes:memory.rss,heapUsedBytes:memory.heapUsed,heapTotalBytes:memory.heapTotal,externalBytes:memory.external,cpuUserMicros:cpu.user,cpuSystemMicros:cpu.system,uptimeSeconds:Math.floor(process.uptime())};
+  const memory=process.memoryUsage(),cpu=process.cpuUsage(),io=captureRuntimeIo();
+  return {source:'node-api-process',observedAt:new Date().toISOString(),rssBytes:memory.rss,heapUsedBytes:memory.heapUsed,heapTotalBytes:memory.heapTotal,externalBytes:memory.external,cpuUserMicros:cpu.user,cpuSystemMicros:cpu.system,uptimeSeconds:Math.floor(process.uptime()),...(io?{io}:{})};
 }
 
 export function normalizeRuntimeResources(value:unknown):RuntimeResourceSample|null{
   if(!value||typeof value!=='object'||Array.isArray(value))return null;
   const row=value as Record<string,unknown>,measurements=['rssBytes','heapUsedBytes','heapTotalBytes','externalBytes','cpuUserMicros','cpuSystemMicros','uptimeSeconds'] as const;
-  if(row.source!=='node-api-process'||typeof row.observedAt!=='string'||row.observedAt.length>40||!Number.isFinite(Date.parse(row.observedAt))||Object.keys(row).length!==measurements.length+2||measurements.some(key=>typeof row[key]!=='number'||!Number.isSafeInteger(row[key])||Number(row[key])<0)||Number(row.heapUsedBytes)>Number(row.heapTotalBytes))return null;
-  return {source:'node-api-process',observedAt:row.observedAt,rssBytes:Number(row.rssBytes),heapUsedBytes:Number(row.heapUsedBytes),heapTotalBytes:Number(row.heapTotalBytes),externalBytes:Number(row.externalBytes),cpuUserMicros:Number(row.cpuUserMicros),cpuSystemMicros:Number(row.cpuSystemMicros),uptimeSeconds:Number(row.uptimeSeconds)};
+  if(row.source!=='node-api-process'||typeof row.observedAt!=='string'||row.observedAt.length>40||!Number.isFinite(Date.parse(row.observedAt))||Object.keys(row).length!==measurements.length+2+(row.io!==undefined?1:0)||measurements.some(key=>typeof row[key]!=='number'||!Number.isSafeInteger(row[key])||Number(row[key])<0)||Number(row.heapUsedBytes)>Number(row.heapTotalBytes))return null;
+  const io=row.io!==undefined?normalizeRuntimeIo(row.io):null;if(row.io!==undefined&&!io)return null;
+  return {source:'node-api-process',observedAt:row.observedAt,rssBytes:Number(row.rssBytes),heapUsedBytes:Number(row.heapUsedBytes),heapTotalBytes:Number(row.heapTotalBytes),externalBytes:Number(row.externalBytes),cpuUserMicros:Number(row.cpuUserMicros),cpuSystemMicros:Number(row.cpuSystemMicros),uptimeSeconds:Number(row.uptimeSeconds),...(io?{io}:{})};
 }
 const observabilityComponents=['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','marketplace','delivery','gate','context-bridge','context-compiler','compactor','card_dependencies','card_succession','tools','independent_validation','lexical','graph','knowledge_record_host','memory','discovery_journal','discovery_review','dsr','semantic','psr','kr','oke','da'];
 export function isObservabilityComponent(value:unknown):value is string{return typeof value==='string'&&observabilityComponents.includes(value)}

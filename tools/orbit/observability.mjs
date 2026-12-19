@@ -75,11 +75,29 @@ export function summarize(value,hours,registeredEdges){
     components.set(key,entry);
   }
   const componentObservations=[...components.values()].map(({durationTotal,...entry})=>({...entry,averageDurationMs:entry.knownDurations?Math.round(durationTotal/entry.knownDurations):null}));
+  const resourceObservations=[];
+  for(const product of allowedProducts){
+    const history=value.runtimeHistory?.[product],sample=value.runtimeResources?.[product];
+    const unavailable={product,historyStatus:'unavailable',samples:0,knownIoIntervals:0,readBytes:null,writeBytes:null,databaseCacheAvailable:false,processIoAvailable:false};
+    if(!history){resourceObservations.push(unavailable);continue;}
+    if(history.sampleMinutes!==5||history.retentionDays!==30||!Array.isArray(history.buckets)||history.buckets.length>32)throw new Error('Histórico de recursos OAM inválido.');
+    const seenBuckets=new Set();let samples=0,knownIoIntervals=0,readBytes=null,writeBytes=null;
+    for(const row of history.buckets){
+      if(!row||!Number.isFinite(Date.parse(row.bucket))||seenBuckets.has(row.bucket)||!validCount(row.samples)||row.samples===0||!validCount(row.averageRssBytes)||!validCount(row.knownCpuIntervals)||row.knownCpuIntervals>row.samples||!validCount(row.knownIoIntervals)||row.knownIoIntervals>row.samples||(row.knownCpuIntervals===0?row.cpuMicros!==null:!validCount(row.cpuMicros))||(row.knownIoIntervals===0?row.readBytes!==null||row.writeBytes!==null:!validCount(row.readBytes)||!validCount(row.writeBytes)))throw new Error('Amostra de recursos OAM inválida.');
+      seenBuckets.add(row.bucket);samples+=row.samples;knownIoIntervals+=row.knownIoIntervals;
+      if(row.readBytes!==null){readBytes=(readBytes??0)+row.readBytes;writeBytes=(writeBytes??0)+row.writeBytes;}
+    }
+    const cache=history.databaseCache,io=sample?.io;
+    if(cache&&(cache.source!=='pg_stat_database'||!validCount(cache.blocksRead)||!validCount(cache.blocksHit)||!Number.isFinite(Date.parse(cache.observedAt))||cache.statsReset!==null&&!Number.isFinite(Date.parse(cache.statsReset))))throw new Error('Métrica de cache OAM inválida.');
+    if(io&&(io.source!=='linux-proc-self-io'||!['readBytes','writeBytes','logicalReadBytes','logicalWriteBytes'].every(key=>validCount(io[key]))))throw new Error('Métrica de I/O OAM inválida.');
+    resourceObservations.push({product,historyStatus:samples?'available':'empty',samples,knownIoIntervals,readBytes,writeBytes,databaseCacheAvailable:Boolean(cache),processIoAvailable:Boolean(io)});
+  }
+  const resourceHistoryComplete=resourceObservations.every(row=>row.historyStatus==='available'&&row.databaseCacheAvailable&&row.processIoAvailable);
   const connectionsVerifiable=Array.isArray(value.connections)&&coverage.length>0&&Object.values(connectionSourceStatus).every(status=>status==='available');
   const ok=value.status==='available'&&Object.values(sourceStatus).every(status=>status==='available')&&Object.values(metricSourceStatus).every(status=>status==='available')&&connectionsVerifiable;
   return {ok,operation:'observability-verify',verifiedAt:new Date().toISOString(),hours,status:value.status,
     sourceStatus,metricSourceStatus,sampleEvents:value.events.length,sampleLimit:value.sampleLimit,
-    metricBuckets:value.metrics.length,metricEvents,connectionSourceStatus,instrumentedConnections:coverage.length,observedConnections:new Set(connections.map(row=>row.edge)).size,connectionBuckets:connections.length,connectionCoverage:coverage,connections:[...summaries.values()],componentObservations,countsAre:'events-in-window-not-unique-operations'};
+    metricBuckets:value.metrics.length,metricEvents,connectionSourceStatus,instrumentedConnections:coverage.length,observedConnections:new Set(connections.map(row=>row.edge)).size,connectionBuckets:connections.length,connectionCoverage:coverage,connections:[...summaries.values()],componentObservations,resourceObservations,resourceHistoryComplete,countsAre:'events-in-window-not-unique-operations'};
 }
 
 export async function execute(_command,args,{root}){

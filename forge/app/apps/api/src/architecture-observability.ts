@@ -1,3 +1,4 @@
+import {runtimeResourceHistory,normalizeRuntimeResourceHistory,type RuntimeResourceHistory} from './runtime-resource-history';
 import {captureRuntimeResources,globalRuntimeResourceScope,normalizeRuntimeResources,type RuntimeResourceSample,contextTransferEventsSql,compactionWindowCtes,normalizeCompactionCounters,connectionMeasurements,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,normalizeConnectionWindow,budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,normalizeModelCostReceipt,type ModelCostReceipt,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 import type { Db } from './db';
 import {architectureOperationEventsSql,operationWindowCtes,localToolReceiptsCte,localToolEventsSql,type OperationCounters} from './architecture-operations';
@@ -13,8 +14,10 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
   const resourceScope=globalRuntimeResourceScope({...filters,cardId,runId})?'global' as const:'filtered' as const;
   const runtimeResources:Partial<Record<ArchitectureProduct,RuntimeResourceSample|null>>=resourceScope==='global'&&(!product||product==='forge')?{forge:captureRuntimeResources({...filters,cardId,runId})}:{};
   const window = hours === 1 ? '1 hour' : `${hours} hours`;
+  const runtimeHistory:Partial<Record<ArchitectureProduct,RuntimeResourceHistory|null>>={};
   if (![1, 24, 168, 720].includes(hours) || (product && !['forge','workspace','rumo','gastro-oceanica'].includes(product)) || (component && !isObservabilityComponent(component)) || (agent && (agent.length > 100 || !/^[\w.:/+-]+$/.test(agent))) || (model && (model.length > 100 || !/^[\w.:/+-]+$/.test(model)))) throw new Error('Filtro de observabilidade inválido.');
-  if(product==='rumo'||product==='gastro-oceanica')return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events:[] as SourceEvent[],metrics:[] as SourceMetric[],connections:[] as ConnectionWindowMetric[],modelCostReceipts:[] as ModelCostReceipt[],counts:{} as Record<string,number>,source:'remote-product-only',countsAre:'sample' as const,resourceScope,runtimeResources};
+  const history=resourceScope==='global'&&(!product||product==='forge')?runtimeResourceHistory(db,{...filters,cardId,runId},hours).then(value=>{runtimeHistory.forge=value;}):Promise.resolve();
+  if(product==='rumo'||product==='gastro-oceanica')return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events:[] as SourceEvent[],metrics:[] as SourceMetric[],connections:[] as ConnectionWindowMetric[],modelCostReceipts:[] as ModelCostReceipt[],counts:{} as Record<string,number>,source:'remote-product-only',countsAre:'sample' as const,resourceScope,runtimeResources,runtimeHistory};
   const since = "now()-($6::int * interval '1 hour')";
   try {
     const discoveryAvailability=(!component||component==='discovery_review')?(await db.query<{available:boolean;publication_available:boolean}>(discoveryReviewAvailabilitySql))[0]:undefined;
@@ -137,9 +140,11 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
     const {events,metrics,connections=[],modelCostReceipts:rawCosts=[]}=rows[0]??{events:[],metrics:[],connections:[],modelCostReceipts:[]};
     const modelCostReceipts=rawCosts.map(row=>normalizeModelCostReceipt(row,'forge')).filter((row):row is ModelCostReceipt=>row!==null);
     const counts = events.reduce<Record<string,number>>((result,event)=>{result[event.component]=(result[event.component]||0)+1;return result},{});
-    return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events,metrics,connections,modelCostReceipts,counts,source:'forge-db',countsAre:'sample' as const,resourceScope,runtimeResources};
+    await history;
+    return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events,metrics,connections,modelCostReceipts,counts,source:'forge-db',countsAre:'sample' as const,resourceScope,runtimeResources,runtimeHistory};
   } catch {
-    return {schema:'orbit-observability/1',status:'unavailable' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events:[],metrics:[] as SourceMetric[],connections:[] as ConnectionWindowMetric[],modelCostReceipts:[] as ModelCostReceipt[],counts:{},source:'forge-db',countsAre:'sample' as const,resourceScope,runtimeResources};
+    await history;
+    return {schema:'orbit-observability/1',status:'unavailable' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events:[],metrics:[] as SourceMetric[],connections:[] as ConnectionWindowMetric[],modelCostReceipts:[] as ModelCostReceipt[],counts:{},source:'forge-db',countsAre:'sample' as const,resourceScope,runtimeResources,runtimeHistory};
   }
 }
 
@@ -149,7 +154,7 @@ type RemoteProduct=Exclude<ArchitectureProduct,'forge'>;
 const sourceKey:Record<RemoteProduct,string>={workspace:'workspaceNative',rumo:'rumoNative','gastro-oceanica':'gastroNative'};
 
 /** Normalize bounded signed sources. Unknown fields and sensitive payloads never reach Workspace. */
-function normalizedSource(product:RemoteProduct,remote:unknown):{events:SourceEvent[];metrics:SourceMetric[]|null;connections:ConnectionWindowMetric[]|null;modelCostReceipts:ModelCostReceipt[]|null;runtimeResource:RuntimeResourceSample|null}|null{
+function normalizedSource(product:RemoteProduct,remote:unknown):{events:SourceEvent[];metrics:SourceMetric[]|null;connections:ConnectionWindowMetric[]|null;modelCostReceipts:ModelCostReceipt[]|null;runtimeResource:RuntimeResourceSample|null;runtimeHistory:RuntimeResourceHistory|null}|null{
   const source=remote&&typeof remote==='object'&&!Array.isArray(remote)?remote as Record<string,unknown>:null;
   if(source?.schema!=='orbit-observability-source/1'||source.product!==product||!Array.isArray(source.events)||source.events.length>100)return null;
   const events:SourceEvent[]=[];
@@ -181,8 +186,8 @@ function normalizedSource(product:RemoteProduct,remote:unknown):{events:SourceEv
     const seen=new Set<string>();
     for(const raw of source.modelCostReceipts){const receipt=normalizeModelCostReceipt(raw,product);if(!receipt||seen.has(receipt.eventId))return null;seen.add(receipt.eventId);modelCostReceipts.push(receipt)}
   }
-  const runtimeResource=normalizeRuntimeResources(source.runtimeResource);
-  if(!Array.isArray(source.metrics))return {events,metrics:null,connections,modelCostReceipts,runtimeResource};
+  const runtimeResource=normalizeRuntimeResources(source.runtimeResource),runtimeHistory=normalizeRuntimeResourceHistory(source.runtimeHistory);
+  if(!Array.isArray(source.metrics))return {events,metrics:null,connections,modelCostReceipts,runtimeResource,runtimeHistory};
   if(source.metrics.length>1024)return null;
   const metrics:SourceMetric[]=[];
   for(const value of source.metrics){
@@ -198,7 +203,7 @@ function normalizedSource(product:RemoteProduct,remote:unknown):{events:SourceEv
     if(row.component==='compactor'&&row.operationCounters!==undefined&&!operationCounters)return null;
     metrics.push({product,component:String(row.component),bucket:row.bucket,events:Number(row.events),failures:Number(row.failures),knownDurations:Number(row.knownDurations),averageDurationMs:row.averageDurationMs===null?null:Number(row.averageDurationMs),...(budget?{budget}:{}),...(operationCounters?{operationCounters}:{})});
   }
-  return {events,metrics,connections,modelCostReceipts,runtimeResource};
+  return {events,metrics,connections,modelCostReceipts,runtimeResource,runtimeHistory};
 }
 
 export function mergeProductSnapshots(local:Awaited<ReturnType<typeof architectureSnapshot>>,responses:Partial<Record<RemoteProduct,unknown>>){
@@ -207,13 +212,14 @@ export function mergeProductSnapshots(local:Awaited<ReturnType<typeof architectu
   const metricSourceStatus:Record<string,string>={};
   const connectionSourceStatus:Record<string,string>={};
   const runtimeResources:Partial<Record<ArchitectureProduct,RuntimeResourceSample|null>>=local.resourceScope==='global'?{...local.runtimeResources}:{};
+  const runtimeHistory:Partial<Record<ArchitectureProduct,RuntimeResourceHistory|null>>=local.resourceScope==='global'?{...local.runtimeHistory}:{};
   const statuses:string[]=[];
   const collected:SourceEvent[]=[];
   const metrics:SourceMetric[]=[],connections:ConnectionWindowMetric[]=[],modelCostReceipts:ModelCostReceipt[]=[];
   if(local.product!=='rumo'&&local.product!=='gastro-oceanica'){sourceStatus.forge=local.status;metricSourceStatus.forge=local.status;connectionSourceStatus.forge=local.status;statuses.push(local.status);if(local.status==='available'){collected.push(...local.events);metrics.push(...local.metrics);connections.push(...local.connections);modelCostReceipts.push(...local.modelCostReceipts)}}
   for(const product of requested){
     const source=normalizedSource(product,responses[product]);
-    if(local.resourceScope==='global')runtimeResources[product]=source?.runtimeResource??null;
+    if(local.resourceScope==='global'){runtimeResources[product]=source?.runtimeResource??null;runtimeHistory[product]=source?.runtimeHistory??null;}
     const status=source?'available':'unavailable';sourceStatus[sourceKey[product]]=status;metricSourceStatus[sourceKey[product]]=source?.metrics?'available':'unavailable';connectionSourceStatus[sourceKey[product]]=source?.connections?'available':'unavailable';statuses.push(status);
     if(source){collected.push(...source.events);if(source.metrics)metrics.push(...source.metrics);if(source.connections)connections.push(...source.connections);if(source.modelCostReceipts)modelCostReceipts.push(...source.modelCostReceipts)}
   }
@@ -222,7 +228,7 @@ export function mergeProductSnapshots(local:Awaited<ReturnType<typeof architectu
   const events=[...unique.values()].sort((a,b)=>Date.parse(String(b.observed_at))-Date.parse(String(a.observed_at))||b.id.localeCompare(a.id)).slice(0,100);
   const counts=events.reduce<Record<string,number>>((result,event)=>{result[event.component]=(result[event.component]||0)+1;return result},{});
   const status=statuses.every(item=>item==='available')?'available' as const:statuses.some(item=>item==='available')?'partial' as const:'unavailable' as const;
-  return {...local,status,events,metrics,connections,modelCostReceipts:modelCostReceipts.sort((a,b)=>Date.parse(b.observedAt)-Date.parse(a.observedAt)||b.eventId.localeCompare(a.eventId)).slice(0,100),counts,source:'federated-signed-sources',sourceStatus,metricSourceStatus,connectionSourceStatus,connectionCoverage:Object.keys(connectionMeasurements),runtimeResources};
+  return {...local,status,events,metrics,connections,modelCostReceipts:modelCostReceipts.sort((a,b)=>Date.parse(b.observedAt)-Date.parse(a.observedAt)||b.eventId.localeCompare(a.eventId)).slice(0,100),counts,source:'federated-signed-sources',sourceStatus,metricSourceStatus,connectionSourceStatus,connectionCoverage:Object.keys(connectionMeasurements),runtimeResources,runtimeHistory};
 }
 
 /** Compatibility helper for the existing Workspace-only tests and callers. */

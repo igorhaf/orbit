@@ -554,6 +554,17 @@
       "evidence": [
         "Data Doc/GOAL_001_PROMPT_QUEUE_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "runtime-resource-history-coalesced-query",
+      "scope": "101 consultas equivalentes concorrentes dentro de 60 segundos, comparadas com consulta SQL individual sem cache",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 101,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json"
+      ]
     }
   ]
 }

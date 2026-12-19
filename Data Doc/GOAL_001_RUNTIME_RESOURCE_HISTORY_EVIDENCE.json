@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T04:29:21.600743+00:00",
+  "baseline": "0e4efaeeef9d6685e45b9353e59efed9b28c2ad0",
+  "scope": "Telemetria global de recursos e cache dos quatro runtimes, independente do conteúdo das demandas.",
+  "implementation": {
+    "package": "@orbit/observability-source@1.0.39",
+    "sources": [
+      "packages/orbit-observability/src/contract.ts",
+      "packages/orbit-observability/src/runtime-resource-history.ts",
+      "packages/orbit-observability/sql/migrations/328_runtime_resource_samples.sql",
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "products/rumo/app/apps/api/src/rumo-marketplace-observability.ts",
+      "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "tools/orbit/observability.mjs"
+    ],
+    "samplingMinutes": 5,
+    "retentionDays": 30,
+    "historyCacheSeconds": 60,
+    "maximumKnownIntervalMinutes": 15,
+    "scopePolicy": "Global por produto e processo; sem Card, run, quadro, agente, modelo ou componente filtrado.",
+    "retentionPolicy": "Apenas tabela nova runtime_resource_samples, exclusão limitada a 1000 amostras anteriores a 30 dias por coleta. Evidências originais e dados de negócio preservados.",
+    "normalization": "Linux /proc/self/io para bytes físicos e lógicos, process.memoryUsage e process.cpuUsage para RSS e CPU, pg_stat_database para cache de blocos do banco atual. Deltas somente no mesmo processo e na mesma janela, com contadores monotônicos e intervalo de até 15 minutos.",
+    "deduplication": "Chave composta por instância aleatória do processo e bucket de cinco minutos; conflito ignora amostra repetida.",
+    "hashes": {
+      "packages/orbit-observability/src/contract.ts": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc",
+      "packages/orbit-observability/src/runtime-resource-history.ts": "c3b3be8ef5c98fbe233c51f3ddac6fa3f60b59ea0b3d35472f25bc3fb2d4a00c",
+      "packages/orbit-observability/sql/migrations/328_runtime_resource_samples.sql": "2ec590c2f60b85ca27f475e45788fdae920981ca6405e7cdb2a032ef40772f62",
+      "forge/app/apps/api/src/architecture-observability.ts": "b8dea854af5864e39f86dc12befaf8b7c9af4d45c54e05524f3607fd3a7cd7c0",
+      "workspace/app/apps/api/src/workspace-native-observability.ts": "b3b7cbc9a214686376434bf410d293d804608496bfa3fc3b5f8c937d9dae4c5c",
+      "products/rumo/app/apps/api/src/rumo-marketplace-observability.ts": "34634745560e1a8783f7e562552b57090c41c07ba4e52a9d57165f2f390ce05b",
+      "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx": "62eb78b81f436c824d1501ad72318c741c11db4b13290919436718c1cbb00320",
+      "tools/orbit/observability.mjs": "6fc530ba88217e90b3f25a62636f2dc51c7b65ed4e8d81ed1d2801a924f294a4"
+    }
+  },
+  "validation": {
+    "postgresqlIsolated": {
+      "ok": true,
+      "results": [
+        "duplicate slot suppressed; actual operating system and database counters recorded",
+        "only same-instance in-window monotonic intervals within 15 minutes contribute; cache snapshot comes from PostgreSQL",
+        "filtered scope cannot observe global resource or database cache metrics",
+        "retention prunes only samples outside 30 days, preserves newer samples",
+        "collector lifecycle starts, coalesces and shuts down"
+      ],
+      "actualIo": {
+        "read": 0,
+        "written": 81920,
+        "blocks_read": 98,
+        "blocks_hit": 1594
+      },
+      "window": {
+        "sampleMinutes": 5,
+        "retentionDays": 30,
+        "buckets": [
+          {
+            "bucket": "2026-12-19T00:00:00-03:00",
+            "samples": 4,
+            "cpuMicros": 100,
+            "readBytes": 100,
+            "writeBytes": 50,
+            "averageRssBytes": 1024,
+            "knownIoIntervals": 1,
+            "knownCpuIntervals": 1
+          },
+          {
+            "bucket": "2026-12-19T01:00:00-03:00",
+            "samples": 1,
+            "cpuMicros": null,
+            "readBytes": null,
+            "writeBytes": null,
+            "averageRssBytes": 1024,
+            "knownIoIntervals": 0,
+            "knownCpuIntervals": 0
+          }
+        ],
+        "databaseCache": {
+          "source": "pg_stat_database",
+          "blocksHit": 1594,
+          "blocksRead": 98,
+          "observedAt": "2026-12-19T01:13:50.475-03:00",
+          "statsReset": null
+        }
+      }
+    },
+    "integratedOamPostgresql": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "includesDistinctResourceCases": 4
+    },
+    "units": {
+      "distinctResourceCases": 4,
+      "projectedRuntimes": 4,
+      "rumoMarketplace": {
+        "passed": 2,
+        "failed": 0
+      },
+      "toolVerifier": {
+        "passed": 4,
+        "failed": 0
+      }
+    },
+    "typecheck": {
+      "dev": "passed",
+      "prod": "passed",
+      "rumo": "passed",
+      "gastro-oceanica": "passed",
+      "workspaceWeb": "passed"
+    },
+    "lint": {
+      "dev": "passed",
+      "prod": "passed",
+      "rumo": "passed",
+      "gastro-oceanica": "passed",
+      "workspaceWeb": "passed"
+    },
+    "migrationPreflight": [
+      {
+        "runtime": "dev",
+        "pending": [
+          "328_runtime_resource_samples.sql"
+        ],
+        "tableBefore": false,
+        "apply": false
+      },
+      {
+        "runtime": "prod",
+        "pending": [
+          "328_runtime_resource_samples.sql"
+        ],
+        "tableBefore": false,
+        "apply": false
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "pending": [
+          "328_runtime_resource_samples.sql"
+        ],
+        "tableBefore": false,
+        "apply": false
+      },
+      {
+        "runtime": "rumo",
+        "pending": [
+          "328_runtime_resource_samples.sql"
+        ],
+        "tableBefore": false,
+        "apply": false
+      }
+    ],
+    "migrationApplied": [
+      {
+        "runtime": "dev",
+        "pending": [
+          "328_runtime_resource_samples.sql"
+        ],
+        "tableBefore": false,
+        "apply": true
+      },
+      {
+        "runtime": "dev",
+        "available": true,
+        "recorded": true
+      },
+      {
+        "runtime": "prod",
+        "pending": [
+          "328_runtime_resource_samples.sql"
+        ],
+        "tableBefore": false,
+        "apply": true
+      },
+      {
+        "runtime": "prod",
+        "available": true,
+        "recorded": true
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "pending": [
+          "328_runtime_resource_samples.sql"
+        ],
+        "tableBefore": false,
+        "apply": true
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "available": true,
+        "recorded": true
+      },
+      {
+        "runtime": "rumo",
+        "pending": [
+          "328_runtime_resource_samples.sql"
+        ],
+        "tableBefore": false,
+        "apply": true
+      },
+      {
+        "runtime": "rumo",
+        "available": true,
+        "recorded": true
+      }
+    ],
+    "sharedProjection": "passed",
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "staleRules": 0
+      },
+      {
+        "runtime": "prod",
+        "staleRules": 0
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "staleRules": 0
+      },
+      {
+        "runtime": "rumo",
+        "staleRules": 0
+      }
+    ],
+    "desiredState": {
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "discrepancies": [],
+      "actions": [],
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-19T04:27:19.391Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T04:27:19.391Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T04:27:19.391Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T04:27:19.391Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T04:27:19.391Z"
+          }
+        ]
+      }
+    },
+    "registry": {
+      "status": "passed",
+      "views": 25
+    }
+  },
+  "deterministicComparison": {
+    "scenario": "101 solicitações concorrentes do mesmo histórico com orçamento de cache de 60 segundos",
+    "unit": "consultas SQL",
+    "before": 101,
+    "after": 1,
+    "reductionPercent": 99.00990099009901,
+    "comparisonBasis": "Contrafactual equivalente sem cache (uma consulta por solicitação), novo caminho testado por contador de chamadas. Não havia histórico persistido no baseline.",
+    "paidModelCalls": 0
+  },
+  "live": {
+    "http": 200,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "runtimeResources": {
+      "forge": {
+        "source": "node-api-process",
+        "io": {
+          "source": "linux-proc-self-io",
+          "readBytes": 0,
+          "writeBytes": 0,
+          "logicalReadBytes": 12337969,
+          "logicalWriteBytes": 2309028
+        }
+      },
+      "workspace": {
+        "source": "node-api-process",
+        "io": {
+          "source": "linux-proc-self-io",
+          "readBytes": 4141056,
+          "writeBytes": 12288,
+          "logicalReadBytes": 16242051,
+          "logicalWriteBytes": 2259992
+        }
+      },
+      "rumo": {
+        "source": "node-api-process",
+        "io": {
+          "source": "linux-proc-self-io",
+          "readBytes": 5771264,
+          "writeBytes": 0,
+          "logicalReadBytes": 20265869,
+          "logicalWriteBytes": 945110
+        }
+      },
+      "gastro-oceanica": {
+        "source": "node-api-process",
+        "io": {
+          "source": "linux-proc-self-io",
+          "readBytes": 0,
+          "writeBytes": 0,
+          "logicalReadBytes": 10096401,
+          "logicalWriteBytes": 647147
+        }
+      }
+    },
+    "runtimeHistory": {
+      "forge": {
+        "sampleMinutes": 5,
+        "retentionDays": 30,
+        "buckets": [
+          {
+            "bucket": "2026-12-19T01:00:00-03:00",
+            "samples": 2,
+            "cpuMicros": 1036118,
+            "readBytes": 0,
+            "writeBytes": 0,
+            "averageRssBytes": 147658752,
+            "knownIoIntervals": 1,
+            "knownCpuIntervals": 1
+          }
+        ],
+        "databaseCache": {
+          "source": "pg_stat_database",
+          "blocksHit": 42215044,
+          "blocksRead": 5512,
+          "observedAt": "2026-12-19T01:26:08.372-03:00",
+          "statsReset": null
+        }
+      },
+      "workspace": {
+        "sampleMinutes": 5,
+        "retentionDays": 30,
+        "buckets": [
+          {
+            "bucket": "2026-12-19T01:00:00-03:00",
+            "samples": 2,
+            "cpuMicros": 1122681,
+            "readBytes": 0,
+            "writeBytes": 12288,
+            "averageRssBytes": 143106048,
+            "knownIoIntervals": 1,
+            "knownCpuIntervals": 1
+          }
+        ],
+        "databaseCache": {
+          "source": "pg_stat_database",
+          "blocksHit": 48904617,
+          "blocksRead": 3837,
+          "observedAt": "2026-12-19T01:26:40.395-03:00",
+          "statsReset": null
+        }
+      },
+      "rumo": {
+        "sampleMinutes": 5,
+        "retentionDays": 30,
+        "buckets": [
+          {
+            "bucket": "2026-12-19T01:00:00-03:00",
+            "samples": 3,
+            "cpuMicros": 773638,
+            "readBytes": 0,
+            "writeBytes": 0,
+            "averageRssBytes": 189505536,
+            "knownIoIntervals": 1,
+            "knownCpuIntervals": 1
+          }
+        ],
+        "databaseCache": {
+          "source": "pg_stat_database",
+          "blocksHit": 46015975,
+          "blocksRead": 2502,
+          "observedAt": "2026-12-19T01:28:50.34-03:00",
+          "statsReset": null
+        }
+      },
+      "gastro-oceanica": {
+        "sampleMinutes": 5,
+        "retentionDays": 30,
+        "buckets": [
+          {
+            "bucket": "2026-12-19T01:00:00-03:00",
+            "samples": 2,
+            "cpuMicros": 340755,
+            "readBytes": 0,
+            "writeBytes": 0,
+            "averageRssBytes": 131987456,
+            "knownIoIntervals": 1,
+            "knownCpuIntervals": 1
+          }
+        ],
+        "databaseCache": {
+          "source": "pg_stat_database",
+          "blocksHit": 11077240,
+          "blocksRead": 31717,
+          "observedAt": "2026-12-19T01:26:09.23-03:00",
+          "statsReset": null
+        }
+      }
+    },
+    "filtered": {
+      "resourceScope": "filtered",
+      "runtimeResources": {},
+      "runtimeHistory": {}
+    }
+  },
+  "liveVerifier": {
+    "ok": true,
+    "resourceHistoryComplete": true,
+    "resourceObservations": [
+      {
+        "product": "forge",
+        "historyStatus": "available",
+        "samples": 2,
+        "knownIoIntervals": 1,
+        "readBytes": 0,
+        "writeBytes": 0,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "workspace",
+        "historyStatus": "available",
+        "samples": 2,
+        "knownIoIntervals": 1,
+        "readBytes": 0,
+        "writeBytes": 12288,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "rumo",
+        "historyStatus": "available",
+        "samples": 3,
+        "knownIoIntervals": 1,
+        "readBytes": 0,
+        "writeBytes": 0,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "gastro-oceanica",
+        "historyStatus": "available",
+        "samples": 2,
+        "knownIoIntervals": 1,
+        "readBytes": 0,
+        "writeBytes": 0,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      }
+    ]
+  },
+  "limitations": [
+    "Contagens de cache de blocos do PostgreSQL são acumuladas desde reset e pertencem ao banco inteiro. Não correspondem a leituras físicas de disco ou ao cache de recuperação semântica.",
+    "I/O físico do kernel e lógico do processo não são atribuídos a Card, componente ou operação. Amostras ausentes, processos reiniciados e intervalos longos não geram deltas.",
+    "A retenção automatizada é limitada à nova tabela de recursos. As fontes operacionais e de auditoria anteriores mantêm suas políticas próprias.",
+    "A cobertura de recursos e cache por operação e os componentes sem instrumentação específica ainda requerem conciliação."
+  ]
+}

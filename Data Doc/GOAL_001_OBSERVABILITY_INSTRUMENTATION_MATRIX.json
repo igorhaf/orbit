@@ -1110,11 +1110,13 @@
       "state": "not-directly-mapped",
       "bindings": [],
       "observations": [],
-      "reason": "Sem evento específico diretamente vinculado.",
+      "reason": "Fonte global de recursos observada nos quatro runtimes. Sem evento individual diretamente vinculado a este nó.",
       "responsibility": "Coletar e disponibilizar eventos operacionais existentes.",
       "source": "forge/app/apps/api/src/architecture-observability.ts",
       "implementationStatus": "partial",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "runtime_resources"
+      ]
     },
     {
       "id": "workspace_remote_runs",
@@ -1170,11 +1172,13 @@
       "state": "not-directly-mapped",
       "bindings": [],
       "observations": [],
-      "reason": "Sem evento específico diretamente vinculado.",
+      "reason": "Fonte global de recursos observada nos quatro runtimes. Sem evento individual diretamente vinculado a este nó.",
       "responsibility": "Apresentar arquitetura e telemetria coletada pelo Forge.",
       "source": "workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx",
       "implementationStatus": "partial",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "runtime_resources"
+      ]
     },
     {
       "id": "dashboard",
@@ -1539,11 +1543,13 @@
       "state": "not-directly-mapped",
       "bindings": [],
       "observations": [],
-      "reason": "Sem evento específico diretamente vinculado.",
+      "reason": "Fonte global de recursos observada nos quatro runtimes. Sem evento individual diretamente vinculado a este nó.",
       "responsibility": "Agregar métricas das fontes disponíveis.",
       "source": "forge/app/apps/api/src/architecture-observability.ts",
       "implementationStatus": "partial",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "runtime_resources"
+      ]
     },
     {
       "id": "structural_view",
@@ -3899,6 +3905,14 @@
       "availableMetrics": "Tentativa, estado, agente, modelo, vínculo com Card e run, intervenção; sem diagnóstico bruto.",
       "persistence": "Recibos nativos da fila e seus metadados.",
       "retention": "Fonte original; o OAM não replica nem apaga runs."
+    },
+    "runtime_resources": {
+      "tables": [
+        "runtime_resource_samples"
+      ],
+      "availableMetrics": "Amostras de RSS, CPU, I/O físico e lógico do processo e contadores de cache de blocos do banco. Histórico por janela com deltas conhecidos de CPU e I/O físico.",
+      "persistence": "Amostras globais com instância e bucket de cinco minutos nos quatro bancos. Sem eventos individuais atribuídos a Card.",
+      "retention": "30 dias, exclusão de até 1000 amostras expiradas por coleta."
     }
   },
   "phaseSample": [
@@ -4022,5 +4036,11 @@
         ]
       }
     ]
+  },
+  "latestResourceCheckpoint": {
+    "evidence": "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json",
+    "observedProducts": 4,
+    "scope": "global",
+    "sourceFamilies": 29
   }
 }

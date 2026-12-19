@@ -155,6 +155,7 @@ const reviewedRoles=new Map(Object.entries(coreRoles).flatMap(([role,paths])=>pa
 reviewedRoles.set('packages/orbit-ui/src/lib/plugin-availability.ts','presentation');
 reviewedRoles.set('packages/orbit-ui/src/lib/access-styles.ts','presentation');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-queue.ts','application');
+reviewedRoles.set('packages/orbit-observability/src/runtime-resource-history.ts','infrastructure');
 export function responsibilityLayer(path){
   const reviewed=reviewedRoles.get(path);
   if(reviewed)return {layer:reviewed,authority:'reviewed-source-role'};

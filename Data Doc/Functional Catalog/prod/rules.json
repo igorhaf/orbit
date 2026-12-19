@@ -14,13 +14,13 @@
       "sources": [
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 288,
-          "sha256": "c1dde9c874cd4ecb70fb1112bbf848e3c367f45f0837a71ce876781497d0fadd"
+          "line": 289,
+          "sha256": "dd1b8ce9de24b990e7f70504d1f1126bb721301cb0ff59d174a327d90a2bea2c"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 293,
-          "sha256": "c1dde9c874cd4ecb70fb1112bbf848e3c367f45f0837a71ce876781497d0fadd"
+          "line": 294,
+          "sha256": "dd1b8ce9de24b990e7f70504d1f1126bb721301cb0ff59d174a327d90a2bea2c"
         }
       ]
     },
@@ -34,13 +34,13 @@
       "sources": [
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 367,
-          "sha256": "c1dde9c874cd4ecb70fb1112bbf848e3c367f45f0837a71ce876781497d0fadd"
+          "line": 368,
+          "sha256": "dd1b8ce9de24b990e7f70504d1f1126bb721301cb0ff59d174a327d90a2bea2c"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 376,
-          "sha256": "c1dde9c874cd4ecb70fb1112bbf848e3c367f45f0837a71ce876781497d0fadd"
+          "line": 377,
+          "sha256": "dd1b8ce9de24b990e7f70504d1f1126bb721301cb0ff59d174a327d90a2bea2c"
         }
       ]
     },
@@ -192,8 +192,8 @@
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 382,
-          "sha256": "cf19c30f3473e318034399f2e1ae319fe0b673a337ada45d900095f3a110bba4"
+          "line": 408,
+          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc"
         },
         {
           "path": "workspace/app/apps/api/src/architecture-observability.ts",
@@ -202,8 +202,8 @@
         },
         {
           "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
-          "line": 67,
-          "sha256": "8d1f8958020bfc685c2918b0dd07d12994f0dee17e5b53955360d1601d9c3d92"
+          "line": 68,
+          "sha256": "62eb78b81f436c824d1501ad72318c741c11db4b13290919436718c1cbb00320"
         }
       ]
     },
@@ -371,8 +371,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 103,
-          "sha256": "cf19c30f3473e318034399f2e1ae319fe0b673a337ada45d900095f3a110bba4"
+          "line": 129,
+          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc"
         }
       ]
     },
@@ -537,8 +537,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 54,
-          "sha256": "cf19c30f3473e318034399f2e1ae319fe0b673a337ada45d900095f3a110bba4"
+          "line": 80,
+          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc"
         }
       ]
     },
@@ -597,8 +597,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 436,
-          "sha256": "cf19c30f3473e318034399f2e1ae319fe0b673a337ada45d900095f3a110bba4"
+          "line": 462,
+          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc"
         }
       ]
     }

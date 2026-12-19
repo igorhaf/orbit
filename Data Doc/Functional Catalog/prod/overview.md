@@ -292,11 +292,11 @@ As regras abaixo são incluídas quando os hashes de suas fontes permanecem vige
 
 ### quadros-vinculados
 
-A criação de quadro exige project_environment_id de ambiente cadastrado e a permissão projects.write, além da autorização de quadro e do Grupo aplicável. A associação pertence ao projeto de ambiente. Fontes workspace/app/apps/api/src/main.ts:288; workspace/app/apps/api/src/main.ts:293.
+A criação de quadro exige project_environment_id de ambiente cadastrado e a permissão projects.write, além da autorização de quadro e do Grupo aplicável. A associação pertence ao projeto de ambiente. Fontes workspace/app/apps/api/src/main.ts:289; workspace/app/apps/api/src/main.ts:294.
 
 ### ultimo-quadro-do-projeto
 
-A exclusão de quadro exige o proprietário. A linha do projeto é bloqueada durante a contagem de quadros restantes, e o último quadro não pode ser excluído. Fontes workspace/app/apps/api/src/main.ts:367; workspace/app/apps/api/src/main.ts:376.
+A exclusão de quadro exige o proprietário. A linha do projeto é bloqueada durante a contagem de quadros restantes, e o último quadro não pode ser excluído. Fontes workspace/app/apps/api/src/main.ts:368; workspace/app/apps/api/src/main.ts:377.
 
 ### facetas-card-versionadas
 
@@ -320,7 +320,7 @@ A promoção de uma descoberta de execução exige política editorial vigente, 
 
 ### observabilidade-trafego-conexoes
 
-O OAM associa medições a relações arquiteturais por recibos persistidos de fronteira. A agregação respeita produto, Card, quadro, execução, componente, modelo, agente e janela. Bytes desconhecidos permanecem nulos, e eventos de componentes adjacentes não comprovam uma transferência. O Workspace apresenta histórico das conexões e dos componentes, com separação da amostra de eventos e contadores por janela. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. Fontes packages/orbit-observability/src/contract.ts:382; workspace/app/apps/api/src/architecture-observability.ts:32; workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx:67.
+O OAM associa medições a relações arquiteturais por recibos persistidos de fronteira. A agregação respeita produto, Card, quadro, execução, componente, modelo, agente e janela. Bytes desconhecidos permanecem nulos, e eventos de componentes adjacentes não comprovam uma transferência. O Workspace apresenta histórico das conexões e dos componentes, com separação da amostra de eventos e contadores por janela. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. Fontes packages/orbit-observability/src/contract.ts:408; workspace/app/apps/api/src/architecture-observability.ts:32; workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx:68.
 
 ### recuperacao-semantica-autorizada
 
@@ -344,7 +344,7 @@ O monitoramento de produto apresenta contagens de filas por rota de execução c
 
 ### recuperacao-progressiva-controlada
 
-A recuperação de engenharia usa política explícita do projeto, diagnóstico tipado, limites de tentativas e um run filho idempotente. O agente principal da versão é preservado; o orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada. Efeitos de checkout não verificados, divergências e ações externas encaminham intervenção. A observabilidade correlaciona tentativa e decisão sem corpo do diagnóstico. Fontes packages/orbit-core/src/execution/execution-recovery.ts:59; packages/orbit-core/src/execution/execution.service.ts:895; packages/orbit-core/src/execution/execution-decision.ts:43; packages/orbit-observability/src/contract.ts:103.
+A recuperação de engenharia usa política explícita do projeto, diagnóstico tipado, limites de tentativas e um run filho idempotente. O agente principal da versão é preservado; o orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada. Efeitos de checkout não verificados, divergências e ações externas encaminham intervenção. A observabilidade correlaciona tentativa e decisão sem corpo do diagnóstico. Fontes packages/orbit-core/src/execution/execution-recovery.ts:59; packages/orbit-core/src/execution/execution.service.ts:895; packages/orbit-core/src/execution/execution-decision.ts:43; packages/orbit-observability/src/contract.ts:129.
 
 ### catalogo-agentes-desenvolvimento
 
@@ -368,7 +368,7 @@ O pacote opcional Cards executa a edição genérica, posicionamento de espelhos
 
 ### orcamento-assistencia-textual
 
-A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido. Fontes packages/orbit-core/src/plugins/ai/codex-provider.ts:171; packages/orbit-core/src/plugins/ai/activity-repository.ts:4; packages/orbit-core/sql/migrations/327_ai_activity_budget_receipt.sql:1; packages/orbit-observability/src/contract.ts:54.
+A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido. Fontes packages/orbit-core/src/plugins/ai/codex-provider.ts:171; packages/orbit-core/src/plugins/ai/activity-repository.ts:4; packages/orbit-core/sql/migrations/327_ai_activity_budget_receipt.sql:1; packages/orbit-observability/src/contract.ts:80.
 
 ### consistencia-conhecimento-revisao-tecnica
 
@@ -376,5 +376,5 @@ O PCE compara a seleção de conhecimento da execução com o registro vigente e
 
 ### compactacao-contexto-autorizada
 
-O compilador conserva o material obrigatório e as seleções já entregues. O compactor preenche apenas a capacidade restante com parágrafos documentais opcionais, usando busca lexical antes de ranking semântico autorizado. A compactação reutiliza trechos literais com posições e hashes, conserva o recibo de seleção e reaplica a captura sem consulta externa adicional. O OAM registra métodos, tentativas e volumes estimados em bytes UTF-8, com escopo de Card e execução. Fontes packages/orbit-core/src/execution/context-compactor.ts:65; packages/orbit-core/src/execution/context-compiler.ts:219; packages/orbit-core/src/execution/context-builder.ts:121; packages/orbit-observability/src/contract.ts:436.
+O compilador conserva o material obrigatório e as seleções já entregues. O compactor preenche apenas a capacidade restante com parágrafos documentais opcionais, usando busca lexical antes de ranking semântico autorizado. A compactação reutiliza trechos literais com posições e hashes, conserva o recibo de seleção e reaplica a captura sem consulta externa adicional. O OAM registra métodos, tentativas e volumes estimados em bytes UTF-8, com escopo de Card e execução. Fontes packages/orbit-core/src/execution/context-compactor.ts:65; packages/orbit-core/src/execution/context-compiler.ts:219; packages/orbit-core/src/execution/context-builder.ts:121; packages/orbit-observability/src/contract.ts:462.
 

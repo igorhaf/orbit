@@ -140,13 +140,13 @@
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 382,
-          "sha256": "cf19c30f3473e318034399f2e1ae319fe0b673a337ada45d900095f3a110bba4"
+          "line": 408,
+          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc"
         },
         {
           "path": "forge/app/apps/api/src/architecture-observability.ts",
-          "line": 168,
-          "sha256": "4decad7b216c376eb006e7d2e4607f7bcb418d58320e26e05db1ca2def2a266f"
+          "line": 173,
+          "sha256": "b8dea854af5864e39f86dc12befaf8b7c9af4d45c54e05524f3607fd3a7cd7c0"
         }
       ]
     },
@@ -314,8 +314,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 103,
-          "sha256": "cf19c30f3473e318034399f2e1ae319fe0b673a337ada45d900095f3a110bba4"
+          "line": 129,
+          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc"
         }
       ]
     },
@@ -480,8 +480,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 54,
-          "sha256": "cf19c30f3473e318034399f2e1ae319fe0b673a337ada45d900095f3a110bba4"
+          "line": 80,
+          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc"
         }
       ]
     },
@@ -505,8 +505,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 52,
-          "sha256": "cf19c30f3473e318034399f2e1ae319fe0b673a337ada45d900095f3a110bba4"
+          "line": 78,
+          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc"
         }
       ]
     },
@@ -560,8 +560,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 436,
-          "sha256": "cf19c30f3473e318034399f2e1ae319fe0b673a337ada45d900095f3a110bba4"
+          "line": 462,
+          "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc"
         }
       ]
     }
