@@ -12,7 +12,7 @@ import { createBoardWithCardsPlugin } from './plugins/cards-board-create';
 import { listBoardsWithCardsPlugin } from './plugins/cards-board-list';
 import { copyBoardWithCardsPlugin } from './plugins/cards-board-copy';
 import { copyCardContentWithCardsPlugin } from './plugins/cards-copy-content';
-import { updateCardWithCardsPlugin, updateMirrorCardWithCardsPlugin, getCardUpdateDiff } from './plugins/cards-update';
+import { editCardWithCardsPlugin } from './plugins/cards-update';
 import { getCardRevisionsWithCardsPlugin } from './plugins/cards-history';
 import { getCardDetailsWithCardsPlugin, insertCommentBundleWithCardsPlugin, createCardCommentWithCardsPlugin, getCardBoardIdWithCardsPlugin, getChecklistItemCardIdWithCardsPlugin, addCardAttachmentWithCardsPlugin, getCardAttachmentWithCardsPlugin, getCommentAttachmentWithCardsPlugin, updateCommentWithCardsPlugin, deleteCommentWithCardsPlugin, createChecklistItemWithCardsPlugin, updateChecklistItemWithCardsPlugin, deleteChecklistItemWithCardsPlugin, type CardsPreparedCommentAttachment } from './plugins/cards-content';
 import { getBoardWithCardsPlugin } from './plugins/cards-board-get';
@@ -703,102 +703,19 @@ class Service {
     return getCardRevisionsWithCardsPlugin(this.db,id);
   }
   async updateCard(id: string,userId: string,body: Payload): Promise<Payload | null> {
-    assertOrbitFields(body,orbitArchitecture.cardUpdate);
-    const boardId = await this.cardBoard(id,userId);
-    const original=await this.db.one('SELECT * FROM cards WHERE id=$1',[id]);
-    if (!original) return fail('Cartão não encontrado.',404);
-    if(original.kind==='mirror'){
-      const placementOnly=Object.keys(body).every(key=>['list_id','position','mirror_expanded'].includes(key));
-      if(!placementOnly)return this.updateCard(original.mirror_source_id,userId,body);
-      const listId=body.list_id===undefined?original.list_id as string:uuid(value(body.list_id,'Lista',36));
-      if(listId!==original.list_id)await this.listBoard(listId,userId);
-      const position=body.position===undefined?original.position:Number(body.position);
-      if(!Number.isFinite(position)||position<0)fail('Posição inválida.');
-      const expanded=body.mirror_expanded===undefined?original.mirror_expanded:body.mirror_expanded;
-      if(typeof expanded!=='boolean')fail('Estado do espelho inválido.');
-      return updateMirrorCardWithCardsPlugin(this.db,{id,listId,position,expanded});
-    }
-    const expectedRevision=body.expected_card_revision;
-    if(expectedRevision!==undefined&&(!Number.isInteger(expectedRevision)||Number(expectedRevision)<1||Number(expectedRevision)>2147483647))fail('Revisão esperada inválida.');
-    const title=body.title===undefined?original.title as string:value(body.title,'Título',300);
-    this.assertCardTextSafe(title);
-    const special=body.title===undefined||original.kind==='template'?null:await this.classifyTitle(title,userId);
-    const kind=special?.kind||original.kind as string;
-    if(['separator','board','link'].includes(kind)&&Object.keys(body).some(key=>!['title','list_id','position'].includes(key)))fail('Este tipo de cartão não possui detalhes editáveis.',409);
-    if(['separator','board','link'].includes(kind)&&original.kind!==kind){
-      const content=await this.db.one(`SELECT (c.description<>'' OR c.due_date IS NOT NULL OR c.start_date IS NOT NULL OR
-        EXISTS(SELECT 1 FROM checklists WHERE card_id=c.id) OR
-        EXISTS(SELECT 1 FROM card_labels WHERE card_id=c.id) OR EXISTS(SELECT 1 FROM card_assignees WHERE card_id=c.id) OR
-        EXISTS(SELECT 1 FROM comments WHERE card_id=c.id)) AS has_content FROM cards c WHERE c.id=$1`,[id]);
-      if(content?.has_content)fail('Crie um novo cartão para usar este tipo especial.',409);
-    }
-    const description=descriptionAfterTitleEdit(original.title as string,original.description as string,title,
-      body.description===undefined?undefined:optionalText(body.description,1_000_000));
-    this.assertCardTextSafe(description);
-    let scheduleStart=original.schedule_start_at as Date|null;
-    let scheduleEnd=original.schedule_end_at as Date|null;
-    let scheduleAllDay=original.schedule_all_day as boolean;
-    let scheduleTimeZone=original.schedule_time_zone as string|null;
-    if(body.schedule!==undefined){
-      if(body.schedule===null){scheduleStart=null;scheduleEnd=null;scheduleAllDay=false;scheduleTimeZone=null}
-      else{
-        if(typeof body.schedule!=='object'||Array.isArray(body.schedule))fail('Agendamento inválido.');
-        const schedule=body.schedule as Payload;
-        scheduleStart=optionalDate(schedule.startAt);
-        if(!scheduleStart)fail('Informe o início do agendamento.');
-        const requiredStart=scheduleStart as Date;
-        scheduleEnd=optionalDate(schedule.endAt);
-        if(scheduleEnd&&scheduleEnd<requiredStart)fail('O fim do agendamento deve ser posterior ao início.');
-        if(schedule.allDay!==undefined&&typeof schedule.allDay!=='boolean')fail('Tipo de agendamento inválido.');
-        scheduleAllDay=schedule.allDay===true;
-        scheduleTimeZone=schedule.timeZone===undefined||schedule.timeZone===null||schedule.timeZone===''?null:value(schedule.timeZone,'Fuso horário',100);
-        if(scheduleTimeZone){try{Intl.DateTimeFormat('pt-BR',{timeZone:scheduleTimeZone})}catch{fail('Fuso horário inválido.')}}
-      }
-    }
-    let dueDate: Date | null=body.due_date===undefined?original.due_date as Date | null:optionalDate(body.due_date);
-    const startDate: Date | null=body.start_date===undefined?original.start_date as Date | null:optionalDate(body.start_date);
-    if(body.schedule_start_at!==undefined)scheduleStart=optionalDate(body.schedule_start_at);
-    if(body.schedule_end_at!==undefined)scheduleEnd=optionalDate(body.schedule_end_at);
-    if(body.schedule_all_day!==undefined){if(typeof body.schedule_all_day!=='boolean')fail('Configuração all-day inválida.');scheduleAllDay=body.schedule_all_day as boolean}
-    if(body.schedule_time_zone!==undefined)scheduleTimeZone=body.schedule_time_zone===null||body.schedule_time_zone===''?null:optionalText(body.schedule_time_zone,100);
-    const scheduleAssigned=body.schedule_start_at!==undefined||(body.schedule!==undefined&&body.schedule!==null);
-    if(scheduleAssigned&&scheduleStart&&(body.due_date===undefined||body.due_date===null||body.due_date===''))dueDate=new Date(scheduleStart);
-    if(scheduleStart&&scheduleEnd&&scheduleEnd<scheduleStart)fail('O fim do agendamento deve ser posterior ao início.');
-    if(scheduleTimeZone)try{new Intl.DateTimeFormat('pt-BR',{timeZone:scheduleTimeZone}).format()}catch{fail('Fuso horário inválido.');}
-    if (body.title!==undefined && body.due_date===undefined && !dueDate && kind==='normal') dueDate=dueDateFromTitle(title);
-    const recurrence=body.recurrence===undefined?original.recurrence as string | null:body.recurrence===null||body.recurrence===''?null:value(body.recurrence,'Recorrência',16);
-    if (recurrence && !recurrenceOptions.has(recurrence)) fail('Recorrência inválida.');
-    let reminder=body.reminder_minutes===undefined?original.reminder_minutes as number | null:body.reminder_minutes;
-    if (reminder!==null && !reminderOptions.has(reminder as number)) fail('Lembrete inválido.');
-    if (!dueDate) { reminder=null; if (recurrence) fail('Defina um vencimento para repetir o cartão.'); }
-    if (startDate && dueDate && startDate>dueDate) fail('A data inicial deve preceder o vencimento.');
-    const listId=body.list_id===undefined?original.list_id as string:uuid(value(body.list_id,'Lista',36));
-    if (listId!==original.list_id && (await this.listBoard(listId,userId))!==boardId) fail('A lista pertence a outro quadro.');
-    const position=body.position===undefined?original.position as number:Number(body.position);
-    if (!Number.isFinite(position) || position<0) fail('Posição inválida.');
-    const card=await updateCardWithCardsPlugin(this.db,{
-      id,title,description,startDate,dueDate,reminderMinutes:reminder as number|null,recurrence,listId,position,kind,
-      targetBoardId:special?special.targetBoardId:original.target_board_id,
-      linkUrl:special?special.linkUrl:original.link_url,scheduleStart,scheduleEnd,scheduleAllDay,
-      scheduleTimeZone,expectedRevision:expectedRevision===undefined?null:expectedRevision as number,restoreArchived:false},{afterPersist:async card=>{
-      const diff=getCardUpdateDiff({
-        previousListId:String(original.list_id),nextListId:listId,title,
-        titleProvided:body.title!==undefined,descriptionProvided:body.description!==undefined,
-        dueDateProvided:body.due_date!==undefined,startDateProvided:body.start_date!==undefined,
-        scheduleProvided:body.schedule!==undefined,scheduleStartProvided:body.schedule_start_at!==undefined,
-        scheduleEndProvided:body.schedule_end_at!==undefined,scheduleAssigned,
-        previousRevision:original.card_revision,nextRevision:card.card_revision,
-      });
-      if(diff.hasActivity){
-        await this.features.record(userId,boardId,id,'card_updated',diff.action);
-        await this.features.notifyAssignees(userId,boardId,id,'card_updated','Cartão atualizado',diff.action);
-      }
-      if(String(orbitContextRuntime)==='prod'&&diff.shouldAutorun){
-        await this.prompts.autorunCardRevision(id,userId,Number(card.card_revision)).catch(error=>console.error('Não foi possível registrar o autorun do cartão.',error));
-      }
-    }});
-    if(!card)fail('O cartão mudou. Atualize antes de substituir a descrição.',409);
-    return card;
+    return editCardWithCardsPlugin(this.db,{
+      fail,value,optionalText,optionalDate,uuid,descriptionAfterTitleEdit,dueDateFromTitle,recurrenceOptions,reminderOptions,
+      validateFields: body => assertOrbitFields(body,orbitArchitecture.cardUpdate),
+      cardBoard: (id,user) => this.cardBoard(id,user),
+      listBoard: (id,user) => this.listBoard(id,user),
+      classifyTitle: (title,user) => this.classifyTitle(title,user),
+      assertCardTextSafe: text => this.assertCardTextSafe(text),
+      activity: async (user,board,card,action) => {
+        await this.features.record(user,board,card,'card_updated',action);
+        await this.features.notifyAssignees(user,board,card,'card_updated','Cartão atualizado',action);
+      },
+      afterRevision: String(orbitContextRuntime)==='prod' ? (card,user,revision) => this.prompts.autorunCardRevision(card,user,revision).catch(error=>console.error('Não foi possível registrar o autorun do cartão.',error)) : undefined,
+    },id,userId,body);
   }
   async deleteCard(id: string,userId: string) {
     uuid(id);

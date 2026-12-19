@@ -22,7 +22,7 @@ export function remoteLocalToolPermissions(integration:Integration):string[]|nul
     case 'git-status':valid=keys.length===0;break;
     case 'git-diff-summary':valid=keys.length===0||keys.length===1&&typeof config.staged==='boolean';break;
     case 'coverage-plan':valid=keys.length===2&&isRemoteReadPath(config.matrix)&&isRemoteReadPath(config.classification);break;
-    case 'template-plan':valid=keys.length===2&&(config.kind==='product'||config.kind==='plugin')&&typeof config.id==='string'&&config.id.length<=80&&/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/.test(config.id);break;
+    case 'template-plan':valid=(keys.length===2&&config.model===undefined||keys.length===3&&config.kind==='plugin'&&isRemoteReadPath(config.model))&&(config.kind==='product'||config.kind==='plugin')&&typeof config.id==='string'&&config.id.length<=80&&/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/.test(config.id);break;
     default:valid=keys.length===1&&isRemoteReadPath(config.path);
   }
   if(!valid)return null;

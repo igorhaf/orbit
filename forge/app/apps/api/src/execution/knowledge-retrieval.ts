@@ -43,19 +43,33 @@ export class ProjectKnowledgeRetriever {
   candidates.push(candidate);
  }
  candidates.sort((a,b)=>compare(a.source.id,b.source.id));if(new Set(candidates.map(c=>c.source.id)).size!==candidates.length)throw new Error('Duplicate knowledge source identity.');
- const documents:Array<{id:string;text:string;label:string;tokens:string[];chunk:Omit<KnowledgeChunk,'rank'|'score'>}>=[],warnings:string[]=[];
+ const documents:Array<{id:string;text:string;label:string;tokens:string[];cacheKey:string;chunk:Omit<KnowledgeChunk,'rank'|'score'>}>=[],warnings:string[]=[];
  const considered=candidates.map(knowledgeCandidateEvidence);
  const graph=buildKnowledgeGraph(candidates.map(candidate=>candidate.source),input.relations,input.entities);
  const corpusHash=knowledgeCorpusHash(scope,policy,considered,graph);
  for(const c of candidates){const chunks=chunkLexical(c.text,{maxBytes:policy.chunkMaxBytes,maxChunks:policy.maxChunks});if(chunks.omissions.length)warnings.push('structural_blocks_omitted');
-  for(const chunk of chunks.chunks){if(documents.length>=policy.maxChunks)throw new Error('Knowledge chunk corpus exceeds limits.');
+  for(const chunk of chunks.chunks){alive();
    const bodyHash=hashContextText(chunk.text),id='knowledge:'+hashContextValue({sourceId:c.source.id,version:c.source.version,documentHash:c.source.contentHash,bodyHash,start:chunk.startLine,end:chunk.endLine});
    const label=c.source.logicalPath??c.source.resourceId;const key=hashContextValue({id,bodyHash,scope,label});
    const cached=old.get(key)??{tokens:lexicalWords(label+' '+chunk.text)};next.set(key,cached);
-   documents.push({id,text:chunk.text,label,tokens:cached.tokens,chunk:{id,source:c.source,authorizationPolicy:c.authorizationPolicy,documentHash:c.source.contentHash!,bodyHash,text:chunk.text,startLine:chunk.startLine,endLine:chunk.endLine,heading:chunk.heading??null}});
+   documents.push({id,text:chunk.text,label,tokens:cached.tokens,cacheKey:key,chunk:{id,source:c.source,authorizationPolicy:c.authorizationPolicy,documentHash:c.source.contentHash!,bodyHash,text:chunk.text,startLine:chunk.startLine,endLine:chunk.endLine,heading:chunk.heading??null}});
   }
  }
- const equivalents=new Set<string>();const uniqueDocuments=documents.filter(d=>{const c=d.chunk,key=hashContextValue({body:c.bodyHash,version:c.source.version,origin:c.source.origin,trust:c.source.trust});if(equivalents.has(key))return false;equivalents.add(key);return true});
+ const equivalents=new Set<string>();let uniqueDocuments=documents.filter(d=>{const c=d.chunk,key=hashContextValue({body:c.bodyHash,version:c.source.version,origin:c.source.origin,trust:c.source.trust});if(equivalents.has(key))return false;equivalents.add(key);return true});
+ // Candidate bodies have already passed the corpus byte and document ceilings.
+ // Select bounded chunks before BM25, retaining a representative of each source
+ // whenever possible and giving relevant sections priority over input ordering.
+ if(uniqueDocuments.length>policy.maxChunks){
+  const before=uniqueDocuments.length,terms=new Set(lexicalWords(query.text));
+  const scored=uniqueDocuments.map(document=>({document,score:new Set(document.tokens.filter(token=>terms.has(token))).size})).sort((a,b)=>b.score-a.score||compare(a.document.id,b.document.id));
+  const representatives=new Map<string,typeof scored[number]>();
+  for(const row of scored)if(!representatives.has(row.document.chunk.source.id))representatives.set(row.document.chunk.source.id,row);
+  const preferred=[...representatives.values()];
+  const preferredIds=new Set(preferred.map(row=>row.document.id));
+  uniqueDocuments=[...preferred,...scored.filter(row=>!preferredIds.has(row.document.id))].slice(0,policy.maxChunks).map(row=>row.document);
+  next.clear();for(const document of uniqueDocuments)next.set(document.cacheKey,{tokens:document.tokens});
+  warnings.push(`chunk_corpus_bounded:${before}:${uniqueDocuments.length}`);
+ }
  const ranked=rankLexical(query.text,uniqueDocuments,{tieBreak:(a,b)=>compare(a.id,b.id)});const selected:KnowledgeChunk[]=[],perDoc=new Map<string,number>(),seen=new Set<string>();
  const relationSources=new Map<string,ContextSource>();
  const byId=new Map(candidates.map(candidate=>[candidate.source.id,candidate]));

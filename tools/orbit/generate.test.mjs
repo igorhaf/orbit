@@ -59,6 +59,7 @@ export const codeToolBundle: PluginDefinition = {id:'code-tool-bundle', name:'Co
   execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.test', 'commit', '-qm', 'fixture'], { cwd: root });
   mkdirSync(resolve(root, 'forge/app/node_modules'), { recursive: true });
   symlinkSync(dirname(require.resolve('typescript/package.json')), resolve(root, 'forge/app/node_modules/typescript'), 'dir');
+  symlinkSync(dirname(require.resolve('ajv/package.json')), resolve(root, 'forge/app/node_modules/ajv'), 'dir');
   const config = { runtimes: [{ id: 'dev', app: 'forge/app', webPort: 3001, apiPort: 4001 }, { id: 'prod', app: 'workspace/app', webPort: 3000, apiPort: 4000 }], sharedPackages: [{ id: 'ui', path: 'canonical', version: '1.0.0', files: [{ source: 'ui.tsx', target: 'apps/web/components/shared.tsx' }] }] };
   write('canonical/package.json', JSON.stringify({ name: 'ui', version: '1.0.0', orbit: { files: config.sharedPackages[0].files } }));
   cpSync(resolve(repository, 'packages/orbit-core'), resolve(root, 'packages/orbit-core'), { recursive: true, filter: source => !source.includes('/node_modules') });
@@ -294,4 +295,27 @@ test('import parser refuses syntax errors and does not rewrite ordinary literals
   assert.throws(() => rewriteImportSpecifiers(ts, 'import {', 'bad.ts', 'a', 'b'), /segurança/);
   const { contents, count } = rewriteImportSpecifiers(ts, "const x = 'a';", 'ok.ts', 'a', 'b');
   assert.equal(count, 0); assert.equal(contents, "const x = 'a';");
+});
+
+
+test('declared domain model generates reusable records, transitions, provenance and exact examples',async()=>{
+ const context=fixture();try{
+  const model={schemaVersion:1,pluginId:'modeled-task',version:'1.0.0',name:'Tarefas modeladas',records:{task:{label:'Tarefa',schema:{type:'object',additionalProperties:false,properties:{title:{type:'string',maxLength:120},priority:{type:'integer',minimum:1,maximum:5}},required:['title','priority']},initial:'open',transitions:{open:['done'],done:[]},example:{title:'Tarefa sintética',priority:2},immutable:['done'],searchableFields:['title']}}};
+  const path='.orbit/models/task.json';context.write(path,JSON.stringify(model));
+  const preview=await execute('generate',['plugin','modeled-task','--model',path,'--dry-run'],context);
+  assert.equal(preview.model.version,'1.0.0');assert.deepEqual(preview.model.recordKinds,['task']);assert.equal(existsSync(resolve(context.root,preview.destination)),false);
+  await assert.rejects(()=>execute('generate',['plugin','modeled-task','--model',path,'--model-hash','0'.repeat(64),'--write'],context),/mudou/);
+  const result=await execute('generate',['plugin','modeled-task','--model',path,'--model-hash',preview.model.sha256,'--write'],context);
+  const dir=resolve(context.root,result.destination),source=readFileSync(resolve(dir,'definition.ts'),'utf8');
+  const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,exports={};
+  new Function('exports','require',js)(exports,()=>({definePlugin:definition=>definition}));
+  const contribution=exports.modeled_taskPlugin.contributions.recordKinds.task;assert.deepEqual(contribution,model.records.task);
+  require('tsx/cjs/api').register({tsconfig:resolve(repository,'forge/app/apps/api/tsconfig.json')});
+  const {PluginRegistry}=require(resolve(repository,'forge/app/apps/api/src/execution/registries.ts'));const registry=new PluginRegistry('dev');registry.register(exports.modeled_taskPlugin);assert.deepEqual(registry.getById('modeled-task').contributions.recordKinds.task,contribution);
+  const Ajv=require('ajv'),validate=new Ajv().compile(contribution.schema);assert.equal(validate(contribution.example),true);assert.equal(validate({title:'Outra',priority:8}),false);
+  const manifest=JSON.parse(readFileSync(resolve(dir,'generation.manifest.json'),'utf8'));assert.equal(manifest.source.sha256,createHash('sha256').update(readFileSync(resolve(context.root,path))).digest('hex'));
+  for(const file of manifest.files)assert.equal(file.sha256,createHash('sha256').update(readFileSync(resolve(dir,file.path))).digest('hex'));
+  const invalid={...model,pluginId:'invalid-task'};invalid.records={task:{...model.records.task,transitions:{open:['missing'],done:[]}}};context.write('.orbit/models/invalid.json',JSON.stringify(invalid));
+  await assert.rejects(()=>execute('generate',['plugin','invalid-task','--model','.orbit/models/invalid.json','--write'],context),/transição/);assert.equal(existsSync(resolve(context.root,'forge/app/apps/api/src/plugins/invalid-task')),false);
+ }finally{context.cleanup()}
 });

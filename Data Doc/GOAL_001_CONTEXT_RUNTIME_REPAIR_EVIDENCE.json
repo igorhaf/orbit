@@ -1,0 +1,675 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T00:08:58.521969+00:00",
+  "coreVersion": "1.19.172",
+  "memory": {
+    "successfulRun": {
+      "cardId": "a623607b-1acc-4a85-8240-e8b308cfbf18",
+      "revision": 2,
+      "facetRevision": 3,
+      "runId": "4ad185e4-5506-49f4-b9d0-979ce667eb76",
+      "manifest": {
+        "id": "e6fe8f30-06c4-4c82-af59-11f74521a3ca",
+        "cardRevision": 2,
+        "memory": {
+          "limit": 6,
+          "cutoff": "2026-12-19T00:00:55.773Z",
+          "schemaVersion": 1,
+          "selectedCount": 5,
+          "candidateCount": 5
+        },
+        "sources": [
+          {
+            "id": "memory:card_runs:fac5ada6-d26c-4891-abf5-f79a2fc9ae93",
+            "origin": "terminal_execution_manifest",
+            "version": "1",
+            "resourceId": "6aa1cff5-0eea-4de8-9c3a-b68f8440683e"
+          },
+          {
+            "id": "memory:card_runs:0367b290-a6c3-4045-905a-56bdeb52df36",
+            "origin": "terminal_execution_manifest",
+            "version": "1",
+            "resourceId": "7a53b9b5-0d72-4f78-b1da-e230624adac9"
+          },
+          {
+            "id": "memory:card_runs:b10a4685-977d-47e0-9e3e-6159e5ad1021",
+            "origin": "terminal_execution_manifest",
+            "version": "1",
+            "resourceId": "de4d8e00-3b9c-4159-8841-2638fd5033b5"
+          },
+          {
+            "id": "memory:card_runs:9262ee0b-1dc2-40cb-8984-6a187562b612",
+            "origin": "terminal_execution_manifest",
+            "version": "1",
+            "resourceId": "fddcfa2d-f3a4-411d-b392-d897a74b9881"
+          },
+          {
+            "id": "memory:card_runs:3c3336bd-1580-4f8b-8ec3-1bb737801068",
+            "origin": "terminal_execution_manifest",
+            "version": "1",
+            "resourceId": "3dd59b5c-b1d7-4751-86d0-b896e26cb6ca"
+          }
+        ],
+        "usedSources": [
+          {
+            "state": "included",
+            "blockIds": [
+              "memory:card_runs:fac5ada6-d26c-4891-abf5-f79a2fc9ae93"
+            ],
+            "sourceId": "memory:card_runs:fac5ada6-d26c-4891-abf5-f79a2fc9ae93"
+          },
+          {
+            "state": "included",
+            "blockIds": [
+              "memory:card_runs:0367b290-a6c3-4045-905a-56bdeb52df36"
+            ],
+            "sourceId": "memory:card_runs:0367b290-a6c3-4045-905a-56bdeb52df36"
+          },
+          {
+            "state": "included",
+            "blockIds": [
+              "memory:card_runs:b10a4685-977d-47e0-9e3e-6159e5ad1021"
+            ],
+            "sourceId": "memory:card_runs:b10a4685-977d-47e0-9e3e-6159e5ad1021"
+          },
+          {
+            "state": "included",
+            "blockIds": [
+              "memory:card_runs:9262ee0b-1dc2-40cb-8984-6a187562b612"
+            ],
+            "sourceId": "memory:card_runs:9262ee0b-1dc2-40cb-8984-6a187562b612"
+          },
+          {
+            "state": "included",
+            "blockIds": [
+              "memory:card_runs:3c3336bd-1580-4f8b-8ec3-1bb737801068"
+            ],
+            "sourceId": "memory:card_runs:3c3336bd-1580-4f8b-8ec3-1bb737801068"
+          }
+        ]
+      },
+      "result": {
+        "status": "success",
+        "error": null,
+        "model": "gpt-6-luna",
+        "aiUsage": {
+          "plan": {
+            "limits": {
+              "input": null,
+              "total": null,
+              "output": null,
+              "attempts": null
+            },
+            "revision": {
+              "attempts": 2,
+              "maxActual": null,
+              "historyHash": "f6a3019a7143b9499260af0860aa639202eaf1638dd4e18ed2fc1e471ac59bbd",
+              "maxEstimated": null,
+              "priorObserved": null,
+              "priorEstimated": 192796,
+              "plannedAttempts": 2,
+              "measuredAttempts": 0
+            },
+            "inputEstimate": 80398,
+            "outputReserve": 16000,
+            "schemaVersion": 1
+          },
+          "unit": "provider_tokens",
+          "status": "observed",
+          "observed": {
+            "input": 32103,
+            "total": 32159,
+            "output": 56,
+            "cachedInput": 0
+          },
+          "budgetStatus": "unlimited",
+          "measuredTurns": 1,
+          "schemaVersion": 1,
+          "completedTurns": 1,
+          "revisionObserved": {
+            "known": {
+              "input": 32103,
+              "total": 32159,
+              "output": 56,
+              "cachedInput": 0
+            },
+            "status": "partial",
+            "attempts": 3,
+            "measuredAttempts": 1
+          }
+        },
+        "outputCount": 1,
+        "telemetry": [
+          {
+            "phase": "history_included",
+            "status": "recorded",
+            "product": "workspace"
+          }
+        ],
+        "fileScope": "available"
+      }
+    },
+    "manifestMetrics": {
+      "manifestId": "e6fe8f30-06c4-4c82-af59-11f74521a3ca",
+      "integrityHash": "14ad5ca0c937446999b89a0e28664a3dffa61b870c8a768f69dcb3f58418ec73",
+      "status": "success",
+      "stage": "success",
+      "compilationStatus": "ready",
+      "metrics": {
+        "estimated": true,
+        "estimator": "utf8-bytes-upper-bound/1",
+        "omittedBlocks": 0,
+        "partialBlocks": 0,
+        "includedBlocks": 19,
+        "deduplicatedBlocks": 0,
+        "omittedSourceCount": 0,
+        "billableTokensKnown": false,
+        "includedSourceCount": 16,
+        "originalSourceCount": 16,
+        "omittedEstimatedTokens": 0,
+        "compiledEstimatedTokens": 52398,
+        "metadataOnlySourceCount": 0,
+        "availableEstimatedTokens": 90000,
+        "mandatoryEstimatedTokens": 42614,
+        "deduplicatedEstimatedTokens": 0,
+        "configuredMaxEstimatedTokens": 120000,
+        "originalEligibleEstimatedTokens": 52398
+      },
+      "method": "orbit-context-compiler/1",
+      "decisions": {
+        "included": 19
+      },
+      "warnings": [
+        "structural_blocks_omitted"
+      ],
+      "budget": {
+        "limits": {
+          "input": null,
+          "total": null,
+          "output": null,
+          "attempts": null
+        },
+        "revision": {
+          "attempts": 2,
+          "maxActual": null,
+          "historyHash": "f6a3019a7143b9499260af0860aa639202eaf1638dd4e18ed2fc1e471ac59bbd",
+          "maxEstimated": null,
+          "priorObserved": null,
+          "priorEstimated": 192796,
+          "plannedAttempts": 2,
+          "measuredAttempts": 0
+        },
+        "inputEstimate": 80398,
+        "outputReserve": 16000,
+        "schemaVersion": 1
+      },
+      "omittedSkills": [
+        {
+          "id": "implement-feature",
+          "missingPermissions": [
+            "filesystem.write"
+          ]
+        },
+        {
+          "id": "create-tests",
+          "missingPermissions": [
+            "filesystem.write"
+          ]
+        }
+      ],
+      "scope": {
+        "status": "available",
+        "files": 0,
+        "hash": "0bd95fb393bb44c76f5399d1fee1a3d04fcb2035417ec7136da32d754284355e"
+      }
+    },
+    "previousFailure": {
+      "runId": "205f6270-cbc4-46ba-a603-920725943337",
+      "status": "failed",
+      "reason": "Projeto excede 100 MB para verificação de escopo; exclua apenas diretórios de build ou dependências.",
+      "memorySourcesIncluded": 5
+    },
+    "transientDispatchFailure": {
+      "runId": "7350197b-64d7-45b5-ab51-6e777fa208a9",
+      "status": "failed",
+      "stage": "dispatch",
+      "reason": "Gateway recusou o despacho durante a janela de atualização. A causa específica não foi comprovada. Uma tentativa posterior concluiu."
+    }
+  },
+  "corrections": {
+    "defaultSkills": "Ações Codex de análise/revisão omitem skills gerais sem as permissões requeridas. Skills expressamente selecionadas, do agente e do padrão de execução continuam obrigatórias.",
+    "lexicalCorpus": "Deduplicação e seleção determinística de trechos por cobertura da consulta, preservação por fonte e limite global antes do BM25. As fronteiras de documentos e bytes continuam verificadas.",
+    "fileScope": "Em lease coordenado, usa hashes fora do escopo autorizado e corpo somente para arquivos autorizados. Arquivos grandes são lidos por stream, detecção de alteração é preservada. Revisões Codex verificam escopo de escrita vazio. Repositórios não coordenados conservam o snapshot restaurável original."
+  },
+  "validation": {
+    "skillAndMemory": {
+      "passed": 33,
+      "failed": 0,
+      "skipped": 1
+    },
+    "boundedRetrieval": {
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0
+    },
+    "fileScopeAndGuard": {
+      "passed": 36,
+      "failed": 0,
+      "skipped": 1
+    },
+    "layerCatalog": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0
+    },
+    "generator": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "architecture": {
+    "classified": 1794,
+    "unclassified": 1723,
+    "roles": {
+      "infrastructure": 55,
+      "ports": 115,
+      "domain": 75,
+      "application": 55,
+      "adapters": 60,
+      "api": 21,
+      "declarations": 27,
+      "test": 776,
+      "presentation": 563,
+      "engineering": 47
+    },
+    "authorities": {
+      "reviewed-source-role": 360,
+      "controller-entrypoint": 21,
+      "typescript-declaration": 27,
+      "test-source-convention": 776,
+      "framework-view-source": 563,
+      "development-tool-source": 47
+    },
+    "sourceCycles": 0,
+    "layerViolations": 0
+  },
+  "mdd": {
+    "internalToolReceipt": {
+      "schemaVersion": 1,
+      "tool": "template-plan",
+      "status": "completed",
+      "durationMs": 709,
+      "inputBytes": 107,
+      "resultBytes": 1069,
+      "exitCode": 0,
+      "data": {
+        "mode": "plan",
+        "destination": "forge/app/apps/api/src/plugins/goal001-domain-model-fixture",
+        "files": [
+          "definition.ts",
+          "domain.model.json",
+          "contract.fixture.json",
+          "plugin.manifest.json",
+          "README.md",
+          "generation.manifest.json"
+        ],
+        "writePaths": [
+          "forge/app/apps/api/src/plugins/goal001-domain-model-fixture/definition.ts",
+          "forge/app/apps/api/src/plugins/goal001-domain-model-fixture/domain.model.json",
+          "forge/app/apps/api/src/plugins/goal001-domain-model-fixture/contract.fixture.json",
+          "forge/app/apps/api/src/plugins/goal001-domain-model-fixture/plugin.manifest.json",
+          "forge/app/apps/api/src/plugins/goal001-domain-model-fixture/README.md",
+          "forge/app/apps/api/src/plugins/goal001-domain-model-fixture/generation.manifest.json"
+        ],
+        "writeCount": 6,
+        "knowledge": {
+          "status": "unavailable",
+          "reference": "shared/plugin-generation-template",
+          "reason": "stale-sources",
+          "staleSources": [
+            "tools/orbit/generate.mjs"
+          ]
+        },
+        "model": {
+          "path": "Data Doc/GOAL_001_DOMAIN_MODEL_FIXTURE.json",
+          "sha256": "2af7b097887ada2c1481fabc1b2b75df16d52c9f7dbfb1957991b4ed3f763ffd",
+          "version": "0.1.0",
+          "recordKinds": [
+            "task"
+          ]
+        }
+      }
+    },
+    "generatorValidation": "13/13, contrato de registros registrado no PluginRegistry real em fixture descartável.",
+    "model": "Data Doc/GOAL_001_DOMAIN_MODEL_FIXTURE.json",
+    "workflow": "O workflow verifica escopo de leitura e vincula o hash do modelo da prévia à geração, sem sobrescrever destino."
+  },
+  "ci": {
+    "commit": "ba8d63ae801755a36a4ed62c0e44503cefdb2395",
+    "runId": 50413065819,
+    "receiptArtifact": 17278627173,
+    "deliveryArtifact": 17278743165,
+    "status": "success",
+    "steps": 39,
+    "sourcesStable": true,
+    "deliveryHashes": [
+      {
+        "file": "orbit-ba8d63ae801755a36a4ed62c0e44503cefdb2395.tar.gz",
+        "sha256": "fc4ebafaea0bec6c4101ebaa577fd49ca41f2b1bef775b4ac4feff87e9d7ff35",
+        "matches": true
+      },
+      {
+        "file": "validation.json",
+        "sha256": "56df96112de376eca10ebcdb3117f7255232869693c030ba00d0cc9d79da0a8e",
+        "matches": true
+      }
+    ],
+    "receiptMatches": true
+  },
+  "dsrInspection": {
+    "discrepancies": 0,
+    "authority": "workspace-declaration",
+    "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+    "dispatch": "Nenhuma divergência elegível constatada; nenhum drift criado para produzir uma prova."
+  },
+  "limitations": [
+    "A métrica de entrada compilada é uma estimativa de bytes, distinta dos tokens efetivos do provedor. Não houve compactação adicional necessária no run observado.",
+    "O orçamento do run analisado era ilimitado por política, e o acumulado da revisão é parcial porque tentativas anteriores não têm consumo observado.",
+    "MDD abrange registros declarativos e transições; mudanças de regras sobre dados preexistentes exigem evolução explícita e validação.",
+    "A execução CI aprovada está vinculada ao commit indicado; as correções posteriores têm validação focal e novo CI será necessário.",
+    "O inventário distingue papéis revisados explicitamente, convenções de frameworks, testes e ferramentas de engenharia. Os 1.723 arquivos não classificados precisam de revisão de responsabilidades."
+  ],
+  "observability": {
+    "verifiedAt": "2026-12-19T00:10:41.804Z",
+    "hours": 720,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "registryCoverage": {
+      "nodes": 125,
+      "nodesWithDeclaredEventBindings": 29,
+      "nodesWithObservedBoundEvents": 21,
+      "relations": 247,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 7
+    },
+    "componentObservations": [
+      {
+        "product": "workspace",
+        "component": "da",
+        "buckets": 2,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "independent_validation",
+        "buckets": 2,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "orchestrator",
+        "buckets": 5,
+        "events": 185,
+        "failures": 8,
+        "knownDurations": 15,
+        "averageDurationMs": 12273
+      },
+      {
+        "product": "workspace",
+        "component": "tools",
+        "buckets": 2,
+        "events": 18,
+        "failures": 1,
+        "knownDurations": 13,
+        "averageDurationMs": 1358
+      },
+      {
+        "product": "forge",
+        "component": "da",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 4217
+      },
+      {
+        "product": "forge",
+        "component": "dsr",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 3,
+        "averageDurationMs": 7839
+      },
+      {
+        "product": "forge",
+        "component": "gate",
+        "buckets": 1,
+        "events": 1,
+        "failures": 1,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "kr",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 132
+      },
+      {
+        "product": "forge",
+        "component": "oke",
+        "buckets": 1,
+        "events": 6,
+        "failures": 0,
+        "knownDurations": 6,
+        "averageDurationMs": 2755
+      },
+      {
+        "product": "forge",
+        "component": "psr",
+        "buckets": 1,
+        "events": 6,
+        "failures": 0,
+        "knownDurations": 6,
+        "averageDurationMs": 9299
+      },
+      {
+        "product": "workspace",
+        "component": "card_dependencies",
+        "buckets": 2,
+        "events": 17,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-bridge",
+        "buckets": 2,
+        "events": 16,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-compiler",
+        "buckets": 2,
+        "events": 19,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "knowledge_record_host",
+        "buckets": 2,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "lexical",
+        "buckets": 2,
+        "events": 16,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "arp",
+        "buckets": 1,
+        "events": 11,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "budget",
+        "buckets": 1,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "graph",
+        "buckets": 1,
+        "events": 10,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "memory",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "recovery",
+        "buckets": 1,
+        "events": 2,
+        "failures": 2,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "router",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      }
+    ],
+    "connectionCoverage": [
+      "ce>cc",
+      "cc>manifest",
+      "cc>orchestrator",
+      "orchestrator>codex",
+      "manifest>bridge",
+      "bridge>mcp",
+      "lexical>ce",
+      "graph>ce",
+      "hybrid>cc"
+    ],
+    "connections": [
+      {
+        "product": "workspace",
+        "edge": "bridge>mcp",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 3606,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>manifest",
+        "operations": 16,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 16,
+        "items": 16
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>orchestrator",
+        "operations": 3,
+        "knownBytes": 3,
+        "bytes": 178004,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "ce>cc",
+        "operations": 16,
+        "knownBytes": 16,
+        "bytes": 807166,
+        "knownItems": 16,
+        "items": 147
+      },
+      {
+        "product": "workspace",
+        "edge": "manifest>bridge",
+        "operations": 3,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "orchestrator>codex",
+        "operations": 3,
+        "knownBytes": 3,
+        "bytes": 179093,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "graph>ce",
+        "operations": 10,
+        "knownBytes": 10,
+        "bytes": 62486,
+        "knownItems": 10,
+        "items": 60
+      }
+    ]
+  }
+}

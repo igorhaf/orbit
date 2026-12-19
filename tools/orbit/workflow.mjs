@@ -259,6 +259,9 @@ async function action(state, payload, context) {
   let args = spec.args.filter(arg=>arg!=='--write'&&arg!=='--dry-run');
   if (args.some(arg=>/^--(?:write|dry-run)=/.test(arg))) throw failure('The workflow controls write flags.', 'invalid-action');
   if (spec.command==='generate' && args[0]==='plugin') {
+    if(args.some(arg=>arg==='--model-hash'||arg.startsWith('--model-hash=')))throw failure('The workflow controls the reviewed model hash.','invalid-action');
+    const model=flag(args,'model')||args.find(arg=>arg.startsWith('--model='))?.slice(8);
+    if(model&&(!state.permissions.includes('filesystem.read')||ignored.test(model)||!pathWithin(state.projectPath,safePath(context.root,model))))throw failure('The domain model is outside the authorized project.','scope-denied');
     const supplied = flag(args,'runtime') || args.find(arg=>arg.startsWith('--runtime='))?.slice(10);
     if (supplied && supplied!==state.runtime.id) throw failure('Generator runtime differs from the project runtime.', 'scope-denied');
     if (!supplied) args.push('--runtime',state.runtime.id);
@@ -269,7 +272,7 @@ async function action(state, payload, context) {
   const plan=await generate(spec.command,args,context);
   if (!Array.isArray(plan.writePaths) || plan.writePaths.some(path=>typeof path!=='string')) throw failure('Generator did not provide a complete source-write plan.', 'invalid-action-plan');
   scopeCheck(context.root,state,plan.writePaths);
-  const result=plan.writePaths.length ? await generate(spec.command,[...args,'--write'],context) : plan;
+  const result=plan.writePaths.length ? await generate(spec.command,[...args,...(plan.model?['--model-hash',plan.model.sha256]:[]),'--write'],context) : plan;
   if (result.writePaths?.some(path=>!plan.writePaths.includes(path))) throw failure('Generator writes changed after its validated plan.', 'action-plan-changed');
   const after=capture(context.root); scopeCheck(context.root,state,delta(state.baseline,after));
   state.actions.push({at:now(),command:spec.command,args,writePaths:plan.writePaths,status:result.mode==='written'?'applied':'no-op'});

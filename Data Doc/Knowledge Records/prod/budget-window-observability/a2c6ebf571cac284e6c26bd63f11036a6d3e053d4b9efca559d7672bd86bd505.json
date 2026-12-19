@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "prod",
+  "key": "budget-window-observability",
+  "revision": 5,
+  "previousDigest": "681dbf593ea9144dac0fcdeb737c043ec00b7e89a14d1b1ffcd3b6db7519c8c7",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T00:13:17.553Z",
+  "contentHash": "601ef482f39769469106208810545dd1d633a252fbf9e32154933778560dd3b2",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-context-mdd-review-prod-budget-window-observability",
+    "mode": "implementation",
+    "reviewFingerprint": "9ca7cfa6aad0b8473a20fdb499dd486c7e90f7f48349585d8b88026248937c22",
+    "reviewedAt": "2026-12-19T00:13:17.397Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "564623fc747bbd58062aeb25f5d6f1a0df2115fabefc2c5e531be9aecb485c63",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "666987ebb9512215398ba7560edb5c6b3c322f45528d4dcee64f2b9ec9090923",
+    "checks": [
+      {
+        "id": "7b49a255-544f-420f-82cb-8ae04fc51f1f",
+        "evidenceHash": "a87e6fa5f577c73e8ebad79dea35f52070ec397e509c5ff6766b2c2223745fc1",
+        "executedAt": "2026-12-19T00:13:17.392Z",
+        "sourceFingerprint": "d7482a88bb993673e65d86f29dc8e8d21b2b5ceb63f7468b4f5ca3e79cfa050a",
+        "status": "passed"
+      }
+    ],
+    "commit": "ba8d63ae801755a36a4ed62c0e44503cefdb2395",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "9eaafb24978a8c38701b09d6a9061c6dcbc88b17a75e8b6c1acdff46a8017cc6",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/model-router.ts",
+      "hash": "aeb36ea2c02617346525159dbdc41e25416f1a798f0b92812e2f6600db5f6c7c",
+      "previousHash": "aeb36ea2c02617346525159dbdc41e25416f1a798f0b92812e2f6600db5f6c7c",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/operational-memory.ts",
+      "hash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+      "previousHash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "hash": "598cc8ea9d7b9380697df26744acf96d77ff540f760ea133f637ba2067b31efc",
+      "previousHash": "598cc8ea9d7b9380697df26744acf96d77ff540f760ea133f637ba2067b31efc",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "hash": "a65469c0fc2eb0ce3013fbaa628671d4024a882429ff235657fa8c76ec1cb7b2",
+      "previousHash": "a65469c0fc2eb0ce3013fbaa628671d4024a882429ff235657fa8c76ec1cb7b2",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "hash": "b05a0a1611bf3507e3e02dbc4f6ad83da26da5d4b8d3f09f4f5e4b6caf286b2e",
+      "previousHash": "d1c159ca6e1989cd2aa7480025ba15c01c90050f74099eb7dff7ab7ce7f97a13",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "Workspace consulta agregados de orçamento, estimativas, medições conhecidas, ausências e bloqueios através da fronteira assinada. As métricas e os eventos de recuperação conservam filtros de Card, execução, produto e janela. A projeção atual foi recompilada e as quatro origens responderam; valores monetários desconhecidos continuam desconhecidos.",
+    "O catálogo de opções de modelo dispõe de uma porta pública independente de provedor; OAM apresenta também contadores arquiteturais de ciclos e responsabilidades. As medições históricas de janela permanecem vinculadas aos seus recibos.",
+    "A telemetria registra as operações locais sem modelo, com duração, bytes e códigos de saída observados. Os contadores LTE são separados dos tokens e custos efetivos.",
+    "O run real registrou 32.159 tokens observados, sendo 32.103 de entrada e 56 de saída. Duas tentativas anteriores sem medição mantiveram o acumulado da revisão parcial. A prova não representa comparação de economia em tokens.",
+    "A revisão 4 (681dbf593ea9144dac0fcdeb737c043ec00b7e89a14d1b1ffcd3b6db7519c8c7) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "a2c6ebf571cac284e6c26bd63f11036a6d3e053d4b9efca559d7672bd86bd505"
+}

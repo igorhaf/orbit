@@ -808,7 +808,8 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       await this.runs.stage(run.id,'executor',`Iniciando ${run.executor}.${run.action}.`);
       if(controller.signal.aborted)throw new Error('Execução cancelada.');
       let result:ExecutionResult;let activeBridge:Awaited<ReturnType<typeof openContextBridge>>|undefined;
-      const verifyScope=input.writeScope===undefined?null:await captureFileScope(project.root,input.writeScope);
+      const readOnlyCodex=run.executor==='codex'&&run.action!=='implement-feature';
+      const verifyScope=readOnlyCodex?await captureFileScope(project.root,[]):input.writeScope===undefined?null:await captureFileScope(project.root,input.writeScope);
       const checks=validateProjectChecks(project.config.post_execution_checks);
       try{
       if(contextRecord&&contextBridgePolicyForManifest(contextRecord.manifest)){activeBridge=await openContextBridge({db:this.db,projects:this.projects,plugins:this.plugins,record:contextRecord,project,lease,workerId:this.runs.workerId,signal:input.signal,card:async()=>{const card=await this.card(run.card_id,run.user_id,true),facet=await readDevelopmentSnapshot(this.db,run.card_id);assertDevelopmentSnapshot(facet,capturedFacet.revision,capturedFacet);return {...card,title:redact(card.title),description:developmentDemand(facet)}}});input.contextBridge=activeBridge.handle;}
@@ -1022,7 +1023,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       await this.workspaceRuns.stage(id,'context','Manifesto e contexto autorizados pelo Workspace.');
       await withWorkspaceWriteLease(this.db,{queue:'workspace_remote_runs',runId:id,cardId:input.sourceCardId,projectId:project.id,projectRoot:project.root,workingDirectory,signal:controller.signal},async lease=>{
         await this.workspaceRuns.stage(id,'executor',deterministic?'Executando ferramentas determinísticas na raiz validada do Forge.':'Executando Codex na raiz validada do Forge.');
-        const verifyScope=!deterministic&&input.writeScope?.length?await captureFileScope(project.root,input.writeScope):null;
+        const verifyScope=deterministic?null:input.action!=='implement-feature'?await captureFileScope(project.root,[]):input.writeScope?.length?await captureFileScope(project.root,input.writeScope):null;
         try{
         await lease.assertActive();await reauthorize();await lease.assertActive();
         controller.signal.throwIfAborted();

@@ -242,3 +242,17 @@ test('plugin determinístico preserva permissões de leitura sem herdar skills d
     await assert.rejects(f.builder.build(f.project,{...config,executor:'codex'},f.card,'actor'),/filesystem.write/);
   }finally{await f.cleanup()}
 });
+
+
+test('análise de leitura omite skills gerais sem permissão e mantém obrigatórias as escolhas explícitas',async()=>{
+  const f=await fixture();try{
+    await writeFile(join(f.root,'.orbit/skills/selected.md'),'---\nid: selected\npermissions: [filesystem.write]\n---\nImplementação');
+    const config={...f.config,executor:'codex',action:'review-code',skills:[]};
+    const context=await f.builder.build(f.project,config,f.card,'actor');
+    assert.deepEqual(context.skills,[]);
+    assert.deepEqual(context.configuration.omittedDefaultSkills,[{id:'selected',missingPermissions:['filesystem.write']}]);
+    assert.ok(!context.sources.some(source=>source.id==='document:skills/selected'));
+    await assert.rejects(f.builder.build(f.project,{...config,skills:['selected']},f.card,'actor'),/filesystem.write/);
+    await assert.rejects(f.builder.build({...f.project,config:{...f.project.config,execution:{skills:['selected']}}},config,f.card,'actor'),/filesystem.write/);
+  }finally{await f.cleanup()}
+});

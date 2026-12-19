@@ -126,7 +126,8 @@ test('card revisions migration and helpers preserve history in an isolated nativ
       const update = readFileSync(join(app, 'plugins/cards-update.ts'), 'utf8');
       assert.match(host, /getBoardCardsWithCardsPlugin/, `${runtime.id} must use the Cards board projection`);
       assert.match(boardCards, /c\.card_revision,c\.title,c\.description,slot\.url_token/, `${runtime.id} board projection must refresh the source revision`);
-      assert.match(host, /updateCardWithCardsPlugin\(this\.db,/, `${runtime.id} host must delegate update persistence to Cards`);
+      assert.match(host, /editCardWithCardsPlugin\(this\.db,/, `${runtime.id} host must delegate update orchestration to Cards`);
+      assert.match(update,/updateCardWithCardsPlugin\(db,/,`${runtime.id} Cards edit must delegate persistence to the CAS contract`);
       const statement = update.match(/host\.one<T>\(`(UPDATE cards SET title=\$2,[^`]+WHERE id=\$1 AND \(\$17::integer IS NULL OR card_revision=\$17\) RETURNING \*)`,/);
       assert.ok(statement, `${runtime.id} shared Cards helper must preserve the atomic CAS query`);
       return { id: runtime.id, sql: statement[1], update, boardCards };

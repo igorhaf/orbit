@@ -26,8 +26,12 @@ export class ContextBuilder {
     const agent=config.agent?await new AgentRegistry(this.projects).resolve(project,config.agent):null;
     const execution=project.config.execution as Record<string,unknown>|undefined;
     const resolvedExecutor=config.executor||String(agent?.metadata.executor||project.config.default_executor||'codex');
-    const projectSkills=resolvedExecutor==='plugin'?[]:[...stringList(project.config.skills,'skills'),...stringList(execution?.skills,'execution.skills')];
-    const skills=[...new Set([...projectSkills,...stringList(agent?.metadata.skills,'skills'),...config.skills])];
+    const projectSkills=resolvedExecutor==='plugin'?[]:stringList(project.config.skills,'skills');
+    const requiredSkills=new Set([...(resolvedExecutor==='plugin'?[]:stringList(execution?.skills,'execution.skills')),...stringList(agent?.metadata.skills,'skills'),...config.skills]);
+    const candidateSkills=[...new Set([...projectSkills,...requiredSkills])];
+    const readOnlyCodexAction=resolvedExecutor==='codex'&&['analyze','review-code'].includes(config.action??'');
+    const skills:string[]=[];
+    const omittedDefaultSkills:{id:string;missingPermissions:string[]}[]=[];
     const rules=[...new Set([...stringList(agent?.metadata.rules,'rules'),...(config.context.rules||[])])];
     const knowledge=[...new Set([...stringList(agent?.metadata.knowledge,'knowledge'),...(config.context.knowledge||[])])];
     const permitted=stringList(project.config.permissions,'permissions');
@@ -46,7 +50,16 @@ export class ContextBuilder {
       compileBlocks.push({id:`material:${resourceId}`,section:kind==='rules'||kind==='agent'?'rules':kind==='instructions'?'operations':'dependencies',sourceIds:[resourceId],text:redactMaterial(text),required:!['knowledge','file'].includes(kind),priority:kind==='instructions'?'direct':'explicit',kind:kind==='file'?'structured':'text'});
     };
     if(agent){add('agent',agent.id,agent.body,agent.hash);sources.push(this.projects.documentSource(project,agent,user,scope,'configured_agent'))}
-    for(const id of skills){const skill=await new SkillRegistry(this.projects).resolve(project,id);for(const permission of stringList(skill.metadata.permissions,'permissions'))if(!config.permissions.includes(permission))throw new Error(`Skill ${id} exige ${permission}.`);add('skill',id,skill.body,skill.hash);sources.push(this.projects.documentSource(project,skill,user,scope,'selected_skill'))}
+    for(const id of candidateSkills){
+      const skill=await new SkillRegistry(this.projects).resolve(project,id);
+      const missingPermissions=stringList(skill.metadata.permissions,'permissions').filter(permission=>!config.permissions.includes(permission));
+      if(missingPermissions.length){
+        if(!readOnlyCodexAction||requiredSkills.has(id))throw new Error(`Skill ${id} exige ${missingPermissions[0]}.`);
+        omittedDefaultSkills.push({id,missingPermissions});
+        continue;
+      }
+      skills.push(id);add('skill',id,skill.body,skill.hash);sources.push(this.projects.documentSource(project,skill,user,scope,'selected_skill'));
+    }
     for(const kind of ['rules','knowledge'] as const)for(const id of kind==='rules'?rules:knowledge){
       const doc=await this.projects.document(project,kind,id);
       for(const permission of stringList(doc.metadata.permissions,'permissions'))if(!config.permissions.includes(permission))throw new Error(`Recurso ${kind}/${id} exige ${permission}.`);
@@ -93,7 +106,7 @@ export class ContextBuilder {
     }
     const retrieval=knowledgePolicy?await prepareProjectKnowledge({projects:this.projects,project,user,scope:{...sources[0].scope,queue:'card_runs',runId:'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},permissions:config.permissions,compilerPolicy,policy:knowledgePolicy,card,db:this.db,semanticSelection:scope.semanticSelection}):null;
     if(retrieval){mergeKnowledgeSources(sources,retrieval.sources);compileBlocks.push(...retrieval.blocks);}
-    const configuration:Record<string,import('./context-manifest').ContextJson>={executionConfigHash:hashContextValue({...config,executor:resolvedExecutor}),projectConfigurationHash:hashContextValue(project.config),workingDirectory:config.working_directory,writeScope:config.context.write_scope??null,permissions:config.permissions,skills,rules,knowledge};
+    const configuration:Record<string,import('./context-manifest').ContextJson>={executionConfigHash:hashContextValue({...config,executor:resolvedExecutor}),projectConfigurationHash:hashContextValue(project.config),workingDirectory:config.working_directory,writeScope:config.context.write_scope??null,permissions:config.permissions,skills,rules,knowledge,...(omittedDefaultSkills.length?{omittedDefaultSkills}:{})};
     sources.push(this.projects.contextSource(project,user,scope,{id:'execution:configuration',type:'configuration',origin:'execution_configuration',resourceId:card.id,version:'1',contentHash:hashContextValue(configuration),availability:'available',required:true,selectionReason:'effective_execution_configuration',dependencies:[],trust:'observation'}));
     let compilation:ReturnType<typeof compileContext>|undefined;
     if(compilerPolicy){

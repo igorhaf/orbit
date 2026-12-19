@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T00:20:43.065080+00:00",
+  "cardsVersion": "1.2.21",
+  "implementation": {
+    "source": "packages/orbit-cards/src/cards-update.ts",
+    "entrypoint": "editCardWithCardsPlugin",
+    "hosts": [
+      "forge/app",
+      "workspace/app",
+      "products/rumo/app",
+      "products/gastro-oceanica/app"
+    ],
+    "preserved": [
+      "revisão esperada e update atômico",
+      "espelho e movimentação",
+      "validação de título e descrição",
+      "agendamento, recorrência, lembretes e precedência de datas",
+      "evento e notificação de responsáveis",
+      "autorun exclusivo do Workspace e restauração explícita"
+    ],
+    "hostLinesRemoved": 382,
+    "hostWrapperLinesAdded": 54,
+    "canonicalLinesAdded": 130,
+    "distinctEditImplementationsBefore": 4,
+    "distinctEditImplementationsAfter": 1
+  },
+  "validation": {
+    "sharedCheck": "passed",
+    "typecheck": {
+      "forge": "passed",
+      "workspace": "passed",
+      "rumo": "passed",
+      "gastro-oceanica": "passed"
+    },
+    "cardsContract": {
+      "passed": 25,
+      "failed": 0,
+      "skips": 0
+    },
+    "isolatedPostgres": {
+      "passed": 11,
+      "failed": 0,
+      "skips": 0
+    },
+    "rumoOptionalCards": {
+      "passed": 20,
+      "failed": 0,
+      "skips": 0,
+      "includesDisabledHost": true,
+      "independentLocalMarketplace": true
+    }
+  },
+  "limits": [
+    "O teste de optionalidade do Rumo inicia Nest sem handlers de Cards e verifica bloqueio das especializações. O scaffold Core já possui validação anterior sem o plugin.",
+    "Regras de negócio de Gastro preservadas, nenhuma alteração em seus campos ou interface clínica.",
+    "A integração OLX continua sob validação externa independente. A arquitetura em camadas ainda contém módulos mistos."
+  ]
+}

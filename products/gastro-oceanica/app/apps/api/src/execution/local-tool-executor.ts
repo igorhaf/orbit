@@ -152,11 +152,13 @@ export async function localValidation(input:PluginExecutionContext|undefined,pat
     return {ok:result.ok,verificationStatus:result.verificationStatus,checks,checkCount:Array.isArray(result.checks)?result.checks.length:0};
   });
 }
-export async function localTemplatePlan(input:PluginExecutionContext|undefined,kind:unknown,id:unknown){
+export async function localTemplatePlan(input:PluginExecutionContext|undefined,kind:unknown,id:unknown,model?:unknown){
   const scope=authorizedToolContext(input,['filesystem.read','process.execute']);
   if(kind!=='product'&&kind!=='plugin'||typeof id!=='string'||!/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/.test(id)||id.length>80)throw new Error('Identidade de template inválida.');
-  return observedTool('template-plan',{kind,id},async onExit=>{
-    const result=await runOrbitCli(scope,['generate',kind,id,'--dry-run'],onExit);
-    return {mode:result.mode,destination:result.destination,files:result.files,writePaths:sample(result.writePaths,20),writeCount:Array.isArray(result.writePaths)?result.writePaths.length:0,knowledge:result.knowledge};
+  if(model!==undefined&&kind!=='plugin')throw new Error('Modelo de domínio exige template de plugin.');
+  return observedTool('template-plan',{kind,id,...(model!==undefined?{model}:{})},async onExit=>{
+    const modelArgs=model===undefined?[]:['--model',await cliPath(scope,model)];
+    const result=await runOrbitCli(scope,['generate',kind,id,'--dry-run',...modelArgs],onExit);
+    return {mode:result.mode,destination:result.destination,files:result.files,writePaths:sample(result.writePaths,20),writeCount:Array.isArray(result.writePaths)?result.writePaths.length:0,knowledge:result.knowledge,...(result.model?{model:result.model}:{})};
   });
 }

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "dev",
+  "key": "runtime-integration-gate",
+  "revision": 4,
+  "previousDigest": "104ce8a650cde0dd53e1b53323bc8a30673d3e24153320ddaf0e09015cc0149e",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T00:13:17.135Z",
+  "contentHash": "742ed336e2478fc5f46b00597288c77d05776082b4666b47b16f8e6e8654e36f",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-context-mdd-review-dev-runtime-integration-gate",
+    "mode": "implementation",
+    "reviewFingerprint": "117d914c93b7a1f24ca50ee5d4737aaea94b13efc8fad98cfc90970fdb7cfc01",
+    "reviewedAt": "2026-12-19T00:13:16.946Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "6bbe547aa971dc6f0cf215c590b20cf738ee4f7ae39e7f8defc887979d8d6fb8",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "666987ebb9512215398ba7560edb5c6b3c322f45528d4dcee64f2b9ec9090923",
+    "checks": [
+      {
+        "id": "4de48cdb-05e1-4dd5-ac3b-1b10390e02e7",
+        "evidenceHash": "3e21513a248772a0e70de0f3e2863bafb70a0e804103d62743aba7c375eaef91",
+        "executedAt": "2026-12-19T00:13:16.942Z",
+        "sourceFingerprint": "f6d247a8efd74fc146b319e8ca51ab3a0798431036ae3142cd4cf9824b3a6811",
+        "status": "passed"
+      }
+    ],
+    "commit": "ba8d63ae801755a36a4ed62c0e44503cefdb2395",
+    "dirtySources": false
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "hash": "ec6258cb40959ea413999edbe7a25a315b0d135dbb0aa54c2c6d0bdab12e8477",
+      "previousHash": "5d425458271e9e3efc5e879a9b5b13b404b78017a4f607354088f24b4647cbb8",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/git/integration-gate.ts",
+      "hash": "1c60307e758d2543873fd26c4f55ea5772bd593f78e867353c3aaa9cd0b58231",
+      "previousHash": "1c60307e758d2543873fd26c4f55ea5772bd593f78e867353c3aaa9cd0b58231",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/integration-gate.mjs",
+      "hash": "11101af0a8e5c405b7a0d25eba4249a4b1ce85d76ca3bc7798b43cc64140a04a",
+      "previousHash": "11101af0a8e5c405b7a0d25eba4249a4b1ce85d76ca3bc7798b43cc64140a04a",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/regression.mjs",
+      "hash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "previousHash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json",
+      "hash": "57ceb717cf4af6cfc13e785cc73a9af00d1431b980bce01c88818ca02da0dde9"
+    }
+  ],
+  "statements": [
+    "ManagedGitIntegration e o CLI Integration Gate verificam o índice preparado, política e evidência de integração, com recibos de decisão associados ao candidato e identificação Git. A observabilidade projeta metadados de aprovação e bloqueio. As provas de promoção anteriormente registradas não equivalem a nova publicação ou aprovação do candidato atual.",
+    "A segunda execução do CI aprovou 38/39 etapas, com falhas tooling identificadas. A composição das fixtures, dependência SQL, caminho de exemplo e scaffold foram conciliados e o plano Core passou. A próxima execução do CI ainda é necessária.",
+    "O CI remoto 50413065819 do commit ba8d63a passou as 39 etapas; o recibo e os SHA-256 dos artefatos 17278627173 e 17278743165 foram conferidos. A nova revisão posterior tem validação focal, sem alegar aprovação CI antes de executá-la.",
+    "A revisão 3 (104ce8a650cde0dd53e1b53323bc8a30673d3e24153320ddaf0e09015cc0149e) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "138a83d9b33a4415662ae3fc0dbf8b3872eeb19303ff5054850ae9759d146cee"
+}

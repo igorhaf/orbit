@@ -111,6 +111,7 @@ const forbiddenLayerDependencies={
   domain:new Set(['presentation','api','application','adapters','infrastructure']),
   ports:new Set(['presentation','api','adapters','infrastructure']),
   application:new Set(['presentation','api','adapters','infrastructure']),
+  presentation:new Set(['api','application','domain','infrastructure']),
 };
 
 export function auditDependencyCycles(root,ts,nodes,edges,canonical){
@@ -129,21 +130,21 @@ export function auditDependencyCycles(root,ts,nodes,edges,canonical){
     const from=nodes.get(edge.from)?.responsibilityLayer?.layer,to=nodes.get(edge.to)?.responsibilityLayer?.layer;
     if(forbiddenLayerDependencies[from]?.has(to))violations.push({...edge,fromLayer:from,toLayer:to,mode:classifier.classify(edge)});
   }
-  const roleCounts={};
-  for(const node of nodes.values())if(node.responsibilityLayer)roleCounts[node.responsibilityLayer.layer]=(roleCounts[node.responsibilityLayer.layer]||0)+1;
+  const roleCounts={},authorityCounts={};
+  for(const node of nodes.values())if(node.responsibilityLayer){const {layer,authority}=node.responsibilityLayer;roleCounts[layer]=(roleCounts[layer]||0)+1;authorityCounts[authority]=(authorityCounts[authority]||0)+1;}
   const modeCounts={};
   for(const edge of internal)modeCounts[edge.mode]=(modeCounts[edge.mode]||0)+1;
   return {schemaVersion:1,sourceGraph:{cycles:structural.length,files:structural.reduce((total,cycle)=>total+cycle.length,0),groups:groupedCycles(structural,canonical)},
     eagerGraph:{cycles:eager.length,files:eager.reduce((total,cycle)=>total+cycle.length,0),groups:groupedCycles(eager,canonical)},
     potentialEagerCycles:potential.length,internalModes:modeCounts,internalEdges:internal,layerViolations:violations,
-    analysis:classifier.counts(),responsibilityCoverage:{classified:Object.values(roleCounts).reduce((sum,count)=>sum+count,0),unclassified:nodes.size-Object.values(roleCounts).reduce((sum,count)=>sum+count,0),roles:roleCounts},limitations:['Source cycles include literal imports and reexports, including erased type references. Projection and plugin edges are excluded from the physical runtime graph.', 'Eager edges are observed in isolated TypeScript emission using API decorator metadata or Web type erasure. This is conservative static evidence, not a bundle or runtime trace.', 'Dynamic/computed imports and dependency injection need separate runtime evidence. Only source roles explicitly reviewed or declared by a layer directory are checked for forbidden implementation dependencies. Unclassified and mixed modules are accounted for separately.']};
+    analysis:classifier.counts(),responsibilityCoverage:{classified:Object.values(roleCounts).reduce((sum,count)=>sum+count,0),unclassified:nodes.size-Object.values(roleCounts).reduce((sum,count)=>sum+count,0),roles:roleCounts,authorities:authorityCounts},limitations:['Source cycles include literal imports and reexports, including erased type references. Projection and plugin edges are excluded from the physical runtime graph.', 'Eager edges are observed in isolated TypeScript emission using API decorator metadata or Web type erasure. This is conservative static evidence, not a bundle or runtime trace.', 'Dynamic/computed imports and dependency injection need separate runtime evidence. Only source roles explicitly reviewed or declared by a layer directory are checked for forbidden implementation dependencies. Unclassified and mixed modules are accounted for separately.']};
 }
 
 // Reviewed roles for existing canonical modules. Mixed files and host-specific
 // code keep their observed layer label until their responsibilities are audited.
 const coreRoles={
-  domain:['execution/agent-resolution-policy.ts','execution/token-budget.ts','execution/model-router.ts','execution/context-compiler.ts','execution/discovery-review.ts','plugins/card-impact-policy.ts'],
-  ports:['execution/local-tool-contract.ts','database-port.ts','backup-archives.ts','execution/discovery-review-store.ts','execution/context-bridge-contract.ts','execution/discovery-journal-contract.ts','execution/host-operations.ts','plugins/contract.ts','plugins/notification-contract.ts','plugins/ai-port.ts','backup-destinations.ts','execution/types.ts','execution/forge-run-contract.ts','execution/knowledge-history-contract.ts','execution/context-delivery.ts'],
+  domain:['access/privileges.ts','access/profile-simulation-core.ts','access/editorial-permissions.ts','execution/context-retention.ts','execution/knowledge-graph.ts','execution/knowledge-consistency.ts','git/rules.ts','plugins/common/identifiers.ts','plugins/card-layout-values.ts','execution/agent-resolution-policy.ts','execution/token-budget.ts','execution/model-router.ts','execution/context-compiler.ts','execution/discovery-review.ts','plugins/card-impact-policy.ts'],
+  ports:['execution/context-manifest.ts','delivery/contracts.ts','calendar/types.ts','mail/types.ts','orbit-architecture-contract.ts','execution/knowledge-record-contract.js','prompt-question.ts','prompt-result.ts','execution/local-tool-contract.ts','database-port.ts','backup-archives.ts','execution/discovery-review-store.ts','execution/context-bridge-contract.ts','execution/discovery-journal-contract.ts','execution/host-operations.ts','plugins/contract.ts','plugins/notification-contract.ts','plugins/ai-port.ts','backup-destinations.ts','execution/types.ts','execution/forge-run-contract.ts','execution/knowledge-history-contract.ts','execution/context-delivery.ts'],
   application:['execution/agent-resolution.ts','execution/project-registry.ts','execution/context-builder.ts','execution/execution-decision.ts','execution/execution.service.ts','execution/discovery-review-application.ts','execution/execution-recovery.ts','backup-service.ts','execution/context-runtime.ts','execution/context-bridge.ts','execution/knowledge-host.ts'],
   adapters:['plugins/local-tools.plugin.ts','execution/local-tool-executor.ts','execution/host-adapters.ts','execution/executor-composition.ts','backup-archive-adapter.ts','google/drive-backup.plugin.ts','plugins/ai/codex-provider.ts','execution/codex-executor.ts','execution/plugin-action-executor.ts','execution/context-bridge-adapter.ts','execution/context-bridge-mcp.ts','execution/forge-run-service-client.ts'],
   infrastructure:['execution/context-technical-state.ts','db.ts','database-backup.ts','config-backup.ts','attachment-backup.ts','vault-backup.ts','execution/discovery-journal-repository.ts','execution/discovery-review-repository.ts','execution/context-bridge-repository.ts','execution/managed-process.ts','execution/workspace-process.ts'],
@@ -152,6 +153,14 @@ const reviewedRoles=new Map(Object.entries(coreRoles).flatMap(([role,paths])=>pa
 export function responsibilityLayer(path){
   const reviewed=reviewedRoles.get(path);
   if(reviewed)return {layer:reviewed,authority:'reviewed-source-role'};
+  if(/(?:\.(?:spec|test)\.[cm]?[jt]sx?$|(?:^|\/)(?:__tests__|tests|test-support)\/)/.test(path))return {layer:'test',authority:'test-source-convention'};
+  if(/\.d\.[cm]?ts$/.test(path))return {layer:'declarations',authority:'typescript-declaration'};
   const declared=/(?:^|\/)src\/(domain|application|ports|adapters|infrastructure)\//.exec(path)?.[1];
-  return declared?{layer:declared,authority:'declared-directory'}:null;
+  if(declared)return {layer:declared,authority:'declared-directory'};
+  // Framework entry points and view components have explicit presentation/API roles.
+  // Files containing host services or mixed responsibilities still require review.
+  if(/(?:\/apps\/web\/|^packages\/orbit-ui\/src\/).*\.tsx$/.test(path))return {layer:'presentation',authority:'framework-view-source'};
+  if(/(?:\/apps\/api\/src\/|^packages\/orbit-core\/src\/).*\.controller\.ts$/.test(path))return {layer:'api',authority:'controller-entrypoint'};
+  if(/^(?:tools\/orbit|scripts)\//.test(path))return {layer:'engineering',authority:'development-tool-source'};
+  return null;
 }

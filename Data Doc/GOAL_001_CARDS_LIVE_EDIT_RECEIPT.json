@@ -1,0 +1,15 @@
+{
+  "cardId": "a623607b-1acc-4a85-8240-e8b308cfbf18",
+  "before": 2,
+  "after": 3,
+  "history": [
+    1,
+    2,
+    3
+  ],
+  "staleRejected": true,
+  "valid": true,
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T00:23:23.403222+00:00",
+  "route": "PATCH /cards/:id"
+}

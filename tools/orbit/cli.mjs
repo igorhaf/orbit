@@ -38,7 +38,7 @@ if (command === 'help' || command === '--help') {
   shared bump <id> patch|minor|major     Plan a package version increment
          [--write]                       Apply the increment before syncing
   generate product <slug> [--name text] [--base core] [--write]  Create an isolated product from the approved Core scaffold
-  generate plugin <id> [--write]        Generate plugin/child, contract fixture and stub
+  generate plugin <id> [--model file] [--write] Generate a plugin or declarative record model
   reconcile product --runtime id [--base id]  Audit product/base drift (read-only by default)
   reconcile product --runtime id --base id --write-safe --paths p1,p2
                                            Apply unchanged files only when Workspace agrees with Forge

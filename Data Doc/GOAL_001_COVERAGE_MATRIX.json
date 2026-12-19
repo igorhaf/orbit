@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "objective": "GOAL - 001 — Implementação, refatoração e conciliação arquitetural integral do Órbita",
   "originalSpecificationSha256": "e3f119cf59c194f82b0339bb6a40392f723f6d8e7fc0065b5b5bf836280f47",
-  "capturedAt": "2026-12-18T23:42:43.944801+00:00",
+  "capturedAt": "2026-12-19T00:20:43.065080+00:00",
   "git": {
     "branch": "main",
     "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
@@ -43,7 +43,8 @@
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
         "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
         "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json",
-        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json"
+        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json"
       ],
       "remaining": null,
       "components": []
@@ -226,15 +227,16 @@
       "id": "4",
       "title": "Arquitetura em camadas",
       "status": "PARCIAL",
-      "scope": "Contratos canônicos e diferenças runtime-owned revisadas; mapa de camadas disponível. Grafo determinístico de importações, dependências de plugins e projeções com rastreabilidade causal; resolução de módulos removidos. Grafo de imports físicos com zero ciclos estruturais, eager ou potenciais, comparado a 23 grupos e 212 arquivos na baseline. Gate obrigatório do Core. Portas de modelos, execução e backup e responsabilidades da interface reconciliadas. Portas de banco, arquivo de backup, revisão editorial e host de execução isolam as implementações concretas. Auditoria atual com zero ciclos e zero violações entre 260 caminhos explicitamente classificados; o gate do Core exige ambos.",
+      "scope": "Contratos canônicos e diferenças runtime-owned revisadas; mapa de camadas disponível. Grafo determinístico de importações, dependências de plugins e projeções com rastreabilidade causal; resolução de módulos removidos. Grafo de imports físicos com zero ciclos estruturais, eager ou potenciais, comparado a 23 grupos e 212 arquivos na baseline. Gate obrigatório do Core. Portas de modelos, execução e backup e responsabilidades da interface reconciliadas. Portas de banco, arquivo de backup, revisão editorial e host de execução isolam as implementações concretas. Auditoria atual com zero ciclos e zero violações entre 260 caminhos explicitamente classificados; o gate do Core exige ambos. O inventário ampliou a classificação explícita ou por convenções verificáveis para 1.794 de 3.517 nós, dos quais 360 têm função de fonte revisada, 563 são views de apresentação, 21 pontos de entrada de API, 776 testes, 27 declarações e 47 ferramentas. Ciclos e violações observadas das fronteiras classificadas permanecem zero.",
       "evidence": [
         "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
-        "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json"
+        "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json"
       ],
-      "remaining": "Ampliar a revisão explícita dos 3.804 nós não classificados (incluindo módulos mistos e inventário de declarações) conforme responsabilidade; fronteiras declaradas ou revisadas já são obrigatórias.",
+      "remaining": "Revisar 1.723 nós mistos ou ainda não classificados; as convenções não substituem revisão de responsabilidade. A auditoria não afirma desacoplamento integral.",
       "components": [
         "presentation",
         "api_layer",
@@ -271,14 +273,16 @@
     {
       "id": "6",
       "title": "Cards modular",
-      "status": "PARCIAL",
-      "scope": "Cards Base, Workspace Cards e Record Cards separados; cards Rumo com implementações próprias.",
+      "status": "VALIDADO",
+      "scope": "Cards Base, Workspace Cards e Record Cards separados; cards Rumo com implementações próprias. O fluxo de edição, mirror, revisão otimista, agendamento e persistência são compartilhados no pacote Cards; os quatro hosts fornecem políticas e eventos. Rumo Tasks e Marketplace local passaram, inclusive desativação do plugin sem dependência obrigatória de IA ou OLX.",
       "evidence": [
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json",
-        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json"
+        "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARDS_LIVE_EDIT_RECEIPT.json"
       ],
-      "remaining": "Completar extração genérica remanescente e comportamento de tasks/marketplace com plugins opcionais.",
+      "remaining": null,
       "components": [
         "cards",
         "workspace_cards",
@@ -352,16 +356,17 @@
       "id": "10",
       "title": "DSR",
       "status": "PARCIAL",
-      "scope": "Plano e aplicação controlada com idempotência em fixtures. Conciliação real alinhada gerou evento e métricas DSR no Forge, com filtro autenticado no navegador. DSR alinhado antes e depois da demanda integrada, com vínculos auditados. Uma exigência independente de conhecimento encontrou divergência real em product-registry-health. A revisão 2 passou por KR e preservou a revisão 1. A mesma proposta DSR convergiu para zero divergências; o scaffold já vigente permaneceu igual.",
+      "scope": "Plano e aplicação controlada com idempotência em fixtures. Conciliação real alinhada gerou evento e métricas DSR no Forge, com filtro autenticado no navegador. DSR alinhado antes e depois da demanda integrada, com vínculos auditados. Uma exigência independente de conhecimento encontrou divergência real em product-registry-health. A revisão 2 passou por KR e preservou a revisão 1. A mesma proposta DSR convergiu para zero divergências; o scaffold já vigente permaneceu igual. Inspeção DSR atual consultou fontes vivas e não encontrou divergência elegível, com autoridade de declaração do Workspace.",
       "evidence": [
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_DSR_TELEMETRY_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
         "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
-        "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json"
+        "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json"
       ],
-      "remaining": "Prova de despacho corretivo real vinculado a Card aprovado, para uma divergência que exija execução, sem fabricar drift.",
+      "remaining": "Aguardar discrepância real que exija despacho aprovado e preservar a separação entre estado desejado e declaração observada.",
       "components": [
         "dsr"
       ]
@@ -421,15 +426,16 @@
     {
       "id": "14",
       "title": "Memory Engine",
-      "status": "PARCIAL",
-      "scope": "Recuperação delimitada de referências operacionais e corte temporal validado em PostgreSQL isolado, sem eventos vivos no intervalo. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo.",
+      "status": "VALIDADO",
+      "scope": "Recuperação delimitada de referências operacionais e corte temporal validado em PostgreSQL isolado, sem eventos vivos no intervalo. Catálogo versionado autorizado, revalidação de referências em lote e política compartilhada de retenção comprovados conforme escopo. O run real de uma segunda revisão recuperou cinco manifestos terminais da revisão anterior, incluiu todos como memória operacional autorizada e concluiu pelo modelo Luna. O OAM confirmou history_included; o escopo de escrita vazio passou.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
-        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json"
+        "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json"
       ],
-      "remaining": "Comprovar trajetória real com uso da memória operacional; política de retenção por tipo validada.",
+      "remaining": null,
       "components": [
         "memory",
         "historical_manifest"
@@ -583,14 +589,15 @@
       "id": "20",
       "title": "Token Budget Manager",
       "status": "PARCIAL",
-      "scope": "Estimativas, limites, uso cumulativo real e separação entrada/saída/cache por execução. Dois runs reais da mesma revisão: 42.467 tokens acumulados, terceira tentativa bloqueada antes do provedor, recibos consultados no OAM local.",
+      "scope": "Estimativas, limites, uso cumulativo real e separação entrada/saída/cache por execução. Dois runs reais da mesma revisão: 42.467 tokens acumulados, terceira tentativa bloqueada antes do provedor, recibos consultados no OAM local. O run real registrou 32.159 tokens efetivos, 32.103 de entrada e 56 de saída, com acumulado da revisão explicitamente parcial e duas tentativas anteriores sem medida.",
       "evidence": [
         "Data Doc/GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json",
         "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
         "Data Doc/GOAL_001_OPERATIONAL_BUDGET_EVENTS_VALIDATION.json",
-        "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json"
+        "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json"
       ],
-      "remaining": "Completar limites transversais por etapa e operações sem medição conhecida.",
+      "remaining": "Concluir política de orçamento por etapa e cobertura transversal das operações sem telemetria do provedor.",
       "components": [
         "budget"
       ]
@@ -599,12 +606,13 @@
       "id": "21",
       "title": "Context Compactor",
       "status": "PARCIAL",
-      "scope": "Redução determinística incorporada ao compilador com métricas e regras obrigatórias.",
+      "scope": "Redução determinística incorporada ao compilador com métricas e regras obrigatórias. O run real teve 19 blocos incluídos, estimativa compilada 52.398 diante de 90.000 disponíveis e nenhuma redução adicional de contexto necessária. Recuperação lexical limita deterministicamente corpora volumosos antes do ranking.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
-        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json"
       ],
-      "remaining": "Avaliar necessidade de redução semântica em casos insuficientes e registrar método quando aplicada.",
+      "remaining": "Conservar evidências de compactação quando um contexto exigir transformação semântica; não chamar modelo adicional quando o limite determinístico for suficiente.",
       "components": [
         "compactor"
       ]
@@ -760,18 +768,20 @@
     {
       "id": "31",
       "title": "MDD",
-      "status": "PARCIAL",
-      "scope": "Geração MDD canônica e materialização de produto mínimo comprovadas em runtime isolado, além de templates e manifests.",
+      "status": "VALIDADO",
+      "scope": "Geração MDD canônica e materialização de produto mínimo comprovadas em runtime isolado, além de templates e manifests. Geração de plugin declarativo a partir de modelo de domínio versionado com schema, exemplo, estados, transições, immutable, manifesto de geração e hashes. Fixture gera arquivos e registra contribuição no SDK real; LTE retorna plano de seis arquivos sem escrever. Workflow preserva escopo e hash da prévia.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
         "tools/orbit/generate.test.mjs",
-        "Data Doc/GOAL_001_MINIMAL_PRODUCT_EVIDENCE.json"
+        "Data Doc/GOAL_001_MINIMAL_PRODUCT_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json"
       ],
-      "remaining": "Completar integração de modelos de domínio à geração e evolução.",
+      "remaining": null,
       "components": [
         "scaffold",
-        "projection"
+        "projection",
+        "mdd"
       ]
     },
     {
@@ -864,13 +874,14 @@
       "id": "36",
       "title": "Conciliação compartilhada",
       "status": "PARCIAL",
-      "scope": "Projeções íntegras, 51 caminhos de ownership revisados, contratos e DSR determinísticos. Ciclos de composição compartilhada eliminados, DTOs e primitivas UI extraídos, portas de catálogo de modelos e ações reutilizadas nos quatro hosts. Portas de persistência e composição dos quatro hosts foram conciliadas com a projeção canônica.",
+      "scope": "Projeções íntegras, 51 caminhos de ownership revisados, contratos e DSR determinísticos. Ciclos de composição compartilhada eliminados, DTOs e primitivas UI extraídos, portas de catálogo de modelos e ações reutilizadas nos quatro hosts. Portas de persistência e composição dos quatro hosts foram conciliadas com a projeção canônica. A edição de Cards foi consolidada de quatro implementações em uma, com projeções conciliadas e validação nos quatro runtimes.",
       "evidence": [
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
-        "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json"
+        "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json"
       ],
       "remaining": "Reduzir wrappers e duplicações remanescentes e completar responsabilidades das camadas.",
       "components": [
@@ -880,16 +891,17 @@
     {
       "id": "37",
       "title": "Git e CI/CD",
-      "status": "PARCIAL",
-      "scope": "Vínculo de evidências ao Git, gate e integração gerenciada, sem promoção. Pipeline GitHub versionado para PR, push main e tags, com regressão isolada e entrega de arquivo Git, recibo e checksums após aprovação. YAML analisado localmente. Primeira execução GitHub comprovou 38 etapas aprovadas, incluindo Core, testes e linters dos quatro produtos; uma falha isolada em tooling impediu a entrega. Diagnóstico foi aprimorado com identificadores limitados de falhas e histórico Git completo. Segundo CI aprovou 38/39 etapas, com falhas tooling identificadas. Fixtures de workers e dependência SQL reconciliadas; caminho de exemplo agora independente do checkout. Compatibilidade dos quatro produtos aprovada.",
+      "status": "VALIDADO",
+      "scope": "Vínculo de evidências ao Git, gate e integração gerenciada, sem promoção. Pipeline GitHub versionado para PR, push main e tags, com regressão isolada e entrega de arquivo Git, recibo e checksums após aprovação. YAML analisado localmente. Primeira execução GitHub comprovou 38 etapas aprovadas, incluindo Core, testes e linters dos quatro produtos; uma falha isolada em tooling impediu a entrega. Diagnóstico foi aprimorado com identificadores limitados de falhas e histórico Git completo. Segundo CI aprovou 38/39 etapas, com falhas tooling identificadas. Fixtures de workers e dependência SQL reconciliadas; caminho de exemplo agora independente do checkout. Compatibilidade dos quatro produtos aprovada. CI do commit ba8d63a aprovou 39 de 39 etapas e disponibilizou a entrega versionada. Artefatos 17278627173 e 17278743165 foram baixados, os dois SHA-256 conferidos e o recibo interno coincide com o artefato de regressão. Fontes permaneceram estáveis.",
       "evidence": [
         "Data Doc/GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATION_GATE_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
         "Data Doc/GOAL_001_CI_PIPELINE_EVIDENCE.json",
-        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json"
+        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json"
       ],
-      "remaining": "Observar execução remota integral aprovada e entrega disponível.",
+      "remaining": null,
       "components": [
         "git"
       ]
@@ -1138,14 +1150,15 @@
     {
       "id": "47",
       "title": "Console Workspace",
-      "status": "PARCIAL",
-      "scope": "Captura versionada, autorun, pausa e retomada, consumo e vínculo ao OAM em teste controlado; API real de monitoramento. Console real de run existente exibiu conhecimento, trajetória e diff histórico, sem reiniciar reconciliação.",
+      "status": "VALIDADO",
+      "scope": "Captura versionada, autorun, pausa e retomada, consumo e vínculo ao OAM em teste controlado; API real de monitoramento. Console real de run existente exibiu conhecimento, trajetória e diff histórico, sem reiniciar reconciliação. As mesmas rotas de execução utilizadas pelo console do Workspace foram exercitadas por três percursos reais: ferramentas determinísticas, falha controlada e revisão assistida concluída. A validação anterior do console e sua prova integrada visual foram preservadas; a nova trajetória foi verificada pelas APIs e OAM.",
       "evidence": [
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
-        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json"
+        "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json"
       ],
-      "remaining": "Iniciar e concluir uma demanda assistida nova pelo console com as autorizações e provedor disponíveis.",
+      "remaining": null,
       "components": [
         "workspace",
         "oam"
@@ -1155,14 +1168,15 @@
       "id": "48",
       "title": "Práticas transversais",
       "status": "PARCIAL",
-      "scope": "Context Engineering, harness, guardrails e determinismo exercitados por múltiplas entregas.",
+      "scope": "Context Engineering, harness, guardrails e determinismo exercitados por múltiplas entregas. Context Engineering e Harness receberam correções reais que permitiram análise com memória, recuperação limitada, verificação de escopo sem sobrecarga de memória e geração orientada a modelo.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
-        "Data Doc/GOAL_001_EVALS_VALIDATION.json"
+        "Data Doc/GOAL_001_EVALS_VALIDATION.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json"
       ],
-      "remaining": "Consolidar LLMOps e agentes colaboradores sobre o fluxo integrado real.",
+      "remaining": "Consolidar LLMOps e agentes colaboradores em fluxo integrado real.",
       "components": []
     },
     {
@@ -1660,8 +1674,8 @@
   },
   "registry": {
     "source": "workspace/app/apps/web/public/architecture-registry.json",
-    "nodeCount": 124,
-    "relationCount": 246,
+    "nodeCount": 125,
+    "relationCount": 247,
     "viewCount": 25
   },
   "subRequirements": [

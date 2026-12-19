@@ -6,10 +6,11 @@ import { createRequire } from 'node:module';
 import { packageSnapshot } from './shared.mjs';
 import { requireCoreApproval, validateScaffoldManifest } from './core-scaffold.mjs';
 import { reviewedSharedKnowledge } from './knowledge-reconciliation.mjs';
+import {readDomainModel,modeledPluginFiles} from './domain-model.mjs';
 
 const identifier = /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/;
 const slugPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
-const codeDevelopmentPluginIds = new Set(['software-development', 'codex-ide']);
+const codeDevelopmentPluginIds = new Set(['software-development', 'codex-ide', 'local-tools']);
 const sha = value => createHash('sha256').update(value).digest('hex');
 const json = value => JSON.stringify(value, null, 2) + '\n';
 const defaultProductName = id => id.split('-').map(part => part[0].toLocaleUpperCase('pt-BR') + part.slice(1)).join(' ');
@@ -448,7 +449,7 @@ O adaptador só aceita mode=example e bloqueia NODE_ENV=production. A fixture é
 
 async function plugin(args, context) {
   const { positionals, flags } = options(args);
-  assertFlags(flags, ['runtime', 'extends', 'dependencies', 'knowledge-record']);
+  assertFlags(flags, ['runtime', 'extends', 'dependencies', 'knowledge-record', 'model', 'model-hash']);
   const [id] = positionals;
   if (positionals.length !== 1 || !identifier.test(id || '')) throw new Error('Use generate plugin <id> [--runtime dev] [--extends pai] [--write].');
   const runtimeId = flags.runtime || 'dev';
@@ -475,9 +476,11 @@ async function plugin(args, context) {
   const core = JSON.parse(readFileSync(safePath(context.root, `${runtime.app}/apps/api/core-version.json`), 'utf8'));
   if (!/^\d+\.\d+\.\d+$/.test(core.version) || !Number.isInteger(core.pluginApiVersion)) throw new Error('Contrato de core inválido.');
   const knowledge = pluginTemplateKnowledge(context.root, core, flags['knowledge-record']);
-  const files = pluginFiles(id, dependencies, parent, core, knowledge);
+  const domain=flags.model?readDomainModel(context.root,flags.model,safePath(context.root,flags.model),id):null;
+  if(flags['model-hash']&&(!domain||domain.source.sha256!==flags['model-hash']))throw new Error('O modelo de domínio mudou desde o planejamento.');
+  const files = domain?modeledPluginFiles(id,dependencies,parent,core,knowledge,domain):pluginFiles(id, dependencies, parent, core, knowledge);
   if (flags.write) writeNewTree(destination, files);
-  return { command: 'generate plugin', mode: flags.write ? 'written' : 'plan', runtime: runtime.id, destination: destinationPath, id, parentPlugin: parent || null, dependencies, knowledge, writePaths: [...files.keys()].map(path => `${destinationPath}/${path}`), files: [...files.keys()], registered: false };
+  return { command: 'generate plugin', mode: flags.write ? 'written' : 'plan', runtime: runtime.id, destination: destinationPath, id, parentPlugin: parent || null, dependencies, knowledge, ...(domain?{model:domain.source}:{}), writePaths: [...files.keys()].map(path => `${destinationPath}/${path}`), files: [...files.keys()], registered: false };
 }
 
 function typescript(root) {

@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.166. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.172. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -532,7 +532,7 @@ Uma regra determinística de seleção de agente pode exigir registro OKE vigent
 
 ### grafo-funcional-revisado
 
-O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:211; packages/orbit-core/src/execution/knowledge-retrieval.ts:132.
+O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Quando o corpus autorizado excede o limite de trechos, a seleção determinística preserva uma representação por fonte e prioriza termos relevantes antes do BM25. O limite de bytes e documentos continua obrigatório. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:211; packages/orbit-core/src/execution/knowledge-retrieval.ts:132.
 
 ### monitoramento-agregados-ia
 
@@ -544,9 +544,21 @@ A recuperação de engenharia usa política explícita do projeto, diagnóstico 
 
 ### catalogo-agentes-desenvolvimento
 
-O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões. As referências categorizadas do projeto são selecionadas pelo contexto autorizado com versões e proveniência, sem concatenar todo o catálogo. Fontes packages/orbit-core/src/execution/project-registry.ts:141; packages/orbit-core/src/execution/execution.service.ts:156; packages/orbit-core/src/execution/agent-resolution.ts:60; packages/orbit-core/src/execution/project-registry.ts:34; packages/orbit-core/src/execution/knowledge-host.ts:144.
+O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões. As referências categorizadas do projeto são selecionadas pelo contexto autorizado com versões e proveniência, sem concatenar todo o catálogo. As ações Codex de análise/revisão omitem skills gerais que exigem permissões ausentes, mantendo a exigência de skills expressamente selecionadas. Fontes packages/orbit-core/src/execution/project-registry.ts:141; packages/orbit-core/src/execution/execution.service.ts:156; packages/orbit-core/src/execution/agent-resolution.ts:60; packages/orbit-core/src/execution/project-registry.ts:34; packages/orbit-core/src/execution/knowledge-host.ts:144; packages/orbit-core/src/execution/context-builder.ts:32.
 
 ### ferramentas-locais-deterministicas
 
-O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. Fontes packages/orbit-core/src/plugins/local-tools.plugin.ts:4; packages/orbit-core/src/execution/local-tool-contract.ts:15; packages/orbit-core/src/execution/local-tool-executor.ts:33; packages/orbit-core/src/execution/execution.service.ts:1048; forge/app/apps/api/src/architecture-operations.ts:61.
+O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. Fontes packages/orbit-core/src/plugins/local-tools.plugin.ts:4; packages/orbit-core/src/execution/local-tool-contract.ts:15; packages/orbit-core/src/execution/local-tool-executor.ts:33; packages/orbit-core/src/execution/execution.service.ts:1048; forge/app/apps/api/src/architecture-operations.ts:61.
+
+### memoria-operacional-versionada
+
+A compilação Codex recupera manifestos terminais de revisões anteriores do mesmo Card, ator, projeto e workspace. O limite e o cutoff são capturados; os metadados necessários preservam autorização e não incluem conteúdo dos resultados. Uma revisão real incluiu cinco referências e concluiu no Forge com a telemetria de memória no Workspace. Fontes packages/orbit-core/src/execution/operational-memory.ts:20; packages/orbit-core/src/execution/context-builder.ts:112.
+
+### modelo-dominio-declarativo
+
+A geração de plugin pode usar modelo JSON de registros com schemas, exemplos, estados e transições declaradas. A prévia oferece origem, versão e hash. O workflow exige escopo do modelo e vincula o hash à escrita; registro do plugin e permissões continuam sob autoridade do host. Fontes tools/orbit/domain-model.mjs:16; tools/orbit/generate.mjs:478; tools/orbit/workflow.mjs:261.
+
+### edicao-modular-cards
+
+O pacote opcional Cards executa a edição genérica, posicionamento de espelhos, normalização de agendamento, regras de datas, recorrência, persistência com revisão e efeitos delegados ao host. Os hosts mantêm suas políticas de acesso, classificação e eventos. A especialização de desenvolvimento conserva o autorun no Workspace, e os módulos operacionais mantêm suas regras próprias. Fontes packages/orbit-cards/src/cards-update.ts:161; packages/orbit-cards/src/cards.plugin.ts:1.
 

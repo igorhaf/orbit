@@ -134,7 +134,7 @@
       "pluginIds": [
         "cards"
       ],
-      "statement": "O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada.",
+      "statement": "O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Quando o corpus autorizado excede o limite de trechos, a seleção determinística preserva uma representação por fonte e prioriza termos relevantes antes do BM25. O limite de bytes e documentos continua obrigatório.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/knowledge-record-contract.js",
@@ -149,7 +149,26 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
           "line": 132,
-          "sha256": "e9f0540c6c07c71def787c6fb6b09d58ff48b35a2709f601b88b1c87862bf06c"
+          "sha256": "149f7ffb61929909061ceff08fff2c5838e1996a74766219bd7729a485ee4867"
+        }
+      ]
+    },
+    {
+      "id": "edicao-modular-cards",
+      "pluginIds": [
+        "cards"
+      ],
+      "statement": "O pacote opcional Cards executa a edição genérica, posicionamento de espelhos, normalização de agendamento, regras de datas, recorrência, persistência com revisão e efeitos delegados ao host. Os hosts mantêm suas políticas de acesso, classificação e eventos. A especialização de desenvolvimento conserva o autorun no Workspace, e os módulos operacionais mantêm suas regras próprias.",
+      "sources": [
+        {
+          "path": "packages/orbit-cards/src/cards-update.ts",
+          "line": 161,
+          "sha256": "690c7229f092103cc512db78002da65560c51915c892199de482a60957d50907"
+        },
+        {
+          "path": "packages/orbit-cards/src/cards.plugin.ts",
+          "line": 1,
+          "sha256": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660"
         }
       ]
     }

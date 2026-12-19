@@ -96,3 +96,12 @@ test('semantic hits expand through a reviewed graph entity without another infer
  const replay=await retrieve([anchor,b,a],{...options,semantic:{...semantic,captured:result.semantic}});assert.equal(calls,1);assert.equal(replay.fingerprint,result.fingerprint);
  const denied=await retrieve([a,b,anchor],{...options,authorize:async source=>source.source.id!==anchor.source.id});assert.ok(!denied.graph?.nodes.some(node=>node.id===entity.id));assert.deepEqual(denied.selected.map(row=>row.source.id),['seed']);
 });
+
+
+test('a recuperação lexical limita um corpus autorizado sem perder a fonte relevante por ordem dos documentos',async()=>{
+ const candidates=[candidate('a','# Outros\n\nabacaxi\n\n## Outro\n\nmaracujá'),candidate('b','# Demanda\n\ncalendário turmas'),candidate('c','# Mais\n\nbanana')];
+ const limited={...policy,maxChunks:2};
+ const first=await retrieve(candidates,{policy:limited}),second=await retrieve([...candidates].reverse(),{policy:limited});
+ assert.equal(first.status,'matched');assert.equal(first.selected[0].source.id,'b');
+ assert.equal(first.fingerprint,second.fingerprint);assert.match(first.warnings.join(','),/chunk_corpus_bounded:\d+:2/);
+});

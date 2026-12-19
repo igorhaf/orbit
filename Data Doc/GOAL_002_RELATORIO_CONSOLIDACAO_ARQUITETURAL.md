@@ -1150,3 +1150,25 @@ O Card de prova `a623607b-1acc-4a85-8240-e8b308cfbf18` executou as oito categori
 A suíte focal passou com 26 aprovações, sete skips e nenhuma falha. O typecheck do Forge, a compatibilidade dos quatro runtimes, a verificação de ciclos/limites de camada e o plano Core atualizado passaram. O segundo CI aprovou 38 de 39 etapas; as falhas descobertas no tooling foram rastreadas até a composição das fixtures, a dependência SQL e o caminho de exemplo. A regressão local intermediária teve 295 aprovações, uma falha de scaffold desatualizado e um skip; o scaffold foi atualizado e a prova focal do plano Core passou. A execução intermediária coincidiu com edição das fontes, por isso uma regressão integral de CI da nova revisão continua necessária.
 
 A matriz registra 45 de 67 requisitos principais validados, 101 de 104 sub-requisitos e 22 de 22 passos integrados. Evidências em `GOAL_001_LOCAL_TOOL_EVIDENCE.json` e `GOAL_001_CI_PIPELINE_EVIDENCE.json`.
+
+## GOAL - 001 — Memória operacional, limites determinísticos, MDD e CI (2026-12-19 UTC)
+
+O run `4ad185e4-5506-49f4-b9d0-979ce667eb76` concluiu a revisão 2 do Card de validação, recuperando cinco manifestos terminais autorizados da revisão 1. Cinco fontes de memória foram incluídas no contexto. O Luna registrou 32.103 tokens de entrada e 56 de saída, sem cache observado. O acumulado da revisão é parcial porque duas tentativas anteriores não têm medição de provedor. O OAM registrou `history_included` e a evidência de escopo verificou zero arquivos alterados.
+
+A execução expôs e permitiu corrigir três problemas: skills gerais de implementação bloqueavam análises somente leitura; um corpus lexical elegível abortava após exceder o limite de trechos; e a verificação de escopo armazenava em memória todos os arquivos, excedendo 100 MB mesmo em leitura. Agora há omissão autorizada de skills gerais incompatíveis, seleção lexical determinística dentro do limite e hash por stream fora do escopo permitido sob coordenação. A regressão de escopo com arquivo de 105 MB aprovada detectou uma alteração indevida sem restauração destrutiva. Não houve compactação semântica adicional necessária nesse run.
+
+O gerador MDD aceita um modelo declarativo JSON versionado. Produz definição de plugin de registros, modelo, fixture, manifesto de plugin, README e manifesto de geração com hashes. O SDK real aceitou a contribuição sintética e a ação `template-plan` do LTE executou o plano. O workflow vincula o hash do modelo ao momento da escrita; a geração não sobrescreve plugin existente.
+
+A classificação arquitetural ampliada identificou 1.794 de 3.517 nós por papel revisado, convenção de framework ou fonte de apoio. As 360 responsabilidades especificamente revisadas e as demais fronteiras classificadas passaram com zero ciclos e violações. Permanecem 1.723 nós a revisar.
+
+O CI GitHub `50413065819`, commit `ba8d63a`, aprovou as 39 etapas. O recibo oficial registrou tooling 296 aprovações e um skip, Core 561 aprovações e quatro skips mais nove verificações de composição. Os artefatos de entrega e recibo tiveram SHA-256 conferidos. A validação focal posterior de memória, escopo, recuperação lexical e MDD passou. O DSR atual não identificou discrepância elegível para despacho.
+
+Evidências em `GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json`, `GOAL_001_DOMAIN_MODEL_FIXTURE.json` e `GOAL_001_CI_PIPELINE_EVIDENCE.json`. A matriz passa a 49 de 67 requisitos principais validados, 101 de 104 sub-requisitos e 22 de 22 passos integrados.
+
+## GOAL - 001 — Cards modulares e conciliação dos hosts (2026-12-19 UTC)
+
+Cards 1.2.21. A edição genérica dos quatro produtos passou ao pacote `@orbit/cards-source`, com orquestração de autorização, revisão, espelhos, agendamento, recorrência, lembretes, persistência e eventos por portas do host. O Workspace conserva o autorun e a restauração explícita. Foram retiradas 382 linhas duplicadas dos hosts, adicionadas 54 linhas de adaptação e 130 linhas canônicas. A lógica genérica tem um ponto de alteração, em vez de quatro (75% menos locais de edição).
+
+Os 25 testes de contrato, 11 testes PostgreSQL isolados e 20 testes de Tasks/Marketplace Rumo passaram. Typecheck dos quatro produtos e projeções aprovados. A fixture Nest verificou desativação de Cards e das especializações; Marketplace local permanece independente da integração externa. A cobertura principal passa a 50/67. Evidência em `GOAL_001_CARDS_MODULAR_EVIDENCE.json`.
+
+A prova real pelo endpoint normal do Workspace incrementou o cartão sintético da revisão 2 para 3, preservou o histórico 1–3 e recusou uma segunda edição com a revisão obsoleta (HTTP 409). Recibo `GOAL_001_CARDS_LIVE_EDIT_RECEIPT.json`.

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "1753016409c63fa495b5a7717be0274ee52d7556",
-  "coreSourceVersion": "1.19.166",
+  "sourceCommit": "ba8d63ae801755a36a4ed62c0e44503cefdb2395",
+  "coreSourceVersion": "1.19.172",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -6625,6 +6625,11 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 80
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
               }
             },
             "required": [
@@ -6639,7 +6644,7 @@
       "source": {
         "path": "forge/app/apps/api/src/plugins/local-tools.plugin.ts",
         "line": 4,
-        "sha256": "c2d487d1c15d40faef32eb61584b12557e0bf268f95094b52af4fac3b459b4fb"
+        "sha256": "cf0741dd0f967738c6caf90fb51f76012ee2d12714379aa3401efc26f9df40b3"
       },
       "sourceKind": "static-declaration",
       "routePolicies": []
@@ -10410,7 +10415,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 185,
-          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b",
+          "sha256": "2e7a621c6b80864b9be86992af7aed60ed3a18e439f16d13fb82cff8bac2b765",
           "status": "current"
         },
         {
@@ -10469,7 +10474,7 @@
         "cards",
         "ai"
       ],
-      "statement": "O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada.",
+      "statement": "O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Quando o corpus autorizado excede o limite de trechos, a seleção determinística preserva uma representação por fonte e prioriza termos relevantes antes do BM25. O limite de bytes e documentos continua obrigatório.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/knowledge-record-contract.js",
@@ -10486,7 +10491,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
           "line": 132,
-          "sha256": "e9f0540c6c07c71def787c6fb6b09d58ff48b35a2709f601b88b1c87862bf06c",
+          "sha256": "149f7ffb61929909061ceff08fff2c5838e1996a74766219bd7729a485ee4867",
           "status": "current"
         }
       ],
@@ -10537,7 +10542,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 894,
-          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b",
+          "sha256": "2e7a621c6b80864b9be86992af7aed60ed3a18e439f16d13fb82cff8bac2b765",
           "status": "current"
         },
         {
@@ -10561,7 +10566,7 @@
         "ai",
         "software-development"
       ],
-      "statement": "O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões. As referências categorizadas do projeto são selecionadas pelo contexto autorizado com versões e proveniência, sem concatenar todo o catálogo.",
+      "statement": "O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões. As referências categorizadas do projeto são selecionadas pelo contexto autorizado com versões e proveniência, sem concatenar todo o catálogo. As ações Codex de análise/revisão omitem skills gerais que exigem permissões ausentes, mantendo a exigência de skills expressamente selecionadas.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
@@ -10572,7 +10577,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 156,
-          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b",
+          "sha256": "2e7a621c6b80864b9be86992af7aed60ed3a18e439f16d13fb82cff8bac2b765",
           "status": "current"
         },
         {
@@ -10592,6 +10597,12 @@
           "line": 144,
           "sha256": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da",
           "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/context-builder.ts",
+          "line": 32,
+          "sha256": "09d0c23b0210ac3b499d9fee809d137af0f62ef5338ee9571220c9a87793c5f2",
+          "status": "current"
         }
       ],
       "status": "current"
@@ -10602,30 +10613,30 @@
         "local-tools",
         "filesystem"
       ],
-      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização.",
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
           "line": 4,
-          "sha256": "c2d487d1c15d40faef32eb61584b12557e0bf268f95094b52af4fac3b459b4fb",
+          "sha256": "cf0741dd0f967738c6caf90fb51f76012ee2d12714379aa3401efc26f9df40b3",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
           "line": 15,
-          "sha256": "e32dcf01347f2d0d3d9abe795efeb9ccb65c7ae2ace0cca1067a4bce8199df97",
+          "sha256": "9eaafb24978a8c38701b09d6a9061c6dcbc88b17a75e8b6c1acdff46a8017cc6",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "line": 33,
-          "sha256": "1003cc32bf4b6e75923e13d4fc2ff32a429b889790a93c65eedba0fecfbaf969",
+          "sha256": "618d41f5ff8a579e705093468caff1332bf6c62bbe7528919667eeb00fc90a00",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 1048,
-          "sha256": "800362bc74d04e87a4902db7e8a9090e4884fc1b81479e09cd3639f98382875b",
+          "sha256": "2e7a621c6b80864b9be86992af7aed60ed3a18e439f16d13fb82cff8bac2b765",
           "status": "current"
         },
         {
@@ -10636,8 +10647,80 @@
         }
       ],
       "status": "current"
+    },
+    {
+      "id": "memoria-operacional-versionada",
+      "pluginIds": [
+        "software-development"
+      ],
+      "statement": "A compilação Codex recupera manifestos terminais de revisões anteriores do mesmo Card, ator, projeto e workspace. O limite e o cutoff são capturados; os metadados necessários preservam autorização e não incluem conteúdo dos resultados. Uma revisão real incluiu cinco referências e concluiu no Forge com a telemetria de memória no Workspace.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/execution/operational-memory.ts",
+          "line": 20,
+          "sha256": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/context-builder.ts",
+          "line": 112,
+          "sha256": "09d0c23b0210ac3b499d9fee809d137af0f62ef5338ee9571220c9a87793c5f2",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "modelo-dominio-declarativo",
+      "pluginIds": [
+        "local-tools"
+      ],
+      "statement": "A geração de plugin pode usar modelo JSON de registros com schemas, exemplos, estados e transições declaradas. A prévia oferece origem, versão e hash. O workflow exige escopo do modelo e vincula o hash à escrita; registro do plugin e permissões continuam sob autoridade do host.",
+      "sources": [
+        {
+          "path": "tools/orbit/domain-model.mjs",
+          "line": 16,
+          "sha256": "a49cba54d8075f5410c84b7ed9342a036787a3d59823f5492cb239453a30efbe",
+          "status": "current"
+        },
+        {
+          "path": "tools/orbit/generate.mjs",
+          "line": 478,
+          "sha256": "270aaba24292a922c73b10f6d64e781f2ef52509325583d1803078e5d2549c18",
+          "status": "current"
+        },
+        {
+          "path": "tools/orbit/workflow.mjs",
+          "line": 261,
+          "sha256": "4be2239094447aaff79274adadc9b8d5af29dcd5b90fa5df4efbb820fef524ea",
+          "status": "current"
+        }
+      ],
+      "status": "current"
+    },
+    {
+      "id": "edicao-modular-cards",
+      "pluginIds": [
+        "cards"
+      ],
+      "statement": "O pacote opcional Cards executa a edição genérica, posicionamento de espelhos, normalização de agendamento, regras de datas, recorrência, persistência com revisão e efeitos delegados ao host. Os hosts mantêm suas políticas de acesso, classificação e eventos. A especialização de desenvolvimento conserva o autorun no Workspace, e os módulos operacionais mantêm suas regras próprias.",
+      "sources": [
+        {
+          "path": "packages/orbit-cards/src/cards-update.ts",
+          "line": 161,
+          "sha256": "690c7229f092103cc512db78002da65560c51915c892199de482a60957d50907",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-cards/src/cards.plugin.ts",
+          "line": 1,
+          "sha256": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660",
+          "status": "current"
+        }
+      ],
+      "status": "current"
     }
   ],
-  "fingerprint": "61faeb9b54303ab1aa1f4f97f29bf0cb15f9a484efb8e899183dd49d89c7e81e",
-  "capturedAt": "2026-12-18T23:39:41.912Z"
+  "fingerprint": "1c6414907c8e8a9c53a98317b0ce22ff8b15d6e8fe8613bb7343d0af2fc1bd3c",
+  "capturedAt": "2026-12-19T00:21:31.362Z"
 }

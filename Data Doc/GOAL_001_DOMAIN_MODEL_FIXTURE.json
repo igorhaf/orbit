@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "goal001-domain-model-fixture",
+  "version": "0.1.0",
+  "name": "Modelo sintético de validação",
+  "records": {
+    "task": {
+      "label": "Demanda de exemplo",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string", "maxLength": 120 },
+          "priority": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "completed": { "type": "boolean" }
+        },
+        "required": ["title", "priority", "completed"],
+        "additionalProperties": false
+      },
+      "initial": "open",
+      "transitions": { "open": ["done"], "done": [] },
+      "immutable": ["done"],
+      "searchableFields": ["title"],
+      "example": { "title": "Demanda sintética", "priority": 2, "completed": false }
+    }
+  }
+}

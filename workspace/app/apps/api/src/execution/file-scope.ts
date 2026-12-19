@@ -1,9 +1,10 @@
 import {currentWorkspaceWriteLease,assertWorkspaceWriteCoverage} from './workspace-coordinator';
-import {chmod,lstat,mkdir,readFile,readdir,readlink,rm,stat,symlink,writeFile} from 'node:fs/promises';
+import {chmod,lstat,mkdir,open,readdir,readlink,rm,symlink,writeFile} from 'node:fs/promises';
+import {constants} from 'node:fs';
 import {dirname,isAbsolute,join,relative,resolve} from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
 
-type Entry={kind:'file';body:Buffer;mode:number}|{kind:'link';target:string};
+type Entry={kind:'file';body:Buffer;mode:number}|{kind:'digest';hash:string;mode:number}|{kind:'link';target:string};
 const generated=new Set(['node_modules','.git','dist','build']);
 const generatedPart=(part:string)=>generated.has(part)||part.startsWith('.next');
 const runtimeRoot='(?:(?:dev|prod|forge|workspace)/app/|products/[a-z0-9][a-z0-9_-]*/app/)?';
@@ -81,7 +82,26 @@ export async function captureFileScope(root:string,allowed:string[]){
         if(entry.isDirectory()&&generatedPart(entry.name)||entry.name.endsWith('.tsbuildinfo')||entry.name==='next-env.d.ts'||operationalPath(key))continue;
         if(entry.isDirectory())await walk(path);
         else if(entry.isSymbolicLink())files.set(key,{kind:'link',target:await readlink(path)});
-        else if(entry.isFile()){const body=await readFile(path);bytes+=body.length;if(bytes>100*1024*1024)throw new Error('Projeto excede 100 MB para verificação de escopo; exclua apenas diretórios de build ou dependências.');files.set(key,{kind:'file',body,mode:(await stat(path)).mode})}
+        else if(entry.isFile()){
+          const handle=await open(path,constants.O_RDONLY|constants.O_NOFOLLOW);
+          try{
+            const info=await handle.stat();if(!info.isFile())throw new Error('Tipo de arquivo mudou durante a captura de escopo.');
+            if(lease&&!scope.has(key)){
+              // The coordinated path never restores unattributed writes. A digest
+              // detects them without retaining every source body in server memory.
+              const hash=createHash('sha256');
+              if(info.size<=1024*1024)hash.update(await handle.readFile());
+              else for await(const chunk of handle.createReadStream({autoClose:false}))hash.update(chunk);
+              files.set(key,{kind:'digest',hash:hash.digest('hex'),mode:info.mode});
+            }else{
+              if(bytes+info.size>100*1024*1024)throw new Error('Escopo de arquivos capturados excede 100 MB.');
+              const body=await handle.readFile();bytes+=body.length;
+              if(bytes>100*1024*1024)throw new Error('Escopo de arquivos capturados excede 100 MB.');
+              files.set(key,{kind:'file',body,mode:info.mode});
+            }
+            const after=await handle.stat();if(after.size!==info.size||after.ctimeMs!==info.ctimeMs||after.mtimeMs!==info.mtimeMs)throw new Error('Arquivo alterado durante a captura de escopo.');
+          }finally{await handle.close();}
+        }
       }
     }
     await walk(root);await lease?.assertActive();return files;
@@ -91,7 +111,7 @@ export async function captureFileScope(root:string,allowed:string[]){
     const after=await snapshot();
     const changed=[...new Set([...before.keys(),...after.keys()])].filter(path=>{
       const a=before.get(path),b=after.get(path);
-      return !a||!b||a.kind!==b.kind||(a.kind==='file'&&b.kind==='file'?a.mode!==b.mode||!a.body.equals(b.body):a.kind==='link'&&b.kind==='link'&&a.target!==b.target);
+      return !a||!b||a.kind!==b.kind||(a.kind==='file'&&b.kind==='file'?a.mode!==b.mode||!a.body.equals(b.body):a.kind==='digest'&&b.kind==='digest'?a.mode!==b.mode||a.hash!==b.hash:a.kind==='link'&&b.kind==='link'&&a.target!==b.target);
     });
     return changed;
   }
@@ -106,7 +126,7 @@ export async function captureFileScope(root:string,allowed:string[]){
     for(const path of [...paths].sort((a,b)=>a.split('/').length-b.split('/').length)){
       const absolute=resolve(root,path),previous=before.get(path);
       await rm(absolute,{force:true,recursive:true});
-      if(previous){await mkdir(dirname(absolute),{recursive:true});if(previous.kind==='file'){await writeFile(absolute,previous.body,{mode:previous.mode});await chmod(absolute,previous.mode&0o7777)}else await symlink(previous.target,absolute)}
+      if(previous){await mkdir(dirname(absolute),{recursive:true});if(previous.kind==='file'){await writeFile(absolute,previous.body,{mode:previous.mode});await chmod(absolute,previous.mode&0o7777)}else if(previous.kind==='link')await symlink(previous.target,absolute);else throw new Error('Conteúdo original indisponível para restauração.')}
     }
   }
   const verify=async()=>{

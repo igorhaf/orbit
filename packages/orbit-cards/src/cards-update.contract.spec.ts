@@ -15,7 +15,7 @@ import { updateCardWithCardsPlugin as forgeUpdate, updateMirrorCardWithCardsPlug
 import { updateCardWithCardsPlugin as workspaceUpdate, updateMirrorCardWithCardsPlugin as workspaceMirrorUpdate, getCardUpdateDiff as workspaceDiff } from "../../../workspace/app/apps/api/src/plugins/cards-update";
 import { updateCardWithCardsPlugin as gastroUpdate, updateMirrorCardWithCardsPlugin as gastroMirrorUpdate, getCardUpdateDiff as gastroDiff } from "../../../products/gastro-oceanica/app/apps/api/src/plugins/cards-update";
 import { updateCardWithCardsPlugin as rumoUpdate, updateMirrorCardWithCardsPlugin as rumoMirrorUpdate, getCardUpdateDiff as rumoDiff } from "../../../products/rumo/app/apps/api/src/plugins/cards-update";
-import type { CardsUpdateFields } from "./cards-update";
+import {editCardWithCardsPlugin,normalizeCardsScheduleUpdate,type CardsEditHost,type CardsUpdateFields} from "./cards-update";
 
 const root = resolve(fileURLToPath(new URL(".", import.meta.url)), "../../..");
 const runtimes = [
@@ -56,8 +56,8 @@ for (const [runtime, update, mainPath] of runtimes) {
     assert.equal(captured?.args?.[17], runtime === "Workspace");
 
     const main = readFileSync(resolve(root, mainPath), "utf8");
-    assert.match(main, /const card=await updateCardWithCardsPlugin\(this\.db/);
-    assert.match(main, /async card=>\{/);
+    assert.match(main, /return editCardWithCardsPlugin\(this\.db/);
+    assert.match(main, /activity: async/);
   });
 }
 
@@ -86,8 +86,10 @@ test("host-only updateCard differences remain explicit and preserve product effe
   const workspace = readFileSync(resolve(root, "workspace/app/apps/api/src/main.ts"), "utf8");
   const gastro = readFileSync(resolve(root, "products/gastro-oceanica/app/apps/api/src/main.ts"), "utf8");
   const rumo = readFileSync(resolve(root, "products/rumo/app/apps/api/src/main.ts"), "utf8");
-  assert.match(workspace, /restoreArchived:options\.restoreArchived===true/);
-  assert.match(workspace, /options\.enqueueAutorun!==false/);
+  assert.match(workspace, /id,userId,body,options\)/);
+  const shared=readFileSync(resolve(root,"packages/orbit-cards/src/cards-update.ts"),"utf8");
+  assert.match(shared, /restoreArchived:options\.restoreArchived===true/);
+  assert.match(shared, /options\.enqueueAutorun!==false/);
   assert.match(forge, /prompts\.autorunCardRevision/);
   assert.doesNotMatch(gastro, /prompts\.autorunCardRevision/);
   assert.doesNotMatch(rumo, /prompts\.autorunCardRevision/);
@@ -97,7 +99,8 @@ test("host-only updateCard differences remain explicit and preserve product effe
   const diffs=[forgeDiff(diffInput),workspaceDiff(diffInput),gastroDiff(diffInput),rumoDiff(diffInput)];
   assert.deepEqual(diffs[0],{moved:true,hasActivity:true,action:"moveu um cartão",revisionChanged:true,shouldAutorun:true});
   assert.deepEqual(diffs.slice(1),[diffs[0],diffs[0],diffs[0]]);
-  for(const main of [forge,workspace,gastro,rumo])assert.match(main,/getCardUpdateDiff\(/);
+  for(const main of [forge,workspace,gastro,rumo])assert.match(main,/editCardWithCardsPlugin\(/);
+  assert.match(shared,/getCardUpdateDiff\(/);
 });
 
 const contentRuntimes = [
@@ -229,4 +232,28 @@ test("Cards comment bundles and checklist mutations retain atomic generic persis
   await rumoContent.deleteCommentWithCardsPlugin(host, "comment-1", "answer-1");
   assert.ok(calls.some(call => call.sql.startsWith("DELETE FROM checklist_items")));
   assert.ok(calls.some(call => call.sql.startsWith("DELETE FROM comments")));
+});
+
+
+test("generic schedule update preserves the four host policies and precedence",()=>{
+ const policy={fail:(message:string):never=>{throw new Error(message)},value:(value:unknown)=>String(value),optionalText:(value:unknown)=>String(value),optionalDate:(value:unknown)=>value?new Date(String(value)):null,dueDateFromTitle:()=>new Date('2026-12-21T00:00:00Z'),recurrenceOptions:new Set(['daily']),reminderOptions:new Set([15])};
+ const original={schedule_start_at:null,schedule_end_at:null,schedule_all_day:false,schedule_time_zone:null,start_date:null,due_date:null,recurrence:null,reminder_minutes:null};
+ const schedule=normalizeCardsScheduleUpdate(original,{schedule:{startAt:'2026-12-20T12:00:00Z',endAt:'2026-12-20T13:00:00Z',allDay:false,timeZone:'America/Recife'},recurrence:'daily',reminder_minutes:15},'Task','normal',policy);
+ assert.equal(schedule.dueDate?.toISOString(),'2026-12-20T12:00:00.000Z');assert.equal(schedule.recurrence,'daily');assert.equal(schedule.reminder,15);assert.equal(schedule.scheduleTimeZone,'America/Recife');
+ assert.equal(normalizeCardsScheduleUpdate(original,{title:'Title'},'Title','normal',policy).dueDate?.toISOString(),'2026-12-21T00:00:00.000Z');
+ assert.throws(()=>normalizeCardsScheduleUpdate(original,{recurrence:'daily'},'Task','normal',policy),/vencimento/);
+ assert.throws(()=>normalizeCardsScheduleUpdate(original,{schedule:{startAt:'2026-12-20T12:00:00Z',endAt:'2026-12-20T09:00:00Z'}},'Task','normal',policy),/fim do agendamento/);
+ for(const [, ,mainPath] of runtimes)assert.match(readFileSync(resolve(root,mainPath),'utf8'),/editCardWithCardsPlugin\(this\.db,/);
+});
+
+
+test("generic edit delegates board authorization, validates revision, and emits only host-authorized effects",async()=>{
+ const calls:string[]=[];let persisted:unknown[]|undefined;
+ const original={id:'card-1',list_id:'list-1',kind:'normal',title:'Old',description:'Existing',position:0,card_revision:1,mirror_source_id:'',mirror_expanded:false,start_date:null,due_date:null,recurrence:null,reminder_minutes:null,schedule_start_at:null,schedule_end_at:null,schedule_all_day:false,schedule_time_zone:null,target_board_id:null,link_url:null};
+ const db={async one<T extends Record<string,unknown>=Record<string,unknown>>(sql:string,args?:unknown[]):Promise<T|null>{if(sql.startsWith('SELECT *'))return original as unknown as T;persisted=args;return {...original,title:args?.[1],card_revision:2} as unknown as T;}};
+ const host:CardsEditHost={fail:message=>{throw new Error(message)},value:value=>String(value),optionalText:value=>String(value),optionalDate:value=>value?new Date(String(value)):null,dueDateFromTitle:()=>null,recurrenceOptions:new Set(),reminderOptions:new Set(),uuid:value=>value,validateFields:()=>{calls.push('fields')},cardBoard:async()=>{calls.push('authorize');return 'board'},listBoard:async()=> 'board',classifyTitle:async()=>({kind:'normal',targetBoardId:null,linkUrl:null}),descriptionAfterTitleEdit:(_old,description,_title,next)=>next??description,assertCardTextSafe:()=>{},activity:async()=>{calls.push('activity')},afterRevision:async()=>{calls.push('revision')}};
+ const result=await editCardWithCardsPlugin(db,host,'card-1','actor',{title:'New',expected_card_revision:1},{enqueueAutorun:false,restoreArchived:true});
+ assert.equal(result?.title,'New');assert.deepEqual(calls,['fields','authorize','activity']);assert.equal(persisted?.[16],1);assert.equal(persisted?.[17],true);
+ await editCardWithCardsPlugin(db,host,'card-1','actor',{title:'New',expected_card_revision:1});assert.equal(calls.at(-1),'revision');
+ await assert.rejects(editCardWithCardsPlugin(db,host,'card-1','actor',{expected_card_revision:0}),/Revisão esperada/);
 });

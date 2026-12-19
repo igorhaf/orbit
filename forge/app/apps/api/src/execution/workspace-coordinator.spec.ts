@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {EventEmitter} from 'node:events';
-import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,writeFile,readFile,rm,truncate} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {withWorkspaceWriteLease,currentWorkspaceWriteLease,assertWorkspaceWriteCoverage} from './workspace-coordinator';
@@ -25,4 +25,19 @@ test('guarded snapshot refuses destructive rollback without authorship and retai
 test('loss of authorization cannot be returned as successful callback completion',async()=>{
   const root=await mkdtemp(join(tmpdir(),'orbit-guard-lost-'));let owner='';
   try{await assert.rejects(()=>withWorkspaceWriteLease(fake(),request(root),async lease=>{owner=lease.owner;lease.poison('synthetic loss');return 'not successful'}),/synthetic loss/)}finally{if(owner)await rm(`/tmp/orbit-write-coordination-${process.getuid?.()}/${owner}.json`,{force:true});await rm(root,{recursive:true,force:true})}
+});
+
+
+test('coordinated scope snapshots hash large excluded sources and keep exact allowed file evidence',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'orbit-large-scope-'));let owner='';
+  try{
+    await writeFile(join(root,'large.bin'),'');await truncate(join(root,'large.bin'),105*1024*1024);
+    await writeFile(join(root,'allowed.txt'),'before');
+    await withWorkspaceWriteLease(fake(),request(root),async lease=>{
+      owner=lease.owner;const scope=await captureFileScope(root,['allowed.txt']);
+      await writeFile(join(root,'allowed.txt'),'after');assert.deepEqual(await scope(),['allowed.txt']);
+      const evidence=await scope.evidence();assert.equal(evidence.files.length,1);
+      await truncate(join(root,'large.bin'),104*1024*1024);await assert.rejects(scope,/Conflito de autoria/);
+    }).then(()=>assert.fail('perda de autoria não pode concluir'),error=>assert.match(String(error),/Conflito de autoria/));
+  }finally{if(owner)await rm(`/tmp/orbit-write-coordination-${process.getuid?.()}/${owner}.json`,{force:true});await rm(root,{recursive:true,force:true})}
 });

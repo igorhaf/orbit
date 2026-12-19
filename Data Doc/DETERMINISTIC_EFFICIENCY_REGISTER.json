@@ -378,6 +378,17 @@
       "evidence": [
         "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "cards-edit-implementation-sites",
+      "scope": "Número de implementações do fluxo genérico de edição que precisam de alteração manual nos quatro hosts, antes e depois do contrato compartilhado",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 4,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json"
+      ]
     }
   ]
 }

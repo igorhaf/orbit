@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-18T23:44:28.296531+00:00",
+  "capturedAt": "2026-12-19T00:20:43.862859+00:00",
   "baselineCommit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
-  "currentHead": "1753016409c63fa495b5a7717be0274ee52d7556",
+  "currentHead": "ba8d63ae801755a36a4ed62c0e44503cefdb2395",
   "scope": "Comparação de blobs versionados do commit inicial com arquivos relevantes atuais, incluindo itens não rastreados no checkout. A working tree inicial já continha 696 entradas, logo a diferença de blobs não permite atribuir toda alteração exclusivamente ao Goal. Estados operacionais anteriores são documentados no relatório inicial e nos recibos históricos. A classificação IMPLEMENTADO indica código identificado, não uma certificação de todas as operações.",
   "classificationSummary": {
-    "IMPLEMENTADO": 54,
-    "PARCIAL": 70
+    "IMPLEMENTADO": 61,
+    "PARCIAL": 64
   },
   "components": [
     {
@@ -23,9 +23,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 117,
-        "modified": 105,
+        "modified": 107,
         "removed": 3,
-        "unchanged": 198
+        "unchanged": 196
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -161,6 +161,7 @@
         "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
         "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
       ]
@@ -210,6 +211,7 @@
         "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
         "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
       ]
@@ -427,6 +429,7 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json",
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
         "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
@@ -484,9 +487,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 179,
-        "modified": 196,
+        "modified": 198,
         "removed": 12,
-        "unchanged": 575
+        "unchanged": 573
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -518,9 +521,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 176,
-        "modified": 218,
+        "modified": 220,
         "removed": 8,
-        "unchanged": 566
+        "unchanged": 564
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -591,9 +594,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 218,
-        "modified": 147,
+        "modified": 149,
         "removed": 5,
-        "unchanged": 311
+        "unchanged": 309
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -637,7 +640,9 @@
       },
       "status": "IMPLEMENTADO",
       "contracts": [
-        "packages/orbit-cards/src/cards.plugin.ts"
+        "packages/orbit-cards/src/cards.plugin.ts",
+        "packages/orbit-cards/src/cards-update.ts",
+        "packages/orbit-cards/src/cards-host.contract.ts"
       ],
       "observedContracts": {
         "declarations": 1,
@@ -647,7 +652,8 @@
         "plugins": 4
       },
       "evidence": [
-        "Data Doc/GOAL_004_REPORT.md"
+        "Data Doc/GOAL_004_REPORT.md",
+        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json"
       ]
     },
     {
@@ -680,7 +686,8 @@
         "plugins": 2
       },
       "evidence": [
-        "Data Doc/GOAL_004_REPORT.md"
+        "Data Doc/GOAL_004_REPORT.md",
+        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json"
       ]
     },
     {
@@ -701,7 +708,7 @@
         "removed": 0,
         "unchanged": 0
       },
-      "status": "PARCIAL",
+      "status": "IMPLEMENTADO",
       "contracts": [
         "products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts"
       ],
@@ -713,7 +720,8 @@
         "plugins": 0
       },
       "evidence": [
-        "Data Doc/GOAL_004_REPORT.md"
+        "Data Doc/GOAL_004_REPORT.md",
+        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json"
       ]
     },
     {
@@ -734,7 +742,7 @@
         "removed": 0,
         "unchanged": 0
       },
-      "status": "PARCIAL",
+      "status": "IMPLEMENTADO",
       "contracts": [
         "products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts"
       ],
@@ -746,7 +754,8 @@
         "plugins": 0
       },
       "evidence": [
-        "Data Doc/GOAL_004_REPORT.md"
+        "Data Doc/GOAL_004_REPORT.md",
+        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json"
       ]
     },
     {
@@ -1157,6 +1166,7 @@
         "Data Doc/GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
       ]
     },
@@ -1178,7 +1188,7 @@
         "removed": 0,
         "unchanged": 0
       },
-      "status": "PARCIAL",
+      "status": "IMPLEMENTADO",
       "contracts": [
         "packages/orbit-core/src/execution/operational-memory.ts",
         "packages/orbit-core/sql/migrations/160_context_manifests.sql"
@@ -1192,6 +1202,7 @@
       },
       "evidence": [
         "Data Doc/GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
       ]
     },
@@ -1925,6 +1936,7 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
       ]
     },
@@ -2110,7 +2122,43 @@
         "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
         "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "mdd",
+      "name": "Model-Driven Development",
+      "acronym": "MDD",
+      "owner": "Orbit CLI",
+      "responsibility": "Gerar plugins orientados a modelos de domínio e contratos versionados.",
+      "source": "tools/orbit/domain-model.mjs",
+      "baselineSource": "Fonte atual ausente no commit inicial",
+      "baselineFiles": 0,
+      "baselineProjectionFiles": 0,
+      "currentFiles": 1,
+      "change": "Fonte canônica introduzida desde o commit inicial",
+      "diff": {
+        "added": 1,
+        "modified": 0,
+        "removed": 0,
+        "unchanged": 0
+      },
+      "status": "IMPLEMENTADO",
+      "contracts": [
+        "tools/orbit/domain-model.mjs",
+        "tools/orbit/generate.mjs",
+        "packages/orbit-core/src/plugins/contract.ts"
+      ],
+      "observedContracts": {
+        "declarations": 0,
+        "types": 0,
+        "routes": 0,
+        "schemaDeclarations": 0,
+        "plugins": 0
+      },
+      "evidence": [
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json"
       ]
     },
     {
@@ -2187,6 +2235,7 @@
         "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
         "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json"
       ]
     },
@@ -2208,7 +2257,7 @@
         "removed": 0,
         "unchanged": 0
       },
-      "status": "PARCIAL",
+      "status": "IMPLEMENTADO",
       "contracts": [
         "packages/orbit-core/src/git/git.plugin.ts",
         "packages/orbit-core/src/git/integration-gate.ts",
@@ -2222,6 +2271,7 @@
         "plugins": 4
       },
       "evidence": [
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json"
       ]
     },
@@ -2697,9 +2747,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 141,
-        "modified": 191,
+        "modified": 193,
         "removed": 6,
-        "unchanged": 552
+        "unchanged": 550
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -2737,9 +2787,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 272,
-        "modified": 188,
+        "modified": 190,
         "removed": 9,
-        "unchanged": 492
+        "unchanged": 490
       },
       "status": "IMPLEMENTADO",
       "contracts": [
@@ -2949,9 +2999,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 123,
-        "modified": 139,
+        "modified": 141,
         "removed": 4,
-        "unchanged": 233
+        "unchanged": 231
       },
       "status": "PARCIAL",
       "contracts": [
@@ -2983,9 +3033,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 111,
-        "modified": 129,
+        "modified": 131,
         "removed": 3,
-        "unchanged": 251
+        "unchanged": 249
       },
       "status": "PARCIAL",
       "contracts": [
@@ -3050,9 +3100,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 134,
-        "modified": 129,
+        "modified": 131,
         "removed": 8,
-        "unchanged": 252
+        "unchanged": 250
       },
       "status": "PARCIAL",
       "contracts": [
@@ -3554,9 +3604,9 @@
       "change": "Fonte alterada desde o commit inicial",
       "diff": {
         "added": 134,
-        "modified": 129,
+        "modified": 131,
         "removed": 8,
-        "unchanged": 252
+        "unchanged": 250
       },
       "status": "PARCIAL",
       "contracts": [
@@ -3934,7 +3984,7 @@
         "removed": 0,
         "unchanged": 0
       },
-      "status": "PARCIAL",
+      "status": "IMPLEMENTADO",
       "contracts": [
         "products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts"
       ],
@@ -3946,6 +3996,7 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json",
         "Data Doc/ENVIRONMENT_RECONCILIATION_2026-12-17.md"
       ]
     },
@@ -3967,7 +4018,7 @@
         "removed": 0,
         "unchanged": 0
       },
-      "status": "PARCIAL",
+      "status": "IMPLEMENTADO",
       "contracts": [
         "products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts"
       ],
@@ -3979,6 +4030,7 @@
         "plugins": 0
       },
       "evidence": [
+        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json",
         "Data Doc/ENVIRONMENT_RECONCILIATION_2026-12-17.md"
       ]
     },
