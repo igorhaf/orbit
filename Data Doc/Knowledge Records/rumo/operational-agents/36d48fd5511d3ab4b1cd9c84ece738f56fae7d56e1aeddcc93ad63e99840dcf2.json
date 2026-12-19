@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "rumo",
+  "key": "operational-agents",
+  "revision": 6,
+  "previousDigest": "afcd6e89455a3f8a58fe6720f3ccd4c5317fdcd572e244fe86c6dbf1785948a6",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T14:44:00.173Z",
+  "contentHash": "76a99ff9f01dce770f5d05338f85582e807d40d8f7aae8089f1187ba5dbc2068",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-ai-contracts-rumo-operational-agents",
+    "mode": "implementation",
+    "reviewFingerprint": "1641e24c7e8868e5fe67274858552047e64e6916ea2a4caccceaeb8fb3ae4074",
+    "reviewedAt": "2026-12-19T14:44:00.094Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "940b8819b4507cfe9418150a3c953fe1e446595febadef04b3dca93d6ffadc6e",
+    "requirementsHash": "04575c359f2db79368ac4799f893b6018410905984ce7fb925af47a2464bf9ce",
+    "acceptanceHash": "cda5deee59a080fd15092b03d2b978dd436be6b0a9e46b647b6ad674c0b05ad2",
+    "limitationsHash": "f3af6143f1d5a2b51371f0137aeb13813cbf25c999380a8e288d2a6db9888d8d",
+    "checks": [
+      {
+        "id": "3eea5f11-c37f-48ce-bc7d-4af1646e33cd",
+        "evidenceHash": "737f1041207675050955ca9644629b51bbe917697adb663b0ee8c070c8364ac5",
+        "executedAt": "2026-12-19T14:44:00.086Z",
+        "sourceFingerprint": "bd20bf3b51458c39a53b397f1822b9821f852e1107584dc803c1847510f96559",
+        "status": "passed"
+      }
+    ],
+    "commit": "e0eabb566eac28f60a7282548824cf08d0489fd2",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-prompts/sql/migrations/322_operational_agent_domain_events.sql",
+      "hash": "26d8bbd32ed670d186c946f201e47834c14de4cd6c2c2700b5cc3202a2a0c6e4",
+      "previousHash": "26d8bbd32ed670d186c946f201e47834c14de4cd6c2c2700b5cc3202a2a0c6e4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/assistant-engine.ts",
+      "hash": "7198a36b7dd544b7ed9154666d1b7a8db9252ae90d866f14506fadb6c6b8c0b2",
+      "previousHash": "7198a36b7dd544b7ed9154666d1b7a8db9252ae90d866f14506fadb6c6b8c0b2",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/operational-agent-events.ts",
+      "hash": "0274e131aec0d104acab8c9f9d9e030db115d4b8f9f71a1797b14d84a3d2a485",
+      "previousHash": "0274e131aec0d104acab8c9f9d9e030db115d4b8f9f71a1797b14d84a3d2a485",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/operational-agents.ts",
+      "hash": "a2f8070048a9bd5d2923f815b3f23aa2bff136bec342c15cc34b6848b123aafd",
+      "previousHash": "1bfe9bfe5a6481fe4f4c6c4333d6bfebdfbca9e53fea52963f50605d6ee356f5",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-ui/src/components/operational-agent-configurator.tsx",
+      "hash": "16ecf98d62d25e1fb1642e4c56718107b2adf6b723a387fec26f9cc5c8d2b093",
+      "previousHash": "2dcc07f6824e76f9341fd2057b58b09d77823f4ac11172eac70f98f55c002edc",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/321_rumo_operational_agent_binding.sql",
+      "hash": "b5be4a80a32d4c7779d889a361575e37fc25ec7d9f833615714ce3a47f288f04",
+      "previousHash": "b5be4a80a32d4c7779d889a361575e37fc25ec7d9f833615714ce3a47f288f04",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.plugin.ts",
+      "hash": "ec44f059b96ea7363a111d21b4d26bf7db1cd4bf7d57fad7ff8ae75f1331cb02",
+      "previousHash": "ec44f059b96ea7363a111d21b4d26bf7db1cd4bf7d57fad7ff8ae75f1331cb02",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
+      "hash": "d2bcf3111be1d7f5104ec7e6e17b8bd59346f38ef583c631dd601d045314cf37",
+      "previousHash": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-operational-events.ts",
+      "hash": "11f2471d9c3c302ed5a2e3c183ca8f178d1f55fc836ee89176691fed3dba136d",
+      "previousHash": "11f2471d9c3c302ed5a2e3c183ca8f178d1f55fc836ee89176691fed3dba136d",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts",
+      "hash": "323ac737dcb07a0deb63e68a56c0f662b5f63a4bd87dd9f5d3bb385e457ab419",
+      "previousHash": "323ac737dcb07a0deb63e68a56c0f662b5f63a4bd87dd9f5d3bb385e457ab419",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/web/app/assistant/agent-configurator.tsx",
+      "hash": "cdbbf8b59d73a9b1b53bf1cba1629217083f87e8f9bf5596dc4d7b7ff3d2133a",
+      "previousHash": "cdbbf8b59d73a9b1b53bf1cba1629217083f87e8f9bf5596dc4d7b7ff3d2133a",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/web/app/assistant/page.tsx",
+      "hash": "21fd5a62fb313bef47619fda329f3d431007ebd6436e18cf95f5318f50317797",
+      "previousHash": "16130bb7688f8c85bd2d4dbd6db13a9ca12c61c6ea4f7259bfc6cd54b4ce2f0c",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_AI_PORTS_EVIDENCE.json",
+      "hash": "a7c4ba7a7f1d1ad7062636cb7225ac5560d695e3b433de739cd199bc8ba61390"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+      "hash": "55511a9874024d056c5b046edb1b9dadc2501b17ee6ae85016109463f7cc5120"
+    },
+    {
+      "path": "Data Doc/GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json",
+      "hash": "5c1cb8930d83573eb41627c357ef8480b520f31d693a017cf61e5216d42d3640"
+    }
+  ],
+  "statements": [
+    "Agentes operacionais do Rumo conservam configuração por conta, tipo, permissões, gatilhos e cadeia linear. O assistente registra histórico e reserva de solicitações por chave idempotente. A interface inicializa o rascunho no diálogo e a chave de execução usa aleatoriedade do navegador, preservando retries. As provas de eventos, execução e orçamento anteriores são mantidas e os testes de integração Rumo passaram no recorte anterior à correção de UI.",
+    "O plano de orçamento captura a etapa utilizada pelas execuções técnicas, turnos de prompts e agentes operacionais. Limites específicos só restringem os limites globais, e o histórico acumulado e os recibos sem medição conservam sua autoridade. A prova focal verifica bloqueio, compatibilidade histórica e estágio do recibo.",
+    "O configurador de agentes e a página do assistente do Rumo usam imports diretos de contrato e transporte. A lógica local e os símbolos importados foram preservados por AST e a suíte Web passou.",
+    "Agentes operacionais recebem UntrustedTextAssistance, com catálogo, disponibilidade e geração de texto. O assistente do Rumo injeta AI_TEXT, com catálogo e geração de texto.",
+    "A revisão 5 (afcd6e89455a3f8a58fe6720f3ccd4c5317fdcd572e244fe86c6dbf1785948a6) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "36d48fd5511d3ab4b1cd9c84ece738f56fae7d56e1aeddcc93ad63e99840dcf2"
+}

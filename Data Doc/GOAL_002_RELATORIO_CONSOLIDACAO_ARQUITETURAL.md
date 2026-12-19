@@ -1469,3 +1469,10 @@ Base `5ef5efa7`. Evidências em [GOAL_001_DISPATCH_EVIDENCE.json](GOAL_001_DISPA
 Core 1.19.213 removeu os imports de sistema de arquivos e do adaptador Google no serviço de backup. A consulta de opções passou de quatro leituras para duas em fixture de resultado idêntico. O PSR reconheceu 46 revisões e o OAM retornou disponível. A medição cobre a amostra local e a validação externa continua pendente.
 
 Base `4b596485`. [Evidências](GOAL_001_BACKUP_PORTS_EVIDENCE.json).
+
+
+### GOAL 001 · Contratos públicos de IA
+
+As arestas de importação de produção para módulos internos de IA caíram de 78 para 56. A contagem inclui referências de tipos. O recorte ainda tem vínculos de composição e adaptadores. A inspeção V33 observou o OAM, as quatro APIs e os catálogos autenticados. Os frontends de Gastro e Rumo não estavam disponíveis na sonda local.
+
+[Evidências de validação](GOAL_001_AI_PORTS_EVIDENCE.json)

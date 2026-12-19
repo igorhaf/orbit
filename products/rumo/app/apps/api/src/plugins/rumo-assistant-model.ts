@@ -1,9 +1,9 @@
-import type { CodexModelOption } from "./ai/codex-provider";
+import type { ModelCatalogOption } from "./ai-port";
 
 export type AssistantModelChoice = { model: string; effort: string; source: "preferred" | "provider_default" | "provider_available" };
 
 /** Selects only models and efforts reported by the active provider. */
-export function resolveAssistantModel(models: readonly CodexModelOption[], preferredModel = "gpt-6-luna", preferredEffort = "low"): AssistantModelChoice {
+export function resolveAssistantModel(models: readonly ModelCatalogOption[], preferredModel = "gpt-6-luna", preferredEffort = "low"): AssistantModelChoice {
   const available = models.filter(model => model.id && model.reasoningEfforts.length > 0);
   if (!available.length) throw new Error("O provedor não informou modelos utilizáveis para o assistente.");
   const preferred = available.find(model => model.id === preferredModel);

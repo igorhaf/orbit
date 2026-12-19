@@ -3,7 +3,7 @@ import {createHmac,timingSafeEqual} from 'node:crypto';
 import {Request} from 'express';
 import {Db} from '../../db';
 import {FeaturesService} from '../../features';
-import {CodexAiService} from '../ai/codex-provider';
+import {AI_TEXT, type TextAssistance} from '../ai-port';
 import {SecretVault} from '../../secrets';
 import {PluginRegistry} from '../../execution/registries';
 import {PluginDefinition} from '../contract';
@@ -32,7 +32,7 @@ export const metaWhatsAppAssistantPlugin:PluginDefinition={
 @Controller()
 export class MetaWhatsAppAssistantService implements OnModuleInit,OnModuleDestroy {
  private logger=new Logger('MetaWhatsAppAssistant');private timer?:NodeJS.Timeout;private cleanupTimer?:NodeJS.Timeout;private running=false;
- constructor(@Inject(Db) private db:Db,@Inject(SecretVault) private vault:SecretVault,@Inject(CodexAiService) private ai:CodexAiService,@Inject(PluginRegistry) private plugins:PluginRegistry,@Inject(FeaturesService) private features:FeaturesService,@Inject(META_WHATSAPP_OPERATIONS) private operations:MetaWhatsAppOperations){}
+ constructor(@Inject(Db) private db:Db,@Inject(SecretVault) private vault:SecretVault,@Inject(AI_TEXT) private ai:TextAssistance,@Inject(PluginRegistry) private plugins:PluginRegistry,@Inject(FeaturesService) private features:FeaturesService,@Inject(META_WHATSAPP_OPERATIONS) private operations:MetaWhatsAppOperations){}
  onModuleInit(){void this.db.query("UPDATE meta_whatsapp_inbox SET state='failed',updated_at=now() WHERE state='processing'; UPDATE meta_whatsapp_reminders SET state='failed' WHERE state='sending'").catch(()=>undefined);this.timer=setInterval(()=>{void this.drain().catch(()=>undefined);void this.sendDueReminders().catch(()=>undefined)},5000);this.timer.unref();this.cleanupTimer=setInterval(()=>void this.db.query("DELETE FROM meta_whatsapp_conversation WHERE created_at < now()-interval '90 days'; DELETE FROM meta_whatsapp_inbox WHERE received_at < now()-interval '90 days' AND state IN ('processed','failed')").catch(()=>undefined),24*3600000);this.cleanupTimer.unref()}
  onModuleDestroy(){if(this.timer)clearInterval(this.timer);if(this.cleanupTimer)clearInterval(this.cleanupTimer)}
  enabled(){return this.plugins.isEnabled(PLUGIN_ID)}

@@ -14,7 +14,7 @@ import {redact} from '../../execution/security';
 import {CardExecutionService} from '../../execution/execution.service';
 import {WorkspaceRunInput,validateWorkspaceRunInput} from '../../execution/workspace-run-repository';
 import {authorizeWorkspaceRun,resolveForgeRunActor} from '../../execution/forge-run-service-client';
-import {CodexAiService} from '../ai/codex-provider';
+import {AI_UNTRUSTED_TEXT, type UntrustedTextAssistance} from '../ai-port';
 import {persistAiActivityEvent} from '../ai/activity-repository';
 import {PlanningBudget,emptyPlanningTotal,interactivePlanningHistory,planningReference,storedPlanningTotal,type PlanningHistoryRow} from './planning-budget';
 import {validateFacetProposalContent} from '../card-facet-proposals';
@@ -88,7 +88,7 @@ function validateDevelopmentProposal(value:unknown,cards:ReconciliationCard[]):P
 export class CodexIdeService implements OnModuleDestroy{
  private connections=new Map<string,Promise<Connection>>();
  private cleanup=setInterval(()=>{for(const [user,pending]of this.connections)void pending.then(c=>{if(!this.plugins.isEnabled('ai')||(Date.now()-c.touched>30*60_000&&!c.active.size)){c.rpc.close();this.connections.delete(user)}}).catch(()=>undefined)},5_000);
- constructor(@Inject(Db)private db:Db,@Inject(AccessService)private access:AccessService,@Inject(PluginRegistry)private plugins:PluginRegistry,@Inject(ProjectRegistry)private projects:ProjectRegistry,@Inject(CardExecutionService)private executions:CardExecutionService,@Inject(CodexAiService)private codex:CodexAiService){this.cleanup.unref()}
+ constructor(@Inject(Db)private db:Db,@Inject(AccessService)private access:AccessService,@Inject(PluginRegistry)private plugins:PluginRegistry,@Inject(ProjectRegistry)private projects:ProjectRegistry,@Inject(CardExecutionService)private executions:CardExecutionService,@Inject(AI_UNTRUSTED_TEXT)private codex:UntrustedTextAssistance){this.cleanup.unref()}
  async onModuleDestroy(){clearInterval(this.cleanup);for(const pending of this.connections.values())try{(await pending).rpc.close()}catch{/* already closed */}}
  async sessions(user:string){const row=await this.db.one<{sessions:Record<string,Session>}>('SELECT preferences->\'forgePlanningSessions\' AS sessions FROM users WHERE id=$1',[user]);return Object.values(row?.sessions||{}).sort((a,b)=>b.createdAt.localeCompare(a.createdAt))}
  async owner(user:string,id:string){const session=(await this.sessions(user)).find(s=>s.id===id);if(!session)fail('Conversa não encontrada.',404);await this.projects.get(session!.projectId,user);return session!}

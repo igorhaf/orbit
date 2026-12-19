@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "deterministic-coverage-planning",
+  "revision": 29,
+  "previousDigest": "01c87a8a69cae5d5c7c29f1afd4655cf34869d3372681c7dfe3090970b252cf8",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T14:44:03.560Z",
+  "contentHash": "a08ccce5ead7b2889bcaa9089e61570bdc55b1d854eb1217cf1794331d5b538c",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-ai-contracts-shared-deterministic-coverage-planning",
+    "mode": "implementation",
+    "reviewFingerprint": "e24932602223a44a232a810fda300fbccd192bcf4e37df5d104554185343dc26",
+    "reviewedAt": "2026-12-19T14:44:03.409Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "940b8819b4507cfe9418150a3c953fe1e446595febadef04b3dca93d6ffadc6e",
+    "requirementsHash": "68cf086df5aefbc9a6354a2619b06e19f1bb3082558030d63a025e11b3dbae8d",
+    "acceptanceHash": "cda5deee59a080fd15092b03d2b978dd436be6b0a9e46b647b6ad674c0b05ad2",
+    "limitationsHash": "f3af6143f1d5a2b51371f0137aeb13813cbf25c999380a8e288d2a6db9888d8d",
+    "checks": [
+      {
+        "id": "83fe49dd-cb26-423c-b9ed-18e074d089af",
+        "evidenceHash": "0125b2ffef6c28bff71e3dfc2ac4cdb3eec5ba711eea7ccbc05d3fe0db959f15",
+        "executedAt": "2026-12-19T14:44:03.397Z",
+        "sourceFingerprint": "644238f592c50bc91e2e482e511effc88f0191d50d1047eb17298f79ecd30bb6",
+        "status": "passed"
+      }
+    ],
+    "commit": "e0eabb566eac28f60a7282548824cf08d0489fd2",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "3bd3ea36d1d9406c2cfc61ae2edf786e6fb46ee8fd7161f4106c735c1d969edb",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "hash": "775afcd92eaaf6cf19479d485bcf60d656aba1292274864855bf5f5d207d13cf",
+      "previousHash": "111e21e2d27a5eb053a6fbb1ed257700fc818d432bddb43fe60098cea0706687",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/dependency-cycles.mjs",
+      "hash": "ee42b1ed69d263f3ae2f3728619d9a3192aedcbe7a3e0468bf673955d3765513",
+      "previousHash": "f16058f5077df53eb06912b9e12e60afc72fba1771a90e47f3f739bfadeaed9d",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/plan.mjs",
+      "hash": "e0d07bb207ffe4010bc92e715006f21c425f8ab90c4fe69171e54fe704b56bfb",
+      "previousHash": "04dffcbfdffa88bcce8991996974e90f96169b4aa711a4ffb3d3fff87150d513",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/regression.mjs",
+      "hash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "previousHash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/workflow.mjs",
+      "hash": "91ef6a92639b7f5f7f4f5e4eb061f29c1d1cedcba50d699c6c549ed8faf799f2",
+      "previousHash": "c3768a1b46e5c3437c6f2ec5cdb978c99f94cf453676b19f6c20dd2b93605d84",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json",
+      "hash": "7f9b672fc3659319cc76927fac3284ac048822bd79c68e13330afd0eba5ed1f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_AI_PORTS_EVIDENCE.json",
+      "hash": "a7c4ba7a7f1d1ad7062636cb7225ac5560d695e3b433de739cd199bc8ba61390"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURE_CURRENT_RELEASE_RECEIPT.json",
+      "hash": "84c70a6615dcc635dfd738838c206dfd94452945b32215e03155fdbc122104ca"
+    },
+    {
+      "path": "Data Doc/GOAL_001_BACKUP_PORTS_EVIDENCE.json",
+      "hash": "1d5bbc509f887f7b1dd035ad64b5636c38a8070b48b90df9897e18a38ad8c082"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMMAND_RESOURCE_EVIDENCE.json",
+      "hash": "660657c3d36be82e7d2a052654bd6097b210fa9ec7fd122c17898c2358373f89"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMPUTED_DEPENDENCY_EVIDENCE.json",
+      "hash": "644ac3a85017857b687e1ba2cb244bc28ec04f01bf9f2943515e06473bbfc201"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json",
+      "hash": "ab30b9fd14de5c6a80ffd0c0cbe115c871e48ef92dc826fd221292876e4fa98c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+      "hash": "7d5acd7f67d7cb1c8363deb1f656790f92f2b27062a45c28ced694ce08c3ff8b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
+      "hash": "865f7f1d421b7e7dabb18f21f6d5b29c50c3a6ea7548e239e079cfad7717c42d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DISPATCH_EVIDENCE.json",
+      "hash": "cbf19eb3d8cf8e5e9911b702a765da780168236936c668a0883d3b9276844e1e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json",
+      "hash": "bf762861a68636c981e1f50936edb4ef9b02fed61840639837b037661e90c811"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json",
+      "hash": "03e191f5703f13b7a03e7cf800dd344001971984c86acf087193a5be930a7743"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
+      "hash": "0836caa114deee7212dbe34f0ac4c80232eafe74f41fd20ddc18f8ce89b5eba2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json",
+      "hash": "fad6045a364f82e97e6440ae30bfdb0a46f32b58966b2fac1ea7d0a39ee5ad93"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json",
+      "hash": "1cc2bf8e4251c2ee3479809b20f0c08d960a47c6ab99c9b167ab42e59ce2f46e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json",
+      "hash": "eebd532a08983dd91e4b25900e47e43ef7de5afd1d382b9c4f61812f03cce239"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json",
+      "hash": "9842237d5b7e246cf9d3826467264e54e32048cc5f16acbbe5e683521714e68b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_QUEUE_EVIDENCE.json",
+      "hash": "50ee6c4ab57092a8d2297c9b0b293ac82f5701e9e7e5b06b22fa74300b52bdba"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json",
+      "hash": "2bfb40ea57409e048dc52d889f6a39998debd8813494b34279ab9ec87d1c457a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json",
+      "hash": "c048c447b06b2a70c397f3065ab6f55658893c1ca73a50fd4bb58ab1a2728395"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+      "hash": "5f5869b1aee152f1b3a28ec0e2f43db081335dad74441e46c3950b7907534b9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json",
+      "hash": "08887d861bbac041e4d4e46d0a12700f7b8d5f78306f15e0fdbc12b1b37c8225"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_DIFF_EVIDENCE.json",
+      "hash": "80905dc4c72ee90e21d0a5e584eb4dd6df379abfa445be144bc5a1367dcfa20b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json",
+      "hash": "5c1cb8930d83573eb41627c357ef8480b520f31d693a017cf61e5216d42d3640"
+    }
+  ],
+  "statements": [
+    "O CLI agrupa requisitos por classificação revisada, preserva os identificadores, recalcula a cobertura e separa revisão humana de ações determinísticas. O workflow pode executar planejamento e eficiência somente leitura respeitando escopo. A regressão permanente fornece plano e recibos de testes sequenciais em ambiente PostgreSQL descartável.",
+    "A descoberta estrutural agora inclui o gate de ciclos e a classificação das arestas por fonte, reutilizando análises de projeções byte a byte. A seleção focal dos retestes conserva a evidência da regressão original. Uma implementação de aplicação compartilhada substitui quatro composições idênticas de fontes e blocos. Classificação atual 2888 de 4243 nós, 1355 fontes físicas em 426 grupos ainda sem papel. Os gates passaram.",
+    "A regressão preserva recibos por etapa e expõe somente identificadores limitados e saneados de testes falhos. O gate identifica dependências proibidas mesmo sem ciclo. O primeiro pipeline remoto executou 38 etapas aprovadas e uma falha de tooling, permitindo diagnóstico rastreável. O scaffold referencia Core 1.19.213. O verificador identifica GoogleCredentials como adaptador e valida o formato das evidências históricas. O inventário classificou 2.997 das 4.309 fontes.",
+    "O planejamento de cobertura passou a ser uma ação estruturada do LTE autorizada, e sua execução remota no Card produziu resposta de cobertura sem modelo. O CLI oferece a leitura operacional do DSR com --live-health. A cobertura principal continua em 56/67, 104 sub-requisitos validados; a evidência de ciclo de vida amplia os requisitos 42 e 43 sem declarar sua conclusão.",
+    "A classificação de camada usa revisão explícita, convenções de view/controller, testes e ferramentas; a fonte não classificada permanece visível. O CI com o último checkpoint publicado aprovou 39 etapas. Em 177 arquivos reais, 37 pares distintos de fonte foram analisados. A fila de 1042 implementações a revisar reúne 221 grupos únicos; cobertura principal continua 56/67, sem declarar conclusão do requisito 32.",
+    "O planejamento de cobertura recebe escopo principal ou subetapas, conserva a autorização de leitura e processo e retorna contagens separadas. O broker confirmou 67 requisitos principais e 104 subetapas. A execução técnica de ferramentas permite medir recursos por comando, com cobertura principal ainda em 56/67 e restante de instrumentação listado nos requisitos 42/43.",
+    "O inventário ampliado reconhece migrations SQL como infraestrutura pela declaração de diretório e cinco módulos canônicos foram revisados. São 2.550 de 4.100 nós classificados, com 1.550 ainda mistos ou sem papel; os gates de ciclos e fronteiras declaradas estão aprovados. O inventário classifica 2.992 de 4.309 fontes e reusa uma árvore por conteúdo e extensão na inspeção de tipos e reexportações. Ciclos e fronteiras classificados passaram.",
+    "O inventário identifica módulos exclusivamente de tipos e agrupa 1.495 ocorrências sem papel identificado em 453 grupos de responsabilidade por projeção verificada (69,7% menos locais de revisão). A ferramenta local retorna o grupo dentro do escopo autorizado; o papel das implementações mistas requer avaliação. O inventário classifica a composição Nest da IA como adaptador, a seleção de modelo do Rumo como domínio e a assistência OLX como aplicação. As regras de ciclos e fronteiras seguem ativas.",
+    "O planejador de revisão OKE agrupa fontes obsoletas por caminho e hashes esperados/observados, mantém versões de referência distintas e retorna apenas metadados. Na observação equivalem 45 referências a 11 revisões de fonte e 775.710 bytes de inventário a 18.145 bytes de plano integral. A ação foi executada por Card técnico sem modelo, com recibo OAM observado e configuração da fixture restaurada.",
+    "O CLI preserva os 23 comandos e 18 módulos, com carregadores preguiçosos de importações literais reconhecidas pelo analisador; 18 arestas foram acrescentadas e os gates de ciclos e fronteiras passaram. A ação de planejamento mantém a chamada preguiçosa literal. A configuração genérica de Prompts foi conciliada. Requisito 46 permanece parcial pela homologação externa. Inventário 2955/4309 classificados, sem ciclos e violações.",
+    "O inventário identificou 2.598 de 4.120 nós com responsabilidade, zero ciclos e violações. Duas fontes UI foram revisadas como apresentação e os módulos puros têm diretório de domínio. As fachadas mistas permanecem sob revisão. Observabilidade 42/43 avança nos recibos de transporte e seus filtros; 57/67 requisitos principais permanecem validados, 104/104 sub-requisitos e 22/22 fluxos. Inventário 2915/4274 fontes classificadas, 1359 em 426 grupos.",
+    "O Context Compactor preserva material obrigatório e seleções já entregues, preenchendo a capacidade restante com recortes lexicais e ranqueamento semântico autorizado de trechos literais. A prova com modelo local real reduziu um bloco de 955 para 181 bytes estimados; a captura é reaplicada sem novas consultas ao provedor. A telemetria do manifesto persiste oito contadores de volume e método, com escopo filtrado. O requisito 21 foi validado e a cobertura principal avançou para 55/67.",
+    "O novo recorte de fila é verificável por contagem executável, contratos, SQL descartável e testes unitários. A cobertura principal permanece 55/67 e os 104 sub-requisitos mantêm cobertura registrada. A orientação gerenciada é sequencial e registrada; a cobertura principal permanece 56/67, 104 sub-requisitos validados, com colaboração local comprovada e provedor externo pendente.",
+    "A detecção de cobertura do OAM agora distingue histórico global e cache do banco. O requisito 42 avança com retenção de 30 dias, porém as lacunas de atribuição por operação e outras fontes mantêm 42 e 43 parciais. O inventário revisado agrupa 1355 fontes físicas sem papel em 426 conjuntos distintos, e cinco encaminhadores puros herdam uma responsabilidade uniforme comprovada. Gates passam com cobertura ainda parcial.",
+    "A prova normativa e o PostgreSQL completaram o requisito principal 9, elevando a cobertura para 56/67. O DA classifica constructos e sinaliza implementações inconclusivas; o efeito funcional complexo ainda requer validação. Requisito 49 validado pelo escopo de contratos e fixtures previsto originalmente, com limites de autenticação externa registrados. 57 de 67 requisitos principais, 104 de 104 sub-requisitos e 22 de 22 fluxos. Inventário 2903/4262 classificados.",
+    "A revisão 28 (01c87a8a69cae5d5c7c29f1afd4655cf34869d3372681c7dfe3090970b252cf8) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "280cfdbdfd95aa66aecdb32d9d123eb4ecf3f79f878a3700026c9b87776fa56f"
+}

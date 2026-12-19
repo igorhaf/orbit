@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.213. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.214. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -57,7 +57,7 @@ Interfaces declaradas Imagens do site Adope /site?section=assets.
 ## ai · Inteligência artificial
 
 Versão 1.0.0 · active. Assistência de texto, diálogo, busca semântica e execução com provedores de IA.
-Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/ai/ai.plugin.ts:21.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/ai/ai.plugin.ts:49.
 Capacidades Configurações e filas de IA (ai.settings) [ai.read, queues.read, queues.write]; Assistência de IA (ai.assistance) [ai.write].
 Ações Gerar resposta de IA (complete) [ai.write].
 Interfaces declaradas Assistente de IA.

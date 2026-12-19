@@ -1,6 +1,6 @@
 # Catálogo funcional · prod
 
-Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.213. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.214. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/prod/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -9,7 +9,7 @@ Capacidades de plataforma por família de rota observada: access (42), account (
 ## ai · Inteligência artificial
 
 Versão 1.0.0 · active. Assistência de texto, diálogo, busca semântica e execução com provedores de IA.
-Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/ai/ai.plugin.ts:21.
+Dependências nenhuma declarada.  Fonte workspace/app/apps/api/src/plugins/ai/ai.plugin.ts:49.
 Capacidades Configurações e filas de IA (ai.settings) [ai.read, queues.read, queues.write]; Assistência de IA (ai.assistance) [ai.write].
 Ações Gerar resposta de IA (complete) [ai.write].
 Interfaces declaradas Assistente de IA.

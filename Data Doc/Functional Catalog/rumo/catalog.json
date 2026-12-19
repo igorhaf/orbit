@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "4b596485aca2c6c347eca3bbc0a1a787d07475e5",
-  "coreSourceVersion": "1.19.213",
+  "sourceCommit": "e0eabb566eac28f60a7282548824cf08d0489fd2",
+  "coreSourceVersion": "1.19.214",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -224,8 +224,8 @@
       },
       "source": {
         "path": "products/rumo/app/apps/api/src/plugins/ai/ai.plugin.ts",
-        "line": 21,
-        "sha256": "08ca8ab2a304466c8424fe81bae703c526b1fae38e42f8f3b077bd26b79ebbc0"
+        "line": 49,
+        "sha256": "fc5beaa484fabb7ad94b8ba1b5bdd31c89a5295e7fd7389b9a798cefa5acd328"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -2472,7 +2472,7 @@
       "source": {
         "path": "products/rumo/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
         "line": 23,
-        "sha256": "4f5955626b21ce0a1857f7aa9c24f154e8d5611eb0de95f47213bf6a4bced7c7"
+        "sha256": "8922ea2512521a52adbee8fb6cd74824e7a34cbaaccd70107853a1c5d1c35e4a"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -5705,7 +5705,7 @@
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
           "line": 195,
-          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29",
+          "sha256": "d2bcf3111be1d7f5104ec7e6e17b8bd59346f38ef583c631dd601d045314cf37",
           "status": "current"
         }
       ],
@@ -5774,13 +5774,13 @@
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts",
           "line": 54,
-          "sha256": "8562c87d454362ddf631a53dd3328582e64053f70cb316854547e0e127bab55a",
+          "sha256": "b22af6cd0ea99a9826a78376e4d3ee9d2eb29383699851f52b77ac288e6539eb",
           "status": "current"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts",
           "line": 103,
-          "sha256": "8562c87d454362ddf631a53dd3328582e64053f70cb316854547e0e127bab55a",
+          "sha256": "b22af6cd0ea99a9826a78376e4d3ee9d2eb29383699851f52b77ac288e6539eb",
           "status": "current"
         }
       ],
@@ -5798,19 +5798,19 @@
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
           "line": 42,
-          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29",
+          "sha256": "d2bcf3111be1d7f5104ec7e6e17b8bd59346f38ef583c631dd601d045314cf37",
           "status": "current"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
           "line": 44,
-          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29",
+          "sha256": "d2bcf3111be1d7f5104ec7e6e17b8bd59346f38ef583c631dd601d045314cf37",
           "status": "current"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
           "line": 146,
-          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29",
+          "sha256": "d2bcf3111be1d7f5104ec7e6e17b8bd59346f38ef583c631dd601d045314cf37",
           "status": "current"
         }
       ],
@@ -5975,7 +5975,7 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 172,
-          "sha256": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd",
+          "sha256": "affbff0d8a6fbeb3b363266d8be19a3e6e8ba6c7b2790061afd73d6e4a5214a3",
           "status": "current"
         },
         {
@@ -6016,13 +6016,13 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 173,
-          "sha256": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd",
+          "sha256": "affbff0d8a6fbeb3b363266d8be19a3e6e8ba6c7b2790061afd73d6e4a5214a3",
           "status": "current"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
           "line": 19,
-          "sha256": "5e792ccd10338086e3afbbbb2bfd2b46c12ca9ce319db5556f4d0b6fc1c876df",
+          "sha256": "901501a2c2863531bb0cb6b71284d7cfb76106995585084c80c91f511bbb7aaa",
           "status": "current"
         }
       ],
@@ -6050,13 +6050,13 @@
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "line": 80,
-          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd",
+          "sha256": "b1948d34426ac38cd646eaf6e0f371f1ac33bc9e2de99657a84e9b7ca59f2a7d",
           "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "line": 119,
-          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd",
+          "sha256": "b1948d34426ac38cd646eaf6e0f371f1ac33bc9e2de99657a84e9b7ca59f2a7d",
           "status": "current"
         },
         {
@@ -6098,6 +6098,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "e1c544a99cb105e0dcddaedf57a0f3ed88b24a730a1523d602fd28f1de6324e6",
-  "capturedAt": "2026-12-19T09:52:47.139Z"
+  "fingerprint": "8cb2e8b7cf9fa25aafe454a4cb6db1011c5c950ac1a9f3ba32d6a3e8c4342f63",
+  "capturedAt": "2026-12-19T10:07:21.041Z"
 }

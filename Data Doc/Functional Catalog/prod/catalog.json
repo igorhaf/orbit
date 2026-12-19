@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "prod",
   "directory": "Data Doc/Functional Catalog/prod",
-  "sourceCommit": "4b596485aca2c6c347eca3bbc0a1a787d07475e5",
-  "coreSourceVersion": "1.19.213",
+  "sourceCommit": "e0eabb566eac28f60a7282548824cf08d0489fd2",
+  "coreSourceVersion": "1.19.214",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -223,8 +223,8 @@
       },
       "source": {
         "path": "workspace/app/apps/api/src/plugins/ai/ai.plugin.ts",
-        "line": 21,
-        "sha256": "08ca8ab2a304466c8424fe81bae703c526b1fae38e42f8f3b077bd26b79ebbc0"
+        "line": 49,
+        "sha256": "fc5beaa484fabb7ad94b8ba1b5bdd31c89a5295e7fd7389b9a798cefa5acd328"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -6187,7 +6187,7 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 172,
-          "sha256": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd",
+          "sha256": "affbff0d8a6fbeb3b363266d8be19a3e6e8ba6c7b2790061afd73d6e4a5214a3",
           "status": "current"
         },
         {
@@ -6327,19 +6327,19 @@
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "line": 80,
-          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd",
+          "sha256": "b1948d34426ac38cd646eaf6e0f371f1ac33bc9e2de99657a84e9b7ca59f2a7d",
           "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "line": 119,
-          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd",
+          "sha256": "b1948d34426ac38cd646eaf6e0f371f1ac33bc9e2de99657a84e9b7ca59f2a7d",
           "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
           "line": 196,
-          "sha256": "cc60d4da2743908fa22529734b2bb0d3165e0ceaf6bfe98e66359948779149ef",
+          "sha256": "f7d386101c0a60523626744f56fd3dd2da6e3e97e20d43e969d8469bf0439a95",
           "status": "current"
         },
         {
@@ -6352,6 +6352,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "392e9cbbf3c87da5c9c61dc48916b608819b046d74a1766fa308e14c7fb28569",
-  "capturedAt": "2026-12-19T09:52:45.804Z"
+  "fingerprint": "0418cd81f1b244b340906642960bf6cedb766efc059b08d548ddfba10ced83d5",
+  "capturedAt": "2026-12-19T10:07:20.960Z"
 }

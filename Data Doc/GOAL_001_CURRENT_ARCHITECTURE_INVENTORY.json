@@ -8,11 +8,11 @@
     "parsed": 808,
     "reused": 1879
   },
-  "sourceFingerprint": "e2d7daa472cc7a5e1051c9522954591a7c2e20209085a863503447dea7c8bf74",
+  "sourceFingerprint": "fd9853c1857912ac8a706b88fa0267d815200db1b159186a058fe1d541c9caa2",
   "nodes": 4309,
-  "edges": 11255,
+  "edges": 11285,
   "edgeCounts": {
-    "import": 7921,
+    "import": 7951,
     "configured-module": 5,
     "projection": 2653,
     "projected-import": 494,
@@ -155,7 +155,7 @@
       "from": "plugins",
       "to": "api",
       "kind": "import",
-      "count": 530
+      "count": 534
     },
     {
       "from": "plugins",
@@ -167,7 +167,7 @@
       "from": "plugins",
       "to": "execution",
       "kind": "import",
-      "count": 453
+      "count": 468
     },
     {
       "from": "plugins",
@@ -197,7 +197,7 @@
       "from": "plugins",
       "to": "plugins",
       "kind": "import",
-      "count": 617
+      "count": 627
     },
     {
       "from": "plugins",
@@ -221,7 +221,7 @@
       "from": "plugins",
       "to": "shared",
       "kind": "import",
-      "count": 75
+      "count": 76
     },
     {
       "from": "plugins",
@@ -361,7 +361,7 @@
       "from": "@orbit/core-source",
       "to": "@orbit/core-source",
       "kind": "import",
-      "count": 858
+      "count": 864
     },
     {
       "from": "@orbit/core-source",
@@ -505,7 +505,7 @@
       "from": "dev",
       "to": "dev",
       "kind": "import",
-      "count": 1741
+      "count": 1747
     },
     {
       "from": "dev",
@@ -547,7 +547,7 @@
       "from": "gastro-oceanica",
       "to": "gastro-oceanica",
       "kind": "import",
-      "count": 1626
+      "count": 1632
     },
     {
       "from": "gastro-oceanica",
@@ -631,7 +631,7 @@
       "from": "prod",
       "to": "prod",
       "kind": "import",
-      "count": 1706
+      "count": 1712
     },
     {
       "from": "prod",
@@ -673,7 +673,7 @@
       "from": "rumo",
       "to": "rumo",
       "kind": "import",
-      "count": 1777
+      "count": 1783
     },
     {
       "from": "rumo",
@@ -1037,7 +1037,7 @@
       },
       {
         "relativePath": "apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
-        "digest": "4f5955626b21ce0a1857f7aa9c24f154e8d5611eb0de95f47213bf6a4bced7c7",
+        "digest": "8922ea2512521a52adbee8fb6cd74824e7a34cbaaccd70107853a1c5d1c35e4a",
         "copies": [
           {
             "runtime": "dev",
@@ -1248,10 +1248,10 @@
   },
   "responsibilityReview": {
     "inferredForwarders": 5,
-    "sourceSites": 1312,
-    "distinctSources": 415,
+    "sourceSites": 1305,
+    "distinctSources": 412,
     "unobservedNodes": 0,
-    "avoidedDuplicateReviews": 897,
+    "avoidedDuplicateReviews": 893,
     "groups": [
       {
         "source": "packages/orbit-core/src/execution/registries.ts",
@@ -1888,25 +1888,6 @@
           "products/gastro-oceanica/app/apps/api/src/mail/mail.service.ts",
           "products/rumo/app/apps/api/src/mail/mail.service.ts",
           "workspace/app/apps/api/src/mail/mail.service.ts"
-        ],
-        "owners": [
-          "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 4,
-        "outgoing": 40
-      },
-      {
-        "source": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
-        "sites": [
-          "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
-          "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
-          "products/gastro-oceanica/app/apps/api/src/plugins/ai/ai.plugin.ts",
-          "products/rumo/app/apps/api/src/plugins/ai/ai.plugin.ts",
-          "workspace/app/apps/api/src/plugins/ai/ai.plugin.ts"
         ],
         "owners": [
           "@orbit/core-source",
@@ -3496,6 +3477,25 @@
         "outgoing": 13
       },
       {
+        "source": "packages/orbit-core/src/orbit-architecture-prompt.ts",
+        "sites": [
+          "forge/app/apps/api/src/orbit-architecture-prompt.ts",
+          "packages/orbit-core/src/orbit-architecture-prompt.ts",
+          "products/gastro-oceanica/app/apps/api/src/orbit-architecture-prompt.ts",
+          "products/rumo/app/apps/api/src/orbit-architecture-prompt.ts",
+          "workspace/app/apps/api/src/orbit-architecture-prompt.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 17,
+        "outgoing": 0
+      },
+      {
         "source": "packages/orbit-core/src/codex-home.ts",
         "sites": [
           "forge/app/apps/api/src/codex-home.ts",
@@ -3930,25 +3930,6 @@
           "rumo"
         ],
         "incoming": 13,
-        "outgoing": 0
-      },
-      {
-        "source": "packages/orbit-core/src/orbit-architecture-prompt.ts",
-        "sites": [
-          "forge/app/apps/api/src/orbit-architecture-prompt.ts",
-          "packages/orbit-core/src/orbit-architecture-prompt.ts",
-          "products/gastro-oceanica/app/apps/api/src/orbit-architecture-prompt.ts",
-          "products/rumo/app/apps/api/src/orbit-architecture-prompt.ts",
-          "workspace/app/apps/api/src/orbit-architecture-prompt.ts"
-        ],
-        "owners": [
-          "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 12,
         "outgoing": 0
       },
       {
@@ -6667,17 +6648,6 @@
         "outgoing": 2
       },
       {
-        "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
-        "sites": [
-          "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts"
-        ],
-        "owners": [
-          "rumo"
-        ],
-        "incoming": 2,
-        "outgoing": 1
-      },
-      {
         "source": "products/rumo/app/apps/api/src/plugins/rumo-task-reminders.ts",
         "sites": [
           "products/rumo/app/apps/api/src/plugins/rumo-task-reminders.ts"
@@ -7261,17 +7231,6 @@
         "outgoing": 0
       },
       {
-        "source": "products/rumo/app/apps/api/src/plugins/rumo-assistant-model.ts",
-        "sites": [
-          "products/rumo/app/apps/api/src/plugins/rumo-assistant-model.ts"
-        ],
-        "owners": [
-          "rumo"
-        ],
-        "incoming": 0,
-        "outgoing": 1
-      },
-      {
         "source": "products/rumo/app/apps/web/app/assistant/session-state.ts",
         "sites": [
           "products/rumo/app/apps/web/app/assistant/session-state.ts"
@@ -7620,7 +7579,7 @@
       "files": 2687,
       "parsed": 808
     },
-    "declarations": 12800,
+    "declarations": 12865,
     "routes": 2348,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3423,
@@ -16490,15 +16449,93 @@
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "reexport",
+          "name": "ModelCatalogOption",
+          "line": 7
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai-port.ts",
           "kind": "variable",
           "name": "ORBIT_AI_CARD",
-          "line": 2
+          "line": 10
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai-port.ts",
           "kind": "interface",
           "name": "AiCardOperations",
-          "line": 3
+          "line": 11
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptFileChange",
+          "line": 18
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptActivity",
+          "line": 19
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptProgress",
+          "line": 21
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptUsageTracking",
+          "line": 22
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptExecution",
+          "line": 23
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptImage",
+          "line": 24
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "AiActivityContext",
+          "line": 25
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "variable",
+          "name": "AI_TEXT",
+          "line": 27
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "variable",
+          "name": "AI_UNTRUSTED_TEXT",
+          "line": 28
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "TextAssistance",
+          "line": 30
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "UntrustedTextAssistance",
+          "line": 35
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "PromptExecutor",
+          "line": 41
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
@@ -16516,25 +16553,25 @@
           "file": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "variable",
           "name": "aiPlugin",
-          "line": 11
+          "line": 12
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "class",
           "name": "AiPluginModule",
-          "line": 12
+          "line": 32
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "reexport",
           "name": "OrbitKnowledgeRetrievalService",
-          "line": 18
+          "line": 46
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "function",
           "name": "aiPluginDefinition",
-          "line": 20
+          "line": 48
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/card-service.ts",
@@ -16550,39 +16587,39 @@
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
+          "kind": "reexport",
           "name": "PromptFileChange",
-          "line": 41
-        },
-        {
-          "file": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "PromptActivity",
-          "line": 42
-        },
-        {
-          "file": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "PromptUsageTracking",
-          "line": 45
-        },
-        {
-          "file": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "CodexExecution",
           "line": 46
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "CodexPromptImage",
+          "kind": "reexport",
+          "name": "PromptActivity",
+          "line": 46
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "PromptUsageTracking",
+          "line": 46
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "AiActivityContext",
+          "line": 46
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "CodexExecution",
           "line": 47
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "AiActivityContext",
-          "line": 48
+          "kind": "reexport",
+          "name": "CodexPromptImage",
+          "line": 47
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
@@ -32558,15 +32595,93 @@
         },
         {
           "file": "packages/orbit-core/src/plugins/ai-port.ts",
+          "kind": "reexport",
+          "name": "ModelCatalogOption",
+          "line": 7
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai-port.ts",
           "kind": "variable",
           "name": "ORBIT_AI_CARD",
-          "line": 2
+          "line": 10
         },
         {
           "file": "packages/orbit-core/src/plugins/ai-port.ts",
           "kind": "interface",
           "name": "AiCardOperations",
-          "line": 3
+          "line": 11
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptFileChange",
+          "line": 18
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptActivity",
+          "line": 19
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptProgress",
+          "line": 21
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptUsageTracking",
+          "line": 22
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptExecution",
+          "line": 23
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptImage",
+          "line": 24
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "AiActivityContext",
+          "line": 25
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai-port.ts",
+          "kind": "variable",
+          "name": "AI_TEXT",
+          "line": 27
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai-port.ts",
+          "kind": "variable",
+          "name": "AI_UNTRUSTED_TEXT",
+          "line": 28
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "TextAssistance",
+          "line": 30
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "UntrustedTextAssistance",
+          "line": 35
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "PromptExecutor",
+          "line": 41
         },
         {
           "file": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
@@ -32584,25 +32699,25 @@
           "file": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
           "kind": "variable",
           "name": "aiPlugin",
-          "line": 11
+          "line": 12
         },
         {
           "file": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
           "kind": "class",
           "name": "AiPluginModule",
-          "line": 12
+          "line": 32
         },
         {
           "file": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
           "kind": "reexport",
           "name": "OrbitKnowledgeRetrievalService",
-          "line": 18
+          "line": 46
         },
         {
           "file": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
           "kind": "function",
           "name": "aiPluginDefinition",
-          "line": 20
+          "line": 48
         },
         {
           "file": "packages/orbit-core/src/plugins/ai/card-service.ts",
@@ -32618,39 +32733,39 @@
         },
         {
           "file": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
+          "kind": "reexport",
           "name": "PromptFileChange",
-          "line": 41
-        },
-        {
-          "file": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "PromptActivity",
-          "line": 42
-        },
-        {
-          "file": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "PromptUsageTracking",
-          "line": 45
-        },
-        {
-          "file": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "CodexExecution",
           "line": 46
         },
         {
           "file": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "CodexPromptImage",
+          "kind": "reexport",
+          "name": "PromptActivity",
+          "line": 46
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "PromptUsageTracking",
+          "line": 46
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "AiActivityContext",
+          "line": 46
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "CodexExecution",
           "line": 47
         },
         {
           "file": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "AiActivityContext",
-          "line": 48
+          "kind": "reexport",
+          "name": "CodexPromptImage",
+          "line": 47
         },
         {
           "file": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
@@ -47757,15 +47872,93 @@
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "reexport",
+          "name": "ModelCatalogOption",
+          "line": 7
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
           "kind": "variable",
           "name": "ORBIT_AI_CARD",
-          "line": 2
+          "line": 10
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
           "kind": "interface",
           "name": "AiCardOperations",
-          "line": 3
+          "line": 11
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptFileChange",
+          "line": 18
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptActivity",
+          "line": 19
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptProgress",
+          "line": 21
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptUsageTracking",
+          "line": 22
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptExecution",
+          "line": 23
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptImage",
+          "line": 24
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "AiActivityContext",
+          "line": 25
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "variable",
+          "name": "AI_TEXT",
+          "line": 27
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "variable",
+          "name": "AI_UNTRUSTED_TEXT",
+          "line": 28
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "TextAssistance",
+          "line": 30
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "UntrustedTextAssistance",
+          "line": 35
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "PromptExecutor",
+          "line": 41
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/agent-suggestion.ts",
@@ -47777,25 +47970,25 @@
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "variable",
           "name": "aiPlugin",
-          "line": 11
+          "line": 12
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "class",
           "name": "AiPluginModule",
-          "line": 12
+          "line": 32
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "reexport",
           "name": "OrbitKnowledgeRetrievalService",
-          "line": 18
+          "line": 46
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "function",
           "name": "aiPluginDefinition",
-          "line": 20
+          "line": 48
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/card-service.ts",
@@ -47811,39 +48004,39 @@
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
+          "kind": "reexport",
           "name": "PromptFileChange",
-          "line": 41
-        },
-        {
-          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "PromptActivity",
-          "line": 42
-        },
-        {
-          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "PromptUsageTracking",
-          "line": 45
-        },
-        {
-          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "CodexExecution",
           "line": 46
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "CodexPromptImage",
+          "kind": "reexport",
+          "name": "PromptActivity",
+          "line": 46
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "PromptUsageTracking",
+          "line": 46
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "AiActivityContext",
+          "line": 46
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "CodexExecution",
           "line": 47
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "AiActivityContext",
-          "line": 48
+          "kind": "reexport",
+          "name": "CodexPromptImage",
+          "line": 47
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
@@ -63222,15 +63415,93 @@
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "reexport",
+          "name": "ModelCatalogOption",
+          "line": 7
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
           "kind": "variable",
           "name": "ORBIT_AI_CARD",
-          "line": 2
+          "line": 10
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
           "kind": "interface",
           "name": "AiCardOperations",
-          "line": 3
+          "line": 11
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptFileChange",
+          "line": 18
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptActivity",
+          "line": 19
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptProgress",
+          "line": 21
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptUsageTracking",
+          "line": 22
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptExecution",
+          "line": 23
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptImage",
+          "line": 24
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "AiActivityContext",
+          "line": 25
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "variable",
+          "name": "AI_TEXT",
+          "line": 27
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "variable",
+          "name": "AI_UNTRUSTED_TEXT",
+          "line": 28
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "TextAssistance",
+          "line": 30
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "UntrustedTextAssistance",
+          "line": 35
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "PromptExecutor",
+          "line": 41
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/activity-repository.ts",
@@ -63248,25 +63519,25 @@
           "file": "products/rumo/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "variable",
           "name": "aiPlugin",
-          "line": 11
+          "line": 12
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "class",
           "name": "AiPluginModule",
-          "line": 12
+          "line": 32
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "reexport",
           "name": "OrbitKnowledgeRetrievalService",
-          "line": 18
+          "line": 46
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "function",
           "name": "aiPluginDefinition",
-          "line": 20
+          "line": 48
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/card-service.ts",
@@ -63282,39 +63553,39 @@
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
+          "kind": "reexport",
           "name": "PromptFileChange",
-          "line": 41
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "PromptActivity",
-          "line": 42
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "PromptUsageTracking",
-          "line": 45
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "CodexExecution",
           "line": 46
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "CodexPromptImage",
+          "kind": "reexport",
+          "name": "PromptActivity",
+          "line": 46
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "PromptUsageTracking",
+          "line": 46
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "AiActivityContext",
+          "line": 46
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "CodexExecution",
           "line": 47
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "AiActivityContext",
-          "line": 48
+          "kind": "reexport",
+          "name": "CodexPromptImage",
+          "line": 47
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
@@ -71928,25 +72199,25 @@
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "responsibilityLayer",
-          "line": 173
+          "line": 176
         },
         {
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "explicitTypeOnlyModule",
-          "line": 197
+          "line": 200
         },
         {
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "forwardingSpecifiers",
-          "line": 215
+          "line": 218
         },
         {
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "resolveForwardingRoles",
-          "line": 224
+          "line": 227
         },
         {
           "file": "tools/orbit/desired-state.mjs",
@@ -81455,15 +81726,93 @@
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "reexport",
+          "name": "ModelCatalogOption",
+          "line": 7
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
           "kind": "variable",
           "name": "ORBIT_AI_CARD",
-          "line": 2
+          "line": 10
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
           "kind": "interface",
           "name": "AiCardOperations",
-          "line": 3
+          "line": 11
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptFileChange",
+          "line": 18
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptActivity",
+          "line": 19
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptProgress",
+          "line": 21
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptUsageTracking",
+          "line": 22
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptExecution",
+          "line": 23
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "PromptImage",
+          "line": 24
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "type",
+          "name": "AiActivityContext",
+          "line": 25
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "variable",
+          "name": "AI_TEXT",
+          "line": 27
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "variable",
+          "name": "AI_UNTRUSTED_TEXT",
+          "line": 28
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "TextAssistance",
+          "line": 30
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "UntrustedTextAssistance",
+          "line": 35
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai-port.ts",
+          "kind": "interface",
+          "name": "PromptExecutor",
+          "line": 41
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/activity-repository.ts",
@@ -81481,25 +81830,25 @@
           "file": "workspace/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "variable",
           "name": "aiPlugin",
-          "line": 11
+          "line": 12
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "class",
           "name": "AiPluginModule",
-          "line": 12
+          "line": 32
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "reexport",
           "name": "OrbitKnowledgeRetrievalService",
-          "line": 18
+          "line": 46
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/ai.plugin.ts",
           "kind": "function",
           "name": "aiPluginDefinition",
-          "line": 20
+          "line": 48
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/card-service.ts",
@@ -81515,39 +81864,39 @@
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
+          "kind": "reexport",
           "name": "PromptFileChange",
-          "line": 41
-        },
-        {
-          "file": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "PromptActivity",
-          "line": 42
-        },
-        {
-          "file": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "PromptUsageTracking",
-          "line": 45
-        },
-        {
-          "file": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "CodexExecution",
           "line": 46
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "CodexPromptImage",
+          "kind": "reexport",
+          "name": "PromptActivity",
+          "line": 46
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "PromptUsageTracking",
+          "line": 46
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "AiActivityContext",
+          "line": 46
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
+          "kind": "reexport",
+          "name": "CodexExecution",
           "line": 47
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
-          "kind": "type",
-          "name": "AiActivityContext",
-          "line": 48
+          "kind": "reexport",
+          "name": "CodexPromptImage",
+          "line": 47
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
@@ -118072,7 +118421,7 @@
       "files": 435,
       "outgoing": 119,
       "incoming": 1765,
-      "internal": 858,
+      "internal": 864,
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/access/access-engine.ts",
@@ -118366,8 +118715,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1641,
-        "types": 413,
+        "declarations": 1654,
+        "types": 417,
         "routes": 309,
         "schemaDeclarations": 0,
         "plugins": 202,
@@ -121083,7 +121432,7 @@
       "files": 884,
       "outgoing": 682,
       "incoming": 59,
-      "internal": 1801,
+      "internal": 1807,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/core-version.json",
@@ -121161,8 +121510,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2570,
-        "types": 612,
+        "declarations": 2583,
+        "types": 616,
         "routes": 487,
         "schemaDeclarations": 791,
         "plugins": 70,
@@ -121349,7 +121698,7 @@
       "files": 886,
       "outgoing": 655,
       "incoming": 53,
-      "internal": 1742,
+      "internal": 1748,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/core-version.json",
@@ -121427,8 +121776,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2575,
-        "types": 617,
+        "declarations": 2588,
+        "types": 621,
         "routes": 500,
         "schemaDeclarations": 784,
         "plugins": 58,
@@ -121623,42 +121972,39 @@
     "plugin_sdk": {
       "source": "packages/orbit-core/src/plugins",
       "files": 93,
-      "outgoing": 149,
+      "outgoing": 153,
       "incoming": 394,
-      "internal": 70,
+      "internal": 72,
       "outgoingSample": [
         {
-          "from": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
-          "to": "packages/orbit-core/src/database-port.ts",
+          "from": "packages/orbit-core/src/plugins/ai-port.ts",
+          "to": "packages/orbit-core/src/execution/context-delivery.ts",
           "kind": "import",
-          "specifier": "../../database-port"
+          "specifier": "../execution/context-delivery"
         },
         {
-          "from": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
-          "to": "packages/orbit-core/src/execution/agent-resolution.ts",
-          "kind": "import",
-          "specifier": "../../execution/agent-resolution"
-        },
-        {
-          "from": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
-          "to": "packages/orbit-core/src/execution/agent-resolution.ts",
-          "kind": "import",
-          "specifier": "../../execution/agent-resolution"
-        },
-        {
-          "from": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
+          "from": "packages/orbit-core/src/plugins/ai-port.ts",
           "to": "packages/orbit-core/src/execution/model-router.ts",
           "kind": "import",
-          "specifier": "../../execution/model-router"
+          "specifier": "../execution/model-router"
         },
         {
-          "from": "packages/orbit-core/src/plugins/ai/card-service.ts",
-          "to": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
-          "kind": "projected-import",
-          "specifier": "./prompt-sessions",
-          "runtimes": [
-            "dev"
-          ]
+          "from": "packages/orbit-core/src/plugins/ai-port.ts",
+          "to": "packages/orbit-core/src/execution/token-budget.ts",
+          "kind": "import",
+          "specifier": "../execution/token-budget"
+        },
+        {
+          "from": "packages/orbit-core/src/plugins/ai-port.ts",
+          "to": "packages/orbit-core/src/execution/types.ts",
+          "kind": "import",
+          "specifier": "../execution/types"
+        },
+        {
+          "from": "packages/orbit-core/src/plugins/ai-port.ts",
+          "to": "packages/orbit-core/src/orbit-architecture-prompt.ts",
+          "kind": "import",
+          "specifier": "../orbit-architecture-prompt"
         }
       ],
       "incomingSample": [
@@ -121694,19 +122040,19 @@
           "componentIds": [
             "core"
           ],
-          "count": 52,
+          "count": 55,
           "sample": [
             {
-              "from": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
-              "to": "packages/orbit-core/src/database-port.ts",
+              "from": "packages/orbit-core/src/plugins/ai-port.ts",
+              "to": "packages/orbit-core/src/execution/context-delivery.ts",
               "kind": "import",
-              "specifier": "../../database-port"
+              "specifier": "../execution/context-delivery"
             },
             {
-              "from": "packages/orbit-core/src/plugins/ai/card-service.ts",
-              "to": "packages/orbit-core/src/card-contexts.ts",
+              "from": "packages/orbit-core/src/plugins/ai-port.ts",
+              "to": "packages/orbit-core/src/execution/types.ts",
               "kind": "import",
-              "specifier": "../../card-contexts"
+              "specifier": "../execution/types"
             }
           ]
         },
@@ -121874,6 +122220,27 @@
         {
           "kind": "import",
           "componentIds": [
+            "budget"
+          ],
+          "count": 3,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/plugins/ai-port.ts",
+              "to": "packages/orbit-core/src/execution/token-budget.ts",
+              "kind": "import",
+              "specifier": "../execution/token-budget"
+            },
+            {
+              "from": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+              "to": "packages/orbit-core/src/execution/token-budget.ts",
+              "kind": "import",
+              "specifier": "../../execution/token-budget"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
             "agent_authorization",
             "arp",
             "manual"
@@ -121897,39 +122264,18 @@
         {
           "kind": "import",
           "componentIds": [
-            "budget"
-          ],
-          "count": 2,
-          "sample": [
-            {
-              "from": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-              "to": "packages/orbit-core/src/execution/token-budget.ts",
-              "kind": "import",
-              "specifier": "../../execution/token-budget"
-            },
-            {
-              "from": "packages/orbit-core/src/plugins/contract.ts",
-              "to": "packages/orbit-core/src/execution/token-budget.ts",
-              "kind": "import",
-              "specifier": "../execution/token-budget"
-            }
-          ]
-        },
-        {
-          "kind": "import",
-          "componentIds": [
             "router"
           ],
           "count": 2,
           "sample": [
             {
-              "from": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
+              "from": "packages/orbit-core/src/plugins/ai-port.ts",
               "to": "packages/orbit-core/src/execution/model-router.ts",
               "kind": "import",
-              "specifier": "../../execution/model-router"
+              "specifier": "../execution/model-router"
             },
             {
-              "from": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+              "from": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
               "to": "packages/orbit-core/src/execution/model-router.ts",
               "kind": "import",
               "specifier": "../../execution/model-router"
@@ -122096,8 +122442,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 360,
-        "types": 78,
+        "declarations": 373,
+        "types": 82,
         "routes": 81,
         "schemaDeclarations": 0,
         "plugins": 138,
@@ -122265,7 +122611,7 @@
       "files": 705,
       "outgoing": 209,
       "incoming": 2660,
-      "internal": 1238,
+      "internal": 1244,
       "outgoingSample": [
         {
           "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -122598,8 +122944,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2323,
-        "types": 620,
+        "declarations": 2336,
+        "types": 624,
         "routes": 325,
         "schemaDeclarations": 202,
         "plugins": 214,
@@ -128645,13 +128991,13 @@
           "specifier": "./model-router"
         },
         {
-          "from": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
+          "from": "packages/orbit-core/src/plugins/ai-port.ts",
           "to": "packages/orbit-core/src/execution/model-router.ts",
           "kind": "import",
-          "specifier": "../../execution/model-router"
+          "specifier": "../execution/model-router"
         },
         {
-          "from": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+          "from": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
           "to": "packages/orbit-core/src/execution/model-router.ts",
           "kind": "import",
           "specifier": "../../execution/model-router"
@@ -128752,7 +129098,7 @@
       "source": "packages/orbit-core/src/execution/token-budget.ts",
       "files": 1,
       "outgoing": 1,
-      "incoming": 15,
+      "incoming": 16,
       "internal": 0,
       "outgoingSample": [
         {
@@ -129999,9 +130345,9 @@
           "sample": [
             {
               "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
-              "to": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+              "to": "packages/orbit-core/src/plugins/ai-port.ts",
               "kind": "projected-import",
-              "specifier": "../ai/codex-provider",
+              "specifier": "../ai-port",
               "runtimes": [
                 "dev"
               ]
@@ -130299,15 +130645,15 @@
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
-              "to": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
+              "to": "forge/app/apps/api/src/plugins/ai-port.ts",
               "kind": "import",
-              "specifier": "../ai/activity-repository"
+              "specifier": "../ai-port"
             },
             {
               "from": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
-              "to": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+              "to": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
               "kind": "import",
-              "specifier": "../ai/codex-provider"
+              "specifier": "../ai/activity-repository"
             }
           ]
         },
@@ -134065,7 +134411,7 @@
       "files": 853,
       "outgoing": 638,
       "incoming": 51,
-      "internal": 1666,
+      "internal": 1672,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/core-version.json",
@@ -134143,8 +134489,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2486,
-        "types": 594,
+        "declarations": 2499,
+        "types": 598,
         "routes": 490,
         "schemaDeclarations": 776,
         "plugins": 58,
@@ -134319,7 +134665,7 @@
       "files": 907,
       "outgoing": 678,
       "incoming": 54,
-      "internal": 1823,
+      "internal": 1829,
       "outgoingSample": [
         {
           "from": "products/rumo/app/apps/api/core-version.json",
@@ -134397,8 +134743,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2668,
-        "types": 640,
+        "declarations": 2681,
+        "types": 644,
         "routes": 546,
         "schemaDeclarations": 867,
         "plugins": 62,
@@ -134918,9 +135264,9 @@
       "outgoingSample": [
         {
           "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
-          "to": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+          "to": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
           "kind": "import",
-          "specifier": "../ai/codex-provider"
+          "specifier": "../ai-port"
         },
         {
           "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts",
@@ -135031,9 +135377,9 @@
           "sample": [
             {
               "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
-              "to": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+              "to": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
               "kind": "import",
-              "specifier": "../ai/codex-provider"
+              "specifier": "../ai-port"
             },
             {
               "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts",
@@ -135328,9 +135674,9 @@
     "external": {
       "source": "forge/app/apps/api/src/plugins",
       "files": 170,
-      "outgoing": 385,
+      "outgoing": 389,
       "incoming": 139,
-      "internal": 188,
+      "internal": 190,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
@@ -135340,24 +135686,27 @@
         },
         {
           "from": "forge/app/apps/api/src/plugins/ai-port.ts",
-          "to": "packages/orbit-core/src/plugins/ai-port.ts",
-          "kind": "projection"
-        },
-        {
-          "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
-          "to": "forge/app/apps/api/src/database-port.ts",
+          "to": "forge/app/apps/api/src/execution/context-delivery.ts",
           "kind": "import",
-          "specifier": "../../database-port"
+          "specifier": "../execution/context-delivery"
         },
         {
-          "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
-          "to": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
-          "kind": "projection"
+          "from": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "to": "forge/app/apps/api/src/execution/model-router.ts",
+          "kind": "import",
+          "specifier": "../execution/model-router"
         },
         {
-          "from": "forge/app/apps/api/src/plugins/ai/agent-suggestion.spec.ts",
-          "to": "packages/orbit-core/src/plugins/ai/agent-suggestion.spec.ts",
-          "kind": "projection"
+          "from": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "to": "forge/app/apps/api/src/execution/token-budget.ts",
+          "kind": "import",
+          "specifier": "../execution/token-budget"
+        },
+        {
+          "from": "forge/app/apps/api/src/plugins/ai-port.ts",
+          "to": "forge/app/apps/api/src/execution/types.ts",
+          "kind": "import",
+          "specifier": "../execution/types"
         }
       ],
       "incomingSample": [
@@ -135399,19 +135748,19 @@
           "componentIds": [
             "core"
           ],
-          "count": 131,
+          "count": 134,
           "sample": [
             {
-              "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
-              "to": "forge/app/apps/api/src/database-port.ts",
+              "from": "forge/app/apps/api/src/plugins/ai-port.ts",
+              "to": "forge/app/apps/api/src/execution/context-delivery.ts",
               "kind": "import",
-              "specifier": "../../database-port"
+              "specifier": "../execution/context-delivery"
             },
             {
-              "from": "forge/app/apps/api/src/plugins/ai/card-service.ts",
-              "to": "forge/app/apps/api/src/card-contexts.ts",
+              "from": "forge/app/apps/api/src/plugins/ai-port.ts",
+              "to": "forge/app/apps/api/src/execution/types.ts",
               "kind": "import",
-              "specifier": "../../card-contexts"
+              "specifier": "../execution/types"
             }
           ]
         },
@@ -135463,16 +135812,16 @@
           "componentIds": [
             "budget"
           ],
-          "count": 7,
+          "count": 8,
           "sample": [
             {
-              "from": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+              "from": "forge/app/apps/api/src/plugins/ai-port.ts",
               "to": "forge/app/apps/api/src/execution/token-budget.ts",
               "kind": "import",
-              "specifier": "../../execution/token-budget"
+              "specifier": "../execution/token-budget"
             },
             {
-              "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+              "from": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
               "to": "forge/app/apps/api/src/execution/token-budget.ts",
               "kind": "import",
               "specifier": "../../execution/token-budget"
@@ -135551,13 +135900,13 @@
           "count": 5,
           "sample": [
             {
-              "from": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
+              "from": "forge/app/apps/api/src/plugins/ai-port.ts",
               "to": "forge/app/apps/api/src/execution/model-router.ts",
               "kind": "import",
-              "specifier": "../../execution/model-router"
+              "specifier": "../execution/model-router"
             },
             {
-              "from": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+              "from": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
               "to": "forge/app/apps/api/src/execution/model-router.ts",
               "kind": "import",
               "specifier": "../../execution/model-router"
@@ -135800,8 +136149,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 659,
-        "types": 146,
+        "declarations": 672,
+        "types": 150,
         "routes": 130,
         "schemaDeclarations": 0,
         "plugins": 53,
@@ -135820,21 +136169,21 @@
           },
           {
             "file": "forge/app/apps/api/src/plugins/ai-port.ts",
+            "kind": "reexport",
+            "name": "ModelCatalogOption",
+            "line": 7
+          },
+          {
+            "file": "forge/app/apps/api/src/plugins/ai-port.ts",
             "kind": "variable",
             "name": "ORBIT_AI_CARD",
-            "line": 2
+            "line": 10
           },
           {
             "file": "forge/app/apps/api/src/plugins/ai-port.ts",
             "kind": "interface",
             "name": "AiCardOperations",
-            "line": 3
-          },
-          {
-            "file": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
-            "kind": "function",
-            "name": "persistAiActivityEvent",
-            "line": 4
+            "line": 11
           }
         ],
         "routeSample": [
@@ -136685,7 +137034,7 @@
       "files": 497,
       "outgoing": 465,
       "incoming": 33,
-      "internal": 1210,
+      "internal": 1216,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/src/access/access-contract.spec.ts",
@@ -136763,8 +137112,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2113,
-        "types": 494,
+        "declarations": 2126,
+        "types": 498,
         "routes": 500,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -136930,7 +137279,7 @@
       "files": 488,
       "outgoing": 462,
       "incoming": 46,
-      "internal": 1187,
+      "internal": 1193,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/src/access/access-contract.spec.ts",
@@ -137008,8 +137357,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2062,
-        "types": 477,
+        "declarations": 2075,
+        "types": 481,
         "routes": 490,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -137292,7 +137641,7 @@
       "files": 524,
       "outgoing": 485,
       "incoming": 39,
-      "internal": 1336,
+      "internal": 1342,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -137370,8 +137719,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2179,
-        "types": 496,
+        "declarations": 2192,
+        "types": 500,
         "routes": 487,
         "schemaDeclarations": 0,
         "plugins": 73,
@@ -139653,7 +140002,7 @@
       "files": 524,
       "outgoing": 485,
       "incoming": 39,
-      "internal": 1336,
+      "internal": 1342,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -139731,8 +140080,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2206,
-        "types": 506,
+        "declarations": 2219,
+        "types": 510,
         "routes": 487,
         "schemaDeclarations": 0,
         "plugins": 70,
@@ -142200,9 +142549,9 @@
         },
         {
           "from": "packages/orbit-prompts/src/operational-agents.ts",
-          "to": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+          "to": "packages/orbit-core/src/plugins/ai-port.ts",
           "kind": "projected-import",
-          "specifier": "../ai/codex-provider",
+          "specifier": "../ai-port",
           "runtimes": [
             "dev",
             "gastro-oceanica",
@@ -142333,9 +142682,9 @@
           "sample": [
             {
               "from": "packages/orbit-prompts/src/operational-agents.ts",
-              "to": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+              "to": "packages/orbit-core/src/plugins/ai-port.ts",
               "kind": "projected-import",
-              "specifier": "../ai/codex-provider",
+              "specifier": "../ai-port",
               "runtimes": [
                 "dev",
                 "gastro-oceanica",
@@ -144131,22 +144480,22 @@
       "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 2997,
-      "unclassified": 1312,
+      "classified": 3004,
+      "unclassified": 1305,
       "roles": {
         "infrastructure": 835,
         "ports": 125,
-        "domain": 95,
+        "domain": 96,
         "declarations": 59,
-        "adapters": 138,
-        "application": 70,
+        "adapters": 143,
+        "application": 71,
         "api": 24,
         "test": 829,
         "presentation": 748,
         "engineering": 74
       },
       "authorities": {
-        "reviewed-source-role": 636,
+        "reviewed-source-role": 643,
         "explicit-type-module": 23,
         "forwarding-source-role": 5,
         "declared-directory": 10,
@@ -145661,7 +146010,11 @@
     {
       "path": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
       "owner": "dev",
-      "layer": "plugins"
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "forge/app/apps/api/src/plugins/ai/card-service.ts",
@@ -149656,7 +150009,11 @@
     {
       "path": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
       "owner": "@orbit/core-source",
-      "layer": "plugins"
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "packages/orbit-core/src/plugins/ai/routes.ts",
@@ -152921,7 +153278,11 @@
     {
       "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/ai.plugin.ts",
       "owner": "gastro-oceanica",
-      "layer": "plugins"
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/card-service.ts",
@@ -156538,7 +156899,11 @@
     {
       "path": "products/rumo/app/apps/api/src/plugins/ai/ai.plugin.ts",
       "owner": "rumo",
-      "layer": "plugins"
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "products/rumo/app/apps/api/src/plugins/ai/card-service.ts",
@@ -156860,7 +157225,11 @@
     {
       "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
       "owner": "rumo",
-      "layer": "plugins"
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts",
@@ -157335,7 +157704,11 @@
     {
       "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant-model.ts",
       "owner": "rumo",
-      "layer": "plugins"
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "domain",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.contract.ts",
@@ -160844,7 +161217,11 @@
     {
       "path": "workspace/app/apps/api/src/plugins/ai/ai.plugin.ts",
       "owner": "prod",
-      "layer": "plugins"
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "workspace/app/apps/api/src/plugins/ai/card-service.ts",
@@ -182972,6 +183349,36 @@
       "specifier": "../contract"
     },
     {
+      "from": "forge/app/apps/api/src/plugins/ai-port.ts",
+      "to": "forge/app/apps/api/src/execution/context-delivery.ts",
+      "kind": "import",
+      "specifier": "../execution/context-delivery"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/ai-port.ts",
+      "to": "forge/app/apps/api/src/execution/model-router.ts",
+      "kind": "import",
+      "specifier": "../execution/model-router"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/ai-port.ts",
+      "to": "forge/app/apps/api/src/execution/token-budget.ts",
+      "kind": "import",
+      "specifier": "../execution/token-budget"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/ai-port.ts",
+      "to": "forge/app/apps/api/src/execution/types.ts",
+      "kind": "import",
+      "specifier": "../execution/types"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/ai-port.ts",
+      "to": "forge/app/apps/api/src/orbit-architecture-prompt.ts",
+      "kind": "import",
+      "specifier": "../orbit-architecture-prompt"
+    },
+    {
       "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
       "to": "forge/app/apps/api/src/database-port.ts",
       "kind": "import",
@@ -183006,6 +183413,12 @@
       "to": "forge/app/apps/api/src/execution/model-router.ts",
       "kind": "import",
       "specifier": "../../execution/model-router"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
+      "to": "forge/app/apps/api/src/plugins/ai-port.ts",
+      "kind": "import",
+      "specifier": "../ai-port"
     },
     {
       "from": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
@@ -183123,12 +183536,6 @@
     },
     {
       "from": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
-      "to": "forge/app/apps/api/src/execution/model-router.ts",
-      "kind": "import",
-      "specifier": "../../execution/model-router"
-    },
-    {
-      "from": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
       "to": "forge/app/apps/api/src/execution/project-checks.ts",
       "kind": "import",
       "specifier": "../../execution/project-checks"
@@ -183180,6 +183587,12 @@
       "to": "forge/app/apps/api/src/prompt-question.ts",
       "kind": "import",
       "specifier": "../../prompt-question"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "forge/app/apps/api/src/plugins/ai-port.ts",
+      "kind": "import",
+      "specifier": "../ai-port"
     },
     {
       "from": "forge/app/apps/api/src/plugins/ai/knowledge-retention.ts",
@@ -183819,15 +184232,15 @@
     },
     {
       "from": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
-      "to": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
+      "to": "forge/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/activity-repository"
+      "specifier": "../ai-port"
     },
     {
       "from": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
-      "to": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai/activity-repository"
     },
     {
       "from": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
@@ -184053,9 +184466,9 @@
     },
     {
       "from": "forge/app/apps/api/src/plugins/external-project-spider/spider.service.ts",
-      "to": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "forge/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "forge/app/apps/api/src/plugins/external-project-spider/spider.service.ts",
@@ -184149,9 +184562,9 @@
     },
     {
       "from": "forge/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
-      "to": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "forge/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "forge/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
@@ -184437,9 +184850,9 @@
     },
     {
       "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
-      "to": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "forge/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
@@ -184641,9 +185054,9 @@
     },
     {
       "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
-      "to": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "forge/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
@@ -184683,9 +185096,9 @@
     },
     {
       "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
-      "to": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "forge/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
@@ -184755,9 +185168,9 @@
     },
     {
       "from": "forge/app/apps/api/src/plugins/prompts/operational-agent-host.ts",
-      "to": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "forge/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "forge/app/apps/api/src/plugins/prompts/operational-agent-host.ts",
@@ -184791,9 +185204,9 @@
     },
     {
       "from": "forge/app/apps/api/src/plugins/prompts/operational-agents.ts",
-      "to": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "forge/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "forge/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
@@ -192284,6 +192697,36 @@
       "specifier": "../plugins/sdk"
     },
     {
+      "from": "packages/orbit-core/src/plugins/ai-port.ts",
+      "to": "packages/orbit-core/src/execution/context-delivery.ts",
+      "kind": "import",
+      "specifier": "../execution/context-delivery"
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/ai-port.ts",
+      "to": "packages/orbit-core/src/execution/model-router.ts",
+      "kind": "import",
+      "specifier": "../execution/model-router"
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/ai-port.ts",
+      "to": "packages/orbit-core/src/execution/token-budget.ts",
+      "kind": "import",
+      "specifier": "../execution/token-budget"
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/ai-port.ts",
+      "to": "packages/orbit-core/src/execution/types.ts",
+      "kind": "import",
+      "specifier": "../execution/types"
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/ai-port.ts",
+      "to": "packages/orbit-core/src/orbit-architecture-prompt.ts",
+      "kind": "import",
+      "specifier": "../orbit-architecture-prompt"
+    },
+    {
       "from": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
       "to": "packages/orbit-core/src/database-port.ts",
       "kind": "import",
@@ -192318,6 +192761,12 @@
       "to": "packages/orbit-core/src/execution/model-router.ts",
       "kind": "import",
       "specifier": "../../execution/model-router"
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
+      "to": "packages/orbit-core/src/plugins/ai-port.ts",
+      "kind": "import",
+      "specifier": "../ai-port"
     },
     {
       "from": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
@@ -192429,12 +192878,6 @@
     },
     {
       "from": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-      "to": "packages/orbit-core/src/execution/model-router.ts",
-      "kind": "import",
-      "specifier": "../../execution/model-router"
-    },
-    {
-      "from": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
       "to": "packages/orbit-core/src/execution/project-checks.ts",
       "kind": "import",
       "specifier": "../../execution/project-checks"
@@ -192486,6 +192929,12 @@
       "to": "packages/orbit-core/src/prompt-question.ts",
       "kind": "import",
       "specifier": "../../prompt-question"
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "to": "packages/orbit-core/src/plugins/ai-port.ts",
+      "kind": "import",
+      "specifier": "../ai-port"
     },
     {
       "from": "packages/orbit-core/src/plugins/ai/knowledge-retention.ts",
@@ -199076,6 +199525,36 @@
       "specifier": "../plugins/sdk"
     },
     {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/context-delivery.ts",
+      "kind": "import",
+      "specifier": "../execution/context-delivery"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/model-router.ts",
+      "kind": "import",
+      "specifier": "../execution/model-router"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/token-budget.ts",
+      "kind": "import",
+      "specifier": "../execution/token-budget"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/types.ts",
+      "kind": "import",
+      "specifier": "../execution/types"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/orbit-architecture-prompt.ts",
+      "kind": "import",
+      "specifier": "../orbit-architecture-prompt"
+    },
+    {
       "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai/agent-suggestion.ts",
       "to": "products/gastro-oceanica/app/apps/api/src/execution/agent-resolution.ts",
       "kind": "import",
@@ -199098,6 +199577,12 @@
       "to": "products/gastro-oceanica/app/apps/api/src/execution/model-router.ts",
       "kind": "import",
       "specifier": "../../execution/model-router"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai/ai.plugin.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+      "kind": "import",
+      "specifier": "../ai-port"
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai/ai.plugin.ts",
@@ -199215,12 +199700,6 @@
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
-      "to": "products/gastro-oceanica/app/apps/api/src/execution/model-router.ts",
-      "kind": "import",
-      "specifier": "../../execution/model-router"
-    },
-    {
-      "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
       "to": "products/gastro-oceanica/app/apps/api/src/execution/project-checks.ts",
       "kind": "import",
       "specifier": "../../execution/project-checks"
@@ -199272,6 +199751,12 @@
       "to": "products/gastro-oceanica/app/apps/api/src/prompt-question.ts",
       "kind": "import",
       "specifier": "../../prompt-question"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
+      "kind": "import",
+      "specifier": "../ai-port"
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai/knowledge-retention.ts",
@@ -200271,9 +200756,9 @@
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
-      "to": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
@@ -200343,9 +200828,9 @@
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/operational-agents.ts",
-      "to": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
@@ -208790,6 +209275,36 @@
       "specifier": "../plugins/sdk"
     },
     {
+      "from": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+      "to": "products/rumo/app/apps/api/src/execution/context-delivery.ts",
+      "kind": "import",
+      "specifier": "../execution/context-delivery"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+      "to": "products/rumo/app/apps/api/src/execution/model-router.ts",
+      "kind": "import",
+      "specifier": "../execution/model-router"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+      "to": "products/rumo/app/apps/api/src/execution/token-budget.ts",
+      "kind": "import",
+      "specifier": "../execution/token-budget"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+      "to": "products/rumo/app/apps/api/src/execution/types.ts",
+      "kind": "import",
+      "specifier": "../execution/types"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+      "to": "products/rumo/app/apps/api/src/orbit-architecture-prompt.ts",
+      "kind": "import",
+      "specifier": "../orbit-architecture-prompt"
+    },
+    {
       "from": "products/rumo/app/apps/api/src/plugins/ai/activity-repository.ts",
       "to": "products/rumo/app/apps/api/src/database-port.ts",
       "kind": "import",
@@ -208824,6 +209339,12 @@
       "to": "products/rumo/app/apps/api/src/execution/model-router.ts",
       "kind": "import",
       "specifier": "../../execution/model-router"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/ai/ai.plugin.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+      "kind": "import",
+      "specifier": "../ai-port"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/ai/ai.plugin.ts",
@@ -208941,12 +209462,6 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
-      "to": "products/rumo/app/apps/api/src/execution/model-router.ts",
-      "kind": "import",
-      "specifier": "../../execution/model-router"
-    },
-    {
-      "from": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
       "to": "products/rumo/app/apps/api/src/execution/project-checks.ts",
       "kind": "import",
       "specifier": "../../execution/project-checks"
@@ -208998,6 +209513,12 @@
       "to": "products/rumo/app/apps/api/src/prompt-question.ts",
       "kind": "import",
       "specifier": "../../prompt-question"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
+      "kind": "import",
+      "specifier": "../ai-port"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/ai/knowledge-retention.ts",
@@ -209637,9 +210158,9 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
-      "to": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
@@ -210063,9 +210584,9 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
-      "to": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
@@ -210105,9 +210626,9 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
-      "to": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
@@ -210183,9 +210704,9 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/prompts/operational-agents.ts",
-      "to": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
@@ -210351,9 +210872,9 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/rumo-assistant-model.ts",
-      "to": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "./ai/codex-provider"
+      "specifier": "./ai-port"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/rumo-assistant.contract.ts",
@@ -210405,9 +210926,9 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
-      "to": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "./ai/codex-provider"
+      "specifier": "./ai-port"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
@@ -210621,9 +211142,9 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
-      "to": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts",
@@ -210807,9 +211328,9 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts",
-      "to": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts",
@@ -220082,6 +220603,36 @@
       "specifier": "../plugins/sdk"
     },
     {
+      "from": "workspace/app/apps/api/src/plugins/ai-port.ts",
+      "to": "workspace/app/apps/api/src/execution/context-delivery.ts",
+      "kind": "import",
+      "specifier": "../execution/context-delivery"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/ai-port.ts",
+      "to": "workspace/app/apps/api/src/execution/model-router.ts",
+      "kind": "import",
+      "specifier": "../execution/model-router"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/ai-port.ts",
+      "to": "workspace/app/apps/api/src/execution/token-budget.ts",
+      "kind": "import",
+      "specifier": "../execution/token-budget"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/ai-port.ts",
+      "to": "workspace/app/apps/api/src/execution/types.ts",
+      "kind": "import",
+      "specifier": "../execution/types"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/ai-port.ts",
+      "to": "workspace/app/apps/api/src/orbit-architecture-prompt.ts",
+      "kind": "import",
+      "specifier": "../orbit-architecture-prompt"
+    },
+    {
       "from": "workspace/app/apps/api/src/plugins/ai/activity-repository.ts",
       "to": "workspace/app/apps/api/src/database-port.ts",
       "kind": "import",
@@ -220116,6 +220667,12 @@
       "to": "workspace/app/apps/api/src/execution/model-router.ts",
       "kind": "import",
       "specifier": "../../execution/model-router"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/ai/ai.plugin.ts",
+      "to": "workspace/app/apps/api/src/plugins/ai-port.ts",
+      "kind": "import",
+      "specifier": "../ai-port"
     },
     {
       "from": "workspace/app/apps/api/src/plugins/ai/ai.plugin.ts",
@@ -220233,12 +220790,6 @@
     },
     {
       "from": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
-      "to": "workspace/app/apps/api/src/execution/model-router.ts",
-      "kind": "import",
-      "specifier": "../../execution/model-router"
-    },
-    {
-      "from": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
       "to": "workspace/app/apps/api/src/execution/project-checks.ts",
       "kind": "import",
       "specifier": "../../execution/project-checks"
@@ -220290,6 +220841,12 @@
       "to": "workspace/app/apps/api/src/prompt-question.ts",
       "kind": "import",
       "specifier": "../../prompt-question"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "workspace/app/apps/api/src/plugins/ai-port.ts",
+      "kind": "import",
+      "specifier": "../ai-port"
     },
     {
       "from": "workspace/app/apps/api/src/plugins/ai/knowledge-retention.ts",
@@ -221115,9 +221672,9 @@
     },
     {
       "from": "workspace/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
-      "to": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "workspace/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "workspace/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
@@ -221439,9 +221996,9 @@
     },
     {
       "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
-      "to": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "workspace/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
@@ -221511,9 +222068,9 @@
     },
     {
       "from": "workspace/app/apps/api/src/plugins/prompts/operational-agent-host.ts",
-      "to": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "workspace/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "workspace/app/apps/api/src/plugins/prompts/operational-agent-host.ts",
@@ -221547,9 +222104,9 @@
     },
     {
       "from": "workspace/app/apps/api/src/plugins/prompts/operational-agents.ts",
-      "to": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "to": "workspace/app/apps/api/src/plugins/ai-port.ts",
       "kind": "import",
-      "specifier": "../ai/codex-provider"
+      "specifier": "../ai-port"
     },
     {
       "from": "workspace/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
@@ -240145,9 +240702,9 @@
     },
     {
       "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
-      "to": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "to": "packages/orbit-core/src/plugins/ai-port.ts",
       "kind": "projected-import",
-      "specifier": "../ai/codex-provider",
+      "specifier": "../ai-port",
       "runtimes": [
         "dev"
       ]
@@ -240514,9 +241071,9 @@
     },
     {
       "from": "packages/orbit-prompts/src/card-prompt-execution.ts",
-      "to": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "to": "packages/orbit-core/src/plugins/ai-port.ts",
       "kind": "projected-import",
-      "specifier": "../ai/codex-provider",
+      "specifier": "../ai-port",
       "runtimes": [
         "dev",
         "gastro-oceanica",
@@ -240586,9 +241143,9 @@
     },
     {
       "from": "packages/orbit-prompts/src/card-prompt-policy.ts",
-      "to": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "to": "packages/orbit-core/src/plugins/ai-port.ts",
       "kind": "projected-import",
-      "specifier": "../ai/codex-provider",
+      "specifier": "../ai-port",
       "runtimes": [
         "dev",
         "rumo"
@@ -240705,9 +241262,9 @@
     },
     {
       "from": "packages/orbit-prompts/src/operational-agent-host.ts",
-      "to": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "to": "packages/orbit-core/src/plugins/ai-port.ts",
       "kind": "projected-import",
-      "specifier": "../ai/codex-provider",
+      "specifier": "../ai-port",
       "runtimes": [
         "dev",
         "prod"
@@ -240763,9 +241320,9 @@
     },
     {
       "from": "packages/orbit-prompts/src/operational-agents.ts",
-      "to": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "to": "packages/orbit-core/src/plugins/ai-port.ts",
       "kind": "projected-import",
-      "specifier": "../ai/codex-provider",
+      "specifier": "../ai-port",
       "runtimes": [
         "dev",
         "gastro-oceanica",
@@ -245010,5 +245567,5 @@
     }
   ],
   "unresolvedLocal": [],
-  "capturedAt": "2026-12-19T09:56:43.747Z"
+  "capturedAt": "2026-12-19T14:41:49.988Z"
 }

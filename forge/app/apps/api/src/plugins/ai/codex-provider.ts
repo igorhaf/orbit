@@ -1,4 +1,8 @@
-import type {ModelCatalogOption} from '../../execution/model-router';
+import type {
+  ModelCatalogOption, PromptFileChange, PromptActivity, PromptUsageTracking, AiActivityContext,
+  PromptExecution as CodexExecution, PromptImage as CodexPromptImage, PromptProgress as Progress,
+  TextAssistance, UntrustedTextAssistance, PromptExecutor,
+} from '../ai-port';
 import type {ContextBridgeExecutorHandle} from '../../execution/context-bridge';
 import {prepareCodexContextBridge} from '../../execution/codex-context-bridge';
 import {prepareContextDelivery,scopedPromptInstruction,type ContextDeliveryContract} from '../../execution/context-delivery';
@@ -21,7 +25,7 @@ import { aiCodeAssistanceUnavailableMessage, assertAiTextAssistanceExecution, as
 import { captureFileScope } from '../../execution/file-scope';
 import {runProjectChecks} from '../../execution/project-checks';
 import {redact} from '../../execution/security';
-import {providerUsageCounts,planAssistanceTokenBudget,TokenBudgetTracker,validateTokenBudget,type TokenBudgetPlan,type ExecutionUsage,type UsageCounts} from '../../execution/token-budget';
+import {providerUsageCounts,planAssistanceTokenBudget,TokenBudgetTracker,validateTokenBudget,type ExecutionUsage,type UsageCounts} from '../../execution/token-budget';
 
 const MAX_OUTPUT = 20_000;
 const stripAnsi=(value:string)=>value.replace(new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`,'g'),'');
@@ -38,14 +42,10 @@ async function acquireCodexExecutionSlot():Promise<()=>void>{
   let released=false;
   return ()=>{if(!released){released=true;release()}};
 }
-export type PromptFileChange = {path:string;kind:'add'|'delete'|'update';additions:number;deletions:number;diff:string};
-export type PromptActivity = {id:string;kind:'command';command:string;output:string;status:'running'|'completed'|'failed';exitCode?:number};
-type ProgressDetails = {fileChanges?:Array<Pick<PromptFileChange,'path'|'kind'>>;activity?:PromptActivity};
-type Progress = (message:string,output?:boolean,replace?:boolean,details?:ProgressDetails)=>void;
-export type PromptUsageTracking={plan:TokenBudgetPlan;onReceipt:(receipt:ExecutionUsage)=>Promise<void>|void};
-export type CodexExecution = { output:string; sessionId:string|null;fileChanges:PromptFileChange[];activities:PromptActivity[] };
-export type CodexPromptImage = { name:string; mimeType:string; data:Buffer };
-export type AiActivityContext={actorId:string;kind:'card'|'comment'|'planning'|'assistant'|'plugin'|'codex';title:string;projectId?:string|null;cardId?:string|null;sensitiveContent?:boolean};
+export type {
+  PromptFileChange, PromptActivity, PromptUsageTracking, AiActivityContext,
+  PromptExecution as CodexExecution, PromptImage as CodexPromptImage,
+} from '../ai-port';
 export type CodexProviderUsage={inputTokens:number;cachedInputTokens:number;outputTokens:number;totalTokens:number};
 export type CodexModelOption=ModelCatalogOption;
 /** Only a complete, internally consistent provider measurement is observable usage. */
@@ -78,7 +78,7 @@ export const codexErrorMessage=(detail:string) => {
 };
 
 @Injectable()
-export class CodexAiService {
+export class CodexAiService implements TextAssistance, UntrustedTextAssistance, PromptExecutor {
   private available:()=>boolean=()=>true;
   private activitySink:((event:AiActivityEvent)=>Promise<void>|void)|undefined;
   private modelCatalogCache:{expiresAt:number;models:CodexModelOption[]}|null=null;

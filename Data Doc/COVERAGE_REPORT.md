@@ -87460,3 +87460,10 @@ Base `5ef5efa7`. Evidências em [GOAL_001_DISPATCH_EVIDENCE.json](GOAL_001_DISPA
 210 aprovações nas quatro APIs, 110 no tooling e 42 nas suítes de propriedade, preflight, projeções e registry. Gate com 9 aprovações de scaffold e 578 do Core, quatro testes ignorados e zero falhas. Há sobreposição entre suítes. Forge, Rumo e Workspace passaram na checagem de tipos. Gastro passou em lint e build de API. Catálogos com 70 regras vigentes. Registro do Workspace com 25 fluxos e 2.997 fontes classificadas. Restam 1.312 em 415 grupos.
 
 Base `4b596485`. [Evidências](GOAL_001_BACKUP_PORTS_EVIDENCE.json).
+
+
+### GOAL 001 · Contratos públicos de IA
+
+850 testes aprovados, zero falhas e 6 ignorados nas suítes selecionadas. Gate Forge e Core aprovado. Catálogos dos quatro hosts com zero regras vencidas. O PSR confirmou 46 revisões de propriedade. O inventário mantém 1.305 ocorrências em 412 grupos por classificar.
+
+[Evidências de validação](GOAL_001_AI_PORTS_EVIDENCE.json)

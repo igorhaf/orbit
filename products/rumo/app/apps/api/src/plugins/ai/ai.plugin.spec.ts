@@ -1,3 +1,4 @@
+import {AI_TEXT, AI_UNTRUSTED_TEXT, type TextAssistance, type UntrustedTextAssistance} from '../ai-port';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import type {PluginActionContext} from '../contract';
@@ -22,4 +23,43 @@ test('the AI module binds its model catalog through the provider-independent por
  const providers=Reflect.getMetadata('providers',AiPluginModule) as {provide?:unknown;useExisting?:unknown}[];
  assert.ok(providers.some(provider=>provider.provide===MODEL_CATALOG&&provider.useExisting===CodexAiProvider));
  assert.ok((Reflect.getMetadata('exports',AiPluginModule) as unknown[]).includes(MODEL_CATALOG));
+});
+
+test('text ports retain the provider context and isolate document processing from execution', async () => {
+  const calls:unknown[][] = [];
+  const provider = {
+    enabled:true,
+    async models(){return [];},
+    isAvailable(){return this.enabled;},
+    async complete(...args:Parameters<TextAssistance['complete']>){
+      args[4]?.('partial');
+      return 'answer';
+    },
+    async completeUntrustedText(...args:Parameters<UntrustedTextAssistance['completeUntrustedText']>){
+      calls.push(args);
+      return 'draft';
+    },
+    execute(){assert.fail('text consumers cannot execute project code');},
+  };
+  const providers = Reflect.getMetadata('providers',AiPluginModule);
+  const exported = Reflect.getMetadata('exports',AiPluginModule);
+  const resolve = (token:symbol) => {
+    const binding = providers.find((candidate:{provide?:symbol}) => candidate.provide === token);
+    assert.ok(exported.includes(token));
+    assert.deepEqual(binding.inject,[CodexAiProvider]);
+    return binding.useFactory(provider);
+  };
+  const text:TextAssistance = resolve(AI_TEXT);
+  const documents:UntrustedTextAssistance = resolve(AI_UNTRUSTED_TEXT);
+  assert.deepEqual(Object.keys(text).sort(), ['complete','models']);
+  assert.deepEqual(Object.keys(documents).sort(), ['completeUntrustedText','isAvailable','models']);
+  const deltas:string[] = [];
+  assert.equal(await text.complete('request','model','low',undefined,chunk=>deltas.push(chunk)), 'answer');
+  assert.deepEqual(deltas,['partial']);
+  provider.enabled = false;
+  assert.equal(documents.isAvailable(),false);
+  const activity = {actorId:'user',kind:'plugin' as const,title:'documents',sensitiveContent:true};
+  const images = [{name:'fixture.png',mimeType:'image/png',data:Buffer.from('fixture')}];
+  assert.equal(await documents.completeUntrustedText('draft','model','low',activity,images,'product-document'),'draft');
+  assert.deepEqual(calls,[['draft','model','low',activity,images,'product-document']]);
 });

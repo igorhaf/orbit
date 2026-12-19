@@ -1,0 +1,108 @@
+{
+  "capturedAt": "2026-12-19T14:43:48.714993+00:00",
+  "base": "e0eabb566eac28f60a7282548824cf08d0489fd2",
+  "coreGate": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-19T14:43:44.917Z",
+    "fingerprint": "c21b878b27a7111f3e7d0fff431a7bd880dc451394b64d061a8c173e633dffa5",
+    "versions": {
+      "core": "1.19.214",
+      "ui": "1.5.1",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "e0eabb566eac28f60a7282548824cf08d0489fd2"
+  },
+  "tests": {
+    "dev-tests": {
+      "pass": 185,
+      "fail": 0,
+      "skipped": 2
+    },
+    "prod-tests": {
+      "pass": 196,
+      "fail": 0,
+      "skipped": 3
+    },
+    "gastro-oceanica-tests": {
+      "pass": 158,
+      "fail": 0,
+      "skipped": 1
+    },
+    "rumo-tests": {
+      "pass": 201,
+      "fail": 0,
+      "skipped": 0
+    },
+    "orbit-tooling-tests": {
+      "pass": 110,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "typechecks": [
+    "dev",
+    "prod",
+    "rumo"
+  ],
+  "functional": [
+    {
+      "runtime": "dev",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json"
+    },
+    {
+      "runtime": "prod",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json"
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json"
+    },
+    {
+      "runtime": "rumo",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json"
+    }
+  ],
+  "ownership": {
+    "reviewed": 46,
+    "pending": []
+  },
+  "discrepancies": 0,
+  "dsr": {
+    "runtimeHealth": {
+      "status": "not-verified",
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+    },
+    "observability": "available"
+  },
+  "inventory": {
+    "total": 4309,
+    "unclassified": 1305,
+    "reviewGroups": 412,
+    "ok": true
+  },
+  "directProviderImports": {
+    "before": 78,
+    "after": 56,
+    "measurement": "Arestas de importação de produção dos hosts para arquivos internos do plugin AI fora do próprio plugin. A contagem inclui tipos e não mede consumo de tokens."
+  },
+  "limitations": [
+    "Execução exercitada com provedores simulados.",
+    "Os catálogos autenticados e as APIs responderam nos quatro hosts. Os frontends de Gastro e Rumo estavam indisponíveis na sonda local.",
+    "412 grupos de fontes continuam pendentes de classificação."
+  ]
+}

@@ -1,7 +1,7 @@
 import {HttpException,Inject,Injectable} from '@nestjs/common';
 import {Db} from '../../db';
 import {decodeDocument} from '../records/documents';
-import type {CodexPromptImage} from '../ai/codex-provider';
+import type {PromptImage} from '../ai-port';
 
 type Payload=Record<string,unknown>;
 const productKeys=['name','product_type','category','brand','model','condition','characteristics','notes','postal_code','original_price_cents','asking_price_cents','availability'] as const;
@@ -46,9 +46,9 @@ export class RumoOlxService{
  }
  async syncSettings(owner:string){const row=await this.db.one<{sync_interval_minutes:number}>('SELECT sync_interval_minutes FROM rumo_olx_settings WHERE owner_id=$1',[owner]);return {sync_interval_minutes:row?.sync_interval_minutes||0}}
  async updateSyncSettings(owner:string,input:unknown){if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(key=>key!=='sync_interval_minutes'))fail('Configuração inválida.',400);const value=(input as Record<string,unknown>).sync_interval_minutes;if(!Number.isInteger(value)||Number(value)!==0&&(Number(value)<15||Number(value)>10080))fail('Use 0 para desativar ou um intervalo entre 15 e 10080 minutos.',400);const row=await this.db.one('INSERT INTO rumo_olx_settings(owner_id,sync_interval_minutes) VALUES($1,$2) ON CONFLICT(owner_id) DO UPDATE SET sync_interval_minutes=$2,updated_at=now() RETURNING sync_interval_minutes',[owner,value]);return row}
- async productAiImages(owner:string,id:string):Promise<CodexPromptImage[]>{
+ async productAiImages(owner:string,id:string):Promise<PromptImage[]>{
   const images=await this.db.query<{file_name:string;mime_type:string;data:Buffer}>('SELECT file_name,mime_type,data FROM rumo_sale_images WHERE owner_id=$1 AND product_id=$2 AND mime_type IN (\'image/jpeg\',\'image/png\',\'image/webp\') ORDER BY created_at,id LIMIT 3',[owner,uuid(id)]);
-  let total=0;const result:CodexPromptImage[]=[];for(const image of images){if(image.data.length>2*1024*1024||total+image.data.length>6*1024*1024)continue;total+=image.data.length;result.push({name:image.file_name,mimeType:image.mime_type,data:image.data})}return result;
+  let total=0;const result:PromptImage[]=[];for(const image of images){if(image.data.length>2*1024*1024||total+image.data.length>6*1024*1024)continue;total+=image.data.length;result.push({name:image.file_name,mimeType:image.mime_type,data:image.data})}return result;
  }
  async productAiFacts(owner:string,id:string){const product=await this.db.one('SELECT name,product_type,category,brand,model,condition,characteristics,notes,asking_price_cents FROM rumo_sale_products WHERE owner_id=$1 AND id=$2',[owner,uuid(id)]);return product||fail('Produto não encontrado.',404)}
  async priceObservations(owner:string,id:string){

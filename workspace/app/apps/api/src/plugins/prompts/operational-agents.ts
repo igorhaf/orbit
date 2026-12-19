@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto';
 import {Db} from '../../db';
 import {isProtectedFieldEnvelope,openProtectedField,sealProtectedField} from '../../data-protector';
 import {hashContextText,hashContextValue} from '../../execution/context-manifest';
-import type {CodexModelOption} from '../ai/codex-provider';
+import type {ModelCatalogOption} from '../ai-port';
 import {evaluateTokenBudget,measuredBudgetHistory,planTokenBudget,type BudgetMeasurementAttempt,type ExecutionUsage,type TokenBudgetPlan,type UsageCounts} from '../../execution/token-budget';
 
 export type OperationalTrigger='submission'|'event'|'operation';
@@ -76,7 +76,7 @@ export function resolveOperationalChain(agents:readonly OperationalAgent[],key:s
 export function validateOperationalOutput(agent:OperationalAgent,value:string){
   if(!value.trim()||value.length>agent.output.maxChars||agent.output.requiredPhrases.some(phrase=>!value.toLocaleLowerCase('pt-BR').includes(phrase.toLocaleLowerCase('pt-BR'))))return invalid('A saída não atende aos critérios de validação do agente.',409);
 }
-export function selectOperationalModel(agent:Pick<OperationalAgent,'model'|'effort'>,catalog:readonly CodexModelOption[],preference:{model?:string;effort?:string}={}):OperationalModel{
+export function selectOperationalModel(agent:Pick<OperationalAgent,'model'|'effort'>,catalog:readonly ModelCatalogOption[],preference:{model?:string;effort?:string}={}):OperationalModel{
   const available=catalog.filter(model=>model.reasoningEfforts.length>0);
   const selected=agent.model!==null?available.find(model=>model.id===agent.model):available.find(model=>model.id===preference.model)??available.find(model=>model.isDefault)??available[0];
   if(!selected)return invalid('O modelo configurado não consta no catálogo utilizável.',409);

@@ -1767,3 +1767,10 @@ Base `5ef5efa7`. Evidências em [GOAL_001_DISPATCH_EVIDENCE.json](GOAL_001_DISPA
 BackupService usa BACKUP_CONNECTIONS com useExisting para a instância de credenciais de cada host. BackupArchives.receive recebe o destino e as rotinas de transferência e validação. O adaptador verifica o par local ou cria uma área temporária, publica por links exclusivos e desfaz a primeira publicação se falhar a segunda. A autorização de proprietário e a identidade de anexos ficam no serviço. A seleção automática nas opções reutiliza a lista do mesmo proprietário durante a chamada.
 
 Base `4b596485`. [Evidências](GOAL_001_BACKUP_PORTS_EVIDENCE.json).
+
+
+### GOAL 001 · Contratos públicos de IA
+
+AI_TEXT oferece catálogo e assistência de texto. AI_UNTRUSTED_TEXT entrega disponibilidade, catálogo e processamento de conteúdo não confiável. Prompts consome PromptExecutor para execução. O adaptador Codex mantém aliases anteriores. Gastro preserva sua composição sem IA ativa.
+
+[Evidências de validação](GOAL_001_AI_PORTS_EVIDENCE.json)

@@ -2,7 +2,7 @@ import {Body,Controller,Get,HttpException,Inject,Param,Post,Put,Req} from '@nest
 import {Db} from '../../db';
 import {AccessService,type AccessRequest} from '../../access/access';
 import {PluginRegistry} from '../../execution/registries';
-import {CodexAiService} from '../ai/codex-provider';
+import {AI_UNTRUSTED_TEXT, type UntrustedTextAssistance} from '../ai-port';
 import {OperationalAgentService,OperationalStepError,readOperationalProviderUsage,resolveOperationalChain,selectOperationalModel,validateOperationalAgent,type OperationalAgent,type OperationalTrigger,type OperationalUsage} from './operational-agents';
 
 const namespace='ai-operational-agents';
@@ -13,7 +13,7 @@ const invalid=(message:string,status=400):never=>{throw new HttpException(messag
  * can provide their own authorized tools and context through the shared service. */
 @Controller('ai/operational-agents')
 export class OperationalAgentHostController {
-  constructor(@Inject(Db) private readonly db:Db,@Inject(AccessService) private readonly access:AccessService,@Inject(PluginRegistry) private readonly plugins:PluginRegistry,@Inject(CodexAiService) private readonly ai:CodexAiService,@Inject(OperationalAgentService) private readonly agents:OperationalAgentService){}
+  constructor(@Inject(Db) private readonly db:Db,@Inject(AccessService) private readonly access:AccessService,@Inject(PluginRegistry) private readonly plugins:PluginRegistry,@Inject(AI_UNTRUSTED_TEXT) private readonly ai:UntrustedTextAssistance,@Inject(OperationalAgentService) private readonly agents:OperationalAgentService){}
   private async actor(req:AccessRequest,write=false){
     const user=req.orbitActor;if(!user)return invalid('Autenticação necessária.',401);
     if(this.access.isProfileSimulation(user))return invalid('Agentes operacionais indisponíveis durante a simulação de perfil.',403);
@@ -46,7 +46,7 @@ export class OperationalAgentHostController {
     const input=body as Record<string,unknown>;
     if(Object.keys(input).some(field=>!['trigger','requestKey','message'].includes(field))||!['submission','event','operation'].includes(String(input.trigger))||typeof input.requestKey!=='string'||typeof input.message!=='string'||!input.message.trim())return invalid('Informe o acionamento, a chave da operação e a entrada.');
     const question=input.message.trim(),trigger=input.trigger as OperationalTrigger,configured=await this.agents.list(user,namespace,defaults);
-    resolveOperationalChain(configured,key,trigger);let catalog:ReturnType<CodexAiService['models']>|undefined;
+    resolveOperationalChain(configured,key,trigger);let catalog:ReturnType<UntrustedTextAssistance['models']>|undefined;
     return this.agents.execute({ownerId:user,namespace,key,trigger,requestKey:input.requestKey,question,agents:configured,selectModel:async agent=>selectOperationalModel(agent,await (catalog??=this.ai.models())),authorize:agent=>this.authorize(req,agent),authorizeReplay:async tools=>{await this.actor(req,true);if(tools.length)return invalid('Ferramentas não autorizadas.',403);},invoke:async(agent,selection,previous,step,runId,authorizeBudget)=>{
       const title=`Agente operacional ${runId} etapa ${step}`;
       const instruction=[

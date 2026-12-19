@@ -44,7 +44,7 @@
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
           "line": 195,
-          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29"
+          "sha256": "d2bcf3111be1d7f5104ec7e6e17b8bd59346f38ef583c631dd601d045314cf37"
         }
       ]
     },
@@ -104,12 +104,12 @@
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts",
           "line": 54,
-          "sha256": "8562c87d454362ddf631a53dd3328582e64053f70cb316854547e0e127bab55a"
+          "sha256": "b22af6cd0ea99a9826a78376e4d3ee9d2eb29383699851f52b77ac288e6539eb"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts",
           "line": 103,
-          "sha256": "8562c87d454362ddf631a53dd3328582e64053f70cb316854547e0e127bab55a"
+          "sha256": "b22af6cd0ea99a9826a78376e4d3ee9d2eb29383699851f52b77ac288e6539eb"
         }
       ]
     },
@@ -125,17 +125,17 @@
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
           "line": 42,
-          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29"
+          "sha256": "d2bcf3111be1d7f5104ec7e6e17b8bd59346f38ef583c631dd601d045314cf37"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
           "line": 44,
-          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29"
+          "sha256": "d2bcf3111be1d7f5104ec7e6e17b8bd59346f38ef583c631dd601d045314cf37"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
           "line": 146,
-          "sha256": "e64bfd7efa852c9bad1a5a01d5e166d8b33a0885cac5f4418ed6a32673824f29"
+          "sha256": "d2bcf3111be1d7f5104ec7e6e17b8bd59346f38ef583c631dd601d045314cf37"
         }
       ]
     },
@@ -277,7 +277,7 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 172,
-          "sha256": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd"
+          "sha256": "affbff0d8a6fbeb3b363266d8be19a3e6e8ba6c7b2790061afd73d6e4a5214a3"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
@@ -312,12 +312,12 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 173,
-          "sha256": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd"
+          "sha256": "affbff0d8a6fbeb3b363266d8be19a3e6e8ba6c7b2790061afd73d6e4a5214a3"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
           "line": 19,
-          "sha256": "5e792ccd10338086e3afbbbb2bfd2b46c12ca9ce319db5556f4d0b6fc1c876df"
+          "sha256": "901501a2c2863531bb0cb6b71284d7cfb76106995585084c80c91f511bbb7aaa"
         }
       ]
     },
@@ -341,12 +341,12 @@
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "line": 80,
-          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd"
+          "sha256": "b1948d34426ac38cd646eaf6e0f371f1ac33bc9e2de99657a84e9b7ca59f2a7d"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "line": 119,
-          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd"
+          "sha256": "b1948d34426ac38cd646eaf6e0f371f1ac33bc9e2de99657a84e9b7ca59f2a7d"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",

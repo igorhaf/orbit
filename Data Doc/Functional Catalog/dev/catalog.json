@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "4b596485aca2c6c347eca3bbc0a1a787d07475e5",
-  "coreSourceVersion": "1.19.213",
+  "sourceCommit": "e0eabb566eac28f60a7282548824cf08d0489fd2",
+  "coreSourceVersion": "1.19.214",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -623,8 +623,8 @@
       },
       "source": {
         "path": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
-        "line": 21,
-        "sha256": "08ca8ab2a304466c8424fe81bae703c526b1fae38e42f8f3b077bd26b79ebbc0"
+        "line": 49,
+        "sha256": "fc5beaa484fabb7ad94b8ba1b5bdd31c89a5295e7fd7389b9a798cefa5acd328"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -10891,7 +10891,7 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 172,
-          "sha256": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd",
+          "sha256": "affbff0d8a6fbeb3b363266d8be19a3e6e8ba6c7b2790061afd73d6e4a5214a3",
           "status": "current"
         },
         {
@@ -10932,7 +10932,7 @@
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
           "line": 526,
-          "sha256": "02759671ea764a4b8c4ac6bac5ac9bae19a0e00a8e8c2dad1490885d8af670c6",
+          "sha256": "2e78a1adce2616f2cd50df948a1607ed4c18852d00a8532cd398f70116669d9d",
           "status": "current"
         },
         {
@@ -10950,7 +10950,7 @@
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
           "line": 178,
-          "sha256": "02759671ea764a4b8c4ac6bac5ac9bae19a0e00a8e8c2dad1490885d8af670c6",
+          "sha256": "2e78a1adce2616f2cd50df948a1607ed4c18852d00a8532cd398f70116669d9d",
           "status": "current"
         },
         {
@@ -11072,19 +11072,19 @@
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "line": 80,
-          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd",
+          "sha256": "b1948d34426ac38cd646eaf6e0f371f1ac33bc9e2de99657a84e9b7ca59f2a7d",
           "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "line": 119,
-          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd",
+          "sha256": "b1948d34426ac38cd646eaf6e0f371f1ac33bc9e2de99657a84e9b7ca59f2a7d",
           "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
           "line": 196,
-          "sha256": "cc60d4da2743908fa22529734b2bb0d3165e0ceaf6bfe98e66359948779149ef",
+          "sha256": "f7d386101c0a60523626744f56fd3dd2da6e3e97e20d43e969d8469bf0439a95",
           "status": "current"
         },
         {
@@ -11126,6 +11126,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "782d3a74cc268f9156b2e55a384c2d15a057126a442c67ca3280fbbcbfb80586",
-  "capturedAt": "2026-12-19T09:52:45.290Z"
+  "fingerprint": "4eaf589334b074eb5b095b7aa2127f86dfbeee627f2e001d0d96c97c3f78b5eb",
+  "capturedAt": "2026-12-19T10:07:20.926Z"
 }

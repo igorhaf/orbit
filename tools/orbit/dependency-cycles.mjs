@@ -170,6 +170,9 @@ reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello-client.ts','ada
 reviewedRoles.set('packages/orbit-core/src/plugins/integration-observation.ts','adapters');
 reviewedRoles.set('packages/orbit-observability/src/integration-observation-collector.ts','infrastructure');
 reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello.plugin.ts','declarations');
+reviewedRoles.set('packages/orbit-core/src/plugins/ai/ai.plugin.ts','adapters');
+reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-assistant-model.ts','domain');
+reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts','application');
 export function responsibilityLayer(path){
   const reviewed=reviewedRoles.get(path);
   if(reviewed)return {layer:reviewed,authority:'reviewed-source-role'};

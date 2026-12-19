@@ -181,6 +181,8 @@ test('card settings accept all execution modes and reject unknown values before 
   const saved:string[]=[];
   const card={id:'card',ai_execution_mode:'bypass',ai_project_id:null,ai_model:null,ai_effort:null,ai_default_project_id:null};
   const service=new PromptSessionsService({one:async()=>card,pool:{connect:async()=>({query:async(sql:string,args:unknown[]=[])=>{
+    if(sql.includes('FROM boards WHERE id=$1 FOR UPDATE'))return {rows:[{ai_default_project_id:null,closed_at:null}]};
+    if(sql.includes('FOR UPDATE OF c'))return {rows:[card]};
     if(sql.startsWith('UPDATE cards')){saved.push(String(args[4]));return {rows:[{ai_execution_mode:args[4]}]};}
     return {rows:[]};
   },release:()=>{}})}} as never,{cardBoard:async()=> 'board',record:async()=>{}} as never,{} as never,{} as never);

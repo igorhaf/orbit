@@ -34,15 +34,14 @@ test('Gastro registry cannot publish AI or AI planner capabilities', () => {
 test('Gastro prompt session service does not start an AI queue worker or query the database', async () => {
   const service = Object.create(PromptSessionsService.prototype) as PromptSessionsService;
   let databaseCalls = 0;
+  let queueStarts = 0;
   Object.assign(service, {
-    staleRunTimer: null,
+    commentQueue: { async start() { queueStarts++; } },
     db: { async query() { databaseCalls++; return []; } },
     codex: { isAvailable() { return true; } },
   });
   await service.onModuleInit();
-  assert.equal(Reflect.get(service, 'staleRunTimer'), null);
-  const maintain = Reflect.get(service, 'maintainAiQueues') as () => Promise<void>;
-  await maintain.call(service);
+  assert.equal(queueStarts, 0);
   assert.equal(databaseCalls, 0);
 });
 
@@ -59,14 +58,11 @@ test('Gastro does not start the disabled Alexa AI queue timer', () => {
 });
 
 test('Gastro production composition enforces the AI-free registry, Planner and route boundary without an AI retention worker', () => {
-  const source = readFileSync('src/main.ts', 'utf8');
-  const promptSessions = readFileSync('src/plugins/ai/prompt-sessions.ts', 'utf8');
+  const source = readFileSync(__dirname + '/main.ts', 'utf8');
   assert.doesNotMatch(source, /registry\.register\(aiPluginDefinition/);
   assert.doesNotMatch(source, /OrbitKnowledgeRetentionService/);
   assert.match(source, /assertGastroAiRegistryPolicy\(registry\)/);
   assert.match(source, /new PlannerPlugin\(db,features,undefined,projects\)/);
   assert.match(source, /app\.get\(CodexAiService\)\.setAvailability\(\(\)=>false\)/);
   assert.match(source, /resolveHostPluginRoute\(plugins,path,\{override:isGastroAiRoute\(path\)\?'ai':undefined\}\)/);
-  assert.match(promptSessions, /async onModuleInit\(\)\{\s*if\(String\(orbitContextRuntime\)==='gastro-oceanica'\)return;/);
-  assert.match(promptSessions, /private async maintainAiQueues\(\)\{\s*if\(String\(orbitContextRuntime\)==='gastro-oceanica'\)return;/);
 });

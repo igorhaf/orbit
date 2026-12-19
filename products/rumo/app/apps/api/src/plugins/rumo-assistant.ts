@@ -5,7 +5,7 @@ import { Db } from "../db";
 import { isProtectedFieldEnvelope, openProtectedField, sealProtectedField } from "../data-protector";
 import { AccessService, type AccessRequest } from "../access/access";
 import { PluginRegistry } from "../execution/registries";
-import { CodexAiService, type CodexModelOption } from "./ai/codex-provider";
+import { AI_TEXT, type TextAssistance, type ModelCatalogOption } from "./ai-port";
 import { CalendarService } from "../calendar/calendar.service";
 import { RumoTaskCardsService } from "./rumo-task-cards";
 import { RumoOlxService } from "./rumo-olx/rumo-olx.service";
@@ -52,7 +52,7 @@ export class RumoAssistantService {
     @Inject(Db) private readonly db:Db,
     @Inject(PluginRegistry) private readonly plugins:PluginRegistry,
     @Inject(AccessService) private readonly access:AccessService,
-    @Inject(CodexAiService) private readonly ai:CodexAiService,
+    @Inject(AI_TEXT) private readonly ai:TextAssistance,
     @Inject(CalendarService) private readonly calendar:CalendarService,
     @Inject(RumoTaskCardsService) private readonly tasks:RumoTaskCardsService,
     @Inject(RumoOlxService) private readonly olx:RumoOlxService,
@@ -149,7 +149,7 @@ export class RumoAssistantService {
     for(const permission of agent.permissions)await this.access.require(userId,permission);
     if(agent.context.toolIds!==null){const available=new Set((await this.accessibleTools(userId,agent.kind)).map(toolKey));if(agent.context.toolIds.some(key=>!available.has(key)))invalid('Uma ferramenta configurada não está disponível ou autorizada.',409);}
   }
-  private selectModel(agent:OperationalAgent,catalog:CodexModelOption[]):OperationalModel{
+  private selectModel(agent:OperationalAgent,catalog:ModelCatalogOption[]):OperationalModel{
     return selectOperationalModel(agent,catalog,{model:'gpt-6-luna',effort:'low'});
   }
   async agents(userId:string){
@@ -210,7 +210,7 @@ export class RumoAssistantService {
   }
   private async executeStandaloneAgent(userId:string,key:string,trigger:OperationalTrigger,requestKey:string,question:string,guard?:()=>Promise<void>,currentAgents?:OperationalAgent[]){
     if(!this.operational)return invalid('Configuração de agentes indisponível.',503);
-    const agents=currentAgents??await this.configuredAgents(userId),chain=resolveOperationalChain(agents,key,trigger);let catalog:ReturnType<CodexAiService['models']>|undefined;
+    const agents=currentAgents??await this.configuredAgents(userId),chain=resolveOperationalChain(agents,key,trigger);let catalog:ReturnType<TextAssistance['models']>|undefined;
     return this.operational.execute({ownerId:userId,namespace,key,trigger,requestKey,question,agents,selectModel:async agent=>this.selectModel(agent,await (catalog??=this.ai.models())),authorize:async agent=>{await guard?.();await this.authorizeAgent(userId,agent);},authorizeReplay:tools=>this.authorizeReplay(userId,chain[0].kind,tools),invoke:(agent,selection,previous,step,runId,authorizeBudget)=>this.answerAgent(userId,agent,selection,question,[],previous,`Agente Rumo ${runId} etapa ${step}`,undefined,authorizeBudget)});
   }
   async runAgent(userId:string,key:string,body:unknown){

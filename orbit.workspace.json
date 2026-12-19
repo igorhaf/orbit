@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.213",
+      "version": "1.19.214",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -2970,7 +2970,7 @@
     {
       "id": "@orbit/prompts-source",
       "path": "packages/orbit-prompts",
-      "version": "1.0.40",
+      "version": "1.0.41",
       "files": [
         {
           "source": "src/prompts.plugin.ts",
@@ -8801,6 +8801,149 @@
         {
           "path": "products/rumo/app/apps/web/plugins/workspaces/WorkspacesPage.tsx",
           "sha256": "cefd679f7d4a2a896444a149a60a370727c6a67822c0e0353d8d2b9d5f5ac3d5"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "reason": "Forge hospeda planejamento interativo e execução e verifica orçamento cumulativo antes de envio; Workspace coordena execuções, propostas de facetas e conciliação pelo gateway. Ambos usam contratos de contexto e orçamento compartilhados. A injeção de AI_UNTRUSTED_TEXT no controlador Forge e a tipagem via PromptExecutor em Prompts preservam os papéis e as operações de cada host.",
+      "recordedAt": "2026-12-19T10:07:01.287264Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Execução física e integração de engenharia",
+          "sha256": "2e78a1adce2616f2cd50df948a1607ed4c18852d00a8532cd398f70116669d9d"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação, facetas e gateway",
+          "sha256": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "sha256": "2e78a1adce2616f2cd50df948a1607ed4c18852d00a8532cd398f70116669d9d"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "sha256": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/codex-ide/codex-ide.plugin.ts",
+          "sha256": "13d2c111d291b845ceaf4ca3e54e8fbea27cf6b89c528f717094b67489fb4eb1"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai-port.ts",
+          "sha256": "370b9a55ccefa22f3fc61043adf69fdac725ed9341450bcb131b342f8bf07d42"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
+          "sha256": "fc5beaa484fabb7ad94b8ba1b5bdd31c89a5295e7fd7389b9a798cefa5acd328"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/prompt-question.spec.ts",
+      "reason": "As suítes cobrem o contrato de perguntas com casos locais específicos. Workspace exercita o despacho remoto e rejeições pertinentes ao autorun. Forge, Rumo e Gastro exercitam o ciclo de perguntas e regras de fluxo local. Material comum e seleção têm testes próprios projetados. A colaboração registrada é optativa e preservada na fila; os testes locais exigem a desativação explícita dos dois recursos de delegação nativa do Codex. Workspace mantém a autorização remota. A preparação de fontes e blocos, compilação, retomada e admissão idempotente agora delegam ao plugin Prompts; o mock de pergunta inclui multiple_agents conforme o contrato. As políticas de execução de cada host permanecem em sua fachada. A injeção de AI_UNTRUSTED_TEXT no controlador Forge e a tipagem via PromptExecutor em Prompts preservam os papéis e as operações de cada host. As fixtures reproduzem a leitura transacional de quadro e cartão.",
+      "recordedAt": "2026-12-19T10:07:01.299283Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "422782f0527e1bfbd8665ecdf9cb83e6fa7e04b4599478b70410fffbd745c052",
+          "role": "Ciclo local de execução técnica"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "7cf36325dacc1a49210e8ea679f07af86cf7ca25707c89174579058a7c67423e",
+          "role": "Ciclo local de assistência"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "fcc531642d24ed24f91789a2f9477d533ddee29e6987c7abccb755026cf9cd56",
+          "role": "Coordenação e autorização remota"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "7cf36325dacc1a49210e8ea679f07af86cf7ca25707c89174579058a7c67423e",
+          "role": "Ciclo local de assistência"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-material.spec.ts",
+          "sha256": "a95d771718a27b32c810d69a085b1a2f9c98960bb26fee2f6625cc45dfa1a3d7"
+        },
+        {
+          "path": "packages/orbit-prompts/src/agent-selection.spec.ts",
+          "sha256": "a5bdcb89a8dcc704ea44ec3cb1a84bce693350c00c581eeae3d4617186a4faf5"
+        },
+        {
+          "path": "Data Doc/GOAL_001_AGENT_AND_UI_RECONCILIATION_EVIDENCE.json",
+          "sha256": "ae7baca3de67351148cbbd0c58cff2d6b114b95d511c23bd9b3ba812f53c8680"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/prompt-run-mode.ts",
+          "sha256": "6be29855eb46337ed95d40dd41001e3fb21116ca7a8d3e4af3a4fa3594243006"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+          "sha256": "d41ef0a18a20da0378a32c39247f70d0775f40ef38452bfbb70f2f3c663a01f4"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+          "sha256": "b1948d34426ac38cd646eaf6e0f371f1ac33bc9e2de99657a84e9b7ca59f2a7d"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai-port.ts",
+          "sha256": "370b9a55ccefa22f3fc61043adf69fdac725ed9341450bcb131b342f8bf07d42"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
+          "sha256": "fc5beaa484fabb7ad94b8ba1b5bdd31c89a5295e7fd7389b9a798cefa5acd328"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/plugins/codex-ide/ActivityFeed.tsx",
+      "reason": "Forge apresenta execução física, logs e artefatos; Workspace acompanha estados e evidências da coordenação remota. Os arquivos atuais preservam papéis distintos após evolução dos controladores do orçamento. Revisão de imports AST: contratos, transporte, sessão e apresentação separados com as mesmas declarações e comportamento local. A injeção de AI_UNTRUSTED_TEXT no controlador Forge e a tipagem via PromptExecutor em Prompts preservam os papéis e as operações de cada host.",
+      "recordedAt": "2026-12-19T10:07:01.317534Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Monitor de execução física",
+          "sha256": "4834ebf87f3c3d9cb3d91912708338eed090a8c20b73d4d0fc7cd2a729ae17d2"
+        },
+        {
+          "runtime": "prod",
+          "role": "Monitor de coordenação",
+          "sha256": "7970300506ed47bec63678841210497c03d68edca6b37a687b139d8218ecaebb"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/web/plugins/codex-ide/ActivityFeed.tsx",
+          "sha256": "4834ebf87f3c3d9cb3d91912708338eed090a8c20b73d4d0fc7cd2a729ae17d2"
+        },
+        {
+          "path": "workspace/app/apps/web/plugins/codex-ide/ActivityFeed.tsx",
+          "sha256": "7970300506ed47bec63678841210497c03d68edca6b37a687b139d8218ecaebb"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "sha256": "2e78a1adce2616f2cd50df948a1607ed4c18852d00a8532cd398f70116669d9d"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "sha256": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai-port.ts",
+          "sha256": "370b9a55ccefa22f3fc61043adf69fdac725ed9341450bcb131b342f8bf07d42"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
+          "sha256": "fc5beaa484fabb7ad94b8ba1b5bdd31c89a5295e7fd7389b9a798cefa5acd328"
         }
       ]
     }

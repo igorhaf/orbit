@@ -15,7 +15,7 @@ import { extractPromptQuestion } from '../../prompt-question';
 import { extractPromptSummary } from '../../prompt-result';
 import type { ProjectRegistry } from '../../execution/project-registry';
 import type { PluginRegistry } from '../../execution/registries';
-import type { CodexAiService, CodexExecution, CodexPromptImage, PromptActivity, PromptFileChange, PromptUsageTracking } from '../ai/codex-provider';
+import type { PromptExecutor, PromptExecution, PromptImage, PromptActivity, PromptFileChange, PromptUsageTracking } from '../ai-port';
 import type { FeaturesService } from '../../features';
 import type { OrbitEvents } from '../../orbit-events';
 
@@ -24,7 +24,7 @@ type PromptImpact = NonNullable<ReturnType<typeof extractPromptSummary>['impact'
 export type CardPromptExecutionHost = {
   db: DatabasePort;
   workerId: string;
-  codex: Pick<CodexAiService, 'execute'>;
+  codex: PromptExecutor;
   events: Pick<OrbitEvents, 'promptProgress' | 'commentChanged'>;
   features: Pick<FeaturesService, 'cardBoard' | 'record' | 'notify'>;
   projectRegistry?: ProjectRegistry;
@@ -51,7 +51,7 @@ export type CardPromptExecutionInput = {
   multipleAgents: boolean;
   initialQuestion: boolean;
   questionMode: boolean;
-  promptImages: CodexPromptImage[];
+  promptImages: PromptImage[];
   writeScope?: string[];
   projectChecks: string[][];
   summaryLineLimit: number | null;
@@ -59,7 +59,7 @@ export type CardPromptExecutionInput = {
   commentReply?: { comment_id: string; authorLabel: string };
   resume?: { codex_session_id: string | null };
   usageTracking?: () => PromptUsageTracking | undefined;
-  collaborate?: (stage: { record: StoredContextManifest; result: CodexExecution; executionPath: string; lease: WorkspaceWriteLease; progress: (message: string) => void }) => Promise<string>;
+  collaborate?: (stage: { record: StoredContextManifest; result: PromptExecution; executionPath: string; lease: WorkspaceWriteLease; progress: (message: string) => void }) => Promise<string>;
   context: {
     traceEnabled: boolean;
     repository: ContextManifestRepository;
@@ -99,7 +99,7 @@ await db.query(`UPDATE card_ai_runs SET output=COALESCE($3::text,output),file_ch
       }
     }).finally(() => { pending = undefined; schedule(); });
   };
-  const progress: NonNullable<Parameters<CodexAiService['execute']>[4]> = (message, output = false, replace = false, details) => {
+  const progress: NonNullable<Parameters<PromptExecutor['execute']>[4]> = (message, output = false, replace = false, details) => {
     const safeMessage = redact(message);
     const safeActivity = details?.activity ? { ...details.activity, command: redact(details.activity.command), output: redact(details.activity.output) } : undefined;
     if (output) { outputText = replace ? safeMessage : outputText + safeMessage; outputDirty = true; }
@@ -206,7 +206,7 @@ export async function runCardPromptExecution(input: CardPromptExecutionInput): P
         const bridgeProject = checkoutRequest ? { ...registeredBridgeProject, authorizationRoot: registeredBridgeProject.root, root: executionPath, resourcesRoot: resolve(executionPath, relativeContextPath(registeredBridgeProject.root, registeredBridgeProject.resourcesRoot)) } : registeredBridgeProject;
         activeBridge = await openContextBridge({ db: db, projects: projectRegistry!, plugins: pluginRegistry!, record: contextRecord, project: bridgeProject, lease, workerId: workerId, signal: writeProtectionAbort.signal, card: async () => (await host.readCard()).card });
       }
-      let result: CodexExecution;
+      let result: PromptExecution;
       try {
         await lease.assertActive();
         if (!await db.one("SELECT 1 FROM card_ai_runs WHERE id=$1 AND worker_id=$2 AND status='running'", [runId, workerId])) throw new Error('A execução deixou de pertencer a este worker antes do envio.');

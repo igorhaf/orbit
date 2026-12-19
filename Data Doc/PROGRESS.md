@@ -1773,3 +1773,10 @@ Base `5ef5efa7`. Evidências em [GOAL_001_DISPATCH_EVIDENCE.json](GOAL_001_DISPA
 A correção de quatro referências históricas de evidência recuperou a leitura de propriedade no PSR. O gate passou a validar referências mesmo após um hash histórico vencido. Foram revisadas a composição das quatro APIs, duas variantes de testes de Trello e a página de Grupos por produto. DSR V32 sem divergências e saúde alinhada. A comparação de consultas exigiu repetir o ensaio com o tsconfig de decorators da API.
 
 Base `4b596485`. [Evidências](GOAL_001_BACKUP_PORTS_EVIDENCE.json).
+
+
+### GOAL 001 · Contratos públicos de IA
+
+Core 1.19.214 e Prompts 1.0.41 foram projetados em Forge, Workspace, Rumo e Gastro. As fixtures foram atualizadas para cobrir bloqueio transacional e ausência de worker de IA no Gastro.
+
+[Evidências de validação](GOAL_001_AI_PORTS_EVIDENCE.json)

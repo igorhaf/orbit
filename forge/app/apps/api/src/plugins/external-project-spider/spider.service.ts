@@ -3,7 +3,7 @@ import { HttpException, Inject, Injectable, OnModuleInit, Optional } from '@nest
 import { AccessService } from '../../access/access';
 import { Db } from '../../db';
 import { PluginRegistry } from '../../execution/registries';
-import { CodexAiService } from '../ai/codex-provider';
+import { AI_UNTRUSTED_TEXT, type UntrustedTextAssistance } from '../ai-port';
 import { canonicalCrawlUrl, fetchPublicPage, MAX_SPIDER_DEPTH, MAX_SPIDER_PAGES, parsePublicDocument, redactSensitiveText, resolvePublicHttpTarget } from './crawler';
 import {INTEGRATION_OBSERVER,type IntegrationObserver} from '../integration-observation';
 import { EXTERNAL_PROJECT_SPIDER_ID } from './definition';
@@ -21,7 +21,7 @@ export class ExternalProjectSpiderService implements OnModuleInit {
     @Inject(Db) private readonly db: Db,
     @Inject(AccessService) private readonly access: AccessService,
     @Inject(PluginRegistry) private readonly plugins: PluginRegistry,
-    @Inject(CodexAiService) private readonly ai: CodexAiService,
+    @Inject(AI_UNTRUSTED_TEXT) private readonly ai: UntrustedTextAssistance,
     @Optional() @Inject(INTEGRATION_OBSERVER) private readonly observer?:IntegrationObserver,
   ) {}
 
