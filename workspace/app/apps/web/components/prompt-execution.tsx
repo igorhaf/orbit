@@ -6,7 +6,10 @@ import { Modal } from './modal';
 import { io } from 'socket.io-client';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Board, Card, PromptActivity, PromptFileChange, PromptRun, runRevisionFreshness, runRevisionLabel, api, orbitSocketAuth, watchOrbitProfileSimulation } from '@/lib/api';
+import type { Board, Card, PromptActivity, PromptFileChange, PromptRun } from '@/lib/api-contract';
+import { runRevisionFreshness, runRevisionLabel } from '@/lib/view-helpers';
+import { api } from '@/lib/api-client';
+import { orbitSocketAuth, watchOrbitProfileSimulation } from '@/lib/session';
 
 type ProgressEvent={runId:string;cardId:string;status:'queued'|'running'|'waiting_answer'|'success'|'error'|'cancelled';message:string;output?:boolean;replace?:boolean;files?:PromptFileChange[];activity?:PromptActivity;at:string};
 const withoutSummary=(value:string)=>value.replace(/\[\[ORBIT_SUMMARY\]\][\s\S]*(?:\[\[\/ORBIT_SUMMARY\]\]|$)/i,'').trimEnd();

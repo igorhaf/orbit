@@ -16,7 +16,8 @@ import {
   Plus,
   X,
 } from "lucide-react";
-import { api, send, Board, Card, List } from "@/lib/api";
+import { api, send } from "@/lib/api-client";
+import type { Board, Card, List } from "@/lib/api-contract";
 import { filterBoardListCards } from "@/lib/board-list-filter";
 import { useConfirmModal } from "./ui";
 

@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from 'react';
-import {api,send} from '@/lib/api';
+import {api,send} from '@/lib/api-client';
 
 type State={enabled:boolean;configured:boolean;webhook:string;apiVersion:string;phoneNumberId:string;templateName:string;templateLanguage:string;recipients:Array<{phone:string;listId:string}>;secretsConfigured:{appSecret:boolean;verifyToken:boolean;accessToken:boolean}};
 type List={id:string;title:string;board_title:string};

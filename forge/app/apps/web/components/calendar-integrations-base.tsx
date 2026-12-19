@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { api, CalendarSource, send } from "@/lib/api";
+import { api, send } from "@/lib/api-client";
+import type { CalendarSource } from "@/lib/api-contract";
 
 type Provider = { id: string; name: string; connectable: boolean; connectOptions?: Array<{ id: string; label: string }> };
 const groupName = (source: CalendarSource) => source.provider_id === "orbit_cards" ? "Orbita" : source.connection_name || source.provider_id;

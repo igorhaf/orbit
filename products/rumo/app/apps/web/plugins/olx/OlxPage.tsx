@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { api, getToken, send, type Board, type User } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import { getToken } from '@/lib/session';
+import type { Board, User } from '@/lib/api-contract';
 import { AppHeader, WorkspaceSidebar } from '@/components/ui';
 import { AccessShell, accessButton, accessInput, accessPanel } from '@/components/access-shell';
 import { usePluginAvailability } from '@/lib/plugin-availability';

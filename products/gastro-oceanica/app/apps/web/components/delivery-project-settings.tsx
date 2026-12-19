@@ -1,7 +1,7 @@
 'use client';
 import {FormEvent,useCallback,useEffect,useState} from 'react';
 import {VaultConstantSelect} from '@/components/vault-constant-select';
-import {api,send} from '@/lib/api';
+import {api,send} from '@/lib/api-client';
 
 type Item={id:string;name:string};
 type Credential=Item&{kind:string};

@@ -2,7 +2,9 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Inbox, Mail, Plus, SlidersHorizontal } from 'lucide-react';
-import { api, Board, Card, getToken, orbitSocketAuth, send, User, watchOrbitProfileSimulation } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import type { Board, Card, User } from '@/lib/api-contract';
+import { getToken, orbitSocketAuth, watchOrbitProfileSimulation } from '@/lib/session';
 import {AppHeader, WorkspaceSidebar} from '@/components/ui';
 import {Modal} from '@/components/modal';
 import { CardDialog } from '@/components/card-dialog';

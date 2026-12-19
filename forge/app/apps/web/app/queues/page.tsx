@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { api } from '@/lib/api';
+import { api } from '@/lib/api-client';
 import QueuesContent from '@/plugins/ai/QueuesPage';
 
 export default function QueuesPage() {

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { api, send } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
 import { accessButton, accessInput, accessPanel } from '@/components/access-shell';
 import { useGastroUnits, type GastroUnit } from '@/components/gastro-units';
 import { useConfirmModal } from '@/components/ui';

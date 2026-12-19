@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { api, send } from "../lib/api";
-import type { Board, Card } from "../lib/api";
+import { api, send } from "../lib/api-client";
+import type { Board, Card } from "../lib/api-contract";
 import type { CardFacetName, CardFacets } from "../lib/card-facets";
 import { Modal } from "./modal";
 

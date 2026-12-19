@@ -1,7 +1,7 @@
 'use client';
 import {useState} from 'react';
 import {ArrowLeft,Check,LoaderCircle,Save,Sparkles} from 'lucide-react';
-import {send} from '@/lib/api';
+import {send} from '@/lib/api-client';
 
 type Proposal={summary:string;patch:Record<string,unknown>;expectedHash:string|null;logicalPath:string;before:Record<string,unknown>};
 export function WorkspaceSettingsPanel({projectId,projectName,model,effort,onBack}:{projectId:string;projectName:string;model:string;effort:string;onBack:()=>void}){

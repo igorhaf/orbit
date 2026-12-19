@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { hasPendingCommentReply } from "./comment-replies";
-import type { Comment } from "./api";
+import type { Comment } from "./api-contract";
 
 const comment = (ai_status: Comment["ai_status"]): Comment => ({
   id: "comment",

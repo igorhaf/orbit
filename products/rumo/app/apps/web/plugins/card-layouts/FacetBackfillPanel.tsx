@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from 'react';
-import {api,send} from '@/lib/api';
+import {api,send} from '@/lib/api-client';
 
 import {batchKey,isComplete,nextBatch,retryEntry} from './facet-backfill.logic';
 import type {Card,Inventory,Progress,ProgressEntry} from './facet-backfill.logic';

@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode, useState } from "react";
-import { AiEffort, AiModel } from "@/lib/api";
+import type { AiEffort, AiModel } from "@/lib/api-contract";
 
 export function aiModelLabel(value: string | null | undefined, models: AiModel[]) {
   const selected = models.find((model) => model.id === value);

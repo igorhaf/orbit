@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import { api, Board, Card, CardExtensions } from '@/lib/api';
+import { api } from '@/lib/api-client';
+import type { Board, Card, CardExtensions } from '@/lib/api-contract';
 import { CardChecklists } from './card-checklists';
 import { CardCustomFields } from './card-custom-fields';
 import {CardPluginSlot} from '@/plugins/card-layouts/CardSlot';

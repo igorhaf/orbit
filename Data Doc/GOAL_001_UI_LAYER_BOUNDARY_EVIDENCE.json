@@ -1,0 +1,3011 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T07:47:03.098173+00:00",
+  "baseline": "96aa7420c2b6085d97350445f2d8f79446e25050",
+  "status": "implemented-and-locally-validated",
+  "versions": {
+    "core": "1.19.207",
+    "ui": "1.5.1"
+  },
+  "changes": [
+    "Contratos TypeScript em api-contract.ts, transporte em api-client.ts, estado de navegador em session.ts e auxiliares de apresentação em view-helpers.ts. api.ts preserva a fachada de compatibilidade.",
+    "Migração AST de importações para as fronteiras apropriadas, com tipos apagados na compilação.",
+    "Reconhecimento de encaminhadores puros apenas quando todos os destinos têm uma responsabilidade comprovada e uniforme. CSS, SQL, metadados e processos Python revisados recebem a responsabilidade dos arquivos. As dependências internas de Python/CSS continuam fora da análise TypeScript.",
+    "Vinte revisões de propriedade renovadas com hashes da migração, preservando as respectivas especializações."
+  ],
+  "migration": {
+    "success": true,
+    "sourceFiles": 198,
+    "projections": 350,
+    "preservedApiStatements": 81,
+    "changes": [
+      {
+        "path": "products/rumo/app/apps/web/plugins/workspaces/WorkspacesPage.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 1
+        },
+        "beforeSha256": "c74b63f08fb00cbb828b434c43e37bca2191a86991b647b5d77cd7a2d30139ed",
+        "afterSha256": "cefd679f7d4a2a896444a149a60a370727c6a67822c0e0353d8d2b9d5f5ac3d5"
+      },
+      {
+        "path": "products/rumo/app/apps/web/plugins/olx/OlxPage.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "session": 1,
+          "api-contract": 2
+        },
+        "beforeSha256": "c65e44ba4d095ad201c639953ec443d040749ccc9b8604ddb104c284d8da8443",
+        "afterSha256": "dc07f4c3eeab9f1aa511315e89115d6c88bb86084659d60fdd5bcadc175bc30c"
+      },
+      {
+        "path": "products/rumo/app/apps/web/plugins/card-layouts/task-card-renderer.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "c470aa5bbd6c56e653d0c01d197f9e9221b7f899e3f8ae367557af9be6be2149",
+        "afterSha256": "67ef07eb0cfb98e4605d06975c5c6394b27afaf045b28d9a315eeb23c62d35e2"
+      },
+      {
+        "path": "products/rumo/app/apps/web/plugins/meta-whatsapp-assistant/MetaWhatsAppAssistantPanel.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "3148f2d904c4a8e13463d41182df3c4df0e1106de3360bc19087491fc1eef0e5",
+        "afterSha256": "6d9ffd6ac409e36f7416bfa5c2250616ca4ad4f3b12d221488032ce1400b19ed"
+      },
+      {
+        "path": "forge/app/apps/web/plugins/workspaces/WorkspacesPage.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 1
+        },
+        "beforeSha256": "c74b63f08fb00cbb828b434c43e37bca2191a86991b647b5d77cd7a2d30139ed",
+        "afterSha256": "cefd679f7d4a2a896444a149a60a370727c6a67822c0e0353d8d2b9d5f5ac3d5"
+      },
+      {
+        "path": "products/rumo/app/apps/web/plugins/card-layouts/marketplace-card-renderer.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "177fdc1b72bd992c08ddd1a4cbf767919b0f0bb7bd4ffad1f57b76414fa8d304",
+        "afterSha256": "c74e22872bb5aecbe1364335055514c2d42920b92a9ec5b6ed58b2d52b3237dc"
+      },
+      {
+        "path": "products/rumo/app/apps/web/app/nutrition/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 2,
+          "session": 1
+        },
+        "beforeSha256": "dc6cee26304de7867f4edf0c003f156bcdbdf156d9580e11260245132e2d44b0",
+        "afterSha256": "eaab11630ca40853a4ce337ee0872ed07e3a7b9d9757c479b076b2289118c58b"
+      },
+      {
+        "path": "forge/app/apps/web/plugins/codex-ide/Sidebar.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "session": 1
+        },
+        "beforeSha256": "8f73a95f4550b321cd141e46d0fd4c39842c83661f8077af3440af0f3eeebad9",
+        "afterSha256": "ad9b0d728464b942047fa384e517a0164b43a2126639d432a1537a21735e3f11"
+      },
+      {
+        "path": "forge/app/apps/web/plugins/codex-ide/ActivityFeed.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "11a36f14e166873032fdbd3b158547463414790da4efa10a9b6141702acccfe9",
+        "afterSha256": "4834ebf87f3c3d9cb3d91912708338eed090a8c20b73d4d0fc7cd2a729ae17d2"
+      },
+      {
+        "path": "forge/app/apps/web/plugins/codex-ide/WorkspaceSettingsPanel.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "a00821c9be951f85d91ba3e3b8d4d5a70db48a53b24331397a53a430c72e7efc",
+        "afterSha256": "840ec3bfef5a932d3ff88039b6e76f29769e4f27d0bf4ff4477e794638487ee4"
+      },
+      {
+        "path": "products/rumo/app/apps/web/app/assistant/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 2,
+          "session": 1
+        },
+        "beforeSha256": "16130bb7688f8c85bd2d4dbd6db13a9ca12c61c6ea4f7259bfc6cd54b4ce2f0c",
+        "afterSha256": "21fd5a62fb313bef47619fda329f3d431007ebd6436e18cf95f5318f50317797"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/board-list-filter.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/board-list-filter.ts",
+          "workspace/app/apps/web/lib/board-list-filter.ts",
+          "products/gastro-oceanica/app/apps/web/lib/board-list-filter.ts",
+          "products/rumo/app/apps/web/lib/board-list-filter.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "18de9f99cb366572ecdf09d7cb96638632a2d373770648945abe7de3d662b502",
+        "afterSha256": "7e8df458d68926339ef2ee42da1c3efc2cfafb922d18fcee60ce0def3ee61127"
+      },
+      {
+        "path": "forge/app/apps/web/plugins/meta-whatsapp-assistant/MetaWhatsAppAssistantPanel.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "3148f2d904c4a8e13463d41182df3c4df0e1106de3360bc19087491fc1eef0e5",
+        "afterSha256": "6d9ffd6ac409e36f7416bfa5c2250616ca4ad4f3b12d221488032ce1400b19ed"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/home-session.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/home-session.ts",
+          "workspace/app/apps/web/lib/home-session.ts",
+          "products/gastro-oceanica/app/apps/web/lib/home-session.ts",
+          "products/rumo/app/apps/web/lib/home-session.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "session": 4,
+          "api-contract": 1
+        },
+        "beforeSha256": "5c7aea207f34f3569dc7c2d4e1135928af670bf11d4d7f91ff45d47ae1b3e5b6",
+        "afterSha256": "e4204f2e1a18e55bb39a5b5daeb06c4c05bfba9cacfd88e32a2a639e08c82463"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/inbox.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/inbox.ts",
+          "workspace/app/apps/web/lib/inbox.ts",
+          "products/gastro-oceanica/app/apps/web/lib/inbox.ts",
+          "products/rumo/app/apps/web/lib/inbox.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "2281588c10b285b675fc1c6b73bc2b799676243853125527b7fadb3cea5e9f70",
+        "afterSha256": "f939c71c90f5b16c440c37427c2453ceb2c16638c06314153d9c8d8fc0501735"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/plugins/gastro-clinic/GastroArrivalQueue.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "47216063cefe6901a286d2051b89e204d065c5e268f5ae5b13e8b1e3cc6916a5",
+        "afterSha256": "c31bffaae97d8db6e21f3324deb49fa7c2e549e14a30594c513884e48590fff6"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/board-page-flow.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/board-page-flow.ts",
+          "workspace/app/apps/web/lib/board-page-flow.ts",
+          "products/rumo/app/apps/web/lib/board-page-flow.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "e71a7eca25c17cc17dddaa519712422f03170b6d972595d2d7acc29bc596aa59",
+        "afterSha256": "0ca7398334219b060a19fa861b35b342710030407997fa2b0a0b661ed62f7563"
+      },
+      {
+        "path": "products/rumo/app/apps/web/app/finance/settings/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 2,
+          "session": 1
+        },
+        "beforeSha256": "5fb53206cd609587e14377b8663bdf688cef2bd2d2ed684d23a6d5789a98ff8e",
+        "afterSha256": "74889ca9ede9e363ef91c76779403d361edb4df02877b3bf53d285031894a7e4"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/profile-simulation-socket.spec.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/profile-simulation-socket.spec.ts",
+          "workspace/app/apps/web/lib/profile-simulation-socket.spec.ts",
+          "products/gastro-oceanica/app/apps/web/lib/profile-simulation-socket.spec.ts",
+          "products/rumo/app/apps/web/lib/profile-simulation-socket.spec.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "session": 1
+        },
+        "beforeSha256": "ee08c16e173d28b94fab1197346a52654f2165b36b5ce1b944e0df5f628c4f7c",
+        "afterSha256": "5d48cbb437782274fbf83a6c43c3b5e10c5209ae073f50b4c6ac3495c7b3c25f"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/board-directory-flow.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/board-directory-flow.ts",
+          "workspace/app/apps/web/lib/board-directory-flow.ts",
+          "products/rumo/app/apps/web/lib/board-directory-flow.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 1
+        },
+        "beforeSha256": "18dd1d505220808c5af75a4cba52449eed77f21d51e19837e6d4553591820d83",
+        "afterSha256": "a08c4f8d00e51ebfbfcb59e736fe599e302ed7e3a33f2c5ad2575494b767ec8c"
+      },
+      {
+        "path": "products/rumo/app/apps/web/app/finance/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 2,
+          "session": 1
+        },
+        "beforeSha256": "9aa222cd8a198441db14c28d4ea29532c0b8768665401254bd2217b1e7fe606a",
+        "afterSha256": "29579a43b041f63cfc132f25f173f0d9f94897ff6a57d510e8d5c5cfa5299fcf"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/comment-replies.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/comment-replies.ts",
+          "workspace/app/apps/web/lib/comment-replies.ts",
+          "products/gastro-oceanica/app/apps/web/lib/comment-replies.ts",
+          "products/rumo/app/apps/web/lib/comment-replies.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "e5f731ce0b98a6c2968d73b8b4e793869dbb07a3baacb2d112ba71f4359f0a82",
+        "afterSha256": "514e3d1b167666d6d964a5a0e7f69a59b5787104c2805f15e3675ad8f8325197"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/comment-replies.spec.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/comment-replies.spec.ts",
+          "workspace/app/apps/web/lib/comment-replies.spec.ts",
+          "products/gastro-oceanica/app/apps/web/lib/comment-replies.spec.ts",
+          "products/rumo/app/apps/web/lib/comment-replies.spec.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "420dc0f56671613f23b75c88924131c3d306dd4229e158b13c0777da3e3b1fe4",
+        "afterSha256": "3109c5af20403b1cc0ed135b006c2b7a9b1998d2ca52eece04651d79f6140d4c"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/home-board-search.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/home-board-search.ts",
+          "workspace/app/apps/web/lib/home-board-search.ts",
+          "products/rumo/app/apps/web/lib/home-board-search.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "37f90ca4a8bd0bd18c23673d164e55f7be33b5cf15f610b6f9690b0c6437b442",
+        "afterSha256": "9a3463d3b64674b556a2d17c38af1e301ecb6f00fab76e8888bd518f9c9442bd"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/shared-host-flows.spec.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/shared-host-flows.spec.ts",
+          "workspace/app/apps/web/lib/shared-host-flows.spec.ts",
+          "products/gastro-oceanica/app/apps/web/lib/shared-host-flows.spec.ts",
+          "products/rumo/app/apps/web/lib/shared-host-flows.spec.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "88565a8796d4e34d3640e91649f3bfd4db45426ba9cd9dd7315eda7c4e394766",
+        "afterSha256": "76fa06becd669733eed1764504bb8b28555662bbb1821d9b6cc630d13b0537c0"
+      },
+      {
+        "path": "products/rumo/app/apps/web/app/access/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "f779045fecff2b71287303a0a89b1b71aed34a84da8c44a3684c51171ba9acf5",
+        "afterSha256": "f10bec38b7aed834013523abaa3682535754a9bb3f096050efb528d862ace7ad"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/card-description-upload.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/card-description-upload.ts",
+          "workspace/app/apps/web/lib/card-description-upload.ts",
+          "products/gastro-oceanica/app/apps/web/lib/card-description-upload.ts",
+          "products/rumo/app/apps/web/lib/card-description-upload.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "7044a3ce8ff8f13abcc4281111d72709fd09e5c5fe18d1ea4b75bdf2c626a2bd",
+        "afterSha256": "6e850d42a14db83835efe013736a065bc86536470cb7236964bc96953209da74"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/plugins/gastro-clinic/GastroRecordsPageBase.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 3,
+          "api-contract": 1
+        },
+        "beforeSha256": "ddfe4b0bc5c97accd6b003733e00f6cb9eaeb7d40889b8e4bf9dc7b3a8f516ca",
+        "afterSha256": "ee80b01b191d1627e96dc0bb00c4c520c348caeb37e8f11fc945423210caa055"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/history.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/history.ts",
+          "workspace/app/apps/web/lib/history.ts",
+          "products/gastro-oceanica/app/apps/web/lib/history.ts",
+          "products/rumo/app/apps/web/lib/history.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "fc0fcab502edba0dfcc615417d29f7bec0c75bc69f63b874580488376928fb4a",
+        "afterSha256": "8dbb8ca9a24b666d021f8c865fa6939d5965a6c4d48527a8bcf593e06de87d74"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/shell-ui-flow.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/shell-ui-flow.ts",
+          "workspace/app/apps/web/lib/shell-ui-flow.ts",
+          "products/gastro-oceanica/app/apps/web/lib/shell-ui-flow.ts",
+          "products/rumo/app/apps/web/lib/shell-ui-flow.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 4
+        },
+        "beforeSha256": "f198dbcf13115f13a56b731cfbb675761e5f1fde3969abde54c55a6a9d1c6c05",
+        "afterSha256": "2ec55e830db5722c1e12fefec3cfd059f5850f57f8c65ca9a3fd732b41ece282"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/profile-account-flow.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/profile-account-flow.ts",
+          "workspace/app/apps/web/lib/profile-account-flow.ts",
+          "products/gastro-oceanica/app/apps/web/lib/profile-account-flow.ts",
+          "products/rumo/app/apps/web/lib/profile-account-flow.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 2
+        },
+        "beforeSha256": "6d7771c5a3a064a540b34a3d8dd82bd450aa8ffe2d4ce8a0c47bf60925c002d4",
+        "afterSha256": "b635705c0c8cc52920488ff8944bf83f2ed119edc9a6597c166bfd98972e36f5"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/api.stream.spec.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/api.stream.spec.ts",
+          "workspace/app/apps/web/lib/api.stream.spec.ts",
+          "products/gastro-oceanica/app/apps/web/lib/api.stream.spec.ts",
+          "products/rumo/app/apps/web/lib/api.stream.spec.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "a9cdf1cbd3e830990574adde3795a084328340d98d50935685764d1778396684",
+        "afterSha256": "633c3f9ca79142be2e91005fe1c18c4a8b0c64c98254ccc8fd85b9150617d83f"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/plugin-availability.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/plugin-availability.ts",
+          "workspace/app/apps/web/lib/plugin-availability.ts",
+          "products/gastro-oceanica/app/apps/web/lib/plugin-availability.ts",
+          "products/rumo/app/apps/web/lib/plugin-availability.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "session": 2,
+          "api-contract": 1
+        },
+        "beforeSha256": "37a2066bcde40f8fa72af1dd95dd5597b93d981c5ec631bd91011532e15e0ef0",
+        "afterSha256": "3c5b0400d108badd08d5d57c19d93b88b095c4737feae4666252a95275fd878f"
+      },
+      {
+        "path": "forge/app/apps/web/plugins/external-project-spider/ExternalProjectSpiderPage.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 2
+        },
+        "beforeSha256": "d8c0c648880743bc9343240b2f54378ec0fe83367d34b079d52c6f454e6b4ee9",
+        "afterSha256": "44854ac1a93c9b1efb372f6f54685f4cb1337de922c38e5ac3ec68709cce9f1b"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/spider-operations/SpiderOperationsPage.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "session": 3,
+          "api-contract": 1
+        },
+        "beforeSha256": "17bb835e38c6d58dfac1340491fd4aede7151e5feee6bae084d8322a8e612b7d",
+        "afterSha256": "fc0c2ba920f7fac99816f13eac92737a51fbdab236fb4ce742fbce79499832ce"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/access-rbac-flow.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/access-rbac-flow.ts",
+          "workspace/app/apps/web/lib/access-rbac-flow.ts",
+          "products/gastro-oceanica/app/apps/web/lib/access-rbac-flow.ts",
+          "products/rumo/app/apps/web/lib/access-rbac-flow.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 1
+        },
+        "beforeSha256": "32d0e4f56f7c9e905a4011c6a804eec959e848f215669eb39eb5addf3cfcd2ac",
+        "afterSha256": "66a1727b33280337e4bc7f0436b30f2d1377c0bb51d60e4b8474095b34fd6c03"
+      },
+      {
+        "path": "packages/orbit-ui/src/lib/board-tools-flow.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/lib/board-tools-flow.ts",
+          "workspace/app/apps/web/lib/board-tools-flow.ts",
+          "products/gastro-oceanica/app/apps/web/lib/board-tools-flow.ts",
+          "products/rumo/app/apps/web/lib/board-tools-flow.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3
+        },
+        "beforeSha256": "29f24962ac2ceedc9871c61dff96617958b570e7a9962f1e267255dfbc5ea7ba",
+        "afterSha256": "67d39466190e128adae4734867a2c4ac6e8a7cdef3f7db4510034bd0948acf85"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/workspaces/WorkspacesPage.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 2
+        },
+        "beforeSha256": "b49792f7929bbb7209e8cbd67a57f7285110402c0b48f5a6359f76bb2a7b02fd",
+        "afterSha256": "c07724de2a145b26ee765c34381e9cb62570df8f2f994f1a27eb853902d98467"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/cloudflare-tunnel/CloudflareTunnelPanel.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/cloudflare-tunnel/CloudflareTunnelPanel.tsx",
+          "workspace/app/apps/web/plugins/cloudflare-tunnel/CloudflareTunnelPanel.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/cloudflare-tunnel/CloudflareTunnelPanel.tsx",
+          "products/rumo/app/apps/web/plugins/cloudflare-tunnel/CloudflareTunnelPanel.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "6dd7f8ec9c9132d1cadfec3be77df3ebacff74b8f657dcc389c3360a7687ade8",
+        "afterSha256": "666b89d6deeb72fa269556c5a6c33f39b7a0be857606c02b8211b36a72e743ef"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/planner/PlannerPage.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/planner/PlannerPage.tsx",
+          "workspace/app/apps/web/plugins/planner/PlannerPage.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/planner/PlannerPage.tsx",
+          "products/rumo/app/apps/web/plugins/planner/PlannerPage.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 2,
+          "view-helpers": 1,
+          "session": 1
+        },
+        "beforeSha256": "a89a0159baadcbf96665779ff2616526087230f231a9a9fc022b05d6c58c2ff9",
+        "afterSha256": "53c9a35494fa9f43d97c6a193097d89977c71057f43d97ef75a39093c472c7f6"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/plugins/gastro-upcoming-appointments/GastroUpcomingAppointmentsPanel.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "031dd3bb4259fdf303f697ac5a5f7dce7982486114cafe859fdb4a6505c43bb0",
+        "afterSha256": "8a3f3fe8de3aef0c2eb0a7884cdadccc99f10b637a79fa54edb8612851945832"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/workspaces/WorkspaceResources.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/workspaces/WorkspaceResources.tsx",
+          "workspace/app/apps/web/plugins/workspaces/WorkspaceResources.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/workspaces/WorkspaceResources.tsx",
+          "products/rumo/app/apps/web/plugins/workspaces/WorkspaceResources.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "9bb6f0e28c1634892e09512e8613726a2374300152c9146618646fdd3a4b5ea2",
+        "afterSha256": "f7aa9c3797485f514cf55ba641d44489e161301d9b4da9b859087346a6388b91"
+      },
+      {
+        "path": "forge/app/apps/web/components/ui.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1,
+          "view-helpers": 1
+        },
+        "beforeSha256": "63e6c4b31b6222e1b57c272244863482f184810059ee9fe67e2c3122d1c21492",
+        "afterSha256": "00ac933297e3da07c8213f82f4109191c9345b44b2b6daf395b901732bd1258b"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/environment-management/EnvironmentsPage.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 1
+        },
+        "beforeSha256": "878c23938df5208666a28bb04ba2fd2caca6456d54231f33c1b92fa4570614ef",
+        "afterSha256": "27462524738c1a40a3c5f0a214b5ba52807fd85191d9c2a2444fe74919fdc1bb"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/workspaces/WorkspaceBrandingSettings.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/workspaces/WorkspaceBrandingSettings.tsx",
+          "workspace/app/apps/web/plugins/workspaces/WorkspaceBrandingSettings.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/workspaces/WorkspaceBrandingSettings.tsx",
+          "products/rumo/app/apps/web/plugins/workspaces/WorkspaceBrandingSettings.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "0fd347d2258333466061e02457e834d7d6e35c826fa12f95f8a49037f78ab1a7",
+        "afterSha256": "1edd5b88f8a57dd89b62e9ea0dc391ce8c9597cc7b02f4bf31805bd3ac77b552"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "245768b6b5ac0072fd6ac0d1caf424c00e5c90c79cecddc04a5c190b004189b4",
+        "afterSha256": "5d2b6528c08d62777971fa3f51417b89ec88fef83a4b03edbd0680b3208e5bb5"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/software-development/git-card-panel.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/software-development/git-card-panel.tsx",
+          "workspace/app/apps/web/plugins/software-development/git-card-panel.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/software-development/git-card-panel.tsx",
+          "products/rumo/app/apps/web/plugins/software-development/git-card-panel.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "49702501113fc94960f296d860df8c92947cba4af4e1df6ecb2c6aaf178d7cff",
+        "afterSha256": "3e925b6513f51a04c0b1d5cd97da90c2bdcccba28b37e06870e21c924a1339a6"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/environment-management/AiEconomyPage.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "8b8e2f30a2b6871dea839550e218dc4297a038671866a574142532a945e99590",
+        "afterSha256": "03a23f507a6d81c98cfa347bccad9ada50f69a80fb44a0839c1355267bba6549"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/software-development/card-renderers.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/software-development/card-renderers.tsx",
+          "workspace/app/apps/web/plugins/software-development/card-renderers.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/software-development/card-renderers.tsx",
+          "products/rumo/app/apps/web/plugins/software-development/card-renderers.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "88debb37f2bdd55484fc6e5de3a44efebe3a344d90f079872a6902866f551ccf",
+        "afterSha256": "e42b918466d09642a0e3aa4f6deb9261564db59730369ff0a5ec2deec4293d8a"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/alexa-orbit/AlexaOrbitPanel.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/alexa-orbit/AlexaOrbitPanel.tsx",
+          "workspace/app/apps/web/plugins/alexa-orbit/AlexaOrbitPanel.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/alexa-orbit/AlexaOrbitPanel.tsx",
+          "products/rumo/app/apps/web/plugins/alexa-orbit/AlexaOrbitPanel.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "969f2b56f2042fc461059d825c10dad3dfb5fbac9aeee2c7099942ccfdb21982",
+        "afterSha256": "34227cf170503b03dcf44b35823ea0469df86b00a19a79c26b26eb65d6813446"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "56c15539049eb75d749166be1a7d6d911974993a5e5008ffc145f1fc3ea6584a",
+        "afterSha256": "30bb4ea814ee0ddd2b257c7066fd4209d18318c8cc56e66d4d6787fac108febd"
+      },
+      {
+        "path": "forge/app/apps/web/components/board-list.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3
+        },
+        "beforeSha256": "a60d34796378caa008ba3a10462715f5364023bc8c468a027d81bfb5d2fc863d",
+        "afterSha256": "cc302e603b6f2198c57e7a4e17198ea2eb4fff87e8d2e0d595e590761174493f"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/card-layouts/CardTypesPage.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/card-layouts/CardTypesPage.tsx",
+          "workspace/app/apps/web/plugins/card-layouts/CardTypesPage.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/card-layouts/CardTypesPage.tsx",
+          "products/rumo/app/apps/web/plugins/card-layouts/CardTypesPage.tsx"
+        ],
+        "importStatements": 2,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 1
+        },
+        "beforeSha256": "df025f3cce96b889bb5b46fec756c1eadf2fadcc9757b5dcb9484fc0994125e5",
+        "afterSha256": "14b00ec80870ec0fc72bff48de079609539346d6259a96a31c69db736192fbde"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "session": 3,
+          "api-contract": 1
+        },
+        "beforeSha256": "2497e0e3263d7c266c37e77f1235c4b01697f5c89e81e25a8f77831b707dc3e5",
+        "afterSha256": "d8ce0a6a8e4fe320681ac9e273cc6e0169be6c73ea5270a34e07b5d36997cbfc"
+      },
+      {
+        "path": "forge/app/apps/web/components/orbit-shell-ui.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 5,
+          "view-helpers": 2,
+          "session": 7
+        },
+        "beforeSha256": "be91e3c4a32d9eef2bd1067e136a54e955f8bd4bacd8e2936020baec768ba3cd",
+        "afterSha256": "6c8d8c52133a64a47aa16818a33ca9d880eb9c3817dc21157e09bba7601a921f"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/card-layouts/CardBadges.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/card-layouts/CardBadges.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/card-layouts/CardBadges.tsx",
+          "products/rumo/app/apps/web/plugins/card-layouts/CardBadges.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "c61795b2fb6550b78061b6c4dbf87dcf6bdd3a11b0926a762a2390bc5cf42f29",
+        "afterSha256": "4a4d744587b9eb0d289e80b8d89aa9f28b85e18d91dce53021070db6521d40f4"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/environment-management/OrbitaOverviewPage.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "session": 3,
+          "api-contract": 1
+        },
+        "beforeSha256": "b2b74a43149292ab0c05aa980f52cbefae7a73aae2e573ed1bda412d830c3714",
+        "afterSha256": "0a648a3e27121ff37de7c2a514b88e1589cf16a15361f53607c56b701db37be5"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/card-layouts/CardTypeSelector.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/card-layouts/CardTypeSelector.tsx",
+          "workspace/app/apps/web/plugins/card-layouts/CardTypeSelector.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/card-layouts/CardTypeSelector.tsx",
+          "products/rumo/app/apps/web/plugins/card-layouts/CardTypeSelector.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "713066959d5e493a65cadc0c9fcde708ea490a1a18c5891b66a8a7d01f933000",
+        "afterSha256": "c59c9b3f347514dedd4a745d8c9d78dcf9b155abf4ddfb7e0ae34383d9ffd204"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/environment-management/ProvisioningPage.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 1
+        },
+        "beforeSha256": "4fe598b2bc1b4bf0fe0e529c030270f74eb7d524363aa4b89e8fc68064d6641d",
+        "afterSha256": "9b7c4f59a6d6b97a90fb5019501ed2fc6174c5ebd1853d2ee9095172dc7283f3"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/environment-management/EnvironmentDetailPage.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "b37efe9a227dba4129f6ccc9be733dc9481726f059be7e6af7c8961bb6bf4e64",
+        "afterSha256": "41c307d1a2307d967a3a3780b913650acbd7cc94b21ec4419145a4150987879d"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/project-boards/CreateBoardModal.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/project-boards/CreateBoardModal.tsx",
+          "workspace/app/apps/web/plugins/project-boards/CreateBoardModal.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/project-boards/CreateBoardModal.tsx",
+          "products/rumo/app/apps/web/plugins/project-boards/CreateBoardModal.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "view-helpers": 1
+        },
+        "beforeSha256": "56bc7892363eb02aa9c63aaded2672f783a2321c5f6d6dfbf0ac22f917172fe8",
+        "afterSha256": "ee8bfde9be70638e5b5927df22de1c9de188999a402afcee94c068a88cc6a671"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/card-layouts/CardPlugins.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/card-layouts/CardPlugins.tsx",
+          "workspace/app/apps/web/plugins/card-layouts/CardPlugins.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/card-layouts/CardPlugins.tsx",
+          "products/rumo/app/apps/web/plugins/card-layouts/CardPlugins.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 1
+        },
+        "beforeSha256": "9f2914ea3813d07cf18bb4fb4b3a47b11b5c7757461babb34b5977645b9fa1cb",
+        "afterSha256": "06928ba141177b0bab662f8573f72017578efb15c55837489e87fc1ddbc2ff49"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/card-layouts/FacetBackfillPanel.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/card-layouts/FacetBackfillPanel.tsx",
+          "workspace/app/apps/web/plugins/card-layouts/FacetBackfillPanel.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/card-layouts/FacetBackfillPanel.tsx",
+          "products/rumo/app/apps/web/plugins/card-layouts/FacetBackfillPanel.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "797c3a73c1fea50fe64b70ce7c6a452350d04d0238d81960ed7560b1bbc4cd43",
+        "afterSha256": "883bf0866e0ce691daef3515db7dc8eed4b9fe4b337674fca195a8a44b3588c6"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/record-cards/RecordBoardContext.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/record-cards/RecordBoardContext.tsx",
+          "workspace/app/apps/web/plugins/record-cards/RecordBoardContext.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/record-cards/RecordBoardContext.tsx",
+          "products/rumo/app/apps/web/plugins/record-cards/RecordBoardContext.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "ecf549ca0aa8538d8953b106a712b4a9d505dff1d202cb36d1c941ad539f6aef",
+        "afterSha256": "d729771b959a7991c306972162b41dddf449c20942b248f5fbe7a02325b360d6"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/environment-management/ProductionPipelinePage.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 1
+        },
+        "beforeSha256": "fb5dbb66195461cc5a90f829cc94a794dd92434a8c1ad5fdb244c661d7100969",
+        "afterSha256": "c7682b062bb666e5123b4b49d23137ff5daf66f3720f30e7a4cc5e292e9d650b"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/card-layouts/contract.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/card-layouts/contract.ts",
+          "workspace/app/apps/web/plugins/card-layouts/contract.ts",
+          "products/gastro-oceanica/app/apps/web/plugins/card-layouts/contract.ts",
+          "products/rumo/app/apps/web/plugins/card-layouts/contract.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 2
+        },
+        "beforeSha256": "d2706994ed73aebdd281aef7c949bde1a2bde599170abe4af0cdd10b6f990505",
+        "afterSha256": "75390c3a500920fb5c7387e632e3263188bbd686e9d6493ee7dad616f5f36408"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/record-cards/RecordBoardModels.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/record-cards/RecordBoardModels.tsx",
+          "workspace/app/apps/web/plugins/record-cards/RecordBoardModels.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/record-cards/RecordBoardModels.tsx",
+          "products/rumo/app/apps/web/plugins/record-cards/RecordBoardModels.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "view-helpers": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "c85e13a6b9218914f5cb8600cdd248e0f30370730a08de79e5cb5190bc2decb7",
+        "afterSha256": "25aca36e45237baa512dd13c2092a9ae922d33d4fe9c5e299058198028a18e92"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/environment-management/RagMonitoringPage.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "session": 3,
+          "api-contract": 1
+        },
+        "beforeSha256": "097d80eca04f105b068589dc97331f769d69fce8ff8ef25679aa43d9f6ccde73",
+        "afterSha256": "4c7ecd68e9d07ada544ace466343ec35c84759bd020b5a10d63c954b8bab83d6"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/record-cards/RecordWorkOverview.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/record-cards/RecordWorkOverview.tsx",
+          "workspace/app/apps/web/plugins/record-cards/RecordWorkOverview.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/record-cards/RecordWorkOverview.tsx",
+          "products/rumo/app/apps/web/plugins/record-cards/RecordWorkOverview.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "673dc085fab259c05479cc0dc059eb26eb8e5c91810a70036b6d9a4a7268b837",
+        "afterSha256": "fb33b8bbe9c96ea4ec1d587e55d3763c377d4962010bb9d65dc9a4c88bc12a48"
+      },
+      {
+        "path": "forge/app/apps/web/components/card-dialog.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 5,
+          "view-helpers": 5,
+          "session": 1
+        },
+        "beforeSha256": "7d515e1a45f6a6167a5a02139512962b7a54e0098f1d1812406f3ed6ec76c97b",
+        "afterSha256": "3b4cb105030b102ddd3b58ee9d8603989f67d2f026c2de1284bed835ba820532"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/records/ExtensionPage.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/records/ExtensionPageBase.tsx",
+          "workspace/app/apps/web/plugins/records/ExtensionPageBase.tsx",
+          "products/rumo/app/apps/web/plugins/records/ExtensionPageBase.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 3,
+          "api-contract": 1
+        },
+        "beforeSha256": "c2c93916956c0f0cc151a65cebbeb45510be21de3c21afca5dca86f66c67fb89",
+        "afterSha256": "292aa04c09b74fe197502426bfc7dc8598cfdd9bb6578ff7404a3d4638403daf"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/codex-ide/Sidebar.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "session": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "f2f8ff558a8b991c3e799f55c797b3b93a9c7c6c5260ef8e56146fff76f58ee2",
+        "afterSha256": "5acfaae16ef0b477b8950394b4bd008f3656938f959f679e5507813f9ff1e5a9"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/board-views/StructuredBoardView.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/board-views/StructuredBoardView.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/board-views/StructuredBoardView.tsx",
+          "products/rumo/app/apps/web/plugins/board-views/StructuredBoardView.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "view-helpers": 2
+        },
+        "beforeSha256": "b9fa3fc6d39bb2635d223e2128b48eb27adc7d6e21f40c8a50227929903e22f2",
+        "afterSha256": "695c29af540328a13921aff48cb4a4e79147657ccad3a9386d7a849a0dcb4b5f"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/ai/QueuesPage.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/ai/QueuesPage.tsx",
+          "workspace/app/apps/web/plugins/ai/QueuesPage.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/ai/QueuesPage.tsx",
+          "products/rumo/app/apps/web/plugins/ai/QueuesPage.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 1,
+          "view-helpers": 1
+        },
+        "beforeSha256": "28a58aafd0df726043012226a7b8248fe38345f110fdc0869c51f686984ad263",
+        "afterSha256": "2f4b50cf84e78340c7c4b94adf4fb82e35615f9de5e12a1396ac21fbdb20926b"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/board-views/hierarchy.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/board-views/hierarchy.ts",
+          "workspace/app/apps/web/plugins/board-views/hierarchy.ts",
+          "products/gastro-oceanica/app/apps/web/plugins/board-views/hierarchy.ts",
+          "products/rumo/app/apps/web/plugins/board-views/hierarchy.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "06e5488f1cdcd78156d74d30b0ec727978ce267e5a8e654da47515f25433a6d8",
+        "afterSha256": "9e84ac7f9bc290819bd5405ff6de2764b49c3092d12b122999f1bdd7734b3c18"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/codex-ide/ActivityFeed.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "efd48897d3e85c7320bb0ba1407efcbcef5f49d86cde61c9348a02f9b54c168f",
+        "afterSha256": "7970300506ed47bec63678841210497c03d68edca6b37a687b139d8218ecaebb"
+      },
+      {
+        "path": "forge/app/apps/web/components/board-tools.tsx",
+        "projectedTargets": [],
+        "importStatements": 2,
+        "symbols": {
+          "api-contract": 4,
+          "view-helpers": 1,
+          "api-client": 1
+        },
+        "beforeSha256": "35d92b223014b529f4131c0215eda4e8966db66f87cfdfa1e80617aad3496b12",
+        "afterSha256": "dcf3565ef02be2a18bb9399b31aa2464f67e650e32e96822dea4a59cebdd2c9a"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/codex-ide/WorkspaceSettingsPanel.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "a00821c9be951f85d91ba3e3b8d4d5a70db48a53b24331397a53a430c72e7efc",
+        "afterSha256": "840ec3bfef5a932d3ff88039b6e76f29769e4f27d0bf4ff4477e794638487ee4"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/vault/VaultPage.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/vault/VaultPage.tsx",
+          "workspace/app/apps/web/plugins/vault/VaultPage.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/vault/VaultPage.tsx",
+          "products/rumo/app/apps/web/plugins/vault/VaultPage.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 5,
+          "session": 1
+        },
+        "beforeSha256": "ba146ef5af22c3e7bc2a645ccdbaf710abe436282fe9635e7bb5251ab045060a",
+        "afterSha256": "7b44519cdd66ffc2e0acc6810366fac0abdb78a7b8dd9028d3aeffb3a97c1e03"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/app/gastro-inventory/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "session": 1,
+          "api-contract": 2
+        },
+        "beforeSha256": "01143d8b871ff0d906e2d3c4682eda1adb4eb9a0a04c9f272389dcb5224494e3",
+        "afterSha256": "5a576141fafe0a5a66ae0b4bd1bd20798b701dbb3f96dd8ee4ea72f674762fca"
+      },
+      {
+        "path": "packages/orbit-ui/src/plugins/board-views/contract.ts",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/board-views/contract.ts",
+          "workspace/app/apps/web/plugins/board-views/contract.ts",
+          "products/gastro-oceanica/app/apps/web/plugins/board-views/contract.ts",
+          "products/rumo/app/apps/web/plugins/board-views/contract.ts"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 2
+        },
+        "beforeSha256": "e3af5d240d5f0234093532e94beef73cbb1a092826fd1031e7b1ff781fbd48a2",
+        "afterSha256": "e79510126d205e4b1e4827458ae1baca8591777dd701934bf73c5c3f834aaf9d"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/meta-whatsapp-assistant/MetaWhatsAppAssistantPanel.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "3148f2d904c4a8e13463d41182df3c4df0e1106de3360bc19087491fc1eef0e5",
+        "afterSha256": "6d9ffd6ac409e36f7416bfa5c2250616ca4ad4f3b12d221488032ce1400b19ed"
+      },
+      {
+        "path": "forge/app/apps/web/app/access/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "314574c89a8879ef53cc085fcfd1d6230c4b2610260cb9106e4d8c3511aaf2cb",
+        "afterSha256": "bdc18131de359bea9c345b3ba367a1ccdb35b5b8dc7a863faaa2e46c47b62961"
+      },
+      {
+        "path": "packages/orbit-ui/src/app/queues/page.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/app/queues/page.tsx",
+          "workspace/app/apps/web/app/queues/page.tsx",
+          "products/gastro-oceanica/app/apps/web/app/queues/page.tsx",
+          "products/rumo/app/apps/web/app/queues/page.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "b12f94d2daa84091723d7d196a43a57834aa8bd2d56a3baa8ed0de6a607b8ecf",
+        "afterSha256": "dce5499b25647cebe302f2a89b5238a9cd57443e563363d5480ea0e2d398a238"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/plugins/gastro-recent-records/GastroRecentRecordsPanel.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "963253196787aa7cfcc5e6abc4f6c8aa82b157b903d0e369159b449fcc335551",
+        "afterSha256": "d0a85ec513a20762a20bf13e8d87d73ca4e42a1cae8562e2dec53821bc36f656"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/app/gastro-finance/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "session": 1,
+          "api-contract": 2
+        },
+        "beforeSha256": "03fc4f9956b9332315c97224b09bff1e46d59d284811bf96d70764b666d9c632",
+        "afterSha256": "f601f46f11bd3fca6a0b7d2813b354bfb0948f418734f443762ba8bfa3202a2d"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/card-layouts/CardBadges.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "805e29e76b90b259b31a8200379967e78bd98332ab190629bc9c2f9c996e6069",
+        "afterSha256": "ade5ae600a28588b5d005ae8a39e69d888b3f9c910c1c352d76bfb28a3ec72da"
+      },
+      {
+        "path": "forge/app/apps/web/app/plugins/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3,
+          "session": 1
+        },
+        "beforeSha256": "d5d06542d4d7580dd654122b1e3aae328f432d025fac68f056c94b6c18da1fd5",
+        "afterSha256": "9757c373fb1605215036ebd47f2b3f4776570d08d556d30e91cc1b48ac204830"
+      },
+      {
+        "path": "packages/orbit-ui/src/app/monitoring/page.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/app/monitoring/page.tsx",
+          "workspace/app/apps/web/app/monitoring/page.tsx",
+          "products/gastro-oceanica/app/apps/web/app/monitoring/page.tsx",
+          "products/rumo/app/apps/web/app/monitoring/page.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 2,
+          "session": 1
+        },
+        "beforeSha256": "12db172d251c21b9abe5b78b53cdf11ab52f2eea752cccbdbcc2b493427870e7",
+        "afterSha256": "14a45e213de618b1c8ac83b9381567ce6b559e4c57ddc2971b78f32bbbcaaec7"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/app/gastro-reports/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "session": 1,
+          "api-contract": 2
+        },
+        "beforeSha256": "b772ea22982f01cd38ce8057f870e55ea5a0114add1e325ab652ff8eca492d9b",
+        "afterSha256": "69ade4306803704959affb1a4666b71b0962f17e72a864677787d8d6eca834fa"
+      },
+      {
+        "path": "packages/orbit-ui/src/app/trash/page.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/app/trash/page.tsx",
+          "workspace/app/apps/web/app/trash/page.tsx",
+          "products/gastro-oceanica/app/apps/web/app/trash/page.tsx",
+          "products/rumo/app/apps/web/app/trash/page.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 2,
+          "session": 1
+        },
+        "beforeSha256": "5a9f51adbbd73e90d9eaff5bd51c9acafcb70a041b1d6cf4eb2b5ae7bc5f8df4",
+        "afterSha256": "6ec891609a77b94daec5dcf54bab1924f7b605e1da3b6bf1659aa77b906e30b5"
+      },
+      {
+        "path": "forge/app/apps/web/app/boards/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 2,
+          "session": 3
+        },
+        "beforeSha256": "e8c276a1daf5c28d44d9e718fae2a294b079edde8684ab2b6b59f5ca8be7361c",
+        "afterSha256": "b702f651a6ae21e2b17497c708a077de48607e1f40a522fda59f34f4abf5acf0"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/app/access/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "cd1b16efc2d77b6912be5d9ef6c07c2b542768d5f6d261564f46a78399979ba9",
+        "afterSha256": "41326025b6c671b9736d203c7bd8aaffa63185edb27ebf0380bc8c44ea0c2c3c"
+      },
+      {
+        "path": "packages/orbit-ui/src/app/tools/page.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/app/tools/page.tsx",
+          "workspace/app/apps/web/app/tools/page.tsx",
+          "products/gastro-oceanica/app/apps/web/app/tools/page.tsx",
+          "products/rumo/app/apps/web/app/tools/page.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 4,
+          "session": 1
+        },
+        "beforeSha256": "008f3d0011a1f6de6bfd1bf360d1fd87eab08d06587b13c255f8612f8fe868a0",
+        "afterSha256": "8953c60ea69df28bf77eef77c4990df2453d6109ef12050a7a2a46ddd7d7c778"
+      },
+      {
+        "path": "forge/app/apps/web/app/external-project-spider/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "session": 1,
+          "api-contract": 2
+        },
+        "beforeSha256": "ed072f920e7a4a038d7089b700e602c77d19914cbb62154b2124bec2ec61fa4e",
+        "afterSha256": "b10aea9f5468816329d2fd862585d0d8dc43a1e922fe22903b060d128850dcb4"
+      },
+      {
+        "path": "products/rumo/app/apps/web/app/board/[id]/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 5,
+          "session": 5,
+          "view-helpers": 4
+        },
+        "beforeSha256": "4e42e05edb0a1f3e93997370510242f1511ed5164cb1c0c53dd15d7f87d04aa9",
+        "afterSha256": "5e639ab3121dad7f6cb65b917143c788a6e11f7fcb18ebf28d1aef3acd04e94b"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/app/plugins/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3,
+          "session": 1
+        },
+        "beforeSha256": "e2a719f3e461451b3d40797d234ecd4da949eb5c723c4d1f94ef42a871bb7e63",
+        "afterSha256": "98ce12ff5d39e0ae4b083f1768b413e9c8eb4fab1595609cc3960a67fece3d5f"
+      },
+      {
+        "path": "forge/app/apps/web/app/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3,
+          "view-helpers": 1
+        },
+        "beforeSha256": "e8d71b751ddf37d2334e4eb11841c7f48034bc5975101e2d330cb1ed0b75b8ee",
+        "afterSha256": "16b3975a57d04d1e109db931d07ffad6e23ea8267928fba3091a9f6f83787afb"
+      },
+      {
+        "path": "forge/app/apps/web/app/profile/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 8,
+          "view-helpers": 1,
+          "session": 4
+        },
+        "beforeSha256": "f2f106012472f6091548d981a9d070d644cc12c372bff9c531542190d4b1746d",
+        "afterSha256": "c86a56835aadbd21af71a09d1e05772d0f8a89f00870924164c78d0004106a6c"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/plugins/records/ExtensionPageBase.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 3,
+          "api-contract": 1
+        },
+        "beforeSha256": "ca57238aa3b64ff303beddd2145407f3181211b694b7d3c688e63502b99f8368",
+        "afterSha256": "1d9287a75193b79348c5a6c5c5f14a9380141dee17d4399e42fd5f2dce50d984"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/plugins/records/GastroPatientChart.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "view-helpers": 1,
+          "session": 1
+        },
+        "beforeSha256": "39701a5d3032ed987e799ff43fac0640615507a8f6ca080586119fa3275c79f6",
+        "afterSha256": "6b1bef98696c6808d13b4ed72d8733637c8ad4acf467c21e97921e9db528b02c"
+      },
+      {
+        "path": "products/rumo/app/apps/web/app/plugins/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3,
+          "session": 1
+        },
+        "beforeSha256": "86536a9be6ed40f48472ae9f294d1d5838c1ba4433697ecef7e6ec523fa6d4e8",
+        "afterSha256": "6ef49fd12723cb4f1104591ece4087eeb53d945bac2f5f42b9f3a5d2958dace5"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/plugins/records/GastroInsuranceProviderPatients.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "fd4d5b1797c5e56f973d86488554622708f903e2ea34651e07a4bb41faa75c1c",
+        "afterSha256": "dcff0601c9b5e69a605d94aa933c3fa56f6a87a41faf2afa717c61d33df09648"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/project-boards/WorkspaceCreateBoardModal.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "view-helpers": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "15271509e13943a93082548564ed3103c7110dce42f6ac3a8141c2521580b836",
+        "afterSha256": "b670777bc3f954800e9ddd520581a4876419c9a5a16e9922a48a9298ec44a286"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/app/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "0599d10b1eb484ac99c2357739cefc900ab3759c88631fcc5e401e22fdaf4416",
+        "afterSha256": "1bd3619de5d8291e4d2ca9c690e4d3d234a9292471ad2ccc3527b502c86d20d6"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/app/gastro-templates/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "session": 1,
+          "api-contract": 2
+        },
+        "beforeSha256": "05801efbd92c793da797731946c5569add2b32f53753e6a328e82ce7d8a2f88a",
+        "afterSha256": "13ab5e5e78bdddb6124f1be767e7bcd14ce90b6bafaed3549adb0c4ff4b9eacb"
+      },
+      {
+        "path": "products/rumo/app/apps/web/app/boards/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 2,
+          "session": 3
+        },
+        "beforeSha256": "e8c276a1daf5c28d44d9e718fae2a294b079edde8684ab2b6b59f5ca8be7361c",
+        "afterSha256": "b702f651a6ae21e2b17497c708a077de48607e1f40a522fda59f34f4abf5acf0"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/app/profile/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 8,
+          "view-helpers": 1,
+          "session": 4
+        },
+        "beforeSha256": "96ca8ecde87a04b0fb3e344728779759de5ace0ef68d6992f6b9fd5b5ad41399",
+        "afterSha256": "97b0107690f036a7ae965aa7fa8109ff46cdc5de15357e5d698a14afdfd3ddf1"
+      },
+      {
+        "path": "packages/orbit-ui/src/app/calendar/page.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/app/calendar/page.tsx",
+          "workspace/app/apps/web/app/calendar/page.tsx",
+          "products/rumo/app/apps/web/app/calendar/page.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 5,
+          "view-helpers": 1,
+          "session": 1
+        },
+        "beforeSha256": "8c9f0bdd5870ac5120634dc847f8eef742e2f845384e51d0ecb000a979465137",
+        "afterSha256": "2c6eee16fa2f435773832d1f356531b12384c9d5e7168cdefff8a30c869ff37b"
+      },
+      {
+        "path": "products/rumo/app/apps/web/components/ui.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1,
+          "view-helpers": 1
+        },
+        "beforeSha256": "63e6c4b31b6222e1b57c272244863482f184810059ee9fe67e2c3122d1c21492",
+        "afterSha256": "00ac933297e3da07c8213f82f4109191c9345b44b2b6daf395b901732bd1258b"
+      },
+      {
+        "path": "products/rumo/app/apps/web/app/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3,
+          "view-helpers": 1
+        },
+        "beforeSha256": "badbc62ef9a91890caa64651f81981cd7ca06c6716b2831bd76aa11bce7386bb",
+        "afterSha256": "a11f381e9ab5f19cef689c8c05fc9a5245cbf2991414e15b6ea634dadf10ba3c"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/app/calendar/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 5,
+          "view-helpers": 1,
+          "session": 1
+        },
+        "beforeSha256": "991e1a53188976c48fcf0733f72ed2697a3aeb8864be16fcdf01a78555f8fdf9",
+        "afterSha256": "a8495365e3880a17d4571228eda10a77d53fa69cbe2ddf37d1403439590fa516"
+      },
+      {
+        "path": "packages/orbit-ui/src/app/auth/social/callback/page.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/app/auth/social/callback/page.tsx",
+          "products/gastro-oceanica/app/apps/web/app/auth/social/callback/page.tsx",
+          "products/rumo/app/apps/web/app/auth/social/callback/page.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "session": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "18ba3dd129e126bcf23f064a0cbf8b7088fcc1cdfe02e7f35d91bc1271732cf9",
+        "afterSha256": "eba4d23964f9568d9d52c31b377fcf06f1fc1c4938872befb26fe15628d05574"
+      },
+      {
+        "path": "workspace/app/apps/web/plugins/board-views/StructuredBoardView.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "view-helpers": 2
+        },
+        "beforeSha256": "6dd2010b576238a7cd7255be405a002821f9a749a270e85438b045743a443075",
+        "afterSha256": "31ea29ece7c08625a8af4fb1c8cc5450c2200e0cdfa94cc6cad7c40027fee1be"
+      },
+      {
+        "path": "products/rumo/app/apps/web/app/profile/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 8,
+          "view-helpers": 1,
+          "session": 4
+        },
+        "beforeSha256": "e4bfa74adc99386bcc30c5ff3ce32a82b5643d025d8a250ad8457dc021977bb6",
+        "afterSha256": "1f1aaa405dd36a0bb56d6cd57bfa050021dd8779f37b828b86314cca00f23e55"
+      },
+      {
+        "path": "forge/app/apps/web/app/board/[id]/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 5,
+          "session": 5,
+          "view-helpers": 4
+        },
+        "beforeSha256": "2fffcae4e51dc3e7b13b13854a0193241ef0ee5419208f9be2cd86fd99831c06",
+        "afterSha256": "6209941867e40efaf634c8b0a5648547abd45935f0b4925bde327461b581eb8d"
+      },
+      {
+        "path": "packages/orbit-ui/src/app/notebooks/page.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/app/notebooks/page.tsx",
+          "workspace/app/apps/web/app/notebooks/page.tsx",
+          "products/rumo/app/apps/web/app/notebooks/page.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3,
+          "view-helpers": 1,
+          "session": 1
+        },
+        "beforeSha256": "7414274950920726aba46ebfcb3701fe2312e4376003ed20d6aaa5017a8afa8d",
+        "afterSha256": "e7f6983cdd21411cb3c43e316ea5a752bf4a3abd685a94403d807cce08baf84f"
+      },
+      {
+        "path": "products/rumo/app/apps/web/components/board-list.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3
+        },
+        "beforeSha256": "3d3ac6f5507c51431136ad677ac60628fa00694d316f8c2cd8f309de0253b307",
+        "afterSha256": "de6d13a44537a714e383bf52efaf8d63119c196f0ca9798ae3790e7fede9f302"
+      },
+      {
+        "path": "products/rumo/app/apps/web/components/orbit-shell-ui.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 5,
+          "view-helpers": 2,
+          "session": 7
+        },
+        "beforeSha256": "27906e4d4452a122e2defcb9971b8655195c14b6486fedda1b3d51822cee86ba",
+        "afterSha256": "be731483af061797d89bd4403ffb76f20c063865b9d287a4b3e25eb855ced366"
+      },
+      {
+        "path": "packages/orbit-ui/src/app/board/[id]/print/page.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/app/board/[id]/print/page.tsx",
+          "workspace/app/apps/web/app/board/[id]/print/page.tsx",
+          "products/gastro-oceanica/app/apps/web/app/board/[id]/print/page.tsx",
+          "products/rumo/app/apps/web/app/board/[id]/print/page.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 4,
+          "view-helpers": 3,
+          "session": 1
+        },
+        "beforeSha256": "7803adacf4e63de3eb6b845ab419613ae4409e2be0d0f3494fd541f6d64359f9",
+        "afterSha256": "47c930acd72bcf7e807fac56fabd2df97f37a3242a3280e1ac1cf0b9c5e7f4d6"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/app/notebooks/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3,
+          "view-helpers": 1,
+          "session": 1
+        },
+        "beforeSha256": "98a69830385f2d6e84f9f3ef4883b7f39b57b3b8791be635f5af44b57b4268b1",
+        "afterSha256": "5210955fa28aef031633e38dd735a657d9ed9b42bcd443e7fa65eddfb3592244"
+      },
+      {
+        "path": "packages/orbit-ui/plugins/workspaces/WebhooksPanel.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/workspaces/WebhooksPanel.tsx",
+          "workspace/app/apps/web/plugins/workspaces/WebhooksPanel.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/workspaces/WebhooksPanel.tsx",
+          "products/rumo/app/apps/web/plugins/workspaces/WebhooksPanel.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "4f80332af9f587edfe17c13a3d809e7a3aaf6f8db895c48ce995068366a7b310",
+        "afterSha256": "c3770842cc04ccae32385e698d4adef17d807666514a1b225b67a7adb30d4692"
+      },
+      {
+        "path": "packages/orbit-ui/src/app/extensions/page.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/app/extensions/page.tsx",
+          "workspace/app/apps/web/app/extensions/page.tsx",
+          "products/gastro-oceanica/app/apps/web/app/extensions/page.tsx",
+          "products/rumo/app/apps/web/app/extensions/page.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "dfcc4f670783b57815f0edb63ba86919e8043e58383fb3ba3832512978ac6a48",
+        "afterSha256": "227b6a8fc520113392b818ac2b81ebea1df4c3c3e73a75a2d2fb3b59f8bfddc9"
+      },
+      {
+        "path": "packages/orbit-ui/plugins/ai/card-ai.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/plugins/ai/card-ai.tsx",
+          "workspace/app/apps/web/plugins/ai/card-ai.tsx",
+          "products/gastro-oceanica/app/apps/web/plugins/ai/card-ai.tsx",
+          "products/rumo/app/apps/web/plugins/ai/card-ai.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 6,
+          "api-client": 2
+        },
+        "beforeSha256": "a3eaec4783f571636da61a268076382725444812b3eea449ade8386f6334f490",
+        "afterSha256": "81544e290305b4e66092fc831a341e2f8472cdc18f4e90a9b191dd7fd159dacb"
+      },
+      {
+        "path": "products/rumo/app/apps/web/components/board-integrations.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 2
+        },
+        "beforeSha256": "be5aaea7afc193418c7b7914b08d9f52d67c2002eeedd021fe2a30b7a2264c82",
+        "afterSha256": "2ffcbb8318047370b9f982d06ffc45f0cd6524bb0d4a3512cdf3c6b756f088b9"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/card-sections.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/card-sections.tsx",
+          "workspace/app/apps/web/components/card-sections.tsx",
+          "products/gastro-oceanica/app/apps/web/components/card-sections.tsx",
+          "products/rumo/app/apps/web/components/card-sections.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 3
+        },
+        "beforeSha256": "5d299cae901b8f4a91340b121db9637d5c5d75a15c69f448893b3a2b66c5dead",
+        "afterSha256": "07bc8aa698c0ad3bd171abee6f57c6f6daee8952555b39cacb7b4217d3a884d7"
+      },
+      {
+        "path": "packages/orbit-ui/app/inbox/page.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/app/inbox/page.tsx",
+          "workspace/app/apps/web/app/inbox/page.tsx",
+          "products/gastro-oceanica/app/apps/web/app/inbox/page.tsx",
+          "products/rumo/app/apps/web/app/inbox/page.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3,
+          "session": 3
+        },
+        "beforeSha256": "68bf632ee7c31163fa0116f4cdb1d87bd09e9f96c7ba65773598718d7bc367ed",
+        "afterSha256": "32e30130021e99492467a042788c8292cc09d6812be70d91bde4e333624d3ba9"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/access-management.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/access-management.tsx",
+          "workspace/app/apps/web/components/access-management.tsx",
+          "products/gastro-oceanica/app/apps/web/components/access-management.tsx",
+          "products/rumo/app/apps/web/components/access-management.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "6417222d79f8c7b4340fdd8946885c36cc600acdc4bc36abd1f39f2989a902c8",
+        "afterSha256": "f93b8e926f94f9e1b0c1021b9e8c2152e25e0d4b23dc1c863dc7fa4175d3dee6"
+      },
+      {
+        "path": "packages/orbit-ui/app/search/page.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/app/search/page.tsx",
+          "workspace/app/apps/web/app/search/page.tsx",
+          "products/gastro-oceanica/app/apps/web/app/search/page.tsx",
+          "products/rumo/app/apps/web/app/search/page.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 3,
+          "api-client": 2,
+          "session": 1,
+          "view-helpers": 2
+        },
+        "beforeSha256": "2314995243c9282aa8489281f89b35e0541289213e481249d69a99ba04fe56fb",
+        "afterSha256": "51b775355f54b423c490b075dd2ff78cbd3cdc4ae1e7467770ecb15472bf4b16"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/card-labels.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/card-labels.tsx",
+          "workspace/app/apps/web/components/card-labels.tsx",
+          "products/gastro-oceanica/app/apps/web/components/card-labels.tsx",
+          "products/rumo/app/apps/web/components/card-labels.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 3,
+          "view-helpers": 2,
+          "api-client": 1
+        },
+        "beforeSha256": "cfc04a60e13867bfcf5446391b747380e42726cb8e7e18c241fe7744cb889756",
+        "afterSha256": "152f2847cd2d4e75cca96aeeddf74a9bbe8961c7df2ed3b8c76ca3dbd133a342"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/card-revision-history.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/card-revision-history.tsx",
+          "workspace/app/apps/web/components/card-revision-history.tsx",
+          "products/gastro-oceanica/app/apps/web/components/card-revision-history.tsx",
+          "products/rumo/app/apps/web/components/card-revision-history.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "e9654272ce1fbb5443447cc0b919437408fc1624369235ccad382a2622d9ffeb",
+        "afterSha256": "979b6a0784f0660772bacce45769cd099f052688843db4d8cfd97c052ba962e6"
+      },
+      {
+        "path": "packages/orbit-ui/components/delivery-project-settings.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/delivery-project-settings.tsx",
+          "workspace/app/apps/web/components/delivery-project-settings.tsx",
+          "products/gastro-oceanica/app/apps/web/components/delivery-project-settings.tsx",
+          "products/rumo/app/apps/web/components/delivery-project-settings.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "a01e009d2336b6c2f1a863fc664b5e836cdfb4fd9ec4944322cffb224eb57b4d",
+        "afterSha256": "5e89df92aed74c3c0bc4b4e0f2c2273f1d299ea605091534256d48fcdee44ff1"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/rich-text.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/rich-text.tsx",
+          "workspace/app/apps/web/components/rich-text.tsx",
+          "products/gastro-oceanica/app/apps/web/components/rich-text.tsx",
+          "products/rumo/app/apps/web/components/rich-text.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "session": 2
+        },
+        "beforeSha256": "54a9200c7cea6656398d2dd2155d621d601c043d4b9a06f7779ee96add0e2f91",
+        "afterSha256": "4aa7cc5de44891975f7e279e065e5a159b2b4019568df752723e8e7c439fe9cc"
+      },
+      {
+        "path": "products/rumo/app/apps/web/components/card-dialog.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 5,
+          "view-helpers": 5,
+          "session": 1
+        },
+        "beforeSha256": "7b1508c31f384fd329859ec0a43499507e06fce48c223fccefe4963ed663a644",
+        "afterSha256": "04d1d3fa4cb39fea006fb794bc84fb363dffc3b9e16fd48a6983763df77eec2f"
+      },
+      {
+        "path": "packages/orbit-ui/components/auth-token-screen.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/auth-token-screen.tsx",
+          "workspace/app/apps/web/components/auth-token-screen.tsx",
+          "products/gastro-oceanica/app/apps/web/components/auth-token-screen.tsx",
+          "products/rumo/app/apps/web/components/auth-token-screen.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "e5d4cf5d2f8e5ed5de6b12f07f9eb2d70ad58c83c90d2962b46e627da0bc3d23",
+        "afterSha256": "5a3120c366538c29b20cebdaadc78e40f334293478159d95accb6bb95dd4ec2e"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/plugin-configuration.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/plugin-configuration.tsx",
+          "workspace/app/apps/web/components/plugin-configuration.tsx",
+          "products/gastro-oceanica/app/apps/web/components/plugin-configuration.tsx",
+          "products/rumo/app/apps/web/components/plugin-configuration.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 1
+        },
+        "beforeSha256": "51b09198c9e30b90f25e08a97a5d5f3db5e481d4ad113d2475488c155d1bb90a",
+        "afterSha256": "3680106bf5eb5ee86c4fb3bde5e4032ec38cc2435f38a353b6ff39d0c80b436a"
+      },
+      {
+        "path": "packages/orbit-ui/components/orbit-inbox-panel.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/orbit-inbox-panel.tsx",
+          "workspace/app/apps/web/components/orbit-inbox-panel.tsx",
+          "products/gastro-oceanica/app/apps/web/components/orbit-inbox-panel.tsx",
+          "products/rumo/app/apps/web/components/orbit-inbox-panel.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 2,
+          "session": 2
+        },
+        "beforeSha256": "72fce4fb28cd86562abe9207227836844e6d60fd5e8afa374a9a60fd36c989a2",
+        "afterSha256": "7457524ee27a6fa9a14a99559a7675091f299d5c25caefe042d7bab2f9cea465"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/card-description-editor.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/card-description-editor.tsx",
+          "workspace/app/apps/web/components/card-description-editor.tsx",
+          "products/gastro-oceanica/app/apps/web/components/card-description-editor.tsx",
+          "products/rumo/app/apps/web/components/card-description-editor.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "session": 1
+        },
+        "beforeSha256": "9cf234bc33598dc3ec7fff2effb23d1dc5d8c7f976c56365d41f1f0f884c03ea",
+        "afterSha256": "92e51443ef70731739ab1c6c155c61959eb44e52abe8387fae0fae56a685f87e"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/bulk-card-actions.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/bulk-card-actions.tsx",
+          "workspace/app/apps/web/components/bulk-card-actions.tsx",
+          "products/gastro-oceanica/app/apps/web/components/bulk-card-actions.tsx",
+          "products/rumo/app/apps/web/components/bulk-card-actions.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "1e7b20b5f49d67b0ffb5529bd61b8612a3202dc42014e717808819f40328545f",
+        "afterSha256": "b8dfdd88046f60b0027e05d7b166ecf2d4089a015794c40cf9389a3dabd1fa93"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/components/gastro-units.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "session": 2
+        },
+        "beforeSha256": "fcd263f6c23d7da96a7514b74bb0af0e6cb50e3b3de9b8ccfa8c722ea2c020df",
+        "afterSha256": "d51af9488c724acbf1599610675fd73d75fad288c3b040269bd00cddc8d63bad"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/calendar-integrations-base.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/calendar-integrations-base.tsx",
+          "workspace/app/apps/web/components/calendar-integrations-base.tsx",
+          "products/gastro-oceanica/app/apps/web/components/calendar-integrations-base.tsx",
+          "products/rumo/app/apps/web/components/calendar-integrations-base.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 1
+        },
+        "beforeSha256": "04b946b276eee6e39f6a68172e604f5cf804f38160adcce3df2343da9e08d289",
+        "afterSha256": "b7723b8e55c9cb6ccfb557475f6d6c8516a1a3711d95e6f466b937bde18db2a3"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/card-extras.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/card-extras.tsx",
+          "workspace/app/apps/web/components/card-extras.tsx",
+          "products/gastro-oceanica/app/apps/web/components/card-extras.tsx",
+          "products/rumo/app/apps/web/components/card-extras.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 2,
+          "api-client": 1
+        },
+        "beforeSha256": "239bfe51aad613bc076cc8e718b8b2ba0b507c39d167fdc5413026800c6f474a",
+        "afterSha256": "3c945a1e2e3f49e5de4dcfcbffb95f45655a4c27ce623bb7f4e7d6fbc069c902"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/inbox-drag.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/inbox-drag.tsx",
+          "workspace/app/apps/web/components/inbox-drag.tsx",
+          "products/gastro-oceanica/app/apps/web/components/inbox-drag.tsx",
+          "products/rumo/app/apps/web/components/inbox-drag.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "c41cc73ff41b1afb3ba52a01c7fab54c592a7379d591f00394b4bedf18b0edb5",
+        "afterSha256": "620a18b8750b077d05fd413537a049d7267c4917d6604fbd7303ad3b67bc9c3f"
+      },
+      {
+        "path": "products/rumo/app/apps/web/components/board-tools.tsx",
+        "projectedTargets": [],
+        "importStatements": 2,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 4,
+          "view-helpers": 1
+        },
+        "beforeSha256": "1772577af7b77eb5f9359d10ab35e85b9314facde1d6dcf279f6c4ed372f1212",
+        "afterSha256": "db9a52d7d99e2e4f6a1495a307063a0bc38358b8d7d03f6d26303b4d37f2d78a"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/git-card-workflow.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/git-card-workflow.tsx",
+          "workspace/app/apps/web/components/git-card-workflow.tsx",
+          "products/gastro-oceanica/app/apps/web/components/git-card-workflow.tsx",
+          "products/rumo/app/apps/web/components/git-card-workflow.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "0f50b5604778f5eb93ce264a03a74e5600d4f518b1873138081a992f63015e75",
+        "afterSha256": "408a052ecde15351fa806a141657e73b6db1db8bc9b9df5705f42f750eaa8480"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/avatar.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/avatar.tsx",
+          "workspace/app/apps/web/components/avatar.tsx",
+          "products/gastro-oceanica/app/apps/web/components/avatar.tsx",
+          "products/rumo/app/apps/web/components/avatar.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "view-helpers": 1
+        },
+        "beforeSha256": "b5a194ca9b27069752a93d362835a0ae7393bbd91661f96cc52609f8d6eba34d",
+        "afterSha256": "655614cd3cc8421fa6bfa70d6d36c9b5d8e18b70156c34821647f25cc1116227"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/components/gastro-operations-overview.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "session": 1,
+          "api-contract": 2
+        },
+        "beforeSha256": "f7bd5f43192666bd9216f554fd8c94d59c0e36c5ff14e09f8c7d9f7f373cca7c",
+        "afterSha256": "f137c91e02bc9fc324cc9e6475e57a17cf37c8dd6c35ee93683432fd01db5803"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/card-attachments.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/card-attachments.tsx",
+          "workspace/app/apps/web/components/card-attachments.tsx",
+          "products/gastro-oceanica/app/apps/web/components/card-attachments.tsx",
+          "products/rumo/app/apps/web/components/card-attachments.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1,
+          "session": 1
+        },
+        "beforeSha256": "c2ea2bb35bfaaf613efc377fed8f91ef7b819069c4539c18d2a25824534321f5",
+        "afterSha256": "7ee030a10fa407a575acc14b718f82855068d8afb92051140fbe285b67ecb10c"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/card-custom-fields.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/card-custom-fields.tsx",
+          "workspace/app/apps/web/components/card-custom-fields.tsx",
+          "products/gastro-oceanica/app/apps/web/components/card-custom-fields.tsx",
+          "products/rumo/app/apps/web/components/card-custom-fields.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 4,
+          "api-client": 1
+        },
+        "beforeSha256": "3ba4a77605741ff6e58f7036186ffc0c6ad446339d3db28d2fde413dfd8b61ec",
+        "afterSha256": "0253b989e7720210ae5535d530581f4ba1cd5e18fd85391fa60c44a3764dbbff"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/profile-simulation-context.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/profile-simulation-context.tsx",
+          "workspace/app/apps/web/components/profile-simulation-context.tsx",
+          "products/gastro-oceanica/app/apps/web/components/profile-simulation-context.tsx",
+          "products/rumo/app/apps/web/components/profile-simulation-context.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "68c54461db2b62e645d11e4400d91d7a1c4aa9fd220ba3c29bf48323a1b97ec8",
+        "afterSha256": "5a2245579a4cb5d305141ae97c51d448213a267d4b9cff650fb47ad7b6aa543b"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/components/gastro-global-sidebar.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "session": 1
+        },
+        "beforeSha256": "6df5d8f18f9ccbd1ea0a8f542a8046882cd31939b45d3c6922dfb32cc2d34887",
+        "afterSha256": "bf1a86933a2cc3b12fd6aa59da773dc72fa835d1708a93f8d93aee11bbf4dbf0"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/plugin-installation-manager.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/plugin-installation-manager.tsx",
+          "workspace/app/apps/web/components/plugin-installation-manager.tsx",
+          "products/gastro-oceanica/app/apps/web/components/plugin-installation-manager.tsx",
+          "products/rumo/app/apps/web/components/plugin-installation-manager.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "7593a2f337f3aa59868475e9cdd3672b25845fc3042929752035325606d5c16f",
+        "afterSha256": "9edcef1b5577ca1a98297cb2be99e160142ce034f89fefc7789b786bbe9ed4a0"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/vault-credential-fields.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/vault-credential-fields.tsx",
+          "workspace/app/apps/web/components/vault-credential-fields.tsx",
+          "products/gastro-oceanica/app/apps/web/components/vault-credential-fields.tsx",
+          "products/rumo/app/apps/web/components/vault-credential-fields.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "b026e642a9813ae002e32cf7870e3a78220f128bdac5dba685214da46fc98538",
+        "afterSha256": "c5a23a6bf56f58302bfbbb0ea5984113da598ba627b57c5faf32c049df1f62b1"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/email-change-form.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/email-change-form.tsx",
+          "workspace/app/apps/web/components/email-change-form.tsx",
+          "products/gastro-oceanica/app/apps/web/components/email-change-form.tsx",
+          "products/rumo/app/apps/web/components/email-change-form.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "b5306102ab8407e95278fbb0f39f5792168f9fa13f48f61a2a3d0564adba5be1",
+        "afterSha256": "5f84bc7060c8c1fb66730e92b4d50249cbfc31763bfa3c4db604651e64e28e01"
+      },
+      {
+        "path": "workspace/app/apps/web/components/mfa-settings.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "0df7fca4b64ddc95926630cb276f03a26682d169e9170165bb3675313e1cb15d",
+        "afterSha256": "af1b3650f07b63e30a53d1aef6adf46de12a4c4ccda5dcfdfac0862fb4553b73"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/ai-model-fields.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/ai-model-fields.tsx",
+          "workspace/app/apps/web/components/ai-model-fields.tsx",
+          "products/gastro-oceanica/app/apps/web/components/ai-model-fields.tsx",
+          "products/rumo/app/apps/web/components/ai-model-fields.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 2
+        },
+        "beforeSha256": "2acfc01ed41fa7fbb947f1e667efd5fc15b493bf4f4c90e517dbdd38e608a1f1",
+        "afterSha256": "c07eb6b0765d1a122320fc069500433b053eb7ae9b114052cfce64dca3b325fd"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/credential-constant-select.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/credential-constant-select.tsx",
+          "workspace/app/apps/web/components/credential-constant-select.tsx",
+          "products/gastro-oceanica/app/apps/web/components/credential-constant-select.tsx",
+          "products/rumo/app/apps/web/components/credential-constant-select.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "374ad56a0347751828291f7cbaf31a6aa40c3c507e6814bd82b59cb7791b51ae",
+        "afterSha256": "d645a12cec88e1f96f6b59f362ab1db610fc299f57d32a717a24b26094b474c8"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/card-comments.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/card-comments.tsx",
+          "workspace/app/apps/web/components/card-comments.tsx",
+          "products/gastro-oceanica/app/apps/web/components/card-comments.tsx",
+          "products/rumo/app/apps/web/components/card-comments.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 4,
+          "api-client": 2,
+          "view-helpers": 2,
+          "session": 2
+        },
+        "beforeSha256": "e80156cca28b98a531004d42716ec28fa5df5ca866c5f6acdd25574d265e06e4",
+        "afterSha256": "a9f59ae5b6bc4e02473eb7ce7e42968a2c1bd4c92e8f587820784a82209e37ce"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/operational-agent-configurator.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/operational-agent-configurator.tsx",
+          "workspace/app/apps/web/components/operational-agent-configurator.tsx",
+          "products/rumo/app/apps/web/components/operational-agent-configurator.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "2dcc07f6824e76f9341fd2057b58b09d77823f4ac11172eac70f98f55c002edc",
+        "afterSha256": "16ecf98d62d25e1fb1642e4c56718107b2adf6b723a387fec26f9cc5c8d2b093"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/components/ui.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1,
+          "view-helpers": 1
+        },
+        "beforeSha256": "81f570545a2a2f9d19c35eba9132df809eec3526c072403b8f9eb1f03bf002b9",
+        "afterSha256": "f6d023158a1b440b945113336657a70bcc54f1bc9dda388440aca463e23e5ee4"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/card-checklists.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/card-checklists.tsx",
+          "workspace/app/apps/web/components/card-checklists.tsx",
+          "products/gastro-oceanica/app/apps/web/components/card-checklists.tsx",
+          "products/rumo/app/apps/web/components/card-checklists.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 4,
+          "api-client": 1
+        },
+        "beforeSha256": "dfa85b31a3dd4908b03ee0ac2e64169cf56ad71109d8e84e50519e9868040871",
+        "afterSha256": "0d4ffcbf6a8f8f401e03da65207a86da1c9b4cedf16cf237f67dccd64820f2cc"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/branding.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/branding.tsx",
+          "products/gastro-oceanica/app/apps/web/components/branding.tsx",
+          "products/rumo/app/apps/web/components/branding.tsx"
+        ],
+        "importStatements": 2,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 2
+        },
+        "beforeSha256": "1ee748195b0e98c356e0b56983ac47e5676906e9fb51455b9ef5192fc028e47c",
+        "afterSha256": "d5011bd3417dbc0542475e4103c49cead4d2dccdb26e34a9bab364583a09bea8"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/card-operations.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/card-operations.tsx",
+          "workspace/app/apps/web/components/card-operations.tsx",
+          "products/gastro-oceanica/app/apps/web/components/card-operations.tsx",
+          "products/rumo/app/apps/web/components/card-operations.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 2
+        },
+        "beforeSha256": "4328609886b198c8e1cc93bc98cdcec1d629937319aa72ac0b4bcce7a1fe8128",
+        "afterSha256": "1409c0b42c8fdae4408d1354c6fa1d8e9da498bc2afd927ea6158eadba2fcd5e"
+      },
+      {
+        "path": "workspace/app/apps/web/components/ui.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1,
+          "view-helpers": 1
+        },
+        "beforeSha256": "6437bb2b2ef8e8812e2f90484d0bc707bdf37c77492c8140f6d8a0614526d5dc",
+        "afterSha256": "16882e3973787f2532e6118cffc99f41a103af9caa229fa0fd395b3037378013"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/components/board-list.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3
+        },
+        "beforeSha256": "a60d34796378caa008ba3a10462715f5364023bc8c468a027d81bfb5d2fc863d",
+        "afterSha256": "cc302e603b6f2198c57e7a4e17198ea2eb4fff87e8d2e0d595e590761174493f"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/components/orbit-shell-ui.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 5,
+          "view-helpers": 2,
+          "session": 7
+        },
+        "beforeSha256": "a02d411eb747023a07881b693a0d010a9fd38c628ac4a1a6bb666f6f2f19ccb2",
+        "afterSha256": "4d4386d574696aa426d6b13f85d67f3ac8b4dce6c5a871d45fbfaeda612826dc"
+      },
+      {
+        "path": "forge/app/apps/web/components/auth-screen.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "session": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "2a0147bea642b5d1324a265dec6a9c352005a28f649cce33d15945de1ef85248",
+        "afterSha256": "55d43b6a74ec615cad76894432322c3181ae7fd1062d79c504b596017da58218"
+      },
+      {
+        "path": "workspace/app/apps/web/components/board-list.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3
+        },
+        "beforeSha256": "ecd6b3a18fd887071590c2603197eee0f2d8650e241b82df1aa923b339e634c5",
+        "afterSha256": "e3b6cc63267d9078254b7efece906b1b3c5858d13f483d53d39283d11abb8a3e"
+      },
+      {
+        "path": "products/rumo/app/apps/web/components/branding-defaults.ts",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "d11d207717b60cfbc4dddb02a8d5f4e58171236fa5dfe9498c591fff29bcd4f6",
+        "afterSha256": "fdfd68849e581156b34b39afadba7d9751a507a7c3658f01c2d6e1e34098b7a0"
+      },
+      {
+        "path": "workspace/app/apps/web/components/orbit-shell-ui.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 5,
+          "view-helpers": 2,
+          "session": 7
+        },
+        "beforeSha256": "967d90bb5bb8379f507a91ab656f60835d9d6ea5d8bd87104c3a8392ebc3054e",
+        "afterSha256": "057d1583b2714deae995c49c224cd5d04a86c8231785e3c81a63ce7180347b78"
+      },
+      {
+        "path": "workspace/app/apps/web/components/card-dialog.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 5,
+          "view-helpers": 5,
+          "session": 1
+        },
+        "beforeSha256": "e3a5f204e1c62f6331a34c75fd7a9cfa445cbadaec3528c21e1f8e8d0013063d",
+        "afterSha256": "c6aeb076690a7d8deb539f85066f6aa58e1c5d2470c09544cc4b92237ce826fc"
+      },
+      {
+        "path": "products/rumo/app/apps/web/components/auth-screen.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "session": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "849bb4be309bdb0db680b03edf1a4232fbb6bddbec7902d1612389b40f3cb9b4",
+        "afterSha256": "8e1a894cd469bd432a89880a1efef8d59b9bac0a474c64ab0fbf4974386b0202"
+      },
+      {
+        "path": "workspace/app/apps/web/app/boards/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 2,
+          "session": 3
+        },
+        "beforeSha256": "2d748c4d93bf3a06f80c7f76d7d21eca51ba3331554f5afa8c21e555f591382d",
+        "afterSha256": "cdfd915b8a6fc532bd074b28efce07803a60b71fa90c40af310a12116755cc1b"
+      },
+      {
+        "path": "workspace/app/apps/web/components/board-tools.tsx",
+        "projectedTargets": [],
+        "importStatements": 2,
+        "symbols": {
+          "api-contract": 4,
+          "view-helpers": 1,
+          "api-client": 1
+        },
+        "beforeSha256": "63954a0a4475ba08cada9fce324b0db7267527ba9a8ae7b8cdbfbd9a783917a6",
+        "afterSha256": "27ec16c3b3029546537741f418c1e112e6ec76a4c00e7926e66aa86f9fcef113"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/prompt-execution.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/prompt-execution.tsx",
+          "workspace/app/apps/web/components/prompt-execution.tsx",
+          "products/gastro-oceanica/app/apps/web/components/prompt-execution.tsx",
+          "products/rumo/app/apps/web/components/prompt-execution.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 5,
+          "view-helpers": 2,
+          "api-client": 1,
+          "session": 2
+        },
+        "beforeSha256": "dd2b0ea929ddcc333b6abb58bf04ff4935ee03d46f06a027cd51d5aecf533dd8",
+        "afterSha256": "8d261214246de31acc7fbb12a1ca797919c73564f19ececf242e68316d829a08"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/card-facets.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/card-facets.tsx",
+          "workspace/app/apps/web/components/card-facets.tsx",
+          "products/gastro-oceanica/app/apps/web/components/card-facets.tsx",
+          "products/rumo/app/apps/web/components/card-facets.tsx"
+        ],
+        "importStatements": 2,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 2
+        },
+        "beforeSha256": "11ac0b13a34f5a9940ee71ac15750da72120ee11f011162b154d6747b4416865",
+        "afterSha256": "86937cbfc47b9876a82dc9a2efe101093c1f43593d80443baaf68600e820e582"
+      },
+      {
+        "path": "workspace/app/apps/web/components/card-facets.spec.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "57e16b80015897b0082a0f6c7492014eb701e76c12dd53b85e04a7a949cb323c",
+        "afterSha256": "165329de59447cc68b3eef9ba6f6b21b5f7990f0b32ff50b955f3eb0e77ae31e"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/git-project-settings.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/git-project-settings.tsx",
+          "workspace/app/apps/web/components/git-project-settings.tsx",
+          "products/gastro-oceanica/app/apps/web/components/git-project-settings.tsx",
+          "products/rumo/app/apps/web/components/git-project-settings.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "1e0ea8ab62cd6708c3291ae19189c0d0e05e222c878d5a9a0e0f3976063d1545",
+        "afterSha256": "9a263fc6ad7d81adad04869c7466e13ba7c7e2f523c7d4446dcad7ff5f6409a4"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/card-execution.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/card-execution.tsx",
+          "workspace/app/apps/web/components/card-execution.tsx",
+          "products/gastro-oceanica/app/apps/web/components/card-execution.tsx",
+          "products/rumo/app/apps/web/components/card-execution.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "ea04defd7dd62c4d52340001e279124027b310becd5ddffec059fb978e1a0fc7",
+        "afterSha256": "c550d511bc4833bafc698400cb0e8790659f47dadfa33fbeabf45dae7645fd37"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/configuration-modules.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/configuration-modules.tsx",
+          "workspace/app/apps/web/components/configuration-modules.tsx",
+          "products/gastro-oceanica/app/apps/web/components/configuration-modules.tsx",
+          "products/rumo/app/apps/web/components/configuration-modules.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "a1038ab393214105d1cc41434d5f9c77188e91c9400c5b1d7bad4fd82fc27618",
+        "afterSha256": "eaf82fcb801611844d46b0b61fba20524c690cc8c3b9153ab77440563a322426"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/access-shell.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/access-shell.tsx",
+          "workspace/app/apps/web/components/access-shell.tsx",
+          "products/rumo/app/apps/web/components/access-shell.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "3587b20377b57d3aac67688c435d8285540f71d13c46dc1054e1d38935b6a915",
+        "afterSha256": "b2e8c90826863cfcdffa9bc68c1f857e77571288f2f2a8bd780de6a218eb06bb"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/components/card-dialog.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 5,
+          "view-helpers": 5,
+          "session": 1
+        },
+        "beforeSha256": "3638730a64d1707cdb0682cfc6d57c4ec79af6449fc95ab29caf195dfaf1f656",
+        "afterSha256": "690690d5f7936ec12c66a161c9c1fc9e278475440c8c432f0d869bed674ddf18"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/operational-agent-manager.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/operational-agent-manager.tsx",
+          "workspace/app/apps/web/components/operational-agent-manager.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1
+        },
+        "beforeSha256": "6a8459ecdffef3713398abad7afe15380f7ef39c5ad8a56edb04508358e5215c",
+        "afterSha256": "fced142632e356c0ce367e29452606b08981be464717a8427bd03b9f820dcdd8"
+      },
+      {
+        "path": "packages/orbit-ui/src/components/card-contexts.tsx",
+        "projectedTargets": [
+          "forge/app/apps/web/components/card-contexts.tsx",
+          "workspace/app/apps/web/components/card-contexts.tsx",
+          "products/gastro-oceanica/app/apps/web/components/card-contexts.tsx",
+          "products/rumo/app/apps/web/components/card-contexts.tsx"
+        ],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 2,
+          "view-helpers": 1
+        },
+        "beforeSha256": "e19bae9e41b9b02a0ad6c59bb2a922feba9f83018f65cc8a0df8c008c6471d0c",
+        "afterSha256": "7c40895edc602f1741ff0a4bf21e408db5ed693b4f7cab1ce9f1976980d96108"
+      },
+      {
+        "path": "forge/app/apps/web/components/branding-defaults.ts",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "76f5daa5e7d01138925cd3e2940a0f24b112bb1eb2414ecdacbe5902f1432d72",
+        "afterSha256": "4a62b6d91881323dbed1598086c4bb1fa54eecd4d94f3d0ea2df1610ace75763"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/components/branding-defaults.ts",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "0b2772910ba800cc283b9d86ba968509f9d87a0a8b8c0f8f5d861cd8931ae09d",
+        "afterSha256": "5360a2f6d5373ad8c16436c1a686213493d99ed3809f9ed89741afa31b8df225"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/components/gastro-units-admin.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2
+        },
+        "beforeSha256": "4522bc21faab523fd792025cee8c13ad57ce9b2ca23e3c0a07653331cf9dd17d",
+        "afterSha256": "c313137ace6b79a90c4cda5e7ead371ac7ec0437ac463974c212fe286cbc482e"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/components/board-tools.tsx",
+        "projectedTargets": [],
+        "importStatements": 2,
+        "symbols": {
+          "api-contract": 4,
+          "view-helpers": 1,
+          "api-client": 1
+        },
+        "beforeSha256": "ce2fd9b34fab55d6d217ff01256ef4d557c448b7c0e7190033767b879f8bac85",
+        "afterSha256": "7dc76c86ff7d67e3fc215caccb602c4c8772aa9c5687f973b9bd4ebf4089cc2b"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/components/auth-screen.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "session": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "02cdd83e76c384d675d7b94d1622df8862c494312a45750f46b02b29e08da493",
+        "afterSha256": "9038ec6268bae722653f3a59668c28f3771193087c005ecfd26782676a499212"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/web/components/access-shell.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "b531aff85b50f455a510a26ad026d952030a5be1de94e0ef7b6a678468ab1edb",
+        "afterSha256": "cc6bbed684db538c4487ff01032266aebcf444e77a8ba8e33a53986dd0dc3a88"
+      },
+      {
+        "path": "workspace/app/apps/web/components/auth-screen.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "session": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "f8d671302113a47f6e61f90405c815fded1a2e887ddb3f49b5bc12dd893e7eb6",
+        "afterSha256": "4980352468bf2280550cded4396b32170d4abda048d2b654c91fe4508987e01d"
+      },
+      {
+        "path": "workspace/app/apps/web/app/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3,
+          "view-helpers": 1
+        },
+        "beforeSha256": "3f435971fe5f63920cba7a7aeb986618547f626b78e2ec617075f5a019568813",
+        "afterSha256": "52c951a317c3d9eb71e890a2635976f986a15cb8f274b6d7695d87f60c293b89"
+      },
+      {
+        "path": "workspace/app/apps/web/app/profile/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 8,
+          "view-helpers": 1,
+          "session": 4
+        },
+        "beforeSha256": "85cf2be24db671d0f3bd35d63f5dc4bbd3e1f4242b9db05736a4a63933264283",
+        "afterSha256": "f55828739b6286983f11ef1d3036033b50b1948e0a3028a0d754f64020db98dd"
+      },
+      {
+        "path": "workspace/app/apps/web/app/board/[id]/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 5,
+          "session": 5,
+          "view-helpers": 4
+        },
+        "beforeSha256": "ae40b3003f433c1ee3574b2135d5ccdc81f5d5acec40a1f30b851705a2501d51",
+        "afterSha256": "26ba5024eb64297e2f8b6eab0dc0a6baddba01eca1f7d021656e0cce996f7c55"
+      },
+      {
+        "path": "workspace/app/apps/web/app/auth/social/callback/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 1,
+          "session": 1,
+          "api-contract": 1
+        },
+        "beforeSha256": "f41d4b61983e3a89a4cd8f0046f3307f040c254cbcc4453c05dc571d5f61279b",
+        "afterSha256": "5a941377dd8dc18885f3fbf5fdc9bdf6e45764b25ab23dbab478f4538c856454"
+      },
+      {
+        "path": "workspace/app/apps/web/app/plugin-store/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 2,
+          "session": 1
+        },
+        "beforeSha256": "625780b040abc198beac1aadd80c9def73b146af5eb132575cdcfa9ad658202c",
+        "afterSha256": "289c3576bf593b60ad8c9efd8a3e7bac51a198551bcb04bf2226b3a670430365"
+      },
+      {
+        "path": "workspace/app/apps/web/app/access/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-contract": 1
+        },
+        "beforeSha256": "f779045fecff2b71287303a0a89b1b71aed34a84da8c44a3684c51171ba9acf5",
+        "afterSha256": "f10bec38b7aed834013523abaa3682535754a9bb3f096050efb528d862ace7ad"
+      },
+      {
+        "path": "workspace/app/apps/web/app/plugins/page.tsx",
+        "projectedTargets": [],
+        "importStatements": 1,
+        "symbols": {
+          "api-client": 2,
+          "api-contract": 3,
+          "session": 1
+        },
+        "beforeSha256": "d5d06542d4d7580dd654122b1e3aae328f432d025fac68f056c94b6c18da1fd5",
+        "afterSha256": "9757c373fb1605215036ebd47f2b3f4776570d08d556d30e91cc1b48ac204830"
+      }
+    ]
+  },
+  "roleCoverage": {
+    "before": {
+      "classified": 2659,
+      "unclassified": 1544,
+      "total": 4203
+    },
+    "after": {
+      "classified": 2873,
+      "unclassified": 1355,
+      "roles": {
+        "infrastructure": 807,
+        "ports": 125,
+        "domain": 90,
+        "declarations": 56,
+        "adapters": 120,
+        "application": 64,
+        "api": 21,
+        "test": 805,
+        "presentation": 711,
+        "engineering": 74
+      },
+      "authorities": {
+        "reviewed-source-role": 589,
+        "explicit-type-module": 23,
+        "forwarding-source-role": 5,
+        "declared-directory": 10,
+        "controller-entrypoint": 21,
+        "typescript-declaration": 27,
+        "test-source-convention": 805,
+        "framework-view-source": 567,
+        "stylesheet-source": 7,
+        "reviewed-data-source": 1,
+        "development-tool-source": 74,
+        "architecture-registry-projection": 1,
+        "database-migration-source": 720,
+        "version-contract-metadata": 5,
+        "reviewed-host-process": 10,
+        "database-schema-source": 8
+      }
+    },
+    "remainingReview": {
+      "inferredForwarders": 5,
+      "sourceSites": 1355,
+      "distinctSources": 426,
+      "unobservedNodes": 0,
+      "avoidedDuplicateReviews": 929
+    }
+  },
+  "validation": {
+    "astPreserved": true,
+    "unitTests": {
+      "passed": 32,
+      "failed": 0
+    },
+    "projectionCheck": true,
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "firstWebRegression": {
+      "passed": 169,
+      "failed": 0,
+      "sourceStable": false,
+      "reason": "Metadados de análise de dependências mudaram durante a execução; repetição necessária."
+    },
+    "firstCoreGate": {
+      "passedCommands": 7,
+      "failedCommands": 0,
+      "sourceStable": false,
+      "reason": "Fontes de aprovação mudaram durante a execução; repetição necessária."
+    },
+    "webRegression": {
+      "schemaVersion": 1,
+      "operation": "regression",
+      "groups": [
+        "web"
+      ],
+      "runtimes": [
+        {
+          "id": "dev",
+          "app": "forge/app"
+        },
+        {
+          "id": "prod",
+          "app": "workspace/app"
+        },
+        {
+          "id": "gastro-oceanica",
+          "app": "products/gastro-oceanica/app"
+        },
+        {
+          "id": "rumo",
+          "app": "products/rumo/app"
+        }
+      ],
+      "database": "ephemeral-postgresql-unix-socket",
+      "concurrency": 1,
+      "sourceBefore": "c8f4febe87627345bfe47be8cd22614844856204ec7aef04a2ff4b6181ee52d4",
+      "sourceAfter": "c8f4febe87627345bfe47be8cd22614844856204ec7aef04a2ff4b6181ee52d4",
+      "sourcesStable": true,
+      "steps": [
+        {
+          "id": "dev-web-unit",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 15163,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 34,
+              "pass": 34,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/5e33bb81-8469-409a-b073-c75187b4eb1f/dev-web-unit.log",
+          "outputHash": "5be09417046be3d2229a1c9d4a8307db4b1005dc857ece60c4595355ac63340e"
+        },
+        {
+          "id": "prod-web-unit",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 17036,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 56,
+              "pass": 56,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/5e33bb81-8469-409a-b073-c75187b4eb1f/prod-web-unit.log",
+          "outputHash": "bea7b4ce85acde8bae6a4c55c1b7a3298d0dbb1bab343f49ab3496d42366a839"
+        },
+        {
+          "id": "gastro-oceanica-web-unit",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 2392,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 45,
+              "pass": 45,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/5e33bb81-8469-409a-b073-c75187b4eb1f/gastro-oceanica-web-unit.log",
+          "outputHash": "c2646720b694464b7d6c09cd9ce224d416519d511a1e40d0705f2eacfd5510dc"
+        },
+        {
+          "id": "rumo-web-unit",
+          "status": "passed",
+          "exitCode": 0,
+          "elapsedMs": 2073,
+          "timedOut": false,
+          "counts": [
+            {
+              "tests": 34,
+              "pass": 34,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0
+            }
+          ],
+          "log": ".orbit/cache/regression/5e33bb81-8469-409a-b073-c75187b4eb1f/rumo-web-unit.log",
+          "outputHash": "fe4c8d6e83273e9c66df354f7c670ba0b9febffe215e7390cefc7ebe1210e9c7"
+        }
+      ],
+      "ok": true,
+      "finishedAt": "2026-12-19T07:47:49.908Z",
+      "receipt": ".orbit/cache/regression/5e33bb81-8469-409a-b073-c75187b4eb1f/receipt.json"
+    },
+    "registryProjection": {
+      "status": "passed",
+      "flows": 25
+    },
+    "coreGate": {
+      "status": "passed",
+      "unitPassed": 576,
+      "unitSkipped": 4,
+      "hostContractsPassed": 9,
+      "commandsPassed": 7,
+      "receipt": ".orbit/validations/core-latest.json"
+    },
+    "dsr": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "readOnly": true,
+      "written": false,
+      "authority": "approved",
+      "desiredSource": "GOAL - 001; sucessão da especificação aprovada V25, com separação das fronteiras da interface compartilhada.",
+      "psrGit": {
+        "head": "96aa7420c2b6085d97350445f2d8f79446e25050",
+        "branch": "main",
+        "workingTreeChangeCount": 610
+      },
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "independentDesiredState": true,
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "runtimeHealth": {
+        "status": "aligned",
+        "scope": [
+          "dev",
+          "prod",
+          "gastro-oceanica",
+          "rumo"
+        ],
+        "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+      },
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-19T07:49:58.107Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T07:49:58.107Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T07:49:58.107Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T07:49:58.107Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T07:49:58.107Z"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "actions": [],
+      "actionOrder": [],
+      "actionGraphStatus": "ACYCLIC",
+      "limitations": [
+        "live-state-not-fully-verified",
+        "catalog-excludes-hidden-plugins",
+        "automatic-actions-require-a-verified-write-plan",
+        "other-actions-require-independent-review"
+      ]
+    },
+    "functionalCatalogs": {
+      "schemaVersion": 1,
+      "records": [
+        {
+          "runtime": "dev",
+          "path": "Data Doc/Knowledge Records/dev/functional-catalog/0423868d9248f86218811a9166e975eaddedd5b9982faddeefd6d1199e661c69.json",
+          "revision": 46,
+          "digest": "0423868d9248f86218811a9166e975eaddedd5b9982faddeefd6d1199e661c69",
+          "sources": 95,
+          "context": 5
+        },
+        {
+          "runtime": "prod",
+          "path": "Data Doc/Knowledge Records/prod/functional-catalog/21ce20ca0800a8d06a004f4f2a881024c494dcca49073e13357924c12cfbb639.json",
+          "revision": 45,
+          "digest": "21ce20ca0800a8d06a004f4f2a881024c494dcca49073e13357924c12cfbb639",
+          "sources": 81,
+          "context": 5
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/751d797afd2773b40fc7e09d72a3c087ad94966f5bd4b8822ef7cade17ad8a23.json",
+          "revision": 43,
+          "digest": "751d797afd2773b40fc7e09d72a3c087ad94966f5bd4b8822ef7cade17ad8a23",
+          "sources": 26,
+          "context": 5
+        },
+        {
+          "runtime": "rumo",
+          "path": "Data Doc/Knowledge Records/rumo/functional-catalog/7ad50fca9ed68c03f649c4fcafc93125e5d50d074854f8635529ad08ed8a431c.json",
+          "revision": 43,
+          "digest": "7ad50fca9ed68c03f649c4fcafc93125e5d50d074854f8635529ad08ed8a431c",
+          "sources": 51,
+          "context": 5
+        }
+      ],
+      "check": "passed"
+    },
+    "previousPublishedCI": {
+      "commit": "96aa7420c2b6085d97350445f2d8f79446e25050",
+      "workflowRunId": 50460209438,
+      "status": "success",
+      "commandsPassed": 39,
+      "deliveryArtifact": 17299006818
+    },
+    "webLintAndTypecheck": {
+      "dev": {
+        "typecheck": "passed",
+        "changedFilesLint": "passed"
+      },
+      "prod": {
+        "typecheck": "passed",
+        "changedFilesLint": "passed"
+      },
+      "rumo": {
+        "typecheck": "passed",
+        "changedFilesLint": "passed"
+      },
+      "gastro-oceanica": {
+        "typecheck": "passed",
+        "changedFilesLint": "passed"
+      }
+    },
+    "sourceHashes": {
+      "packages/orbit-ui/src/lib/api.ts": "67073a2031f11a2066cf610909f16ea57f0d5607d08f6d0a3bac3d8d47695932",
+      "packages/orbit-ui/src/lib/api-contract.ts": "2fd0d33b45a7e2124f529274edcf2a21878c288361479d7799225b12242f860e",
+      "packages/orbit-ui/src/lib/api-client.ts": "0ff3ab73314dd895e087f8e5e893c2dfcc55e22b2013eb0534be516845e5c3cb",
+      "packages/orbit-ui/src/lib/session.ts": "74ed44a6b37da2394c83794ef5d6d970440537a909b513abcea5741dbad99a8a",
+      "packages/orbit-ui/src/lib/view-helpers.ts": "44c2e0b6637d7d8d0350e2400a32075c1ede85aaca596da73bfa8f45693102ec",
+      "packages/orbit-ui/src/lib/api-boundary.spec.ts": "6ef4dd0fc3199ea508ceeb3b9625078a2d10fba6d14edc15d5f42b8499a0be4b",
+      "tools/orbit/dependency-cycles.mjs": "bd5caf6431718df1f9e830c90f4553b40e13c95b164fdcf4126498257a287169",
+      "tools/orbit/catalog.mjs": "86de10ea8cdae18ca9e03a6142ef3c51d6fe1167bcea1738bb752734ebca6d0e",
+      "tools/orbit/architecture/component-metadata.mjs": "7cdbde79a143413f0d9087a10f181e525a7542a5d8d134454f845c7436a69114",
+      "orbit.workspace.json": "b5baa8cf31ac4d65ab820abed4aa9362934a3dee90a4c2606bbff7a35f15d648"
+    }
+  },
+  "limitations": [
+    "Classificação de responsabilidade ainda parcial, sem inferência automática para módulos mistos.",
+    "Preservação estrutural de AST e testes locais, sem homologação funcional do usuário."
+  ]
+}

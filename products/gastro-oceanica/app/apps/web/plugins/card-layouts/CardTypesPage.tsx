@@ -2,8 +2,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AppHeader } from '@/components/ui';
-import { api, send } from '@/lib/api';
-import type { User } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import type { User } from '@/lib/api-contract';
 
 type PluginCardType = { id: string; name: string; description?: string; pluginId: string; enabled: boolean };
 type Setting = { type_id: string; scope_key: string; enabled: boolean };

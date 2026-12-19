@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { api, send } from "@/lib/api";
+import { api, send } from "@/lib/api-client";
 
 type Installation = {
   id: string;

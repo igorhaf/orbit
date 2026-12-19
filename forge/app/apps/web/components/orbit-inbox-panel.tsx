@@ -7,7 +7,9 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { useDroppable } from '@dnd-kit/core';
 
-import { api, send, Board, Card, orbitSocketAuth, watchOrbitProfileSimulation } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import type { Board, Card } from '@/lib/api-contract';
+import { orbitSocketAuth, watchOrbitProfileSimulation } from '@/lib/session';
 
 import { CardDialog } from './card-dialog';
 

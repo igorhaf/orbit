@@ -5,7 +5,8 @@ import {Activity,CheckCircle2,ExternalLink,GitBranch,Lock,RefreshCw,Server,Trian
 import {AccessShell,accessButton as button,accessPanel as panel} from '@/components/access-shell';
 import {useConfirmModal} from '@/components/ui';
 import {usePluginAvailability} from '@/lib/plugin-availability';
-import {api,send,type User} from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import type { User } from '@/lib/api-contract';
 
 type Service={name:string;state:string;health:string;runtime?:string;subState?:string;startedAt?:string};
 type Environment={id:string;processApplicationId?:string;name:string;upstream?:string;protected:boolean;monitoringOnly?:boolean;processManagementAvailable?:boolean;reason?:string;branch:string;head?:string;dirty?:boolean;port:number;error?:string;runtime?:{core:{version:string;pluginApiVersion:number}|null;pendingBootstrap?:boolean;compatibilityGeneratedAt?:string;pluginInventorySource?:'live'|'snapshot';pluginInventoryError?:string;plugins?:Array<{id:string;name:string;version:string;parentPlugin:string|null;enabled:boolean|null;dependencies:string[]}>};installed?:{installedAt:string;sourceHead:string}|null;services?:Service[]};

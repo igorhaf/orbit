@@ -5,7 +5,9 @@ import {Activity,Database,RefreshCw,Sparkles} from 'lucide-react';
 import {AccessShell,accessPanel as panel} from '@/components/access-shell';
 import {AuthScreen} from '@/components/auth-screen';
 import {OrbitLoadingState} from '@/components/orbit-loading-state';
-import {api,clearSession,getToken,getUser,type User} from '@/lib/api';
+import { api } from '@/lib/api-client';
+import { clearSession, getToken, getUser } from '@/lib/session';
+import type { User } from '@/lib/api-contract';
 
 type Metric={status:'available'|'unavailable'|'partial';[key:string]:unknown};
 type Environment={id:string;name:string;status:'available'|'partial'|'unavailable';databaseConnected:boolean;embeddingsEnabled:boolean;ai:{mode:'none'|'assistive'|'development';enabled:boolean|null};projectRetrieval:Metric;dynamicSearch:Metric;domainAssistant:Metric;vectorStore:Metric;activity:{status:string;cardExecutions:Metric;aiExecutions:Metric;aiComments:Metric};architecture:Record<string,Metric>};

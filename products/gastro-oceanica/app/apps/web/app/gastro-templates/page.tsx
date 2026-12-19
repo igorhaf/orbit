@@ -4,7 +4,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessShell, accessButton, accessInput, accessPanel } from '@/components/access-shell';
 import { ClinicalTemplatePreviewField, type ClinicalPreviewValue } from '@/components/clinical-template-preview';
 import { checkRequiredPreviewFields } from '@/components/clinical-template-validation';
-import { api, getToken, send, type User, type Workspace } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import { getToken } from '@/lib/session';
+import type { User, Workspace } from '@/lib/api-contract';
 import { useGastroUnits } from '@/components/gastro-units';
 
 type TemplateField = { id: string; label: string; type: 'text' | 'long_text' | 'number' | 'bmi_calculation' | 'boolean' | 'single_choice' | 'multiple_choice' | 'date' | 'table_lookup' | 'budget' | 'dpp_ig' | 'growth_curve' | 'optical_prescription' | 'odontogram'; required: boolean; unit?: string; decimal_places?: number; options?: string[]; source_label?: 'CID-10'; price_table_label?: 'TUSS' };

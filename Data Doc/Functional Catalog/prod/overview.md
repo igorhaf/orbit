@@ -320,7 +320,7 @@ A promoção de uma descoberta de execução exige política editorial vigente, 
 
 ### observabilidade-trafego-conexoes
 
-O OAM associa medições a relações arquiteturais por recibos persistidos de fronteira. A agregação respeita produto, Card, quadro, execução, componente, modelo, agente e janela. Bytes desconhecidos permanecem nulos, e eventos de componentes adjacentes não comprovam uma transferência. O Workspace apresenta histórico das conexões e dos componentes, com separação da amostra de eventos e contadores por janela. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. Fontes packages/orbit-observability/src/contract.ts:437; workspace/app/apps/api/src/architecture-observability.ts:32; workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx:68.
+O OAM associa medições a relações arquiteturais por recibos persistidos de fronteira. A agregação respeita produto, Card, quadro, execução, componente, modelo, agente e janela. Bytes desconhecidos permanecem nulos, e eventos de componentes adjacentes não comprovam uma transferência. O Workspace apresenta histórico das conexões e dos componentes, com separação da amostra de eventos e contadores por janela. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. Fontes packages/orbit-observability/src/contract.ts:437; workspace/app/apps/api/src/architecture-observability.ts:32; workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx:69.
 
 ### recuperacao-semantica-autorizada
 

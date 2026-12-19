@@ -1,7 +1,7 @@
 'use client';
 import {useDraggable,useDroppable} from '@dnd-kit/core';
 import {GripVertical,Inbox} from 'lucide-react';
-import type {Card} from '@/lib/api';
+import type {Card} from '@/lib/api-contract';
 import {assignCardsToInbox} from '@/lib/inbox';
 import {useState} from 'react';
 export function InboxDragHandle({card,disabled=false}:{card:Card;disabled?:boolean}){

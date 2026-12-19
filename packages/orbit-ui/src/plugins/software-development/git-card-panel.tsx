@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import { ChevronDown, GitBranch, GitCommitHorizontal, Play, RotateCcw } from 'lucide-react';
-import { api, send } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
 import {Modal} from '../../components/modal';
 import { GitCardWorkflow } from '../../components/git-card-workflow';
 

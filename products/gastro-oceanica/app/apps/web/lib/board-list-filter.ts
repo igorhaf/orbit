@@ -1,4 +1,4 @@
-import type { Card } from './api';
+import type { Card } from './api-contract';
 import { matchesCustomFieldFilter } from '@/plugins/board-views/custom-field-filter';
 
 export type BoardListFilter = {

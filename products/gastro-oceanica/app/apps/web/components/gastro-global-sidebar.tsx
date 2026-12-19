@@ -7,7 +7,7 @@ import { GastroRecentRecordsPanel } from '@/plugins/gastro-recent-records/Gastro
 import { GastroUpcomingAppointmentsPanel } from '@/plugins/gastro-upcoming-appointments/GastroUpcomingAppointmentsPanel';
 import { useGastroUnits } from '@/components/gastro-units';
 import { usePluginAvailability } from '@/lib/plugin-availability';
-import { getToken } from '@/lib/api';
+import { getToken } from '@/lib/session';
 
 export function GastroGlobalSidebar() {
   const [authenticated, setAuthenticated] = useState(false);

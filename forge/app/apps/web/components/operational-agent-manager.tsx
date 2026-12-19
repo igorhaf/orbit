@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { api } from '../lib/api';
+import { api } from '../lib/api-client';
 import { AgentConfigurator, type AgentCatalog, type OperationalAgent } from './operational-agent-configurator';
 
 const apiBase = '/ai/operational-agents';

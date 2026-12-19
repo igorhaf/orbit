@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { api, send } from "@/lib/api";
+import { api, send } from "@/lib/api-client";
 
 export function MfaSettings() {
   const [enabled, setEnabled] = useState(false);

@@ -1,7 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { api, getToken, send, type User, type Workspace } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import { getToken } from '@/lib/session';
+import type { User, Workspace } from '@/lib/api-contract';
 import { AccessShell, accessButton, accessInput, accessPanel } from '@/components/access-shell';
 import { useGastroUnits } from '@/components/gastro-units';
 

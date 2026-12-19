@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import type {Card} from './api';
+import type {Card} from './api-contract';
 import {submitLogin,resolveLoginResponse} from './auth-login-flow';
 import {filterBoardListCards} from './board-list-filter';
 import {uploadCardDescriptionFiles} from './card-description-upload';

@@ -2,7 +2,10 @@
 import { use, useEffect, useState } from 'react';
 import { redirect, useRouter } from 'next/navigation';
 import { ArrowLeft, Printer } from 'lucide-react';
-import { api, Board, Card, CardDetails, CardExtensions, dateLabel, getToken, labelColors, labelTextColor } from '@/lib/api';
+import { api } from '@/lib/api-client';
+import type { Board, Card, CardDetails, CardExtensions } from '@/lib/api-contract';
+import { dateLabel, labelColors, labelTextColor } from '@/lib/view-helpers';
+import { getToken } from '@/lib/session';
 import { RichText } from '@/components/board-tools';
 
 export default function PrintPage({params}:{params:Promise<{id:string}>}) {

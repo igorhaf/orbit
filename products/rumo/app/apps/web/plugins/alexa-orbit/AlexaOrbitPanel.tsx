@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {api,send} from '@/lib/api';
+import {api,send} from '@/lib/api-client';
 import {Modal} from '@/components/modal';
 import {VaultConstantSelect} from '@/components/vault-constant-select';
 type Destination={boardId:string;columnId:string};

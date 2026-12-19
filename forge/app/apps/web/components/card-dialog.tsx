@@ -16,18 +16,24 @@ import {
 import {
   api,
   send,
+} from "@/lib/api-client";
+import type {
   Board,
   Card,
   CardDetails,
   CardAttachment,
   PromptRun,
+} from "@/lib/api-contract";
+import {
   runRevisionFreshness,
   runRevisionLabel,
-  getUser,
   labelColors,
   labelTextColor,
   withExpansion,
-} from "@/lib/api";
+} from "@/lib/view-helpers";
+import {
+  getUser,
+} from "@/lib/session";
 import { remember } from "@/lib/history";
 import { cardDescriptionText } from "@/lib/card-description";
 import { uploadCardDescriptionFiles } from "@/lib/card-description-upload";

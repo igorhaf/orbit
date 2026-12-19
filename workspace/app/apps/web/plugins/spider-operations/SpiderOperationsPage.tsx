@@ -7,7 +7,9 @@ import { AuthScreen } from '@/components/auth-screen';
 import { OrbitLoadingState } from '@/components/orbit-loading-state';
 import { useConfirmModal } from '@/components/ui';
 import { usePluginAvailability } from '@/lib/plugin-availability';
-import { api, clearSession, getToken, getUser, send, type User } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import { clearSession, getToken, getUser } from '@/lib/session';
+import type { User } from '@/lib/api-contract';
 
 type Job = { id: string; source: string | null; project: string | null; status: string; stage: string | null; createdAt: string | null; updatedAt: string | null };
 type Entry = { id: string; at: string | null; level: string; stage: string | null; event: string };

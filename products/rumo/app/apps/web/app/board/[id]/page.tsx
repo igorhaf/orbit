@@ -11,7 +11,16 @@ import { DndContext, DragEndEvent, DragOverlay, MouseSensor, TouchSensor, Keyboa
 import { SortableContext, useSortable, horizontalListSortingStrategy, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Link2, Star, Plus, X, Search, Users, CheckSquare, AlignLeft, MessageSquare, Pencil, ChevronLeft, Archive, Trash2, Play, MoveRight } from 'lucide-react';
-import { api, send, Board, List, Card, CustomField, User, getToken, orbitSocketAuth, boardColors, cardUrl, labelColors, labelTextColor, clearSession, setUser as cacheUser, watchOrbitProfileSimulation } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import type { Board, List, Card, CustomField, User } from '@/lib/api-contract';
+import {
+  getToken,
+  orbitSocketAuth,
+  clearSession,
+  setUser as cacheUser,
+  watchOrbitProfileSimulation,
+} from '@/lib/session';
+import { boardColors, cardUrl, labelColors, labelTextColor } from '@/lib/view-helpers';
 import { AppHeader, Avatar, CreateBoardModal, Modal, WorkspaceSidebar, useConfirmModal } from '@/components/ui';
 import { ProjectRuntimeLink } from '@/components/project-runtime-link';
 import { remember } from '@/lib/history';

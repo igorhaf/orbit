@@ -1,4 +1,5 @@
-import { api, send, type User } from './api';
+import { api, send } from './api-client';
+import type { User } from './api-contract';
 
 export type AccessRole = { id: string; name: string; permissions: string[] };
 export type AccessAccount = { id: string; name: string; email: string; is_root: boolean; disabled: boolean; roles: string[] };

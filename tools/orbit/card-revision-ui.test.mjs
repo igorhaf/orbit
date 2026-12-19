@@ -10,11 +10,9 @@ const runtimes = JSON.parse(readFileSync(new URL('../../orbit.workspace.json', i
 
 for (const runtime of runtimes) {
   test(`${runtime.id}: revision UI distinguishes current, pending, stale and legacy without executing API module`, () => {
-    const source = readFileSync(new URL(`../../${runtime.app}/apps/web/lib/api.ts`, import.meta.url), 'utf8');
-    const marker = 'export type RunRevisionFreshness =';
-    assert.equal(source.split(marker).length, 2, 'revision helper section must be unique');
-    // Compile only the pure helpers, avoiding module-level API/session/environment code.
-    const code = ts.transpileModule(source.slice(source.indexOf(marker)), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+    const source = readFileSync(new URL(`../../${runtime.app}/apps/web/lib/view-helpers.ts`, import.meta.url), 'utf8');
+    // The complete presentation helper module has no runtime client or browser dependency.
+    const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
     const sandbox = { exports: {} };
     vm.runInNewContext(code, sandbox, { timeout: 1000 });
     const { runRevisionFreshness: state, runRevisionLabel: label } = sandbox.exports;
@@ -43,3 +41,16 @@ for (const runtime of runtimes) {
     assert.match(execution, /\{output&&<LiveMarkdown text=\{output\}\/>\}/, 'output rendering does not depend on freshness');
   });
 }
+
+test('canonical API contracts, transport, browser session and presentation helpers have distinct dependencies',()=>{
+  const read=name=>readFileSync(new URL(`../../packages/orbit-ui/src/lib/${name}.ts`,import.meta.url),'utf8');
+  const contract=ts.createSourceFile('api-contract.ts',read('api-contract'),ts.ScriptTarget.Latest,true);
+  assert.ok(contract.statements.length>0);
+  assert.ok(contract.statements.every(statement=>ts.isTypeAliasDeclaration(statement)||ts.isInterfaceDeclaration(statement)));
+  const client=read('api-client'),session=read('session'),views=read('view-helpers');
+  assert.match(client,/from ['"]\.\/session['"]/);assert.doesNotMatch(client,/\blocalStorage\b|\bdocument\b|\bwindow\b/);
+  assert.match(session,/\blocalStorage\b/);assert.doesNotMatch(session,/\bfetch\s*\(/);
+  assert.doesNotMatch(views,/\blocalStorage\b|\bdocument\b|\bwindow\b|\bfetch\s*\(/);
+  const facade=ts.createSourceFile('api.ts',read('api'),ts.ScriptTarget.Latest,true);
+  assert.equal(facade.statements.length,4);assert.ok(facade.statements.every(ts.isExportDeclaration));
+});

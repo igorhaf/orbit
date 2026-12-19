@@ -5,7 +5,8 @@ import dynamic from 'next/dynamic';
 
 import { Star } from 'lucide-react';
 
-import { Board, boardColors } from '@/lib/api';
+import type { Board } from '@/lib/api-contract';
+import { boardColors } from '@/lib/view-helpers';
 import type { ComponentProps } from 'react';
 import { AppHeader as OrbitAppHeader, WorkspaceSidebar as OrbitWorkspaceSidebar } from './orbit-shell-ui';
 

@@ -11,16 +11,24 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import {
+import type {
   Board,
   Card,
   CardDetails,
   Comment,
+} from "@/lib/api-contract";
+import {
   commentAttachmentBlob,
-  cardUrl,
-  orbitSocketAuth,
   send,
-  withExpansion, watchOrbitProfileSimulation } from "@/lib/api";
+} from "@/lib/api-client";
+import {
+  cardUrl,
+  withExpansion,
+} from "@/lib/view-helpers";
+import {
+  orbitSocketAuth,
+  watchOrbitProfileSimulation,
+} from "@/lib/session";
 import {Avatar} from "./avatar";
 import {Modal} from "./modal";
 import { RichText } from "./rich-text";

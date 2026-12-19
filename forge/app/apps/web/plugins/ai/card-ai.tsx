@@ -2,16 +2,18 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Bot, ChevronDown, ChevronUp, LoaderCircle, Plus, Sparkles, Trash2 } from "lucide-react";
-import {
+import type {
   AiModel,
   AiProject,
   Board,
   Card,
   CardExtensions,
   PromptRun,
+} from "@/lib/api-contract";
+import {
   api,
   send,
-} from "@/lib/api";
+} from "@/lib/api-client";
 import { RichText } from "../../components/rich-text";
 import { AiEffortField } from "../../components/ai-model-fields";
 

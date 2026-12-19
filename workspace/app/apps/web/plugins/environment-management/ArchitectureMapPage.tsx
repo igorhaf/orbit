@@ -6,7 +6,9 @@ import {Activity,ArrowRight,ArrowDown,RefreshCw,Server,ShieldCheck,Workflow} fro
 import {AccessShell,accessPanel as panel} from '@/components/access-shell';
 import {AuthScreen} from '@/components/auth-screen';
 import {OrbitLoadingState} from '@/components/orbit-loading-state';
-import {api,clearSession,getToken,getUser,type User} from '@/lib/api';
+import { api } from '@/lib/api-client';
+import { clearSession, getToken, getUser } from '@/lib/session';
+import type { User } from '@/lib/api-contract';
 import {ArchitectureRegistryPanel} from './ArchitectureRegistryPanel';
 
 type RuntimeComponent={kind:'api'|'web';status:string;unitStatus?:string};

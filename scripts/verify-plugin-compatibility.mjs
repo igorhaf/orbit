@@ -514,7 +514,8 @@ for (const environment of environments) {
     const ui = readFileSync(resolve(app, 'apps/web/components/ui.tsx'), 'utf8');
     const shellUi = readFileSync(resolve(app, 'apps/web/components/orbit-shell-ui.tsx'), 'utf8');
     const inboxUi = readFileSync(resolve(app, 'apps/web/components/orbit-inbox-panel.tsx'), 'utf8');
-    const api = readFileSync(resolve(app, 'apps/web/lib/api.ts'), 'utf8');
+    const api = readFileSync(resolve(app, 'apps/web/lib/api-client.ts'), 'utf8');
+    const session = readFileSync(resolve(app, 'apps/web/lib/session.ts'), 'utf8');
     const pluginAvailability = readFileSync(resolve(app, 'apps/web/lib/plugin-availability.ts'), 'utf8');
     if (!/(?:export \{[^}]*\bAppHeader\b|export function AppHeader\b)/.test(ui) || !/(?:export \{[^}]*\bWorkspaceSidebar\b|export function WorkspaceSidebar\b)/.test(ui)
       || !/export function AppHeader\b/.test(shellUi) || !/export function WorkspaceSidebar\b/.test(shellUi)
@@ -525,9 +526,9 @@ for (const environment of environments) {
       ['presença do ator ROOT durante a simulação', /is_root_actor/.test(shellUi)],
       ['seletor de perfil no header', /<select\b/.test(shellUi) && /Simular perfil/i.test(shellUi)],
       ['retorno explícito para ROOT', /Voltar a ROOT/.test(shellUi)],
-      ['cabeçalho de simulação no cliente API', /X-Orbit-Profile-Simulation/.test(api)],
+      ['cabeçalho de simulação no cliente API', /X-Orbit-Profile-Simulation/.test(session)],
       ['envio do cabeçalho nas chamadas API', /profileSimulationHeaders\(\)|orbitApiHeaders\(\)/.test(api)],
-      ['evento canônico ao trocar perfil ROOT', /new Event\(['"]orbit:profile-simulation-changed['"]\)/.test(api)],
+      ['evento canônico ao trocar perfil ROOT', /new Event\(['"]orbit:profile-simulation-changed['"]\)/.test(session)],
       ['atualização da navegação após trocar perfil', /addEventListener\(['"]orbit:profile-simulation-changed['"]/.test(pluginAvailability)
         && /removeEventListener\(['"]orbit:profile-simulation-changed['"]/.test(pluginAvailability)],
       ['avaliação compartilhada de permissões ROOT e simulação', /import\s*\{\s*hasEffectivePermission\s*\}\s*from\s*['"]\.\/permissions['"]/.test(pluginAvailability)

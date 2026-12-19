@@ -1,7 +1,8 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { api, getProfileSimulation, getToken } from '@/lib/api';
+import { api } from '@/lib/api-client';
+import { getProfileSimulation, getToken } from '@/lib/session';
 
 export type GastroUnit = { id: string; name: string; is_matrix: boolean; is_enabled: boolean; board_count?: number; patient_count?: number; professional_count?: number };
 export type GastroUnitsContextValue = { units: GastroUnit[]; activeUnitCount: number; showUnitSelector: boolean; soleActiveUnitId: string | null; selectedUnitId: string | null; selectUnit: (unitId: string | null) => void; ready: boolean; accessDenied: boolean; errorMessage: string | null; refresh: () => Promise<void> };

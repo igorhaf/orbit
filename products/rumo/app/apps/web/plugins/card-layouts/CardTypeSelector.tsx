@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from 'react';
-import {api,send} from '@/lib/api';
+import {api,send} from '@/lib/api-client';
 
 type TypeState={types:Array<{id:string;name:string}>;requiresSelection:boolean;currentTypeId:string|null};
 export function CardTypeSelector({cardId,onChanged}:{cardId:string;onChanged:()=>void|Promise<void>}){

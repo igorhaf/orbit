@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { ArrowUpRight, Boxes, CirclePlus, Layers3, LoaderCircle } from 'lucide-react';
 import { AccessShell, accessButton as button, accessPanel as panel } from '@/components/access-shell';
-import { api, send, type User } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import type { User } from '@/lib/api-contract';
 import { usePluginAvailability } from '@/lib/plugin-availability';
 
 type Group = { id: string; name: string; board_count?: number };

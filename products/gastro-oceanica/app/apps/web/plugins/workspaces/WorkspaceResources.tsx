@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useState} from 'react';
 import Link from 'next/link';
-import {api,send} from '@/lib/api';
+import {api,send} from '@/lib/api-client';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 import {accessInput as input, accessButton as button} from '@/lib/access-styles';
 type Resource={resource_id:string;resource_type:string;title:string;can_edit:boolean};

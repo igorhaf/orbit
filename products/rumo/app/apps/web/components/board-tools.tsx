@@ -20,12 +20,16 @@ import {
 } from "lucide-react";
 import {
   api,
-  Board,
-  boardColors,
   send,
-} from "@/lib/api";
+} from "@/lib/api-client";
+import type {
+  Board,
+} from "@/lib/api-contract";
+import {
+  boardColors,
+} from "@/lib/view-helpers";
 import type {TrelloBoardOption,TrelloConnection} from "@/lib/trello-types";
-import type { Activity, AiModel, AiProject } from "@/lib/api";
+import type { Activity, AiModel, AiProject } from "@/lib/api-contract";
 import { customFieldFilterValue } from "@/plugins/board-views/custom-field-filter";
 import { loadBoardActivity, loadBoardAiDefaults, recordBoardDescriptionChange, uploadBoardBackground } from "@/lib/board-tools-flow";
 import { boardColorLabels, Modal, useConfirmModal } from "./ui";

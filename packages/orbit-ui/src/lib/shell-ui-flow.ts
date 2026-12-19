@@ -1,4 +1,5 @@
-import { api, send, type AppNotification, type Board, type SearchResults, type User } from './api';
+import { api, send } from './api-client';
+import type { AppNotification, Board, SearchResults, User } from './api-contract';
 
 export const subscribeAccountSnapshot = (callback: () => void) => {
   window.addEventListener('account:changed', callback);

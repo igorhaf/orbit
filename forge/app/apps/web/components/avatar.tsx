@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import {initials} from '@/lib/api';
+import {initials} from '@/lib/view-helpers';
 
 export function Avatar({ name, url, size = 'md' }: { name: string; url?: string | null; size?: 'sm'|'md'|'lg' }) {
   const dimensions = size === 'sm' ? 'h-7 w-7 text-[10px]' : size === 'lg' ? 'h-16 w-16 text-xl' : 'h-8 w-8 text-xs';

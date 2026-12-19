@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronUp, History, RefreshCw } from 'lucide-react';
-import { api } from '@/lib/api';
+import { api } from '@/lib/api-client';
 import { compareCardRevisionSnapshots, type CardRevisionSnapshot } from '@/lib/card-revision-history';
 import { Modal } from './modal';
 

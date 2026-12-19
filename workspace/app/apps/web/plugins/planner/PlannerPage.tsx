@@ -3,7 +3,10 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarClock, ChevronLeft, ChevronRight, Clock3, CreditCard, Plus } from "lucide-react";
-import { api, Board, cardUrl, getToken, send, User } from "@/lib/api";
+import { api, send } from "@/lib/api-client";
+import type { Board, User } from "@/lib/api-contract";
+import { cardUrl } from "@/lib/view-helpers";
+import { getToken } from "@/lib/session";
 import {AppHeader, WorkspaceSidebar} from "@/components/ui";
 import {Modal} from "@/components/modal";
 

@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { api, send, authenticatedBlob, User } from "@/lib/api";
+import { api, send, authenticatedBlob } from "@/lib/api-client";
+import type { User } from "@/lib/api-contract";
 import {Modal} from "@/components/modal";
 import {AccessShell} from "@/components/access-shell";
 import {accessInput as input, accessButton as button, accessPanel as panel} from "@/lib/access-styles";

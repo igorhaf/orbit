@@ -2,7 +2,7 @@
 import { OrbitLoadingState } from '@/components/orbit-loading-state';
 import { useEffect, useState } from 'react';
 import { mountHomeSession } from '@/lib/home-session';
-import { type User } from '@/lib/api';
+import type { User } from '@/lib/api-contract';
 import { AppHeader } from '@/components/ui';
 import { AuthScreen } from '@/components/auth-screen';
 import { useHydrated } from '@/lib/use-hydrated';

@@ -2,7 +2,9 @@
 
 import {useState} from "react";
 import {Check,Pencil,Search,Trash2,X} from "lucide-react";
-import {Board,Card,Label,labelColors,labelTextColor,send} from "@/lib/api";
+import type { Board, Card, Label } from "@/lib/api-contract";
+import { labelColors, labelTextColor } from "@/lib/view-helpers";
+import { send } from "@/lib/api-client";
 import {Modal, useConfirmModal} from "./modal";
 
 type Run=(action:()=>Promise<unknown>)=>Promise<boolean>;

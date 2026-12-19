@@ -132,7 +132,7 @@ export const componentMetadata = [
 
 // Contract paths refer to the actual boundary implementation or its persisted schema.
 export const contractReferences = {
- ui:['packages/orbit-ui/src/lib/api.ts','packages/orbit-ui/src/components/card-facets.tsx'],
+ ui:['packages/orbit-ui/src/lib/api.ts','packages/orbit-ui/src/lib/api-contract.ts','packages/orbit-ui/src/lib/api-client.ts','packages/orbit-ui/src/lib/session.ts','packages/orbit-ui/src/lib/view-helpers.ts','packages/orbit-ui/src/components/card-facets.tsx'],
  control:['workspace/app/apps/api/src/plugins/environment-management/environment-management.plugin.ts','workspace/app/apps/api/src/plugins/environment-management/environment-management.ts'],
  products:['workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts','workspace/app/apps/api/src/plugins/environment-management/runtime/provisioning.ts'],
  dev:['forge/app/apps/api/src/main.ts','forge/app/apps/api/src/orbit-architecture.ts'],
@@ -147,10 +147,11 @@ export const contractReferences = {
  olx:['products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.controller.ts','products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts'],
  postgres:['forge/app/apps/api/sql/schema.sql','packages/orbit-core/src/db.ts'],
  external:['forge/app/apps/api/src/plugins/external-project-spider/spider-contract.ts','forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts'],
- presentation:['workspace/app/apps/web/app/layout.tsx','packages/orbit-ui/src/lib/api.ts'],
+ presentation:['workspace/app/apps/web/app/layout.tsx','packages/orbit-ui/src/lib/view-helpers.ts'],
  use_cases:['workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts','packages/orbit-core/src/execution/execution.service.ts'],
  domain:['products/gastro-oceanica/app/apps/api/src/gastro-clinic-scheduling.ts','products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts'],
- adapters:['packages/orbit-core/src/execution/plugin-action-executor.ts','packages/orbit-core/src/execution/codex-executor.ts','packages/orbit-core/src/execution/host-adapters.ts','packages/orbit-core/src/plugins/local-tools.plugin.ts'],
+ ports:['packages/orbit-ui/src/lib/api-contract.ts','packages/orbit-core/src/plugins/contract.ts'],
+ adapters:['packages/orbit-ui/src/lib/api-client.ts','packages/orbit-ui/src/lib/session.ts','packages/orbit-core/src/execution/plugin-action-executor.ts','packages/orbit-core/src/execution/codex-executor.ts','packages/orbit-core/src/execution/host-adapters.ts','packages/orbit-core/src/plugins/local-tools.plugin.ts'],
  monitored_components:['packages/orbit-observability/src/contract.ts','forge/app/apps/api/src/architecture-observability.ts'],
  spider:['forge/app/apps/api/src/plugins/external-project-spider/spider-contract.ts','forge/app/apps/api/src/plugins/external-project-spider/spider.controller.ts'],
  cli:['tools/orbit/cli.mjs','tools/orbit/plan.mjs','tools/orbit/workflow.mjs','tools/orbit/knowledge.mjs'],
@@ -256,6 +257,7 @@ export const validationGroups = [
  [['budget','telemetry','oam','forge','prompt_engine'], 'GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json'],
  [['lexical','semantic','hybrid','ce','telemetry','metrics','oam'],'GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json'],
  [['diff','psr','oam','tools','core'], 'GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json'],
+ [['ui','presentation','ports','adapters','architecture','structural_view','projection'], 'GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json'],
  [['core','ui','projection','arp','router'], 'GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json'],
  [['mdd','diff','pce','tools','telemetry','metrics','oam'], 'GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json'],
  [['telemetry','metrics','oam','forge','workspace','rumo','gastro'], 'GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json'],

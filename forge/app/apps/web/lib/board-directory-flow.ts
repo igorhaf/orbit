@@ -1,4 +1,5 @@
-import { api, send, type Board } from './api';
+import { api, send } from './api-client';
+import type { Board } from './api-contract';
 import { remember } from './history';
 
 export async function loadBoardDirectory() {

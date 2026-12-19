@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.4.161",
+  "version": "1.5.1",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -551,8 +551,28 @@
         "target": "apps/web/lib/api.ts"
       },
       {
+        "source": "src/lib/api-contract.ts",
+        "target": "apps/web/lib/api-contract.ts"
+      },
+      {
+        "source": "src/lib/api-client.ts",
+        "target": "apps/web/lib/api-client.ts"
+      },
+      {
+        "source": "src/lib/session.ts",
+        "target": "apps/web/lib/session.ts"
+      },
+      {
+        "source": "src/lib/view-helpers.ts",
+        "target": "apps/web/lib/view-helpers.ts"
+      },
+      {
         "source": "src/lib/api.stream.spec.ts",
         "target": "apps/web/lib/api.stream.spec.ts"
+      },
+      {
+        "source": "src/lib/api-boundary.spec.ts",
+        "target": "apps/web/lib/api-boundary.spec.ts"
       },
       {
         "source": "src/lib/social-login-flow.ts",

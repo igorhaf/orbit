@@ -1,7 +1,7 @@
 "use client";
 import { FormEvent, useEffect, useState } from 'react';
 import Image from 'next/image';
-import { api, send } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
 import {accessButton as button, accessInput as input, accessPanel as panel} from '@/lib/access-styles';
 
 type Branding = {

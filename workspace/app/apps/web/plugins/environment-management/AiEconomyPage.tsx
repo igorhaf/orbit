@@ -3,7 +3,8 @@
 import {useEffect,useState} from 'react';
 import {Activity,Database,RefreshCw,Sparkles,TriangleAlert} from 'lucide-react';
 import {AccessShell,accessPanel as panel} from '@/components/access-shell';
-import {api,type User} from '@/lib/api';
+import { api } from '@/lib/api-client';
+import type { User } from '@/lib/api-contract';
 
 type Usage={measuredActions:number;unmeasuredActions:number;inputTokens:number|null;cachedInputTokens:number|null;outputTokens:number|null;totalTokens:number|null};
 type Metric={providerUsage?:Usage|null;status:'available'|'unavailable';successfulActions:number;failedActions:number;measuredActions:number;unmeasuredActions:number;estimatedTokensSaved:number;averageEstimatedTokensSaved:number|null;error?:string};

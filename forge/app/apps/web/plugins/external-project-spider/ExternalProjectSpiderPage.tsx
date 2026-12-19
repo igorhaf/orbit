@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AccessShell, accessButton, accessInput, accessPanel } from '@/components/access-shell';
-import { api, send, type User, type Workspace } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import type { User, Workspace } from '@/lib/api-contract';
 
 type Job = {
   id: string; workspace_id: string; saas_plugin_id: string; source_url: string;

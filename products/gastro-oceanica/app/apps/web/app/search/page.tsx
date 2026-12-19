@@ -3,7 +3,10 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Bookmark, Search, SlidersHorizontal, Star, Trash2 } from 'lucide-react';
-import { AdvancedSearchCard, api, Board, getToken, labelColors, labelTextColor, SavedSearch, send } from '@/lib/api';
+import type { AdvancedSearchCard, Board, SavedSearch } from '@/lib/api-contract';
+import { api, send } from '@/lib/api-client';
+import { getToken } from '@/lib/session';
+import { labelColors, labelTextColor } from '@/lib/view-helpers';
 import { AppHeader } from '@/components/ui';
 
 type Filters = Record<'q'|'board_id'|'list_id'|'label_id'|'archived'|'due'|'comments'|'checklist'|'sort',string>;

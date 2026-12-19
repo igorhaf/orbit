@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Boxes, Check, PlugZap, Power, RefreshCw, Settings, ShieldCheck, Zap } from "lucide-react";
-import { api, Board, getToken, PluginCatalogItem, send, User } from "@/lib/api";
+import { api, send } from "@/lib/api-client";
+import type { Board, PluginCatalogItem, User } from "@/lib/api-contract";
+import { getToken } from "@/lib/session";
 import { AppHeader, Modal, WorkspaceSidebar } from "@/components/ui";
 import {CloudflareTunnelPanel} from "@/plugins/cloudflare-tunnel/CloudflareTunnelPanel";
 import {AlexaOrbitPanel} from '@/plugins/alexa-orbit/AlexaOrbitPanel';

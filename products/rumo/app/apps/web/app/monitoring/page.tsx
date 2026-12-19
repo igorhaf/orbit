@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Activity, RefreshCw, Save, TriangleAlert } from 'lucide-react';
-import { api, Board, getToken, User } from '@/lib/api';
+import { api } from '@/lib/api-client';
+import type { Board, User } from '@/lib/api-contract';
+import { getToken } from '@/lib/session';
 import { AppHeader, WorkspaceSidebar } from '@/components/ui';
 import { ProductOperationsPanel, type ProductMonitoringSummary } from '@/components/product-operations-panel';
 

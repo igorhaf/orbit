@@ -4,7 +4,7 @@ import {useEffect,useState} from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {Activity,AlertCircle,CheckCircle2,Clock3,FileDiff,LoaderCircle,Terminal} from 'lucide-react';
-import {api,send} from '@/lib/api';
+import {api,send} from '@/lib/api-client';
 
 type ToolActivity={id:string;command:string;output:string;status:string;exitCode?:number};
 type ChangedFile={path:string;kind?:string;diff?:string};

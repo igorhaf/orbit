@@ -1,7 +1,9 @@
 "use client";
 import {useCallback,useEffect,useState} from 'react';
 import Link from 'next/link';
-import {api,send,User,cardUrl} from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import type { User } from '@/lib/api-contract';
+import { cardUrl } from '@/lib/view-helpers';
 import {AppHeader} from '@/components/ui';
 type Item={id:string;status:string;card_id:string|null;card_title:string|null;url_token:string|null;board_id:string|null;project_name:string|null;created_at:string;detail:string};
 type Queue={id:string;ownerId:string;ownerName:string;kind:string;paused:boolean;items:Item[]};

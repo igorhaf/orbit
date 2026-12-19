@@ -2,7 +2,9 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Eye, EyeOff, LayoutDashboard, ShieldCheck, Sparkles } from 'lucide-react';
-import { api, send, setSession, User } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import { setSession } from '@/lib/session';
+import type { User } from '@/lib/api-contract';
 import { loadSocialProviders, resolveLoginResponse, startSocialLogin, submitLogin, type SocialProvider } from '@/lib/auth-login-flow';
 
 

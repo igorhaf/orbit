@@ -1,7 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { send, setSession, User } from '@/lib/api';
+import { send } from '@/lib/api-client';
+import { setSession } from '@/lib/session';
+import type { User } from '@/lib/api-contract';
 import { confirmSocialLoginMfa, parseSocialLoginFragment } from '@/lib/social-login-flow';
 import { BrandMark, BrandName } from '@/components/branding';
 

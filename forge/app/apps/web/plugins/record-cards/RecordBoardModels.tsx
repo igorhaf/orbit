@@ -1,7 +1,9 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {useRouter} from 'next/navigation';
-import {api,send,cardUrl,type RecordBoardScope} from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import { cardUrl } from '@/lib/view-helpers';
+import type { RecordBoardScope } from '@/lib/api-contract';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 export function useRecordBoardScope(board?:string){
  const availability=usePluginAvailability();const active=availability.enabled('record-cards')&&availability.hasRecordCards;

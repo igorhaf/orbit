@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { send } from '@/lib/api';
+import { send } from '@/lib/api-client';
 
 export function EmailChangeForm({ currentEmail }: { currentEmail: string }) {
   const [email, setEmail] = useState('');

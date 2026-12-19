@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useState} from 'react';
 import {Check,LoaderCircle,Sparkles} from 'lucide-react';
-import {api,send} from '@/lib/api';
+import {api,send} from '@/lib/api-client';
 import type {CardFacets} from '@/lib/card-facets';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 import {GitActivity,GitCardSection} from './git-card-panel';

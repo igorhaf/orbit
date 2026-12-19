@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { api, User } from "@/lib/api";
+import { api } from "@/lib/api-client";
+import type { User } from "@/lib/api-contract";
 import {AccessShell} from "@/components/access-shell";
 import {accessPanel as panel} from "@/lib/access-styles";
 

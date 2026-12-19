@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Download, Paperclip } from 'lucide-react';
-import { CardAttachment, orbitApiHeaders } from '@/lib/api';
+import type { CardAttachment } from '@/lib/api-contract';
+import { orbitApiHeaders } from '@/lib/session';
 import {Modal} from '@/components/modal';
 
 function AttachmentImage({ attachment }: { attachment: CardAttachment }) {

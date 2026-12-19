@@ -26,7 +26,18 @@ import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalList
 
 import { CSS } from '@dnd-kit/utilities';
 
-import { api, send, AppNotification, Board, SearchResults, ToolDiagnostics, User, boardColors, cardUrl, clearSession, getProfileSimulation, getUser, orbitSocketAuth, watchOrbitProfileSimulation, setProfileSimulation, setUser } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import type { AppNotification, Board, SearchResults, ToolDiagnostics, User } from '@/lib/api-contract';
+import { boardColors, cardUrl } from '@/lib/view-helpers';
+import {
+  clearSession,
+  getProfileSimulation,
+  getUser,
+  orbitSocketAuth,
+  watchOrbitProfileSimulation,
+  setProfileSimulation,
+  setUser,
+} from '@/lib/session';
 
 import { historyState, redo, remember, undo } from '@/lib/history';
 import { createFavoriteBoardDragAccessibility } from '@/lib/board-drag';

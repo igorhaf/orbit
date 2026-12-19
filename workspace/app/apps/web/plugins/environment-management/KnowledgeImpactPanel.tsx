@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { api } from '@/lib/api';
+import { api } from '@/lib/api-client';
 import { architectureGraph, graphNodeHeight, graphNodeWidth } from './architecture-graph';
 
 type Relation = { from: string; to: string; kind: string; origin: string };

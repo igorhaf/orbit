@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { watchOrbitProfileSimulation } from "./api";
+import { watchOrbitProfileSimulation } from "./session";
 
 test("profile simulation change reconnects sockets with current auth and cleanup detaches listener", () => {
   const eventTarget = new EventTarget();

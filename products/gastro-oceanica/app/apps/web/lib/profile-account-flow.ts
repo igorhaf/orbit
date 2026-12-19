@@ -1,4 +1,5 @@
-import { api, send, type Preferences, type User } from './api';
+import { api, send } from './api-client';
+import type { Preferences, User } from './api-contract';
 
 type PushConfig = { enabled: boolean; public_key: string | null; subscribed: boolean };
 

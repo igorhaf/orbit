@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowUpRight, Clock3, FileClock, FileText, RefreshCw } from 'lucide-react';
-import { api } from '@/lib/api';
+import { api } from '@/lib/api-client';
 import { useGastroUnits } from '@/components/gastro-units';
 
 type RecentRecord = { id: string; workspaceId: string; title: string; state: string; updatedAt: string; unitName: string };

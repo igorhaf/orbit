@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { LoaderCircle, Settings2, X } from 'lucide-react';
-import { api, send } from '../lib/api';
+import { api, send } from '../lib/api-client';
 
 export type AgentKind = 'general' | 'nutrition' | 'finance';
 export type AgentTrigger = 'submission' | 'event' | 'operation';

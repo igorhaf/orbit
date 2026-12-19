@@ -1,4 +1,5 @@
-import { api, send, type Activity, type AiModel, type AiProject } from "./api";
+import { api, send } from "./api-client";
+import type { Activity, AiModel, AiProject } from "./api-contract";
 import { remember } from "./history";
 
 /** Shared board-tool requests; product-specific panels stay with each runtime. */

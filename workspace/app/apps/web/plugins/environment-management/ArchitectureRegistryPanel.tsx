@@ -2,7 +2,8 @@
 
 import {useEffect,useMemo,useState} from 'react';
 import registry from '../../public/architecture-registry.json';
-import {api,type Board} from '@/lib/api';
+import { api } from '@/lib/api-client';
+import type { Board } from '@/lib/api-contract';
 import {KnowledgeImpactPanel} from './KnowledgeImpactPanel';
 import {architectureGraph,graphNodeHeight,graphNodeWidth} from './architecture-graph';
 import {architectureOperationWindow,architectureCounterLabels,budgetWindow,componentSample,componentWindow,reconciliationWindow,connectionWindow,connectionRatePerHour,runtimeCpuPercent,connectionLabels,type ConnectionMetric,type WindowMetric} from './architecture-observability-metrics';

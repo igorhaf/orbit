@@ -12,7 +12,7 @@ import {
   Plug,
   Trello,
 } from "lucide-react";
-import type { List, ListIntegration } from "@/lib/api";
+import type { List, ListIntegration } from "@/lib/api-contract";
 
 function IntegrationRow({ list, integration, side }: {
   list: List;

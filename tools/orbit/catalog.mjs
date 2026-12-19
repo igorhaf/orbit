@@ -1,6 +1,6 @@
 import { impactObservation, observationActor, observeArchitecture } from './architecture-observation.mjs';
 import { analyzeStructuralDiff } from './diff-analysis.mjs';
-import { auditDependencyCycles,responsibilityLayer,explicitTypeOnlyModule } from './dependency-cycles.mjs';
+import { auditDependencyCycles,responsibilityLayer,explicitTypeOnlyModule,forwardingSpecifiers,resolveForwardingRoles } from './dependency-cycles.mjs';
 import { inspectDomainModelImpact } from './domain-model.mjs';
 import {runtimeModuleDependencies,runtimeModuleCandidates} from './runtime-module-dependencies.mjs';
 import { readFileSync, existsSync, readdirSync, statSync, lstatSync, realpathSync, mkdirSync, writeFileSync, renameSync } from 'node:fs';
@@ -150,7 +150,7 @@ function computedModuleSummary(sites){
  * Reuse parsing in the same observation across identical shared projections. */
 function importScanner(root, knownPaths, collectDeclarations=false) {
   const ts=parser(root), parsed=new Map(),digests=new Map(),declarationCache=new Map(),declarationsByFile=new Map();
-  const typeOnlyCache=new Map(),computedCache=new Map(),computedByFile=new Map();
+  const typeOnlyCache=new Map(),forwardingCache=new Map(),computedCache=new Map(),computedByFile=new Map();
   let files=0,reused=0;
   return {
     inspect(file){
@@ -185,6 +185,16 @@ function importScanner(root, knownPaths, collectDeclarations=false) {
         typeOnlyCache.set(key,explicitTypeOnlyModule(ts,file,content));
       }
       return typeOnlyCache.get(key);
+    },
+    forwarding(file){
+      const digest=digests.get(file);if(!digest)return null;
+      const key=digest+':'+extname(file);
+      if(!forwardingCache.has(key)){
+        const content=readFileSync(file,'utf8');
+        if(createHash('sha256').update(content).digest('hex')!==digest)throw new Error(`Source changed during role inspection: ${slash(relative(root,file))}`);
+        forwardingCache.set(key,forwardingSpecifiers(ts,file,content));
+      }
+      return forwardingCache.get(key);
     },
     declarations(file){return declarationsByFile.get(file)||[];},
     declarationCounts(){return {files:declarationsByFile.size,parsed:declarationCache.size};},
@@ -971,11 +981,18 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
     const source=canonicalForTarget.get(path);
     return source&&scan.digest(resolve(root,path))&&scan.digest(resolve(root,path))===scan.digest(resolve(root,source))?source:path;
   };
-  const reviewGroups=new Map(),reviewByPath=new Map();
+  const reviewGroups=new Map(),reviewByPath=new Map(),forwarding=new Map();
   let unobservedRoles=0;
   for(const node of nodes.values()){
     const source=canonical(node.path),role=responsibilityLayer(source)??(scan.explicitTypeOnly(resolve(root,source))?{layer:'declarations',authority:'explicit-type-module'}:null);
     if(role){node.responsibilityLayer=role;continue;}
+    const specifiers=scan.forwarding(resolve(root,source));
+    if(specifiers){const group=forwarding.get(source)||{sites:[],specifiers};group.sites.push(node.path);forwarding.set(source,group);}
+  }
+  const inferredForwarders=resolveForwardingRoles(nodes,edges,forwarding);
+  for(const node of nodes.values()){
+    if(node.responsibilityLayer)continue;
+    const source=canonical(node.path);
     if(!scan.digest(resolve(root,node.path))){unobservedRoles++;continue;}
     const group=reviewGroups.get(source)||{source,sites:[],owners:new Set(),incoming:0,outgoing:0};
     group.sites.push(node.path);group.owners.add(node.owner);reviewGroups.set(source,group);reviewByPath.set(node.path,group);
@@ -987,9 +1004,9 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
     if(to&&to!==from)to.incoming++;
   }
   const roleReview=[...reviewGroups.values()].map(group=>({...group,sites:group.sites.sort(),owners:[...group.owners].sort()})).sort((a,b)=>b.owners.length-a.owners.length||(b.incoming+b.outgoing)-(a.incoming+a.outgoing)||a.source.localeCompare(b.source));
-  const result={schemaVersion:1,operation:'dependency-inventory',readOnly:true,runtime:runtime||'all',scan:scan.counts(),sourceFingerprint:scan.fingerprint(),nodes:nodes.size,edges:edges.length,edgeCounts,layerEdges:aggregate(grouped),ownerEdges:aggregate(ownerGroups),unresolvedLocalCount:unresolvedAfterProjection.length,computedModuleReview:{...computedModuleSummary(computed),...(details?{sites:computed}:{})},resolvedThroughProjection,outsideProjectCount:boundaries.length,pluginCatalogsOmitted,externalImports:Object.fromEntries([...external.entries()].sort(([a],[b])=>a.localeCompare(b))),limitations:['Literal imports, declared plugin dependencies and configured module candidates are inventoried. Configured candidates are conservative edges; actual target execution, indirect loaders, database and remote interactions require separate evidence.','Layer labels reflect observed file paths. Only declared modules are identified as domain, application, ports or adapters.']};
+  const result={schemaVersion:1,operation:'dependency-inventory',readOnly:true,runtime:runtime||'all',scan:scan.counts(),sourceFingerprint:scan.fingerprint(),nodes:nodes.size,edges:edges.length,edgeCounts,layerEdges:aggregate(grouped),ownerEdges:aggregate(ownerGroups),unresolvedLocalCount:unresolvedAfterProjection.length,computedModuleReview:{...computedModuleSummary(computed),...(details?{sites:computed}:{})},resolvedThroughProjection,outsideProjectCount:boundaries.length,pluginCatalogsOmitted,externalImports:Object.fromEntries([...external.entries()].sort(([a],[b])=>a.localeCompare(b))),limitations:['Literal imports, declared plugin dependencies and configured module candidates are inventoried. Configured candidates are conservative edges; actual target execution, indirect loaders, database and remote interactions require separate evidence.','Layer labels reflect observed file paths. Roles use declared layers, reviewed sources and pure forwarders with one resolved target layer.']};
   result.duplicateCandidates={groups:duplicateCandidates.length,repeatedSites:duplicateCandidates.reduce((total,group)=>total+group.copies.length-1,0),...(details?{candidates:duplicateCandidates}:{}),basis:'same relative path and source text SHA-256, excluded existing projections; compatibility still requires review'};
-  result.responsibilityReview={sourceSites:reviewByPath.size,distinctSources:roleReview.length,unobservedNodes:unobservedRoles,avoidedDuplicateReviews:reviewByPath.size-roleReview.length,...(details?{groups:roleReview}:{}),basis:'unclassified source nodes; identical declared projections grouped for one responsibility review'};
+  result.responsibilityReview={inferredForwarders,sourceSites:reviewByPath.size,distinctSources:roleReview.length,unobservedNodes:unobservedRoles,avoidedDuplicateReviews:reviewByPath.size-roleReview.length,...(details?{groups:roleReview}:{}),basis:'unclassified source nodes; identical declared projections grouped for one responsibility review'};
   if(path){
     const file=slash(relative(root,resolve(root,path)));
     if(!nodes.has(file))throw new Error('Requested path is outside the inventoried source graph.');

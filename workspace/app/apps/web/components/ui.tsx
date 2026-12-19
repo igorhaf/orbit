@@ -9,7 +9,8 @@ const InboxPanel = dynamic(() => import('./orbit-inbox-panel').then((module) => 
 
 import { Star } from 'lucide-react';
 
-import { Board, boardColors } from '@/lib/api';
+import type { Board } from '@/lib/api-contract';
+import { boardColors } from '@/lib/view-helpers';
 
 export { Modal, useConfirmModal } from './modal';
 

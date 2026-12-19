@@ -1,4 +1,4 @@
-import { send } from './api';
+import { send } from './api-client';
 
 type Operation = { path: string; method: 'PATCH' | 'POST' | 'DELETE'; body?: unknown };
 type Entry = { label: string; undo: Operation[]; redo: Operation[] };

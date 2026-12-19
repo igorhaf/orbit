@@ -675,6 +675,28 @@
       "evidence": [
         "Data Doc/GOAL_001_SEMANTIC_DIFF_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "ui-boundary-migration-physical-edits",
+      "scope": "Migração das importações Web certificada por AST; projeções distribuídas pelo manifesto",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 548,
+      "after": 198,
+      "evidence": [
+        "Data Doc/GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "ui-layer-review-distinct-sources",
+      "scope": "Inventário atual de responsabilidades ainda sem classificação; agrupamento por conteúdo e projeções comprovadas",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 1355,
+      "after": 426,
+      "evidence": [
+        "Data Doc/GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json"
+      ]
     }
   ]
 }

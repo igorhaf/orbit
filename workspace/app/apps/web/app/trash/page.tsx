@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Archive, ArrowLeft, RotateCcw, Trash2 } from 'lucide-react';
-import { api, Board, getToken, send, User } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import type { Board, User } from '@/lib/api-contract';
+import { getToken } from '@/lib/session';
 import { AppHeader, WorkspaceSidebar } from '@/components/ui';
 
 type ArchivedList = { id:string;title:string;card_count:number;board_id:string;board_title:string;archived_at?:string };

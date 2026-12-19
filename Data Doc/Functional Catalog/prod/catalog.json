@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "runtime": "prod",
   "directory": "Data Doc/Functional Catalog/prod",
-  "sourceCommit": "e778742b11e59657226c9e257c20ba07082162ae",
+  "sourceCommit": "96aa7420c2b6085d97350445f2d8f79446e25050",
   "coreSourceVersion": "1.19.207",
   "coreApi": {
     "version": "1.0.1",
@@ -5783,8 +5783,8 @@
         },
         {
           "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
-          "line": 68,
-          "sha256": "56c15539049eb75d749166be1a7d6d911974993a5e5008ffc145f1fc3ea6584a",
+          "line": 69,
+          "sha256": "30bb4ea814ee0ddd2b257c7066fd4209d18318c8cc56e66d4d6787fac108febd",
           "status": "current"
         }
       ],
@@ -6240,7 +6240,7 @@
         {
           "path": "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx",
           "line": 181,
-          "sha256": "245768b6b5ac0072fd6ac0d1caf424c00e5c90c79cecddc04a5c190b004189b4",
+          "sha256": "5d2b6528c08d62777971fa3f51417b89ec88fef83a4b03edbd0680b3208e5bb5",
           "status": "current"
         },
         {
@@ -6346,6 +6346,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "b7c22e7b9662b78e236e04894f11a4b2c49432326c5eb341447480c7569ee9df",
-  "capturedAt": "2026-12-19T07:29:06.985Z"
+  "fingerprint": "5a4289e7b53a3760ab5ae96de77ac261ddb0653b67b235f8b70194f3ca492863",
+  "capturedAt": "2026-12-19T07:48:58.595Z"
 }

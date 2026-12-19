@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import { Check } from "lucide-react";
-import {
+import type {
   Board,
   Card,
+} from "@/lib/api-contract";
+import {
   send,
-} from "@/lib/api";
+} from "@/lib/api-client";
 import {Avatar} from "./avatar";
 
 type Run = (action: () => Promise<unknown>) => Promise<boolean>;

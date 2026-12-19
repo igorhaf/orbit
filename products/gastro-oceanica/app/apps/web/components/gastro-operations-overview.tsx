@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Activity, ArrowUpRight, CalendarDays, ClipboardList, Users } from 'lucide-react';
-import { api, getProfileSimulation, type User, type Workspace } from '@/lib/api';
+import { api } from '@/lib/api-client';
+import { getProfileSimulation } from '@/lib/session';
+import type { User, Workspace } from '@/lib/api-contract';
 import { hasEffectivePermission } from '@/lib/permissions';
 import { useGastroUnits } from '@/components/gastro-units';
 

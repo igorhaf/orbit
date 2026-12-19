@@ -1,6 +1,6 @@
 'use client';
 import {FormEvent,useCallback,useEffect,useState} from 'react';
-import {api,send} from '@/lib/api';
+import {api,send} from '@/lib/api-client';
 
 type Repository={id:string;name:string;relative_path:string;remote_name:string;branches:string[]};
 type Target={id:string;repository_id:string;name:string;provider:'github_actions'|'gitlab_ci'|'bamboo';base_url:string;external_project:string;pipeline_ref:string;branches:string[];stages:string[];active:boolean;deployment_method:'provider'|'ssh'|'git';git_flow:'pipeline_only'|'commit_push'|'pull_push'};

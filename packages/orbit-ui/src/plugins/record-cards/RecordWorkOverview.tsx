@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import {useEffect,useState} from 'react';
-import {api} from '@/lib/api';
+import {api} from '@/lib/api-client';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 type Work={id:string;title:string;board_id:string;record_id:string;workspace_id:string;record_href:string;board_href:string;state:string;due_date:string|null;completed:boolean;comments:number;pending_items:number};
 const states:Record<string,string>={draft:'Rascunho',submitted:'Enviado',triage:'Triagem',review:'Avaliação',diligence:'Diligência',deliberation:'Deliberação',decision:'Decidido',appeal:'Recurso',active:'Ativo',published:'Publicado'};

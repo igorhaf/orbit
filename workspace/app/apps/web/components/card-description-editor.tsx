@@ -10,7 +10,7 @@ import TiptapImage from '@tiptap/extension-image';
 import { TableKit } from '@tiptap/extension-table';
 import TaskList from '@tiptap/extension-task-list';
 import TaskItem from '@tiptap/extension-task-item';
-import { orbitApiHeaders } from '@/lib/api';
+import { orbitApiHeaders } from '@/lib/session';
 import { clipboardFiles } from '@/lib/clipboard-files';
 
 function EditableImage({ node }: ReactNodeViewProps) {

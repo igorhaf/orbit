@@ -1,4 +1,4 @@
-import type {Card} from '@/lib/api';
+import type {Card} from '@/lib/api-contract';
 import type {ContextLink} from './contract';
 
 // Only explicit primary-parent links organize the tree. Context associations

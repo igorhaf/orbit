@@ -2,7 +2,7 @@
 import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import {AccessManagementPanel} from '@/components/access-management';
-import {type User} from '@/lib/api';
+import type { User } from '@/lib/api-contract';
 import {readAccessIdentity,readAccessData,readAccessSnapshot,readAccessAudit,inviteAccessUser,requestAccessEmailChange,assignAccessRoles,setAccessUserDisabled,resetAccessPassword,saveAccessRole,type AccessRole as Role,type AccessAccount as Account,type AccessAudit as Audit} from '@/lib/access-rbac-flow';
 import {AccessShell,accessInput as input,accessButton as button,accessPanel as panel} from '@/components/access-shell';
 export default function AccessPage(){

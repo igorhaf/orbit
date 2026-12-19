@@ -3,7 +3,9 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowDownLeft, ArrowUpRight, Bot, CircleAlert, Plus, RefreshCw, Settings2, Wallet } from 'lucide-react';
-import { api, Board, getToken, User } from '@/lib/api';
+import { api } from '@/lib/api-client';
+import type { Board, User } from '@/lib/api-contract';
+import { getToken } from '@/lib/session';
 import { AppHeader, WorkspaceSidebar } from '@/components/ui';
 import { AuthScreen } from '@/components/auth-screen';
 import { OrbitLoadingState } from '@/components/orbit-loading-state';

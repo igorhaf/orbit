@@ -1,10 +1,11 @@
 'use client';
 import {createContext,useContext,useEffect,useState,ReactNode} from 'react';
 import Image from 'next/image';
-import {api,type AppBrand} from '@/lib/api';
+import { api } from '@/lib/api-client';
+import type { AppBrand } from '@/lib/api-contract';
 import {NavigationAnnouncer} from './navigation-announcer';
 
-export type {AppBrand} from '@/lib/api';
+export type {AppBrand} from '@/lib/api-contract';
 import {defaultBrand,defaultBrandIcon} from './branding-defaults';
 const BrandContext=createContext<AppBrand>(defaultBrand);
 export function BrandProvider({children}:{children:ReactNode}){

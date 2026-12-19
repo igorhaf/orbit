@@ -2,7 +2,9 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Code2, Eye, EyeOff } from 'lucide-react';
-import { api, send, setSession, User } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import { setSession } from '@/lib/session';
+import type { User } from '@/lib/api-contract';
 import { useBranding } from '@/components/branding';
 import { loadSocialProviders, resolveLoginResponse, startSocialLogin, submitLogin, type SocialProvider } from '@/lib/auth-login-flow';
 

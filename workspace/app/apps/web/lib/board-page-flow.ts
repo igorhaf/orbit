@@ -1,4 +1,5 @@
-import { api, type Board } from './api';
+import { api } from './api-client';
+import type { Board } from './api-contract';
 import type { BoardViewState } from '../plugins/board-views/contract';
 
 type CardType = { id: string; name: string };

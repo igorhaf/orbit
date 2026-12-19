@@ -2,7 +2,7 @@
 import { FormEvent, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { send } from '@/lib/api';
+import { send } from '@/lib/api-client';
 
 export function AuthTokenScreen({ mode }: { mode: 'recover' | 'verify' | 'change-email' }) {
   const params = useSearchParams();

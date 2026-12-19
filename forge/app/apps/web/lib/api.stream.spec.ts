@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { streamEvents } from "./api";
+import { streamEvents } from "./api-client";
 
 test("streamEvents parses split UTF-8 SSE frames and preserves event order", async () => {
   const previous = globalThis.fetch;

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { api, type SearchResults } from './api';
+import { api } from './api-client';
+import type { SearchResults } from './api-contract';
 
 const emptyResults: SearchResults = { boards: [], cards: [] };
 

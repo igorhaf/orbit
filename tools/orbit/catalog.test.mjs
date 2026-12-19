@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { buildKnowledgeRecord, persistKnowledgeRecord } from './knowledge-reconciliation.mjs';
 import { catalogRuntime, diagnosePlugins, buildCatalog, analyzeImpact, dependencyInventory, execute } from './catalog.mjs';
+import { responsibilityLayer } from './dependency-cycles.mjs';
 import { modeledPluginFiles } from './domain-model.mjs';
 
 function fixture(t) {
@@ -411,4 +412,39 @@ test('boundary gate rejects a noncyclic implementation dependency and accepts a 
   write(base+'application/use.ts',"import type {Port} from '../ports/contract'; export function read(input:Port){return input.value;}");
   const accepted=dependencyInventory(root,{runtimes:[dev]},{verifyCycles:true,verifyBoundaries:true});
   assert.equal(accepted.boundaryGate,'passed');assert.equal(accepted.ok,true);
+});
+
+test('pure forwarding modules inherit one verified layer and reveal indirect boundary violations',t=>{
+ const {root,write,runtime}=fixture(t),dev=runtime(),base=dev.app+'/apps/api/src/';
+ write(base+'infrastructure/storage.ts','export const storage=1;');
+ write(base+'ports/store.ts','export interface Store { value:number }');
+ write(base+'facade.ts',"export {storage} from './infrastructure/storage';");
+ write(base+'nested.ts',"export * from './facade';");
+ write(base+'types.ts',"export type {Store} from './ports/store';");
+ write(base+'mixed.ts',"export * from './facade'; export type {Store} from './ports/store';");
+ write(base+'unresolved.ts',"export * from './missing';");
+ write(base+'application/consumer.ts',"import {storage} from '../nested'; export const consume=storage;");
+ const inventory=dependencyInventory(root,{runtimes:[dev]},{details:true,verifyBoundaries:true});
+ const role=path=>inventory.nodeInventory.find(node=>node.path===base+path)?.responsibilityLayer;
+ assert.deepEqual(role('facade.ts'),{layer:'infrastructure',authority:'forwarding-source-role'});
+ assert.deepEqual(role('nested.ts'),{layer:'infrastructure',authority:'forwarding-source-role'});
+ assert.deepEqual(role('types.ts'),{layer:'declarations',authority:'explicit-type-module'});
+ assert.equal(role('mixed.ts'),undefined);assert.equal(role('unresolved.ts'),undefined);
+ assert.equal(inventory.responsibilityReview.inferredForwarders,2);assert.equal(inventory.boundaryGate,'failed');
+ assert.ok(inventory.cycleAudit.layerViolations.some(edge=>edge.from===base+'application/consumer.ts'&&edge.to===base+'nested.ts'));
+});
+
+
+test('reviewed non-TypeScript assets have explicit responsibility without inventing imports',()=>{
+  const cases = {
+    'packages/orbit-ui/src/app/globals.css':'presentation',
+    'forge/app/apps/api/sql/schema.sql':'infrastructure',
+    'packages/orbit-core/core-version.json':'declarations',
+    'workspace/app/apps/web/public/architecture-registry.json':'declarations',
+    'packages/orbit-core/src/execution/workspace-supervisor.py':'infrastructure',
+    'packages/orbit-core/src/execution/context-bridge-peer.py':'adapters',
+    'products/rumo/app/apps/api/src/plugins/nutrition-data/taco-4a-edicao.json':'infrastructure',
+  };
+  for(const [file,layer] of Object.entries(cases))assert.equal(responsibilityLayer(file)?.layer,layer,file);
+  assert.equal(responsibilityLayer('products/rumo/app/apps/api/src/unreviewed.py'),null);
 });

@@ -24,13 +24,15 @@ import {
   Plus,
   Trash2,
 } from "lucide-react";
-import {
+import type {
   Board,
   Card,
   ChecklistGroup,
   ChecklistItem,
+} from "@/lib/api-contract";
+import {
   send,
-} from "@/lib/api";
+} from "@/lib/api-client";
 import {useConfirmModal} from "./modal";
 
 type Props = {

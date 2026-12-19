@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
-import {api,send} from "@/lib/api";
+import {api,send} from "@/lib/api-client";
 import type {CardSlotProps} from "./contract";
 
 type TaskState={status:"open"|"completed";recurrence:string|null;due_date:string|null;next_occurrence:{generated_card_id:string|null;next_due_at:string}|null};

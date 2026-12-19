@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { api, send, Board, Card } from "@/lib/api";
+import { api, send } from "@/lib/api-client";
+import type { Board, Card } from "@/lib/api-contract";
 
 type Mode = "move" | "copy" | "mirror";
 

@@ -1,6 +1,7 @@
 "use client";
 import {useCallback,useEffect,useState} from 'react';
-import {api,send,PluginCatalogItem} from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import type { PluginCatalogItem } from '@/lib/api-contract';
 export type CardPluginState={badges?:Array<{pluginId:string;field:string;value:string;label:string;color:string}>;executionBlocked?:boolean;selected:string[];primaryPluginId?:string|null;typeId?:string|null;available:PluginCatalogItem[];slots:string[];data:Record<string,Record<string,string>>};
 export function useCardPlugins(cardId:string){
  const [state,setState]=useState<CardPluginState>({selected:[],available:[],slots:[],data:{}});

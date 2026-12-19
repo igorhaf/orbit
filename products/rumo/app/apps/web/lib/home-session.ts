@@ -1,4 +1,6 @@
-import { api, clearSession, getToken, getUser, setUser, type User } from './api';
+import { api } from './api-client';
+import { clearSession, getToken, getUser, setUser } from './session';
+import type { User } from './api-contract';
 
 type HomeSessionOptions = {
   setCurrentUser: (user: User | null) => void;

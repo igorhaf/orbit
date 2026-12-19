@@ -2,7 +2,7 @@
 
 import {useEffect,useState} from 'react';
 import {Activity,AlertCircle,CheckCircle2,LoaderCircle} from 'lucide-react';
-import {api} from '@/lib/api';
+import {api} from '@/lib/api-client';
 
 type Entry={id:string;kind:string;title:string;status:string;updatedAt:string};
 const labels:Record<string,string>={

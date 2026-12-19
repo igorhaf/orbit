@@ -4,7 +4,9 @@ import {useCallback,useEffect,useState} from 'react';
 import {useRouter} from 'next/navigation';
 import Link from 'next/link';
 import {ArrowUpRight,CheckCircle2,Clipboard,Terminal,TriangleAlert,Wrench} from 'lucide-react';
-import {api,Board,getToken,ToolDiagnostics,ToolDiagnostic,User} from '@/lib/api';
+import { api } from '@/lib/api-client';
+import type { Board, ToolDiagnostics, ToolDiagnostic, User } from '@/lib/api-contract';
+import { getToken } from '@/lib/session';
 import {AppHeader,WorkspaceSidebar} from '@/components/ui';
 
 function ToolIssue({issue,onOpen}:{issue:ToolDiagnostic;onOpen:()=>void}){

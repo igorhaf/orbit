@@ -150,10 +150,15 @@ const coreRoles={
   infrastructure:['execution/context-technical-state.ts','db.ts','database-backup.ts','config-backup.ts','attachment-backup.ts','vault-backup.ts','execution/discovery-journal-repository.ts','execution/discovery-review-repository.ts','execution/context-bridge-repository.ts','execution/managed-process.ts','execution/workspace-process.ts','plugins/plugin-settings-boundary.ts','generate-web-push-keys.ts'],
 };
 const reviewedRoles=new Map(Object.entries(coreRoles).flatMap(([role,paths])=>paths.map(path=>['packages/orbit-core/src/'+path,role])));
-// The navigation hook and styling constants serve presentation exclusively.
-// The larger API module also contains transport and remains mixed.
-reviewedRoles.set('packages/orbit-ui/src/lib/plugin-availability.ts','presentation');
-reviewedRoles.set('packages/orbit-ui/src/lib/access-styles.ts','presentation');
+// UI workflows own view state, composition and formatting. Browser/HTTP adapters
+// own the external transport and storage; DTO contracts have no executable dependency.
+const uiRoles={
+  ports:['lib/api-contract.ts'],
+  adapters:['lib/api.ts','lib/api-client.ts','lib/session.ts','lib/access-rbac-flow.ts','lib/profile-account-flow.ts','lib/card-description-upload.ts','lib/clipboard-files.ts'],
+  presentation:['lib/view-helpers.ts','lib/plugin-availability.ts','lib/access-styles.ts','lib/history.ts','plugins/project-boards/use-creation-availability.ts','plugins/board-views/hierarchy.ts','lib/board-list-filter.ts','lib/board-tools-flow.ts','plugins/board-views/custom-field-filter.ts','lib/inbox.ts','lib/use-hydrated.ts','lib/comment-replies.ts','lib/plugin-navigation.ts','lib/home-session.ts','lib/shell-ui-flow.ts','lib/board-drag.ts','lib/permissions.ts','plugins/records/record-write-access.ts','lib/card-revision-history.ts','lib/social-login-flow.ts','plugins/board-views/search.ts','plugins/card-layouts/facet-backfill.logic.ts','lib/auth-login-flow.ts','lib/card-description.ts','lib/card-move.ts','lib/board-directory-flow.ts','lib/board-page-flow.ts','lib/home-board-search.ts'],
+  infrastructure:['public/push-worker.js'],
+};
+for(const [role,paths] of Object.entries(uiRoles))for(const path of paths)reviewedRoles.set('packages/orbit-ui/src/'+path,role);
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-queue.ts','application');
 reviewedRoles.set('packages/orbit-observability/src/runtime-resource-history.ts','infrastructure');
 export function responsibilityLayer(path){
@@ -162,6 +167,13 @@ export function responsibilityLayer(path){
   if(/(?:\.(?:spec|test)\.[cm]?[jt]sx?$|(?:^|\/)(?:__tests__|tests|test-support)\/)/.test(path))return {layer:'test',authority:'test-source-convention'};
   if(/\.d\.[cm]?ts$/.test(path))return {layer:'declarations',authority:'typescript-declaration'};
   if(/(?:^|\/)sql\/migrations\/.*\.sql$/.test(path))return {layer:'infrastructure',authority:'database-migration-source'};
+  if(/(?:^|\/)sql\/.*\.sql$/.test(path))return {layer:'infrastructure',authority:'database-schema-source'};
+  if(/(?:\/apps\/web\/|^packages\/orbit-ui\/|^packages\/orbit-core\/scaffold\/web\/).*\.css$/.test(path))return {layer:'presentation',authority:'stylesheet-source'};
+  if(path==='packages/orbit-core/core-version.json'||/\/apps\/api\/core-version\.json$/.test(path))return {layer:'declarations',authority:'version-contract-metadata'};
+  if(path==='workspace/app/apps/web/public/architecture-registry.json')return {layer:'declarations',authority:'architecture-registry-projection'};
+  if(path==='products/rumo/app/apps/api/src/plugins/nutrition-data/taco-4a-edicao.json')return {layer:'infrastructure',authority:'reviewed-data-source'};
+  if(/(?:^packages\/orbit-core\/|\/apps\/api\/)src\/execution\/workspace-supervisor\.py$/.test(path))return {layer:'infrastructure',authority:'reviewed-host-process'};
+  if(/(?:^packages\/orbit-core\/|\/apps\/api\/)src\/execution\/context-bridge-peer\.py$/.test(path))return {layer:'adapters',authority:'reviewed-host-process'};
   const declared=/(?:^|\/)src\/(domain|application|ports|adapters|infrastructure)\//.exec(path)?.[1];
   if(declared)return {layer:declared,authority:'declared-directory'};
   // Framework entry points and view components have explicit presentation/API roles.
@@ -177,7 +189,7 @@ export function explicitTypeOnlyModule(ts,filename,text){
   if(!/\.[cm]?tsx?$/.test(filename))return false;
   const source=ts.createSourceFile(filename,text,ts.ScriptTarget.Latest,true);
   const isTypeDeclaration=statement=>ts.isTypeAliasDeclaration(statement)||ts.isInterfaceDeclaration(statement);
-  if(source.parseDiagnostics.length||!source.statements.some(isTypeDeclaration))return false;
+  if(source.parseDiagnostics.length||!source.statements.some(statement=>isTypeDeclaration(statement)||ts.isExportDeclaration(statement)&&(statement.isTypeOnly||!!statement.exportClause&&ts.isNamedExports(statement.exportClause)&&statement.exportClause.elements.length>0&&statement.exportClause.elements.every(item=>item.isTypeOnly))))return false;
   return source.statements.every(statement=>{
     if(isTypeDeclaration(statement)||ts.isEmptyStatement(statement))return true;
     if(ts.isImportDeclaration(statement)){
@@ -187,4 +199,39 @@ export function explicitTypeOnlyModule(ts,filename,text){
     if(ts.isExportDeclaration(statement))return statement.isTypeOnly||!!statement.exportClause&&ts.isNamedExports(statement.exportClause)&&statement.exportClause.elements.every(item=>item.isTypeOnly);
     return false;
   });
+}
+
+/** A pure forwarding module has no local implementation and no import side effects.
+ * Its role may be inherited only when every forwarded source resolves to one known layer. */
+export function forwardingSpecifiers(ts,filename,text){
+  if(!/\.[cm]?[jt]sx?$/.test(filename))return null;
+  const source=ts.createSourceFile(filename,text,ts.ScriptTarget.Latest,true);
+  if(source.parseDiagnostics.length)return null;
+  const statements=source.statements.filter(statement=>!ts.isEmptyStatement(statement));
+  if(!statements.length||!statements.every(statement=>ts.isExportDeclaration(statement)&&statement.moduleSpecifier&&ts.isStringLiteralLike(statement.moduleSpecifier)))return null;
+  return [...new Set(statements.map(statement=>statement.moduleSpecifier.text))].sort();
+}
+
+export function resolveForwardingRoles(nodes,edges,pending){
+  const outgoing=new Map();
+  for(const edge of edges)if(edge.kind==='import'||edge.kind==='projected-import'){
+    const list=outgoing.get(edge.from)||[];list.push(edge);outgoing.set(edge.from,list);
+  }
+  let changed=true,inherited=0;
+  while(changed){
+    changed=false;
+    for(const [source,{sites,specifiers}] of pending){
+      const roles=new Set();let unresolved=false;
+      for(const path of sites)for(const specifier of specifiers){
+        const targets=(outgoing.get(path)||[]).filter(edge=>edge.specifier===specifier);
+        if(!targets.length){unresolved=true;continue;}
+        for(const target of targets){const role=nodes.get(target.to)?.responsibilityLayer?.layer;if(!role)unresolved=true;else roles.add(role);}
+      }
+      if(unresolved||roles.size!==1)continue;
+      const role={layer:roles.values().next().value,authority:'forwarding-source-role'};
+      for(const path of sites)nodes.get(path).responsibilityLayer=role;
+      inherited+=sites.length;pending.delete(source);changed=true;
+    }
+  }
+  return inherited;
 }

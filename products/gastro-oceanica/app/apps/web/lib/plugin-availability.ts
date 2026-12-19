@@ -1,7 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
-import { api, getToken, orbitSocketAuth, type User } from './api';
+import { api } from './api-client';
+import { getToken, orbitSocketAuth } from './session';
+import type { User } from './api-contract';
 import {pluginNavigation,type NavigationCatalogPlugin} from './plugin-navigation';
 import {hasEffectivePermission} from './permissions';
 

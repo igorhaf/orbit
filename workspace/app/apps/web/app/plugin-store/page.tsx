@@ -3,7 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowDownToLine, ArrowUpFromLine, Boxes, LoaderCircle, PackageCheck, Search } from "lucide-react";
-import { api, Board, getToken, send, User } from "@/lib/api";
+import { api, send } from "@/lib/api-client";
+import type { Board, User } from "@/lib/api-contract";
+import { getToken } from "@/lib/session";
 import { AppHeader, WorkspaceSidebar } from "@/components/ui";
 
 type StorePlugin={id:string;name:string;version:string;description?:string;dependencies:string[];parentPlugin?:string|null;coreCompatibility?:unknown};

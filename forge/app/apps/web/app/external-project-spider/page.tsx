@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { api, getToken, type User, type Workspace } from '@/lib/api';
+import { api } from '@/lib/api-client';
+import { getToken } from '@/lib/session';
+import type { User, Workspace } from '@/lib/api-contract';
 import ExternalProjectSpiderPage from '@/plugins/external-project-spider/ExternalProjectSpiderPage';
 
 type Plugin = { id: string; enabled: boolean };

@@ -16,15 +16,21 @@ import {
 } from "lucide-react";
 import {
   api,
+  send,
+} from "@/lib/api-client";
+import type {
   Board,
   Card,
   CalendarItem,
   CalendarSource,
-  cardUrl,
-  getToken,
-  send,
   User,
-} from "@/lib/api";
+} from "@/lib/api-contract";
+import {
+  cardUrl,
+} from "@/lib/view-helpers";
+import {
+  getToken,
+} from "@/lib/session";
 import { AppHeader, Modal, useConfirmModal, WorkspaceSidebar } from "@/components/ui";
 import { CardDialog } from "@/components/card-dialog";
 

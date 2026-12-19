@@ -5,7 +5,8 @@ import {Activity,AlertTriangle,CheckCircle2,GitBranch,LoaderCircle,Play,RefreshC
 import {AccessShell,accessButton as button,accessInput,accessPanel as panel} from '@/components/access-shell';
 import {useConfirmModal} from '@/components/ui';
 import {usePluginAvailability} from '@/lib/plugin-availability';
-import {api,send,type User} from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import type { User } from '@/lib/api-contract';
 
 type Service={name:string;state:string;health:string;runtime?:string;subState?:string};
 type Environment={id:string;name:string;upstream?:string;protected:boolean;reason?:string;branch:string;head?:string;dirty?:boolean;runtime?:{core:{version:string;pluginApiVersion:number}|null;pendingBootstrap?:boolean};installed?:{head:string;core?:{version:string};installedAt:string}|null;services?:Service[]};

@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { facetDraft, facetDraftContent, proposalDiff, proposalRequest } from './card-facets';
-import type { CardFacets } from '../lib/api';
+import type { CardFacets } from '../lib/api-contract';
 
 const facets: CardFacets = {
   management: { facet: 'management', revision: 2, content: { objective: 'Atual' }, empty: false, legacy_pending: false },

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { api, Board } from '@/lib/api';
+import { api } from '@/lib/api-client';
+import type { Board } from '@/lib/api-contract';
 
 export function BulkCardActions({board,boards,count,onCancel,onAction,allowMerge=true}: {board:Board;boards:Board[];count:number;onCancel:()=>void;allowMerge?:boolean;onAction:(action:'move'|'copy'|'merge'|'archive'|'delete',listId?:string,inbox?:boolean)=>Promise<void>}){
   const [targetBoardId,setTargetBoardId]=useState(board.id);

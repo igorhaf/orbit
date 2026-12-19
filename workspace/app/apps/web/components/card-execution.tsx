@@ -1,6 +1,6 @@
 'use client';
 import {LoaderCircle, MessageCircleQuestion} from 'lucide-react';
-import type {Card} from '@/lib/api';
+import type {Card} from '@/lib/api-contract';
 
 export function CardActivityIndicator({card}:{card:Card}){
   const promptStatus=card.prompt?.status;

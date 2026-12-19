@@ -4,7 +4,9 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, LayoutDashboard, ShieldCheck } from "lucide-react";
-import { send, setSession, type User } from "@/lib/api";
+import { send } from "@/lib/api-client";
+import { setSession } from "@/lib/session";
+import type { User } from "@/lib/api-contract";
 import { confirmSocialLoginMfa, parseSocialLoginFragment } from "@/lib/social-login-flow";
 
 export default function SocialLoginCallbackPage() {

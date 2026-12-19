@@ -1,7 +1,7 @@
 'use client';
 import {useState} from 'react';
 import {Modal} from '@/components/modal';
-import {boardColors} from '@/lib/api';
+import {boardColors} from '@/lib/view-helpers';
 import {useCreationAvailability} from './use-creation-availability';
 
 export function CreateBoardModal({ onClose, onCreate, restoreFocusTo }: { onClose:()=>void; onCreate:(title:string,background:string,workspaceId?:string)=>Promise<void>; restoreFocusTo?: HTMLElement | null }) {

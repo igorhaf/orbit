@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { AccessShell, accessButton, accessInput, accessPanel } from '@/components/access-shell';
-import { api, getToken, type User, type Workspace } from '@/lib/api';
+import { api } from '@/lib/api-client';
+import { getToken } from '@/lib/session';
+import type { User, Workspace } from '@/lib/api-contract';
 import { reportDateRange, type ReportPeriodPreset } from '@/lib/gastro-report-period';
 import { useGastroUnits } from '@/components/gastro-units';
 

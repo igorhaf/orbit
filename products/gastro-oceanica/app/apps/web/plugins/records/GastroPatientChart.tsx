@@ -2,7 +2,9 @@
 
 import { useEffect, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
-import { api, cardUrl, getProfileSimulation, send } from "@/lib/api";
+import { api, send } from "@/lib/api-client";
+import { cardUrl } from "@/lib/view-helpers";
+import { getProfileSimulation } from "@/lib/session";
 import { usePluginAvailability } from "@/lib/plugin-availability";
 import type { ExtensionDetail } from "./ExtensionPageBase";
 

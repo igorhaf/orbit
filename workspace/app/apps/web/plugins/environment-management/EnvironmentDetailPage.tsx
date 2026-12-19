@@ -6,7 +6,8 @@ import {useParams} from 'next/navigation';
 import {ArrowLeft,CheckCircle2,ExternalLink,GitBranch,Package,RefreshCw,Server,TriangleAlert} from 'lucide-react';
 import {AccessShell,accessPanel as panel} from '@/components/access-shell';
 import {usePluginAvailability} from '@/lib/plugin-availability';
-import {api,type User} from '@/lib/api';
+import { api } from '@/lib/api-client';
+import type { User } from '@/lib/api-contract';
 
 type Service={name:string;state:string;health:string;runtime?:string;subState?:string;startedAt?:string};
 type Plugin={kind?:'metadata';id:string;name:string;version:string;parentPlugin:string|null;enabled:boolean|null;status:'active'|'disabled'|'blocked'|'unknown';dependencies:string[];capabilities?:string[]};

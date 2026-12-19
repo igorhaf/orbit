@@ -17,12 +17,16 @@ import {
 import {
   api,
   send,
+} from "@/lib/api-client";
+import type {
   Board,
   User,
+} from "@/lib/api-contract";
+import {
   clearSession,
   getToken,
   setUser,
-} from "@/lib/api";
+} from "@/lib/session";
 import { remember } from "@/lib/history";
 import { loadBoardDirectory, toggleBoardFavorite, reorderBoardFavorites, selectBoardDirectory } from "@/lib/board-directory-flow";
 import {

@@ -1,7 +1,9 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {Modal} from '@/components/modal';
-import {api,boardColors,ProjectEnvironment} from '@/lib/api';
+import { api } from '@/lib/api-client';
+import { boardColors } from '@/lib/view-helpers';
+import type { ProjectEnvironment } from '@/lib/api-contract';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 
 export function WorkspaceCreateBoardModal({ onClose, onCreate, restoreFocusTo }: { onClose:()=>void; onCreate:(title:string,background:string,workspaceId:string|undefined,projectEnvironmentId:string,projectEnvironmentName:string)=>Promise<void>; restoreFocusTo?: HTMLElement | null }) {

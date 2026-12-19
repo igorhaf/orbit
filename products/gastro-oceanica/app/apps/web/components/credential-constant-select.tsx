@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {api} from '@/lib/api';
+import {api} from '@/lib/api-client';
 type Constant={reference:string;label:string;name:string;notebook:string};
 export function CredentialConstantSelect({value,onChange,label='Usar credencial cadastrada'}:{value:string;onChange:(value:string)=>void;label?:string}){
   const [options,setOptions]=useState<Constant[]>([]),[error,setError]=useState('');

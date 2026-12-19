@@ -3,7 +3,9 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Bot, LoaderCircle, MessageSquare, Plus, Send, Sparkles } from 'lucide-react';
-import { api, Board, getToken, streamEvents, User } from '@/lib/api';
+import { api, streamEvents } from '@/lib/api-client';
+import type { Board, User } from '@/lib/api-contract';
+import { getToken } from '@/lib/session';
 import { AppHeader, WorkspaceSidebar } from '@/components/ui';
 import { AuthScreen } from '@/components/auth-screen';
 import { OrbitLoadingState } from '@/components/orbit-loading-state';

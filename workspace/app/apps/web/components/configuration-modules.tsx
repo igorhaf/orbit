@@ -2,7 +2,8 @@
 import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import {Settings2} from 'lucide-react';
-import {api,PluginCatalogItem} from '@/lib/api';
+import { api } from '@/lib/api-client';
+import type { PluginCatalogItem } from '@/lib/api-contract';
 
 type ModuleSetting={id:string;label:string;description?:string;href?:string};
 export function ConfigurationModules(){

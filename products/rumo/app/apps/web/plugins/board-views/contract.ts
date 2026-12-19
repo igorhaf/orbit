@@ -1,4 +1,4 @@
-import type {Board,Card} from '@/lib/api';
+import type {Board,Card} from '@/lib/api-contract';
 import type {ReactNode} from 'react';
 export type SavedBoardFilter={id:string;name:string;query:string;listId:string;assignee:string;labelId:string;due:string};
 export type BoardView={id:string;name:string;renderer:string;permission:string;pluginId:string};

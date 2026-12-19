@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from 'react';
-import {api,send} from '@/lib/api';
+import {api,send} from '@/lib/api-client';
 import {accessInput as input, accessButton as button, accessPanel as panel} from '@/lib/access-styles';
 type Privilege={id:string;label:string;source:string;enabled:boolean};
 type Account={id:string;name:string;email:string;is_root:boolean};

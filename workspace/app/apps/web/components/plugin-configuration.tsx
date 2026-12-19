@@ -2,7 +2,8 @@
 
 import {useEffect,useState} from "react";
 import Link from "next/link";
-import {api,PluginCatalogItem,send} from "@/lib/api";
+import { api, send } from "@/lib/api-client";
+import type { PluginCatalogItem } from "@/lib/api-contract";
 import {CalendarIntegrations} from "@/components/calendar-integrations";
 import {Modal} from "@/components/modal";
 

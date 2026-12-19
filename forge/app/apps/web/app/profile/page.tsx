@@ -23,6 +23,8 @@ import {
 import {
   api,
   send,
+} from "@/lib/api-client";
+import type {
   Activity,
   AiProject,
   AiEffort,
@@ -31,12 +33,16 @@ import {
   HomeCard,
   Preferences,
   User,
+} from "@/lib/api-contract";
+import {
   cardUrl,
+} from "@/lib/view-helpers";
+import {
   clearSession,
   getToken,
   applyTheme,
   setUser,
-} from "@/lib/api";
+} from "@/lib/session";
 import {
   AppHeader,
   Avatar,

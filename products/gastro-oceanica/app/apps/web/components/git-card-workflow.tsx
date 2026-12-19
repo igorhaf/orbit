@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect,useRef,useState,type ReactNode} from 'react';
-import {api,send} from '@/lib/api';
+import {api,send} from '@/lib/api-client';
 import {Modal} from './modal';
 import {ChevronDown} from 'lucide-react';
 

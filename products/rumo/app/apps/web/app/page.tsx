@@ -7,7 +7,9 @@ import {useCreationAvailability} from '@/plugins/project-boards/use-creation-ava
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Clock3, LayoutDashboard, Search, Star } from 'lucide-react';
-import { api, send, Board, HomeData, User, cardUrl } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import type { Board, HomeData, User } from '@/lib/api-contract';
+import { cardUrl } from '@/lib/view-helpers';
 import { AppHeader, BoardTile, CreateBoardModal, WorkspaceSidebar } from '@/components/ui';
 import { AuthScreen } from '@/components/auth-screen';
 import { useHydrated } from '@/lib/use-hydrated';

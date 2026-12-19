@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Link2, Pencil, Plus, Trash2 } from "lucide-react";
-import { api, Board, Card, cardUrl, send } from "@/lib/api";
+import { api, send } from "@/lib/api-client";
+import type { Board, Card } from "@/lib/api-contract";
+import { cardUrl } from "@/lib/view-helpers";
 
 type Reference = { id: string; title: string; url_token: string };
 type Contexts = { selected: Reference[]; candidates: Reference[]; children?: Reference[]; inherited?: Reference[] };

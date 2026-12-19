@@ -202,8 +202,8 @@
         },
         {
           "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
-          "line": 68,
-          "sha256": "56c15539049eb75d749166be1a7d6d911974993a5e5008ffc145f1fc3ea6584a"
+          "line": 69,
+          "sha256": "30bb4ea814ee0ddd2b257c7066fd4209d18318c8cc56e66d4d6787fac108febd"
         }
       ]
     },
@@ -593,7 +593,7 @@
         {
           "path": "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx",
           "line": 181,
-          "sha256": "245768b6b5ac0072fd6ac0d1caf424c00e5c90c79cecddc04a5c190b004189b4"
+          "sha256": "5d2b6528c08d62777971fa3f51417b89ec88fef83a4b03edbd0680b3208e5bb5"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-semantics.ts",

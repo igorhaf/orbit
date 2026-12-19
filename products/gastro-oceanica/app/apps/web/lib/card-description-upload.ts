@@ -1,4 +1,5 @@
-import { send, type CardAttachment } from './api';
+import { send } from './api-client';
+import type { CardAttachment } from './api-contract';
 
 const fileData = (file: File) => new Promise<string>((resolve, reject) => {
   const reader = new FileReader();

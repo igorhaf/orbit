@@ -5,7 +5,8 @@ import {Activity,ArrowUp,ArrowLeft,Check,ChevronDown,Code2,Copy,FileDiff,History
 import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import {api,send,getToken} from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import { getToken } from '@/lib/session';
 import {usePluginAvailability} from '@/lib/plugin-availability';
 import {commands,type Session,type Model,type Snapshot,type Item} from './types';
 import {ActivityFeed} from './ActivityFeed';

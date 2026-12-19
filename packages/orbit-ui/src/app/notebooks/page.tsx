@@ -3,7 +3,10 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Bold, ChevronLeft, ClipboardPaste, Code, CreditCard, Heading1, Italic, Link, List, ListOrdered, Plus, Redo2, Trash2, Underline, Undo2 } from 'lucide-react';
-import { api, Board, cardUrl, getToken, Notebook, send, User } from '@/lib/api';
+import { api, send } from '@/lib/api-client';
+import type { Board, Notebook, User } from '@/lib/api-contract';
+import { cardUrl } from '@/lib/view-helpers';
+import { getToken } from '@/lib/session';
 import {AppHeader, WorkspaceSidebar} from '@/components/ui';
 import {Modal, useConfirmModal} from '@/components/modal';
 
