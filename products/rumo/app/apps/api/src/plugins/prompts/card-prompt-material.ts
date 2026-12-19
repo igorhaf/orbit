@@ -32,7 +32,7 @@ export function cardSummaryInstruction(summaryLineLimit:number|null,impactClassi
 }
 
 export function cardDelegationGuidance(multipleAgents:boolean):string{
-    return multipleAgents?'\n\nDELEGAÇÃO PARA MÚLTIPLOS AGENTES: a execução iniciou com suporte nativo do Codex a subagentes. Primeiro avalie se há frentes independentes cuja divisão deve reduzir tanto o tempo total quanto o uso total de tokens, incluindo coordenação e integração. Se não houver essa vantagem clara, execute em sequência sem criar subagentes. Se delegar, use a menor quantidade necessária, atribua escopos de arquivos sem sobreposição e critérios claros, mantenha este agente como integrador, revise todo resultado e preserve integralmente o escopo de escrita e as verificações obrigatórias do projeto. A delegação nunca amplia permissões nem escopo.':'';
+    return multipleAgents?'\n\nCOLABORAÇÃO: o orquestrador pode convocar um revisor registrado após sua etapa, se autorizado pela política e pelo orçamento. Execute sua responsabilidade individual e produza evidências para a revisão.':'';
 }
 
 export type CardPromptMaterial={

@@ -1,4 +1,4 @@
-import {Db} from '../../db';
+import type {DatabasePort} from '../../database-port';
 import {scopedPromptInstruction} from '../../execution/context-delivery';
 import type {ContextCompilerPolicy} from '../../execution/context-compiler';
 import {modelRoutingPolicy,resolveExecutionModel,type ModelRoutingReceipt} from '../../execution/model-router';
@@ -31,7 +31,7 @@ export function planCardPrompt(input:{config:Record<string,unknown>;action:strin
 }
 
 /** Prevent repeated writes or a receipt carrying another turn's plan. */
-export async function recordCardPromptUsage(db:Db,manifestId:string,receipt:ExecutionUsage){
+export async function recordCardPromptUsage(db:DatabasePort,manifestId:string,receipt:ExecutionUsage){
   const serialized=JSON.stringify(receipt);
   const written=await db.query(`INSERT INTO prompt_turn_usage(manifest_id,receipt)
     SELECT id,$2::jsonb FROM context_run_manifests WHERE id=$1 AND queue='card_ai_runs'
@@ -41,7 +41,7 @@ export async function recordCardPromptUsage(db:Db,manifestId:string,receipt:Exec
   if(!await db.one('SELECT manifest_id FROM prompt_turn_usage WHERE manifest_id=$1 AND receipt=$2::jsonb',[manifestId,serialized]))throw new Error('O recibo de consumo diverge do plano registrado para o turno.');
 }
 
-export function cardPromptUsageTracking(db:Db,record:StoredContextManifest|null):PromptUsageTracking|undefined{
+export function cardPromptUsageTracking(db:DatabasePort,record:StoredContextManifest|null):PromptUsageTracking|undefined{
   if(!record)return undefined;
   const plan=capturedTokenBudget(record.manifest);
   return plan?{plan,onReceipt:receipt=>recordCardPromptUsage(db,record.id,receipt)}:undefined;

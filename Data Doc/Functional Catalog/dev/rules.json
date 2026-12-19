@@ -49,12 +49,12 @@
         {
           "path": "packages/orbit-core/src/execution/token-budget.ts",
           "line": 67,
-          "sha256": "5c7390ddcedba51bc3421e14222e89bc5c340ab88a0d2cb2e2f01d7e96ffe20a"
+          "sha256": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d"
         },
         {
           "path": "packages/orbit-core/src/execution/token-budget.ts",
           "line": 74,
-          "sha256": "5c7390ddcedba51bc3421e14222e89bc5c340ab88a0d2cb2e2f01d7e96ffe20a"
+          "sha256": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d"
         }
       ]
     },
@@ -140,8 +140,8 @@
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 420,
-          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879"
+          "line": 437,
+          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
         },
         {
           "path": "forge/app/apps/api/src/architecture-observability.ts",
@@ -185,8 +185,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 402,
-          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879"
+          "line": 419,
+          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
         }
       ]
     },
@@ -206,7 +206,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 187,
-          "sha256": "825c8c64367a187349d2d0a6c198430f1ed1fc45c5c67f5dd3d1de6aba0d34c7"
+          "sha256": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.controller.ts",
@@ -314,8 +314,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 897,
-          "sha256": "825c8c64367a187349d2d0a6c198430f1ed1fc45c5c67f5dd3d1de6aba0d34c7"
+          "line": 902,
+          "sha256": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb"
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
@@ -325,7 +325,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 129,
-          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879"
+          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
         }
       ]
     },
@@ -345,7 +345,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 158,
-          "sha256": "825c8c64367a187349d2d0a6c198430f1ed1fc45c5c67f5dd3d1de6aba0d34c7"
+          "sha256": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb"
         },
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
@@ -394,8 +394,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 1051,
-          "sha256": "825c8c64367a187349d2d0a6c198430f1ed1fc45c5c67f5dd3d1de6aba0d34c7"
+          "line": 1056,
+          "sha256": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb"
         },
         {
           "path": "forge/app/apps/api/src/architecture-operations.ts",
@@ -414,7 +414,7 @@
         {
           "path": "packages/orbit-core/src/execution/operational-memory.ts",
           "line": 20,
-          "sha256": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6"
+          "sha256": "beaceb2f517809dd454a5ba2cb5524e8716b0d0881a79c8a6f0ea4db2f14b8d9"
         },
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
@@ -443,7 +443,7 @@
         {
           "path": "tools/orbit/workflow.mjs",
           "line": 261,
-          "sha256": "be9df69fafe33240e8618891531f19a52bc9426862ddd172c92c8a22fc3604e0"
+          "sha256": "91ef6a92639b7f5f7f4f5e4eb061f29c1d1cedcba50d699c6c549ed8faf799f2"
         }
       ]
     },
@@ -475,8 +475,8 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-          "line": 171,
-          "sha256": "a23b48866de6971a732b74d63877f9c31997a4a2e5c841607259a97bf5e66d7b"
+          "line": 172,
+          "sha256": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
@@ -491,7 +491,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 80,
-          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879"
+          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
         }
       ]
     },
@@ -516,7 +516,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 78,
-          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879"
+          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
         },
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
@@ -531,7 +531,7 @@
         {
           "path": "packages/orbit-core/src/execution/token-budget.ts",
           "line": 104,
-          "sha256": "5c7390ddcedba51bc3421e14222e89bc5c340ab88a0d2cb2e2f01d7e96ffe20a"
+          "sha256": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d"
         }
       ]
     },
@@ -556,7 +556,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 230,
-          "sha256": "825c8c64367a187349d2d0a6c198430f1ed1fc45c5c67f5dd3d1de6aba0d34c7"
+          "sha256": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-semantics.ts",
@@ -605,8 +605,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 499,
-          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879"
+          "line": 517,
+          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
         }
       ]
     },
@@ -615,7 +615,7 @@
       "pluginIds": [
         "prompts"
       ],
-      "statement": "A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução.",
+      "statement": "A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A revisão registrada é optativa, consultiva e sequencial no Forge, com orçamento e manifesto próprios, e o executor aceita a capacidade por porta do host.",
       "sources": [
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
@@ -629,13 +629,18 @@
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
-          "line": 79,
-          "sha256": "0a5cc8d1d051c87c54b198a504a0dd916b4047f475888108bf7d14af2a8f4571"
+          "line": 80,
+          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
-          "line": 118,
-          "sha256": "0a5cc8d1d051c87c54b198a504a0dd916b4047f475888108bf7d14af2a8f4571"
+          "line": 119,
+          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "line": 196,
+          "sha256": "cc60d4da2743908fa22529734b2bb0d3165e0ceaf6bfe98e66359948779149ef"
         }
       ]
     }

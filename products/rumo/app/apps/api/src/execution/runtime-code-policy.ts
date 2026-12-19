@@ -3,6 +3,9 @@ import {aiCodeAssistanceUnavailableMessage,canExecuteCodeLocally,canUseAiCodeDev
 
 export * from '../domain/runtime-capabilities';
 
+/** Registered collaborators are launched by the Orbit orchestrator. */
+export const managedCodexAgentArgs = ['--disable', 'multi_agent', '--disable', 'multi_agent_v2'] as const;
+
 export function assertLocalCodeExecutionAllowed(runtimeId: string): void {
   if (!canExecuteCodeLocally(runtimeId)) {
     throw new ForbiddenException({

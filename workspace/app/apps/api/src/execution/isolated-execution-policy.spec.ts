@@ -24,11 +24,11 @@ test('Codex envelope permits the validated leased root and preserves execution b
 test('Codex argv disables plugins in isolated and shared execution',()=>{
   for(const writable of [true,false]){
     const args=codexExecutionArgs(true,writable,'/checkout','/output');
-    assert.deepEqual(args,['exec','--disable','plugins','--ignore-user-config','--sandbox',writable?'workspace-write':'read-only','-c','approval_policy="never"','-c','mcp_servers={}','-c','sandbox_workspace_write.network_access=false','-c','sandbox_workspace_write.exclude_tmpdir_env_var=true','-c','sandbox_workspace_write.exclude_slash_tmp=true','--skip-git-repo-check','-c','mcp_servers={}','-C','/checkout','--json','--output-last-message','/output','-']);
+    assert.deepEqual(args,['exec','--disable','multi_agent','--disable','multi_agent_v2','--disable','plugins','--ignore-user-config','--sandbox',writable?'workspace-write':'read-only','-c','approval_policy="never"','-c','mcp_servers={}','-c','sandbox_workspace_write.network_access=false','-c','sandbox_workspace_write.exclude_tmpdir_env_var=true','-c','sandbox_workspace_write.exclude_slash_tmp=true','--skip-git-repo-check','-c','mcp_servers={}','-C','/checkout','--json','--output-last-message','/output','-']);
   }
   for(const writable of [true,false]){
-    assert.deepEqual(codexExecutionArgs(false,writable,'/checkout','/output'),['exec','--disable','plugins','--ignore-user-config','--dangerously-bypass-approvals-and-sandbox','--skip-git-repo-check','-c','mcp_servers={}','-C','/checkout','--json','--output-last-message','/output','-']);
-    assert.deepEqual(codexExecutionArgs(false,writable,'/checkout','/output','gpt-6.2-codex').slice(5,8),['--skip-git-repo-check','--model','gpt-6.2-codex']);
+    assert.deepEqual(codexExecutionArgs(false,writable,'/checkout','/output'),['exec','--disable','multi_agent','--disable','multi_agent_v2','--disable','plugins','--ignore-user-config',...(writable?['--dangerously-bypass-approvals-and-sandbox']:['--sandbox','read-only','-c','approval_policy="never"']),'--skip-git-repo-check','-c','mcp_servers={}','-C','/checkout','--json','--output-last-message','/output','-']);
+    assert.deepEqual(codexExecutionArgs(false,writable,'/checkout','/output','gpt-6.2-codex').slice(writable?9:12,writable?12:15),['--skip-git-repo-check','--model','gpt-6.2-codex']);
     assert.throws(()=>codexExecutionArgs(false,writable,'/checkout','/output','--bad'),/Modelo Codex inválido/);
   }
 });

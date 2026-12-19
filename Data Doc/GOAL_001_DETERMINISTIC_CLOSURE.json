@@ -42,7 +42,7 @@
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-19T06:13:21.388107+00:00",
+  "updatedAt": "2026-12-19T06:53:38.736744+00:00",
   "mainItems": [
     {
       "id": "1",
@@ -133,16 +133,16 @@
       "title": "Prompt Engine",
       "status": "PARCIAL",
       "classification": "mixed",
-      "reason": "Extração de wrappers local e homologação externa MCP histórica.",
-      "remaining": "Homologar MCP externo histórico, concluir a unificação das partes de composição contextual e políticas de admissão dos hosts, e conciliar a colaboração linear registrada com o orquestrador."
+      "reason": "Extração de wrappers local e homologação externa MCP histórica. Colaboração registrada e sequencial comprovada em fixture PostgreSQL; homologação externa pendente.",
+      "remaining": "Homologar MCP externo histórico e concluir a unificação das partes de composição contextual e políticas de admissão dos hosts. A colaboração linear já tem prova local com provedor simulado."
     },
     {
       "id": "48",
       "title": "Práticas transversais",
       "status": "PARCIAL",
       "classification": "mixed",
-      "reason": "Contratos LLMOps e colaboradores requerem validação de trajetórias reais.",
-      "remaining": "Consolidar LLMOps e agentes colaboradores em fluxo integrado real."
+      "reason": "Contratos LLMOps e colaboradores requerem validação de trajetórias reais. Colaboração registrada e sequencial comprovada em fixture PostgreSQL; homologação externa pendente.",
+      "remaining": "Homologar LLMOps e colaboração registrada em fluxo integrado de provedor real, incluindo consumo efetivo e recuperação."
     },
     {
       "id": "49",

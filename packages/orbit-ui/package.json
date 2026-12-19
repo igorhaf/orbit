@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.4.160",
+  "version": "1.4.161",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [

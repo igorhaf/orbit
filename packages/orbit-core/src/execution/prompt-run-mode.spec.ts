@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { promptRunMultipleAgents } from './prompt-run-mode';
 
-test('new prompt runs enable multiple agents unless explicitly disabled', () => {
-  assert.equal(promptRunMultipleAgents(), true);
+test('registered collaboration is explicitly requested for new prompts', () => {
+  assert.equal(promptRunMultipleAgents(), false);
   assert.equal(promptRunMultipleAgents({ multiple_agents: true }), true);
   assert.equal(promptRunMultipleAgents({ multiple_agents: false }), false);
 });

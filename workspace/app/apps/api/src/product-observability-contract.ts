@@ -142,7 +142,24 @@ export function agentResolutionEventsSql(source:'forge'|'workspace'|'product'){
     FROM context_run_manifests m JOIN card_ai_runs r ON r.id=m.run_id
     WHERE m.queue='card_ai_runs' AND m.turn=0 AND m.manifest #>> '{configuration,principalAgent,schemaVersion}'='1'
       AND m.manifest #>> '{configuration,principalAgent,strategy}' IN ('manual','deterministic','previous','default','semantic','fallback','pinned','unassigned')
-      AND m.created_at>=now()-($6::int * interval '1 hour')`;
+      AND m.created_at>=now()-($6::int * interval '1 hour')
+    UNION ALL
+    SELECT (${product}||'_prompt_collaboration:'||m.id)::text,'orchestrator','collaborator_admitted','recorded',
+      m.card_id,m.run_id,m.project_id,m.card_revision,m.manifest #>> '{configuration,collaborationAgent,agentId}',m.manifest #>> '{configuration,model}',m.manifest #>> '{configuration,effort}',m.created_at,
+      NULL::int,m.turn+1,NULL::int,m.id,${product}
+    FROM context_run_manifests m WHERE m.queue='card_ai_runs' AND m.manifest #>> '{configuration,collaborationAgent,strategy}'='registered_review'
+      AND m.created_at>=now()-($6::int * interval '1 hour')
+    UNION ALL
+    SELECT (${product}||'_prompt_collaboration_observation:'||v.id)::text,'orchestrator',
+      CASE WHEN v.phase='collaboration_skipped' THEN 'collaborator_skipped' ELSE 'collaborator_finished' END,
+      CASE WHEN v.observation #>> '{delivery,collaborationOutcome}'='completed' THEN 'success' ELSE 'unavailable' END,
+      m.card_id,m.run_id,m.project_id,m.card_revision,COALESCE(m.manifest #>> '{configuration,collaborationAgent,agentId}',m.manifest #>> '{configuration,promptCollaboration,agentId}'),
+      CASE WHEN v.phase='finished' THEN m.manifest #>> '{configuration,model}' END,CASE WHEN v.phase='finished' THEN m.manifest #>> '{configuration,effort}' END,v.observed_at,
+      NULL::int,m.turn+1,NULL::int,m.id,${product}
+    FROM context_manifest_verifications v JOIN context_run_manifests m ON m.id=v.manifest_id
+    WHERE m.queue='card_ai_runs' AND v.phase IN ('finished','collaboration_skipped')
+      AND v.observation #>> '{delivery,collaborationOutcome}' IN ('completed','unavailable')
+      AND v.observed_at>=now()-($6::int * interval '1 hour')`;
 }
 
 /** A terminal parent decision and the corresponding captured child are separate
@@ -172,7 +189,7 @@ export function modelBudgetEventsSql(source:'forge'|'workspace'|'product',includ
     UNION ALL
     SELECT (${product}||'_prompt_model:'||m.id)::text,'router',m.manifest #>> '{configuration,modelRouting,strategy}',
       CASE WHEN m.manifest #>> '{configuration,modelRouting,selected}' IS NULL THEN 'unverified' ELSE 'selected' END,
-      m.card_id,m.run_id,m.project_id,m.card_revision,m.manifest #>> '{configuration,principalAgent,agentId}',m.manifest #>> '{configuration,modelRouting,selected}',r.effort::text,m.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+      m.card_id,m.run_id,m.project_id,m.card_revision,COALESCE(m.manifest #>> '{configuration,collaborationAgent,agentId}',m.manifest #>> '{configuration,principalAgent,agentId}'),m.manifest #>> '{configuration,modelRouting,selected}',COALESCE(m.manifest #>> '{configuration,effort}',r.effort::text),m.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
     FROM context_run_manifests m JOIN card_ai_runs r ON r.id=m.run_id
     WHERE m.queue='card_ai_runs' AND m.manifest #>> '{configuration,modelRouting,schemaVersion}'='1'
       AND m.manifest #>> '{configuration,modelRouting,strategy}' IN ('manual','lowest_known_cost','capability','provider_default','catalog_unavailable','capacity_escalation') AND m.created_at>=now()-($6::int * interval '1 hour')
@@ -195,13 +212,13 @@ export function modelBudgetEventsSql(source:'forge'|'workspace'|'product',includ
       AND finished_at>=now()-($6::int * interval '1 hour')
     ${includePromptUsage?`UNION ALL
     SELECT (${product}||'_prompt_budget_plan:'||m.id)::text,'budget','prompt_estimated','recorded',m.card_id,m.run_id,m.project_id,m.card_revision,
-      m.manifest #>> '{configuration,principalAgent,agentId}',r.model::text,r.effort::text,m.created_at,NULL::int,m.turn+1,NULL::int,m.id,${product}
+      COALESCE(m.manifest #>> '{configuration,collaborationAgent,agentId}',m.manifest #>> '{configuration,principalAgent,agentId}'),COALESCE(m.manifest #>> '{configuration,model}',r.model::text),COALESCE(m.manifest #>> '{configuration,effort}',r.effort::text),m.created_at,NULL::int,m.turn+1,NULL::int,m.id,${product}
     FROM context_run_manifests m JOIN card_ai_runs r ON r.id=m.run_id WHERE m.queue='card_ai_runs' AND m.manifest #>> '{configuration,tokenBudget,schemaVersion}'='1'
       AND m.created_at>=now()-($6::int * interval '1 hour')
     UNION ALL
     SELECT (${product}||'_prompt_budget_usage:'||m.id)::text,'budget','prompt_'||(u.receipt->>'status'),
       CASE WHEN u.receipt->>'budgetStatus' IN ('exceeded','unverified') THEN 'blocked' ELSE u.receipt->>'budgetStatus' END,
-      m.card_id,m.run_id,m.project_id,m.card_revision,m.manifest #>> '{configuration,principalAgent,agentId}',r.model::text,r.effort::text,u.created_at,NULL::int,m.turn+1,NULL::int,m.id,${product}
+      m.card_id,m.run_id,m.project_id,m.card_revision,COALESCE(m.manifest #>> '{configuration,collaborationAgent,agentId}',m.manifest #>> '{configuration,principalAgent,agentId}'),COALESCE(m.manifest #>> '{configuration,model}',r.model::text),COALESCE(m.manifest #>> '{configuration,effort}',r.effort::text),u.created_at,NULL::int,m.turn+1,NULL::int,m.id,${product}
     FROM prompt_turn_usage u JOIN context_run_manifests m ON m.id=u.manifest_id JOIN card_ai_runs r ON r.id=m.run_id
     WHERE m.queue='card_ai_runs' AND u.receipt->>'status' IN ('observed','partial','unknown') AND u.receipt->>'budgetStatus' IN ('within_limit','exceeded','unverified','unlimited')
       AND u.created_at>=now()-($6::int * interval '1 hour')
@@ -435,22 +452,23 @@ export function contextTransferEventsSql(source:'forge'|'workspace'|'product'){
   const principals=(record:string)=>`LEFT JOIN card_runs execution ON ${record}.queue='card_runs' AND execution.id=${record}.run_id
       LEFT JOIN card_ai_runs prompt ON ${record}.queue='card_ai_runs' AND prompt.id=${record}.run_id`;
   const identity=`execution.agent,COALESCE(execution.input->>'selected_model',prompt.model::text),prompt.effort::text`;
-  return `SELECT (${prefix('compiler')}||m.id)::text,'context-compiler','compiled_manifest','ready',m.card_id,m.run_id,m.project_id,m.card_revision,${identity},m.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+  const manifestIdentity=`COALESCE(execution.agent,m.manifest #>> '{configuration,collaborationAgent,agentId}',m.manifest #>> '{configuration,principalAgent,agentId}'),COALESCE(execution.input->>'selected_model',m.manifest #>> '{configuration,model}',prompt.model::text),COALESCE(m.manifest #>> '{configuration,effort}',prompt.effort::text)`;
+  return `SELECT (${prefix('compiler')}||m.id)::text,'context-compiler','compiled_manifest','ready',m.card_id,m.run_id,m.project_id,m.card_revision,${manifestIdentity},m.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
     FROM context_run_manifests m ${principals('m')} WHERE m.created_at>=${since} AND m.manifest #>> '{configuration,contextCompilation,status}'='ready'
     UNION ALL
     SELECT (${prefix('compactor')}||m.id)::text,'compactor',CASE WHEN m.manifest #> '{configuration,contextCompilation,compactions}' @> '[{"method":"semantic"}]'::jsonb THEN 'semantic_compaction'
       WHEN m.manifest #> '{configuration,contextCompilation,compactions}' @> '[{"method":"lexical"}]'::jsonb THEN 'lexical_compaction'
-      WHEN m.manifest #>> '{configuration,contextCompilation,metrics,originalEligibleEstimatedTokens}' IS DISTINCT FROM m.manifest #>> '{configuration,contextCompilation,metrics,compiledEstimatedTokens}' THEN 'deterministic_compaction' ELSE 'no_compaction' END,'recorded',m.card_id,m.run_id,m.project_id,m.card_revision,${identity},m.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+      WHEN m.manifest #>> '{configuration,contextCompilation,metrics,originalEligibleEstimatedTokens}' IS DISTINCT FROM m.manifest #>> '{configuration,contextCompilation,metrics,compiledEstimatedTokens}' THEN 'deterministic_compaction' ELSE 'no_compaction' END,'recorded',m.card_id,m.run_id,m.project_id,m.card_revision,${manifestIdentity},m.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
     FROM context_run_manifests m ${principals('m')} WHERE m.created_at>=${since} AND m.manifest #>> '{configuration,contextCompilation,status}'='ready' AND m.manifest #>> '{configuration,contextCompilation,metrics,estimator}'='utf8-bytes-upper-bound/1'
       AND m.manifest #>> '{configuration,contextCompilation,metrics,originalEligibleEstimatedTokens}' ~ '^[0-9]{1,9}$' AND m.manifest #>> '{configuration,contextCompilation,metrics,compiledEstimatedTokens}' ~ '^[0-9]{1,9}$'
     UNION ALL
-    SELECT (${prefix('delivery')}||v.id)::text,'context-compiler','adapter_delivery',v.status,m.card_id,m.run_id,m.project_id,m.card_revision,${identity},v.observed_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    SELECT (${prefix('delivery')}||v.id)::text,'context-compiler','adapter_delivery',v.status,m.card_id,m.run_id,m.project_id,m.card_revision,${manifestIdentity},v.observed_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
     FROM context_manifest_verifications v JOIN context_run_manifests m ON m.id=v.manifest_id ${principals('m')} WHERE v.phase='delivered' AND v.observed_at>=${since}
     UNION ALL
     SELECT (${prefix('bridge')}||b.id)::text,'context-bridge',b.phase,COALESCE(b.status,'observed'),b.card_id,b.run_id,b.project_id,b.card_revision,${identity},b.observed_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
     FROM context_bridge_events b ${principals('b')} WHERE b.observed_at>=${since}
     UNION ALL
-    SELECT (${prefix('lexical')}||m.id)::text,'lexical','retrieval_'||(m.manifest #>> '{configuration,knowledgeRetrieval,status}'),m.manifest #>> '{configuration,knowledgeRetrieval,status}',m.card_id,m.run_id,m.project_id,m.card_revision,${identity},m.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    SELECT (${prefix('lexical')}||m.id)::text,'lexical','retrieval_'||(m.manifest #>> '{configuration,knowledgeRetrieval,status}'),m.manifest #>> '{configuration,knowledgeRetrieval,status}',m.card_id,m.run_id,m.project_id,m.card_revision,${manifestIdentity},m.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
     FROM context_run_manifests m ${principals('m')} WHERE m.created_at>=${since} AND m.manifest #>> '{configuration,knowledgeRetrieval,status}' IN ('matched','no_match','insufficient_corpus')`;
 }
 

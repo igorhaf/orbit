@@ -43,3 +43,9 @@ project_context:
     - package.json
     - apps/api/package.json
     - apps/web/package.json
+
+# Optional, actor-requested review handled by the prompt orchestrator.
+prompt_collaboration:
+  reviewers: [forge-reviewer, qa]
+  max_input: 12000
+  max_output: 512

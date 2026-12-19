@@ -1,4 +1,5 @@
 import {runCardPromptExecution} from '../prompts/card-prompt-execution';
+import {reviewCapturedPrompt,selectPromptCollaboration,type PromptCollaborationPlan} from '../prompts/card-prompt-collaboration';
 import {admitCardPrompt,cancelCardPrompt,pendingCardPromptAnswer} from '../prompts/card-prompt-store';
 import {CardPromptQueue,commentPromptRequestKey,commentPromptKeyPrefix,type CommentReply} from '../prompts/card-prompt-queue';
 import {newOperationalMemorySelection,operationalMemorySelection,retrieveOperationalMemory} from '../../execution/operational-memory';
@@ -468,7 +469,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     const identityFor=(id:string)=>executionContextIdentity('card_ai_runs',id,card,currentProject.id,userId,'codex',questionMode?'prompt_question':'prompt');
     const sessionBinding={mode:resume?'resume_same_run':'new_session',requestedSessionHash:resume?.codex_session_id?hashContextText(resume.codex_session_id):null,parentContextFingerprint:contextRecord?.manifest.fingerprint??null};
     const compilationTurn=contextRecord?contextRecord.turn+1:0;
-    const promptConfiguration=(policy?:ReturnType<typeof planCardPrompt>)=>discoveryConfiguration(contextJson({model,effort,multipleAgents,questionMode,writeScope:writeScope??null,projectChecks,source:commentReply?'comment':'description',sessionBinding,...(principal?{principalAgent:principal}:{}),...(policy?{modelRouting:policy.modelRouting,...(policy.tokenBudget?{tokenBudget:policy.tokenBudget}:{})}:{})}),currentProject.id,contextRecord??undefined);
+    const promptConfiguration=(policy?:ReturnType<typeof planCardPrompt>,collaboration?:PromptCollaborationPlan)=>discoveryConfiguration(contextJson({model,effort,multipleAgents,questionMode,writeScope:writeScope??null,projectChecks,source:commentReply?'comment':'description',sessionBinding,...(principal?{principalAgent:principal}:{}),...(collaboration?{promptCollaboration:collaboration}:{}),...(policy?{modelRouting:policy.modelRouting,...(policy.tokenBudget?{tokenBudget:policy.tokenBudget}:{})}:{})}),currentProject.id,contextRecord??undefined);
     const routePrompt=(project:Project,material:string)=>{
       if(!catalog)return undefined;
       try{return planCardPrompt({config:project.config,action,stage:resume?'prompt-resume':initialQuestion?'prompt-question':'prompt',model,catalog,material,writeScope:initialQuestion?[]:writeScope,compilerPolicy,previousRouting:previousRoute,previousAttempts,budgetEnabled:useBudget})}
@@ -487,6 +488,10 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       const activeCard=captured?card:(await this.card(cardId,userId)).card;
       const skillConfig=captured?selectedSkillConfig:await this.db.one<{skills:string[];agent:string|null}>('SELECT skills,agent FROM card_execution_configs WHERE card_id=$1',[cardId]);
       const configured=captured?configuredScope:await this.db.one<{context:{write_scope?:string[]};permissions:string[]}>('SELECT context,permissions FROM card_execution_configs WHERE card_id=$1',[cardId]);
+      const declaredPermissions=stringList(selectedProject.config.permissions,'permissions');
+      const collaboration=multipleAgents&&!commentReply&&principal&&catalog&&useBudget&&String(orbitContextRuntime)==='dev'
+        ? (await selectPromptCollaboration(this.projectRegistry,selectedProject,principal.agentId,configured?.permissions??(declaredPermissions.length?declaredPermissions:['filesystem.read','process.execute'])))?.plan
+        : undefined;
       if(principal?.agentId){
         const verified=await resolvePrincipal(selectedProject,activeCard,skillConfig?.agent,configured?.permissions,{runId:resume?.id??'pending',projectId:currentProject.id,agent:principal.agentId,cardRevision:card.card_revision});
         if(verified.policyHash!==principal.policyHash||verified.documentHash!==principal.documentHash)throw new Error('O agente principal ou sua política mudou durante a preparação.');
@@ -549,10 +554,10 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         const metadata=compilationMetadata(compilation);
         if(bridgePolicy===undefined)bridgePolicy=contextBridgePolicyFromHost(metadata,undefined,retrieval?{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}:undefined);
         if(bridgePolicy&&hashContextValue(contextBridgePolicyFromHost(metadata,bridgePolicy.knowledge?process.env:{...process.env,ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED:'0'},retrieval?{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}:undefined))!==hashContextValue(bridgePolicy))throw new Error('A política do Bridge mudou durante a execução.');
-        return {sources:completeSources,configuration:bridgeConfiguration({...promptConfiguration(routePrompt(selectedProject,compilation.text)),contextCompilation:metadata,...(memory?{operationalMemory:memory.metadata}:{}),...(retrieval?{knowledgeRetrieval:{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}}:{})},bridgePolicy),assemblyPolicy:compilerPolicy.id,prompt:compilation.text};
+        return {sources:completeSources,configuration:bridgeConfiguration({...promptConfiguration(routePrompt(selectedProject,compilation.text),collaboration),contextCompilation:metadata,...(memory?{operationalMemory:memory.metadata}:{}),...(retrieval?{knowledgeRetrieval:{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}}:{})},bridgePolicy),assemblyPolicy:compilerPolicy.id,prompt:compilation.text};
       }
       if(bridgePolicy===undefined)bridgePolicy=contextBridgePolicyFromHost(undefined);
-      return {sources:await agentKnowledgeSources(sources),configuration:promptConfiguration(routePrompt(selectedProject,prompt)),assemblyPolicy:'orbit-prompt-sessions/1',prompt};
+      return {sources:await agentKnowledgeSources(sources),configuration:promptConfiguration(routePrompt(selectedProject,prompt),collaboration),assemblyPolicy:'orbit-prompt-sessions/1',prompt};
     };
     let preparedContext:Awaited<ReturnType<typeof collectContext>>|undefined;
     if(traceEnabled){
@@ -606,6 +611,9 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         preparePrompt:continued=>{continuing=continued;prompt=compilerPolicy?preparedContext!.prompt:redact(makePrompt());return prompt;},
         setPrompt:value=>{prompt=value;}},
       usageTracking:()=>cardPromptUsageTracking(this.db,contextRecord),
+      collaborate:catalog&&this.projectRegistry?stage=>reviewCapturedPrompt({...stage,db:this.db,repository:contextRepository,projects:this.projectRegistry!,
+        card:{...card,instruction:additional,checklist:checklistPrompt},readCard:async()=> (await this.card(cardId,userId)).card,
+        catalog,model:model as string,workerId:this.workerId,localPath,checkoutRequest,codex:this.codex}):undefined,
     }).catch(error=>console.error('Não foi possível finalizar a execução de prompt.',error));
     return {id:run.id,project_id:currentProject.id,model,effort,multiple_agents:multipleAgents,status:'queued' as const};
   }

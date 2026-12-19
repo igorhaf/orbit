@@ -276,8 +276,8 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-          "line": 171,
-          "sha256": "a23b48866de6971a732b74d63877f9c31997a4a2e5c841607259a97bf5e66d7b"
+          "line": 172,
+          "sha256": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
@@ -292,7 +292,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 80,
-          "sha256": "607f9cad177ab5bfeeb8e433772be111c94c970e83725b603602eb3d3afb3879"
+          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
         }
       ]
     },
@@ -307,12 +307,12 @@
         {
           "path": "packages/orbit-core/src/orbit-architecture-prompt.ts",
           "line": 87,
-          "sha256": "7efc9692ceec462eec4d733c7d29ec342f11cb2222f4247e4e64e0d7b605371c"
+          "sha256": "ac2e51acf9c87a34adeacea50762bb923610f4fce51598e1325b6715278463da"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-          "line": 172,
-          "sha256": "a23b48866de6971a732b74d63877f9c31997a4a2e5c841607259a97bf5e66d7b"
+          "line": 173,
+          "sha256": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
@@ -340,13 +340,13 @@
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
-          "line": 79,
-          "sha256": "0a5cc8d1d051c87c54b198a504a0dd916b4047f475888108bf7d14af2a8f4571"
+          "line": 80,
+          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
-          "line": 118,
-          "sha256": "0a5cc8d1d051c87c54b198a504a0dd916b4047f475888108bf7d14af2a8f4571"
+          "line": 119,
+          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd"
         }
       ]
     }

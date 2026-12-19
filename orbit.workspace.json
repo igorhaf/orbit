@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.197",
+      "version": "1.19.204",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -1978,7 +1978,7 @@
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.4.160",
+      "version": "1.4.161",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",
@@ -2815,7 +2815,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.40",
+      "version": "1.0.41",
       "files": [
         {
           "source": "src/contract.ts",
@@ -2870,7 +2870,7 @@
     {
       "id": "@orbit/prompts-source",
       "path": "packages/orbit-prompts",
-      "version": "1.0.30",
+      "version": "1.0.34",
       "files": [
         {
           "source": "src/prompts.plugin.ts",
@@ -2966,6 +2966,20 @@
         {
           "source": "src/card-prompt-store.ts",
           "target": "apps/api/src/plugins/prompts/card-prompt-store.ts"
+        },
+        {
+          "source": "src/card-prompt-collaboration.ts",
+          "target": "apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "src/card-prompt-collaboration.spec.ts",
+          "target": "apps/api/src/plugins/prompts/card-prompt-collaboration.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
         },
         {
           "source": "src/operational-agents.ts",
@@ -7046,6 +7060,161 @@
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.spec.ts",
           "sha256": "60f65d90c563cf75e439663870b7726d749a6cf69d4c30a5a8037cfd3dcae478"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "reason": "A separação Forge agregador e Workspace gateway autenticado permanece. O contrato de telemetria compartilhado identifica a etapa de revisor registrado, o agente efetivo e o consumo correspondente.",
+      "recordedAt": "2026-12-19T06:53:38.736744+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Agregador Forge",
+          "sha256": "75a2aa6fec0cb9035d9a9c522adb58cb4e1e83a09f0e04719d137f510e2ec8c7"
+        },
+        {
+          "runtime": "prod",
+          "role": "Gateway Workspace autenticado",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/architecture-observability.ts",
+          "sha256": "75a2aa6fec0cb9035d9a9c522adb58cb4e1e83a09f0e04719d137f510e2ec8c7"
+        },
+        {
+          "path": "workspace/app/apps/api/src/architecture-observability.ts",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        },
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
+        },
+        {
+          "path": "packages/orbit-observability/src/product-native-observability.ts",
+          "sha256": "36f683ecee41860518ac84861769ff821d64f2253f5808a102511120aa7c6854"
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+          "sha256": "7b1f5b9ada6daf7cd7bb91fd8294af1d2b2cf2cabef7a63e08990807cdfa2cc0"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-observations.ts",
+          "sha256": "31aed491ca9486d1a77c2db96ad28e3592ba0f196c859e046c96de280be97333"
+        },
+        {
+          "path": "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql",
+          "sha256": "448b069e5f88e0ce3533476359b921a83ad7f70dc9abe3ec614784b84e4cf6a3"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "sha256": "cc60d4da2743908fa22529734b2bb0d3165e0ceaf6bfe98e66359948779149ef"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+      "reason": "A fachada Forge captura o plano de colaboração registrado e fornece a porta opcional ao executor compartilhado. Workspace coordena remotamente; Rumo e Gastro conservam sua composição, autorização e ativação próprias.",
+      "recordedAt": "2026-12-19T06:53:38.736744+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Execução técnica local, autorun e impacto histórico",
+          "sha256": "93442d2ffae96571103b53e7b8abeb14d93a951c1a11855865956edc5be03d3f"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Assistência local com trabalhadores desativados por configuração",
+          "sha256": "a261ff3316e8de081a76af2c7b8c7dc2792af2eac7dbecd69ae3e7eef5cde257"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação e vínculo de projeto, autorun remoto",
+          "sha256": "4f0e21250fe9771f61a1209dbf24786c27468bdbd89b1e236c243676b803e4f1"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Assistência local sem autorun",
+          "sha256": "ffff35064b6d66b8b992a3d56136ffc989e2c402101498d675030ed590eb03d2"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "93442d2ffae96571103b53e7b8abeb14d93a951c1a11855865956edc5be03d3f"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "a261ff3316e8de081a76af2c7b8c7dc2792af2eac7dbecd69ae3e7eef5cde257"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "4f0e21250fe9771f61a1209dbf24786c27468bdbd89b1e236c243676b803e4f1"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "ffff35064b6d66b8b992a3d56136ffc989e2c402101498d675030ed590eb03d2"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-store.ts",
+          "sha256": "87e0bcc82f237a197815b9eff3eaf50d4928f4ac47cc849cbcd4d499a28a83b4"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-execution.spec.ts",
+          "sha256": "60f65d90c563cf75e439663870b7726d749a6cf69d4c30a5a8037cfd3dcae478"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "sha256": "cc60d4da2743908fa22529734b2bb0d3165e0ceaf6bfe98e66359948779149ef"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/token-budget.ts",
+          "sha256": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/codex-ide/transport.ts",
+      "reason": "Forge usa transporte local Codex app-server com colaboração nativa desativada por argumentos gerenciados; Workspace permanece cliente privado do Forge.",
+      "recordedAt": "2026-12-19T06:53:38.736744+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "5a43b0aaf8e8f4afb93bd6f733ad1c53db8c1a70460c55c79ed654effa81886b",
+          "role": "Transporte local Codex app-server"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "ffb0b20458828a0a81cb5e900324670fb620e453cfe38d07b358e3125f2deb2b",
+          "role": "Cliente privado do Forge"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+          "sha256": "59bfec837b5b04056f1c17aa0e991157db1256a1a4d71d438d396f5604bf57ee"
+        },
+        {
+          "path": "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
+          "sha256": "2aa27932f4d5a6b7c45cf63ff00c7bcc484c8f92f05e55731dc9cb0168bdedc4"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+          "sha256": "d41ef0a18a20da0378a32c39247f70d0775f40ef38452bfbb70f2f3c663a01f4"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+          "sha256": "5a43b0aaf8e8f4afb93bd6f733ad1c53db8c1a70460c55c79ed654effa81886b"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/codex-ide/transport.ts",
+          "sha256": "ffb0b20458828a0a81cb5e900324670fb620e453cfe38d07b358e3125f2deb2b"
         }
       ]
     }

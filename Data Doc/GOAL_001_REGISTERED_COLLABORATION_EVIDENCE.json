@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T06:53:38.736744+00:00",
+  "baseline": "14a29844677513f23df9974b0d0507d23c65172f",
+  "versions": {
+    "@orbit/core-source": "1.19.204",
+    "@orbit/ui-source": "1.4.161",
+    "@orbit/cards-source": "1.2.21",
+    "@orbit/observability-source": "1.0.41",
+    "@orbit/prompts-source": "1.0.34"
+  },
+  "implementation": [
+    "Colaboração opcional explícita no Forge, desativada por padrão. O agente principal termina antes da revisão registrada e distinta, autorizada para review-code. A etapa tem manifestação própria, orçamento cumulativo, catálogo de modelos e validação de hashes do cadastro, regras e documentos.",
+    "O host Forge oferece a porta opcional ao executor compartilhado. Workspace coordena remotamente e Rumo/Gastro preservam as políticas locais.",
+    "Revisor textual consultivo com escopo somente leitura, sem sessão compartilhada, sem ferramentas nativas ou autoridade de alterar o resultado principal. A execução gerenciada desativa multi_agent e multi_agent_v2; o trabalho direto de desenvolvimento conserva suas próprias diretrizes.",
+    "O OAM distingue admissão, término e omissão do colaborador e atribui cada evento ao agente, modelo e esforço da etapa. A memória operacional continua selecionando o manifesto principal."
+  ],
+  "validation": {
+    "coreGate": "passed",
+    "coreUnit": {
+      "passed": 574,
+      "failed": 0,
+      "skipped": 4
+    },
+    "hostContractPassed": 9,
+    "focused": {
+      "passed": 60,
+      "failed": 0,
+      "skipped": 2
+    },
+    "rumoPolicy": {
+      "passed": 12,
+      "failed": 0
+    },
+    "targetedLint": "passed",
+    "apiTypechecks": [
+      "dev",
+      "prod",
+      "rumo",
+      "gastro-oceanica"
+    ],
+    "webTypechecks": [
+      "dev",
+      "prod",
+      "rumo",
+      "gastro-oceanica"
+    ],
+    "postgresql": {
+      "database": "PostgreSQL 18 disposable socket, actual schema and lease",
+      "provider": "synthetic",
+      "scenarios": [
+        {
+          "scenario": "success",
+          "providerCalls": 2,
+          "order": [
+            "principal:start",
+            "principal:end",
+            "review:start",
+            "review:end"
+          ],
+          "manifests": 2,
+          "usageReceipts": 2,
+          "collaborationEvents": [
+            {
+              "phase": "collaborator_admitted",
+              "status": "recorded",
+              "agent": "reviewer"
+            },
+            {
+              "phase": "collaborator_finished",
+              "status": "success",
+              "agent": "reviewer"
+            }
+          ],
+          "primaryStatus": "success"
+        },
+        {
+          "scenario": "opt-out",
+          "providerCalls": 1,
+          "order": [
+            "principal:start",
+            "principal:end"
+          ],
+          "manifests": 1,
+          "usageReceipts": 1,
+          "collaborationEvents": [],
+          "primaryStatus": "success"
+        },
+        {
+          "scenario": "budget-denied",
+          "providerCalls": 1,
+          "order": [
+            "principal:start",
+            "principal:end"
+          ],
+          "manifests": 1,
+          "usageReceipts": 1,
+          "collaborationEvents": [
+            {
+              "phase": "collaborator_skipped",
+              "status": "unavailable",
+              "agent": "reviewer"
+            }
+          ],
+          "primaryStatus": "success"
+        },
+        {
+          "scenario": "agent-drift",
+          "providerCalls": 1,
+          "order": [
+            "principal:start",
+            "principal:end"
+          ],
+          "manifests": 1,
+          "usageReceipts": 1,
+          "collaborationEvents": [
+            {
+              "phase": "collaborator_skipped",
+              "status": "unavailable",
+              "agent": "reviewer"
+            }
+          ],
+          "primaryStatus": "success"
+        },
+        {
+          "scenario": "unmeasured-primary",
+          "providerCalls": 1,
+          "order": [
+            "principal:start",
+            "principal:end"
+          ],
+          "manifests": 1,
+          "usageReceipts": 0,
+          "collaborationEvents": [
+            {
+              "phase": "collaborator_skipped",
+              "status": "unavailable",
+              "agent": "reviewer"
+            }
+          ],
+          "primaryStatus": "success"
+        }
+      ]
+    },
+    "codexCli": "0.175.0: multi_agent e multi_agent_v2 false em configuração gerenciada",
+    "priorCI": {
+      "commit": "14a29844677513f23df9974b0d0507d23c65172f",
+      "run": 50453644924,
+      "passedSteps": 39
+    },
+    "dsr": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "readOnly": true,
+      "written": false,
+      "authority": "approved",
+      "desiredSource": "GOAL - 001; sucessão da especificação aprovada V22, com revisão sequencial registrada e porta opcional Forge.",
+      "psrGit": {
+        "head": "14a29844677513f23df9974b0d0507d23c65172f",
+        "branch": "main",
+        "workingTreeChangeCount": 133
+      },
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "independentDesiredState": true,
+      "psrStatus": "WARN",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "runtimeHealth": {
+        "status": "aligned",
+        "scope": [
+          "dev",
+          "prod",
+          "gastro-oceanica",
+          "rumo"
+        ],
+        "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+      },
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-19T06:54:14.269Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T06:54:14.269Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T06:54:14.269Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T06:54:14.269Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T06:54:14.269Z"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "actions": [],
+      "actionOrder": [],
+      "actionGraphStatus": "ACYCLIC",
+      "limitations": [
+        "live-state-not-fully-verified",
+        "catalog-excludes-hidden-plugins",
+        "automatic-actions-require-a-verified-write-plan",
+        "other-actions-require-independent-review"
+      ]
+    },
+    "architectureInventory": {
+      "cycleGate": "passed",
+      "boundaryGate": "passed",
+      "projectionFlows": 25
+    },
+    "sharedProjection": {
+      "ok": true,
+      "coreVersion": "1.19.204"
+    },
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "observedAt": "2026-12-19T06:54:08.940Z",
+        "fingerprint": "75b1e06a58f8082bc29e17a29c69ccf8debe65ea4234703915073279caac0801",
+        "plugins": 63,
+        "active": 45,
+        "recordKinds": 18,
+        "actions": 73,
+        "reviewedRules": 23,
+        "staleRules": 0,
+        "overviewBytes": 57322,
+        "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "prod",
+        "observedAt": "2026-12-19T06:54:09.462Z",
+        "fingerprint": "d5cdb5558eaf168de69451eb17f7a867c7d1362f3649797a963a18b624872f3d",
+        "plugins": 36,
+        "active": 36,
+        "recordKinds": 18,
+        "actions": 12,
+        "reviewedRules": 23,
+        "staleRules": 0,
+        "overviewBytes": 41776,
+        "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "rumo",
+        "observedAt": "2026-12-19T06:54:09.927Z",
+        "fingerprint": "73b8481e6f58758ffa921c60312fbc116cf64c096372aebaa1b8ee1494c965c1",
+        "plugins": 37,
+        "active": 37,
+        "recordKinds": 18,
+        "actions": 2,
+        "reviewedRules": 14,
+        "staleRules": 0,
+        "overviewBytes": 32366,
+        "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "observedAt": "2026-12-19T06:54:10.285Z",
+        "fingerprint": "0e852776aecd9303fb42c0b3fb7d67a8a3686a73459ba4a529796eb9a61c3632",
+        "plugins": 31,
+        "active": 31,
+        "recordKinds": 35,
+        "actions": 1,
+        "reviewedRules": 8,
+        "staleRules": 0,
+        "overviewBytes": 36905,
+        "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+        "reused": false
+      }
+    ]
+  },
+  "corrections": [
+    "Dependência opcional do host removida do executor compartilhado; scaffold regenerado; regra canônica context.write_scope restaurada; hash de revisão documental do Rumo atualizado sem alterar as sete linhas aprovadas; testes de heartbeat e fixtures Git temporárias corrigidos."
+  ],
+  "limitations": [
+    "O PostgreSQL e as consultas do OAM são reais em fixture descartável; provedor simulado. Nenhum consumo real de tokens externos medido.",
+    "Quatro casos evitaram uma chamada adicional ao revisor por decisão determinística. A economia efetiva depende da distribuição de demandas e do consumo real.",
+    "Homologação de provedor externo e MCP histórico, composição e admissão compartilhadas remanescentes e atribuição de recursos por operação continuam pendentes."
+  ],
+  "sources": [
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "sha256": "cc60d4da2743908fa22529734b2bb0d3165e0ceaf6bfe98e66359948779149ef"
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-collaboration.spec.ts",
+      "sha256": "2775ed05cc6ba33a634d77555e8f79e3438f72eb3cf4df4c11cd07a58d79cf30"
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+      "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+      "sha256": "d41ef0a18a20da0378a32c39247f70d0775f40ef38452bfbb70f2f3c663a01f4"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "sha256": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/token-budget.ts",
+      "sha256": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-runtime.ts",
+      "sha256": "fde6452cde8088a97499956b8fa8de353c666078e75058ccb3872c400c670b80"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "sha256": "93442d2ffae96571103b53e7b8abeb14d93a951c1a11855865956edc5be03d3f"
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+      "sha256": "5a43b0aaf8e8f4afb93bd6f733ad1c53db8c1a70460c55c79ed654effa81886b"
+    },
+    {
+      "path": "packages/orbit-ui/plugins/ai/card-ai.tsx",
+      "sha256": "a3eaec4783f571636da61a268076382725444812b3eea449ade8386f6334f490"
+    }
+  ]
+}

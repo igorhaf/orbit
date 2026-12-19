@@ -17,7 +17,7 @@ import {runManagedProcess} from '../../execution/managed-process';
 import { prepareOrbitCodexHome } from '../../codex-home';
 import { orbitArchitecturePrompt, orbitContextRuntime } from '../../orbit-architecture';
 import {assistanceArchitecturePolicy,type AssistancePolicyScope} from '../../orbit-architecture-prompt';
-import { aiCodeAssistanceUnavailableMessage, assertAiTextAssistanceExecution, assertAiTextAssistanceOnly, canUseAiCodeDevelopment, canExecuteCodeLocally, codexCodeExecutionToolArgs, filterAiTextAssistanceOutput } from '../../execution/runtime-code-policy';
+import { aiCodeAssistanceUnavailableMessage, assertAiTextAssistanceExecution, assertAiTextAssistanceOnly, canUseAiCodeDevelopment, canExecuteCodeLocally, codexCodeExecutionToolArgs, filterAiTextAssistanceOutput, managedCodexAgentArgs } from '../../execution/runtime-code-policy';
 import { captureFileScope } from '../../execution/file-scope';
 import {runProjectChecks} from '../../execution/project-checks';
 import {redact} from '../../execution/security';
@@ -57,11 +57,12 @@ export function parseCodexProviderUsage(line:string):CodexProviderUsage|null {
     return usage?{inputTokens:usage.input,cachedInputTokens:usage.cachedInput,outputTokens:usage.output,totalTokens:usage.total}:null;
   } catch {return null}
 }
-export const UNTRUSTED_TEXT_TOOL_ARGS=['--disable','shell_tool','--disable','unified_exec','--disable','code_mode','--disable','code_mode_host'] as const;
+export const UNTRUSTED_TEXT_TOOL_ARGS=['--disable','shell_tool','--disable','unified_exec','--disable','code_mode','--disable','code_mode_tool_search','--disable','code_mode_host'] as const;
 export type InteractiveThreadUsage=UsageCounts&{reasoningOutput:number;cacheWriteInput:number|null};
 export type AssistanceBudgetReceipt={schemaVersion:1;stage:'assist-text'|'assist-untrusted-text'|'interactive-planning';estimator:'utf8-text-bytes-upper-bound/1'|'utf8-visible-planning-context/1';policy:Omit<ReturnType<typeof assistanceArchitecturePolicy>,'text'>;inputEstimate:number;outputReserve:number;imageBytes:number;state:'planned'|'finished'|'rejected_before_dispatch';usage:ExecutionUsage|null;interactive?:{threadReference:string;turnReference:string|null;providerTotal:InteractiveThreadUsage|null;observedReasoningOutput:number|null;observedCacheWriteInput:number|null}};
 export type AiActivityEvent=AiActivityContext&{id:string;status:'running'|'success'|'error';updatedAt:string;content?:string|null;providerUsage?:CodexProviderUsage|null;budgetReceipt?:AssistanceBudgetReceipt};
 export const codexErrorMessage=(detail:string) => {
+  if (detail === 'A execução perdeu a autorização antes do despacho ao Codex.') return detail;
   if (/Canal MCP|catálogo MCP|Context Bridge Codex|reserva de contexto compilada|Orçamento MCP|Entrypoint MCP/.test(detail)) return 'O vínculo MCP da execução está indisponível ou não autorizado.';
   if (/ENOENT/.test(detail)) return 'O executável local do Codex não foi encontrado. Configure CODEX_BIN no servidor.';
   if (/mountinfo path is not absolute/i.test(detail)) return 'O Codex CLI instalado tem uma falha no sandbox Linux (mountinfo path is not absolute). Atualize o CODEX_BIN para uma versão estável posterior à correção e reinicie a API.';
@@ -101,7 +102,7 @@ export class CodexAiService {
   private async loadModelCatalog():Promise<CodexModelOption[]>{
     const home=await this.codexHome();
     return new Promise<CodexModelOption[]>((resolve,reject)=>{
-      const args=['app-server','-c','approval_policy="never"','-c','sandbox_mode="read-only"','-c','mcp_servers={}'];
+      const args=['app-server',...managedCodexAgentArgs,'-c','approval_policy="never"','-c','sandbox_mode="read-only"','-c','mcp_servers={}'];
       let child:ChildProcessWithoutNullStreams;
       try{child=spawn(process.env.CODEX_BIN||'codex',args,{env:isolatedProcessEnvironment(home),stdio:'pipe'})}catch(error){reject(error);return}
       let settled=false,sequence=0;
@@ -196,7 +197,7 @@ export class CodexAiService {
       const progress:Progress|undefined=onDelta?(message,output)=>{if(output&&message)onDelta(message)}:undefined;
       const activeTracker=tracker;
       const observe=(event:unknown)=>{activeTracker.consume(event);return activeTracker.receipt().budgetStatus!=='exceeded';};
-      const result=await this.run(instruction,process.cwd(),model,effort,progress,undefined,undefined,undefined,'planning',images,false,undefined,instruction,untrusted,undefined,observe,undefined,architecturePolicy);
+      const result=await this.run(instruction,process.cwd(),model,effort,progress,undefined,undefined,undefined,'planning',images,undefined,instruction,untrusted,undefined,observe,undefined,architecturePolicy);
       const usage=tracker.receipt();
       if(usage.budgetStatus==='exceeded'||usage.budgetStatus==='unverified')throw new HttpException('Orçamento de IA requer intervenção: '+usage.budgetStatus,409);
       const output=filterAiTextAssistanceOutput(orbitContextRuntime,typeof result==='string'?result:result.output);
@@ -204,7 +205,7 @@ export class CodexAiService {
       await record('success',output);return output;
     }catch(error){if(tracker)budgetReceipt.state='finished';await record('error');throw error}
   }
-  async execute(instruction: string, projectPath: string, model: string, effort: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[], writeScope?:string[], projectChecks:string[][]=[], allowQuestions=false, multiAgents=false, contextDelivery?:ContextDeliveryContract,contextBridge?:ContextBridgeExecutorHandle,usageTracking?:PromptUsageTracking): Promise<CodexExecution> {
+  async execute(instruction: string, projectPath: string, model: string, effort: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[], writeScope?:string[], projectChecks:string[][]=[], allowQuestions=false, multipleAgents=false, contextDelivery?:ContextDeliveryContract,contextBridge?:ContextBridgeExecutorHandle,usageTracking?:PromptUsageTracking,registeredReview=false): Promise<CodexExecution> {
     assertAiTextAssistanceOnly(orbitContextRuntime,instruction);
     const codeDevelopmentAllowed=canUseAiCodeDevelopment(orbitContextRuntime);
     // Product APIs may retain legacy card settings, but assistive-only runtimes
@@ -220,6 +221,7 @@ export class CodexAiService {
     }:progress;
     if(contextBridge&&(!contextBridge.codexMcp||!canExecuteCodeLocally(orbitContextRuntime)||currentIsolatedExecution()))throw new HttpException('Context Bridge Codex não homologado para esta execução.',409);
     const lease=currentWorkspaceWriteLease();
+    if(registeredReview&&(!canExecuteCodeLocally(orbitContextRuntime)||!lease||executionMode!=='planning'||sessionId||images.length||writeScope!==undefined||projectChecks.length||contextBridge||multipleAgents||!contextDelivery||!usageTracking))throw new HttpException('Revisão colaborativa exige uma etapa autorizada, textual e independente.',409);
     if((contextBridge||effectiveExecutionMode!=='planning'||effectiveWriteScope!==undefined||effectiveProjectChecks.length)&&!lease)throw new HttpException('Execução mutável sem proteção compartilhada do workspace.',409);
     await lease?.assertActive();
     await assertIsolatedExecutionRoot(projectPath);
@@ -231,7 +233,7 @@ export class CodexAiService {
     try{
       const scoped=scopedPromptInstruction(instruction,effectiveWriteScope);
       if(plan&&Buffer.byteLength(scoped,'utf8')>plan.inputEstimate)throw new HttpException('O material do prompt excede a estimativa autorizada.',409);
-      const result=await this.run(scoped, projectPath, model, effort, guardedProgress, sessionId, onSessionId, onHeartbeat, effectiveExecutionMode, images, multiAgents,contextDelivery,instruction,false,undefined,observe,contextBridge);
+      const result=await this.run(scoped, projectPath, model, effort, guardedProgress, sessionId, onSessionId, onHeartbeat, effectiveExecutionMode, images, contextDelivery,instruction,registeredReview,undefined,observe,contextBridge);
       const usage=tracker?.receipt();
       if(usage?.budgetStatus==='exceeded'||usage?.budgetStatus==='unverified')throw new HttpException('Orçamento de IA requer intervenção: '+usage.budgetStatus,409);
       if(verify)await verify();
@@ -242,6 +244,7 @@ export class CodexAiService {
       }
       if(verify)await verify();
       const resultObject=typeof result==='string'?{output:result,sessionId:sessionId||null,fileChanges:[],activities:[]}:result;
+      if(registeredReview&&(resultObject.fileChanges.length||resultObject.activities.length))throw new HttpException('A revisão colaborativa retornou operações fora do contrato textual.',409);
       if(!codeDevelopmentAllowed&&(resultObject.fileChanges.length||resultObject.activities.length))throw new HttpException({code:'ai_code_development_unavailable',message:aiCodeAssistanceUnavailableMessage()},403);
       const safeOutput=filterAiTextAssistanceOutput(orbitContextRuntime,resultObject.output);
       if(!codeDevelopmentAllowed&&progress)progress(safeOutput,true,true);
@@ -278,7 +281,7 @@ export class CodexAiService {
     } catch { return null; }
     return null;
   }
-  private async run(instruction: string, workingDirectory: string, model?: string, effort?: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[], multiAgents=false,contextDelivery?:ContextDeliveryContract,compiledInstruction=instruction,disableExecutionTools=false,onUsage?:(usage:CodexProviderUsage)=>void,onBudgetEvent?:(event:unknown)=>boolean,contextBridge?:ContextBridgeExecutorHandle,architecturePolicy=orbitArchitecturePrompt): Promise<string|CodexExecution> {
+  private async run(instruction: string, workingDirectory: string, model?: string, effort?: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[],contextDelivery?:ContextDeliveryContract,compiledInstruction=instruction,disableExecutionTools=false,onUsage?:(usage:CodexProviderUsage)=>void,onBudgetEvent?:(event:unknown)=>boolean,contextBridge?:ContextBridgeExecutorHandle,architecturePolicy=orbitArchitecturePrompt): Promise<string|CodexExecution> {
     if(!this.available())throw new HttpException('O plugin de IA está desativado.',409);
     await assertIsolatedExecutionRoot(workingDirectory);
     const codexHome = await this.codexHome();
@@ -303,14 +306,15 @@ export class CodexAiService {
         await writeFile(imagePath,image.data,{mode:0o600});imageFiles.push(imagePath);
       }
       const envelope=contextDelivery?instruction:`${architecturePolicy}\n\n${instruction}`;
-      if(contextDelivery){const receipt=prepareContextDelivery(compiledInstruction,envelope,contextDelivery);await contextDelivery.onDelivery?.(receipt);}
       const releaseExecution=await acquireCodexExecutionSlot();
       let mcp:Awaited<ReturnType<typeof prepareCodexContextBridge>>|undefined;
       try{
+        if(onHeartbeat&&await onHeartbeat()===false)throw new Error('A execução perdeu a autorização antes do despacho ao Codex.');
         if(contextBridge)mcp=await prepareCodexContextBridge(contextBridge,contextDelivery,undefined,()=>progress?.('Context Bridge: catálogo MCP autorizado e consultado.'));
+        if(contextDelivery){const receipt=prepareContextDelivery(compiledInstruction,envelope,contextDelivery);await contextDelivery.onDelivery?.(receipt);}
         await new Promise<void>((resolve, reject) => {
         const executionPolicy = currentIsolatedExecution() ? isolatedCodexPolicy(executionMode!=='planning') : executionMode === 'planning' ? ['--sandbox', 'read-only'] : ['--dangerously-bypass-approvals-and-sandbox'];
-        const agentOptions=[...(mcp?['--disable','plugins','--ignore-user-config','-c',mcp.config]:[]),...codexCodeExecutionToolArgs(orbitContextRuntime),...(disableExecutionTools?UNTRUSTED_TEXT_TOOL_ARGS:[]),...(multiAgents?['--enable','multi_agent']:[])];
+        const agentOptions=[...managedCodexAgentArgs,...(mcp?['--disable','plugins','--ignore-user-config','-c',mcp.config]:disableExecutionTools?['--disable','plugins','--ignore-user-config','-c','mcp_servers={}','-c','web_search="disabled"']:[]),...codexCodeExecutionToolArgs(orbitContextRuntime),...(disableExecutionTools?UNTRUSTED_TEXT_TOOL_ARGS:[])];
         const command = sessionId
           ? ['exec', ...agentOptions, '-C', workingDirectory, ...executionPolicy, '--skip-git-repo-check', 'resume', sessionId, ...(model ? ['--model', model] : []), ...(effort ? ['-c', `model_reasoning_effort=${JSON.stringify(effort)}`] : [])]
           : ['exec', ...agentOptions, ...executionPolicy, '--skip-git-repo-check', ...(model ? ['--model', model] : []), ...(effort ? ['-c', `model_reasoning_effort=${JSON.stringify(effort)}`] : []), '-C', workingDirectory];
@@ -442,7 +446,7 @@ export class CodexAiService {
       const detail = error instanceof Error ? error.message : '';
       if (sessionId && !onBudgetEvent && !contextBridge && /(?:no (?:saved )?(?:session|conversation|thread|rollout)|(?:session|conversation|thread|rollout).*(?:not found|does not exist|could not be found)|could not find (?:the )?(?:session|conversation|thread|rollout))/i.test(detail)) {
         progress?.('A sessão anterior não está disponível neste armazenamento; iniciando uma nova sessão.');
-        return await this.run(instruction, workingDirectory, model, effort, progress, null, onSessionId, onHeartbeat, executionMode, images, multiAgents, contextDelivery, compiledInstruction, disableExecutionTools, onUsage,undefined,undefined,architecturePolicy);
+        return await this.run(instruction, workingDirectory, model, effort, progress, null, onSessionId, onHeartbeat, executionMode, images, contextDelivery, compiledInstruction, disableExecutionTools, onUsage,undefined,undefined,architecturePolicy);
       }
       console.error('[CodexAi] Execução falhou.',redact(detail));
       await sessionPersistence;

@@ -35,6 +35,7 @@ export async function retrieveOperationalMemory(db:Pick<Db,'query'>,scope:Contex
     FROM terminal t JOIN LATERAL (
       SELECT m.* FROM context_run_manifests m WHERE m.queue=t.queue AND m.run_id=t.id AND m.card_id=$1 AND m.actor_id=$2
         AND m.project_id=$3 AND m.workspace_id=$4 AND m.card_revision=t.card_revision AND m.runtime_id=$7 AND m.created_at<=$6
+        AND m.manifest #>> '{configuration,collaborationAgent,strategy}' IS DISTINCT FROM 'registered_review'
       ORDER BY m.turn DESC LIMIT 1
     ) m ON true
     WHERE t.id::text<>$8 ORDER BY t.finished_at DESC,t.id DESC LIMIT $9`,[scope.cardId,scope.actorId,scope.projectId,scope.workspaceId,scope.cardRevision,selection.cutoff,scope.runtimeId,scope.runId,memoryLimit]);

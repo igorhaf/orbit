@@ -14,5 +14,5 @@ export function promptRunMultipleAgents(
 ): boolean {
   if (resume !== undefined) return resume.multiple_agents === true;
   if (commentReply !== undefined) return false;
-  return body.multiple_agents !== false;
+  return body.multiple_agents === true;
 }

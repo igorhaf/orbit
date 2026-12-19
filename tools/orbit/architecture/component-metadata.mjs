@@ -56,6 +56,7 @@ export const componentMetadata = [
  ['compactor','cc','Reduzir contexto preservando regras obrigatórias.','Blocos e orçamento','Contexto reduzido e métricas'],
  ['orchestrator','forge','Coordenar ciclo autorizado de execução e recuperação.','Card, contexto e políticas','Execução, estado e resultados'],
  ['prompt_engine','plugins','Gerenciar prompts e sessões com políticas do produto.','Instruções, contexto e modelo','Respostas, estados e eventos'],
+ ['registered_collaboration','orchestrator','Convocar um revisor registrado após a execução principal, com autoridade e orçamento verificados.','Política, manifesto principal e resultado','Revisão consultiva, manifesto e consumo próprios'],
  ['delivery','forge','Conduzir etapas de entrega e evidências.','Demanda, execução e checks','Resultado da entrega'],
  ['codex','orchestrator','Comunicar execução entre Forge e ambiente Codex.','Instruções, escopo e sessão','Eventos, respostas e resultados'],
  ['tools','orchestrator','Executar ferramentas locais conforme autorização.','Ferramenta, argumentos e escopo','Resultado estruturado e estado'],
@@ -189,6 +190,7 @@ export const contractReferences = {
  controlled_recovery:['packages/orbit-core/src/execution/execution-recovery.ts','packages/orbit-core/src/execution/execution.service.ts','packages/orbit-core/src/execution/execution-decision.ts','packages/orbit-core/src/execution/forge-run-contract.ts','packages/orbit-observability/src/contract.ts'],
  budget:['packages/orbit-core/src/execution/token-budget.ts'],
  prompt_engine:['packages/orbit-prompts/src/operational-agents.ts','packages/orbit-prompts/src/card-prompt-queue.ts','packages/orbit-prompts/src/card-prompt-store.ts','packages/orbit-prompts/src/card-prompt-execution.ts'],
+ registered_collaboration:['packages/orbit-prompts/src/card-prompt-collaboration.ts','packages/orbit-prompts/src/card-prompt-execution.ts','packages/orbit-core/src/execution/context-manifest.ts','packages/orbit-core/src/execution/token-budget.ts','packages/orbit-observability/src/contract.ts'],
  gate:['packages/orbit-core/src/git/integration-gate.ts','tools/orbit/integration-gate.mjs'],
  kr:['packages/orbit-core/src/execution/knowledge-record-contract.js','tools/orbit/architecture-run.mjs'],
  knowledge_records:['packages/orbit-core/src/execution/knowledge-record-contract.js'],
@@ -265,6 +267,7 @@ export const validationGroups = [
  [['forge','workspace','orchestrator','tools','workspace_remote_runs','cvm','acceptance','dependency_snapshot'], 'GOAL_001_CARD_EXECUTION_EVIDENCE.json'],
  [['dsr','psr','projection','pce'], 'GOAL_001_DSR_EXECUTION_EVIDENCE.json'],
  [['psr','dsr','gate','plugins','telemetry','metrics','oam'], 'GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json'],
+ [['registered_collaboration','agent_registry','arp','orchestrator','prompt_engine','budget','router','codex','manifest','telemetry','metrics','oam'], 'GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json'],
  [['pcr','ce','graph','context_graph','knowledge_impact','lexical','hybrid','versioned'], 'GOAL_001_GRAPH_RAG_VALIDATION.json'],
  [['oke','index','knowledge_bank','knowledge_records','kr','knowledge_record_host'], 'GOAL_001_KNOWLEDGE_BANK_VALIDATION.json'],
  [['arp','agent_registry','manual','deterministic','prior_agent','default_agent','agent_authorization','fallback','router','budget'], 'GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json'],
@@ -282,7 +285,7 @@ export const validationGroups = [
 // indicates instrumentation exists; an empty result does not prove an operation occurred.
 export const telemetryBindings = {
  discovery_journal:['discovery_journal'], discovery_review:['discovery_review'],
- psr:['psr'], dsr:['dsr'], kr:['kr'], oke:['oke'], diff:['da'], orchestrator:['orchestrator'], controlled_recovery:['recovery'], arp:['arp'], router:['router'], budget:['budget'], operational_agents:['operational_agents'], prompt_engine:['prompt_engine'], olx:['marketplace'], delivery:['delivery'], gate:['gate'], bridge:['context-bridge'], cc:['context-compiler'], compactor:['compactor'], card_dependencies:['card_dependencies'], dependency_snapshot:['card_dependencies'], card_succession:['card_succession'], tools:['tools'], independent_validation:['independent_validation'], lexical:['lexical'], semantic:['semantic'], graph:['graph'], knowledge_record_host:['knowledge_record_host'], memory:['memory'],
+ psr:['psr'], dsr:['dsr'], kr:['kr'], oke:['oke'], diff:['da'], orchestrator:['orchestrator'], registered_collaboration:['orchestrator','router','budget'], controlled_recovery:['recovery'], arp:['arp'], router:['router'], budget:['budget'], operational_agents:['operational_agents'], prompt_engine:['prompt_engine'], olx:['marketplace'], delivery:['delivery'], gate:['gate'], bridge:['context-bridge'], cc:['context-compiler'], compactor:['compactor'], card_dependencies:['card_dependencies'], dependency_snapshot:['card_dependencies'], card_succession:['card_succession'], tools:['tools'], independent_validation:['independent_validation'], lexical:['lexical'], semantic:['semantic'], graph:['graph'], knowledge_record_host:['knowledge_record_host'], memory:['memory'],
 };
 
 // Inherited architectural invariants from the approved Goal. Keep them distinct

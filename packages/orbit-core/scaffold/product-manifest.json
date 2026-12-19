@@ -23,8 +23,8 @@
     "web/tsconfig.json": "84012265f711da93b0cd6a866029f42f27358eb31f5a32a2d88334585ea2bd01"
   },
   "source": "@orbit/core-source",
-  "coreVersion": "1.19.197",
-  "uiVersion": "1.4.160",
+  "coreVersion": "1.19.204",
+  "uiVersion": "1.4.161",
   "sourceFiles": {
     "src/access/privileges.ts": "8d5a46b6c7edb88664526bc66cf374710296a0ffd3f35f1fb1630a4845ebb064",
     "src/access/profile-simulation-core.ts": "15d63709ad4150ef3b9f9517822fb42e4e13e7f34dbe4aec79ae5fa232452820",

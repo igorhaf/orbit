@@ -8,7 +8,7 @@ export type PriorBudgetAttempt={id:string;status:string;plan:unknown;usage:unkno
 /** Captured prompt plans and measured receipts share the Card revision history.
  * Consumers deliberately include only recorded plans from the authorized project. */
 export const recordedPromptBudgetHistorySql=`SELECT m.id,r.status,m.manifest #> '{configuration,tokenBudget}' AS plan,u.receipt AS usage,
-    r.model::text AS model,NULL::jsonb AS route,NULL::text AS "decisionHash",NULL::text AS "promptHash",NULL::text AS "requestedConfigHash"
+    COALESCE(m.manifest #>> '{configuration,model}',r.model::text) AS model,NULL::jsonb AS route,NULL::text AS "decisionHash",NULL::text AS "promptHash",NULL::text AS "requestedConfigHash"
   FROM context_run_manifests m JOIN card_ai_runs r ON r.id=m.run_id
   LEFT JOIN prompt_turn_usage u ON u.manifest_id=m.id
   WHERE m.queue='card_ai_runs' AND m.card_id=$1 AND m.card_revision=$2 AND m.project_id=$3

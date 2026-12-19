@@ -1,10 +1,11 @@
 import {spawn,type ChildProcessWithoutNullStreams} from 'node:child_process';
 import {isolatedProcessEnvironment} from '../../execution/isolated-execution-policy';
+import {managedCodexAgentArgs} from '../../execution/runtime-code-policy';
 import {createInterface} from 'node:readline';
 export type RpcMessage={id?:number|string;method?:string;params?:Record<string,unknown>;result?:unknown;error?:{message:string}};
 /** Keep app-server flags after the subcommand; recent Codex CLIs removed the legacy global flag. */
 export const codexAppServerArgs=()=>[
-  'app-server',
+  'app-server',...managedCodexAgentArgs,
   '-c','approval_policy="never"','-c','sandbox_mode="read-only"','-c','mcp_servers={}',
 ];
 /** One stdio connection, bounded requests, explicit rejection on process loss. */

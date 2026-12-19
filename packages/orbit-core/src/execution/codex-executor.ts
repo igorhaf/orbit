@@ -10,11 +10,14 @@ import {prepareOrbitCodexHome} from '../codex-home';
 import {prepareContextDelivery,codexExecutionEnvelope} from './context-delivery';
 import {prepareCodexContextBridge} from './codex-context-bridge';
 import {TokenBudgetTracker,validateTokenBudget} from './token-budget';
+import {managedCodexAgentArgs} from './runtime-code-policy';
 
 // Adapter-specific process details never enter the Card domain or UI.
 export const codexExecutionArgs=(isolated:boolean,writable:boolean,workingDirectory:string,output:string,model?:string,mcpConfig?:string)=>{
   if(model!==undefined&&!/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/.test(model))throw new Error('Modelo Codex inválido.');
-  return ['exec',...(isolated?isolatedCodexPolicy(writable):['--disable','plugins','--ignore-user-config','--dangerously-bypass-approvals-and-sandbox']),'--skip-git-repo-check',...(model?['--model',model]:[]),'-c',mcpConfig??'mcp_servers={}','-C',workingDirectory,'--json','--output-last-message',output,'-'];
+  const policy = isolated ? isolatedCodexPolicy(writable) : ['--disable','plugins','--ignore-user-config',
+    ...(writable ? ['--dangerously-bypass-approvals-and-sandbox'] : ['--sandbox','read-only','-c','approval_policy="never"'])];
+  return ['exec',...managedCodexAgentArgs,...policy,'--skip-git-repo-check',...(model?['--model',model]:[]),'-c',mcpConfig??'mcp_servers={}','-C',workingDirectory,'--json','--output-last-message',output,'-'];
 };
 export {codexExecutionEnvelope} from './context-delivery';
 

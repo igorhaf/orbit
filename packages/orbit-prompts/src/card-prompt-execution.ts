@@ -59,6 +59,7 @@ export type CardPromptExecutionInput = {
   commentReply?: { comment_id: string; authorLabel: string };
   resume?: { codex_session_id: string | null };
   usageTracking?: () => PromptUsageTracking | undefined;
+  collaborate?: (stage: { record: StoredContextManifest; result: CodexExecution; executionPath: string; lease: WorkspaceWriteLease; progress: (message: string) => void }) => Promise<string>;
   context: {
     traceEnabled: boolean;
     repository: ContextManifestRepository;
@@ -218,7 +219,7 @@ export async function runCardPromptExecution(input: CardPromptExecutionInput): P
             const active = await db.query<{ id: string }>("UPDATE card_ai_runs SET heartbeat_at=now() WHERE id=$1 AND worker_id=$2 AND status='running' RETURNING id", [runId, workerId]);
             return active.length > 0;
           },
-          executionMode, promptImages, initialQuestion ? [] : writeScope, initialQuestion ? [] : projectChecks, questionMode, multipleAgents,
+          executionMode, promptImages, initialQuestion ? [] : writeScope, initialQuestion ? [] : projectChecks, questionMode, false,
           compilerPolicy && contextRecord ? {
             compiledHash: contextRecord.manifest.material.promptHash, policy: compilerPolicy,
             ...(bridgePolicy ? { dynamicContextBudgetBytes: bridgePolicy.limits.maxTotalBytes } : {}),
@@ -244,7 +245,13 @@ try {
         } catch { console.error('Discovery capture unavailable; technical output preserved.'); }      
 }
       await lease.assertActive();
-      if (questionMode && extractPromptQuestion(safeResultOutput)) deferForAnswer?.();
+      const awaitingAnswer = questionMode && Boolean(extractPromptQuestion(safeResultOutput));
+      if (awaitingAnswer) deferForAnswer?.();
+      let reviewOutput = '';
+      if (multipleAgents && !initialQuestion && !awaitingAnswer && !commentReply && contextRecord && input.collaborate) {
+        try { reviewOutput = await input.collaborate({ record: contextRecord, result, executionPath, lease, progress: message => progress(message) }); }
+        catch { reviewOutput = '\n\nRevisão consultiva indisponível.'; progress('A revisão colaborativa não pôde ser concluída.'); }
+      }
       finalizeWriteOutcome = async () => {
         const question = questionMode ? extractPromptQuestion(safeResultOutput) : null;
         if (initialQuestion && !question) throw new Error('O modo Questionar não retornou uma pergunta válida. Tente novamente.');
@@ -273,7 +280,7 @@ try {
           } catch (error) { await replyClient.query('ROLLBACK'); throw error } finally { replyClient.release() }
           events.commentChanged(boardId, cardId);
         } else {
-          const completed = await db.query("UPDATE card_ai_runs SET status=$2,output=$3,summary=$4,file_changes=$5,activities=$6,error=$7,codex_session_id=$8,suggested_commit_type=$9,suggested_commit_name=$10,suggested_commit_summary=$11,finished_at=now() WHERE id=$1 AND worker_id=$12 AND status='running' RETURNING id", [runId, 'success', promptResult.output, promptResult.summary, JSON.stringify([...fileChanges.values()]), JSON.stringify([...activities.values()]), null, result.sessionId, promptResult.commit.type, promptResult.commit.name, promptResult.commit.summary, workerId]);
+          const completed = await db.query("UPDATE card_ai_runs SET status=$2,output=$3,summary=$4,file_changes=$5,activities=$6,error=$7,codex_session_id=$8,suggested_commit_type=$9,suggested_commit_name=$10,suggested_commit_summary=$11,finished_at=now() WHERE id=$1 AND worker_id=$12 AND status='running' RETURNING id", [runId, 'success', promptResult.output + reviewOutput, promptResult.summary, JSON.stringify([...fileChanges.values()]), JSON.stringify([...activities.values()]), null, result.sessionId, promptResult.commit.type, promptResult.commit.name, promptResult.commit.summary, workerId]);
           if (!completed.length) throw new Error("A execução deixou de pertencer a este worker.");
           await features.record(userId, boardId, cardId, 'prompt_execution', `${continuing ? 'continuou' : 'iniciou'} a conversa com ${model} em ${projectName}`);
         }

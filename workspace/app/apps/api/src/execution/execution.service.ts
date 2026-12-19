@@ -514,10 +514,15 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(!run)throw new HttpException('Execução não encontrada.',404);
     const card=await this.card(run.card_id,user);let project:Project;
     try{project=await this.projects.get(run.project_id,user)}catch{throw new HttpException('Contexto não encontrado ou sem acesso ao projeto.',404)}
-    const record=await this.contextManifests.latest(queue as 'card_runs'|'card_ai_runs',id);
+    const latest=await this.contextManifests.latest(queue as 'card_runs'|'card_ai_runs',id);
+    const collaborator=latest?.manifest.configuration.collaborationAgent;
+    const collaboration=queue==='card_ai_runs'&&collaborator&&typeof collaborator==='object'&&!Array.isArray(collaborator)&&collaborator.strategy==='registered_review'&&latest?.parentId?latest:null;
+    const record=collaboration?await this.contextManifests.get(collaboration.parentId!):latest;
+    if(collaboration&&(!record||hashContextValue(record.manifest.identity)!==hashContextValue(collaboration.manifest.identity)))throw new HttpException('Contexto de colaboração inconsistente.',409);
     if(!record)return {context_status:'legacy',manifest:null,verifications:[]};
     if(record.manifest.identity.runtimeId!==orbitContextRuntime||record.manifest.identity.projectId!==run.project_id||record.manifest.identity.cardId!==run.card_id||record.manifest.identity.actorId!==run.user_id||record.manifest.identity.workspaceId!==(card.workspace_id??null))throw new HttpException('Contexto fora do escopo autorizado.',403);
     const dto=contextManifestDto(record,await this.contextManifests.history(record.id),{runStatus:run.status});
+    const collaborationDetail=collaboration?contextManifestDto(collaboration,await this.contextManifests.history(collaboration.id),{runStatus:run.status}):null;
     // GET observes without appending rows; last persisted checks retain their own time.
     let live;
     try{
@@ -540,7 +545,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const knowledgeEvents=bridgeHistory.filter(row=>row.event.capability==='knowledge.search');
     const knowledgeSnapshot={enabled_at_capture:Boolean((record.manifest.configuration.contextBridge as Record<string,unknown>|undefined)?.knowledge),schema_version:1,queries_in_returned_history:new Set(knowledgeEvents.map(row=>row.event.requestId).filter(Boolean)).size,emitted_results_in_returned_history:knowledgeEvents.filter(row=>row.event.phase==='response_emitted').reduce((sum,row)=>sum+(row.event.knowledge?.returned??0),0),authority_state:'captured_policy_not_live_channel',corpus_state:'captured_not_live_search',counts_scope:'returned_history_only',model_consumption:'unverified'};
     const bridgeSnapshot=record.manifest.configuration.contextBridge?{enabled:true,captured_policy:record.manifest.configuration.contextBridge,transport_status:(record.manifest.configuration.contextBridge as Record<string,unknown>).codexIntegration==='stdio_peer_bound'?'mcp_stdio_peer_bound':'local_protocol_only_codex_not_homologated',history:bridgeHistory,knowledge_search:knowledgeSnapshot,history_limited:bridgeHistory.length===100,counts_scope:'returned_history_only'}:{enabled:false};
-    return {...dto,bridge:bridgeSnapshot,last_verification_status:dto.context_status,context_status:live.status,live_verification:{...live,reference:'authorized_project',observed_at:new Date().toISOString()}};
+    return {...dto,...(collaborationDetail?{collaboration:collaborationDetail}:{}),bridge:bridgeSnapshot,last_verification_status:dto.context_status,context_status:live.status,live_verification:{...live,reference:'authorized_project',observed_at:new Date().toISOString()}};
 
   }
   async discoveryDetail(queue:string,id:string,user:string,filters:Record<string,string>={}){

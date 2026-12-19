@@ -4,18 +4,18 @@
   "readOnly": true,
   "runtime": "all",
   "scan": {
-    "files": 2615,
-    "parsed": 791,
-    "reused": 1824
+    "files": 2617,
+    "parsed": 792,
+    "reused": 1825
   },
-  "sourceFingerprint": "686a4ee0e84e206c3c179498e3ca0b98319347f3b20c1b605eae614d8587b2fe",
-  "nodes": 4193,
-  "edges": 10385,
+  "sourceFingerprint": "7388fe6509774b9dc7c9473d5d19466f260a0b71869698372fc463dbd3c48845",
+  "nodes": 4197,
+  "edges": 10422,
   "edgeCounts": {
-    "import": 7237,
+    "import": 7259,
     "configured-module": 5,
-    "projection": 2563,
-    "projected-import": 400,
+    "projection": 2565,
+    "projected-import": 413,
     "plugin-dependency": 180
   },
   "layerEdges": [
@@ -107,7 +107,7 @@
       "from": "execution",
       "to": "execution",
       "kind": "import",
-      "count": 1596
+      "count": 1601
     },
     {
       "from": "execution",
@@ -155,7 +155,7 @@
       "from": "plugins",
       "to": "api",
       "kind": "import",
-      "count": 506
+      "count": 509
     },
     {
       "from": "plugins",
@@ -167,7 +167,7 @@
       "from": "plugins",
       "to": "execution",
       "kind": "import",
-      "count": 398
+      "count": 410
     },
     {
       "from": "plugins",
@@ -185,7 +185,7 @@
       "from": "plugins",
       "to": "infrastructure",
       "kind": "import",
-      "count": 197
+      "count": 195
     },
     {
       "from": "plugins",
@@ -197,7 +197,7 @@
       "from": "plugins",
       "to": "plugins",
       "kind": "import",
-      "count": 557
+      "count": 560
     },
     {
       "from": "plugins",
@@ -233,7 +233,7 @@
       "from": "plugins",
       "to": "shared",
       "kind": "projection",
-      "count": 163
+      "count": 165
     },
     {
       "from": "presentation",
@@ -275,7 +275,7 @@
       "from": "shared",
       "to": "execution",
       "kind": "projected-import",
-      "count": 25
+      "count": 36
     },
     {
       "from": "shared",
@@ -287,7 +287,7 @@
       "from": "shared",
       "to": "infrastructure",
       "kind": "projected-import",
-      "count": 8
+      "count": 7
     },
     {
       "from": "shared",
@@ -299,19 +299,19 @@
       "from": "shared",
       "to": "plugins",
       "kind": "projected-import",
-      "count": 8
+      "count": 9
     },
     {
       "from": "shared",
       "to": "shared",
       "kind": "import",
-      "count": 159
+      "count": 160
     },
     {
       "from": "shared",
       "to": "shared",
       "kind": "projected-import",
-      "count": 19
+      "count": 21
     }
   ],
   "ownerEdges": [
@@ -361,7 +361,7 @@
       "from": "@orbit/core-source",
       "to": "@orbit/core-source",
       "kind": "import",
-      "count": 837
+      "count": 838
     },
     {
       "from": "@orbit/core-source",
@@ -415,13 +415,13 @@
       "from": "@orbit/prompts-source",
       "to": "@orbit/core-source",
       "kind": "projected-import",
-      "count": 37
+      "count": 50
     },
     {
       "from": "@orbit/prompts-source",
       "to": "@orbit/prompts-source",
       "kind": "import",
-      "count": 1
+      "count": 2
     },
     {
       "from": "@orbit/prompts-source",
@@ -493,7 +493,7 @@
       "from": "dev",
       "to": "@orbit/prompts-source",
       "kind": "projection",
-      "count": 19
+      "count": 21
     },
     {
       "from": "dev",
@@ -505,7 +505,7 @@
       "from": "dev",
       "to": "dev",
       "kind": "import",
-      "count": 1571
+      "count": 1588
     },
     {
       "from": "dev",
@@ -547,7 +547,7 @@
       "from": "gastro-oceanica",
       "to": "gastro-oceanica",
       "kind": "import",
-      "count": 1482
+      "count": 1483
     },
     {
       "from": "gastro-oceanica",
@@ -631,7 +631,7 @@
       "from": "prod",
       "to": "prod",
       "kind": "import",
-      "count": 1548
+      "count": 1549
     },
     {
       "from": "prod",
@@ -673,7 +673,7 @@
       "from": "rumo",
       "to": "rumo",
       "kind": "import",
-      "count": 1614
+      "count": 1615
     },
     {
       "from": "rumo",
@@ -744,7 +744,7 @@
       }
     ]
   },
-  "resolvedThroughProjection": 247,
+  "resolvedThroughProjection": 260,
   "outsideProjectCount": 0,
   "pluginCatalogsOmitted": [],
   "externalImports": {
@@ -783,7 +783,7 @@
     "node:module": 26,
     "node:net": 33,
     "node:os": 65,
-    "node:path": 290,
+    "node:path": 292,
     "node:perf_hooks": 1,
     "node:readline": 7,
     "node:sqlite": 1,
@@ -1261,10 +1261,10 @@
     "basis": "same relative path and source text SHA-256, excluded existing projections; compatibility still requires review"
   },
   "responsibilityReview": {
-    "sourceSites": 1505,
-    "distinctSources": 456,
+    "sourceSites": 1507,
+    "distinctSources": 457,
     "unobservedNodes": 32,
-    "avoidedDuplicateReviews": 1049,
+    "avoidedDuplicateReviews": 1050,
     "groups": [
       {
         "source": "packages/orbit-ui/src/lib/api.ts",
@@ -1339,7 +1339,7 @@
           "prod",
           "rumo"
         ],
-        "incoming": 151,
+        "incoming": 153,
         "outgoing": 5
       },
       {
@@ -1434,7 +1434,7 @@
           "prod",
           "rumo"
         ],
-        "incoming": 85,
+        "incoming": 87,
         "outgoing": 0
       },
       {
@@ -1590,6 +1590,25 @@
         "outgoing": 20
       },
       {
+        "source": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+        "sites": [
+          "forge/app/apps/api/src/execution/runtime-code-policy.ts",
+          "packages/orbit-core/src/execution/runtime-code-policy.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/runtime-code-policy.ts",
+          "products/rumo/app/apps/api/src/execution/runtime-code-policy.ts",
+          "workspace/app/apps/api/src/execution/runtime-code-policy.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 52,
+        "outgoing": 5
+      },
+      {
         "source": "packages/orbit-core/src/execution/isolated-execution-policy.ts",
         "sites": [
           "forge/app/apps/api/src/execution/isolated-execution-policy.ts",
@@ -1666,13 +1685,13 @@
         "outgoing": 25
       },
       {
-        "source": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+        "source": "packages/orbit-core/src/execution/isolated-checkout.ts",
         "sites": [
-          "forge/app/apps/api/src/execution/runtime-code-policy.ts",
-          "packages/orbit-core/src/execution/runtime-code-policy.ts",
-          "products/gastro-oceanica/app/apps/api/src/execution/runtime-code-policy.ts",
-          "products/rumo/app/apps/api/src/execution/runtime-code-policy.ts",
-          "workspace/app/apps/api/src/execution/runtime-code-policy.ts"
+          "forge/app/apps/api/src/execution/isolated-checkout.ts",
+          "packages/orbit-core/src/execution/isolated-checkout.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/isolated-checkout.ts",
+          "products/rumo/app/apps/api/src/execution/isolated-checkout.ts",
+          "workspace/app/apps/api/src/execution/isolated-checkout.ts"
         ],
         "owners": [
           "@orbit/core-source",
@@ -1681,8 +1700,8 @@
           "prod",
           "rumo"
         ],
-        "incoming": 46,
-        "outgoing": 5
+        "incoming": 36,
+        "outgoing": 15
       },
       {
         "source": "packages/orbit-core/src/execution/discovery-journal-host.ts",
@@ -1797,25 +1816,6 @@
         ],
         "incoming": 24,
         "outgoing": 25
-      },
-      {
-        "source": "packages/orbit-core/src/execution/isolated-checkout.ts",
-        "sites": [
-          "forge/app/apps/api/src/execution/isolated-checkout.ts",
-          "packages/orbit-core/src/execution/isolated-checkout.ts",
-          "products/gastro-oceanica/app/apps/api/src/execution/isolated-checkout.ts",
-          "products/rumo/app/apps/api/src/execution/isolated-checkout.ts",
-          "workspace/app/apps/api/src/execution/isolated-checkout.ts"
-        ],
-        "owners": [
-          "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 34,
-        "outgoing": 15
       },
       {
         "source": "packages/orbit-core/src/google/credentials.ts",
@@ -6181,7 +6181,7 @@
           "dev",
           "rumo"
         ],
-        "incoming": 2,
+        "incoming": 4,
         "outgoing": 21
       },
       {
@@ -6335,6 +6335,19 @@
         "outgoing": 0
       },
       {
+        "source": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+        "sites": [
+          "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+          "packages/orbit-prompts/src/card-prompt-collaboration.ts"
+        ],
+        "owners": [
+          "@orbit/prompts-source",
+          "dev"
+        ],
+        "incoming": 1,
+        "outgoing": 28
+      },
+      {
         "source": "products/rumo/app/apps/api/src/main.ts",
         "sites": [
           "products/rumo/app/apps/api/src/main.ts"
@@ -6431,7 +6444,7 @@
           "dev"
         ],
         "incoming": 4,
-        "outgoing": 39
+        "outgoing": 40
       },
       {
         "source": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -7182,6 +7195,17 @@
         "outgoing": 2
       },
       {
+        "source": "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+        "sites": [
+          "forge/app/apps/api/src/plugins/codex-ide/transport.ts"
+        ],
+        "owners": [
+          "dev"
+        ],
+        "incoming": 1,
+        "outgoing": 2
+      },
+      {
         "source": "forge/app/apps/api/src/plugins/crm/crm.plugin.ts",
         "sites": [
           "forge/app/apps/api/src/plugins/crm/crm.plugin.ts"
@@ -7587,17 +7611,6 @@
         ],
         "incoming": 2,
         "outgoing": 0
-      },
-      {
-        "source": "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
-        "sites": [
-          "forge/app/apps/api/src/plugins/codex-ide/transport.ts"
-        ],
-        "owners": [
-          "dev"
-        ],
-        "incoming": 1,
-        "outgoing": 1
       },
       {
         "source": "forge/app/apps/api/src/plugins/environment-management/platform-operations.plugin.ts",
@@ -8385,10 +8398,10 @@
   },
   "contractInventory": {
     "declarationScan": {
-      "files": 2615,
-      "parsed": 791
+      "files": 2617,
+      "parsed": 792
     },
-    "declarations": 12475,
+    "declarations": 12490,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3370,
@@ -11415,19 +11428,19 @@
           "file": "forge/app/apps/api/src/execution/codex-executor.ts",
           "kind": "variable",
           "name": "codexExecutionArgs",
-          "line": 15
+          "line": 16
         },
         {
           "file": "forge/app/apps/api/src/execution/codex-executor.ts",
           "kind": "reexport",
           "name": "codexExecutionEnvelope",
-          "line": 19
+          "line": 22
         },
         {
           "file": "forge/app/apps/api/src/execution/codex-executor.ts",
           "kind": "class",
           "name": "CodexExecutor",
-          "line": 21
+          "line": 24
         },
         {
           "file": "forge/app/apps/api/src/execution/config.ts",
@@ -14498,39 +14511,45 @@
         },
         {
           "file": "forge/app/apps/api/src/execution/runtime-code-policy.ts",
+          "kind": "variable",
+          "name": "managedCodexAgentArgs",
+          "line": 7
+        },
+        {
+          "file": "forge/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertLocalCodeExecutionAllowed",
-          "line": 6
+          "line": 9
         },
         {
           "file": "forge/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "codexCodeExecutionToolArgs",
-          "line": 16
+          "line": 19
         },
         {
           "file": "forge/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiTextAssistanceOnly",
-          "line": 21
+          "line": 24
         },
         {
           "file": "forge/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiTextAssistanceExecution",
-          "line": 27
+          "line": 30
         },
         {
           "file": "forge/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiCodeDevelopmentAllowed",
-          "line": 33
+          "line": 36
         },
         {
           "file": "forge/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiCodeDevelopmentPluginCanBeEnabled",
-          "line": 42
+          "line": 45
         },
         {
           "file": "forge/app/apps/api/src/execution/security.ts",
@@ -17356,7 +17375,7 @@
           "file": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
           "kind": "class",
           "name": "CodexAiService",
-          "line": 79
+          "line": 80
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/embeddings.ts",
@@ -17470,13 +17489,13 @@
           "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "reexport",
           "name": "promptRunMultipleAgents",
-          "line": 26
+          "line": 27
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "class",
           "name": "PromptSessionsService",
-          "line": 71
+          "line": 72
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/queue-management.ts",
@@ -18944,19 +18963,19 @@
           "file": "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
           "kind": "type",
           "name": "RpcMessage",
-          "line": 4
+          "line": 5
         },
         {
           "file": "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
           "kind": "variable",
           "name": "codexAppServerArgs",
-          "line": 6
+          "line": 7
         },
         {
           "file": "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
           "kind": "class",
           "name": "CodexTransport",
-          "line": 11
+          "line": 12
         },
         {
           "file": "forge/app/apps/api/src/plugins/codex-ide/undo.ts",
@@ -19925,6 +19944,36 @@
           "line": 23
         },
         {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+          "kind": "type",
+          "name": "PromptCollaborationPlan",
+          "line": 19
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+          "kind": "function",
+          "name": "selectPromptCollaboration",
+          "line": 47
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+          "kind": "function",
+          "name": "prepareRegisteredReview",
+          "line": 78
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+          "kind": "function",
+          "name": "runRegisteredPromptReview",
+          "line": 117
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+          "kind": "function",
+          "name": "reviewCapturedPrompt",
+          "line": 196
+        },
+        {
           "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
           "kind": "type",
           "name": "CardPromptExecutionHost",
@@ -19940,13 +19989,13 @@
           "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
           "kind": "function",
           "name": "createCardPromptStream",
-          "line": 79
+          "line": 80
         },
         {
           "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
           "kind": "function",
           "name": "runCardPromptExecution",
-          "line": 118
+          "line": 119
         },
         {
           "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
@@ -21152,157 +21201,157 @@
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "recoveryEventsSql",
-          "line": 150
+          "line": 167
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelBudgetEventsSql",
-          "line": 165
+          "line": 182
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelCostReceiptsCtes",
-          "line": 218
+          "line": 235
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ModelCostReceipt",
-          "line": 233
+          "line": 250
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeModelCostReceipt",
-          "line": 236
+          "line": 253
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalAgentEventsSql",
-          "line": 252
+          "line": 269
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "BudgetWindowMetric",
-          "line": 272
+          "line": 289
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "budgetWindowCtes",
-          "line": 279
+          "line": 296
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeBudgetWindow",
-          "line": 340
+          "line": 357
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "knowledgeGraphEventsSql",
-          "line": 355
+          "line": 372
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "parseProductObservabilityRequest",
-          "line": 366
+          "line": 383
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalMemoryEventsSql",
-          "line": 378
+          "line": 395
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "semanticRetrievalEventsSql",
-          "line": 389
+          "line": 406
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "retrievalObservationEventsSql",
-          "line": 402
+          "line": 419
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 415
+          "line": 432
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 426
+          "line": 443
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 427
+          "line": 444
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 431
+          "line": 448
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 459
+          "line": 477
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeCompactionCounters",
-          "line": 460
+          "line": 478
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeRetrievalCounters",
-          "line": 463
+          "line": 481
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "retrievalWindowCtes",
-          "line": 479
+          "line": 497
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 499
+          "line": 517
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 528
+          "line": 546
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 580
+          "line": 598
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 584
+          "line": 602
         },
         {
           "file": "forge/app/apps/api/src/prompt-question.ts",
@@ -27931,19 +27980,19 @@
           "file": "packages/orbit-core/src/execution/codex-executor.ts",
           "kind": "variable",
           "name": "codexExecutionArgs",
-          "line": 15
+          "line": 16
         },
         {
           "file": "packages/orbit-core/src/execution/codex-executor.ts",
           "kind": "reexport",
           "name": "codexExecutionEnvelope",
-          "line": 19
+          "line": 22
         },
         {
           "file": "packages/orbit-core/src/execution/codex-executor.ts",
           "kind": "class",
           "name": "CodexExecutor",
-          "line": 21
+          "line": 24
         },
         {
           "file": "packages/orbit-core/src/execution/config.ts",
@@ -31092,39 +31141,45 @@
         },
         {
           "file": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+          "kind": "variable",
+          "name": "managedCodexAgentArgs",
+          "line": 7
+        },
+        {
+          "file": "packages/orbit-core/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertLocalCodeExecutionAllowed",
-          "line": 6
+          "line": 9
         },
         {
           "file": "packages/orbit-core/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "codexCodeExecutionToolArgs",
-          "line": 16
+          "line": 19
         },
         {
           "file": "packages/orbit-core/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiTextAssistanceOnly",
-          "line": 21
+          "line": 24
         },
         {
           "file": "packages/orbit-core/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiTextAssistanceExecution",
-          "line": 27
+          "line": 30
         },
         {
           "file": "packages/orbit-core/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiCodeDevelopmentAllowed",
-          "line": 33
+          "line": 36
         },
         {
           "file": "packages/orbit-core/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiCodeDevelopmentPluginCanBeEnabled",
-          "line": 42
+          "line": 45
         },
         {
           "file": "packages/orbit-core/src/execution/security.ts",
@@ -33008,7 +33063,7 @@
           "file": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "kind": "class",
           "name": "CodexAiService",
-          "line": 79
+          "line": 80
         },
         {
           "file": "packages/orbit-core/src/plugins/ai/embeddings.ts",
@@ -35568,157 +35623,157 @@
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "recoveryEventsSql",
-          "line": 150
+          "line": 167
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "modelBudgetEventsSql",
-          "line": 165
+          "line": 182
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "modelCostReceiptsCtes",
-          "line": 218
+          "line": 235
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "ModelCostReceipt",
-          "line": 233
+          "line": 250
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "normalizeModelCostReceipt",
-          "line": 236
+          "line": 253
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "operationalAgentEventsSql",
-          "line": 252
+          "line": 269
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "BudgetWindowMetric",
-          "line": 272
+          "line": 289
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "budgetWindowCtes",
-          "line": 279
+          "line": 296
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "normalizeBudgetWindow",
-          "line": 340
+          "line": 357
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "knowledgeGraphEventsSql",
-          "line": 355
+          "line": 372
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "parseProductObservabilityRequest",
-          "line": 366
+          "line": 383
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "operationalMemoryEventsSql",
-          "line": 378
+          "line": 395
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "semanticRetrievalEventsSql",
-          "line": 389
+          "line": 406
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "retrievalObservationEventsSql",
-          "line": 402
+          "line": 419
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 415
+          "line": 432
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 426
+          "line": 443
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 427
+          "line": 444
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 431
+          "line": 448
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 459
+          "line": 477
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "normalizeCompactionCounters",
-          "line": 460
+          "line": 478
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "normalizeRetrievalCounters",
-          "line": 463
+          "line": 481
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "retrievalWindowCtes",
-          "line": 479
+          "line": 497
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 499
+          "line": 517
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 528
+          "line": 546
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 580
+          "line": 598
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 584
+          "line": 602
         },
         {
           "file": "packages/orbit-observability/src/product-native-observability.ts",
@@ -35889,6 +35944,36 @@
           "line": 150
         },
         {
+          "file": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "kind": "type",
+          "name": "PromptCollaborationPlan",
+          "line": 19
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "kind": "function",
+          "name": "selectPromptCollaboration",
+          "line": 47
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "kind": "function",
+          "name": "prepareRegisteredReview",
+          "line": 78
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "kind": "function",
+          "name": "runRegisteredPromptReview",
+          "line": 117
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "kind": "function",
+          "name": "reviewCapturedPrompt",
+          "line": 196
+        },
+        {
           "file": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "kind": "type",
           "name": "CardPromptExecutionHost",
@@ -35904,13 +35989,13 @@
           "file": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "kind": "function",
           "name": "createCardPromptStream",
-          "line": 79
+          "line": 80
         },
         {
           "file": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "kind": "function",
           "name": "runCardPromptExecution",
-          "line": 118
+          "line": 119
         },
         {
           "file": "packages/orbit-prompts/src/card-prompt-material.ts",
@@ -41374,19 +41459,19 @@
           "file": "products/gastro-oceanica/app/apps/api/src/execution/codex-executor.ts",
           "kind": "variable",
           "name": "codexExecutionArgs",
-          "line": 15
+          "line": 16
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/codex-executor.ts",
           "kind": "reexport",
           "name": "codexExecutionEnvelope",
-          "line": 19
+          "line": 22
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/codex-executor.ts",
           "kind": "class",
           "name": "CodexExecutor",
-          "line": 21
+          "line": 24
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/config.ts",
@@ -44457,39 +44542,45 @@
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/runtime-code-policy.ts",
+          "kind": "variable",
+          "name": "managedCodexAgentArgs",
+          "line": 7
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertLocalCodeExecutionAllowed",
-          "line": 6
+          "line": 9
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "codexCodeExecutionToolArgs",
-          "line": 16
+          "line": 19
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiTextAssistanceOnly",
-          "line": 21
+          "line": 24
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiTextAssistanceExecution",
-          "line": 27
+          "line": 30
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiCodeDevelopmentAllowed",
-          "line": 33
+          "line": 36
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiCodeDevelopmentPluginCanBeEnabled",
-          "line": 42
+          "line": 45
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/security.ts",
@@ -47699,7 +47790,7 @@
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
           "kind": "class",
           "name": "CodexAiService",
-          "line": 79
+          "line": 80
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/embeddings.ts",
@@ -49753,13 +49844,13 @@
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
           "kind": "function",
           "name": "createCardPromptStream",
-          "line": 79
+          "line": 80
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
           "kind": "function",
           "name": "runCardPromptExecution",
-          "line": 118
+          "line": 119
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
@@ -50835,157 +50926,157 @@
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "recoveryEventsSql",
-          "line": 150
+          "line": 167
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelBudgetEventsSql",
-          "line": 165
+          "line": 182
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelCostReceiptsCtes",
-          "line": 218
+          "line": 235
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ModelCostReceipt",
-          "line": 233
+          "line": 250
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeModelCostReceipt",
-          "line": 236
+          "line": 253
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalAgentEventsSql",
-          "line": 252
+          "line": 269
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "BudgetWindowMetric",
-          "line": 272
+          "line": 289
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "budgetWindowCtes",
-          "line": 279
+          "line": 296
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeBudgetWindow",
-          "line": 340
+          "line": 357
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "knowledgeGraphEventsSql",
-          "line": 355
+          "line": 372
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "parseProductObservabilityRequest",
-          "line": 366
+          "line": 383
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalMemoryEventsSql",
-          "line": 378
+          "line": 395
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "semanticRetrievalEventsSql",
-          "line": 389
+          "line": 406
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "retrievalObservationEventsSql",
-          "line": 402
+          "line": 419
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 415
+          "line": 432
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 426
+          "line": 443
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 427
+          "line": 444
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 431
+          "line": 448
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 459
+          "line": 477
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeCompactionCounters",
-          "line": 460
+          "line": 478
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeRetrievalCounters",
-          "line": 463
+          "line": 481
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "retrievalWindowCtes",
-          "line": 479
+          "line": 497
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 499
+          "line": 517
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 528
+          "line": 546
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 580
+          "line": 598
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 584
+          "line": 602
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/professional-profile-catalog.ts",
@@ -56941,19 +57032,19 @@
           "file": "products/rumo/app/apps/api/src/execution/codex-executor.ts",
           "kind": "variable",
           "name": "codexExecutionArgs",
-          "line": 15
+          "line": 16
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/codex-executor.ts",
           "kind": "reexport",
           "name": "codexExecutionEnvelope",
-          "line": 19
+          "line": 22
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/codex-executor.ts",
           "kind": "class",
           "name": "CodexExecutor",
-          "line": 21
+          "line": 24
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/config.ts",
@@ -60024,39 +60115,45 @@
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/runtime-code-policy.ts",
+          "kind": "variable",
+          "name": "managedCodexAgentArgs",
+          "line": 7
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertLocalCodeExecutionAllowed",
-          "line": 6
+          "line": 9
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "codexCodeExecutionToolArgs",
-          "line": 16
+          "line": 19
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiTextAssistanceOnly",
-          "line": 21
+          "line": 24
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiTextAssistanceExecution",
-          "line": 27
+          "line": 30
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiCodeDevelopmentAllowed",
-          "line": 33
+          "line": 36
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiCodeDevelopmentPluginCanBeEnabled",
-          "line": 42
+          "line": 45
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/security.ts",
@@ -62830,7 +62927,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
           "kind": "class",
           "name": "CodexAiService",
-          "line": 79
+          "line": 80
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/embeddings.ts",
@@ -65140,13 +65237,13 @@
           "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
           "kind": "function",
           "name": "createCardPromptStream",
-          "line": 79
+          "line": 80
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
           "kind": "function",
           "name": "runCardPromptExecution",
-          "line": 118
+          "line": 119
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
@@ -67492,157 +67589,157 @@
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "recoveryEventsSql",
-          "line": 150
+          "line": 167
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelBudgetEventsSql",
-          "line": 165
+          "line": 182
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelCostReceiptsCtes",
-          "line": 218
+          "line": 235
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ModelCostReceipt",
-          "line": 233
+          "line": 250
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeModelCostReceipt",
-          "line": 236
+          "line": 253
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalAgentEventsSql",
-          "line": 252
+          "line": 269
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "BudgetWindowMetric",
-          "line": 272
+          "line": 289
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "budgetWindowCtes",
-          "line": 279
+          "line": 296
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeBudgetWindow",
-          "line": 340
+          "line": 357
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "knowledgeGraphEventsSql",
-          "line": 355
+          "line": 372
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "parseProductObservabilityRequest",
-          "line": 366
+          "line": 383
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalMemoryEventsSql",
-          "line": 378
+          "line": 395
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "semanticRetrievalEventsSql",
-          "line": 389
+          "line": 406
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "retrievalObservationEventsSql",
-          "line": 402
+          "line": 419
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 415
+          "line": 432
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 426
+          "line": 443
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 427
+          "line": 444
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 431
+          "line": 448
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 459
+          "line": 477
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeCompactionCounters",
-          "line": 460
+          "line": 478
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeRetrievalCounters",
-          "line": 463
+          "line": 481
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "retrievalWindowCtes",
-          "line": 479
+          "line": 497
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 499
+          "line": 517
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 528
+          "line": 546
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 580
+          "line": 598
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 584
+          "line": 602
         },
         {
           "file": "products/rumo/app/apps/api/src/prompt-question.ts",
@@ -70836,43 +70933,43 @@
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "contractReferences",
-          "line": 133
+          "line": 134
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "validationGroups",
-          "line": 201
+          "line": 203
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "telemetryBindings",
-          "line": 283
+          "line": 286
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "fundamentalRules",
-          "line": 290
+          "line": 293
         },
         {
           "file": "tools/orbit/architecture/registry.mjs",
           "kind": "variable",
           "name": "views",
-          "line": 129
+          "line": 130
         },
         {
           "file": "tools/orbit/architecture/registry.mjs",
           "kind": "variable",
           "name": "nodes",
-          "line": 207
+          "line": 208
         },
         {
           "file": "tools/orbit/architecture/registry.mjs",
           "kind": "variable",
           "name": "registry",
-          "line": 232
+          "line": 233
         },
         {
           "file": "tools/orbit/architecture/runtime-ownership.mjs",
@@ -74730,19 +74827,19 @@
           "file": "workspace/app/apps/api/src/execution/codex-executor.ts",
           "kind": "variable",
           "name": "codexExecutionArgs",
-          "line": 15
+          "line": 16
         },
         {
           "file": "workspace/app/apps/api/src/execution/codex-executor.ts",
           "kind": "reexport",
           "name": "codexExecutionEnvelope",
-          "line": 19
+          "line": 22
         },
         {
           "file": "workspace/app/apps/api/src/execution/codex-executor.ts",
           "kind": "class",
           "name": "CodexExecutor",
-          "line": 21
+          "line": 24
         },
         {
           "file": "workspace/app/apps/api/src/execution/config.ts",
@@ -77735,39 +77832,45 @@
         },
         {
           "file": "workspace/app/apps/api/src/execution/runtime-code-policy.ts",
+          "kind": "variable",
+          "name": "managedCodexAgentArgs",
+          "line": 7
+        },
+        {
+          "file": "workspace/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertLocalCodeExecutionAllowed",
-          "line": 6
+          "line": 9
         },
         {
           "file": "workspace/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "codexCodeExecutionToolArgs",
-          "line": 16
+          "line": 19
         },
         {
           "file": "workspace/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiTextAssistanceOnly",
-          "line": 21
+          "line": 24
         },
         {
           "file": "workspace/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiTextAssistanceExecution",
-          "line": 27
+          "line": 30
         },
         {
           "file": "workspace/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiCodeDevelopmentAllowed",
-          "line": 33
+          "line": 36
         },
         {
           "file": "workspace/app/apps/api/src/execution/runtime-code-policy.ts",
           "kind": "function",
           "name": "assertAiCodeDevelopmentPluginCanBeEnabled",
-          "line": 42
+          "line": 45
         },
         {
           "file": "workspace/app/apps/api/src/execution/security.ts",
@@ -80635,7 +80738,7 @@
           "file": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
           "kind": "class",
           "name": "CodexAiService",
-          "line": 79
+          "line": 80
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/embeddings.ts",
@@ -83255,13 +83358,13 @@
           "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
           "kind": "function",
           "name": "createCardPromptStream",
-          "line": 79
+          "line": 80
         },
         {
           "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
           "kind": "function",
           "name": "runCardPromptExecution",
-          "line": 118
+          "line": 119
         },
         {
           "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
@@ -84491,157 +84594,157 @@
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "recoveryEventsSql",
-          "line": 150
+          "line": 167
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelBudgetEventsSql",
-          "line": 165
+          "line": 182
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelCostReceiptsCtes",
-          "line": 218
+          "line": 235
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ModelCostReceipt",
-          "line": 233
+          "line": 250
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeModelCostReceipt",
-          "line": 236
+          "line": 253
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalAgentEventsSql",
-          "line": 252
+          "line": 269
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "BudgetWindowMetric",
-          "line": 272
+          "line": 289
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "budgetWindowCtes",
-          "line": 279
+          "line": 296
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeBudgetWindow",
-          "line": 340
+          "line": 357
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "knowledgeGraphEventsSql",
-          "line": 355
+          "line": 372
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "parseProductObservabilityRequest",
-          "line": 366
+          "line": 383
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalMemoryEventsSql",
-          "line": 378
+          "line": 395
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "semanticRetrievalEventsSql",
-          "line": 389
+          "line": 406
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "retrievalObservationEventsSql",
-          "line": 402
+          "line": 419
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 415
+          "line": 432
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 426
+          "line": 443
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 427
+          "line": 444
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 431
+          "line": 448
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 459
+          "line": 477
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeCompactionCounters",
-          "line": 460
+          "line": 478
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeRetrievalCounters",
-          "line": 463
+          "line": 481
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "retrievalWindowCtes",
-          "line": 479
+          "line": 497
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 499
+          "line": 517
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 528
+          "line": 546
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 580
+          "line": 598
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 584
+          "line": 602
         },
         {
           "file": "workspace/app/apps/api/src/prompt-question.ts",
@@ -116521,8 +116624,8 @@
       "source": "packages/orbit-core/src",
       "files": 427,
       "outgoing": 117,
-      "incoming": 1715,
-      "internal": 837,
+      "incoming": 1728,
+      "internal": 838,
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/access/access-engine.ts",
@@ -116816,7 +116919,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1604,
+        "declarations": 1605,
         "types": 404,
         "routes": 300,
         "schemaDeclarations": 0,
@@ -119410,10 +119513,10 @@
     },
     "dev": {
       "source": "forge/app",
-      "files": 858,
-      "outgoing": 655,
+      "files": 860,
+      "outgoing": 657,
       "incoming": 58,
-      "internal": 1630,
+      "internal": 1647,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/core-version.json",
@@ -119491,8 +119594,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2501,
-        "types": 601,
+        "declarations": 2507,
+        "types": 602,
         "routes": 485,
         "schemaDeclarations": 778,
         "plugins": 70,
@@ -119679,7 +119782,7 @@
       "files": 868,
       "outgoing": 637,
       "incoming": 53,
-      "internal": 1584,
+      "internal": 1585,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/core-version.json",
@@ -119757,7 +119860,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2524,
+        "declarations": 2525,
         "types": 610,
         "routes": 500,
         "schemaDeclarations": 777,
@@ -119954,7 +120057,7 @@
       "source": "packages/orbit-core/src/plugins",
       "files": 87,
       "outgoing": 142,
-      "incoming": 372,
+      "incoming": 373,
       "internal": 64,
       "outgoingSample": [
         {
@@ -120592,10 +120695,10 @@
     },
     "plugins": {
       "source": "packages",
-      "files": 678,
+      "files": 680,
       "outgoing": 207,
-      "incoming": 2570,
-      "internal": 1099,
+      "incoming": 2572,
+      "internal": 1114,
       "outgoingSample": [
         {
           "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -120928,8 +121031,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2244,
-        "types": 609,
+        "declarations": 2250,
+        "types": 610,
         "routes": 316,
         "schemaDeclarations": 189,
         "plugins": 212,
@@ -123334,7 +123437,7 @@
       "source": "packages/orbit-core/src/execution/project-registry.ts",
       "files": 1,
       "outgoing": 10,
-      "incoming": 20,
+      "incoming": 21,
       "internal": 0,
       "outgoingSample": [
         {
@@ -123772,7 +123875,7 @@
       "source": "packages/orbit-core/src/execution/context-compiler.ts",
       "files": 1,
       "outgoing": 1,
-      "incoming": 16,
+      "incoming": 17,
       "internal": 0,
       "outgoingSample": [
         {
@@ -126103,7 +126206,7 @@
       "source": "packages/orbit-core/src/execution/context-manifest.ts",
       "files": 1,
       "outgoing": 0,
-      "incoming": 56,
+      "incoming": 57,
       "internal": 0,
       "outgoingSample": [],
       "incomingSample": [
@@ -126516,7 +126619,7 @@
       "source": "packages/orbit-core/src/execution/project-registry.ts",
       "files": 1,
       "outgoing": 10,
-      "incoming": 20,
+      "incoming": 21,
       "internal": 0,
       "outgoingSample": [
         {
@@ -126920,7 +127023,7 @@
       "source": "packages/orbit-core/src/execution/model-router.ts",
       "files": 1,
       "outgoing": 3,
-      "incoming": 9,
+      "incoming": 10,
       "internal": 0,
       "outgoingSample": [
         {
@@ -127068,7 +127171,7 @@
       "source": "packages/orbit-core/src/execution/token-budget.ts",
       "files": 1,
       "outgoing": 1,
-      "incoming": 14,
+      "incoming": 15,
       "internal": 0,
       "outgoingSample": [
         {
@@ -127790,7 +127893,7 @@
     "prompt_engine": {
       "source": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
       "files": 1,
-      "outgoing": 39,
+      "outgoing": 40,
       "incoming": 4,
       "internal": 0,
       "outgoingSample": [
@@ -128089,6 +128192,21 @@
         {
           "kind": "import",
           "componentIds": [
+            "registered_collaboration"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+              "to": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+              "kind": "import",
+              "specifier": "../prompts/card-prompt-collaboration"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
             "router"
           ],
           "count": 1,
@@ -128114,13 +128232,13 @@
             "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
             "kind": "reexport",
             "name": "promptRunMultipleAgents",
-            "line": 26
+            "line": 27
           },
           {
             "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
             "kind": "class",
             "name": "PromptSessionsService",
-            "line": 71
+            "line": 72
           },
           {
             "file": "packages/orbit-prompts/src/card-prompt-execution.ts",
@@ -128138,7 +128256,264 @@
             "file": "packages/orbit-prompts/src/card-prompt-execution.ts",
             "kind": "function",
             "name": "createCardPromptStream",
-            "line": 79
+            "line": 80
+          }
+        ],
+        "routeSample": [],
+        "schemaSample": [],
+        "pluginSample": []
+      }
+    },
+    "registered_collaboration": {
+      "source": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "files": 1,
+      "outgoing": 14,
+      "incoming": 1,
+      "internal": 0,
+      "outgoingSample": [
+        {
+          "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "to": "packages/orbit-core/src/database-port.ts",
+          "kind": "projected-import",
+          "specifier": "../../database-port",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "to": "packages/orbit-core/src/execution/context-compiler.ts",
+          "kind": "projected-import",
+          "specifier": "../../execution/context-compiler",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "to": "packages/orbit-core/src/execution/context-manifest.ts",
+          "kind": "projected-import",
+          "specifier": "../../execution/context-manifest",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "to": "packages/orbit-core/src/execution/context-runtime.ts",
+          "kind": "projected-import",
+          "specifier": "../../execution/context-runtime",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "to": "packages/orbit-core/src/execution/context-technical-state.ts",
+          "kind": "projected-import",
+          "specifier": "../../execution/context-technical-state",
+          "runtimes": [
+            "dev"
+          ]
+        }
+      ],
+      "incomingSample": [
+        {
+          "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+          "to": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "kind": "projection"
+        }
+      ],
+      "componentDependencies": [
+        {
+          "kind": "projected-import",
+          "componentIds": [
+            "core"
+          ],
+          "count": 7,
+          "sample": [
+            {
+              "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+              "to": "packages/orbit-core/src/database-port.ts",
+              "kind": "projected-import",
+              "specifier": "../../database-port",
+              "runtimes": [
+                "dev"
+              ]
+            },
+            {
+              "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+              "to": "packages/orbit-core/src/execution/context-runtime.ts",
+              "kind": "projected-import",
+              "specifier": "../../execution/context-runtime",
+              "runtimes": [
+                "dev"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projected-import",
+          "componentIds": [
+            "agent_registry",
+            "pcr"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+              "to": "packages/orbit-core/src/execution/project-registry.ts",
+              "kind": "projected-import",
+              "specifier": "../../execution/project-registry",
+              "runtimes": [
+                "dev"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projected-import",
+          "componentIds": [
+            "budget"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+              "to": "packages/orbit-core/src/execution/token-budget.ts",
+              "kind": "projected-import",
+              "specifier": "../../execution/token-budget",
+              "runtimes": [
+                "dev"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projected-import",
+          "componentIds": [
+            "cc"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+              "to": "packages/orbit-core/src/execution/context-compiler.ts",
+              "kind": "projected-import",
+              "specifier": "../../execution/context-compiler",
+              "runtimes": [
+                "dev"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projected-import",
+          "componentIds": [
+            "manifest"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+              "to": "packages/orbit-core/src/execution/context-manifest.ts",
+              "kind": "projected-import",
+              "specifier": "../../execution/context-manifest",
+              "runtimes": [
+                "dev"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projected-import",
+          "componentIds": [
+            "plugin_sdk"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+              "to": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+              "kind": "projected-import",
+              "specifier": "../ai/codex-provider",
+              "runtimes": [
+                "dev"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "plugins"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+              "to": "packages/orbit-prompts/src/card-prompt-policy.ts",
+              "kind": "import",
+              "specifier": "./card-prompt-policy"
+            }
+          ]
+        },
+        {
+          "kind": "projected-import",
+          "componentIds": [
+            "router"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+              "to": "packages/orbit-core/src/execution/model-router.ts",
+              "kind": "projected-import",
+              "specifier": "../../execution/model-router",
+              "runtimes": [
+                "dev"
+              ]
+            }
+          ]
+        }
+      ],
+      "unmappedDependencies": 0,
+      "publicContracts": {
+        "declarations": 105,
+        "types": 41,
+        "routes": 0,
+        "schemaDeclarations": 0,
+        "plugins": 0,
+        "declarationSample": [
+          {
+            "file": "packages/orbit-core/src/execution/context-manifest.ts",
+            "kind": "type",
+            "name": "ContextJson",
+            "line": 4
+          },
+          {
+            "file": "packages/orbit-core/src/execution/context-manifest.ts",
+            "kind": "type",
+            "name": "ContextObject",
+            "line": 5
+          },
+          {
+            "file": "packages/orbit-core/src/execution/context-manifest.ts",
+            "kind": "type",
+            "name": "ContextQueue",
+            "line": 6
+          },
+          {
+            "file": "packages/orbit-core/src/execution/context-manifest.ts",
+            "kind": "type",
+            "name": "ContextScope",
+            "line": 7
+          },
+          {
+            "file": "packages/orbit-core/src/execution/context-manifest.ts",
+            "kind": "type",
+            "name": "ContextSource",
+            "line": 8
           }
         ],
         "routeSample": [],
@@ -128273,7 +128648,7 @@
     "codex": {
       "source": "forge/app/apps/api/src/plugins/codex-ide",
       "files": 9,
-      "outgoing": 22,
+      "outgoing": 23,
       "incoming": 3,
       "internal": 3,
       "outgoingSample": [
@@ -128334,7 +128709,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 7,
+          "count": 8,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
@@ -130196,19 +130571,19 @@
             "file": "tools/orbit/architecture/registry.mjs",
             "kind": "variable",
             "name": "views",
-            "line": 129
+            "line": 130
           },
           {
             "file": "tools/orbit/architecture/registry.mjs",
             "kind": "variable",
             "name": "nodes",
-            "line": 207
+            "line": 208
           },
           {
             "file": "tools/orbit/architecture/registry.mjs",
             "kind": "variable",
             "name": "registry",
-            "line": 232
+            "line": 233
           },
           {
             "file": "tools/orbit/knowledge-reconciliation.mjs",
@@ -131113,7 +131488,7 @@
       "files": 833,
       "outgoing": 618,
       "incoming": 51,
-      "internal": 1522,
+      "internal": 1523,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/core-version.json",
@@ -131191,7 +131566,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2430,
+        "declarations": 2431,
         "types": 585,
         "routes": 490,
         "schemaDeclarations": 769,
@@ -131367,7 +131742,7 @@
       "files": 883,
       "outgoing": 653,
       "incoming": 53,
-      "internal": 1659,
+      "internal": 1660,
       "outgoingSample": [
         {
           "from": "products/rumo/app/apps/api/core-version.json",
@@ -131445,7 +131820,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2603,
+        "declarations": 2604,
         "types": 629,
         "routes": 544,
         "schemaDeclarations": 854,
@@ -132056,10 +132431,10 @@
     },
     "external": {
       "source": "forge/app/apps/api/src/plugins",
-      "files": 155,
-      "outgoing": 338,
+      "files": 157,
+      "outgoing": 353,
       "incoming": 132,
-      "internal": 170,
+      "internal": 173,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
@@ -132128,7 +132503,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 110,
+          "count": 119,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
@@ -132149,7 +132524,7 @@
           "componentIds": [
             "infrastructure"
           ],
-          "count": 35,
+          "count": 34,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
@@ -132192,7 +132567,7 @@
           "componentIds": [
             "budget"
           ],
-          "count": 6,
+          "count": 7,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
@@ -132213,7 +132588,7 @@
           "componentIds": [
             "manifest"
           ],
-          "count": 5,
+          "count": 6,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -132235,7 +132610,7 @@
             "agent_registry",
             "pcr"
           ],
-          "count": 4,
+          "count": 5,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -132256,7 +132631,7 @@
           "componentIds": [
             "router"
           ],
-          "count": 4,
+          "count": 5,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
@@ -132269,6 +132644,27 @@
               "to": "forge/app/apps/api/src/execution/model-router.ts",
               "kind": "import",
               "specifier": "../../execution/model-router"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "cc"
+          ],
+          "count": 4,
+          "sample": [
+            {
+              "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+              "to": "forge/app/apps/api/src/execution/context-compiler.ts",
+              "kind": "import",
+              "specifier": "../../execution/context-compiler"
+            },
+            {
+              "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+              "to": "forge/app/apps/api/src/execution/context-compiler.ts",
+              "kind": "import",
+              "specifier": "../../execution/context-compiler"
             }
           ]
         },
@@ -132292,27 +132688,6 @@
               "to": "forge/app/apps/api/src/execution/agent-resolution.ts",
               "kind": "import",
               "specifier": "../../execution/agent-resolution"
-            }
-          ]
-        },
-        {
-          "kind": "import",
-          "componentIds": [
-            "cc"
-          ],
-          "count": 3,
-          "sample": [
-            {
-              "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
-              "to": "forge/app/apps/api/src/execution/context-compiler.ts",
-              "kind": "import",
-              "specifier": "../../execution/context-compiler"
-            },
-            {
-              "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
-              "to": "forge/app/apps/api/src/execution/context-compiler.ts",
-              "kind": "import",
-              "specifier": "../../execution/context-compiler"
             }
           ]
         },
@@ -132511,8 +132886,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 601,
-        "types": 137,
+        "declarations": 606,
+        "types": 138,
         "routes": 121,
         "schemaDeclarations": 0,
         "plugins": 52,
@@ -133336,7 +133711,7 @@
       "files": 486,
       "outgoing": 454,
       "incoming": 33,
-      "internal": 1178,
+      "internal": 1179,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/src/access/access-contract.spec.ts",
@@ -133414,7 +133789,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2066,
+        "declarations": 2067,
         "types": 487,
         "routes": 500,
         "schemaDeclarations": 0,
@@ -133581,7 +133956,7 @@
       "files": 475,
       "outgoing": 449,
       "incoming": 46,
-      "internal": 1153,
+      "internal": 1154,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/src/access/access-contract.spec.ts",
@@ -133659,7 +134034,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2010,
+        "declarations": 2011,
         "types": 468,
         "routes": 490,
         "schemaDeclarations": 0,
@@ -133940,10 +134315,10 @@
     },
     "adapters": {
       "source": "forge/app/apps/api/src",
-      "files": 506,
-      "outgoing": 466,
+      "files": 508,
+      "outgoing": 468,
       "incoming": 38,
-      "internal": 1276,
+      "internal": 1293,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -134021,8 +134396,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2094,
-        "types": 485,
+        "declarations": 2100,
+        "types": 486,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 73,
@@ -134177,7 +134552,7 @@
       "source": "packages/orbit-core/src/db.ts",
       "files": 1,
       "outgoing": 1,
-      "incoming": 89,
+      "incoming": 88,
       "internal": 0,
       "outgoingSample": [
         {
@@ -136294,10 +136669,10 @@
     },
     "monitored_components": {
       "source": "forge/app/apps/api/src",
-      "files": 506,
-      "outgoing": 466,
+      "files": 508,
+      "outgoing": 468,
       "incoming": 38,
-      "internal": 1276,
+      "internal": 1293,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -136375,8 +136750,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2136,
-        "types": 495,
+        "declarations": 2142,
+        "types": 496,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 70,
@@ -140706,8 +141081,8 @@
       "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 2656,
-      "unclassified": 1537,
+      "classified": 2658,
+      "unclassified": 1539,
       "roles": {
         "infrastructure": 788,
         "ports": 120,
@@ -140716,7 +141091,7 @@
         "application": 64,
         "adapters": 75,
         "api": 21,
-        "test": 798,
+        "test": 800,
         "presentation": 577,
         "engineering": 73
       },
@@ -140726,7 +141101,7 @@
         "declared-directory": 10,
         "controller-entrypoint": 21,
         "typescript-declaration": 27,
-        "test-source-convention": 798,
+        "test-source-convention": 800,
         "framework-view-source": 567,
         "development-tool-source": 73,
         "database-migration-source": 720
@@ -142727,6 +143102,11 @@
     },
     {
       "path": "forge/app/apps/api/src/plugins/prompts/agent-selection.ts",
+      "owner": "dev",
+      "layer": "plugins"
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
       "owner": "dev",
       "layer": "plugins"
     },
@@ -146260,17 +146640,22 @@
       "layer": "shared"
     },
     {
+      "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "owner": "@orbit/prompts-source",
+      "layer": "shared"
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-policy.ts",
+      "owner": "@orbit/prompts-source",
+      "layer": "shared"
+    },
+    {
       "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
       "owner": "@orbit/prompts-source",
       "layer": "shared"
     },
     {
       "path": "packages/orbit-prompts/src/card-prompt-material.ts",
-      "owner": "@orbit/prompts-source",
-      "layer": "shared"
-    },
-    {
-      "path": "packages/orbit-prompts/src/card-prompt-policy.ts",
       "owner": "@orbit/prompts-source",
       "layer": "shared"
     },
@@ -167072,6 +167457,24 @@
       }
     },
     {
+      "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.spec.ts",
+      "owner": "dev",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-collaboration.spec.ts",
+      "owner": "@orbit/prompts-source",
+      "layer": "shared",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
       "path": "forge/app/apps/api/src/plugins/prompts/operational-agents.spec.ts",
       "owner": "dev",
       "layer": "plugins",
@@ -173739,6 +174142,12 @@
     },
     {
       "from": "forge/app/apps/api/src/execution/codex-executor.ts",
+      "to": "forge/app/apps/api/src/execution/runtime-code-policy.ts",
+      "kind": "import",
+      "specifier": "./runtime-code-policy"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/codex-executor.ts",
       "to": "forge/app/apps/api/src/execution/security.ts",
       "kind": "import",
       "specifier": "./security"
@@ -177963,6 +178372,12 @@
     },
     {
       "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "to": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "kind": "import",
+      "specifier": "../prompts/card-prompt-collaboration"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
       "to": "forge/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
       "kind": "import",
       "specifier": "../prompts/card-prompt-execution"
@@ -178422,6 +178837,12 @@
       "to": "forge/app/apps/api/src/execution/isolated-execution-policy.ts",
       "kind": "import",
       "specifier": "../../execution/isolated-execution-policy"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+      "to": "forge/app/apps/api/src/execution/runtime-code-policy.ts",
+      "kind": "import",
+      "specifier": "../../execution/runtime-code-policy"
     },
     {
       "from": "forge/app/apps/api/src/plugins/contract.ts",
@@ -178886,6 +179307,90 @@
       "specifier": "../contract"
     },
     {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "forge/app/apps/api/src/database-port.ts",
+      "kind": "import",
+      "specifier": "../../database-port"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "forge/app/apps/api/src/execution/context-compiler.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-compiler"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "forge/app/apps/api/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-manifest"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "forge/app/apps/api/src/execution/context-runtime.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-runtime"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "forge/app/apps/api/src/execution/context-technical-state.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-technical-state"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "forge/app/apps/api/src/execution/isolated-checkout.ts",
+      "kind": "import",
+      "specifier": "../../execution/isolated-checkout"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "forge/app/apps/api/src/execution/model-router.ts",
+      "kind": "import",
+      "specifier": "../../execution/model-router"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "forge/app/apps/api/src/execution/project-registry.ts",
+      "kind": "import",
+      "specifier": "../../execution/project-registry"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "forge/app/apps/api/src/execution/security.ts",
+      "kind": "import",
+      "specifier": "../../execution/security"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "forge/app/apps/api/src/execution/token-budget.ts",
+      "kind": "import",
+      "specifier": "../../execution/token-budget"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "forge/app/apps/api/src/execution/types.ts",
+      "kind": "import",
+      "specifier": "../../execution/types"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "forge/app/apps/api/src/execution/workspace-coordinator.ts",
+      "kind": "import",
+      "specifier": "../../execution/workspace-coordinator"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+      "kind": "import",
+      "specifier": "../ai/codex-provider"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "forge/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
+      "kind": "import",
+      "specifier": "./card-prompt-policy"
+    },
+    {
       "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
       "to": "forge/app/apps/api/src/database-port.ts",
       "kind": "import",
@@ -178995,9 +179500,9 @@
     },
     {
       "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
-      "to": "forge/app/apps/api/src/db.ts",
+      "to": "forge/app/apps/api/src/database-port.ts",
       "kind": "import",
-      "specifier": "../../db"
+      "specifier": "../../database-port"
     },
     {
       "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
@@ -183057,6 +183562,12 @@
     },
     {
       "from": "packages/orbit-core/src/execution/codex-executor.ts",
+      "to": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+      "kind": "import",
+      "specifier": "./runtime-code-policy"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/codex-executor.ts",
       "to": "packages/orbit-core/src/execution/security.ts",
       "kind": "import",
       "specifier": "./security"
@@ -186812,6 +187323,12 @@
       "specifier": "./runtime-resource-history"
     },
     {
+      "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-policy.ts",
+      "kind": "import",
+      "specifier": "./card-prompt-policy"
+    },
+    {
       "from": "packages/orbit-prompts/src/operational-agent-host.ts",
       "to": "packages/orbit-prompts/src/operational-agents.ts",
       "kind": "import",
@@ -188580,6 +189097,12 @@
       "to": "products/gastro-oceanica/app/apps/api/src/execution/isolated-execution-policy.ts",
       "kind": "import",
       "specifier": "./isolated-execution-policy"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/codex-executor.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/runtime-code-policy.ts",
+      "kind": "import",
+      "specifier": "./runtime-code-policy"
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/execution/codex-executor.ts",
@@ -197397,6 +197920,12 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/execution/codex-executor.ts",
+      "to": "products/rumo/app/apps/api/src/execution/runtime-code-policy.ts",
+      "kind": "import",
+      "specifier": "./runtime-code-policy"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/codex-executor.ts",
       "to": "products/rumo/app/apps/api/src/execution/security.ts",
       "kind": "import",
       "specifier": "./security"
@@ -202347,9 +202876,9 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
-      "to": "products/rumo/app/apps/api/src/db.ts",
+      "to": "products/rumo/app/apps/api/src/database-port.ts",
       "kind": "import",
-      "specifier": "../../db"
+      "specifier": "../../database-port"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
@@ -207786,6 +208315,12 @@
       "to": "workspace/app/apps/api/src/execution/isolated-execution-policy.ts",
       "kind": "import",
       "specifier": "./isolated-execution-policy"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/codex-executor.ts",
+      "to": "workspace/app/apps/api/src/execution/runtime-code-policy.ts",
+      "kind": "import",
+      "specifier": "./runtime-code-policy"
     },
     {
       "from": "workspace/app/apps/api/src/execution/codex-executor.ts",
@@ -228471,6 +229006,16 @@
       "kind": "projection"
     },
     {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.spec.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-collaboration.spec.ts",
+      "kind": "projection"
+    },
+    {
       "from": "forge/app/apps/api/src/plugins/prompts/operational-agents.ts",
       "to": "packages/orbit-prompts/src/operational-agents.ts",
       "kind": "projection"
@@ -230052,6 +230597,123 @@
       ]
     },
     {
+      "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "to": "packages/orbit-core/src/database-port.ts",
+      "kind": "projected-import",
+      "specifier": "../../database-port",
+      "runtimes": [
+        "dev"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "to": "packages/orbit-core/src/execution/context-compiler.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/context-compiler",
+      "runtimes": [
+        "dev"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "to": "packages/orbit-core/src/execution/context-manifest.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/context-manifest",
+      "runtimes": [
+        "dev"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "to": "packages/orbit-core/src/execution/context-runtime.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/context-runtime",
+      "runtimes": [
+        "dev"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "to": "packages/orbit-core/src/execution/context-technical-state.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/context-technical-state",
+      "runtimes": [
+        "dev"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "to": "packages/orbit-core/src/execution/isolated-checkout.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/isolated-checkout",
+      "runtimes": [
+        "dev"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "to": "packages/orbit-core/src/execution/model-router.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/model-router",
+      "runtimes": [
+        "dev"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "to": "packages/orbit-core/src/execution/project-registry.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/project-registry",
+      "runtimes": [
+        "dev"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "to": "packages/orbit-core/src/execution/security.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/security",
+      "runtimes": [
+        "dev"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "to": "packages/orbit-core/src/execution/token-budget.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/token-budget",
+      "runtimes": [
+        "dev"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "to": "packages/orbit-core/src/execution/types.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/types",
+      "runtimes": [
+        "dev"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "to": "packages/orbit-core/src/execution/workspace-coordinator.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/workspace-coordinator",
+      "runtimes": [
+        "dev"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "to": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "kind": "projected-import",
+      "specifier": "../ai/codex-provider",
+      "runtimes": [
+        "dev"
+      ]
+    },
+    {
       "from": "packages/orbit-prompts/src/card-prompt-execution.ts",
       "to": "packages/orbit-core/src/database-port.ts",
       "kind": "projected-import",
@@ -230269,9 +230931,9 @@
     },
     {
       "from": "packages/orbit-prompts/src/card-prompt-policy.ts",
-      "to": "packages/orbit-core/src/db.ts",
+      "to": "packages/orbit-core/src/database-port.ts",
       "kind": "projected-import",
-      "specifier": "../../db",
+      "specifier": "../../database-port",
       "runtimes": [
         "dev",
         "rumo"
@@ -233993,5 +234655,5 @@
     }
   ],
   "unresolvedLocal": [],
-  "capturedAt": "2026-12-19T06:16:51.496512+00:00"
+  "capturedAt": "2026-12-19T06:54:16.208491+00:00"
 }

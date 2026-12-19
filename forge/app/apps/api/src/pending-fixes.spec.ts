@@ -63,8 +63,8 @@ test('Codex receives long prompts through stdin instead of process arguments',as
     await writeFile(executable,`#!/usr/bin/env node\nimport {writeFile} from 'node:fs/promises';\nconst args=process.argv.slice(2);\nconst output=args[args.indexOf('--output-last-message')+1];\nif(args.at(-1)!=='-'||args.includes('--dangerously-bypass-approvals-and-sandbox')||args[args.indexOf('--sandbox')+1]!=='read-only')process.exit(2);\nlet prompt='';for await(const chunk of process.stdin)prompt+=chunk;\nawait writeFile(output,String(prompt.length));\n`);
     await chmod(executable,0o755);
     process.env.CODEX_BIN=executable;
-    assert.match(orbitArchitecturePrompt,/Delegação em demandas Orbit é opcional/);
-    assert.match(orbitArchitecturePrompt,/respeite context\.write_scope/);
+    assert.match(orbitArchitecturePrompt,/orquestrador seleciona e convoca colaboradores registrados/);
+    assert.match(orbitArchitecturePrompt,/context\.write_scope/);
     assert.equal(await codexServiceAt(directory).complete(prompt,'gpt-6-luna','high'),String(`${orbitArchitecturePrompt}\n\n${prompt}`.length));
   }finally{
     if(previousBin===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=previousBin;
@@ -115,7 +115,9 @@ if (canExecuteCodeLocally(orbitContextRuntime)) {
       await writeFile(executable,`#!/usr/bin/env node\nsetInterval(()=>process.stdout.write('still alive\\n'),15);\n`);
       await chmod(executable,0o755);
       process.env.CODEX_BIN=executable;process.env.CODEX_AI_TIMEOUT_MS='1000';process.env.CODEX_AI_MAX_RUNTIME_MS='2000';process.env.CODEX_AI_HEARTBEAT_INTERVAL_MS='100';
-      await assert.rejects(()=>guardedCodex(directory,()=>codexServiceAt(directory).execute('órfão',directory,'gpt-6-luna','low',()=>undefined,null,undefined,()=>false)),error=>/não está mais ativa/.test(errorChain(error)));
+      let heartbeats=0;
+      await assert.rejects(()=>guardedCodex(directory,()=>codexServiceAt(directory).execute('órfão',directory,'gpt-6-luna','low',()=>undefined,null,undefined,()=>++heartbeats===1)),error=>/não está mais ativa/.test(errorChain(error)));
+      assert.ok(heartbeats>=2);
     }finally{
       if(previous.bin===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=previous.bin;
       if(previous.idle===undefined)delete process.env.CODEX_AI_TIMEOUT_MS;else process.env.CODEX_AI_TIMEOUT_MS=previous.idle;
