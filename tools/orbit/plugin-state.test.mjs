@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { summarizePluginOverrides, summarizeLivePluginCatalog, comparePluginConfiguration } from './plugin-state.mjs';
+import { summarizePluginOverrides, summarizeLivePluginCatalog, comparePluginConfiguration, summarizePluginLifecycle, comparePluginLifecycle } from './plugin-state.mjs';
 
 test('persisted plugin overrides identify orphaned IDs without calling them active plugins', () => {
   const result = summarizePluginOverrides('rumo', ['cards', 'vault'],
@@ -47,4 +47,25 @@ test('live catalog keeps only registry state and reports a source version mismat
     { id: 'cards', version: '1.0.0', status: 'active', enabled: true, configuredEnabled: true },
     { id: 'cards', version: '1.0.0', status: 'active', enabled: true, configuredEnabled: true },
   ] }, '2026-12-18T00:00:00Z'), /invalid-plugin-catalog/);
+});
+
+test('eligible uninstalled plugins are observed separately from visible or policy-excluded plugins', () => {
+  const known = [{ id: 'cards', version: '1.0.0' }, { id: 'optional', version: '1.0.0' }, { id: 'restricted', version: '1.0.0' }];
+  const cards = { id:'cards', version:'1.0.0', installed:true, configuredEnabled:true, enabled:true };
+  const optional = { id:'optional', version:'1.0.0', installed:false, configuredEnabled:true, enabled:false };
+  const lifecycle = summarizePluginLifecycle('dev', known, { plugins:[cards, { ...optional, secret:'private-fixture' }] }, 'now');
+  assert.equal(lifecycle.eligibleCount,2);
+  assert.equal(lifecycle.installedCount,1);
+  assert.deepEqual(lifecycle.sourceKnownNotEligibleIds,['restricted']);
+  assert.ok(!JSON.stringify(lifecycle).includes('private-fixture'));
+  const live = { status:'available', plugins:[cards] };
+  const persisted = { status:'available', installations:[{id:'optional',value:false},{id:'restricted',value:false}] };
+  assert.equal(comparePluginLifecycle(persisted,live,lifecycle).status,'aligned');
+  assert.deepEqual(comparePluginLifecycle(persisted,live,lifecycle).excludedUninstalledOverrides,['restricted']);
+  assert.equal(comparePluginLifecycle(undefined,live,lifecycle).catalogStatus,'aligned');
+  assert.equal(comparePluginLifecycle(undefined,live,lifecycle).status,'not-compared');
+  assert.deepEqual(comparePluginLifecycle({ ...persisted, installations:[{id:'optional',value:true},{id:'restricted',value:true}] }, live, lifecycle).installationDifferences,['optional']);
+  assert.deepEqual(comparePluginLifecycle({ ...persisted, installations:[{id:'restricted',value:true}] }, live, lifecycle).excludedInstallRequests,['restricted']);
+  assert.equal(comparePluginLifecycle(persisted,{...live,plugins:[cards,optional]},lifecycle).status,'divergent');
+  assert.throws(()=>summarizePluginLifecycle('dev',known,{plugins:[{...optional,enabled:true}]},'now'),/invalid-plugin-lifecycle/);
 });

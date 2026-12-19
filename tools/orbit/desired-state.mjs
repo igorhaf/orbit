@@ -50,6 +50,8 @@ function validate(desired) {
         plugins.add(plugin.id);
         if (own(plugin, 'version') && (typeof plugin.version !== 'string' || !plugin.version)) invalid(`${runtime.id}/${plugin.id}.version is invalid`);
         if (own(plugin, 'enabled') && typeof plugin.enabled !== 'boolean') invalid(`${runtime.id}/${plugin.id}.enabled must be boolean`);
+        if (own(plugin, 'installed') && typeof plugin.installed !== 'boolean') invalid(`${runtime.id}/${plugin.id}.installed must be boolean`);
+        if (plugin.installed === false && plugin.enabled === true) invalid(`${runtime.id}/${plugin.id} cannot be enabled while uninstalled`);
         for (const key of ['dependencies', 'capabilities']) if (own(plugin, key)
           && (!Array.isArray(plugin[key]) || plugin[key].some(item => typeof item !== 'string' || !idPattern.test(item)) || new Set(plugin[key]).size !== plugin[key].length)) invalid(`${runtime.id}/${plugin.id}.${key} is invalid`);
       }
@@ -121,14 +123,31 @@ export function reconcileDesiredState(desired, psr, consistency) {
         const expected = [...targetPlugin[field]].sort(), actual = [...plugin[field]].sort();
         if (JSON.stringify(expected) !== JSON.stringify(actual)) add(`plugin-${field}`, target.id, targetPlugin.id, expected, actual, plugin.source, 'review');
       }
-      if (own(targetPlugin, 'enabled')) {
+      if (own(targetPlugin, 'enabled') || own(targetPlugin, 'installed')) {
         const live = current.observed?.livePluginState;
-        const observed = live?.status === 'available' ? live.plugins.find(item => item.id === targetPlugin.id) : null;
-        if (!observed) add(live?.status === 'available' ? 'plugin-not-visible' : 'plugin-live-not-observed',
-          target.id, targetPlugin.id, targetPlugin.enabled, live?.status === 'available' ? 'not-visible' : live?.status || 'not-inspected',
-          `PSR.runtimes.${target.id}.observed.livePluginState`, 'inspect');
-        else if (observed.enabled !== targetPlugin.enabled) add('plugin-enabled', target.id, targetPlugin.id,
-          targetPlugin.enabled, observed.enabled, `PSR.runtimes.${target.id}.observed.livePluginState.plugins.${targetPlugin.id}`, 'review');
+        const visible = live?.status === 'available' ? live.plugins.find(item => item.id === targetPlugin.id) : null;
+        const lifecycle = live?.lifecycle?.status === 'available' ? live.lifecycle.plugins.find(item => item.id === targetPlugin.id) : null;
+        const evidence = `PSR.runtimes.${target.id}.observed.livePluginState`;
+        const contradictory = live?.lifecycle?.status === 'available' && live.status === 'available' &&
+          (Boolean(visible) !== Boolean(lifecycle?.installed) || visible && lifecycle &&
+            ['version', 'enabled', 'configuredEnabled'].some(field => visible[field] !== lifecycle[field]));
+        if (contradictory) {
+          add('plugin-observation-conflict', target.id, targetPlugin.id, 'consistent-catalogs', 'conflicting-observations', evidence, 'inspect');
+          continue;
+        }
+        if (own(targetPlugin, 'installed')) {
+          if (!lifecycle) add('plugin-installation-not-observed', target.id, targetPlugin.id, targetPlugin.installed,
+            live?.lifecycle?.status === 'available' ? 'not-eligible' : live?.lifecycle?.status || 'not-inspected', `${evidence}.lifecycle`, 'inspect');
+          else if (lifecycle.installed !== targetPlugin.installed) add('plugin-installed', target.id, targetPlugin.id,
+            targetPlugin.installed, lifecycle.installed, `${evidence}.lifecycle.plugins.${targetPlugin.id}`, 'review');
+        }
+        if (own(targetPlugin, 'enabled')) {
+          const observed = visible ?? lifecycle;
+          if (!observed) add(live?.status === 'available' ? 'plugin-not-visible' : 'plugin-live-not-observed',
+            target.id, targetPlugin.id, targetPlugin.enabled, live?.status === 'available' ? 'not-visible' : live?.status || 'not-inspected', evidence, 'inspect');
+          else if (observed.enabled !== targetPlugin.enabled) add('plugin-enabled', target.id, targetPlugin.id,
+            targetPlugin.enabled, observed.enabled, `${evidence}.${visible ? 'plugins' : 'lifecycle.plugins'}.${targetPlugin.id}`, 'review');
+        }
       }
     }
     for (const projection of current.projections || []) {
@@ -184,6 +203,7 @@ export function reconcileDesiredState(desired, psr, consistency) {
     psrStatus: psr.status ?? 'NOT_VERIFIED', liveState: psr.observabilityProbe && psr.runtimes.some(runtime => runtime.observed?.livePluginState?.status === 'available')
       ? 'OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED' : psr.observabilityProbe ? 'OAM_PARTIALLY_OBSERVED'
         : psr.runtimes.some(runtime => runtime.observed?.livePluginState?.status === 'available') ? 'PLUGIN_CATALOG_PARTIALLY_OBSERVED' : 'NOT_VERIFIED', promotionReady: false,
+    ...(psr.runtimeHealth ? { runtimeHealth: psr.runtimeHealth } : {}),
     observabilityEvidence: psr.observabilityProbe ? {
       status: psr.observabilityProbe.status, observedAt: psr.observabilityProbe.observedAt, hours: psr.observabilityProbe.hours,
       sources: psr.runtimes.map(runtime => ({ runtime: runtime.id, ...runtime.observed.telemetry })),
@@ -333,11 +353,12 @@ export async function applyDesiredState(desired, before, context, observe, write
 
 export async function execute(command, args, context) {
   if (command !== 'dsr' || !['inspect', 'reconcile'].includes(args[0])) throw new Error('Use dsr inspect ou dsr reconcile [--spec relative.json] [--runtime id] [--write].');
-  let specPath, runtimeId, observe = false, livePlugins = false, actorBootstrap = false, actorEmail, write = false, dispatch = false;
+  let specPath, runtimeId, observe = false, livePlugins = false, liveHealth = false, actorBootstrap = false, actorEmail, write = false, dispatch = false;
   for (let i = 1; i < args.length; i++) {
     const key = args[i];
     if (key === '--observe') { observe = true; continue; }
     if (key === '--live-plugins') { livePlugins = true; continue; }
+    if (key === '--live-health') { liveHealth = true; continue; }
     if (key === '--actor-bootstrap') { actorBootstrap = true; continue; }
     if (key === '--write' && args[0] === 'reconcile') { write = true; continue; }
     if (key === '--dispatch' && args[0] === 'reconcile') { dispatch = true; continue; }
@@ -365,9 +386,9 @@ export async function execute(command, args, context) {
   }
   const capture = async () => {
     const current = { ...context, config: loadWorkspaceConfig(context.root) };
-    const receipt = observe || livePlugins ? await preflightExecute('preflight', ['--state', ...(runtimeId ? ['--runtime', runtimeId] : []),
+    const receipt = observe || livePlugins || liveHealth ? await preflightExecute('preflight', ['--state', ...(runtimeId ? ['--runtime', runtimeId] : []),
       ...(observe ? ['--observe', actorBootstrap ? '--actor-bootstrap' : '--actor-email', ...(actorBootstrap ? [] : [actorEmail])] : []),
-      ...(livePlugins ? ['--live-plugins'] : [])], current)
+      ...(liveHealth ? ['--live-health'] : livePlugins ? ['--live-plugins'] : [])], current)
       : projectState(preflight(current, runtimeId), current.config, current.root);
     const consistency = desired.knowledgeRecords?.length ? await observeConsistency(current, { targets: desired.knowledgeRecords }) : undefined;
     return reconcileDesiredState(desired, receipt, consistency);

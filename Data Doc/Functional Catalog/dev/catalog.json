@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "d19b8c38d8e1c98a7cd32f126dbbf1b78bae834a",
+  "sourceCommit": "55e375da03ea42a4c5f4a7111b72d773f55529de",
   "coreSourceVersion": "1.19.197",
   "coreApi": {
     "version": "1.0.1",
@@ -10661,7 +10661,7 @@
         "local-tools",
         "filesystem"
       ],
-      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado.",
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
@@ -10690,7 +10690,7 @@
         {
           "path": "forge/app/apps/api/src/architecture-operations.ts",
           "line": 63,
-          "sha256": "6ef9213c928686b0938ccdd7105ea617035bd9cda2ba715707c5749886ed7ccc",
+          "sha256": "b2f260ca0529e3e71b5b219acd68e7f298967802338c68e87ba4de5bb0c5d5e5",
           "status": "current"
         }
       ],
@@ -10972,6 +10972,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "2400165b51ca47019735129e96ad25e18d7a50c5b0fc65a77293f29eee6ebd55",
-  "capturedAt": "2026-12-19T05:53:47.413Z"
+  "fingerprint": "1bc2fe053c615a9672bb703792f2d84fa3f5952413e4e7c1357d33ab1e731357",
+  "capturedAt": "2026-12-19T06:14:33.555Z"
 }

@@ -112,6 +112,52 @@ export function comparePluginConfiguration(persisted, live, knownPlugins) {
   };
 }
 
+/** The lifecycle route includes eligible optional plugins that are not installed.
+ * Keep it separate from the visible catalog and from persisted overrides. */
+export function summarizePluginLifecycle(runtime, knownPlugins, catalog, observedAt) {
+  if (!Array.isArray(catalog?.plugins) || catalog.plugins.length > 1_000) throw new Error('invalid-plugin-lifecycle');
+  const seen = new Set(), known = new Map(knownPlugins.map(plugin => [plugin.id, plugin.version]));
+  const plugins = catalog.plugins.map(plugin => {
+    if (!plugin || !validId(plugin.id) || seen.has(plugin.id) ||
+      !/^\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(plugin.version ?? '') ||
+      ['installed', 'enabled', 'configuredEnabled'].some(field => typeof plugin[field] !== 'boolean') ||
+      plugin.enabled && (!plugin.installed || !plugin.configuredEnabled)) throw new Error('invalid-plugin-lifecycle');
+    seen.add(plugin.id);
+    return { id: plugin.id, version: plugin.version, installed: plugin.installed, enabled: plugin.enabled,
+      configuredEnabled: plugin.configuredEnabled, dependencies: ids(plugin.dependencies) };
+  }).sort((a, b) => a.id.localeCompare(b.id));
+  return { status: 'available', runtime, observedAt, authority: 'authenticated-api-lifecycle',
+    eligibleCount: plugins.length, installedCount: plugins.filter(plugin => plugin.installed).length, plugins,
+    sourceKnownNotEligibleIds: [...known.keys()].filter(id => !seen.has(id)).sort(),
+    versionDifferences: plugins.filter(plugin => known.has(plugin.id) && known.get(plugin.id) !== plugin.version)
+      .map(plugin => ({ id: plugin.id, sourceVersion: known.get(plugin.id), liveVersion: plugin.version })),
+    limitations: ['policy-excluded-plugins-not-enumerated', 'lifecycle-does-not-prove-provider-health'] };
+}
+
+export function comparePluginLifecycle(persisted, live, lifecycle) {
+  if (live?.status !== 'available' || lifecycle?.status !== 'available')
+    return { status: 'not-compared', reason: 'source-unavailable' };
+  const visible = new Map(live.plugins.map(plugin => [plugin.id, plugin]));
+  const eligible = new Map(lifecycle.plugins.map(plugin => [plugin.id, plugin]));
+  const catalogDifferences = lifecycle.plugins.filter(plugin => {
+    const current = visible.get(plugin.id);
+    return plugin.installed !== Boolean(current) || current && ['version', 'enabled', 'configuredEnabled'].some(field => current[field] !== plugin[field]);
+  }).map(plugin => plugin.id);
+  const missingCandidates = live.plugins.filter(plugin => !eligible.has(plugin.id)).map(plugin => plugin.id);
+  const catalogStatus = catalogDifferences.length || missingCandidates.length ? 'divergent' : 'aligned';
+  if (persisted?.status !== 'available' || !Array.isArray(persisted.installations)) return { status: catalogStatus === 'divergent' ? 'divergent' : 'not-compared', catalogStatus,
+    catalogDifferences, missingCandidates, reason: 'persisted-installation-not-observed' };
+  const installedOverrides = persisted.installations.filter(row => eligible.has(row.id));
+  const installationDifferences = installedOverrides.filter(row => eligible.get(row.id).installed !== row.value).map(row => row.id);
+  const excludedOverrides = persisted.installations.filter(row => !eligible.has(row.id));
+  const excludedInstallRequests = excludedOverrides.filter(row => row.value).map(row => row.id);
+  const status = catalogDifferences.length || missingCandidates.length || installationDifferences.length || excludedInstallRequests.length ? 'divergent' : 'aligned';
+  return { status, catalogStatus, comparedInstallationOverrides: installedOverrides.length,
+    catalogDifferences, missingCandidates, installationDifferences, excludedInstallRequests,
+    excludedUninstalledOverrides: excludedOverrides.filter(row => !row.value).map(row => row.id),
+    limitations: ['separate-observation-times', 'provider-health-not-verified'] };
+}
+
 export async function readLivePluginCatalog(root, runtime, knownPlugins) {
   const observedAt = new Date().toISOString();
   let response;
@@ -130,7 +176,18 @@ export async function readLivePluginCatalog(root, runtime, knownPlugins) {
     response = await fetch(`${origin}/plugins`, { redirect: 'error', signal: AbortSignal.timeout(8_000),
       headers: { authorization: `Bearer ${login.token}`, 'cache-control': 'no-store' } });
     if (!response.ok) return { status: 'unavailable', observedAt, authority: 'authenticated-api-catalog', error: `catalog-http-${response.status}` };
-    return summarizeLivePluginCatalog(runtime.id, knownPlugins, await response.json(), observedAt);
+    const live = summarizeLivePluginCatalog(runtime.id, knownPlugins, await response.json(), observedAt);
+    const lifecycleAt = new Date().toISOString();
+    let lifecycle;
+    try {
+      response = await fetch(`${origin}/plugins/lifecycle`, { redirect: 'error', signal: AbortSignal.timeout(8_000),
+        headers: { authorization: `Bearer ${login.token}`, 'cache-control': 'no-store' } });
+      lifecycle = response.ok ? summarizePluginLifecycle(runtime.id, knownPlugins, await response.json(), lifecycleAt)
+        : { status: 'unavailable', observedAt: lifecycleAt, authority: 'authenticated-api-lifecycle', error: `lifecycle-http-${response.status}` };
+    } catch {
+      lifecycle = { status: 'unavailable', observedAt: lifecycleAt, authority: 'authenticated-api-lifecycle', error: 'read-failed' };
+    }
+    return { ...live, lifecycle };
   } catch {
     return { status: 'unavailable', observedAt, authority: 'authenticated-api-catalog', error: 'read-failed' };
   } finally {
@@ -140,20 +197,19 @@ export async function readLivePluginCatalog(root, runtime, knownPlugins) {
 
 export async function withLivePluginCatalog(state, root, config) {
   const declared = new Map(config.runtimes.map(runtime => [runtime.id, runtime]));
-  const runtimes = [];
-  for (const item of state.runtimes) {
+  const runtimes = await Promise.all(state.runtimes.map(async item => {
     const runtime = declared.get(item.id);
     const observed = runtime
       ? await readLivePluginCatalog(root, runtime, item.known?.plugins || [])
       : { status: 'unavailable', observedAt: new Date().toISOString(), authority: 'authenticated-api-catalog', error: 'runtime-unavailable' };
-    const livePluginState = item.observed.persistedPluginConfiguration
-      ? { ...observed, configurationComparison: comparePluginConfiguration(item.observed.persistedPluginConfiguration, observed, item.known?.plugins || []) }
-      : observed;
-    runtimes.push({ ...item, observed: { ...item.observed, livePluginState } });
-  }
+    const livePluginState = { ...observed,
+      ...(item.observed.persistedPluginConfiguration ? { configurationComparison: comparePluginConfiguration(item.observed.persistedPluginConfiguration, observed, item.known?.plugins || []) } : {}),
+      lifecycleComparison: comparePluginLifecycle(item.observed.persistedPluginConfiguration, observed, observed.lifecycle) };
+    return { ...item, observed: { ...item.observed, livePluginState } };
+  }));
   return { ...state, runtimes,
     limitations: [...state.limitations.filter(item => item !== 'effective-plugin-registry-not-inspected-by-db-overrides'),
-      'live-plugin-catalog-visible-only', 'provider-health-not-verified'] };
+      'live-plugin-catalog-visible-only', 'lifecycle-observes-eligible-plugins-only', 'provider-health-not-verified'] };
 }
 
 export async function withPersistedPluginOverrides(state, root, config) {

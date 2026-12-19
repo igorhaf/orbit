@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "runtime": "prod",
   "directory": "Data Doc/Functional Catalog/prod",
-  "sourceCommit": "d19b8c38d8e1c98a7cd32f126dbbf1b78bae834a",
+  "sourceCommit": "55e375da03ea42a4c5f4a7111b72d773f55529de",
   "coreSourceVersion": "1.19.197",
   "coreApi": {
     "version": "1.0.1",
@@ -6052,7 +6052,7 @@
         "local-tools",
         "filesystem"
       ],
-      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado.",
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
@@ -6080,8 +6080,8 @@
         },
         {
           "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
-          "line": 92,
-          "sha256": "3e031b7205fa230474b315199663a5eca74f445865d925066c7ba89fabf3fbfb",
+          "line": 97,
+          "sha256": "e8fef143f50629b4c7d6da283aae38fa69900badb547e26125c2da2bf5d26e7e",
           "status": "current"
         }
       ],
@@ -6322,6 +6322,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "70177a14b53badc8d47c1487242f88e3e29ca4cff13076d620b8f2c28185020b",
-  "capturedAt": "2026-12-19T05:53:47.481Z"
+  "fingerprint": "5bd3076b6da57dd852fcf7593f0ea2b411c12ae8c7859b40243324ccb0c5dc47",
+  "capturedAt": "2026-12-19T06:14:33.802Z"
 }

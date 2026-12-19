@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T06:18:25.333847+00:00",
+  "previousEvidence": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json",
+  "correction": "A avaliação de saúde considera uma configuração persistida indisponível como ausência de prova. A função pura trata esse caso sem acessar campos ausentes, conserva a distinção entre não verificado e divergente e exige ao menos um runtime observado.",
+  "sources": [
+    {
+      "path": "tools/orbit/runtime-health.mjs",
+      "sha256": "aac9ed7bb5b026bd2162c210fe9f7d1366513a7424d6367aecd67543e62448f1"
+    },
+    {
+      "path": "tools/orbit/runtime-health.test.mjs",
+      "sha256": "c5788755e36bca2f3e3eac77ddd7c3b226ec68896960206ff61195862107e703"
+    }
+  ],
+  "validation": {
+    "toolingPassed": 45,
+    "forgePassed": 4,
+    "failed": 0,
+    "sourceFingerprint": "686a4ee0e84e206c3c179498e3ca0b98319347f3b20c1b605eae614d8587b2fe",
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "architectureRegistryProjection": "verified",
+    "architectureFlows": 25
+  },
+  "dsr": {
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "psrStatus": "WARN",
+    "localHealth": "aligned",
+    "discrepancies": 0,
+    "promotionReady": false
+  },
+  "previousCommitCI": {
+    "commit": "55e375da03ea42a4c5f4a7111b72d773f55529de",
+    "runId": 50451890851,
+    "status": "success",
+    "stepsPassed": 39,
+    "stepsFailed": 0,
+    "receiptZipSha256": "1e03933be55850dc571fc2ef547f42a2c7bc56be843d1853d4a5035fcf7ad38f",
+    "deliveryArtifactId": 17294624148,
+    "evidence": "Data Doc/GOAL_001_CI_PIPELINE_EVIDENCE.json"
+  }
+}

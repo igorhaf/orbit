@@ -620,6 +620,17 @@
       "evidence": [
         "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "psr-concurrent-local-lifecycle-reads",
+      "scope": "Quatro pares de catálogos autenticados de runtimes Órbita distintos, com as mesmas contagens observadas",
+      "unit": "seconds",
+      "basis": "observed",
+      "before": 2.04,
+      "after": 0.386,
+      "evidence": [
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json"
+      ]
     }
   ]
 }

@@ -24,6 +24,10 @@ test('PSR health observations retain historical phase compatibility and bound co
  const health={...base,phase:'runtime_health_observed',counters:{...base.counters,healthyRuntimes:4,observedDatabases:4,alignedMigrationLedgers:4,verifiedCoreIdentities:4,distinctDatabases:4,alignedRegistryEntries:4}};
  assert.deepEqual(validateArchitectureObservation(health),health);
  assert.throws(()=>validateArchitectureObservation({...health,counters:{...health.counters,observedDatabases:2}}));
+ const lifecycle={...health,phase:'runtime_lifecycle_observed',counters:{...health.counters,lifecycleCatalogs:4,eligiblePlugins:25,installedPlugins:20,alignedPluginLifecycles:3,divergentPluginLifecycles:1}};
+ assert.deepEqual(validateArchitectureObservation(lifecycle),lifecycle);
+ assert.throws(()=>validateArchitectureObservation({...lifecycle,counters:{...lifecycle.counters,installedPlugins:26}}));
+ assert.throws(()=>validateArchitectureObservation({...lifecycle,counters:{...lifecycle.counters,divergentPluginLifecycles:2}}));
 });
 
 test('DA structural phase validates bounded counts while preserving previous receipt contracts',()=>{

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "product-registry-health",
+  "revision": 5,
+  "previousDigest": "2be3bc4c32aca1e290909efc938e685cf7382b9693b11f9fa2536f6b3d675441",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T06:15:25.357Z",
+  "contentHash": "bc501dc352216cef22b49d4db1f789384cbcca85d84d858ad1944c9f56beb99c",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-psr-lifecycle-shared-product-registry-health",
+    "mode": "implementation",
+    "reviewFingerprint": "1c5c04819cc20f19e655dce3e8c09e9eb5e89797d9401f3be4ff35ee1c9f41be",
+    "reviewedAt": "2026-12-19T06:15:25.220Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2d9eca73afc74f80edfd78a7318aefafb7b61583a4e3dd93f90744922e2bf80d",
+    "requirementsHash": "dbf5a93689f07159363acfbfaeb548c0f893f0bbf930905ad5a933ec45d1e16b",
+    "acceptanceHash": "6238f577858a7a6302a1d4cdb940b2b498688fafe983e6b788e7b4d9e19631c5",
+    "limitationsHash": "b0fa4450853c1d6697ee38aafd6ca24f349362bb7d9e2b2bfe2a826aef82bd28",
+    "checks": [
+      {
+        "id": "00468cdf-00f2-404b-b274-dfe2991c75f8",
+        "evidenceHash": "f8e56b5507052c7b23746d4fa14bec08e1e0427431584453df9e2b59b8bbb87a",
+        "executedAt": "2026-12-19T06:15:25.215Z",
+        "sourceFingerprint": "1cb4e7391c0b140e176a906238b70035071c38b2d00b1fac1e2222b55f99954a",
+        "status": "passed"
+      }
+    ],
+    "commit": "55e375da03ea42a4c5f4a7111b72d773f55529de",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/architecture-observation.mjs",
+      "hash": "28a28f47ab6452d7a0cd37c997f3246b5f5d14c1c16fe01bfa383616bc2eeca2",
+      "previousHash": "86e0256a49d07ff56f6f0e03218769323d192811859e8bc59f1e1f5ce78efafc",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/plugin-state.mjs",
+      "hash": "2051df05ef0cb26e336a845037f9f8c1566bd9c69b90efe3e43f149290d79d7e",
+      "previousHash": "26e1ec452c4667681adf1408dfa2368ff862fdbe7d66e77f0d419b45407a5eac",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/preflight.mjs",
+      "hash": "7f029abfe12f4247eea7110b9c9c2a819dda409c46b57a6f8c34bd546142a206",
+      "previousHash": "8b7ce74c326329f513c0920792d705f4873c7c6a6d725208612577648095218e",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/runtime-health.mjs",
+      "hash": "25d97efd712e6daba729b6f4246f26a881fa8ee65378d0b3f3bba4278bed764c",
+      "previousHash": "740be3c3b433df7423c1ae548866d39051334de7540aaf84fd16956aa44bf1a0",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json",
+      "hash": "5984c2c51438f0af4ef7c5036e2aa9a41a90a3d2cc182aec4cc29e6551a3934f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
+      "hash": "56c321a710dfefe15a63379314e5035ed29f6ab7132c6b5c7e13f83e7c3c750b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json",
+      "hash": "fad6045a364f82e97e6440ae30bfdb0a46f32b58966b2fac1ea7d0a39ee5ad93"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+      "hash": "9c29fc5332c559da18228c29ef731d48810b98a301b7f29d488f014736c8b7bd"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json",
+      "hash": "08887d861bbac041e4d4e46d0a12700f7b8d5f78306f15e0fdbc12b1b37c8225"
+    }
+  ],
+  "statements": [
+    "O PSR passou a registrar hashes de contratos e IDs de ações e capacidades, além de saúde HTTP, identidade de Core, overrides e ledger PostgreSQL somente leitura. As quatro aplicações foram associadas a seus caminhos, portas, catálogos e bancos distintos.",
+    "O Workspace descobre produtos gerados com arquivos do host e manifestos coerentes, e valida os projetos pela existência de uma instância. Um scaffold limpo de teste foi gerado pelo endpoint real, localizado, repetido e removido, sem criar projeto órfão.",
+    "O Forge recebe fase PSR runtime_health_observed com seis contadores limitados, exibidos no Workspace por consulta real e verificação programática do navegador.",
+    "A nova observação de saúde local confirmou os quatro runtimes alinhados, seus quatro bancos distintos e o Product Registry alinhado. O PCE identificou a divergência de hash na fonte architecture-observation.mjs; a alteração de DA não remove a fase PSR, verificada pela suíte de observabilidade.",
+    "Core 1.19.187 está conciliado. O diagnóstico normal de runtime confirma quatro ambientes, bancos distintos e ledgers alinhados, sem certificar promoção integral. Os dois carregamentos calculados do runtime-health usam declarações compartilhadas com o analisador, com cinco candidatos válidos e zero chamadas observadas sem candidato. São arestas conservadoras de configuração, sem afirmar execução eager. O impacto selecionou runtime-health.test.mjs.",
+    "O DSR V19 observou os quatro runtimes e retornou zero discrepâncias e ações, com PSR não verificado. A fase comportamental do DA foi registrada no OAM, preservando o contrato dos recibos anteriores.",
+    "O PSR verificou quatro APIs, serviços Web, ledgers e identidades Core, bancos distintos, 183 plugins elegíveis, 167 instalados e 4 ciclos de vida alinhados. O veredito local foi WARN/ok=true e a verificação de provedores externos continua independente.",
+    "A revisão 4 (2be3bc4c32aca1e290909efc938e685cf7382b9693b11f9fa2536f6b3d675441) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "a6985d773b2c6384e490b5f901b687c057c0e728d6dadf75ec41a18378367347"
+}

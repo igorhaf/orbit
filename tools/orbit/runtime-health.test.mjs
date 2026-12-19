@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { compareMigrationLedger, compareProductRegistry } from './runtime-health.mjs';
+import { compareMigrationLedger, compareProductRegistry, assessRuntimeHealth } from './runtime-health.mjs';
 
 test('migration observation preserves accepted checksum changes and historical applied versions', () => {
   const a = 'a'.repeat(64), b = 'b'.repeat(64), c = 'c'.repeat(64);
@@ -20,4 +20,16 @@ test('product registry binds runtime identity, path, ports and loopback addresse
   assert.equal(compareProductRegistry([runtime],[{...app,apiUrl:'https://elsewhere.invalid/health'}]).status,'divergent');
   assert.equal(compareProductRegistry([runtime],[app,app]).duplicates,true);
   assert.equal(compareProductRegistry([runtime],[]).entries[0].status,'missing');
+});
+
+test('runtime health distinguishes missing installation evidence from observed divergence', () => {
+  const registry={status:'aligned',otherApplications:[]}, isolation={status:'distinct'};
+  const state={serviceHealth:{status:'available',api:{status:'available'},web:{status:'available'}},databaseState:{migrations:{status:'aligned'}},core:{status:'aligned'},livePluginState:{status:'available',versionDifferences:[],configurationComparison:{status:'not-compared'},lifecycleComparison:{status:'not-compared'}}};
+  assert.equal(assessRuntimeHealth(registry,isolation,[state]),'not-verified');
+  state.livePluginState.lifecycleComparison={status:'divergent'};
+  assert.equal(assessRuntimeHealth(registry,isolation,[state]),'divergent');
+  state.livePluginState.lifecycleComparison={status:'aligned'};
+  state.livePluginState.configurationComparison={status:'compared-visible-overrides',differingOverrideIds:[]};
+  state.livePluginState.lifecycle={status:'available',versionDifferences:[]};
+  assert.equal(assessRuntimeHealth(registry,isolation,[state]),'aligned');
 });

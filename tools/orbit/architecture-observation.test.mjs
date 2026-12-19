@@ -23,6 +23,14 @@ test('PSR health phase reports actual HTTP, ledger, identities and distinct data
  const result=psrObservation(state);assert.equal(result.phase,'runtime_health_observed');assert.equal(result.counters.healthyRuntimes,1);assert.equal(result.counters.alignedMigrationLedgers,1);assert.equal(result.counters.distinctDatabases,1);assert.ok(!JSON.stringify(result).includes('databaseFingerprint'));
 });
 
+test('PSR lifecycle phase reports eligible and installed plugins with local observation status',()=>{
+ const state={status:'NOT_VERIFIED',git:{workingTreeChangeCount:0},runtimes:[{id:'dev',projectionSummary:{total:5,divergent:0,digest:'a'},observed:{livePluginState:{status:'available',activePluginCount:3,lifecycle:{status:'available',eligibleCount:5,installedCount:3},lifecycleComparison:{status:'aligned'}},serviceHealth:{status:'available'},databaseState:{status:'available',migrations:{status:'aligned'}},core:{status:'aligned'}}}],runtimeOwnership:{pending:[],reviewed:[]},runtimeHealth:{status:'aligned'},databaseIsolation:{status:'distinct'}};
+ const result=psrObservation(state);assert.equal(result.phase,'runtime_lifecycle_observed');assert.equal(result.status,'recorded');
+ assert.equal(result.counters.lifecycleCatalogs,1);assert.equal(result.counters.eligiblePlugins,5);assert.equal(result.counters.installedPlugins,3);assert.equal(result.counters.alignedPluginLifecycles,1);
+ state.runtimeHealth.status='divergent';state.runtimes[0].observed.livePluginState.lifecycleComparison.status='divergent';
+ const divergent=psrObservation(state);assert.equal(divergent.status,'partial');assert.equal(divergent.counters.divergentPluginLifecycles,1);
+});
+
 test('DA structural observations count symbols and test candidates without recording source',()=>{
  const result=impactObservation({files:['src/example.ts'],impactedFiles:['src/example.ts','src/example.spec.ts'],runtimes:[{plugins:['example']}],checks:[{}],unknownFiles:[],conservative:false,projectedFiles:[],testSelection:{unit:['src/example.spec.ts'],integration:[],browser:[],tooling:[]},structural:{status:'analyzed',summary:{changedSymbols:2,contractChanges:1,implementationChanges:2,unavailableFiles:0,migrations:0},files:[{symbols:[{name:'privateIdentifier'}]}]}});
  assert.equal(result.phase,'structural_impact_analyzed');assert.equal(result.counters.changedSymbols,2);assert.equal(result.counters.unitTests,1);assert.ok(!JSON.stringify(result).includes('privateIdentifier'));

@@ -260,6 +260,24 @@ export function withObservabilityReceipt(state, receipt) {
     limitations: [...state.limitations.filter(item => item !== 'operational-state-not-inspected'), 'operational-state-partially-observed-by-oam', 'service-plugin-and-database-health-not-verified'],
   };
 }
+
+/** A local operational verification can discharge the static placeholder that
+ * requested it. Preserve the original source verdict and leave external
+ * provider certification and release authorization to their own checks. */
+export function withOperationalVerdict(state) {
+  if (!state.runtimeHealth) return state;
+  const verified = state.runtimeHealth.status === 'aligned';
+  const runtimes = state.runtimes.map(runtime => ({ ...runtime,
+    findings: verified ? runtime.findings.filter(finding => finding.code !== 'live-plugin-state') : runtime.findings }));
+  const globalFindings = [...state.globalFindings];
+  if (!verified) globalFindings.push({ status: state.runtimeHealth.status === 'divergent' ? 'BLOCK' : 'NOT_VERIFIED', code: 'local-runtime-health', count: null });
+  if (state.observabilityProbe && state.observabilityProbe.ok !== true)
+    globalFindings.push({ status: 'NOT_VERIFIED', code: 'requested-observability-unavailable', count: null });
+  const status = aggregate([...globalFindings, ...runtimes.flatMap(runtime => runtime.findings)]);
+  return { ...state, sourceStatus: state.status, sourceOk: state.ok, status, ok: ['PASS','WARN'].includes(status),
+    scope: 'source-and-local-observations', runtimes, globalFindings,
+    limitations: state.limitations.filter(item => !['source-state-only','operational-state-not-inspected'].includes(item)) };
+}
 export async function execute(command, args, context) {
   const started=Date.now();
   let runtime, summary = false, state = false, observe = false, record = false, pluginConfig = false, livePlugins = false, liveHealth = false, actorBootstrap = false, actorEmail;
@@ -304,7 +322,7 @@ export async function execute(command, args, context) {
     }
     if (liveHealth) {
       const { withRuntimeHealth } = await import('./runtime-health.mjs');
-      receipt = await withRuntimeHealth(receipt, context.root, context.config);
+      receipt = withOperationalVerdict(await withRuntimeHealth(receipt, context.root, context.config));
     }
     if(record)receipt.telemetry=await observeArchitecture(context,psrObservation(receipt),{actorBootstrap,actorEmail},Date.now()-started);
     return receipt;

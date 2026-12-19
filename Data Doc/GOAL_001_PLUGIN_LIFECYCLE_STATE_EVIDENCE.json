@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T06:12:34.954677+00:00",
+  "baselineCommit": "55e375da03ea42a4c5f4a7111b72d773f55529de",
+  "sources": [
+    {
+      "path": "tools/orbit/plugin-state.mjs",
+      "sha256": "2051df05ef0cb26e336a845037f9f8c1566bd9c69b90efe3e43f149290d79d7e"
+    },
+    {
+      "path": "tools/orbit/runtime-health.mjs",
+      "sha256": "25d97efd712e6daba729b6f4246f26a881fa8ee65378d0b3f3bba4278bed764c"
+    },
+    {
+      "path": "tools/orbit/preflight.mjs",
+      "sha256": "7f029abfe12f4247eea7110b9c9c2a819dda409c46b57a6f8c34bd546142a206"
+    },
+    {
+      "path": "tools/orbit/desired-state.mjs",
+      "sha256": "8b9803d59874007ee5440174c72537fe482100d9a4bb8db7746d843e938f0024"
+    },
+    {
+      "path": "tools/orbit/integration-gate.mjs",
+      "sha256": "fc523ba17542527a3f42bd5b3f7d698139adcdf05687f88dfa88dedc7b8b3c39"
+    },
+    {
+      "path": "tools/orbit/architecture-observation.mjs",
+      "sha256": "28a28f47ab6452d7a0cd37c997f3246b5f5d14c1c16fe01bfa383616bc2eeca2"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-operations.ts",
+      "sha256": "b2f260ca0529e3e71b5b219acd68e7f298967802338c68e87ba4de5bb0c5d5e5"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "sha256": "e8fef143f50629b4c7d6da283aae38fa69900badb547e26125c2da2bf5d26e7e"
+    }
+  ],
+  "implementation": "O PSR observa catálogo visível, candidatos do ciclo de vida, instalação efetiva, overrides persistidos e saúde local. A mesma autenticação por produto atende às duas consultas. As leituras independentes dos quatro produtos são concorrentes. O DSR aceita installed explícito, diferencia exclusão de elegibilidade e conflitualidade entre catálogos, e pode consumir o gate local. A inspeção estática mantém sua evidência original e o veredito combinado remove o placeholder apenas com observação local integral. A promoção continua dependente dos critérios próprios.",
+  "live": {
+    "authority": "local-http-authenticated-catalog-lifecycle-read-only-db",
+    "sourceStatus": "NOT_VERIFIED",
+    "status": "WARN",
+    "runtimeHealth": "aligned",
+    "productRegistry": "aligned",
+    "databaseIsolation": "distinct",
+    "telemetrySourceStatus": "available",
+    "runtimes": [
+      {
+        "runtime": "dev",
+        "visible": 63,
+        "active": 45,
+        "eligible": 64,
+        "installed": 63,
+        "uninstalled": 1,
+        "comparison": {
+          "status": "aligned",
+          "catalogStatus": "aligned",
+          "comparedInstallationOverrides": 1,
+          "catalogDifferences": [],
+          "missingCandidates": [],
+          "installationDifferences": [],
+          "excludedInstallRequests": [],
+          "excludedUninstalledOverrides": [
+            "meta-whatsapp-assistant"
+          ],
+          "limitations": [
+            "separate-observation-times",
+            "provider-health-not-verified"
+          ]
+        },
+        "lifecycleVersionDifferences": []
+      },
+      {
+        "runtime": "prod",
+        "visible": 36,
+        "active": 36,
+        "eligible": 36,
+        "installed": 36,
+        "uninstalled": 0,
+        "comparison": {
+          "status": "aligned",
+          "catalogStatus": "aligned",
+          "comparedInstallationOverrides": 0,
+          "catalogDifferences": [],
+          "missingCandidates": [],
+          "installationDifferences": [],
+          "excludedInstallRequests": [],
+          "excludedUninstalledOverrides": [
+            "alexa-orbit",
+            "meta-whatsapp-assistant"
+          ],
+          "limitations": [
+            "separate-observation-times",
+            "provider-health-not-verified"
+          ]
+        },
+        "lifecycleVersionDifferences": []
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "visible": 31,
+        "active": 31,
+        "eligible": 31,
+        "installed": 31,
+        "uninstalled": 0,
+        "comparison": {
+          "status": "aligned",
+          "catalogStatus": "aligned",
+          "comparedInstallationOverrides": 2,
+          "catalogDifferences": [],
+          "missingCandidates": [],
+          "installationDifferences": [],
+          "excludedInstallRequests": [],
+          "excludedUninstalledOverrides": [],
+          "limitations": [
+            "separate-observation-times",
+            "provider-health-not-verified"
+          ]
+        },
+        "lifecycleVersionDifferences": []
+      },
+      {
+        "runtime": "rumo",
+        "visible": 37,
+        "active": 37,
+        "eligible": 52,
+        "installed": 37,
+        "uninstalled": 15,
+        "comparison": {
+          "status": "aligned",
+          "catalogStatus": "aligned",
+          "comparedInstallationOverrides": 2,
+          "catalogDifferences": [],
+          "missingCandidates": [],
+          "installationDifferences": [],
+          "excludedInstallRequests": [],
+          "excludedUninstalledOverrides": [],
+          "limitations": [
+            "separate-observation-times",
+            "provider-health-not-verified"
+          ]
+        },
+        "lifecycleVersionDifferences": []
+      }
+    ],
+    "promotionReady": false,
+    "runtimeOwnership": {
+      "reviewed": 46,
+      "pending": 0
+    }
+  },
+  "oam": {
+    "event": {
+      "schemaVersion": 1,
+      "eventId": "fbdf6d4e-8929-4e53-a15c-27653f825558",
+      "durationMs": 8164,
+      "component": "psr",
+      "phase": "runtime_lifecycle_observed",
+      "status": "recorded",
+      "runtimeId": null,
+      "referenceHash": "25ecc25b1de4c27f91d647f5b0bde649065cf7010fe4baa45c60f99cc8a048fc",
+      "counters": {
+        "runtimes": 4,
+        "projections": 2563,
+        "projectionDivergences": 0,
+        "ownershipPending": 0,
+        "ownershipReviewed": 46,
+        "workingTreeChanges": 14,
+        "liveCatalogs": 4,
+        "activePlugins": 149,
+        "observedSources": 4,
+        "healthyRuntimes": 4,
+        "observedDatabases": 4,
+        "alignedMigrationLedgers": 4,
+        "verifiedCoreIdentities": 4,
+        "distinctDatabases": 4,
+        "alignedRegistryEntries": 4,
+        "lifecycleCatalogs": 4,
+        "eligiblePlugins": 183,
+        "installedPlugins": 167,
+        "alignedPluginLifecycles": 4,
+        "divergentPluginLifecycles": 0
+      }
+    },
+    "workspaceRead": {
+      "status": "available",
+      "product": "forge",
+      "component": "psr",
+      "hours": 1,
+      "latestAt": "2026-12-19T03:09:38.225618-03:00",
+      "counters": {
+        "lifecycleCatalogs": 4,
+        "eligiblePlugins": 183,
+        "installedPlugins": 167,
+        "alignedPluginLifecycles": 4,
+        "divergentPluginLifecycles": 0
+      }
+    }
+  },
+  "dsr": {
+    "spec": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V22.json",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "psrStatus": "WARN",
+    "localHealth": "aligned",
+    "discrepancies": 0,
+    "promotionReady": false
+  },
+  "efficiency": {
+    "scope": "Mesmas quatro consultas autenticadas de catálogo e ciclo de vida, uma execução sequencial e uma concorrente, contagens e disponibilidades equivalentes",
+    "sequentialMs": 2040,
+    "concurrentMs": 386,
+    "reductionPercent": 81.1,
+    "observedRuntimes": 4,
+    "externalModelCalls": 0,
+    "limitation": "Medição pontual de tempo local; sem estimativa de tokens ou garantia de repetibilidade."
+  },
+  "validation": {
+    "toolingPassed": 44,
+    "forgePassed": 4,
+    "failedAfterRetry": 0,
+    "typechecks": [
+      "forge-api",
+      "workspace-web"
+    ],
+    "lints": [
+      "forge-api",
+      "workspace-web"
+    ],
+    "fixtureFailureRecovered": "EPERM no git de fixture em sandbox; os 44 testes passaram em execução com acesso autorizado a repositórios descartáveis.",
+    "scope": "Teste de instalação efetiva via API, leitura de estado e OAM federado; nenhuma mutação de instalação."
+  },
+  "remaining": [
+    "Disponibilidade funcional específica de serviços externos não é certificada pelo catálogo.",
+    "O PSR local não é autorização de promoção.",
+    "Mantidas as demais lacunas principais do Goal, incluindo atribuição integral de recursos por operação e colaboração linear do Prompt Engine."
+  ]
+}

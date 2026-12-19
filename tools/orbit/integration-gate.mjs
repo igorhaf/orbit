@@ -249,6 +249,7 @@ export async function inspectIntegration(options, context) {
           expected.telemetry?.metricsAvailable)))
       blockers.push({ code: 'desired-state-incomplete' });
     if (psr.runtimes.some(runtime => runtime.observed?.livePluginState?.status !== 'available' ||
+      runtime.observed.livePluginState.lifecycleComparison?.catalogStatus !== 'aligned' ||
       runtime.observed?.telemetry?.status !== 'available' || runtime.observed?.telemetry?.metricStatus !== 'available'))
       blockers.push({ code: 'live-state-unverified' });
   }

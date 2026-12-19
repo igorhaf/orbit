@@ -23,9 +23,9 @@ if (command === 'help' || command === '--help') {
   preflight [--runtime id] [--format json|text] [--summary|--state]  Read-only architecture readiness or source-known project state
   preflight --state --observe --actor-bootstrap|--actor-email email  Attach time-bounded OAM source availability; --record persists bounded PSR metrics
   preflight --state --plugin-config           Read persisted plugin overrides without certifying effective registry
-  preflight --state --live-plugins            Read authenticated in-memory plugin catalogs using configured test ROOT credentials
-  preflight --state --live-health             Check local HTTP, catalog identity, migration ledger and database isolation
-  dsr inspect [--spec relative.json] [--runtime id] [--observe --actor-bootstrap|--actor-email email] [--live-plugins]  Compare desired contracts with PSR
+  preflight --state --live-plugins            Read authenticated in-memory plugin and installation catalogs using configured test ROOT credentials
+  preflight --state --live-health             Check local HTTP, plugin lifecycle, catalog identity, migration ledger and database isolation
+  dsr inspect [--spec relative.json] [--runtime id] [--observe --actor-bootstrap|--actor-email email] [--live-plugins|--live-health]  Compare desired contracts with PSR
   dsr reconcile --spec relative.json [--runtime id] [--write] [--dispatch --actor-bootstrap]  Apply approved projections or dispatch bound Cards
   catalog [--runtime id]                 Discover real plugin definitions and contracts
   catalog --functional [--runtime id] [--routes delta.json] [--write|--verify]  Observe signed functional manifests and generate product-scoped knowledge

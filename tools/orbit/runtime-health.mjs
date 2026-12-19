@@ -83,6 +83,26 @@ export function compareProductRegistry(runtimes, applications) {
   return { status: duplicates || entries.some(entry => entry.status !== 'aligned') ? 'divergent' : 'aligned', entries, otherApplications: applications.filter(app => !runtimes.some(runtime => runtime.app === app.path)).map(app => app.id), duplicates };
 }
 
+export function assessRuntimeHealth(productRegistry, isolation, checks) {
+  const aligned = checks.length > 0 && checks.every(item => {
+    const live = item.livePluginState;
+    return item.serviceHealth.status === 'available' && item.databaseState.migrations?.status === 'aligned' &&
+      item.core.status === 'aligned' && live?.status === 'available' && !live.versionDifferences.length &&
+      live.configurationComparison?.status === 'compared-visible-overrides' && !live.configurationComparison.differingOverrideIds.length &&
+      live.lifecycleComparison?.status === 'aligned' && !live.lifecycle.versionDifferences.length;
+  });
+  if (productRegistry.status === 'aligned' && !productRegistry.otherApplications.length && isolation.status === 'distinct' && aligned)
+    return 'aligned';
+  const divergent = checks.some(item => {
+    const live = item.livePluginState;
+    return item.serviceHealth.api.status === 'unhealthy' || item.serviceHealth.web.status === 'unhealthy' ||
+      item.databaseState.migrations?.status === 'divergent' || item.core.status === 'divergent' ||
+      live?.versionDifferences?.length || live?.configurationComparison?.differingOverrideIds?.length ||
+      live?.lifecycleComparison?.status === 'divergent' || live?.lifecycle?.versionDifferences?.length;
+  });
+  return productRegistry.status === 'divergent' || isolation.status === 'shared-database-detected' || divergent ? 'divergent' : 'not-verified';
+}
+
 export async function withRuntimeHealth(state, root, config) {
   const declared = new Map(config.runtimes.map(runtime => [runtime.id, runtime]));
   let productRegistry;
@@ -109,6 +129,5 @@ export async function withRuntimeHealth(state, root, config) {
   const databaseIds = runtimes.map(item => item.observed.databaseState.databaseFingerprint).filter(Boolean);
   const isolation = { scope: runtimes.map(item=>item.id), status: databaseIds.length !== runtimes.length ? 'not-verified' : new Set(databaseIds).size === databaseIds.length ? 'distinct' : 'shared-database-detected', observedCount: databaseIds.length };
   const checks = runtimes.map(item => item.observed);
-  const observedReady = productRegistry.status === 'aligned' && !productRegistry.otherApplications.length && isolation.status === 'distinct' && checks.every(item => item.serviceHealth.status === 'available' && item.databaseState.migrations?.status === 'aligned' && item.core.status === 'aligned' && item.livePluginState?.status === 'available' && !item.livePluginState.versionDifferences.length && item.livePluginState.configurationComparison?.status === 'compared-visible-overrides' && !item.livePluginState.configurationComparison.differingOverrideIds.length);
-  return { ...state, runtimes, productRegistry, databaseIsolation: isolation, runtimeHealth: { status: observedReady ? 'aligned' : 'not-verified', scope: runtimes.map(item=>item.id), authority: 'local-http-authenticated-catalog-read-only-db' }, limitations: [...state.limitations.filter(item => item !== 'service-plugin-and-database-health-not-verified'), 'external-provider-and-functional-health-not-certified'] };
+  return { ...state, runtimes, productRegistry, databaseIsolation: isolation, runtimeHealth: { status: assessRuntimeHealth(productRegistry, isolation, checks), scope: runtimes.map(item=>item.id), authority: 'local-http-authenticated-catalog-lifecycle-read-only-db' }, limitations: [...state.limitations.filter(item => item !== 'service-plugin-and-database-health-not-verified'), 'external-provider-and-functional-health-not-certified'] };
 }

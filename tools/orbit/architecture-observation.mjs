@@ -28,7 +28,21 @@ export function psrObservation(state) {
       alignedRegistryEntries:state.productRegistry?.status==='unavailable'?null:state.productRegistry?.entries.filter(entry=>from.some(item=>item.id===entry.runtime)&&entry.status==='aligned').length??null,
     });
   }
-  return {component:'psr',phase:health?'runtime_health_observed':'snapshot_observed',status:state.status==='BLOCK'?'blocked':state.status==='NOT_VERIFIED'?'not_verified':'recorded',runtimeId:from.length===1?from[0].id:null,referenceHash:digest({git:state.git,projectionDigests:projected.map(p=>p.digest),status:state.status,counters}),counters};
+  const lifecycleObserved = health?.some(item=>item.livePluginState?.lifecycle);
+  if(lifecycleObserved){
+    const catalogs=health.filter(item=>item.livePluginState?.lifecycle?.status==='available');
+    const compared=health.filter(item=>['aligned','divergent'].includes(item.livePluginState?.lifecycleComparison?.status));
+    Object.assign(counters,{
+      lifecycleCatalogs:catalogs.length,
+      eligiblePlugins:catalogs.length?sum(catalogs.map(item=>item.livePluginState.lifecycle),'eligibleCount'):null,
+      installedPlugins:catalogs.length?sum(catalogs.map(item=>item.livePluginState.lifecycle),'installedCount'):null,
+      alignedPluginLifecycles:compared.length?compared.filter(item=>item.livePluginState.lifecycleComparison.status==='aligned').length:null,
+      divergentPluginLifecycles:compared.length?compared.filter(item=>item.livePluginState.lifecycleComparison.status==='divergent').length:null,
+    });
+  }
+  const phase=lifecycleObserved?'runtime_lifecycle_observed':health?'runtime_health_observed':'snapshot_observed';
+  const status=state.status==='BLOCK'?'blocked':health?state.runtimeHealth.status==='aligned'?'recorded':state.runtimeHealth.status==='divergent'?'partial':'not_verified':state.status==='NOT_VERIFIED'?'not_verified':'recorded';
+  return {component:'psr',phase,status,runtimeId:from.length===1?from[0].id:null,referenceHash:digest({git:state.git,projectionDigests:projected.map(p=>p.digest),status:state.status,phase,...(health?{runtimeHealth:state.runtimeHealth.status}:{}),counters}),counters};
 }
 
 export function knowledgeObservation(action,result) {

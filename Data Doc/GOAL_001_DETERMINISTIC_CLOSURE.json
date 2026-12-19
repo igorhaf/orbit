@@ -42,7 +42,7 @@
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-19T05:57:29.999985+00:00",
+  "updatedAt": "2026-12-19T06:13:21.388107+00:00",
   "mainItems": [
     {
       "id": "1",
@@ -115,7 +115,7 @@
       "title": "Telemetry Engine",
       "status": "PARCIAL",
       "classification": "predominantly-deterministic",
-      "reason": "Derivação de eventos, limites de retenção e agregação a partir de fontes reais.",
+      "reason": "Derivação de eventos, limites de retenção e agregação a partir de fontes reais. O lote PSR agora observa e correlaciona o ciclo de vida de plugins com métricas reais federadas.",
       "remaining": "Completar atribuição de recursos por operação, cobertura dos componentes não instrumentados e políticas de retenção das demais fontes. O cache de recuperação é observado.",
       "batch": "observability"
     },
@@ -124,7 +124,7 @@
       "title": "Métricas por componente",
       "status": "PARCIAL",
       "classification": "predominantly-deterministic",
-      "reason": "Contadores e relações instrumentadas por contratos e recibos verificáveis.",
+      "reason": "Contadores e relações instrumentadas por contratos e recibos verificáveis. O lote PSR agora observa e correlaciona o ciclo de vida de plugins com métricas reais federadas.",
       "remaining": "Expandir métricas nativas dos componentes ainda sem fontes específicas e recursos por operação. Os recursos e cache do banco inteiro são observados globalmente nos quatro runtimes.",
       "batch": "observability"
     },

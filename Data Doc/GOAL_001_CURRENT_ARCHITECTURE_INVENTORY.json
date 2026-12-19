@@ -8,7 +8,7 @@
     "parsed": 791,
     "reused": 1824
   },
-  "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e",
+  "sourceFingerprint": "686a4ee0e84e206c3c179498e3ca0b98319347f3b20c1b605eae614d8587b2fe",
   "nodes": 4193,
   "edges": 10385,
   "edgeCounts": {
@@ -729,7 +729,7 @@
       {
         "from": "tools/orbit/runtime-health.mjs",
         "kind": "require",
-        "line": 92,
+        "line": 112,
         "column": 30,
         "declaredKey": "workspace-registry",
         "status": "configured",
@@ -8388,7 +8388,7 @@
       "files": 2615,
       "parsed": 791
     },
-    "declarations": 12471,
+    "declarations": 12475,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3370,
@@ -9272,49 +9272,49 @@
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "type",
           "name": "ArchitectureObservation",
-          "line": 21
+          "line": 22
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "function",
           "name": "validateArchitectureObservation",
-          "line": 24
+          "line": 25
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "function",
           "name": "recordArchitectureObservation",
-          "line": 37
+          "line": 46
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "function",
           "name": "architectureOperationEventsSql",
-          "line": 57
+          "line": 66
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "variable",
           "name": "localToolReceiptsCte",
-          "line": 75
+          "line": 84
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "variable",
           "name": "localToolEventsSql",
-          "line": 89
+          "line": 98
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "type",
           "name": "OperationCounters",
-          "line": 94
+          "line": 103
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "variable",
           "name": "operationWindowCtes",
-          "line": 96
+          "line": 105
         },
         {
           "file": "forge/app/apps/api/src/architecture-run-link.ts",
@@ -70782,19 +70782,19 @@
           "file": "tools/orbit/architecture-observation.mjs",
           "kind": "function",
           "name": "knowledgeObservation",
-          "line": 34
+          "line": 48
         },
         {
           "file": "tools/orbit/architecture-observation.mjs",
           "kind": "function",
           "name": "impactObservation",
-          "line": 51
+          "line": 65
         },
         {
           "file": "tools/orbit/architecture-observation.mjs",
           "kind": "function",
           "name": "observeArchitecture",
-          "line": 63
+          "line": 77
         },
         {
           "file": "tools/orbit/architecture-run.mjs",
@@ -70848,13 +70848,13 @@
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "telemetryBindings",
-          "line": 282
+          "line": 283
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "fundamentalRules",
-          "line": 289
+          "line": 290
         },
         {
           "file": "tools/orbit/architecture/registry.mjs",
@@ -71052,19 +71052,19 @@
           "file": "tools/orbit/desired-state.mjs",
           "kind": "function",
           "name": "reconcileDesiredState",
-          "line": 88
+          "line": 90
         },
         {
           "file": "tools/orbit/desired-state.mjs",
           "kind": "function",
           "name": "applyDesiredState",
-          "line": 245
+          "line": 265
         },
         {
           "file": "tools/orbit/desired-state.mjs",
           "kind": "function",
           "name": "execute",
-          "line": 334
+          "line": 354
         },
         {
           "file": "tools/orbit/diff-analysis.mjs",
@@ -71489,20 +71489,32 @@
         {
           "file": "tools/orbit/plugin-state.mjs",
           "kind": "function",
+          "name": "summarizePluginLifecycle",
+          "line": 117
+        },
+        {
+          "file": "tools/orbit/plugin-state.mjs",
+          "kind": "function",
+          "name": "comparePluginLifecycle",
+          "line": 137
+        },
+        {
+          "file": "tools/orbit/plugin-state.mjs",
+          "kind": "function",
           "name": "readLivePluginCatalog",
-          "line": 115
+          "line": 161
         },
         {
           "file": "tools/orbit/plugin-state.mjs",
           "kind": "function",
           "name": "withLivePluginCatalog",
-          "line": 141
+          "line": 198
         },
         {
           "file": "tools/orbit/plugin-state.mjs",
           "kind": "function",
           "name": "withPersistedPluginOverrides",
-          "line": 159
+          "line": 215
         },
         {
           "file": "tools/orbit/preflight.mjs",
@@ -71543,8 +71555,14 @@
         {
           "file": "tools/orbit/preflight.mjs",
           "kind": "function",
+          "name": "withOperationalVerdict",
+          "line": 267
+        },
+        {
+          "file": "tools/orbit/preflight.mjs",
+          "kind": "function",
           "name": "execute",
-          "line": 263
+          "line": 281
         },
         {
           "file": "tools/orbit/reconcile.mjs",
@@ -71621,8 +71639,14 @@
         {
           "file": "tools/orbit/runtime-health.mjs",
           "kind": "function",
-          "name": "withRuntimeHealth",
+          "name": "assessRuntimeHealth",
           "line": 86
+        },
+        {
+          "file": "tools/orbit/runtime-health.mjs",
+          "kind": "function",
+          "name": "withRuntimeHealth",
+          "line": 106
         },
         {
           "file": "tools/orbit/runtime-host-config.mjs",
@@ -122140,7 +122164,7 @@
       ],
       "unmappedDependencies": 6,
       "publicContracts": {
-        "declarations": 12,
+        "declarations": 27,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -233969,5 +233993,5 @@
     }
   ],
   "unresolvedLocal": [],
-  "capturedAt": "2026-12-19T05:54:04.305010+00:00"
+  "capturedAt": "2026-12-19T06:16:51.496512+00:00"
 }

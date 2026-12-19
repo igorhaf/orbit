@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { preflight, aggregate, formatText, execute, withObservabilityReceipt } from './preflight.mjs';
+import { preflight, aggregate, formatText, execute, withObservabilityReceipt, withOperationalVerdict } from './preflight.mjs';
 import { execute as shared } from './shared.mjs';
 
 async function fixture(t) {
@@ -143,6 +143,18 @@ test('OAM receipt adds scoped observations without certifying services, plugins 
   assert.equal(observed.observabilityProbe.observedAt, '2026-12-17T12:00:00.000Z');
   assert.ok(observed.limitations.includes('service-plugin-and-database-health-not-verified'));
   await assert.rejects(execute('preflight', ['--observe'], { root: '/tmp', config: { runtimes: [], sharedPackages: [] } }), /--state --observe/);
+});
+
+test('local runtime evidence discharges only the observed static placeholder', () => {
+  const state={status:'NOT_VERIFIED',ok:false,scope:'source-known',promotionReady:false,globalFindings:[{status:'WARN',code:'working-tree'}],
+    limitations:['source-state-only','provider-health-not-verified'],runtimeHealth:{status:'aligned'},runtimes:[{id:'dev',findings:[{status:'NOT_VERIFIED',code:'live-plugin-state'}]}]};
+  const observed=withOperationalVerdict(state);
+  assert.equal(observed.sourceStatus,'NOT_VERIFIED');assert.equal(observed.status,'WARN');assert.equal(observed.ok,true);
+  assert.equal(observed.promotionReady,false);assert.deepEqual(observed.runtimes[0].findings,[]);
+  assert.ok(observed.limitations.includes('provider-health-not-verified'));
+  assert.equal(withOperationalVerdict({...state,runtimeHealth:{status:'divergent'}}).status,'BLOCK');
+  assert.equal(withOperationalVerdict({...state,observabilityProbe:{ok:false}}).status,'NOT_VERIFIED');
+  assert.equal(withOperationalVerdict({...state,runtimes:[{id:'dev',findings:[...state.runtimes[0].findings,{status:'NOT_VERIFIED',code:'unresolved-contract-fields'}]}]}).status,'NOT_VERIFIED');
 });
 
 test('changed plugin source propagates impact only through declared plugin dependencies', async t => {

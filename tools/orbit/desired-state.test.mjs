@@ -159,6 +159,23 @@ test('plugin enablement requirement compares an authenticated catalog without tr
 });
 
 
+test('desired installation and activation use lifecycle evidence, even when a plugin is not visible', () => {
+  const desired = { schemaVersion:1, authority:'approved', source:'installation-intent', sharedPackages:[],
+    runtimes:[{ id:'dev', plugins:[{id:'cards',installed:false,enabled:false}] }] };
+  const state=structuredClone(psr);
+  state.runtimes[0].observed={livePluginState:{status:'available',plugins:[],lifecycle:{status:'available',plugins:[
+    {id:'cards',version:'1.0.0',installed:false,enabled:false,configuredEnabled:true},
+  ]}}};
+  assert.equal(reconcileDesiredState(desired,state).state,'DESIRED_CHECKS_ALIGNED');
+  desired.runtimes[0].plugins[0].installed=true;
+  assert.deepEqual(reconcileDesiredState(desired,state).discrepancies.map(item=>item.kind),['plugin-installed']);
+  state.runtimes[0].observed.livePluginState.plugins.push({id:'cards',version:'1.0.0',enabled:true,configuredEnabled:true});
+  assert.deepEqual(reconcileDesiredState(desired,state).discrepancies.map(item=>item.kind),['plugin-observation-conflict']);
+  state.runtimes[0].observed.livePluginState.plugins=[];
+  state.runtimes[0].observed.livePluginState.lifecycle.plugins=[];
+  assert.deepEqual(reconcileDesiredState(desired,state).discrepancies.map(item=>item.kind),['plugin-installation-not-observed','plugin-not-visible']);
+});
+
 async function projectionFixture(t, two = false) {
   const root = mkdtempSync(join(tmpdir(), 'orbit-dsr-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
