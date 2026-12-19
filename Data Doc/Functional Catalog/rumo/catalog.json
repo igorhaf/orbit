@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "0e4efaeeef9d6685e45b9353e59efed9b28c2ad0",
-  "coreSourceVersion": "1.19.191",
+  "sourceCommit": "9566eeab5db19658a9af4f38aa7741c4396f20bb",
+  "coreSourceVersion": "1.19.195",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -5944,7 +5944,7 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
           "line": 100,
-          "sha256": "79076394801a9934db1df144bee830131ed54885fb0e3bd5103e714ae515374e",
+          "sha256": "10c714676f86dd3e08c1cd2c50bd4ee95e49fd8e28090eef54119f2a4f383042",
           "status": "current"
         },
         {
@@ -5972,8 +5972,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 213,
-          "sha256": "e2b5642c57ae726eb691864dfc9303b7cec6810ef40dbb06c1a9d426a676967b",
+          "line": 216,
+          "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5",
           "status": "current"
         },
         {
@@ -6099,6 +6099,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "9a9f991909d0ad26a645a81726efbeab50054060db9ad445551e0bafee4870c1",
-  "capturedAt": "2026-12-19T04:25:00.390Z"
+  "fingerprint": "bad439bbc8c9eedbf9e8a970b3a0f16a792a112e388f0d6cd0cdad2c768e8eda",
+  "capturedAt": "2026-12-19T04:50:03.029Z"
 }

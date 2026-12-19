@@ -1,3 +1,5 @@
+import type {KnowledgeSemanticAdvisory} from './knowledge-semantic-port';
+import type {KnowledgeSemanticCandidates} from './knowledge-semantics';
 import {canonicalContextJson,hashContextValue,hashContextText,type ContextManifest,type ContextObject,type ContextSource,type ContextManifestIdentity} from './context-manifest';
 import {ProjectRegistry,type Project,type DemandKnowledgeIdentity,stringList,projectReferenceDeclarations} from './project-registry';
 import {redactContext} from './security';
@@ -16,8 +18,8 @@ import type {AgentKnowledgeSelector} from './agent-resolution-policy';
 import type {AgentKnowledgeEvidence} from './agent-resolution';
 import type {KnowledgeRevisionComparison} from './knowledge-consistency';
 
-export type KnowledgeHostOptions={projects:ProjectRegistry;project:Project;user:string;workspaceId?:string|null;permissions:string[];signal?:AbortSignal;demand?:DemandKnowledgeIdentity;comparisonBaselines?:ReadonlyMap<string,string>};
-export type KnowledgeCandidateCatalog={schemaVersion:1;policyId:'orbit-knowledge-catalog/1';policyHash:string;catalogHash:string;candidates:KnowledgeCandidate[];graph?:KnowledgeGraph;functionalGraph?:{status:'current'|'unavailable';recordDigest?:string;entities?:number;relations?:number};semanticSourceIds?:string[];unavailableReviewedRecords?:string[];revisionComparisons?:KnowledgeRevisionComparison[]};
+export type KnowledgeHostOptions={projects:ProjectRegistry;project:Project;user:string;workspaceId?:string|null;permissions:string[];signal?:AbortSignal;demand?:DemandKnowledgeIdentity;comparisonBaselines?:ReadonlyMap<string,string>;comparisonAdvisory?:(candidates:KnowledgeSemanticCandidates)=>Promise<KnowledgeSemanticAdvisory>};
+export type KnowledgeCandidateCatalog={schemaVersion:1;policyId:'orbit-knowledge-catalog/1';policyHash:string;catalogHash:string;candidates:KnowledgeCandidate[];graph?:KnowledgeGraph;functionalGraph?:{status:'current'|'unavailable';recordDigest?:string;entities?:number;relations?:number};semanticSourceIds?:string[];unavailableReviewedRecords?:string[];revisionComparisons?:KnowledgeRevisionComparison[];revisionAdvisories?:KnowledgeSemanticAdvisory[]};
 const active=(signal?:AbortSignal)=>{if(signal?.aborted)throw new Error('Preparação do conhecimento interrompida.');};
 const semantic=(source:ContextSource)=>Object.fromEntries(Object.entries(source).filter(([key])=>key!=='observedAt'));
 
@@ -131,7 +133,7 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
  const {projects,project,user,signal}=options,scope={workspaceId:options.workspaceId??null};active(signal);
  await projects.revalidateSelection(project,user,[],scope);await projects.configurationSource(project,user,scope);active(signal);
  const configured=policy(project),policyHash=hashContextValue(configured),candidates:KnowledgeCandidate[]=[],references=new Map<string,string>(),reviewedSources=new Map<string,string[]>();
- const unavailableReviewedRecords:string[]=[],revisionComparisons:KnowledgeRevisionComparison[]=[];
+ const unavailableReviewedRecords:string[]=[],revisionComparisons:KnowledgeRevisionComparison[]=[],revisionAdvisories:KnowledgeSemanticAdvisory[]=[];
  let functionalRecord: {current:NonNullable<Awaited<ReturnType<typeof readCurrentKnowledgeRecord>>>;sourceId:string}|undefined;
  for(const reference of configured.documents){
   active(signal);const [kind,id]=reference.split('/') as ['knowledge'|'rules'|'skills',string],document=await projects.document(project,kind,id);active(signal);
@@ -153,12 +155,13 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
  }
  if(options.permissions.includes('filesystem.read'))for(const reference of configured.records??[]){
   active(signal);
-  const current=await readCurrentKnowledgeRecord(project.root,reference,orbitContextRuntime,options.comparisonBaselines?.get(reference));
+  const current=await readCurrentKnowledgeRecord(project.root,reference,orbitContextRuntime,options.comparisonBaselines?.get(reference),Boolean(options.comparisonAdvisory&&revisionAdvisories.length<2));
   active(signal);
   if(!current){unavailableReviewedRecords.push(reference);continue;}
   if(current.comparison)revisionComparisons.push(current.comparison);
   const selected=await projects.fileSource(project,current.path,user,scope,{required:false,type:'knowledge_record',selectionReason:'knowledge_retrieval_candidate'});
   if(selected.source.provenance?.rawHash!==current.rawHash)throw new Error('O registro de conhecimento mudou durante a preparação.');
+  if(current.semanticCandidates&&options.comparisonAdvisory){revisionAdvisories.push(await options.comparisonAdvisory(current.semanticCandidates));active(signal);}
   const source={...selected.source,version:'sha256:'+current.rawHash,provenance:{...selected.source.provenance,
     knowledgeRecordReference:reference,knowledgeRecordDigest:current.record.digest,knowledgeRecordRevision:current.record.revision,knowledgeRecordAuthority:current.record.authority}};
   candidates.push({source,text:current.text,authorizationPolicy:configured.id+':'+policyHash});
@@ -211,7 +214,7 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
   }
  }
  const graph=buildKnowledgeGraph(ordered.map(candidate=>candidate.source),relations,entities);
- return {schemaVersion:1,policyId:'orbit-knowledge-catalog/1',policyHash,catalogHash:hashContextValue({policyHash,sources:ordered.map(c=>({source:semantic(c.source),authorizationPolicy:c.authorizationPolicy})),...(graph?{graphHash:graph.hash}:{})}),candidates:ordered,...(graph?{graph}:{}),...(functionalGraph?{functionalGraph}:{}),...((configured.semanticSources??[]).length?{semanticSourceIds:(configured.semanticSources??[]).flatMap(reference=>references.get(reference)??[])}:{}),...(unavailableReviewedRecords.length?{unavailableReviewedRecords}:{}),...(revisionComparisons.length?{revisionComparisons}:{})};
+ return {schemaVersion:1,policyId:'orbit-knowledge-catalog/1',policyHash,catalogHash:hashContextValue({policyHash,sources:ordered.map(c=>({source:semantic(c.source),authorizationPolicy:c.authorizationPolicy})),...(graph?{graphHash:graph.hash}:{})}),candidates:ordered,...(graph?{graph}:{}),...(functionalGraph?{functionalGraph}:{}),...((configured.semanticSources??[]).length?{semanticSourceIds:(configured.semanticSources??[]).flatMap(reference=>references.get(reference)??[])}:{}),...(unavailableReviewedRecords.length?{unavailableReviewedRecords}:{}),...(revisionComparisons.length?{revisionComparisons}:{}),...(revisionAdvisories.length?{revisionAdvisories}:{})};
 }
 /** Rebuild only the explicit catalog to reauthorize both selected and omitted
  * candidates. A corpus change may change ranking and cannot update an old run. */

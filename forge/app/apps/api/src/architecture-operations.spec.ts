@@ -32,4 +32,8 @@ test('DA structural phase validates bounded counts while preserving previous rec
  const structural={...base,phase:'structural_impact_analyzed',counters:{...base.counters,changedSymbols:3,contractChanges:1,implementationChanges:2,structuralUnavailable:0,changedMigrations:1,projectedFiles:2,unitTests:2,integrationTests:1,browserTests:0,toolingTests:0}};
  assert.deepEqual(validateArchitectureObservation(structural),structural);
  assert.throws(()=>validateArchitectureObservation({...structural,counters:{...structural.counters,contractChanges:4}}));
+ const behavioral={...structural,phase:'behavioral_impact_analyzed',counters:{...structural.counters,classifiedBehaviorChanges:1,unclassifiedBehaviorChanges:1,conditionChanges:1,returnChanges:0,errorHandlingChanges:0,callChanges:1,assignmentChanges:0,asyncControlChanges:0}};
+ assert.deepEqual(validateArchitectureObservation(behavioral),behavioral);
+ assert.throws(()=>validateArchitectureObservation({...behavioral,counters:{...behavioral.counters,conditionChanges:2}}));
+ assert.throws(()=>validateArchitectureObservation({...behavioral,counters:{...behavioral.counters,unclassifiedBehaviorChanges:2}}));
 });

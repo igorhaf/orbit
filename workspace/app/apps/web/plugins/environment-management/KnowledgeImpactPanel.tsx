@@ -30,9 +30,11 @@ type KnowledgeReview = {
   observationHash: string;
   status: 'current' | 'changed' | 'unavailable';
   canReconcile: boolean;
-  records: { reference: string; status: 'current' | 'changed' | 'unavailable'; contentComparison?: { baselineContentHash: string; observedContentHash: string } }[];
+  records: { reference: string; status: 'current' | 'changed' | 'unavailable'; contentComparison?: { baselineContentHash: string; observedContentHash: string; semantic?: {equivalentStatements:number;conflicts:Array<{baselineStatement:number;observedStatement:number;modalityBefore:string;modalityAfter:string}>} } }[];
+  semanticAdvisories?:Array<{reference:string;status:'available'|'unavailable';omittedBaseline:number;omittedObserved:number;relatedPairs:Array<{baselineStatement:number;observedStatement:number;similarity:number}>}>;
 };
 const reviewLabels = { current: 'Vigente', changed: 'Alterado', unavailable: 'Indisponível' };
+const modalityLabels:Record<string,string>={required:'obrigatório',permitted:'permitido',prohibited:'proibido'};
 const relationLabels: Record<string, string> = {
   depends_on: 'Depende de', implements: 'Implementa', documents: 'Documenta', governs: 'Governa', relates_to: 'Relacionado a',
 };
@@ -180,7 +182,16 @@ export function KnowledgeImpactPanel({ cardId }: { cardId: string }) {
       {reviewNotice && <p role="status" className="text-xs text-[#216e4e]">{reviewNotice}</p>}
       {review && <>
         <p className="text-xs text-[#626f86]">Desenvolvimento, revisão {review.developmentFacetRevision}. {review.records.length ? reviewLabels[review.status] : 'Nenhum registro de conhecimento selecionado.'}</p>
-        <ul className="space-y-1 text-xs">{review.records.map(record => <li key={record.reference} className="flex justify-between gap-3"><span className="break-all">{record.reference}</span><span className="shrink-0 font-semibold">{record.status === 'current' && record.contentComparison && record.contentComparison.baselineContentHash === record.contentComparison.observedContentHash ? 'Conteúdo equivalente' : reviewLabels[record.status]}</span></li>)}</ul>
+        <ul className="space-y-2 text-xs">{review.records.map(record=>{
+          const semantic=record.contentComparison?.semantic;
+          const equivalent=record.status==='current'&&record.contentComparison?.baselineContentHash===record.contentComparison?.observedContentHash&&!!record.contentComparison;
+          const label=equivalent?'Conteúdo equivalente':record.status==='current'&&semantic?.equivalentStatements?'Equivalência normativa':semantic?.conflicts.length?'Conflito normativo':reviewLabels[record.status];
+          const advisory=review.semanticAdvisories?.find(row=>row.reference===record.reference);
+          return <li key={record.reference} className="border-b border-[#dfe1e6] pb-2"><div className="flex justify-between gap-3"><span className="break-all">{record.reference}</span><span className={`shrink-0 font-semibold ${semantic?.conflicts.length?'text-[#ae2a19]':''}`}>{label}</span></div>
+            {semantic?.conflicts.map(pair=><p key={`${pair.baselineStatement}:${pair.observedStatement}`} className="mt-1 text-[#ae2a19]">Declaração anterior {pair.baselineStatement} ({modalityLabels[pair.modalityBefore]}) · atual {pair.observedStatement} ({modalityLabels[pair.modalityAfter]}).</p>)}
+            {advisory&&<div className="mt-1 text-[#626f86]"><p>Similaridade de declarações para revisão</p>{advisory.status==='unavailable'?<p>Modelo local indisponível.</p>:advisory.relatedPairs.length?advisory.relatedPairs.map(pair=><p key={`${pair.baselineStatement}:${pair.observedStatement}`}>Anterior {pair.baselineStatement} · atual {pair.observedStatement} · {Math.round(pair.similarity*100)}%</p>):<p>Nenhuma relação acima do limiar de recuperação.</p>}{(advisory.omittedBaseline||advisory.omittedObserved)>0&&<p>{advisory.omittedBaseline+advisory.omittedObserved} declarações aguardam análise adicional.</p>}</div>}
+          </li>;
+        })}</ul>
         {review.canReconcile && <button type="button" disabled={reviewBusy} onClick={() => void loadReview(true)} className="rounded-md bg-[#0c66e4] px-3 py-2 text-xs font-semibold text-white disabled:opacity-50">Registrar nova revisão de Desenvolvimento</button>}
       </>}
     </div>

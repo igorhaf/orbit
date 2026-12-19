@@ -3894,7 +3894,7 @@
         "delivery_audit",
         "workspace_codex_runs"
       ],
-      "availableMetrics": "Impacto estrutural e diffs capturados.",
+      "availableMetrics": "Impacto estrutural e diffs capturados. Indícios de condições, retornos, tratamento de erros, chamadas, atribuições e controle assíncrono, com contagem de implementações não classificadas.",
       "persistence": "Fonte nativa do runtime; OAM consulta metadados e agrega por janela.",
       "retention": "Retenção e ciclo de vida pertencem à fonte original. O OAM não apaga nem replica os registros."
     },
@@ -4042,5 +4042,11 @@
     "observedProducts": 4,
     "scope": "global",
     "sourceFamilies": 29
+  },
+  "latestBehaviorCheckpoint": {
+    "evidence": "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json",
+    "eventId": "e347d294-686c-4583-be7b-54635438c3ae",
+    "phase": "behavioral_impact_analyzed",
+    "observed": true
   }
 }

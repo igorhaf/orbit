@@ -115,6 +115,8 @@ import {CodexIdeService} from './plugins/codex-ide/codex-ide.controller';
 import {forgeGatewayHandler} from './plugins/codex-ide/forge-gateway.controller';
 import {forgeGatewayPath} from './plugins/codex-ide/forge-gateway';
 import { CardExecutionService, EXECUTION_SNAPSHOT_CONTRIBUTORS } from './execution/execution.service';
+import {KNOWLEDGE_SEMANTIC_ADVISER} from './execution/knowledge-semantic-port';
+import {localKnowledgeAdvisory} from './execution/knowledge-semantic-advisory';
 import { CardExecutionController } from './execution/execution.controller';
 import { DiscoveryReviewController, DiscoveryReviewRuntime } from './execution/discovery-review-runtime';
 import { FeaturesController, FeaturesService, SINGLE_EMAIL } from './features';
@@ -1049,7 +1051,7 @@ class ApiController {
   {provide:PluginSettingsService,useFactory:(db:Db,registry:PluginRegistry,events:OrbitEvents)=>
     composePluginSettingsHost(db,registry,new Map([['alexa-orbit',false],['meta-whatsapp-assistant',false],['cloudflare-tunnel',false]]),
       id=>events.pluginsChanged(id),process.env),inject:[Db,PluginRegistry,OrbitEvents]},
-  ExternalProjectSpiderService,CardExecutionService,CodexIdeService], controllers: [RoutePolicyAuditController,OperationalAgentHostController,SpiderOperationsController,ExternalProjectSpiderController,CmsController,LabelsManagerController,VaultController,RecordCardsController,ExtensionRecordsController,WebhooksController,AuditHistoryController,MonitoringController,BrandingController,CardLayoutsController,CardDependenciesController,CardSuccessionController,CardImpactController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,WorkspaceBrandingController,PublicWorkspaceBrandingController,AlexaOrbitController,MetaWhatsAppAssistantController,CloudflareTunnelController, ApiController, PluginSettingsController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CardExecutionController,DiscoveryReviewController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController] })
+  ExternalProjectSpiderService,{provide:KNOWLEDGE_SEMANTIC_ADVISER,useValue:localKnowledgeAdvisory},CardExecutionService,CodexIdeService], controllers: [RoutePolicyAuditController,OperationalAgentHostController,SpiderOperationsController,ExternalProjectSpiderController,CmsController,LabelsManagerController,VaultController,RecordCardsController,ExtensionRecordsController,WebhooksController,AuditHistoryController,MonitoringController,BrandingController,CardLayoutsController,CardDependenciesController,CardSuccessionController,CardImpactController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,WorkspaceBrandingController,PublicWorkspaceBrandingController,AlexaOrbitController,MetaWhatsAppAssistantController,CloudflareTunnelController, ApiController, PluginSettingsController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CardExecutionController,DiscoveryReviewController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController] })
 class AppModule {}
 
 async function bootstrap() {

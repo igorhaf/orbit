@@ -1,6 +1,6 @@
 # Catálogo funcional · rumo
 
-Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.191. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.195. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/rumo/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -340,7 +340,7 @@ O provedor semântico configurado como local aceita apenas endpoint loopback aut
 
 ### grafo-funcional-revisado
 
-O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Quando o corpus autorizado excede o limite de trechos, a seleção determinística preserva uma representação por fonte e prioriza termos relevantes antes do BM25. O limite de bytes e documentos continua obrigatório. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:213; packages/orbit-core/src/execution/knowledge-retrieval.ts:132.
+O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Quando o corpus autorizado excede o limite de trechos, a seleção determinística preserva uma representação por fonte e prioriza termos relevantes antes do BM25. O limite de bytes e documentos continua obrigatório. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:216; packages/orbit-core/src/execution/knowledge-retrieval.ts:132.
 
 ### monitoramento-agregados-ia
 

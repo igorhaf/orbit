@@ -55,7 +55,9 @@ export function impactObservation(result) {
     const summary=structural.summary;
     Object.assign(counters,{changedSymbols:summary?.changedSymbols??null,contractChanges:summary?.contractChanges??null,implementationChanges:summary?.implementationChanges??null,structuralUnavailable:summary?.unavailableFiles??null,changedMigrations:summary?.migrations??null,projectedFiles:result.projectedFiles.length,unitTests:result.testSelection.unit.length,integrationTests:result.testSelection.integration.length,browserTests:result.testSelection.browser.length,toolingTests:result.testSelection.tooling.length});
   }
-  return {component:'da',phase:structural?'structural_impact_analyzed':'impact_analyzed',status:result.conservative||structural&&structural.status!=='analyzed'?'partial':'recorded',runtimeId:null,referenceHash:digest({files:result.files,impactedFiles:result.impactedFiles,structural:structural?digest(structural):null,counters}),counters};
+  const behavior=structural?.summary?.behaviorCategories;
+  if(behavior)Object.assign(counters,{classifiedBehaviorChanges:structural.summary.behavioralChanges,unclassifiedBehaviorChanges:structural.summary.behaviorUnclassified,conditionChanges:behavior.conditions,returnChanges:behavior.returns,errorHandlingChanges:behavior.errors,callChanges:behavior.calls,assignmentChanges:behavior.assignments,asyncControlChanges:behavior.asyncControl});
+  return {component:'da',phase:behavior?'behavioral_impact_analyzed':structural?'structural_impact_analyzed':'impact_analyzed',status:result.conservative||structural&&structural.status!=='analyzed'?'partial':'recorded',runtimeId:null,referenceHash:digest({files:result.files,impactedFiles:result.impactedFiles,structural:structural?digest(structural):null,counters}),counters};
 }
 
 export async function observeArchitecture(context, data, actor, durationMs) {

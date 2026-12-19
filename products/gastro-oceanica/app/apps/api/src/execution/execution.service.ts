@@ -1,3 +1,4 @@
+import {KNOWLEDGE_SEMANTIC_ADVISER,type KnowledgeSemanticAdviser} from './knowledge-semantic-port';
 import {newOperationalMemorySelection,operationalMemorySelection} from './operational-memory';
 import {discoveryConfiguration} from './discovery-journal';
 import {captureExecutionDiscoveries,readExecutionDiscoveries} from './discovery-journal-host';
@@ -99,7 +100,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
   private workspaceRunControllers=new Map<string,AbortController>();
   private remoteContextBridges=new Map<string,{actorId:string;dispatchDigest:string;owner:string;bridge:Awaited<ReturnType<typeof openContextBridge>>;controller:AbortController;expiry:ReturnType<typeof setTimeout>}>();
   private notifications:PluginNotifications;
-  constructor(@Inject(DATABASE_PORT) private db:DatabasePort,@Inject(FeaturesService) private features:FeaturesService,@Inject(ProjectRegistry) private projects:ProjectRegistry,@Inject(OrbitEvents) private events:OrbitEvents,@Inject(PluginRegistry) plugins:PluginRegistry,@Inject(EXECUTION_HOST_OPERATIONS) private hostOperations:ExecutionHostOperations,@Optional() @Inject(PluginNotifications) notifications?:PluginNotifications,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(EXECUTION_SNAPSHOT_CONTRIBUTORS) private snapshotContributors?:ExecutionSnapshotContributor[],@Optional() @Inject(AGENT_SEMANTIC_SUGGESTER) private semanticAgentSuggester?:AgentSemanticSuggester,@Optional() @Inject(MODEL_CATALOG) private modelCatalog?:ModelCatalog,@Optional() @Inject(EXECUTOR_COMPOSITION) executorComposition?:ExecutorComposition){
+  constructor(@Inject(DATABASE_PORT) private db:DatabasePort,@Inject(FeaturesService) private features:FeaturesService,@Inject(ProjectRegistry) private projects:ProjectRegistry,@Inject(OrbitEvents) private events:OrbitEvents,@Inject(PluginRegistry) plugins:PluginRegistry,@Inject(EXECUTION_HOST_OPERATIONS) private hostOperations:ExecutionHostOperations,@Optional() @Inject(PluginNotifications) notifications?:PluginNotifications,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(EXECUTION_SNAPSHOT_CONTRIBUTORS) private snapshotContributors?:ExecutionSnapshotContributor[],@Optional() @Inject(AGENT_SEMANTIC_SUGGESTER) private semanticAgentSuggester?:AgentSemanticSuggester,@Optional() @Inject(MODEL_CATALOG) private modelCatalog?:ModelCatalog,@Optional() @Inject(EXECUTOR_COMPOSITION) executorComposition?:ExecutorComposition,@Optional() @Inject(KNOWLEDGE_SEMANTIC_ADVISER) private knowledgeSemanticAdviser?:KnowledgeSemanticAdviser){
     this.plugins=plugins;this.contextManifests=new ContextManifestRepository(db);
     this.notifications=notifications||new PluginNotifications(this.db);
     this.runs=new RunRepository(db);this.workspaceRuns=new WorkspaceRunRepository(db);this.context=new ContextBuilder(db,projects);
@@ -226,7 +227,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     return {...result,execution:execution?{queue:execution.queue,runId:execution.runId,manifestId:execution.manifestId,cardRevision:execution.cardRevision,commit:execution.commit}:null};
   }
   /** Inspect exactly the reviewed records selected by the latest successful execution. */
-  async knowledgeConsistency(id:string,user:string,runId?:string){
+  async knowledgeConsistency(id:string,user:string,runId?:string,includeAdvisory=true){
     if(!isId(id)||runId!==undefined&&!isId(runId))throw new HttpException('Consulta de consistência inválida.',400);
     const {card,config,project}=await this.authorizedKnowledgeContext(id,user);
     const run=await this.db.one<{id:string;project_id:string;user_id:string;card_revision:number;development_facet:DevelopmentFacetSnapshot}>(`SELECT id,project_id,user_id,card_revision,input->'development_facet' AS development_facet
@@ -242,11 +243,12 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const previous=priorKnowledgeReview(facet.provenance.knowledge_consistency);
     if(facet.revision!==captured.revision&&(!previous||previous.runId!==runId||previous.manifestId!==record.id||previous.manifestHash!==manifest.integrityHash||previous.cardRevision!==card.card_revision||previous.capturedFacetRevision!==captured.revision||previous.reviewedFacetRevision+1!==facet.revision||previous.developmentFacetHash!==facet.content_hash))throw new HttpException('A demanda foi revisada após esta execução.',409);
     const selected=manifest.sources.some(source=>source.type==='knowledge_record');
-    const current=selected?await prepareKnowledgeCandidates({projects:this.projects,project,user,workspaceId:card.workspace_id,permissions:config.permissions,comparisonBaselines:knowledgeComparisonBaselines(manifest,previous)}):null;
+    const advisoryAllowed=includeAdvisory&&selected&&!!this.knowledgeSemanticAdviser&&process.env.ORBIT_KNOWLEDGE_SEMANTIC_ENABLED==='1'&&process.env.ORBIT_EMBEDDINGS_PROVIDER==='local'&&!!identity.workspaceId&&config.permissions.includes('ai.read')&&Boolean(this.features.access&&await this.features.access.has(user,'ai.read'));
+    const current=selected?await prepareKnowledgeCandidates({projects:this.projects,project,user,workspaceId:card.workspace_id,permissions:config.permissions,comparisonBaselines:knowledgeComparisonBaselines(manifest,previous),...(advisoryAllowed?{comparisonAdvisory:(candidates)=>this.knowledgeSemanticAdviser!(identity,candidates)}:{})}):null;
     const review=compareKnowledgeSelection({manifest,manifestId:record.id,cardRevision:card.card_revision,developmentFacetRevision:facet.revision,developmentFacetHash:facet.content_hash,currentSources:current?.candidates.map(item=>item.source)??[],previous,comparisons:current?.revisionComparisons});
     const latestCard=await this.card(id,user),latestFacet=await readDevelopmentSnapshot(this.db,id);
     if(latestCard.card_revision!==card.card_revision||latestCard.workspace_id!==card.workspace_id||latestFacet?.revision!==facet.revision||hashContextValue(await this.config(id))!==hashContextValue(config))throw new HttpException('A demanda mudou durante a consulta.',409);
-    return {...review,canReconcile:review.status==='changed'&&Boolean(this.features.access&&await this.features.access.boardPermission(card.board_id,user,'boards.write'))};
+    return {...review,...(current?.revisionAdvisories?.length?{semanticAdvisories:current.revisionAdvisories}:{}),canReconcile:review.status==='changed'&&Boolean(this.features.access&&await this.features.access.boardPermission(card.board_id,user,'boards.write'))};
   }
   /** A reviewed change advances only the technical facet, preserving its content and all historical revisions. */
   async reconcileKnowledgeConsistency(id:string,user:string,body:unknown){
@@ -270,7 +272,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       }else{
         if(locked.card_revision!==input.expected_card_revision)throw new HttpException('A revisão do cartão mudou.',409);
         if((await client.query("SELECT 1 FROM card_runs WHERE card_id=$1 AND status IN ('queued','running') UNION ALL SELECT 1 FROM card_ai_runs WHERE card_id=$1 AND status IN ('queued','running','waiting_answer') LIMIT 1",[id])).rowCount)throw new HttpException('Aguarde a execução ativa antes de revisar a demanda.',409);
-        const review=await this.knowledgeConsistency(id,user,input.run_id);
+        const review=await this.knowledgeConsistency(id,user,input.run_id,false);
         if(review.observationHash!==input.observation_hash||review.developmentFacetRevision!==input.expected_development_facet_revision)throw new HttpException('A evidência de consistência mudou; atualize a consulta.',409);
         if(review.status==='unavailable')throw new HttpException('Existe conhecimento selecionado indisponível para revisão.',409);
         if(review.status==='current')result={revision:review.developmentFacetRevision,replayed:false,changed:false};

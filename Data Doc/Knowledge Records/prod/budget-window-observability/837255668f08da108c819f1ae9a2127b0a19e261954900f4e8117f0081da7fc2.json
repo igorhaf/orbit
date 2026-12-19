@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "prod",
+  "key": "budget-window-observability",
+  "revision": 17,
+  "previousDigest": "651df5d51446ac04446c7e05475a843371fe735a93c4134be69e61a8852652df",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T04:55:34.936Z",
+  "contentHash": "f309b059bdbba57d2dfda3bddece60238b71f3b4e2b88d8a415a7736568203dd",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-knowledge-semantic-prod-budget-window-observability",
+    "mode": "implementation",
+    "reviewFingerprint": "ca33899fcce81abfaec9f44515b367d16db8604f4c6f68e56b0197e1930eb06b",
+    "reviewedAt": "2026-12-19T04:55:34.787Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "f5fa28d255a57fec3a63aa8ab1052f144f302401f26242f5c08ff9e05ca38e83",
+    "requirementsHash": "8ece39477edb701b3c8572b0d85be85d0214145b81e7393c626f5908753c5401",
+    "acceptanceHash": "ead9e9c283c2b9e48c639c3813845bd6e769b3990d31b592d2e146ec56c3a94d",
+    "limitationsHash": "d01fad35ffb9429af713f805386280e3596bbbd4d635b0b867c1a239f1020676",
+    "checks": [
+      {
+        "id": "a5887303-fc82-486f-802b-f776cb017d0b",
+        "evidenceHash": "7d52c47abc9abfaa6274ca5b0b740654f3c3c3226e61796c1e2cf80ac3c44d1f",
+        "executedAt": "2026-12-19T04:55:34.779Z",
+        "sourceFingerprint": "3028d756c2e3eaac00b86569db929cbe8fa7f5c15a15b57c8e5d0624eccd098d",
+        "status": "passed"
+      }
+    ],
+    "commit": "9566eeab5db19658a9af4f38aa7741c4396f20bb",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "2b85bcfa1fc0bdc21b2f6adb525d2e141e00aedba62c85d48311d82219541b84",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/model-router.ts",
+      "hash": "d89f11186f6e5e103a921223fc86717050c81374a4a1d019bdb232c4625a34a7",
+      "previousHash": "aeb36ea2c02617346525159dbdc41e25416f1a798f0b92812e2f6600db5f6c7c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/operational-memory.ts",
+      "hash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+      "previousHash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/runtime-resource-history.ts",
+      "hash": "c3b3be8ef5c98fbe233c51f3ddac6fa3f60b59ea0b3d35472f25bc3fb2d4a00c",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "hash": "b3b7cbc9a214686376434bf410d293d804608496bfa3fc3b5f8c937d9dae4c5c",
+      "previousHash": "598cc8ea9d7b9380697df26744acf96d77ff540f760ea133f637ba2067b31efc",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "hash": "62eb78b81f436c824d1501ad72318c741c11db4b13290919436718c1cbb00320",
+      "previousHash": "a65469c0fc2eb0ce3013fbaa628671d4024a882429ff235657fa8c76ec1cb7b2",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "hash": "7b4beefe41045e69ad8f8cd737ebd2d8d4317e886f80501263d08f3ff8775141",
+      "previousHash": "d1c159ca6e1989cd2aa7480025ba15c01c90050f74099eb7dff7ab7ce7f97a13",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json",
+      "hash": "0705d6881459ff24010f8ffcb1188feef2e1a34ebb83fc928069d40cf3627c53"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMPUTED_DEPENDENCY_EVIDENCE.json",
+      "hash": "644ac3a85017857b687e1ba2cb244bc28ec04f01bf9f2943515e06473bbfc201"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json",
+      "hash": "5984c2c51438f0af4ef7c5036e2aa9a41a90a3d2cc182aec4cc29e6551a3934f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json",
+      "hash": "ab30b9fd14de5c6a80ffd0c0cbe115c871e48ef92dc826fd221292876e4fa98c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+      "hash": "7d5acd7f67d7cb1c8363deb1f656790f92f2b27062a45c28ced694ce08c3ff8b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json",
+      "hash": "bf762861a68636c981e1f50936edb4ef9b02fed61840639837b037661e90c811"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json",
+      "hash": "328725daadc4e11c00a4a8d82c064e007e4a58eeb07e3ff1b60150597e7a7f75"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
+      "hash": "0836caa114deee7212dbe34f0ac4c80232eafe74f41fd20ddc18f8ce89b5eba2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json",
+      "hash": "c048c447b06b2a70c397f3065ab6f55658893c1ca73a50fd4bb58ab1a2728395"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+      "hash": "5f5869b1aee152f1b3a28ec0e2f43db081335dad74441e46c3950b7907534b9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json",
+      "hash": "08887d861bbac041e4d4e46d0a12700f7b8d5f78306f15e0fdbc12b1b37c8225"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TOOL_RESOURCE_OBSERVATION_EVIDENCE.json",
+      "hash": "ac420930cd7775c9f0425399dcf1cff451ff4c370953664107b0d4a261d3611e"
+    }
+  ],
+  "statements": [
+    "Workspace consulta agregados de orçamento, estimativas, medições conhecidas, ausências e bloqueios através da fronteira assinada. As métricas e os eventos de recuperação conservam filtros de Card, execução, produto e janela. A projeção atual foi recompilada e as quatro origens responderam; valores monetários desconhecidos continuam desconhecidos.",
+    "O catálogo de opções de modelo dispõe de uma porta pública independente de provedor; OAM apresenta também contadores arquiteturais de ciclos e responsabilidades. As medições históricas de janela permanecem vinculadas aos seus recibos.",
+    "A telemetria registra as operações locais sem modelo, com duração, bytes e códigos de saída observados. Os contadores LTE são separados dos tokens e custos efetivos. O painel OAM apresenta oito contadores da fase comportamental do DA, separados das métricas de orçamento. O evento final e os contadores foram consultados pelo Workspace autenticado.",
+    "O run real registrou 32.159 tokens observados, sendo 32.103 de entrada e 56 de saída. Duas tentativas anteriores sem medição mantiveram o acumulado da revisão parcial. A prova não representa comparação de economia em tokens.",
+    "O planejamento de cobertura recebe escopo principal ou subetapas, conserva a autorização de leitura e processo e retorna contagens separadas. O broker confirmou 67 requisitos principais e 104 subetapas. O painel tem rótulos de métricas específicas para captura final do escopo, e a agregação SQL distingue medições disponíveis de recibos históricos sem os campos.",
+    "A consulta global de observabilidade coleta memória e CPU reais dos quatro processos Node de API; consultas filtradas omitem medidas globais. O Workspace calcula CPU média entre amostras contínuas e taxas médias por conexão, com ausência explícita de medidas. A prova autenticada confirma quatro fontes e sete relações com recibos.",
+    "O planejador de revisão OKE agrupa fontes obsoletas por caminho e hashes esperados/observados, mantém versões de referência distintas e retorna apenas metadados. Na observação equivalem 45 referências a 11 revisões de fonte e 775.710 bytes de inventário a 18.145 bytes de plano integral. A ação foi executada por Card técnico sem modelo, com recibo OAM observado e configuração da fixture restaurada.",
+    "A projeção servida pelo Workspace confirmou a contagem de dois carregamentos com destino calculado no código fora de testes; os 125 componentes e 25 visões permanecem. Os pontos têm identificação por arquivo e linha, sem afirmar o destino efetivo. A métrica é de inventário estático, independente das janelas de orçamento.",
+    "A agregação OAM de Forge, Workspace e Rumo integra recibos de assistência por janela e filtros. Cada fixture PostgreSQL observou três operações, uma medida, uma sem uso por bloqueio prévio e uma desconhecida bloqueada. As fontes operacionais ficaram disponíveis; Gastro não monta a assistência.",
+    "O helper de filtro OAM mantém a assinatura anterior e a classificação das relações com apenas card_id e run_id; as fontes completas solicitam explicitamente os metadados assistivos. A regressão anterior 50430050454 em Forge-OAM foi corrigida e a reexecução PostgreSQL aprovou 18/18 testes OAM, incluindo orçamento interativo pendente sem falso bloqueio. O planejamento interativo Forge passou a usar o TBM na etapa interactive-planning, validando a estimativa textual visível e registrando diferenças de totais cumulativos do protocolo App Server com referência de thread e turno. Ausência de baseline permanece desconhecida, e consumo excedido solicita uma interrupção única. O gateway foi testado com transporte simulado; a medição de uma conversa real continua pendente.",
+    "A projeção OAM distingue carregamentos com candidatos declarados de pontos pendentes de investigação. O broker retorna listas limitadas; a fonte servida e os dois typechecks foram conferidos.",
+    "Agente, roteador e decisão importam identificadores da fonte pura; a regra de registro, seleção e roteamento mantém sua semântica. Projeto e backup consomem capacidades puras. Os catálogos mantêm referências de fonte revisadas.",
+    "O OAM real passou a expor sete contadores de leitura e reutilização dos recibos locais. Na janela de 720 horas houve 621 bytes lidos em três inspeções, 5.298 de 7.626 análises reaproveitadas e 622 de 1.009 observações reaproveitadas. A regressão PostgreSQL preservou escopo e desconhecidos, com quatro fontes disponíveis no OAM.",
+    "O Context Compactor preserva material obrigatório e seleções já entregues, preenchendo a capacidade restante com recortes lexicais e ranqueamento semântico autorizado de trechos literais. A prova com modelo local real reduziu um bloco de 955 para 181 bytes estimados; a captura é reaplicada sem novas consultas ao provedor. A telemetria do manifesto persiste oito contadores de volume e método, com escopo filtrado. O requisito 21 foi validado e a cobertura principal avançou para 55/67.",
+    "O painel Workspace agora apresenta I/O físico e lógico, RSS e CPU das amostras por janela e cache global do PostgreSQL. Os contadores de orçamento continuam separados e a seleção de uma demanda exclui essas medidas globais.",
+    "A revisão 16 (651df5d51446ac04446c7e05475a843371fe735a93c4134be69e61a8852652df) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "837255668f08da108c819f1ae9a2127b0a19e261954900f4e8117f0081da7fc2"
+}

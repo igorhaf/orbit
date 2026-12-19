@@ -27,3 +27,9 @@ test('DA structural observations count symbols and test candidates without recor
  const result=impactObservation({files:['src/example.ts'],impactedFiles:['src/example.ts','src/example.spec.ts'],runtimes:[{plugins:['example']}],checks:[{}],unknownFiles:[],conservative:false,projectedFiles:[],testSelection:{unit:['src/example.spec.ts'],integration:[],browser:[],tooling:[]},structural:{status:'analyzed',summary:{changedSymbols:2,contractChanges:1,implementationChanges:2,unavailableFiles:0,migrations:0},files:[{symbols:[{name:'privateIdentifier'}]}]}});
  assert.equal(result.phase,'structural_impact_analyzed');assert.equal(result.counters.changedSymbols,2);assert.equal(result.counters.unitTests,1);assert.ok(!JSON.stringify(result).includes('privateIdentifier'));
 });
+
+
+test('DA emits the behavioral phase with bounded category counts when structural evidence is present',()=>{
+ const result=impactObservation({files:['a.ts'],impactedFiles:['a.ts'],runtimes:[],checks:[],unknownFiles:[],conservative:false,projectedFiles:[],testSelection:{unit:[],integration:[],browser:[],tooling:[]},structural:{status:'analyzed',summary:{changedSymbols:2,contractChanges:0,implementationChanges:2,unavailableFiles:0,migrations:0,behavioralChanges:1,behaviorUnclassified:1,behaviorCategories:{conditions:1,returns:0,errors:0,calls:1,assignments:0,asyncControl:0}}}});
+ assert.equal(result.phase,'behavioral_impact_analyzed');assert.equal(result.counters.conditionChanges,1);assert.equal(result.counters.unclassifiedBehaviorChanges,1);
+});

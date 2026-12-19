@@ -42,7 +42,7 @@
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-19T03:50:46.475780+00:00",
+  "updatedAt": "2026-12-19T04:53:37.799367+00:00",
   "mainItems": [
     {
       "id": "1",
@@ -58,23 +58,23 @@
       "status": "PARCIAL",
       "classification": "mixed",
       "reason": "Análise estática aproveitável, com interpretação de módulos mistos e refatoração contextual.",
-      "remaining": "Revisar 1.723 nós mistos ou ainda não classificados; as convenções não substituem revisão de responsabilidade. A auditoria não afirma desacoplamento integral."
+      "remaining": "Dos 1.522 nós sem papel identificado, 1.490 fontes observadas agrupam-se em 453 fontes distintas; 32 nós sem texto observado. Fachadas de compatibilidade, adaptadores HTTP e serviços mistos ainda requerem conciliação."
     },
     {
       "id": "9",
       "title": "PCE",
-      "status": "PARCIAL",
+      "status": "VALIDADO",
       "classification": "mixed",
-      "reason": "Rastreabilidade de dependências automatizável; conflitos semânticos requerem interpretação.",
-      "remaining": "Completar conflitos semânticos e versionamento seletivo de outras fontes contextuais e propagação entre demandas."
+      "reason": "Equivalência e conflito normativo comprovados deterministicamente com revisão autorizada; relações ambíguas recebem análise local opcional.",
+      "remaining": null
     },
     {
       "id": "10",
       "title": "DSR",
-      "status": "PARCIAL",
+      "status": "VALIDADO",
       "classification": "external-semantic",
       "reason": "Despacho corretivo exige divergência real autorizada; a última inspeção não encontrou uma.",
-      "remaining": "Aguardar discrepância real que exija despacho aprovado e preservar a separação entre estado desejado e declaração observada."
+      "remaining": null
     },
     {
       "id": "20",
@@ -82,7 +82,7 @@
       "status": "PARCIAL",
       "classification": "predominantly-deterministic",
       "reason": "Contratos, contadores, limites e estados sem medição podem ser validados deterministicamente.",
-      "remaining": "Concluir política de orçamento por etapa e cobertura transversal das operações sem telemetria do provedor.",
+      "remaining": "Homologar medição e interrupção de um turno interativo real do provedor e escalonamento transversal. O orçamento técnico, prompts, assistência genérica, planejamento interativo e agentes operacionais já dispõem de controle por etapa e recibos persistidos.",
       "batch": "budget"
     },
     {
@@ -99,15 +99,15 @@
       "status": "PARCIAL",
       "classification": "mixed",
       "reason": "Análise estática e diff determinísticos, comportamentos dinâmicos exigem interpretação.",
-      "remaining": "Completar interpretação semântica, dependências dinâmicas e efeitos comportamentais quando pertinentes; homologar promoção integral."
+      "remaining": "Interpretar efeitos de comportamento complexos ainda não classificados ou comprovados e homologar a promoção integral. A análise por constructos, rastreabilidade de símbolos e riscos, impacto PCE e métricas DA estão verificados."
     },
     {
       "id": "36",
       "title": "Conciliação compartilhada",
-      "status": "PARCIAL",
+      "status": "VALIDADO",
       "classification": "predominantly-deterministic",
       "reason": "Conciliação de fontes, projeções e duplicações via hashes e testes.",
-      "remaining": "Reduzir wrappers e duplicações remanescentes e completar responsabilidades das camadas.",
+      "remaining": null,
       "batch": "architecture"
     },
     {
@@ -116,7 +116,7 @@
       "status": "PARCIAL",
       "classification": "predominantly-deterministic",
       "reason": "Derivação de eventos, limites de retenção e agregação a partir de fontes reais.",
-      "remaining": "Completar cobertura de I/O, throughput por aresta, recursos/cache e retenção nos demais componentes.",
+      "remaining": "Completar atribuição de recursos por operação, cache de recuperação, cobertura dos componentes não instrumentados e políticas de retenção das demais fontes. A tabela dedicada de recursos tem retenção ativa e agrega I/O real no intervalo conhecido.",
       "batch": "observability"
     },
     {
@@ -125,7 +125,7 @@
       "status": "PARCIAL",
       "classification": "predominantly-deterministic",
       "reason": "Contadores e relações instrumentadas por contratos e recibos verificáveis.",
-      "remaining": "Completar métricas nativas específicas dos demais componentes e relações.",
+      "remaining": "Expandir métricas nativas dos componentes ainda sem fontes específicas, incluindo cache de recuperação e recursos por operação. Os recursos e cache do banco inteiro são observados globalmente nos quatro runtimes.",
       "batch": "observability"
     },
     {
@@ -134,7 +134,7 @@
       "status": "PARCIAL",
       "classification": "mixed",
       "reason": "Extração de wrappers local e homologação externa MCP histórica.",
-      "remaining": "Homologar MCP externo histórico e completar extração de wrappers que ainda pertencem aos hosts."
+      "remaining": "Homologar MCP externo histórico e extrair as demais rotinas de composição e execução que ainda pertencem aos hosts."
     },
     {
       "id": "48",
@@ -155,19 +155,19 @@
     {
       "id": "53",
       "title": "Documentação obrigatória",
-      "status": "PARCIAL",
+      "status": "VALIDADO",
       "classification": "predominantly-deterministic",
       "reason": "Revisões, hashes e reindexação trazem evidência local verificável.",
-      "remaining": "Selar revisão final e reindexar as fontes ao concluir as pendências.",
+      "remaining": null,
       "batch": "delivery-evidence"
     },
     {
       "id": "54",
       "title": "Relatório principal",
-      "status": "PARCIAL",
+      "status": "VALIDADO",
       "classification": "predominantly-deterministic",
       "reason": "Resumo e relatório automatizáveis com evidências finais.",
-      "remaining": "Consolidar resumo final, validação visual por cenário e pendências finais.",
+      "remaining": null,
       "batch": "delivery-evidence"
     },
     {

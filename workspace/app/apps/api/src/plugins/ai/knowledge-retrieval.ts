@@ -13,7 +13,7 @@ function validateScope(scope: KnowledgeScope) {
     throw new Error("Invalid knowledge retrieval scope.");
 }
 
-function cosineSimilarity(left: number[], right: number[]) {
+export function cosineSimilarity(left: number[], right: number[]) {
   if(left.length!==right.length||!left.length)return 0;
   let dot = 0, leftNorm = 0, rightNorm = 0;
   for (let index = 0; index < left.length; index++) {

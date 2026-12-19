@@ -40,6 +40,40 @@ function readBlobs(root, entries) {
   return result;
 }
 
+const behaviorCategories=['conditions','returns','errors','calls','assignments','asyncControl'];
+/** Identify ordered, observable AST constructs whose interpretation merits review.
+ * Only hashes of the constructs are retained; no literal or expression is emitted. */
+function behaviorNodes(ts,node,print){
+  const result=Object.fromEntries(behaviorCategories.map(category=>[category,[]]));
+  const add=(category,element)=>result[category].push(hash(print(element)));
+  const visit=current=>{
+    if(ts.isIfStatement(current)||ts.isConditionalExpression(current)||ts.isWhileStatement(current)||ts.isDoStatement(current)||ts.isSwitchStatement(current))add('conditions',current.expression??current.condition);
+    if(ts.isForStatement(current)&&current.condition)add('conditions',current.condition);
+    if(ts.isCaseClause(current))add('conditions',current.expression);
+    if(ts.isBinaryExpression(current)){
+      const operator=current.operatorToken.kind;
+      if([ts.SyntaxKind.AmpersandAmpersandToken,ts.SyntaxKind.BarBarToken,ts.SyntaxKind.QuestionQuestionToken,ts.SyntaxKind.LessThanToken,ts.SyntaxKind.LessThanEqualsToken,ts.SyntaxKind.GreaterThanToken,ts.SyntaxKind.GreaterThanEqualsToken,ts.SyntaxKind.EqualsEqualsToken,ts.SyntaxKind.EqualsEqualsEqualsToken,ts.SyntaxKind.ExclamationEqualsToken,ts.SyntaxKind.ExclamationEqualsEqualsToken,ts.SyntaxKind.InKeyword,ts.SyntaxKind.InstanceOfKeyword].includes(operator))add('conditions',current);
+      if(operator>=ts.SyntaxKind.FirstAssignment&&operator<=ts.SyntaxKind.LastAssignment)add('assignments',current);
+    }
+    if(ts.isReturnStatement(current))add('returns',current);
+    if(ts.isArrowFunction(current)&&!ts.isBlock(current.body))add('returns',current.body);
+    if(ts.isThrowStatement(current)||ts.isCatchClause(current))add('errors',current);
+    if(ts.isCallExpression(current)||ts.isNewExpression(current)||ts.isTaggedTemplateExpression(current))add('calls',current);
+    if(ts.isVariableDeclaration(current)&&current.initializer)add('assignments',current);
+    if(ts.isPrefixUnaryExpression(current)||ts.isPostfixUnaryExpression(current))if(current.operator===ts.SyntaxKind.PlusPlusToken||current.operator===ts.SyntaxKind.MinusMinusToken)add('assignments',current);
+    if(ts.isAwaitExpression(current)||ts.isYieldExpression(current))add('asyncControl',current);
+    ts.forEachChild(current,visit);
+  };
+  if(node)visit(node);
+  return result;
+}
+function behaviorChanges(before,after){
+  return behaviorCategories.flatMap(category=>{
+    const a=before?.behavior[category]??{count:0,hash:hash('[]')},b=after?.behavior[category]??{count:0,hash:hash('[]')};
+    return a.hash!==b.hash?[{category,beforeCount:a.count,afterCount:b.count}]:[];
+  });
+}
+
 /** Summarize named declarations without emitting source text or literal values. */
 export function sourceSymbols(ts, path, text) {
   const tree = ts.createSourceFile(path,text,ts.ScriptTarget.Latest,true);
@@ -53,17 +87,17 @@ export function sourceSymbols(ts, path, text) {
   const symbols = new Map();
   const endpoints=new Set(['Get','Post','Put','Patch','Delete','Head','Options','All','Sse','SubscribeMessage','EventPattern','MessagePattern']);
   const decorators=node=>ts.canHaveDecorators(node)?(ts.getDecorators(node)||[]).map(item=>{const expression=ts.isCallExpression(item.expression)?item.expression.expression:item.expression;return ts.isIdentifier(expression)?expression.text:ts.isPropertyAccessExpression(expression)?expression.name.text:null;}):[];
-  function add(name,kind,node,exported,signature,implementation,implicitContract=false,contractSurface=exported?'module-export':null) {
+  function add(name,kind,node,exported,signature,implementation,implicitContract=false,contractSurface=exported?'module-export':null,behaviorNode) {
     const key=`${kind}:${name}`;
-    const value=symbols.get(key)||{name,kind,exported:false,contractSurface:null,implicitContract:false,signatures:[],implementations:[],lines:[]};
+    const value=symbols.get(key)||{name,kind,exported:false,contractSurface:null,implicitContract:false,signatures:[],implementations:[],lines:[],behavior:Object.fromEntries(behaviorCategories.map(category=>[category,[]]))};
     value.exported ||= exported;value.contractSurface ||= contractSurface;value.implicitContract ||= implicitContract;
-    value.signatures.push(signature);value.implementations.push(implementation);value.lines.push(tree.getLineAndCharacterOfPosition(node.getStart(tree)).line+1);symbols.set(key,value);
+    value.signatures.push(signature);value.implementations.push(implementation);const observed=behaviorNodes(ts,behaviorNode,print);for(const category of behaviorCategories)value.behavior[category].push(...observed[category]);value.lines.push(tree.getLineAndCharacterOfPosition(node.getStart(tree)).line+1);symbols.set(key,value);
   }
   const signature = node => [prints(node.modifiers),prints(node.typeParameters),prints(node.parameters),print(node.type),print(node.questionToken),print(node.asteriskToken)];
   for (const node of tree.statements) {
     const name=node.name?.text??(has(node,ts.SyntaxKind.DefaultKeyword)?'default':undefined);
     const exported=has(node,ts.SyntaxKind.ExportKeyword)||exports.has(name);
-    if(ts.isFunctionDeclaration(node)&&name){add(safeSymbol(name),'function',node,exported,signature(node),print(node.body),exported&&!node.type);continue;}
+    if(ts.isFunctionDeclaration(node)&&name){add(safeSymbol(name),'function',node,exported,signature(node),print(node.body),exported&&!node.type,undefined,node.body);continue;}
     if(ts.isClassDeclaration(node)&&name){
       const owner=safeSymbol(name),controller=decorators(node).includes('Controller');add(owner,'class',node,exported,[prints(node.modifiers),prints(node.typeParameters),prints(node.heritageClauses)],'',false,controller?'framework-endpoint':exported?'module-export':null);
       for(const member of node.members){
@@ -72,7 +106,7 @@ export function sourceSymbols(ts, path, text) {
         const endpoint=decorators(member).some(name=>endpoints.has(name));
         const kind=ts.SyntaxKind[member.kind],qualified=`${owner}.${has(member,ts.SyntaxKind.StaticKeyword)?'static.':''}${memberName}`;
         const body=member.body??member.initializer;
-        add(qualified,kind,member,visibility,signature(member),body?print(body):print(member),endpoint||visibility&&!member.type&&!ts.isConstructorDeclaration(member),endpoint?'framework-endpoint':visibility?'module-export':null);
+        add(qualified,kind,member,visibility,signature(member),body?print(body):print(member),endpoint||visibility&&!member.type&&!ts.isConstructorDeclaration(member),endpoint?'framework-endpoint':visibility?'module-export':null,body??undefined);
       }
       continue;
     }
@@ -81,14 +115,14 @@ export function sourceSymbols(ts, path, text) {
     }
     if(ts.isVariableStatement(node)){
       for(const declaration of node.declarationList.declarations)for(const binding of bindings(declaration.name)){
-        const visible=exported||exports.has(binding);add(safeSymbol(binding),'variable',declaration,visible,[prints(node.modifiers),node.declarationList.flags,print(declaration.name),print(declaration.type)],print(declaration.initializer),visible&&!declaration.type);
+        const visible=exported||exports.has(binding);add(safeSymbol(binding),'variable',declaration,visible,[prints(node.modifiers),node.declarationList.flags,print(declaration.name),print(declaration.type)],print(declaration.initializer),visible&&!declaration.type,undefined,declaration.initializer?declaration:undefined);
       }
       continue;
     }
     const reexport=ts.isExportDeclaration(node)||ts.isExportAssignment(node);
-    add(reexport?'module.exports':ts.isImportDeclaration(node)?'module.imports':'module.statements','module',node,reexport,reexport?print(node):'',ts.isExportAssignment(node)?print(node.expression):reexport?'':print(node));
+    add(reexport?'module.exports':ts.isImportDeclaration(node)?'module.imports':'module.statements','module',node,reexport,reexport?print(node):'',ts.isExportAssignment(node)?print(node.expression):reexport?'':print(node),false,undefined,ts.isExportAssignment(node)?node.expression:reexport?undefined:node);
   }
-  return new Map([...symbols].map(([key,value])=>[key,{name:value.name,kind:value.kind,exported:value.exported,contractSurface:value.contractSurface,implicitContract:value.implicitContract,signature:hash(JSON.stringify(value.signatures)),implementation:hash(JSON.stringify(value.implementations)),lines:value.lines}]));
+  return new Map([...symbols].map(([key,value])=>[key,{name:value.name,kind:value.kind,exported:value.exported,contractSurface:value.contractSurface,implicitContract:value.implicitContract,signature:hash(JSON.stringify(value.signatures)),implementation:hash(JSON.stringify(value.implementations)),lines:value.lines,behavior:Object.fromEntries(behaviorCategories.map(category=>[category,{count:value.behavior[category].length,hash:hash(JSON.stringify(value.behavior[category]))}]))}]));
 }
 
 function diffSymbols(before,after) {
@@ -99,8 +133,9 @@ function diffSymbols(before,after) {
     if(a&&b&&a.signature===b.signature&&a.implementation===b.implementation&&a.exported===b.exported&&a.contractSurface===b.contractSurface)continue;
     const signatureChanged=!a||!b||a.signature!==b.signature||a.exported!==b.exported||a.contractSurface!==b.contractSurface;
     const implementationChanged=!a||!b||a.implementation!==b.implementation;
+    const behavior=implementationChanged?behaviorChanges(a,b):[];
     changes.push({name:symbol.name,kind:symbol.kind,change:!a?'added':!b?'removed':'modified',exported:Boolean(a?.exported||b?.exported),signatureChanged,implementationChanged,
-      contractSurface:b?.contractSurface??a?.contractSurface??null,contractChanged:Boolean(a?.contractSurface||b?.contractSurface)&&signatureChanged,contractRequiresReview:Boolean(a?.implicitContract||b?.implicitContract)&&implementationChanged,beforeLines:a?.lines??[],afterLines:b?.lines??[]});
+      contractSurface:b?.contractSurface??a?.contractSurface??null,contractChanged:Boolean(a?.contractSurface||b?.contractSurface)&&signatureChanged,contractRequiresReview:Boolean(a?.implicitContract||b?.implicitContract)&&implementationChanged,beforeLines:a?.lines??[],afterLines:b?.lines??[],behavior,behaviorStatus:implementationChanged?(behavior.length?'classified':'unclassified'):'unchanged'});
   }
   return changes;
 }
@@ -143,13 +178,13 @@ export function analyzeStructuralDiff(root, files, ts, reference='HEAD') {
       if(kind==='code'){
         const symbols=diffSymbols(before?sourceSymbols(ts,path,before.toString('utf8')):new Map(),after?sourceSymbols(ts,path,after.toString('utf8')):new Map());
         if(symbols===null){row.status='unavailable';row.reason='source-parse-failed';}
-        else{row.symbols=symbols;if(symbols.some(s=>s.contractChanged||s.contractRequiresReview))row.risks.push('public-contract-review');if(symbols.some(s=>s.implementationChanged))row.risks.push('behavior-review');}
+        else{row.symbols=symbols;if(symbols.some(s=>s.contractChanged||s.contractRequiresReview))row.risks.push('public-contract-review');if(symbols.some(s=>s.implementationChanged))row.risks.push('behavior-review');if(symbols.some(s=>s.behaviorStatus==='unclassified'))row.risks.push('behavior-unclassified');}
       }else if(kind==='migration')row.risks.push(change==='added'?'migration-review':'applied-migration-ledger-review');
       else row.risks.push('configuration-contract-review');
     }
     rows.push(row);
   }
   rows.sort((a,b)=>a.path.localeCompare(b.path));const symbols=rows.flatMap(row=>row.symbols||[]);
-  const summary={analyzedFiles:rows.filter(row=>row.status==='analyzed').length,unavailableFiles:rows.filter(row=>row.status==='unavailable').length,changedSymbols:symbols.length,contractChanges:symbols.filter(symbol=>symbol.contractChanged||symbol.contractRequiresReview).length,implementationChanges:symbols.filter(symbol=>symbol.implementationChanged).length,migrations:rows.filter(row=>row.kind==='migration'&&row.change&&row.change!=='unchanged').length};
-  return {schemaVersion:1,status:summary.unavailableFiles?'partial':'analyzed',base:commit,authority:'git-baseline-and-source-ast',files:rows,summary,limitations:['Structural changes and potential public contracts do not establish semantic equivalence or functional correctness.','Non-code changes require domain-specific validation.']};
+  const summary={analyzedFiles:rows.filter(row=>row.status==='analyzed').length,unavailableFiles:rows.filter(row=>row.status==='unavailable').length,changedSymbols:symbols.length,contractChanges:symbols.filter(symbol=>symbol.contractChanged||symbol.contractRequiresReview).length,implementationChanges:symbols.filter(symbol=>symbol.implementationChanged).length,behavioralChanges:symbols.filter(symbol=>symbol.behaviorStatus==='classified').length,behaviorUnclassified:symbols.filter(symbol=>symbol.behaviorStatus==='unclassified').length,behaviorCategories:Object.fromEntries(behaviorCategories.map(category=>[category,symbols.filter(symbol=>symbol.behavior.some(change=>change.category===category)).length])),migrations:rows.filter(row=>row.kind==='migration'&&row.change&&row.change!=='unchanged').length};
+  return {schemaVersion:1,status:summary.unavailableFiles?'partial':'analyzed',base:commit,authority:'git-baseline-and-source-ast',files:rows,summary,limitations:['Behavior categories describe changed AST constructs, with uncertain effects requiring review and functional validation.','Non-code changes require domain-specific validation.']};
 }

@@ -565,6 +565,17 @@
       "evidence": [
         "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "pce-local-semantic-advisory-replay",
+      "scope": "Segunda consulta idêntica de relações entre cinco afirmações sintéticas no E5 local; captura inicial com um lote, replay com zero requisições",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 1,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json"
+      ]
     }
   ]
 }

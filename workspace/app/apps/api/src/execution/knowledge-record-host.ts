@@ -1,3 +1,4 @@
+import {compareNormativeKnowledge,unmatchedSemanticStatements,type KnowledgeSemanticCandidates} from './knowledge-semantics';
 import { existsSync } from 'node:fs';
 import { readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -83,7 +84,7 @@ export async function readReviewedFunctionalCatalog(root:string,runtime:string,e
   return raw;
 }
 
-type CurrentKnowledgeRecord = { record: KnowledgeRecord; path: string; rawHash: string; text: string; comparison?: KnowledgeRevisionComparison };
+type CurrentKnowledgeRecord = { record: KnowledgeRecord; path: string; rawHash: string; text: string; comparison?: KnowledgeRevisionComparison; semanticCandidates?: KnowledgeSemanticCandidates };
 type VerifiedRecordFile = { record: KnowledgeRecord; path: string; raw: string };
 /** Resolve the exact immutable chain once for either current or explicitly historical retrieval. */
 async function readVerifiedHistory(root:string,reference:string,runtime:string):Promise<VerifiedRecordFile[]> {
@@ -113,7 +114,7 @@ function reviewedStatements(item:VerifiedRecordFile):CurrentKnowledgeRecord {
 
 /** Resolve one explicitly configured key, preserving the project root boundary.
  * Missing or obsolete sources omit optional knowledge for new executions. */
-export async function readCurrentKnowledgeRecord(root: string, reference: string, runtime: string, baselineDigest?: string): Promise<CurrentKnowledgeRecord | null> {
+export async function readCurrentKnowledgeRecord(root: string, reference: string, runtime: string, baselineDigest?: string, includeSemanticCandidates=false): Promise<CurrentKnowledgeRecord | null> {
   const { scope } = recordIdentity(reference, runtime);
   try {
     const history=await readVerifiedHistory(root,reference,runtime);
@@ -130,6 +131,14 @@ export async function readCurrentKnowledgeRecord(root: string, reference: string
         // Delivery identity and baseline receipt metadata are independent of this material.
         const knowledgeContentHash = (record: KnowledgeRecord) => hashContextValue({category:record.category,authority:record.authority,statements:record.statements,sources:record.sources,context:record.context});
         result.comparison = {reference,baselineDigest,observedDigest:latest.record.digest,baselineContentHash:knowledgeContentHash(baseline),observedContentHash:knowledgeContentHash(latest.record)};
+        if(result.comparison.baselineContentHash!==result.comparison.observedContentHash){
+          const semantic=compareNormativeKnowledge(baseline,latest.record);
+          result.comparison.semantic=semantic;
+          if(includeSemanticCandidates&&semantic.unresolvedStatements>0&&!semantic.conflicts.length){
+            const unmatched=unmatchedSemanticStatements(baseline,latest.record);
+            if(unmatched.baseline.length&&unmatched.observed.length)result.semanticCandidates={reference,baselineDigest,observedDigest:latest.record.digest,...unmatched};
+          }
+        }
       }
     }
     return result;

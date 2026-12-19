@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.191",
+  "version": "1.19.195",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -1796,6 +1796,22 @@
       {
         "source": "src/execution/knowledge-consistency.ts",
         "target": "apps/api/src/execution/knowledge-consistency.ts"
+      },
+      {
+        "source": "src/execution/knowledge-semantics.ts",
+        "target": "apps/api/src/execution/knowledge-semantics.ts"
+      },
+      {
+        "source": "src/execution/knowledge-semantic-port.ts",
+        "target": "apps/api/src/execution/knowledge-semantic-port.ts"
+      },
+      {
+        "source": "src/execution/knowledge-semantic-advisory.ts",
+        "target": "apps/api/src/execution/knowledge-semantic-advisory.ts"
+      },
+      {
+        "source": "src/execution/knowledge-semantics.spec.ts",
+        "target": "apps/api/src/execution/knowledge-semantics.spec.ts"
       },
       {
         "source": "src/execution/executor-composition.ts",

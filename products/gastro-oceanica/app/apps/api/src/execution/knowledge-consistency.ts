@@ -1,8 +1,9 @@
+import type {KnowledgeSemanticComparison} from './knowledge-semantics';
 import { assertContextManifestIntegrity, hashContextValue, type ContextManifest, type ContextSource } from './context-manifest';
 
 const sha256 = /^[a-f0-9]{64}$/;
 const referencePattern = /^[a-z0-9][a-z0-9_-]{0,79}\/[a-z0-9][a-z0-9_-]{0,79}$/;
-export type KnowledgeRevisionComparison = { reference: string; baselineDigest: string; observedDigest: string; baselineContentHash: string; observedContentHash: string };
+export type KnowledgeRevisionComparison = { reference: string; baselineDigest: string; observedDigest: string; baselineContentHash: string; observedContentHash: string; semantic?: KnowledgeSemanticComparison };
 export type KnowledgeReviewRecord = { reference: string; capturedDigest: string; baselineDigest: string; observedDigest: string | null; status: 'current' | 'changed' | 'unavailable'; contentComparison?: KnowledgeRevisionComparison };
 export type KnowledgeReview = {
   schemaVersion: 1; cardId: string; runId: string; manifestId: string; manifestHash: string;
@@ -12,7 +13,7 @@ export type KnowledgeReview = {
 export type KnowledgeReviewProvenance = {
   schemaVersion: 1; runId: string; manifestId: string; manifestHash: string;
   cardRevision: number; capturedFacetRevision: number; reviewedFacetRevision: number;
-  developmentFacetHash: string; observationHash: string; records: { reference: string; digest: string }[];
+  developmentFacetHash: string; observationHash: string; records: { reference: string; digest: string; comparison?: KnowledgeRevisionComparison }[];
 };
 
 export function priorKnowledgeReview(value: unknown): KnowledgeReviewProvenance | undefined {
@@ -60,7 +61,9 @@ export function compareKnowledgeSelection(input: { manifest: ContextManifest; ma
     const observedDigest = observed.get(reference) ?? null;
     const candidate = comparisons.get(reference);
     const comparison = candidate && candidate.baselineDigest === baselineDigest && candidate.observedDigest === observedDigest && sha256.test(candidate.baselineContentHash) && sha256.test(candidate.observedContentHash) ? candidate : undefined;
-    const equivalent = comparison && comparison.baselineContentHash === comparison.observedContentHash;
+    const semantic=comparison?.semantic;
+    const normativeEquivalent=semantic?.schemaVersion===1&&semantic.method==='controlled-normative-assertions'&&semantic.equivalentStatements>0&&semantic.unresolvedStatements===0&&semantic.conflicts.length===0&&sha256.test(semantic.baselineEvidenceHash)&&semantic.baselineEvidenceHash===semantic.observedEvidenceHash&&sha256.test(semantic.baselineCanonicalHash)&&semantic.baselineCanonicalHash===semantic.observedCanonicalHash;
+    const equivalent = comparison && (comparison.baselineContentHash === comparison.observedContentHash||normativeEquivalent);
     const status: KnowledgeReviewRecord['status'] = observedDigest === null ? 'unavailable' : baselineDigest === observedDigest || equivalent ? 'current' : 'changed';
     return { reference, capturedDigest: digest, baselineDigest, observedDigest, status, ...(comparison ? {contentComparison: comparison} : {}) };
   }).sort((a, b) => a.reference.localeCompare(b.reference));
@@ -75,5 +78,5 @@ export function reviewedKnowledgeProvenance(review: KnowledgeReview, capturedFac
   return { schemaVersion: 1, runId: review.runId, manifestId: review.manifestId, manifestHash: review.manifestHash,
     cardRevision: review.cardRevision, capturedFacetRevision, reviewedFacetRevision: review.developmentFacetRevision,
     developmentFacetHash: review.developmentFacetHash, observationHash: review.observationHash,
-    records: review.records.map(record => ({ reference: record.reference, digest: record.observedDigest! })) };
+    records: review.records.map(record => ({ reference: record.reference, digest: record.observedDigest!, ...(record.contentComparison?.semantic?{comparison:record.contentComparison}:{}) })) };
 }

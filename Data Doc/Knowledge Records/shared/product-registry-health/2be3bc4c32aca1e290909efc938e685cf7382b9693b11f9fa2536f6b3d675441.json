@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "product-registry-health",
+  "revision": 4,
+  "previousDigest": "4e5435aa0be0452bc48d04bb7a5783c3c00e38fbba5fc7ce2bfb20345846fedf",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T04:55:41.933Z",
+  "contentHash": "8fe9b54ae26605ae8f10dc4f3731247d45b0a4297e54fefdac44c6ded666258a",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-knowledge-semantic-shared-product-registry-health",
+    "mode": "implementation",
+    "reviewFingerprint": "d5d9400a9b015364d949fbb95b0a0a504f84f9025d606d6f96b6c56b35ce15fa",
+    "reviewedAt": "2026-12-19T04:55:41.779Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "f5fa28d255a57fec3a63aa8ab1052f144f302401f26242f5c08ff9e05ca38e83",
+    "requirementsHash": "a0393f0f4f1f9acbddb81ffedb1e877bf21e36fe63d78c3963d063a92decc43b",
+    "acceptanceHash": "ead9e9c283c2b9e48c639c3813845bd6e769b3990d31b592d2e146ec56c3a94d",
+    "limitationsHash": "d01fad35ffb9429af713f805386280e3596bbbd4d635b0b867c1a239f1020676",
+    "checks": [
+      {
+        "id": "2c2b9938-2730-4d85-9072-e0bbcabe6efa",
+        "evidenceHash": "7378d6908c531abaa7b8b3ebb08749dbd2c0ed679e4b1b2fe7ec0418b5b20725",
+        "executedAt": "2026-12-19T04:55:41.775Z",
+        "sourceFingerprint": "57f47d8300ae8d984cdac811efc5daa5a1ebe865812cfa6aca6c69e03b6edc06",
+        "status": "passed"
+      }
+    ],
+    "commit": "9566eeab5db19658a9af4f38aa7741c4396f20bb",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/architecture-observation.mjs",
+      "hash": "9a3c0593426826d777e3cd1dad0d1f5de50fe141d7f7da0d56e66b517c1eec88",
+      "previousHash": "86e0256a49d07ff56f6f0e03218769323d192811859e8bc59f1e1f5ce78efafc",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/plugin-state.mjs",
+      "hash": "26e1ec452c4667681adf1408dfa2368ff862fdbe7d66e77f0d419b45407a5eac",
+      "previousHash": "26e1ec452c4667681adf1408dfa2368ff862fdbe7d66e77f0d419b45407a5eac",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/preflight.mjs",
+      "hash": "8b7ce74c326329f513c0920792d705f4873c7c6a6d725208612577648095218e",
+      "previousHash": "8b7ce74c326329f513c0920792d705f4873c7c6a6d725208612577648095218e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/runtime-health.mjs",
+      "hash": "83048ca736744a9b3c00bcd3ede70d195015be52a546095dfaaf81306a04c375",
+      "previousHash": "740be3c3b433df7423c1ae548866d39051334de7540aaf84fd16956aa44bf1a0",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json",
+      "hash": "5984c2c51438f0af4ef7c5036e2aa9a41a90a3d2cc182aec4cc29e6551a3934f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
+      "hash": "56c321a710dfefe15a63379314e5035ed29f6ab7132c6b5c7e13f83e7c3c750b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+      "hash": "9c29fc5332c559da18228c29ef731d48810b98a301b7f29d488f014736c8b7bd"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json",
+      "hash": "08887d861bbac041e4d4e46d0a12700f7b8d5f78306f15e0fdbc12b1b37c8225"
+    }
+  ],
+  "statements": [
+    "O PSR passou a registrar hashes de contratos e IDs de ações e capacidades, além de saúde HTTP, identidade de Core, overrides e ledger PostgreSQL somente leitura. As quatro aplicações foram associadas a seus caminhos, portas, catálogos e bancos distintos.",
+    "O Workspace descobre produtos gerados com arquivos do host e manifestos coerentes, e valida os projetos pela existência de uma instância. Um scaffold limpo de teste foi gerado pelo endpoint real, localizado, repetido e removido, sem criar projeto órfão.",
+    "O Forge recebe fase PSR runtime_health_observed com seis contadores limitados, exibidos no Workspace por consulta real e verificação programática do navegador.",
+    "A nova observação de saúde local confirmou os quatro runtimes alinhados, seus quatro bancos distintos e o Product Registry alinhado. O PCE identificou a divergência de hash na fonte architecture-observation.mjs; a alteração de DA não remove a fase PSR, verificada pela suíte de observabilidade.",
+    "Core 1.19.187 está conciliado. O diagnóstico normal de runtime confirma quatro ambientes, bancos distintos e ledgers alinhados, sem certificar promoção integral. Os dois carregamentos calculados do runtime-health usam declarações compartilhadas com o analisador, com cinco candidatos válidos e zero chamadas observadas sem candidato. São arestas conservadoras de configuração, sem afirmar execução eager. O impacto selecionou runtime-health.test.mjs.",
+    "O DSR V19 observou os quatro runtimes e retornou zero discrepâncias e ações, com PSR não verificado. A fase comportamental do DA foi registrada no OAM, preservando o contrato dos recibos anteriores.",
+    "A revisão 3 (4e5435aa0be0452bc48d04bb7a5783c3c00e38fbba5fc7ce2bfb20345846fedf) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "2be3bc4c32aca1e290909efc938e685cf7382b9693b11f9fa2536f6b3d675441"
+}

@@ -97,6 +97,8 @@ import { assertOrbitFields, orbitArchitecture, orbitContextRuntime } from './orb
 import { coreVersion } from './plugins/core-compatibility';
 import { ProjectRegistry, PROJECT_KNOWLEDGE_PROVIDER } from './execution/project-registry';
 import { CardExecutionService, EXECUTION_SNAPSHOT_CONTRIBUTORS } from './execution/execution.service';
+import {KNOWLEDGE_SEMANTIC_ADVISER} from './execution/knowledge-semantic-port';
+import {localKnowledgeAdvisory} from './execution/knowledge-semantic-advisory';
 import { CardExecutionController } from './execution/execution.controller';
 import { DiscoveryReviewController, DiscoveryReviewRuntime } from './execution/discovery-review-runtime';
 import { FeaturesController, FeaturesService, SINGLE_EMAIL } from './features';
@@ -1050,7 +1052,7 @@ class ApiController {
   {provide:PluginSettingsService,useFactory:(db:Db,registry:PluginRegistry,events:OrbitEvents)=>
     composePluginSettingsHost(db,registry,new Map([['alexa-orbit',true],['meta-whatsapp-assistant',true],['cloudflare-tunnel',false]]),
       id=>events.pluginsChanged(id),process.env),inject:[Db,PluginRegistry,OrbitEvents]},
-  CardExecutionService], controllers: [RoutePolicyAuditController,RumoAssistantController,RumoNutritionController,RumoFinanceController,RumoOlxController,RumoOlxWebhookController,RumoMarketplaceCardsController,RumoMarketplaceCardController,RumoTaskCardsController,LabelsManagerController,VaultController,RecordCardsController,ExtensionRecordsController,WebhooksController,AuditHistoryController,MonitoringController,BrandingController,CardLayoutsController,CardDependenciesController,CardSuccessionController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,WorkspaceBrandingController,PublicWorkspaceBrandingController,AlexaOrbitController,MetaWhatsAppAssistantController,CloudflareTunnelController, ApiController, PluginSettingsController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CardExecutionController,DiscoveryReviewController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController, TrelloController] })
+  {provide:KNOWLEDGE_SEMANTIC_ADVISER,useValue:localKnowledgeAdvisory},CardExecutionService], controllers: [RoutePolicyAuditController,RumoAssistantController,RumoNutritionController,RumoFinanceController,RumoOlxController,RumoOlxWebhookController,RumoMarketplaceCardsController,RumoMarketplaceCardController,RumoTaskCardsController,LabelsManagerController,VaultController,RecordCardsController,ExtensionRecordsController,WebhooksController,AuditHistoryController,MonitoringController,BrandingController,CardLayoutsController,CardDependenciesController,CardSuccessionController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,WorkspaceBrandingController,PublicWorkspaceBrandingController,AlexaOrbitController,MetaWhatsAppAssistantController,CloudflareTunnelController, ApiController, PluginSettingsController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CardExecutionController,DiscoveryReviewController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController, TrelloController] })
 class AppModule {}
 
 async function bootstrap() {

@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T04:53:37.799367+00:00",
+  "baseline": "9566eeab5db19658a9af4f38aa7741c4396f20bb",
+  "coreVersion": "1.19.195",
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-semantics.ts",
+      "sha256": "293fe75413a7a59fcaecc97c192d73d27d16981feaee9262b0b24eea023a410b"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-semantic-port.ts",
+      "sha256": "2653f6ede49eb18cce6c88e15ce893e9ecc29632fa3f0a03eec1f76493e704f1"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-semantic-advisory.ts",
+      "sha256": "89f2a0cb67bbddc824f5d6c6f589c6e563f080440e95ac56a496e71f7fd750fa"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-consistency.ts",
+      "sha256": "e1e5bd0108cadc85f08e03a6ae75824a7abdef2a0d07ee7e42cc462ce49dc13e"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+      "sha256": "7de099ae294515858610206af8ee0f5c3089df364e2e62b58950d88be12e4f5e"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "sha256": "141fbdc09092264fc3c067ee8c4b49a1ab65d32acf4f0b4d918607b95ebd1c3f"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.integration.spec.ts",
+      "sha256": "f98e68b3ac28c853c7a66c930908ac57f500af4380205a706a1d64d270c0e44d"
+    },
+    {
+      "path": "tools/orbit/diff-analysis.mjs",
+      "sha256": "6178f2f93b2ea2569ca6f7c85bfb62ba2227e4094cf82a1a4fc6438ba56c88e7"
+    },
+    {
+      "path": "tools/orbit/architecture-observation.mjs",
+      "sha256": "9a3c0593426826d777e3cd1dad0d1f5de50fe141d7f7da0d56e66b517c1eec88"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-operations.ts",
+      "sha256": "6ef9213c928686b0938ccdd7105ea617035bd9cda2ba715707c5749886ed7ccc"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx",
+      "sha256": "245768b6b5ac0072fd6ac0d1caf424c00e5c90c79cecddc04a5c190b004189b4"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-semantic-port.ts",
+      "sha256": "2653f6ede49eb18cce6c88e15ce893e9ecc29632fa3f0a03eec1f76493e704f1"
+    }
+  ],
+  "pce": {
+    "method": "Comparação normativa controlada sobre afirmações ordenadas de registros imutáveis verificados.",
+    "equivalence": "Hash canônico de modalidade e ação literal, categoria, autoridade e evidências idênticas. A versão técnica é preservada quando a prova de equivalência é suficiente.",
+    "conflicts": "Permissão ou obrigação incompatível com proibição da mesma ação. Índices, modalidades e hashes das afirmações e ação identificados. Alteração confirmada por POST autorizado e prova semântica persistida em proveniência da nova revisão técnica.",
+    "advisory": "Provedor exclusivamente local injetado por contrato nos hosts Forge, Workspace e Rumo. Exige autorização de IA, configuração explícita e escopo de workspace. Candidatos não conciliados são avaliados em lote, sem efeito na decisão de equivalência. Limite de dois registros e oito afirmações por lado em cada solicitação; cache isolado por projeto, workspace, ator, modelo e digests por cinco minutos. Sugestões excluídas do hash de decisão e não solicitadas durante a confirmação.",
+    "localProviderProof": {
+      "ok": true,
+      "localOnly": true,
+      "providerRequests": 1,
+      "providerInputs": 5,
+      "replayAdditionalRequests": 0,
+      "advisory": {
+        "reference": "shared/synthetic",
+        "baselineDigest": "ace7d48c09ef5af3028340ef7d3d1cc3874561e7693df733a323f0f23f6d0440",
+        "observedDigest": "62fa9da18a244cdd626b839645379d619caf223a0834abafeb7e7b49985a2f18",
+        "model": "multilingual-e5-base-q8@d59ab9ac3405fabf723089ec5577010211014c99",
+        "status": "available",
+        "comparedBaseline": 2,
+        "comparedObserved": 3,
+        "omittedBaseline": 0,
+        "omittedObserved": 0,
+        "relatedPairs": [
+          {
+            "baselineStatement": 2,
+            "observedStatement": 2,
+            "similarity": 0.8507
+          },
+          {
+            "baselineStatement": 1,
+            "observedStatement": 1,
+            "similarity": 0.8437
+          }
+        ]
+      }
+    },
+    "liveReadBeforeReview": {
+      "readOnly": true,
+      "observations": [
+        {
+          "http": 200,
+          "status": "unavailable",
+          "cardRevision": 1,
+          "developmentFacetRevision": 3,
+          "observationHash": "91e80de6d5ab2c7ba75941ae70315c983b4ff73196be392ebc716687fe6efdca",
+          "records": [
+            {
+              "reference": "shared/integrated-execution-read",
+              "status": "unavailable",
+              "semantic": null
+            }
+          ],
+          "advisories": []
+        },
+        {
+          "http": 200,
+          "status": "current",
+          "cardRevision": 1,
+          "developmentFacetRevision": 1,
+          "observationHash": "04671a91191a2b7c674044a67e64b3a8b664c1bb6906df2c538b08b748d41d5a",
+          "records": [],
+          "advisories": []
+        }
+      ]
+    }
+  },
+  "da": {
+    "method": "Análise de AST TypeScript reutiliza as declarações e distingue condições, retornos, tratamento de erro, chamadas, atribuições e controle assíncrono por hashes ordenados.",
+    "initialObservation": {
+      "files": [
+        "forge/app/apps/api/src/architecture-operations.ts",
+        "packages/orbit-core/src/execution/execution.service.ts",
+        "packages/orbit-core/src/execution/knowledge-consistency.ts",
+        "packages/orbit-core/src/execution/knowledge-record-host.ts",
+        "tools/orbit/diff-analysis.mjs"
+      ],
+      "summary": {
+        "analyzedFiles": 5,
+        "unavailableFiles": 0,
+        "changedSymbols": 21,
+        "contractChanges": 7,
+        "implementationChanges": 18,
+        "behavioralChanges": 15,
+        "behaviorUnclassified": 3,
+        "behaviorCategories": {
+          "conditions": 10,
+          "returns": 7,
+          "errors": 1,
+          "calls": 11,
+          "assignments": 13,
+          "asyncControl": 2
+        },
+        "migrations": 0
+      },
+      "telemetry": {
+        "status": "recorded",
+        "eventId": "217665ef-b2e5-47bc-b52d-e5aaebc85f1a",
+        "observation": {
+          "schemaVersion": 1,
+          "eventId": "217665ef-b2e5-47bc-b52d-e5aaebc85f1a",
+          "durationMs": 7213,
+          "component": "da",
+          "phase": "behavioral_impact_analyzed",
+          "status": "recorded",
+          "runtimeId": null,
+          "referenceHash": "d45466d298062ddf817abfdad8c5a62a0547e4d22eb801de99c2d26e52460a75",
+          "counters": {
+            "changedFiles": 5,
+            "impactedFiles": 249,
+            "affectedRuntimes": 4,
+            "affectedPluginReferences": 27,
+            "recommendedChecks": 10,
+            "unknownFiles": 0,
+            "changedSymbols": 21,
+            "contractChanges": 7,
+            "implementationChanges": 18,
+            "structuralUnavailable": 0,
+            "changedMigrations": 0,
+            "projectedFiles": 140,
+            "unitTests": 81,
+            "integrationTests": 10,
+            "browserTests": 0,
+            "toolingTests": 11,
+            "classifiedBehaviorChanges": 15,
+            "unclassifiedBehaviorChanges": 3,
+            "conditionChanges": 10,
+            "returnChanges": 7,
+            "errorHandlingChanges": 1,
+            "callChanges": 11,
+            "assignmentChanges": 13,
+            "asyncControlChanges": 2
+          }
+        }
+      }
+    },
+    "finalObservation": {
+      "files": [
+        "forge/app/apps/api/src/architecture-operations.ts",
+        "packages/orbit-core/src/execution/execution.service.ts",
+        "packages/orbit-core/src/execution/knowledge-consistency.ts",
+        "packages/orbit-core/src/execution/knowledge-host.ts",
+        "packages/orbit-core/src/execution/knowledge-record-host.ts",
+        "packages/orbit-core/src/execution/knowledge-semantic-advisory.ts",
+        "packages/orbit-core/src/execution/knowledge-semantic-port.ts",
+        "packages/orbit-core/src/execution/knowledge-semantics.ts",
+        "tools/orbit/diff-analysis.mjs"
+      ],
+      "summary": {
+        "analyzedFiles": 9,
+        "unavailableFiles": 0,
+        "changedSymbols": 52,
+        "contractChanges": 20,
+        "implementationChanges": 46,
+        "behavioralChanges": 30,
+        "behaviorUnclassified": 16,
+        "behaviorCategories": {
+          "conditions": 17,
+          "returns": 16,
+          "errors": 2,
+          "calls": 20,
+          "assignments": 28,
+          "asyncControl": 4
+        },
+        "migrations": 0
+      },
+      "impactCount": 269,
+      "knowledgeImpact": {
+        "selected": 0,
+        "current": 3,
+        "stale": 19,
+        "missing": 0,
+        "requiresReview": 22
+      },
+      "telemetry": {
+        "status": "recorded",
+        "eventId": "e347d294-686c-4583-be7b-54635438c3ae",
+        "observation": {
+          "schemaVersion": 1,
+          "eventId": "e347d294-686c-4583-be7b-54635438c3ae",
+          "durationMs": 6495,
+          "component": "da",
+          "phase": "behavioral_impact_analyzed",
+          "status": "recorded",
+          "runtimeId": null,
+          "referenceHash": "537559b40daee5dadfa66f264594040191464d3455f2e7ab864d70a3ff566a5b",
+          "counters": {
+            "changedFiles": 9,
+            "impactedFiles": 269,
+            "affectedRuntimes": 4,
+            "affectedPluginReferences": 27,
+            "recommendedChecks": 10,
+            "unknownFiles": 0,
+            "changedSymbols": 52,
+            "contractChanges": 20,
+            "implementationChanges": 46,
+            "structuralUnavailable": 0,
+            "changedMigrations": 0,
+            "projectedFiles": 156,
+            "unitTests": 85,
+            "integrationTests": 10,
+            "browserTests": 0,
+            "toolingTests": 11,
+            "classifiedBehaviorChanges": 30,
+            "unclassifiedBehaviorChanges": 16,
+            "conditionChanges": 17,
+            "returnChanges": 16,
+            "errorHandlingChanges": 2,
+            "callChanges": 20,
+            "assignmentChanges": 28,
+            "asyncControlChanges": 4
+          }
+        }
+      }
+    },
+    "oam": {
+      "http": 200,
+      "status": "available",
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "eventId": "e347d294-686c-4583-be7b-54635438c3ae",
+      "phase": "behavioral_impact_analyzed",
+      "metrics": {
+        "classifiedBehaviorChanges": {
+          "sum": 45,
+          "known": 2
+        },
+        "unclassifiedBehaviorChanges": {
+          "sum": 19,
+          "known": 2
+        },
+        "conditionChanges": {
+          "sum": 27,
+          "known": 2
+        },
+        "returnChanges": {
+          "sum": 23,
+          "known": 2
+        },
+        "errorHandlingChanges": {
+          "sum": 3,
+          "known": 2
+        },
+        "callChanges": {
+          "sum": 31,
+          "known": 2
+        },
+        "assignmentChanges": {
+          "sum": 41,
+          "known": 2
+        },
+        "asyncControlChanges": {
+          "sum": 6,
+          "known": 2
+        }
+      }
+    },
+    "limitations": "Mudança de constructo é indício verificável, não prova de efeito funcional. Implementações sem indício específico permanecem sob revisão. O resultado estrutural e semântico é parte do digest de impacto consumido pelo PCE."
+  },
+  "validation": {
+    "coreGate": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-architecture-cycles",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "coreTests": {
+      "passed": 572,
+      "failed": 0,
+      "skipped": 4
+    },
+    "pcePostgresql": {
+      "dev": 2,
+      "prod": 1,
+      "failed": 0,
+      "normativeEquivalencePreservesRevision": true,
+      "conflictEvidencePersisted": true,
+      "versionProgression": [
+        1,
+        2,
+        3
+      ],
+      "managementRevision": 1,
+      "cardRevision": 1
+    },
+    "specializedHostTests": {
+      "passed": 24,
+      "failed": 0,
+      "includesNormativeCases": 4
+    },
+    "diffAnalyzerTests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "architectureObservationTests": {
+      "cli": 6,
+      "forge": 4,
+      "failed": 0
+    },
+    "typecheck": {
+      "dev": "passed",
+      "workspaceWeb": "passed",
+      "gastro-oceanica": "passed via build"
+    },
+    "lint": {
+      "dev": "passed",
+      "workspaceWeb": "passed",
+      "gastro-oceanica": "passed via gate"
+    },
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "sharedProjection": "passed",
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "staleRules": 0
+      },
+      {
+        "runtime": "prod",
+        "staleRules": 0
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "staleRules": 0
+      },
+      {
+        "runtime": "rumo",
+        "staleRules": 0
+      }
+    ],
+    "desiredState": {
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "discrepancies": [],
+      "actions": [],
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-19T04:54:10.440Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T04:54:10.440Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T04:54:10.440Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T04:54:10.440Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T04:54:10.440Z"
+          }
+        ]
+      }
+    },
+    "registry": {
+      "status": "passed",
+      "views": 25
+    },
+    "architectureBoundaryCorrection": "A revisão de papéis identificou a dependência direta da aplicação para o provedor. O adaptador passou a ser fornecido pelos hosts por contrato opcional. A nova auditoria passou e o gate Core final aprovou os testes."
+  },
+  "efficiency": {
+    "localReplayRequestsBefore": 1,
+    "localReplayRequestsAfter": 0,
+    "syntheticConcurrentRequests": 101,
+    "syntheticProviderBatches": 1,
+    "paidProviderCalls": 0,
+    "basis": "Uma chamada real ao E5 local com cinco afirmações sintéticas. Repetição idêntica usa cache. O fixture de 101 chamadas simultâneas confirma coalescência."
+  },
+  "limitations": [
+    "A equivalência é comprovada pela gramática controlada e referências idênticas. Outros textos permanecem em revisão, guiada por similaridade quando autorizada. O modelo de embeddings não constitui prova de implicação lógica.",
+    "O DA interpreta constructos observáveis, preservando a revisão de efeitos comportamentais complexos e a promoção integral como condições remanescentes.",
+    "As provas de equivalência e conflito usaram bancos descartáveis e registros sintéticos. O acesso real ao PCE verificou a indisponibilidade explícita de uma fonte que aguardava a nova KR.",
+    "Não foram realizadas chamadas a modelos pagos, nem alterados Cards reais."
+  ]
+}

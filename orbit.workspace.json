@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.191",
+      "version": "1.19.195",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -1849,6 +1849,22 @@
         {
           "source": "src/execution/knowledge-consistency.ts",
           "target": "apps/api/src/execution/knowledge-consistency.ts"
+        },
+        {
+          "source": "src/execution/knowledge-semantics.ts",
+          "target": "apps/api/src/execution/knowledge-semantics.ts"
+        },
+        {
+          "source": "src/execution/knowledge-semantic-port.ts",
+          "target": "apps/api/src/execution/knowledge-semantic-port.ts"
+        },
+        {
+          "source": "src/execution/knowledge-semantic-advisory.ts",
+          "target": "apps/api/src/execution/knowledge-semantic-advisory.ts"
+        },
+        {
+          "source": "src/execution/knowledge-semantics.spec.ts",
+          "target": "apps/api/src/execution/knowledge-semantics.spec.ts"
         },
         {
           "source": "src/execution/executor-composition.ts",

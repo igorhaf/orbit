@@ -190,7 +190,7 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
           "line": 100,
-          "sha256": "79076394801a9934db1df144bee830131ed54885fb0e3bd5103e714ae515374e"
+          "sha256": "10c714676f86dd3e08c1cd2c50bd4ee95e49fd8e28090eef54119f2a4f383042"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
@@ -214,8 +214,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 213,
-          "sha256": "e2b5642c57ae726eb691864dfc9303b7cec6810ef40dbb06c1a9d426a676967b"
+          "line": 216,
+          "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",

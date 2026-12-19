@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "0e4efaeeef9d6685e45b9353e59efed9b28c2ad0",
-  "coreSourceVersion": "1.19.191",
+  "sourceCommit": "9566eeab5db19658a9af4f38aa7741c4396f20bb",
+  "coreSourceVersion": "1.19.195",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -10416,13 +10416,13 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
           "line": 100,
-          "sha256": "79076394801a9934db1df144bee830131ed54885fb0e3bd5103e714ae515374e",
+          "sha256": "10c714676f86dd3e08c1cd2c50bd4ee95e49fd8e28090eef54119f2a4f383042",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 267,
-          "sha256": "e2b5642c57ae726eb691864dfc9303b7cec6810ef40dbb06c1a9d426a676967b",
+          "line": 270,
+          "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5",
           "status": "current"
         },
         {
@@ -10444,14 +10444,14 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 225,
-          "sha256": "e2b5642c57ae726eb691864dfc9303b7cec6810ef40dbb06c1a9d426a676967b",
+          "line": 228,
+          "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 186,
-          "sha256": "ec8ef01404ff1a20e52403f59d6a17258b4b4d7413356dba8db65b7bf341befe",
+          "line": 187,
+          "sha256": "141fbdc09092264fc3c067ee8c4b49a1ab65d32acf4f0b4d918607b95ebd1c3f",
           "status": "current"
         },
         {
@@ -10491,8 +10491,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 91,
-          "sha256": "e2b5642c57ae726eb691864dfc9303b7cec6810ef40dbb06c1a9d426a676967b",
+          "line": 93,
+          "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5",
           "status": "current"
         },
         {
@@ -10520,8 +10520,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 213,
-          "sha256": "e2b5642c57ae726eb691864dfc9303b7cec6810ef40dbb06c1a9d426a676967b",
+          "line": 216,
+          "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5",
           "status": "current"
         },
         {
@@ -10577,8 +10577,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 895,
-          "sha256": "ec8ef01404ff1a20e52403f59d6a17258b4b4d7413356dba8db65b7bf341befe",
+          "line": 897,
+          "sha256": "141fbdc09092264fc3c067ee8c4b49a1ab65d32acf4f0b4d918607b95ebd1c3f",
           "status": "current"
         },
         {
@@ -10612,8 +10612,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 157,
-          "sha256": "ec8ef01404ff1a20e52403f59d6a17258b4b4d7413356dba8db65b7bf341befe",
+          "line": 158,
+          "sha256": "141fbdc09092264fc3c067ee8c4b49a1ab65d32acf4f0b4d918607b95ebd1c3f",
           "status": "current"
         },
         {
@@ -10630,8 +10630,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 145,
-          "sha256": "e2b5642c57ae726eb691864dfc9303b7cec6810ef40dbb06c1a9d426a676967b",
+          "line": 147,
+          "sha256": "f7e88cdf3fcb5ac503781e69215d5b2a8cb7d77c82b976edf73468af40e0ffb5",
           "status": "current"
         },
         {
@@ -10671,14 +10671,14 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 1049,
-          "sha256": "ec8ef01404ff1a20e52403f59d6a17258b4b4d7413356dba8db65b7bf341befe",
+          "line": 1051,
+          "sha256": "141fbdc09092264fc3c067ee8c4b49a1ab65d32acf4f0b4d918607b95ebd1c3f",
           "status": "current"
         },
         {
           "path": "forge/app/apps/api/src/architecture-operations.ts",
-          "line": 61,
-          "sha256": "d5ff6c3dde4987e6e489c82da83ac8d2423c32d831f4bdc745d573f672218f84",
+          "line": 63,
+          "sha256": "6ef9213c928686b0938ccdd7105ea617035bd9cda2ba715707c5749886ed7ccc",
           "status": "current"
         }
       ],
@@ -10825,24 +10825,48 @@
         "software-development",
         "cards"
       ],
-      "statement": "O PCE compara a seleção de conhecimento da execução com o registro vigente e com a revisão técnica previamente conciliada. Se afirmações ordenadas, autoridade, categoria e referências de fonte e contexto tiverem exatamente o mesmo hash na cadeia histórica verificada, mudanças de recibo não criam revisão do Card. Alterações comprovadas de conteúdo ou referências continuam exigindo revisão autorizada da faceta de Desenvolvimento; fontes indisponíveis bloqueiam a conciliação.",
+      "statement": "O PCE compara a seleção de conhecimento da execução com o registro vigente e com a revisão técnica previamente conciliada. Se afirmações ordenadas, autoridade, categoria e referências de fonte e contexto tiverem exatamente o mesmo hash na cadeia histórica verificada, mudanças de recibo não criam revisão do Card. A equivalência de afirmações normativas controladas preserva a revisão quando a categoria, autoridade, ordem e referências de evidência são idênticas. Conflitos de modalidade sobre a mesma ação são apresentados com índices e hashes. O modelo local pode sugerir relações entre afirmações não resolvidas quando há autorização de IA, mantendo a decisão de revisão independente da similaridade. Alterações comprovadas de conteúdo ou referências continuam exigindo revisão autorizada da faceta de Desenvolvimento. Fontes indisponíveis bloqueiam a conciliação.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/knowledge-consistency.ts",
-          "line": 40,
-          "sha256": "fa16c28deefd71ddcac829786e1c2db2e41e892633f234c70c0a6340e90ebc5d",
+          "line": 41,
+          "sha256": "e1e5bd0108cadc85f08e03a6ae75824a7abdef2a0d07ee7e42cc462ce49dc13e",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
-          "line": 116,
-          "sha256": "dafe087e7ab847b4f8592e3c10ed90e0c6b0bbbf647416f219291a4c163311ed",
+          "line": 117,
+          "sha256": "7de099ae294515858610206af8ee0f5c3089df364e2e62b58950d88be12e4f5e",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 229,
-          "sha256": "ec8ef01404ff1a20e52403f59d6a17258b4b4d7413356dba8db65b7bf341befe",
+          "line": 230,
+          "sha256": "141fbdc09092264fc3c067ee8c4b49a1ab65d32acf4f0b4d918607b95ebd1c3f",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-semantics.ts",
+          "line": 40,
+          "sha256": "293fe75413a7a59fcaecc97c192d73d27d16981feaee9262b0b24eea023a410b",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-semantic-advisory.ts",
+          "line": 12,
+          "sha256": "89f2a0cb67bbddc824f5d6c6f589c6e563f080440e95ac56a496e71f7fd750fa",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-consistency.ts",
+          "line": 65,
+          "sha256": "e1e5bd0108cadc85f08e03a6ae75824a7abdef2a0d07ee7e42cc462ce49dc13e",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-semantic-port.ts",
+          "line": 4,
+          "sha256": "2653f6ede49eb18cce6c88e15ce893e9ecc29632fa3f0a03eec1f76493e704f1",
           "status": "current"
         }
       ],
@@ -10884,6 +10908,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "ebc14d02a8c659ce91dd007bb96c0efaf77e51c45e9b0da64ba8ced81c865e8b",
-  "capturedAt": "2026-12-19T04:25:00.278Z"
+  "fingerprint": "7939a9405e129337cd3b00a6d147636aeab775ca276b3c4951ff2483d650aa7c",
+  "capturedAt": "2026-12-19T04:50:02.105Z"
 }
